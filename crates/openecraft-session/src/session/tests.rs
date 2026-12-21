@@ -4712,7 +4712,7 @@ fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() 
     assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xa".into(), "Xa".into()));
     assert_eq!(s.block_values_computed(), 2);
 
-    s.edit(Origin::default(), "set_property", |p| set(p, &Object::Device("-K1".into()), "user.code", "b").unwrap());
+    s.edit(openecraft_core::engine::Origin::default(), "set_property", |p| set(p, &Object::Device("-K1".into()), "user.code", "b").unwrap());
     assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xb".into(), "Xa".into()));
     assert_eq!(s.block_values_computed(), 3);
     s.undo();

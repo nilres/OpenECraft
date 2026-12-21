@@ -68,6 +68,8 @@ pub enum Dep {
     Element(Node, String),
     /// Where a relation leads (`path::hop`) and the objects there.
     Hop(Node, String),
+    /// The name a set shows of one of its elements.
+    Label(Node),
     /// The classes of an object, which decide what its names mean.
     Classes(Object),
 }
@@ -855,21 +857,9 @@ impl<'a> Reader<'a> {
     }
 
     /// The name of a place as a value: what a set shows of its elements.
-    fn label(&self, node: &Node) -> Value {
-        match node {
-            // Never empty: `count` counts only what is set, and an element is always there.
-            Node::Object(o) => {
-                let title = o.title(self.prj);
-                Value::Text(if title.is_empty() { path::reference(self.prj, o) } else { title })
-            }
-            Node::PartReference { .. } => Value::Text(node.object(self.prj).map(|o| o.title(self.prj)).unwrap_or_default()),
-            Node::Pin { symbol, pin } => {
-                let tag = properties::find_symbol(self.prj, *symbol).map(|(_, s)| s.tag.clone()).unwrap_or_default();
-                let name = path::pin_value(self.prj, *symbol, *pin, "name").map(|v| v.to_text()).unwrap_or_default();
-                let name = if name.is_empty() { (pin + 1).to_string() } else { name };
-                Value::Text(if tag.is_empty() { name } else { format!("{tag}:{name}") })
-            }
-        }
+    fn label(&mut self, node: &Node) -> Value {
+        self.depend(Dep::Label(node.clone()));
+        label(self.prj, node)
     }
 
     /// The property a bound name of the steps stands for: the position of the name and the
@@ -926,11 +916,18 @@ impl<'a> Reader<'a> {
             }
         }
         // A relation that leads to a set wins over a property of the same name.
-        let set_first = path::SET_HOPS.contains(&first.name.as_str()) && path::hop(prj, node, &first.name).is_some();
+        let set_hop = path::SET_HOPS.contains(&first.name.as_str());
+        if set_hop {
+            self.depend(Dep::Hop(node.clone(), first.name.clone()));
+        }
+        let set_first = set_hop && path::hop(prj, node, &first.name).is_some();
         if !set_first {
+            // Also when it has none: one set later changes the value.
+            if steps.len() == 1 && !matches!(node, Node::Object(_)) {
+                self.depend(Dep::Element(node.clone(), first.name.clone()));
+            }
             if let Some(v) = path::element_value(prj, node, &first.name).filter(|_| steps.len() == 1) {
                 self.note(Read { object: path::node_reference(prj, node), key: first.name.clone() });
-                self.depend(Dep::Element(node.clone(), first.name.clone()));
                 return Ok(Found::Value(match v {
                     PropValue::Int(n) => Value::Num(n as f64),
                     PropValue::Text(t) if t.is_empty() => Value::Empty,
@@ -946,11 +943,9 @@ impl<'a> Reader<'a> {
                 }
             }
         }
-        let hopped = path::hop(prj, node, &first.name);
-        if hopped.is_some() {
-            self.depend(Dep::Hop(node.clone(), first.name.clone()));
-        }
-        let Some(hopped) = hopped else {
+        // Also where it leads nowhere: one added later changes the value.
+        self.depend(Dep::Hop(node.clone(), first.name.clone()));
+        let Some(hopped) = path::hop(prj, node, &first.name) else {
             if steps[..steps.len() - 1].iter().any(|s| s.index.is_some()) {
                 let dotted = steps.iter().map(|s| s.name.as_str()).collect::<Vec<_>>().join(".");
                 return Err(ResolveError::Message(tr_fmt!("Only the last name of {} may have an index", dotted)));
@@ -1005,7 +1000,7 @@ impl<'a> Reader<'a> {
     }
 
     /// The places as the texts that name them.
-    fn names_of(&self, nodes: &[Node]) -> Value {
+    fn names_of(&mut self, nodes: &[Node]) -> Value {
         Value::List(nodes.iter().map(|n| self.label(n)).collect())
     }
 
@@ -1109,6 +1104,24 @@ impl Resolve for Reader<'_> {
         match self.read(Some(at), steps, false)? {
             Found::Value(v) => Ok(v),
             Found::Nodes(nodes) => Ok(self.names_of(&nodes)),
+        }
+    }
+}
+
+/// The name of a place as a value: what a set shows of its elements.
+fn label(prj: &Project, node: &Node) -> Value {
+    match node {
+        // Never empty: `count` counts only what is set, and an element is always there.
+        Node::Object(o) => {
+            let title = o.title(prj);
+            Value::Text(if title.is_empty() { path::reference(prj, o) } else { title })
+        }
+        Node::PartReference { .. } => Value::Text(node.object(prj).map(|o| o.title(prj)).unwrap_or_default()),
+        Node::Pin { symbol, pin } => {
+            let tag = properties::find_symbol(prj, *symbol).map(|(_, s)| s.tag.clone()).unwrap_or_default();
+            let name = path::pin_value(prj, *symbol, *pin, "name").map(|v| v.to_text()).unwrap_or_default();
+            let name = if name.is_empty() { (pin + 1).to_string() } else { name };
+            Value::Text(if tag.is_empty() { name } else { format!("{tag}:{name}") })
         }
     }
 }

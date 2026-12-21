@@ -74,10 +74,13 @@ const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 1.0;
 const REIMPORT: Budget = Budget { name: "re-import 100,000 rows", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
 const EXPORT_KEYS: Budget = Budget { name: "device list with keys", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
 const REIMPORT_ROWS: usize = 100_000;
-const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_ms: None, limit_ms: [5_000.0, 5_000.0] };
-const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: Some(16.0), limit_ms: [500.0, 500.0] };
-const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [5_000.0, 5_000.0] };
+const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_ms: None, limit_ms: [1_000.0, 1_000.0] };
+const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: None, limit_ms: [500.0, 500.0] };
+const BLOCK_PAGE: Budget = Budget { name: "  a page of them, all edited", target_ms: Some(100.0), limit_ms: [100.0, 100.0] };
+const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [1_000.0, 1_000.0] };
 const BLOCK_ROWS: usize = 10_000;
+/// The block properties a page shows in [`block_budgets`].
+const BLOCK_PAGE_ROWS: usize = 200;
 const COMMIT_WHOLE: Budget = Budget { name: "commit one edit (whole compare)", target_ms: None, limit_ms: [5_000.0, 50_000.0] };
 const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [100.0, 100.0] };
 const SWITCH: Budget = Budget { name: "switch page (cold)", target_ms: Some(50.0), limit_ms: [250.0, 250.0] };
@@ -517,7 +520,8 @@ fn reimport_budgets() -> bool {
 
 /// [`BLOCK_ROWS`] devices with a block property each that reads the device's code and a value of the project
 /// (roadmap 2.7 PR 7): every value computed, then brought up to date by `BlockValues` after an edit of one code
-/// (one value computed again) and after an edit of the project's value (all of them).
+/// (one value computed again) and after an edit of the project's value (all of them), each time all asked for; the
+/// budget of speed.md is the edit of the project's value with only the values of a page asked for.
 fn block_budgets() -> bool {
     use openecraft_core::block_format::queries::BlockValues;
     use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
@@ -548,6 +552,15 @@ fn block_budgets() -> bool {
         values.sync(&prj);
         all(&mut values, &prj);
         assert_eq!(values.computed(), before + 1);
+    }));
+    ok &= report_on("    block", 0, &BLOCK_PAGE, median_ms(5, || {
+        n += 1;
+        set(&mut prj, &Object::Project, "user.prefix", &format!("P{n}")).expect("prefix");
+        let before = values.computed();
+        values.sync(&prj);
+        let shown: usize = objects[..BLOCK_PAGE_ROWS].iter().map(|o| values.get(&prj, o, "user.label").len()).sum();
+        assert!(shown > BLOCK_PAGE_ROWS);
+        assert_eq!(values.computed(), before + BLOCK_PAGE_ROWS);
     }));
     ok &= report_on("    block", 0, &BLOCK_ALL, median_ms(3, || {
         n += 1;

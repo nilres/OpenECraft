@@ -38,11 +38,17 @@ fn project() -> Project {
     prj
 }
 
+/// The block properties of devices that sets, connection points and relations give.
+const SETS: [&str; 4] = ["user.out", "user.names", "user.funcs", "user.page"];
+
 /// Every block property of the project with its value as `properties::get` gives it now.
 fn all(prj: &Project) -> Vec<(Object, &'static str)> {
     let mut out = Vec::new();
     for i in 0..DEVICES {
         for key in ["user.label", "user.outer", "user.fixed"] {
+            out.push((dev(i), key));
+        }
+        for key in SETS.into_iter().filter(|k| properties::def(prj, k).is_some()) {
             out.push((dev(i), key));
         }
         out.push((Object::Function(100 + i as u64), "user.f_label"));
@@ -133,6 +139,10 @@ fn a_property_without_a_format_is_read_as_it_is() {
 #[test]
 fn on_random_edits_the_kept_values_equal_a_full_computation() {
     let mut prj = project();
+    let formats = ["count(connection_points[direction = \"out\"])", "join(\",\", connection_points.name)", "join(\",\", device_functions)", "page.name"];
+    for (key, text) in SETS.into_iter().zip(formats) {
+        define(&mut prj, block(key, ObjectClass::Device, text, &["library"])).unwrap();
+    }
     let mut values = BlockValues::new();
     let mut seed = 0x2545_f491_4f6c_dd1d_u64;
     let mut next = |n: usize| {
@@ -143,7 +153,7 @@ fn on_random_edits_the_kept_values_equal_a_full_computation() {
     };
     for step in 0..300 {
         let i = next(DEVICES);
-        match next(7) {
+        match next(10) {
             // Refused for a device that is gone: then nothing changed.
             0 | 1 => drop(set(&mut prj, &dev(i), "user.code", &format!("v{step}"))),
             2 => drop(set(&mut prj, &dev(i), "user.label", if next(2) == 0 { "" } else { "own" })),
@@ -155,6 +165,9 @@ fn on_random_edits_the_kept_values_equal_a_full_computation() {
                 }
             }
             5 => define(&mut prj, block("user.outer", ObjectClass::Device, &format!("\"{}\" & user.label", next(3)), &["library"])).unwrap(),
+            6 => drop(prj.pages[0].symbols[i].set_point_value(next(3), "direction", if next(2) == 0 { "" } else { "out" })),
+            7 => prj.pages[0].symbols[i].pins = vec![format!("U{step}")],
+            8 => prj.pages[0].name = format!("P{step}"),
             _ => {}
         }
         values.sync(&prj);
