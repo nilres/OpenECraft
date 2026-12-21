@@ -649,18 +649,20 @@ pub fn propose(prj: &Project, text: &str) -> Result<Proposal, String> {
     let mut after = prj.clone();
     let res = import(&mut after, text)?;
     let mut out = Proposal { system: SYSTEM.to_string(), whole: true, ..Default::default() };
+    // The rows name stations and bus systems: their hidden IDs mean nothing to the reader.
     for st in &after.plc.stations {
-        let old = prj.plc.stations.iter().find(|s| s.name == st.name);
-        out.rows.push(row(Kind::PlcStation, &st.name, "", old.map(json), json(st)));
+        let old = prj.plc.stations.iter().find(|s| s.name == st.name).map(|s| json(&prj.plc.named(s)));
+        out.rows.push(row(Kind::PlcStation, &st.name, "", old, json(&after.plc.named(st))));
     }
+    let unnumbered = |n: &BusSystem| json(&BusSystem { id: 0, ..n.clone() });
     for net in &after.plc.networks {
         let old = prj.plc.networks.iter().find(|n| n.name == net.name);
-        out.rows.push(row(Kind::PlcNetwork, &net.name, "", old.map(json), json(net)));
+        out.rows.push(row(Kind::PlcNetwork, &net.name, "", old.map(unnumbered), unnumbered(net)));
     }
     for (tag, card) in after.plc_cards.iter() {
-        let old = prj.plc_cards.get(tag.as_str());
+        let old = prj.plc_cards.get(tag.as_str()).map(|c| json(&prj.plc.card_named(c)));
         let foreign = after.device_id(tag).and_then(|id| after.foreign_keys.foreign(SYSTEM, id)).unwrap_or("").to_string();
-        let mut r = row(Kind::PlcModule, tag, &foreign, old.map(json), json(card));
+        let mut r = row(Kind::PlcModule, tag, &foreign, old, json(&after.plc.card_named(card)));
         r.object = prj.device_id(tag);
         // Recorded unless the project has this key on this card already.
         r.records_key = !foreign.is_empty() && (r.object.is_none() || prj.foreign_keys.object(SYSTEM, &foreign) != r.object);

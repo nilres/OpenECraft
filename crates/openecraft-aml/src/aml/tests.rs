@@ -153,6 +153,11 @@ fn an_import_is_proposed_first_and_finds_renamed_cards_by_their_id() {
     assert_eq!(keys(Kind::PlcStation), [("CPU", Action::Add), ("ET1", Action::Add)]);
     assert_eq!(keys(Kind::PlcModule), [("-A1", Action::Add), ("-A2", Action::Add)]);
     assert!(p.rows.iter().filter(|r| r.kind == Kind::PlcModule).all(|r| r.records_key && !r.foreign.is_empty()), "{p:?}");
+    // The rows name the stations and bus systems, never their hidden IDs.
+    let fields: Vec<&str> = p.rows.iter().flat_map(|r| &r.changes).map(|c| c.field.as_str()).collect();
+    assert!(!fields.iter().any(|f| ["id", "bus", "station_id", "controller_id"].contains(f)), "{fields:?}");
+    let change = |key: &str, field: &str| p.rows.iter().find(|r| r.key == key).and_then(|r| r.changes.iter().find(|c| c.field == field)).map(|c| c.new.clone());
+    assert_eq!((change("-A2", "station"), change("ET1", "controller")), (Some("ET1".to_string()), Some("CPU".to_string())), "{p:?}");
     assert!(copy.plc.stations.is_empty() && copy.plc_cards.is_empty(), "a proposal changes nothing");
 
     import(&mut copy, &text).unwrap();
