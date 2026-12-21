@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
   copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
   `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
-  nouvelle valeurs).
+  nouvelle valeurs), et `ops`, les opérations typées de l'étape d'annulation que le lot
+  enregistrerait, telles que le journal des opérations les écrit (`op_count` les compte). Au-delà
+  de 1 000 modifications ou opérations, une liste est omise et seuls les nombres restent
+  (`changes_limited`, `ops_limited`).
 - **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
   appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
   et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape
@@ -129,6 +132,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Spécification de conception** : `generate_from_specification --specification
+  '{"name": "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` remplace le projet ouvert par le projet issu de
+  la spécification : une page de garde, une page d'alimentation avec le réseau et le
+  24 V CC, les pages de puissance et de commande de chaque moteur sous sa propre
+  fonction (`=M1`), dessinées par les modèles de démarreurs moteur et dimensionnées
+  d'après sa puissance (`direct_on_line`, `star_delta`, `reversing`, jusqu'à 15 kW), et
+  les pages d'évaluation ; une seule étape à annuler.
 - **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
   d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires,
   annotations et approbations, et le nom comparé aux approbateurs, tant qu'aucun nom
@@ -294,6 +305,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
   archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. L'éditeur le garde à côté de sa fenêtre, si bien que ni l'ouverture ni une modification ne l'attendent : après les modifications écrites dans le dossier au plus une fois par minute et à sa fermeture, toujours le projet tel que les fichiers le contiennent, jamais une modification pas encore écrite ; il lit aussi un dossier à côté de sa fenêtre. La première ouverture après un git checkout ou pull, ou après des modifications que l'éditeur n'a pas gardées, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+- **Historique d'un dossier de projet :** `project_history` liste les opérations
+  conservées dans `history/` dans l'ordre où elles ont été faites, chaque modification
+  avec son heure (UTC), son client, sa session, son interface, sa commande et ses
+  opérations (une petite opération entière, un objet créé, supprimé ou remplacé par son
+  type et les ID qu'elle touche). `--object <id>`, `--client`, `--session`,
+  `--front_end`, `--command`, `--since` et `--until` (UTC, `2026-12-03` ou
+  `2026-12-03T14:05`, la fin incluse) le filtrent ; `--limit` donne les modifications
+  correspondantes les plus récentes (200, `0` pour toutes), `matched` combien
+  correspondaient. `broken` nomme les segments manquants, modifiés après qu'un autre les
+  a suivis ou illisibles, et `check` les signale. Le point d'accès MCP de l'éditeur le
+  propose aussi.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
@@ -709,6 +731,7 @@ plugin le nomme dans sa réponse (`"code"`, voir [plugins](plugins.md#protocole)
 | `out_of_range` | 14 | une valeur hors de sa plage |
 | `needs_upgrade` | 15 | le fichier ou le plugin a été écrit pour une version plus récente |
 | `cancelled` | 16 | arrêté avant d'être terminé : un plugin qui n'a pas répondu à temps, une requête que l'utilisateur de l'éditeur a arrêtée |
+| `conflict` | 17 | la modification produit un message d'un type que le schéma de vérification règle sur empêcher les erreurs (`set_message_type`) |
 
 `OPENECRAFT_LOG` nomme un fichier journal de la ligne de commande et du serveur MCP : il
 reçoit le nom et le code de chaque commande échouée et les paniques (aussi les debug

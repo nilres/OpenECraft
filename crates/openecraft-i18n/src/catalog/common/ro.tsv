@@ -316,6 +316,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
@@ -370,6 +371,7 @@ Location (+)	Loc de montare (+)
 Locked	Blocat
 Locked by {}	Blocat de {}
 Logo	Siglă
+Loop	Buclă
 Loop impedance Zs (Ω)	Impedanța buclei Zs (Ω)
 Luminaires	Corpuri de iluminat
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Corpurile de iluminat fără distribuție luminoasă și fără flux luminos rămân stinse: {}
@@ -732,6 +734,7 @@ Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
 Segment	Segment
+Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție

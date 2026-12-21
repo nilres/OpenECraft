@@ -1,0 +1,98 @@
+use super::*;
+use crate::geom::{p, P};
+use crate::model::{Cable, SymbolInst, Wire};
+
+fn coil(prj: &mut Project, x: f32, tag: &str) {
+    let def = crate::symbols::builtin("coil").unwrap();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(x, 70.0), tag: tag.into(), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() });
+}
+
+fn wire(prj: &mut Project, a: P, b: P, core: &str) {
+    let id = prj.new_id();
+    prj.pages[0].wires.push(Wire { id, a, b, cable: "-W1".into(), core: core.into(), ..Default::default() });
+}
+
+/// -K1 and -K2 joined at A1 by core 1 and at A2 by core 2 of -W1 (cores 1 2 3).
+fn project() -> Project {
+    let mut prj = Project::default();
+    coil(&mut prj, 60.0, "-K1");
+    coil(&mut prj, 140.0, "-K2");
+    wire(&mut prj, p(60.0, 66.0), p(140.0, 66.0), "1");
+    wire(&mut prj, p(60.0, 74.0), p(140.0, 74.0), "2");
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "1 2 3".into(), ..Default::default() });
+    prj
+}
+
+type Carried = Vec<(String, ConnectionKey)>;
+
+/// The core of each connection as the wires give it, and as the rows give it.
+fn both(prj: &Project) -> (Carried, Carried) {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let mut wires: Vec<_> = crate::netlist::connections(prj, &nl, &open).into_iter().filter(|c| !c.core.is_empty()).map(|c| (c.core, c.key)).collect();
+    let mut rows: Vec<_> = prj.cables[0].core_rows.iter().filter_map(|r| r.connection.map(|k| (r.name.clone(), k))).collect();
+    wires.sort();
+    rows.sort();
+    (wires, rows)
+}
+
+#[test]
+fn the_rows_take_the_connections_of_the_wires_once() {
+    let mut prj = project();
+    assert!(migrate(&mut prj));
+    let (wires, rows) = both(&prj);
+    assert_eq!(wires.len(), 2);
+    assert_eq!(wires, rows);
+    assert!(!migrate(&mut prj));
+    assert!(!sync(&mut prj));
+    // Saved and read again, the rows are the same and need no migration.
+    let mut back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.cables, prj.cables);
+    assert!(!migrate(&mut back));
+}
+
+#[test]
+fn the_rows_follow_an_edit_of_the_wires() {
+    let mut prj = project();
+    sync(&mut prj);
+    // The cores exchanged: each row takes the other connection.
+    let before = prj.clone();
+    prj.pages[0].wires[0].core = "2".into();
+    prj.pages[0].wires[1].core = "1".into();
+    follow(&mut prj, &before, None);
+    let (wires, rows) = both(&prj);
+    assert_eq!(wires, rows);
+    assert_eq!(prj.cables[0].core_rows.len(), 2);
+    // A core no wire names any more is freed; its row stays.
+    let before = prj.clone();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    let page = prj.pages[0].id;
+    follow(&mut prj, &before, Some(&[page]));
+    assert_eq!(prj.cables[0].core_row("1").and_then(|r| r.connection), None);
+    let (wires, rows) = both(&prj);
+    assert_eq!(wires, rows);
+}
+
+#[test]
+fn a_core_assigned_without_wires_is_kept() {
+    let mut prj = project();
+    let key = ConnectionKey::new((1, 0), (2, 0));
+    prj.cables[0].core_row_mut("3", || 99).unwrap().connection = Some(key);
+    sync(&mut prj);
+    assert_eq!(prj.cables[0].core_row("3").and_then(|r| r.connection), Some(key));
+    // An edit beside the wires leaves the rows alone.
+    let before = prj.clone();
+    prj.pages[0].symbols[0].tag = "-K3".into();
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.cables, before.cables);
+}
+
+#[test]
+fn a_core_the_cable_lacks_gets_no_row() {
+    let mut prj = project();
+    prj.pages[0].wires[1].core = "7".into();
+    sync(&mut prj);
+    assert_eq!(prj.cables[0].core_rows.iter().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["1"]);
+}

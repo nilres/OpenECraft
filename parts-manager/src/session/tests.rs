@@ -116,7 +116,7 @@ fn reloading_keeps_unsaved_changes() {
     // Without changes the editor shows the new server state.
     s.revert();
     assert_eq!(s.draft.as_ref().unwrap().part.description, "theirs");
-    assert_eq!(s.apply(&Reply::Imported(Ok(ImportResult { imported: 3, revision: 6 }))), Some(FollowUp::Reload));
+    assert_eq!(s.apply(&Reply::Imported(Ok(ImportResult { imported: 3, revision: 6, ..Default::default() }))), Some(FollowUp::Reload));
 }
 
 fn catalog(id: &str, name: &str) -> Catalog {

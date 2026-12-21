@@ -32,6 +32,28 @@ pub fn resolve<'a>(part: &'a Part, find: &dyn Fn(&str) -> Option<&'a Part>) -> C
     out
 }
 
+/// Puts part `number` into `parts` as it is stored, a variant with its bases along the chain, each
+/// from `find` where `parts` lacks it (a project's parts, a clipboard's). A chain that comes back to
+/// a part met before ends there. Gives the numbers added.
+pub fn push_with_bases(parts: &mut Vec<Part>, number: &str, find: &dyn Fn(&str) -> Option<Part>) -> Vec<String> {
+    let (mut seen, mut added): (Vec<String>, Vec<String>) = (Vec::new(), Vec::new());
+    let mut next = number.to_string();
+    while !next.is_empty() && !seen.contains(&next) {
+        let base = match parts.iter().find(|p| p.number == next) {
+            Some(p) => p.variant_of.clone(),
+            None => {
+                let Some(p) = find(&next) else { break };
+                let base = p.variant_of.clone();
+                added.push(p.number.clone());
+                parts.push(p);
+                base
+            }
+        };
+        seen.push(std::mem::replace(&mut next, base));
+    }
+    added
+}
+
 /// The way a variant comes back to itself: the part numbers from `number` along `variant_of` to
 /// the last before it again, none when the chain ends.
 pub fn cycle<'a>(number: &str, find: &dyn Fn(&str) -> Option<&'a Part>) -> Option<Vec<String>> {

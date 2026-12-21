@@ -368,20 +368,36 @@ fn builtin_property_ids_never_change() {
 }
 
 #[test]
+fn property_ids_are_written_client_dot_counter_and_old_numbers_keep_their_meaning() {
+    let last = (1u64 << 47) - 1;
+    for (id, text) in [(PropId(0), "0.0".to_string()), (PropId(12), "0.12".into()), (PropId::make(u16::MAX, last), format!("{}.{last}", u16::MAX))] {
+        assert_eq!((id.to_string(), serde_json::to_string(&id).unwrap()), (text.clone(), format!("\"{text}\"")));
+    }
+    let (builtin, own, other) = (PropId(12), PropId::make(0, PropId::FIRST_CUSTOM + 3), PropId::make(5, PropId::FIRST_CUSTOM));
+    assert_eq!(serde_json::to_value([builtin, own, other]).unwrap(), serde_json::json!(["0.12", "0.65539", "5.65536"]));
+    assert_eq!(serde_json::from_value::<Vec<PropId>>(serde_json::json!(["0.12", "0.65539", "5.65536"])).unwrap(), vec![builtin, own, other]);
+    // Files before 2026.12.21: a built-in keeps its number, a custom one of client c was (c + 1) << 16 plus its place.
+    assert_eq!(serde_json::from_value::<Vec<PropId>>(serde_json::json!([12, 65539, 6 << 16])).unwrap(), vec![builtin, own, other]);
+    assert_eq!(own.0, 65539, "client 0 keeps its numbers");
+    assert!(serde_json::from_value::<PropId>(serde_json::json!("12")).is_err() && serde_json::from_value::<PropId>(serde_json::json!(1u64 << 40)).is_err());
+    assert_eq!((PropId::parse("5.65536"), PropId::parse(&other.0.to_string()), PropId::parse("user.x")), (Some(other), Some(other), None));
+}
+
+#[test]
 fn custom_properties_get_ids_of_the_client_range() {
     let mut prj = project();
     prj.client = 2;
     for key in ["user.a", "user.b"] {
         define(&mut prj, PropDef { key: key.into(), name: key.into(), ..Default::default() }).unwrap();
     }
-    let ids: Vec<u32> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
-    assert_eq!(ids, vec![3 << 16, (3 << 16) + 1]);
+    let ids: Vec<String> = prj.property_db.properties.iter().map(|d| d.id.to_string()).collect();
+    assert_eq!(ids, ["2.65536", "2.65537"]);
     define(&mut prj, PropDef { key: "user.a".into(), name: "A2".into(), ..Default::default() }).unwrap();
-    assert_eq!(prj.property_db.properties[0].id.0, 3 << 16, "a redefinition keeps the id");
+    assert_eq!(prj.property_db.properties[0].id.to_string(), "2.65536", "a redefinition keeps the id");
     undefine(&mut prj, "user.b").unwrap();
     define(&mut prj, PropDef { key: "user.c".into(), name: "C".into(), ..Default::default() }).unwrap();
     // shortcut: the highest id in use plus one, so the id of the last one removed is reused.
-    assert_eq!(prj.property_db.properties[1].id.0, (3 << 16) + 1);
+    assert_eq!(prj.property_db.properties[1].id.to_string(), "2.65537");
 }
 
 #[test]
@@ -413,7 +429,7 @@ fn old_library_json_loads_and_new_fields_are_kept() {
 
 #[test]
 fn merging_libraries_matches_by_id_first_then_key() {
-    let def = |id: u32, key: &str, name: &str| PropDef { id: PropId(id), key: key.into(), name: name.into(), ..Default::default() };
+    let def = |id: u64, key: &str, name: &str| PropDef { id: PropId(id), key: key.into(), name: name.into(), ..Default::default() };
     let mut mine = Library { properties: vec![def(70000, "user.a", "A"), def(70001, "user.b", "B")], ..Default::default() };
     // Same id, renamed key: replaces the entry of that id.
     assert_eq!(mine.merge(Library { properties: vec![def(70000, "user.a2", "A renamed")], ..Default::default() }, 0), 1);
@@ -433,7 +449,10 @@ fn merging_libraries_matches_by_id_first_then_key() {
     // An entry without an id gets one of the client's range at once.
     mine.merge(Library { properties: vec![def(0, "user.d", "D")], ..Default::default() }, 0);
     assert!(!mine.properties[3].id.is_none());
-    assert_eq!(Library { properties: vec![def(0, "user.e", "E")], ..Default::default() }.assign_ids(u16::MAX), 0);
+    // The last client number counts its own ids too (they no longer wrap into the built-in ones).
+    let mut last = Library { properties: vec![def(0, "user.e", "E")], ..Default::default() };
+    assert_eq!(last.assign_ids(u16::MAX), 1);
+    assert_eq!((last.properties[0].id.client(), last.properties[0].id.is_builtin()), (u16::MAX, false));
 }
 
 #[test]
@@ -783,6 +802,11 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
     set_project_default(&mut prj, "custom.zone", "C").unwrap();
     assert_eq!((get(&prj, &m1, "custom.zone"), origin(&prj, &m1, "custom.zone")), ("Z".to_string(), Origin::Stored));
     assert_eq!((get(&prj, &m2, "custom.zone"), origin(&prj, &m2, "custom.zone")), ("C".to_string(), Origin::Project));
+    // The own value names the level it overrides; without the project value, the definition's default.
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("C".to_string(), Origin::Project)));
+    set_project_default(&mut prj, "custom.zone", "").unwrap();
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("A".to_string(), Origin::Default)));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
     // Renaming and removing the property take the project default with them.
     let id = def(&prj, "custom.zone").unwrap().id;
     openecraft_core::schema::rename(&mut prj, id, "custom.area").unwrap();
@@ -1072,4 +1096,23 @@ fn renamed_cable_cores_keep_their_rows() {
     set(&mut prj, &Object::Cable("-W1".into()), "cable.cores", "BN BK GY").unwrap();
     assert_eq!(prj.cables[0].cores, "BN BK GY");
     assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
+}
+
+/// Roadmap 2.14: the properties panel offers the project value only where `set_project_default` takes it; a
+/// binding of a PLC channel is plain text but is never set for the project.
+#[test]
+fn the_project_value_is_offered_only_where_it_can_be_set() {
+    let mut prj = project();
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d).unwrap();
+    let zone = def(&prj, "custom.zone").unwrap().clone();
+    assert!(project_value_allowed(&zone, "custom.zone"));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
+    let plc = def(&prj, "function.plc_address").unwrap().clone();
+    assert!(!project_value_allowed(&plc, "function.plc_address[1]"));
+    assert!(set_project_default(&mut prj, "function.plc_address[1]", "%I0.0").is_err());
+    let narrowed = PropDef { override_levels: vec!["object".into()], ..zone };
+    assert!(!project_value_allowed(&narrowed, "custom.zone"));
+    define(&mut prj, narrowed).unwrap();
+    assert!(set_project_default(&mut prj, "custom.zone", "D").is_err());
 }
