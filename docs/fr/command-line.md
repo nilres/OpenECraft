@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
   copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
   `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
-  nouvelle valeurs).
+  nouvelle valeurs), et `ops`, les opérations typées de l'étape d'annulation que le lot
+  enregistrerait, telles que le journal des opérations les écrit (`op_count` les compte). Au-delà
+  de 1 000 modifications ou opérations, une liste est omise et seuls les nombres restent
+  (`changes_limited`, `ops_limited`).
 - **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
   appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
   et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape

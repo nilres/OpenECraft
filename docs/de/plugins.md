@@ -44,7 +44,8 @@ Befehle aller Plugins können als Stapel laufen (das Werkzeug `batch`, `Plugins:
 für alle, die Auswertung, die folgenden Auswertungsseiten und das Schreiben eines Projektordners einmal
 am Ende; schlägt einer fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt seinen Schritt, ab 0 gezählt.
 Mit `dry_run` (`output::preview_batch`) laufen die Befehle auf einer Kopie mit eigenem Verlauf: Das
-Projekt und sein Verlauf bleiben, wie sie waren, und die Antwort führt die Änderungen jedes Objekts auf (`changes`).
+Projekt und sein Verlauf bleiben, wie sie waren, und die Antwort führt die Änderungen jedes Objekts auf (`changes`)
+und die typisierten Operationen des Schritts (`ops`, `output::ops_json`); über `output::PREVIEW_LIMIT` nennt sie nur die Anzahlen.
 
 Ein Rust-Plugin kann einen Befehl mit `reg.command_ctx(name, help, params, body)`
 statt `reg.command(…)` registrieren: Der Rumpf bekommt einen `Ctx` (`project`, `set`,

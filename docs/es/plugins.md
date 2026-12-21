@@ -44,7 +44,8 @@ Los comandos de cualquier plugin pueden ejecutarse en lote (la herramienta `batc
 un solo paso para todos, con el análisis, las páginas de informe que siguen y la escritura de una
 carpeta de proyecto una vez al final; si uno falla, se revierte todo el lote y el error indica su paso, contado desde 0.
 Con `dry_run` (`output::preview_batch`) los comandos se ejecutan en una copia con un historial propio: el
-proyecto y su historial quedan como estaban, y la respuesta lista los cambios de cada objeto (`changes`).
+proyecto y su historial quedan como estaban, y la respuesta lista los cambios de cada objeto (`changes`)
+y las operaciones tipadas del paso (`ops`, `output::ops_json`); por encima de `output::PREVIEW_LIMIT` da solo los recuentos.
 
 Un plugin de Rust puede registrar un comando con `reg.command_ctx(name, help, params, body)`
 en lugar de `reg.command(…)`: el cuerpo recibe un `Ctx` (`project`, `set`, `create`,
