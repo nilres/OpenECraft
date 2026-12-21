@@ -9,8 +9,6 @@ A copper bar needs at least one segment	銅バーには 1 つ以上の区間が�
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
-A page named {} already exists	{} という名前のページは既に存在します
-A page needs a name	ページには名前が必要です
 A page type key is lower case letters, digits and _: {}	ページタイプのキーは小文字、数字、_ で構成されます：{}
 A page type that connects automatically must be analysed	自動接続するページタイプは解析対象である必要があります
 A report definition named {} exists already	{} という名前のレポート定義は既に存在します

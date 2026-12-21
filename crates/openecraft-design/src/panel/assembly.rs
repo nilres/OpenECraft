@@ -8,13 +8,14 @@
 use super::{Face, ItemKind, PanelItem};
 use crate::model::Project;
 use crate::parts::{AccessoryMount, Part};
+use std::borrow::Cow;
 
 /// One part of an assembly and its box in the device, unscaled (mm): `at` along the
 /// rail from the left end, `across` its middle off the middle of the device across the
 /// rail, `z` above the plate.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Piece<'a> {
-    pub part: &'a Part,
+    pub part: Cow<'a, Part>,
     pub size: [f32; 3],
     pub at: f32,
     pub across: f32,
@@ -33,7 +34,7 @@ pub struct Assembly<'a> {
     pub behind: Vec<Piece<'a>>,
     /// Accessories built into the main part: no box of their own, their connection
     /// points are on the main part.
-    pub inside: Vec<&'a Part>,
+    pub inside: Vec<Cow<'a, Part>>,
     /// Length along the rail, extent across it and depth of the whole device.
     pub w: f32,
     pub h: f32,
@@ -91,14 +92,14 @@ impl<'a> Assembly<'a> {
 /// Terminal strips and devices without parts with dimensions have none.
 pub fn assembly<'a>(prj: &'a Project, tag: &str) -> Option<Assembly<'a>> {
     let data = prj.devices.get(tag)?;
-    let all: Vec<(&Part, u32)> = data.parts.iter().filter(|r|r.quantity()>0).filter_map(|r| prj.parts.iter().find(|x| x.number == r.number).map(|p| (p, r.quantity()))).collect();
-    let parts: Vec<(&Part, [f32; 3], u32)> = all.iter().filter_map(|(p, n)| p.size().map(|s| (*p, s, *n))).collect();
-    let (main, size, _) = *parts.iter().find(|(p, _, _)| !p.accessory).or(parts.first())?;
-    if super::is_strip_part(main) {
+    let all: Vec<(Cow<Part>, u32)> = data.parts.iter().filter(|r|r.quantity()>0).filter_map(|r| super::project_part(prj, &r.number).map(|p| (p, r.quantity()))).collect();
+    let parts: Vec<(Cow<Part>, [f32; 3], u32)> = all.iter().filter_map(|(p, n)| p.size().map(|s| (p.clone(), s, *n))).collect();
+    let (main, size, _) = parts.iter().find(|(p, _, _)| !p.accessory).or(parts.first())?.clone();
+    if super::is_strip_part(&main) {
         return None;
     }
     let mut a = Assembly {
-        main: Piece { part: main, size, at: 0.0, across: 0.0, z: 0.0 },
+        main: Piece { part: main.clone(), size, at: 0.0, across: 0.0, z: 0.0 },
         front: Vec::new(),
         sides: Vec::new(),
         behind: Vec::new(),
@@ -108,7 +109,7 @@ pub fn assembly<'a>(prj: &'a Project, tag: &str) -> Option<Assembly<'a>> {
         d: size[2],
     };
     for (p, count) in all.iter().filter(|(p, _)| p.number != main.number && p.accessory_mount == AccessoryMount::Inside) {
-        a.inside.extend(std::iter::repeat_n(*p, *count as usize));
+        a.inside.extend(std::iter::repeat_n(p.clone(), *count as usize));
     }
     // The bases first: the main part stands on them. Several of one part lie side by
     // side along the longer side of the main part (a current transformer behind each
@@ -122,9 +123,9 @@ pub fn assembly<'a>(prj: &'a Project, tag: &str) -> Option<Assembly<'a>> {
             let k = k as f32;
             let piece = if lengthwise {
                 a.h = a.h.max(n * s[1]);
-                Piece { part: p, size: *s, at: 0.0, across: (k - (n - 1.0) / 2.0) * s[1], z: base }
+                Piece { part: p.clone(), size: *s, at: 0.0, across: (k - (n - 1.0) / 2.0) * s[1], z: base }
             } else {
-                Piece { part: p, size: *s, at: k * s[0], across: 0.0, z: base }
+                Piece { part: p.clone(), size: *s, at: k * s[0], across: 0.0, z: base }
             };
             a.behind.push(piece);
             layer_w.push(if lengthwise { s[0] } else { n * s[0] });
@@ -143,11 +144,11 @@ pub fn assembly<'a>(prj: &'a Project, tag: &str) -> Option<Assembly<'a>> {
         for _ in 0..*count {
             match mount {
                 AccessoryMount::Front => {
-                    a.front.push(Piece { part: p, size: *s, at: 0.0, across: 0.0, z: a.d });
+                    a.front.push(Piece { part: p.clone(), size: *s, at: 0.0, across: 0.0, z: a.d });
                     a.d += s[2];
                 }
-                AccessoryMount::Left => left.push((*p, *s)),
-                AccessoryMount::Right => right.push((*p, *s)),
+                AccessoryMount::Left => left.push((p.clone(), *s)),
+                AccessoryMount::Right => right.push((p.clone(), *s)),
                 AccessoryMount::Auto | AccessoryMount::Loose | AccessoryMount::Behind | AccessoryMount::Inside => {}
             }
         }
@@ -155,7 +156,7 @@ pub fn assembly<'a>(prj: &'a Project, tag: &str) -> Option<Assembly<'a>> {
     // Left accessories in their order outwards from the main part.
     let mut at = 0.0;
     for (p, s) in left.iter().rev() {
-        a.sides.push(Piece { part: p, size: *s, at, across: 0.0, z: base });
+        a.sides.push(Piece { part: p.clone(), size: *s, at, across: 0.0, z: base });
         at += s[0];
     }
     a.main.at = at;

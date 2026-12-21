@@ -197,7 +197,7 @@ fn wires_a_clamp_does_not_take_are_reported() {
         .unwrap();
     let s = prj.pages[end.page].symbols[end.sym].clone();
     let pin = s.pins[end.pin].clone();
-    let mut part = openecraft_core::parts::device_parts(&prj, None, &s.tag)[0].clone();
+    let mut part = openecraft_core::parts::device_parts(&prj, None, &s.tag)[0].clone().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: pin.clone(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
@@ -274,7 +274,7 @@ fn the_levels_of_one_block_are_no_designation_used_twice() {
 #[test]
 fn the_clamps_of_two_levels_are_apart() {
     let mut prj = stacked_terminals();
-    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().clone();
+    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: "1".into(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
@@ -1168,4 +1168,17 @@ fn an_assembly_that_contains_itself_is_reported() {
     let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
+}
+
+/// Roadmap 2.22 PR 5: every part on the way of a variant that is its own base is reported.
+#[test]
+fn a_variant_that_is_its_own_base_is_reported() {
+    use openecraft_core::parts::Part;
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "variant_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    assert!(report(&prj).is_empty(), "{:?}", report(&prj));
+    let part = |number: &str, of: &str| Part { number: number.into(), variant_of: of.into(), ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
+    assert_eq!(report(&prj), ["Part ZZ.A is a variant of itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B is a variant of itself: ZZ.B > ZZ.A > ZZ.B"]);
 }

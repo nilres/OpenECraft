@@ -2599,7 +2599,7 @@ fn tag_size(it: &PanelItem, k: f32, labelled: bool) -> f32 {
 /// Whether the tag of a device is drawn on a label: over its front view, or over busbar
 /// terminals across the bars.
 fn tag_labelled(prj: &Project, it: &PanelItem) -> bool {
-    prj.parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x)).is_some()
+    panel::project_part(prj, &it.part).and_then(|x| prj.symbol_cache.front_view(&x)).is_some()
         || panel::busbars::terminals_on_bars(prj, it).is_some()
 }
 
@@ -3032,7 +3032,7 @@ fn draw_enclosure_tagged(
             }
             ItemKind::Device => {
                 d.rect(a, b, 0.0, Ink::Fill, true);
-                let model = parts.iter().find(|x| x.number == it.part).and_then(|x| prj.symbol_cache.front_view(x));
+                let model = panel::project_part(prj, &it.part).and_then(|x| prj.symbol_cache.front_view(&x));
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
                 let c = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
                 // Terminal strips: every element of the strip in its place.
@@ -3050,7 +3050,7 @@ fn draw_enclosure_tagged(
                         for (sub, number, _) in on_bars.as_ref().unwrap() {
                             let (pa, pb) = (tf(sub.x, sub.y), tf(sub.x + sub.w, sub.y + sub.h));
                             d.rect(pa, pb, 0.0, Ink::Fill, true);
-                            match parts.iter().chain(crate::parts::catalog()).find(|x| &x.number == number).and_then(|x| prj.symbol_cache.front_view(x)).as_deref() {
+                            match panel::part_by_number(prj, number).and_then(|x| prj.symbol_cache.front_view(&x)).as_deref() {
                                 Some(m) => draw_model_2d(d, m, sub, &tf, k, ink),
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }
@@ -3065,7 +3065,7 @@ fn draw_enclosure_tagged(
                             let sub = a.piece_item(it, piece);
                             let (pa, pb) = (tf(sub.x, sub.y), tf(sub.x + sub.w, sub.y + sub.h));
                             d.rect(pa, pb, 0.0, Ink::Fill, true);
-                            match prj.symbol_cache.front_view(piece.part).as_deref() {
+                            match prj.symbol_cache.front_view(&piece.part).as_deref() {
                                 Some(m) => draw_model_2d(d, m, &sub, &tf, k, ink),
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }
@@ -3228,7 +3228,7 @@ fn draw_model_2d_in(d: &mut dyn Draw, m: &Model2d, it: &PanelItem, tf: &dyn Fn(f
 fn draw_strip_2d(d: &mut dyn Draw, prj: &Project, it: &PanelItem, cells: &[panel::Cell], tf: &dyn Fn(f32, f32) -> P, k: f32, ink: Ink) {
     let rotation=panel::device_rotation(prj,it);
     for c in cells {
-        match prj.parts.iter().chain(parts::catalog()).find(|x| x.number == c.part).and_then(|x| prj.symbol_cache.front_view(x)).as_deref() {
+        match panel::part_by_number(prj, &c.part).and_then(|x| prj.symbol_cache.front_view(&x)).as_deref() {
             Some(m) => draw_model_2d_in(d, m, it, tf, k, ink, c.at, c.len),
             None => {
                 let cell=panel::front_cell(it,rotation,c.at,c.len);

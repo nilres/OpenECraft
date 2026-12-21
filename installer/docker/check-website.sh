@@ -35,7 +35,9 @@ docker run -d --name "$name" -p "$port:8080" -e OPENECRAFT_EDITOR_URL=https://ed
   -e OPENECRAFT_VIDEOS_INTERVAL=0 \
   -e OPENECRAFT_INDEXNOW_KEY=0123456789abcdef -e OPENECRAFT_INDEXNOW_API=http://127.0.0.1:9/ \
   -e OPENECRAFT_LEGAL_NAME='ACME "Tools" GmbH' -e OPENECRAFT_LEGAL_ADDRESS='Street 1 | 12345 City' "$image" > /dev/null
-for _ in $(seq 30); do curl -fs "$url/" > /dev/null && break; sleep 1; done
+# The start writes every page for the public address first: on a slow runner that takes
+# longer than half a minute (the v0.1.7 release run).
+for _ in $(seq 120); do curl -fs "$url/" > /dev/null && break; sleep 1; done
 curl -fsS "$url/" -o site.html || { docker logs "$name"; exit 1; }
 grep -q canvas-schematic site.html
 # The links of the page come from the environment.
