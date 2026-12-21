@@ -1,0 +1,47 @@
+{
+  "id": "fcfd597f598c80df1af1ab7b35dc5f40",
+  "name": "SIE.3RV2011-1GA10",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.3RV2011-1GA10",
+  "item": {
+    "number": "SIE.3RV2011-1GA10",
+    "type_number": "3RV2011-1GA10",
+    "order_number": "3RV2011-1GA10",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Motor starter protector 4.5 - 6.3 A, size S00, CLASS 10, screw terminals",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Motor protection switch",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "4.5 - 6.3 A",
+    "power": "",
+    "tech_data": "Size: S00\nTrip class: CLASS 10\nInstantaneous trip: 13 x In\nConnection: Screw terminals",
+    "certificates": "",
+    "datasheet": "",
+    "width": 45,
+    "height": 97,
+    "depth": 97,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "MotorProtection",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "SIE.3RV2901-1E"
+    ]
+  }
+}

@@ -65,7 +65,10 @@ Projekt.
 Ein eingebautes Symbol wird an einer Kopie geändert: **Symbol ins Projekt kopieren und bearbeiten** im Kontextmenü kopiert es in die
 Symbole des Projekts, zeichnet die ausgewählten Symbole mit der Kopie und öffnet sie im Symboleditor
 (`copy_symbol_to_project`); sie behalten die Funktionsdefinition des eingebauten Symbols, sodass Prüfungen, Auswertungen und
-die Simulation sie wie zuvor behandeln.
+die Simulation sie wie zuvor behandeln. Für alle Platzierungen auf einmal listet der Symboleditor die eingebauten Symbole,
+die die Seiten verwenden: **In das Projekt kopieren und alle N Platzierungen bearbeiten** zeichnet jede von ihnen mit einer
+Kopie, ein Rückgängig-Schritt (`copy_symbol_for_all`); Platzierungen auf freigegebenen Seiten und auf Seiten, die ein anderer
+Benutzer hält, bleiben, wie sie sind.
 **Aus Bild…** macht aus einem Bild (PNG, JPEG) oder einer SVG-Zeichnung ein Symbol, das
 nach der Datei benannt ist: ein Bild wird zu einem Bild von 40 mm Breite in seinem
 Seitenverhältnis, eine SVG-Zeichnung zu ihren Linien, Formen und Texten; die linke obere

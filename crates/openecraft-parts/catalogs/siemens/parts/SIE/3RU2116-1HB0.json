@@ -1,0 +1,55 @@
+{
+  "id": "38baf088af14141a073598e03cc01453",
+  "name": "SIE.3RU2116-1HB0",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.3RU2116-1HB0",
+  "item": {
+    "number": "SIE.3RU2116-1HB0",
+    "type_number": "3RU2116-1HB0",
+    "order_number": "3RU2116-1HB0",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Thermal overload relay 5.5 - 8 A, 1 NO + 1 NC, size S00, for mounting onto contactor",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Overload relay",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "5.5 - 8 A",
+    "power": "",
+    "tech_data": "Size: S00\nTrip class: CLASS 10\nConnection: Screw terminals",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "Overload",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      },
+      {
+        "kind": "Nc",
+        "pins": "95 96",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "97 98",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

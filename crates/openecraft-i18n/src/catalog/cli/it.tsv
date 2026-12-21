@@ -169,7 +169,6 @@ Name of the workspace	Nome per l'area di lavoro
 Names of the workspaces, separated by commas (default: all)	Nomi delle aree di lavoro, separati da virgole (predefinito: tutte)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	I nuovi account attendono l'approvazione di un amministratore (true) o accedono subito (false)
 New file name (save as)	Nuovo nome file (salva con nome)
-New part number	Nuovo codice articolo
 No grant of {} found	Nessuna assegnazione di {} trovata
 No importer named {} (importers: {})	Nessun importatore di nome {} (importatori: {})
 No importer reads {} (importers: {})	Nessun importatore legge {} (importatori: {})

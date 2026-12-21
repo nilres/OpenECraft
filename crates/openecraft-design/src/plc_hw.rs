@@ -96,9 +96,9 @@ pub fn ports(prj: &Project, st: &Station) -> Vec<DescPort> {
     let desc = station_description(prj, st);
     if let Some(d)=&desc {
         if !d.ports.is_empty() {return d.ports.clone();}
-        if prj.plc.network(&st.network).is_none() {return Vec::new();}
+        if prj.plc.bus(st.bus).is_none() {return Vec::new();}
     }
-    let bus = prj.plc.network(&st.network).map(|n| n.kind).unwrap_or_default();
+    let bus = prj.plc.bus(st.bus).map(|n| n.kind).unwrap_or_default();
     bus.default_ports().iter().map(|p| DescPort { name: p.to_string(), bus }).collect()
 }
 
@@ -353,7 +353,7 @@ pub fn cable_links<'a>(prj: &'a Project, cable: &str) -> Vec<&'a BusConnection> 
 
 /// Bus kind of a connection: its bus system, otherwise the bus of the first port.
 pub fn connection_bus(prj: &Project, c: &BusConnection) -> Option<BusKind> {
-    prj.plc.network(&c.network).map(|n| n.kind).or_else(|| {
+    prj.plc.bus(c.bus).map(|n| n.kind).or_else(|| {
         let st = prj.plc.station(&c.a.station)?;
         ports(prj, st).into_iter().find(|p| p.name == c.a.port).map(|p| p.bus)
     })
@@ -453,21 +453,23 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
     // Bus systems: one per bus kind of the station heads.
     for i in 0..prj.plc.stations.len() {
         let st = prj.plc.stations[i].clone();
-        if prj.plc.network(&st.network).is_some() {
+        if prj.plc.bus(st.bus).is_some() {
             continue;
         }
         let Some(bus) = station_description(prj, &st).and_then(|d| d.bus()) else { continue };
         let net = match prj.plc.networks.iter().find(|n| n.kind == bus) {
-            Some(n) => n.name.clone(),
+            Some(n) => n.id,
             None => {
                 let name = next_name(prj, if bus == BusKind::EtherCat { "ECAT_" } else { "BUS_" });
                 let subnet = if bus.ethernet() { "192.168.0.0".to_string() } else { String::new() };
-                prj.plc.networks.push(BusSystem { name: name.clone(), kind: bus, subnet });
+                let id = prj.new_id();
+                prj.plc.networks.push(BusSystem { id, name, kind: bus, subnet });
                 res.networks += 1;
-                name
+                id
             }
         };
-        prj.plc.stations[i].network = net;
+        prj.plc.stations[i].bus = net;
+        prj.plc.stations[i].network_name.clear();
     }
     // Remote I/O without controller: the controller in the same network.
     for i in 0..prj.plc.stations.len() {
@@ -476,7 +478,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
             continue;
         }
         let ctrl = prj.plc.stations.iter().filter(|c| c.kind == StationKind::Controller);
-        let ctrl = ctrl.clone().find(|c| c.network == st.network).or_else(|| ctrl.clone().next()).map(|c| c.name.clone());
+        let ctrl = ctrl.clone().find(|c| c.bus == st.bus).or_else(|| ctrl.clone().next()).map(|c| c.name.clone());
         prj.plc.stations[i].controller = ctrl.unwrap_or_default();
     }
 
@@ -543,7 +545,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
 
     // Device numbers, IP addresses and a line topology per network.
     for net in prj.plc.networks.clone() {
-        let mut members: Vec<usize> = (0..prj.plc.stations.len()).filter(|&i| prj.plc.stations[i].network == net.name).collect();
+        let mut members: Vec<usize> = (0..prj.plc.stations.len()).filter(|&i| prj.plc.stations[i].bus == net.id).collect();
         members.sort_by_key(|&i| (prj.plc.stations[i].kind != StationKind::Controller, prj.plc.stations[i].device_number, i));
         let mut used: Vec<u32> = members.iter().map(|&i| prj.plc.stations[i].device_number).filter(|n| *n > 0).collect();
         for &i in &members {
@@ -563,7 +565,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
                 }
             }
         }
-        if members.len() < 2 || prj.plc.connections.iter().any(|c| c.network == net.name) {
+        if members.len() < 2 || prj.plc.connections.iter().any(|c| c.bus == net.id) {
             continue;
         }
         for w in members.windows(2) {
@@ -571,7 +573,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
             let (pa, pb) = (ports(prj, &a), ports(prj, &b));
             let out = pa.get(1).or(pa.first()).map(|p| p.name.clone()).unwrap_or_default();
             let inp = pb.first().map(|p| p.name.clone()).unwrap_or_default();
-            prj.plc.connections.push(BusConnection { network: net.name.clone(), a: PortRef::new(&a.name, &out), b: PortRef::new(&b.name, &inp), cable: String::new() });
+            prj.plc.connections.push(BusConnection { bus: net.id, a: PortRef::new(&a.name, &out), b: PortRef::new(&b.name, &inp), ..Default::default() });
             res.connections += 1;
         }
     }
@@ -602,8 +604,10 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
     }
     for st in &hw.stations {
-        if !st.network.is_empty() && hw.network(&st.network).is_none() {
-            v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.network));
+        if !st.network_name.is_empty() {
+            v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.network_name));
+        } else if st.bus != 0 && hw.bus(st.bus).is_none() {
+            v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.bus));
         }
         if st.kind == StationKind::IoDevice && hw.station(&st.controller).is_none() {
             v.push(crate::issue!(Severity::Warning, None, "Remote I/O {} has no controller", st.name));
@@ -656,13 +660,13 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     }
     // Bus: addresses, ports, connections.
     for net in &hw.networks {
-        let members: Vec<&Station> = hw.stations.iter().filter(|s| s.network == net.name).collect();
+        let members: Vec<&Station> = hw.stations.iter().filter(|s| s.bus == net.id).collect();
         for (i, a) in members.iter().enumerate() {
             if let Some(b) = members[i + 1..].iter().find(|b| !a.address.is_empty() && b.address == a.address) {
                 v.push(crate::issue!(Severity::Error, None, "Address {} is used by {} and {}", a.address, a.name, b.name));
             }
         }
-        let linked = hw.connections.iter().any(|c| c.network == net.name);
+        let linked = hw.connections.iter().any(|c| c.bus == net.id);
         for st in &members {
             if linked && !hw.connections.iter().any(|c| c.a.station == st.name || c.b.station == st.name) {
                 v.push(crate::issue!(Severity::Warning, None, "Station {} is not connected to bus {}", st.name, net.name));
@@ -699,7 +703,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             match list.iter().find(|x| x.name == p.port) {
                 None => v.push(crate::issue!(Severity::Warning, None, "{}: the station has no port {}", st.name, p.port)),
                 Some(port) => {
-                    if let Some(net) = hw.network(&c.network).filter(|n| n.kind != port.bus) {
+                    if let Some(net) = hw.bus(c.bus).filter(|n| n.kind != port.bus) {
                         v.push(crate::issue!(Severity::Warning, None, "{}: port {} is not a {} port", st.name, p.port, net.kind.title()));
                     }
                 }

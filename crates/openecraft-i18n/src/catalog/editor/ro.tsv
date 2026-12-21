@@ -162,6 +162,7 @@ Add task area	Adăugare zonă de lucru
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
 Add the missing ones	Adaugă-le pe cele lipsă
 Add to device	Adăugare la dispozitiv
+Add to the device's parts	Adăugare la articolele dispozitivului
 Add to the pre-planning	Adăugare la preplanificare
 Add user	Adăugare utilizator
 Add view	Adaugă vedere
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (C
 Fill	Completare
 Filled	Umplut
 Filled arrow	Săgeată plină
-Filter connections…	Filtrare conexiuni…
 Filter…	Filtru…
 Find	Căutare
 Find a command	Căutare comandă
@@ -2104,6 +2104,7 @@ Picture of	Imaginea din
 Pie of a circle: centre, start point and end point	Sector de cerc: centru, punct de început și punct de sfârșit
 Pin to the top of the list	Fixare în partea de sus a listei
 Pin-out	Configurația pinilor
+Pinned at the project's revision	Fixat la revizia proiectului
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Pipe run {} mm – double-click or Enter to finish	Traseu de conducte {} mm – dublu clic sau Enter pentru a termina
@@ -2373,8 +2374,10 @@ Reopen last project	Redeschide ultimul proiect
 Repair {} findings	Reparare {} constatări
 Replace	Înlocuire
 Replace all	Înlocuire totală
+Replace part…	Înlocuire articol…
 Replace text	Înlocuire text
 Replace with	Înlocuire cu
+Replace {}	Înlocuire {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Înlocuit cu versiunea de pe serverul de proiecte: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Replaced when the configurator generates again; switch off to keep the page	Se înlocuiește când configuratorul generează din nou; dezactivați pentru a păstra pagina
 Replaced while you held no lock	Înlocuit în timp ce nu dețineați nicio blocare
@@ -2601,6 +2604,7 @@ Select a file to import it	Selectați un fișier pentru a-l importa
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selectați o definiție de funcție. Definițiile proiectului (îngroșat) pot fi modificate și sunt păstrate în bibliotecile de proprietăți.
 Select a macro.	Selectați un macro.
 Select a part. Double click adds it to the device.	Selectați un articol. Dublu clic îl adaugă la dispozitiv.
+Select a part. Double click puts it in place of {}.	Selectați un articol. Dublu clic îl pune în locul lui {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selectați o schemă de plasare. O schemă plasează proprietăți lângă simboluri; simbolurile care o folosesc sunt actualizate când se modifică.
 Select a project in the list	Selectați un proiect din listă
 Select a report block.	Selectați un bloc de raport.
@@ -3088,6 +3092,7 @@ The project has no reference drawings	Proiectul nu are desene de referință
 The project has no rooms	Proiectul nu are încăperi
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proiectul este analizat și verificat în fundal; până la final, rezultatele afișate sunt ale unei stări anterioare. După ce pagini, dispozitive sau fire au fost adăugate sau șterse, vederile care au nevoie de analiză rămân goale până când aceasta se termină.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proiectul este verificat într-un worker lângă pagină; până la final, rezultatele afișate sunt ale unei stări anterioare. După adăugarea sau ștergerea de pagini, dispozitive sau fire, mesajele care indică un loc sunt ascunse până când proiectul este verificat din nou.
+The project keeps its revision of this item: unpin it to take the source's	Proiectul își păstrează revizia acestui element: anulați fixarea pentru a prelua revizia sursei
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Proiectul ultimei sesiuni nu a putut fi citit din sistemul de fișiere al browserului. Rămâne acolo și reapare la următoarea pornire care îl poate citi; descărcați ce desenați până atunci.
 The project of the last session is now kept in the browser's file system.	Proiectul ultimei sesiuni este acum păstrat în sistemul de fișiere al browserului.
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea

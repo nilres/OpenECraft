@@ -1,0 +1,60 @@
+{
+  "id": "1070509d5b75032f29f6df96aab73c91",
+  "name": "DEH.951400",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.951400",
+  "item": {
+    "number": "DEH.951400",
+    "type_number": "DV M TNS 255",
+    "order_number": "951400",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Combined arrester DEHNventil M DV M TNS 255, TN-S system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "255 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 1 + 2 (T1 + T2)\nLightning impulse current Iimp: 25 kA per pole\nVoltage protection level Up: 1.5 kV\nCircuit: 4+0",
+    "certificates": "",
+    "datasheet": "",
+    "width": 144,
+    "height": 90,
+    "depth": 66,
+    "weight": 1,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

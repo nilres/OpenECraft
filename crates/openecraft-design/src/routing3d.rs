@@ -792,7 +792,7 @@ fn cable_ends(prj: &Project, cores: &[String], conns: &[&Connection]) -> Option<
 /// `cable.target`, devices its cores connect; the cables of the installation), else from
 /// its cores, bus cables between the stations of their bus connection.
 pub fn cable_end_tags(prj: &Project, c: &Cable, cores: &[&Connection]) -> Option<(String, String)> {
-    let named = |k: &str| c.values.get(k).filter(|t| !t.is_empty()).cloned();
+    let named = |k: &str| c.own(prj, k).map(|t| t.into_owned());
     if let (Some(a), Some(b)) = (named("cable.source"), named("cable.target")) {
         let on = |t: &str| cores.iter().any(|x| [x.a, x.b].iter().any(|p| prj.pages[p.page].symbols[p.sym].tag == t));
         if a != b && on(&a) && on(&b) {

@@ -1,0 +1,48 @@
+{
+  "id": "6d1d38ca15d821d2f7683ae951dd5df9",
+  "name": "COSMO.CBTH",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CBTH",
+  "item": {
+    "number": "COSMO.CBTH",
+    "type_number": "CBTH",
+    "order_number": "CBTH",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Single-room control box TH for underfloor heating: room thermostat, flush-mounted, white",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Control box",
+    "identifier": "QN",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 250 mm\nConnection: 3/4\" Eurocone\nHousing: brass\nDimensions: approximate, see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 150,
+    "height": 150,
+    "depth": 45,
+    "weight": 0.9,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

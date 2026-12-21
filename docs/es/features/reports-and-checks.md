@@ -213,14 +213,15 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay dos vistas integradas, `devices_by_structure` y `devices_by_type`, y
+que conserva los objetos que lo contienen. Hay cuatro vistas integradas, `devices_by_structure`, `devices_by_type`,
+`connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis) y `cables`, y
 los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (la del mismo nombre se sustituye, el
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una
 indicada como JSON sin guardarla: los grupos que contiene con su número de objetos y los objetos directamente en él.
 El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. El panel
 Páginas dibuja las vistas integradas `pages` y `pages_by_structure`, que agrupan las páginas por `section`,
-`page_tree` y `panel_layout`; los demás navegadores del editor todavía no usan estas definiciones.
+`page_tree` y `panel_layout`; los paneles Conexiones y Cables dibujan las vistas `connections` y `cables`.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas
@@ -296,8 +297,9 @@ alcance: `pages`, `structure` (las páginas de un nodo de estructura como `=A1+L
 `device` (los símbolos de un dispositivo o las definiciones de cable de un cable) o `ids`
 (objetos), `entire_project` (todo el proyecto sea cual sea el alcance), `completed_only` (solo
 los mensajes aceptados: los que se siguen encontrando quedan, los del alcance que ya no se
-encuentran se listan en `resolved`) y `scheme` (un archivo de esquema de comprobación o su JSON
-solo para esta ejecución). Una comprobación local con una entrada para algunas páginas
+encuentran se listan en `resolved`) y `scheme` (un esquema de comprobación del proyecto por su nombre o ID, un archivo de esquema de
+comprobación o su JSON, solo para esta ejecución: dos esquemas de un proyecto dan sus propios
+mensajes para el mismo proyecto). Una comprobación local con una entrada para algunas páginas
 (`readability`) solo se calcula para las páginas del alcance; cualquier otra comprobación se
 ejecuta entera y guarda sus mensajes en las páginas u objetos del alcance, así que un mensaje
 sin página solo forma parte de una comprobación de todo el proyecto.

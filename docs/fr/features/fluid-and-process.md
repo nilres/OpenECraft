@@ -62,7 +62,10 @@ schéma (planifié, étudié, article différent ; également un contrôle et le
 *Préplanification*), des pages de schéma générées à partir des macros de page des
 appareils non encore étudiés, et l'échange en CSV / Excel (commandes
 `preplanning`, `add_segment`, `plan_device`, … ; outils `import_preplanning`,
-`generate_preplanning_pages`).
+`generate_preplanning_pages`). Un appareil généré, ou celui que nomme la commande
+`refine_planned_device`, est le détail de son appareil planifié : l'appareil planifié
+garde son ID, est lié à l'appareil par ID (aussi après un renommage de l'appareil) et
+lui donne sa description et son article là où l'appareil n'en a pas.
 
 ## Ingénierie unifilaire / multifilaire
 
