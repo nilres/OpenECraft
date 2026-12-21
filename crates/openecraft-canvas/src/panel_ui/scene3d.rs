@@ -1,7 +1,8 @@
 //! What the 3D view of the panel layout shows, in view coordinates and independent of
 //! the camera: faces with their lit colours, wires and routing lines, the boxes of the
 //! equipment for the painting order, labels and outlines. It is built again only when
-//! the analysis, the layout or what the view highlights changes; each frame projects it
+//! the analysis, the layout or what the view highlights changes (the selection and what
+//! is linked to it only colour its tints, [`Scene3d::tints`]); each frame projects it
 //! ([`super::view3d`]) or hands it to the graphics card ([`super::gpu3d`]). The wires,
 //! cables and tubes are laid out side by side on another thread ([`Layouts`]); until
 //! that is done the scene shows them as they were routed.
@@ -269,6 +270,39 @@ pub(super) struct SceneFace {
     pub decal: bool,
     /// The PV array it belongs to (its id), for picking.
     pub pv: Option<u64>,
+    /// Index in [`Scene3d::tints`]: the face takes the colour of its item while the item is
+    /// highlighted (selected, linked); [`NO_TINT`] for none.
+    pub tint: u32,
+}
+
+/// [`SceneFace::tint`] of a face that keeps its colour.
+pub(super) const NO_TINT: u32 = u32::MAX;
+
+/// What a tint of the scene is: the faces of an item (enclosure and id) of the scene, or of
+/// a drive (its machine), which only the selection highlights.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Tint {
+    pub item: (usize, u64),
+    pub drive: bool,
+}
+
+/// The light of the 3D view.
+const LIGHT: V3 = [0.35, 0.75, 0.55];
+
+/// The direction the light comes from (unit length).
+pub(super) fn light() -> V3 {
+    norm(LIGHT)
+}
+
+/// How bright a face with the normal `n` is lit: from 0.55 (turned from the light) to 1.
+pub(super) fn shade(n: V3) -> f32 {
+    0.55 + 0.45 * dot(n, light()).max(0.0)
+}
+
+/// The colour of a face with the normal `n` and the colour `base`.
+pub(super) fn lit(base: Color32, n: V3) -> Color32 {
+    let shade = shade(n);
+    Color32::from_rgb((base.r() as f32 * shade) as u8, (base.g() as f32 * shade) as u8, (base.b() as f32 * shade) as u8)
 }
 
 /// A top face of a roof for picking (see [`Scene3d::roof_picks`]): its corners in view
@@ -369,6 +403,13 @@ pub(super) struct Scene3d {
     /// (its key, see [`Layouts`]).
     pub(super) waiting: Option<u64>,
     pub faces: Vec<SceneFace>,
+    /// The items whose faces take a colour of their own while highlighted
+    /// ([`SceneFace::tint`]): the selection and what is linked to it change their colours
+    /// without a new scene ([`PanelUi::tints_3d`]).
+    pub tints: Vec<Tint>,
+    /// The models the graphics card draws as instances of a mesh (the faces of their tints
+    /// are left out of its other faces).
+    pub instances: super::instancing::Instances,
     pub sides: Vec<SceneSide>,
     /// Lines on top of everything.
     pub lines: Vec<SceneLine>,
@@ -690,7 +731,7 @@ fn openings(s: &mut Scene3d, prj: &Project, e: &panel::Enclosure, it: &panel::Pa
         let half = OPENING / 2.0;
         let normal = pose.turn([a[0], -a[1], a[2]]);
         let pts = [at(-half, -half), at(half, -half), at(half, half), at(-half, half)];
-        s.faces.push(SceneFace { pts, n: 4, normal, color: lit(OPENING_COLOR, normal), layer: EQUIPMENT, side: None, obj, item: Some((k, it.id)), outline: false, decal: true, pv: None });
+        s.faces.push(SceneFace { pts, n: 4, normal, color: lit(OPENING_COLOR, normal), layer: EQUIPMENT, side: None, obj, item: Some((k, it.id)), outline: false, decal: true, pv: None, tint: NO_TINT });
     }
 }
 
@@ -801,7 +842,7 @@ fn face_normal(pts: &[V3]) -> V3 {
 /// A flat face of any number of corners (in the order of its normal) as faces of the
 /// scene: itself, or the triangles of a fan.
 fn add_poly(s: &mut Scene3d, pts: &[V3], normal: V3, color: Color32, layer: u8, side: Option<usize>, decal: bool) {
-    let face = |q: [V3; 4], n: u8| SceneFace { pts: q, n, normal, color, layer, side, obj: None, item: None, outline: pts.len() <= 4, decal, pv: None };
+    let face = |q: [V3; 4], n: u8| SceneFace { pts: q, n, normal, color, layer, side, obj: None, item: None, outline: pts.len() <= 4, decal, pv: None, tint: NO_TINT };
     match pts.len() {
         0..=2 => {}
         3 => s.faces.push(face([pts[0], pts[1], pts[2], pts[2]], 3)),
@@ -1157,19 +1198,41 @@ impl PanelUi {
         s
     }
 
+    /// The colours the tints of `scene` take now (`None`: their faces keep their own): the
+    /// selection in the enclosure `ei`, then what is linked to it (not the drives).
+    pub(super) fn tints_3d(&self, scene: &Scene3d, ei: usize) -> Vec<Option<Color32>> {
+        if self.selection.is_empty() && self.linked.is_empty() {
+            return Vec::new();
+        }
+        let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
+        let linked = wire_highlight();
+        scene
+            .tints
+            .iter()
+            .map(|t| match t.item {
+                (k, id) if k == ei && self.selection.contains(&id) => Some(selected),
+                (_, id) if !t.drive && self.linked.contains(&id) => Some(linked),
+                _ => None,
+            })
+            .collect()
+    }
+
     /// Hash of the state of the view the scene depends on.
     fn scene_state(&self, an: &Analysis, ei: usize, shown: &[(usize, SitePose)]) -> u64 {
         let mut h = std::collections::hash_map::DefaultHasher::new();
-        ei.hash(&mut h);
+        // The enclosure shown matters only when not all of them are: with all, it is the one
+        // the selection is highlighted in ([`PanelUi::tints_3d`]).
+        if !self.whole_site() {
+            ei.hash(&mut h);
+        }
         for (k, pose) in shown {
             k.hash(&mut h);
             pose.at.map(f32::to_bits).hash(&mut h);
             pose.angle.to_bits().hash(&mut h);
         }
-        self.selection.hash(&mut h);
-        self.linked.hash(&mut h);
-        // The colours of the user (`crate::env`): a change shows at once.
-        (crate::env::selection(Color32::TRANSPARENT), wire_highlight()).hash(&mut h);
+        // The colour of the user (`crate::env`) of the selected wire: a change shows at once.
+        // The selection and what is linked to it are not part of the scene (`tints_3d`).
+        wire_highlight().hash(&mut h);
         self.wire_index(an).hash(&mut h);
         (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
@@ -1190,11 +1253,6 @@ impl PanelUi {
         // The wires to the doors are laid out with the doors open (the layout stays while
         // they turn); the parts on a door turn with it from there.
         let delta = self.door_angle - DOOR_OPEN_ANGLE;
-        let light = norm([0.35, 0.75, 0.55]);
-        let lit = |base: Color32, n: V3| {
-            let shade = 0.55 + 0.45 * dot(n, light).max(0.0);
-            Color32::from_rgb((base.r() as f32 * shade) as u8, (base.g() as f32 * shade) as u8, (base.b() as f32 * shade) as u8)
-        };
         // Round tubes of a wire, cable or tube (a two-colour one with a stripe along it).
         let tube_faces = |tubes: &mut Vec<SceneFace>, path: &[V3], diameter: f32, color: Color32, stripe: Option<Color32>, sides: usize| {
             for (tri, side) in vec3::tube(path, diameter / 2.0, sides) {
@@ -1203,7 +1261,7 @@ impl PanelUi {
                     Some(stripe) if side < sides / 3 => stripe,
                     _ => color,
                 };
-                tubes.push(SceneFace { pts: [tri[0], tri[1], tri[2], tri[2]], n: 3, normal, color: lit(base, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None });
+                tubes.push(SceneFace { pts: [tri[0], tri[1], tri[2], tri[2]], n: 3, normal, color: lit(base, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None, tint: NO_TINT });
             }
         };
         // The fingers of the cable ducts (the duct, their faces, their box) and the
@@ -1256,6 +1314,7 @@ impl PanelUi {
             [0.0, ((k % cols) as f32 - (cols - 1) as f32 / 2.0) * gap, ((k / cols) as f32 - (rows - 1) as f32 / 2.0) * gap]
         };
         let plant = panel::site_poses(prj);
+        let mut instancer = super::instancing::Instancer::default();
         for &(k, pose) in shown {
             let e = &prj.layout.enclosures[k];
             // A room under a roof that slopes its ceiling: its walls and ceiling cut.
@@ -1309,7 +1368,7 @@ impl PanelUi {
                         n
                     };
                     let normal = pose.turn(n);
-                    s.faces.push(SceneFace { pts: pts.map(|q| pose.apply(q)), n: 4, normal, color: lit(base, normal), layer, side, obj, item: item.map(|id| (k, id)), outline: true, decal, pv: None });
+                    s.faces.push(SceneFace { pts: pts.map(|q| pose.apply(q)), n: 4, normal, color: lit(base, normal), layer, side, obj, item: item.map(|id| (k, id)), outline: true, decal, pv: None, tint: NO_TINT });
                 }
             };
             // The enclosure's components: walls, side panels, frame, plinth, mounting
@@ -1381,7 +1440,7 @@ impl PanelUi {
                     };
                     let normal = pose.turn(n);
                     let p = q.map(|v| pose.apply(v));
-                    s.faces.push(SceneFace { pts: [p[0], p[1], p[2], p[2]], n: 3, normal, color: lit(color, normal), layer, side, obj: None, item: None, outline: false, decal: false, pv: None });
+                    s.faces.push(SceneFace { pts: [p[0], p[1], p[2], p[2]], n: 3, normal, color: lit(color, normal), layer, side, obj: None, item: None, outline: false, decal: false, pv: None, tint: NO_TINT });
                 }
             }
             for c in panel::components(e) {
@@ -1510,11 +1569,13 @@ impl PanelUi {
                 on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(plate_z)], hi))));
             }
             for it in &e.items {
-                // Selected, of the function selected, at the end of the selected wire, with a problem or mounted:
-                // the whole item in that colour, its model's own colours otherwise.
-                let highlight = if self.selection.contains(&it.id) && k == ei {
-                    Some(crate::env::selection(Color32::from_rgb(255, 150, 40)))
-                } else if self.linked.contains(&it.id) || wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
+                // At the end of the selected wire, with a problem or mounted: the whole item in
+                // that colour, its model's own colours otherwise. Selected or of the function
+                // selected, its faces take that colour over them ([`PanelUi::tints_3d`]).
+                let (first, tint) = (s.faces.len(), s.tints.len() as u32);
+                s.tints.push(Tint { item: (k, it.id), drive: false });
+                let tinted = |s: &mut Scene3d| s.faces[first..].iter_mut().for_each(|f| f.tint = tint);
+                let highlight = if wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
                     Some(wire_highlight())
                 } else if problems.contains(&it.id) {
                     Some(Color32::from_rgb(230, 70, 70))
@@ -1593,6 +1654,10 @@ impl PanelUi {
                     let layer = if it.kind == ItemKind::Rail { 2 } else { EQUIPMENT };
                     let (tris, colors): (Vec<_>, Vec<_>) = painted.into_iter().unzip();
                     let first = s.faces.len();
+                    // The model in view coordinates, for the graphics card to draw it as an
+                    // instance of another one's of the same shape (not when cut at a joint).
+                    let mut world: Vec<(vec3::Tri, Option<[u8; 3]>)> = Vec::new();
+                    let item_base = base;
                     let placed = panel::place_triangles(e, it, tris).into_iter().zip(colors).flat_map(|(tri, own)| {
                         if cut {
                             panel::doors::split_triangle(e, &tri).into_iter().map(|(li, t)| (t, own, li)).collect()
@@ -1607,12 +1672,18 @@ impl PanelUi {
                         };
                         let w = tri.map(up).map(|q| if turns { swing(leaf, q) } else { q });
                         let n = norm(cross(sub(w[1], w[0]), sub(w[2], w[0])));
+                        if !cut {
+                            world.push((w.map(|q| pose.apply(q)), own));
+                        }
                         if n == [0.0; 3] {
                             continue; // no area
                         }
                         let normal = pose.turn(n);
                         let w = w.map(|q| pose.apply(q));
-                        s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(base, normal), layer, side: None, obj, item: Some((k, it.id)), outline: false, decal: false, pv: None });
+                        s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(base, normal), layer, side: None, obj, item: Some((k, it.id)), outline: false, decal: false, pv: None, tint: NO_TINT });
+                    }
+                    if !cut && it.kind != ItemKind::Duct {
+                        instancer.add(&world, item_base, highlight.is_some(), tint, obj);
                     }
                     // A model beyond the item's box (the frame and cover of a panel in
                     // front of the plate it is): its object is the model's bounds.
@@ -1620,6 +1691,7 @@ impl PanelUi {
                         let pts: Vec<V3> = s.faces[first..].iter().flat_map(|f| f.pts).collect();
                         s.objects[o] = bounds(&pts);
                     }
+                    tinted(&mut s);
                     if !swung {
                         openings(&mut s, prj, e, it, &pose, obj, k, &lit);
                     }
@@ -1671,6 +1743,7 @@ impl PanelUi {
                             fingers.push((duct, first..s.faces.len(), bounds(&corners)));
                         }
                     }
+                    tinted(&mut s);
                     continue;
                 }
                 let (layer, side) = match it.kind {
@@ -1684,6 +1757,7 @@ impl PanelUi {
                 for (min, max, door_leaf) in pieces(min, max) {
                     add_box(&mut s, layer, side, obj, min, max, base, Some(it.id), door_leaf, decal);
                 }
+                tinted(&mut s);
                 if !swung {
                     openings(&mut s, prj, e, it, &pose, obj, k, &lit);
                 }
@@ -1691,7 +1765,8 @@ impl PanelUi {
             // The drives on the floor: shafts and couplings, pulleys and belts, gear
             // cases; picked as their machine.
             for d in panel::drives(prj, e).into_iter().filter(|d| !d.triangles.is_empty()) {
-                let selected = k == ei && self.selection.contains(&d.machine);
+                let tint = s.tints.len() as u32;
+                s.tints.push(Tint { item: (k, d.machine), drive: true });
                 let pts: Vec<V3> = d.triangles.iter().flat_map(|(t, _)| t.map(|q| pose.apply(up(q)))).collect();
                 s.objects.push(bounds(&pts));
                 s.ducts.push(false);
@@ -1704,9 +1779,8 @@ impl PanelUi {
                         continue;
                     }
                     let normal = pose.turn(n);
-                    let base = if selected { crate::env::selection(Color32::from_rgb(255, 150, 40)) } else { Color32::from_rgb(r, g, b) };
                     let w = w.map(|q| pose.apply(q));
-                    s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(base, normal), layer: EQUIPMENT, side: None, obj, item: Some((k, d.machine)), outline: false, decal: false, pv: None });
+                    s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(Color32::from_rgb(r, g, b), normal), layer: EQUIPMENT, side: None, obj, item: Some((k, d.machine)), outline: false, decal: false, pv: None, tint });
                 }
             }
             // The copper bars placed in the enclosure, bent as they are made.
@@ -1730,7 +1804,7 @@ impl PanelUi {
                     }
                     let normal = pose.turn(n);
                     let w = w.map(|q| pose.apply(q));
-                    s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(Color32::from_rgb(r, g, bl), normal), layer: EQUIPMENT, side: None, obj, item: None, outline: false, decal: false, pv: None });
+                    s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(Color32::from_rgb(r, g, bl), normal), layer: EQUIPMENT, side: None, obj, item: None, outline: false, decal: false, pv: None, tint: NO_TINT });
                 }
             }
             // Wires inside the ducts; the selected one is drawn on top of everything.
@@ -2085,7 +2159,7 @@ impl PanelUi {
                 }
                 for tri in flat {
                     let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
-                    s.tubes.push(SceneFace { pts: [tri[0], tri[1], tri[2], tri[2]], n: 3, normal, color: lit(color, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None });
+                    s.tubes.push(SceneFace { pts: [tri[0], tri[1], tri[2], tri[2]], n: 3, normal, color: lit(color, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None, tint: NO_TINT });
                 }
                 for seg in path.windows(2) {
                     let l = SceneLine { a: seg[0], b: seg[1], color, stripe, least: t.width, diameter, tube: true };
@@ -2134,7 +2208,7 @@ impl PanelUi {
                         let out = norm(add(u, v));
                         // Its outside, and its inside seen through the gaps between the tubes.
                         for (pts, normal) in [([add(ends[0], u), add(ends[0], v), add(ends[1], v), add(ends[1], u)], out), ([add(ends[1], u), add(ends[1], v), add(ends[0], v), add(ends[0], u)], vec3::scale(out, -1.0))] {
-                            s.tubes.push(SceneFace { pts, n: 4, normal, color: lit(TIE_COLOR, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None });
+                            s.tubes.push(SceneFace { pts, n: 4, normal, color: lit(TIE_COLOR, normal), layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None, tint: NO_TINT });
                         }
                     }
                     equipment_wires.push(SceneLine { a: ends[0], b: ends[1], color: TIE_COLOR, stripe: None, least: 1.0, diameter: 2.0 * radius, tube: true });
@@ -2183,6 +2257,7 @@ impl PanelUi {
         s.reach = reach(&s.objects, &s.faces);
         s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
         s.index_picks();
+        s.instances = instancer.finish();
         s
     }
 }

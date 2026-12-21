@@ -171,3 +171,71 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
     assert!(vec3::dist(q, [-m[0], m[1], m[2]]) < 1e-4);
     assert!(vec3::dist(turn_about([-100.0, 0.0, -10.0], [0.0; 3], [0.0, 1.0, 0.0], 0.5), q) < 1e-3);
 }
+
+#[test]
+fn the_selection_and_what_is_linked_to_it_colour_their_tints() {
+    let tints = vec![Tint { item: (0, 1), drive: false }, Tint { item: (0, 1), drive: true }, Tint { item: (1, 1), drive: false }, Tint { item: (0, 2), drive: false }, Tint { item: (1, 2), drive: true }, Tint { item: (0, 3), drive: false }];
+    let scene = Scene3d { tints, ..Default::default() };
+    let mut ui = PanelUi::default();
+    assert!(ui.tints_3d(&scene, 0).is_empty(), "nothing highlighted");
+    ui.selection.insert(1);
+    ui.linked.extend([1, 2]);
+    let (selected, linked) = (Some(crate::env::selection(Color32::from_rgb(255, 150, 40))), Some(wire_highlight()));
+    // The selection in the enclosure shown (a drive too), before what is linked; a drive is
+    // never linked.
+    assert_eq!(ui.tints_3d(&scene, 0), vec![selected, selected, linked, linked, None, None]);
+    assert_eq!(ui.tints_3d(&scene, 1), vec![linked, None, selected, linked, None, None]);
+}
+
+#[test]
+fn a_selected_item_takes_its_colour_on_all_faces_but_the_openings_of_its_connection_points() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    let shown = ui.shown_3d(&prj, 0);
+    let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    // A device drawn as a box with the openings of its connection points.
+    let opening = scene.faces.iter().find(|f| f.decal && f.item.is_some() && f.color == lit(OPENING_COLOR, f.normal)).expect("an opening");
+    let (k, id) = opening.item.unwrap();
+    ui.selection.insert(id);
+    let tints = ui.tints_3d(&scene, k);
+    let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
+    let faces: Vec<&SceneFace> = scene.faces.iter().filter(|f| f.item == Some((k, id))).collect();
+    let (openings, own): (Vec<&SceneFace>, Vec<&SceneFace>) = faces.iter().partition(|f| f.tint == NO_TINT);
+    assert!(!openings.is_empty() && openings.iter().all(|f| f.decal && f.color == lit(OPENING_COLOR, f.normal)));
+    assert!(!own.is_empty() && own.iter().all(|f| tints[f.tint as usize] == Some(selected)));
+    // No other face takes the colour.
+    assert_eq!(scene.faces.iter().filter(|f| tints.get(f.tint as usize).is_some_and(Option::is_some)).count(), own.len());
+}
+
+#[test]
+fn models_of_the_same_shape_are_instances_drawn_where_and_as_their_faces_are() {
+    use super::super::instancing::{apply, normal};
+    use openecraft_core::sample::{layout_bench_project, BENCH_SEED};
+    let prj = layout_bench_project(12, BENCH_SEED);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { show_site: true, ..Default::default() };
+    let shown = ui.shown_3d(&prj, 0);
+    let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    let inst = &scene.instances;
+    assert!(!inst.meshes.is_empty() && inst.instances.len() > 2 * inst.meshes.len(), "{} meshes, {} instances", inst.meshes.len(), inst.instances.len());
+    for i in &inst.instances {
+        // The faces of its item (those with an area), in order, are its mesh's triangles mapped.
+        let faces: Vec<&SceneFace> = scene.faces.iter().filter(|f| f.tint == i.tint).collect();
+        let mesh = inst.meshes[i.mesh].tris.iter().filter(|(t, _)| {
+            let w = t.map(|q| apply(&i.map, q));
+            norm(cross(sub(w[1], w[0]), sub(w[2], w[0]))) != [0.0; 3]
+        });
+        let mut n = 0;
+        for (f, (t, own)) in faces.iter().zip(mesh) {
+            let w = t.map(|q| apply(&i.map, q));
+            assert!(w.iter().zip(&f.pts).all(|(a, b)| vec3::dist(*a, *b) < 0.05), "{w:?} {:?}", f.pts);
+            // Lit as the face is, in its own colour or the item's.
+            let base = if i.all { i.base } else { own.map_or(i.base, |[r, g, b]| Color32::from_rgb(r, g, b)) };
+            let c = lit(base, norm(normal(&i.map, super::super::instancing::tri_normal(t))));
+            assert!(c.to_array().iter().zip(f.color.to_array()).all(|(a, b)| a.abs_diff(b) <= 2), "{c:?} {:?}", f.color);
+            n += 1;
+        }
+        assert_eq!(n, faces.len());
+    }
+}

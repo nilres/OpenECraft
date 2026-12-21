@@ -63,7 +63,7 @@ fn walls_seen_from_the_outside_are_translucent_or_left_out() {
 }
 
 fn face(n: u8, side: Option<usize>, obj: Option<usize>, decal: bool) -> SceneFace {
-    SceneFace { pts: [[0.0; 3], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]], n, normal: [0.0, 0.0, 1.0], color: Color32::RED, layer: 1, side, obj, item: None, outline: n == 4, decal, pv: None }
+    SceneFace { pts: [[0.0; 3], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]], n, normal: [0.0, 0.0, 1.0], color: Color32::RED, layer: 1, side, obj, item: None, outline: n == 4, decal, pv: None, tint: NO_TINT }
 }
 
 fn line(stripe: Option<Color32>) -> SceneLine {
@@ -81,7 +81,7 @@ fn the_scene_goes_to_the_graphics_card_in_parts() {
         lines: vec![line(None)],
         ..Default::default()
     };
-    let g = geometry(&scene);
+    let g = geometry(&scene, true);
     let s = &g.spans;
     // Quads are two triangles; the device triangle stays with the base.
     assert_eq!((s.base.count, s.decal.count, s.ducts.count), (9, 3, 6));
@@ -90,17 +90,40 @@ fn the_scene_goes_to_the_graphics_card_in_parts() {
     assert_eq!((s.wires.count, s.stripes.count, s.top.count), (12, 6, 6));
     assert_eq!((s.stripes.first, s.top.first), (12, 18));
     assert_eq!(g.lines.len(), 24 * LINE_STRIDE as usize);
-    // Each vertex of a face: position, normal and colour.
+    // Each vertex of a face: position, normal, colour with how bright it is lit, tint.
     let at = |i: usize| f32::from_ne_bytes(g.faces[i * 4..i * 4 + 4].try_into().unwrap());
-    assert_eq!([at(3), at(4), at(5)], [0.0, 0.0, 1.0]);
-    assert_eq!(&g.faces[24..28], &Color32::RED.to_array());
+    assert_eq!([at(0), at(1), at(2)], [0.0; 3]);
+    assert_eq!(&g.faces[12..16], &[0, 0, 127, 0]);
+    let lit = (shade([0.0, 0.0, 1.0]) * 255.0).round() as u8;
+    assert_eq!(&g.faces[16..20], &[255, 0, 0, lit]);
+    assert_eq!(at(5), -1.0, "no tint");
+    assert_eq!([at(6), at(7), at(8)], [1.0, 0.0, 0.0], "the next vertex");
+}
+
+#[test]
+fn a_tinted_face_carries_its_tint_and_the_texture_its_colour() {
+    let mut f = face(3, None, None, false);
+    f.tint = 2;
+    let f2 = SceneFace { tint: 1500, ..face(3, None, None, false) };
+    let g = geometry(&Scene3d { faces: vec![f, f2], ..Default::default() }, true);
+    let tint = |v: usize| f32::from_ne_bytes(g.faces[v * 24 + 20..v * 24 + 24].try_into().unwrap());
+    assert_eq!((tint(0), tint(2), tint(3)), (2.0, 2.0, 1500.0));
+    // Tint 2 in a colour, the others none; the texture covers all tints of the scene.
+    let ((w, h), texels) = tint_texels(&[None, None, Some(Color32::from_rgb(10, 20, 30))], 1501);
+    assert_eq!((w, h), (TINT_ROW as i32, 2));
+    assert_eq!(texels.len(), TINT_ROW * 2 * 4);
+    assert_eq!(&texels[8..12], &[10, 20, 30, 255]);
+    assert!(texels.iter().enumerate().all(|(i, &b)| (8..12).contains(&i) || b == 0));
+    assert_eq!(tint_texels(&[], 0).0, (1, 1));
+    // The shader finds a tint in the rows of the texture.
+    assert!(FACE_VERTEX.contains(&format!("ivec2(t % {TINT_ROW}, t / {TINT_ROW})")));
 }
 
 #[test]
 fn tubes_are_drawn_as_faces_instead_of_their_lines() {
     let tube = SceneLine { tube: true, ..line(Some(Color32::YELLOW)) };
     let scene = Scene3d { tubes: vec![face(3, None, None, false)], wires: vec![SceneWire { line: tube.clone(), inside: None }, SceneWire { line: line(None), inside: None }], lines: vec![tube], ..Default::default() };
-    let g = geometry(&scene);
+    let g = geometry(&scene, true);
     let s = &g.spans;
     assert_eq!(s.base.count, 3);
     assert_eq!((s.wires.count, s.stripes.count, s.top.count), (6, 0, 6));
@@ -113,7 +136,7 @@ fn tubes_are_drawn_as_faces_instead_of_their_lines() {
 }
 
 fn frame_of(eye: V3, f: f32) -> Frame {
-    Frame { camera: Camera { eye, right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f }, opacity: 1.0, hide_front: false, background: Color32::BLACK }
+    Frame { camera: Camera { eye, right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f }, opacity: 1.0, hide_front: false, background: Color32::BLACK, tints: Vec::new() }
 }
 
 const VIEWPORT: Rect = Rect { min: Pos2::ZERO, max: Pos2::new(800.0, 600.0) };
@@ -126,7 +149,7 @@ fn vertices(runs: &[Span]) -> Vec<i32> {
 #[test]
 fn the_runs_drawn_are_the_vertices_of_the_objects_in_view() {
     let scene = super::super::tests::field_of_boxes(30);
-    let g = geometry(&scene);
+    let g = geometry(&scene, true);
     let frame = frame_of([100.0, 30.0, -200.0], 1600.0);
     let p = plan(&scene, &g.spans, &frame, VIEWPORT);
     let seen = super::super::view3d::visible_objects(&scene, &frame.camera, VIEWPORT);
@@ -141,7 +164,7 @@ fn the_runs_drawn_are_the_vertices_of_the_objects_in_view() {
 #[test]
 fn a_full_view_draws_everything_in_one_run() {
     let scene = super::super::tests::field_of_boxes(30);
-    let g = geometry(&scene);
+    let g = geometry(&scene, true);
     let p = plan(&scene, &g.spans, &frame_of([400.0, 300.0, -20000.0], 800.0), VIEWPORT);
     assert_eq!(p.runs[0], vec![g.spans.base]);
 }
@@ -234,7 +257,7 @@ fn faces_are_grouped_by_object_without_changing_what_is_drawn() {
     let mut scene = Scene3d { faces: vec![face(3, None, Some(1), false), face(4, None, None, false), face(3, None, Some(0), false), face(3, None, Some(1), false)], ..Default::default() };
     scene.objects = vec![([0.0; 3], [1.0; 3]); 2];
     scene.ducts = vec![false; 2];
-    let g = geometry(&scene);
+    let g = geometry(&scene, true);
     assert_eq!(g.spans.base, Span { first: 0, count: 15 });
     assert_eq!(g.spans.objects[0], vec![(0, Span { first: 6, count: 3 }), (1, Span { first: 9, count: 6 })]);
 }
@@ -262,7 +285,7 @@ fn bench_gpu_frame_of_a_large_layout() {
     shuffled.bvh = openecraft_core::parts::bvh::Bvh::build(&shuffled.objects);
     shuffled.index_picks();
     for (name, scene) in [("ordered", &ordered), ("shuffled", &shuffled)] {
-        let g = geometry(scene);
+        let g = geometry(scene, true);
         for f in [900.0, 5000.0] {
             let frame = frame_of([500.0, 120.0, -300.0], f);
             let n = 200;
@@ -276,4 +299,56 @@ fn bench_gpu_frame_of_a_large_layout() {
             println!("{name}, f {f}: plan {cpu:?}; {} draw calls, {drawn} of {} vertices drawn (before: 1 call, all)", p.runs[0].len(), g.spans.base.count);
         }
     }
+}
+
+/// A scene of three faces of the tints 0, 1 and none, and the instances of one mesh of two
+/// triangles for the tints 0 and 2 (objects 0 and none) and of another for tint 1 (object 1).
+fn instanced_scene() -> Scene3d {
+    use super::super::instancing::{Instance, Instances, Mesh};
+    use super::super::scene3d::Tint;
+    let tinted = |t: u32| SceneFace { tint: t, ..face(3, None, None, false) };
+    let tri = |z: f32| ([[0.0, 0.0, z], [1.0, 0.0, z], [0.0, 1.0, z]], None);
+    let map = [[1.0, 0.0, 0.0, 5.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]];
+    let instance = |mesh: usize, tint: u32, obj: Option<usize>| Instance { mesh, map, base: Color32::GREEN, all: tint == 2, tint, obj };
+    Scene3d {
+        faces: vec![tinted(0), tinted(1), tinted(NO_TINT)],
+        tints: vec![Tint { item: (0, 1), drive: false }; 3],
+        instances: Instances {
+            meshes: vec![Mesh { tris: vec![tri(0.0), ([[0.0; 3], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], Some([1, 2, 3]))] }, Mesh { tris: vec![tri(1.0)] }],
+            instances: vec![instance(0, 0, Some(0)), instance(1, 1, Some(1)), instance(0, 2, None)],
+        },
+        ..Default::default()
+    }
+}
+
+#[test]
+fn models_drawn_as_instances_leave_the_faces() {
+    let scene = instanced_scene();
+    let g = geometry(&scene, true);
+    // Only the face without a tint of an instance is drawn on its own.
+    assert_eq!(g.spans.base.count, 3);
+    assert_eq!(g.faces.len(), 3 * FACE_STRIDE as usize);
+    assert_eq!(g.spans.meshes, vec![Span { first: 0, count: 6 }, Span { first: 6, count: 3 }]);
+    assert_eq!(g.meshes.len(), 9 * MESH_STRIDE as usize);
+    // A vertex of a mesh: position, normal, its own colour (255: it has one).
+    assert_eq!(&g.meshes[12..20], &[0, 0, 127, 0, 0, 0, 0, 0]);
+    assert_eq!(&g.meshes[3 * 20 + 12..3 * 20 + 20], &[127, 0, 0, 0, 1, 2, 3, 255]);
+    // The instances mesh by mesh: map, colour (255: for all), tint.
+    assert_eq!(g.spans.instances, vec![(0, Some(0)), (0, None), (1, Some(1))]);
+    assert_eq!(g.instances.len(), 3 * INSTANCE_STRIDE);
+    let f = |i: usize, k: usize| f32::from_ne_bytes(g.instances[i * INSTANCE_STRIDE + k * 4..i * INSTANCE_STRIDE + k * 4 + 4].try_into().unwrap());
+    assert_eq!((f(0, 3), f(0, 13), f(1, 13), f(2, 13)), (5.0, 0.0, 2.0, 1.0));
+    assert_eq!(&g.instances[INSTANCE_STRIDE + 48..INSTANCE_STRIDE + 52], &[0, 255, 0, 255]);
+    // Without instances all faces are drawn.
+    let plain = geometry(&scene, false);
+    assert_eq!((plain.spans.base.count, plain.meshes.len(), plain.instances.len()), (9, 0, 0));
+}
+
+#[test]
+fn instances_out_of_view_are_left_out() {
+    let g = geometry(&instanced_scene(), true);
+    assert_eq!(visible_instances(&g.spans, &[true, true]), (vec![0, 1, 2], vec![(0, 0, 2), (1, 2, 1)]));
+    // Object 0 out of view: the instance of no object stays.
+    assert_eq!(visible_instances(&g.spans, &[false, true]), (vec![1, 2], vec![(0, 0, 1), (1, 1, 1)]));
+    assert_eq!(visible_instances(&g.spans, &[false, false]), (vec![1], vec![(0, 0, 1)]));
 }
