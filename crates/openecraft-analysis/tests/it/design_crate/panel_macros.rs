@@ -159,3 +159,42 @@ fn updating_a_macro_changes_every_placement_where_it_is() {
     assert!(changed_with_placements(&prj, &prj).is_empty());
     assert_eq!(placements(&prj, &m.name), 2);
 }
+
+#[test]
+fn a_placement_whose_items_all_changed_keeps_its_face_and_place() {
+    let mut prj = demo_project();
+    let item = PanelItem { kind: ItemKind::Accessory, part: "GEN.LIGHT-LED-350".into(), w: 40.0, h: 20.0, ..Default::default() };
+    let mut m = PanelMacro { name: "Lamp".into(), description: String::new(), face: Face::Plate, items: vec![item] };
+    save_macro(&mut prj, m.clone()).unwrap();
+    let ids = insert_macro(&mut prj, 0, &m, Face::Door, p(120.0, 80.0));
+    let placed = prj.layout.enclosures[0].item(ids[0]).unwrap().clone();
+    // The only item of the macro gets another part: no item of the placement matches it.
+    m.items[0].part = "GEN.DOC-HOLDER-A4".into();
+    save_macro(&mut prj, m.clone()).unwrap();
+    assert_eq!(update_placements(&mut prj, &m).groups, 1);
+    let e = &prj.layout.enclosures[0];
+    let new = e.items.iter().find(|i| i.group == placed.group).unwrap();
+    assert_eq!((new.part.as_str(), new.face, new.x, new.y), ("GEN.DOC-HOLDER-A4", Face::Door, placed.x, placed.y));
+}
+
+#[test]
+fn items_mounted_on_an_item_gone_from_the_macro_stay_where_they_are() {
+    let mut prj = demo_project();
+    let e = &prj.layout.enclosures[0];
+    let k1 = prj.layout.find_device("-K1").unwrap().1.clone();
+    let rail = e.items.iter().find(|i| i.kind == ItemKind::Rail && i.rect().contains(k1.center())).unwrap().clone();
+    let mut m = macro_from_items(e, &[rail.id], "Bare rail").unwrap();
+    save_macro(&mut prj, m.clone()).unwrap();
+    let ids = insert_macro(&mut prj, 0, &m, Face::Plate, p(50.0, 650.0));
+    let id = prj.new_id();
+    let outside = PanelItem { id, kind: ItemKind::Accessory, part: "GEN.CLIP".into(), x: 60.0, y: 650.0, w: 10.0, h: 10.0, mounted_on: ids[0], seated_on_rail: true, ..Default::default() };
+    prj.layout.enclosures[0].items.push(outside.clone());
+    // The rail of the macro gets another part: the placed rail is gone.
+    m.items[0].part = "OTHER.RAIL".into();
+    save_macro(&mut prj, m.clone()).unwrap();
+    update_placements(&mut prj, &m);
+    let e = &prj.layout.enclosures[0];
+    assert!(e.item(ids[0]).is_none());
+    let it = e.item(id).unwrap();
+    assert_eq!((it.mounted_on, it.seated_on_rail, it.mounting_explicit, it.x, it.y), (0, false, true, outside.x, outside.y));
+}

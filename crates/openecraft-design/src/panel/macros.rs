@@ -254,8 +254,16 @@ pub fn update_placements(prj: &mut Project, m: &PanelMacro) -> Updated {
                     Some((n, &old[k]))
                 })
                 .collect();
-            // The face it was inserted on and the corner of its relative items there.
-            let face = pairs.iter().find(|(n, _)| m.items[*n].face == m.face).map(|(_, o)| o.face).unwrap_or(m.face);
+            // The face it was inserted on and the corner of its relative items there: also when
+            // none of them matches an item of the macro any more, its relative items are the ones
+            // with a free axis (those on other faces are anchored).
+            let free = |i: &PanelItem| i.anchor.x == Align::Free || i.anchor.y == Align::Free;
+            let face = pairs
+                .iter()
+                .find(|(n, _)| m.items[*n].face == m.face)
+                .map(|(_, o)| o.face)
+                .or_else(|| old.iter().find(|&i| free(i)).map(|i| i.face))
+                .unwrap_or(m.face);
             let corner = |items: &mut dyn Iterator<Item = &PanelItem>, f: Face| {
                 let (mut x, mut y) = (f32::INFINITY, f32::INFINITY);
                 for i in items.filter(|i| i.face == f) {
@@ -272,11 +280,9 @@ pub fn update_placements(prj: &mut Project, m: &PanelMacro) -> Updated {
             let (sx, sy) = corner(&mut m.items.iter(), m.face);
             let gone: HashSet<u64> = old.iter().map(|i| i.id).filter(|id| !pairs.iter().any(|(_, o)| o.id == *id)).collect();
             let e = &mut prj.layout.enclosures[ei];
+            // Outside items mounted on an item gone from the macro stay where they are.
+            super::remove_items(e, &gone.into_iter().collect::<Vec<_>>());
             e.items.retain(|i| i.group != group);
-            for i in e.items.iter_mut().filter(|i| gone.contains(&i.mounted_on)) {
-                i.mounted_on = 0;
-                i.mounting_explicit = false;
-            }
             fill(prj, ei, m, face, P { x: ox - sx, y: oy - sy }, group, &pairs);
             done.groups += 1;
             let name = &prj.layout.enclosures[ei].name;
