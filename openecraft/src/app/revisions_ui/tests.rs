@@ -192,3 +192,30 @@ fn the_style_and_the_revision_the_changes_are_marked_since_are_chosen_in_one_ste
     assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style(String::new())), None);
     assert_eq!(session.prj.revision_style().name, "");
 }
+
+#[test]
+fn the_numbering_scheme_is_chosen_in_one_step_and_a_typed_index_off_its_sequence_is_warned_about_once() {
+    use openecraft_core::model::revision_index::{Element, IndexScheme};
+    let mut prj = openecraft_core::sample::demo_project();
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }], ..Default::default() });
+    prj.sync_library_ids(&was);
+    revision::create(&mut prj, "A", "2026-12-20", "ann", "", false);
+    let mut session = Session::new(prj, None);
+    let mut st = RevisionsUi { name: "typed".into(), ..Default::default() };
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::IndexScheme("AKS".into())), None);
+    assert_eq!(session.prj.revision_index_scheme().unwrap().name, "AKS");
+    assert!(st.name.is_empty(), "the form takes the index the scheme suggests");
+    assert_eq!(revision::next_name(&session.prj), "K");
+    // S instead of K: warned the first time, created the second.
+    st.name = "S".into();
+    assert!(!confirm_index(&session.prj, &mut st));
+    assert_eq!(st.warned, "S");
+    assert!(confirm_index(&session.prj, &mut st));
+    st.name = "K".into();
+    assert!(confirm_index(&session.prj, &mut st), "the suggestion needs no warning");
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::IndexScheme(String::new())), None);
+    assert!(session.prj.revision_index_scheme().is_none());
+    st.name = "S".into();
+    assert!(confirm_index(&session.prj, &mut st), "no warning without a scheme");
+}

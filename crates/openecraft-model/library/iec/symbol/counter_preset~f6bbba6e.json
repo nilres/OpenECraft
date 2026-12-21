@@ -1,0 +1,107 @@
+{
+  "id": "30ed56f97a5ec50e6206428cb3c8978a",
+  "name": "Pulse counter, manual reset",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "counter_preset",
+  "item": {
+    "name": "Pulse counter, manual reset",
+    "key": "counter_preset",
+    "library": "",
+    "letter": "K",
+    "class": "relay",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 3, "y": -2},
+            {"x": 6, "y": -2},
+            {"x": 6, "y": 2},
+            {"x": 3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 4.5, "y": 0},
+          "r": 0.8,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": 0},
+          "b": {"x": 7.5, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.5, "y": -1.2},
+          "b": {"x": 7.5, "y": 1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4.5, "y": -3.2},
+          "text": "0",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

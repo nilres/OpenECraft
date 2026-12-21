@@ -545,7 +545,6 @@ Invalid form: {}	Neplatný formulář: {}
 Invalid item number: {}	Neplatné číslo položky: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
-Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
 Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 Invalid view definition: {}	Neplatná definice pohledu: {}
@@ -569,7 +568,7 @@ Key figures of the project and a list of its device tags	Klíčové ukazatele pr
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
 Key of a project symbol (list_symbols)	Klíč symbolu projektu (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Klíč vestavěného typu, jehož stránky ho mohou převzít (list_page_types)
-Key of the item: its name; project for the plot style table	Klíč položky: její název; project pro tabulku stylů tisku
+Key of the item: its name; project for the plot style table; the key of a symbol	Klíč položky: její název; project pro tabulku stylů tisku; klíč symbolu
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Klíč vedeného prvku: označení kabelu, hose:od|do trubky, od|do vodiče
 Key of the type	Klíč typu
 Key of the type (list_page_types)	Klíč typu (list_page_types)
@@ -580,7 +579,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Seznam sítí KiCad desky (obsah souboru .net)
 KiCad symbol library: the content of a .kicad_sym	Knihovna symbolů KiCad (obsah souboru .kicad_sym)
 Kind of furniture: desk, shelf, partition or machine	Druh nábytku: desk, shelf, partition nebo machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Druh položky knihovny, kterou může norma obsahovat: plot_frame, macro, page_template nebo plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	Druh položky knihovny, kterou může norma obsahovat: plot_frame, macro, page_template, plot_style_table nebo symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Druh položky knihovny, jak jej uvádí list_numbering_schemes, např. symbol, function_definition, part, plot_frame (čísla maker souboru knihovny maker: list_macros)
 Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Druhý port jako stanice:port
 Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
-Segment {} already exists	Segment {} již existuje
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou
 Selective up to this short-circuit current in kA (0: not given)	Selektivní až do tohoto zkratového proudu v kA (0: neuvedeno)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku

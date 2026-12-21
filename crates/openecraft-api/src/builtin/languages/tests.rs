@@ -104,3 +104,56 @@ fn a_fill_is_a_typed_step_that_undoes() {
     let prj = step(&p, &prj, "set_project_languages", json!({ "source": "en", "targets": "de" }), true, &[]);
     step(&p, &prj, "fill_translations", json!({ "language": "de", "translations": { "Power supply conveyor motor": "Einspeisung" } }), true, &[]);
 }
+
+/// A plugin with a translator that writes `[<target>] <line>` and gives none for lines starting with `?`.
+struct Brackets;
+
+impl Plugin for Brackets {
+    fn info(&self) -> Info {
+        Info { id: "brackets".into(), name: crate::Text::Owned("Brackets".into()), version: "1".into(), description: crate::Text::Owned(String::new()) }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.translator("brackets", "Brackets", "Test translator", |lines, source, target| {
+            assert_eq!(source, "en");
+            Ok(lines.iter().map(|l| (!l.starts_with('?')).then(|| format!("[{target}] {l}"))).collect())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn machine_translate_fills_the_missing_lines_with_a_translator_of_a_plugin() {
+    let mut s = demo();
+    assert!(run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap_err().contains("translator"), "no translator yet");
+    s.plugins.add(&Brackets, crate::Origin::External("brackets".into())).unwrap();
+    assert_eq!(s.plugins.translators().map(|t| t.name.as_str()).collect::<Vec<_>>(), ["brackets"]);
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    run(&mut s, "set_translation", json!({ "text": "Power supply conveyor motor", "language": "de", "translation": "Einspeisung Förderbandmotor" })).unwrap();
+    let missing = translation::missing(s.project().unwrap(), "de");
+    assert!(!missing.is_empty());
+    assert!(run(&mut s, "machine_translate", json!({ "language": "de", "translator": "deepl" })).unwrap_err().contains("deepl"));
+    assert!(run(&mut s, "machine_translate", json!({ "language": "en" })).unwrap_err().contains("source"));
+    let v = run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap();
+    assert_eq!((v["translator"].as_str(), v["filled"].as_u64()), (Some("brackets"), Some(missing.len() as u64)));
+    assert_eq!(v["targets"][0]["untranslated"], 0);
+    let prj = s.project().unwrap();
+    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(format!("[de] {}", missing[0]).as_str()));
+    assert!(prj.languages.is_machine(&missing[0], "de"));
+    assert_eq!(prj.languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung Förderbandmotor"), "a translation of a person stays");
+    assert_eq!(run(&mut s, "machine_translate", json!({ "language": "de" })).unwrap()["filled"], 0, "nothing left to send");
+}
+
+#[test]
+fn machine_translate_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (mut p, prj) = setup();
+    p.add(&Brackets, crate::Origin::External("brackets".into())).unwrap();
+    let prj = step(&p, &prj, "set_project_languages", json!({ "source": "en", "targets": "de" }), true, &[]);
+    step(&p, &prj, "machine_translate", json!({ "language": "de" }), true, &[]);
+    p.set_enabled("brackets", false);
+    assert!(p.translators().next().is_none(), "a disabled plugin's translator is gone");
+    let mut work = prj.clone();
+    let c = p.command("machine_translate").unwrap().clone();
+    assert!(p.run(&c, &mut work, json!({ "language": "de" }).as_object().unwrap()).is_err());
+}

@@ -535,3 +535,24 @@ fn a_master_update_reaches_the_project_unless_it_is_pinned_and_a_newer_project_c
     assert_eq!(after, newer);
     assert_eq!(load(&p.fs, &p.original).symbols.iter().find(|s| s.key == "user:x").unwrap().name, "Project");
 }
+
+#[test]
+fn following_a_master_takes_only_the_items_newer_in_it() {
+    let a = |id: &str| (id.to_string(), vec![rev("aaaa0000", 1, T1, Some("h1"), &["h0"])]);
+    let theirs = |ids: &[&str]| {
+        let mut s = side(ids.iter().map(|id| item("symbol", id, id, "h1")).collect(), vec![]);
+        for id in ids {
+            let (id, list) = a(id);
+            s.history.items.insert(("symbol".into(), id), history::order(list));
+        }
+        s
+    };
+    // n newer in the source, p pinned, o newer in the project; m only in the source.
+    let mut ours = side(vec![item("symbol", "n", "n", "h0"), item("symbol", "p", "p", "h0"), item("symbol", "o", "o", "h1")], vec![]);
+    ours.history.items.insert(("symbol".into(), "o".into()), history::order(vec![rev("bbbb0000", 1, T2, Some("h1"), &["h0"]), rev("bbbb0000", 2, T3, Some("h2"), &["h1"])]));
+    ours.items[2].hash = "h2".into();
+    ours.pinned.insert(("symbol".into(), "p".into()));
+    let p = plan(&ours, &theirs(&["n", "p", "o", "m"]));
+    let followed: Vec<(&str, Case, bool)> = p.rows.iter().map(|r| (r.key.as_str(), r.case, r.followed())).collect();
+    assert_eq!(followed, vec![("n", Case::SourceNewer, true), ("p", Case::Pinned, false), ("o", Case::OlderInSource, false), ("m", Case::New, false)]);
+}

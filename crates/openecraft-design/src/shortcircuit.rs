@@ -694,7 +694,7 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
     let target = |b: &Bars| prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| b.devices.contains(&s.tag)).map(|s| (pi, s.id)));
     for (b, at) in bars.iter().zip(at_bars(prj, nl, conns, bars)) {
         let Some(part) = crate::sizing::part(prj, &b.part) else { continue };
-        let r = BarRatings::of(part);
+        let r = BarRatings::of(&part);
         let rated = |tag: &String| crate::protection::of_device(prj, tag).map(|p| p.rated);
         let outgoing: Vec<f32> = b.devices.iter().filter(|t| !b.incoming.contains(t)).filter_map(rated).collect();
         if let (Some(current), false) = (r.current, outgoing.is_empty()) {

@@ -183,6 +183,14 @@ pub struct RevisionMarking {
     /// The name of the revision the changes are marked since; empty: the last released one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub since: String,
+    /// The library ID of the numbering scheme of the revision index the project uses (roadmap F19.4);
+    /// empty: the built-in counting.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub index_scheme: String,
+    /// The numbering schemes of the revision index of the project (library kind
+    /// [`super::revision_index::KIND`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub index_schemes: Vec<super::revision_index::IndexScheme>,
     #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
     pub extra: Extra,
 }

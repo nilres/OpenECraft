@@ -1245,6 +1245,7 @@ fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) 
         .map(|edit| match edit {
             properties_ui::GridEdit::Set(key, value) => Open::Property { object: object.clone(), key, value },
             properties_ui::GridEdit::Freeze(key) => Open::Freeze { object: object.clone(), key },
+            properties_ui::GridEdit::Project(key, value) => Open::ProjectValue { key, value },
         })
         .collect()
 }

@@ -295,7 +295,7 @@ pub fn symbol_preview(prj: &Project, def: &SymbolDef) -> SymbolInst {
     };
     if let Some(u) = prj.symbols.iter().find(|u| u.key == def.key) {
         s.function_text.clone_from(&u.default_function_text);
-        s.values.clone_from(&u.default_values);
+        s.values = u.default_values.clone().into();
     }
     s
 }
@@ -680,24 +680,84 @@ pub struct CopiedForAll {
 /// other users) stay drawn with the symbol and are counted.
 pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str, held: &BTreeSet<u64>) -> Result<CopiedForAll, String> {
     let key = crate::symlib::scale_of(key).0;
-    let mut done = CopiedForAll::default();
-    let mut placed: Vec<(usize, u64)> = Vec::new();
+    let found = of_symbol_type(prj, key, held);
+    let done = CopiedForAll { drawn: found.placed.len(), locked: found.released + found.generated, held: found.held, ..Default::default() };
+    let key = copy_and_draw(prj, key, &found.placed, Some(name).filter(|n| !n.trim().is_empty()))?;
+    Ok(CopiedForAll { key, ..done })
+}
+
+/// The placements of one symbol in the project, by the pages they are on ([`of_symbol_type`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OfSymbolType {
+    /// The placements (page index, id) on pages that may change.
+    pub placed: Vec<(usize, u64)>,
+    /// Ids of the released pages with placements, in page order.
+    pub released_pages: Vec<u64>,
+    /// Placements on released pages.
+    pub released: usize,
+    /// Placements on generated pages (reports, forms).
+    pub generated: usize,
+    /// Placements on the pages another user of a shared project holds.
+    pub held: usize,
+}
+
+/// Every placement of the symbol `key` in the project, a scale factor of it passed over: those on pages that may
+/// change, and those left on released pages, generated pages and the pages `held` (ids: locked by other users)
+/// ([`copy_symbol_for_all`], [`replace_symbol_for_all`]).
+pub fn of_symbol_type(prj: &Project, key: &str, held: &BTreeSet<u64>) -> OfSymbolType {
+    let key = crate::symlib::scale_of(key).0;
+    let mut out = OfSymbolType::default();
     for (i, pg) in prj.pages.iter().enumerate() {
         let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(|s| s.id).collect();
         if ids.is_empty() {
             continue;
         }
-        if !pg.is_editable() {
-            done.locked += ids.len();
+        if pg.locked {
+            out.released += ids.len();
+            out.released_pages.push(pg.id);
+        } else if !pg.is_editable() {
+            out.generated += ids.len();
         } else if held.contains(&pg.id) {
-            done.held += ids.len();
+            out.held += ids.len();
         } else {
-            placed.extend(ids.into_iter().map(|id| (i, id)));
+            out.placed.extend(ids.into_iter().map(|id| (i, id)));
         }
     }
-    done.drawn = placed.len();
-    done.key = copy_and_draw(prj, key, &placed, Some(name).filter(|n| !n.trim().is_empty()))?;
-    Ok(done)
+    out
+}
+
+/// What [`replace_symbol_for_all`] did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ReplacedForAll {
+    /// Placements drawn with the new symbol now.
+    pub replaced: usize,
+    /// Placements on released pages, left as they were.
+    pub released: usize,
+    /// Placements on generated pages, left as they were.
+    pub generated: usize,
+    /// Placements on the pages `held` by other users, left as they were.
+    pub held: usize,
+}
+
+/// [`replace_symbol`] for every placement of the symbol `key` (a scale factor of it is passed over) in the project:
+/// each is drawn with `new` at its scale. Placements on released pages, generated pages and the pages `held` (ids:
+/// locked by other users) stay as they are and are counted. With none left to change it is refused, by the refusal of
+/// the released pages when there are any; a placement `new` cannot stand for refuses the whole change.
+pub fn replace_symbol_for_all(prj: &mut Project, key: &str, new: &str, held: &BTreeSet<u64>) -> Result<ReplacedForAll, String> {
+    if prj.symbol(new).is_none() {
+        return Err(tr_fmt!("Unknown symbol: {}", new));
+    }
+    let found = of_symbol_type(prj, key, held);
+    if found.placed.is_empty() {
+        if !found.released_pages.is_empty() {
+            return Err(Refusal::of(prj, found.released_pages).refuse());
+        }
+        return Err(tr("No editable symbol of this type was found").to_string());
+    }
+    for (page, id) in &found.placed {
+        replace_symbol(prj, *page, *id, new)?;
+    }
+    Ok(ReplacedForAll { replaced: found.placed.len(), released: found.released, generated: found.generated, held: found.held })
 }
 
 /// Copies the symbol `key` into the user symbols of the project (named `name`, else as a copy) and draws the placed
@@ -1939,13 +1999,13 @@ fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
 
 fn symbol_cable_id(prj:&Project,id:u64)->Option<u64> {
     let symbol=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id)?;
-    symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
+    symbol.is_cable_symbol().then(||symbol.values.cable()).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
 }
 
 /// Resolves a rename through the selected function, preserving shared device tags.
 pub fn symbol_rename_problem(prj:&Project,id:u64,new:&str)->Option<String> {
     let Some(symbol)=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id) else {return Some(tr_fmt!("No symbol with id {}",id))};
-    if let Some(tag)=symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag) {
+    if let Some(tag)=symbol.is_cable_symbol().then(||symbol.values.cable()) {
         return match prj.cable(tag) {Some(cable)=>cable_rename_problem(prj,cable.id,new),None=>Some(tr_fmt!("No cable {}",tag))};
     }
     rename_problem(prj,&symbol.tag,new.trim())
@@ -1975,8 +2035,7 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
 fn edit_cable_symbol(symbol:&mut SymbolInst,old:&str,new:&str) {
     if symbol.values.get("function.cable").is_some_and(|value|value==old) {
         if symbol.tag==old {symbol.set_tag(new);}
-        if new.is_empty() {symbol.values.remove("function.cable");}
-        else {symbol.values.insert("function.cable".into(),new.into());}
+        symbol.values.set_cable(new);
     }
 }
 

@@ -611,4 +611,5 @@ pub(super) const ROWS: &[Row] = &[
     r("project.search_direction", tr_const!("Search direction of strip and tag adoption"), Project, General, Choice, "").of(SEARCH_DIRECTIONS).setting(),
     r("page.search_direction", tr_const!("Search direction of strip and tag adoption"), Page, General, Choice, "").of(SEARCH_DIRECTIONS),
     r("project.skip_required_accessories", tr_const!("Do not add the required accessories of a part selected for a device"), Project, General, Bool, "").setting(),
+    r("project.max_planning_level", tr_const!("Highest level of detail of a planning object"), Project, General, Integer, "").setting(),
 ];

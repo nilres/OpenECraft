@@ -230,11 +230,9 @@ pub fn light_of(part: &Part) -> (Option<Shared<Photometry>>, Source) {
 /// a bundled catalog goes into the project first.
 pub fn set_part_light(prj: &mut Project, number: &str, light: Option<Photometry>) -> Result<(), String> {
     installation::take_part(prj, number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
-    if !prj.parts.iter().any(|p| p.number == number) {
-        // A part of the generic catalog: the project gets its own copy to change.
-        let part = panel::part_by_number(prj, number).map(std::borrow::Cow::into_owned).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
-        prj.parts.push(part);
-    }
+    // A part of the generic catalog: the project gets its own copy to change, a variant as it
+    // is stored with its bases.
+    crate::parts::copy_with_bases(prj, number, &|n| crate::parts::catalog().iter().find(|p| p.number == n).cloned());
     let part = prj.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
     part.photometry = light.map(Into::into);
     Ok(())

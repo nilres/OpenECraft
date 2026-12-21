@@ -1,0 +1,86 @@
+{
+  "id": "4b49b7198bbe993547f454c7bd8836c2",
+  "name": "Socket outlet",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "socket",
+  "item": {
+    "name": "Socket outlet",
+    "key": "socket",
+    "library": "",
+    "letter": "X",
+    "class": "plug",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": 17, "y": 2},
+            {"x": 16.693333, "y": 4.3293715},
+            {"x": 15.794229, "y": 6.5},
+            {"x": 14.36396, "y": 8.36396},
+            {"x": 12.5, "y": 9.7942295},
+            {"x": 10.329371, "y": 10.693333},
+            {"x": 7.9999995, "y": 11},
+            {"x": 5.6706285, "y": 10.693333},
+            {"x": 3.4999995, "y": 9.794229},
+            {"x": 1.6360393, "y": 8.36396},
+            {"x": 0.20577145, "y": 6.5000005},
+            {"x": -0.6933327, "y": 4.3293724},
+            {"x": -1, "y": 1.9999992}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "SocketOutlet"
+  }
+}

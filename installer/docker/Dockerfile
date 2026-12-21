@@ -56,9 +56,9 @@ WORKDIR /data
 VOLUME /data
 USER openecraft
 
-# Data portal: parts-db.sqlite and parts-db.sqlite.access.json in /data. The settings
-# come from the configuration file below (mount your own there, or give options on the
-# command line: `docker run … openecraft-parts-server --install-catalogs all`); the
+# Data portal: parts-db.sqlite, parts-db.access.json and the parts folders parts-db.parts/
+# in /data. The settings come from the configuration file below (mount your own there, or
+# give options on the command line: `docker run … openecraft-parts-server --install-catalogs all`); the
 # administrator token is read from OPENECRAFT_TOKEN, the legal notice of the operator
 # shown by the web page from the variables OPENECRAFT_LEGAL_… (docs/parts-server.md).
 # openecraft-cli beside the server imports the EDZ files uploaded on the web page.
