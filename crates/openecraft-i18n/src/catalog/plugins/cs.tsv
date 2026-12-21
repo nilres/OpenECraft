@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Měděná přípojnice potřebuje alespo
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
 A new page type needs the built-in type it is based on: {}	Nový typ stránky potřebuje vestavěný typ, ze kterého vychází: {}
-A page named {} already exists	Stránka s názvem {} již existuje
-A page needs a name	Stránka musí mít název
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje

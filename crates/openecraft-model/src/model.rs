@@ -122,7 +122,8 @@ pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
 pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
-/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// The newest file format this version reads and writes: 2026.12.20 (0.1.7, the counted format 11
+/// of its development builds named after the release) holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
@@ -139,12 +140,12 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 ///
-/// The one place that names the format of the unreleased work: 11, the last counted format,
-/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
-/// `docs/releasing.md`); a format raised after that release is named after the date of the
-/// change that raises it until its own release renames it. Development builds thus write a
-/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
+/// The one place that names the format of the unreleased work: the format of the last release
+/// until a change needs a new one, which is named after the date of that change until its own
+/// release renames it after the release's date (`docs/releasing.md`). Development builds thus
+/// write a format every later release reads (as older, upgraded with a backup) and no earlier
+/// one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -4090,9 +4091,11 @@ impl Project {
         let refined = self.preplanning.newest_format();
         // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
         // The builds before read no rows of built-in properties and would show their values empty (#1211).
         let builtin_rows = self.property_rows.any_prop(|p| p.0 < 1 << 16);
-        if tags || linked || buses || refined || part_refs || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if tags || linked || buses || refined || part_refs || variants || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));

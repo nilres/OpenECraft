@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Пр
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A page named {} already exists	Лист с именем {} уже существует
+A page needs a name	Странице нужно имя
 A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Вспомогательное средство проектирования, а не проверка по стандарту: поддерживаемая освещённость помещения по светораспределениям его светильников и свету, отражаемому его поверхностями и мебелью, без дневного света

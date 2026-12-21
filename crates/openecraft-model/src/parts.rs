@@ -5,6 +5,7 @@
 use crate::model::Project;
 use crate::symbols::{self, Func};
 pub use openecraft_parts::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
@@ -174,6 +175,10 @@ fn ensure_with(prj: &mut Project, db: &PartsDb, number: &str, seen: &mut Vec<Str
     for c in &part.components {
         ensure_with(prj, db, &c.number, seen);
     }
+    // A variant needs its base to be resolved (roadmap 2.22).
+    if !part.variant_of.is_empty() {
+        ensure_with(prj, db, &part.variant_of, seen);
+    }
 }
 
 /// Adds `count` units of a part to a device; the part is copied from the database
@@ -206,7 +211,7 @@ pub fn replace_device_part(prj:&mut Project,tag:&str,old:&str,new:&str) {
 /// designations stay. A row of `new` already there gets the quantity of the replaced one added.
 /// The part is copied into the project; with `required`, its required accessories come with it (roadmap 2.22).
 pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     if !prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| r.number == old)) {
         return Err(openecraft_i18n::tr_fmt!("{} has no part {}", tag, old));
     }
@@ -223,7 +228,7 @@ pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: 
 /// Replaces the part of the row `id` of device `tag` by `new`, as [`replace_part`] does for the
 /// rows of a part number: the row keeps its id, place, quantity and accessories (roadmap 2.22).
 pub fn replace_row(prj: &mut Project, db: &PartsDb, tag: &str, id: u64, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     let old = prj.devices.get(tag).and_then(|d| d.parts.iter().find(|r| r.id == id && id != 0)).map(|r| r.number.clone());
     let old = old.ok_or_else(|| openecraft_i18n::tr_fmt!("{} has no part {}", tag, id))?;
     if old == new {
@@ -526,21 +531,29 @@ fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> st
 
 // ---------------------------------------------------------------------- accessories
 
-/// A part from the project, the database or the built-in catalog.
-pub fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
+/// A part from the project, the database or the built-in catalog, a variant with the fields of its
+/// base filled in (roadmap 2.22, [`variant::resolve`]).
+pub fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<Cow<'a, Part>> {
+    let find = |n: &str| stored_part(prj, db, n);
+    find(number).map(|p| variant::resolve(p, &find))
+}
+
+/// A part as it is stored in the project, the database or the built-in catalog: a variant holds
+/// only what differs from its base ([`find_part`] resolves it).
+pub fn stored_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 
 /// The parts a device uses, resolved (unknown numbers are left out).
-pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<&'a Part> {
+pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| find_part(prj, db, &r.number)).collect()).unwrap_or_default()
 }
 
 /// The part of the device that accessory `number` is attached to: the first of its
 /// other parts it fits.
-pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, number: &str) -> Option<&'a Part> {
+pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, number: &str) -> Option<Cow<'a, Part>> {
     let acc = find_part(prj, db, number)?;
-    device_parts(prj, db, tag).into_iter().find(|main| accessory::fits(acc, main))
+    device_parts(prj, db, tag).into_iter().find(|main| accessory::fits(&acc, main))
 }
 
 /// Accessories of a device's parts that can still be added: from the database, the
@@ -577,7 +590,7 @@ pub fn add_accessory(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
         None => return Err(openecraft_i18n::tr_fmt!("{} fits none of the parts of {}", number, tag)),
     };
     if !prj.parts.iter().any(|p| p.number == number) {
-        if let Some(p) = find_part(prj, Some(db), number).cloned() {
+        if let Some(p) = stored_part(prj, Some(db), number).cloned() {
             prj.parts.push(p);
         }
     }
@@ -591,7 +604,9 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (tag, data) in &prj.devices {
         for r in &data.parts {
-            let Some(acc) = prj.parts.iter().find(|p| p.number == r.number && p.accessory) else { continue };
+            // A variant of an accessory is an accessory (roadmap 2.22).
+            let stored = |n: &str| prj.parts.iter().find(|p| p.number == n);
+            let Some(acc) = stored(&r.number).map(|p| variant::resolve(p, &stored)).filter(|p| p.accessory) else { continue };
             if attached_to(prj, None, tag, &acc.number).is_none() {
                 out.push((tag.clone(), acc.number.clone()));
             }
@@ -854,7 +869,7 @@ pub fn main_part<'a>(prj: &'a Project, db: Option<&PartsDb>, tag: &str) -> Optio
 /// function templates ([`apply_designations`]). The part is copied into the project. With
 /// `required`, the part's required accessories it lacks are added to it.
 pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, required: bool) -> Result<Selection, String> {
-    let part = find_part(prj, Some(db), number).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
+    let part = find_part(prj, Some(db), number).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
     if part.accessory {
         return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", number));
     }

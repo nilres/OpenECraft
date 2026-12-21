@@ -175,3 +175,44 @@ fn a_project_outside_a_folder_takes_the_rows_but_leaves_no_notes_for_a_later_sav
     drop(o);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_newer_item_is_offered_with_its_diff_and_nothing_is_taken_without_apply() {
+    let (original, copy, dir) = pair("diff");
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X 2");
+    drop(c);
+    let mut o = open(&original, || 2_000_000);
+    let before = o.prj.clone();
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
+    assert!(d.has_newer());
+    // The first row newer in the source is shown with the fields it changes.
+    let (shown, fields) = d.shown.clone().unwrap();
+    assert_eq!(shown, "symbol:user:x");
+    let fields = fields.unwrap();
+    assert!(fields.iter().any(|f| f.path == "name" && f.before == Some(serde_json::json!("user:x")) && f.after == Some(serde_json::json!("X 2"))), "{fields:?}");
+    d.show(None);
+    assert!(d.shown.is_none());
+    d.show(Some("symbol:user:x"));
+    assert!(d.shown.is_some());
+    assert_eq!(o.prj, before, "the dialog takes nothing before Apply");
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn only_a_master_this_user_trusted_is_read_when_a_project_opens() {
+    let mut trust = MasterTrust::default();
+    assert_eq!(trust.may_read(None), None);
+    assert_eq!(trust.asking, None, "a project without a master asks for nothing");
+    let foreign = r"\\foreign-host\share\library";
+    assert_eq!(trust.may_read(Some(foreign)), None, "a master named only by the project is not read");
+    assert_eq!(trust.asking.as_deref(), Some(foreign), "it is asked for, by its folder");
+    trust.trust("  ");
+    assert!(trust.trusted.is_empty(), "an empty folder is not trusted");
+    trust.trust(foreign);
+    assert_eq!(trust.asking, None);
+    assert_eq!(trust.may_read(Some(foreign)).as_deref(), Some(foreign), "a checked master is read");
+    assert_eq!(trust.may_read(Some(r"\\foreign-host\share")), None, "only the exact folder trusted");
+    assert_eq!(trust.asking.as_deref(), Some(r"\\foreign-host\share"));
+}

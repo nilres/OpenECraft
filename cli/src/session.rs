@@ -214,7 +214,7 @@ impl Session {
     }
 
     /// Whether the project is a project folder (its path is a manifest).
-    fn is_folder(&self) -> bool {
+    pub(crate) fn is_folder(&self) -> bool {
         self.path.as_deref().is_some_and(layout::is_manifest)
     }
 

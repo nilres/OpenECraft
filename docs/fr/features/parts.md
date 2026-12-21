@@ -75,6 +75,12 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
   d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
   lui-même par ses ensembles.
+- **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
+  *Portail de données*, `variant_of` dans les données de l'article). Il n'enregistre que ce
+  qui diffère : chaque champ qu'il laisse vide, à zéro ou sans entrée prend à la lecture la
+  valeur de son article de base, le long d'une chaîne de variantes. Une variante ne peut pas
+  vider à nouveau un champ. Choisir une variante apporte son article de base dans le
+  projet ; la vérification `variant_cycle` signale un article qui est une variante de lui-même.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

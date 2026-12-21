@@ -926,9 +926,15 @@ pub fn item_of_file(rel: &str, content: &[u8]) -> Option<Item> {
 /// would hold them. The entries whose key is empty, repeated or gives the file name of another
 /// entry are not listed but named in [`Items::skipped`].
 pub fn items(prj: &Project) -> Result<Items, String> {
+    items_of(&files(prj)?)
+}
+
+/// The files a project folder writes for the library kinds of the project: its library files
+/// ([`extract`]) and the records that keep entries in them.
+pub fn files(prj: &Project) -> Result<Files, String> {
     let mut files = crate::storage::split_only(prj, &record_fields())?;
     extract(&mut files)?;
-    items_of(&files)
+    Ok(files)
 }
 
 /// The names of the library kinds.

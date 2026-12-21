@@ -42,6 +42,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   y lo que sigue a un cambio (las páginas de informe que siguen al proyecto, los archivos de una
   carpeta de proyecto, en el editor el análisis y el dibujo) sigue una vez, tras el último comando.
   Si un comando falla, se revierte todo el lote y el error indica el paso, contado desde 0.
+  `--dry_run` no cambia nada: los comandos se ejecutan en una copia, y la respuesta añade
+  `changes`, los cambios de cada objeto tal como los lista `compare_projects` (añadido, eliminado,
+  cambiado con la propiedad y sus valores antiguo y nuevo).
 - **Ejecuciones sin supervisión:** `run_script` ejecuta los mismos pasos en varios proyectos
   uno tras otro: `--files "a.oec;b.oecproj"` o `--folder <carpeta>` (con sus subcarpetas) los
   elige, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -50,7 +53,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `export`; `{project}` en un valor es el nombre de archivo del proyecto sin su extensión
   (`"path": "out/{project}.pdf"`). Cada proyecto se abre en una sesión propia, los pasos se
   ejecutan en él y se vuelve a escribir; `--dry_run` no escribe ningún proyecto (tampoco una
-  carpeta de proyecto) y rechaza `save_project`. La respuesta tiene un resultado por proyecto
+  carpeta de proyecto), rechaza `save_project` y lista en el resultado de cada proyecto lo que
+  cambiarían los pasos (`changes`, como en `batch`). La respuesta tiene un resultado por proyecto
   (`ok`, las respuestas de los pasos y, en caso de fallo, el error, su `code` y el `step`,
   contado desde 0, `write` para la escritura del proyecto, o ninguno si el proyecto no se abrió)
   y su registro, que `--output <carpeta>` también escribe como `<archivo de proyecto>.log`, bajo
@@ -76,7 +80,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
   El mismo consentimiento hace falta cuando un proyecto de los formatos de archivo 8 a 10
-  necesita el formato 11 (números de conexión, conexiones planificadas, colocaciones adicionales
+  necesita el formato 2026.12.20 (números de conexión, conexiones planificadas, colocaciones adicionales
   o funciones auxiliares de un dispositivo, mensajes aceptados por los objetos de su hallazgo),
   que OpenECraft 0.1.6 y anteriores no pueden abrir. Un proyecto que esta sesión guardó primero
   se escribe sin él. Los formatos posteriores al 11 llevan la fecha de su versión: las respuestas
@@ -641,7 +645,7 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene; no lee ni escribe archivos para el agente. También dirige el editor:
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos); no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
 posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
 en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el
