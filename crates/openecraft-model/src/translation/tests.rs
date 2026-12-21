@@ -119,3 +119,20 @@ fn suggestions_match_the_typed_text_in_both_dictionaries_beginnings_first() {
         assert_eq!(take(&mut taken, &all[0]), 0);
     });
 }
+
+#[test]
+fn a_longer_typed_text_is_matched_among_the_lines_the_shorter_one_found() {
+    let mut prj = project();
+    set(&mut prj, "Main motor", "de", "Hauptmotor");
+    set(&mut prj, "Pump 1", "de", "Pumpe 1");
+    let system = dictionary_from_csv("en;de\nMotor cover;Motorhaube\nValve;Ventil\n").unwrap();
+    with_system_dictionary(system, || {
+        let (all, lines) = suggestions_within(&prj, "mo", 10, None);
+        assert_eq!(lines, ["Main motor", "Motor", "Motor cover"], "the lines of both dictionaries that match, without the others");
+        assert_eq!(all, suggestions(&prj, "mo", 10));
+        let (narrow, fewer) = suggestions_within(&prj, "motor c", 10, Some(lines.as_slice()));
+        assert_eq!(narrow, suggestions(&prj, "motor c", 10), "the same as a search of the whole dictionaries");
+        assert_eq!(fewer, ["Motor cover"]);
+        assert!(suggestions_within(&prj, "pump", 10, Some(lines.as_slice())).0.is_empty(), "only the lines given are read");
+    });
+}

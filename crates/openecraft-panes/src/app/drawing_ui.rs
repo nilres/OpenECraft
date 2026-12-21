@@ -347,7 +347,7 @@ pub fn valign_title(v: VAnchor) -> &'static str {
 /// Properties of a free text: content with placeholders, height, rotation,
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
-pub fn text_properties(ui: &mut egui::Ui, prj: &Project, t: &mut TextItem, names: &[String]) -> Option<translation::Suggestion> {
+pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut TextItem, names: &[String]) -> Option<translation::Suggestion> {
     ui.label(RichText::new(if t.path_function { tr("Path function text") } else { tr("Text") }).strong());
     let r = ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
     let chosen = super::languages_ui::suggestion_popup(&r, prj, &t.text).map(|(text, chosen)| {

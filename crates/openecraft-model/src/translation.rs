@@ -318,20 +318,39 @@ pub struct Suggestion {
 /// target language: those that begin with it first, then those that contain it, each sorted. At most `limit`. A
 /// line both have gets the translations of both, the project's winning.
 pub fn suggestions(prj: &Project, typed: &str, limit: usize) -> Vec<Suggestion> {
+    suggestions_within(prj, typed, limit, None).0
+}
+
+/// [`suggestions`] among the lines `within` alone when given: the lines an earlier typed text that `typed` contains
+/// matched, so that a longer text does not read the whole dictionaries again. Also gives the lines of both
+/// dictionaries that match `typed`, for the next call.
+pub fn suggestions_within(prj: &Project, typed: &str, limit: usize, within: Option<&[String]>) -> (Vec<Suggestion>, Vec<String>) {
     let typed = typed.trim().to_lowercase();
     if typed.is_empty() {
-        return Vec::new();
+        return (Vec::new(), Vec::new());
     }
+    let matches = |l: &&String| l.to_lowercase().contains(&typed);
     let langs = &prj.languages;
+    let mut lines: Vec<String> = Vec::new();
     let mut found: BTreeMap<String, Suggestion> = BTreeMap::new();
-    for line in langs.dictionary.keys().filter(|l| l.to_lowercase().contains(&typed)) {
+    let project: Vec<&String> = match within {
+        Some(w) => w.iter().filter(|l| langs.dictionary.contains_key(l.as_str())).collect(),
+        None => langs.dictionary.keys().collect(),
+    };
+    for line in project.into_iter().filter(matches) {
+        lines.push(line.clone());
         let translations: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), langs.lookup(line, t)?.to_string()))).collect();
         if !translations.is_empty() {
             found.insert(line.clone(), Suggestion { text: line.clone(), translations, system: false });
         }
     }
     with_system(|dict| {
-        for line in dict.keys().filter(|l| l.to_lowercase().contains(&typed)) {
+        let system: Vec<&String> = match within {
+            Some(w) => w.iter().filter(|l| dict.contains_key(l.as_str())).collect(),
+            None => dict.keys().collect(),
+        };
+        for line in system.into_iter().filter(matches) {
+            lines.push(line.clone());
             let more: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), suggestion(dict, line, &langs.source, t)?))).collect();
             if more.is_empty() {
                 continue;
@@ -342,10 +361,12 @@ pub fn suggestions(prj: &Project, typed: &str, limit: usize) -> Vec<Suggestion> 
             }
         }
     });
+    lines.sort();
+    lines.dedup();
     let (mut out, contains): (Vec<Suggestion>, Vec<Suggestion>) = found.into_values().partition(|s| s.text.to_lowercase().starts_with(&typed));
     out.extend(contains);
     out.truncate(limit);
-    out
+    (out, lines)
 }
 
 /// Puts the translations of a chosen [`Suggestion`] into the project dictionary where the line has none in that
