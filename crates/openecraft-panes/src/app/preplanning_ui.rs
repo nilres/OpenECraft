@@ -372,17 +372,22 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
                     s.location = unsigned(&t);
                 }
                 ui.end_row();
+                ui.label(tr("Level of detail"));
+                ui.label(s.level.to_string());
+                ui.end_row();
             });
         });
         ui.add_space(6.0);
         openecraft_ui::ui_kit::card(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("pp_devices").auto_shrink([false, true]).show(ui, |ui| {
-                egui::Grid::new("pp_dev").striped(true).num_columns(9).spacing([6.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
+                egui::Grid::new("pp_dev").striped(true).num_columns(11).spacing([6.0, 3.0]).show(ui, |ui| {
+                    for h in [tr("Planning object"), tr("Level of detail"), tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
                     for (i, d) in s.devices.iter_mut().enumerate() {
+                        ui.label(pp::kind_title(d.object));
+                        ui.label(d.level.to_string());
                         for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
                             if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
                                 *field = trimmed(&t);

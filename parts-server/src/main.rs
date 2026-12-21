@@ -5,7 +5,7 @@
 //!
 //! ```text
 //! openecraft-parts-server --bind 0.0.0.0:8090 --data parts-db.sqlite --token <secret>
-//! openecraft-parts-server --storage json --data parts-db.json
+//! openecraft-parts-server --storage json --data parts-db.json --parts parts
 //! openecraft-parts-server --install-catalogs all
 //! openecraft-parts-server --config parts-server.toml
 //! ```
@@ -46,7 +46,12 @@ fn fail(msg: String) -> ! {
 
 fn migrate(from: &std::path::Path, kind: StorageKind, to: &std::path::Path) {
     use storage::open_backend;
-    let source = open_backend(StorageKind::resolve(None, from), from).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", from.display())));
+    let mut source = open_backend(StorageKind::resolve(None, from), from).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", from.display())));
+    // A database whose parts are in parts folders gives them from there.
+    let parts = from.with_extension("parts");
+    if parts.join(storage::catalog_folders::MARKER).is_file() {
+        source = Box::new(storage::catalog_folders::FolderBackend::open(source, &parts).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", parts.display()))));
+    }
     let mut target = open_backend(kind, to).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", to.display())));
     if target.revision() != 0 {
         fail(format!("{} is not empty: migrate into a new database", to.display()));
@@ -113,7 +118,14 @@ async fn main() {
     if let Some(from) = &args.migrate_from {
         migrate(from, kind, &args.data);
     }
-    let mut store = Store::open(kind, &args.data).unwrap_or_else(|e| fail(format!("cannot open parts database: {e}")));
+    let started = std::time::Instant::now();
+    let mut store = Store::open_with_parts(kind, &args.data, Some(&args.parts)).unwrap_or_else(|e| fail(format!("cannot open parts database: {e}")));
+    log::info!("parts database opened in {:.1} s", started.elapsed().as_secs_f64());
+    match store.reindex() {
+        Ok(0) => {}
+        Ok(n) => log::info!("{n} part files changed outside the server: read again, with a history entry each"),
+        Err(e) => log::warn!("part files not read again: {e}"),
+    }
     if let Some(name) = &args.admin_user {
         add_admin(&mut store, name);
     }

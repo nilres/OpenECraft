@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
   Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
   Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
-  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert),
+  und `ops`, die typisierten Operationen des Rückgängig-Schritts, den der Stapel aufzeichnen würde,
+  wie das Operationsjournal sie schreibt (`op_count` zählt sie). Über 1.000 Änderungen oder
+  Operationen entfällt eine Liste und nur die Anzahlen bleiben (`changes_limited`, `ops_limited`).
 - **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
   die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
   Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt
@@ -291,6 +294,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Verlauf eines Projektordners:** `project_history` listet die in `history/`
+  gespeicherten Operationen in der Reihenfolge, in der sie entstanden, jede Änderung mit
+  Zeit (UTC), Client, Sitzung, Oberfläche, Befehl und Operationen (eine kleine Operation
+  ganz, ein erstelltes, gelöschtes oder ersetztes Objekt mit seiner Art und den IDs, die
+  sie betrifft). `--object <id>`, `--client`, `--session`, `--front_end`, `--command`,
+  `--since` und `--until` (UTC, `2026-12-03` oder `2026-12-03T14:05`, das Ende
+  eingeschlossen) filtern ihn; `--limit` gibt die neuesten passenden Änderungen (200, `0`
+  für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
+  dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
+  `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
@@ -712,6 +725,7 @@ Text), und ein Plugin nennt ihn in seiner Antwort (`"code"`, siehe
 | `out_of_range` | 14 | ein Wert außerhalb seines Bereichs |
 | `needs_upgrade` | 15 | die Datei oder das Plugin wurde für eine neuere Version geschrieben |
 | `cancelled` | 16 | angehalten, bevor es fertig war: ein Plugin, das nicht rechtzeitig antwortete, eine Anfrage, die der Benutzer des Editors anhielt |
+| `conflict` | 17 | die Änderung erzeugt eine Meldung einer Art, die das Prüfschema auf Fehler verhindern setzt (`set_message_type`) |
 
 `OPENECRAFT_LOG` nennt eine Protokolldatei der Kommandozeile und des MCP-Servers: Sie erhält
 Namen und Code jedes fehlgeschlagenen Befehls und die Panics (auch fehlgeschlagene

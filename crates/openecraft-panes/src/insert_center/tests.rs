@@ -20,7 +20,7 @@ fn path_of(nodes: &[CatalogNode], entry: &Entry) -> Option<Vec<String>> {
 }
 
 fn no_parts() -> PartsDb {
-    PartsDb { parts: vec![] }
+    PartsDb::new(vec![])
 }
 
 fn user_project() -> Project {
@@ -269,7 +269,7 @@ fn favorite_keys_still_resolve() {
 fn catalog_scrolling_reuses_groups_and_edits_refresh_search_results() {
     use openecraft_core::{parts::Part, symlib::UserSymbol};
     let mut prj = Project::default();
-    let mut db = PartsDb { parts: vec![] };
+    let mut db = PartsDb::new(vec![]);
     prj.symbols.push(UserSymbol { key: "user:scroll".into(), name: "Scroll relay".into(), library: "Scroll library".into(), ..Default::default() });
     let mut center = InsertCenter { query: "Scroll".into(), ..Default::default() };
     let mut cache = CatalogCache::default();
@@ -289,7 +289,7 @@ fn catalog_scrolling_reuses_groups_and_edits_refresh_search_results() {
     prj.parts.push(Part { number: "local".into(), ..Default::default() });
     let local = cache.get(&prj, &db, &center);
     assert!(!Arc::ptr_eq(&local, &renamed));
-    db.parts.push(Part { number: "global".into(), ..Default::default() });
+    db.push(Part { number: "global".into(), ..Default::default() });
     let catalog = cache.get(&prj, &db, &center);
     assert!(!Arc::ptr_eq(&catalog, &local));
     openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || {
@@ -304,7 +304,7 @@ fn unplaced_results_are_reused_and_invalidated_by_edits_undo_replacement_and_cat
     use openecraft_core::{history::History, model::potentials::PotentialDef};
     let mut prj = Project::default();
     let mut history = History::new(&prj);
-    let mut db = PartsDb { parts: vec![] };
+    let mut db = PartsDb::new(vec![]);
     let mut cache = UnplacedCache::default();
     let original = cache.get(&prj, &db, history.rev).to_vec();
     let allocation = cache.entries.as_ptr();
@@ -324,7 +324,7 @@ fn unplaced_results_are_reused_and_invalidated_by_edits_undo_replacement_and_cat
     });
     commit(&mut history, &prj);
     assert!(!cache.get(&prj, &db, history.rev).iter().any(|u| u.tag == "-K99"));
-    db.parts.push(openecraft_core::parts::Part {
+    db.push(openecraft_core::parts::Part {
         number: "catalog-relay".into(),
         functions: vec![openecraft_core::parts::FunctionTemplate::new(openecraft_core::parts::FnKind::No, "13 14")],
         ..Default::default()
@@ -363,11 +363,11 @@ fn card_variants_form_one_loose_entry_or_one_catalog_device() {
     }
     p.symbols.push(UserSymbol { key: "user:ema:EL1008:4:0".into(), ..Default::default() });
     part.eplan_variants.push(serde_json::json!({"symbol":{"key":"user:ema:EL1008:4:0"}}).into());
-    let mut db = PartsDb { parts: vec![] };
+    let mut db = PartsDb::new(vec![]);
     let loose = listed_user_symbols(&p, &db);
     assert_eq!(loose.len(), 1);
     assert_eq!(loose[0].key, "user:ema:EL1008:1:0");
-    db.parts.push(part);
+    db.push(part);
     assert!(listed_user_symbols(&p, &db).is_empty());
 }
 
@@ -431,7 +431,7 @@ fn search_finds_abbreviations_and_synonyms() {
     assert!(ic.matches(&["Leitungsschutzschalter B16", "Hager"]));
     // The built-in symbols are found by their abbreviations too.
     ic.query = "RCD".into();
-    let nodes = symbol_tree(&Project::default(), &PartsDb { parts: vec![] }, &ic);
+    let nodes = symbol_tree(&Project::default(), &PartsDb::new(vec![]), &ic);
     assert!(nodes.iter().flat_map(entries).any(|e| e == Entry::Symbol("rcd4".into())));
 }
 

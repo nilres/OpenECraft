@@ -342,6 +342,9 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 }));
     let ids: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().rev().take(5).map(|i| i.id).collect();
     c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" }));
+    c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": 300, "y": 60 }));
+    c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands", "update": true }));
+    c.step("update_panel_macro", json!({ "macro": "Cable entry 5 x M25" }));
     c.step("group_panel_items", json!({ "enclosure": "+CAB1", "ids": ids }));
     // Cable glands.
     c.step("set_auto_glands", json!({ "on": false }));
@@ -503,4 +506,30 @@ fn an_accessory_variant_takes_the_faces_of_its_base() {
     s.project_mut().unwrap().parts.push(Part { number: "X.HANDLE".into(), variant_of: "GEN.HANDLE-SWING".into(), ..Default::default() });
     let err = run(&mut s, "place_accessory", json!({ "enclosure": "+CAB1", "part": "X.HANDLE", "face": "roof" })).unwrap_err();
     assert!(err.contains("cannot be mounted"), "{err}");
+}
+
+#[test]
+fn saving_or_updating_a_panel_macro_updates_its_placements() {
+    let mut s = demo();
+    let r = run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 })).unwrap();
+    let ids: Vec<u64> = r["items"].as_array().unwrap().iter().map(|i| i["id"].as_u64().unwrap()).collect();
+    run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" })).unwrap();
+    for x in [300, 400] {
+        run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": x, "y": 60 })).unwrap();
+    }
+    let members = |s: &mut Session| {
+        let e = &s.project().unwrap().layout.enclosures[0];
+        e.groups.iter().filter(|g| g.source == "Two glands").map(|g| e.items.iter().filter(|i| i.group == g.id).count()).collect::<Vec<_>>()
+    };
+    // Saved again with a third gland: offered, then taken.
+    let offered = run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands" })).unwrap();
+    assert_eq!((offered["placements"].as_u64(), offered["updated"].as_u64()), (Some(2), Some(0)), "{offered}");
+    assert_eq!(members(&mut s), [2, 2]);
+    let taken = run(&mut s, "update_panel_macro", json!({ "macro": "Two glands" })).unwrap();
+    assert_eq!(taken, json!({ "macro": "Two glands", "updated": 2, "enclosures": ["+CAB1"] }));
+    assert_eq!(members(&mut s), [3, 3]);
+    let saved = run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..1], "name": "Two glands", "update": true })).unwrap();
+    assert_eq!(saved["updated"], 2, "{saved}");
+    assert_eq!(members(&mut s), [1, 1]);
+    assert!(run(&mut s, "update_panel_macro", json!({ "macro": "Nothing" })).unwrap_err().contains("Nothing"));
 }

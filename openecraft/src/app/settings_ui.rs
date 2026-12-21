@@ -1038,7 +1038,7 @@ impl App {
         if self.settings.confirm_parts_reset {
             let mut answer = None;
             ui_kit::card(ui, |ui| {
-                ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", self.parts_db.parts.len()));
+                ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", self.parts_db.len()));
                 ui.horizontal(|ui| {
                     if ui.button(tr("Reset database")).clicked() {
                         answer = Some(true);

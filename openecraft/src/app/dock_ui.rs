@@ -441,7 +441,8 @@ impl App {
             }
             T::Integration => self.integration_pane(ui),
             T::Languages => {
-                let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, ui);
+                let translators: Vec<_> = self.plugins.translators().cloned().collect();
+                let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, &translators, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(csv) = out.csv {
                     self.export(&ctx, "dictionary.csv".into(), ("CSV", "csv"), csv);

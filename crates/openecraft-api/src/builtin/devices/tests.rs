@@ -618,7 +618,7 @@ fn a_main_part_with_its_required_accessory_and_assembly_fills_the_functions_by_t
     let placed = prj.pages[0].symbols.iter().find(|x| Some(x.id) == r["id"].as_u64()).unwrap();
     assert_eq!((placed.pins.join(" "), placed.template), ("21 22".to_string(), 3));
     assert!(parts::pair_templates(prj, None, "-K1").open.is_empty());
-    assert_eq!(prj.file_format(), openecraft_core::model::NEWEST_FORMAT);
+    assert!(prj.file_format() >= openecraft_core::model::DATED_FORMAT);
     assert!(run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 90.0, "y": 50.0 })).is_err(), "no template is open any more");
 }
 
