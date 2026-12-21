@@ -328,13 +328,6 @@ pub fn peek_path(path: &std::path::Path) -> Result<(Project, archive::Conversion
 }
 
 fn read(path: &std::path::Path, remember: bool) -> Result<(Project, archive::Conversion, bool), String> {
-    let (mut project, conversion, archive) = read_files(path, remember)?;
-    // Files before the core rows of the cables (plan 2.29, PR 2) get them from their wires.
-    crate::line::migrate(&mut project);
-    Ok((project, conversion, archive))
-}
-
-fn read_files(path: &std::path::Path, remember: bool) -> Result<(Project, archive::Conversion, bool), String> {
     if is_split_index(path) {
         let Loaded { project, conversion, .. } = FolderStore::open(path)?.load()?;
         return Ok((project, conversion, false));
