@@ -147,9 +147,14 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
   verschärfen (Spannungsfall, Abschaltzeiten, Mindestquerschnitte, Lastreserve,
   Unsymmetrie der Außenleiter, volle Selektivität, Schirmung, Überspannungsschutz) und
   Prüfungen der Form „jedes Element eines Geltungsbereichs (Projekt, Seiten,
-  Betriebsmittel, Artikel, Kabel, Verbindungen, Potenziale), das diese Bedingungen
+  Betriebsmittel, Artikel, Kabel, Verbindungen, Potenziale, Gehäuse), das diese Bedingungen
   erfüllt, muss diese erfüllen“ hinzufügen; Auswertung *Prüfung gegen Regelwerke*;
-  alle Ergebnisse sind Teil der Projektprüfung.
+  alle Ergebnisse sind Teil der Projektprüfung. Ein Gehäuse bietet seine Maße, seinen
+  Artikel mit den technischen Daten, das Feldraster seiner Felder (Zählerplätze,
+  Zählerbefestigungen, Reserve- und Steuerplätze, Teilungseinheiten,
+  Anschlussraum APZ, Raum für Zusatzanwendungen, Netzsysteme) und den Netzbetreiber des
+  Projekts, sodass auch die Regeln, die ein Netzbetreiber für Zählerschränke ergänzt,
+  eine Regelwerksdatei sind (Beispiel: `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Prüfprotokoll
 
