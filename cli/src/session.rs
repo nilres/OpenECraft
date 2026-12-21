@@ -214,7 +214,7 @@ impl Session {
     }
 
     /// Whether the project is a project folder (its path is a manifest).
-    fn is_folder(&self) -> bool {
+    pub(crate) fn is_folder(&self) -> bool {
         self.path.as_deref().is_some_and(layout::is_manifest)
     }
 
@@ -292,6 +292,8 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
+        // Files before the core rows of the cables (plan 2.29, PR 2) get them from their wires, as in the editor's session.
+        openecraft_core::line::migrate(&mut prj);
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
@@ -804,11 +806,14 @@ impl Session {
         manifest.parent().map(Path::to_path_buf)
     }
 
-    /// What the check of the history of the open project folder finds
-    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    /// What the check of the history of the open project folder finds: the library items
+    /// (`LibraryHistory::check`) and the segments of its history that fail their hash chain (`journal_history::check`).
     pub fn history_check(&self) -> Vec<String> {
-        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
-        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
+        let (Some(history), Some(prj), Some(dir)) = (self.library_history(), self.project.as_ref(), self.folder()) else { return Vec::new() };
+        let mut notes = openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default();
+        let broken = openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, &dir);
+        notes.extend(broken.iter().map(|b| tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", b.segment())));
+        notes
     }
 
     /// Adds a warning to the answer of the tool that runs.
@@ -912,6 +917,58 @@ impl Session {
             h.join_last();
         }
         Ok(values)
+    }
+
+    /// Runs a sandboxed JavaScript program (`run_code`) inside one [`openecraft_api::DynamicBatch`]
+    /// with per-command allowlist (`OPENECRAFT_MCP_TOOLS`) and path confinement (`OPENECRAFT_MCP_ROOT`).
+    pub fn run_code(&mut self, code: &str, dry_run: bool) -> Result<serde_json::Value, String> {
+        let dry_run = dry_run || self.dry_run;
+        let sync_ids = self.is_folder();
+        let offer = crate::mcp::offer_of(self);
+        let root = self.mcp_root.clone();
+        let tools = openecraft_assistant::host::project_tools(&self.plugins);
+        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
+        let before = h.state();
+        let mut batch = openecraft_api::DynamicBatch::begin(h, prj, self.origin, sync_ids, false);
+        let mut confine = |prj: &openecraft_core::model::Project, name: &str, args: &mut serde_json::Map<String, serde_json::Value>| -> Result<(), String> {
+            if let Some(r) = &root {
+                crate::mcp::confine_call(r, Some(prj), name, args)?;
+            }
+            Ok(())
+        };
+        let ran = openecraft_assistant::codemode::run_in_batch(
+            code,
+            dry_run,
+            &self.plugins,
+            &tools,
+            &offer,
+            &mut batch,
+            false,
+            &mut confine,
+            &|| false,
+        );
+        let value = match ran {
+            Ok((value, true)) => {
+                batch.commit(openecraft_api::output::RUN_CODE.name);
+                value
+            }
+            Ok((value, false)) => {
+                batch.rollback();
+                return Ok(value);
+            }
+            Err(e) => {
+                batch.rollback();
+                return Err(e);
+            }
+        };
+        let after = self.history.as_ref().map(History::state);
+        if let Err(e) = self.follow_report_blocks() {
+            self.warnings.push(e);
+        }
+        if let Some(h) = self.history.as_mut().filter(|h| after != Some(before) && Some(h.state()) != after) {
+            h.join_last();
+        }
+        Ok(value)
     }
 
     /// Report blocks that follow the project get pages for the rows added or removed: a step of their own, which
@@ -1022,6 +1079,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
     if let Some(h) = history {
         prj.follow_library_ids(h.committed());
         openecraft_core::conndef::follow(prj, h.committed(), None);
+        openecraft_core::line::follow(prj, h.committed(), None);
         openecraft_core::checks::follow(prj, h.committed(), None);
         openecraft_core::model::jumper_links::follow(prj, h.committed(), None);
     }

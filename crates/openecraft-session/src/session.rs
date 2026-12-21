@@ -599,6 +599,7 @@ impl Session {
     /// and the working copy are written before the history starts: no step undoes them.
     pub fn new(mut prj: Project, file_name: Option<String>) -> Session {
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         let tracked = track(file_name.as_deref());
         let working = work(&mut prj, file_name.as_deref(), None);
         let mut copies = CopyNotice::default();
@@ -730,6 +731,7 @@ impl Session {
         }
         let replayed = replay_journal(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), file_name.as_deref(), &mut prj);
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         self.fs = fs;
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
@@ -1725,6 +1727,40 @@ impl Session {
         Ok(values)
     }
 
+    /// Runs an imperative dynamic batch (e.g. `run_code`): commits and flushes to disk only when
+    /// the callback returns `Ok((value, true))`; rolls back cleanly without flushing on `false`
+    /// (`dry_run`) or `Err`.
+    pub fn with_dynamic_batch<T>(
+        &mut self,
+        origin: openecraft_core::engine::Origin,
+        step_name: &str,
+        f: impl FnOnce(&mut openecraft_api::DynamicBatch<'_>) -> Result<(T, bool), String>,
+    ) -> Result<T, String> {
+        self.commit(true);
+        let known = self.prj.open.is_empty();
+        let mut batch = openecraft_api::DynamicBatch::begin(&mut self.history, &mut self.prj.project, origin, true, known);
+        match f(&mut batch) {
+            Ok((value, true)) => {
+                let made = batch.made();
+                let kept = batch.commit(step_name);
+                if made {
+                    self.prj.changed();
+                    self.structure_kept.extend(kept);
+                    self.flush_store();
+                }
+                Ok(value)
+            }
+            Ok((value, false)) => {
+                batch.rollback();
+                Ok(value)
+            }
+            Err(e) => {
+                batch.rollback();
+                Err(e)
+            }
+        }
+    }
+
     /// How many times the project was written to its project folder since the session began: once per change, once
     /// per batch.
     pub fn store_writes(&self) -> u64 {
@@ -1832,6 +1868,8 @@ impl Session {
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             // Definition points follow their wires.
             openecraft_core::conndef::follow(prj, committed, pages);
+            // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+            openecraft_core::line::follow(prj, committed, pages);
             // The accepted messages of what the step deleted go with it.
             openecraft_core::checks::follow(prj, committed, pages);
             // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).

@@ -42,7 +42,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   une seule étape d'annulation, et ce qui suit une modification (les pages de rapport qui suivent le
   projet, les fichiers d'un dossier de projet, dans l'éditeur l'analyse et le dessin) suit une fois,
   après la dernière commande. Si une commande échoue, tout le lot est annulé et l'erreur indique
-  l'étape, comptée à partir de 0.
+  l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
+  copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
+  `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
+  nouvelle valeurs).
+- **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
+  appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
+  et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape
+  d'annulation, et si une commande échoue ou est refusée, tout le programme est annulé. Le programme
+  n'a accès ni aux fichiers, ni au réseau, ni à l'horloge ; chaque appel est vérifié comme un appel
+  isolé (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). La valeur de sa dernière expression est la
+  réponse, avec ce qu'il a écrit avec `console.log`. `--dry_run` annule les modifications et répond
+  avec elles, comme pour `batch`. `describe_tool` montre la signature TypeScript de chaque commande
+  (`tsSignature`).
 - **Exécutions sans surveillance :** `run_script` exécute les mêmes étapes sur plusieurs projets
   l'un après l'autre : `--files "a.oec;b.oecproj"` ou `--folder <dossier>` (avec ses
   sous-dossiers) les choisit, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -51,7 +63,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   compris ; `{project}` dans une valeur est le nom du fichier du projet sans son extension
   (`"path": "out/{project}.pdf"`). Chaque projet est ouvert dans une session à lui, les étapes
   s'y exécutent et il est réécrit ; `--dry_run` n'écrit aucun projet (pas non plus un dossier de
-  projet) et refuse `save_project`. La réponse a un résultat par projet (`ok`, les réponses des
+  projet), refuse `save_project` et liste dans le résultat de chaque projet ce que les étapes
+  modifieraient (`changes`, comme pour `batch`). La réponse a un résultat par projet (`ok`, les réponses des
   étapes et, en cas d'échec, l'erreur, son `code` et le `step`, compté à partir de 0, `write`
   pour la réécriture du projet, ou aucun si le projet ne s'est pas ouvert) et son journal, que
   `--output <dossier>` écrit aussi en `<fichier de projet>.log`, sous son chemin dans
@@ -75,7 +88,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
   le convertir (`upgrade` ; une simulation liste ses modifications).
   Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
-  format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
+  format 2026.12.20 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
   auxiliaires d'un appareil, messages acceptés par les objets de leur constat), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
   pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
   Les formats après 11 portent la date de leur version : les réponses donnent un format
@@ -281,6 +294,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
   archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. L'éditeur le garde à côté de sa fenêtre, si bien que ni l'ouverture ni une modification ne l'attendent : après les modifications écrites dans le dossier au plus une fois par minute et à sa fermeture, toujours le projet tel que les fichiers le contiennent, jamais une modification pas encore écrite ; il lit aussi un dossier à côté de sa fenêtre. La première ouverture après un git checkout ou pull, ou après des modifications que l'éditeur n'a pas gardées, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+- **Historique d'un dossier de projet :** `project_history` liste les opérations
+  conservées dans `history/` dans l'ordre où elles ont été faites, chaque modification
+  avec son heure (UTC), son client, sa session, son interface, sa commande et ses
+  opérations (une petite opération entière, un objet créé, supprimé ou remplacé par son
+  type et les ID qu'elle touche). `--object <id>`, `--client`, `--session`,
+  `--front_end`, `--command`, `--since` et `--until` (UTC, `2026-12-03` ou
+  `2026-12-03T14:05`, la fin incluse) le filtrent ; `--limit` donne les modifications
+  correspondantes les plus récentes (200, `0` pour toutes), `matched` combien
+  correspondaient. `broken` nomme les segments manquants, modifiés après qu'un autre les
+  a suivis ou illisibles, et `check` les signale. Le point d'accès MCP de l'éditeur le
+  propose aussi.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
@@ -650,7 +674,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run` ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
 l'éditeur : `open_page` ouvre une page par nom, par appareil (la page de sa fonction principale)
 ou par position, `close_page` ferme l'onglet d'une page (par défaut la page affichée ; `others` ferme
 plutôt tous les autres onglets, le dernier onglet reste ouvert), `save_project` enregistre le projet

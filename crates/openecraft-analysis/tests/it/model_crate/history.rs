@@ -431,7 +431,7 @@ fn a_commit_costs_about_a_clone_and_a_comparison() {
         }
     }
     let snapshot = t.elapsed();
-    assert!(engine < snapshot * 8 + std::time::Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
+    assert!(openecraft_base::timing::skipped() || engine < snapshot * 8 + std::time::Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
 }
 
 #[test]

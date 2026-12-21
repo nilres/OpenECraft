@@ -445,6 +445,48 @@ fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_
 }
 
 #[test]
+fn the_diff_lists_changed_added_and_removed_fields_by_their_paths() {
+    let before = json!({ "name": "X", "item": { "w": 10, "lines": [{ "to": [0, 1] }, { "to": [2, 3] }], "gone": true } });
+    let after = json!({ "name": "X 2", "item": { "w": 10, "lines": [{ "to": [0, 5] }], "new": "n" } });
+    let fields: Vec<(String, Option<Value>, Option<Value>)> = diff(&before, &after).into_iter().map(|f| (f.path, f.before, f.after)).collect();
+    assert_eq!(
+        fields,
+        vec![
+            ("item.gone".into(), Some(json!(true)), None),
+            ("item.lines[0].to[1]".into(), Some(json!(1)), Some(json!(5))),
+            ("item.lines[1]".into(), Some(json!({ "to": [2, 3] })), None),
+            ("item.new".into(), None, Some(json!("n"))),
+            ("name".into(), Some(json!("X")), Some(json!("X 2"))),
+        ]
+    );
+    assert!(diff(&before, &before).is_empty());
+}
+
+#[test]
+fn a_newer_item_of_the_master_is_offered_with_its_diff_and_a_new_one_with_every_field() {
+    let (p, prj) = pair("diff");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    let mut wc = writer(&p.rec, || 1_000);
+    let mut changed = named(&prj, "X 2");
+    changed.symbols.push(UserSymbol { key: "user:y".into(), name: "Y".into(), ..Default::default() });
+    commit(&p.fs, &p.copy, &prj, &changed, &mut wc);
+
+    let (_, ours, theirs) = sides(&*p.fs, &prj, p.original.parent(), &c_dir).unwrap();
+    let plan = plan(&ours, &theirs);
+    let x = plan.rows.iter().find(|r| r.key == "user:x").unwrap();
+    assert_eq!(x.case, Case::SourceNewer);
+    let fields = item_diff(&ours, &theirs, x).unwrap();
+    assert!(fields.iter().any(|f| f.path == "name" && f.before == Some(json!("X")) && f.after == Some(json!("X 2"))), "{fields:?}");
+    assert!(fields.iter().all(|f| f.before.is_some() && f.after.is_some()), "{fields:?}");
+    let y = plan.rows.iter().find(|r| r.key == "user:y").unwrap();
+    assert_eq!(y.case, Case::New);
+    let fields = item_diff(&ours, &theirs, y).unwrap();
+    assert!(fields.iter().any(|f| f.path == "key" && f.after == Some(json!("user:y"))) && fields.iter().all(|f| f.before.is_none()), "{fields:?}");
+    // The plan and its diff change nothing.
+    assert_eq!(load(&p.fs, &p.original), prj);
+}
+
+#[test]
 fn a_pinned_item_is_never_taken_nor_removed() {
     let a = || vec![rev("aaaa0000", 1, T1, Some("h1"), &["h0"])];
     let pinned = |mut s: Side| {
@@ -492,4 +534,25 @@ fn a_master_update_reaches_the_project_unless_it_is_pinned_and_a_newer_project_c
     assert_eq!(row(&answer, "user:x").unwrap()["case"], "older_in_source", "{answer}");
     assert_eq!(after, newer);
     assert_eq!(load(&p.fs, &p.original).symbols.iter().find(|s| s.key == "user:x").unwrap().name, "Project");
+}
+
+#[test]
+fn following_a_master_takes_only_the_items_newer_in_it() {
+    let a = |id: &str| (id.to_string(), vec![rev("aaaa0000", 1, T1, Some("h1"), &["h0"])]);
+    let theirs = |ids: &[&str]| {
+        let mut s = side(ids.iter().map(|id| item("symbol", id, id, "h1")).collect(), vec![]);
+        for id in ids {
+            let (id, list) = a(id);
+            s.history.items.insert(("symbol".into(), id), history::order(list));
+        }
+        s
+    };
+    // n newer in the source, p pinned, o newer in the project; m only in the source.
+    let mut ours = side(vec![item("symbol", "n", "n", "h0"), item("symbol", "p", "p", "h0"), item("symbol", "o", "o", "h1")], vec![]);
+    ours.history.items.insert(("symbol".into(), "o".into()), history::order(vec![rev("bbbb0000", 1, T2, Some("h1"), &["h0"]), rev("bbbb0000", 2, T3, Some("h2"), &["h1"])]));
+    ours.items[2].hash = "h2".into();
+    ours.pinned.insert(("symbol".into(), "p".into()));
+    let p = plan(&ours, &theirs(&["n", "p", "o", "m"]));
+    let followed: Vec<(&str, Case, bool)> = p.rows.iter().map(|r| (r.key.as_str(), r.case, r.followed())).collect();
+    assert_eq!(followed, vec![("n", Case::SourceNewer, true), ("p", Case::Pinned, false), ("o", Case::OlderInSource, false), ("m", Case::New, false)]);
 }

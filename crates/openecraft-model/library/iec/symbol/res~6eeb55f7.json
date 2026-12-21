@@ -1,0 +1,66 @@
+{
+  "id": "7b41fad208c6b0fc0124479452f11d0e",
+  "name": "Resistor",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "res",
+  "item": {
+    "name": "Resistor",
+    "key": "res",
+    "library": "",
+    "letter": "R",
+    "class": "resistor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": -3},
+            {"x": 1.2, "y": -3},
+            {"x": 1.2, "y": 3},
+            {"x": -1.2, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "passive",
+    "function_kind": "Generic"
+  }
+}

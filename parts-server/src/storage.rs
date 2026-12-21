@@ -658,6 +658,9 @@ impl Store {
                 None => (ChangeKind::Deleted, self.backend.history(&o.number)?.into_iter().next().and_then(|s| s.part)),
             };
             change.parts.extend(part.clone().filter(|_| o.part.is_some()));
+            if o.part.is_none() {
+                change.deleted.push(o.number.clone());
+            }
             change.history.push(Snapshot { number: o.number.clone(), entry: HistoryEntry { revision, time, change: kind, ..Default::default() }, part });
         }
         self.commit(change, true)?;

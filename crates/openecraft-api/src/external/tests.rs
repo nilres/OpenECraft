@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local" }, { "name": "global_one" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -152,6 +152,9 @@ fn external_plugins_answer_json_requests() {
     let fix = issues[4].fix.as_ref().unwrap();
     assert_eq!((fix.title(), fix.command.as_str(), &fix.args), ("Name it".to_string(), "set_title", &json!({ "title": "T" })));
     assert!(issues[0].fix.is_none());
+    // The explanation of the check goes with each of its messages; a check without one has none.
+    assert_eq!(p.explanation(&issues[0]).as_deref(), Some("Give the project a title."));
+    assert_eq!(p.explanation(&Issue { check: "global_one".into(), ..issues[0].clone() }), None);
     assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
@@ -200,7 +203,7 @@ fn plugin_programs_that_hang_are_stopped() {
     let start = Instant::now();
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
-    assert!(start.elapsed() < Duration::from_secs(20));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(20)));
 }
 
 #[test]

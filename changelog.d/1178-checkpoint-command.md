@@ -1,1 +1,0 @@
-- **Checkpoints from the command line and MCP:** the command `checkpoint` keeps the whole project as a checkpoint and, with `discard`, removes one.

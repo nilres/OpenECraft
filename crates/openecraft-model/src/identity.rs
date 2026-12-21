@@ -159,7 +159,10 @@ impl Project {
         let mut devices = std::mem::take(&mut self.devices);
         let parts = std::mem::take(&mut self.parts);
         // The parts of the project: an assigned part is copied into it (`parts::ensure_in_project`).
-        let find = |n: &str| parts.iter().find(|p| p.number == n);
+        let own = |n: &str| parts.iter().find(|p| p.number == n);
+        // A variant of an accessory is an accessory: its role comes from the resolved part (roadmap 2.22).
+        let resolved: Vec<openecraft_parts::Part> = parts.iter().filter(|p| !p.variant_of.is_empty()).map(|p| openecraft_parts::variant::resolve(p, &own).into_owned()).collect();
+        let find = |n: &str| resolved.iter().find(|p| p.number == n).or_else(|| own(n));
         crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
         self.parts = parts;
         self.devices = devices;
@@ -208,8 +211,13 @@ impl Project {
     /// from the standard `general`, the kind and the key, as the library files of the first
     /// version named every item (`storage::library`).
     pub fn derived_library_id(kind: &str, key: &str) -> String {
+        Project::derived_standard_library_id("general", kind, key)
+    }
+
+    /// The ID derived from a standard, a kind and a key: that of a shipped symbol (roadmap 3.32).
+    pub fn derived_standard_library_id(standard: &str, kind: &str, key: &str) -> String {
         use sha2::{Digest, Sha256};
-        Sha256::digest(format!("general/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
+        Sha256::digest(format!("{standard}/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
     }
 
     /// The hidden ID of the library item `key` of `kind`: its own, or else the derived one.
@@ -526,7 +534,7 @@ impl Project {
                 if let Some(tag) = tag.filter(|t| *t != s.tag) {
                     s.tag = tag.to_string();
                     if cable_symbol {
-                        s.values.insert("function.cable".into(), tag.to_string());
+                        s.values.set_cable(tag);
                     }
                 }
             },

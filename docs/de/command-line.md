@@ -43,7 +43,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   und was einer Änderung folgt (Auswertungsseiten, die dem Projekt folgen, die Dateien eines
   Projektordners, im Editor die Auswertung und die Zeichnung), folgt einmal, nach dem letzten
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
-  Schritt, ab 0 gezählt.
+  Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
+  Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
+- **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
+  die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
+  Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt
+  ein Befehl fehl oder wird er abgelehnt, wird das ganze Programm zurückgenommen. Das Programm hat
+  keinen Zugriff auf Dateien, das Netzwerk oder die Uhr; jeder Aufruf wird wie ein eigener Aufruf
+  geprüft (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). Der Wert seines letzten Ausdrucks ist die
+  Antwort, mit dem, was es mit `console.log` geschrieben hat. `--dry_run` nimmt die Änderungen zurück
+  und antwortet mit ihnen, wie bei `batch`. `describe_tool` zeigt die TypeScript-Signatur jedes
+  Befehls (`tsSignature`).
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -52,7 +63,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `save_project` und `export`; `{project}` in einem Wert ist der Dateiname des Projekts ohne
   Endung (`"path": "out/{project}.pdf"`). Jedes Projekt wird in einer eigenen Sitzung geöffnet,
   die Schritte laufen darauf und es wird zurückgeschrieben; `--dry_run` schreibt kein Projekt
-  (auch keinen Projektordner) und lehnt `save_project` ab. Die Antwort hat ein Ergebnis je
+  (auch keinen Projektordner), lehnt `save_project` ab und führt im Ergebnis jedes Projekts auf,
+  was die Schritte ändern würden (`changes`, wie bei `batch`). Die Antwort hat ein Ergebnis je
   Projekt (`ok`, die Antworten der Schritte und bei einem Fehler den Fehler, seinen `code` und
   den `step`, ab 0 gezählt, `write` für das Zurückschreiben, oder keinen, wenn sich das Projekt
   nicht öffnete) und sein Protokoll, das `--output <Ordner>` auch als `<Projektdatei>.log`
@@ -78,7 +90,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
-  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 11
+  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 2026.12.20
   braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
   Hilfsfunktionen eines Betriebsmittels, nach den Objekten ihres Befunds akzeptierte Meldungen), das OpenECraft 0.1.6 und älter nicht öffnen
   kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
@@ -279,6 +291,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Verlauf eines Projektordners:** `project_history` listet die in `history/`
+  gespeicherten Operationen in der Reihenfolge, in der sie entstanden, jede Änderung mit
+  Zeit (UTC), Client, Sitzung, Oberfläche, Befehl und Operationen (eine kleine Operation
+  ganz, ein erstelltes, gelöschtes oder ersetztes Objekt mit seiner Art und den IDs, die
+  sie betrifft). `--object <id>`, `--client`, `--session`, `--front_end`, `--command`,
+  `--since` und `--until` (UTC, `2026-12-03` oder `2026-12-03T14:05`, das Ende
+  eingeschlossen) filtern ihn; `--limit` gibt die neuesten passenden Änderungen (200, `0`
+  für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
+  dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
+  `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
@@ -652,7 +674,7 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
 nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
 schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das

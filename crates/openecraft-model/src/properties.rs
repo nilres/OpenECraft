@@ -15,7 +15,7 @@ use crate::model::page_types::DeviceScope;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
-pub use crate::model::properties::{AcceptProperties, Binding, Bounds, DataType, FormatDef, Group, Library, ObjectClass, PropDef, PropId, Protection, Replacement, ReplacementTable, Values};
+pub use crate::model::properties::{AcceptProperties, Binding, Bounds, DataType, FormatDef, Group, Library, ObjectClass, PropDef, PropId, PageValues, PlcField, Protection, Replacement, ReplacementTable, SymbolValues, ValueMap, Values};
 
 mod builtin;
 pub use crate::model::prop_rows as rows;
@@ -903,7 +903,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
         || has(&prj.property_db.project_defaults)
         || prj.property_db.functions.iter().any(|f| has(&f.defaults))
         || has(&prj.info.properties)
-        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)) || pg.regions.iter().any(|r| has(&r.values)))
+        || prj.pages.iter().any(|pg| has(pg.values.rest()) || pg.symbols.iter().any(|s| has(s.values.rest())) || pg.regions.iter().any(|r| has(&r.values)))
         || prj.devices.values().any(|x| has(&x.values))
         || prj.cables.iter().any(|c| has(&c.values))
 }
@@ -933,8 +933,9 @@ impl Project {
         };
         collect(0, &self.info.properties);
         for pg in &self.pages {
-            collect(pg.id, &pg.values);
-            pg.symbols.iter().for_each(|s| collect(s.id, &s.values));
+            // The keys of the fields of a page or a symbol are no rows.
+            collect(pg.id, pg.values.rest());
+            pg.symbols.iter().for_each(|s| collect(s.id, s.values.rest()));
         }
         for (tag, d) in &self.devices {
             if let Some(id) = self.names.get(tag) {
@@ -948,7 +949,7 @@ impl Project {
                 self.property_rows.set(object, prop, index, Some(value));
             }
         }
-        let gone = |k: &String| backed.contains_key(split_key(k).0);
+        let gone = |k: &str| backed.contains_key(split_key(k).0);
         self.info.properties.retain(|k, _| !gone(k));
         for pg in &mut self.pages {
             pg.values.retain(|k, _| !gone(k));
@@ -993,9 +994,9 @@ pub fn pages_with_rows(prj: &Project) -> std::borrow::Cow<'_, [Page]> {
     }
     let mut pages = prj.pages.clone();
     for pg in pages.iter_mut().filter(|pg| has(pg)) {
-        pg.values = merged_values(prj, pg.id, &pg.values);
+        pg.values.extend(row_texts(prj, pg.id));
         for s in &mut pg.symbols {
-            s.values = merged_values(prj, s.id, &s.values);
+            s.values.extend(row_texts(prj, s.id));
         }
     }
     std::borrow::Cow::Owned(pages)
@@ -1070,8 +1071,8 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     };
     purge(&mut prj.info.properties);
     purge(&mut prj.property_db.project_defaults);
-    prj.pages.iter_mut().for_each(|pg| purge(&mut pg.values));
-    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| purge(&mut s.values));
+    prj.pages.iter_mut().for_each(|pg| pg.values.edit(&mut purge));
+    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(&mut purge));
     prj.devices.values_mut().for_each(|d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()) {
@@ -1449,39 +1450,39 @@ pub fn object_at_symbol(prj: &Project, page_i: usize, s: &SymbolInst, class: Obj
         ObjectClass::Part => Object::Part(s.selected_part_number(prj)?.to_string()),
         ObjectClass::Function | ObjectClass::Terminal | ObjectClass::PlcPoint => Object::Function(s.id),
         ObjectClass::Cable => {
-            let tag=s.values.get("function.cable").filter(|tag|!tag.is_empty()).map(String::as_str).unwrap_or(&s.tag);
+            let tag=Some(s.values.cable()).filter(|tag|!tag.is_empty()).unwrap_or(&s.tag);
             prj.cable(tag)?;Object::Cable(tag.into())
         }
         _ => return None,
     })
 }
 
-fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
+fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a dyn ValueMap> {
     match obj {
         Object::Project => Some(&prj.info.properties),
-        Object::Page(id) => prj.pages.iter().find(|p| p.id == *id).map(|p| &p.values),
-        Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
-        Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
-        Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
+        Object::Page(id) => prj.pages.iter().find(|p| p.id == *id).map(|p| &p.values as &dyn ValueMap),
+        Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values as &dyn ValueMap),
+        Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values as &dyn ValueMap),
+        Object::Cable(tag) => prj.cable(tag).map(|c| &c.values as &dyn ValueMap),
         Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
-fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> {
+fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn ValueMap> {
     match obj {
         Object::Project => Some(&mut prj.info.properties),
-        Object::Page(id) => prj.pages.iter_mut().find(|p| p.id == *id).map(|p| &mut p.values),
+        Object::Page(id) => prj.pages.iter_mut().find(|p| p.id == *id).map(|p| &mut p.values as &mut dyn ValueMap),
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
-        Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
-        Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
+        Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values as &mut dyn ValueMap),
+        Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values as &mut dyn ValueMap),
         Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
 /// Built-in properties the model reads where it has no project (the wiring of a page, the
 /// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
-/// and the values the views of a PLC channel share (`plc_hw::bindings`): they stay in the
-/// maps until they become fields of their objects (#1211, step a3).
+/// and the values the views of a PLC channel share (`plc_hw::bindings`): fields of the values
+/// of a page or a symbol ([`PageValues`], [`SymbolValues`]), written under `values` as before.
 pub const MODEL_KEYS: [&str; 10] = [
     "page.explicit_wire_junctions",
     "page.use_drawn_wire_targets",
@@ -1570,7 +1571,7 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
     if let Some(text) = d.and_then(|d| row_text(prj, obj, d, key)) {
         return Some(text.into());
     }
-    let text = values(prj, obj)?.get(key).map(String::as_str).filter(|v| !v.is_empty())?;
+    let text = values(prj, obj)?.text(key).map(String::as_str).filter(|v| !v.is_empty())?;
     Some(d.map_or(text.into(), |d| from_map(d, text)))
 }
 
@@ -1578,7 +1579,7 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
 /// check: its row, else the text of its map (`values`, which an importer or a builder may still
 /// fill). `object` is the hidden id of the object whose map `values` is. Content outside the
 /// project (clipboard, macros, templates) has no rows: read its map.
-pub fn own<'a>(prj: &'a Project, object: rows::ObjectId, values: &'a Values, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+pub fn own<'a, V: ValueMap + ?Sized>(prj: &'a Project, object: rows::ObjectId, values: &'a V, key: &str) -> Option<std::borrow::Cow<'a, str>> {
     if let Some(d) = def(prj, key).filter(|d| rows_backed(d)) {
         if let Some(value) = prj.property_rows.get(object, d.id, split_key(key).1.unwrap_or(0)) {
             return Some(rows::text_of(value).into()).filter(|t: &std::borrow::Cow<str>| !t.is_empty());
@@ -1589,8 +1590,8 @@ pub fn own<'a>(prj: &'a Project, object: rows::ObjectId, values: &'a Values, key
 
 /// The text of a property in a `values` map as its stored text, the way [`stored`] reads it: a
 /// built-in quantity, which a map holds in the unit of the property, in SI ([`from_map`]).
-pub fn map_text<'a>(prj: &Project, values: &'a Values, key: &str) -> Option<std::borrow::Cow<'a, str>> {
-    let text = values.get(key).filter(|t| !t.is_empty())?;
+pub fn map_text<'a, V: ValueMap + ?Sized>(prj: &Project, values: &'a V, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    let text = values.text(key).filter(|t| !t.is_empty())?;
     Some(def(prj, key).map_or(text.as_str().into(), |d| from_map(d, text)))
 }
 
@@ -1601,7 +1602,7 @@ pub fn no_values() -> &'static Values {
 }
 
 /// Whether the own value of a yes / no property ([`own`]) is yes.
-pub fn own_flag(prj: &Project, object: rows::ObjectId, values: &Values, key: &str) -> bool {
+pub fn own_flag<V: ValueMap + ?Sized>(prj: &Project, object: rows::ObjectId, values: &V, key: &str) -> bool {
     own(prj, object, values, key).is_some_and(|v| v == "true")
 }
 
@@ -1615,9 +1616,9 @@ pub fn put(prj: &mut Project, obj: &Object, key: &str, value: &str) {
         None => {
             if let Some(values) = values_mut(prj, obj) {
                 if value.is_empty() {
-                    values.remove(key);
+                    values.take(key);
                 } else {
-                    values.insert(key.to_string(), value.to_string());
+                    values.put_text(key.to_string(), value.to_string());
                 }
             }
         }
@@ -1879,9 +1880,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     }
     let values = values_mut(prj, obj).ok_or(missing)?;
     if v.is_empty() {
-        values.remove(key);
+        values.take(key);
     } else {
-        values.insert(key.to_string(), v);
+        values.put_text(key.to_string(), v);
     }
     if let Object::Device(tag) = obj {
         if prj.devices.get(tag).is_some_and(|d| *d == DeviceData::default()) {
@@ -2008,11 +2009,11 @@ fn set_row(prj: &mut Project, obj: &Object, d: &PropDef, key: &str, checked: &st
         _ => Some(row_object(prj, obj)?),
     };
     let text = match obj {
-        Object::Device(tag) => prj.devices.get_mut(tag).map(|d| &mut d.values),
+        Object::Device(tag) => prj.devices.get_mut(tag).map(|d| &mut d.values as &mut dyn ValueMap),
         _ => values_mut(prj, obj),
     };
     if let Some(text) = text {
-        text.remove(key);
+        text.take(key);
     }
     if let Some(id) = id {
         prj.property_rows.set(id, d.id, split_key(key).1.unwrap_or(0), value);
@@ -2069,19 +2070,19 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
     let obj = &*data_object(prj, obj, "");
-    values(prj, obj).map(|v| v.iter().filter(|(k, _)| valid_key(prj, k).is_none()).map(|(k, v)| (k.clone(), v.clone())).collect()).unwrap_or_default()
+    values(prj, obj).map(|v| v.entries().into_iter().filter(|(k, _)| valid_key(prj, k).is_none()).collect()).unwrap_or_default()
 }
 
 /// Copies all stored values of one object to others (of the same kind).
 pub fn copy_values(prj: &mut Project, from: &Object, to: &[Object]) -> usize {
     let from = &data_object(prj, from, "").into_owned();
     let to: Vec<Object> = to.iter().map(|o| data_object(prj, o, "").into_owned()).collect();
-    let src = values(prj, from).cloned().unwrap_or_default();
+    let src = values(prj, from).map(|v| v.entries()).unwrap_or_default();
     let src_rows: Vec<_> = object_id(prj, from).map(|id| prj.property_rows.of_object(id).map(|(p, i, v)| (p, i, v.clone())).collect()).unwrap_or_default();
     let mut n = 0;
     for obj in to.iter().filter(|o| *o != from) {
         if let Some(v) = values_mut(prj, obj) {
-            v.extend(src.clone());
+            src.iter().for_each(|(k, t)| v.put_text(k.clone(), t.clone()));
             n += 1;
             if let Some(id) = (!src_rows.is_empty()).then(|| row_object(prj, obj)).flatten() {
                 for (p, i, v) in &src_rows {
@@ -2541,8 +2542,8 @@ pub fn statistics(prj: &Project) -> BTreeMap<ObjectClass, usize> {
         }
     };
     count(&prj.info.properties);
-    prj.pages.iter().for_each(|p| count(&p.values));
-    prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values));
+    prj.pages.iter().for_each(|p| count(&p.values.to_map()));
+    prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values.to_map()));
     prj.pages.iter().flat_map(|p| p.regions.iter()).for_each(|r| count(&r.values));
     prj.devices.values().for_each(|d| count(&d.values));
     prj.cables.iter().for_each(|c| count(&c.values));

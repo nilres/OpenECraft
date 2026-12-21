@@ -9,8 +9,8 @@
 //!
 //! An existing database with parts is copied into parts folders once ([`attach`]): every part is
 //! written, read back and compared before the server uses the folders. The parts stay in the
-//! database (never deleted, so an older server still finds them); a copy that fails leaves the
-//! server on the database and logs why.
+//! database (so an older server still finds them; a part deleted or removed later is deleted
+//! there too); a copy that fails leaves the server on the database and logs why.
 
 use super::{model_flags, search_text, slim, Backend, Change, Compaction, Snapshot, StoredFile, Trimmed, HistoryLimit, HAS_3D};
 use crate::auth::{sha256_hex, Account};
@@ -563,10 +563,12 @@ impl Backend for FolderBackend {
         self.inner.set_note(key, value)
     }
 
-    /// The part files first (each through a temporary file), then the rest of the change.
+    /// The part files first (each through a temporary file), then the rest of the change. A
+    /// deleted part is deleted in the database too: its copy from before the copy into folders
+    /// would keep what a removal on request purges, and the files it names.
     fn commit(&mut self, mut change: Change) -> io::Result<()> {
         let parts = std::mem::take(&mut change.parts);
-        let deleted = std::mem::take(&mut change.deleted);
+        let deleted = change.deleted.clone();
         let catalogs = std::mem::take(&mut change.catalogs);
         let deleted_catalogs = std::mem::take(&mut change.deleted_catalogs);
         self.write(&parts, &deleted, &catalogs, &deleted_catalogs)?;

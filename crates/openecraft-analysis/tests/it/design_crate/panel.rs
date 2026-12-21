@@ -1128,7 +1128,7 @@ fn door_devices_stand_out_of_the_door_by_their_front() {
     let e = &prj.layout.enclosures[0];
     let mut checked = 0;
     for it in e.items.iter().filter(|i| i.face == Face::Door && i.kind == ItemKind::Device) {
-        let Some(out) = part_by_number(&prj, &it.part).and_then(|p| tech_number(p, "Outside")) else { continue };
+        let Some(out) = part_by_number(&prj, &it.part).and_then(|p| tech_number(&p, "Outside")) else { continue };
         let tris = place_triangles(e, it, device_mesh(&prj, it).unwrap());
         let zs: Vec<f32> = tris.iter().flatten().map(|v| v[2]).collect();
         let (lo, hi) = (zs.iter().copied().fold(f32::MAX, f32::min), zs.iter().copied().fold(f32::MIN, f32::max));
@@ -1177,7 +1177,7 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     let wire = |b| Connection {
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
         net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), wires: Vec::new(), route_traced: false,
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), wires: Default::default(), route_traced: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its
@@ -1245,4 +1245,20 @@ fn wiring_and_heights_follow_a_mounting_plate_that_is_not_at_the_usual_place() {
     // The usual place: 25 mm inside the enclosure, 20 mm in front of the rear wall.
     let usual = Enclosure::default();
     assert_eq!(usual.plate_point(p(0.0, 0.0), 0.0), [PLATE_MARGIN, PLATE_MARGIN, PLATE_Z]);
+}
+
+#[test]
+fn a_variant_inheriting_its_dimensions_gets_the_size_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut prj = Project::new_default();
+    let base = Part { number: "VAR.BASE".into(), width: 45., height: 90., depth: 70., ..Default::default() };
+    let variant = Part { number: "VAR.24V".into(), variant_of: "VAR.BASE".into(), voltage: "24 V".into(), ..Default::default() };
+    let db = openecraft_core::parts::PartsDb::new(vec![base, variant]);
+    openecraft_core::parts::add_to_device(&mut prj, &db, "-K1", "VAR.24V", 1);
+    assert_eq!(part_by_number(&prj, "VAR.24V").and_then(|p| p.size()), Some([45., 90., 70.]));
+    assert_eq!(profile(&prj, ItemKind::Rail, "VAR.24V"), (90., 70.));
+    prj.layout.enclosures.push(Enclosure::default());
+    let id = place_device(&mut prj, 0, "-K1", p(100., 100.)).unwrap();
+    let placed = prj.layout.enclosures[0].item(id).unwrap();
+    assert_eq!((placed.part.as_str(), placed.w, placed.h, placed.d), ("VAR.24V", 45., 90., 70.));
 }

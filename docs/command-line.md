@@ -42,6 +42,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   follows a change (report pages that follow the project, the files of a project folder, in
   the editor the analysis and the drawing) follows once, after the last command. When a
   command fails, the whole batch is taken back and the error names the step, counted from 0.
+  `--dry_run` changes nothing: the commands run on a copy, and the answer adds `changes`, the
+  changes of every object as `compare_projects` lists them (added, removed, changed with the
+  property and its old and new value).
+- **Programs:** `run_code` runs a short JavaScript program, given as `--code`, that calls the
+  commands as `oec.<command>(args)` and reads their answers, for loops and decisions over many
+  objects: all its changes are one undo step, and when a command fails or is refused the whole
+  program is taken back. The program has no access to files, the network or the clock; every call
+  is checked like a call of its own (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). The value of
+  its last expression is the answer, with what it wrote with `console.log`. `--dry_run` takes the
+  changes back and answers with them, as for `batch`. `describe_tool` shows the TypeScript
+  signature of each command (`tsSignature`).
 - **Unattended runs:** `run_script` runs the same steps on several projects one after
   another: `--files "a.oec;b.oecproj"` or `--folder <folder>` (with its subfolders) chooses
   them, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -49,7 +60,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   step may be any command or tool of this list, `save_project` and `export` too; `{project}`
   in a value is the file name of the project without its extension (`"path": "out/{project}.pdf"`).
   Each project is opened in a session of its own, the steps run on it and it is written back;
-  `--dry_run` writes no project (not a project folder either) and refuses `save_project`. The
+  `--dry_run` writes no project (not a project folder either), refuses `save_project` and lists
+  in the result of each project what the steps would change (`changes`, as for `batch`). The
   answer has a result for each project (`ok`, the answers of the steps, and for a failure the
   error, its `code` and the `step`, counted from 0, `write` for writing the project back, or
   none when the project did not open) and its log, which `--output <folder>` also writes as
@@ -72,7 +84,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
   The same consent is needed when a project of the file formats 8 to 10 comes to need
-  format 11 (connection numbers, planned connections, further placements or auxiliary
+  format 2026.12.20 (connection numbers, planned connections, further placements or auxiliary
   functions of a device, messages accepted by the objects of their finding), which OpenECraft
   0.1.6 and older cannot open. A project this session saved first is written without it.
   The formats after 11 are named after the date of their release: answers give a counted
@@ -257,6 +269,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
   like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. The editor keeps it beside its window, so that neither the open nor a change waits for it: after the changes written to the folder at most once a minute and when it closes, always the project as the files hold it, never a change not written yet; it also reads a folder beside its window. The first open after a git checkout or pull, or after changes the editor did not keep, reads only the files changed since (all files but the pages when one of the other files changed) and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup.
+- **History of a project folder:** `project_history` lists the operations kept in
+  `history/` in the order they were made, each change with its time (UTC), client,
+  session, front end, command and operations (a small operation whole, a created,
+  deleted or replaced object by its kind and the IDs it touches). `--object <id>`,
+  `--client`, `--session`, `--front_end`, `--command`, `--since` and `--until` (UTC,
+  `2026-12-03` or `2026-12-03T14:05`, the end included) filter it; `--limit` gives the
+  latest changes that match (200, `0` for all), `matched` how many matched. `broken`
+  names the segments that are missing, were changed after another followed them or
+  cannot be read, and `check` warns of them. The editor's MCP endpoint offers it too.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
@@ -588,7 +609,7 @@ run without asking* is on; each is one undo step. The editor offers the tools
 of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
 own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
-`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed; it reads and writes no files for the agent. It also steers the editor:
+`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
 `close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
 instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*
