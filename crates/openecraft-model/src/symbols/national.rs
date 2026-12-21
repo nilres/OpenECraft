@@ -181,7 +181,7 @@ pub(super) fn add(v: &mut Vec<SymbolDef>, drawing: impl Fn(&str, &str) -> Option
         for &(key, iec, letter, name) in entries {
             if category == Category::Ch {
                 if let Some(def) = drawing("ch", iec) {
-                    v.push(SymbolDef { key, ..def });
+                    v.push(SymbolDef { key, category, ..def });
                 }
                 continue;
             }
