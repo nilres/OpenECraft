@@ -14,10 +14,15 @@
 //! with a name), the first of cutouts only is its front cutout (the opening in the door
 //! in front of it on the mounting plate), the others are kept as its other drilling
 //! patterns. Rail data or texts naming a rail give its mounting on a rail.
+//!
+//! Accessory positions (`<accessoryposition>`, also of accessory lists) give the accessories,
+//! required ones too; assembly and module positions (`<assemblyposition>`, `<moduleposition>`)
+//! give the components. [`to_eplan_xml`] writes the accessory and assembly positions and the
+//! further variants of a part, so that the parts read back as they were.
 
 use crate::productgroups::{self, Classification};
 use crate::xml::{self, Element};
-use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, LinkKind, Part, PartLink, PlacedCutout};
+use crate::{Component, ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, LinkKind, Part, PartLink, PlacedCutout};
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write;
 
@@ -695,6 +700,31 @@ fn read_accessories(part: &mut Part, positions: &[&Element], lists: &HashMap<Str
     }
 }
 
+/// The components of a part from its `<assemblyposition>`s and `<moduleposition>`s (those of the
+/// variant, otherwise those of the part), each in the order of its `pos`, with their `count`
+/// (1 when it is missing). A part named twice gets the sum of its counts.
+fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>, numbers: &Numbers) {
+    let positions = |e: &'_ Element| -> Vec<Component> {
+        ["assemblyposition", "moduleposition"]
+            .iter()
+            .flat_map(|name| by_pos(e, name))
+            .filter_map(|p| {
+                let number = number_of(numbers, attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default());
+                let count = num(attr(p, "count"));
+                Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 } })
+            })
+            .filter(|c| !c.number.is_empty())
+            .collect()
+    };
+    let own = variant.map(positions).unwrap_or_default();
+    for c in if own.is_empty() { positions(el) } else { own } {
+        match part.components.iter_mut().find(|k| k.number == c.number) {
+            Some(k) => k.quantity += c.quantity,
+            None => part.components.push(c),
+        }
+    }
+}
+
 /// The parts of an EPLAN parts XML file. A part with several variants gives one whole part per
 /// variant, numbered by [`variant_numbers`].
 pub fn from_eplan_xml(text: &str) -> Result<Vec<Part>, String> {
@@ -760,6 +790,7 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
             let own: Vec<&Element> = v.map(|v| by_pos(v, "accessoryposition")).unwrap_or_default();
             let positions = if own.is_empty() { by_pos(el, "accessoryposition") } else { own };
             read_accessories(&mut part, &positions, &lists, &numbers);
+            read_components(&mut part, el, v, &numbers);
             read.push(part);
         }
         let points = attr(el, "P_ARTICLE_REF_TERMINAL_NAME").and_then(|n| terminals.get(n));
@@ -821,51 +852,83 @@ fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\n', "&#10;")
 }
 
-/// The parts as EPLAN parts XML (texts in `en_US`), for the import into EPLAN.
+/// The `P_ARTICLE_*` attributes of a part, the empty ones left out.
+fn attributes(p: &Part) -> Vec<(String, String)> {
+    let c = productgroups::classify(p);
+    let lang = |t: &str| if t.is_empty() { String::new() } else { format!("en_US@{t};") };
+    let n = |v: f32| if v == 0.0 { String::new() } else { format!("{v}") };
+    let attrs = [
+        ("P_ARTICLE_PARTNR", p.number.clone()),
+        ("P_ARTICLE_TYPENR", p.type_number.clone()),
+        ("P_ARTICLE_ORDERNR", p.order_number.clone()),
+        ("P_ARTICLE_MANUFACTURER", p.manufacturer.clone()),
+        ("P_ARTICLE_SUPPLIER", p.supplier.clone()),
+        ("P_ARTICLE_DESCR1", lang(&p.description)),
+        ("P_ARTICLE_NOTE", lang(&p.note)),
+        ("P_ARTICLE_ERPNR", p.identifier.clone()),
+        ("P_ARTICLE_SALESPRICE_1", n(p.price)),
+        ("P_ARTICLE_PRICEUNIT", if p.price_unit > 0 { p.price_unit.to_string() } else { String::new() }),
+        ("P_ARTICLE_PACKAGINGQUANTITY", if p.pack_quantity > 0 { p.pack_quantity.to_string() } else { String::new() }),
+        ("P_ARTICLE_QUANTITYUNIT", p.quantity_unit.clone()),
+        ("P_ARTICLE_WIDTH", n(p.width)),
+        ("P_ARTICLE_HEIGHT", n(p.height)),
+        ("P_ARTICLE_MIDDLEOFFSET", n(p.effective_rail_mount().center_offset)),
+        ("P_ARTICLE_SNAPHEIGHT", n(p.mounting_data.rail.clip_on)),
+        ("P_ARTICLE_DEPTH", n(p.depth)),
+        ("P_ARTICLE_WEIGHT", n(p.weight)),
+        ("P_ARTICLE_VOLTAGE", p.voltage.clone()),
+        ("P_ARTICLE_ELECTRICALCURRENT", p.current.clone()),
+        ("P_ARTICLE_ELECTRICALPOWER", p.power.clone()),
+        ("P_ARTICLE_CERTIFICATE", p.certificates.clone()),
+        ("P_ARTICLE_CHARACTERISTICS", lang(&p.tech_data)),
+        ("P_ARTICLE_PRODUCTTOPGROUP", c.top_group.to_string()),
+        ("P_ARTICLE_PRODUCTGROUP", c.group.to_string()),
+        ("P_ARTICLE_PRODUCTSUBGROUP", c.subgroup.to_string()),
+        ("P_ARTICLE_ISACCESSORY", if p.accessory { "1".into() } else { String::new() }),
+    ];
+    let documents = p.all_links().into_iter().filter(PartLink::is_web).take(MAX_DOCUMENTS).enumerate().map(|(i, l)| {
+        let name = if l.title.is_empty() { l.kind.title() } else { &l.title };
+        (format!("P_ARTICLE_EXTERNAL_DOCUMENT_{}", i + 1), format!("{}\n{}", l.url.trim(), lang(name)))
+    });
+    attrs.into_iter().map(|(k, v)| (k.to_string(), v)).chain(documents).filter(|(_, v)| !v.is_empty()).collect()
+}
+
+/// The accessory and assembly positions of a part, each naming its part by number.
+fn write_positions(out: &mut String, p: &Part) {
+    let required = p.required_accessories.iter().filter(|r| !p.accessories.contains(r));
+    for (i, number) in p.accessories.iter().chain(required).enumerate() {
+        let necessary = if p.required_accessories.contains(number) { "1" } else { "0" };
+        let _ = writeln!(out, "    <accessoryposition partnr=\"{}\" necessary=\"{necessary}\" pos=\"{}\" />", esc(number), i + 1);
+    }
+    for (i, c) in p.components.iter().enumerate() {
+        let _ = writeln!(out, "    <assemblyposition partnr=\"{}\" count=\"{}\" pos=\"{}\" />", esc(&c.number), c.quantity, i + 1);
+    }
+}
+
+fn write_attributes(out: &mut String, attrs: &[(String, String)]) {
+    for (k, v) in attrs {
+        let _ = write!(out, " {k}=\"{}\"", esc(v));
+    }
+}
+
+/// The parts as EPLAN parts XML (texts in `en_US`), for the import into EPLAN: each part its own
+/// `<part>` with its accessory and assembly positions, as [`from_eplan_documents`] reads variants
+/// (whole parts with numbers of their own). A part variant ([`Part::variant_of`]) of a part of the
+/// export is written whole, with what it takes from its base.
 pub fn to_eplan_xml(parts: &[Part]) -> String {
+    let by_number: HashMap<&str, &Part> = parts.iter().map(|p| (p.number.as_str(), p)).collect();
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<partsmanagement>\n");
     for p in parts {
-        let c = productgroups::classify(p);
-        let lang = |t: &str| if t.is_empty() { String::new() } else { format!("en_US@{t};") };
-        let n = |v: f32| if v == 0.0 { String::new() } else { format!("{v}") };
-        let attrs = [
-            ("P_ARTICLE_PARTNR", p.number.clone()),
-            ("P_ARTICLE_TYPENR", p.type_number.clone()),
-            ("P_ARTICLE_ORDERNR", p.order_number.clone()),
-            ("P_ARTICLE_MANUFACTURER", p.manufacturer.clone()),
-            ("P_ARTICLE_SUPPLIER", p.supplier.clone()),
-            ("P_ARTICLE_DESCR1", lang(&p.description)),
-            ("P_ARTICLE_NOTE", lang(&p.note)),
-            ("P_ARTICLE_ERPNR", p.identifier.clone()),
-            ("P_ARTICLE_SALESPRICE_1", n(p.price)),
-            ("P_ARTICLE_PRICEUNIT", if p.price_unit > 0 { p.price_unit.to_string() } else { String::new() }),
-            ("P_ARTICLE_PACKAGINGQUANTITY", if p.pack_quantity > 0 { p.pack_quantity.to_string() } else { String::new() }),
-            ("P_ARTICLE_QUANTITYUNIT", p.quantity_unit.clone()),
-            ("P_ARTICLE_WIDTH", n(p.width)),
-            ("P_ARTICLE_HEIGHT", n(p.height)),
-            ("P_ARTICLE_MIDDLEOFFSET", n(p.effective_rail_mount().center_offset)),
-            ("P_ARTICLE_SNAPHEIGHT", n(p.mounting_data.rail.clip_on)),
-            ("P_ARTICLE_DEPTH", n(p.depth)),
-            ("P_ARTICLE_WEIGHT", n(p.weight)),
-            ("P_ARTICLE_VOLTAGE", p.voltage.clone()),
-            ("P_ARTICLE_ELECTRICALCURRENT", p.current.clone()),
-            ("P_ARTICLE_ELECTRICALPOWER", p.power.clone()),
-            ("P_ARTICLE_CERTIFICATE", p.certificates.clone()),
-            ("P_ARTICLE_CHARACTERISTICS", lang(&p.tech_data)),
-            ("P_ARTICLE_PRODUCTTOPGROUP", c.top_group.to_string()),
-            ("P_ARTICLE_PRODUCTGROUP", c.group.to_string()),
-            ("P_ARTICLE_PRODUCTSUBGROUP", c.subgroup.to_string()),
-            ("P_ARTICLE_ISACCESSORY", if p.accessory { "1".into() } else { String::new() }),
-        ];
-        let documents = p.all_links().into_iter().filter(PartLink::is_web).take(MAX_DOCUMENTS).enumerate().map(|(i, l)| {
-            let name = if l.title.is_empty() { l.kind.title() } else { &l.title };
-            (format!("P_ARTICLE_EXTERNAL_DOCUMENT_{}", i + 1), format!("{}\n{}", l.url.trim(), lang(name)))
-        });
+        let p = crate::variant::resolve(p, &|n| by_number.get(n).copied());
         out.push_str("  <part");
-        for (k, v) in attrs.iter().map(|(k, v)| (k.to_string(), v.clone())).chain(documents).filter(|(_, v)| !v.is_empty()) {
-            let _ = write!(out, " {k}=\"{}\"", esc(&v));
+        write_attributes(&mut out, &attributes(&p));
+        if p.accessories.is_empty() && p.required_accessories.is_empty() && p.components.is_empty() {
+            out.push_str(" />\n");
+            continue;
         }
-        out.push_str(" />\n");
+        out.push_str(">\n");
+        write_positions(&mut out, &p);
+        out.push_str("  </part>\n");
     }
     out.push_str("</partsmanagement>\n");
     out
