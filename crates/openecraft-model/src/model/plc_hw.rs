@@ -81,6 +81,30 @@ pub struct Station {
     #[serde(rename = "controller", skip_serializing_if = "String::is_empty")]
     pub controller_name: String,
     pub comment: String,
+    /// The racks of the station, which its cards refer to by ID (roadmap 2.30 PR 3).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub racks: Vec<Rack>,
+}
+
+/// A rack (mounting rail, base unit) of a station: a row of it, with no device tag of its own.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Rack {
+    /// Hidden ID, which the cards on the rack refer to.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub id: u64,
+    /// The rack number shown, e.g. 0.
+    pub number: String,
+    /// Number of slots (0: no limit); slots count from 0.
+    #[serde(skip_serializing_if = "is_zero_u32")]
+    pub slots: u32,
+    /// Part number of the rack.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+}
+
+fn is_zero_u32(n: &u32) -> bool {
+    *n == 0
 }
 
 /// Address format of a PLC type.
@@ -270,6 +294,54 @@ impl Hardware {
         if card.station_name.is_empty() { self.station_name(card.station) } else { &card.station_name }
     }
 
+    /// The rack of a hidden ID in any station (0: none).
+    pub fn rack(&self, id: u64) -> Option<&Rack> {
+        self.stations.iter().flat_map(|s| &s.racks).find(|r| id != 0 && r.id == id)
+    }
+
+    /// The number of the rack a card is on, by its ID or the number an older file gave it.
+    pub fn card_rack<'a>(&'a self, card: &'a super::PlcCard) -> &'a str {
+        if card.rack_number.is_empty() { self.rack(card.rack).map_or("", |r| r.number.as_str()) } else { &card.rack_number }
+    }
+
+    /// Gives racks without ID one and puts every card on the rack of its station that has the
+    /// number the card names ([`super::PlcCard::rack_number`]) or the number of the rack of another
+    /// station it is still on; a station without a rack of that number gets one. A card without
+    /// station keeps its rack by number. `new_id` gives the ID of a new rack by station name and
+    /// number.
+    pub fn settle_racks(&mut self, cards: &mut super::by_device::ByDevice<super::PlcCard>, mut new_id: impl FnMut(&str, &str) -> u64) {
+        for st in &mut self.stations {
+            for r in st.racks.iter_mut().filter(|r| r.id == 0) {
+                r.id = new_id(&st.name, &r.number);
+            }
+        }
+        for c in cards.values_mut() {
+            let on_station = self.station_by_id(c.station).is_some_and(|s| s.racks.iter().any(|r| r.id == c.rack));
+            if c.rack_number.is_empty() && (c.rack == 0 || on_station || self.rack(c.rack).is_none()) {
+                continue;
+            }
+            let number = self.card_rack(c).to_string();
+            let station = c.station;
+            match self.stations.iter_mut().find(|s| station != 0 && s.id == station) {
+                Some(st) => {
+                    c.rack = match st.racks.iter().find(|r| r.number == number) {
+                        Some(r) => r.id,
+                        None => {
+                            let id = new_id(&st.name, &number);
+                            st.racks.push(Rack { id, number, ..Default::default() });
+                            id
+                        }
+                    };
+                    c.rack_number.clear();
+                }
+                None => {
+                    c.rack = 0;
+                    c.rack_number = number;
+                }
+            }
+        }
+    }
+
     /// The name of a station's controller, by its ID or the name an older file gave it.
     pub fn controller_name<'a>(&'a self, st: &'a Station) -> &'a str {
         if st.controller_name.is_empty() { self.station_name(st.controller) } else { &st.controller_name }
@@ -352,7 +424,7 @@ impl Hardware {
     /// A card with its station by name and without ID, as another project takes it: what
     /// [`Hardware::resolve_cards`] turns back into an ID.
     pub fn card_named(&self, card: &super::PlcCard) -> super::PlcCard {
-        super::PlcCard { station: 0, station_name: self.card_station(card).to_string(), ..card.clone() }
+        super::PlcCard { station: 0, station_name: self.card_station(card).to_string(), rack: 0, rack_number: self.card_rack(card).to_string(), ..card.clone() }
     }
 
     /// `cards` with their stations by name (see [`Hardware::card_named`]).
@@ -366,7 +438,8 @@ impl Hardware {
     /// takes it: what [`Hardware::resolve_own_names`] turns back into IDs.
     pub fn named(&self, st: &Station) -> Station {
         let network_name = if st.network_name.is_empty() { self.bus_name(st.bus) } else { &st.network_name };
-        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), ..st.clone() }
+        let racks = st.racks.iter().map(|r| Rack { id: 0, ..r.clone() }).collect();
+        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), racks, ..st.clone() }
     }
 
     /// This hardware with its bus systems and stations referred to by name and without IDs, as

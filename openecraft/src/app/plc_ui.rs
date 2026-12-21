@@ -179,6 +179,25 @@ impl App {
             if let Some(d) = plc_hw::station_description(&self.session.prj, &st) {
                 ui.weak(tr_fmt!("{}: {} slots, ports {}", d.title(), d.slots, d.ports.iter().map(|p| p.name.as_str()).collect::<Vec<_>>().join(", ")));
             }
+            openecraft_ui::ui_kit::hairline(ui);
+            egui::Grid::new("plcracks").striped(true).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Rack"), tr("Slots"), tr("Part number"), ""] {
+                    ui.label(RichText::new(h).strong());
+                }
+                ui.end_row();
+                for r in &mut st.racks {
+                    ui.label(&r.number);
+                    ui.add(egui::DragValue::new(&mut r.slots).range(0..=999).clamp_existing_to_range(false)).on_hover_text(tr("Number of slots (0: no limit)"));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut r.part, 160.0));
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        actions.push(Action::RemoveRack(st.name.clone(), r.number.clone()));
+                    }
+                    ui.end_row();
+                }
+            });
+            if icons::text_button(ui, Icon::Plus, tr("Rack")).clicked() {
+                actions.push(Action::AddRack(st.name.clone()));
+            }
             if st != self.session.prj.plc.stations[si] {
                 if st.scheme != old_scheme {
                     actions.push(Action::Scheme(si, st.scheme));
@@ -205,7 +224,8 @@ impl App {
         let Some(si) = self.session.prj.plc.stations.iter().position(|s| s.name == self.plc_ui.station) else {
             return;
         };
-        let station = self.session.prj.plc.stations[si].id;
+        let st = self.session.prj.plc.stations[si].clone();
+        let station = st.id;
         let descs = plc_hw::descriptions(&self.session.prj);
         let modules_desc: Vec<String> = descs.iter().filter(|d| !d.kind.head()).map(|d| d.id.clone()).collect();
         ui.add_space(6.0);
@@ -224,10 +244,12 @@ impl App {
                     for m in &modules {
                         let mut data = self.session.prj.plc_cards.get(&m.card).cloned().unwrap_or_default();
                         let before = data.clone();
-                        let (mut rack, mut slot) = (m.rack, m.slot);
-                        ui.add(egui::DragValue::new(&mut rack).range(0..=99).clamp_existing_to_range(false));
+                        let mut slot = m.slot;
+                        rack_combo(ui, ("plcrack", &m.card), &mut data.rack, &st);
+                        if data.rack != before.rack {
+                            data.rack_number.clear();
+                        }
                         ui.add(egui::DragValue::new(&mut slot).range(0..=999).clamp_existing_to_range(false));
-                        data.rack = rack.to_string();
                         data.slot = slot.to_string();
                         ui.label(RichText::new(&m.card).monospace());
                         let current = m.description.as_ref().map(|d| d.title()).unwrap_or_else(|| "–".into());
@@ -533,6 +555,14 @@ impl App {
                 let slot = plc_hw::modules(&self.session.prj, self.session.prj.plc.station_id(&station)).iter().map(|m| m.slot + 1).max();
                 let first = self.session.prj.plc.station(&station).map(|s| plc_hw::head_slot(s) + 1).unwrap_or(1);
                 _ = self.plc_run(ctx, "set_plc_card", json!({ "card": card, "station": station, "rack": 0, "slot": slot.unwrap_or(first), "readdress": true }));
+            }
+            Action::AddRack(station) => {
+                let racks = self.session.prj.plc.station(&station).map(|s| s.racks.clone()).unwrap_or_default();
+                let number = (0..).find(|n: &u32| !racks.iter().any(|r| r.number == n.to_string())).unwrap_or(0);
+                _ = self.plc_run(ctx, "set_rack", json!({ "station": station, "number": number.to_string() }));
+            }
+            Action::RemoveRack(station, number) => {
+                _ = self.plc_run(ctx, "remove_rack", json!({ "station": station, "number": number }));
             }
             Action::Card(card, data) => {
                 if let Err(e) = open_card(&mut self.session, &card, data) {

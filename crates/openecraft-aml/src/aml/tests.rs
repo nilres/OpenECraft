@@ -50,7 +50,7 @@ fn round_trip_into_an_empty_configuration() {
     assert_eq!((&b.stations, &b.networks, &b.connections), (&a.stations, &a.networks, &a.connections));
     for card in ["-A1", "-A2"] {
         let (a, b) = (prj.plc.card_named(&prj.plc_cards[card]), copy.plc.card_named(&copy.plc_cards[card]));
-        assert_eq!((&a.station_name, &a.rack, &a.slot, a.start_byte, a.output_byte), (&b.station_name, &b.rack, &b.slot, b.start_byte, b.output_byte));
+        assert_eq!((&a.station_name, &a.rack_number, &a.slot, a.start_byte, a.output_byte), (&b.station_name, &b.rack_number, &b.slot, b.start_byte, b.output_byte));
     }
     assert!(copy.plc.descriptions.is_empty(), "all order numbers are known");
     assert!(plc_hw::problems(&copy).is_empty(), "{:?}", plc_hw::problems(&copy).iter().map(|i| i.message()).collect::<Vec<_>>());

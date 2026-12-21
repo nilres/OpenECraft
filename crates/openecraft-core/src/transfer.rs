@@ -364,12 +364,12 @@ impl Stations {
         };
         let controller = self.take(from, to, source.controller, heads, copied).unwrap_or(0);
         let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
-        let station = Station { controller, tag, bus, ..source.clone() };
-        // Alike apart from the ID, which is each project's own.
-        let alike = |x: &&Station| Station { id: x.id, name: x.name.clone(), tag: x.tag.clone(), ..station.clone() } == **x;
+        let station = Station { controller, tag, bus, racks: from.plc.named(source).racks, ..source.clone() };
+        // Alike apart from the ID, which is each project's own, and the racks, which the cards make by number.
+        let alike = |x: &&Station| Station { id: x.id, name: x.name.clone(), tag: x.tag.clone(), racks: x.racks.clone(), ..station.clone() } == **x;
         let same = to.plc.stations.iter().find(|x| x.name == name);
         let taken = match same {
-            Some(same) if Station { id: same.id, ..station.clone() } == *same => same.id,
+            Some(same) if Station { id: same.id, racks: same.racks.clone(), ..station.clone() } == *same => same.id,
             _ => match to.plc.stations.iter().filter(alike).min_by_key(|x| x.name != name) {
                 Some(x) => x.id,
                 None => {
@@ -414,12 +414,13 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             to.plugs.insert(t.clone(), crate::model::plugs::PlugData { mate: None, ..p.clone() });
         }
         if let Some(card) = stage.plc_cards.get(t) {
-            let mut card = card.clone();
-            // An ID of `stage` means nothing in `to`.
+            // An ID of `stage` means nothing in `to`: the rack goes by its number.
+            let mut card = PlcCard { rack: 0, rack_number: stage.plc.card_rack(card).to_string(), ..card.clone() };
             card.station = stations.take(stage, to, card.station, &heads, copied).unwrap_or(0);
             to.plc_cards.insert(t.clone(), card);
         }
     }
+    to.settle_racks();
     for c in stage.cables.iter().filter(|c| tags.contains(&c.tag)) {
         if !c.part.is_empty() {
             parts.insert(c.part.clone());
