@@ -654,6 +654,12 @@ pub struct Connection {
 /// ([`Connection::joint`]), and a chain takes no second wire to them.
 /// Fluid nets are left out (see [`crate::fluid::hoses`]).
 pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
+    connections_of(prj, nl, open, |_| true)
+}
+
+/// [`connections`] of the nets of `open` whose index `keep` takes only (and the pre-planned
+/// ones): the same connections of those nets, without the cost of the others.
+pub fn connections_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn(usize) -> bool) -> Vec<Connection> {
     let mut out = Vec::new();
     let assigned = crate::harness::assigned(prj);
     let tees = junctions::Tees::new(prj);
@@ -662,7 +668,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
     let points = crate::model::connection::Index::all(prj);
     let mut passed = HashMap::new();
     let joints = crate::strips::Joints::new(prj);
-    for net in open.nets.iter().filter(|n| !n.fluid) {
+    for net in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)).map(|(_, n)| n) {
         let on = tees.on_net(prj, net);
         let traced = paths.trace(prj, open, net, &on);
         let sourced = if traced.is_none() && on.is_empty() { sourced_pairs(prj, net) } else { None };
