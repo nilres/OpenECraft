@@ -48,8 +48,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // files and history; 134: `check_parts` reads a parts folder or catalog file on disk. 131: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
     // are commands of the plugin `report_blocks`. 132: `run_code` runs plugin commands from
     // a script as one step of the session's undo history, like `batch`. 133: `project_history`
-    // reads the history segments of a project folder on disk.
-    assert!(all().count() <= 133, "the project commands are plugin commands: {}", all().count());
+    // reads the history segments of a project folder on disk; 134:
+    // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
+    assert!(all().count() <= 134, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

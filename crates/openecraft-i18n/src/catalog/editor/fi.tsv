@@ -320,6 +320,7 @@ An AI agent asks to change the project: see the AI assistant.	Tekoälyagentti py
 An AI agent connected over MCP wants to change the project: {}	MCP:n kautta yhdistetty tekoälyagentti haluaa muuttaa projektia: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Arkisto (.oecz) on ZIP-tiedosto, joka sisältää projektin, manifestin sekä upotetut asiakirjat ja kuvat omina tiedostoinaan.
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Arvio puhaltimien ja jäähdytyslaitteiden mitoitukseen (lineaarinen lämpötase), ei IEC 61439-1, 10.10:n mukainen lämpenemän todentaminen
+An expression of the format language over value, the text of the column, e.g. \"-\" & upper(value); empty: the text as it is	Muotokielen lauseke arvosta value, sarakkeen tekstistä, esim. \"-\" & upper(value); tyhjä: teksti sellaisenaan
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Tulo tai lähtö pysyy asetetussa tilassa, kunnes se vapautetaan, myös napsauttamalla sen symbolia sivulla; ohjelman muuttuja kirjoitetaan kerran.
 An interruption point can have its own in its property Cross reference text	Katkospisteellä voi olla oma ominaisuudessa Ristiviittauksen teksti
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Vanha piirustus grafiikkana uudella piirikaaviosivulla (viivat, kaaret, tekstit, lohkot)
@@ -837,7 +838,7 @@ Continuous	Jatkuva
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
 Control point {} of {} moved: routing again…	Ohjauspiste {} kohteelle {} siirretty: reititetään uudelleen…
 Control points: {}	Ohjauspisteet: {}
-Conversion, e.g. trim|prefix:-	Muunnos, esim. trim|prefix:-
+Conversion, e.g. upper(trim(value))	Muunnos, esim. upper(trim(value))
 Cooling estimate (IEC 60890)	Jäähdytysarvio (IEC 60890)
 Coordinate reference system	Koordinaattijärjestelmä
 Coordinates	Koordinaatit
@@ -3558,7 +3559,6 @@ Stations, modules, addresses, subnets and tag comments from a PLC tool	Asemat, m
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Asemat, telineet, moduulit, väyläjärjestelmät, AutomationML-tiedonsiirto PLC-työkalujen kanssa
 Step	Askel
 Step {} of {}: {}	Vaihe {} / {}: {}
-Steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new	Vaiheet erotettuna merkillä |: trim (poista välit), upper (isot), lower (pienet), prefix:teksti (etuliite), suffix:teksti (jälkiliite), strip:teksti (poista alusta), replace:vanha=uusi (korvaa)
 Still reported	Ilmoitetaan edelleen
 Stock length	Varastopituus
 Stop placing for this device	Lopeta tämän laitteen sijoittaminen
@@ -3737,6 +3737,7 @@ The comment or markup is no longer in the project	Kommentti tai merkintä ei ole
 The comparison failed: {}	Vertailu epäonnistui: {}
 The comparison was stopped.	Vertailu pysäytettiin.
 The connection runs from {} to {} now	Liitäntä kulkee nyt kohteesta {} kohteeseen {}
+The conversion cannot be applied, the column is not imported: {}	Muunnosta ei voi käyttää, saraketta ei tuoda: {}
 The coordinates start from the page origin again	Koordinaatit alkavat taas sivun origosta
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopio luodaan projektipalvelimelle tallennetusta tilasta. Muutokset, joita muut käyttäjät eivät ole vielä tallentaneet, eivät kuulu siihen. Istuntoja, lukituksia ja käyttöoikeuksia ei kopioida; alkuperäinen säilyy ennallaan.
 The crossed wires get free cores of the cable in order	Ristityt johdot saavat kaapelin vapaat johtimet järjestyksessä

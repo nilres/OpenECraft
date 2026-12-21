@@ -510,6 +510,7 @@ Control transformer TC (GB)	Ohjausmuuntaja TC (GB)
 Control valve	Säätöventtiili
 Control voltage type	Ohjausjännitteen laji
 Conventional touch voltage limit UL (V)	Sovittu kosketusjänniteraja UL (V)
+Conversion of the column {}: {}	Sarakkeen {} muunnos: {}
 Converted from file format {} to {}: {}	Muunnettu tiedostomuodosta {} muotoon {}: {}
 Conveyor	Kuljetin
 Conveyors	Kuljettimet
@@ -2931,7 +2932,6 @@ Units {} to {} are taken by {}	Yksiköt {}–{} ovat kohteen {} käytössä
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Tuntematon attribuuttikohde: {} (tag, function_text, label, part tai device.<ominaisuus>)
 Unknown cable {}	Tuntematon kaapeli {}
 Unknown connection point attribute: {}	Tuntematon liitäntäpisteen attribuutti: {}
-Unknown conversion: {}	Tuntematon muunnos: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Tuntematon kopioinnin laajuus {}: anna full, without_reports, header tai interactive
 Unknown field {} in the format	Tuntematon kenttä {} muotoilussa
 Unknown flag {} of a regular expression (use i, m, s or x)	Tuntematon säännöllisen lausekkeen valitsin {} (käytä i, m, s tai x)
