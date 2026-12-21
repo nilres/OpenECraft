@@ -440,16 +440,22 @@ pub fn folder_of(fs: &dyn FileSystem, path: &Path) -> Result<std::path::PathBuf,
 pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &Path) -> Result<(std::path::PathBuf, Side, Side), String> {
     let source_dir = folder_of(fs, source)?;
     let theirs = side_of(fs, &source_dir)?;
+    Ok((source_dir, our_side(fs, prj, folder)?, theirs))
+}
+
+/// The project's side of a sync: the items as the project `prj` holds them now, not as its folder
+/// was last written, with the history of the folder `folder` (none: not in one) and its pins. Made
+/// again after a take without reading the source again ([`sides`]).
+pub fn our_side(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>) -> Result<Side, String> {
     let mut ours = match folder {
         Some(dir) => side_of(fs, dir)?,
         None => Side::default(),
     };
-    // The items as the project holds them now, not as its folder was last written.
     let files = library::files(prj)?;
     ours.items = library::items_of(&files)?.items;
     ours.files = files.into_iter().filter(|(rel, _)| library::is_file(rel)).collect();
     ours.pinned = prj.standards.revision_pins.iter().flat_map(|(kind, ids)| ids.iter().map(move |id| (kind.clone(), id.clone()))).collect();
-    Ok((source_dir, ours, theirs))
+    Ok(ours)
 }
 
 /// What a sync gives the tool: its answer and, unless it was a dry run or nothing is taken,

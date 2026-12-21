@@ -46,12 +46,27 @@ impl SyncDialog {
         session.fold_now();
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
+        Ok(SyncDialog::planned(fs, folder, source, ours, theirs, session))
+    }
+
+    /// The dialog of the sides `ours` and `theirs` of a sync of the session's project, the rows
+    /// the rule proposes chosen.
+    fn planned(fs: Fs, folder: Option<PathBuf>, source: PathBuf, ours: Side, theirs: Side, session: &Session) -> SyncDialog {
         let plan = library_sync::plan(&ours, &theirs);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
         let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
-        Ok(dialog)
+        dialog
+    }
+
+    /// The plan made again for the session's project as it is now, with the source as it was
+    /// read: a master on a slow share is not read a second time.
+    fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
+        session.fold_now();
+        let folder = folder_of(session);
+        let ours = library_sync::our_side(&*self.fs, &session.prj, folder.as_deref())?;
+        Ok(SyncDialog::planned(self.fs, folder, self.source, ours, self.theirs, session))
     }
 
     /// Shows the diff of the row of the name `name` (none: no diff).
@@ -143,9 +158,10 @@ impl SyncDialog {
 
 /// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
 /// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
-/// the number taken and the plan of what is left, read again after the take.
+/// the number taken and the plan of what is left, made again after the take from the source as
+/// it was read (the master is read once).
 pub fn follow(fs: Fs, session: &mut Session, source: &Path) -> Result<(usize, SyncDialog), String> {
-    let mut d = SyncDialog::read(fs.clone(), session, source)?;
+    let mut d = SyncDialog::read(fs, session, source)?;
     for r in &d.plan.rows {
         if let Some(c) = d.chosen.get_mut(&r.name()) {
             *c = r.followed();
@@ -156,7 +172,7 @@ pub fn follow(fs: Fs, session: &mut Session, source: &Path) -> Result<(usize, Sy
         d.reset();
         return Ok((0, d));
     }
-    Ok((n, SyncDialog::read(fs, session, source)?))
+    Ok((n, d.replan(session)?))
 }
 
 /// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer.
