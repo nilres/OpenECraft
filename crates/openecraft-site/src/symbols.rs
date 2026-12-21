@@ -168,8 +168,8 @@ pub fn other_drawings(def: &SymbolDef) -> Vec<Other> {
         .collect()
 }
 
-/// The file of the drawing of another drawing below [`FOLDER`]: that of its old key, else one in
-/// the folder of its standard.
+/// The file below [`FOLDER`] of an other drawing: that of its old key, else one in the folder of
+/// its standard.
 pub fn other_drawing_file(other: &Other) -> String {
     match other.page {
         Some(page) => drawing_file(page),
