@@ -655,7 +655,8 @@ and an object can have one per system.
    scheme** for its kind (a format expression such as the device tag, as for unrelated projects in
    [queries.md](queries.md#comparison)), else it is new. Ambiguous matches are listed, not guessed.
 2. *Map.* The scheme's **field assignment** maps columns or elements of the file to property IDs, with a conversion
-   expression and a status per field (found, missing, ignored) ([E-16-176](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
+   expression of the format language over the column's `value` and a status per field (found, missing,
+   invalid: the conversion cannot be read or fails, the column is left out; ignored) ([E-16-176](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
    [E-18-111](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/18-preplanning.md)). The **import rules** of the scheme say what to do with an empty
    value (keep the filled one), an object in the project and not in the file (leave, mark, delete) and which
    property is the key ([E-10-068](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/10-plc-bus.md), [E-16-177](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
