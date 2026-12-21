@@ -258,6 +258,9 @@ fn a_numbering_scheme_of_the_revision_index_is_defined_chosen_and_checks_a_typed
     use crate::builtin::step_testing::{setup, step};
     use openecraft_core::revision;
     let (p, prj) = setup();
+    for name in ["revision_index", "set_revision_index_scheme"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
     let run = |prj: &openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj.clone(), args.as_object().unwrap());
     let aks = json!([{ "kind": "counter", "characters": "AKS" }]);
     let defined = step(&p, &prj, "set_revision_index_scheme", json!({ "name": " AKS ", "elements": aks }), true, &[]);
