@@ -63,14 +63,3 @@ fn pushing_a_variant_names_the_parts_it_added() {
     assert!(push_with_bases(&mut parts, "T.C", &find).is_empty());
     assert_eq!(parts.len(), 3);
 }
-
-#[test]
-fn a_whole_part_made_sparse_keeps_only_what_differs_and_resolves_back() {
-    let full = Part { number: "T.24V".into(), voltage: "24 V".into(), revision: 3, ..base() };
-    let variant = sparse(&base(), &full);
-    assert_eq!((variant.variant_of.as_str(), variant.voltage.as_str(), variant.revision), ("T.BASE", "24 V", 3));
-    assert_eq!((variant.manufacturer.as_str(), variant.price, variant.price_unit, variant.accessories.len()), ("", 0.0, 1, 0), "shared fields are left at their default");
-    let parts = vec![base(), variant];
-    let resolved = resolve(&parts[1], &find(&parts));
-    assert_eq!(*resolved, Part { variant_of: "T.BASE".into(), ..full });
-}

@@ -588,15 +588,57 @@ fn collect<'a>(el: &'a Element, name: &str, out: &mut Vec<&'a Element>) {
     }
 }
 
-/// The part number this reader gives variant `variant` of part `partnr`: the part's own number for
-/// its first variant (`1` or none), `{partnr}-V{variant}` for a further one. EPLAN writes the part
-/// number on the `<part>` only and tells its variants apart by `P_ARTICLE_VARIANT`; an accessory
-/// names its part by both (`<accessoryposition partnr variant>`).
+/// The part number variant `variant` of part `partnr` gets when it has no number of its own: the
+/// part's number for variant `1` (or none), `{partnr}-V{variant}` for a further one. EPLAN writes
+/// the part number on the `<part>` only and tells its variants apart by `P_ARTICLE_VARIANT`; an
+/// accessory names its part by both (`<accessoryposition partnr variant>`). The numbers of the parts
+/// of an import are those of [`variant_numbers`].
 pub fn variant_number(partnr: &str, variant: &str) -> String {
-    match variant.trim() {
-        "" | "1" => partnr.to_string(),
+    match variant_id(variant).as_str() {
+        "1" => partnr.to_string(),
         v => format!("{partnr}-V{v}"),
     }
+}
+
+/// A variant id as a reference compares it: none is variant `1`.
+fn variant_id(variant: &str) -> String {
+    match variant.trim() {
+        "" => "1".to_string(),
+        v => v.to_string(),
+    }
+}
+
+/// The variant id (`P_ARTICLE_VARIANT`, otherwise the place counted from 1) and the part number of
+/// each variant of a `<part>` element, in their order; one entry for a part without variants. A
+/// variant with a `P_ARTICLE_PARTNR` of its own keeps it. Otherwise variant `1`, or the first variant
+/// when none is `1`, gets the part's number, each other one `{partnr}-V{id}` ([`variant_number`]);
+/// a number met before gets `-<place>` appended. The number is empty when there is none.
+pub fn variant_numbers(el: &Element) -> Vec<(String, String)> {
+    let partnr = attr(el, "P_ARTICLE_PARTNR").map(language_text).unwrap_or_default();
+    let variants: Vec<&Element> = el.all("variant").collect();
+    if variants.is_empty() {
+        return vec![("1".to_string(), partnr)];
+    }
+    let own = |v: &Element| attr(v, "P_ARTICLE_PARTNR").map(language_text);
+    let ids: Vec<String> = variants.iter().enumerate().map(|(i, v)| attr(v, "P_ARTICLE_VARIANT").map_or_else(|| (i + 1).to_string(), variant_id)).collect();
+    let plain = variants.iter().zip(&ids).position(|(v, id)| own(v).is_none() && id == "1").or_else(|| variants.iter().position(|v| own(v).is_none()));
+    let mut out: Vec<(String, String)> = Vec::new();
+    for (i, (v, id)) in variants.iter().zip(ids).enumerate() {
+        let mut number = match own(v) {
+            Some(n) => n,
+            None if partnr.is_empty() => String::new(),
+            None if Some(i) == plain => partnr.clone(),
+            None => format!("{partnr}-V{id}"),
+        };
+        let first = number.clone();
+        let mut k = i + 1;
+        while !number.is_empty() && out.iter().any(|(_, n)| *n == number) {
+            number = format!("{first}-{k}");
+            k += 1;
+        }
+        out.push((id, number));
+    }
+    out
 }
 
 /// A yes of an EPLAN Bool attribute.
@@ -615,26 +657,37 @@ fn by_pos<'a>(el: &'a Element, name: &'a str) -> Vec<&'a Element> {
 /// (`P_ARTICLEACCESSORYLIST_INSERT_COMPLETE`).
 struct AccessoryList {
     complete: bool,
-    numbers: Vec<String>,
+    /// Part number and variant of each accessory.
+    parts: Vec<(String, String)>,
 }
 
 fn accessory_list(el: &Element) -> AccessoryList {
     let complete = flag(attr(el, "P_ARTICLEACCESSORYLIST_INSERT_COMPLETE").or_else(|| attr(el, "P_ARTICLE_ACCESSORYLIST_INSERT_COMPLETE")));
-    let numbers = by_pos(el, "accessorylistposition").into_iter().filter_map(|p| Some(variant_number(attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default()))).collect();
-    AccessoryList { complete, numbers }
+    let parts = by_pos(el, "accessorylistposition").into_iter().filter_map(|p| Some((attr(p, "partnr")?.trim().to_string(), attr(p, "variant").unwrap_or_default().to_string()))).collect();
+    AccessoryList { complete, parts }
+}
+
+/// The part numbers of the variants of the parts of an import ([`variant_numbers`]) by part number
+/// and variant id.
+type Numbers = HashMap<(String, String), String>;
+
+/// The number of variant `variant` of part `partnr`: the one it got in this import, otherwise
+/// [`variant_number`] (a part of another catalog).
+fn number_of(numbers: &Numbers, partnr: &str, variant: &str) -> String {
+    numbers.get(&(partnr.to_string(), variant_id(variant))).cloned().unwrap_or_else(|| variant_number(partnr, variant))
 }
 
 /// The accessories of a part from its `<accessoryposition>`s (those of the variant, otherwise those
 /// of the part), in their order: a `necessary` one is a required accessory too. A position naming
 /// an accessory list of the documents gives the list's accessories, required when the position is
 /// necessary and the list is inserted complete.
-fn read_accessories(part: &mut Part, positions: &[&Element], lists: &HashMap<String, AccessoryList>) {
+fn read_accessories(part: &mut Part, positions: &[&Element], lists: &HashMap<String, AccessoryList>, numbers: &Numbers) {
     for p in positions {
-        let Some(number) = attr(p, "partnr").map(str::trim) else { continue };
+        let Some(name) = attr(p, "partnr").map(str::trim) else { continue };
         let necessary = flag(attr(p, "necessary"));
-        let (numbers, required) = match lists.get(number) {
-            Some(list) => (list.numbers.clone(), necessary && list.complete),
-            None => (vec![variant_number(number, attr(p, "variant").unwrap_or_default())], necessary),
+        let (numbers, required) = match lists.get(name) {
+            Some(list) => (list.parts.iter().map(|(n, v)| number_of(numbers, n, v)).collect(), necessary && list.complete),
+            None => (vec![number_of(numbers, name, attr(p, "variant").unwrap_or_default())], necessary),
         };
         for n in numbers {
             if required && !part.required_accessories.contains(&n) {
@@ -650,13 +703,13 @@ fn read_accessories(part: &mut Part, positions: &[&Element], lists: &HashMap<Str
 /// The components of a part from its `<assemblyposition>`s and `<moduleposition>`s (those of the
 /// variant, otherwise those of the part), each in the order of its `pos`, with their `count`
 /// (1 when it is missing). A part named twice gets the sum of its counts.
-fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>) {
+fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>, numbers: &Numbers) {
     let positions = |e: &'_ Element| -> Vec<Component> {
         ["assemblyposition", "moduleposition"]
             .iter()
             .flat_map(|name| by_pos(e, name))
             .filter_map(|p| {
-                let number = variant_number(attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default());
+                let number = number_of(numbers, attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default());
                 let count = num(attr(p, "count"));
                 Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 } })
             })
@@ -672,9 +725,8 @@ fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>) {
     }
 }
 
-/// The parts of an EPLAN parts XML file. A part with several variants gives one part per variant:
-/// the first with the part number, each further one a part variant of it
-/// ([`Part::variant_of`], [`variant_number`]) that keeps only what differs.
+/// The parts of an EPLAN parts XML file. A part with several variants gives one whole part per
+/// variant, numbered by [`variant_numbers`].
 pub fn from_eplan_xml(text: &str) -> Result<Vec<Part>, String> {
     from_eplan_documents(&[text])
 }
@@ -682,7 +734,7 @@ pub fn from_eplan_xml(text: &str) -> Result<Vec<Part>, String> {
 /// The parts of several EPLAN parts XML documents (parts, connection point
 /// definitions, drilling patterns, accessory lists). Parts get the connection points and mounting
 /// holes they refer to (`P_ARTICLE_REF_TERMINAL_NAME`, `P_ARTICLE_REF_CONSTRUCTION_NAME`) and
-/// their accessories ([`read_accessories`]).
+/// their accessories (`<accessoryposition>`, also by an accessory list).
 pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
     let roots = texts.iter().map(|t| xml::parse(t.trim_start_matches('\u{feff}'))).collect::<Result<Vec<_>, _>>()?;
     let mut terminals = HashMap::new();
@@ -708,81 +760,86 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
             }
         }
     }
+    // The numbers of all variants first: an accessory may be a variant of a part read later.
+    let mut elements = Vec::new();
     for root in &roots {
-        let mut elements = Vec::new();
         collect(root, "part", &mut elements);
-        for el in elements {
-            let variants: Vec<Option<&Element>> = el.all("variant").map(Some).collect();
-            let variants = if variants.is_empty() { vec![None] } else { variants };
-            let mut read: Vec<Part> = Vec::new();
-            for (i, v) in variants.into_iter().enumerate() {
-                let Some(mut part) = part_of(el, v) else { continue };
-                // A further variant without a number of its own (EPLAN writes it on the part only).
-                if i > 0 && v.is_some_and(|v| attr(v, "P_ARTICLE_PARTNR").is_none()) {
-                    let id = v.and_then(|v| attr(v, "P_ARTICLE_VARIANT")).map(str::to_string).unwrap_or_else(|| (i + 1).to_string());
-                    part.number = format!("{}-V{}", part.number, id.trim());
-                }
-                let own: Vec<&Element> = v.map(|v| by_pos(v, "accessoryposition")).unwrap_or_default();
-                let positions = if own.is_empty() { by_pos(el, "accessoryposition") } else { own };
-                read_accessories(&mut part, &positions, &lists);
-                read_components(&mut part, el, v);
-                read.push(part);
+    }
+    let mut numbers = Numbers::new();
+    for el in &elements {
+        let partnr = attr(el, "P_ARTICLE_PARTNR").map(language_text).unwrap_or_default();
+        let assigned = variant_numbers(el);
+        for (id, number) in &assigned {
+            numbers.entry((partnr.clone(), id.clone())).or_insert_with(|| number.clone());
+        }
+        // A reference without a variant names the variant with the part's number.
+        if let Some((_, number)) = assigned.iter().find(|(_, n)| *n == partnr) {
+            numbers.entry((partnr.clone(), "1".to_string())).or_insert_with(|| number.clone());
+        }
+    }
+    for el in elements {
+        let variants: Vec<Option<&Element>> = el.all("variant").map(Some).collect();
+        let variants = if variants.is_empty() { vec![None] } else { variants };
+        let assigned = variant_numbers(el);
+        let mut read: Vec<Part> = Vec::new();
+        for (v, (_, number)) in variants.into_iter().zip(assigned) {
+            let Some(mut part) = part_of(el, v) else { continue };
+            if !number.is_empty() {
+                part.number = number;
             }
-            let points = attr(el, "P_ARTICLE_REF_TERMINAL_NAME").and_then(|n| terminals.get(n));
-            let own = attr(el, "P_ARTICLE_REF_CONSTRUCTION_NAME");
-            let holes = own.and_then(|n| constructions.get(n));
-            // Where each drilling pattern sits on the part: the part's own (the position
-            // without a name), then the further ones by their names.
-            let offset_of = |c: &Element| [num(attr(c, "offsetx")), num(attr(c, "offsety"))];
-            let positions: Vec<&Element> = el.all("constructionPosition").collect();
-            let offset = positions.iter().find(|c| position_name(c).is_none_or(|n| Some(n) == own)).map(|c| offset_of(c)).unwrap_or_default();
-            let further: Vec<(&str, [f32; 2])> = positions.iter().filter_map(|c| Some((position_name(c).filter(|n| Some(*n) != own)?, offset_of(c)))).collect();
-            let start = parts.len();
-            for mut part in read {
-                if let Some(points) = points {
-                    part.connection_points = connection_points(points, part.height);
-                }
-                if let Some((holes, records)) = holes {
-                    if !records.is_empty() {
-                        let mut data = part.source_data.as_ref().map(|d| d.as_ref().clone()).unwrap_or_else(|| serde_json::json!({}));
-                        if let Some(map) = data.as_object_mut() {
-                            map.insert("eplan_drilling".into(), serde_json::Value::Array(records.clone()));
-                            part.source_data = Some(data.into());
-                        }
-                    }
-                    let md = &mut part.mounting_data;
-                    let (found, size, cutouts) = place_pattern(holes, offset, part.width, part.height);
-                    if !found.is_empty() {
-                        md.holes = found;
-                    }
-                    if let Some(size) = size {
-                        md.hole_thread = size;
-                    }
-                    if !cutouts.is_empty() {
-                        md.cutouts = cutouts;
-                    }
-                }
-                for (name, offset) in &further {
-                    let Some((drills, _)) = constructions.get(*name) else { continue };
-                    let (holes, size, cutouts) = place_pattern(drills, *offset, part.width, part.height);
-                    let md = &mut part.mounting_data;
-                    // The first of cutouts only: the opening in the door in front of the
-                    // part on the mounting plate (the front of a circuit breaker; not its
-                    // cutout when it is mounted in the door). The others are kept.
-                    if holes.is_empty() && !cutouts.is_empty() && md.front_cutouts.is_empty() {
-                        md.front_cutouts = cutouts;
-                    } else if !holes.is_empty() || !cutouts.is_empty() {
-                        md.patterns.push(DrillingPattern { name: name.to_string(), hole_thread: size.unwrap_or_default(), holes, cutouts });
-                    }
-                }
-                parts.push(part);
+            let own: Vec<&Element> = v.map(|v| by_pos(v, "accessoryposition")).unwrap_or_default();
+            let positions = if own.is_empty() { by_pos(el, "accessoryposition") } else { own };
+            read_accessories(&mut part, &positions, &lists, &numbers);
+            read_components(&mut part, el, v, &numbers);
+            read.push(part);
+        }
+        let points = attr(el, "P_ARTICLE_REF_TERMINAL_NAME").and_then(|n| terminals.get(n));
+        let own = attr(el, "P_ARTICLE_REF_CONSTRUCTION_NAME");
+        let holes = own.and_then(|n| constructions.get(n));
+        // Where each drilling pattern sits on the part: the part's own (the position
+        // without a name), then the further ones by their names.
+        let offset_of = |c: &Element| [num(attr(c, "offsetx")), num(attr(c, "offsety"))];
+        let positions: Vec<&Element> = el.all("constructionPosition").collect();
+        let offset = positions.iter().find(|c| position_name(c).is_none_or(|n| Some(n) == own)).map(|c| offset_of(c)).unwrap_or_default();
+        let further: Vec<(&str, [f32; 2])> = positions.iter().filter_map(|c| Some((position_name(c).filter(|n| Some(*n) != own)?, offset_of(c)))).collect();
+        for mut part in read {
+            if let Some(points) = points {
+                part.connection_points = connection_points(points, part.height);
             }
-            // The further variants keep only what differs from the first.
-            if let Some((first, rest)) = parts[start..].split_first_mut() {
-                for part in rest {
-                    *part = crate::variant::sparse(first, part);
+            if let Some((holes, records)) = holes {
+                if !records.is_empty() {
+                    let mut data = part.source_data.as_ref().map(|d| d.as_ref().clone()).unwrap_or_else(|| serde_json::json!({}));
+                    if let Some(map) = data.as_object_mut() {
+                        map.insert("eplan_drilling".into(), serde_json::Value::Array(records.clone()));
+                        part.source_data = Some(data.into());
+                    }
+                }
+                let md = &mut part.mounting_data;
+                let (found, size, cutouts) = place_pattern(holes, offset, part.width, part.height);
+                if !found.is_empty() {
+                    md.holes = found;
+                }
+                if let Some(size) = size {
+                    md.hole_thread = size;
+                }
+                if !cutouts.is_empty() {
+                    md.cutouts = cutouts;
                 }
             }
+            for (name, offset) in &further {
+                let Some((drills, _)) = constructions.get(*name) else { continue };
+                let (holes, size, cutouts) = place_pattern(drills, *offset, part.width, part.height);
+                let md = &mut part.mounting_data;
+                // The first of cutouts only: the opening in the door in front of the
+                // part on the mounting plate (the front of a circuit breaker; not its
+                // cutout when it is mounted in the door). The others are kept.
+                if holes.is_empty() && !cutouts.is_empty() && md.front_cutouts.is_empty() {
+                    md.front_cutouts = cutouts;
+                } else if !holes.is_empty() || !cutouts.is_empty() {
+                    md.patterns.push(DrillingPattern { name: name.to_string(), hole_thread: size.unwrap_or_default(), holes, cutouts });
+                }
+            }
+            parts.push(part);
         }
     }
     if parts.is_empty() {
@@ -836,35 +893,15 @@ fn attributes(p: &Part) -> Vec<(String, String)> {
     attrs.into_iter().map(|(k, v)| (k.to_string(), v)).chain(documents).filter(|(_, v)| !v.is_empty()).collect()
 }
 
-/// `partnr` and `variant` of a position naming part `number`: a further variant of a part of the
-/// export (`{partnr}-V{variant}`, [`variant_number`]) by its part and variant, any other part by
-/// its number.
-fn position_target<'a>(number: &'a str, variants: &'a HashMap<&str, (&str, String)>) -> (&'a str, &'a str) {
-    match variants.get(number) {
-        Some((base, v)) => (base, v.as_str()),
-        None => (number, ""),
-    }
-}
-
-/// The accessory and assembly positions of a part, indented by `indent`.
-fn write_positions(out: &mut String, p: &Part, variants: &HashMap<&str, (&str, String)>, indent: &str) {
+/// The accessory and assembly positions of a part, each naming its part by number.
+fn write_positions(out: &mut String, p: &Part) {
     let required = p.required_accessories.iter().filter(|r| !p.accessories.contains(r));
     for (i, number) in p.accessories.iter().chain(required).enumerate() {
-        let (partnr, variant) = position_target(number, variants);
         let necessary = if p.required_accessories.contains(number) { "1" } else { "0" };
-        let _ = write!(out, "{indent}<accessoryposition partnr=\"{}\"", esc(partnr));
-        if !variant.is_empty() {
-            let _ = write!(out, " variant=\"{}\"", esc(variant));
-        }
-        let _ = writeln!(out, " necessary=\"{necessary}\" pos=\"{}\" />", i + 1);
+        let _ = writeln!(out, "    <accessoryposition partnr=\"{}\" necessary=\"{necessary}\" pos=\"{}\" />", esc(number), i + 1);
     }
     for (i, c) in p.components.iter().enumerate() {
-        let (partnr, variant) = position_target(&c.number, variants);
-        let _ = write!(out, "{indent}<assemblyposition partnr=\"{}\"", esc(partnr));
-        if !variant.is_empty() {
-            let _ = write!(out, " variant=\"{}\"", esc(variant));
-        }
-        let _ = writeln!(out, " count=\"{}\" pos=\"{}\" />", c.quantity, i + 1);
+        let _ = writeln!(out, "    <assemblyposition partnr=\"{}\" count=\"{}\" pos=\"{}\" />", esc(&c.number), c.quantity, i + 1);
     }
 }
 
@@ -874,68 +911,23 @@ fn write_attributes(out: &mut String, attrs: &[(String, String)]) {
     }
 }
 
-/// The parts as EPLAN parts XML (texts in `en_US`), for the import into EPLAN. A part variant
-/// ([`Part::variant_of`]) of a part of the export is written as a further `<variant>` of its
-/// base with the attributes that differ from it, numbered by its [`variant_number`] or, for a
-/// number of its own, by the next free one with its number on the variant.
+/// The parts as EPLAN parts XML (texts in `en_US`), for the import into EPLAN: each part its own
+/// `<part>` with its accessory and assembly positions, as [`from_eplan_documents`] reads variants
+/// (whole parts with numbers of their own). A part variant ([`Part::variant_of`]) of a part of the
+/// export is written whole, with what it takes from its base.
 pub fn to_eplan_xml(parts: &[Part]) -> String {
-    let top: std::collections::HashSet<&str> = parts.iter().filter(|p| p.variant_of.is_empty()).map(|p| p.number.as_str()).collect();
-    let nested = |p: &Part| !p.variant_of.is_empty() && p.variant_of != p.number && top.contains(p.variant_of.as_str());
-    // The further variants of each base, with their EPLAN variant (a name of up to three characters).
-    let mut of_base: HashMap<&str, Vec<(&Part, String)>> = HashMap::new();
-    for p in parts.iter().filter(|p| nested(p)) {
-        let id = p.number.strip_prefix(p.variant_of.as_str()).and_then(|r| r.strip_prefix("-V")).filter(|v| !v.is_empty() && *v != "1" && v.chars().count() <= 3);
-        of_base.entry(p.variant_of.as_str()).or_default().push((p, id.unwrap_or_default().to_string()));
-    }
-    for list in of_base.values_mut() {
-        let mut used: std::collections::HashSet<String> = list.iter().map(|(_, v)| v.clone()).filter(|v| !v.is_empty()).collect();
-        let mut next = 2;
-        for (_, v) in list.iter_mut().filter(|(_, v)| v.is_empty()) {
-            while used.contains(&next.to_string()) {
-                next += 1;
-            }
-            *v = next.to_string();
-            used.insert(v.clone());
-        }
-    }
-    // Positions naming a further variant name its part and variant.
-    let variants: HashMap<&str, (&str, String)> =
-        of_base.iter().flat_map(|(base, list)| list.iter().filter(|(p, v)| p.number == variant_number(base, v)).map(|(p, v)| (p.number.as_str(), (*base, v.clone())))).collect();
+    let by_number: HashMap<&str, &Part> = parts.iter().map(|p| (p.number.as_str(), p)).collect();
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<partsmanagement>\n");
-    for p in parts.iter().filter(|p| !nested(p)) {
-        let attrs = attributes(p);
+    for p in parts {
+        let p = crate::variant::resolve(p, &|n| by_number.get(n).copied());
         out.push_str("  <part");
-        write_attributes(&mut out, &attrs);
-        let further = of_base.get(p.number.as_str()).map(Vec::as_slice).unwrap_or_default();
-        if further.is_empty() && p.accessories.is_empty() && p.required_accessories.is_empty() && p.components.is_empty() {
+        write_attributes(&mut out, &attributes(&p));
+        if p.accessories.is_empty() && p.required_accessories.is_empty() && p.components.is_empty() {
             out.push_str(" />\n");
             continue;
         }
         out.push_str(">\n");
-        write_positions(&mut out, p, &variants, "    ");
-        if !further.is_empty() {
-            out.push_str("    <variant P_ARTICLE_VARIANT=\"1\" />\n");
-        }
-        for (v, id) in further {
-            let full = crate::variant::merge(p, v);
-            let mut own: Vec<(String, String)> = attributes(&full).into_iter().filter(|a| !attrs.contains(a)).collect();
-            // A number of its own stays on the variant; one of this reader goes by its variant.
-            if v.number == variant_number(&p.number, id) {
-                own.retain(|(k, _)| k != "P_ARTICLE_PARTNR");
-            }
-            let _ = write!(out, "    <variant P_ARTICLE_VARIANT=\"{}\"", esc(id));
-            write_attributes(&mut out, &own);
-            // The variant's own positions; without them it takes those of the part.
-            let differs = !v.accessories.is_empty() || !v.required_accessories.is_empty() || !v.components.is_empty();
-            if differs {
-                out.push_str(">\n");
-                let positions = Part { components: if v.components.is_empty() { Vec::new() } else { full.components.clone() }, ..full.clone() };
-                write_positions(&mut out, &positions, &variants, "      ");
-                out.push_str("    </variant>\n");
-            } else {
-                out.push_str(" />\n");
-            }
-        }
+        write_positions(&mut out, &p);
         out.push_str("  </part>\n");
     }
     out.push_str("</partsmanagement>\n");

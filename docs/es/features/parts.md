@@ -55,7 +55,8 @@ rápido.
   `required_accessories` informa de un dispositivo al que le falta. Línea
   de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
-  `Fits`, `Required accessories`; referencias BMEcat de los tipos `accessories` y
+  `Fits`, `Required accessories` (números de artículo separados por `,`, por ` | ` cuando
+  uno contiene una coma); referencias BMEcat de los tipos `accessories` y
   `base_product`; XML de EPLAN y EDZ `P_ARTICLE_ISACCESSORY` y `<accessoryposition>`
   (`necessary`: obligatorio; una lista de accesorios da sus artículos, obligatorios cuando
   se inserta completa).
@@ -85,11 +86,14 @@ rápido.
   base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
   campo. Elegir una variante trae su artículo base al proyecto; la comprobación
   `variant_cycle` informa de un artículo que es una variante de sí mismo. Columna CSV
-  `Variant of`; en los archivos XML de EPLAN y EDZ, las variantes siguientes de un artículo
-  (`P_ARTICLE_VARIANT` 2, 3, …) pasan a ser variantes de la primera, numeradas
-  `<número de artículo>-V2`, `-V3`, …. La exportación XML de EPLAN escribe una variante
-  como un `<variant>` más de su artículo base, con sus posiciones de accesorios, de modo
-  que los artículos se vuelven a leer tal como eran.
+  `Variant of`. En los archivos XML de EPLAN y EDZ, cada variante de un artículo
+  (`<variant>`) pasa a ser un artículo completo propio, no una variante de artículo: la
+  variante 1 (o la primera, si ninguna es 1) conserva el número de artículo, otra sin número
+  propio se numera `<número de artículo>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …) y una con
+  su propio `P_ARTICLE_PARTNR` lo conserva.
+  La exportación XML de EPLAN escribe cada artículo como un `<part>` propio, una variante de
+  artículo completa, con sus posiciones de accesorios, de modo que los artículos importados
+  se vuelven a leer tal como eran.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

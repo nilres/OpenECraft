@@ -45,7 +45,8 @@ used, so a large database opens quickly.
   the setting `project.skip_required_accessories` is on, and the check
   `required_accessories` reports a device that lacks it. Command line / MCP:
   `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`; BMEcat
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` (part
+  numbers separated by `,`, by ` | ` when one has a comma); BMEcat
   references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
   `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory
   list gives its parts, required when it is inserted complete).
@@ -72,11 +73,13 @@ used, so a large database opens quickly.
   empty, at zero or without entries takes the value of its base part when the part is
   read, along a chain of variants. A field cannot be set back to empty by a variant.
   Selecting a variant brings its base into the project; the check `variant_cycle`
-  reports a part that is a variant of itself. CSV column `Variant of`; in EPLAN XML and
-  EDZ files the further variants of a part (`P_ARTICLE_VARIANT` 2, 3, …) become variants
-  of its first, numbered `<part number>-V2`, `-V3`, …. The EPLAN XML export writes a
-  variant as a further `<variant>` of its base, with its accessory positions, so that
-  the parts read back as they were.
+  reports a part that is a variant of itself. CSV column `Variant of`. In EPLAN XML and
+  EDZ files each variant of a part (`<variant>`) becomes a whole part of its own, not a
+  part variant: variant 1 (or the first, when none is 1) keeps the part number, a further
+  one without a part number of its own is numbered `<part number>-V<P_ARTICLE_VARIANT>`
+  (`-V2`, `-V3`, …), and one with its own `P_ARTICLE_PARTNR` keeps that.
+  The EPLAN XML export writes every part as a `<part>` of its own, a part variant whole,
+  with its accessory positions, so that imported parts read back as they were.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
