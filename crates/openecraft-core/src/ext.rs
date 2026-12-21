@@ -180,6 +180,8 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// What its messages mean and how to fix them (roadmap 6.10), shown beside each message.
+    pub explanation: Option<Text>,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -315,6 +317,7 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -329,6 +332,7 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -339,6 +343,12 @@ impl Check {
         if let Reads::Declared(d) = &mut self.reads {
             d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
         }
+        self
+    }
+
+    /// Gives the check the explanation of its messages ([`Check::explanation`]).
+    pub fn explained(mut self, text: impl Into<Text>) -> Check {
+        self.explanation = Some(text.into());
         self
     }
 
@@ -731,7 +741,15 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None });
+        self
+    }
+
+    /// Gives the check added last the explanation of its messages ([`Check::explanation`]).
+    pub fn explain(&mut self, text: impl Into<Text>) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.explanation = Some(text.into());
+        }
         self
     }
 
