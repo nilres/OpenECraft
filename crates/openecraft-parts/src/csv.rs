@@ -47,9 +47,13 @@ pub fn csv_escape(s: &str) -> String {
 }
 
 /// A list of part numbers in one cell: separated by commas, by ` | ` when a number has a comma
-/// (`PXC.UT2,5-BU`).
+/// (`PXC.UT2,5-BU`; one such number alone is followed by ` |`).
 fn numbers_to_text(numbers: &[String]) -> String {
-    numbers.join(if numbers.iter().any(|n| n.contains(',')) { " | " } else { "," })
+    match numbers {
+        [one] if one.contains(',') => format!("{one} |"),
+        _ if numbers.iter().any(|n| n.contains(',')) => numbers.join(" | "),
+        _ => numbers.join(","),
+    }
 }
 
 /// The part numbers of a cell [`numbers_to_text`] wrote.
