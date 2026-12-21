@@ -2824,8 +2824,8 @@ The separator of join stays its first argument	Das Trennzeichen von join bleibt 
 The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 1 oder 2 Zeichen lang sein	Le séparateur de {} doit comporter 1 ou 2 caractères	El separador de {} debe tener 1 o 2 caracteres
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
-The standard {} has a drawing of {} already	Die Norm {} hat bereits eine Zeichnung von {}	La norme {} a déjà un dessin de {}	La norma {} ya tiene un dibujo de {}
 The specification has no loads	Die Spezifikation hat keine Verbraucher	La spécification n'a aucune charge	La especificación no tiene cargas
+The standard {} has a drawing of {} already	Die Norm {} hat bereits eine Zeichnung von {}	La norme {} a déjà un dessin de {}	La norma {} ya tiene un dibujo de {}
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, der Netzbetreiber stellt ein {} bereit ({})	L'alimentation est en {}, le gestionnaire de réseau fournit un {} ({})	La alimentación es {}, la distribuidora ofrece un {} ({})
