@@ -431,6 +431,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	암호 확인
 Replace the roles and grants with those of the file?	역할과 권한 부여를 파일의 내용으로 바꾸시겠습니까?
 Replaced by {}	{}(으)로 대체됨
+Required accessories: {}	필수 부속품: {}
 Resistors	저항기
 Restore from a file	파일에서 복원
 Return flushing filters, all-autom.	역세척 필터, 전자동

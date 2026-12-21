@@ -41,6 +41,16 @@ impl App {
         }
     }
 
+    /// The free text `after` (drawn from `before`): with a suggestion of the dictionaries chosen under it a step of its
+    /// own, otherwise an edit that stays open.
+    fn text_object(&mut self, ctx: &egui::Context, page: usize, before: TextItem, after: TextItem, chosen: Option<openecraft_core::translation::Suggestion>) {
+        let (before, after) = (Object::Text(Box::new(before)), Object::Text(Box::new(after)));
+        match chosen {
+            Some(chosen) => _ = self.drawing_steps(ctx, vec![Step::Suggestion { page, before, after, chosen }]),
+            None => self.open_object(ctx, page, before, after),
+        }
+    }
+
     /// Structure box: the identifiers it sets (empty aspects are inherited), its
     /// label and outline, its size and the devices in it.
     fn structure_box_properties(&mut self, ui: &mut egui::Ui, pi: usize, id: u64) {
@@ -56,7 +66,7 @@ impl App {
             .iter()
             .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
-            .map(|s| structure::relative_at(pg, s.pos, &s.tag))
+            .map(|s| prj.structures.notation.show(&structure::relative_at(pg, s.pos, &s.tag)))
             .collect();
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !b.structure.get(*a).is_empty()).collect();
@@ -140,7 +150,7 @@ impl App {
             .iter()
             .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
-            .map(|s| structure::relative_at(pg, s.pos, &s.tag))
+            .map(|s| prj.structures.notation.show(&structure::relative_at(pg, s.pos, &s.tag)))
             .collect();
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !r.assigns.get(*a).is_empty()).collect();
@@ -287,8 +297,8 @@ impl App {
         let pg = &self.session.prj.pages[pi];
         if let Some(before) = pg.texts.iter().find(|t| t.id == id).cloned() {
             let mut t = before.clone();
-            text_properties(ui, &mut t, &names);
-            self.open_object(&ctx, pi, Object::Text(Box::new(before)), Object::Text(Box::new(t)));
+            let chosen = text_properties(ui, &self.session.prj, &mut t, &names);
+            self.text_object(&ctx, pi, before, t, chosen);
             return true;
         }
         if let Some(before) = pg.graphics_ready().and_then(|g| g.shapes().iter().find(|s| s.id == id).cloned()) {

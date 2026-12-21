@@ -431,6 +431,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	パスワードの再入力
 Replace the roles and grants with those of the file?	ロールと付与をファイルの内容で置き換えますか?
 Replaced by {}	{} に置き換え済み
+Required accessories: {}	必須付属品: {}
 Resistors	抵抗器
 Restore from a file	ファイルから復元
 Return flushing filters, all-autom.	全自動逆洗フィルター

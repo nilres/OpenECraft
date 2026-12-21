@@ -251,6 +251,11 @@ pub struct Session {
     index_db: openecraft_core::index::IndexDb,
     /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    /// The values of the block properties kept between edits.
+    block_values: std::cell::RefCell<openecraft_core::block_format::queries::BlockValues>,
+    /// The generation of the project and the stamp of the settings of this computer the block
+    /// values were synced at.
+    block_values_gen: std::cell::Cell<Option<(u64, u64)>>,
     /// The views asked for, kept to be updated when asked again ([`Session::view`]).
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
@@ -627,6 +632,8 @@ impl Session {
             index: Index::default(),
             index_db: Default::default(),
             index_rev: 0,
+            block_values: Default::default(),
+            block_values_gen: Default::default(),
             views: Default::default(),
             told,
             telling: Slots::default(),
@@ -2791,6 +2798,32 @@ impl Session {
     /// The query databases of the analysis, for counters.
     pub fn queries(&self) -> &QueryDb {
         &self.cache
+    }
+
+    /// The value of a property as `properties::get` gives it; a block property is computed again
+    /// only when something its format read changed since it was last asked for (roadmap 2.7 PR 7).
+    pub fn block_value(&self, obj: &openecraft_core::properties::Object, key: &str) -> String {
+        self.values().get(obj, key)
+    }
+
+    /// The values of the project as the front ends read them: block properties kept between
+    /// edits ([`Session::block_value`]), synced with the project first and when a setting of this
+    /// computer changed, which a format may show (`settings::stamp`, as the reports).
+    /// A changed language is seen by `BlockValues::get` itself.
+    pub fn values(&self) -> openecraft_core::block_format::queries::Reader<'_> {
+        let generation = (self.prj.generation(), openecraft_core::settings::stamp());
+        if self.block_values_gen.get() != Some(generation) {
+            if let Ok(mut values) = self.block_values.try_borrow_mut() {
+                values.sync(&self.prj);
+                self.block_values_gen.set(Some(generation));
+            }
+        }
+        openecraft_core::block_format::queries::Reader::kept(&self.prj, &self.block_values)
+    }
+
+    /// The block properties computed by [`Session::block_value`] since the project was opened.
+    pub fn block_values_computed(&self) -> usize {
+        self.block_values.borrow().computed()
     }
 
     /// Where the analysis of the project just opened is while it is built in the

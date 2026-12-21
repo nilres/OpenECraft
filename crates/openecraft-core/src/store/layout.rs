@@ -1907,7 +1907,7 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of the segment definitions (roadmap 2.28 PR 3). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 24;
+pub const FOLDER_LAYOUT: u32 = 24;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

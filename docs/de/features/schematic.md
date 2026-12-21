@@ -13,6 +13,8 @@ beliebiger Breite); seine Texte, die Querverweise und die Pfadnummern folgen ihn
 Im Reiter des Plotrahmens macht **Pfadbereiche** › **Einzeln festlegen** aus den
 gleichmäßigen Spalten und Zeilen Bereiche, deren Kanten und Größen sich ändern lassen
 und über der Vorschau gezeigt werden; **Gleichmäßig** kehrt zum Raster zurück.
+Die Prüfung *Pfadbereiche der Plotrahmen* (`plot_frame_areas`) warnt vor Bereichen, die
+sich überlappen, außerhalb des Rahmens liegen oder keine Breite oder Höhe haben.
 
 Das eingebaute Deckblatt (Titel, Beschreibung und ein Rahmen mit Firma, Ersteller, Datum,
 Revision und Seitenanzahl) wird wie jede Seite bearbeitet: *Layout des Deckblatts bearbeiten*

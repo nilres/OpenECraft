@@ -83,6 +83,11 @@ to IDs one table at a time, then add the rows AG-12 has that the code lacks.
 - Checks: a card on a rack that does not exist, a slot beyond the rack's slot count.
 - Done when (the item's): a rack with cards, channels and addresses is stored and reloaded, and an address conflict
   of two of its cards is reported by `plc_hardware`; a test runs it through the commands.
+- Built: `PlcCard::rack` is `rack_id` in the file, the old number `rack` (`rack_number`), which a card without station
+  keeps. `Project::settle_racks` gives racks IDs and puts cards on the rack of their number, making it; normalize,
+  `set_plc_card`, `set_rack`, the automatic configuration, AutomationML, paste, page copies and take-over run it.
+  Clips, copies and comparisons name racks by number (`card_named`, `named`). Rack numbers are text, as the cards
+  held them. No format change: 2026.12.21 is still unreleased.
 
 ### PR 4: Address areas and symbolic addresses (M)
 
