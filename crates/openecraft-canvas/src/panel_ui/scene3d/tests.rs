@@ -189,7 +189,9 @@ fn the_selection_and_what_is_linked_to_it_colour_their_tints() {
 
 #[test]
 fn a_selected_item_takes_its_colour_on_all_faces_but_the_openings_of_its_connection_points() {
-    let prj = openecraft_core::sample::demo_project();
+    // The demo without the 3D models of its parts: its devices are boxes with openings.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.iter_mut().for_each(|p| p.model_3d = None);
     let an = Analysis::build(&prj);
     let mut ui = PanelUi::default();
     let shown = ui.shown_3d(&prj, 0);
