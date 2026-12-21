@@ -1002,7 +1002,7 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
         });
         return;
     }
-    if !d.field && !d.setting && d.allows(OverrideLevel::Project) {
+    if !d.setting && properties::project_value_allowed(d, k) {
         project_menu(prj, obj, &title, k, d, edits);
     }
     let own = if d.field {

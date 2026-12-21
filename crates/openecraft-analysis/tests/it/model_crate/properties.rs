@@ -1078,3 +1078,22 @@ fn renamed_cable_cores_keep_their_rows() {
     assert_eq!(prj.cables[0].cores, "BN BK GY");
     assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
 }
+
+/// Roadmap 2.14: the properties panel offers the project value only where `set_project_default` takes it; a
+/// binding of a PLC channel is plain text but is never set for the project.
+#[test]
+fn the_project_value_is_offered_only_where_it_can_be_set() {
+    let mut prj = project();
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d).unwrap();
+    let zone = def(&prj, "custom.zone").unwrap().clone();
+    assert!(project_value_allowed(&zone, "custom.zone"));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
+    let plc = def(&prj, "function.plc_address").unwrap().clone();
+    assert!(!project_value_allowed(&plc, "function.plc_address[1]"));
+    assert!(set_project_default(&mut prj, "function.plc_address[1]", "%I0.0").is_err());
+    let narrowed = PropDef { override_levels: vec!["object".into()], ..zone };
+    assert!(!project_value_allowed(&narrowed, "custom.zone"));
+    define(&mut prj, narrowed).unwrap();
+    assert!(set_project_default(&mut prj, "custom.zone", "D").is_err());
+}

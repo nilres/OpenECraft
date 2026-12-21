@@ -1922,6 +1922,14 @@ pub fn freeze(prj: &mut Project, obj: &Object, key: &str) -> Result<String, Stri
     Ok(text)
 }
 
+/// Whether a value for the whole project may be set for `key`: [`set_project_default`] refuses
+/// it for a read only property, a field, a property of parts, a binding of a PLC channel, a
+/// locked property and where the definition does not allow the project level.
+pub fn project_value_allowed(d: &PropDef, key: &str) -> bool {
+    let fixed = d.read_only || d.field || d.class == ObjectClass::Part || crate::model::plc_hw::bindings::property(key).is_some() || d.locked();
+    !fixed && d.allows(OverrideLevel::Project)
+}
+
 /// Sets the value of a property for the whole project ("" removes it): every object of the
 /// property's kinds shows it below the more specific levels. Refused where the definition
 /// does not allow the project level, for a read only property and a property of parts.
