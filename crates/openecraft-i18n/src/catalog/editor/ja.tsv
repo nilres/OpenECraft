@@ -766,7 +766,6 @@ Deselect	選択解除
 Designation side	名称の側
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
 Destination: each end shows the connection point at the other end	接続先表示: 各端部に反対側の接続ポイントを表示
-Device box	機器ボックス
 Device description (GSDML, ESI)	デバイス記述 (GSDML、ESI)
 Device descriptions	デバイス記述
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET (GSDML) および EtherCAT (ESI) デバイスのデバイス記述

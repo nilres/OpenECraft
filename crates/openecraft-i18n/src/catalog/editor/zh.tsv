@@ -764,7 +764,6 @@ Deselect	取消选择
 Designation side	标识侧
 Designations separated by blanks; empty: those of the symbol	以空格分隔的代号；留空：使用符号的代号
 Destination: each end shows the connection point at the other end	目标：每一端显示另一端的连接点
-Device box	设备框
 Device description (GSDML, ESI)	设备描述（GSDML、ESI）
 Device descriptions	设备描述
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET (GSDML) 和 EtherCAT (ESI) 设备的设备描述

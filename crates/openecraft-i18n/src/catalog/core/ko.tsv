@@ -486,6 +486,7 @@ Description of the page's location (structure management)	페이지 위치의 �
 Designer	설계자
 Desk	책상
 Device connection box	기기 연결 박스
+Device connection box three-phase	3상 기기 연결 박스
 Device connection diagram	장치 연결 다이어그램
 Device data of {} without symbol or panel item	심볼 또는 패널 항목이 없는 {}의 장치 데이터
 Device description file	장치 설명 파일
@@ -978,6 +979,8 @@ JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼
 Junction box	정션 박스
+Junction box with terminals	단자가 있는 정션 박스
+Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Keep free	비워 두기
 Key switch NC	키 스위치 b접점
 Key switch NC, latching	키 스위치 b접점, 래칭

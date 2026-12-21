@@ -174,3 +174,8 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 Ein Schlüssel, den ein mitgeliefertes Symbol schon hat, wird abgelehnt, ebenso ein Symbol mit Problemen, die der
 Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.
+
+Die Dateien sind die einzige Quelle der mitgelieferten Symbole: Ein mitgeliefertes Symbol wird in seiner Datei
+geändert, und von dort wird sein Name gegen den Katalog und die Schriften geprüft. Die alten Schlüssel der nationalen
+Sätze und von NFPA (`gb_coil_km`, `ch_term`, `nfpa_no`) stehen in `symbol.aliases.json` neben dem Ordner der Norm,
+deren Zeichnung sie nennen.

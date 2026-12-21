@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Опис (макроси
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
-Device connection box three-phase	Приєднувальна коробка приладу трифазна
+Device box	Блок пристрою
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -323,8 +323,6 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
-Junction box with terminals	Відгалужувальна коробка з клемами
-Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид

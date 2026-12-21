@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Beschrijving (paginamacr
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
-Device connection box three-phase	Apparaataansluitdoos driefasig
+Device box	Apparaatbox
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -323,8 +323,6 @@ Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
 Join the Discord server	Word lid van de Discord-server
 Jumper	Brug
-Junction box with terminals	Aftakdoos met klemmen
-Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort

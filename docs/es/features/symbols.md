@@ -177,3 +177,8 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 Se rechaza una clave que ya tiene un símbolo incluido, y también un símbolo con problemas que muestra el editor, la
 categoría *Símbolos de usuario* y un símbolo de dispositivo sin plantilla de función.
+
+Los archivos son la única fuente de los símbolos incluidos: un símbolo incluido se cambia en su archivo, y desde allí
+se comprueba su nombre con el catálogo y las fuentes. Las claves antiguas de los conjuntos nacionales y de NFPA
+(`gb_coil_km`, `ch_term`, `nfpa_no`) figuran en `symbol.aliases.json`, junto a la carpeta de la norma cuyo dibujo
+nombran.

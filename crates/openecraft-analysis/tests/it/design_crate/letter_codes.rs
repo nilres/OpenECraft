@@ -1,13 +1,20 @@
 #![allow(unused_imports)]
 use openecraft_core::letter_codes::*;
 // uses of the module
-use openecraft_core::issue::{Issue, Severity};
-use openecraft_core::model::{Project, SymbolInst};
-use openecraft_core::parts::FnKind;
-use openecraft_core::structure::{letters_of, Dt};
-use openecraft_core::symbols::{Category, ContactKind, Func, SymbolDef};
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use std::collections::{BTreeMap, BTreeSet};
+use openecraft_core::issue::{Issue, Severity};
+
+use openecraft_core::model::{Project, SymbolInst};
+
+use openecraft_core::parts::FnKind;
+
+use openecraft_core::structure::{letters_of, Dt};
+
+use openecraft_core::symbols::{Category, ContactKind, Func, SymbolDef};
+
+use openecraft_i18n::{tr, tr_const, tr_fmt};
+
+use std::collections::{BTreeMap, BTreeSet};
+
 use openecraft_core::model::structure::LetterScheme;
 use openecraft_core::geom::p;
 use openecraft_core::model::{Cable, Page, PageKind};
@@ -48,17 +55,21 @@ fn every_scheme_has_a_code_for_every_class() {
 }
 
 #[test]
-fn every_classified_symbol_exists_in_the_library() {
+fn every_class_a_shipped_symbol_names_is_a_class_of_the_schemes() {
     let classes: BTreeSet<&str> = CLASSES.iter().map(|c| c.0).collect();
-    let mut seen = BTreeSet::new();
-    for (class, keys) in SYMBOLS {
-        assert!(classes.contains(class), "{class}");
-        for k in *keys {
-            assert!(seen.insert(*k), "{k} in two classes");
-            let d = sym(k).unwrap_or_else(|| panic!("no symbol {k}"));
-            assert_eq!(class_of_symbol(d), Some(*class), "{k}");
+    let mut named = BTreeSet::new();
+    for d in openecraft_core::symbols::library() {
+        if let Some(class) = class_of_symbol(d) {
+            assert!(classes.contains(class), "{}: {class}", d.key);
+            named.insert(class);
         }
     }
+    assert!(named.len() > 40, "{named:?}");
+    // The letters of a class in the overview are those of the shipped symbols of the class.
+    let rows = code_rows(&Project::default());
+    let letters = |class: &str| rows.iter().find(|r| r.class == class).map(|r| r.symbols.clone()).unwrap();
+    assert_eq!((letters("relay"), letters("signal_lamp"), letters("terminal")), ("K".to_string(), "P".to_string(), "X".to_string()));
+    assert_eq!(class_of_symbol(sym("nfpa_coil").unwrap()), Some("relay"), "an NFPA alias has the class of its drawing");
 }
 
 #[test]

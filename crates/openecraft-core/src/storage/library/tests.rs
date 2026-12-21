@@ -1391,75 +1391,6 @@ fn a_dictionary_taken_from_the_library_keeps_only_the_machine_marks_of_translati
     assert_eq!(prj.languages.machine, BTreeMap::from([("Motor".to_string(), BTreeSet::from(["fr".to_string()]))]), "the replaced and the dropped translations lose their marks");
 }
 
-/// The library files of the shipped symbols (roadmap 3.32), written from the Rust tables:
-/// `UPDATE_GOLDEN=1` writes them. A file keeps the ID it was written with; a file of a symbol
-/// the tables do not have (one contributed as a file) is left as it is, and its order file
-/// lists it after the symbols of the tables.
-#[test]
-fn the_shipped_symbols_are_the_tables_as_canonical_library_files() {
-    use crate::symbols::tables;
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library");
-    let written_id = |path: &std::path::Path| -> Option<String> {
-        let text = std::fs::read_to_string(path).ok()?;
-        serde_json::from_str::<Value>(&text).ok()?.get("id")?.as_str().map(str::to_string)
-    };
-    let mut want: BTreeMap<std::path::PathBuf, Vec<u8>> = BTreeMap::new();
-    let mut orders: BTreeMap<&str, Vec<String>> = BTreeMap::new();
-    for (standard, key, def) in tables::files() {
-        let stem = stem_of(key);
-        let path = root.join(standard).join("symbol").join(format!("{stem}.json"));
-        // The IDs of `iec` and `general` are those a project file of the key gets; another standard's
-        // drawing of a key has an ID of its own, derived from the key of the tables (`nfpa_no`), so
-        // that it stays when the drawing moves to the IEC key.
-        let derived = if matches!(standard, "iec" | "general") { Project::derived_library_id("symbol", key) } else { Project::derived_standard_library_id(standard, "symbol", def.key) };
-        let id = written_id(&path).unwrap_or(derived);
-        let mut item = tables::item(&def);
-        item.key = key.into();
-        item.function_kind = crate::parts::kind_by_key(def.key).or(item.function_kind);
-        item.class = crate::letter_codes::class_by_key(&def).unwrap_or_default().to_string();
-        let envelope = Envelope { format: VERSION, id, kind: "symbol".into(), standard: standard.into(), key: key.into(), name: def.name.into(), item };
-        want.insert(path, crate::model::split_form(|| canonical(&envelope)).unwrap());
-        orders.entry(standard).or_default().push(stem);
-    }
-    for (standard, mut stems) in orders {
-        let path = root.join(standard).join("symbol.order.json");
-        let listed: Vec<String> = std::fs::read(&path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
-        let extra: Vec<String> = listed.into_iter().filter(|s| !stems.contains(s) && root.join(standard).join("symbol").join(format!("{s}.json")).is_file()).collect();
-        stems.extend(extra);
-        want.insert(path, order_file(&stems).unwrap());
-    }
-    if std::env::var_os("UPDATE_GOLDEN").is_some() {
-        for (path, bytes) in &want {
-            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-            if std::fs::read(path).ok().as_ref() != Some(bytes) {
-                std::fs::write(path, bytes).unwrap();
-            }
-        }
-    }
-    let mut problems = Vec::new();
-    for (path, bytes) in &want {
-        match std::fs::read(path) {
-            Ok(got) if got == *bytes => {}
-            Ok(_) => problems.push(format!("{} differs from the tables or is not canonical", path.display())),
-            Err(_) => problems.push(format!("{} is missing", path.display())),
-        }
-    }
-    assert!(problems.is_empty(), "the shipped symbol files (UPDATE_GOLDEN=1 writes them):\n{}", problems.join("\n"));
-}
-
-/// The kind and the class a shipped symbol names are those of the key tables.
-#[test]
-fn the_shipped_symbols_name_the_function_kind_and_class_of_the_tables() {
-    use crate::symbols::tables;
-    for def in tables::reference() {
-        let shipped = crate::symbols::builtin(def.key).unwrap();
-        let kind = crate::parts::kind_by_key(def.key).or_else(|| crate::symbols::iec::kind(def.key));
-        assert_eq!(crate::parts::kind_of_symbol(def.key), kind, "function kind of {}", def.key);
-        assert_eq!(crate::letter_codes::class_of_symbol(shipped), crate::letter_codes::class_by_key(def), "class of {}", def.key);
-        assert_eq!(crate::symbols::latching(def.key), tables::latching_by_key(def.key), "latching of {}", def.key);
-    }
-}
-
 #[test]
 fn a_symbol_file_of_a_project_reads_as_a_shipped_symbol() {
     let mut prj = Project::default();
@@ -1581,7 +1512,9 @@ fn every_shipped_symbol_file_is_canonical_and_named_by_its_key() {
 #[test]
 fn the_nfpa_drawings_under_iec_keys_keep_the_ids_of_their_old_keys() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library/nfpa/symbol");
-    for &(old, key) in crate::symbols::national::NFPA {
+    let twins: Vec<_> = crate::symbols::aliases().iter().filter(|a| a.standard == "nfpa").collect();
+    assert_eq!(twins.len(), 19);
+    for &&crate::symbols::Alias { alias: old, key, .. } in &twins {
         let bytes = std::fs::read(root.join(format!("{}.json", stem_of(key)))).unwrap_or_else(|e| panic!("{key}: {e}"));
         let envelope: Envelope<Value> = serde_json::from_slice(&bytes).unwrap();
         assert_eq!((envelope.key.as_str(), envelope.id), (key, Project::derived_standard_library_id("nfpa", "symbol", old)), "{old}");

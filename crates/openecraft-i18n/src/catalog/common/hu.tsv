@@ -177,7 +177,7 @@ Description (page macros: default the page description)	Leírás (oldalmakrók: 
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
-Device connection box three-phase	Háromfázisú készülékcsatlakozó doboz
+Device box	Eszközdoboz
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -325,8 +325,6 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
-Junction box with terminals	Kötődoboz kapcsokkal
-Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta

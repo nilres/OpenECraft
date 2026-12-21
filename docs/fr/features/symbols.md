@@ -178,3 +178,8 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 Une clé qu'un symbole livré a déjà est refusée, de même qu'un symbole avec des problèmes que l'éditeur affiche, la
 catégorie *Symboles utilisateur* et un symbole d'appareil sans modèle de fonction.
+
+Les fichiers sont la seule source des symboles livrés : un symbole livré se modifie dans son fichier, et c'est de là
+que son nom est vérifié par rapport au catalogue et aux polices. Les anciennes clés des jeux nationaux et de NFPA
+(`gb_coil_km`, `ch_term`, `nfpa_no`) sont listées dans `symbol.aliases.json`, à côté du dossier de la norme dont
+elles nomment le dessin.

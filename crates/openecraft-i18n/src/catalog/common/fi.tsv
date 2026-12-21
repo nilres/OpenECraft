@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Kuvaus (sivumakrot: olet
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
-Device connection box three-phase	Laitteen liitäntärasia kolmivaiheinen
+Device box	Laitelaatikko
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device tag	Laitetunnus
@@ -323,8 +323,6 @@ Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
 Jumper	Silta
-Junction box with terminals	Jakorasia liittimillä
-Junction box with terminals three-phase	Jakorasia liittimillä kolmivaiheinen
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji

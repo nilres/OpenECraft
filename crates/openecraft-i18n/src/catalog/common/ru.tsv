@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Описание (мак
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
-Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
+Device box	Блок устройства
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -323,8 +323,6 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
-Junction box with terminals	Распределительная коробка с клеммами
-Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
