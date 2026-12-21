@@ -36,11 +36,12 @@ Artikels, Befehl `set_plan_symbol`, Liste `plan_symbols`) oder dem seiner Art.
 ## Symboleditor und Bibliotheken
 
 Neben den IEC-Symbolen gibt es NFPA- / JIC-Symbole
-(30: Spulen, Zeitrelaisspulen, Kontakte, zeitverzögerte und Überlastkontakte,
-Hauptkontakte, Taster, Not-Halt, Wahl-, Fuß-, Grenz-, Schwimmer-, Druck-,
-Temperatur-, Strömungs- und Näherungsschalter, Leistungsschalter, Trennschalter,
-Sicherungen, Meldeleuchten,
-Hupen, Magnetspulen, Steuertransformatoren, Motoren), Fluidtechnik-Symbole (ISO 1219: Pumpen, Kompressor, Hydraulikmotor, einfach und
+(40: Spulen, Zeitrelaisspulen, Kontakte, verzögert schließende und öffnende Kontakte,
+Überlastkontakte, Hauptkontakte, Taster, Not-Halt, Wahl-, Fuß-, Grenz-, Schwimmer-, Druck-,
+Temperatur-, Strömungs- und Näherungsschalter als Schließer und Öffner, Leistungsschalter,
+Trennschalter, Sicherungen, Meldeleuchten,
+Hupen, Magnetspulen, Steuertransformatoren, Motoren, Widerstände mit der Zickzacklinie und
+Kondensatoren mit der gebogenen Platte), Fluidtechnik-Symbole (ISO 1219: Pumpen, Kompressor, Hydraulikmotor, einfach und
 doppelt wirkende Zylinder, 3/2-, 4/2- und 5/2-Wegeventile, Rückschlag-, Druckbegrenzungs-,
 Kugel- und Stromregelventile, Druckregler, Wartungseinheit, Filter, Speicher, Kühler,
 Manometer, Behälter, Schalldämpfer), einpolige / Übersichtssymbole (Querverweise auf das
@@ -63,7 +64,8 @@ Bibliotheksdateien ausgetauscht.
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
 wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,
-Schalter, Leistungsschalter, Sicherungen, Leuchten und Ventile ihre NFPA-Zeichnungen. Die
+Schalter, Leistungsschalter, Sicherungen, Leuchten, Ventile, Widerstände und Kondensatoren
+ihre NFPA-Zeichnungen. Die
 platzierten Symbole bleiben, wie sie sind, und ihre Anschlusspunkte verschieben sich nicht.
 Ein Symbol, das die Liste nicht zeichnet, wird gezeichnet, wie IEC es zeichnet, und die
 Prüfung *Elemente aus Normen weiter unten in der Liste* nennt es;
@@ -74,6 +76,17 @@ Sätze und der NFPA-Symbole mit IEC-Gegenstück (`gb_coil_km`, `ch_term`, `nfpa_
 mehr an: Seiten, die sie setzen, werden wie bisher gezeichnet, und `adopt_standard_keys`
 schreibt sie auf die IEC-Schlüssel um und stellt ihre Norm nach vorn, solange das Projekt
 nur einen Satz verwendet und nichts anders gezeichnet würde.
+
+**US-Konventionen** sind in einem neuen Projekt aus, es ist metrisch. *Datei › Neu ›
+Neues Projekt aus Vorlage* hat die Option *US: Zoll, NFPA-Symbole und Leitersprossen* (Befehl
+`adopt_us_conventions`): Längen, Koordinaten und neue Bemaßungen werden in Zoll angegeben
+(Projekteigenschaft *Maßeinheiten*), die NFPA-Symbole kommen vor den anderen Normen, und
+die Seiten ohne eigenen Rahmen erhalten den Rahmen *Tabloid Leiter (NFPA)* (11 x 17 in).
+Seine Zeilen sind Sprossen, nach der Seite nummeriert, die linke Leiter hinab und dann die
+rechte: Seite 20 hat die Sprossen 2001 bis 2030 und 2031 bis 2060, und Querverweise und
+Gerätenummern nach Position nennen die Sprosse. Im Editor der Plotrahmen macht
+*Leitersprossen* jeden Rahmen zu einem solchen, mit der ersten Sprosse (0 oder 1) und der
+Wahl, ob die Nummern mit der Seite beginnen.
 
 **Symbol bearbeiten** im Kontextmenü eines platzierten Symbols oder, für das ausgewählte,
 unter *Stammdaten › Symbole* öffnet den Symboleditor mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im

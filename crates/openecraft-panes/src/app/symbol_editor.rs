@@ -588,7 +588,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
         }
         ui.end_row();
         ui.label(tr("Library"));
-        ui.add(egui::TextEdit::singleline(&mut u.library).desired_width(180.0)).on_hover_text(tr("Group in the symbol list, e.g. your company"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut u.library, 180.0)).on_hover_text(tr("Group in the symbol list, e.g. your company"));
         ui.end_row();
         ui.label(tr("Function"));
         egui::ComboBox::from_id_salt("symfunc").selected_text(u.func.title()).width(180.0).show_ui(ui, |ui| {
@@ -786,7 +786,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
             ui.label(RichText::new(tr_fmt!("Connection point {}", i + 1)).strong());
             egui::Grid::new("pinprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Designation"));
-                ui.add(egui::TextEdit::singleline(&mut u.pins[i].label).desired_width(120.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut u.pins[i].label, 120.0));
                 ui.end_row();
                 point_edit(ui, tr("Position"), &mut u.pins[i].pos, GRID);
             });
@@ -868,7 +868,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
                 }
                 Prim::Text { pos, text, size, anchor, .. } => {
                     ui.label(tr("Text"));
-                    ui.add(egui::TextEdit::singleline(text).desired_width(160.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, text, 160.0));
                     ui.end_row();
                     point_edit(ui, tr("Position"), pos, 0.1);
                     ui.label(tr("Size"));

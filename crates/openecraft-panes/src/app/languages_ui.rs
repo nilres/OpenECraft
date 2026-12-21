@@ -139,7 +139,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
             });
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Filter"));
-                ui.add(egui::TextEdit::singleline(&mut st.filter).desired_width(200.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.filter, 200.0));
                 let shown = st.untranslated.as_deref().map(language_name).unwrap_or_else(|| tr("all lines").to_string());
                 egui::ComboBox::from_id_salt("untranslated").selected_text(shown).show_ui(ui, |ui| {
                     ui.selectable_value(&mut st.untranslated, None, tr("all lines"));

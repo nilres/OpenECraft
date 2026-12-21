@@ -40,6 +40,7 @@ Area	Obszar
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jak w przypadku każdej witryny, serwer dostarczający tę stronę otrzymuje adres IP Twojego urządzenia, aby móc odpowiedzieć.
 Aspect	Aspekt
 At rest	W spoczynku
+Author	Autor
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
@@ -246,6 +247,7 @@ Filter	Filtr
 Filter circuits…	Filtruj obwody…
 Filter connections…	Filtruj połączenia…
 Filter devices…	Filtruj urządzenia…
+Filter projects…	Filtruj projekty…
 First fault current Id (A)	Prąd pierwszego zwarcia Id (A)
 Fit	Dopasuj
 Fits	Pasuje do
@@ -464,6 +466,7 @@ No parts found	Nie znaleziono artykułów
 No planned device {}	Brak zaplanowanego urządzenia {}
 No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
+No projects found	Nie znaleziono projektów
 No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
@@ -987,6 +990,7 @@ yes	tak
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
 {} parts	Artykuły: {}
+{} projects	Projekty: {}
 {} symbols	Symbole: {}
 {} users	Użytkownicy: {}
 {} wires	Przewody: {}

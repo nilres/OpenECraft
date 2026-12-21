@@ -14,6 +14,18 @@ Dans l'onglet du cadre, **Zones de chemin** › **Définir un par un** change le
 et lignes régulières en zones dont les bords et tailles se modifient et s'affichent
 sur l'aperçu ; **Régulier** revient à la grille.
 
+La page de garde intégrée (titre, description et un cadre avec société, auteur, date,
+révision et nombre de pages) se modifie comme toute page : *Modifier la mise en page de la
+page de garde* dans l'onglet *Modèles de page* du volet *Formulaires et cadres*, affiché tant qu'une page de garde est
+ouverte (commande `edit_cover_layout`), place ses textes et son cadre sur la page comme
+éléments à déplacer, modifier ou supprimer et désactive la mise en page intégrée pour cette
+page (propriété de page *Mise en page de la page de garde*) ; les textes gardent des textes
+spéciaux comme `{company}` comme valeurs et suivent donc toujours le projet. Le bouton de
+copie d'une ligne de l'onglet *Modèles de page* fait de tout modèle de page, intégré aussi, un modèle
+du projet (commande `copy_page_template`) ; une copie de la page de garde reçoit les mêmes
+éléments, ainsi la page de garde propre à une société est mise en page une fois et insérée
+de là.
+
 ## Conception orientée appareil
 
 Les repères d'appareil (`-K1`, `-S3`, …) sont attribués automatiquement.

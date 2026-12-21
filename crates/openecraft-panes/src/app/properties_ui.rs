@@ -353,7 +353,7 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
     let class_before = d.class;
     egui::Grid::new("pdb_draft").num_columns(4).show(ui, |ui| {
         ui.label(tr("Key"));
-        ui.add_enabled(!exists, egui::TextEdit::singleline(&mut d.key).desired_width(160.0).font(egui::TextStyle::Monospace));
+        ui.add_enabled(!exists, openecraft_ui::ui_kit::text_field(ui, &mut d.key, 160.0).font(egui::TextStyle::Monospace));
         ui.label(tr("Name"));
         ui.text_edit_singleline(&mut d.name);
         ui.end_row();
@@ -436,7 +436,7 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
             ui.end_row();
         }
         ui.label(tr("Pattern"));
-        ui.add(egui::TextEdit::singleline(&mut d.pattern).desired_width(160.0)).on_hover_text(tr("Regular expression a value has to match"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.pattern, 160.0)).on_hover_text(tr("Regular expression a value has to match"));
         ui.end_row();
         ui.label(tr("Protection"));
         protection_picker(ui, &mut d.protection);

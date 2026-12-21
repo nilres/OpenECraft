@@ -835,7 +835,7 @@ impl App {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
                                 typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
-                                ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0)).on_disabled_hover_text(&why);
+                                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut edited.label, 120.0)).on_disabled_hover_text(&why);
                             }
                         });
                         ui.end_row();
