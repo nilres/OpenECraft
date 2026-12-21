@@ -23,6 +23,7 @@ pub mod engineering;
 pub mod field;
 pub mod grid;
 pub mod harnesses;
+pub mod history;
 pub mod integration;
 pub mod languages;
 pub mod library;

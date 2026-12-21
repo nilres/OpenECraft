@@ -42,7 +42,7 @@ fn repeating_a_card_uses_each_channel_then_starts_a_new_device() {
     let vs = decode(&source).unwrap();
     let part = parts::Part { number: "Card".into(), eplan_variants: vs.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
     let other = parts::Part { number: "Other".into(), ..part.clone() };
-    let db = parts::PartsDb { parts: vec![part.clone(), other.clone()] };
+    let db = parts::PartsDb::new(vec![part.clone(), other.clone()]);
     let mut prj = Project::new_default();
     let mut tags = Vec::new();
     for (k, (article, i)) in (0..9).map(|i| (&part, i % 8)).chain(std::iter::once((&other, 0))).enumerate() {
@@ -95,7 +95,7 @@ fn part_symbol_ready_agrees_with_part_symbol_for_the_channels_of_a_card() {
     let source = two_channel_card();
     let vs = decode(&source).unwrap();
     let part = parts::Part { number: "Card".into(), eplan_variants: vs.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
-    let db = parts::PartsDb { parts: vec![part.clone()] };
+    let db = parts::PartsDb::new(vec![part.clone()]);
     let mut prj = Project::new_default();
     assert_eq!(part_symbol_ready(&prj, &part, None), Ready::NeedsInstall);
     let first = part_symbol(&mut prj.clone(), &part, None).unwrap();
