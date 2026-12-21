@@ -34,7 +34,7 @@ fn catalog_cable_geometry_is_applied_through_the_shared_registry() {
     s.project_mut().unwrap().parts.push(openecraft_core::parts::Part {number:"RELAY".into(),group:"Relays".into(),..Default::default()});
     let old=s.project().unwrap().cable("-W1").unwrap().part.clone();
     s.project_mut().unwrap().pages[0].symbols.push(openecraft_core::model::SymbolInst {id:999_999,sym:"coil".into(),tag:"-W1".into(),
-        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]),..Default::default()});
+        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]).into(),..Default::default()});
     let result=run(&mut s,"apply_cable_part",json!({"cable":"-W1","part":"DECLARED"})).unwrap();
     assert_eq!((result["part"].as_str(),result["cores"].as_str()),(Some("DECLARED"),Some("BN BU")));
     assert!((result["diameter_mm"].as_f64().unwrap()-6.3).abs()<0.00001);

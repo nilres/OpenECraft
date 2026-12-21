@@ -1,6 +1,7 @@
-//! The search index of the parts of a project folder (roadmap 3.10): `.cache/parts-index.json`,
-//! the number and the searched text (`Part::text_fields`, in lower case)
-//! of every library file of a part, with the file's stamp (`storage::stamps`).
+//! The search index of the parts of a project folder or a parts folder (roadmap 3.10):
+//! `.cache/parts-index.json`, the number, the searched text (`Part::text_fields`, in lower case)
+//! and a summary ([`Summary`]) of every library file of a part, with the file's stamp
+//! (`storage::stamps`). A parts folder opens from it and reads a part file when the part is used.
 //!
 //! - The index is a cache, never the project: it is rebuilt from the part files when it is
 //!   missing, damaged or of another format, version or list of searched fields; a file whose
@@ -23,7 +24,7 @@ use crate::fsys::FileSystem;
 use crate::storage::library;
 use crate::storage::stamps::{self, Listed, Stamp};
 use openecraft_parts::api::{PartQuery, SearchResult};
-use openecraft_parts::{Part, TEXT_FIELDS};
+use openecraft_parts::{FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
@@ -34,7 +35,7 @@ pub const FILE: &str = "parts-index.json";
 /// The format named by the header of the index.
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
-pub const VERSION: u32 = 2;
+pub const VERSION: u32 = 3;
 /// The `.gitignore` the cache folder gets, the one of the open cache: nothing of it goes into git.
 const IGNORE: &[u8] = cache::IGNORE_ALL;
 
@@ -47,11 +48,143 @@ pub struct Entry {
     pub number: String,
     /// The fields of [`Part::text_fields`] in lower case, one per line.
     pub text: String,
+    pub summary: Summary,
 }
 
-impl Entry {
-    fn of(part: &Part, stamp: Stamp) -> Entry {
-        Entry { stamp: storable(stamp), number: part.number.clone(), text: text(part) }
+impl Indexed for Entry {
+    const FILE: &'static str = FILE;
+    const FORMAT: &'static str = FORMAT;
+    const VERSION: u32 = VERSION;
+
+    fn of(part: &Part, stamp: Stamp, _: &Beside) -> Entry {
+        Entry { stamp, number: part.number.clone(), text: text(part), summary: Summary::of(part) }
+    }
+
+    fn stamp(&self) -> &Stamp {
+        &self.stamp
+    }
+
+    fn set_stamp(&mut self, stamp: Stamp) {
+        self.stamp = stamp;
+    }
+}
+
+/// An entry of an index of part files ([`open_index`]): what it keeps of the part of a file, with
+/// the file's stamp. [`Entry`] is the one of the editor; another program keeps what it reads
+/// (the parts server its search fields) in a file of its own in `.cache/`.
+pub trait Indexed: Clone + PartialEq + Serialize + serde::de::DeserializeOwned {
+    /// Its file in `.cache/`.
+    const FILE: &'static str;
+    /// The format named by the header of the file.
+    const FORMAT: &'static str;
+    /// Another version is rebuilt.
+    const VERSION: u32;
+    /// The entry of the part of the file `beside.rel`, with the stamp of the file.
+    fn of(part: &Part, stamp: Stamp, beside: &Beside) -> Self;
+    fn stamp(&self) -> &Stamp;
+    fn set_stamp(&mut self, stamp: Stamp);
+}
+
+/// The part file an entry is made of ([`Indexed::of`]) and the other files listed beside it.
+pub struct Beside<'a> {
+    /// The path of the part file in the folder.
+    pub rel: &'a str,
+    names: &'a std::collections::BTreeSet<String>,
+}
+
+impl Beside<'_> {
+    /// Whether the folder has the file `rel` (relative to it) below the folder of the part files.
+    pub fn has(&self, rel: &str) -> bool {
+        self.names.contains(rel)
+    }
+}
+
+/// What a part tree, its filter, the search, the update check of the data portal, the choice of
+/// accessories and the insert center read of a part ([`openecraft_parts::PartFilter`]), beside its number: a parts folder shows its parts from it without reading their files.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Summary {
+    pub type_number: String,
+    pub order_number: String,
+    pub manufacturer: String,
+    pub supplier: String,
+    pub description: String,
+    pub top_group: TopGroup,
+    pub group: String,
+    pub subgroup: String,
+    pub catalog: String,
+    pub accessory: bool,
+    /// [`Part::wall_mountable`].
+    pub wall: bool,
+    /// [`Part::floor_standing`].
+    pub floor: bool,
+    /// What the update check of the data portal compares.
+    pub revision: u64,
+    pub portal_id: String,
+    /// The main parts an accessory fits ([`openecraft_parts::accessory::fits`]).
+    pub fits: Vec<String>,
+    /// The function templates: whether the part is a device and its main function.
+    pub functions: Vec<FunctionTemplate>,
+    /// Of each EPLAN representation the key of its symbol and its PLC channel
+    /// ([`Part::has_eplan_representations`], the symbols of PLC cards).
+    pub representations: Vec<serde_json::Value>,
+}
+
+impl Summary {
+    pub fn of(part: &Part) -> Summary {
+        let p = part;
+        Summary {
+            type_number: p.type_number.clone(),
+            order_number: p.order_number.clone(),
+            manufacturer: p.manufacturer.clone(),
+            supplier: p.supplier.clone(),
+            description: p.description.clone(),
+            top_group: p.top_group,
+            group: p.group.clone(),
+            subgroup: p.subgroup.clone(),
+            catalog: p.catalog.clone(),
+            accessory: p.accessory,
+            wall: part.wall_mountable(),
+            floor: part.floor_standing(),
+            revision: p.revision,
+            portal_id: p.portal_id.clone(),
+            fits: p.fits.clone(),
+            functions: p.functions.clone(),
+            representations: p
+                .eplan_variants
+                .iter()
+                .filter(|v| v["symbol"].is_object())
+                .map(|v| serde_json::json!({ "symbol": { "key": v["symbol"]["key"], "plc_channel": v["symbol"]["plc_channel"] } }))
+                .collect(),
+        }
+    }
+
+    /// The part `number` as far as the summary knows it: the fields of the summary, the rest
+    /// empty.
+    pub fn part(&self, number: &str) -> Part {
+        let s = self.clone();
+        let mut part = Part {
+            number: number.to_string(),
+            type_number: s.type_number,
+            order_number: s.order_number,
+            manufacturer: s.manufacturer,
+            supplier: s.supplier,
+            description: s.description,
+            top_group: s.top_group,
+            group: s.group,
+            subgroup: s.subgroup,
+            catalog: s.catalog,
+            accessory: s.accessory,
+            revision: s.revision,
+            portal_id: s.portal_id,
+            fits: s.fits,
+            functions: s.functions,
+            eplan_variants: s.representations.into_iter().map(Shared::new).collect(),
+            ..Default::default()
+        };
+        part.mounting_data.wall_mount = s.wall;
+        part.mounting_data.floor_mount = s.floor;
+        part
     }
 }
 
@@ -80,14 +213,26 @@ pub struct PartsIndex {
 
 /// The index on disk: the header and the files.
 #[derive(Serialize, Deserialize)]
-struct Disk {
+struct Disk<F> {
     format: String,
     version: u32,
     /// The searched fields ([`TEXT_FIELDS`]): an index of other fields is built anew.
     fields: Vec<String>,
     /// What the entries depend on besides the fields ([`build`]): an index of another build is built anew.
     build: String,
-    files: BTreeMap<String, Entry>,
+    files: F,
+}
+
+/// The entries of the bytes of an index file of `E`; none when they are no index of its format,
+/// version, searched fields and build.
+fn decode<E: Indexed>(bytes: &[u8]) -> Option<BTreeMap<String, E>> {
+    let disk: Disk<BTreeMap<String, E>> = serde_json::from_slice(bytes).ok()?;
+    (disk.format == E::FORMAT && disk.version == E::VERSION && disk.fields == TEXT_FIELDS && disk.build == build()).then_some(disk.files)
+}
+
+fn encode<E: Indexed>(files: &BTreeMap<String, E>) -> Option<Vec<u8>> {
+    let disk = Disk { format: E::FORMAT.into(), version: E::VERSION, fields: TEXT_FIELDS.map(String::from).to_vec(), build: build(), files };
+    serde_json::to_vec(&disk).ok()
 }
 
 /// What the texts of the entries depend on besides [`TEXT_FIELDS`]: the case tables of
@@ -112,15 +257,13 @@ impl PartsIndex {
     /// The index of the bytes of its file; none when they are no index of this version and
     /// these searched fields.
     pub fn decode(bytes: &[u8]) -> Option<PartsIndex> {
-        let disk: Disk = serde_json::from_slice(bytes).ok()?;
-        (disk.format == FORMAT && disk.version == VERSION && disk.fields == TEXT_FIELDS && disk.build == build()).then_some(PartsIndex { files: disk.files })
+        decode(bytes).map(|files| PartsIndex { files })
     }
 
     /// The bytes of the file of the index; none when they cannot be made (then it is not
     /// written, rather than written empty).
     pub fn encode(&self) -> Option<Vec<u8>> {
-        let disk = Disk { format: FORMAT.into(), version: VERSION, fields: TEXT_FIELDS.map(String::from).to_vec(), build: build(), files: self.files.clone() };
-        serde_json::to_vec(&disk).ok()
+        encode(&self.files)
     }
 
     /// The texts of those parts of the project (`own`) that are as their files were indexed,
@@ -209,8 +352,20 @@ impl Narrowing {
 /// the index is a link, or `.cache/` cannot be written. Never fails otherwise: what cannot be
 /// read is left out.
 pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
+    open_in(fs, dir, &library::part_dir())
+}
+
+/// [`open`] for the part files below `part_dir` of `dir` (`library/general/part/` of a project
+/// folder, `parts/` of a parts folder), the 3D models beside them left out.
+pub fn open_in(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(PartsIndex, Refresh)> {
+    open_index::<Entry>(fs, dir, part_dir).map(|(files, refresh)| (PartsIndex { files }, refresh))
+}
+
+/// [`open_in`] for an index of entries `E` in its own file ([`Indexed::FILE`]): the entries by
+/// the path of their part file in `dir`.
+pub fn open_index<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(BTreeMap<String, E>, Refresh)> {
     let cache = dir.join(CACHE);
-    let path = cache.join(FILE);
+    let path = cache.join(E::FILE);
     if fs.link_target(&cache).is_some() || fs.link_target(&path).is_some() {
         return None;
     }
@@ -222,39 +377,38 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
     }
     // Taken before the folder is listed (`stamps::check`); none: nothing can be written.
     let taken = stamps::now(fs, &cache)?;
-    let known = fs.read(&path).ok().and_then(|bytes| PartsIndex::decode(&bytes));
+    let known = fs.read(&path).ok().and_then(|bytes| decode::<E>(&bytes));
     let mut refresh = Refresh { rebuilt: known.is_none(), ..Default::default() };
     let known = known.unwrap_or_default();
-    let part_dir = library::part_dir();
-    let listed: Vec<Listed> = walk_listed(fs, &dir.join(&part_dir))
-        .into_iter()
-        .map(|(path, stat)| Listed { name: rel_path(dir, &path), path, stat })
-        .filter(|file| file.name.starts_with(part_dir.as_str()) && file.name.ends_with(".json"))
-        .collect();
+    let all: Vec<Listed> = walk_listed(fs, &dir.join(part_dir)).into_iter().map(|(path, stat)| Listed { name: rel_path(dir, &path), path, stat }).collect();
+    let names: std::collections::BTreeSet<String> = all.iter().map(|file| file.name.clone()).collect();
+    let listed: Vec<&Listed> = all.iter().filter(|file| file.name.starts_with(part_dir) && file.name.ends_with(".json") && !file.name.ends_with(".mesh.json")).collect();
     let resolution = stamps::resolution(listed.iter().map(|file| &file.stat));
-    let mut index = PartsIndex::default();
-    for file in &listed {
-        let old = known.files.get(&file.name);
-        if let Some(entry) = old.filter(|entry| file.through(fs).is_some_and(|stat| entry.stamp.holds(&stat, resolution))) {
-            index.files.insert(file.name.clone(), entry.clone());
+    let mut index = BTreeMap::new();
+    for file in listed {
+        let old = known.get(&file.name);
+        if let Some(entry) = old.filter(|entry| file.through(fs).is_some_and(|stat| entry.stamp().holds(&stat, resolution))) {
+            index.insert(file.name.clone(), entry.clone());
             continue;
         }
         let Ok(content) = fs.read(&file.path) else { continue };
         refresh.read += 1;
-        let stamp = file.stamp(fs, stamps::hash(&content), Some(taken));
-        match old.filter(|entry| entry.stamp.hash == stamp.hash) {
+        let stamp = storable(file.stamp(fs, stamps::hash(&content), Some(taken)));
+        match old.filter(|entry| entry.stamp().hash == stamp.hash) {
             Some(entry) => {
-                index.files.insert(file.name.clone(), Entry { stamp: storable(stamp), ..entry.clone() });
+                let mut entry = entry.clone();
+                entry.set_stamp(stamp);
+                index.insert(file.name.clone(), entry);
             }
             None => {
                 if let Some(part) = library::read_part(&content) {
-                    index.files.insert(file.name.clone(), Entry::of(&part, stamp));
+                    index.insert(file.name.clone(), E::of(&part, stamp, &Beside { rel: &file.name, names: &names }));
                 }
             }
         }
     }
     if refresh.rebuilt || index != known {
-        refresh.written = index.encode().is_some_and(|bytes| write(fs, &path, &bytes));
+        refresh.written = encode(&index).is_some_and(|bytes| write(fs, &path, &bytes));
     }
     Some((index, refresh))
 }
@@ -262,7 +416,8 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
 /// Writes the index through a temporary file of a name of its own, made new: never through
 /// a link or file another program put at its place. Whether it was written.
 fn write(fs: &dyn FileSystem, path: &Path, bytes: &[u8]) -> bool {
-    let tmp = path.with_file_name(format!("{FILE}.{:016x}.tmp", fs.nonce()));
+    let name = path.file_name().and_then(|n| n.to_str()).unwrap_or(FILE);
+    let tmp = path.with_file_name(format!("{name}.{:016x}.tmp", fs.nonce()));
     if fs.create_new(&tmp, bytes).is_err() {
         return false;
     }

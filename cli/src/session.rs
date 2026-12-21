@@ -394,7 +394,7 @@ impl Session {
         match self.raise {
             None => Ok(()),
             Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()),
-            Some(_) => Err(not_raised(target, from)),
+            Some(_) => Err(not_raised(target, from, self.raised_to())),
         }
     }
 
@@ -402,6 +402,11 @@ impl Session {
     fn raised_from(&self, target: &Path) -> Option<openecraft_core::model::FileFormat> {
         self.path.as_deref().filter(|p| same_file(p, target))?;
         openecraft_core::store::raised_from(&openecraft_core::fsys::Native, target, self.project.as_ref()?)
+    }
+
+    /// The format a save raises the file of the project to.
+    fn raised_to(&self) -> openecraft_core::model::FileFormat {
+        self.project.as_ref().map_or(openecraft_core::model::NEWEST_FORMAT, |p| p.file_format())
     }
 
     /// [`Session::keep_original`] for a file opening converted from an older format.
@@ -420,7 +425,7 @@ impl Session {
     pub fn not_written(&self) -> Option<String> {
         let Some(o) = self.older.as_ref() else {
             let path = self.path.as_deref().filter(|_| !matches!(self.raise, None | Some(Upgrade::Agreed)))?;
-            return self.raised_from(path).map(|from| not_raised(path, from));
+            return self.raised_from(path).map(|from| not_raised(path, from, self.raised_to()));
         };
         let name = o.path.display();
         match o.upgrade {
@@ -476,7 +481,19 @@ impl Session {
         self.keep_original(&path)?;
         // Another file than the one it was read from: the project is this session's there.
         let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
-        let saved = self.write_to(path, synced)?;
+        // Saved as another file: a project of its own, with an ID of its own (that of a
+        // project folder saved over); a project without an ID gets one with its first file.
+        let before = self.project()?.info.id.clone();
+        let renew = if self.path.is_some() { new } else { before.is_empty() };
+        if renew {
+            self.take_project_id(layout::id_at(&path));
+        }
+        let id = self.project()?.info.id.clone();
+        let synced = synced.map(|mut prj| {
+            prj.info.id = id;
+            prj
+        });
+        let saved = self.write_to(path, synced).inspect_err(|_| self.take_project_id(before.clone()))?;
         if new {
             self.raise = None;
         }
@@ -706,8 +723,29 @@ impl Session {
             self.keep_older(&path)?;
         }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
+        self.take_project_id(id.clone());
         self.work_on_copy();
         Ok(id)
+    }
+
+    /// The project takes the project ID `id`, the base of the GUIDs of its objects in
+    /// exchange files: no step of its own, nor a change to save.
+    fn take_project_id(&mut self, id: String) {
+        let Some(prj) = self.project.as_mut() else { return };
+        if prj.info.id == id {
+            return;
+        }
+        prj.info.id.clone_from(&id);
+        if let Some(h) = &mut self.history {
+            h.rebase(prj, |p| {
+                let mut p = p.clone();
+                p.info.id.clone_from(&id);
+                p
+            });
+        }
+        if let Some(saved) = self.saved.as_mut() {
+            saved.info.id = id;
+        }
     }
 
     /// The copy keeps the project ID of its original: it is no longer told as a copy.
@@ -806,11 +844,14 @@ impl Session {
         manifest.parent().map(Path::to_path_buf)
     }
 
-    /// What the check of the history of the open project folder finds
-    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    /// What the check of the history of the open project folder finds: the library items
+    /// (`LibraryHistory::check`) and the segments of its history that fail their hash chain (`journal_history::check`).
     pub fn history_check(&self) -> Vec<String> {
-        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
-        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
+        let (Some(history), Some(prj), Some(dir)) = (self.library_history(), self.project.as_ref(), self.folder()) else { return Vec::new() };
+        let mut notes = openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default();
+        let broken = openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, &dir);
+        notes.extend(broken.iter().map(|b| tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", b.segment())));
+        notes
     }
 
     /// Adds a warning to the answer of the tool that runs.
@@ -1090,9 +1131,9 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
     r
 }
 
-/// Why the project at `path`, of the format `from`, is not written in the newest one.
-fn not_raised(path: &Path, from: openecraft_core::model::FileFormat) -> String {
-    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, openecraft_core::model::NEWEST_FORMAT)
+/// Why the project at `path`, of the format `from`, is not written in the format `to`.
+fn not_raised(path: &Path, from: openecraft_core::model::FileFormat, to: openecraft_core::model::FileFormat) -> String {
+    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, to)
 }
 
 fn no_project() -> String {

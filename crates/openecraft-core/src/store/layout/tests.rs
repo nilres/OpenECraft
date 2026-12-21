@@ -2918,6 +2918,71 @@ fn an_archive_of_a_folder_with_revision_styles_needs_archive_version_12() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// `prj` with an import scheme and an export profile, the kinds folder layout 20 added.
+fn with_interchange(mut prj: Project) -> Project {
+    use crate::model::integration::{ColumnMap, ExportProfile, ImportScheme};
+    let was = prj.clone();
+    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: ColumnMap { column: "Tag".into(), convert: "trim|upper".into() }, ..ImportScheme::default() });
+    prj.integration.export_profiles.push(ExportProfile { name: "For ERP".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    prj.sync_library_ids(&was);
+    prj
+}
+
+/// The library files of the kinds folder layout 20 added.
+fn interchange_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.starts_with("library/general/import_scheme") || rel.starts_with("library/general/export_profile")).collect()
+}
+
+#[test]
+fn a_folder_of_layout_19_with_schemes_in_its_index_opens_and_its_next_save_moves_them() {
+    let prj = with_interchange(demo_project());
+    let dir = temp_dir("layout-19").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    assert_eq!(interchange_files(&disk(&dir)).len(), 4, "{:?}", interchange_files(&disk(&dir)));
+    // As layout 19 wrote it: the scheme and the profile in the integration of the index, no files, no IDs.
+    for rel in interchange_files(&disk(&dir)) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    let index_path = dir.join(INDEX_FILE);
+    let mut index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index_path).unwrap()).unwrap();
+    index["project"]["integration"] = serde_json::to_value(&prj.integration).unwrap();
+    for at in ["/project/library_ids", "/library_ids"] {
+        if let Some(ids) = index.pointer_mut(at).and_then(serde_json::Value::as_object_mut) {
+            ids.remove("import_scheme");
+            ids.remove("export_profile");
+        }
+    }
+    std::fs::write(&index_path, serde_json::to_vec_pretty(&index).unwrap()).unwrap();
+    std::fs::write(&manifest, r#"{"layout": 19}"#).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 19);
+    let read = folder.load().unwrap().project;
+    assert_eq!(read.integration, prj.integration);
+    folder.save(&read).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(interchange_files(&disk(&dir)).len(), 4, "{:?}", interchange_files(&disk(&dir)));
+    let index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index_path).unwrap()).unwrap();
+    assert!(index["project"]["integration"].get("import_schemes").is_none(), "{}", index["project"]["integration"]);
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.integration, prj.integration);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_import_schemes_needs_archive_version_15() {
+    // Builds of folder layout 19 read archives up to version 14, and would read this one without the schemes.
+    const { assert!(FOLDER_LAYOUT >= 20 && archive::ARCHIVE_VERSION >= 15) };
+    let base = temp_dir("layout-20-oecz");
+    let prj = with_interchange(demo_project());
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert!(names.iter().any(|n| n.starts_with("library/general/import_scheme/")), "{names:?}");
+    assert!(names.iter().any(|n| n.starts_with("library/general/export_profile/")), "{names:?}");
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();
@@ -3203,7 +3268,7 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
     same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
 }
 
-/// `prj` with a numbering scheme of the revision index, the kind folder layout 20 added, chosen by its ID.
+/// `prj` with a numbering scheme of the revision index, the kind folder layout 21 added, chosen by its ID.
 fn with_index_scheme(mut prj: Project) -> Project {
     use crate::model::revision_index::{Element, IndexScheme};
     let was = prj.clone();
@@ -3215,12 +3280,12 @@ fn with_index_scheme(mut prj: Project) -> Project {
 }
 
 #[test]
-fn a_folder_of_layout_19_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
+fn a_folder_of_layout_20_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
     use crate::store::ProjectStore;
     let prj = demo_project();
-    let dir = temp_dir("layout-19-index-scheme").join("plant");
+    let dir = temp_dir("layout-20-index-scheme").join("plant");
     let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
-    std::fs::write(&manifest, r#"{"layout": 19}"#).unwrap();
+    std::fs::write(&manifest, r#"{"layout": 20}"#).unwrap();
     let with_scheme = with_index_scheme(prj.clone());
     ProjectFolder::open(&manifest).unwrap().save(&with_scheme).unwrap();
     assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);

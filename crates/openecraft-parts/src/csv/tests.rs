@@ -32,7 +32,7 @@ OWN.K1;OWN.AUX
 fn json_import() {
     let db = PartsDb::default();
     let json = serde_json::to_string(&db).unwrap();
-    assert_eq!(import(&json).unwrap().len(), db.parts.len());
+    assert_eq!(import(&json).unwrap().len(), db.len());
 }
 
 #[test]

@@ -1,0 +1,60 @@
+{
+  "id": "0e2306ca9a410734d549109223e5c109",
+  "name": "Battery (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_battery",
+  "item": {
+    "name": "Battery (single-line)",
+    "key": "sl_battery",
+    "library": "",
+    "letter": "G",
+    "class": "battery",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": -1},
+          "b": {"x": 3, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.5, "y": 1},
+          "b": {"x": 1.5, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 3},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

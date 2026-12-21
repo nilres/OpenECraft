@@ -112,6 +112,9 @@ impl Default for UserSymbol {
             pin_label_sides: Default::default(),
             directed_junction: false,
             bridges: Vec::new(),
+            category: None,
+            function_kind: None,
+            latching: false,
         }
     }
 }
@@ -156,12 +159,12 @@ pub fn to_def(u: &UserSymbol) -> SymbolDef {
     SymbolDef {
         key: intern(&u.key),
         name: intern(&u.name),
-        category: match u.domain {
+        category: u.category.unwrap_or(match u.domain {
             SymbolDomain::Electrical if u.single_line => Category::SingleLine,
             SymbolDomain::Electrical => Category::User,
             SymbolDomain::Fluid => Category::Fluid,
             SymbolDomain::Process => Category::Process,
-        },
+        }),
         library: intern(&u.library),
         letter: intern(&u.letter),
         func: u.func,
@@ -304,6 +307,9 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
             ("pin_label_sides", &u.pin_label_sides).hash(&mut h);
         }
         if u.directed_junction { "directed_junction".hash(&mut h); }
+        if let Some(category) = u.category { ("category", format!("{category:?}")).hash(&mut h); }
+        if let Some(kind) = u.function_kind { ("function_kind", kind).hash(&mut h); }
+        if u.latching { "latching".hash(&mut h); }
     }
     h.finish()
 }
@@ -473,6 +479,9 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         pin_label_sides: def.pin_label_sides.clone(),
         directed_junction: def.directed_junction,
         bridges: def.bridges.clone(),
+        category: None,
+        function_kind: None,
+        latching: false,
     }
 }
 

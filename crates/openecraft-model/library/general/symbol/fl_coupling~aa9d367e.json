@@ -1,0 +1,91 @@
+{
+  "id": "1eb620c45f4225ace2f1c99d932c38db",
+  "name": "Quick coupling (outlet)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_coupling",
+  "item": {
+    "name": "Quick coupling (outlet)",
+    "key": "fl_coupling",
+    "library": "",
+    "letter": "XM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2, "y": -2},
+          "b": {"x": 2, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.4, "y": -1.2239188e-7},
+            {"x": -1.3522961, "y": -0.3623467},
+            {"x": -1.2124355, "y": -0.7},
+            {"x": -0.9899495, "y": -0.9899494},
+            {"x": -0.69999987, "y": -1.2124356},
+            {"x": -0.36234656, "y": -1.3522962},
+            {"x": 1.6694832e-8, "y": -1.4},
+            {"x": 0.36234662, "y": -1.3522961},
+            {"x": 0.69999987, "y": -1.2124356},
+            {"x": 0.9899494, "y": -0.98994964},
+            {"x": 1.2124355, "y": -0.7000002},
+            {"x": 1.352296, "y": -0.36234698},
+            {"x": 1.4, "y": 2.4478376e-7}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2, "y": 2},
+          "b": {"x": 2, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.4, "y": 0},
+          "b": {"x": -1.4, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.4, "y": 0},
+          "b": {"x": 1.4, "y": 2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid",
+    "function_kind": "FluidComponent"
+  }
+}

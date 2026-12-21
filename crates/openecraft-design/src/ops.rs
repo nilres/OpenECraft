@@ -295,7 +295,7 @@ pub fn symbol_preview(prj: &Project, def: &SymbolDef) -> SymbolInst {
     };
     if let Some(u) = prj.symbols.iter().find(|u| u.key == def.key) {
         s.function_text.clone_from(&u.default_function_text);
-        s.values.clone_from(&u.default_values);
+        s.values = u.default_values.clone().into();
     }
     s
 }
@@ -1929,13 +1929,13 @@ fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
 
 fn symbol_cable_id(prj:&Project,id:u64)->Option<u64> {
     let symbol=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id)?;
-    symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
+    symbol.is_cable_symbol().then(||symbol.values.cable()).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
 }
 
 /// Resolves a rename through the selected function, preserving shared device tags.
 pub fn symbol_rename_problem(prj:&Project,id:u64,new:&str)->Option<String> {
     let Some(symbol)=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id) else {return Some(tr_fmt!("No symbol with id {}",id))};
-    if let Some(tag)=symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag) {
+    if let Some(tag)=symbol.is_cable_symbol().then(||symbol.values.cable()) {
         return match prj.cable(tag) {Some(cable)=>cable_rename_problem(prj,cable.id,new),None=>Some(tr_fmt!("No cable {}",tag))};
     }
     rename_problem(prj,&symbol.tag,new.trim())
@@ -1965,8 +1965,7 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
 fn edit_cable_symbol(symbol:&mut SymbolInst,old:&str,new:&str) {
     if symbol.values.get("function.cable").is_some_and(|value|value==old) {
         if symbol.tag==old {symbol.set_tag(new);}
-        if new.is_empty() {symbol.values.remove("function.cable");}
-        else {symbol.values.insert("function.cable".into(),new.into());}
+        symbol.values.set_cable(new);
     }
 }
 

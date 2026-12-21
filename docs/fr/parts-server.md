@@ -26,7 +26,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 
 - Fichier de configuration (`--config <file>` ou `OPENECRAFT_PARTS_SERVER_CONFIG`) : un
   fichier TOML avec les réglages des options de la ligne de commande sous leurs noms
-  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days` ; voir
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Les options de la ligne de commande ou de l'environnement l'emportent ; les chemins
@@ -39,6 +39,20 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   JSON. Les nouvelles bases de données sont remplies avec le catalogue d'exemple et les
   catalogues de fabricants fournis ; `--migrate-from` copie une base de données existante
   dans une nouvelle.
+- Dossiers d'articles (`--parts <dossier>`, par défaut `<data>.parts` à côté de la base) :
+  les articles et les catalogues sont gardés comme partout ailleurs, un dossier
+  d'articles par catalogue (`<dossier>/abb/`, `<dossier>/_/` pour les articles sans
+  catalogue) avec son `catalog.json` et un fichier JSON par article sous `parts/`, son
+  image et son modèle 3D à côté. Le serveur ne fait que les indexer : la recherche, les
+  listes et le tableau de bord répondent depuis un index dans
+  `.cache/parts-server-index.json` de chaque dossier, reconstruit à partir des fichiers
+  d'articles s'il est supprimé. La base garde les utilisateurs, l'historique, les
+  fichiers joints, les favoris, les bibliothèques et les propositions. Un fichier
+  d'article modifié hors du serveur (une édition, un `git pull`) est relu au démarrage
+  suivant et reçoit une entrée d'historique sans utilisateur. Au premier démarrage de
+  cette version, les articles d'une base existante sont copiés dans les dossiers, chaque
+  article relu et comparé ; la base garde ses articles, et une copie qui échoue laisse le
+  serveur sur la base (le journal en donne la raison).
 - Catalogues fournis : `crates/openecraft-parts/catalogs/<id>/` (un dossier d'articles : `catalog.json`
   et un fichier par article sous `parts/`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
@@ -215,7 +229,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   courant, puissance et les lignes `Name: value` des caractéristiques techniques), triée et
   paginée, avec des facettes qui comptent les articles correspondants par valeur (au plus
   150 valeurs par facette, les plus fréquentes). Les caractéristiques techniques proposent aussi *Series* (la
-  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`, si l'article n'a pas sa propre ligne *Series*) ainsi que
+  série du produit d'après le numéro de type, `CL09D400MWJ` → `CL09`, si l'article n'a pas sa propre ligne *Series*) ainsi que
   *3D model*, *2D view*, *Datasheet* et *EPLAN macro* (`yes` pour les articles qui en
   ont un) ; les valeurs sans contenu (`-`, `?`, chemins de fichiers) sont omises.
 - Page web : `http://<server>:8090/` – tableau de bord, recherche avec facettes, détails

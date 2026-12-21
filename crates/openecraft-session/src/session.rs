@@ -416,6 +416,9 @@ pub struct Session {
     checks_offered: bool,
     /// The worker refused a job of this project (it has other checks): its checks run here.
     checks_refused: bool,
+    /// The checks of the plugins with a kind of message set to prevent errors (F15.2), taken at the last refresh: a commit
+    /// that makes a new message of such a kind is refused ([`openecraft_api::prevent::prevented`]).
+    prevent_checks: Vec<Check>,
     /// The history revision and language whose checks are to be sent to the worker
     /// ([`Session::check_request`]).
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
@@ -688,6 +691,7 @@ impl Session {
             checks_elsewhere: false,
             checks_offered: false,
             checks_refused: false,
+            prevent_checks: Vec::new(),
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
@@ -1560,6 +1564,7 @@ impl Session {
     /// objects under a client number registered with the new ID ([`copies::renew`]).
     pub fn new_project_id(&mut self) -> Result<String, String> {
         let id = copies::renew(self.file_name.as_deref().map(std::path::Path::new), || self.keep_counter())?;
+        self.take_project_id(id.clone());
         // The number taken is no change: it is written with the next one.
         let saved = !self.dirty();
         self.work_on_copy();
@@ -1567,6 +1572,39 @@ impl Session {
             self.mark_saved();
         }
         Ok(id)
+    }
+
+    /// The project takes the project ID `id`, the base of the GUIDs of its objects in
+    /// exchange files: no step of its own, nor a change to save.
+    pub fn take_project_id(&mut self, id: String) {
+        if self.prj.info.id == id {
+            return;
+        }
+        let saved = !self.dirty();
+        self.rebase(|p| {
+            let mut p = p.clone();
+            p.info.id.clone_from(&id);
+            p
+        });
+        if saved {
+            self.mark_saved();
+        }
+    }
+
+    /// The project is to be saved as `path`: saved as another file than its own, it becomes
+    /// a project of its own with a new project ID (that of a project folder saved over); a
+    /// project without an ID gets one with its first file. Returns the ID before, to take back
+    /// when the write fails.
+    pub fn id_for_save(&mut self, path: &str) -> String {
+        let before = self.prj.info.id.clone();
+        let renew = match self.file_name.as_deref() {
+            Some(file) => file != path,
+            None => before.is_empty(),
+        };
+        if renew {
+            self.take_project_id(layout::id_at(std::path::Path::new(path)));
+        }
+        before
     }
 
     /// Keeps the counter of a working copy in the computer's record; done before every
@@ -1883,7 +1921,8 @@ impl Session {
             kept
         };
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
+        let prevented = || openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj);
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(prevented) {
             self.drop_open();
             return Err(reason);
         }
@@ -2059,6 +2098,7 @@ impl Session {
     /// front end that holds the index while it draws (and puts it back afterwards)
     /// has the next `refresh` build it.
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
+        self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();
         self.take_rebuilt(plugins);

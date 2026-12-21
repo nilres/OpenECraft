@@ -25,7 +25,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
 
 - Konfigurationsdatei (`--config <file>` oder `OPENECRAFT_PARTS_SERVER_CONFIG`): eine
   TOML-Datei mit den Einstellungen der Kommandozeilenoptionen unter ihren Namen (`bind`,
-  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; siehe
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Optionen auf der Kommandozeile oder in der Umgebung haben Vorrang; relative Pfade
@@ -37,6 +37,19 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `<name>.files/` daneben. Eine `.json`-Datendatei wählt den JSON-Speicher. Neue
   Datenbanken werden mit dem Beispielkatalog und den mitgelieferten Herstellerkatalogen
   gefüllt; `--migrate-from` kopiert eine vorhandene Datenbank in eine neue.
+- Artikelordner (`--parts <Ordner>`, standardmäßig `<data>.parts` neben der Datenbank):
+  Artikel und Kataloge liegen wie überall sonst in einem Artikelordner je Katalog
+  (`<Ordner>/abb/`, `<Ordner>/_/` für Artikel ohne Katalog) mit seiner `catalog.json` und
+  einer JSON-Datei je Artikel unter `parts/`, Bild und 3D-Modell daneben. Der Server
+  indiziert sie nur: Suche, Listen und Dashboard antworten aus einem Index in
+  `.cache/parts-server-index.json` jedes Ordners, der nach dem Löschen aus den
+  Artikeldateien neu aufgebaut wird. Die Datenbank behält Benutzer, Verlauf, angehängte
+  Dateien, Favoriten, Bibliotheken und Einreichungen. Eine außerhalb des Servers
+  geänderte Artikeldatei (eine Bearbeitung, ein `git pull`) wird beim nächsten Start neu
+  gelesen und erhält einen Verlaufseintrag ohne Benutzer. Beim ersten Start dieser
+  Version werden die Artikel einer vorhandenen Datenbank in die Ordner kopiert, jeder
+  Artikel zurückgelesen und verglichen; die Datenbank behält ihre Artikel, und eine
+  fehlgeschlagene Kopie lässt den Server auf der Datenbank (das Protokoll nennt den Grund).
 - Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>/` (ein Artikelordner:
   `catalog.json` und eine Datei je Artikel unter `parts/`, aufgelistet in `openecraft_parts::bundled`, die auch die
   Beispielprojekte verwenden) sind kuratierte Startsätze echter
@@ -211,7 +224,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Leistung und die Zeilen `Name: value` der technischen Daten), sortiert und
   seitenweise, mit Facetten, die die passenden Artikel je Wert zählen (höchstens 150
   Werte je Facette, die häufigsten). Die technischen Daten bieten zusätzlich *Series* (die
-  Produktreihe aus der Typnummer, `3RT2015-1BB41` → `3RT20`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
+  Produktreihe aus der Typnummer, `CL09D400MWJ` → `CL09`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
   *2D view*, *Datasheet* und *EPLAN macro* (`yes` für die Artikel, die eines haben);
   Werte ohne Inhalt (`-`, `?`, Dateipfade) entfallen.
 - Webseite: `http://<server>:8090/` – Dashboard, Suche mit Facetten, Artikeldetails mit

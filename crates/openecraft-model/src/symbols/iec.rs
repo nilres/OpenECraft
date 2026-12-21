@@ -7,6 +7,7 @@
 use super::*;
 use openecraft_parts::FnKind;
 use std::collections::{HashMap, HashSet};
+use std::sync::OnceLock;
 use Anchor::*;
 use Category as C;
 use FnKind as K;
@@ -379,13 +380,13 @@ static LATCHING: OnceLock<HashSet<&'static str>> = OnceLock::new();
 
 /// A switch of this library with a detent: it stays where it was put.
 pub fn latching(key: &str) -> bool {
-    library();
+    super::tables::reference();
     LATCHING.get().is_some_and(|l| l.contains(key))
 }
 
 /// Function kind of a symbol of this library.
 pub fn kind(key: &str) -> Option<FnKind> {
-    library();
+    super::tables::reference();
     KINDS.get().and_then(|k| k.get(key).copied())
 }
 

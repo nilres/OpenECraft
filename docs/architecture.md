@@ -28,7 +28,7 @@ openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, 
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
 openecraft-session ─► openecraft-remote (project server link, start-up projects) ─► openecraft-panes (panes, dialogs and tools outside App) ─► editor
-openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
+openecraft-auth (parts) ─► parts-server (core, parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
 openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for agents, MCP) ─► editor, cli
@@ -187,7 +187,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `symlib::ema`. The macro module uses its device definitions to construct
    native multi-device window macros. Macro resolution also visits primitive text
    and literal attribute-block rows in these lower-layer definitions. The built-in library is static
-   (`symbols::builtin`); the user symbols of a project are resolved through
+   (`symbols::builtin`), read once from the shipped symbol files of `openecraft-model/library/` as the
+   symbol files of a project are read (`symbols::shipped` through `symlib::to_def`, roadmap 3.32; the Rust
+   tables they were written from stay for the tests, `symbols::tables`); the user symbols of a project are resolved through
    `Project::symbol` / `Project::symbol_table()` (`symlib::Symbols`, a snapshot the
    editing functions take as a parameter), never through process-wide state.
 3. `model` with its data submodules (`model/panel.rs`, `model/forms.rs`, …): the
@@ -295,10 +297,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles and numbering schemes of the revision index, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 20, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes, export profiles and numbering schemes of the revision index, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 21, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 15, versions 1 to 14 still read; the files of
+   folder as an `.oecz` archive of version 16, versions 1 to 15 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
    (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
    is not journaled across files yet, unlike the split project's `.oecp-save`);

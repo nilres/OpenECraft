@@ -2,8 +2,10 @@
 //! libraries (JSON documents shared by all projects, e.g. the company's forms) and
 //! submissions (part proposals awaiting approval).
 //! [`Store`] holds the rules (revisions, history, attachments); a [`Backend`] only
-//! persists them: SQLite (default) or JSON files.
+//! persists them: SQLite (default) or JSON files, the parts and catalogs in parts folders
+//! ([`catalog_folders`]) beside them.
 
+pub mod catalog_folders;
 mod json;
 pub mod sqlite;
 
@@ -204,6 +206,11 @@ pub trait Backend: Send {
     /// Compacts the database in place (blocking all requests until it is done).
     fn compact(&mut self) -> io::Result<()> {
         Ok(())
+    }
+    /// Reads again what other programs changed of the stored parts (the part files of
+    /// [`catalog_folders`]); a database has nothing to read.
+    fn refresh(&mut self) -> io::Result<Vec<catalog_folders::Outside>> {
+        Ok(Vec::new())
     }
 }
 
@@ -438,10 +445,20 @@ fn slim(p: &Part) -> Part {
 
 impl Store {
     /// Opens the database; a new one is filled with the example catalog and the
-    /// bundled manufacturer catalogs.
+    /// bundled manufacturer catalogs (tests: the server keeps its parts in parts folders).
+    #[cfg(test)]
     pub fn open(kind: StorageKind, path: &Path) -> io::Result<Store> {
-        let backend = open_backend(kind, path)?;
-        let new = backend.revision() == 0;
+        Store::open_with_parts(kind, path, None)
+    }
+
+    /// [`Store::open`] with the parts and catalogs in the parts folders below `parts`
+    /// ([`catalog_folders::attach`]: the parts of an existing database are copied there first).
+    pub fn open_with_parts(kind: StorageKind, path: &Path, parts: Option<&Path>) -> io::Result<Store> {
+        let mut backend = open_backend(kind, path)?;
+        if let Some(dir) = parts {
+            backend = catalog_folders::attach(backend, dir)?;
+        }
+        let new = backend.revision() == 0 && backend.count()? == 0;
         let mut store = Store::with_backend(backend, default_catalog())?;
         if new {
             for bundle in bundled::all().map_err(io::Error::other)? {
@@ -454,7 +471,8 @@ impl Store {
     /// Opens a backend; seeds it with `seed` if it is new.
     pub fn with_backend(backend: Box<dyn Backend>, seed: Vec<Part>) -> io::Result<Store> {
         let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default(), keep_index: true };
-        if store.revision == 0 {
+        // A new database beside parts folders that hold parts (a checkout) takes them as they are.
+        if store.revision == 0 && store.backend.count()? == 0 {
             let time = now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
             store.backend.commit(Change { revision: 1, parts, ..Default::default() })?;
@@ -617,6 +635,37 @@ impl Store {
         })?;
         d.recent = self.full(std::mem::take(&mut d.recent), true)?;
         Ok(d)
+    }
+
+    /// Reads again the part files other programs changed (an edit, a `git pull`), as one
+    /// revision: each changed, added or removed part gets a history entry that names no user,
+    /// and a changed or added part the revision and time of it (written to its file), so that
+    /// the update checks of the clients find it. Returns their number.
+    pub fn reindex(&mut self) -> io::Result<usize> {
+        let outside = self.backend.refresh();
+        *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        let outside = outside?;
+        if outside.is_empty() {
+            return Ok(0);
+        }
+        let revision = self.revision + 1;
+        let time = now();
+        let mut change = Change::default();
+        for o in &outside {
+            let (kind, part) = match &o.part {
+                Some(p) => (if o.known { ChangeKind::Changed } else { ChangeKind::Created }, Some(Part { revision, modified: time, ..p.clone() })),
+                // As a deletion through the server: the part as it was.
+                None => (ChangeKind::Deleted, self.backend.history(&o.number)?.into_iter().next().and_then(|s| s.part)),
+            };
+            change.parts.extend(part.clone().filter(|_| o.part.is_some()));
+            if o.part.is_none() {
+                change.deleted.push(o.number.clone());
+            }
+            change.history.push(Snapshot { number: o.number.clone(), entry: HistoryEntry { revision, time, change: kind, ..Default::default() }, part });
+        }
+        self.commit(change, true)?;
+        *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        Ok(outside.len())
     }
 
     /// Notes the model flags of parts stored by an earlier version (see
