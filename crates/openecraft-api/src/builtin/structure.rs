@@ -10,7 +10,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
+use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
 use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -126,6 +126,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets the aspects the pages use"),
         params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)"))],
         run: set_aspects,
+    },
+    CtxSpec {
+        name: "structure_notation",
+        help: tr_const!("Lists the prefix and the level separator of every aspect (the default where the project sets none)"),
+        params: &[],
+        run: |c, _| Ok(notation_json(c.project())),
+    },
+    CtxSpec {
+        name: "set_structure_notation",
+        help: tr_const!("Sets the prefix and / or the level separator of an aspect; a notation under which a tag would read two ways is refused. Tags stay stored in the default notation"),
+        params: &[
+            param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#) or product (-)")),
+            optional("prefix", Kind::Str, tr_const!("Prefix, 1 to 4 signs; empty: the default")),
+            optional("separator", Kind::Str, tr_const!("Separator of the levels, 1 or 2 signs; empty: the default (.)")),
+        ],
+        run: set_notation,
     },
     CtxSpec {
         name: "set_page_tree",
@@ -473,6 +489,22 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             prj.structures.page_aspect_mut(kind.key);
         }
         Ok(json!({ "aspects": prj.structures.aspect_keys() }))
+    })
+}
+
+fn notation_json(prj: &Project) -> Value {
+    let n = &prj.structures.notation;
+    Value::Array(Aspect::ALL.into_iter().map(|a| json!({ "aspect": a.key(), "title": a.title(), "prefix": n.prefix(a), "separator": n.separator(a) })).collect())
+}
+
+fn set_notation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let aspect = aspect(a)?;
+    ctx.edit(|prj| {
+        let mut n = prj.structures.notation.clone();
+        n.set(aspect, a.str("prefix").map(str::trim), a.str("separator").map(str::trim));
+        notation::check(&n)?;
+        prj.structures.notation = n;
+        Ok(notation_json(prj))
     })
 }
 

@@ -95,6 +95,7 @@ impl App {
                         Node::Environment => self.environment_settings(ui),
                         Node::Paths => self.paths_settings(ui),
                         Node::Import => self.import_settings(ui),
+                        Node::PartsFolders => self.parts_folders_settings(ui),
                     }
                 });
             });
@@ -998,6 +999,77 @@ impl App {
         ui.weak(tr("The grips are those of a selected item in the flat views and the control points of the 3D view; a key point is a point the object snap pulls the pointer onto. The colours paint the page editor, the panel layout and the 3D view; a new object is the preview of what is placed."));
         for (key, value) in write {
             self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
+    /// The parts folders the parts database is kept in (plan 3.10, decision 10).
+    fn parts_folders_settings(&mut self, ui: &mut egui::Ui) {
+        use crate::parts_folders::Folders;
+        ui.weak(tr("The parts database is kept in a parts folder: a file for each part, its picture and 3D model beside it. One folder of the list is the active one; a folder of a git checkout or a share can be added."));
+        ui.add_space(4.0);
+        let ctx = ui.ctx().clone();
+        let Some(folders) = self.autosave.parts_folders() else { return };
+        if !folders.in_folder() {
+            ui.weak(if folders.pending() { tr("The parts folder is being read.") } else { tr("The parts database is kept in the store of the app: its parts folder could not be used.") });
+            return;
+        }
+        let list = folders.folders.clone();
+        let (mut switch, mut remove, mut add) = (None, None, None);
+        egui::Grid::new("parts_folders").num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
+            for (at, path) in list.list.iter().enumerate() {
+                if ui.radio(at == list.active, Folders::name(path)).on_hover_text(tr("The active parts folder")).clicked() && at != list.active {
+                    switch = Some(at);
+                }
+                ui.weak(path.as_str());
+                if at != list.active && ui.button(tr("Remove from the list")).on_hover_text(tr("The folder and its files stay where they are")).clicked() {
+                    remove = Some(at);
+                }
+                ui.end_row();
+            }
+        });
+        ui.horizontal(|ui| {
+            if openecraft_ui::io::has_file_system() && ui.button(tr("Add folder…")).clicked() {
+                add = openecraft_ui::io::pick_folder();
+            }
+            if ui.button(tr("Reset parts database…")).on_hover_text(tr("Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder")).clicked() {
+                self.settings.confirm_parts_reset = true;
+            }
+        });
+        if self.settings.confirm_parts_reset {
+            let mut answer = None;
+            ui_kit::card(ui, |ui| {
+                ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", self.parts_db.parts.len()));
+                ui.horizontal(|ui| {
+                    if ui.button(tr("Reset database")).clicked() {
+                        answer = Some(true);
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        answer = Some(false);
+                    }
+                });
+            });
+            if let Some(yes) = answer {
+                self.settings.confirm_parts_reset = false;
+                if yes {
+                    self.reset_parts_database(&ctx);
+                }
+            }
+        }
+        let Some(folders) = self.autosave.parts_folders() else { return };
+        if let Some(path) = add {
+            let at = folders.add(&path);
+            switch = switch.or(Some(at));
+        }
+        if let Some(at) = remove {
+            folders.folders.remove(at);
+        }
+        if let Some(at) = switch {
+            // A write of the autosave still under way goes into the folder before it is left.
+            self.autosave.finish();
+            let Some(folders) = self.autosave.parts_folders() else { return };
+            if let Err(why) = folders.switch(at, &self.parts_db) {
+                self.notify_failure(&ctx, tr("The parts folder could not be switched."), why);
+            }
         }
     }
 

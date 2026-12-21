@@ -43,6 +43,9 @@ reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne
 Les commandes de tout plugin peuvent s'exécuter en lot (l'outil `batch`, `Plugins::run_batch`) : une
 seule étape pour toutes, l'analyse, les pages de rapport qui suivent et l'écriture d'un dossier de
 projet une fois à la fin ; si l'une échoue, tout le lot est annulé et l'erreur indique son étape, comptée à partir de 0.
+Avec `dry_run` (`output::preview_batch`), les commandes s'exécutent sur une copie avec son propre
+historique : le projet et son historique restent tels qu'ils étaient, et la réponse liste les modifications
+de chaque objet (`changes`).
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
@@ -80,7 +83,7 @@ liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les outils qu'une interface avec un projet ouvert exécute
 elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
-(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), sont
+(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), sont
 définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
 est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
 étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
@@ -819,6 +822,16 @@ les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore
 appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
 `replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
 
+Une fonction garde le modèle de fonctions auquel elle a été associée : `template` de son
+symbole, le numéro du modèle parmi les modèles des articles de l'appareil (à partir de 1 ; 0 ou
+absent signifie aucun). L'association le prend avant les désignations de points de connexion,
+et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste les modèles
+qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
+les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
+d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
+modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+fichier le plus récent.
+
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté
 par l'implantation physique, les articles littéraux supplémentaires étant comptés à part.
@@ -1259,7 +1272,7 @@ Contre-connecteurs (feuille de route 2.21) : une ligne de `project.plugs` peut a
 
 Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template` et `plot_style_table`). Un cadre, une macro 3D, un modèle de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contiennent des éléments est écrit au format de fichier 9, un projet sans au format 8. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
 
-Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder` ; vide la retire) définit la bibliothèque maître de General, un dossier de l'entreprise que `sync_library` prend comme `source` quand aucune n'est nommée et avec lequel l'éditeur compare à l'ouverture du projet (`masters` de `list_standards`). `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Empreintes des éléments de bibliothèque
 

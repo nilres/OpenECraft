@@ -118,8 +118,21 @@ Copy-Item "$root\LICENSE-MIT", "$root\LICENSE-APACHE", "$work\THIRD-PARTY-LICENS
 Copy-Item "$root\crates\openecraft-fonts\fonts\OFL.txt" "$portable\$name\licenses\OFL-NotoSans.txt"
 $zip = "$root\target\installer\$name-portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }
-# ZipFile of .NET Framework 4.6.1 and later writes the paths with forward slashes, as
-# unzip tools of every platform expect them (Compress-Archive of PowerShell 5.1 does not).
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($portable, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+# The entries are named here with forward slashes, as the zip format and the unzip tools of
+# every platform expect them: in Windows PowerShell 5.1 both Compress-Archive and
+# ZipFile.CreateFromDirectory write backslashes, which ArtCraft Launcher refuses.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem -Recurse -File $portable | Sort-Object FullName | ForEach-Object {
+        $entry = $_.FullName.Substring($portable.Length + 1).Replace('\', '/')
+        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $entry,
+            [System.IO.Compression.CompressionLevel]::Optimal)
+    }
+} finally { $archive.Dispose() }
+$archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+try {
+    $backslashes = @($archive.Entries | Where-Object { $_.FullName.Contains('\') })
+} finally { $archive.Dispose() }
+if ($backslashes.Count -gt 0) { throw "$zip names an entry with backslashes: $($backslashes[0].FullName)" }
 Get-Item $zip

@@ -11,8 +11,14 @@ Eine globale **Artikeldatenbank**, die sich alle Projekte teilen (Baum aus
 Produkthauptgruppe / Gruppe / Untergruppe, Filter), mit allgemeinen, kaufmännischen
 (Preis, Preiseinheit, Verpackungseinheit, Mengeneinheit), technischen und Montagedaten
 (Abmessungen, Gewicht), Zubehör und einer **Funktionsvorlage** je Artikel (z. B. Spule
-A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank wird
-im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
+A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank liegt
+in einem **Artikelordner**: eine Datei je Artikel, sein Bild und 3D-Modell daneben (der
+Ordner `parts/default/` der App-Daten auf dem Desktop, ein Ordner des privaten
+Dateisystems im Browser). *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
+aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
+den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
+die eine frühere Version hielt, dorthin.
 
 - **Zubehör**, das nur mit anderen Artikeln funktioniert (Hilfs- und Meldekontakte,
   Kontaktblöcke, Registerkarte *Zubehör*): Ein Artikel listet sein Zubehör, ein Zubehör
@@ -62,6 +68,12 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
   einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
   Baugruppen selbst enthält.
+- **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
+  Registerkarte *Data Portal*, `variant_of` in den Artikeldaten). Er speichert nur, was
+  abweicht: Jedes Feld, das er leer, auf null oder ohne Einträge lässt, übernimmt beim Lesen
+  den Wert seines Basisartikels, entlang einer Kette von Varianten. Eine Variante kann ein
+  Feld nicht wieder leeren. Die Auswahl einer Variante bringt ihren Basisartikel ins
+  Projekt; die Prüfung `variant_cycle` meldet einen Artikel, der eine Variante seiner selbst ist.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -157,7 +169,9 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   offenen Vorlagen (Reservefunktionen zum Platzieren) und die Funktionen, die keine
   Vorlage bereitstellt. Zubehör eines Artikels und die Artikel einer Baugruppe kommen
   mit ihm ins Projekt. Funktionen, deren eigene Bezeichnungen es ersetzt, listet es mit
-  den Bezeichnungen, die sie hatten.
+  den Bezeichnungen, die sie hatten. Eine Funktion behält die Vorlage, mit der sie gepaart
+  wurde; `open_templates`, `unpaired_functions` und `place_open_template` listen die offenen
+  Vorlagen und die Funktionen ohne eine und platzieren eine Funktion aus einer offenen Vorlage.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 

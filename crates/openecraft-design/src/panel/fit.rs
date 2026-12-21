@@ -52,7 +52,7 @@ impl Place {
 /// cell on the mounting plate.
 pub fn field_grid(prj: &Project, e: &Enclosure) -> Option<(u32, u32, f32, f32)> {
     let part = part_by_number(prj, &e.part)?;
-    let (fields, rows) = (parts::count_value(part, "Fields")?, parts::count_value(part, "Rows")?);
+    let (fields, rows) = (parts::count_value(&part, "Fields")?, parts::count_value(&part, "Rows")?);
     if fields == 0 || rows == 0 {
         return None;
     }
@@ -63,7 +63,7 @@ pub fn field_grid(prj: &Project, e: &Enclosure) -> Option<(u32, u32, f32, f32)> 
 /// True if `acc` is an accessory of the part of enclosure `ei` (whether a place is left
 /// for it or not).
 pub fn fits_enclosure(prj: &Project, ei: usize, acc: &Part) -> bool {
-    prj.layout.enclosures.get(ei).and_then(|e| part_by_number(prj, &e.part)).is_some_and(|main| parts::accessory::fits(acc, main))
+    prj.layout.enclosures.get(ei).and_then(|e| part_by_number(prj, &e.part)).is_some_and(|main| parts::accessory::fits(acc, &main))
 }
 
 /// The places accessory `acc` fits in enclosure `ei`: free slots of the field grid,
@@ -87,14 +87,14 @@ pub fn places(prj: &Project, ei: usize, acc: &Part) -> Vec<Place> {
                     }
                 }
             }
-            _ if parts::opening_size(acc).is_some() && !parts::side_openings(main).is_empty() => {
-                out.extend(free_openings(e, main, acc).into_iter().map(|(f, r)| Place::Opening(f, r)));
+            _ if parts::opening_size(acc).is_some() && !parts::side_openings(&main).is_empty() => {
+                out.extend(free_openings(e, &main, acc).into_iter().map(|(f, r)| Place::Opening(f, r)));
             }
             _ => out.extend(allowed_faces(acc).into_iter().filter(|f| e.faces().contains(f)).map(Place::Face)),
         }
     }
     for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-        let fits = device_parts(prj, &it.tag, &it.part).any(|main| parts::accessory::fits(acc, main));
+        let fits = device_parts(prj, &it.tag, &it.part).any(|main| parts::accessory::fits(acc, &main));
         if fits && !out.iter().any(|pl| matches!(pl, Place::Device(_, t) if *t == it.tag)) {
             out.push(Place::Device(it.id, it.tag.clone()));
         }
@@ -152,7 +152,7 @@ pub fn into_opening(prj: &Project, ei: usize, it: &mut PanelItem) -> bool {
     let (Some(e), Some(acc)) = (prj.layout.enclosures.get(ei), part_by_number(prj, &it.part)) else { return false };
     let Some(main) = part_by_number(prj, &e.part) else { return false };
     let at = it.rect().center();
-    let nearest = free_openings(e, main, acc).into_iter().filter(|(f, _)| *f == it.face).min_by(|a, b| a.1.center().dist(at).total_cmp(&b.1.center().dist(at)));
+    let nearest = free_openings(e, &main, &acc).into_iter().filter(|(f, _)| *f == it.face).min_by(|a, b| a.1.center().dist(at).total_cmp(&b.1.center().dist(at)));
     let Some((_, r)) = nearest else { return false };
     into(it, r);
     true
@@ -169,7 +169,7 @@ pub fn at_opening(prj: &Project, e: &Enclosure, it: &PanelItem) -> bool {
 fn opening_of(prj: &Project, e: &Enclosure, it: &PanelItem) -> Option<R> {
     let (acc, main) = (part_by_number(prj, &it.part)?, part_by_number(prj, &e.part)?);
     let c = it.rect().center();
-    openings(e, main, acc, false).into_iter().find(|(f, r)| *f == it.face && r.contains(c)).map(|(_, r)| r)
+    openings(e, &main, &acc, false).into_iter().find(|(f, r)| *f == it.face && r.contains(c)).map(|(_, r)| r)
 }
 
 /// The side of enclosure `ei` the frame item `id` joins it to another enclosure at:
@@ -254,7 +254,7 @@ pub fn frame_mesh(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<[u8;
         m.add_painted_box([x1, y0, f1 - FLANGE], [w, y1, f1], FRAME_PLASTIC);
     }
     // The busbars, one pole after the other along the long side of the opening.
-    let poles = parts::count_value(part, "Poles").unwrap_or(0).min(12) as usize;
+    let poles = parts::count_value(&part, "Poles").unwrap_or(0).min(12) as usize;
     if let Some((n, bw, bt)) = part.tech_value("Busbars").and_then(busbar_size).filter(|_| poles > 0) {
         let long_y = y1 - y0 >= x1 - x0;
         let (along, across) = if long_y { (y1 - y0 - 2.0 * t, x1 - x0 - 2.0 * t) } else { (x1 - x0 - 2.0 * t, y1 - y0 - 2.0 * t) };
@@ -312,7 +312,7 @@ pub fn set_covers(prj: &mut Project, ei: Option<usize>, fitted: bool) -> usize {
 }
 
 /// The parts of a device: those assigned to it, else the part of its item.
-fn device_parts<'a>(prj: &'a Project, tag: &str, item_part: &'a str) -> impl Iterator<Item = &'a Part> {
+fn device_parts<'a>(prj: &'a Project, tag: &str, item_part: &'a str) -> impl Iterator<Item = std::borrow::Cow<'a, Part>> {
     let assigned: Vec<&str> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.number.as_str()).collect()).unwrap_or_default();
     let numbers = if assigned.is_empty() { vec![item_part] } else { assigned };
     numbers.into_iter().filter_map(move |n| part_by_number(prj, n))
@@ -429,7 +429,7 @@ const COVER_EDGE: f32 = 25.0;
 pub fn is_insert(prj: &Project, it: &PanelItem) -> bool {
     it.face == Face::Plate
         && matches!(it.kind, ItemKind::Accessory | ItemKind::MountingPlate)
-        && part_by_number(prj, &it.part).is_some_and(|p| parts::count_value(p, "Fields").is_some() && parts::count_value(p, "Rows").is_some())
+        && part_by_number(prj, &it.part).is_some_and(|p| parts::count_value(&p, "Fields").is_some() && parts::count_value(&p, "Rows").is_some())
 }
 
 /// The 3D model of a panel of a cabinet's field grid ([`is_insert`]) in plate
@@ -447,8 +447,8 @@ pub fn insert_mesh(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<[u8
     // The front of the frame and of the cover: a panel with rails holds them so deep
     // that modular devices on them end at its front ([`add_panel`]).
     let (rails, frame, front) = if it.kind == ItemKind::MountingPlate {
-        let (_, pd) = super::part_profile(ItemKind::Rail, part_by_number(prj, rail_part(part)));
-        (panel_rails(part, h), it.z + it.d, it.z + it.d + pd + MODULAR_DEPTH)
+        let (_, pd) = super::part_profile(ItemKind::Rail, part_by_number(prj, rail_part(&part)).as_deref());
+        (panel_rails(&part, h), it.z + it.d, it.z + it.d + pd + MODULAR_DEPTH)
     } else {
         let front = it.z + it.d;
         (Vec::new(), (front - MODULAR_DEPTH - 7.5).max(it.z + PROFILE), front)
@@ -543,12 +543,12 @@ fn rail_part(part: &Part) -> &'static str {
 /// the panel. The item's id.
 pub fn add_panel(prj: &mut Project, ei: usize, mut it: PanelItem) -> u64 {
     let id = it.id;
-    let part = part_by_number(prj, &it.part).cloned();
+    let part = part_by_number(prj, &it.part).map(std::borrow::Cow::into_owned);
     let lines = part.as_ref().filter(|_| it.face == Face::Plate && it.kind == ItemKind::Accessory).map(|p| panel_rails(p, it.h)).unwrap_or_default();
     let mut rails = Vec::new();
     if let (Some(part), false) = (&part, lines.is_empty()) {
         let number = rail_part(part);
-        let (pw, pd) = super::part_profile(ItemKind::Rail, part_by_number(prj, number));
+        let (pw, pd) = super::part_profile(ItemKind::Rail, part_by_number(prj, number).as_deref());
         it.kind = ItemKind::MountingPlate;
         it.d = PANEL_SHEET;
         it.z = (part.depth - MODULAR_DEPTH - pd - PANEL_SHEET).max(0.0);

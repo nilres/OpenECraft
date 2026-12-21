@@ -2,7 +2,7 @@
 //! the wiring state, marking wires as wired or as a problem.
 
 use crate::builtin::common::{check_placeholders, int_in};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
@@ -35,7 +35,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress"),
         params: &[
             optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)")),
-            optional("order", Kind::Str, tr_const!("device (default), position, cross_section or number")),
+            optional_values("order", tr_const!("device (default), position, cross_section or number"), &Order::KEYS),
             optional("status", Kind::Str, tr_const!("Only wires with this state: open, wired, changed or problem")),
         ],
         run: |c, a| wiring_list(c.project(), a),
@@ -74,13 +74,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "set_wire_numbering",
         help: tr_const!("Sets the numbering scheme of the wires (only the given settings) and shows it"),
         params: &[
-            optional("scheme", Kind::Str, tr_const!("sequential, page_column, potential or format")),
-            optional("per", Kind::Str, tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)")),
+            optional_values("scheme", tr_const!("sequential, page_column, potential or format"), &NumberScheme::KEYS),
+            optional_values("per", tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)"), &NumberPer::KEYS),
             optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
-            optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
-            optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
-            optional("digits", Kind::Int, tr_const!("Minimum digits of the counter (leading zeros)")),
+            optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, u32::MAX as i64),
+            optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, u32::MAX as i64),
+            optional("digits", Kind::Int, tr_const!("Minimum digits of the counter (leading zeros)")).range(0, 9),
             optional("skip_kinds", Kind::Str, tr_const!("Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)")),
         ],
         run: set_wire_numbering,
@@ -172,7 +172,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("ferrules", Kind::Bool, tr_const!("Wire ends get ferrules")),
             optional("twin_ferrules", Kind::Bool, tr_const!("Two wires at a connection point share a twin ferrule")),
-            optional("color_code", Kind::Str, tr_const!("Colour code of the ferrules: din (DIN 46228-4, UL 486F), french (NF C 63-023) or special (special colour series)")),
+            optional_values("color_code", tr_const!("Colour code of the ferrules: din (DIN 46228-4, UL 486F), french (NF C 63-023) or special (special colour series)"), &FerruleCode::KEYS),
         ],
         run: set_ferrules,
     },
