@@ -134,35 +134,21 @@ fn pick(h: &mut Harness, n: usize) -> (Vec<f64>, usize) {
     (times, found)
 }
 
-/// `n` clicks (10) on different items of the enclosure shown, each found where the view is
-/// then: the times of the frame of each click and the next one, which shows the item
-/// selected, and how many changed the selection. A first click, not timed, makes the
-/// enclosure under the pointer the one shown (an item of another one would switch to it).
+/// `n` clicks (10) on different items of the view, each found where the view is then: the
+/// times of the frame of each click and the next one, which shows the item selected, and
+/// how many changed the selection.
 fn select(h: &mut Harness, n: usize) -> (Vec<f64>, usize) {
     let button = |pos, pressed| Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
-    let click = |h: &mut Harness, at: Pos2| {
-        h.frame(vec![Event::PointerMoved(at)]);
-        h.frame(vec![button(at, true)]);
-        h.frame(vec![button(at, false)]).0 + h.frame(Vec::new()).0
-    };
-    let find = |h: &mut Harness, ok: &dyn Fn(&(usize, u64)) -> bool| {
-        let rect = h.rect;
-        places(rect, 1000).into_iter().find_map(|at| h.ui.item_at_3d(&h.ctx, &h.prj, &h.an, rect, at).filter(ok).map(|i| (at, i)))
-    };
-    if let Some((at, _)) = find(h, &|_| true) {
-        click(h, at);
-        // The camera glides to the enclosure.
-        for _ in 0..120 {
-            h.frame(Vec::new());
-        }
-    }
     let (mut times, mut changed, mut clicked) = (Vec::new(), 0, Vec::new());
     for _ in 0..n {
-        let shown = h.ui.enclosure;
-        let Some((at, item)) = find(h, &|i| i.0 == shown && !clicked.contains(i)) else { break };
+        let rect = h.rect;
+        let Some((at, item)) = places(rect, 1000).into_iter().find_map(|at| h.ui.item_at_3d(&h.ctx, &h.prj, &h.an, rect, at).filter(|i| !clicked.contains(i)).map(|i| (at, i))) else { break };
         clicked.push(item);
+        h.frame(vec![Event::PointerMoved(at)]);
+        h.frame(vec![button(at, true)]);
         let before = h.ui.selection.clone();
-        times.push(click(h, at));
+        let click = h.frame(vec![button(at, false)]).0;
+        times.push(click + h.frame(Vec::new()).0);
         changed += usize::from(h.ui.selection != before);
     }
     (times, changed)
