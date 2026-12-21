@@ -996,7 +996,7 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
 /// The records of the property rows `rows` (as `PropRows` writes them) as a record per object
 /// ([`ROWS`]) and the rows that are none ([`ROWS_REST`]). The values are taken over as their
 /// text: a project has many rows.
-fn rows_by_object(rows: &RawValue) -> Result<(Vec<Box<RawValue>>, Vec<Box<RawValue>>), serde_json::Error> {
+fn rows_by_object(rows: &RawValue) -> Result<(Vec<Raw>, Vec<Raw>), serde_json::Error> {
     use crate::model::properties::PropId;
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
@@ -1043,7 +1043,7 @@ fn value_key(prop: crate::model::properties::PropId, index: u16) -> String {
 
 /// The rows of the records per object of the split files ([`rows_by_object`]); a value whose key
 /// is no property id is kept under that key, so nothing is lost.
-fn rows_of_objects(objects: &RawValue) -> Result<Vec<Box<RawValue>>, serde_json::Error> {
+fn rows_of_objects(objects: &RawValue) -> Result<Vec<Raw>, serde_json::Error> {
     #[derive(Deserialize)]
     struct Object<'a> {
         #[serde(borrow)]
