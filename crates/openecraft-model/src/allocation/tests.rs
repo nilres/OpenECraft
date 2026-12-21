@@ -119,10 +119,10 @@ fn settings_of_the_old_syntax_are_converted_when_read() {
 fn settings_of_their_own_need_the_newest_file_format() {
     let mut prj = project("1");
     let plain = prj.file_format();
-    assert!(plain < crate::model::NEWEST_FORMAT);
+    assert!(plain < crate::model::DATED_FORMAT);
     prj.device_tags.by_format = true;
     // The builds before read the formats in the syntax of #952 only.
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
     prj.device_tags = DeviceTags::default();
     assert_eq!(prj.file_format(), plain);
 }

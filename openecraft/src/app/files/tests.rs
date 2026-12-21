@@ -56,7 +56,7 @@ fn opening_a_newer_project_keeps_the_open_one() {
     let (mut app, ctx) = app();
     app.session.file_name = Some("open.oec".into());
     let prj = openecraft_core::sample::demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {},", NEWEST_FORMAT.number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {},", prj.file_format().number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     // A project file, and a folder picked in the browser.
     let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
         .map(|(name, content)| {
@@ -929,7 +929,7 @@ fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
 /// nothing, Upgrade keeps the original beside it first.
 #[test]
 fn saving_in_the_newest_format_asks_and_keeps_the_original() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, FORMAT, DATED_FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -949,13 +949,13 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     assert!(app.saves_under_way());
     let backup = format!("plant.oec.format{FORMAT}.bak");
     let r = app.raised.remove(0);
-    assert!(r.question.contains(&backup) && r.question.contains(&NEWEST_FORMAT.to_string()), "{}", r.question);
+    assert!(r.question.contains(&backup) && r.question.contains(&DATED_FORMAT.to_string()), "{}", r.question);
     assert!(app.session.dirty() && !dir.join(&backup).exists());
     assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
     app.agree_raised(&ctx, r);
     assert!(!app.session.dirty() && app.raised.is_empty());
     assert_eq!(std::fs::read_to_string(dir.join(&backup)).unwrap(), original);
-    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), NEWEST_FORMAT);
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), DATED_FORMAT);
     // Saved again without a question.
     app.save(&ctx, false);
     assert!(app.raised.is_empty());

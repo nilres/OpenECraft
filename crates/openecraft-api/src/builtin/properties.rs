@@ -310,6 +310,7 @@ fn def_json(d: &PropDef) -> Value {
         "key": d.key,
         "name": d.title(),
         "id": d.id.0,
+        "id_text": d.id.to_string(),
         "class": d.class.key(),
         "kinds": d.kinds.iter().map(|k| k.key()).collect::<Vec<_>>(),
         "unit_group": d.unit_group,
@@ -362,7 +363,7 @@ fn kinds_of(text: &str) -> Result<Vec<ObjectClass>, String> {
 fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key").trim();
     if let Some(id) = a.int("id") {
-        let found = u32::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
+        let found = u64::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId::from_number(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
         match found {
             None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", id))),
             Some(k) if k != key => return Err(tr_fmt!("Property {} has the key {}: rename it with rename_property", id, k)),
@@ -500,9 +501,9 @@ fn check_format(prj: &Project, a: &Args) -> Result<Value, String> {
 fn rename_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let which = a.req("property").trim();
     let schema = Schema::of(prj);
-    let def = match which.parse::<u32>() {
-        Ok(id) => schema.by_id(PropId(id)),
-        Err(_) => schema.by_name(which),
+    let def = match PropId::parse(which) {
+        Some(id) => schema.by_id(id),
+        None => schema.by_name(which),
     };
     let id = def.map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", which)))?;
     let moved = schema::rename(prj, id, a.req("key").trim())?;

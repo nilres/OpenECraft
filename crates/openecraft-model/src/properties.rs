@@ -425,7 +425,7 @@ pub fn builtin() -> &'static [PropDef] {
             .iter()
             .enumerate()
             .map(|(i, r)| PropDef {
-                id: PropId(i as u32 + 1),
+                id: PropId(i as u64 + 1),
                 key: r.key.into(),
                 name: r.name.into(),
                 class: r.class,
@@ -481,24 +481,21 @@ impl Library {
         Library { project_defaults: Default::default(), project_replacements: Vec::new(), ..self.clone() }
     }
 
-    /// Gives every property without an id the next free one of `client`'s range, in
+    /// Gives every property without an id the next free one of `client` ([`PropId`]), in
     /// the order of the list (so converting a file twice gives the same ids).
     /// Returns the number of ids assigned.
     pub fn assign_ids(&mut self, client: u16) -> usize {
         self.assign_ids_above(client, 0)
     }
 
-    /// [`Library::assign_ids`] that skips the ids below `floor`: the rows of a removed
+    /// [`Library::assign_ids`] that skips the counters below `floor`: the rows of a removed
     /// definition must not come back as the values of another property.
-    pub fn assign_ids_above(&mut self, client: u16, floor: u32) -> usize {
-        if client == u16::MAX {
-            return 0; // its range would wrap into the built-in one
-        }
-        let base = (client as u32 + 1) << 16;
-        let next = self.properties.iter().map(|d| d.id.0).filter(|id| id >> 16 == base >> 16).max().map_or(base, |m| m + 1).max(floor);
+    pub fn assign_ids_above(&mut self, client: u16, floor: u64) -> usize {
+        let own = self.properties.iter().map(|d| d.id).filter(|id| !id.is_builtin() && !id.is_none() && id.client() == client);
+        let next = own.map(|id| id.counter() + 1).max().unwrap_or(0).max(floor).max(PropId::FIRST_CUSTOM);
         let mut n = 0;
         for d in self.properties.iter_mut().filter(|d| d.id.is_none()) {
-            d.id = PropId(next + n);
+            d.id = PropId::make(client, next + n);
             n += 1;
         }
         for d in self.properties.iter_mut().filter(|d| d.name.is_empty()) {
@@ -524,7 +521,7 @@ impl Library {
     }
 
     /// [`Library::merge`] with new ids from `floor` on ([`Library::assign_ids_above`]).
-    pub fn merge_above(&mut self, other: Library, client: u16, floor: u32) -> usize {
+    pub fn merge_above(&mut self, other: Library, client: u16, floor: u64) -> usize {
         let own = self.bound_formats();
         let bound = other.bound_formats();
         let n = self.merge_entries(other, client, floor);
@@ -565,7 +562,7 @@ impl Library {
         }
     }
 
-    fn merge_entries(&mut self, other: Library, client: u16, floor: u32) -> usize {
+    fn merge_entries(&mut self, other: Library, client: u16, floor: u64) -> usize {
         let mut n = 0;
         for d in other.properties {
             if builtin_def(&d.key).is_some() || check_user_key(&d.key).is_err() {
@@ -776,7 +773,7 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
         Some(x) => *x = PropDef { id: x.id, ..d },
         None => prj.property_db.properties.push(PropDef { id: PropId(0), ..d }),
     }
-    let floor = prj.property_rows.next_prop_above((prj.client as u32 + 1) << 16);
+    let floor = prj.property_rows.next_prop_of(prj.client);
     prj.property_db.assign_ids_above(prj.client, floor);
     if !format_text.trim().is_empty() {
         let bound = def(prj, &d_key).map(|x| crate::block_format::bind(prj, x, &format_text, &kept)).transpose()?;
@@ -859,7 +856,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
             d.id = PropId(0);
         }
     }
-    let floor = prj.property_rows.next_prop_above((prj.client as u32 + 1) << 16);
+    let floor = prj.property_rows.next_prop_of(prj.client);
     let client = prj.client;
     let n = prj.property_db.merge_above(lib, client, floor);
     crate::props::claim_ids(prj);
@@ -2158,12 +2155,13 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
-/// A part of the project by its number.
-fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    match kept_symbols(prj, |k| k.parts.get(number).copied()) {
+/// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    let part = match kept_symbols(prj, |k| k.parts.get(number).copied()) {
         Some(i) => i.map(|i| &prj.parts[i]),
         None => crate::parts::lookup(prj, None, number),
-    }
+    }?;
+    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
 }
 
 /// Part data: of a part, the selected part of a function, or all parts of a device.
@@ -2176,7 +2174,7 @@ pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
-    let parts: Vec<&Part> = match obj {
+    let parts: Vec<std::borrow::Cow<Part>> = match obj {
         Object::Part(number) => project_part(prj, number).into_iter().collect(),
         Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
@@ -2284,7 +2282,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
-            let parts: Vec<(&Part, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
+            let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);
             Some(match key {

@@ -37,6 +37,7 @@ pub mod inspection;
 pub mod item_numbers;
 pub mod dxf_geometry;
 pub mod ref_drawing;
+pub mod design_spec;
 pub mod marking;
 pub mod modelview;
 pub mod numbering;

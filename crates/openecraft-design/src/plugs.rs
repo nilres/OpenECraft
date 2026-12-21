@@ -160,7 +160,7 @@ pub fn capacity(prj: &Project, plug: &str) -> Option<usize> {
     let data = prj.devices.get(plug)?;
     data.parts
         .iter()
-        .filter_map(|r| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == r.number))
+        .filter_map(|r| crate::parts::find_part(prj, None, &r.number))
         .map(|p| p.functions.iter().filter(|f| f.kind == FnKind::PlugPin).count())
         .filter(|n| *n > 0)
         .max()

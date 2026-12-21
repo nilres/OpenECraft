@@ -1155,7 +1155,7 @@ fn an_old_files_strip_and_plug_keep_their_order_after_opening_and_after_saving()
     let opened = Project::from_json(&old).unwrap();
     assert_eq!((labels(&opened), pins(&opened)), (["3", "1", "2", "PE"].map(String::from).to_vec(), ["2", "3", "1"].map(String::from).to_vec()));
     assert!(opened.strips.values().all(|d| d.order.is_empty()) && opened.plugs.values().all(|d| d.order.is_empty()));
-    assert_eq!(opened.file_format(), NEWEST_FORMAT);
+    assert_eq!(opened.file_format(), DATED_FORMAT);
     let saved = opened.to_json();
     assert!(!saved.contains("\"order\"") && saved.contains("\"sort_key\""));
     let reloaded = Project::from_json(&saved).unwrap();

@@ -645,7 +645,7 @@ fn further_placements_follow_the_edits_of_the_tools() {
 
 #[test]
 fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
     let dir = temp_dir("session-raise");
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
@@ -670,11 +670,11 @@ fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
     other.agree_upgrade();
     other.save(None).unwrap();
     assert_eq!(std::fs::read(&backup).unwrap(), original);
-    assert_eq!(on_disk(), NEWEST_FORMAT);
+    assert_eq!(on_disk(), DATED_FORMAT);
     // The session that wrote the file first is asked nothing.
     std::fs::write(&file, &original).unwrap();
     std::fs::remove_file(&backup).unwrap();
     raise(&mut s);
     s.save(None).unwrap();
-    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+    assert!(on_disk() == DATED_FORMAT && !backup.exists());
 }

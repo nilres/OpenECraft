@@ -4504,7 +4504,7 @@ fn the_drawings_an_export_loaded_go_again() {
 /// written before the user agrees; it stays unsaved, and an undo writes it again.
 #[test]
 fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-session-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let manifest = dir.join("plant").join("plant.oecproj");
@@ -4537,7 +4537,7 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     s.agree_raise();
     s.fold_now();
     assert!(!s.dirty());
-    assert_eq!((on_disk(), s.raised_from()), (Some(NEWEST_FORMAT), None));
+    assert_eq!((on_disk(), s.raised_from()), (Some(DATED_FORMAT), None));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -680,3 +680,14 @@ fn twin_ferrules_by_default_where_two_wires_meet() {
     prj.layout.ferrules = false;
     assert_eq!(ends.kind(&prj, "-X1:1", "-K2:13"), Termination::Bare);
 }
+
+#[test]
+fn a_busbar_system_variant_has_the_bars_and_the_profile_of_its_base() {
+    // Roadmap 2.22: the variant stores only what differs; its base is in the catalog.
+    let parts = vec![Part { number: "X.BB-185".into(), variant_of: "GEN.BB-3X30X10-185".into(), description: "Busbar system, tin-plated".into(), ..Default::default() }];
+    assert_eq!(bar_count(&parts, "X.BB-185"), 3);
+    assert_eq!(bar_centres(&parts, "X.BB-185", 400.0), vec![15.0, 200.0, 385.0]);
+    // A section 215 mm long of the 400 mm wide system lies along its bars.
+    let bar = PanelItem { kind: ItemKind::Busbar, part: "X.BB-185".into(), w: 215.0, h: 400.0, ..Default::default() };
+    assert!(openecraft_core::panel::bars_along_x(&parts, &bar));
+}
