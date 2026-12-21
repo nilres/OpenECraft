@@ -144,7 +144,8 @@ impl BlockValues {
     /// The value of a property as `properties::get` gives it, from the last computation where
     /// nothing it read changed since. `prj` must be the project of the last [`BlockValues::sync`].
     pub fn get(&mut self, prj: &Project, obj: &Object, key: &str) -> String {
-        if self.definitions.is_none() {
+        // A language chosen since the last sync is no edit of the project: sync for it here.
+        if self.definitions.as_ref().is_none_or(|(_, l)| l != openecraft_i18n::lang().code()) {
             self.sync(prj);
         }
         if !properties::def(prj, key).is_some_and(|d| !d.format.is_empty()) {

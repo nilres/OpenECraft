@@ -896,6 +896,8 @@ impl<'a> Reader<'a> {
         if let Some((_, def)) = bound.filter(|(k, _)| *k == at) {
             let Some(o) = node.object(prj) else { return Err(ResolveError::Unknown) };
             let index = Self::index_of(steps)?;
+            // Which properties an object has depends on its classes (a function's on its symbol).
+            self.depend(Dep::Classes(o.clone()));
             let located = path::locate_def(prj, &o, &[], def, index).map_err(ResolveError::Message)?.ok_or(ResolveError::Unknown)?;
             self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
             return Ok(Found::Value(self.value_of(&located)));
@@ -937,6 +939,8 @@ impl<'a> Reader<'a> {
             if let Some(o) = node.object(prj).filter(|_| steps[..steps.len() - 1].iter().all(|s| s.index.is_none())) {
                 let names: Vec<String> = steps.iter().map(|s| s.name.clone()).collect();
                 let index = Self::index_of(steps)?;
+                // Also when it has no such property: one a changed class gives later changes the value.
+                self.depend(Dep::Classes(o.clone()));
                 if let Some(located) = path::property_at(prj, &o, &names, index).map_err(ResolveError::Message)? {
                     self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
                     return Ok(Found::Value(self.value_of(&located)));
