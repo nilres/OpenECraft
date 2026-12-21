@@ -592,7 +592,7 @@ Exchanges the symbol of a placement for one with the same number of connection p
 Explain a page	Selitä sivu
 Explains the circuits and devices of a page	Selittää sivun virtapiirit ja laitteet
 Export name as shown by list_exports (default: the export of the profile)	Viennin nimi komennon list_exports mukaisesti (oletus: profiilin vienti)
-Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win	Projektin vientiprofiili (list_export_profiles): sen vienti, kieli, parametrit ja kohdejärjestelmän merkit; muut tässä annetut parametrit ohittavat sen
+Export profile of the project, else of its master library (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win	Projektin tai muuten sen pääkirjaston vientiprofiili (list_export_profiles): sen vienti, kieli, parametrit ja kohdejärjestelmän merkit; muut tässä annetut parametrit ohittavat sen
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Vie projektin jossakin list_exports-komennon muodossa; binäärimuodot (dwg, jt) tarvitsevat tulostetiedoston
 Fabric: the share of the light it lets through in all, 0 to 1	Kangas: sen läpäisemän valon osuus kaikkiaan, 0–1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	Kangas: aukkojen osuus, joista valo menee suoraan läpi, 0 – läpäisykertoimeen asti
@@ -859,7 +859,6 @@ Invalid mounting parent	Virheellinen ylempi asennuskohde
 Invalid path area: {}	Virheellinen virtatiealue: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
 Invalid report definition: {}	Virheellinen raporttimääritys: {}
-Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
 Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 Invalid view definition: {}	Virheellinen näkymämääritys: {}
@@ -1916,7 +1915,6 @@ Segment id	Osuuden ID
 Segment id (empty: all segments)	Osuuden ID (tyhjä: kaikki osuudet)
 Segment id, e.g. S1	Osuuden ID, esim. S1
 Segment path, e.g. Plant/Area 1	Segmentin polku, esim. Plant/Area 1
-Segment {} already exists	Segmentti {} on jo olemassa
 Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilkuilla erotettuina
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän

@@ -44,7 +44,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   command fails, the whole batch is taken back and the error names the step, counted from 0.
   `--dry_run` changes nothing: the commands run on a copy, and the answer adds `changes`, the
   changes of every object as `compare_projects` lists them (added, removed, changed with the
-  property and its old and new value).
+  property and its old and new value), and `ops`, the typed operations of the undo step the batch
+  would record, as the operation journal writes them (`op_count` counts them). Beyond 1,000
+  changes or ops a list is left out and only the counts stay (`changes_limited`, `ops_limited`).
 - **Programs:** `run_code` runs a short JavaScript program, given as `--code`, that calls the
   commands as `oec.<command>(args)` and reads their answers, for loops and decisions over many
   objects: all its changes are one undo step, and when a command fails or is refused the whole
@@ -123,6 +125,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- **Design specification**: `generate_from_specification --specification '{"name":
+  "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` replaces the open project with the project the
+  specification yields: a cover sheet, a supply page with the mains and the 24 V DC,
+  the power and control pages of each motor under its own function (`=M1`), drawn by
+  the motor starter templates and sized from its power (`direct_on_line`, `star_delta`,
+  `reversing`, up to 15 kW), and the report pages; one step to undo.
 - **Settings of the user**: `project.identity` is the name written as creator of a new
   project, as author of a new revision and of comments, markups and approvals, and the
   name checked against the approvers, while no name is known from the project server:

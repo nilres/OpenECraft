@@ -10,6 +10,7 @@ use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::ViewDef;
+use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
 use openecraft_core::netlist::Netlist;
@@ -25,6 +26,13 @@ pub trait Files {
     /// A file a tool reads (the check scheme of a run); a front end without files has none.
     fn read(&mut self, _path: &str) -> Result<Vec<u8>, String> {
         Err(tr("Files cannot be read here: give the content instead").to_string())
+    }
+
+    /// The file system a tool reads the company library of the project from (`export` with a
+    /// profile the project lacks); a front end without files, or one that reads a master library
+    /// only when its user trusts it (the editor), has none.
+    fn file_system(&self) -> Option<&dyn FileSystem> {
+        None
     }
 }
 
@@ -143,7 +151,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file"),
         params: &[
             optional("format", Kind::Str, tr_const!("Export name as shown by list_exports (default: the export of the profile)")),
-            optional("profile", Kind::Str, tr_const!("Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
+            optional("profile", Kind::Str, tr_const!("Export profile of the project, else of its master library (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
             optional("language", Kind::Str, tr_const!("Language of the project texts and reports (a project language, default the source language)")),
             optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
             optional("page", Kind::Str, tr_const!("Page (svg: required, dxf, dwg: default all pages)")),
@@ -294,16 +302,37 @@ pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
 }
 
+/// Most changes and ops a [`preview_batch`] lists one by one; beyond it the answer has their counts only.
+pub const PREVIEW_LIMIT: usize = 1000;
+
 /// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
-/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`)
+/// and the typed ops of the step the batch would record (`ops`, as the operation journal writes them). Beyond
+/// [`PREVIEW_LIMIT`] changes or ops the list is left out (`changes_limited`, `ops_limited`) and only the counts are kept.
 pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
     let mut copy = prj.clone();
     let mut history = openecraft_core::history::History::new(&copy);
     let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
     let mut out = batch_json(results);
     out["dry_run"] = json!(true);
-    out["changes"] = changes_json(prj, &copy);
+    let mut changes = changes_json(prj, &copy);
+    let limited = changes["changes"].as_array().is_some_and(|l| l.len() > PREVIEW_LIMIT);
+    if limited {
+        changes["changes"] = json!([]);
+    }
+    out["changes"] = changes;
+    out["changes_limited"] = json!(limited);
+    let ops = history.next_undo().map_or(&[][..], |t| t.ops.as_slice());
+    out["op_count"] = json!(ops.len());
+    out["ops"] = if ops.len() > PREVIEW_LIMIT { json!([]) } else { ops_json(ops) };
+    out["ops_limited"] = json!(ops.len() > PREVIEW_LIMIT);
     Ok(out)
+}
+
+/// `ops` as the lines of the operation journal write them (`engine::journal::LineOp`): typed ops with their values,
+/// whole fields by their names.
+pub fn ops_json(ops: &[openecraft_core::engine::Op]) -> Value {
+    Value::Array(ops.iter().map(|op| serde_json::to_value(openecraft_core::engine::journal::LineOp::of(op)).unwrap_or(Value::Null)).collect())
 }
 
 /// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
@@ -825,7 +854,7 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let out = export_content(plugins, need(prj)?, a, a.str("path"))?;
+    let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
     match a.str("path") {
         Some(path) => {
@@ -842,13 +871,15 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 }
 
 /// Runs the exporter `format` with `language`, `page` and `options` of `a`, or those of
-/// the export profile `profile` (the others given win); `file` is the name of the file it
-/// goes to.
-pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
-    let profile = match a.str("profile") {
-        Some(p) => Some(interchange::profile(prj, p)?),
-        None => None,
+/// the export profile `profile` (the others given win): the project's, else that of its company
+/// library on `fs` (none: the project's only); `file` is the name of the file it goes to.
+pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+    let profile = match (a.str("profile"), fs) {
+        (Some(p), Some(fs)) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
+        (Some(p), None) => Some(interchange::profile(prj, p)?.clone()),
+        (None, _) => None,
     };
+    let profile = profile.as_ref();
     let name = a.str("format").or(profile.map(|p| p.exporter.as_str())).ok_or_else(|| tr_fmt!("Missing parameter: {}", "format"))?;
     let e = plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
     let language = a.str("language").or(profile.map(|p| p.language.as_str()).filter(|l| !l.is_empty()));

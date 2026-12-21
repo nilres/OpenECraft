@@ -130,3 +130,35 @@ eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und L
 **Eigenschaft hinzufügen** fügt eine Eigenschaft als neuen Teil an, und **Hinzufügen** bietet
 Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
 die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.
+
+## Ein Symbol beitragen
+
+Die mitgelieferten Symbole sind Bibliotheksdateien im Quellcode, eine JSON-Datei pro Symbol im Ordner seiner Norm:
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` oder `general`). Zur Laufzeit werden sie nur
+gelesen; ein Projekt ändert eine Kopie davon. Ein neues mitgeliefertes Symbol ist eine solche Datei, seine
+Artikelnummer und die Übersetzungen seines Namens; es braucht keine Änderung am Rust-Code:
+
+1. Das Symbol im Symboleditor eines Projekts zeichnen und dort prüfen (Anschlusspunkte im Raster, Funktion,
+   Kennbuchstabe).
+2. **Als mitgeliefertes Symbol exportieren…** unter seinen Eigenschaften: Norm, Schlüssel (Standard: der Schlüssel
+   ohne `user:`), Kategorie des Einfügezentrums und für ein Gerät die Funktionsvorlage (Standard: die des integrierten
+   Symbols, das es kopiert) wählen, dann **Exportieren…**. Die Datei ist die, die ein Projektordner für das Symbol unter
+   diesem Schlüssel schreibt, ohne seine Bibliothek und seinen Sortierschlüssel.
+3. Die Datei in den Ordner ihrer Norm legen. Die Reihenfolgedatei `symbol.order.json` daneben kann bleiben, wie sie
+   ist: Ein Symbol, das sie nicht nennt, folgt den genannten.
+4. `cargo run -p openecraft-model --example number_items` gibt dem Symbol seine feste Artikelnummer, eine Zeile am Ende
+   von `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Den Namen des Symbols mit seiner deutschen, französischen und spanischen Übersetzung in eine Katalogdatei eintragen
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) und `cargo run -p openecraft-i18n --example tidy`
+   ausführen.
+6. Einen Pull Request mit diesen Änderungen öffnen; `cargo test` prüft die Datei (kanonisch, nach ihrem Schlüssel
+   benannt, im Ordner ihrer Norm), ihre Nummer und ihren Namen.
+
+Die Kommandozeile macht dasselbe:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
+```
+
+Ein Schlüssel, den ein mitgeliefertes Symbol schon hat, wird abgelehnt, ebenso ein Symbol mit Problemen, die der
+Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.

@@ -139,14 +139,15 @@ fn tolerance(length: f32) -> f32 {
     TOLERANCES.iter().find(|(up_to, _)| length <= *up_to).map(|t| t.1).unwrap_or(TOLERANCES[TOLERANCES.len() - 1].1)
 }
 
-fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    (!number.is_empty()).then(|| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)).flatten()
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    (!number.is_empty()).then(|| crate::parts::find_part(prj, None, number)).flatten()
 }
 
 /// The fields of the abstract part: number, company, version, abbreviation,
 /// description (from the parts data), mass.
 fn part_fields(x: X, prj: &Project, number: &str, fallback: &str) -> X {
     let p = find_part(prj, number);
+    let p = p.as_deref();
     let description = p.map(|p| p.description.as_str()).filter(|d| !d.is_empty()).unwrap_or(fallback);
     let x = x
         .k(t("Part_number", number))

@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use openecraft_core::objectid::{client_of, counter_of, Clients};
 use openecraft_core::archive;
 use openecraft_core::geom::p;
-use openecraft_core::model::NEWEST_FORMAT;
+use openecraft_core::model::DATED_FORMAT;
 use openecraft_core::sample;
 
 fn demo() -> Project {
@@ -149,7 +149,7 @@ fn files_of_the_formats_one_and_two_convert_on_open() {
         let (opened, conv) = archive::convert(&old_file(&prj, format)).unwrap();
         assert!(conv.converted(), "format {format}");
         assert_eq!(conv.from, format);
-        assert_eq!(opened.format, NEWEST_FORMAT);
+        assert_eq!(opened.format, DATED_FORMAT);
         assert!(conv.message().unwrap().contains("hidden ids"), "{:?}", conv.message());
         // Every object keeps the id it had and every device got one.
         assert_eq!(opened.names.len(), prj.names.len());
@@ -157,7 +157,7 @@ fn files_of_the_formats_one_and_two_convert_on_open() {
         assert_eq!(opened.clients, Clients::default());
         assert!(unique(&opened));
         // Only the format its numbered wires need is written.
-        assert!(opened.to_json().contains(&format!("\"format\": {},", NEWEST_FORMAT.number())));
+        assert!(opened.to_json().contains(&format!("\"format\": {},", DATED_FORMAT.number())));
     }
     let (current, conv) = archive::convert(&prj.to_json()).unwrap();
     assert!(!conv.converted() && current == prj);

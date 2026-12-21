@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -222,13 +222,15 @@ pub struct Plugins {
     models: crate::builtin::simulation::Models,
     /// The reports of the enabled plugins, for the built-in report blocks.
     reports: crate::builtin::reports::Reports,
+    /// The translators of the enabled plugins, for the built-in `machine_translate`.
+    translators: crate::builtin::languages::Translators,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -302,13 +304,17 @@ impl Plugins {
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    /// Hands the device models of the enabled plugins to the built-in simulation, their reports to the report blocks and
+    /// their translators to `machine_translate`.
     fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
         }
         if let Ok(mut reports) = self.reports.write() {
             *reports = self.report_list();
+        }
+        if let Ok(mut translators) = self.translators.write() {
+            *translators = self.translators().cloned().collect();
         }
     }
 
@@ -541,6 +547,11 @@ impl Plugins {
     /// asks the last one first.
     pub fn device_models(&self) -> impl Iterator<Item = &DeviceModel> {
         self.enabled().flat_map(|r| &r.device_models)
+    }
+
+    /// The machine translations of the project texts, the built-in ones first.
+    pub fn translators(&self) -> impl Iterator<Item = &Translator> {
+        self.enabled().flat_map(|r| &r.translators)
     }
 
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {

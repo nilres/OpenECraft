@@ -135,3 +135,34 @@ de propiedad para una propiedad y botones para moverla o eliminarla; **Añadir p
 añade una propiedad como parte nueva, y **Añadir** ofrece textos, funciones,
 condiciones, un **Texto separador** (en un join) y variables. Los errores y los pasos
 estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.
+
+## Contribuir un símbolo
+
+Los símbolos incluidos son archivos de biblioteca del código fuente, un archivo JSON por símbolo en la carpeta de su
+norma: `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` o `general`). En ejecución solo se leen;
+un proyecto cambia una copia de ellos. Un nuevo símbolo incluido es uno de esos archivos, su número de artículo y las
+traducciones de su nombre; no necesita ningún cambio en el código Rust:
+
+1. Dibujar el símbolo en el editor de símbolos de un proyecto y comprobarlo allí (puntos de conexión en la rejilla,
+   función, letra de identificación).
+2. **Exportar como símbolo incluido…** bajo sus propiedades: elegir la norma, la clave (por defecto: la clave sin
+   `user:`), la categoría del centro de inserción y, para un dispositivo, la plantilla de función (por defecto: la del
+   símbolo integrado que copia), y luego **Exportar…**. El archivo es el que una carpeta de proyecto escribe para el
+   símbolo con esa clave, sin su biblioteca ni su clave de orden.
+3. Poner el archivo en la carpeta de su norma. El archivo de orden `symbol.order.json` de al lado puede quedar como
+   está: un símbolo que no nombra va después de los nombrados.
+4. `cargo run -p openecraft-model --example number_items` da al símbolo su número de artículo fijo, una línea añadida
+   a `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Añadir el nombre del símbolo con su traducción alemana, francesa y española a un archivo de catálogo
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) y ejecutar `cargo run -p openecraft-i18n --example tidy`.
+6. Abrir una pull request con estos cambios; `cargo test` comprueba el archivo (canónico, nombrado por su clave, en la
+   carpeta de su norma), su número y su nombre.
+
+La línea de comandos hace lo mismo:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
+```
+
+Se rechaza una clave que ya tiene un símbolo incluido, y también un símbolo con problemas que muestra el editor, la
+categoría *Símbolos de usuario* y un símbolo de dispositivo sin plantilla de función.

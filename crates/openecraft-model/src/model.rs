@@ -122,15 +122,16 @@ pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
 pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
-/// The newest file format this version reads and writes: 2026.12.20 (0.1.7, the counted format 11
+/// The file format 2026.12.20 (0.1.7, the counted format 11
 /// of its development builds named after the release) holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]), and planned devices refined into a device
-/// ([`preplanning::PlannedDevice::refined`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]) and planning objects with a kind, container, level
+/// of detail or order ([`preplanning::PlannedDevice::object`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
 /// accepted messages as open again, drop the couplings of plugs, sort strips by designation and
@@ -139,13 +140,20 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
+pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
+/// The newest file format this version reads and writes: 2026.12.21 writes the ids of
+/// properties as `"client.counter"` ([`crate::properties::PropId`]; #1211, step b), where
+/// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
+/// of the rows, so they refuse the file. Only a project that holds a property id (a value
+/// row, a property of its own) or a part variant (`Part::variant_of`, which those builds would
+/// show without the data of its base) is written in it; every other stays in [`DATED_FORMAT`] or older.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -4104,7 +4112,8 @@ impl Project {
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
+    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a property id
+    /// (a value row, a property of its own), else [`DATED_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
     /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
@@ -4138,10 +4147,11 @@ impl Project {
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
         // The builds before read a variant without its base and would show it without the base's data.
         let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
-        // The builds before read no rows of built-in properties and would show their values empty (#1211).
-        let builtin_rows = self.property_rows.any_prop(|p| p.0 < 1 << 16);
-        if tags || linked || buses || refined || part_refs || variants || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if variants || self.holds_prop_ids() {
             return NEWEST_FORMAT;
+        }
+        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+            return DATED_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
         if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
@@ -4149,6 +4159,12 @@ impl Project {
         }
         let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
         if held { STANDARDS_FORMAT } else { FORMAT }
+    }
+
+    /// Whether the files of the project write a property id ([`NEWEST_FORMAT`]): a value row or a
+    /// property of its own, also in the project kept by a revision or a baseline.
+    fn holds_prop_ids(&self) -> bool {
+        !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_prop_ids()) || self.baselines.iter().any(|b| b.project.0.holds_prop_ids())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
@@ -4210,7 +4226,7 @@ impl Project {
                 }
                 self.sync_device_ids();
                 self.upgrade_bus_ids();
-                let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
+                let floor = self.property_rows.next_prop_of(self.client);
                 self.property_db.assign_ids_above(self.client, floor);
                 // Values of files before format 4, and of built-in quantities before #1211, become rows.
                 self.move_values_to_rows();

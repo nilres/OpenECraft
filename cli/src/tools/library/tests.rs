@@ -204,6 +204,23 @@ fn a_pinned_item_stays_through_sync_library_until_the_pin_is_undone() {
 }
 
 #[test]
+fn export_symbol_file_writes_the_shipped_file_into_the_folder_of_its_standard() {
+    let dir = temp_dir("export-symbol-file");
+    let mut s = new_session();
+    let lamp = openecraft_core::symlib::from_def(openecraft_core::symbols::builtin("lamp").unwrap(), &[]);
+    s.edit("", |p| p.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), based_on: String::new(), ..lamp })).unwrap();
+    let out = run(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "standard": "iec", "category": "loads", "function_kind": "Signal" })).unwrap();
+    let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&openecraft_core::symlib::shipped_symbol(s.project().unwrap(), "user:acme_lamp", None, Some(Category::Loads), Some(FnKind::Signal)).unwrap(), "iec").unwrap();
+    assert_eq!(out["file"], rel.as_str());
+    assert!(rel.starts_with("iec/symbol/acme_lamp~"), "{rel}");
+    assert_eq!(std::fs::read(dir.join(&rel)).unwrap(), bytes);
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "lamps" })).contains("coils"));
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "shipped_key": "lamp" })).contains("lamp"));
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "loads", "function_kind": "lamp" })).contains("Signal"));
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "loads" })).contains("function"), "a device symbol without a function kind");
+}
+
+#[test]
 fn project_history_answers_the_operations_of_the_folder_by_object() {
     let (mut s, _) = folder_session("project-history");
     let page = s.project().unwrap().pages[0].id;

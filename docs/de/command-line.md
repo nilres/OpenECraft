@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
   Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
   Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
-  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert),
+  und `ops`, die typisierten Operationen des Rückgängig-Schritts, den der Stapel aufzeichnen würde,
+  wie das Operationsjournal sie schreibt (`op_count` zählt sie). Über 1.000 Änderungen oder
+  Operationen entfällt eine Liste und nur die Anzahlen bleiben (`changes_limited`, `ops_limited`).
 - **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
   die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
   Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt
@@ -131,6 +134,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Entwurfsspezifikation**: `generate_from_specification --specification '{"name":
+  "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` ersetzt das offene Projekt durch das Projekt,
+  das die Spezifikation ergibt: ein Deckblatt, eine Einspeiseseite mit dem Netz und den
+  24 V DC, die Leistungs- und Steuerseiten jedes Motors unter seiner eigenen Funktion
+  (`=M1`), gezeichnet von den Motorstarter-Vorlagen und aus seiner Leistung bemessen
+  (`direct_on_line`, `star_delta`, `reversing`, bis 15 kW), und die Auswertungsseiten;
+  ein Schritt zum Rückgängigmachen.
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
   eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
   und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name

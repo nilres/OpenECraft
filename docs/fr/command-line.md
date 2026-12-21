@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
   copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
   `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
-  nouvelle valeurs).
+  nouvelle valeurs), et `ops`, les opérations typées de l'étape d'annulation que le lot
+  enregistrerait, telles que le journal des opérations les écrit (`op_count` les compte). Au-delà
+  de 1 000 modifications ou opérations, une liste est omise et seuls les nombres restent
+  (`changes_limited`, `ops_limited`).
 - **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
   appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
   et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape
@@ -129,6 +132,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Spécification de conception** : `generate_from_specification --specification
+  '{"name": "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` remplace le projet ouvert par le projet issu de
+  la spécification : une page de garde, une page d'alimentation avec le réseau et le
+  24 V CC, les pages de puissance et de commande de chaque moteur sous sa propre
+  fonction (`=M1`), dessinées par les modèles de démarreurs moteur et dimensionnées
+  d'après sa puissance (`direct_on_line`, `star_delta`, `reversing`, jusqu'à 15 kW), et
+  les pages d'évaluation ; une seule étape à annuler.
 - **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
   d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires,
   annotations et approbations, et le nom comparé aux approbateurs, tant qu'aucun nom

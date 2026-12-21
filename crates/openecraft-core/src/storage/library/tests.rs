@@ -93,6 +93,7 @@ fn with_every_kind() -> Project {
     with_check_schemes(&mut prj);
     with_view_definitions(&mut prj);
     with_revision_styles(&mut prj);
+    with_interchange(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -163,6 +164,16 @@ fn with_revision_styles(prj: &mut Project) {
     red.rules.get_mut(&Change::Added).unwrap().objects.insert(Object::Wire, Mark { color: Some([255, 0, 0]), ..Mark::default() });
     prj.revision_marking.styles.push(red);
     prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), rules: [(Change::Changed, Rule { mark: Mark { cloud: Some(true), ..Mark::default() }, ..Rule::default() })].into(), ..RevisionStyle::default() });
+}
+
+/// Gives `prj` two import schemes and an export profile, the kinds of folder layout 20 (plan 3.22
+/// follow-ups PR 2).
+fn with_interchange(prj: &mut Project) {
+    use crate::model::integration::{ColumnMap, ExportProfile, ImportScheme};
+    let column = |c: &str| ColumnMap { column: c.into(), convert: String::new() };
+    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: column("Tag"), id: column("No"), ..ImportScheme::default() });
+    prj.integration.import_schemes.push(ImportScheme { name: "PLM".into(), key: column("BMK"), ..ImportScheme::default() });
+    prj.integration.export_profiles.push(ExportProfile { name: "Device list for ERP".into(), exporter: "device_list".into(), options: [("system".to_string(), "erp".to_string())].into(), ..ExportProfile::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -880,6 +891,63 @@ fn a_revision_style_is_a_file_of_its_own_that_leaves_the_index_which_names_the_o
     assert_eq!(read.revision_style().name, "Red wires");
 }
 
+fn integration_of(files: &Files) -> serde_json::Value {
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    index["project"]["integration"].clone()
+}
+
+#[test]
+fn import_schemes_and_export_profiles_are_files_of_their_own_that_leave_the_integration() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (kind, key, holds) in [("import_scheme", "ERP", "\"Tag\""), ("import_scheme", "PLM", "\"BMK\""), ("export_profile", "Device list for ERP", "\"device_list\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path(kind, key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), (kind, key));
+        assert_eq!(envelope.id, prj.library_id(kind, key));
+        assert!(crate::uuid::is_v7(&envelope.id), "{}", envelope.id);
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/import_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["ERP", "PLM"].map(storage::file_stem));
+    let integration = integration_of(&files);
+    assert!(integration.get("import_schemes").is_none() && integration.get("export_profiles").is_none(), "{integration}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.integration, prj.integration);
+    for kind in ["import_scheme", "export_profile"] {
+        assert_eq!(read.library_ids[kind], prj.library_ids[kind]);
+    }
+}
+
+#[test]
+fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_integration() {
+    let prj = with_every_kind();
+    let old = layout_19_files(&prj);
+    assert!(old.keys().any(|p| p.starts_with("library/general/revision_style/")));
+    assert!(!old.keys().any(|p| p.starts_with("library/general/import_scheme") || p.starts_with("library/general/export_profile")));
+    let integration = integration_of(&old);
+    assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
+    assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
+    // Read back: the project as it was, without IDs of its own for the schemes and profiles.
+    let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&old)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    let mut without = prj.clone();
+    without.library_ids.remove("import_scheme");
+    without.library_ids.remove("export_profile");
+    assert!(read == without);
+    // The next save moves them into files of their own, with the IDs derived from their names.
+    let mut new = storage::split(&read).unwrap();
+    extract(&mut new).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&new[&item_path("import_scheme", "ERP")]).unwrap();
+    assert_eq!(envelope.id, derived_id(&KINDS[22], "ERP"));
+    assert!(new.contains_key(&item_path("export_profile", "Device list for ERP")));
+    let integration = integration_of(&new);
+    assert!(integration.get("import_schemes").is_none() && integration.get("export_profiles").is_none(), "{integration}");
+}
+
 #[test]
 fn a_labeling_scheme_is_a_file_of_its_own_that_leaves_the_marking_settings() {
     let mut prj = with_every_kind();
@@ -985,6 +1053,8 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("check_scheme");
     without.library_ids.remove("view_definition");
     without.library_ids.remove("revision_style");
+    without.library_ids.remove("import_scheme");
+    without.library_ids.remove("export_profile");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
@@ -1470,4 +1540,106 @@ fn a_symbol_file_of_a_project_reads_as_a_shipped_symbol() {
     let (standard, item) = crate::symbols::read_file(std::str::from_utf8(text).unwrap()).unwrap_or_else(|e| panic!("{path}: {e}"));
     assert_eq!(standard, "general");
     assert_eq!(item, symbol);
+}
+
+/// A project with the user symbol `user:acme_lamp`, a copy of the lamp in the library ACME.
+fn project_with_a_lamp() -> Project {
+    let mut prj = Project::default();
+    let lamp = crate::symlib::from_def(crate::symbols::builtin("lamp").unwrap(), &[]);
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), library: "ACME".into(), based_on: "lamp".into(), sort_key: "m".into(), ..lamp });
+    prj
+}
+
+/// The shipped symbol file of the symbol `key` of `prj`, as the editor and the command line save it.
+fn ship(prj: &Project, key: &str, standard: &str, shipped_key: Option<&str>, category: Option<crate::symbols::Category>) -> Result<(String, Vec<u8>), String> {
+    shipped_symbol_file(&crate::symlib::shipped_symbol(prj, key, shipped_key, category, None)?, standard)
+}
+
+#[test]
+fn a_symbol_saved_as_a_shipped_file_is_the_project_file_of_its_shipped_key() {
+    let prj = project_with_a_lamp();
+    let (path, bytes) = ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).unwrap();
+    // The file a project folder writes for the symbol under its shipped key, outside a library.
+    let mut symbol = prj.symbols[0].clone();
+    symbol.key = "acme_lamp".into();
+    symbol.library.clear();
+    symbol.sort_key.clear();
+    symbol.based_on.clear();
+    symbol.category = Some(crate::symbols::Category::Loads);
+    // The function kind and class of the built-in symbol it copies.
+    symbol.function_kind = Some(crate::parts::FnKind::Signal);
+    symbol.class = crate::symbols::shipped_class("lamp").unwrap_or_default().to_string();
+    let mut alone = Project::default();
+    alone.symbols.push(symbol.clone());
+    let project_files = files(&alone).unwrap();
+    assert_eq!(project_files.get(&format!("library/{path}")), Some(&bytes), "{path}");
+    assert!(path.starts_with("general/symbol/acme_lamp~"), "{path}");
+    let (standard, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
+    assert_eq!((standard.as_str(), &item), ("general", &symbol));
+    assert_eq!(format!("{:?}", crate::symlib::to_def(&item)), format!("{:?}", crate::symlib::to_def(&symbol)));
+}
+
+#[test]
+fn a_shipped_symbol_file_of_another_standard_has_its_id_and_category() {
+    let prj = project_with_a_lamp();
+    let (path, bytes) = ship(&prj, "user:acme_lamp", "nfpa", Some("nfpa_acme_lamp"), Some(crate::symbols::Category::Nfpa)).unwrap();
+    assert!(path.starts_with("nfpa/symbol/nfpa_acme_lamp~"), "{path}");
+    let envelope: Envelope<Value> = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!((envelope.standard.as_str(), envelope.key.as_str()), ("nfpa", "nfpa_acme_lamp"));
+    assert_eq!(envelope.id, Project::derived_standard_library_id("nfpa", "symbol", "nfpa_acme_lamp"));
+    let (_, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
+    assert_eq!(item.category, Some(crate::symbols::Category::Nfpa));
+    let (_, iec) = ship(&prj, "user:acme_lamp", "iec", None, Some(crate::symbols::Category::Loads)).unwrap();
+    let envelope: Envelope<Value> = serde_json::from_slice(&iec).unwrap();
+    assert_eq!(envelope.id, Project::derived_library_id("symbol", "acme_lamp"), "iec has the ID a project file of the key gets");
+}
+
+#[test]
+fn a_symbol_is_not_saved_as_a_shipped_file_under_a_taken_or_bad_key() {
+    let mut prj = project_with_a_lamp();
+    assert!(ship(&prj, "user:other", "general", None, None).is_err(), "not in the project");
+    assert!(ship(&prj, "user:acme_lamp", "general", Some("lamp"), None).is_err(), "a shipped key");
+    assert!(ship(&prj, "user:acme_lamp", "general", Some("user:lamp"), None).is_err(), "a key of a user symbol");
+    assert!(ship(&prj, "user:acme_lamp", "IEC", None, Some(crate::symbols::Category::Loads)).is_err(), "no standard");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, None).is_err(), "the category of the symbols of a project");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::User)).is_err(), "the category of the symbols of a project");
+    prj.symbols[0].based_on.clear();
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).is_err(), "a device symbol without a function kind");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Passive)).is_ok(), "no device");
+    prj.symbols[0].pins.clear();
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).is_err(), "a symbol with problems");
+    assert_eq!(crate::symlib::shipped_key_of("user:ACME Lamp-2"), "acme_lamp_2");
+}
+
+/// Every file of the shipped symbols, those contributed as files included: canonical, of the kind
+/// symbol, of the standard of its folder and named as a project names the file of its key.
+#[test]
+fn every_shipped_symbol_file_is_canonical_and_named_by_its_key() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library");
+    let mut problems = Vec::new();
+    let mut read = 0;
+    for folder in std::fs::read_dir(&root).unwrap().map(|e| e.unwrap().path()) {
+        let standard = folder.file_name().unwrap().to_string_lossy().to_string();
+        let Ok(entries) = std::fs::read_dir(folder.join("symbol")) else { continue };
+        for path in entries.map(|e| e.unwrap().path()) {
+            let bytes = std::fs::read(&path).unwrap();
+            let name = format!("{standard}/symbol/{}", path.file_name().unwrap().to_string_lossy());
+            let Ok(envelope) = serde_json::from_slice::<Envelope>(&bytes) else {
+                problems.push(format!("{name} is no library file"));
+                continue;
+            };
+            read += 1;
+            if canonical(&envelope).unwrap() != bytes {
+                problems.push(format!("{name} is not canonical"));
+            }
+            if envelope.kind != "symbol" || envelope.standard != standard {
+                problems.push(format!("{name} is of the kind {} and the standard {}", envelope.kind, envelope.standard));
+            }
+            if path.file_stem().unwrap().to_string_lossy() != stem_of(&envelope.key) {
+                problems.push(format!("{name} is not named as the file of {}: {}.json", envelope.key, stem_of(&envelope.key)));
+            }
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+    assert!(read > 400, "{read}");
 }

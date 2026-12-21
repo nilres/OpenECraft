@@ -347,6 +347,67 @@ fn run_view_lists_the_numbering_units_and_the_cables() {
     assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
 }
 
+fn add_texts(page: &str, n: usize) -> Vec<Value> {
+    (0..n).map(|i| json!({ "command": "add_text", "args": { "page": page, "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") } })).collect()
+}
+
+fn schematic_page(prj: &Project) -> String {
+    prj.pages.iter().find(|p| p.kind == PageKind::Schematic).unwrap().name.clone()
+}
+
+#[test]
+fn a_dry_batch_lists_the_ops_the_real_batch_records() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let page = schematic_page(&prj);
+    let mut steps = add_texts(&page, 2);
+    steps.push(json!({ "command": "set_page", "args": { "page": page, "description": "Dry run" } }));
+    let batch = plugins.batch(&steps).unwrap();
+    let out = preview_batch(&plugins, &prj, &batch, openecraft_core::engine::Origin::Mcp, false).unwrap();
+    let (mut real, mut history) = (prj.clone(), openecraft_core::history::History::new(&prj));
+    plugins.run_batch(&batch, &mut history, &mut real, openecraft_core::engine::Origin::Mcp, false, false).unwrap();
+    let recorded = &history.next_undo().unwrap().ops;
+    assert!(!recorded.is_empty());
+    assert_eq!(out["ops"], ops_json(recorded), "{out}");
+    assert_eq!((out["op_count"].clone(), out["ops_limited"].clone(), out["changes_limited"].clone()), (json!(recorded.len()), json!(false), json!(false)));
+}
+
+/// One command that adds 10,000 texts: a batch of 10,000 `add_text` steps takes minutes in a test build.
+struct Many;
+
+impl crate::Plugin for Many {
+    fn info(&self) -> crate::Info {
+        crate::Info { id: "many".into(), name: crate::Text::Borrowed("Many"), version: "1".into(), description: crate::Text::Borrowed("") }
+    }
+    fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+        reg.command("add_many_texts", "Adds 10,000 texts", vec![], |prj, _| {
+            let at = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).ok_or("no schematic")?;
+            for i in 0..10_000 {
+                let id = prj.new_id();
+                let pos = openecraft_core::geom::p(20.0 + (i % 90) as f32 * 4.0, 20.0 + (i / 90) as f32 * 2.0);
+                prj.pages[at].texts.push(openecraft_core::model::TextItem { id, pos, text: format!("T{i}"), size: 3.5, ..Default::default() });
+            }
+            Ok(Value::Null)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_dry_batch_of_ten_thousand_changes_answers_with_counts_only() {
+    let mut plugins = Plugins::default();
+    plugins.add(&Many, crate::Origin::BuiltIn).unwrap();
+    let prj = demo_project();
+    let batch = plugins.batch(&[json!({ "command": "add_many_texts" })]).unwrap();
+    let out = preview_batch(&plugins, &prj, &batch, openecraft_core::engine::Origin::Mcp, false).unwrap();
+    assert_eq!((out["changes"]["added"].clone(), out["changes_limited"].clone()), (json!(10_000), json!(true)), "{}", out["changes"]);
+    assert_eq!(out["changes"]["changes"], json!([]));
+    let ops = out["op_count"].as_u64().unwrap();
+    assert!(ops > 0);
+    let listed = out["ops"].as_array().unwrap().len() as u64;
+    assert_eq!((listed, out["ops_limited"].clone()), if ops > PREVIEW_LIMIT as u64 { (0, json!(true)) } else { (ops, json!(false)) });
+}
+
 /// Each message of a check gives its explanation (roadmap 6.10), and the list of checks gives it too.
 #[test]
 fn check_messages_give_the_explanation_of_their_check() {
