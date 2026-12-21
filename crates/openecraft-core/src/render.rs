@@ -2085,7 +2085,8 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                 d.line(p(x, b.min.y), p(x, a.min.y), 0.25, fi, false);
                 d.line(p(x, a.max.y - if bottom.is_some() { 0.0 } else { 2.0 }), p(x, low), 0.25, fi, false);
             }
-            let label = f.column_label(c, offset);
+            // The columns of a ladder frame are its ladders: their rungs carry the numbers.
+            let label = if f.ladder.is_some() { String::new() } else { f.column_label(c, offset) };
             d.text(p(x + cw / 2.0, (b.min.y + a.min.y) / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             if let Some(y) = bottom {
                 d.text(p(x + cw / 2.0, (a.max.y + y) / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
@@ -2099,10 +2100,17 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                     d.line(p(a.max.x, y), p(x, y), 0.25, fi, false);
                 }
             }
-            let label = f.row_labels.label(r);
+            let label = f.rung_label(&page.name, 0, r).unwrap_or_else(|| f.row_labels.label(r));
             d.text(p((b.min.x + a.min.x) / 2.0, y + rh / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             if let Some(x) = right {
-                d.text(p((a.max.x + x) / 2.0, y + rh / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
+                let last = f.rung_label(&page.name, f.column_count() - 1, r).unwrap_or(label);
+                d.text(p((a.max.x + x) / 2.0, y + rh / 2.0), &last, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
+            }
+            // The rungs of the further ladders at their left edge.
+            for c in 1..f.column_count() {
+                if let Some(rung) = f.rung_label(&page.name, c, r) {
+                    d.text(p(f.column_span(c).0 + 1.0, y + rh / 2.0), &rung, size, Anchor::Left, VAnchor::Middle, Ink::FrameText);
+                }
             }
         }
     }

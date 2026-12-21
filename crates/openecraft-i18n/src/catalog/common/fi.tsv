@@ -264,6 +264,7 @@ Filter	Suodatin
 Filter circuits…	Suodata virtapiirejä…
 Filter connections…	Suodata yhteyksiä…
 Filter devices…	Suodata laitteita…
+Filter projects…	Suodata projekteja…
 First fault current Id (A)	Ensimmäisen vian virta Id (A)
 Fit	Sovita
 Fits	Sopii
@@ -510,6 +511,7 @@ No parts found	Osia ei löytynyt
 No planned device {}	Suunniteltua laitetta {} ei ole
 No plug {}	Ei pistoliitintä {}
 No project is open: use open_project or new_project first	Projektia ei ole avattu: käytä ensin komentoa open_project tai new_project
+No projects found	Projekteja ei löytynyt
 No protection {}	Ei suojausta {}
 No protective measure of its own	Ei omaa suojausta
 No report block named {}	Ei raporttilohkoa nimeltä {}
@@ -1069,6 +1071,7 @@ yes	kyllä
 {} mm	{} mm
 {} must not be negative	{} ei saa olla negatiivinen
 {} parts	{} osaa
+{} projects	{} projektia
 {} symbols	Symboleja: {}
 {} users	{} käyttäjää
 {} wires	{} johtoa

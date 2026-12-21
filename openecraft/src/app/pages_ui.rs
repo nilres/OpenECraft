@@ -81,7 +81,7 @@ impl App {
                             egui::Grid::new("frame_props").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                                 ui.label(tr("Name"));
                                 ui.horizontal(|ui| {
-                                    ui.add(egui::TextEdit::singleline(&mut pu.rename).desired_width(160.0));
+                                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut pu.rename, 160.0));
                                     let new = pu.rename.trim().to_string();
                                     let ok = !new.is_empty() && new != f.name && !names.contains(&new);
                                     if ui.add_enabled(ok, egui::Button::new(tr("Rename"))).on_hover_text(tr("Pages and templates using the frame follow")).clicked() {
@@ -154,6 +154,21 @@ impl App {
                                     });
                                     ui.end_row();
                                 }
+                                ui.label(tr("Ladder rungs"));
+                                ui.horizontal_wrapped(|ui| {
+                                    let mut on = f.ladder.is_some();
+                                    let r = ui.checkbox(&mut on, tr("Number the rows as rungs"));
+                                    r.on_hover_text(tr("A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung"));
+                                    if on != f.ladder.is_some() {
+                                        f.ladder = on.then(frame::Ladder::default);
+                                    }
+                                    if let Some(l) = f.ladder.as_mut() {
+                                        ui.label(tr("First rung"));
+                                        ui.add(egui::DragValue::new(&mut l.first).range(0..=1).clamp_existing_to_range(false));
+                                        ui.checkbox(&mut l.page_prefix, tr("After the page (page 20: 2001)"));
+                                    }
+                                });
+                                ui.end_row();
                                 ui.label(tr("Column numbering"));
                                 egui::ComboBox::from_id_salt("col_numbering").selected_text(f.column_numbering.title()).width(180.0).show_ui(ui, |ui| {
                                     for n in frame::ColumnNumbering::all() {

@@ -68,6 +68,17 @@ place them draw as before, and `adopt_standard_keys` rewrites them to the IEC ke
 puts their standard first, as long as the project uses one set only and nothing would be
 drawn otherwise.
 
+**US conventions** are off in a new project, which is metric. *File › New › New project
+from template* has the option *US: inches, NFPA symbols and ladder rungs* (command
+`adopt_us_conventions`): lengths, coordinates and new dimensions are given in inches
+(project property *Units of measurement*), the NFPA symbols come before the other
+standards and the pages without a frame of their own take the frame *Tabloid ladder
+(NFPA)* (11 x 17 in). Its rows are rungs numbered after the page, down the left ladder
+and then the right one: page 20 has the rungs 2001 to 2030 and 2031 to 2060, and cross
+references and device numbers by position name the rung. In the plot frame editor,
+*Ladder rungs* turns any frame into one, with the first rung (0 or 1) and whether the
+numbers start with the page.
+
 **Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
 the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
 A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the

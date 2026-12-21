@@ -78,6 +78,18 @@ con gemelo IEC (`gb_coil_km`, `ch_term`, `nfpa_no`): las páginas que los coloca
 dibujan como antes, y `adopt_standard_keys` los reescribe a las claves IEC y pone su
 norma delante, siempre que el proyecto use un solo juego y nada se dibuje de otro modo.
 
+Las **convenciones de EE. UU.** están desactivadas en un proyecto nuevo, que es métrico.
+*Archivo › Nuevo › Nuevo proyecto desde plantilla* tiene la opción *EE. UU.: pulgadas,
+símbolos NFPA y peldaños de escalera* (comando `adopt_us_conventions`): las longitudes,
+coordenadas y cotas nuevas se dan en pulgadas (propiedad del proyecto *Unidades de
+medida*), los símbolos NFPA van antes de las demás normas y las páginas sin marco propio
+toman el marco *Tabloid escalera (NFPA)* (11 x 17 in). Sus filas son peldaños numerados
+según la página, bajando por la escalera izquierda y luego por la derecha: la página 20
+tiene los peldaños 2001 a 2030 y 2031 a 2060, y las referencias cruzadas y los números
+de dispositivos por posición indican el peldaño. En el editor de marcos, *Peldaños de
+escalera* convierte cualquier marco en uno así, con el primer peldaño (0 o 1) y la
+opción de que los números empiecen por la página.
+
 **Editar símbolo** en el menú contextual de un símbolo colocado o, para el seleccionado,
 en *Datos maestros › Símbolos* abre el editor de
 símbolos en su definición; un cambio en él vale para cada colocación del símbolo en el

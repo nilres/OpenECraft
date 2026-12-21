@@ -80,6 +80,18 @@ clés des jeux nationaux et des symboles NFPA ayant un jumeau IEC (`gb_coil_km`,
 `adopt_standard_keys` les réécrit en clés IEC et met leur norme en tête, tant que le
 projet n'utilise qu'un seul jeu et que rien ne serait dessiné autrement.
 
+Les **conventions américaines** sont désactivées dans un nouveau projet, qui est
+métrique. *Fichier › Nouveau › Nouveau projet à partir d'un modèle* propose l'option *US :
+pouces, symboles NFPA et barreaux d'échelle* (commande `adopt_us_conventions`) : les
+longueurs, coordonnées et nouvelles cotes sont en pouces (propriété de projet *Unités
+de mesure*), les symboles NFPA passent avant les autres normes et les pages sans cadre
+propre prennent le cadre *Tabloid échelle (NFPA)* (11 x 17 in). Ses lignes sont des
+barreaux numérotés d'après la page, en descendant l'échelle de gauche puis celle de
+droite : la page 20 a les barreaux 2001 à 2030 et 2031 à 2060, et les renvois et les
+numéros d'appareils par position indiquent le barreau. Dans l'éditeur de cadres,
+*Barreaux d'échelle* fait de tout cadre un tel cadre, avec le premier barreau (0 ou 1)
+et le choix de faire commencer les numéros par la page.
+
 **Modifier le symbole** dans le menu contextuel d'un symbole placé ou, pour le symbole
 sélectionné, sous *Données de base › Symboles* ouvre l'éditeur de
 symboles sur sa définition ; une modification de celui-ci vaut pour chaque placement du

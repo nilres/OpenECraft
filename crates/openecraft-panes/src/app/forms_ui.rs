@@ -361,7 +361,7 @@ pub fn filter_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str],
                 }
             });
             if f.op.has_value() {
-                changed |= ui.add(egui::TextEdit::singleline(&mut f.value).desired_width(120.0)).changed();
+                changed |= ui.add(openecraft_ui::ui_kit::text_field(ui, &mut f.value, 120.0)).changed();
             }
             edit.changed(changed);
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -437,7 +437,7 @@ pub fn stamp_editor(ui: &mut egui::Ui, prj: &Project, s: &mut Stamp) -> (Edit, b
     egui::Grid::new("stampgrid").num_columns(2).show(ui, |ui| {
         for (label, text) in [(tr("Draft"), &mut s.draft), (tr("In review"), &mut s.review), (tr("Approved"), &mut s.approved), (tr("Released"), &mut s.released)] {
             ui.label(label);
-            edit.changed(ui.add(egui::TextEdit::singleline(text).desired_width(240.0)).changed());
+            edit.changed(ui.add(openecraft_ui::ui_kit::text_field(ui, text, 240.0)).changed());
             ui.end_row();
         }
         ui.label(tr("Size"));

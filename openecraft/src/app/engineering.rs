@@ -868,7 +868,7 @@ impl App {
                         ui.label(tr("Slot"));
                         ui.add(egui::TextEdit::singleline(&mut data.slot).desired_width(40.0));
                         ui.label(tr("Description"));
-                        ui.add(egui::TextEdit::singleline(&mut data.description).desired_width(180.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut data.description, 180.0));
                         readdress = ui
                             .add_enabled(steps::plc_on(&self.plugins), egui::Button::new(tr("Readdress card")))
                             .on_hover_text(tr("Consecutive addresses from the start byte, in schematic order"))
