@@ -103,14 +103,160 @@ pub struct Watch {
     pub block: String,
 }
 
-/// The PLC of a running simulation.
-pub struct Controller {
-    program: Option<Program>,
+/// Why the PLC stopped: a line of its program, or what a PLC outside the simulation said.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlcError {
+    /// Line of the program; none for a PLC outside the simulation.
+    pub line: Option<usize>,
+    pub message: String,
+}
+
+impl PlcError {
+    pub fn new(message: impl Into<String>) -> PlcError {
+        PlcError { line: None, message: message.into() }
+    }
+}
+
+impl From<st::Error> for PlcError {
+    fn from(e: st::Error) -> PlcError {
+        PlcError { line: Some(e.line), message: e.message }
+    }
+}
+
+/// A program the simulation runs itself, at once, in its cycles: the Structured Text
+/// interpreter ([`StProgram`]) or one of a plugin. A PLC outside the simulation is no
+/// program of this kind: its scans are handed out ([`super::Run::advance_until_scan`]).
+pub trait PlcProgram: Send {
+    /// One cycle at the time `now`: the value of every point (the inputs after forcing,
+    /// the outputs as they are), indexed like the points; the value of every point after
+    /// it (those of the inputs are not read).
+    fn scan(&mut self, inputs: &[Value], now: f64) -> Result<Vec<Value>, PlcError>;
+
+    /// Its own variables, the slots after the `points`, as the watch table lists them.
+    fn variables(&self, _points: usize) -> Vec<Watch> {
+        Vec::new()
+    }
+
+    /// The slot of a variable of a name or an address; a slot below the number of the
+    /// points is that point.
+    fn find(&self, _name: &str) -> Option<usize> {
+        None
+    }
+
+    fn get(&self, _slot: usize) -> Option<Value> {
+        None
+    }
+
+    /// Writes a variable; the program may write it again.
+    fn set(&mut self, _slot: usize, _value: Value) {}
+}
+
+/// A program in Structured Text ([`super::st`]) with its memory.
+pub struct StProgram {
+    program: Program,
     memory: Memory,
-    error: Option<st::Error>,
-    /// Per point: its value, and the one forced by hand.
+    /// Per point: it is an input.
+    inputs: Vec<bool>,
+    types: Vec<Type>,
+}
+
+impl StProgram {
+    /// The program of the source for the points; none for an empty source.
+    pub fn compile(points: &[Point], source: &str) -> Result<Option<StProgram>, st::Error> {
+        if source.trim().is_empty() {
+            return Ok(None);
+        }
+        let io: Vec<Io> = points.iter().map(|p| Io { name: p.name.clone(), address: p.address.clone(), ty: p.ty }).collect();
+        let program = Program::compile(source, &io)?;
+        let memory = program.memory();
+        Ok(Some(StProgram { program, memory, inputs: points.iter().map(|p| p.input).collect(), types: points.iter().map(|p| p.ty).collect() }))
+    }
+
+    pub fn program(&self) -> &Program {
+        &self.program
+    }
+
+    /// What a function block shows of itself.
+    fn block(&self, slot: usize) -> String {
+        ["Q", "Q1", "ET", "CV"].into_iter().filter_map(|f| self.memory.field(&self.program, slot, f).map(|v| format!("{f} {}", v.text()))).collect::<Vec<_>>().join(", ")
+    }
+}
+
+impl PlcProgram for StProgram {
+    fn scan(&mut self, inputs: &[Value], now: f64) -> Result<Vec<Value>, PlcError> {
+        for (i, value) in inputs.iter().enumerate().filter(|(i, _)| self.inputs[*i]) {
+            if let Some(slot) = self.memory.values.get_mut(i) {
+                *slot = *value;
+            }
+        }
+        self.program.scan(&mut self.memory, now)?;
+        Ok(self.types.iter().enumerate().map(|(i, ty)| self.memory.values.get(i).map_or(Value::zero(*ty), |v| v.cast(*ty))).collect())
+    }
+
+    fn variables(&self, points: usize) -> Vec<Watch> {
+        let program = &self.program;
+        program
+            .vars
+            .iter()
+            .enumerate()
+            .skip(points)
+            .map(|(slot, var)| Watch {
+                variable: Variable::Slot(slot),
+                name: var.name.clone(),
+                address: var.address.clone().unwrap_or_default(),
+                ty: var.ty,
+                type_name: var.block.map_or(var.ty.name(), |kind| kind.name()),
+                value: self.memory.values[slot],
+                input: None,
+                forced: false,
+                block: if var.block.is_some() { self.block(slot) } else { String::new() },
+            })
+            .collect()
+    }
+
+    fn find(&self, name: &str) -> Option<usize> {
+        self.program.var(name)
+    }
+
+    fn get(&self, slot: usize) -> Option<Value> {
+        (slot < self.program.vars.len()).then(|| self.memory.values[slot])
+    }
+
+    fn set(&mut self, slot: usize, value: Value) {
+        if let Some(var) = self.program.vars.get(slot) {
+            self.memory.values[slot] = value.cast(var.ty);
+        }
+    }
+}
+
+/// What runs in the PLC.
+enum Logic {
+    /// Nothing: the outputs are what is forced.
+    None,
+    Program(Box<dyn PlcProgram>),
+    /// A PLC outside the simulation: its scans are handed out and answered later.
+    Linked,
+}
+
+/// The inputs of a cycle of a PLC outside the simulation ([`super::Run::advance_until_scan`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct ScanRequest {
+    /// The time of the simulation of the cycle, s.
+    pub time: f64,
+    /// The value of every point, indexed like the points: the inputs after forcing, the
+    /// outputs as they are.
+    pub inputs: Vec<Value>,
+}
+
+/// The PLC of a running simulation: its process image, what is forced by hand and what
+/// runs in it.
+pub struct Controller {
+    logic: Logic,
+    error: Option<PlcError>,
+    /// Per point: its value, the one forced by hand and what the program set last.
     values: Vec<Value>,
     forced: Vec<Option<Value>>,
+    outputs: Vec<Value>,
     cycle: f64,
     /// When the next cycle starts.
     next: f64,
@@ -121,39 +267,52 @@ impl Controller {
     /// The PLC before its first cycle; a program that cannot be read leaves it
     /// stopped with the error.
     pub fn new(points: &[Point], source: &str, cycle: f64) -> Controller {
-        let io: Vec<Io> = points.iter().map(|p| Io { name: p.name.clone(), address: p.address.clone(), ty: p.ty }).collect();
-        let (program, error) = if source.trim().is_empty() {
-            (None, None)
-        } else {
-            match Program::compile(source, &io) {
-                Ok(p) => (Some(p), None),
-                Err(e) => (None, Some(e)),
+        match StProgram::compile(points, source) {
+            Ok(program) => Controller::with_program(points, program.map(|p| Box::new(p) as Box<dyn PlcProgram>), cycle),
+            Err(e) => {
+                let mut c = Controller::with_program(points, None, cycle);
+                c.error = Some(e.into());
+                c
             }
-        };
-        let memory = program.as_ref().map(Program::memory).unwrap_or_default();
+        }
+    }
+
+    /// The PLC running a program, or nothing.
+    pub fn with_program(points: &[Point], program: Option<Box<dyn PlcProgram>>, cycle: f64) -> Controller {
         Controller {
-            program,
-            memory,
-            error,
+            logic: program.map_or(Logic::None, Logic::Program),
+            error: None,
             values: points.iter().map(|p| Value::zero(p.ty)).collect(),
             forced: vec![None; points.len()],
+            outputs: points.iter().map(|p| Value::zero(p.ty)).collect(),
             cycle: if cycle > 0.0 { cycle.max(0.001) } else { CYCLE },
             next: 0.0,
             scans: 0,
         }
     }
 
-    /// The program runs: there is one and no error has stopped it.
-    pub fn running(&self) -> bool {
-        self.program.is_some() && self.error.is_none()
+    /// The PLC outside the simulation.
+    pub fn linked(points: &[Point], cycle: f64) -> Controller {
+        Controller { logic: Logic::Linked, ..Controller::with_program(points, None, cycle) }
     }
 
-    pub fn program(&self) -> Option<&Program> {
-        self.program.as_ref()
+    /// The program runs: there is one and no error has stopped it.
+    pub fn running(&self) -> bool {
+        !matches!(self.logic, Logic::None) && self.error.is_none()
+    }
+
+    /// Something runs in the PLC: a program, or a PLC outside the simulation.
+    pub fn has_program(&self) -> bool {
+        !matches!(self.logic, Logic::None)
+    }
+
+    /// The PLC is outside the simulation.
+    pub fn is_linked(&self) -> bool {
+        matches!(self.logic, Logic::Linked)
     }
 
     /// Why the PLC is stopped.
-    pub fn error(&self) -> Option<&st::Error> {
+    pub fn error(&self) -> Option<&PlcError> {
         self.error.as_ref()
     }
 
@@ -187,7 +346,7 @@ impl Controller {
 
     fn output(&self, points: &[Point], point: usize) -> Value {
         let ty = points[point].ty;
-        self.forced[point].unwrap_or_else(|| if self.running() { self.memory.values[point].cast(ty) } else { Value::zero(ty) })
+        self.forced[point].unwrap_or_else(|| if self.running() { self.outputs[point].cast(ty) } else { Value::zero(ty) })
     }
 
     /// Sets the outputs from the program and what is forced. True if one changed.
@@ -201,23 +360,40 @@ impl Controller {
         changed
     }
 
-    /// One cycle at the time `now`: the inputs are read (`inputs`: what each point
-    /// measures), the program runs, the outputs are set. True if an output changed.
-    pub(super) fn scan(&mut self, points: &[Point], inputs: &[Value], now: f64) -> bool {
+    /// The first half of a cycle at the time `now`: the inputs are read (`inputs`: what
+    /// each point measures) and forced; the values the program gets.
+    pub(super) fn begin(&mut self, points: &[Point], inputs: &[Value], now: f64) -> ScanRequest {
         self.next = if self.next + self.cycle > now { self.next + self.cycle } else { now + self.cycle };
         self.scans += 1;
         for i in (0..points.len()).filter(|&i| points[i].input) {
             self.values[i] = self.forced[i].unwrap_or(inputs[i]);
-            if let Some(slot) = self.memory.values.get_mut(i) {
-                *slot = self.values[i];
-            }
         }
-        if let Some(program) = &self.program {
-            if let Err(e) = program.scan(&mut self.memory, now) {
-                self.error = Some(e);
+        ScanRequest { time: now, inputs: self.values.clone() }
+    }
+
+    /// The second half: what the program set, or why it stopped; the outputs are set.
+    /// True if an output changed.
+    pub(super) fn finish(&mut self, points: &[Point], outputs: Result<Vec<Value>, PlcError>) -> bool {
+        match outputs {
+            Ok(values) => {
+                for (i, value) in values.into_iter().enumerate().take(points.len()) {
+                    self.outputs[i] = value;
+                }
             }
+            Err(e) => self.error = Some(e),
         }
         self.write(points)
+    }
+
+    /// One cycle of a program that runs in the simulation. True if an output changed.
+    pub(super) fn scan(&mut self, points: &[Point], inputs: &[Value], now: f64) -> bool {
+        let request = self.begin(points, inputs, now);
+        let outputs = match &mut self.logic {
+            Logic::Program(program) => program.scan(&request.inputs, now),
+            Logic::None => return self.write(points),
+            Logic::Linked => Err(PlcError::new(openecraft_i18n::tr("No PLC is linked to the simulation"))),
+        };
+        self.finish(points, outputs)
     }
 
     /// Forces a point to a value, or lets it go. True if an output changed.
@@ -226,16 +402,23 @@ impl Controller {
         self.write(points)
     }
 
+    fn program(&self) -> Option<&dyn PlcProgram> {
+        match &self.logic {
+            Logic::Program(p) => Some(p.as_ref()),
+            _ => None,
+        }
+    }
+
     /// Writes a variable of the program; the program may write it again.
     pub(super) fn set(&mut self, slot: usize, value: Value) {
-        if let Some(var) = self.program.as_ref().and_then(|p| p.vars.get(slot)) {
-            self.memory.values[slot] = value.cast(var.ty);
+        if let Logic::Program(p) = &mut self.logic {
+            p.set(slot, value);
         }
     }
 
     /// The value of a variable of the program.
     pub fn get(&self, slot: usize) -> Option<Value> {
-        self.program.as_ref().filter(|p| slot < p.vars.len()).map(|_| self.memory.values[slot])
+        self.program()?.get(slot)
     }
 
     /// The variable of the program with a name or an address.
@@ -244,35 +427,13 @@ impl Controller {
         if let Some(i) = points.iter().position(|p| p.name.eq_ignore_ascii_case(plain) || st::address_key(&p.address) == key) {
             return Some(Variable::Point(i));
         }
-        let slot = self.program.as_ref()?.var(name)?;
+        let slot = self.program()?.find(name)?;
         Some(if slot < points.len() { Variable::Point(slot) } else { Variable::Slot(slot) })
-    }
-
-    /// What a function block shows of itself.
-    fn block(&self, program: &Program, slot: usize) -> String {
-        ["Q", "Q1", "ET", "CV"].into_iter().filter_map(|f| self.memory.field(program, slot, f).map(|v| format!("{f} {}", v.text()))).collect::<Vec<_>>().join(", ")
     }
 
     /// The variables of the program after the points, as the watch table lists them.
     pub(super) fn variables(&self, points: usize) -> Vec<Watch> {
-        let Some(program) = &self.program else { return Vec::new() };
-        program
-            .vars
-            .iter()
-            .enumerate()
-            .skip(points)
-            .map(|(slot, var)| Watch {
-                variable: Variable::Slot(slot),
-                name: var.name.clone(),
-                address: var.address.clone().unwrap_or_default(),
-                ty: var.ty,
-                type_name: var.block.map_or(var.ty.name(), |kind| kind.name()),
-                value: self.memory.values[slot],
-                input: None,
-                forced: false,
-                block: if var.block.is_some() { self.block(program, slot) } else { String::new() },
-            })
-            .collect()
+        self.program().map(|p| p.variables(points)).unwrap_or_default()
     }
 }
 

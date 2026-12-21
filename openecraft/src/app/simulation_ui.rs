@@ -187,7 +187,11 @@ impl App {
                 let plc = self.simulation.sim.run().map(|r| r.plc());
                 match (plc, plc.and_then(|p| p.error())) {
                     (_, Some(e)) => {
-                        ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped in line {}: {}", e.line, e.message));
+                        let text = match e.line {
+                            Some(line) => tr_fmt!("The PLC stopped in line {}: {}", line, e.message),
+                            None => tr_fmt!("The PLC stopped: {}", e.message),
+                        };
+                        ui.colored_label(crate::style::error(), text);
                     }
                     (Some(p), None) if p.running() => {
                         ui.colored_label(crate::style::ok(), tr_fmt!("The PLC runs: {} cycles of {} ms", p.scans(), scenario::rounded(p.cycle() * 1000.0)));
