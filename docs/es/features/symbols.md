@@ -178,8 +178,9 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 Una clave que un símbolo incluido tiene en otras normas da otro dibujo de él en la norma elegida, como lo son los
 bornes suizos cuadrados de `ch`: conserva los puntos de conexión de la clave (las mismas designaciones en los mismos
 lugares), su plantilla de función y su clase, para que un proyecto que cambia de norma conserve sus conexiones, y
-conserva el número de artículo de la clave. Se rechazan una clave que la norma elegida ya dibuja, una clave antigua de
-un conjunto nacional o de NFPA, un símbolo con problemas que muestra el editor, la categoría *Símbolos de usuario* y un
+conserva el número de artículo de la clave. Se rechazan una clave que la norma elegida ya dibuja, en `general` una
+clave que dibuja otra norma (General contiene los símbolos que ninguna otra norma dibuja), una clave antigua de un
+conjunto nacional o de NFPA, un símbolo con problemas que muestra el editor, la categoría *Símbolos de usuario* y un
 símbolo de dispositivo sin plantilla de función.
 
 Los archivos son la única fuente de los símbolos incluidos: un símbolo incluido se cambia en su archivo, y desde allí

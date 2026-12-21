@@ -158,8 +158,9 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 A key a shipped symbol has in other standards gives another drawing of it in the chosen standard, as the square Swiss
 terminals of `ch` are: it keeps the connection points of the key (the same designations in the same places), its
 function template and its class, so that a project that changes its standard keeps its wires, and it keeps the item
-number of the key. Refused are a key the chosen standard draws already, an old key of a national set or of NFPA, a
-symbol with problems the editor shows, the category *User symbols* and a device symbol without a function template.
+number of the key. Refused are a key the chosen standard draws already, in `general` a key another standard draws
+(General holds the symbols no other standard draws), an old key of a national set or of NFPA, a symbol with problems
+the editor shows, the category *User symbols* and a device symbol without a function template.
 
 The files are the only source of the shipped symbols: a shipped symbol is changed in its file, and its name is
 checked against the catalog and the fonts from there. The old keys of the national sets and of NFPA (`gb_coil_km`,

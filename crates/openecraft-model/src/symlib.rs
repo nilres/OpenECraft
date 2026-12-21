@@ -801,7 +801,7 @@ pub fn snap(q: P, step: f32) -> P {
 /// domain gives; never User symbols), of the function kind `function_kind` (none: its own, else that of the built-in
 /// symbol it copies, whose class and latching it takes too when it has none). A key a shipped symbol has in another
 /// standard than `standard` gives another drawing of it: with its connection points (designations and places), its
-/// function kind and its class. Refused for a key `standard` draws already, an old key of a national set or of NFPA
+/// function kind and its class; General draws only keys no other standard has. Refused for a key `standard` draws already, an old key of a national set or of NFPA
 /// ([`symbols::alias`]), one of a user symbol, a symbol with [`problems`] and a device symbol without a function kind.
 pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, standard: &str, category: Option<Category>, function_kind: Option<openecraft_parts::FnKind>) -> Result<UserSymbol, String> {
     let mut symbol = prj.symbols.iter().find(|s| s.key == key).cloned().ok_or_else(|| tr_fmt!("No symbol {} in the project", key))?;
@@ -814,6 +814,9 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
     }
     if symbols::drawing(standard, &shipped_key).is_some() {
         return Err(tr_fmt!("The standard {} has a drawing of {} already", standard, shipped_key));
+    }
+    if standard == GENERAL && symbols::builtin(&shipped_key).is_some() {
+        return Err(tr_fmt!("{} is drawn in {} already: General holds the symbols no other standard draws", shipped_key, symbols::standards_of(&shipped_key).join(", ")));
     }
     if let Some(problem) = problems(&symbol).into_iter().next() {
         return Err(problem);

@@ -1490,15 +1490,20 @@ fn a_symbol_is_saved_as_another_drawing_of_a_key_of_other_standards() {
     assert_eq!(envelope.id, Project::derived_standard_library_id("ch", "symbol", "coil"));
     let (_, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
     assert_eq!((item.function_kind, item.class.as_str()), (Some(crate::parts::FnKind::Coil), "relay"), "those of the key");
-    // General beside IEC: not the ID of the IEC file, which a project file of the key has.
-    let (_, general) = ship(&prj, "user:coil", "general", None, Some(crate::symbols::Category::Coils)).unwrap();
-    let envelope: Envelope<Value> = serde_json::from_slice(&general).unwrap();
-    assert_eq!(envelope.id, Project::derived_standard_library_id("general", "symbol", "coil"));
-    assert_ne!(envelope.id, Project::derived_library_id("symbol", "coil"));
-    // Standards that draw the key.
-    for standard in ["iec", "nfpa"] {
+    // IEC beside General: not the ID of the General file, which a project file of the key has.
+    let black_box = crate::symbols::library().iter().find(|d| crate::symbols::standards_of(d.key) == ["general"] && !d.pins.is_empty()).expect("a symbol of General alone");
+    let general = crate::symlib::from_def(black_box, &[]);
+    prj.symbols.push(crate::symlib::UserSymbol { key: format!("user:{}", black_box.key), name: "IEC drawing".into(), ..general });
+    let (path, iec) = ship(&prj, &format!("user:{}", black_box.key), "iec", None, Some(black_box.category)).unwrap();
+    assert!(path.starts_with(&format!("iec/symbol/{}~", black_box.key)), "{path}");
+    let envelope: Envelope<Value> = serde_json::from_slice(&iec).unwrap();
+    assert_eq!(envelope.id, Project::derived_standard_library_id("iec", "symbol", black_box.key));
+    assert_ne!(envelope.id, Project::derived_library_id("symbol", black_box.key));
+    prj.symbols.pop();
+    // Standards that draw the key, and General, which holds the keys no other standard draws.
+    for standard in ["iec", "nfpa", "general"] {
         let error = ship(&prj, "user:coil", standard, None, Some(crate::symbols::Category::Coils)).unwrap_err();
-        assert!(error.contains(standard) && error.contains("coil"), "{error}");
+        assert!(error.to_lowercase().contains(standard) && error.contains("coil"), "{standard}: {error}");
     }
     let term = crate::symlib::from_def(crate::symbols::builtin("term").unwrap(), &[]);
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:term".into(), name: "Terminal".into(), ..term });

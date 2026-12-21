@@ -172,12 +172,14 @@ Die Kommandozeile macht dasselbe:
 openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-Ein Schlüssel, den ein mitgeliefertes Symbol in anderen Normen hat, ergibt eine weitere Zeichnung davon in der gewählten
-Norm, wie es die quadratischen Schweizer Klemmen von `ch` sind: Sie behält die Anschlusspunkte des Schlüssels (dieselben
-Bezeichnungen an denselben Stellen), seine Funktionsvorlage und seine Klasse, damit ein Projekt, das seine Norm
-wechselt, seine Verbindungen behält, und sie behält die Artikelnummer des Schlüssels. Abgelehnt werden ein Schlüssel,
-den die gewählte Norm schon zeichnet, ein alter Schlüssel eines nationalen Satzes oder von NFPA, ein Symbol mit
-Problemen, die der Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.
+Ein Schlüssel, den ein mitgeliefertes Symbol in anderen Normen hat, ergibt eine weitere Zeichnung davon in der
+gewählten Norm, wie es die quadratischen Schweizer Klemmen von `ch` sind: Sie behält die Anschlusspunkte des
+Schlüssels (dieselben Bezeichnungen an denselben Stellen), seine Funktionsvorlage und seine Klasse, damit ein Projekt,
+das seine Norm wechselt, seine Verbindungen behält, und sie behält die Artikelnummer des Schlüssels. Abgelehnt werden
+ein Schlüssel, den die gewählte Norm schon zeichnet, in `general` ein Schlüssel, den eine andere Norm zeichnet
+(Allgemein enthält die Symbole, die keine andere Norm zeichnet), ein alter Schlüssel eines nationalen Satzes oder von
+NFPA, ein Symbol mit Problemen, die der Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne
+Funktionsvorlage.
 
 Die Dateien sind die einzige Quelle der mitgelieferten Symbole: Ein mitgeliefertes Symbol wird in seiner Datei
 geändert, und von dort wird sein Name gegen den Katalog und die Schriften geprüft. Die alten Schlüssel der nationalen
