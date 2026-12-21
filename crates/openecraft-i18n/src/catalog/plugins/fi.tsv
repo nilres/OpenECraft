@@ -592,7 +592,7 @@ Exchanges the symbol of a placement for one with the same number of connection p
 Explain a page	Selitä sivu
 Explains the circuits and devices of a page	Selittää sivun virtapiirit ja laitteet
 Export name as shown by list_exports (default: the export of the profile)	Viennin nimi komennon list_exports mukaisesti (oletus: profiilin vienti)
-Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win	Projektin vientiprofiili (list_export_profiles): sen vienti, kieli, parametrit ja kohdejärjestelmän merkit; muut tässä annetut parametrit ohittavat sen
+Export profile of the project, else of its master library (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win	Projektin tai muuten sen pääkirjaston vientiprofiili (list_export_profiles): sen vienti, kieli, parametrit ja kohdejärjestelmän merkit; muut tässä annetut parametrit ohittavat sen
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Vie projektin jossakin list_exports-komennon muodossa; binäärimuodot (dwg, jt) tarvitsevat tulostetiedoston
 Fabric: the share of the light it lets through in all, 0 to 1	Kangas: sen läpäisemän valon osuus kaikkiaan, 0–1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	Kangas: aukkojen osuus, joista valo menee suoraan läpi, 0 – läpäisykertoimeen asti
