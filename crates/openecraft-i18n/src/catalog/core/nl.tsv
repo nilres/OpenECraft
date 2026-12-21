@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een 
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A page named {} already exists	Er bestaat al een pagina met de naam {}
+A page needs a name	Een pagina heeft een naam nodig
 A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Een planningshulp, geen verificatie volgens een norm: de onderhoudsverlichtingssterkte van de ruimte uit de lichtverdelingen van de armaturen en het licht dat hun oppervlakken en hun meubilair weerkaatsen, zonder daglicht
@@ -135,6 +137,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
+Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
 Author of the last revision	Auteur van de laatste revisie
@@ -1291,8 +1294,6 @@ Nibbling	Nibbelen
 No blind is \"{}\": {}	Geen zonwering is \"{}\": {}
 No client number is left for this working copy	Er is geen clientnummer meer vrij voor deze werkkopie
 No connection between {} and {}	Geen verbinding tussen {} en {}
-No connection {}	Geen verbinding {}
-No core {} on cable {}	Geen ader {} op kabel {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
@@ -1538,6 +1539,7 @@ Part differs	Artikel wijkt af
 Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
+Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
@@ -2755,6 +2757,7 @@ yellow	geel
 {} is not on the same level as {}	{} staat niet op hetzelfde niveau als {}
 {} is not placed in the plant layout	{} is niet geplaatst in de installatielay-out
 {} is on page {}, which is released: renaming it would change the page	{} staat op pagina {}, die is vrijgegeven: hernoemen zou de pagina wijzigen
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} is vastgezet op de revisie van het project: maak het eerst los (pin_library_revision met unpin)
 {} is placed at the missing node {}	{} is geplaatst bij het ontbrekende knooppunt {}
 {} is planned twice ({} and {})	{} is twee keer gepland ({} en {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)

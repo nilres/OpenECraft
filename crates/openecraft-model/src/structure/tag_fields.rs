@@ -85,6 +85,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
             f(Kind::Device, &mut e.device);
         }
     }
+    // The same properties kept as rows.
+    for (key, kind) in [("cable.source", Kind::Device), ("cable.target", Kind::Device), ("device.material_owner", Kind::Device), ("device.driven_by", Kind::Device), (FURTHER_DESIGNATIONS, Kind::Designations)] {
+        prj.row_texts_mut(key).for_each(|v| f(kind, v));
+    }
     rekey_rows(&mut prj.devices, Kind::Device, f);
     rekey_rows(&mut prj.strips, Kind::Device, f);
     rekey_rows(&mut prj.plugs, Kind::Device, f);

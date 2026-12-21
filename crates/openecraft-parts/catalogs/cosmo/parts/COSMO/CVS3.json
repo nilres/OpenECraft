@@ -1,0 +1,63 @@
+{
+  "id": "e909980e5cf2cff864669389b463bc82",
+  "name": "COSMO.CVS3",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CVS3",
+  "item": {
+    "number": "COSMO.CVS3",
+    "type_number": "CVS3",
+    "order_number": "CVS3",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Stainless steel heating circuit manifold Standard for 3 circuits, with flow indicators, without ball valves",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Heating circuit manifold",
+    "identifier": "WP",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Circuits: 3\nMaterial: stainless steel\nMax. operating pressure: 6 bar\nMax. operating temperature: 60 °C\nDimensions: approximate (50 mm outlet spacing), see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 300,
+    "height": 420,
+    "depth": 90,
+    "weight": 2.2,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "F R",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F1 R1",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F2 R2",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F3 R3",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

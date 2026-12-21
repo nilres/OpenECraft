@@ -344,7 +344,7 @@ fn the_texts_of_interruption_points_are_placed_by_the_command_of_the_plugin() {
 #[test]
 fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
     let (mut session, page, rows) = interruption_points();
-    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
+    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj, &s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
     assert!(directions(&session).iter().all(Option::is_none));
     one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), "Incoming".into())));
     assert!(directions(&session).iter().all(|d| *d == Some(false)));

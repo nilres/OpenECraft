@@ -436,6 +436,8 @@ No cable {}	Nessun cavo {}
 No circuit {}	Nessun circuito {}
 No circuits found	Nessun circuito trovato
 No connection point {}	Nessun punto di connessione {}
+No connection {}	Nessun collegamento {}
+No core {} on cable {}	Nessuna anima {} sul cavo {}
 No device {}	Nessun dispositivo {}
 No enclosure {}	Nessun armadio {}
 No escape route {}	Nessuna via di fuga {}
@@ -690,6 +692,7 @@ Required	Richiesto
 Required illuminance	Illuminamento richiesto
 Required uniformity	Uniformità richiesta
 Reserve	Riserva
+Reset filter	Reimposta filtro
 Resistor	Resistore
 Resolution	Risoluzione
 Responsible for the content	Responsabile dei contenuti
@@ -794,6 +797,7 @@ Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
 Symbol	Simbolo
 Symbol key	Chiave del simbolo
+Symbol: {}	Simbolo: {}
 Symbolic address	Indirizzo simbolico
 Symbols	Simboli
 System	Sistema

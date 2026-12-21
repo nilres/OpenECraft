@@ -221,12 +221,18 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     for (t, d) in &sub.plc_cards {
         prj.plc_cards.insert(t.clone(), d.clone());
     }
+    // The cores name the symbols by their IDs there too; a row or shield whose id another object has now gets a new one.
+    let replaced: BTreeSet<u64> = prj.cables.iter().filter(|x| sub.cable(&x.tag).is_some()).flat_map(|x| x.row_ids()).collect();
+    let mut used: BTreeSet<u64> = prj.object_ids().into_iter().filter(|id| !replaced.contains(id)).collect();
     for c in &sub.cables {
+        let mut c = c.clone();
+        c.remap_connections(renamed);
+        c.renew_ids(|id| !used.insert(id), || prj.new_id());
         match prj.cables.iter_mut().find(|x| x.tag == c.tag) {
-            Some(x) => *x = Cable { id: x.id, ..c.clone() },
+            Some(x) => *x = Cable { id: x.id, ..c },
             None => {
                 let id = prj.new_id();
-                prj.cables.push(Cable { id, ..c.clone() });
+                prj.cables.push(Cable { id, ..c });
             }
         }
     }

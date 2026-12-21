@@ -43,6 +43,9 @@ reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne
 Les commandes de tout plugin peuvent s'exécuter en lot (l'outil `batch`, `Plugins::run_batch`) : une
 seule étape pour toutes, l'analyse, les pages de rapport qui suivent et l'écriture d'un dossier de
 projet une fois à la fin ; si l'une échoue, tout le lot est annulé et l'erreur indique son étape, comptée à partir de 0.
+Avec `dry_run` (`output::preview_batch`), les commandes s'exécutent sur une copie avec son propre
+historique : le projet et son historique restent tels qu'ils étaient, et la réponse liste les modifications
+de chaque objet (`changes`).
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
@@ -80,7 +83,7 @@ liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les outils qu'une interface avec un projet ouvert exécute
 elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
-(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), sont
+(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), sont
 définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
 est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
 étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
@@ -417,6 +420,8 @@ Les ponts d'un bornier sont des liaisons entre ses bornes, `strips[].links` (feu
 
 Une révision garde le projet entier de sa diffusion dans `revisions[].project` (sans révisions ni revue), et un état du projet gardé à la main est une révision dont le `state` est `checkpoint`, qui ne verrouille aucune page et ne prend aucun indice de révision (#1178). `baselines` n'existe plus : un projet par lequel un plugin répond avec `baselines` les voit convertis en révisions. `API_VERSION` reste 2.
 
+Les valeurs des propriétés sont en SI (#1211) : les nombres intégrés avec une unité (`device.rated_power` en kW, les longueurs en mm, les durées en ms, les températures en °C …) sont des grandeurs, gardées dans `property_rows` dans l'unité SI de leur groupe et non plus dans les `values` de leur objet. `get_properties` donne `value` en SI (`"5500"` pour 5,5 kW) et `unit`, cette unité SI (`"W"` ; `null` pour une propriété qui n'est pas une grandeur) ; `display` reste dans l'unité de la propriété (`"5.5 kW"`). `set_properties`, `set_project_defaults` et les `values` d'une région prennent un nombre en SI ou un nombre avec une unité (`"5.5 kW"`). Toute autre valeur intégrée enregistrée est aussi une ligne de `property_rows` (#1211, étape a2) et n'est plus une entrée de `values` : les nombres et les valeurs oui / non typés, les autres valeurs et un texte qui ne se lit pas comme son type (`"007"`) comme texte. Seules les valeurs que le modèle lit sans le projet restent dans `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` reste 2.
+
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
 qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans
@@ -717,6 +722,15 @@ de raccordement a disparu est signalé par `orphan_definition_point`. Planifier 
 modifie son point ; un point planifié dont la liaison est dessinée est signalé par
 `conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
 une autre liaison.
+Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route 2.29) :
+`assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
+le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
+marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
+couvre, ou `external`) et `remove_shield` modifient les blindages, et `list_cable_cores` liste
+conducteurs et blindages avec leurs ID. Un câble collé ne porte aucune liaison. La vérification
+`cable_cores` signale un conducteur dont la liaison n'est pas dessinée, une liaison portée par
+deux conducteurs, et des données ou un blindage de groupe sur un conducteur que le câble n'a
+pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
@@ -801,7 +815,22 @@ reçoit un quand le projet synchronise ses ID, avec son rôle tiré des données
 `list_devices` donne `id` et `role` pour chaque ligne. `replace_device_part` donne un autre
 article à une ligne et garde son ID ; `remove_device_part` supprime une ligne avec ses
 accessoires. Un projet avec des références d'article est écrit dans le format de fichier le
-plus récent.
+plus récent. Les `required_accessories` d'un article (un sous-ensemble de ses `accessories`)
+viennent avec lui : `select_part` ajoute ceux qui manquent à sa ligne principale comme ses
+lignes d'accessoire, sauf si le réglage `project.skip_required_accessories` est activé, et
+les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore à un
+appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
+`replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
+
+Une fonction garde le modèle de fonctions auquel elle a été associée : `template` de son
+symbole, le numéro du modèle parmi les modèles des articles de l'appareil (à partir de 1 ; 0 ou
+absent signifie aucun). L'association le prend avant les désignations de points de connexion,
+et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste les modèles
+qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
+les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
+d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
+modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+fichier le plus récent.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté
@@ -1243,7 +1272,7 @@ Contre-connecteurs (feuille de route 2.21) : une ligne de `project.plugs` peut a
 
 Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template` et `plot_style_table`). Un cadre, une macro 3D, un modèle de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contiennent des éléments est écrit au format de fichier 9, un projet sans au format 8. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
 
-Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder` ; vide la retire) définit la bibliothèque maître de General, un dossier de l'entreprise que `sync_library` prend comme `source` quand aucune n'est nommée et avec lequel l'éditeur compare à l'ouverture du projet (`masters` de `list_standards`). `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Empreintes des éléments de bibliothèque
 
@@ -1252,6 +1281,14 @@ du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports 
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
 `id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style` ; un autre
 nom est une erreur qui les énumère.
+
+`pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
+la révision du projet : `sync_library` et la boîte de dialogue *Synchroniser la bibliothèque* le
+listent avec le cas `pinned` et ne le remplacent ni ne le suppriment, même si la source est plus
+récente, et un `take` de cet élément est refusé. Les épinglages sont gardés dans
+`standards.revision_pins` (par type, les ID des éléments, de sorte qu'un épinglage suit un
+renommage) ; `list_library_items` les donne comme `revision_pins`. `unpin` accepte aussi un tel ID
+comme `key` : l'épinglage d'un élément qui n'existe plus n'est trouvé par aucune clé.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet

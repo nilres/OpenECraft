@@ -436,6 +436,8 @@ No cable {}	{} kablosu yok
 No circuit {}	{} devresi yok
 No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
+No connection {}	{} bağlantısı yok
+No core {} on cable {}	{1} kablosunda {0} damarı yok
 No device {}	{} cihazı yok
 No enclosure {}	{} panosu yok
 No escape route {}	Kaçış yolu {} yok
@@ -690,6 +692,7 @@ Required	Gerekli
 Required illuminance	Gerekli aydınlık şiddeti
 Required uniformity	Gerekli düzgünlük
 Reserve	Yedek
+Reset filter	Filtreyi sıfırla
 Resistor	Direnç
 Resolution	Çözünürlük
 Responsible for the content	İçerikten sorumlu
@@ -794,6 +797,7 @@ Supply system	Besleme şebekesi
 Swing frame	Döner çerçeve
 Symbol	Sembol
 Symbol key	Sembol anahtarı
+Symbol: {}	Sembol: {}
 Symbolic address	Sembolik adres
 Symbols	Semboller
 System	Sistem

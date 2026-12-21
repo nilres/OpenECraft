@@ -10,6 +10,9 @@ impl App {
     /// reads those another program changed back as one undo step (roadmap 3.5). Not for a
     /// folder on the app's own file system (the browser's): only the app writes there.
     pub(super) fn watch_library(&mut self, ctx: &egui::Context) {
+        if std::mem::take(&mut self.library_master_due) && openecraft_ui::io::has_file_system() {
+            self.look_at_library_master(ctx);
+        }
         if self.session.on_own_file_system() || !self.session.saves_per_operation() {
             return;
         }
@@ -29,9 +32,34 @@ impl App {
         }
     }
 
-    /// Synchronize library…: asks for the folder to synchronize from and shows the plan.
-    pub(super) fn start_library_sync(&mut self, ctx: &egui::Context) {
-        let Some(folder) = openecraft_ui::io::pick_folder() else { return };
+    /// The master library of General of the project just opened (roadmap 3.5 PR 2): its items
+    /// newer than the project's are offered in the dialog of the sync, with their diff; nothing
+    /// is taken without it. A master that cannot be read is told, not asked again. Only a master
+    /// this user trusted is read; another one is asked for ([`MasterTrust`]).
+    fn look_at_library_master(&mut self, ctx: &egui::Context) {
+        self.library_masters.asking = None;
+        let Some(master) = self.library_masters.may_read(self.session.prj.standards.master(openecraft_core::model::standards::GENERAL)) else { return };
+        // shortcut: read on the editor's thread, a master on a slow share holds the frame; a job when that hurts.
+        match SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&master)) {
+            Ok(dialog) if dialog.has_newer() => {
+                self.notify_ok(ctx, tr("The master library has newer library items: check them before you synchronize"));
+                self.library_sync = LibrarySyncUi { dialog: Some(dialog), error: None };
+            }
+            Ok(_) => {}
+            Err(e) => self.notify_warning(ctx, tr_fmt!("The master library could not be read: {}", e)),
+        }
+    }
+
+    /// Synchronize library…: shows the plan of the sync from the master library of the project,
+    /// else from a folder the user picks (also with Other folder… of the dialog: `pick`).
+    /// A master this user has not trusted yet is asked for first.
+    pub(super) fn start_library_sync(&mut self, ctx: &egui::Context, pick: bool) {
+        let named = self.session.prj.standards.master(openecraft_core::model::standards::GENERAL).filter(|_| !pick);
+        let master = self.library_masters.may_read(named);
+        if master.is_none() && named.is_some() {
+            return;
+        }
+        let Some(folder) = master.or_else(openecraft_ui::io::pick_folder) else { return };
         match SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&folder)) {
             Ok(dialog) => {
                 self.library_sync.dialog = Some(dialog);
@@ -41,8 +69,28 @@ impl App {
         }
     }
 
+    /// The question for a master library this user has not trusted yet: Check trusts the
+    /// folder and compares the project with it.
+    fn library_master_window(&mut self, ctx: &egui::Context) {
+        let Some(folder) = self.library_masters.asking.clone() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Master library"), "library_master", None);
+        let mut open = !esc;
+        let mut check = false;
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.label(tr_fmt!("The project names the master library {}, which this computer has not read for you yet. It is read only when you check it, and from then on when a project names it.", folder));
+            check = ui.button(tr("Check master library")).clicked();
+        });
+        if check {
+            self.library_masters.trust(&folder);
+            self.start_library_sync(ctx, false);
+        } else if !open {
+            self.library_masters.asking = None;
+        }
+    }
+
     /// The dialog of the sync while it has a plan.
     pub(super) fn library_sync_window(&mut self, ctx: &egui::Context) {
+        self.library_master_window(ctx);
         if self.library_sync.dialog.is_none() {
             return;
         }
@@ -64,7 +112,7 @@ impl App {
                     Err(e) => self.library_sync.error = Some(e),
                 }
             }
-            Some(Action::Choose) => self.start_library_sync(ctx),
+            Some(Action::Choose) => self.start_library_sync(ctx, true),
             Some(Action::Close) => open = false,
             None => {}
         }

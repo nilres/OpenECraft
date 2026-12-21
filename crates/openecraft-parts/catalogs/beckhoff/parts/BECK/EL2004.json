@@ -1,0 +1,82 @@
+{
+  "id": "83ba22a097832351425f1d360f79a7f1",
+  "name": "BECK.EL2004",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EL2004",
+  "item": {
+    "number": "BECK.EL2004",
+    "type_number": "EL2004",
+    "order_number": "EL2004",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "EtherCAT terminal digital output 4 x 24 V DC, 0.5 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Digital output module",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "0.5 A",
+    "power": "",
+    "tech_data": "Bus: EtherCAT\nChannels: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 12,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PlcOutput",
+        "pins": "DO1",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO2",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO3",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO4",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "DO1",
+        "pos": [3.6, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO2",
+        "pos": [8.4, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO3",
+        "pos": [3.6, 74, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO4",
+        "pos": [8.4, 74, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

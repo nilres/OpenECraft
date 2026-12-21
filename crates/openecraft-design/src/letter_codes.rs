@@ -538,8 +538,8 @@ pub struct Classified {
 }
 
 /// The class set for a device, if any.
-pub fn device_class<'a>(prj: &'a Project, tag: &str) -> Option<&'a str> {
-    prj.devices.get(tag)?.values.get(DEVICE_CLASS).map(|c| c.trim()).filter(|c| !c.is_empty())
+pub fn device_class(prj: &Project, tag: &str) -> Option<String> {
+    prj.device_own(tag, DEVICE_CLASS).map(|c| c.trim().to_string()).filter(|c| !c.is_empty())
 }
 
 /// The classes of the devices of the project, by tag: the class set for the device,

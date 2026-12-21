@@ -2831,12 +2831,14 @@ fn one_function_on_a_schematic_page_in_single_line_and_in_the_panel_is_edited_on
     let row = panel_row(&p, &prj, "-Q1");
     assert_eq!((row["function"].as_u64(), row["main"].as_bool(), row["enclosure"].as_str()), (Some(100), Some(true), Some("CAB")));
     let prj = step(&p, &prj, "update_symbol", json!({"page": "2", "id": 200, "function_text": "Booster pump"}), true, &[1]);
-    let prj = step(&p, &prj, "set_properties", json!({"object": "function:200", "values": {"function.supplementary[2]": "Hall 3"}}), true, &[1]);
+    // A value is a property row, which names no page (#1211).
+    let prj = step(&p, &prj, "set_properties", json!({"object": "function:200", "values": {"function.supplementary[2]": "Hall 3"}}), true, &[]);
     let prj = step(&p, &prj, "rename_device", json!({"tag": "-Q1", "new_tag": "-Q7"}), true, &[1, 2]);
     let row = panel_row(&p, &prj, "-Q7");
     let shown = sym(&prj, row["function"].as_u64().unwrap()).1;
     assert_eq!((shown.id, shown.tag.as_str(), shown.function_text.as_str()), (100, "-Q7", "Booster pump"));
-    assert!(serde_json::to_string(&shown).unwrap().contains("Hall 3"));
+    // The value is a row of the function the panel shows.
+    assert_eq!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Function(shown.id), "function.supplementary[2]").as_deref(), Some("Hall 3"));
     assert!(!serde_json::to_string(&sym(&prj, 200).1).unwrap().contains("Hall 3"));
     let single = sym(&prj, 200).1;
     assert_eq!((single.tag.as_str(), prj.function_of(&single).id), ("-Q7", 100));
@@ -3144,6 +3146,23 @@ fn copy_symbol_to_project_draws_the_symbols_with_a_copy_of_their_symbol() {
     assert_eq!(after.pages[0].symbols[2].sym, "pot_24");
     assert!(refused(&p, &prj, "copy_symbol_to_project", json!({"page": "1", "ids": [ids[0], ids[2]]})).contains("different symbols"));
     assert!(refused(&p, &prj, "copy_symbol_to_project", json!({"page": "1", "ids": []})).contains("Select a placed symbol"));
+}
+
+#[test]
+fn copy_symbol_for_all_draws_every_placement_with_the_copy() {
+    use crate::builtin::step_testing::{refused, step};
+    let mut prj = two_coils();
+    let mut second = Page::new(prj.new_id(), "2", "", PageKind::Schematic);
+    second.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(60.0, 100.0), tag: "-K2".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages.push(second);
+    let (p, _) = setup();
+    let pages = [prj.pages[0].id, prj.pages[1].id];
+    let after = step(&p, &prj, "copy_symbol_for_all", json!({"symbol": "coil", "name": "Coil 24 V"}), true, &pages);
+    let copy = after.symbols.iter().find(|u| !prj.symbols.iter().any(|v| v.key == u.key)).expect("the copy");
+    assert_eq!((copy.name.as_str(), copy.based_on.as_str()), ("Coil 24 V", "coil"));
+    let drawn: Vec<&str> = after.pages.iter().flat_map(|pg| pg.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, [copy.key.as_str(), copy.key.as_str(), "pot_24", copy.key.as_str()]);
+    assert!(refused(&p, &prj, "copy_symbol_for_all", json!({"symbol": "no_such_symbol"})).contains("no_such_symbol"));
 }
 
 #[test]

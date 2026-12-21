@@ -5,7 +5,8 @@
 //! changed on both sides starts at the side with the newer date, the others are kept until
 //! chosen. The take is one undo step; the save that writes it records the sync in the history
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
-//! the browser has no folders yet.
+//! the browser has no folders yet. A row shows the fields the source changes in the item
+//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff).
 
 use super::library_items_ui::time_text;
 use crate::session::Session;
@@ -13,9 +14,9 @@ use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::Synced;
 use openecraft_core::store::layout;
-use openecraft_core::store::library_sync::{self, Case, Row, Side, SyncPlan};
+use openecraft_core::store::library_sync::{self, Case, Field, Row, Side, SyncPlan};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 /// The plan of a sync and what the user chose.
@@ -32,6 +33,8 @@ pub struct SyncDialog {
     chosen: BTreeMap<String, bool>,
     /// The writes of the project the plan was made for.
     made: (u64, u64),
+    /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
+    pub shown: Option<(String, Option<Vec<Field>>)>,
 }
 
 impl SyncDialog {
@@ -43,8 +46,22 @@ impl SyncDialog {
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
         let plan = library_sync::plan(&ours, &theirs);
-        let chosen = plan.rows.iter().filter(|r| r.case != Case::Same).map(|r| (r.name(), proposed(r))).collect();
-        Ok(SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session) })
+        let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
+        let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
+        dialog.show(first.as_deref());
+        Ok(dialog)
+    }
+
+    /// Shows the diff of the row of the name `name` (none: no diff).
+    pub fn show(&mut self, name: Option<&str>) {
+        let row = name.and_then(|n| self.plan.rows.iter().find(|r| r.name() == n));
+        self.shown = row.map(|r| (r.name(), library_sync::item_diff(&self.ours, &self.theirs, r)));
+    }
+
+    /// Whether the rows hold one newer in the source.
+    pub fn has_newer(&self) -> bool {
+        self.rows().any(|r| r.case == Case::SourceNewer)
     }
 
     /// The rows shown: every item that is not the same on both sides.
@@ -71,7 +88,7 @@ impl SyncDialog {
 
     /// The choices back at what the dialog proposed.
     pub fn reset(&mut self) {
-        for r in self.plan.rows.iter().filter(|r| r.case != Case::Same) {
+        for r in self.plan.rows.iter().filter(|r| r.case.takeable()) {
             self.chosen.insert(r.name(), proposed(r));
         }
     }
@@ -149,6 +166,7 @@ pub fn case_text(case: Case) -> &'static str {
         Case::RemovedInProject => tr("Removed in the project"),
         Case::New => tr("New in the source"),
         Case::RemovedInSource => tr("Removed in the source"),
+        Case::Pinned => tr("Pinned at the project's revision"),
     }
 }
 
@@ -156,6 +174,7 @@ pub fn case_text(case: Case) -> &'static str {
 pub fn choice_text(row: &Row) -> String {
     match row.case {
         Case::RemovedInSource => tr("Chosen: the item is removed from the project, as in the source").to_string(),
+        Case::Pinned => tr("The project keeps its revision of this item: unpin it to take the source's").to_string(),
         _ => match &row.held_by {
             Some(id) => tr_fmt!("Chosen: the source's item replaces the project's; another item of the project has its key ({}) and must be taken or removed too", id),
             None => tr("Chosen: the source's item replaces the project's (or is added)").to_string(),
@@ -178,6 +197,47 @@ pub struct LibrarySyncUi {
     pub dialog: Option<SyncDialog>,
     /// Why the last take or reading failed.
     pub error: Option<String>,
+}
+
+/// The key of the app settings with the master libraries this user trusts ([`MasterTrust::trusted`]).
+pub const TRUSTED_KEY: &str = "trusted_library_masters";
+
+/// Which master libraries the editor reads on its own when a project opens. A project from
+/// someone else can name any folder, a UNC path to a foreign host too, where Windows would
+/// sign in; so only a folder this user trusted on this computer is read without asking. The
+/// trust is in the app settings, never in the project.
+#[derive(Default)]
+pub struct MasterTrust {
+    /// The master folders trusted, exactly as the projects name them.
+    pub trusted: BTreeSet<String>,
+    /// The master folder not trusted yet that waits for the user's Check.
+    pub asking: Option<String>,
+}
+
+impl MasterTrust {
+    /// The master folder `master` of a project to read now: a trusted one; an untrusted one is
+    /// not read but asked for ([`MasterTrust::asking`]).
+    pub fn may_read(&mut self, master: Option<&str>) -> Option<String> {
+        let master = master?;
+        if self.trusted.contains(master) {
+            return Some(master.to_string());
+        }
+        self.asking = Some(master.to_string());
+        None
+    }
+
+    /// The user chose the master folder `folder` (Check, or `set_library_master` in this editor):
+    /// it is read from now on.
+    pub fn trust(&mut self, folder: &str) {
+        let folder = folder.trim();
+        if folder.is_empty() {
+            return;
+        }
+        if self.asking.as_deref() == Some(folder) {
+            self.asking = None;
+        }
+        self.trusted.insert(folder.to_string());
+    }
 }
 
 /// What a click in the dialog asks for.
@@ -209,7 +269,8 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
     if rows.is_empty() {
         ui.label(tr("Nothing to synchronize: the library of the project is up to date."));
     } else {
-        egui::ScrollArea::vertical().id_salt("library_sync_rows").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| {
+        let height = if d.shown.is_some() { (ui.available_height() - 40.0) * 0.5 } else { ui.available_height() - 40.0 };
+        egui::ScrollArea::vertical().id_salt("library_sync_rows").max_height(height).auto_shrink([false, true]).show(ui, |ui| {
             egui::Grid::new("library_sync_grid").striped(true).num_columns(7).show(ui, |ui| {
                 for title in [tr("Take"), tr("Kind"), tr("Key"), tr("Case"), tr("Project"), tr("Source"), tr("Proposed")] {
                     ui.strong(title);
@@ -217,11 +278,15 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
                 ui.end_row();
                 for r in &rows {
                     let mut take = d.is_chosen(r);
-                    if ui.checkbox(&mut take, "").on_hover_text(choice_text(r)).changed() {
+                    if ui.add_enabled(r.case.takeable(), egui::Checkbox::without_text(&mut take)).on_hover_text(choice_text(r)).on_disabled_hover_text(choice_text(r)).changed() {
                         d.choose(&r.name(), take);
                     }
                     ui.label(&r.kind);
-                    let key = ui.label(&r.key);
+                    let selected = d.shown.as_ref().is_some_and(|(n, _)| *n == r.name());
+                    let key = ui.selectable_label(selected, &r.key).on_hover_text(tr("Shows the fields the source changes in the item"));
+                    if key.clicked() {
+                        d.show(Some(&r.name()));
+                    }
                     if let Some(old) = &r.project_key {
                         key.on_hover_text(tr_fmt!("Named {} in the project", old));
                     }
@@ -237,6 +302,10 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
                 }
             });
         });
+    }
+    if let Some((name, fields)) = &d.shown {
+        ui.separator();
+        diff_body(ui, name, fields.as_deref());
     }
     ui.separator();
     ui.horizontal(|ui| {
@@ -256,6 +325,39 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
         }
     });
     action
+}
+
+/// The fields the source changes in the item of the row `name`, the project's value beside the source's.
+fn diff_body(ui: &mut egui::Ui, name: &str, fields: Option<&[Field]>) {
+    let Some(fields) = fields else {
+        ui.weak(tr_fmt!("{}: the fields of this item cannot be compared, its kind keeps it in a record of the project", name));
+        return;
+    };
+    if fields.is_empty() {
+        ui.weak(tr_fmt!("{}: no field differs", name));
+        return;
+    }
+    ui.strong(tr_fmt!("{}: {} fields differ", name, fields.len()));
+    egui::ScrollArea::vertical().id_salt("library_sync_diff").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| {
+        egui::Grid::new("library_sync_diff_grid").striped(true).num_columns(3).show(ui, |ui| {
+            for title in [tr("Field"), tr("Project"), tr("Source")] {
+                ui.strong(title);
+            }
+            ui.end_row();
+            for f in fields {
+                ui.monospace(&f.path);
+                for value in [&f.before, &f.after] {
+                    let full = value.as_ref().map(|v| v.to_string()).unwrap_or_default();
+                    let short: String = if full.chars().count() > 80 { full.chars().take(79).chain(['…']).collect() } else { full.clone() };
+                    let label = ui.monospace(short);
+                    if full.chars().count() > 80 {
+                        label.on_hover_text(full);
+                    }
+                }
+                ui.end_row();
+            }
+        });
+    });
 }
 
 #[cfg(test)]

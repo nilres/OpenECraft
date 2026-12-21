@@ -151,13 +151,14 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
             out.push(CatalogNode::new(format!("user:{lib}"), title, Vec::new(), items, initially_open));
         }
     }
-    out.extend(builtin_symbol_tree(center));
+    out.extend(builtin_symbol_tree(center, &prj.symbols));
     out
 }
 
-/// The built-in symbols the search finds, as the tree of their numbers of [`symbol_tree`]: the
-/// symbol editor offers them to copy in the same places as the Insert center.
-pub fn builtin_symbol_tree(center: &InsertCenter) -> Vec<CatalogNode> {
+/// The built-in symbols the search finds, as the tree of their numbers of [`symbol_tree`], each followed by the
+/// symbols of `copies` that are copies of it ([`UserSymbol::based_on`](openecraft_core::symlib::UserSymbol::based_on)):
+/// the symbol editor offers the built-in ones to copy in the same places as the Insert center.
+pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::symlib::UserSymbol]) -> Vec<CatalogNode> {
     use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols;
     use openecraft_i18n::tr;
@@ -165,7 +166,12 @@ pub fn builtin_symbol_tree(center: &InsertCenter) -> Vec<CatalogNode> {
     let mut out = Vec::new();
     let Some(scheme) = item_schemes::scheme("symbol") else { return out };
     let mut sets: Vec<(&str, Vec<(ItemNumber, Entry)>)> = Vec::new();
+    let mut based: std::collections::HashMap<&str, Vec<&openecraft_core::symlib::UserSymbol>> = std::collections::HashMap::new();
+    for u in copies.iter().filter(|u| !u.based_on.is_empty()) {
+        based.entry(u.based_on.as_str()).or_default().push(u);
+    }
     for d in symbols::library() {
+        let own = based.get(d.key).map_or(&[][..], Vec::as_slice);
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
         let set = symbol_set(d.category);
         if searching {
@@ -173,14 +179,15 @@ pub fn builtin_symbol_tree(center: &InsertCenter) -> Vec<CatalogNode> {
             let set_title = set_title(set);
             let mut texts = vec![d.name, tr(d.name), d.letter, set_title.as_str(), d.category.title()];
             texts.extend(scheme.titles(number));
+            texts.extend(own.iter().map(|u| u.name.as_str()));
             if !center.matches_entry(&texts, Some(number)) {
                 continue;
             }
         }
-        let item = (number.clone(), Entry::Symbol(d.key.to_string()));
+        let items = std::iter::once(d.key).chain(own.iter().map(|u| u.key.as_str())).map(|key| (number.clone(), Entry::Symbol(key.to_string())));
         match sets.iter_mut().find(|(s, _)| *s == set) {
-            Some((_, list)) => list.push(item),
-            None => sets.push((set, vec![item])),
+            Some((_, list)) => list.extend(items),
+            None => sets.push((set, items.collect())),
         }
     }
     sets.sort_by_key(|(set, _)| item_schemes::SYMBOL_SETS.iter().position(|s| s == set));
