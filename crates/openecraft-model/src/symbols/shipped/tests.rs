@@ -40,9 +40,9 @@ fn a_symbol_file_without_an_entry_in_the_order_file_is_read_after_the_listed_one
     let files: &'static [(&str, &str)] = Box::leak(files.into_boxed_slice());
     let all: Vec<Folder> = FILES.iter().map(|f| if f.0 == "general" { ("general", order, aliases, files) } else { *f }).collect();
     let shipped = load(&all);
-    // The last of the files, before the national sets; the Swiss drawings of IEC keys are
-    // found by their standard only, the NFPA ones also by their old keys.
-    let read = all.iter().filter(|f| f.0 != "ch").map(|f| f.3.len()).sum::<usize>();
+    // The last of the files, before the aliases of the national sets: the drawings of IEC keys of
+    // the other standards are found by their standard only, the NFPA ones with an old key by it too.
+    let read = shipped.defs.len() - shipped.aliases.iter().filter(|a| a.category.is_some()).count();
     assert_eq!(shipped.defs[read - 1].key, "acme_lamp", "the last of the files");
     let want = format!("{:?}", to_def(&source)).replacen(&format!("key: {:?}", source.key), "key: \"acme_lamp\"", 1);
     assert_eq!(format!("{:?}", shipped.defs[read - 1]), want);
@@ -219,4 +219,21 @@ fn push_and_pull_operators_differ() {
     };
     assert!(back("pb_no") && back("pb_nc") && back("pb_no_m"));
     assert!(!back("pull_no") && !back("pull_nc_m"));
+}
+
+/// #1362: the NFPA set draws the timed contacts, the NC switches, the resistor and the
+/// capacitor too, with the connection points of their IEC twins, so that a project with NFPA in
+/// front of its standards draws them the NFPA way without moving a line.
+#[test]
+fn the_nfpa_set_draws_more_symbols_on_the_points_of_their_iec_twins() {
+    for key in ["no_off", "nc_off", "foot_nc", "flow_nc", "level_nc", "pressure_nc", "temp_nc", "res", "cap"] {
+        let (_, nfpa) = drawing("nfpa", key).unwrap_or_else(|| panic!("no NFPA drawing of {key}"));
+        let (_, iec) = drawing("iec", key).unwrap();
+        assert!(nfpa.name.ends_with("(NFPA)"), "{key}: {}", nfpa.name);
+        assert_ne!(format!("{:?}", nfpa.prims), format!("{:?}", iec.prims), "{key} is drawn the NFPA way");
+        let points = |d: &SymbolDef| d.pins.iter().map(|p| (p.pos.x, p.pos.y, p.label)).collect::<Vec<_>>();
+        assert_eq!(points(nfpa), points(iec), "{key}");
+    }
+    let prox = builtin("nfpa_prox_nc").unwrap();
+    assert_eq!(prox.pins.len(), 2);
 }

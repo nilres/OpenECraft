@@ -148,7 +148,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// of the rows, so they refuse the file. Only a project that holds a property id (a value
 /// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
 /// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
-/// which those builds would drop on a save) or a PLC station is written in it; every other stays in
+/// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
+/// dropped on a save too) or a PLC station is written in it; every other stays in
 /// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
@@ -4172,13 +4173,15 @@ impl Project {
     }
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
-    /// row or a property of its own), a grid operator profile with checks or a PLC station with its ID, also
-    /// in the project kept by a revision or a baseline.
+    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID or a
+    /// check scheme with trades, also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
         // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
         let stations = self.plc.stations.iter().any(|s| s.id != 0);
-        profile_checks || stations || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
+        let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
+        profile_checks || stations || trades || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

@@ -141,7 +141,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   24 V DC, die Leistungs- und Steuerseiten jedes Motors unter seiner eigenen Funktion
   (`=M1`), gezeichnet von den Motorstarter-Vorlagen und aus seiner Leistung bemessen
   (`direct_on_line`, `star_delta`, `reversing`, bis 15 kW), und die Auswertungsseiten;
-  ein Schritt zum Rückgängigmachen.
+  ein Schritt zum Rückgängigmachen. Die Art `kind` eines Verbrauchers ist `motor` (die
+  Vorgabe), `outlet` oder `lighting` (ein 230-V-Stromkreis mit seinem
+  Leitungsschutzschalter, die Phasen der Reihe nach) oder `valve` (24 V DC, geschaltet
+  von einem Ausgang einer SPS-Karte `=PLC-A2`); der Motorschutzschalter jedes Motors
+  meldet an einen Eingang von `=PLC-A1`. `--sheet` nimmt die Spezifikation stattdessen
+  als CSV: Zeilen `name`, `description`, `company`, `date`, dann die Kopfzeile
+  `tag;description;kind;starter;power_kw` und ein Verbraucher je Zeile;
+  `generate_from_specification_file --path line3.xlsx` liest sie aus einer JSON-, CSV-
+  oder Excel-Datei.
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
   eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
   und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name

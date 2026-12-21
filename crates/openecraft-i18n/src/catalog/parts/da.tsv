@@ -201,7 +201,6 @@ Field distribution device	Feltfordeler
 Files and history ({} files)	Filer og historik ({} filer)
 Files larger than {} MB are not stored: {}	Filer større end {} MB gemmes ikke: {}
 Filter fan	Filterventilator
-Filter projects…	Filtrer projekter…
 Filter sessions…	Filtrer sessioner…
 Filters	Filtre
 Fixed displacement pumps	Konstantpumper
@@ -314,7 +313,6 @@ No grants: the roles of the users apply	Ingen tildelinger: brugernes roller gæl
 No grants: users have the rights of their role	Ingen tildelinger: brugerne har deres rolles rettigheder
 No groups	Ingen grupper
 No open sessions	Ingen åbne sessioner
-No projects found	Ingen projekter fundet
 No settings file for the level {}	Ingen indstillingsfil for niveauet {}
 No users	Ingen brugere
 Nobody works on a project	Ingen arbejder på et projekt
@@ -672,7 +670,6 @@ you	dig
 {} has no checksum in SHA256SUMS	{} har ingen kontrolsum i SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artikler i {} kataloger, revision {}
 {} parts, {} catalogs, {}	{} artikler, {} kataloger, {}
-{} projects	{} projekter
 {} – save to upload it	{} – gem for at uploade den
 {}: a logo has at most 512 kB	{}: et logo er højst 512 kB
 {}: the catalog is no longer open	{}: kataloget er ikke længere åbent

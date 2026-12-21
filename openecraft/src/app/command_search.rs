@@ -202,7 +202,7 @@ impl App {
         };
         let best = command_line::best(&self.search.line, |d| tr(d.title).to_string(), &names);
         let r = ui
-            .add(egui::TextEdit::singleline(&mut self.search.line).desired_width(110.0).hint_text(tr("Command…")))
+            .add(openecraft_ui::ui_kit::text_field(ui, &mut self.search.line, 110.0).hint_text(tr("Command…")))
             .on_hover_text(match self.editor.shortcuts.cmd_text(Cmd::CommandLine) {
                 keys if keys.is_empty() => tr(commands::def(Cmd::CommandLine).tip).to_string(),
                 keys => format!("{} ({keys})", tr(commands::def(Cmd::CommandLine).tip)),

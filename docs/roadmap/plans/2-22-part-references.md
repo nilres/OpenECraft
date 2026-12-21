@@ -133,4 +133,5 @@ and, from PR 2 on, an update of `docs/features/parts.md` and its translations. E
 - Accessory placement (`none`, `beside`, `within`) in the panel layout belongs to 2.26. `accessory_mount` stays as
   it is.
 - Quantities in decimals for part references.
-- Reading `required` flags and variants from EDZ and the CSV import: a follow-up once the fields exist.
+- ~~Reading `required` flags and variants from EDZ and the CSV import~~: done in #1355 (EPLAN variants are imported as
+  whole parts numbered `<part number>-V<variant>`, not as part variants: a variant cannot clear a field of its base).

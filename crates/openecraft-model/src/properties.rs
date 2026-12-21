@@ -1048,6 +1048,77 @@ pub fn remove_unknown_rows(prj: &mut Project) -> usize {
     prj.property_rows.remove_unknown(|id| known.contains(&id))
 }
 
+/// Values of user defined properties kept at a level their definition no longer allows (roadmap 2.14):
+/// key, level and number of values. The walk does not read them ([`provide`]); they apply again when the
+/// level is allowed again. Region values count as the object level, which they stand in for.
+pub fn disallowed_values(prj: &Project) -> Vec<(String, OverrideLevel, usize)> {
+    let narrowed: Vec<&PropDef> = prj.property_db.properties.iter().filter(|d| !d.override_levels.is_empty()).collect();
+    if narrowed.is_empty() {
+        return Vec::new();
+    }
+    // The slice of a check, read with every analysis: one walk per level for all definitions.
+    let mut counts: HashMap<(&str, &str), usize> = HashMap::new();
+    for level in OverrideLevel::ALL {
+        let keys: std::collections::BTreeSet<&str> = narrowed.iter().filter(|d| !d.allows(level)).map(|d| d.key.as_str()).collect();
+        if keys.is_empty() {
+            continue;
+        }
+        let mut count = |k: &str| {
+            if let Some(key) = keys.get(split_key(k).0) {
+                *counts.entry((*key, level.key())).or_default() += 1;
+            }
+        };
+        match level {
+            OverrideLevel::Project => prj.property_db.project_defaults.keys().for_each(|k| count(k)),
+            OverrideLevel::Function => prj.property_db.functions.iter().flat_map(|f| f.defaults.keys()).for_each(|k| count(k)),
+            OverrideLevel::Object => {
+                prj.info.properties.keys().for_each(|k| count(k));
+                for pg in &prj.pages {
+                    pg.values.iter().for_each(|(k, _)| count(k.as_ref()));
+                    pg.symbols.iter().flat_map(|s| s.values.iter()).for_each(|(k, _)| count(k.as_ref()));
+                    pg.regions.iter().flat_map(|r| r.values.keys()).for_each(|k| count(k));
+                }
+                prj.devices.values().flat_map(|x| x.values.keys()).for_each(|k| count(k));
+                prj.cables.iter().flat_map(|c| c.values.keys()).for_each(|k| count(k));
+                let ids: HashMap<PropId, &str> = narrowed.iter().filter(|d| keys.contains(d.key.as_str())).map(|d| (d.id, d.key.as_str())).collect();
+                for (id, n) in prj.property_rows.counts(|id| ids.contains_key(&id)) {
+                    *counts.entry((ids[&id], level.key())).or_default() += n;
+                }
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for d in &narrowed {
+        for level in OverrideLevel::ALL {
+            if let Some(n) = counts.get(&(d.key.as_str(), level.key())).filter(|n| **n > 0) {
+                out.push((d.key.clone(), level, *n));
+            }
+        }
+    }
+    out
+}
+
+/// Removes the values [`disallowed_values`] lists. Returns how many.
+pub fn remove_disallowed_values(prj: &mut Project) -> usize {
+    let found = disallowed_values(prj);
+    let at = |level: OverrideLevel| found.iter().filter(|(_, l, _)| *l == level).map(|(k, ..)| k.clone()).collect::<std::collections::BTreeSet<String>>();
+    let (project, function, object) = (at(OverrideLevel::Project), at(OverrideLevel::Function), at(OverrideLevel::Object));
+    prj.property_db.project_defaults.retain(|k, _| !project.contains(split_key(k).0));
+    prj.property_db.functions.iter_mut().for_each(|f| f.defaults.retain(|k, _| !function.contains(split_key(k).0)));
+    if !object.is_empty() {
+        let ids: std::collections::BTreeSet<PropId> = object.iter().filter_map(|k| def(prj, k)).map(|d| d.id).collect();
+        prj.property_rows.remove_props(|id| ids.contains(&id));
+        let purge = |v: &mut Values| v.retain(|k, _| !object.contains(split_key(k).0));
+        purge(&mut prj.info.properties);
+        prj.pages.iter_mut().for_each(|pg| pg.values.edit(purge));
+        prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(purge));
+        prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
+        prj.devices.values_mut().for_each(|d| purge(&mut d.values));
+        prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
+    }
+    found.iter().map(|(.., n)| n).sum()
+}
+
 /// Removes a user defined property and its values in the `values` maps. Its rows stay,
 /// hidden (their id is not given again, see [`define`]), so the values come back when
 /// the definition is restored from a library; so do the values of regions, which nothing

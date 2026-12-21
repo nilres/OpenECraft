@@ -108,7 +108,10 @@ Chaque export enregistre les valeurs exportées, de sorte que les valeurs modifi
 des deux côtés depuis lors sont signalées comme conflits et que les valeurs laissées
 inchangées par l'autre système n'écrasent jamais les modifications locales. Un fichier
 d'échange neutre (`openecraft.exchange/1`, JSON) contient tout pour les systèmes sans
-connecteur ; le journal des échanges est conservé dans le projet.
+connecteur ; le journal des échanges est conservé dans le projet. Les appareils, leurs
+emplacements dans l'implantation d'armoire et les pages portent le GUID de l'objet
+(`guid`), de sorte qu'une importation retrouve un appareil ou une page renommé depuis
+l'exportation.
 
 ## KiCad et FreeCAD
 

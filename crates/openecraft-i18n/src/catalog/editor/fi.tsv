@@ -403,7 +403,6 @@ At the supply point: Ik3 max {} kA, Ik1 min {} kA	Syöttöpisteessä: Ik3 max {}
 At the top level	Ylimmällä tasolla
 Attach an enclosure here	Liitä kotelo tähän
 Attribute block	Ominaisuuslohko
-Author	Tekijä
 Auto-connect	Automaattiyhdistys
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automaattiyhdistys ei löytänyt vapaata liitäntäpistettä sen haarojen vastapäätä: piirrä puuttuvat johtimet siihen tai sijoita se samalle linjalle vapaiden liitäntäpisteiden kanssa
 Auto-connect selection	Yhdistä valinta automaattisesti

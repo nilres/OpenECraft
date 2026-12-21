@@ -121,6 +121,11 @@ opening the preview, and a choice between two imports of one extension (the pane
 
 1.11 and 1.13 move onto this model in their own pull requests afterwards.
 
+**Connector GUIDs (done, #1375).** The ECAD, MCAD, PDM and PLM files of `openecraft-integration` and the neutral
+exchange file write the GUID of each device, layout place and page (field `guid`, empty in a project without an ID);
+`integration::import` finds the object by it first, so a device or page renamed since the export is matched, and
+reads the conflict baseline under the key the file names. Parts stay matched by number: they have no ObjectId.
+
 ## Follow-ups (#1060)
 
 Three decisions of PR 4 and PR 5 were interim or left a question open; what they waited for has landed (3.4 library

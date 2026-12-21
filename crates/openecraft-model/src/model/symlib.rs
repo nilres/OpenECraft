@@ -90,6 +90,13 @@ impl UserSymbol {
     }
 }
 
+/// Whether the shipped symbol file of `key` in the standard `standard` has the ID a project file of
+/// the key gets (roadmap 3.32): in `iec` and `general`, unless the other of the two draws the key.
+pub fn shipped_file_has_project_id(standard: &str, key: &str) -> bool {
+    let plain = |s: &str| s == "general" || s == "iec";
+    plain(standard) && !crate::symbols::standards_of(key).into_iter().any(|other| other != standard && plain(other))
+}
+
 /// The order of two symbols of a library: by sort key, those without one after, by name.
 pub fn order_cmp(a: &UserSymbol, b: &UserSymbol) -> std::cmp::Ordering {
     (a.sort_key.is_empty(), &a.sort_key).cmp(&(b.sort_key.is_empty(), &b.sort_key)).then_with(|| crate::model::natural_cmp(&a.name, &b.name)).then_with(|| a.key.cmp(&b.key))

@@ -50,7 +50,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // a script as one step of the session's undo history, like `batch`. 133: `project_history`
     // reads the history segments of a project folder on disk; 134:
     // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
-    assert!(all().count() <= 134, "the project commands are plugin commands: {}", all().count());
+    // 135: `generate_from_specification_file` reads a specification sheet on disk (roadmap 6.9).
+    assert!(all().count() <= 135, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
