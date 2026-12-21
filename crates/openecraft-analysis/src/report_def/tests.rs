@@ -1356,7 +1356,7 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
     let [a, b] = [cards[0].clone(), cards[1].clone()];
     let own = |name: &str| Station { name: name.into(), ..Default::default() };
     prj.plc.stations = vec![own("CPU 1"), own("CPU 2"), Station { name: "ET 1".into(), kind: StationKind::IoDevice, controller_name: "CPU 2".into(), ..Default::default() }];
-    prj.plc_cards.insert(a.clone(), PlcCard { station_name: "CPU 1".into(), rack: "0".into(), slot: "4".into(), ..Default::default() });
+    prj.plc_cards.insert(a.clone(), PlcCard { station_name: "CPU 1".into(), rack_number: "0".into(), slot: "4".into(), ..Default::default() });
     prj.plc_cards.insert(b.clone(), PlcCard { station_name: "ET 1".into(), slot: "X2".into(), ..Default::default() });
     prj.upgrade_plc_ids();
     // The second card has the addresses 10.0, 9.0 and so on.

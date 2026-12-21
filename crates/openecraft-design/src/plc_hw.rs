@@ -8,7 +8,7 @@ use crate::model::*;
 use crate::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, HashMap};
-pub use crate::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
+pub use crate::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Rack, Scheme, Station, StationKind};
 
 /// Parses `I1.7`, `E1.7`, `%IX1.7`, `Q0.0`, `A0.0`, `%QX0.0`, `Local:3:I.Data.5`.
 pub fn parse_address(addr: &str) -> Option<Address> {
@@ -167,7 +167,7 @@ fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     let bytes = |desc: Option<u32>, (_, digital, analog): (u32, u32, u32)| desc.filter(|b| *b > 0).unwrap_or(if digital > 0 { digital.div_ceil(8) } else { analog });
     Module {
         card: card.to_string(),
-        rack: parse_num(&data.rack).unwrap_or(0),
+        rack: parse_num(prj.plc.card_rack(data)).unwrap_or(0),
         slot: parse_num(&data.slot).unwrap_or(0),
         input_bytes: bytes(description.as_ref().map(|d| d.input_bytes), inputs),
         output_bytes: bytes(description.as_ref().map(|d| d.output_bytes), outputs),
@@ -502,10 +502,10 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
         });
         for (i, card) in list.iter().enumerate() {
             let c = prj.plc_cards.get_mut(card).unwrap();
-            c.rack = "0".into();
-            c.slot = (first_slot + i as u32).to_string();
+            (c.rack, c.rack_number, c.slot) = (0, "0".into(), (first_slot + i as u32).to_string());
         }
     }
+    prj.settle_racks();
 
     // Start addresses per address space: controller first, then its remote I/O.
     let mut order: Vec<&Station> = stations.iter().collect();
@@ -624,6 +624,19 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         } else if data.station != 0 && hw.station_by_id(data.station).is_none() {
             v.push(crate::issue!(Severity::Error, None, "PLC card {}: its station was deleted", card));
         }
+        // Racks (roadmap 2.30 PR 3): a card on a rack its station lacks, a slot beyond the rack's.
+        let Some(st) = hw.station_by_id(data.station) else { continue };
+        match st.racks.iter().find(|r| if data.rack_number.is_empty() { data.rack != 0 && r.id == data.rack } else { r.number == data.rack_number }) {
+            Some(r) => {
+                let slot = parse_num(&data.slot).unwrap_or(0);
+                if r.slots > 0 && slot >= r.slots {
+                    v.push(crate::issue!(Severity::Error, None, "PLC card {}: slot {} is beyond the {} slots of rack {} of {}", card, slot, r.slots, r.number, st.name));
+                }
+            }
+            None if !data.rack_number.is_empty() => v.push(crate::issue!(Severity::Error, None, "PLC card {}: rack {} of station {} does not exist", card, data.rack_number, st.name)),
+            None if data.rack != 0 => v.push(crate::issue!(Severity::Error, None, "PLC card {}: its rack was deleted", card)),
+            None => {}
+        }
     }
     // Slots, channels, address ranges.
     // Address space -> card, (input start, bytes), (output start, bytes)
@@ -734,12 +747,13 @@ pub trait HardwareExt {
 impl HardwareExt for Hardware {
     fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
         let id = self.station_id(name);
+        // Its cards keep the number of their rack, which goes with the station.
+        for c in cards.values_mut().filter(|c| id != 0 && c.station == id) {
+            self.leave_station(c);
+        }
         self.stations.retain(|s| s.name != name);
         if id == 0 {
             return;
-        }
-        for c in cards.values_mut().filter(|c| c.station == id) {
-            c.station = 0;
         }
         for st in self.stations.iter_mut().filter(|s| s.controller == id) {
             st.controller = 0;

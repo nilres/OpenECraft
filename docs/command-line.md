@@ -428,13 +428,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   of object has IDs that are texts (checks, rules). A finding has no column: in a file
   written on one line all findings are at line 1, and the same finding twice on a line
   is named once. Checking the files against their schemas and a pre-commit
-  hook come later.
+  hook come later. `file_schemas` writes a JSON Schema (draft 2020-12) for each kind of
+  file into a folder (`--path`), `<kind>.schema.json`: the frame of the file (the one key
+  of a map file, the ID keys of a group file, the envelope of a library item) around the
+  record, learnt from the demo and every example project; an editor checks and completes a
+  file with it. The agent skill set holds them in `skill/schemas/`.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
   ```
 
 - **Ids of new objects.** Every computer that edits a split project or project folder

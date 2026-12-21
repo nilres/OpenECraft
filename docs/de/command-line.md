@@ -474,13 +474,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
   Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
   alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
-  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
+  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später. `file_schemas` schreibt
+  ein JSON Schema (Entwurf 2020-12) für jede Art von Datei in einen Ordner (`--path`),
+  `<kind>.schema.json`: den Rahmen der Datei (der eine Schlüssel einer Map-Datei, die
+  ID-Schlüssel einer Gruppendatei, die Hülle eines Bibliothekselements) um den Datensatz,
+  gelernt aus dem Demo- und jedem Beispielprojekt; ein Editor prüft und ergänzt eine Datei
+  damit. Die Skill-Sammlung für Agenten enthält sie in `skill/schemas/`.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen

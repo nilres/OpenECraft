@@ -4693,3 +4693,52 @@ fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
     s.prj.test_edit().pages[1].name.push('X');
     assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
 }
+
+/// A language chosen with no edit of the project computes the block values again (review of #1358).
+#[test]
+fn block_values_follow_a_language_change_without_an_edit() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_i18n::{with_lang, Lang};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    set(&mut prj, &k1, "user.code", "a").unwrap();
+    let mut s = Session::new(prj, None);
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with_lang(Lang::De, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
+/// Block values follow edits, undo and redo of the session, and an edit computes
+/// again only those whose reads changed.
+#[test]
+fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    for tag in ["-K1", "-K2"] {
+        prj.devices.insert(tag.into(), openecraft_core::model::DeviceData::default());
+        set(&mut prj, &Object::Device(tag.into()), "user.code", "a").unwrap();
+    }
+    let (k1, k2) = (Object::Device("-K1".into()), Object::Device("-K2".into()));
+    let mut s = Session::new(prj, None);
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xa".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 2);
+
+    s.edit(openecraft_core::engine::Origin::default(), "set_property", |p| set(p, &Object::Device("-K1".into()), "user.code", "b").unwrap());
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xb".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 3);
+    s.undo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xa");
+    s.redo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xb");
+    assert_eq!(s.block_value(&k2, "user.label"), "Xa");
+    assert_eq!(s.block_values_computed(), 5);
+}
