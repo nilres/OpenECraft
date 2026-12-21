@@ -184,7 +184,8 @@ impl App {
                     apply = ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("Writes the program into the project; a running simulation starts at rest with it")).clicked();
                     discard = ui.add_enabled(changed, egui::Button::new(tr("Discard"))).clicked();
                 });
-                let plc = self.simulation.sim.run().map(|r| r.plc());
+                let run = self.simulation.sim.run();
+                let plc = run.as_deref().map(|r| r.plc());
                 match (plc, plc.and_then(|p| p.error())) {
                     (_, Some(e)) => {
                         let text = match e.line {
@@ -344,23 +345,26 @@ impl App {
     pub(super) fn simulation_export_menu(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         let (prj, an, page) = (&self.session.prj, &self.session.analysis, self.session.page);
-        let Some(run) = self.simulation.sim.run() else {
+        let sim = &self.simulation.sim;
+        let Some(time) = sim.with_run(|r| r.time()) else {
             ui.weak(tr("Run the simulation first"));
             return;
         };
         let mut file = None;
         if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
-            file = Some(("simulation.svg", ("SVG", "svg"), drawings_read(|| snapshot::page_svg(run, prj, an, page))));
+            let svg = sim.with_run(|run| drawings_read(|| snapshot::page_svg(run, prj, an, page)));
+            file = svg.map(|svg| ("simulation.svg", ("SVG", "svg"), svg));
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all))));
+            let pdf = sim.with_run(|run| drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
+            file = pdf.map(|pdf| ("simulation.pdf", ("PDF", "pdf"), pdf));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
-            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&self.simulation.sim.diagram(), run.time()))));
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&sim.diagram(), time))));
         }
         if ui.button(tr("Recorded values (CSV)")).clicked() {
-            file = Some(("simulation.csv", ("CSV", "csv"), Ok(self.simulation.sim.diagram().csv(run.time()))));
+            file = Some(("simulation.csv", ("CSV", "csv"), Ok(sim.diagram().csv(time))));
         }
         if let Some((name, filter, content)) = file {
             match content {
@@ -397,8 +401,8 @@ impl App {
                 for c in [Cmd::SimulationRun, Cmd::SimulationPause, Cmd::SimulationStep, Cmd::SimulationReset] {
                     self.cmd_button(ui, c);
                 }
-                if let Some(run) = self.simulation.sim.run() {
-                    ui.label(tr_fmt!("Time: {} s", format!("{:.2}", run.time())));
+                if let Some(time) = self.simulation.sim.with_run(|r| r.time()) {
+                    ui.label(tr_fmt!("Time: {} s", format!("{:.2}", time)));
                 }
             });
         });

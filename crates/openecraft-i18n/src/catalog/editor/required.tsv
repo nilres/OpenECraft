@@ -536,6 +536,7 @@ Calculation	Berechnung	Calcul	Cálculo
 Calculations	Berechnungen	Calculs	Cálculos
 Calling {}…	Ruft {} auf…	Appel de {}…	Llamando a {}…
 Cancel / select tool / clear selection	Abbrechen / Werkzeug wählen / Auswahl aufheben	Annuler / choisir l'outil / effacer la sélection	Cancelar / seleccionar herramienta / borrar selección
+Cancelled	Abgebrochen	Annulé	Cancelado
 Cancelling	Wird abgebrochen	Annulation en cours	Cancelando
 Cannot keep the backup {}: {}	Die Sicherung {} kann nicht angelegt werden: {}	Impossible de conserver la sauvegarde {} : {}	No se puede conservar la copia de seguridad {}: {}
 Card	Karte	Carte	Tarjeta
@@ -3307,6 +3308,7 @@ Saving…	Wird gespeichert…	Enregistrement…	Guardando…
 Scale 1 :	Maßstab 1 :	Échelle 1 :	Escala 1 :
 Scale and round to 0.1 mm	Skalieren und auf 0,1 mm runden	Mettre à l’échelle et arrondir à 0,1 mm	Escalar y redondear a 0,1 mm
 Scale to keep the printed height	Skalieren, um die gedruckte Höhe zu behalten	Mettre à l’échelle pour garder la hauteur imprimée	Escalar para mantener la altura impresa
+Scenario {} with the PLC {}	Szenario {} mit der SPS {}	Scénario {} avec l'automate {}	Escenario {} con el PLC {}
 Schematic crosshair	Fadenkreuz des Schaltplans	Croix de repérage du schéma	Cruz filar del esquema
 Scheme	Schema	Schéma	Esquema
 Scheme name	Name des Schemas	Nom du schéma	Nombre del esquema
@@ -3535,6 +3537,7 @@ Signs in with Cloudflare Access in the web browser and saves the sign-in for thi
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Die Stromkreise des Projekts simulieren: Taster und Schalter auf der Seite betätigen und Leitungen, Leuchten und Relais beobachten	Simuler les circuits du projet : actionner les boutons et les interrupteurs sur la page et observer les fils, les voyants et les relais	Simular los circuitos del proyecto: accionar los pulsadores e interruptores en la página y observar los hilos, los pilotos y los relés
 Simulation control	Simulationssteuerung	Commande de la simulation	Control de la simulación
 Simulation speed	Simulationsgeschwindigkeit	Vitesse de la simulation	Velocidad de la simulación
+Simulation with the PLC {}	Simulation mit der SPS {}	Simulation avec l'automate {}	Simulación con el PLC {}
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulation: Taster oder Schalter anklicken, um ihn zu betätigen; mit Umschalt bleibt ein Taster gedrückt	Simulation : cliquez sur un bouton-poussoir ou un interrupteur pour l'actionner ; avec Maj, un bouton-poussoir reste enfoncé	Simulación: haga clic en un pulsador o un interruptor para accionarlo; con Mayús, un pulsador queda pulsado
 Single step	Einzelschritt	Pas à pas	Paso a paso
 Single-line	Einpolig	Unifilaire	Unifilar

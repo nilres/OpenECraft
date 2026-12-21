@@ -6,6 +6,8 @@
 //! (a real number: the volts). Without a program the outputs are what is forced.
 
 use super::st::{self, Io, Memory, Program, Type, Value};
+use super::Circuit;
+use serde::{Deserialize, Serialize};
 
 /// What a digital input takes at its rated voltage, W: about 3 mA at 24 V.
 pub const INPUT_POWER: f64 = 0.07;
@@ -229,6 +231,69 @@ impl PlcProgram for StProgram {
     }
 }
 
+/// How a PLC outside the simulation keeps time.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Mode {
+    /// Each cycle of the simulation is one cycle of the PLC, which waits for it: a
+    /// scenario plays the same every time.
+    #[default]
+    Lockstep,
+    /// The PLC runs on its own clock; the simulation follows the clock of the computer.
+    Free,
+}
+
+impl Mode {
+    pub const ALL: [Mode; 2] = [Mode::Lockstep, Mode::Free];
+
+    /// Its name in the protocol and on the command line.
+    pub fn name(self) -> &'static str {
+        match self {
+            Mode::Lockstep => "lockstep",
+            Mode::Free => "free",
+        }
+    }
+
+    pub fn parse(text: &str) -> Option<Mode> {
+        Mode::ALL.into_iter().find(|m| m.name().eq_ignore_ascii_case(text.trim()))
+    }
+}
+
+/// What a PLC of the simulation is made for: the inputs and outputs of the circuit, the
+/// program of the project, the cycle time and, for one outside, how it keeps time.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlcSetup {
+    pub points: Vec<Point>,
+    pub program: String,
+    /// Cycle time, s.
+    pub cycle: f64,
+    pub mode: Mode,
+}
+
+impl PlcSetup {
+    pub fn of(circuit: &Circuit, mode: Mode) -> PlcSetup {
+        PlcSetup { points: circuit.points.clone(), program: circuit.program.clone(), cycle: if circuit.cycle > 0.0 { circuit.cycle.max(0.001) } else { CYCLE }, mode }
+    }
+}
+
+/// A PLC outside the simulation, linked to it (a PLC gateway of a plugin): it answers
+/// the cycles [`super::Run::advance_until_scan`] hands out. Its calls may wait for a
+/// network or a process, so the editor calls them on a thread of their own, never on
+/// the thread of its window.
+pub trait PlcLink: Send {
+    /// How it can keep time.
+    fn modes(&self) -> Vec<Mode>;
+
+    /// The names of points the PLC does not know: it neither reads nor writes them.
+    fn missing(&self) -> Vec<String> {
+        Vec::new()
+    }
+
+    /// One cycle: what it reads in, what it sets out, indexed like the points (those of
+    /// the inputs are not read).
+    fn scan(&mut self, request: &ScanRequest) -> Result<Vec<Value>, PlcError>;
+}
+
 /// What runs in the PLC.
 enum Logic {
     /// Nothing: the outputs are what is forced.
@@ -268,20 +333,20 @@ impl Controller {
     /// stopped with the error.
     pub fn new(points: &[Point], source: &str, cycle: f64) -> Controller {
         match StProgram::compile(points, source) {
-            Ok(program) => Controller::with_program(points, program.map(|p| Box::new(p) as Box<dyn PlcProgram>), cycle),
-            Err(e) => {
-                let mut c = Controller::with_program(points, None, cycle);
-                c.error = Some(e.into());
-                c
-            }
+            Ok(program) => Controller::with_program(points, Ok(program.map(|p| Box::new(p) as Box<dyn PlcProgram>)), cycle),
+            Err(e) => Controller::with_program(points, Err(e.into()), cycle),
         }
     }
 
-    /// The PLC running a program, or nothing.
-    pub fn with_program(points: &[Point], program: Option<Box<dyn PlcProgram>>, cycle: f64) -> Controller {
+    /// The PLC running a program, nothing, or stopped by a program that could not be made.
+    pub fn with_program(points: &[Point], program: Result<Option<Box<dyn PlcProgram>>, PlcError>, cycle: f64) -> Controller {
+        let (logic, error) = match program {
+            Ok(program) => (program.map_or(Logic::None, Logic::Program), None),
+            Err(e) => (Logic::None, Some(e)),
+        };
         Controller {
-            logic: program.map_or(Logic::None, Logic::Program),
-            error: None,
+            logic,
+            error,
             values: points.iter().map(|p| Value::zero(p.ty)).collect(),
             forced: vec![None; points.len()],
             outputs: points.iter().map(|p| Value::zero(p.ty)).collect(),
@@ -293,7 +358,7 @@ impl Controller {
 
     /// The PLC outside the simulation.
     pub fn linked(points: &[Point], cycle: f64) -> Controller {
-        Controller { logic: Logic::Linked, ..Controller::with_program(points, None, cycle) }
+        Controller { logic: Logic::Linked, ..Controller::with_program(points, Ok(None), cycle) }
     }
 
     /// The program runs: there is one and no error has stopped it.
@@ -382,6 +447,12 @@ impl Controller {
             }
             Err(e) => self.error = Some(e),
         }
+        self.write(points)
+    }
+
+    /// Stops the PLC with an error: its outputs go off unless forced. True if one changed.
+    pub(super) fn stop(&mut self, points: &[Point], error: PlcError) -> bool {
+        self.error = Some(error);
         self.write(points)
     }
 

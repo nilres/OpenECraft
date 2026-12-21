@@ -132,7 +132,7 @@ offer what it lists without naming the built-in one. Parameters use `openecraft_
 
 ### PLC gateways: external plugins with a link
 
-An external plugin declares gateways in its `describe` answer (or its manifest):
+An external plugin declares gateways in its `describe` answer:
 
 ```json
 { "plc_gateways": [ { "name": "twincat_ads", "title": "TwinCAT 3 (ADS)", "run": ["python", "gateway.py"],
@@ -140,8 +140,8 @@ An external plugin declares gateways in its `describe` answer (or its manifest):
 ```
 
 The host makes each one a `PlcBackend` with `PlcKind::Link`. Its link (`crates/openecraft-api/src/external/gateway.rs`)
-starts the program in the plugin's folder, owns its stdin, reads stdout on a thread of its own and stderr into the
-log, waits for each answer with a timeout (`HELLO_TIMEOUT` 10 s for connecting, `SCAN_TIMEOUT` 2 s per cycle), and
+starts the program in the plugin's folder, owns its stdin, reads stdout on a thread of its own and keeps the end of
+stderr for the error that stops the run, waits for each answer with a timeout (`HELLO_TIMEOUT` 10 s for connecting, `SCAN_TIMEOUT` 2 s per cycle), and
 kills the process when it is dropped. Not available in the browser (no processes), like the other external plugins.
 The key is new and optional, so `API_VERSION` stays.
 
@@ -273,7 +273,7 @@ calls a link on the editor's thread fails it.
 
 - TwinCAT supports the Usermode Runtime from build 4026; #847 tested 4024.68. The adapter and the tutorial name 4026.
 - Free mode is not deterministic: scenarios with tight timing may drift there. The editor says so instead of hiding
-  it, and the command line refuses `all_scenarios` in free mode.
+  it, and the command line plays free mode on the clock of the computer (a scenario of 10 s takes 10 s).
 - The round trip per cycle bounds the speed of lockstep: below 1 ms over stdio, but ADS adds its own; the status line
   shows it, and a cycle shorter than the round trip runs slower than real time.
 - A gateway is a program with the user's rights and network access: only enabled external plugins provide one, and

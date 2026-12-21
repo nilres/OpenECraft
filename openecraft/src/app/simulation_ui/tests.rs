@@ -268,7 +268,7 @@ fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
     }
     // A click on the output on the page sets it by hand and lights the lamp, the
     // next one lets it go.
-    let c = app.simulation.sim.run().unwrap().circuit();
+    let c = app.simulation.sim.with_run(|r| r.circuit().clone()).unwrap();
     let fault = c.points.iter().position(|p| p.name == "Fault").unwrap();
     let (symbol, pin) = (c.points[fault].symbol, c.points[fault].pin);
     let prj = &app.session.prj;

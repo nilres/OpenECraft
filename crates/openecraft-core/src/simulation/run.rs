@@ -120,8 +120,8 @@ impl Run {
     }
 
     /// [`Run::new`] with another program in the PLC than the one of the project; none:
-    /// the outputs are what is forced.
-    pub fn with_program(circuit: Circuit, program: Option<Box<dyn PlcProgram>>) -> Run {
+    /// the outputs are what is forced; an error: the PLC is stopped with it.
+    pub fn with_program(circuit: Circuit, program: Result<Option<Box<dyn PlcProgram>>, PlcError>) -> Run {
         let plc = Controller::with_program(&circuit.points, program, circuit.cycle);
         Run::with_controller(circuit, plc)
     }
@@ -532,6 +532,7 @@ impl Run {
     /// until [`Run::complete_scan`] gives its outputs; a further call without them lets
     /// the outputs stay as they were.
     pub fn advance_until_scan(&mut self, end: f64, seen: &mut dyn FnMut(&Run)) -> Advance {
+        let end = end.max(self.time);
         let mut budget = MAX_EVENTS;
         while budget > 0 {
             let event = self.next_event().filter(|t| *t <= end + EPS);
@@ -573,6 +574,14 @@ impl Run {
         self.pass(end - self.time);
         self.time = self.time.max(end);
         Advance::Done
+    }
+
+    /// Stops the PLC with an error (a PLC outside that cannot be reached): its outputs go
+    /// off unless forced.
+    pub fn stop_plc(&mut self, error: PlcError) {
+        if self.plc.stop(&self.circuit.points, error) {
+            self.settle();
+        }
     }
 
     /// The outputs of the cycle [`Run::advance_until_scan`] stopped at, or why the PLC
