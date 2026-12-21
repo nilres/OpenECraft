@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "properties": {
+      "description": {
+        "type": "string"
+      },
+      "parts": {
+        "items": {
+          "properties": {
+            "accessory_of": {
+              "type": "number"
+            },
+            "count": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "number": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "maxProperties": 1,
+  "minProperties": 1,
+  "title": "data.devices",
+  "type": "object"
+}

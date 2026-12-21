@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "properties": {
+      "id": {
+        "type": "number"
+      },
+      "values": {
+        "additionalProperties": {
+          "properties": {
+            "group": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "propertyNames": {
+    "pattern": "^[0-9]+\\.[0-9]+$"
+  },
+  "title": "data.property_rows",
+  "type": "object"
+}

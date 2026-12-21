@@ -452,12 +452,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
   1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
   archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
+  `file_schemas` escribe un JSON Schema (borrador 2020-12) para cada tipo de archivo en una
+  carpeta (`--path`), `<kind>.schema.json`: el marco del archivo (la única clave de un
+  archivo de mapa, las claves de ID de un archivo de grupo, el sobre de un elemento de
+  biblioteca) alrededor del registro, aprendido del proyecto de demostración y de cada
+  proyecto de ejemplo; un editor comprueba y completa un archivo con él. El conjunto de
+  habilidades para agentes los guarda en `skill/schemas/`.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
   ```
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
