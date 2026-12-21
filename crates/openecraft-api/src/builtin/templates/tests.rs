@@ -68,3 +68,12 @@ fn a_design_specification_replaces_the_project_in_one_step() {
     assert!(run(&mut s, "generate_from_specification", json!({ "specification": { "loads": [], "colour": 1 } })).unwrap_err().contains("colour"));
     assert_eq!(s.project().unwrap(), &before);
 }
+
+#[test]
+fn the_template_commands_are_typed() {
+    let (p, _) = crate::builtin::step_testing::setup();
+    for c in CTX_COMMANDS {
+        assert!(p.command(c.name).unwrap().ctx.is_some(), "{}", c.name);
+        assert!(crate::builtin::TYPED.contains(&c.name), "{} is not typed", c.name);
+    }
+}

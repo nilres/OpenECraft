@@ -306,7 +306,7 @@ pub const TYPED: &[&str] = &[
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "fill_translations", "collect_texts",
-    "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter",
+    "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter", "generate_from_specification",
     "set_check", "set_message_level", "accept_message", "list_check_schemes", "define_check_scheme", "use_check_scheme", "delete_check_scheme",
     "list_settings", "get_setting", "set_setting", "reset_setting",
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "set_library_master", "resolve_library_item",
