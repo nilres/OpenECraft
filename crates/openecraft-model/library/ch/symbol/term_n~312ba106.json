@@ -1,0 +1,86 @@
+{
+  "id": "abf1c8908c96b8d105dcc89836eb7c05",
+  "name": "N terminal, square (CH)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "ch",
+  "key": "term_n",
+  "item": {
+    "name": "N terminal, square (CH)",
+    "key": "term_n",
+    "library": "",
+    "letter": "X",
+    "class": "terminal",
+    "func": "Terminal",
+    "domain": "Electrical",
+    "default_label": "N",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1, "y": -1},
+            {"x": 1, "y": -1},
+            {"x": 1, "y": 1},
+            {"x": -1, "y": 1}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": 0},
+          "b": {"x": 0.7, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": -1.6, "y": 0},
+          "size": 2,
+          "anchor": "Right"
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 1.6, "y": 0},
+          "size": 2.2,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [
+      [0, 1]
+    ],
+    "category": "ch"
+  }
+}

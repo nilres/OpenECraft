@@ -4,10 +4,10 @@
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_sol",
+  "key": "valve",
   "item": {
     "name": "Solenoid (NFPA)",
-    "key": "nfpa_sol",
+    "key": "valve",
     "library": "",
     "letter": "M",
     "class": "solenoid",

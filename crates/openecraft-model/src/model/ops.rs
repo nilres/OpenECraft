@@ -153,13 +153,16 @@ impl Clip {
 
     /// Resolve a portable definition before consulting the destination project.
     pub fn symbol(&self, project: &Project, key: &str) -> Option<crate::symbols::SymbolRef> {
-        self.symbol_cache.table(&self.symbol_defs).get(key).or_else(|| project.symbol(key))
+        if !key.starts_with(crate::symlib::PREFIX) {
+            return project.symbol(key);
+        }
+        self.symbol_cache.table(&self.symbol_defs, &project.standards).get(key).or_else(|| project.symbol(key))
     }
 
     /// Full visible extent for previews; insertion still uses the clip's anchor.
     pub fn drawing_bounds(&self) -> R {
         let mut bounds = self.bounds();
-        let symbols = self.symbol_cache.table(&self.symbol_defs);
+        let symbols = self.symbol_cache.table(&self.symbol_defs, &Default::default());
         for instance in &self.symbols {
             if let Some(definition) = symbols.get(&instance.sym) {
                 let b = definition.bounds;

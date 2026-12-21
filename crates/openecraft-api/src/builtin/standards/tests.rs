@@ -66,7 +66,7 @@ fn the_list_pins_and_items_of_standards_are_commands() {
     // Refused: General anywhere but last, kinds a standard cannot hold yet, unknown kinds,
     // names that are no folder names, the items of General, items that are nowhere.
     assert!(run(&mut s, "set_standards", json!({ "order": "acme, general, nfpa" })).unwrap_err().contains("General"));
-    for kind in ["part", "symbol", "dictionary", "report_scheme", "property"] {
+    for kind in ["part", "dictionary", "report_scheme", "property"] {
         let refused = run(&mut s, "copy_library_item", json!({ "kind": kind, "key": "x", "standard": "iec" })).unwrap_err();
         assert!(refused.contains("plot_frame"), "{kind}: {refused}");
         assert!(run(&mut s, "set_standards", json!({ "order": "iec", "kind": kind })).is_err(), "{kind}");
@@ -112,6 +112,8 @@ fn the_check_lists_used_items_from_standards_further_down() {
     }
     assert!(standards_issues(&s).is_empty());
     run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
+    // The symbols keep General alone, so that only the frames are named.
+    run(&mut s, "set_standards", json!({ "order": "general", "kind": "symbol" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F1", "standard": "nfpa" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "iec" })).unwrap();
     // F2 of IEC comes from further down the list than NFPA, but no page uses it.
@@ -230,4 +232,45 @@ fn setting_the_master_library_is_a_typed_step() {
     let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
     assert_eq!(set.standards.master(GENERAL), Some("//share/company/library"));
     step(&p, &set, "set_library_master", json!({ "folder": "" }), true, &[]);
+}
+
+#[test]
+fn symbols_are_listed_pinned_and_resolved_through_the_standards() {
+    let mut s = demo_session();
+    let shown = run(&mut s, "set_standards", json!({ "order": "nfpa", "kind": "symbol" })).unwrap();
+    assert_eq!(shown["kinds"], json!({ "symbol": ["nfpa", "general"] }));
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "coil" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["in"].clone()), (json!("nfpa"), json!(["iec", "nfpa"])));
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "term" })).unwrap()["standard"], "iec");
+    // An IEC symbol in a project of NFPA is named by the check.
+    let prj = s.project().unwrap();
+    if prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term") {
+        assert!(standards_issues(&s).iter().any(|i| i.message().contains("term")), "{:?}", standards_issues(&s));
+    }
+    // Pinned only to a standard of the list that draws it.
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "iec" })).unwrap_err().contains("iec"));
+    run(&mut s, "set_standards", json!({ "order": "nfpa, iec", "kind": "symbol" })).unwrap();
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "term", "standard": "nfpa" })).is_err());
+    run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "iec" })).unwrap();
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "coil" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["pinned"].clone()), (json!("iec"), json!(true)));
+    // The shipped drawings cannot be copied or removed.
+    assert!(run(&mut s, "copy_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "nfpa" })).is_err());
+    assert!(run(&mut s, "remove_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "nfpa" })).is_err());
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "part", "key": "x", "standard": "iec" })).is_err());
+}
+
+#[test]
+fn adopting_the_keys_of_a_standard_is_a_command() {
+    let mut s = demo_session();
+    run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "ch_term", "x": 380, "y": 240 })).unwrap();
+    let plain = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term");
+    let done = run(&mut s, "adopt_standard_keys", json!({}));
+    if plain {
+        assert!(done.unwrap_err().contains("ch"), "a plain terminal of the demo would turn square");
+    } else {
+        let done = done.unwrap();
+        assert_eq!(done["rewritten"], json!({ "ch_term": 1 }));
+        assert_eq!(done["standards"]["kinds"], json!({ "symbol": ["ch", "general"] }));
+    }
 }

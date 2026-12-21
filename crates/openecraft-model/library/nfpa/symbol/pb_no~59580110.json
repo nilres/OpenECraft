@@ -1,16 +1,16 @@
 {
-  "id": "5729f7af3ef8a69b65ebfdb5b9308257",
-  "name": "Float switch NO (NFPA)",
+  "id": "a0a171f6f7b906a639de5f71ea149b00",
+  "name": "Push button NO (NFPA)",
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_fs_no",
+  "key": "pb_no",
   "item": {
-    "name": "Float switch NO (NFPA)",
-    "key": "nfpa_fs_no",
+    "name": "Push button NO (NFPA)",
+    "key": "pb_no",
     "library": "",
-    "letter": "B",
-    "class": "level_sensor",
+    "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -52,30 +52,23 @@
       },
       {
         "Line": {
-          "a": {"x": 0.5, "y": 2},
-          "b": {"x": -2, "y": -2.4},
+          "a": {"x": -2, "y": -3.2},
+          "b": {"x": -2, "y": 3.2},
           "dashed": false
         }
       },
       {
         "Line": {
-          "a": {"x": -0.8, "y": -0.2},
-          "b": {"x": -3.5, "y": -0.2},
+          "a": {"x": -2, "y": 0},
+          "b": {"x": -4.5, "y": 0},
           "dashed": false
         }
       },
       {
         "Line": {
-          "a": {"x": -3.5, "y": -0.2},
-          "b": {"x": -3.5, "y": 1.5},
+          "a": {"x": -4.5, "y": -1.5},
+          "b": {"x": -4.5, "y": 1.5},
           "dashed": false
-        }
-      },
-      {
-        "Circle": {
-          "c": {"x": -3.5, "y": 2.5},
-          "r": 1,
-          "fill": false
         }
       }
     ],
@@ -90,6 +83,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "PushbuttonNo"
   }
 }

@@ -1,16 +1,16 @@
 {
-  "id": "596635a63e65693ede1657482f0bcc99",
-  "name": "Selector switch (NFPA)",
+  "id": "5729f7af3ef8a69b65ebfdb5b9308257",
+  "name": "Float switch NO (NFPA)",
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_ss",
+  "key": "level_no",
   "item": {
-    "name": "Selector switch (NFPA)",
-    "key": "nfpa_ss",
+    "name": "Float switch NO (NFPA)",
+    "key": "level_no",
     "library": "",
-    "letter": "S",
-    "class": "manual_switch",
+    "letter": "B",
+    "class": "level_sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -59,16 +59,23 @@
       },
       {
         "Line": {
-          "a": {"x": -1, "y": -0.4},
-          "b": {"x": -4, "y": -0.4},
+          "a": {"x": -0.8, "y": -0.2},
+          "b": {"x": -3.5, "y": -0.2},
           "dashed": false
         }
       },
       {
         "Line": {
-          "a": {"x": -4, "y": -0.4},
-          "b": {"x": -5, "y": -1.8},
+          "a": {"x": -3.5, "y": -0.2},
+          "b": {"x": -3.5, "y": 1.5},
           "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -3.5, "y": 2.5},
+          "r": 1,
+          "fill": false
         }
       }
     ],
@@ -83,7 +90,6 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa",
-    "function_kind": "SwitchNo"
+    "category": "nfpa"
   }
 }

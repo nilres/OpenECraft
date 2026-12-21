@@ -1,8 +1,13 @@
 //! The shipped symbols (roadmap 3.32): one library file per symbol in
 //! `library/<standard>/symbol/` of this crate, in the shape a project folder writes a symbol
 //! (`openecraft_core::storage::library`: the envelope with the `UserSymbol` as its item), in
-//! the order of `library/<standard>/symbol.order.json`. `build.rs` embeds them; the national
-//! sets are still drawn from the IEC symbols ([`national`]).
+//! the order of `library/<standard>/symbol.order.json`. `build.rs` embeds them.
+//!
+//! A standard can hold another drawing of a key an earlier standard has (`nfpa/symbol/coil`,
+//! `ch/symbol/term`): [`super::library`] has the first drawing of every key in the order of
+//! [`STANDARDS`] and the aliases of the national sets and of NFPA ([`national`]); every
+//! drawing is found by its standard and key ([`drawing`]), which is how a project's list of
+//! standards resolves a key (`symlib::SymbolStandards`).
 
 use super::{national, SymbolDef};
 use crate::symlib::{to_def, UserSymbol};
@@ -16,8 +21,9 @@ type Folder = (&'static str, &'static str, &'static [(&'static str, &'static str
 
 pub(super) const FILES: &[Folder] = include!(concat!(env!("OUT_DIR"), "/symbols.rs"));
 
-/// The order of the shipped standards in [`super::library`]; a folder not named comes last.
-const STANDARDS: [&str; 3] = ["iec", "nfpa", "general"];
+/// The order of the shipped standards: a key without a list of standards resolves from the
+/// first that has it. A folder not named comes last.
+pub const STANDARDS: [&str; 4] = ["iec", "nfpa", "ch", "general"];
 
 /// The fields of a library file the shipped symbols use.
 #[derive(Deserialize)]
@@ -29,6 +35,10 @@ struct File {
 
 pub(super) struct Shipped {
     pub(super) defs: Vec<SymbolDef>,
+    /// The index of every key of `defs`.
+    index: HashMap<&'static str, usize>,
+    /// Every drawing by standard and key, the standards in the order of [`STANDARDS`].
+    drawings: Vec<(&'static str, HashMap<&'static str, SymbolDef>)>,
     kinds: HashMap<&'static str, FnKind>,
     classes: HashMap<&'static str, &'static str>,
     latching: HashSet<&'static str>,
@@ -66,25 +76,66 @@ fn files(all: &[Folder]) -> Vec<(&'static str, &'static str, &'static str)> {
 }
 
 fn load(all: &[Folder]) -> Shipped {
-    let mut shipped = Shipped { defs: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
+    let mut shipped = Shipped { defs: Vec::new(), index: HashMap::new(), drawings: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
     for (folder, stem, text) in files(all) {
         let (standard, item) = read_file(text).unwrap_or_else(|e| panic!("library/{folder}/symbol/{stem}.json: {e}"));
         assert_eq!(standard, folder, "library/{folder}/symbol/{stem}.json names another standard");
         let def = to_def(&item);
+        if shipped.drawings.last().is_none_or(|d| d.0 != folder) {
+            shipped.drawings.push((folder, HashMap::new()));
+        }
+        let previous = shipped.drawings.last_mut().expect("standard").1.insert(def.key, def.clone());
+        assert!(previous.is_none(), "library/{folder}/symbol/{stem}.json: a second drawing of {} in {folder}", def.key);
+        // The first drawing of a key is the one without a list of standards; a later one is
+        // found by its standard, and by its alias if it has one.
+        let key = match shipped.index.contains_key(def.key) {
+            false => def.key,
+            true => match national::nfpa_alias(def.key).filter(|_| folder == "nfpa") {
+                Some(alias) => alias,
+                None => continue,
+            },
+        };
         if let Some(kind) = item.function_kind {
             // A 4-pole main switch is written as a 3-pole one and told by its connection points.
-            shipped.kinds.insert(def.key, kind.for_points(item.pins.iter().map(|pin| pin.label.as_str())));
+            shipped.kinds.insert(key, kind.for_points(item.pins.iter().map(|pin| pin.label.as_str())));
         }
         if !item.class.is_empty() {
-            shipped.classes.insert(def.key, Box::leak(item.class.clone().into_boxed_str()));
+            shipped.classes.insert(key, Box::leak(item.class.clone().into_boxed_str()));
         }
         if item.latching {
-            shipped.latching.insert(def.key);
+            shipped.latching.insert(key);
         }
-        shipped.defs.push(def);
+        shipped.index.insert(key, shipped.defs.len());
+        shipped.defs.push(SymbolDef { key, ..def });
     }
-    national::add(&mut shipped.defs);
+    let drawings = &shipped.drawings;
+    national::add(&mut shipped.defs, |standard, key| drawings.iter().find(|d| d.0 == standard).and_then(|d| d.1.get(key)).cloned());
+    for (i, def) in shipped.defs.iter().enumerate() {
+        shipped.index.entry(def.key).or_insert(i);
+    }
     shipped
+}
+
+/// The shipped symbol `key`: its first drawing in the order of [`STANDARDS`], or an alias.
+pub(super) fn builtin(key: &str) -> Option<&'static SymbolDef> {
+    let shipped = get();
+    shipped.index.get(key).map(|&i| &shipped.defs[i])
+}
+
+/// The drawing of `key` in the shipped standard `standard`, with the standard's name.
+pub fn drawing(standard: &str, key: &str) -> Option<(&'static str, &'static SymbolDef)> {
+    let (name, drawings) = get().drawings.iter().find(|d| d.0 == standard)?;
+    drawings.get(key).map(|def| (*name, def))
+}
+
+/// The shipped standards with a drawing of `key`, in the order of [`STANDARDS`].
+pub fn standards_of(key: &str) -> Vec<&'static str> {
+    get().drawings.iter().filter(|d| d.1.contains_key(key)).map(|d| d.0).collect()
+}
+
+/// Whether the shipped standard `standard` holds any symbol.
+pub fn holds(standard: &str) -> bool {
+    get().drawings.iter().any(|d| d.0 == standard && !d.1.is_empty())
 }
 
 /// Function kind of a shipped symbol (parts and function templates).

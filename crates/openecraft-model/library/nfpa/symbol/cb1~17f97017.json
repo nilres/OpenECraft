@@ -4,10 +4,10 @@
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_cb1",
+  "key": "cb1",
   "item": {
     "name": "Circuit breaker 1-pole (NFPA)",
-    "key": "nfpa_cb1",
+    "key": "cb1",
     "library": "",
     "letter": "Q",
     "class": "circuit_breaker",

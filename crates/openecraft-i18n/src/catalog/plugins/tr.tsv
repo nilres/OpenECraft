@@ -570,7 +570,6 @@ Key figures of the project and a list of its device tags	Projenin temel gösterg
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projenin temel göstergeleri: sayfalar, semboller, teller, cihazlar, parçalar, kablolar ve kontrol sonuçları
 Key of a project symbol (list_symbols)	Bir proje sembolünün anahtarı (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Sayfaları bu tipi alabilecek yerleşik tipin anahtarı (list_page_types)
-Key of the item: its name; project for the plot style table	Öğenin anahtarı: adı; çizim stili tablosu için project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Döşenen öğenin anahtarı: kablo etiketi, tüp için hose:nereden|nereye, tel için nereden|nereye
 Key of the type	Tipin anahtarı
 Key of the type (list_page_types)	Tipin anahtarı (list_page_types)
@@ -581,7 +580,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Kartın KiCad net listesi (.net dosyasının içeriği)
 KiCad symbol library: the content of a .kicad_sym	KiCad sembol kütüphanesi (.kicad_sym dosyasının içeriği)
 Kind of furniture: desk, shelf, partition or machine	Mobilya türü: desk, shelf, partition veya machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Bir standardın içerebileceği kütüphane öğesi türü: plot_frame, macro, page_template veya plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	Bir standardın içerebileceği kütüphane öğesi türü: plot_frame, macro, page_template, plot_style_table veya symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes tarafından adlandırıldığı şekliyle kütüphane öğesi türü, ör. symbol, function_definition, part, plot_frame (bir makro kütüphanesi dosyasındaki makroların numaraları: list_macros)
 Kind: machining, punching or busbar	Tür: machining, punching veya busbar
 Known length of the cable in m (taken instead of the 3D route)	Kablonun m cinsinden bilinen uzunluğu (3D güzergah yerine kullanılır)

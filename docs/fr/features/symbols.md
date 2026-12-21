@@ -64,6 +64,22 @@ champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fon
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+
+La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
+(commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`
+en tête, chaque borne est dessinée carrée ; avec `nfpa`, les bobines, contacts,
+boutons-poussoirs, interrupteurs, disjoncteurs, fusibles, voyants et vannes prennent leurs
+dessins NFPA. Les symboles placés restent tels quels et leurs points de connexion ne
+bougent pas. Un symbole que la liste ne dessine pas est dessiné comme le dessine IEC, et
+la vérification *Éléments de normes plus bas dans la liste* le nomme ;
+`pin_library_item --kind symbol` garde un symbole dans une autre norme. GB, GOST et JIS
+dessinent comme IEC ; leurs lettres d'appareil sont les schémas de codes lettres
+GB/T 7159, GOST 2.710 et JIS C 0401. Le centre d'insertion ne propose plus les anciennes
+clés des jeux nationaux et des symboles NFPA ayant un jumeau IEC (`gb_coil_km`,
+`ch_term`, `nfpa_no`) : les pages qui les placent sont dessinées comme avant, et
+`adopt_standard_keys` les réécrit en clés IEC et met leur norme en tête, tant que le
+projet n'utilise qu'un seul jeu et que rien ne serait dessiné autrement.
+
 **Modifier le symbole** dans le menu contextuel d'un symbole placé ou, pour le symbole
 sélectionné, sous *Données de base › Symboles* ouvre l'éditeur de
 symboles sur sa définition ; une modification de celui-ci vaut pour chaque placement du

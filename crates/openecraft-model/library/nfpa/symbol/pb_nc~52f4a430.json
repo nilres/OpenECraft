@@ -1,13 +1,13 @@
 {
-  "id": "a0a171f6f7b906a639de5f71ea149b00",
-  "name": "Push button NO (NFPA)",
+  "id": "bf0b6adad8769c6ecc7c123257e87fe7",
+  "name": "Push button NC (NFPA)",
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_pb_no",
+  "key": "pb_nc",
   "item": {
-    "name": "Push button NO (NFPA)",
-    "key": "nfpa_pb_no",
+    "name": "Push button NC (NFPA)",
+    "key": "pb_nc",
     "library": "",
     "letter": "S",
     "class": "manual_switch",
@@ -52,14 +52,14 @@
       },
       {
         "Line": {
-          "a": {"x": -2, "y": -3.2},
-          "b": {"x": -2, "y": 3.2},
+          "a": {"x": 0.6, "y": -3.2},
+          "b": {"x": 0.6, "y": 3.2},
           "dashed": false
         }
       },
       {
         "Line": {
-          "a": {"x": -2, "y": 0},
+          "a": {"x": 0.6, "y": 0},
           "b": {"x": -4.5, "y": 0},
           "dashed": false
         }
@@ -75,15 +75,15 @@
     "pins": [
       {
         "pos": {"x": 0, "y": -4},
-        "label": "13"
+        "label": "11"
       },
       {
         "pos": {"x": 0, "y": 4},
-        "label": "14"
+        "label": "12"
       }
     ],
     "bridges": [],
     "category": "nfpa",
-    "function_kind": "PushbuttonNo"
+    "function_kind": "PushbuttonNc"
   }
 }

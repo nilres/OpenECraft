@@ -644,6 +644,9 @@ Device group {}: {} devices on {} places	Gerätegruppe {}: {} Geräte auf {} Pl�
 Device group {}: {} is not a fluid device	Gerätegruppe {}: {} ist kein Fluidgerät	Groupe d'appareils {} : {} n'est pas un appareil fluidique	Grupo de dispositivos {}: {} no es un dispositivo de fluidos
 Device group {}: {} is not a valve	Gerätegruppe {}: {} ist kein Ventil	Groupe d'appareils {} : {} n'est pas un distributeur	Grupo de dispositivos {}: {} no es una válvula
 Device group {}: {} is not in the schematic	Gerätegruppe {}: {} ist nicht im Schaltplan	Groupe d'appareils {} : {} n'est pas dans le schéma	Grupo de dispositivos {}: {} no está en el esquema
+Device letters of the Chinese standard, as the GB symbols carry them: -KA1 relay, -KM1 contactor, -QF1 circuit breaker, -SB1 push button	Kennbuchstaben der chinesischen Norm, wie die GB-Symbole sie tragen: -KA1 Relais, -KM1 Schütz, -QF1 Leistungsschalter, -SB1 Taster	Lettres repères de la norme chinoise, telles que les portent les symboles GB : -KA1 relais, -KM1 contacteur, -QF1 disjoncteur, -SB1 bouton-poussoir	Letras de dispositivo de la norma china, como las llevan los símbolos GB: -KA1 relé, -KM1 contactor, -QF1 interruptor automático, -SB1 pulsador
+Device letters of the ESKD, as the GOST symbols carry them: -K1 relay, -KM1 contactor, -KK1 thermal relay, -SB1 push button	Kennbuchstaben der ESKD, wie die GOST-Symbole sie tragen: -K1 Relais, -KM1 Schütz, -KK1 Thermorelais, -SB1 Taster	Lettres repères de l'ESKD, telles que les portent les symboles GOST : -K1 relais, -KM1 contacteur, -KK1 relais thermique, -SB1 bouton-poussoir	Letras de dispositivo de la ESKD, como las llevan los símbolos GOST: -K1 relé, -KM1 contactor, -KK1 relé térmico, -SB1 pulsador
+Device letters of the Japanese standard, as the JIS symbols carry them: -R1 relay, -MC1 contactor, -MCCB1 circuit breaker, -PBS1 push button	Kennbuchstaben der japanischen Norm, wie die JIS-Symbole sie tragen: -R1 Relais, -MC1 Schütz, -MCCB1 Leistungsschalter, -PBS1 Taster	Lettres repères de la norme japonaise, telles que les portent les symboles JIS : -R1 relais, -MC1 contacteur, -MCCB1 disjoncteur, -PBS1 bouton-poussoir	Letras de dispositivo de la norma japonesa, como las llevan los símbolos JIS: -R1 relé, -MC1 contactor, -MCCB1 interruptor automático, -PBS1 pulsador
 Device list	Betriebsmittelliste	Liste des appareils	Lista de dispositivos
 Device list (.csv): tag, ID, description, part	Betriebsmittelliste (.csv): BMK, ID, Beschreibung, Artikelnummer	Liste d'appareils (.csv) : repère, ID, description, article	Lista de dispositivos (.csv): designación, ID, descripción, artículo
 Device list (CSV): tag, ID, description, part	Geräteliste (CSV): BMK, ID, Beschreibung, Artikel	Liste des appareils (CSV) : repère, ID, description, article	Lista de equipos (CSV): identificador, ID, descripción, artículo
@@ -972,7 +975,9 @@ Fuse, LV HBC, 1-pole	NH-Sicherung 1-polig	Fusible BT HPC, 1 pôle	Fusible BT APR
 Fuse, LV HBC, 2-pole	NH-Sicherung 2-polig	Fusible BT HPC, 2 pôles	Fusible BT APR, 2 polos
 Fuse, LV HBC, 3-pole	NH-Sicherung 3-polig	Fusible BT HPC, 3 pôles	Fusible BT APR, 3 polos
 GB (GB/T 4728)	GB (GB/T 4728)	GB (GB/T 4728)	GB (GB/T 4728)
+GB/T 7159 (China)	GB/T 7159 (China)	GB/T 7159 (Chine)	GB/T 7159 (China)
 GOST (ESKD)	GOST (ESKD)	GOST (ESKD)	GOST (ESKD)
+GOST 2.710 (Russia and the CIS)	GOST 2.710 (Russland und GUS)	GOST 2.710 (Russie et CEI)	GOST 2.710 (Rusia y la CEI)
 GTIN	GTIN	GTIN	GTIN
 Gable roof	Satteldach	Toit à deux pans	Cubierta a dos aguas
 Galvanometer	Galvanometer	Galvanomètre	Galvanómetro
@@ -1211,6 +1216,7 @@ Item ID	Teile-ID	ID d'article	ID de artículo
 Items	Elemente	Éléments	Elementos
 Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
+JIS C 0401 (Japan)	JIS C 0401 (Japan)	JIS C 0401 (Japon)	JIS C 0401 (Japón)
 Joule	Joule	Joule	Julio
 Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
@@ -2510,6 +2516,7 @@ Switches, pushbuttons	Schalter, Taster	Interrupteurs, boutons-poussoirs	Interrup
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
+Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symbol {} wird wie in der Norm {} gezeichnet, die in der Liste der Symbole nach {} kommt oder nicht in ihr steht	Le symbole {} est dessiné comme dans la norme {}, qui vient après {} dans la liste des symboles ou n'y figure pas	El símbolo {} se dibuja como en la norma {}, que va después de {} en la lista de símbolos o no está en ella
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbole als einzelne Linien und Texte statt als Blöcke mit ihren Betriebsmittelkennzeichen und Anschlüssen als Attributen	Symboles en lignes et textes isolés au lieu de blocs avec leurs repères d'appareil et points de connexion comme attributs	Símbolos como líneas y textos sueltos en lugar de bloques con sus designaciones de dispositivo y puntos de conexión como atributos
 Symbols bound to the device of their tag	Symbole an das Betriebsmittel ihres Kennzeichens gebunden	Symboles liés à l'appareil de leur repère	Símbolos vinculados al aparato de su designación
 Syntax error in the formula at {}	Syntaxfehler in der Formel bei {}	Erreur de syntaxe dans la formule à {}	Error de sintaxis en la fórmula en {}
@@ -2519,6 +2526,7 @@ TN system	TN-System	schéma TN	esquema TN
 TT system	TT-System	schéma TT	esquema TT
 Tabloid landscape	Tabloid quer	Tabloid paysage	Tabloid horizontal
 Tachometer	Drehzahlmesser	Tachymètre	Tacómetro
+Taking the keys of the standard {} would change the drawing of {}	Die Schlüssel der Norm {} zu übernehmen würde die Zeichnung von {} ändern	Reprendre les clés de la norme {} changerait le dessin de {}	Adoptar las claves de la norma {} cambiaría el dibujo de {}
 Tank	Tank	Réservoir	Depósito
 Tanks	Behälter	Réservoirs	Depósitos
 Tap	Gewindebohrer	Taraud	Macho de roscar
@@ -2745,6 +2753,7 @@ The project is in the older file format {}: upgrade it first	Das Projekt liegt i
 The project name must not contain these characters: {}	Der Projektname darf diese Zeichen nicht enthalten: {}	Le nom du projet ne doit pas contenir ces caractères : {}	El nombre del proyecto no debe contener estos caracteres: {}
 The project name must not end in a dot or a space	Der Projektname darf nicht auf einen Punkt oder ein Leerzeichen enden	Le nom du projet ne doit pas se terminer par un point ou une espace	El nombre del proyecto no debe terminar en un punto o un espacio
 The project name must not start with a dot	Der Projektname darf nicht mit einem Punkt beginnen	Le nom du projet ne doit pas commencer par un point	El nombre del proyecto no debe empezar por un punto
+The project places old keys of several standards: {}	Das Projekt setzt alte Schlüssel mehrerer Normen: {}	Le projet place d'anciennes clés de plusieurs normes : {}	El proyecto coloca claves antiguas de varias normas: {}
 The project was written by a newer version (file layout {})	Das Projekt wurde von einer neueren Version geschrieben (Dateilayout {})	Le projet a été écrit par une version plus récente (structure de fichiers {})	El proyecto fue escrito por una versión más reciente (estructura de archivos {})
 The property needs a name	Die Eigenschaft braucht einen Namen	La propriété a besoin d'un nom	La propiedad necesita un nombre
 The property {} that the format reads was removed	Die Eigenschaft {}, die das Format liest, wurde entfernt	La propriété {} que lit le format a été supprimée	La propiedad {} que lee el formato fue eliminada

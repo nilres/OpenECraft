@@ -16,8 +16,8 @@ pub mod national;
 mod shipped;
 #[cfg(any(test, feature = "tables"))]
 pub mod tables;
-pub use national::iec_equivalent;
-pub use shipped::{iec_kind, read_file, shipped_class};
+pub use national::{alias, iec_equivalent};
+pub use shipped::{drawing, holds, iec_kind, read_file, shipped_class, standards_of, STANDARDS};
 
 /// A hand-operated switch that stays in its position until it is operated again
 /// (detent, turning or a key to reset it); a push button returns when it is let go.
@@ -2449,16 +2449,18 @@ fn build_library() -> Vec<SymbolDef> {
     v
 }
 
-/// Built-in symbols: the shipped symbol files ([`shipped`]) and the national sets drawn
-/// like them.
+/// Built-in symbols: the shipped symbol files ([`shipped`]), each key once in the first
+/// standard that draws it, and the aliases of the national sets and of NFPA
+/// ([`national::alias`]).
 pub fn library() -> &'static [SymbolDef] {
     &shipped::get().defs
 }
 
-/// A built-in symbol. User symbols of a project are found with
-/// [`Project::symbol`](crate::model::Project::symbol), which looks here first.
+/// A built-in symbol as a project without a list of standards draws it. User symbols of a
+/// project and the drawings of its standards are found with
+/// [`Project::symbol`](crate::model::Project::symbol).
 pub fn builtin(key: &str) -> Option<&'static SymbolDef> {
-    library().iter().find(|d| d.key == key)
+    shipped::builtin(key)
 }
 
 /// A symbol definition: a built-in one or a user symbol of a project (shared with

@@ -165,7 +165,21 @@ fn searching_a_node_title_lists_its_symbols() {
     }
     let center = InsertCenter { query: openecraft_core::symbols::Category::Nfpa.title().into(), ..Default::default() };
     let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
-    assert!(found.contains(&Entry::Symbol("nfpa_no".into())));
+    assert!(found.contains(&Entry::Symbol("nfpa_ol".into())), "an NFPA symbol without an IEC twin keeps its key");
+    assert!(!found.contains(&Entry::Symbol("nfpa_no".into())), "an alias is not offered");
+}
+
+/// The old keys of the national sets and of NFPA are not offered (roadmap 3.32); the project's
+/// standards draw the IEC keys.
+#[test]
+fn the_aliases_of_the_standards_are_not_offered() {
+    let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &InsertCenter::default()).iter().flat_map(entries).collect();
+    for alias in ["gb_coil_km", "gost_no", "jis_lamp", "ch_term", "nfpa_no"] {
+        assert!(!found.contains(&Entry::Symbol(alias.into())), "{alias}");
+    }
+    for key in ["coil", "term", "no", "nfpa_ol"] {
+        assert!(found.contains(&Entry::Symbol(key.into())), "{key}");
+    }
 }
 
 /// The single-line symbols of overview pages have a node of their own, closed at first.
@@ -256,7 +270,7 @@ fn favorite_keys_still_resolve() {
     let prj = user_project();
     let nodes = symbol_tree(&prj, &no_parts(), &InsertCenter::default());
     let all: Vec<Entry> = nodes.iter().flat_map(entries).collect();
-    assert!(all.len() > 500);
+    assert!(all.len() > 400);
     for e in &all {
         assert_eq!(Entry::from_key(&e.key()).as_ref(), Some(e));
         let Entry::Symbol(k) = e else { panic!("{e:?}") };

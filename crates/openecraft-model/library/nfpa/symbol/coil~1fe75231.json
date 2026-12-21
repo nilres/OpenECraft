@@ -4,10 +4,10 @@
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_coil",
+  "key": "coil",
   "item": {
     "name": "Relay coil (NFPA)",
-    "key": "nfpa_coil",
+    "key": "coil",
     "library": "",
     "letter": "K",
     "class": "relay",

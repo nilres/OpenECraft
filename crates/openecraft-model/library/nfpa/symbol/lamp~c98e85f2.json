@@ -4,10 +4,10 @@
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_lamp",
+  "key": "lamp",
   "item": {
     "name": "Pilot light (NFPA)",
-    "key": "nfpa_lamp",
+    "key": "lamp",
     "library": "",
     "letter": "P",
     "class": "signal_lamp",

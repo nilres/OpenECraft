@@ -27,6 +27,22 @@ pub fn standard(def: &SymbolDef) -> &'static str {
     }
 }
 
+/// The library files the tables give: standard, key of the file and the symbol of the tables.
+/// Every symbol of [`reference`] is in the folder of its [`standard`], an NFPA symbol with an
+/// IEC twin ([`national::NFPA`]) under the twin's key; then the Swiss set ([`national::CH`]),
+/// square, in `ch` under the keys of the IEC terminals. The ID of a file of `iec` and
+/// `general` is derived from its key, that of another standard from the key of the tables.
+pub fn files() -> Vec<(&'static str, &'static str, SymbolDef)> {
+    let mut out: Vec<(&'static str, &'static str, SymbolDef)> =
+        reference().iter().map(|def| (standard(def), national::NFPA.iter().find(|e| e.0 == def.key).map_or(def.key, |e| e.1), def.clone())).collect();
+    let mut national = reference().to_vec();
+    national::add_from_tables(&mut national);
+    for &(key, iec, _, _) in national::CH {
+        out.push(("ch", iec, national.iter().find(|d| d.key == key).expect("the Swiss set").clone()));
+    }
+    out
+}
+
 /// A symbol of the tables as the item of its library file; the generator in `openecraft-core`
 /// adds the function kind and the class of the key tables (`parts::kind_by_key`,
 /// `letter_codes::class_by_key`).

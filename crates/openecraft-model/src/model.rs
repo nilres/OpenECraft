@@ -4019,7 +4019,8 @@ pub fn is_left(a: &Anchor) -> bool {
 }
 
 impl Project {
-    /// A symbol this project can place: a built-in one or one of its user symbols.
+    /// A symbol this project can place: a built-in one, drawn as the project's standards
+    /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
         self.symbol_table().get(key)
     }
@@ -4027,7 +4028,7 @@ impl Project {
     /// The symbols this project can place, as a snapshot that does not borrow the
     /// project (for loops that change it).
     pub fn symbol_table(&self) -> crate::symlib::Symbols {
-        self.symbol_cache.table(&self.symbols)
+        self.symbol_cache.table(&self.symbols, &self.standards)
     }
 
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0

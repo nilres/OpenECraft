@@ -223,7 +223,9 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
 /// templates are copied where they are used; the plot style table has one key, so the first
 /// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
-    (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect()
+    let frames = (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string()));
+    let symbols = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.sym.starts_with(openecraft_core::symlib::PREFIX)).map(|s| ("symbol", s.sym.clone()));
+    frames.chain(symbols).collect()
 }
 
 /// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
@@ -326,12 +328,15 @@ fn quoted(text: &str) -> String {
 }
 
 /// Library items the project uses (`used`) taken from a standard further down the list than
-/// the first that has their kind (roadmap 3.6): an IEC plot frame in an NFPA project.
+/// the first that has their kind (roadmap 3.6): an IEC plot frame or symbol in an NFPA project.
 fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static str, String)>) -> Vec<Issue> {
     use openecraft_core::issue;
     prj.lower_standard_items(used)
         .into_iter()
-        .map(|l| issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first))
+        .map(|l| match l.kind {
+            "symbol" => issue!(Severity::Warning, None, "Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it", l.key, l.standard, l.first),
+            _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+        })
         .collect()
 }
 

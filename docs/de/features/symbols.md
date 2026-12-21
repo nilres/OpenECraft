@@ -59,6 +59,22 @@ Klemmenleisten, Nummerierung und Berichten wie die IEC-Klemmen. Eigene Symbole w
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+
+Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
+werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
+wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,
+Schalter, Leistungsschalter, Sicherungen, Leuchten und Ventile ihre NFPA-Zeichnungen. Die
+platzierten Symbole bleiben, wie sie sind, und ihre Anschlusspunkte verschieben sich nicht.
+Ein Symbol, das die Liste nicht zeichnet, wird gezeichnet, wie IEC es zeichnet, und die
+Prüfung *Elemente aus Normen weiter unten in der Liste* nennt es;
+`pin_library_item --kind symbol` hält ein Symbol in einer anderen Norm. GB, GOST und JIS
+zeichnen wie IEC; ihre Kennbuchstaben sind die Schemata von Kennbuchstaben GB/T 7159,
+GOST 2.710 und JIS C 0401. Das Einfügezentrum bietet die alten Schlüssel der nationalen
+Sätze und der NFPA-Symbole mit IEC-Gegenstück (`gb_coil_km`, `ch_term`, `nfpa_no`) nicht
+mehr an: Seiten, die sie setzen, werden wie bisher gezeichnet, und `adopt_standard_keys`
+schreibt sie auf die IEC-Schlüssel um und stellt ihre Norm nach vorn, solange das Projekt
+nur einen Satz verwendet und nichts anders gezeichnet würde.
+
 **Symbol bearbeiten** im Kontextmenü eines platzierten Symbols oder, für das ausgewählte,
 unter *Stammdaten › Symbole* öffnet den Symboleditor mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im
 Projekt.

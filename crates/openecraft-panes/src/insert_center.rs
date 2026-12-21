@@ -155,7 +155,7 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     out
 }
 
-/// The built-in symbols the search finds, as the tree of their numbers of [`symbol_tree`], each followed by the
+/// The built-in symbols the search finds but the aliases, as the tree of their numbers of [`symbol_tree`], each followed by the
 /// symbols of `copies` that are copies of it ([`UserSymbol::based_on`](openecraft_core::symlib::UserSymbol::based_on)):
 /// the symbol editor offers the built-in ones to copy in the same places as the Insert center.
 pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::symlib::UserSymbol]) -> Vec<CatalogNode> {
@@ -170,7 +170,9 @@ pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::sym
     for u in copies.iter().filter(|u| !u.based_on.is_empty()) {
         based.entry(u.based_on.as_str()).or_default().push(u);
     }
-    for d in symbols::library() {
+    // The old keys of the national sets and of NFPA are not offered: a project draws the keys of
+    // IEC as its standards for symbols do (roadmap 3.32).
+    for d in symbols::library().iter().filter(|d| symbols::alias(d.key).is_none()) {
         let own = based.get(d.key).map_or(&[][..], Vec::as_slice);
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
         let set = symbol_set(d.category);

@@ -53,6 +53,21 @@ IEC terminals in strips, numbering and reports. Own symbols are drawn in the sym
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+
+The project's list of standards decides how the shipped symbols are drawn (command
+`set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every
+terminal is drawn square, with `nfpa` the coils, contacts, push buttons, switches,
+breakers, fuses, lamps and valves take their NFPA drawings. The placed symbols stay as
+they are, and their connection points do not move. A symbol the list does not draw is
+drawn as IEC draws it, and the check *Items from standards further down the list* names
+it; `pin_library_item --kind symbol` keeps one symbol in another standard. GB, GOST and
+JIS draw like IEC; their device letters are the letter-code schemes GB/T 7159, GOST 2.710
+and JIS C 0401. The Insert center no longer offers the old keys of the national sets and
+of the NFPA symbols with an IEC twin (`gb_coil_km`, `ch_term`, `nfpa_no`): pages that
+place them draw as before, and `adopt_standard_keys` rewrites them to the IEC keys and
+puts their standard first, as long as the project uses one set only and nothing would be
+drawn otherwise.
+
 **Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
 the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
 A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the

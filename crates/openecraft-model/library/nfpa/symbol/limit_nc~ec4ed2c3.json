@@ -1,13 +1,13 @@
 {
-  "id": "3c1c93421b4857f0386d8db7807e8a09",
-  "name": "Limit switch NO (NFPA)",
+  "id": "6a5ec61544cd8cb662ad846f0c7592df",
+  "name": "Limit switch NC (NFPA)",
   "format": 1,
   "kind": "symbol",
   "standard": "nfpa",
-  "key": "nfpa_ls_no",
+  "key": "limit_nc",
   "item": {
-    "name": "Limit switch NO (NFPA)",
-    "key": "nfpa_ls_no",
+    "name": "Limit switch NC (NFPA)",
+    "key": "limit_nc",
     "library": "",
     "letter": "B",
     "class": "position_switch",
@@ -53,16 +53,16 @@
       {
         "Line": {
           "a": {"x": 0.5, "y": 2},
-          "b": {"x": -2, "y": -2.4},
+          "b": {"x": 1, "y": -3.2},
           "dashed": false
         }
       },
       {
         "Poly": {
           "pts": [
-            {"x": -1.2, "y": -1},
-            {"x": -2.6, "y": -0.4},
-            {"x": -0.9, "y": 0}
+            {"x": 0.8, "y": -0.6},
+            {"x": -0.6, "y": -0.2},
+            {"x": 0.7, "y": 0.4}
           ],
           "closed": true,
           "fill": false
@@ -72,15 +72,15 @@
     "pins": [
       {
         "pos": {"x": 0, "y": -4},
-        "label": "13"
+        "label": "11"
       },
       {
         "pos": {"x": 0, "y": 4},
-        "label": "14"
+        "label": "12"
       }
     ],
     "bridges": [],
     "category": "nfpa",
-    "function_kind": "Sensor"
+    "function_kind": "SensorNc"
   }
 }

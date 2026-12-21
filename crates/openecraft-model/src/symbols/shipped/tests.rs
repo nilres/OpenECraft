@@ -4,7 +4,7 @@ use crate::symbols::{library, tables};
 /// The tables with the national sets, as `library()` built them before the files.
 fn tables_with_national_sets() -> Vec<SymbolDef> {
     let mut v = tables::reference().to_vec();
-    national::add(&mut v);
+    national::add_from_tables(&mut v);
     v
 }
 
@@ -76,8 +76,31 @@ fn a_symbol_file_without_an_entry_in_the_order_file_is_read_after_the_listed_one
     let files: &'static [(&str, &str)] = Box::leak(files.into_boxed_slice());
     let all: Vec<Folder> = FILES.iter().map(|f| if f.0 == "general" { ("general", order, files) } else { *f }).collect();
     let shipped = load(&all);
-    let read = all.iter().map(|f| f.2.len()).sum::<usize>();
+    // The last of the files, before the national sets; the Swiss drawings of IEC keys are
+    // found by their standard only.
+    let read = all.iter().filter(|f| f.0 != "ch").map(|f| f.2.len()).sum::<usize>() - national::NFPA.len();
     assert_eq!(shipped.defs[read - 1].key, "acme_lamp", "the last of the files");
     let want = format!("{:?}", to_def(&source)).replacen(&format!("key: {:?}", source.key), "key: \"acme_lamp\"", 1);
     assert_eq!(format!("{:?}", shipped.defs[read - 1]), want);
+}
+
+/// The standards `nfpa` and `ch` hold other drawings of IEC keys (roadmap 3.32 PR 3): found by
+/// their standard, and by the old key as an alias; without a list a key draws as IEC.
+#[test]
+fn other_standards_hold_other_drawings_of_the_iec_keys() {
+    for &(old, key) in national::NFPA {
+        let (standard, nfpa) = drawing("nfpa", key).unwrap_or_else(|| panic!("{key}"));
+        assert_eq!(standard, "nfpa");
+        assert_eq!(format!("{:?}", SymbolDef { key: old, ..nfpa.clone() }), format!("{:?}", super::super::builtin(old).unwrap()), "{old}");
+        assert_eq!(super::super::builtin(key).unwrap().prims, drawing("iec", key).unwrap().1.prims, "{key} draws as IEC without a list");
+        assert_eq!(standards_of(key), ["iec", "nfpa"]);
+        assert_eq!(national::alias(old), Some(("nfpa", key)));
+    }
+    for &(old, key, _, _) in national::CH {
+        assert_eq!(drawing("ch", key).unwrap().1.prims, super::super::builtin(old).unwrap().prims, "{old}");
+        assert_eq!(national::alias(old), Some(("ch", key)));
+    }
+    assert_eq!(national::alias("gb_coil_km"), Some(("iec", "coil")));
+    assert!(national::alias("coil").is_none() && national::alias("nfpa_ol").is_none());
+    assert!(holds("ch") && !holds("acme"));
 }

@@ -1405,18 +1405,19 @@ fn the_shipped_symbols_are_the_tables_as_canonical_library_files() {
     };
     let mut want: BTreeMap<std::path::PathBuf, Vec<u8>> = BTreeMap::new();
     let mut orders: BTreeMap<&str, Vec<String>> = BTreeMap::new();
-    for def in tables::reference() {
-        let standard = tables::standard(def);
-        let stem = stem_of(def.key);
+    for (standard, key, def) in tables::files() {
+        let stem = stem_of(key);
         let path = root.join(standard).join("symbol").join(format!("{stem}.json"));
         // The IDs of `iec` and `general` are those a project file of the key gets; another standard's
-        // drawing of a key has an ID of its own.
-        let derived = if matches!(standard, "iec" | "general") { Project::derived_library_id("symbol", def.key) } else { Project::derived_standard_library_id(standard, "symbol", def.key) };
+        // drawing of a key has an ID of its own, derived from the key of the tables (`nfpa_no`), so
+        // that it stays when the drawing moves to the IEC key.
+        let derived = if matches!(standard, "iec" | "general") { Project::derived_library_id("symbol", key) } else { Project::derived_standard_library_id(standard, "symbol", def.key) };
         let id = written_id(&path).unwrap_or(derived);
-        let mut item = tables::item(def);
+        let mut item = tables::item(&def);
+        item.key = key.into();
         item.function_kind = crate::parts::kind_by_key(def.key).or(item.function_kind);
-        item.class = crate::letter_codes::class_by_key(def).unwrap_or_default().to_string();
-        let envelope = Envelope { format: VERSION, id, kind: "symbol".into(), standard: standard.into(), key: def.key.into(), name: def.name.into(), item };
+        item.class = crate::letter_codes::class_by_key(&def).unwrap_or_default().to_string();
+        let envelope = Envelope { format: VERSION, id, kind: "symbol".into(), standard: standard.into(), key: key.into(), name: def.name.into(), item };
         want.insert(path, crate::model::split_form(|| canonical(&envelope)).unwrap());
         orders.entry(standard).or_default().push(stem);
     }
@@ -1572,4 +1573,18 @@ fn every_shipped_symbol_file_is_canonical_and_named_by_its_key() {
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
     assert!(read > 400, "{read}");
+}
+
+/// An NFPA drawing moved to the key of its IEC twin (roadmap 3.32 PR 3) keeps the ID it had
+/// under its old key: what goes by ID (property arrangements, revision pins, library sync)
+/// still finds it.
+#[test]
+fn the_nfpa_drawings_under_iec_keys_keep_the_ids_of_their_old_keys() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library/nfpa/symbol");
+    for &(old, key) in crate::symbols::national::NFPA {
+        let bytes = std::fs::read(root.join(format!("{}.json", stem_of(key)))).unwrap_or_else(|e| panic!("{key}: {e}"));
+        let envelope: Envelope<Value> = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!((envelope.key.as_str(), envelope.id), (key, Project::derived_standard_library_id("nfpa", "symbol", old)), "{old}");
+        assert!(!root.join(format!("{}.json", stem_of(old))).exists(), "{old} has one file only");
+    }
 }
