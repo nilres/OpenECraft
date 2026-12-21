@@ -262,6 +262,8 @@ fn symbols_are_listed_pinned_and_resolved_through_the_standards() {
 
 #[test]
 fn adopting_the_keys_of_a_standard_is_a_command() {
+    let (p, _) = crate::builtin::step_testing::setup();
+    assert!(crate::builtin::TYPED.contains(&"adopt_standard_keys") && p.command("adopt_standard_keys").unwrap().ctx.is_some());
     let mut s = demo_session();
     run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "ch_term", "x": 380, "y": 240 })).unwrap();
     let plain = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term");
