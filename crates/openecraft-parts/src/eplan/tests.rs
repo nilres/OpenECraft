@@ -64,7 +64,7 @@ fn parts_and_variants_are_read() {
     assert_eq!(parts[1].number, "PXC.UT2,5-BU");
     assert_eq!(parts[1].description, "Feed-through terminal, blue");
     assert_eq!(parts[2].description, "Feed-through terminal", "variants take what they do not set from the part");
-    assert_eq!((parts[1].variant_of.as_str(), parts[2].variant_of.as_str()), ("", "PXC.UT2,5-BU"), "the further variant is one of the first");
+    assert!(parts.iter().all(|p| p.variant_of.is_empty()), "every variant is a whole part");
     assert!(from_eplan_xml("<partsmanagement/>").is_err());
     // The generic import recognises the format.
     assert_eq!(crate::import(SAMPLE).unwrap().len(), 3);
@@ -452,19 +452,79 @@ const VARIANTS: &str = r#"<partsmanagement>
 </partsmanagement>"#;
 
 #[test]
-fn variants_of_one_part_number_become_part_variants() {
+fn variants_of_one_part_number_get_numbers_of_their_own() {
     let parts = from_eplan_xml(VARIANTS).unwrap();
     let numbers: Vec<&str> = parts.iter().map(|p| p.number.as_str()).collect();
     assert_eq!(numbers, ["ACME.K1", "ACME.K1-V2"], "EPLAN writes the part number on the part only");
     let (first, second) = (&parts[0], &parts[1]);
     assert_eq!((first.variant_of.as_str(), first.description.as_str(), first.voltage.as_str()), ("", "Contactor", "24 V"));
-    // The further variant keeps only what differs and takes the rest from the first.
-    assert_eq!((second.variant_of.as_str(), second.voltage.as_str(), second.description.as_str(), second.width), ("ACME.K1", "230 V", "", 0.0));
-    let resolved = crate::variant::resolve(second, &|n| parts.iter().find(|p| p.number == n));
-    assert_eq!((resolved.description.as_str(), resolved.manufacturer.as_str(), resolved.width, resolved.voltage.as_str()), ("Contactor", "ACME", 45.0, "230 V"));
+    // Each variant is a whole part: what it shares with the first is its own too.
+    assert_eq!((second.variant_of.as_str(), second.voltage.as_str(), second.description.as_str(), second.manufacturer.as_str(), second.width), ("", "230 V", "Contactor", "ACME", 45.0));
+    // So the parts database finds it by the text of its part (search, facets, part tree).
+    assert!(second.matches_text("acme") && second.matches_text("contactor"));
     assert_eq!(variant_number("ACME.K1", "1"), "ACME.K1");
     assert_eq!(variant_number("ACME.K1", ""), "ACME.K1");
     assert_eq!(variant_number("ACME.K1", "2"), "ACME.K1-V2");
+}
+
+/// The numbers of the parts of a `<part>` with variants `variants` and an accessory naming
+/// `ACME.K1` variant `2`, with the number that accessory got.
+fn numbered(variants: &str) -> (Vec<String>, String) {
+    let xml = format!(r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_DESCR1="Contactor">{variants}</part><part P_ARTICLE_PARTNR="ACME.T"><accessoryposition partnr="ACME.K1" variant="2" necessary="1" pos="1"/></part></partsmanagement>"#);
+    let parts = from_eplan_xml(&xml).unwrap();
+    let accessory = parts.last().unwrap().required_accessories[0].clone();
+    (parts[..parts.len() - 1].iter().map(|p| p.number.clone()).collect(), accessory)
+}
+
+#[test]
+fn a_variant_is_numbered_by_its_id_and_accessories_find_that_number() {
+    // Listed 2 then 1: variant 1 keeps the part number wherever it is listed.
+    let (numbers, accessory) = numbered(r#"<variant P_ARTICLE_VARIANT="2"/><variant P_ARTICLE_VARIANT="1"/>"#);
+    assert_eq!((numbers, accessory.as_str()), (vec!["ACME.K1-V2".to_string(), "ACME.K1".to_string()], "ACME.K1-V2"));
+    // Ids 2 and 3: the first listed takes the part number, and a reference to variant 2 finds it.
+    let (numbers, accessory) = numbered(r#"<variant P_ARTICLE_VARIANT="2"/><variant P_ARTICLE_VARIANT="3"/>"#);
+    assert_eq!((numbers, accessory.as_str()), (vec!["ACME.K1".to_string(), "ACME.K1-V3".to_string()], "ACME.K1"));
+    // A variant with a number of its own keeps it; a reference by part and variant finds it.
+    let (numbers, accessory) = numbered(r#"<variant P_ARTICLE_VARIANT="1"/><variant P_ARTICLE_VARIANT="2" P_ARTICLE_PARTNR="ACME.K1-BLUE"/>"#);
+    assert_eq!((numbers, accessory.as_str()), (vec!["ACME.K1".to_string(), "ACME.K1-BLUE".to_string()], "ACME.K1-BLUE"));
+    // Two variants of one id get two numbers; the reference names the first.
+    let (numbers, accessory) = numbered(r#"<variant P_ARTICLE_VARIANT="1"/><variant P_ARTICLE_VARIANT="2"/><variant P_ARTICLE_VARIANT="2"/>"#);
+    assert_eq!((numbers, accessory.as_str()), (vec!["ACME.K1".to_string(), "ACME.K1-V2".to_string(), "ACME.K1-V2-3".to_string()], "ACME.K1-V2"));
+    // Variants without an id are counted from 1.
+    let (numbers, _) = numbered(r#"<variant/><variant/>"#);
+    assert_eq!(numbers, ["ACME.K1", "ACME.K1-V2"]);
+}
+
+#[test]
+fn a_variant_without_a_value_the_first_has_stays_without_it() {
+    let parts = from_eplan_xml(
+        r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1">
+  <variant P_ARTICLE_VARIANT="1" P_ARTICLE_WEIGHT="5" P_ARTICLE_DEPTH="40" P_ARTICLE_VOLTAGE="24 V"><accessoryposition partnr="ACME.SUP" necessary="1" pos="1"/></variant>
+  <variant P_ARTICLE_VARIANT="2"/>
+ </part></partsmanagement>"#,
+    )
+    .unwrap();
+    let second = &parts[1];
+    assert_eq!((second.weight, second.depth, second.voltage.as_str()), (0.0, 0.0, ""));
+    assert!(second.accessories.is_empty() && second.required_accessories.is_empty(), "no accessories of the first variant");
+    assert!(second.variant_of.is_empty());
+}
+
+#[test]
+fn the_typed_lines_of_a_variant_leave_the_holes_of_its_pattern() {
+    let construction = r#"<partsmanagement><construction P_PART_CONSTRUCTION_NAME="ACME.H"><drillingPosition xpos="5" ypos="5" dimension1="4" type="1"/></construction></partsmanagement>"#;
+    let part = r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_WIDTH="45" P_ARTICLE_HEIGHT="90" P_ARTICLE_REF_CONSTRUCTION_NAME="ACME.H">
+  <variant P_ARTICLE_VARIANT="1"/>
+  <variant P_ARTICLE_VARIANT="2" P_ARTICLE_CHARACTERISTICS="Clearance top: 10"/>
+ </part></partsmanagement>"#;
+    let mut parts = from_eplan_documents(&[part, construction]).unwrap();
+    let holes = parts[0].mounting_data.holes.clone();
+    assert!(!holes.is_empty());
+    for p in &mut parts {
+        p.migrate_tech_data();
+    }
+    assert_eq!(parts[1].mounting_data.holes, holes, "the variant keeps the holes of the pattern");
+    assert_eq!(parts[1].mounting_data.get("Clearance top").as_deref(), Some("10"));
 }
 
 #[test]
@@ -475,11 +535,13 @@ fn accessories_are_read_with_their_required_flag() {
     assert_eq!(k1.accessories, ["ACME.SUP", "ACME.AUX-V2", "ACME.AUX", "ACME.LABEL-V2", "ACME.CLIP", "ACME.BLUE"]);
     // Necessary ones are required; a list only when it is inserted complete.
     assert_eq!(k1.required_accessories, ["ACME.SUP", "ACME.AUX-V2", "ACME.LABEL-V2", "ACME.CLIP"]);
-    // A variant without positions of its own takes those of the part, and keeps them only as it
-    // differs from the first variant.
+    // A variant without positions of its own takes those of the part.
     let alone = from_eplan_xml(r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K2"><accessoryposition partnr="ACME.SUP" necessary="1" pos="1"/><variant P_ARTICLE_VARIANT="1"/></part></partsmanagement>"#).unwrap();
     assert_eq!((alone[0].accessories.clone(), alone[0].required_accessories.clone()), (vec!["ACME.SUP".to_string()], vec!["ACME.SUP".to_string()]));
     assert_eq!((parts[1].accessories.clone(), parts[1].required_accessories.clone()), (vec!["ACME.SUP".to_string()], vec!["ACME.SUP".to_string()]));
+    // An accessory of a variant read later in the import finds that variant's number.
+    let later = from_eplan_xml(r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.T"><accessoryposition partnr="ACME.K1" variant="1" pos="1"/></part><part P_ARTICLE_PARTNR="ACME.K1"><variant P_ARTICLE_VARIANT="3"/><variant P_ARTICLE_VARIANT="1"/></part></partsmanagement>"#).unwrap();
+    assert_eq!(later[0].accessories, ["ACME.K1"]);
     // Parts without positions have no accessories.
     assert!(from_eplan_xml(SAMPLE).unwrap().iter().all(|p| p.accessories.is_empty() && p.required_accessories.is_empty()));
 }

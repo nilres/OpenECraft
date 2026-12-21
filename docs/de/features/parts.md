@@ -52,7 +52,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
   Befehlszeile / MCP:
   `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
-  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`;
+  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  (Artikelnummern durch `,` getrennt, durch ` | `, wenn eine ein Komma enthält);
   BMEcat-Referenzen der Arten `accessories` und `base_product`; EPLAN-XML und EDZ
   `P_ARTICLE_ISACCESSORY` und `<accessoryposition>` (`necessary`: erforderlich; eine
   Zubehörliste gibt ihre Artikel, erforderlich, wenn sie komplett eingefügt wird).
@@ -79,9 +80,11 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   den Wert seines Basisartikels, entlang einer Kette von Varianten. Eine Variante kann ein
   Feld nicht wieder leeren. Die Auswahl einer Variante bringt ihren Basisartikel ins
   Projekt; die Prüfung `variant_cycle` meldet einen Artikel, der eine Variante seiner selbst ist.
-  CSV-Spalte `Variant of`; in EPLAN-XML- und EDZ-Dateien werden die weiteren Varianten eines
-  Artikels (`P_ARTICLE_VARIANT` 2, 3, …) Varianten seiner ersten, nummeriert
-  `<Artikelnummer>-V2`, `-V3`, ….
+  CSV-Spalte `Variant of`. In EPLAN-XML- und EDZ-Dateien wird jede Variante eines Artikels
+  (`<variant>`) ein ganzer Artikel für sich, keine Artikelvariante: Variante 1 (oder die
+  erste, wenn keine 1 ist) behält die Artikelnummer, eine weitere ohne eigene Artikelnummer
+  wird `<Artikelnummer>-V<P_ARTICLE_VARIANT>` nummeriert (`-V2`, `-V3`, …), eine mit eigener
+  `P_ARTICLE_PARTNR` behält diese.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab

@@ -72,31 +72,6 @@ pub fn cycle<'a>(number: &str, find: &dyn Fn(&str) -> Option<&'a Part>) -> Optio
     None
 }
 
-/// `full` as a variant of `base`: every field it shares with `base` left at its default, so that it
-/// stores only what differs and [`merge`] gives `full` back (an import that reads each variant
-/// whole, as EPLAN parts XML does). The number, the revision, the time of change and the portal
-/// id stay its own.
-pub fn sparse(base: &Part, full: &Part) -> Part {
-    let d = Part::default();
-    let mut out = full.clone();
-    macro_rules! inherit {
-        ($($f:ident),*) => {
-            // No `..`: a new field of `Part` has to be named here.
-            let Part { number: _, variant_of: _, revision: _, modified: _, portal_id: _, $($f: _),* } = full;
-            $(if out.$f == base.$f { out.$f = d.$f.clone(); })*
-        };
-    }
-    inherit!(
-        type_number, order_number, manufacturer, supplier, description, note, top_group, group, subgroup, identifier, price, currency, price_unit,
-        pack_quantity, quantity_unit, voltage, current, power, tech_data, certificates, datasheet, links, width, height, depth, weight, mounting,
-        mounting_data, functions, symbol, plan_symbol, source_data, eplan_macro, eplan_variants, picture, accessories, required_accessories,
-        accessory, accessory_mount, fits, components, model_2d, model_3d, photometry, connection_points, catalog, lifecycle, successor,
-        attachments, licence
-    );
-    out.variant_of = base.number.clone();
-    out
-}
-
 /// `variant` with every field it leaves at its default taken from `base`. The number, the base, the
 /// revision, the time of change and the portal id stay the variant's own.
 pub fn merge(base: &Part, variant: &Part) -> Part {

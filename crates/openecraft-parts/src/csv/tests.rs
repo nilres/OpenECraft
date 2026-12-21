@@ -47,6 +47,25 @@ fn required_accessories_and_variants_in_csv() {
 }
 
 #[test]
+fn part_numbers_with_a_comma_keep_it_in_csv() {
+    let part = Part { number: "PXC.T".into(), accessories: vec!["PXC.UT2,5-BU".into(), "PXC.D".into()], required_accessories: vec!["PXC.UT2,5-BU".into()], fits: vec!["PXC.UT2,5".into()], ..Default::default() };
+    let back = from_csv(&to_csv(std::slice::from_ref(&part))).unwrap();
+    assert_eq!((&back[0].accessories, &back[0].required_accessories, &back[0].fits), (&part.accessories, &part.required_accessories, &part.fits));
+    // Without a comma in a number the cells stay as older versions write them.
+    assert!(to_csv(&[Part { number: "X".into(), accessories: vec!["A".into(), "B".into()], ..Default::default() }]).contains(";A,B;"));
+}
+
+#[test]
+fn a_variant_that_only_requires_an_accessory_keeps_the_accessories_of_its_base() {
+    let base = Part { number: "OWN.K1".into(), accessories: vec!["OWN.A".into(), "OWN.B".into()], ..Default::default() };
+    let variant = Part { number: "OWN.K1-24V".into(), variant_of: "OWN.K1".into(), required_accessories: vec!["OWN.A".into()], ..Default::default() };
+    let back = from_csv(&to_csv(&[base, variant.clone()])).unwrap();
+    assert_eq!(back[1], variant, "the variant row reads back as it was written");
+    let resolved = crate::variant::resolve(&back[1], &|n| back.iter().find(|p| p.number == n));
+    assert_eq!((resolved.accessories.clone(), resolved.required_accessories.clone()), (vec!["OWN.A".to_string(), "OWN.B".to_string()], vec!["OWN.A".to_string()]));
+}
+
+#[test]
 fn json_import() {
     let db = PartsDb::default();
     let json = serde_json::to_string(&db).unwrap();

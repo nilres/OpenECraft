@@ -46,6 +46,18 @@ pub fn csv_escape(s: &str) -> String {
     }
 }
 
+/// A list of part numbers in one cell: separated by commas, by ` | ` when a number has a comma
+/// (`PXC.UT2,5-BU`).
+fn numbers_to_text(numbers: &[String]) -> String {
+    numbers.join(if numbers.iter().any(|n| n.contains(',')) { " | " } else { "," })
+}
+
+/// The part numbers of a cell [`numbers_to_text`] wrote.
+fn numbers_from_text(text: &str) -> Vec<String> {
+    let separator = if text.contains('|') { '|' } else { ',' };
+    text.split(separator).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
+}
+
 pub fn to_csv(parts: &[Part]) -> String {
     let mut out = CSV_FIELDS.join(";");
     for key in crate::MOUNTING_KEYS {
@@ -96,14 +108,14 @@ pub fn to_csv(parts: &[Part]) -> String {
             p.weight.to_string(),
             p.mounting.clone(),
             functions,
-            p.accessories.join(","),
+            numbers_to_text(&p.accessories),
             points_to_text(&p.connection_points),
             p.catalog.clone(),
             format!("{:?}", p.lifecycle),
             p.successor.clone(),
         ];
         let typed = crate::MOUNTING_KEYS.iter().map(|k| p.mounting_data.get(k).unwrap_or_default());
-        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, p.fits.join(","), crate::links_to_text(&p.links, " | "), p.required_accessories.join(","), p.variant_of.clone()];
+        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone()];
         out.push_str(&row.into_iter().chain(typed).chain(components).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
@@ -217,7 +229,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             weight: num(25),
             mounting: get(26),
             functions,
-            accessories: get(28).split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect(),
+            accessories: numbers_from_text(&get(28)),
             // 2D / 3D models are only exchanged as JSON.
             model_2d: None,
             model_3d: None,
@@ -240,18 +252,20 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
                     part.add_link(l);
                 }
             }
-            part.fits = fits.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
-            // A required accessory is an accessory too.
+            part.fits = numbers_from_text(fits);
             let [required, base] = variant_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
-            for n in required.split(',').map(str::trim).filter(|s| !s.is_empty()) {
-                if !part.accessories.iter().any(|a| a == n) {
-                    part.accessories.push(n.to_string());
+            part.variant_of = base.to_string();
+            // A required accessory is an accessory too; a variant with no accessories of its own
+            // takes them from its base, which has to list them.
+            let inherits = !part.variant_of.is_empty() && part.accessories.is_empty();
+            for n in numbers_from_text(required) {
+                if !inherits && !part.accessories.contains(&n) {
+                    part.accessories.push(n.clone());
                 }
-                if !part.required_accessories.iter().any(|a| a == n) {
-                    part.required_accessories.push(n.to_string());
+                if !part.required_accessories.contains(&n) {
+                    part.required_accessories.push(n);
                 }
             }
-            part.variant_of = base.to_string();
             for (key, c) in &typed {
                 let v = r.get(*c).map(|s| s.trim()).unwrap_or_default();
                 if !v.is_empty() && !part.mounting_data.set(key, v) {
