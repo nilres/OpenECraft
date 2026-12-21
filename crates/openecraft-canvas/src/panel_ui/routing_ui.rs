@@ -1100,7 +1100,7 @@ impl PanelUi {
         ui.horizontal(|ui| {
             ui.label(tr("Laying in rooms"));
             let default = prj.layout.routing.laying;
-            let own = prj.layout.laying.get(&it.key).copied();
+            let own = prj.layout.laying.get(it.key.as_str()).copied();
             let shown = own.map_or_else(|| tr_fmt!("As the rules say ({})", tr(default.title())), |l| tr(l.title()).to_string());
             let mut choice = own;
             egui::ComboBox::from_id_salt("rlaying").selected_text(shown).show_ui(ui, |ui| {
@@ -1111,8 +1111,8 @@ impl PanelUi {
             });
             if choice != own {
                 match choice {
-                    Some(l) => prj.layout.laying.insert(it.key.clone(), l),
-                    None => prj.layout.laying.remove(&it.key),
+                    Some(l) => prj.layout.laying.insert(it.key.as_str().into(), l),
+                    None => prj.layout.laying.remove(it.key.as_str()),
                 };
             }
         })

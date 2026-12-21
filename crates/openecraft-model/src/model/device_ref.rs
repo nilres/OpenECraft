@@ -76,15 +76,42 @@ impl Reference for CableRef {
 }
 
 /// An element of a list that names a device: its text (a device tag, or a connection point
-/// `tag:pin` whose tag part is the device) and the [`DeviceRef`] of that device, in memory only.
+/// `tag:pin` whose tag part is the device: wiring marks, terminations, connection sources, harness connections) and the [`DeviceRef`] of that device, in memory only.
 pub type DeviceText = RefText<DeviceRef>;
 
 /// A field of a side table that names a cable (a bus connection, a field route, a cable
 /// accessory): its text and the [`CableRef`] of that cable, in memory only (roadmap 2.2b PR 4).
 pub type CableText = RefText<CableRef>;
 
+/// The ids a route key names ([`RouteText`]): the devices of the two connection points of a wire
+/// (`a|b`) or a tube (`hose:a|b`), or the cable of a cable route (its tag). In memory only.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct RouteRef {
+    pub ends: [DeviceRef; 2],
+    pub cable: CableRef,
+}
+
+impl PartialEq for RouteRef {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for RouteRef {}
+
+impl Reference for RouteRef {
+    fn id(self) -> Option<u64> {
+        self.cable.id().or(self.ends[0].id()).or(self.ends[1].id())
+    }
+}
+
+/// The key of a route (frozen routes, control points, layings; `routing3d::RoutedItem::key`): its
+/// text and the [`RouteRef`] of the devices of its ends or of its cable, in memory only (roadmap
+/// 2.2b PR 4). The pins of the ends stay text: a connection point id is one of a symbol, not of a device.
+pub type RouteText = RefText<RouteRef>;
+
 /// A text that names a device or a cable and its reference `R`, in memory only ([`DeviceText`],
-/// [`CableText`]).
+/// [`CableText`], [`RouteText`]).
 /// It is written as the text alone, so lists of them keep their file and exchange form; a new
 /// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
 /// The text is set with [`RefText::set`] (the walks of `identity.rs` and `tag_fields.rs`
@@ -105,6 +132,11 @@ impl<R: Reference> RefText<R> {
     /// The id of the device or cable, `None` when not bound.
     pub fn id(&self) -> Option<u64> {
         self.reference.id()
+    }
+
+    /// The reference beside the text.
+    pub fn reference(&self) -> R {
+        self.reference
     }
 
     /// Sets the text; the element is unbound until [`crate::Project::bind_devices`] looks it up.
@@ -135,6 +167,31 @@ impl<R: Reference> std::ops::Deref for RefText<R> {
     type Target = str;
     fn deref(&self) -> &str {
         &self.text
+    }
+}
+
+/// Ordered as its text, so maps keyed by it keep the order of their texts.
+impl<R: Reference + Eq> PartialOrd for RefText<R> {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl<R: Reference + Eq> Ord for RefText<R> {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.text.cmp(&other.text)
+    }
+}
+
+impl<R: Reference> PartialEq<RefText<R>> for String {
+    fn eq(&self, other: &RefText<R>) -> bool {
+        *self == other.text
+    }
+}
+
+impl<R: Reference> PartialEq<RefText<R>> for str {
+    fn eq(&self, other: &RefText<R>) -> bool {
+        self == other.text
     }
 }
 

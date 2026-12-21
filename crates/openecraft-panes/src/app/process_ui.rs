@@ -354,14 +354,14 @@ pub fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egu
                     *jump = Some(target);
                 }
                 ui.label(function);
-                let mut els = fluid.links.get(&tag).cloned().unwrap_or_default();
+                let mut els = fluid.links.get(tag.as_str()).cloned().unwrap_or_default();
                 let before = els.clone();
                 tags_edit(ui, ("links", &tag), &mut els, "-MB1", 160.0);
                 if els != before {
                     if els.is_empty() {
-                        fluid.links.remove(&tag);
+                        fluid.links.remove(tag.as_str());
                     } else {
-                        fluid.links.insert(tag.clone(), els.clone());
+                        fluid.links.insert(tag.as_str().into(), els.clone());
                     }
                 }
                 let missing: Vec<&str> = els.iter().map(|e| e.as_str()).filter(|e| !idx.devices.contains_key(*e)).collect();

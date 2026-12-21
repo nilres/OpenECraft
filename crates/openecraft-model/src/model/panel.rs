@@ -58,7 +58,7 @@ pub struct Layout {
     /// How single cables, wires and tubes are laid in rooms (by the key of their route),
     /// where not as the routing rules say ([`super::routing3d::RoutingRules::laying`]).
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
-    pub laying: std::collections::BTreeMap<String, super::routing3d::Laying>,
+    pub laying: std::collections::BTreeMap<super::device_ref::RouteText, super::routing3d::Laying>,
     /// Cell temperatures the strings of the PV arrays are designed for.
     #[serde(skip_serializing_if = "PvDesign::is_default")]
     pub pv_design: PvDesign,
@@ -141,20 +141,20 @@ pub enum Termination {
 /// The termination of the wire ends at a connection point.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WireTermination {
-    /// Connection point (`-K1:13`), or a device (`-K1`: all its connection points).
-    pub at: String,
+    /// Connection point (`-K1:13`), or a device (`-K1`: all its connection points); bound to the device by id in memory.
+    pub at: super::device_ref::DeviceText,
     /// The other end of the wire (`-X1:3`): only that wire; empty: every wire at `at`.
-    #[serde(default, skip_serializing_if = "String::is_empty")]
-    pub to: String,
+    #[serde(default, skip_serializing_if = "str::is_empty")]
+    pub to: super::device_ref::DeviceText,
     pub kind: Termination,
 }
 
 /// The source and the target of a connection, set by exchanging its ends: connection
-/// points (`-K1:13`, `-X1:3`) as `netlist::pin_designation` writes them.
+/// points (`-K1:13`, `-X1:3`) as `netlist::pin_designation` writes them, bound to their devices by id in memory.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ConnectionSource {
-    pub source: String,
-    pub target: String,
+    pub source: super::device_ref::DeviceText,
+    pub target: super::device_ref::DeviceText,
 }
 
 impl ConnectionSource {

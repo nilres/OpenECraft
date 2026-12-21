@@ -359,9 +359,9 @@ fn link_fluid_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let devices: Vec<String> = crate::builtin::common::words(a.req("devices")).into_iter().map(String::from).collect();
         if devices.is_empty() {
-            prj.fluid.links.remove(&tag);
+            prj.fluid.links.remove(tag.as_str());
         } else {
-            openecraft_core::model::device_ref::set_texts(prj.fluid.links.entry(tag).or_default(), devices);
+            openecraft_core::model::device_ref::set_texts(prj.fluid.links.entry(tag.into()).or_default(), devices);
         }
         electro_fluid_json(prj)
     })

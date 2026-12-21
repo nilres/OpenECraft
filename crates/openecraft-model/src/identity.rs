@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
 /// and [`Project::bind_devices_of`] take.
-const REF_FIELDS: [&str; 12] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation"];
+const REF_FIELDS: [&str; 13] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "wiring_marks"];
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -301,8 +301,10 @@ impl Project {
     /// treatments, and the device tag of both connection points of a connection, without the pin)
     /// and of the accessories of field cables, the cables of bus connections, field routes and cable
     /// accessories, and of the devices the side tables list (loops, safety
-    /// subsystems, change requests, inspection records, fluid groups and links, PLC station heads, solar
-    /// arrays, earth electrodes, bar joints, simulation motions and steps): the references that name a device or a cable by id,
+    /// subsystems, change requests, inspection records, fluid groups and links with their keys, PLC station heads, solar
+    /// arrays, earth electrodes, bar joints, simulation motions and steps), of the connection points of wiring marks,
+    /// terminations and connection sources (the device of `tag:pin`) and of the route keys of frozen routes, control
+    /// points and layings (the devices of the ends, or the cable): the references that name a device or a cable by id,
     /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
     /// `only` names the one field of the project to walk ([`REF_FIELDS`]); `None` walks them all.
     fn each_ref_mut(
@@ -335,6 +337,31 @@ impl Project {
                 }
             }
         }
+        // The connection points and route keys (roadmap 2.2b PR 4, part 4): the device of each `tag:pin`, the
+        // devices of the ends of a wire or tube route `a|b`, the cable of a cable route. A map keyed by them is
+        // built again (a key that changes moves; one that meets a key that stays joins it as `tag_fields::visit` does).
+        let mut point = |t: &mut crate::model::device_ref::DeviceText| {
+            let (text, r) = t.parts_mut();
+            point_ref(text, r, &mut held);
+        };
+        if walks("wiring_marks") {
+            self.wiring_marks.iter_mut().flat_map(|m| [&mut m.from, &mut m.to]).for_each(&mut point);
+        }
+        if walks("layout") {
+            let l = &mut self.layout;
+            l.terminations.iter_mut().flat_map(|crate::model::panel::WireTermination { at, to, .. }| [at, to]).for_each(&mut point);
+            l.connection_sources.iter_mut().flat_map(|c| [&mut c.source, &mut c.target]).for_each(&mut point);
+            let mut route = |t: &mut crate::model::device_ref::RouteText| route_ref(t, &mut held, &mut |text, r| cable(&cables, text, r));
+            l.frozen.iter_mut().for_each(|f| route(&mut f.key));
+            l.controls.iter_mut().for_each(|c| route(&mut c.key));
+            rebuild(&mut l.laying, |k| route(k), |_, _| {});
+        }
+        if walks("fluid") {
+            rebuild(&mut self.fluid.links, |k| {
+                let (text, r) = k.parts_mut();
+                held(text, r);
+            }, |kept, moved| kept.extend(moved));
+        }
         // Side tables of the layout (roadmap 2.2b PR 4): bar joints, solar arrays, earth electrodes.
         let mut text = |t: &mut crate::model::device_ref::DeviceText| {
             let (text, r) = t.parts_mut();
@@ -358,13 +385,7 @@ impl Project {
                     let mut changed = false;
                     for end in c.iter_mut() {
                         let (text, r) = end.parts_mut();
-                        let tag = crate::model::device_ref::point_tag(text);
-                        let mut moved = tag.to_string();
-                        held(&mut moved, r);
-                        if moved != tag {
-                            text.replace_range(..tag.len(), &moved);
-                            changed = true;
-                        }
+                        changed |= point_ref(text, r, &mut held);
                     }
                     // A connection whose ends changed keeps the order of its key, so it is found by it; the others keep their order.
                     if changed {
@@ -608,7 +629,7 @@ impl Project {
     }
 
     /// Whether the symbols agree with their devices, the cable holders (also bus connections, field
-    /// routes and cable accessories) with their cables, the
+    /// routes, cable accessories and the keys of cable routes) with their cables, the
     /// layout devices and the harness and accessory devices with their devices, in one walk over
     /// the project: `(devices, cables, layout, harnesses)`.
     pub fn refs_agree(&self) -> (bool, bool, bool, bool) {
@@ -670,18 +691,33 @@ impl Project {
         }) && self.field.accessories.iter().all(|a| held(&a.at, a.at_device));
         let f = &self.field;
         self.plc.connections.iter().map(|c| &c.cable).chain(f.routes.iter().map(|r| &r.cable)).chain(f.accessories.iter().map(|a| &a.cable)).for_each(|t| cab(t, crate::model::device_ref::CableRef(t.id().unwrap_or(0))));
+        for (text, r) in self.route_keys().filter(|(text, _)| !text.contains('|')) {
+            cab(text, r.cable);
+        }
         (devices.get(), with_cables.get(), layout, harnesses)
     }
 
     /// Whether the devices listed by the side tables (loops, safety subsystems, change requests,
     /// inspection records, fluid groups and links, PLC station heads, solar arrays, earth electrodes,
-    /// bar joints, simulation) agree with their devices: a bound one shows the name of its row, an unbound
-    /// one a tag without a row.
+    /// bar joints, simulation) and the devices of the connection points of wiring marks, terminations,
+    /// connection sources and of the ends of route keys agree with their devices: a bound one shows the
+    /// name of its row, an unbound one a tag without a row.
     pub fn side_refs_agree(&self) -> bool {
-        let held = |t: &crate::model::device_ref::DeviceText| match t.id() {
-            Some(id) => self.names.tag_of(id) == Some(t.as_str()),
-            None => t.is_empty() || !self.names.contains_key(t.as_str()),
+        let agrees = |tag: &str, id: Option<u64>| match id {
+            Some(id) => self.names.tag_of(id) == Some(tag),
+            None => tag.is_empty() || !self.names.contains_key(tag),
         };
+        let held = |t: &crate::model::device_ref::DeviceText| agrees(t, t.id());
+        let point = |t: &crate::model::device_ref::DeviceText| agrees(crate::model::device_ref::point_tag(t), t.id());
+        let l = &self.layout;
+        let points = self.wiring_marks.iter().flat_map(|m| [&m.from, &m.to]).chain(l.terminations.iter().flat_map(|t| [&t.at, &t.to])).chain(l.connection_sources.iter().flat_map(|c| [&c.source, &c.target]));
+        let routes = self.route_keys().filter_map(|(text, r)| {
+            let ends = text.strip_prefix("hose:").unwrap_or(text).split_once('|')?;
+            Some([ends.0, ends.1].into_iter().zip(r.ends).all(|(end, r)| agrees(crate::model::device_ref::point_tag(end), r.id())))
+        });
+        if !points.into_iter().all(point) || !routes.into_iter().all(|ok| ok) || !self.fluid.links.keys().all(held) {
+            return false;
+        }
         self.pct_loops.iter().flat_map(|l| &l.devices).all(held)
             && self.electrical.safety.iter().flat_map(|f| &f.subsystems).flat_map(|s| s.devices.iter().chain(&s.channel2)).all(held)
             && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
@@ -693,6 +729,13 @@ impl Project {
             && self.layout.buildings.iter().flat_map(|b| &b.electrodes).all(|e| held(&e.busbar))
             && self.simulation.motions.iter().flat_map(|m| m.forward.iter().chain(&m.back).chain(m.switches.iter().map(|c| &c.device))).all(held)
             && self.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(crate::model::simulation::Step::device).all(held)
+    }
+
+    /// The keys of the frozen routes, the control points and the layings with their references.
+    fn route_keys(&self) -> impl Iterator<Item = (&str, crate::model::device_ref::RouteRef)> {
+        let l = &self.layout;
+        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().map(|c| &c.key)).chain(l.laying.keys());
+        keys.map(|k| (k.as_str(), k.reference()))
     }
 
     /// Keeps the rows of the four device tables under the ids `names` has for their tags.
@@ -797,6 +840,73 @@ impl<'a> Cables<'a> {
 }
 
 /// One page of [`Project::each_ref_mut`].
+/// Calls `held` with the device tag of the connection point `text` (`tag:pin`, or a tag alone) and the
+/// reference of that device; a tag `held` changed replaces the tag part. Whether it did.
+fn point_ref(text: &mut String, r: &mut crate::model::device_ref::DeviceRef, held: &mut impl FnMut(&mut String, &mut crate::model::device_ref::DeviceRef)) -> bool {
+    let tag = crate::model::device_ref::point_tag(text);
+    let mut moved = tag.to_string();
+    held(&mut moved, r);
+    if moved == tag {
+        return false;
+    }
+    text.replace_range(..tag.len(), &moved);
+    true
+}
+
+/// [`point_ref`] for both ends of the route key `t` of a wire (`a|b`) or a tube (`hose:a|b`); the key of a
+/// cable route (no `|`) goes to `cable`. The ends keep their order.
+fn route_ref(
+    t: &mut crate::model::device_ref::RouteText,
+    held: &mut impl FnMut(&mut String, &mut crate::model::device_ref::DeviceRef),
+    cable: &mut impl FnMut(&mut String, &mut crate::model::device_ref::CableRef),
+) {
+    let (text, crate::model::device_ref::RouteRef { ends: refs, cable: cable_ref }) = t.parts_mut();
+    let start = if text.starts_with("hose:") { "hose:".len() } else { 0 };
+    let Some((a, b)) = text[start..].split_once('|') else {
+        if !text.is_empty() || cable_ref.id().is_some() {
+            cable(text, cable_ref);
+        }
+        return;
+    };
+    let mut ends = [a.to_string(), b.to_string()];
+    let mut changed = false;
+    for (end, r) in ends.iter_mut().zip(refs) {
+        changed |= point_ref(end, r, held);
+    }
+    if changed {
+        text.truncate(start);
+        text.push_str(&ends[0]);
+        text.push('|');
+        text.push_str(&ends[1]);
+    }
+}
+
+/// Calls `walk` with every key of `map` and builds it again in the order of the changed keys: a key that
+/// stays comes first, a changed one that meets it joins it by `merge` ([`crate::structure::tag_fields`]'s `rekey`).
+fn rebuild<R: crate::model::device_ref::Reference + Eq, V>(map: &mut BTreeMap<crate::model::device_ref::RefText<R>, V>, mut walk: impl FnMut(&mut crate::model::device_ref::RefText<R>), merge: impl Fn(&mut V, V)) {
+    if map.is_empty() {
+        return;
+    }
+    let mut moved = Vec::new();
+    for (mut key, v) in std::mem::take(map) {
+        let before = key.as_str().to_string();
+        walk(&mut key);
+        if key.as_str() == before {
+            map.insert(key, v);
+        } else {
+            moved.push((key, v));
+        }
+    }
+    for (key, v) in moved {
+        match map.get_mut(key.as_str()) {
+            Some(kept) => merge(kept, v),
+            None => {
+                map.insert(key, v);
+            }
+        }
+    }
+}
+
 fn page_refs(
     pg: &mut crate::model::Page,
     names: &crate::model::name_table::NameTable,

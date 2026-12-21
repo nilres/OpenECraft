@@ -16,7 +16,11 @@
 //! and kept as text, the named exceptions of plan 2.2: free-text property values (`device.material_owner`,
 //! `device.driven_by`, `cable.source`, `cable.target`, further designations, and a `function.cable` other than
 //! the tag of its cable symbol), field places (a device tag or a location), and the rows themselves (cables,
-//! harnesses, the tables by device). Connection points `tag:pin` and route keys follow with the store form.
+//! harnesses, the tables by device). Connection points `tag:pin` (wiring marks, terminations, connection
+//! sources, harness connections) are bound by the device of their tag; their pin stays text, as a connection
+//! point id belongs to a symbol, not to a device. Route keys (frozen routes, control points, layings) are bound
+//! by the devices of their two ends or by their cable. Their written form stays text until the store form
+//! changes (plan 2.2b PR 5).
 
 use super::{Aspect, FURTHER_DESIGNATIONS};
 use crate::model::options::Item;
@@ -123,18 +127,18 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Device, pl.end_joint.parts_mut().0);
     }
     for t in &mut prj.layout.terminations {
-        f(Kind::Pin, &mut t.at);
-        f(Kind::Pin, &mut t.to);
+        f(Kind::Pin, t.at.parts_mut().0);
+        f(Kind::Pin, t.to.parts_mut().0);
     }
     for c in &mut prj.layout.connection_sources {
-        f(Kind::Pin, &mut c.source);
-        f(Kind::Pin, &mut c.target);
+        f(Kind::Pin, c.source.parts_mut().0);
+        f(Kind::Pin, c.target.parts_mut().0);
     }
     for r in &mut prj.layout.frozen {
-        f(Kind::Route, &mut r.key);
+        f(Kind::Route, r.key.parts_mut().0);
     }
     for r in &mut prj.layout.controls {
-        f(Kind::Route, &mut r.key);
+        f(Kind::Route, r.key.parts_mut().0);
     }
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
@@ -143,8 +147,8 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         b.roofs.iter_mut().flat_map(|r| r.solar.iter_mut()).for_each(|a| solar(a, f));
     }
     for m in &mut prj.wiring_marks {
-        f(Kind::Pin, &mut m.from);
-        f(Kind::Pin, &mut m.to);
+        f(Kind::Pin, m.from.parts_mut().0);
+        f(Kind::Pin, m.to.parts_mut().0);
     }
     for r in &mut prj.inspection.results {
         f(Kind::Device, r.circuit.parts_mut().0);
@@ -255,23 +259,26 @@ fn solar(a: &mut PvArray, f: &mut dyn FnMut(Kind, &mut String)) {
 
 /// Moves the entries of a map to the keys `f` changes. An entry that exists under the
 /// new key stays; `merge` joins the moved value into it.
-fn rekey<V>(map: &mut BTreeMap<String, V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String), merge: impl Fn(&mut V, V)) {
+/// A moved key is a new text, unbound until the project binds it.
+fn rekey<K: Ord + std::borrow::Borrow<str> + From<String>, V>(map: &mut BTreeMap<K, V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String), merge: impl Fn(&mut V, V)) {
     let mut renamed = Vec::new();
     // One buffer for all keys: a rename of many devices comes here for each of them.
     let mut to = String::new();
     for key in map.keys() {
-        to.clone_from(key);
+        let key: &str = key.borrow();
+        to.clear();
+        to.push_str(key);
         f(kind, &mut to);
-        if to != *key {
-            renamed.push((key.clone(), to.clone()));
+        if to != key {
+            renamed.push((key.to_string(), to.clone()));
         }
     }
-    let moved: Vec<(String, V)> = renamed.into_iter().filter_map(|(key, to)| Some((to, map.remove(&key)?))).collect();
+    let moved: Vec<(String, V)> = renamed.into_iter().filter_map(|(key, to)| Some((to, map.remove(key.as_str())?))).collect();
     for (to, v) in moved {
-        match map.get_mut(&to) {
+        match map.get_mut(to.as_str()) {
             Some(kept) => merge(kept, v),
             None => {
-                map.insert(to, v);
+                map.insert(to.into(), v);
             }
         }
     }
