@@ -1515,6 +1515,31 @@ async fn a_zip_import_lists_the_parts_that_fail_and_imports_the_rest() {
 }
 
 #[tokio::test]
+async fn a_zip_import_into_a_stored_catalog_keeps_the_licence_the_gate_checked() {
+    let app = app(Some(TOKEN));
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), r#"{"manufacturer": "ACME"}"#).await;
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/open", Some(TOKEN), r#"{"manufacturer": "ACME", "licence": "CC0"}"#).await;
+    let import = |catalog: &'static str, zip: Vec<u8>| {
+        let app = app.clone();
+        async move {
+            let (status, _, body) = send(&app, "POST", &format!("/api/v1/catalogs/{catalog}/parts.zip"), Some(TOKEN), zip).await;
+            assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+            serde_json::from_slice::<ImportResult>(&body).unwrap()
+        }
+    };
+    // The licence of catalog.json, which the stored catalog does not have, goes into the part.
+    let result = import("acme", folder_zip(r#"{ "catalog": { "id": "acme", "licence": "CC0" } }"#, &[zip_part("ACME.K1")], &[])).await;
+    assert_eq!((result.imported, result.failed), (1, Vec::new()));
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    assert_eq!((part.catalog.as_str(), part.licence.as_str()), ("acme", "CC0"));
+    // Without a licence in catalog.json the part is checked with the one of the stored catalog.
+    let result = import("open", folder_zip(r#"{ "catalog": { "id": "open" } }"#, &[zip_part("ACME.K2")], &[])).await;
+    assert_eq!((result.imported, result.failed), (1, Vec::new()));
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K2", None, "").await;
+    assert_eq!((part.catalog.as_str(), part.licence.as_str()), ("open", ""));
+}
+
+#[tokio::test]
 async fn the_file_checks_of_the_gate_run_on_import_and_approval() {
     let app = app(Some(TOKEN));
     // An import leaves out the part whose picture is no base64.

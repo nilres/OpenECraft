@@ -79,6 +79,22 @@ fn a_part_that_fails_the_gate_is_named_by_its_file() {
 }
 
 #[test]
+fn a_default_licence_is_given_only_to_a_catalog_that_names_none() {
+    let licence = |catalog: Option<&[u8]>, default: &str| {
+        let mut files: Vec<(&str, &[u8])> = vec![("parts/ACME/K1.json", &b"{}"[..])];
+        files.extend(catalog.map(|c| ("catalog.json", c)));
+        let unpacked = unpack(&zip_of(&files)).unwrap();
+        unpacked.default_licence(default).unwrap();
+        unpacked.catalog().map(|c| (c.id, c.licence))
+    };
+    assert_eq!(licence(Some(&br#"{ "catalog": { "id": "acme" } }"#[..]), "CC0"), Some(("acme".into(), "CC0".into())));
+    assert_eq!(licence(Some(&br#"{ "catalog": { "id": "acme", "licence": "MIT" } }"#[..]), "CC0"), Some(("acme".into(), "MIT".into())));
+    assert_eq!(licence(None, "CC0"), Some((String::new(), "CC0".into())));
+    assert_eq!(licence(None, ""), None);
+    assert_eq!(licence(Some(&b"{ broken"[..]), "CC0"), None);
+}
+
+#[test]
 fn parts_in_no_folder_are_checked_as_written_with_the_licence_of_their_catalog() {
     let clash = part("ACME.K1.MESH");
     let bad_picture = Part { picture: "not base64 !".into(), ..part("ACME.K2") };

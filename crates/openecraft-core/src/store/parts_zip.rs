@@ -83,6 +83,29 @@ impl Unpacked {
         out
     }
 
+    /// Gives `catalog.json` the licence `licence` when it names none (or there is no
+    /// `catalog.json`): the licence the gate gives a part that names none ([`Unpacked::check`]),
+    /// that of the catalog the parts go into. A `catalog.json` that does not read stays.
+    pub fn default_licence(&self, licence: &str) -> Result<(), String> {
+        let path = self.dir.join(CATALOG);
+        let mut head = match self.fs.read(&path) {
+            Ok(bytes) => match serde_json::from_slice::<serde_json::Value>(&bytes) {
+                Ok(head) if head.is_object() => head,
+                _ => return Ok(()),
+            },
+            Err(_) => serde_json::json!({}),
+        };
+        let named = head.pointer("/catalog/licence").and_then(|l| l.as_str()).is_some_and(|l| !l.trim().is_empty());
+        if licence.trim().is_empty() || named {
+            return Ok(());
+        }
+        let Some(catalog) = head.as_object_mut().map(|o| o.entry("catalog").or_insert_with(|| serde_json::json!({}))).and_then(|c| c.as_object_mut()) else {
+            return Ok(());
+        };
+        catalog.insert("licence".into(), licence.into());
+        self.fs.write(&path, &serde_json::to_vec_pretty(&head).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+    }
+
     /// The content of a file of the folder by its path (an attachment's id below `files/`).
     pub fn file(&self, rel: &str) -> Option<Vec<u8>> {
         self.fs.read(&self.dir.join(rel)).ok()

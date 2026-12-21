@@ -70,9 +70,11 @@ pub struct Unpacked {
 
 /// The parts folder of the archive `bytes`, checked by the quality gate: a part with an error is
 /// listed in [`Unpacked::failed`] and left out, a file that holds no part is listed. The parts
-/// are as their files hold them (the licence of `catalog.json` is the gate's, not stored).
-pub fn unpack(bytes: &[u8]) -> Result<Unpacked, String> {
+/// are as their files hold them (the licence of `catalog.json` is the gate's, not stored); a
+/// `catalog.json` that names no licence has `licence`, the one of the catalog the parts go into.
+pub fn unpack(bytes: &[u8], licence: &str) -> Result<Unpacked, String> {
     let folder = parts_zip::unpack(bytes)?;
+    folder.default_licence(licence)?;
     let mut failed = Vec::new();
     let mut refused = HashSet::new();
     for f in folder.check().into_iter().filter(|f| f.finding.severity == Severity::Error) {

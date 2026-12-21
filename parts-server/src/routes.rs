@@ -757,7 +757,10 @@ async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, P
     if id.trim().is_empty() || id.chars().any(|c| c.is_whitespace() || c.is_control()) {
         return Err(bad("a catalog id must not be empty or contain blanks"));
     }
-    let unpacked = crate::folder_zip::unpack(&body).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
+    // A part that names no licence has the one of its catalog (decision 7): that of the archive's
+    // catalog.json, else that of the stored catalog the part goes into.
+    let stored_licence = store(&state).catalog(&id)?.map(|c| c.licence).unwrap_or_default();
+    let unpacked = crate::folder_zip::unpack(&body, &stored_licence).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
     let mut store = store(&state);
     let catalog = match store.catalog(&id)? {
         Some(catalog) => {
@@ -774,11 +777,16 @@ async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, P
             store.put_catalog(catalog)?
         }
     };
+    let licence = unpacked.catalog.as_ref().map(|c| c.licence.clone()).unwrap_or_default();
     let mut failed = unpacked.failed;
     let numbers: std::collections::BTreeSet<String> = unpacked.parts.iter().map(|(_, p)| p.number.clone()).collect();
     let mut parts = Vec::new();
     for (file, mut part) in unpacked.parts {
         part.catalog = catalog.id.clone();
+        // The licence the gate checked it with, where the catalog does not give it.
+        if part.licence.trim().is_empty() && licence.trim() != catalog.licence.trim() {
+            part.licence = licence.clone();
+        }
         let old = store.get(&part.number)?;
         let checked = (|| -> Result<()> {
             check_part(&part)?;
