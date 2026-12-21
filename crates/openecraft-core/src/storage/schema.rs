@@ -83,10 +83,12 @@ pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>) -> Resu
         let Some(kind) = kind_of(name) else { continue };
         let value: Value = serde_json::from_slice(content).map_err(|e| format!("{name}: {e}"))?;
         let shape = shapes.entry(kind.clone()).or_default();
-        match frame_of(&kind) {
-            Frame::Whole | Frame::Order => shape.add(&value),
-            Frame::Map | Frame::Group => value.as_object().into_iter().flatten().for_each(|(_, record)| shape.add(record)),
-            Frame::Envelope(_) => shape.add(value.get("item").unwrap_or(&Value::Null)),
+        match (frame_of(&kind), &value) {
+            // The whole list in `data/<field>.json`: its records.
+            (Frame::List | Frame::Group, Value::Array(list)) => list.iter().for_each(|record| shape.add(record)),
+            (Frame::Whole | Frame::Order | Frame::List, _) => shape.add(&value),
+            (Frame::Map | Frame::Group, _) => value.as_object().into_iter().flatten().for_each(|(_, record)| shape.add(record)),
+            (Frame::Envelope(_), _) => shape.add(value.get("item").unwrap_or(&Value::Null)),
         }
     }
     shapes.into_iter().map(|(kind, shape)| Ok((kind.clone(), serde_json::to_string_pretty(&schema(&kind, shape)).map_err(|e| e.to_string())? + "\n"))).collect()
@@ -98,6 +100,8 @@ enum Frame {
     Whole,
     /// A list of the names of the records.
     Order,
+    /// The file of one record of a list (`Rule::List`, `Rule::Numbered`, the parts).
+    List,
     /// An object with the one key of its record.
     Map,
     /// An object of records keyed by their IDs (`client.counter`).
@@ -117,21 +121,32 @@ fn frame_of(kind: &str) -> Frame {
     match rule {
         Some(Rule::Map) => Frame::Map,
         Some(Rule::Group) => Frame::Group,
+        Some(Rule::List(_) | Rule::Numbered(_) | Rule::Part) => Frame::List,
         _ => Frame::Whole,
     }
 }
 
-/// The schema of a kind: its frame around the record learnt.
+/// The schema of a kind: its frame around the record learnt. A field of files of its own may also
+/// be whole in `data/<field>.json`: `split` writes it so when its records do not split (a key or
+/// an ID twice, a record without an ID), and a map file then holds every key.
 fn schema(kind: &str, shape: Shape) -> Value {
     let record = shape.schema();
+    let list = json!({ "type": "array", "items": record });
     let mut out = match frame_of(kind) {
         Frame::Whole => match record {
             Value::Object(map) => map,
             _ => Map::new(),
         },
         Frame::Order => json!({ "type": "array", "items": { "type": "string" } }).as_object().cloned().unwrap_or_default(),
-        Frame::Map => json!({ "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": record }).as_object().cloned().unwrap_or_default(),
-        Frame::Group => json!({ "type": "object", "propertyNames": { "pattern": "^[0-9]+\\.[0-9]+$" }, "additionalProperties": record }).as_object().cloned().unwrap_or_default(),
+        Frame::List => json!({ "anyOf": [record, list] }).as_object().cloned().unwrap_or_default(),
+        Frame::Map => json!({ "type": "object", "minProperties": 1, "additionalProperties": record }).as_object().cloned().unwrap_or_default(),
+        Frame::Group => {
+            // The record file of layout 4 and before: the record alone (`data/cables/<x>/<stem>.json`).
+            let mut alone = record.as_object().cloned().unwrap_or_default();
+            alone.insert("type".into(), "object".into());
+            alone.insert("required".into(), json!(["id"]));
+            json!({ "anyOf": [{ "type": "object", "propertyNames": { "pattern": "^[0-9]+\\.[0-9]+$" }, "additionalProperties": record }, alone, list] }).as_object().cloned().unwrap_or_default()
+        }
         Frame::Envelope(name) => json!({
             "type": "object",
             "required": ["format", "id", "kind", "standard", "key", "name", "item"],
@@ -221,6 +236,11 @@ impl Shape {
             types.insert("object");
             if members.keys().all(|key| field_name(key)) {
                 if !members.is_empty() {
+                    // The variants of an enum (upper case first, fields are snake_case): its variants
+                    // without data are strings, which the samples may not have held there.
+                    if members.keys().all(|key| key.starts_with(|c: char| c.is_ascii_uppercase())) {
+                        types.insert("string");
+                    }
                     out.insert("properties".into(), Value::Object(members.into_iter().map(|(key, shape)| (key, shape.schema())).collect()));
                 }
             } else {

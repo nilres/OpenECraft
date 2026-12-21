@@ -8,7 +8,6 @@
     },
     "type": "object"
   },
-  "maxProperties": 1,
   "minProperties": 1,
   "title": "data.plugs",
   "type": "object"

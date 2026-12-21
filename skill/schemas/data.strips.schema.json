@@ -32,7 +32,6 @@
     },
     "type": "object"
   },
-  "maxProperties": 1,
   "minProperties": 1,
   "title": "data.strips",
   "type": "object"

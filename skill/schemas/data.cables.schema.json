@@ -1,54 +1,156 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": {
-    "properties": {
-      "cable_type": {
-        "type": "string"
-      },
-      "core_rows": {
-        "items": {
-          "properties": {
-            "connection": {
-              "type": "string"
-            },
-            "id": {
-              "type": "number"
-            },
-            "name": {
-              "type": "string"
-            }
+  "anyOf": [
+    {
+      "additionalProperties": {
+        "properties": {
+          "cable_type": {
+            "type": "string"
           },
-          "type": "object"
+          "core_rows": {
+            "items": {
+              "properties": {
+                "connection": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "cores": {
+            "type": "string"
+          },
+          "cross_section": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          },
+          "part": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
         },
-        "type": "array"
+        "type": "object"
       },
-      "cores": {
-        "type": "string"
+      "propertyNames": {
+        "pattern": "^[0-9]+\\.[0-9]+$"
       },
-      "cross_section": {
-        "type": "string"
-      },
-      "description": {
-        "type": "string"
-      },
-      "id": {
-        "type": "number"
-      },
-      "length": {
-        "type": "number"
-      },
-      "part": {
-        "type": "string"
-      },
-      "tag": {
-        "type": "string"
-      }
+      "type": "object"
     },
-    "type": "object"
-  },
-  "propertyNames": {
-    "pattern": "^[0-9]+\\.[0-9]+$"
-  },
-  "title": "data.cables",
-  "type": "object"
+    {
+      "properties": {
+        "cable_type": {
+          "type": "string"
+        },
+        "core_rows": {
+          "items": {
+            "properties": {
+              "connection": {
+                "type": "string"
+              },
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "cores": {
+          "type": "string"
+        },
+        "cross_section": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "part": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    {
+      "items": {
+        "properties": {
+          "cable_type": {
+            "type": "string"
+          },
+          "core_rows": {
+            "items": {
+              "properties": {
+                "connection": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "cores": {
+            "type": "string"
+          },
+          "cross_section": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          },
+          "part": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    }
+  ],
+  "title": "data.cables"
 }

@@ -52,7 +52,7 @@ fn records_are_learnt_inside_the_frame_of_their_file() {
     ]);
     let devices = &schemas["data.devices"];
     assert_eq!(devices["minProperties"], 1);
-    assert_eq!(devices["maxProperties"], 1);
+    assert!(devices.get("maxProperties").is_none(), "a map kept whole holds every key");
     let device = &devices["additionalProperties"];
     assert_eq!(device["type"], "object");
     assert_eq!(device["properties"]["tag"], json!({ "type": "string" }));
@@ -63,8 +63,8 @@ fn records_are_learnt_inside_the_frame_of_their_file() {
     // ... the values of an object keyed by tags, IDs or texts one schema.
     assert_eq!(device["properties"]["props"], json!({ "type": "object", "additionalProperties": { "type": ["null", "number", "string"] } }));
     let cables = &schemas["data.cables"];
-    assert_eq!(cables["propertyNames"]["pattern"], "^[0-9]+\\.[0-9]+$");
-    assert_eq!(cables["additionalProperties"]["properties"]["name"], json!({ "type": "string" }));
+    assert_eq!(cables["anyOf"][0]["propertyNames"]["pattern"], "^[0-9]+\\.[0-9]+$");
+    assert_eq!(cables["anyOf"][0]["additionalProperties"]["properties"]["name"], json!({ "type": "string" }));
     let block = &schemas["library.title_block"];
     assert_eq!(block["properties"]["kind"], json!({ "const": "title_block" }));
     assert_eq!(block["properties"]["item"]["properties"]["width"], json!({ "type": "number" }));
@@ -83,4 +83,32 @@ fn a_project_gives_the_files_of_both_forms() {
 fn a_file_that_is_no_json_is_named() {
     let e = schemas([("pages/1.json", b"{".as_slice())]).unwrap_err();
     assert!(e.starts_with("pages/1.json: "), "{e}");
+}
+
+#[test]
+fn the_other_files_the_reader_takes_fit_their_schema() {
+    let schemas = learnt(&[
+        ("data/cables/0.0-15.json", r#"{"0.3": {"id": 3, "name": "W1"}}"#),
+        ("data/symbols.json", r#"[{"key": "a", "width": 2}]"#),
+    ]);
+    // A group kind: the group file, the record file of layout 4 and before, the whole list.
+    let cables = &schemas["data.cables"]["anyOf"];
+    assert_eq!(cables[0]["type"], "object");
+    assert_eq!(cables[1]["required"], json!(["id"]));
+    assert_eq!(cables[1]["properties"]["name"], json!({ "type": "string" }));
+    assert_eq!(cables[2]["items"]["properties"]["id"], json!({ "type": "number" }));
+    // A list kind: the file of a record, or the whole list whose records are learnt.
+    let symbols = &schemas["data.symbols"]["anyOf"];
+    assert_eq!(symbols[0]["properties"]["width"], json!({ "type": "number" }));
+    assert_eq!(symbols[1]["type"], "array");
+    assert_eq!(symbols[1]["items"], symbols[0]);
+}
+
+#[test]
+fn an_enum_seen_with_data_also_is_a_string() {
+    let schemas = learnt(&[("data/layout.json", r#"{"paths": [{"face": {"Wall": 2}, "at": {"x": 1}}]}"#)]);
+    let path = &schemas["data.layout"]["properties"]["paths"]["items"]["properties"];
+    // `Face::Wall(2)` was there, `"Roof"` may be.
+    assert_eq!(path["face"]["type"], json!(["object", "string"]));
+    assert_eq!(path["at"]["type"], "object");
 }

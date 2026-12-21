@@ -1,34 +1,96 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": {
-    "properties": {
-      "connections": {
-        "items": {
-          "items": {
+  "anyOf": [
+    {
+      "additionalProperties": {
+        "properties": {
+          "connections": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "description": {
             "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "pattern": "^[0-9]+\\.[0-9]+$"
+      },
+      "type": "object"
+    },
+    {
+      "properties": {
+        "connections": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "type": "array"
         },
-        "type": "array"
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "tag": {
+          "type": "string"
+        }
       },
-      "description": {
-        "type": "string"
-      },
-      "id": {
-        "type": "number"
-      },
-      "length": {
-        "type": "number"
-      },
-      "tag": {
-        "type": "string"
-      }
+      "required": [
+        "id"
+      ],
+      "type": "object"
     },
-    "type": "object"
-  },
-  "propertyNames": {
-    "pattern": "^[0-9]+\\.[0-9]+$"
-  },
-  "title": "data.harnesses",
-  "type": "object"
+    {
+      "items": {
+        "properties": {
+          "connections": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    }
+  ],
+  "title": "data.harnesses"
 }
