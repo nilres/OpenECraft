@@ -1788,6 +1788,7 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
+PLC card {}: its station was deleted	SPS-Karte {}: ihre Station wurde gelöscht	Carte automate {} : sa station a été supprimée	Tarjeta PLC {}: su estación se eliminó
 PLC card {}: station {} does not exist	SPS-Karte {}: Station {} existiert nicht	Carte automate {} : la station {} n'existe pas	Tarjeta PLC {}: la estación {} no existe
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
@@ -2463,6 +2464,7 @@ Station name (PROFINET)	Gerätename (PROFINET)	Nom de station (PROFINET)	Nombre 
 Station name {} is used {} times	Stationsname {} wird {}-mal verwendet	Le nom de station {} est utilisé {} fois	El nombre de estación {} se usa {} veces
 Station {} is not connected to bus {}	Station {} ist nicht mit Bus {} verbunden	La station {} n'est pas reliée au bus {}	La estación {} no está conectada al bus {}
 Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nicht	Station {} : le système de bus {} n'existe pas	Estación {}: el sistema de bus {} no existe
+Station {}: its bus system was deleted	Station {}: ihr Bussystem wurde gelöscht	Station {} : son système de bus a été supprimé	Estación {}: su sistema de bus se eliminó
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias

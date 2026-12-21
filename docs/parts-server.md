@@ -40,7 +40,10 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Parts folders (`--parts <folder>`, default `<data>.parts` next to the database): the
   parts and catalogs are kept as everywhere else, one parts folder per catalog
   (`<folder>/abb/`, `<folder>/_/` for parts of no catalog) with its `catalog.json` and one
-  JSON file per part below `parts/`, its picture and 3D model beside it. The server only
+  JSON file per part below `parts/`, its picture and 3D model beside it, its attached files
+  in `files/<prefix>/<rest>/` (the database keeps them too and serves them by their id, so a
+  file changed or removed in the folder loses nothing; a file put there by another program
+  is attached when its part file is read again). The server only
   indexes them: the search, the lists and the dashboard answer from an index in
   `.cache/parts-server-index.json` of each folder, rebuilt from the part files when it is
   deleted. The database keeps the users, the history, the attached files, favorites,

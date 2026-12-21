@@ -50,10 +50,13 @@ pub struct BusSystem {
 }
 
 /// A PLC, remote I/O station or other device on a bus. Its modules are the PLC cards
-/// whose `station` is the station's name.
+/// whose `station` is the station's ID.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Station {
+    /// Hidden ID, which cards, remote I/O and connections refer to (roadmap 2.30 PR 2).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub id: u64,
     pub name: String,
     pub kind: StationKind,
     /// Device tag of the CPU / bus coupler / drive.
@@ -71,8 +74,12 @@ pub struct Station {
     /// IP address or bus address.
     pub address: String,
     pub device_number: u32,
-    /// Remote I/O: name of the controlling station.
-    pub controller: String,
+    /// Remote I/O: hidden ID of the controlling station (0: none).
+    #[serde(rename = "controller_id", skip_serializing_if = "is_zero")]
+    pub controller: u64,
+    /// The controller by name, as older files hold it (see [`Station::network_name`]).
+    #[serde(rename = "controller", skip_serializing_if = "String::is_empty")]
+    pub controller_name: String,
     pub comment: String,
 }
 
@@ -129,7 +136,12 @@ pub struct BusConnection {
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PortRef {
-    pub station: String,
+    /// Hidden ID of the station (0: none).
+    #[serde(rename = "station_id", skip_serializing_if = "is_zero")]
+    pub station: u64,
+    /// The station by name, as older files hold it (see [`Station::network_name`]).
+    #[serde(rename = "station", skip_serializing_if = "String::is_empty")]
+    pub station_name: String,
     pub port: String,
 }
 
@@ -187,7 +199,7 @@ pub fn word_width(prefix: &str) -> u32 {
 pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
     let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
-    prj.plc.stations.iter().find(|s| s.name == data.station).map(|s| s.scheme).unwrap_or_default().format(
+    prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default().format(
         input,
         start,
         n,
@@ -200,7 +212,7 @@ pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> St
 pub fn card_word_address(prj: &super::Project, card: &str, input: bool, n: u32, prefix: Option<&str>) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
     let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
-    let scheme = prj.plc.stations.iter().find(|s| s.name == data.station).map(|s| s.scheme).unwrap_or_default();
+    let scheme = prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default();
     match prefix.filter(|_| scheme != Scheme::Rockwell) {
         Some(prefix) => format!("{prefix}{}", start + n * word_width(prefix)),
         None => scheme.format_word(input, start + 2 * n, n, data.slot.trim().parse().unwrap_or(0)),
@@ -226,6 +238,41 @@ impl Hardware {
 
     pub fn station(&self, name: &str) -> Option<&Station> {
         self.stations.iter().find(|s| s.name == name)
+    }
+
+    /// The station of a hidden ID (0: none).
+    pub fn station_by_id(&self, id: u64) -> Option<&Station> {
+        self.stations.iter().find(|s| id != 0 && s.id == id)
+    }
+
+    /// The name of a station by its ID, empty for none.
+    pub fn station_name(&self, id: u64) -> &str {
+        self.station_by_id(id).map_or("", |s| s.name.as_str())
+    }
+
+    /// The ID of the station `name`, 0 for none.
+    pub fn station_id(&self, name: &str) -> u64 {
+        self.station(name).map_or(0, |s| s.id)
+    }
+
+    /// The station a port is on, by its ID or the name an older file gave it.
+    pub fn port_station<'a>(&'a self, p: &'a PortRef) -> &'a str {
+        if p.station_name.is_empty() { self.station_name(p.station) } else { &p.station_name }
+    }
+
+    /// A port as `station:port`.
+    pub fn port_text(&self, p: &PortRef) -> String {
+        format!("{}:{}", self.port_station(p), p.port)
+    }
+
+    /// The name of the station a card is on, by its ID or the name an older file gave it.
+    pub fn card_station<'a>(&'a self, card: &'a super::PlcCard) -> &'a str {
+        if card.station_name.is_empty() { self.station_name(card.station) } else { &card.station_name }
+    }
+
+    /// The name of a station's controller, by its ID or the name an older file gave it.
+    pub fn controller_name<'a>(&'a self, st: &'a Station) -> &'a str {
+        if st.controller_name.is_empty() { self.station_name(st.controller) } else { &st.controller_name }
     }
 
     pub fn network(&self, name: &str) -> Option<&BusSystem> {
@@ -259,24 +306,83 @@ impl Hardware {
         }
     }
 
-    /// Resolves the names of [`Station::network_name`] to the bus systems of this hardware that
-    /// have them now (one made or renamed after the name was read).
+    /// Resolves the stations that older files name to their IDs ([`Station::controller_name`],
+    /// [`PortRef::station_name`]); `id` gives the ID of a name, a name without one stays.
+    pub fn resolve_station_names(&mut self, id: impl Fn(&str) -> Option<u64>) {
+        let refs = self.stations.iter_mut().map(|s| (&mut s.controller, &mut s.controller_name));
+        let ports = self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]).map(|p| (&mut p.station, &mut p.station_name));
+        for (station, name) in refs.chain(ports) {
+            if let Some(i) = (!name.is_empty()).then(|| id(name)).flatten() {
+                *station = i;
+                name.clear();
+            }
+        }
+    }
+
+    /// The IDs of the stations by name; the first of a name used twice.
+    pub fn station_ids(&self) -> std::collections::BTreeMap<String, u64> {
+        let mut ids = std::collections::BTreeMap::new();
+        for s in self.stations.iter().filter(|s| s.id != 0) {
+            ids.entry(s.name.clone()).or_insert(s.id);
+        }
+        ids
+    }
+
+    /// Resolves the names of [`Station::network_name`], [`Station::controller_name`] and
+    /// [`PortRef::station_name`] to the bus systems and stations of this hardware that have them
+    /// now (one made or renamed after the name was read).
     pub fn resolve_own_names(&mut self) {
         let ids: std::collections::BTreeMap<String, u64> = self.networks.iter().filter(|n| n.id != 0).map(|n| (n.name.clone(), n.id)).collect();
         self.resolve_bus_names(|name| ids.get(name).copied());
+        let ids = self.station_ids();
+        self.resolve_station_names(|name| ids.get(name).copied());
     }
 
-    /// This hardware with its bus systems referred to by name and without IDs, as another project
+    /// Resolves [`super::PlcCard::station_name`] of `cards` to the stations of this hardware.
+    pub fn resolve_cards(&self, cards: &mut super::by_device::ByDevice<super::PlcCard>) {
+        let ids = self.station_ids();
+        for c in cards.values_mut().filter(|c| !c.station_name.is_empty()) {
+            if let Some(id) = ids.get(&c.station_name) {
+                c.station = *id;
+                c.station_name.clear();
+            }
+        }
+    }
+
+    /// A card with its station by name and without ID, as another project takes it: what
+    /// [`Hardware::resolve_cards`] turns back into an ID.
+    pub fn card_named(&self, card: &super::PlcCard) -> super::PlcCard {
+        super::PlcCard { station: 0, station_name: self.card_station(card).to_string(), ..card.clone() }
+    }
+
+    /// `cards` with their stations by name (see [`Hardware::card_named`]).
+    pub fn cards_named(&self, cards: &super::by_device::ByDevice<super::PlcCard>) -> super::by_device::ByDevice<super::PlcCard> {
+        let mut cards = cards.clone();
+        cards.values_mut().for_each(|c| *c = self.card_named(c));
+        cards
+    }
+
+    /// A station with its bus system and controller by name and without IDs, as another project
     /// takes it: what [`Hardware::resolve_own_names`] turns back into IDs.
+    pub fn named(&self, st: &Station) -> Station {
+        let network_name = if st.network_name.is_empty() { self.bus_name(st.bus) } else { &st.network_name };
+        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), ..st.clone() }
+    }
+
+    /// This hardware with its bus systems and stations referred to by name and without IDs, as
+    /// another project takes it: what [`Hardware::resolve_own_names`] turns back into IDs.
     pub fn by_name(&self) -> Hardware {
         let mut hw = self.clone();
-        let names: std::collections::BTreeMap<u64, String> = hw.networks.iter().filter(|n| n.id != 0).map(|n| (n.id, n.name.clone())).collect();
-        let refs = hw.stations.iter_mut().map(|s| (&mut s.bus, &mut s.network_name));
-        for (bus, name) in refs.chain(hw.connections.iter_mut().map(|c| (&mut c.bus, &mut c.network_name))) {
-            if let Some(n) = names.get(bus) {
-                *name = n.clone();
+        hw.stations = self.stations.iter().map(|s| self.named(s)).collect();
+        for c in &mut hw.connections {
+            if c.network_name.is_empty() {
+                c.network_name = self.bus_name(c.bus).to_string();
             }
-            *bus = 0;
+            c.bus = 0;
+            for p in [&mut c.a, &mut c.b] {
+                p.station_name = self.port_station(p).to_string();
+                p.station = 0;
+            }
         }
         hw.networks.iter_mut().for_each(|n| n.id = 0);
         hw
@@ -315,15 +421,15 @@ impl Hardware {
     /// Connects two ports; replaces connections already on them.
     pub fn connect(&mut self, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
         for p in [&a, &b] {
-            if self.station(&p.station).is_none() {
-                return Err(tr_fmt!("No station {}", p.station));
+            if self.station_by_id(p.station).is_none() {
+                return Err(tr_fmt!("No station {}", self.port_station(p)));
             }
         }
         if a == b {
             return Err(tr("A port cannot be connected to itself").into());
         }
-        let net = |name: &str| self.station(name).map_or(0, |s| s.bus);
-        let bus = if net(&a.station) == 0 { net(&b.station) } else { net(&a.station) };
+        let net = |id: u64| self.station_by_id(id).map_or(0, |s| s.bus);
+        let bus = if net(a.station) == 0 { net(b.station) } else { net(a.station) };
         self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
         // A full port gives up its oldest cable.
         let limit = self.bus(bus).map(|n| n.kind.cables_per_port()).unwrap_or(1);
@@ -338,15 +444,15 @@ impl Hardware {
     }
 }
 
-impl std::fmt::Display for PortRef {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}:{}", self.station, self.port)
-    }
-}
-
 impl PortRef {
-    pub fn new(station: &str, port: &str) -> PortRef {
-        PortRef { station: station.into(), port: port.into() }
+    /// A port of the station of ID `station`.
+    pub fn new(station: u64, port: &str) -> PortRef {
+        PortRef { station, port: port.into(), ..Default::default() }
+    }
+
+    /// A port of a station by name, which [`Hardware::resolve_own_names`] turns into its ID.
+    pub fn named(station: &str, port: &str) -> PortRef {
+        PortRef { station_name: station.into(), port: port.into(), ..Default::default() }
     }
 }
 

@@ -287,7 +287,7 @@ fn readdressing_gives_analog_cards_consecutive_words() {
     prj.pages[0].symbols[0].label = "AID0".into();
     assert_eq!(readdress(&mut prj, &card), 3);
     assert_eq!(labels(&prj, &card), ["AID64", "AID68", "AID72"]);
-    let m = openecraft_core::plc_hw::modules(&prj, "").into_iter().find(|m| m.card == card).unwrap();
+    let m = openecraft_core::plc_hw::modules(&prj, 0).into_iter().find(|m| m.card == card).unwrap();
     assert_eq!((m.inputs_used, m.input_bytes, m.input_start), (3, 12, 64));
 }
 
@@ -297,7 +297,7 @@ fn analog_addresses_follow_the_scheme_of_the_station() {
     let card = place(&mut prj, "plc_ai", None).tag;
     place(&mut prj, "plc_ai", Some(&card));
     openecraft_core::plc_hw::auto_configure(&mut prj, false);
-    let module = openecraft_core::plc_hw::modules(&prj, "PLC1").into_iter().find(|m| m.card == card).unwrap();
+    let module = openecraft_core::plc_hw::modules(&prj, prj.plc.station_id("PLC1")).into_iter().find(|m| m.card == card).unwrap();
     assert_eq!((module.inputs_used, module.input_bytes), (2, 4));
     assert!(plcnext_xml(&prj, &nl(&prj)).contains("<globalVars name=\"PLC1\">"));
     prj.plc.stations[0].scheme = openecraft_core::plc_hw::Scheme::Iec;
