@@ -54,7 +54,7 @@ fn the_check_of_a_project_folder_names_damaged_lines_of_its_history() {
     std::fs::create_dir_all(dir.join("history/0")).unwrap();
     std::fs::write(dir.join("history/0/2026-12-07-aaaa0000-cli.jsonl"), "not a line\n").unwrap();
     let check = run(&mut s, "check", json!({})).unwrap();
-    assert!(check["warning"].as_str().is_some_and(|w| w.contains("could not be read")), "{check}");
+    assert!(check["warning"].as_str().is_some_and(|w| w.contains("could not be read") && w.contains("hash chain")), "{check}");
     assert_eq!(run(&mut s, "library_history", json!({})).unwrap()["skipped_lines"], 1);
 }
 
@@ -160,4 +160,26 @@ fn a_pinned_item_stays_through_sync_library_until_the_pin_is_undone() {
     run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x", "unpin": true })).unwrap();
     assert!(s.project().unwrap().standards.revision_pins.is_empty());
     assert!(run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x", "unpin": true })).is_err());
+}
+
+#[test]
+fn project_history_answers_the_operations_of_the_folder_by_object() {
+    let (mut s, _) = folder_session("project-history");
+    let page = s.project().unwrap().pages[0].id;
+    s.edit("rename_page", |p| p.pages[0].name = "Renamed".into()).unwrap();
+    s.write_back().unwrap();
+    let all = run(&mut s, "project_history", json!({})).unwrap();
+    let lines = all["lines"].as_array().unwrap();
+    assert!(lines.iter().any(|l| l["command"] == "rename_page" && l["front_end"] == "cli"), "{all}");
+    assert_eq!((all["broken"].clone(), all["unsaved"].clone()), (json!([]), json!(false)));
+    let by_page = run(&mut s, "project_history", json!({ "object": page })).unwrap();
+    assert!(by_page["matched"].as_u64().unwrap() >= 1, "{by_page}");
+    assert_eq!(run(&mut s, "project_history", json!({ "object": 1 })).unwrap()["matched"], 0);
+}
+
+#[test]
+fn project_history_needs_a_project_folder() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    assert!(run(&mut s, "project_history", json!({})).is_err());
 }

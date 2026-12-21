@@ -1,0 +1,92 @@
+{
+  "id": "6b753e000728d231af108c230350ee65",
+  "name": "Socket outlet, splash-proof",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_socket_ip44",
+  "item": {
+    "name": "Socket outlet, splash-proof",
+    "key": "inst_socket_ip44",
+    "library": "",
+    "letter": "X",
+    "class": "plug",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -0.9},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 2.4, "y": 0},
+            {"x": 2.318222, "y": 0.62116575},
+            {"x": 2.078461, "y": 1.2},
+            {"x": 1.6970563, "y": 1.6970563},
+            {"x": 1.1999999, "y": 2.0784612},
+            {"x": 0.6211658, "y": 2.318222},
+            {"x": -1.04907336e-7, "y": 2.4},
+            {"x": -0.62116575, "y": 2.318222},
+            {"x": -1.2000002, "y": 2.078461},
+            {"x": -1.6970563, "y": 1.6970563},
+            {"x": -2.078461, "y": 1.2000002},
+            {"x": -2.318222, "y": 0.62116593},
+            {"x": -2.4, "y": -2.0981467e-7}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.4, "y": 0},
+          "b": {"x": 2.4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.4, "y": -0.9},
+          "b": {"x": 2.4, "y": -0.9},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": -0.9},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 4.2},
+          "text": "IP44",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

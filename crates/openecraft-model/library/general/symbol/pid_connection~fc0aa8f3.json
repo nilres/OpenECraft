@@ -1,0 +1,55 @@
+{
+  "id": "87d99974d1422c1d1cfa5d340c5f7e96",
+  "name": "Pipe connection (in / out)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_connection",
+  "item": {
+    "name": "Pipe connection (in / out)",
+    "key": "pid_connection",
+    "library": "",
+    "letter": "UM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Process",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": -3},
+            {"x": 0, "y": -3},
+            {"x": 3, "y": 0},
+            {"x": 0, "y": 3},
+            {"x": -6, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 3, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "process",
+    "function_kind": "FluidComponent"
+  }
+}

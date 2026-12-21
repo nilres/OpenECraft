@@ -19,7 +19,10 @@ un dossier du système de fichiers privé dans le navigateur). *Paramètres › 
 d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un
 partage) peut être ajouté et activé. *Réinitialiser la base d'articles…* commence un
 nouveau dossier vide et garde le précédent. Le premier démarrage d'une version avec
-dossiers d'articles y déplace la base qu'une version antérieure conservait.
+dossiers d'articles y déplace la base qu'une version antérieure conservait. Un dossier
+d'articles s'ouvre depuis son index de recherche (`.cache/parts-index.json`, reconstruit
+à partir des fichiers d'articles s'il manque) : un fichier d'article est lu quand
+l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre vite.
 
 - **Accessoires** qui ne fonctionnent qu'avec d'autres articles (contacts auxiliaires et
   de signalisation, blocs de contacts, onglet *Accessoires*) : un article liste ses

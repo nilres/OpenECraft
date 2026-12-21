@@ -440,7 +440,6 @@ fn a_function_definition_is_picked_by_the_command_and_is_one_step() {
 fn project_with_a_main_part(db: &PartsDb) -> Project {
     let prj = project(&session());
     let main = db
-        .parts
         .iter()
         .filter(|p| !p.accessory && !p.functions.is_empty())
         .find(|p| {
@@ -458,18 +457,17 @@ fn project_with_a_main_part(db: &PartsDb) -> Project {
 
 #[test]
 fn designations_come_from_the_parts_of_the_device_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let mut session = Session::new(project_with_a_main_part(&db), None);
     one_step(&mut session, "apply_part_designations", |s| properties_step(s, &plugins(), &db, Step::ApplyDesignations { tag: "-K1".into() })).unwrap();
 }
 
 #[test]
 fn an_accessory_that_fits_the_part_is_added_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let prj = project(&session());
     // A part of the database with an accessory that fits it.
     let (main, number) = db
-        .parts
         .iter()
         .filter(|p| !p.accessory)
         .find_map(|p| {

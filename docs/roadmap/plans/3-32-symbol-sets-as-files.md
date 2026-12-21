@@ -102,7 +102,9 @@ Lane A's, open to change.
    is not canonical. While the tables exist (PR 1 to PR 3) they are the source and are kept under `#[cfg(test)]` as
    the reference: the test of decision 8 fails for a table symbol without a file or with another drawing, and the
    message names the key to convert. That is how new table symbols (#980, #951) are listed for conversion until
-   PR 4. PR 4 deletes the tables; from then on a symbol is changed in its file only.
+   PR 4. The tests check only the symbols of the tables: a file without a table row (a symbol contributed as a file,
+   PR 2) is accepted and keeps its place in the order file. PR 4 deletes the tables; from then on a symbol is changed
+   in its file only.
 7. **National sets as standards.** A national set becomes a standard holding other drawings of the same keys:
    - CH: `library/ch/symbol/term.json`, `term_pe`, `term_n`, `term_4`, the square terminals under the IEC keys.
    - NFPA: each NFPA symbol with an IEC twin (the twin of `symbols.tsv`) becomes the `nfpa` drawing of the twin's

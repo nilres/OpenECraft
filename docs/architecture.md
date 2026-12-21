@@ -187,7 +187,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `symlib::ema`. The macro module uses its device definitions to construct
    native multi-device window macros. Macro resolution also visits primitive text
    and literal attribute-block rows in these lower-layer definitions. The built-in library is static
-   (`symbols::builtin`); the user symbols of a project are resolved through
+   (`symbols::builtin`), read once from the shipped symbol files of `openecraft-model/library/` as the
+   symbol files of a project are read (`symbols::shipped` through `symlib::to_def`, roadmap 3.32; the Rust
+   tables they were written from stay for the tests, `symbols::tables`); the user symbols of a project are resolved through
    `Project::symbol` / `Project::symbol_table()` (`symlib::Symbols`, a snapshot the
    editing functions take as a parameter), never through process-wide state.
 3. `model` with its data submodules (`model/panel.rs`, `model/forms.rs`, …): the
