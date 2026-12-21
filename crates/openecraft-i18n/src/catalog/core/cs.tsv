@@ -615,6 +615,7 @@ East-west on a flat roof	Východ-západ na ploché střeše
 Edit pages	Upravovat stránky
 Edit parts	Upravovat artikly
 Edit project data	Upravovat data projektu
+Edit the library	Upravovat knihovnu
 Efficiency	Účinnost
 Efficiency class	Třída účinnosti
 Electrical data	Elektrické údaje
@@ -1288,6 +1289,7 @@ Names section {}, which the files do not have	Odkazuje na oddíl {}, který soub
 Names snapshot {}, which the files do not have	Odkazuje na snímek {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
+Needs the right {}	Vyžaduje právo {}
 Net {}	Síť {}
 Nets	Sítě
 Network (m)	Síť (m)

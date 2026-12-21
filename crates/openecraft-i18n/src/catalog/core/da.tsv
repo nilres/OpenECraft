@@ -615,6 +615,7 @@ East-west on a flat roof	Øst-vest på fladt tag
 Edit pages	Redigér sider
 Edit parts	Redigér artikler
 Edit project data	Redigér projektdata
+Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
 Electrical data	Elektriske data
@@ -1288,6 +1289,7 @@ Names section {}, which the files do not have	Nævner afsnittet {}, som filerne 
 Names snapshot {}, which the files do not have	Nævner snapshottet {}, som filerne ikke har
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
+Needs the right {}	Kræver rettigheden {}
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)

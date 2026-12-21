@@ -614,6 +614,7 @@ East-west on a flat roof	Düz çatıda doğu-batı
 Edit pages	Sayfaları düzenle
 Edit parts	Parçaları düzenle
 Edit project data	Proje verilerini düzenle
+Edit the library	Kitaplığı düzenle
 Efficiency	Verim
 Efficiency class	Verimlilik sınıfı
 Electrical data	Elektriksel veriler
@@ -1287,6 +1288,7 @@ Names section {}, which the files do not have	Dosyalarda olmayan {} bölümüne 
 Names snapshot {}, which the files do not have	Dosyalarda olmayan {} anlık görüntüsüne başvuruyor
 Names structure identifier row {}, which the files do not have	Dosyalarda olmayan {} yapı tanımlayıcı satırına başvuruyor
 Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
+Needs the right {}	{} yetkisi gerekir
 Net {}	Ağ {}
 Nets	Ağlar
 Network (m)	Ağ (m)

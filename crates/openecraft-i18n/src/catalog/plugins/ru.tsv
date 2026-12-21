@@ -1053,6 +1053,7 @@ Plugin id '{}' is not snake_case	Идентификатор плагина «{}�
 Plugin {} is loaded twice	Плагин {} загружен дважды
 Plugin {} needs a newer OpenECraft (API {})	Плагину {} требуется более новая версия OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Плагин {}: команде {} не нужен проект, но она может его изменить; без проекта может выполняться только команда с эффектом read
+Plugin {}: command {} needs the right {}, which does not exist	Плагин {}: команде {} требуется право {}, которого не существует
 Plugin {}: the name '{}' is invalid or already taken	Плагин {}: имя «{}» недопустимо или уже занято
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Плагин {}: кнопка ленты {} запускает команду {}, которой у плагина нет
 Plugin {}: the symbol key '{}' must start with user: and be its own	Плагин {}: ключ символа '{}' должен начинаться с user: и быть собственным
