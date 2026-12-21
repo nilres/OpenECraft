@@ -3164,6 +3164,42 @@ fn bench_project_of_a_large_layout() {
 }
 
 #[test]
+fn the_solid_face_under_the_pointer_is_found_through_the_runs_of_faces_as_one_by_one() {
+    let mut scene = field_of_boxes(30);
+    let (mut hits, mut found) = (0, Vec::new());
+    for (eye, f) in [([100.0, 30.0, -200.0], 800.0), ([450.0, 400.0, -300.0], 500.0)] {
+        let fwd = vec3::norm(vec3::sub([450.0, 0.0, 450.0], eye));
+        let right = vec3::norm(vec3::cross([0.0, 1.0, 0.0], fwd));
+        let up = vec3::cross(fwd, right);
+        let camera = gpu3d::Camera { eye, right, up, fwd, f };
+        for gx in 0..40 {
+            for gy in 0..30 {
+                let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
+                found.push(view3d::solid_depth_at(&scene, &camera, at, 1.0, false));
+            }
+        }
+    }
+    // Without the runs every face is tried.
+    scene.face_runs = Default::default();
+    let mut k = 0;
+    for (eye, f) in [([100.0, 30.0, -200.0], 800.0), ([450.0, 400.0, -300.0], 500.0)] {
+        let fwd = vec3::norm(vec3::sub([450.0, 0.0, 450.0], eye));
+        let right = vec3::norm(vec3::cross([0.0, 1.0, 0.0], fwd));
+        let up = vec3::cross(fwd, right);
+        let camera = gpu3d::Camera { eye, right, up, fwd, f };
+        for gx in 0..40 {
+            for gy in 0..30 {
+                let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
+                assert_eq!(found[k], view3d::solid_depth_at(&scene, &camera, at, 1.0, false), "{eye:?} at {at:?}");
+                hits += found[k].is_some() as usize;
+                k += 1;
+            }
+        }
+    }
+    assert!(hits > 500, "{hits}");
+}
+
+#[test]
 fn paint_order_of_overlapping_rectangles_keeps_the_order_of_all_pairs() {
     use openecraft_core::parts::vec3;
     let scene = field_of_boxes(12);
@@ -3251,6 +3287,35 @@ fn picking_through_the_tree_agrees_with_the_painted_faces() {
     assert!(hits > 500, "only {hits} pointer positions on an item");
     // Only a rail or duct nearer than a device is picked where the painting shows the device.
     assert!(differ.iter().all(|d| d.4.is_some_and(|n| n.0.is_some_and(|(k, id)| prj.layout.enclosures[k].item(id).is_some_and(|i| i.kind != ItemKind::Device)))) && differ.len() * 100 <= same, "{} differ, {same} agree: {:?}", differ.len(), &differ[..differ.len().min(5)]);
+}
+
+#[test]
+fn item_at_3d_picks_what_the_tree_of_the_scene_finds_with_the_camera_of_the_view() {
+    let prj = openecraft_core::sample::example("pump_room").unwrap();
+    let an = Analysis::build(&prj);
+    let room = prj.layout.enclosures.iter().position(|e| e.is_room()).unwrap();
+    let mut ui = PanelUi { show_wires: true, ..Default::default() };
+    ui.show_enclosure(&prj, room);
+    let ctx = egui::Context::default();
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    assert_eq!(ui.item_at_3d(&ctx, &prj, &an, rect, rect.center()), None, "no camera before the view was shown");
+    let ei = ui.enclosure_index(&prj).unwrap();
+    let shown = ui.shown_3d(&prj, ei);
+    let cam = view3d::default_cam(&prj, &shown);
+    ui.cam = Some(cam);
+    let scene = ui.scene_3d(&ctx, &prj, &an, ei, &shown);
+    let (eye, right, up, fwd) = cam.basis();
+    let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
+    let mut hits = 0;
+    for gx in 0..20 {
+        for gy in 0..15 {
+            let ptr = egui::pos2(10.0 + gx as f32 * 40.0 + 0.37, 10.0 + gy as f32 * 40.0 + 0.61);
+            let item = ui.item_at_3d(&ctx, &prj, &an, rect, ptr);
+            assert_eq!(item, view3d::pick_face(&scene, &camera, rect, ptr).and_then(|t| t.0), "at {ptr:?}");
+            hits += item.is_some() as usize;
+        }
+    }
+    assert!(hits > 10, "only {hits} places on an item");
 }
 
 /// `cargo test -p openecraft-canvas --release -- --ignored --nocapture bench_pick`

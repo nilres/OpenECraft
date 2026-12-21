@@ -9,7 +9,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::standards::{Library, Standards, GENERAL, HELD, KINDS};
 use openecraft_core::frame;
 use openecraft_core::model::Project;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct StandardsPlugin;
@@ -81,6 +81,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_master(p, a)),
     },
     CtxSpec {
+        name: "set_library_follow",
+        help: tr_const!("Sets how the project follows the master library of General: offer lists its newer items in Synchronize library for the user to take; apply takes the items newer in the master without asking, as one undo step, when the project is opened and on Synchronize library (never a new item, one changed on both sides, a newer project copy or a pinned item)"),
+        params: &[param("mode", Kind::Str, tr_const!("offer or apply"))],
+        run: |c, a| c.edit(|p| set_follow(p, a)),
+    },
+    CtxSpec {
         name: "resolve_library_item",
         help: tr_const!("Shows which standard a key of a library item resolves from and which standards have it"),
         params: &[param("kind", Kind::Str, KIND), param("key", Kind::Str, KEY)],
@@ -96,6 +102,7 @@ fn show(prj: &Project) -> Value {
         "kinds": s.kinds.keys().map(|k| (k.clone(), json!(s.list(k)))).collect::<serde_json::Map<_, _>>(),
         "pins": s.pins,
         "masters": s.masters,
+        "followed": s.followed,
         "items": s.libraries.iter().map(|(name, lib)| (name.clone(), Value::Object(count(lib)))).collect::<serde_json::Map<_, _>>(),
     })
 }
@@ -170,9 +177,26 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn set_master(prj: &mut Project, a: &Args) -> Result<Value, String> {
     match a.req("folder").trim() {
-        "" => prj.standards.masters.remove(GENERAL),
+        "" => {
+            prj.standards.followed.remove(GENERAL);
+            prj.standards.masters.remove(GENERAL)
+        }
         folder => prj.standards.masters.insert(GENERAL.to_string(), folder.to_string()),
     };
+    Ok(show(prj))
+}
+
+fn set_follow(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    match a.req("mode").trim() {
+        "offer" => {
+            prj.standards.followed.remove(GENERAL);
+        }
+        "apply" if prj.standards.master(GENERAL).is_none() => return Err(tr("The project has no master library to follow: set it first (set_library_master)").to_string()),
+        "apply" => {
+            prj.standards.followed.insert(GENERAL.to_string());
+        }
+        other => return Err(tr_fmt!("Unknown mode {}: offer or apply", other)),
+    }
     Ok(show(prj))
 }
 
