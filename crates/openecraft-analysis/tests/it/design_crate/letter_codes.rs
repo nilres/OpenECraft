@@ -102,6 +102,24 @@ fn the_letters_of_a_list_of_standards_follow_its_changes() {
     assert_eq!((valve(&prj), valve(&clone), valve(&prj)), ("QM".to_string(), "M".to_string(), "QM".to_string()), "two projects in turn");
 }
 
+/// The letters are computed once for a list of standards, also while another list is asked in
+/// between (a second window).
+#[test]
+fn the_letters_of_a_list_of_standards_are_kept_for_several_lists() {
+    use openecraft_core::letter_codes::letters_of_standards;
+    use std::sync::Arc;
+    let mut a = Project::default();
+    a.standards.order = vec!["nfpa".into(), "iec".into()];
+    let mut b = a.clone();
+    b.standards.order = vec!["iec".into(), "nfpa".into()];
+    let (first_a, first_b) = (letters_of_standards(&a), letters_of_standards(&b));
+    assert!(!Arc::ptr_eq(&first_a, &first_b));
+    for _ in 0..3 {
+        assert!(Arc::ptr_eq(&letters_of_standards(&a), &first_a), "list a kept");
+        assert!(Arc::ptr_eq(&letters_of_standards(&b), &first_b), "list b kept");
+    }
+}
+
 #[test]
 fn the_default_letters_of_the_symbols_fit_the_edition_of_2009() {
     let s = resolve(&LetterScheme { name: "iec_81346_2009".into(), ..Default::default() });
