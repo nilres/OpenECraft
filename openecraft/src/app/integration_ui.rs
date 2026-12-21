@@ -6,19 +6,7 @@ use std::collections::BTreeSet;
 pub(crate) use openecraft_panes::app::integration_ui::*;
 
 impl App {
-    /// The Integration pane ([`integration_pane`]) and what its clicks ask of the window.
-    pub(super) fn integration_window(&mut self, ui: &mut egui::Ui) {
-        let ctx = &ui.ctx().clone();
-        let out = integration_pane(&mut self.session, &self.plugins, &mut self.integration_ui, ui);
-        if let Some(e) = out.error {
-            self.notify_error(ctx, e);
-        }
-        for a in out.actions {
-            self.integration_action(ctx, a);
-        }
-    }
-
-    fn integration_action(&mut self, ctx: &egui::Context, a: Action) {
+    pub(super) fn integration_action(&mut self, ctx: &egui::Context, a: Action) {
         let c = &CONNECTORS[self.integration_ui.connector.min(CONNECTORS.len() - 1)];
         match a {
             Action::Export => {

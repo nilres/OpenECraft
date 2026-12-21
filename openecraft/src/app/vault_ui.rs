@@ -79,19 +79,9 @@ impl App {
         }
     }
 
-    /// The Vault pane ([`vault_pane`]) and what its clicks ask of the window.
-    pub(super) fn vault_window(&mut self, ui: &mut egui::Ui) {
-        let ctx = &ui.ctx().clone();
-        let offers = if self.vault.signed_in { self.vault_offers() } else { Vec::new() };
-        let actions = vault_pane(&mut self.vault, &mut self.vault_ui, &self.session.prj, &self.parts_db, &offers, ui);
-        for a in actions {
-            self.vault_action(ctx, a);
-        }
-    }
-
     /// What the Vault pane offers to put into the vault: the project, the exports of the plugins and the files of the
     /// connectors.
-    fn vault_offers(&self) -> Vec<Offer> {
+    pub(super) fn vault_offers(&self) -> Vec<Offer> {
         std::iter::once(What::Project)
             .chain(self.plugins.exporters().map(|e| What::Export(e.name.clone())))
             .chain((0..CONNECTORS.len()).map(What::Connector))
@@ -139,7 +129,7 @@ impl App {
         }
     }
 
-    fn vault_action(&mut self, ctx: &egui::Context, a: Action) {
+    pub(super) fn vault_action(&mut self, ctx: &egui::Context, a: Action) {
         match a {
             Action::SignIn => self.vault.sign_in(),
             Action::SignOut => self.vault.sign_out(),
