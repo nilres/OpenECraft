@@ -49,9 +49,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // are commands of the plugin `report_blocks`. 132: `run_code` runs plugin commands from
     // a script as one step of the session's undo history, like `batch`. 133: `project_history`
     // reads the history segments of a project folder on disk; 134:
-    // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32);
-    // 135: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
-    assert!(all().count() <= 135, "the project commands are plugin commands: {}", all().count());
+    // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
+    // 135: `generate_from_specification_file` reads a specification sheet on disk (roadmap 6.9);
+    // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
+    assert!(all().count() <= 136, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

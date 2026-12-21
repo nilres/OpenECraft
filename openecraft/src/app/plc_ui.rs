@@ -122,7 +122,7 @@ impl App {
                 egui::Grid::new("plcstation").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
                     ui.label(tr("Name"));
                     ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut self.plc_ui.rename).desired_width(120.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut self.plc_ui.rename, 120.0));
                         let new = self.plc_ui.rename.trim().to_string();
                         if ui.add_enabled(!new.is_empty() && new != st.name && !names.contains(&new), egui::Button::new(tr("Rename"))).clicked() {
                             actions.push(Action::Rename(st.name.clone(), new));
@@ -136,7 +136,7 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(tr("Device tag"));
-                    ui.add(egui::TextEdit::singleline(&mut st.tag).desired_width(120.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.tag, 120.0));
                     ui.label(tr("Head (CPU / coupler)"));
                     combo(ui, "plchead", &mut st.device, &heads, 200.0);
                     ui.end_row();
@@ -155,7 +155,7 @@ impl App {
                     }
                     ui.end_row();
                     ui.label(tr("IP / bus address"));
-                    ui.add(egui::TextEdit::singleline(&mut st.address).desired_width(120.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.address, 120.0));
                     ui.label(tr("Device number"));
                     ui.add(egui::DragValue::new(&mut st.device_number).range(0..=9999).clamp_existing_to_range(false));
                     ui.end_row();
@@ -172,7 +172,7 @@ impl App {
                         ui.label("");
                     }
                     ui.label(tr("Comment"));
-                    ui.add(egui::TextEdit::singleline(&mut st.comment).desired_width(200.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.comment, 200.0));
                     ui.end_row();
                 });
             });
@@ -290,7 +290,7 @@ impl App {
                                 ui.selectable_value(&mut n.kind, k, k.title());
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut n.subnet).desired_width(120.0).hint_text(tr("Subnet")));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut n.subnet, 120.0).hint_text(tr("Subnet")));
                         if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                             actions.push(Action::RemoveNetwork(n.name.clone()));
                         }

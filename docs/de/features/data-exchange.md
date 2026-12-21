@@ -101,7 +101,9 @@ speichert die exportierten Werte, so dass Werte, die seither auf beiden Seiten g
 wurden, als Konflikte gemeldet werden und Werte, die das andere System unverändert
 gelassen hat, lokale Änderungen niemals überschreiben. Eine neutrale Austauschdatei
 (`openecraft.exchange/1`, JSON) enthält alles für Systeme ohne Konnektor;
-das Austauschprotokoll wird im Projekt geführt.
+das Austauschprotokoll wird im Projekt geführt. Betriebsmittel, ihre Plätze im
+Schaltschrankaufbau und Seiten tragen die GUID des Objekts (`guid`), sodass ein Import ein seit
+dem Export umbenanntes Betriebsmittel oder eine umbenannte Seite daran wiederfindet.
 
 ## KiCad und FreeCAD
 
