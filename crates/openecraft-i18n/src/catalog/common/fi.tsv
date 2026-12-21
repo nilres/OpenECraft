@@ -188,7 +188,7 @@ Description (page macros: default the page description)	Kuvaus (sivumakrot: olet
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
-Device connection box three-phase	Laitteen liitäntärasia kolmivaiheinen
+Device box	Laitelaatikko
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device tag	Laitetunnus
@@ -355,8 +355,6 @@ Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
 Jumper	Silta
-Junction box with terminals	Jakorasia liittimillä
-Junction box with terminals three-phase	Jakorasia liittimillä kolmivaiheinen
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
@@ -449,7 +447,6 @@ Modules	Moduulit
 Modules in series	Moduulit sarjassa
 Modules side by side in a row	Moduulit vierekkäin rivissä
 Motor	Moottori
-Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor protection switch	Moottorinsuojakytkin
 Mounted	Asennettu
 Mounting	Asennus
@@ -673,6 +670,7 @@ Press	Puristin
 Previous page	Edellinen sivu
 Price	Hinta
 Price unit	Hintayksikkö
+Printing failed: {}	Tulostus epäonnistui: {}
 Privacy	Tietosuoja
 Problem	Ongelma
 Problems	Ongelmat
@@ -770,7 +768,6 @@ Role	Rooli
 Roof	Katto
 Room	Tila
 Room (location, e.g. +ROOM1); without: every room	Tila (sijainti, esim. +ROOM1); ilman: jokainen tila
-Room thermostat	Huonetermostaatti
 Rooms	Tilat
 Rotation	Kierto
 Round	Pyöreä

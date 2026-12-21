@@ -172,7 +172,7 @@ Description (page macros: default the page description)	설명(페이지 매크�
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
-Device connection box three-phase	3상 기기 연결 박스
+Device box	장치 박스
 Device connection point	장치 연결 지점
 Device description	장치 설명
 Device tag	장치 태그
@@ -318,8 +318,6 @@ Its MPP tracker (input), from 1	해당 MPP 트래커 (입력), 1부터
 Job	작업
 Join the Discord server	Discord 서버 참여
 Jumper	점퍼
-Junction box with terminals	단자가 있는 정션 박스
-Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
@@ -609,6 +607,7 @@ Press	프레스
 Previous page	이전 페이지
 Price	가격
 Price unit	가격 단위
+Printing failed: {}	인쇄 실패: {}
 Privacy	개인정보 보호
 Problem	문제
 Problems	문제
