@@ -554,12 +554,12 @@ fn lights_and_heating_elements_of_rooms_are_drawn_in_3d_with_their_models() {
     let shown = ui.shown_3d(&prj, room);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, room, &shown);
     for (id, name) in [(light, "light"), (heater, "heater")] {
-        let faces: Vec<&super::scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item.is_some_and(|i| i.1 == id)).collect();
+        let faces: Vec<&super::scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item().is_some_and(|i| i.1 == id)).collect();
         // Their models, not boxes of six faces.
         assert!(faces.len() > 30, "{name}: {} faces", faces.len());
     }
     // The light hangs under the ceiling, the heater stands low on the wall.
-    let top = |id: u64| scene.faces.iter().filter(|f| f.item.is_some_and(|i| i.1 == id)).flat_map(|f| f.pts[..f.n as usize].iter().map(|q| q[1])).fold(f32::MIN, f32::max);
+    let top = |id: u64| scene.faces.iter().filter(|f| f.item().is_some_and(|i| i.1 == id)).flat_map(|f| f.pts[..f.n as usize].iter().map(|q| q[1])).fold(f32::MIN, f32::max);
     assert!(top(light) > top(heater), "{} {}", top(light), top(heater));
 }
 
@@ -1353,7 +1353,7 @@ fn the_faces_of_the_busbars_point_outward() {
     for bar in e.items.iter().filter(|i| i.kind == ItemKind::Busbar) {
         let (lo, hi) = panel::item_box(e, bar);
         let (lo, hi) = ([lo[0], e.height - hi[1], lo[2]], [hi[0], e.height - lo[1], hi[2]]);
-        for f in s.faces.iter().filter(|f| f.item == Some((0, bar.id))) {
+        for f in s.faces.iter().filter(|f| f.item() == Some((0, bar.id))) {
             let n = f.n as usize;
             let mid = [0, 1, 2].map(|k| f.pts[..n].iter().map(|p| p[k]).sum::<f32>() / n as f32);
             // A face on the outside of the system's box points out of it.
@@ -1587,7 +1587,7 @@ fn clipping_in_3d_of(prj: &Project, an: &Analysis, only: Option<usize>) -> Vec<S
                     ItemKind::Duct if it.face == Face::Plate && !e.is_room() => {
                         for (part, _, finger) in panel::duct_boxes(e, it, true) {
                             let b = seen(part);
-                            let drawn = s.faces.iter().filter(|f| f.item == Some((k, it.id))).any(|f| (0..f.n as usize).all(|i| within_box(f.pts[i], grown(b, 0.01))));
+                            let drawn = s.faces.iter().filter(|f| f.item() == Some((k, it.id))).any(|f| (0..f.n as usize).all(|i| within_box(f.pts[i], grown(b, 0.01))));
                             if !finger || drawn {
                                 solids.push((b, it.id, format!("{} duct at ({:.0}, {:.0}){}", e.name, it.x, it.y, if finger { " (finger)" } else { "" })));
                             }
@@ -2000,7 +2000,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     let s = scene(&mut ui);
     // Its faces are picked as the array; the leads (seven links, plus and minus) and the
     // earthing conductor are drawn, the earthing one green with a yellow stripe.
-    let own = s.faces.iter().filter(|f| f.pv == Some(id)).count();
+    let own = s.faces.iter().filter(|f| f.pv() == Some(id)).count();
     assert_eq!(own, 8 * (10 + 6) + 4 * (6 + 5 * 12 + 6));
     assert!(s.wires.iter().any(|w| w.line.stripe.is_some()), "the earthing conductor");
     let red = s.wires.iter().filter(|w| w.line.color == egui::Color32::from_rgb(205, 40, 36)).count();
@@ -2008,19 +2008,36 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     // See-through: the modules glass (seen through from everywhere), the mounting solid.
     ui.see_through_pv = true;
     let s = scene(&mut ui);
-    let glass = s.faces.iter().filter(|f| f.pv == Some(id) && f.side.is_some_and(|k| s.sides[k].glass)).count();
+    let glass = s.faces.iter().filter(|f| f.pv() == Some(id) && f.side().is_some_and(|k| s.sides[k].glass)).count();
     assert_eq!(glass, 8 * (10 + 6));
     ui.see_through_pv = false;
-    // Selected: its cells in the colour of the selection.
+    // Selected: its cells in the colour of the selection, its mounting in another one, in
+    // the same scene; nothing else changes colour.
+    let before = scene(&mut ui);
     ui.selected_array = Some(id);
     let s = scene(&mut ui);
-    assert!(s.faces.iter().any(|f| f.pv == Some(id) && f.color.r() > 200 && f.color.b() < 120));
+    assert_eq!(s.id, before.id, "no new scene");
+    let tints = ui.tints_3d(&s, attic);
+    let coloured = |f: &&super::scene3d::SceneFace| tints.get(f.tint as usize).copied().flatten();
+    let cells: Vec<egui::Color32> = s.faces.iter().filter(|f| f.pv() == Some(id)).filter_map(|f| coloured(&f)).collect();
+    assert!(cells.contains(&crate::env::selection(egui::Color32::from_rgb(255, 150, 40))) && cells.contains(&egui::Color32::from_rgb(240, 175, 110)));
+    assert!(s.faces.iter().filter(|f| coloured(f).is_some()).all(|f| f.pv() == Some(id)));
+    // The roof picked: its tops in a colour of their own, in the same scene too.
+    ui.selected_array = None;
+    let roof = prj.layout.buildings[0].roofs[0].id;
+    ui.selected_roof = Some(super::RoofTarget { building: 0, roof, at: [0.0; 2] });
+    let s = scene(&mut ui);
+    assert_eq!(s.id, before.id, "no new scene");
+    let tints = ui.tints_3d(&s, attic);
+    let tops = s.faces.iter().filter(|f| tints.get(f.tint as usize).copied().flatten() == Some(super::scene3d::SELECTED_ROOF)).count();
+    assert!(tops > 0 && s.faces.iter().all(|f| tints.get(f.tint as usize).copied().flatten().is_none_or(|c| c == super::scene3d::SELECTED_ROOF)));
+    ui.selected_roof = None;
     // The attic alone: the array over it with its cabling, the roof window seen from
     // outside on its ceiling too.
     ui.toggle_building();
     ui.selected_array = None;
     let alone = scene(&mut ui);
-    assert_eq!(alone.faces.iter().filter(|f| f.pv == Some(id)).count(), own);
+    assert_eq!(alone.faces.iter().filter(|f| f.pv() == Some(id)).count(), own);
     assert!(!alone.wires.is_empty());
     let up = alone.faces.iter().filter(|f| f.decal && f.layer == 0 && f.normal[1] > 0.1).count();
     assert!(up >= 2, "the frame and the glass of the roof window outside: {up}");
@@ -2028,7 +2045,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     let below = prj.layout.enclosures.iter().position(|e| e.name == "+R0").unwrap();
     let shown = ui.shown_3d(&prj, below);
     let low = ui.scene_3d(&egui::Context::default(), &prj, &an, below, &shown);
-    assert!(!low.faces.iter().any(|f| f.pv.is_some()));
+    assert!(!low.faces.iter().any(|f| f.pv().is_some()));
 }
 
 #[test]
@@ -2076,11 +2093,11 @@ fn roof_windows_are_drawn_with_the_slope_they_lie_in() {
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, attic, &shown);
     // The glass (decal faces of the roof) shares the side of the covering under it, after
     // it: seen through from outside, the slope is not painted over it.
-    let glass: Vec<&super::scene3d::SceneFace> = s.faces.iter().filter(|f| f.decal && f.layer == 0 && f.side.is_some()).collect();
+    let glass: Vec<&super::scene3d::SceneFace> = s.faces.iter().filter(|f| f.decal && f.layer == 0 && f.side().is_some()).collect();
     assert!(!glass.is_empty());
     for g in glass {
-        let side = g.side.unwrap();
-        let first = s.faces.iter().position(|f| f.side == Some(side)).unwrap();
+        let side = g.side().unwrap();
+        let first = s.faces.iter().position(|f| f.side() == Some(side)).unwrap();
         assert!(!s.faces[first].decal, "the covering first");
     }
 }
@@ -2421,7 +2438,7 @@ fn freestanding_arrays_and_the_roofs_to_pick_are_in_the_site_view() {
     let shown = ui.shown_3d(&prj, attic);
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, attic, &shown);
     // Forty modules (ten faces each and the junction box), on posts and table beams.
-    assert_eq!(s.faces.iter().filter(|f| f.pv == Some(id)).count(), 40 * (10 + 6) + (24 + 12 + 8 + 2) * 6);
+    assert_eq!(s.faces.iter().filter(|f| f.pv() == Some(id)).count(), 40 * (10 + 6) + (24 + 12 + 8 + 2) * 6);
     // The tops of the roof can be picked, its corners in the building's floor plan.
     assert!(!s.roof_picks.is_empty() && s.roof_picks.iter().all(|r| r.building == 0 && r.roof == prj.layout.buildings[0].roofs[0].id && r.pts.len() == r.plan.len()));
     // A click in the site plan with the tool places another one.
@@ -2486,7 +2503,7 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     let an = Analysis::build(&prj);
     let shown = ui.shown_3d(&prj, ri);
     let s = ui.scene_3d(&egui::Context::default(), &prj, &an, ri, &shown);
-    assert!(s.faces.iter().any(|f| f.item == Some((ri, on_wall.id))), "the socket is drawn");
+    assert!(s.faces.iter().any(|f| f.item() == Some((ri, on_wall.id))), "the socket is drawn");
 }
 
 #[test]
@@ -2885,7 +2902,7 @@ fn each_leaf_of_a_double_door_turns_about_its_own_hinge() {
     let shown = ui.shown_3d(&prj, 0);
     let centre_x = |ui: &mut PanelUi, id: u64| {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
-        let xs: Vec<f32> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts.map(|q| q[0])).collect();
+        let xs: Vec<f32> = scene.faces.iter().filter(|f| f.item() == Some((0, id))).flat_map(|f| f.pts.map(|q| q[0])).collect();
         xs.iter().sum::<f32>() / xs.len() as f32
     };
     ui.door_angle = 0.0;
@@ -2957,7 +2974,7 @@ fn a_makers_door_in_one_piece_opens_as_two_leaves() {
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
     // Opened, every piece of the door stays on one leaf: within its width of its hinge.
     let hinges = [(pose.apply([0.0, 0.0, 350.0]), 300.0), (pose.apply([800.0, 0.0, 350.0]), 500.0)];
-    let door: Vec<_> = scene.faces.iter().filter(|f| f.layer == 3 && f.item.is_none()).collect();
+    let door: Vec<_> = scene.faces.iter().filter(|f| f.layer == 3 && f.item().is_none()).collect();
     assert!(!door.is_empty());
     for f in door {
         let fits = hinges.iter().any(|(h, w)| f.pts[..f.n as usize].iter().all(|q| (q[0] - h[0]).hypot(q[2] - h[2]) <= w + 20.0));
@@ -2980,7 +2997,7 @@ fn a_duct_over_the_joint_of_a_double_door_opens_cut_with_both_leaves() {
     // Each piece within its leaf's reach of its hinge, and pieces on both leaves.
     let hinges = [(pose.apply([0.0, 0.0, 300.0]), 300.0), (pose.apply([800.0, 0.0, 300.0]), 500.0)];
     let reach = |f: &&scene3d::SceneFace| hinges.iter().position(|(h, w)| f.pts[..f.n as usize].iter().all(|q| (q[0] - h[0]).hypot(q[2] - h[2]) <= w + 60.0));
-    let duct: Vec<_> = scene.faces.iter().filter(|f| f.item == Some((0, 1))).collect();
+    let duct: Vec<_> = scene.faces.iter().filter(|f| f.item() == Some((0, 1))).collect();
     assert!(!duct.is_empty());
     assert!(duct.iter().all(|f| reach(f).is_some()), "{:?}", duct.iter().find(|f| reach(f).is_none()).map(|f| f.pts));
     assert!(duct.iter().any(|f| reach(f) == Some(1)) && duct.iter().any(|f| reach(f) == Some(0)));
@@ -3105,7 +3122,7 @@ fn faces_of_objects_outside_the_view_are_left_out_and_none_in_view() {
     let seen = view3d::visible_objects(&scene, &camera, rect);
     assert_eq!(seen.len(), scene.objects.len());
     assert!(seen.iter().any(|&s| !s), "something is out of the view");
-    for face in scene.faces.iter().filter(|f| f.obj.is_some_and(|o| !seen[o])) {
+    for face in scene.faces.iter().filter(|f| f.obj().is_some_and(|o| !seen[o])) {
         let pts: Vec<_> = face.pts[..face.n as usize].iter().filter_map(|&q| camera.project(rect.center(), q)).collect();
         if pts.len() == face.n as usize {
             let hull = egui::Rect::from_points(&pts.iter().map(|p| p.0).collect::<Vec<_>>());
@@ -3124,7 +3141,7 @@ pub(super) fn field_of_boxes(n: usize) -> scene3d::Scene3d {
         let top = [[x, 20.0, z], [x + 20.0, 20.0, z], [x + 20.0, 20.0, z + 20.0], [x, 20.0, z + 20.0]];
         let front = [[x, 0.0, z], [x + 20.0, 0.0, z], [x + 20.0, 20.0, z], [x, 20.0, z]];
         for (pts, normal) in [(top, [0.0, 1.0, 0.0]), (front, [0.0, 0.0, -1.0])] {
-            s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None, tint: scene3d::NO_TINT });
+            s.faces.push(scene3d::SceneFace { outline: true, ..scene3d::SceneFace::new(pts, 4, normal, egui::Color32::GRAY, scene3d::EQUIPMENT).with_obj(Some(i)).with_item(Some((0, i as u64))) });
         }
     }
     s.reach = scene3d::reach(&s.objects, &s.faces);
@@ -3400,7 +3417,7 @@ fn swing_frames_swing_out_with_what_is_on_them() {
     let shown = ui.shown_3d(&prj, 0);
     let centre = |ui: &mut PanelUi, id: u64| -> [f32; 3] {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
-        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts).collect();
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item() == Some((0, id))).flat_map(|f| f.pts).collect();
         [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).sum::<f32>() / pts.len() as f32)
     };
     let around = |pts: &[[f32; 3]]| -> ([f32; 3], [f32; 3]) {
@@ -3409,7 +3426,7 @@ fn swing_frames_swing_out_with_what_is_on_them() {
     let sheet = |ui: &mut PanelUi| -> ([f32; 3], [f32; 3]) {
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
         // The faces as large as the sheet: 400 x 500.
-        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item.is_none() && f.n == 4).filter(|f| {
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item().is_none() && f.n == 4).filter(|f| {
             let (lo, hi) = around(&f.pts);
             (hi[1] - lo[1] - 500.0).abs() < 0.5 && ((hi[0] - lo[0] - 400.0).abs() < 0.5 || (hi[2] - lo[2] - 400.0).abs() < 0.5)
         }).flat_map(|f| f.pts).collect();
@@ -3585,20 +3602,7 @@ fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
     // Object 0 is long along the view and nearer to the eye; its far centre puts it first
     // by distance. Its model sticks out in front of object 1: the item boxes are apart on
     // the screen, the faces of 0 are not.
-    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace {
-        pts,
-        n: 4,
-        normal: [0.0, 0.0, -1.0],
-        color: egui::Color32::GRAY,
-        layer: scene3d::EQUIPMENT,
-        side: None,
-        obj: Some(obj),
-        item: Some((0, obj as u64)),
-        outline: true,
-        decal: false,
-        pv: None,
-        tint: scene3d::NO_TINT,
-    };
+    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace { outline: true, ..scene3d::SceneFace::new(pts, 4, [0.0, 0.0, -1.0], egui::Color32::GRAY, scene3d::EQUIPMENT).with_obj(Some(obj)).with_item(Some((0, obj as u64))) };
     let front = |x0: f32, x1: f32, y0: f32, y1: f32, z: f32| [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
     let mut scene = scene3d::Scene3d::default();
     scene.objects = vec![([0.0, 0.0, 0.0], [20.0, 20.0, 400.0]), ([60.0, 0.0, 40.0], [80.0, 20.0, 60.0])];
@@ -3680,7 +3684,7 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     ui.selection.insert(5);
     assert_eq!(ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).id, scene.id, "the same scene");
     // The colours of the faces of the item as drawn, the same ui: a changed colour shows at once.
-    let item_faces: Vec<&scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item == Some((0, 5))).collect();
+    let item_faces: Vec<&scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item() == Some((0, 5))).collect();
     assert!(!item_faces.is_empty() && item_faces.iter().all(|f| f.tint != scene3d::NO_TINT));
     let colors = || {
         let tints = ui.tints_3d(&scene, 0);

@@ -6,7 +6,7 @@
 
 use super::gpu3d::{Camera, Frame, Gpu};
 use super::nav3d;
-use super::scene3d::{Scene3d, SceneFace, EQUIPMENT, NO_TINT};
+use super::scene3d::{Scene3d, SceneFace, EQUIPMENT};
 use super::view3d::{paint, project, ray_face, solid_depth_at};
 use crate::gestures::MouseAction;
 use egui::{vec2, Color32, Pos2, Rect, Vec2};
@@ -30,7 +30,7 @@ pub(crate) struct Faces {
 
 impl Faces {
     pub(crate) fn new(faces: &[Face]) -> Faces {
-        let face = |f: &Face| SceneFace { pts: f.corners, n: 4, normal: f.normal, color: f.colour, layer: EQUIPMENT, side: None, obj: None, item: None, outline: false, decal: false, pv: None, tint: NO_TINT };
+        let face = |f: &Face| SceneFace::new(f.corners, 4, f.normal, f.colour, EQUIPMENT);
         Faces { scene: Arc::new(Scene3d::of_faces(faces.iter().map(face).collect())) }
     }
 

@@ -174,7 +174,7 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
 
 #[test]
 fn the_selection_and_what_is_linked_to_it_colour_their_tints() {
-    let tints = vec![Tint { item: (0, 1), drive: false }, Tint { item: (0, 1), drive: true }, Tint { item: (1, 1), drive: false }, Tint { item: (0, 2), drive: false }, Tint { item: (1, 2), drive: true }, Tint { item: (0, 3), drive: false }];
+    let tints = vec![Tint::Item((0, 1)), Tint::Drive((0, 1)), Tint::Item((1, 1)), Tint::Item((0, 2)), Tint::Drive((1, 2)), Tint::Item((0, 3))];
     let scene = Scene3d { tints, ..Default::default() };
     let mut ui = PanelUi::default();
     assert!(ui.tints_3d(&scene, 0).is_empty(), "nothing highlighted");
@@ -197,12 +197,12 @@ fn a_selected_item_takes_its_colour_on_all_faces_but_the_openings_of_its_connect
     let shown = ui.shown_3d(&prj, 0);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
     // A device drawn as a box with the openings of its connection points.
-    let opening = scene.faces.iter().find(|f| f.decal && f.item.is_some() && f.color == lit(OPENING_COLOR, f.normal)).expect("an opening");
-    let (k, id) = opening.item.unwrap();
+    let opening = scene.faces.iter().find(|f| f.decal && f.item().is_some() && f.color == lit(OPENING_COLOR, f.normal)).expect("an opening");
+    let (k, id) = opening.item().unwrap();
     ui.selection.insert(id);
     let tints = ui.tints_3d(&scene, k);
     let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
-    let faces: Vec<&SceneFace> = scene.faces.iter().filter(|f| f.item == Some((k, id))).collect();
+    let faces: Vec<&SceneFace> = scene.faces.iter().filter(|f| f.item() == Some((k, id))).collect();
     let (openings, own): (Vec<&SceneFace>, Vec<&SceneFace>) = faces.iter().partition(|f| f.tint == NO_TINT);
     assert!(!openings.is_empty() && openings.iter().all(|f| f.decal && f.color == lit(OPENING_COLOR, f.normal)));
     assert!(!own.is_empty() && own.iter().all(|f| tints[f.tint as usize] == Some(selected)));
@@ -241,4 +241,26 @@ fn models_of_the_same_shape_are_instances_drawn_where_and_as_their_faces_are() {
         }
         assert_eq!(n, faces.len());
     }
+}
+
+#[test]
+fn faces_stay_small() {
+    // Millions of them in a large layout: 144 and 144 bytes before.
+    assert!(std::mem::size_of::<SceneFace>() <= 96, "{}", std::mem::size_of::<SceneFace>());
+    assert!(std::mem::size_of::<TubeFace>() <= 56, "{}", std::mem::size_of::<TubeFace>());
+}
+
+#[test]
+fn a_face_keeps_what_it_belongs_to() {
+    let f = SceneFace::new([[0.0; 3]; 4], 4, [0.0, 0.0, 1.0], Color32::RED, EQUIPMENT);
+    assert_eq!((f.side(), f.obj(), f.item(), f.pv(), f.tint), (None, None, None, None, NO_TINT));
+    let id = u64::MAX - 5;
+    let f = f.with_side(Some(3)).with_obj(Some(70_000)).with_item(Some((12, id)));
+    assert_eq!((f.side(), f.obj(), f.item(), f.pv()), (Some(3), Some(70_000), Some((12, id)), None));
+    let f = f.with_pv(1 << 40).with_obj(None);
+    assert_eq!((f.side(), f.obj(), f.item(), f.pv()), (Some(3), None, None, Some(1 << 40)));
+    // A tube face as the graphics card takes it.
+    let t = TubeFace::new([[0.0; 3]; 4], 3, [0.0, 1.0, 0.0], Color32::from_rgb(200, 100, 50));
+    let lit_up = lit(Color32::from_rgb(200, 100, 50), [0.0, 1.0, 0.0]);
+    assert_eq!((t.normal, t.color), ([0, 127, 0], [lit_up.r(), lit_up.g(), lit_up.b(), (shade([0.0, 1.0, 0.0]) * 255.0).round() as u8]));
 }

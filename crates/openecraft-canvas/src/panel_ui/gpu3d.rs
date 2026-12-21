@@ -10,7 +10,7 @@
 //! and doors seen from the outside are translucent, the selected wire or route is on top.
 
 use super::instancing::tri_normal;
-use super::scene3d::{light, shade, Scene3d, SceneFace, SceneLine, SceneSide, NO_TINT};
+use super::scene3d::{light, packed_normal, shade, Scene3d, SceneFace, SceneLine, SceneSide, NO_TINT};
 use super::OUTER_WALLS;
 use egui::{Color32, Pos2, Rect, Vec2};
 use glow::HasContext;
@@ -63,11 +63,18 @@ impl Camera {
     /// What a view of `size` points sees from the nearest depth on, widened by `pad` points
     /// on every side.
     pub fn frustum(&self, size: Vec2, pad: f32) -> Frustum {
-        let (hx, hy) = ((size.x / 2.0 + pad) / self.f, (size.y / 2.0 + pad) / self.f);
+        self.frustum_at(Vec2::ZERO, size / 2.0 + Vec2::splat(pad))
+    }
+
+    /// What is seen within `half` points (each way) of `at` points from the centre of the
+    /// view, from the nearest depth on.
+    pub fn frustum_at(&self, at: Vec2, half: Vec2) -> Frustum {
+        let (cx, cy, hx, hy) = (at.x / self.f, at.y / self.f, half.x / self.f, half.y / self.f);
         let plane = |n: V3| (n, -dot(n, self.eye));
-        let side = |d: V3, h: f32, s: f32| plane(std::array::from_fn(|i| d[i] * s + self.fwd[i] * h));
+        let side = |d: V3, s: f32, h: f32| plane(std::array::from_fn(|i| d[i] * s + self.fwd[i] * h));
         let (n, d) = plane(self.fwd);
-        Frustum(vec![side(self.right, hx, 1.0), side(self.right, hx, -1.0), side(self.up, hy, 1.0), side(self.up, hy, -1.0), (n, d - NEAR)])
+        // The screen's y runs down, `up` up.
+        Frustum(vec![side(self.right, 1.0, hx - cx), side(self.right, -1.0, hx + cx), side(self.up, 1.0, hy + cy), side(self.up, -1.0, hy - cy), (n, d - NEAR)])
     }
 
     /// Matrix (column major) to the clip space of a view of `size` points that shows the
@@ -204,58 +211,105 @@ fn put(v: &mut Vec<u8>, xs: &[f32]) {
     }
 }
 
-/// The vertices of `scene`; with `instanced`, the models of [`Scene3d::instances`] as
-/// instances of their meshes instead of faces.
-fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
-    let inst = &scene.instances;
+/// The faces of `scene` the graphics card draws on their own, in buckets: base, decal,
+/// ducts, then one per side ([`Scene3d::sides`]); the models drawn as instances (with
+/// `instanced`) are left out. Faces of no object come first in each of the first three,
+/// then each object's; the tubes go after the faces of no object of the base
+/// ([`tubes_at`]).
+fn face_buckets(scene: &Scene3d, instanced: bool) -> Vec<Vec<&SceneFace>> {
     let mut as_instance = vec![false; scene.tints.len()];
     if instanced {
-        inst.instances.iter().for_each(|i| as_instance[i.tint as usize] = true);
+        scene.instances.instances.iter().for_each(|i| as_instance[i.tint as usize] = true);
     }
-    // Buckets: base, decal, ducts, then one per side.
     let mut buckets: Vec<Vec<&SceneFace>> = vec![Vec::new(); 3 + scene.sides.len()];
-    // The round tubes of the wires, cables and tubes with the other faces.
-    for face in scene.faces.iter().chain(&scene.tubes).filter(|f| !as_instance.get(f.tint as usize).copied().unwrap_or(false)) {
-        let bucket = match face.side {
+    for face in scene.faces.iter().filter(|f| !as_instance.get(f.tint as usize).copied().unwrap_or(false)) {
+        let bucket = match face.side() {
             Some(s) => 3 + s,
-            None if face.obj.is_some_and(|o| scene.ducts[o]) => 2,
+            None if face.obj().is_some_and(|o| scene.ducts[o]) => 2,
             None if face.decal => 1,
             None => 0,
         };
         buckets[bucket].push(face);
     }
-    let mut faces = Vec::new();
+    for b in buckets.iter_mut().take(3) {
+        // Faces of no object first, then each object's (stable: the order within stays).
+        b.sort_by_key(|f| f.obj());
+    }
+    buckets
+}
+
+/// Where the tubes go among the faces of the base: after those of no object.
+fn tubes_at(base: &[&SceneFace]) -> usize {
+    base.partition_point(|f| f.obj().is_none())
+}
+
+/// Corners drawn of a face of `n` corners: two triangles for a quadrilateral.
+fn corners(n: u8) -> usize {
+    if n == 4 {
+        6
+    } else {
+        3
+    }
+}
+
+/// The bytes of the faces, lines, meshes and instances [`geometry`] makes of `buckets` of
+/// `scene`: each buffer is made at its size at once (a large layout has hundreds of
+/// megabytes of them, which growing by doubling would take twice).
+fn sizes(scene: &Scene3d, buckets: &[Vec<&SceneFace>], instanced: bool) -> [usize; 4] {
+    let faces = buckets.iter().flatten().map(|f| corners(f.n)).sum::<usize>() + scene.tubes.iter().map(|f| corners(f.n)).sum::<usize>();
+    let flat = scene.wires.iter().filter(|w| !w.line.tube);
+    let lines = 6 * (flat.clone().count() + flat.filter(|w| w.line.stripe.is_some()).count() + scene.lines.len());
+    let (meshes, instances) = match instanced {
+        true => (scene.instances.meshes.iter().map(|m| 3 * m.tris.len()).sum(), scene.instances.instances.len()),
+        false => (0, 0),
+    };
+    [faces * FACE_STRIDE as usize, lines * LINE_STRIDE as usize, meshes * MESH_STRIDE as usize, instances * INSTANCE_STRIDE]
+}
+
+/// The vertices of `scene`; with `instanced`, the models of [`Scene3d::instances`] as
+/// instances of their meshes instead of faces.
+fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
+    let inst = &scene.instances;
+    let buckets = face_buckets(scene, instanced);
+    let [faces_size, lines_size, meshes_size, instances_size] = sizes(scene, &buckets, instanced);
+    let mut faces = Vec::with_capacity(faces_size);
+    let put_face = |faces: &mut Vec<u8>, pts: &[V3; 4], n: u8, normal: [i8; 3], color: [u8; 4], tint: f32| {
+        let corners: &[usize] = if n == 4 { &[0, 1, 2, 0, 2, 3] } else { &[0, 1, 2] };
+        for &i in corners {
+            put(faces, &pts[i]);
+            faces.extend_from_slice(&[normal[0] as u8, normal[1] as u8, normal[2] as u8, 0, color[0], color[1], color[2], color[3]]);
+            put(faces, &[tint]);
+        }
+    };
     let mut spans: Vec<Span> = Vec::new();
     let mut objects: [Vec<(usize, Span)>; 3] = Default::default();
-    for (n, mut b) in buckets.into_iter().enumerate() {
-        if n < 3 {
-            // Faces of no object first, then each object's (stable: the order within stays).
-            b.sort_by_key(|f| f.obj);
-        }
+    for (n, b) in buckets.iter().enumerate() {
         let first = faces.len() as i32 / FACE_STRIDE;
-        for face in b {
+        // The round tubes of the wires, cables and tubes with the faces of no object.
+        let tubes = if n == 0 { tubes_at(b) } else { usize::MAX };
+        for (k, face) in b.iter().enumerate() {
+            if k == tubes {
+                scene.tubes.iter().for_each(|t| put_face(&mut faces, &t.pts, t.n, t.normal, t.color, -1.0));
+            }
             let at = faces.len() as i32 / FACE_STRIDE;
-            let corners: &[usize] = if face.n == 4 { &[0, 1, 2, 0, 2, 3] } else { &[0, 1, 2] };
-            let normal = face.normal.map(|c| (c.clamp(-1.0, 1.0) * 127.0).round() as i8 as u8);
             let [r, g, b, _] = face.color.to_array();
             let lit = (shade(face.normal) * 255.0).round() as u8;
             let tint = if face.tint == NO_TINT { -1.0 } else { face.tint as f32 };
-            for &i in corners {
-                put(&mut faces, &face.pts[i]);
-                faces.extend_from_slice(&[normal[0], normal[1], normal[2], 0, r, g, b, lit]);
-                put(&mut faces, &[tint]);
-            }
-            let count = corners.len() as i32;
-            if let (true, Some(o)) = (n < 3, face.obj) {
+            put_face(&mut faces, &face.pts, face.n, packed_normal(face.normal), [r, g, b, lit], tint);
+            let count = corners(face.n) as i32;
+            if let (true, Some(o)) = (n < 3, face.obj()) {
                 match objects[n].last_mut() {
                     Some((last, span)) if *last == o => span.count += count,
                     _ => objects[n].push((o, Span { first: at, count })),
                 }
             }
         }
+        if n == 0 && tubes == b.len() {
+            scene.tubes.iter().for_each(|t| put_face(&mut faces, &t.pts, t.n, t.normal, t.color, -1.0));
+        }
         spans.push(Span { first, count: faces.len() as i32 / FACE_STRIDE - first });
     }
-    let mut lines = Vec::new();
+    let mut lines = Vec::with_capacity(lines_size);
     let add = |lines: &mut Vec<u8>, l: &SceneLine, color: Color32| {
         // Two triangles across the segment: (end, side) of each corner.
         for (t, side) in [(0.0, -1.0), (0.0, 1.0), (1.0, 1.0), (0.0, -1.0), (1.0, 1.0), (1.0, -1.0)] {
@@ -281,7 +335,7 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
         }
     });
     // The meshes, and the instances mesh by mesh.
-    let (mut meshes, mut mesh_spans, mut instances, mut order) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let (mut meshes, mut mesh_spans, mut instances, mut order) = (Vec::with_capacity(meshes_size), Vec::new(), Vec::with_capacity(instances_size), Vec::new());
     if instanced {
         for m in &inst.meshes {
             let first = meshes.len() as i32 / MESH_STRIDE;
@@ -329,8 +383,7 @@ fn visible_instances(spans: &Spans, seen: &[bool]) -> (Vec<u32>, Vec<(usize, i32
 
 /// The bytes of the vertices of `scene` on the graphics card: faces and lines.
 pub(super) fn vertex_bytes(scene: &Scene3d, instanced: bool) -> usize {
-    let g = geometry(scene, instanced);
-    g.faces.len() + g.lines.len() + g.meshes.len() + g.instances.len()
+    sizes(scene, &face_buckets(scene, instanced), instanced).iter().sum()
 }
 
 /// The texture of the colours of `tints` for the `count` tints of a scene: `TINT_ROW` a

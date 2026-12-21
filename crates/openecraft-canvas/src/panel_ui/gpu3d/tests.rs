@@ -1,5 +1,6 @@
 use super::*;
-use super::super::scene3d::{SceneFace, SceneWire};
+use super::super::scene3d::{SceneFace, SceneWire, TubeFace};
+use egui::vec2;
 use openecraft_core::parts::vec3::Orbit;
 
 fn camera() -> Camera {
@@ -63,7 +64,13 @@ fn walls_seen_from_the_outside_are_translucent_or_left_out() {
 }
 
 fn face(n: u8, side: Option<usize>, obj: Option<usize>, decal: bool) -> SceneFace {
-    SceneFace { pts: [[0.0; 3], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]], n, normal: [0.0, 0.0, 1.0], color: Color32::RED, layer: 1, side, obj, item: None, outline: n == 4, decal, pv: None, tint: NO_TINT }
+    SceneFace { outline: n == 4, decal, ..SceneFace::new([[0.0; 3], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]], n, [0.0, 0.0, 1.0], Color32::RED, 1).with_side(side).with_obj(obj) }
+}
+
+/// A face of a tube with the corners and colour of [`face`].
+fn tube_face(n: u8) -> TubeFace {
+    let f = face(n, None, None, false);
+    TubeFace::new(f.pts, n, f.normal, Color32::RED)
 }
 
 fn line(stripe: Option<Color32>) -> SceneLine {
@@ -120,9 +127,71 @@ fn a_tinted_face_carries_its_tint_and_the_texture_its_colour() {
 }
 
 #[test]
+fn tubes_go_after_the_faces_of_no_object_as_faces_do() {
+    // A tube face takes the bytes of a scene face of its corners and colour.
+    let f = SceneFace { color: scene3d_lit(Color32::RED, [0.0, 0.0, 1.0]), ..face(4, None, None, false) };
+    let as_face = geometry(&Scene3d { faces: vec![f], ..Default::default() }, true);
+    let as_tube = geometry(&Scene3d { tubes: vec![tube_face(4)], ..Default::default() }, true);
+    assert_eq!(as_face.faces, as_tube.faces);
+    // In the base after the faces of no object and before those of the objects.
+    let scene = Scene3d { faces: vec![face(3, None, Some(0), false), face(4, None, None, false)], tubes: vec![tube_face(3)], objects: vec![([0.0; 3], [1.0; 3])], ducts: vec![false], ..Default::default() };
+    let g = geometry(&scene, true);
+    let tint = |v: usize| f32::from_ne_bytes(g.faces[v * 24 + 20..v * 24 + 24].try_into().unwrap());
+    let colour = |v: usize| g.faces[v * 24 + 16];
+    assert_eq!(g.spans.base.count, 12);
+    assert_eq!(g.spans.objects[0], vec![(0, Span { first: 9, count: 3 })]);
+    assert_eq!((colour(0), colour(6), tint(6)), (255, lit_red(), -1.0), "the face of no object, then the tube");
+}
+
+fn scene3d_lit(c: Color32, n: V3) -> Color32 {
+    super::super::scene3d::lit(c, n)
+}
+
+fn lit_red() -> u8 {
+    scene3d_lit(Color32::RED, [0.0, 0.0, 1.0]).r()
+}
+
+#[test]
+fn the_buffers_are_made_at_their_size() {
+    for prj in [openecraft_core::sample::demo_project(), openecraft_core::sample::example("pump_room").unwrap()] {
+        let an = openecraft_core::analysis::Analysis::build(&prj);
+        let mut ui = super::super::PanelUi { show_wires: true, ..Default::default() };
+        let shown = ui.shown_3d(&prj, 0);
+        let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        assert!(!scene.tubes.is_empty() && !scene.faces.is_empty());
+        for instanced in [true, false] {
+            let g = geometry(&scene, instanced);
+            let lens = [g.faces.len(), g.lines.len(), g.meshes.len(), g.instances.len()];
+            assert_eq!(sizes(&scene, &face_buckets(&scene, instanced), instanced), lens);
+            assert_eq!(g.faces.capacity(), g.faces.len(), "no room to spare");
+            assert_eq!(vertex_bytes(&scene, instanced), lens.iter().sum::<usize>());
+        }
+    }
+}
+
+#[test]
+fn the_frustum_round_a_point_holds_what_is_seen_near_it() {
+    let cam = camera();
+    let size = vec2(1600.0, 900.0);
+    // The whole view: within its edges, widened.
+    let all = cam.frustum(size, 24.0);
+    assert!(all.may_contain(&(cam.unproject(vec2(810.0, -460.0), 900.0), cam.unproject(vec2(810.0, -460.0), 900.0))));
+    assert!(!all.may_contain(&(cam.unproject(vec2(830.0, 0.0), 900.0), cam.unproject(vec2(830.0, 0.0), 900.0))));
+    let center = Pos2::ZERO;
+    for at in [vec2(0.0, 0.0), vec2(300.0, -200.0), vec2(-640.0, 410.0)] {
+        let f = cam.frustum_at(at, Vec2::splat(7.0));
+        for (dx, dy, inside) in [(0.0, 0.0, true), (6.5, -6.5, true), (-6.9, 3.0, true), (7.5, 0.0, false), (0.0, -8.0, false), (-9.0, 9.0, false)] {
+            let q = cam.unproject(at + vec2(dx, dy), 2500.0);
+            assert_eq!(f.may_contain(&(q, q)), inside, "{at:?} + ({dx}, {dy})");
+            assert!(cam.project(center, q).is_some());
+        }
+    }
+}
+
+#[test]
 fn tubes_are_drawn_as_faces_instead_of_their_lines() {
     let tube = SceneLine { tube: true, ..line(Some(Color32::YELLOW)) };
-    let scene = Scene3d { tubes: vec![face(3, None, None, false)], wires: vec![SceneWire { line: tube.clone(), inside: None }, SceneWire { line: line(None), inside: None }], lines: vec![tube], ..Default::default() };
+    let scene = Scene3d { tubes: vec![tube_face(3)], wires: vec![SceneWire { line: tube.clone(), inside: None }, SceneWire { line: line(None), inside: None }], lines: vec![tube], ..Default::default() };
     let g = geometry(&scene, true);
     let s = &g.spans;
     assert_eq!(s.base.count, 3);
@@ -281,7 +350,7 @@ fn bench_gpu_frame_of_a_large_layout() {
         shuffled.objects[p] = ordered.objects[i];
         shuffled.ducts[p] = ordered.ducts[i];
     }
-    shuffled.faces.iter_mut().for_each(|f| f.obj = f.obj.map(|o| perm[o]));
+    shuffled.faces.iter_mut().for_each(|f| *f = f.with_obj(f.obj().map(|o| perm[o])));
     shuffled.bvh = openecraft_core::parts::bvh::Bvh::build(&shuffled.objects);
     shuffled.index_picks();
     for (name, scene) in [("ordered", &ordered), ("shuffled", &shuffled)] {
@@ -312,7 +381,7 @@ fn instanced_scene() -> Scene3d {
     let instance = |mesh: usize, tint: u32, obj: Option<usize>| Instance { mesh, map, base: Color32::GREEN, all: tint == 2, tint, obj };
     Scene3d {
         faces: vec![tinted(0), tinted(1), tinted(NO_TINT)],
-        tints: vec![Tint { item: (0, 1), drive: false }; 3],
+        tints: vec![Tint::Item((0, 1)); 3],
         instances: Instances {
             meshes: vec![Mesh { tris: vec![tri(0.0), [[0.0; 3], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]], colors: vec![None, Some([1, 2, 3])] }, Mesh { tris: vec![tri(1.0)], colors: vec![None] }],
             instances: vec![instance(0, 0, Some(0)), instance(1, 1, Some(1)), instance(0, 2, None)],
