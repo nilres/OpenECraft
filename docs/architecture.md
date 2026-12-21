@@ -675,6 +675,19 @@ examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightl
 (`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
 as an artifact when it fails.
 
+    cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
+    cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages
+
+`crates/openecraft-canvas/benches/view3d.rs` measures the 3D view of a large panel layout (roadmap 1.18):
+`sample::layout_bench_project` places every device of the benchmark project of that many pages on the rails of
+enclosures of 1200 × 2000 mm with ducts, a new enclosure where one is full, five to a line-up; `PanelUi` shows all of
+them in 3D, drawn by the graphics card, in a headless `egui::Context` of 1920 × 1080 points. It times the build of the
+scene (the first frame), a frame while the camera orbits (95th percentile of 120; the UI pass and tessellation, not the
+graphics card), a frame that selects an item by a click and `PanelUi::item_at_3d`, the pick of the item under the
+pointer, at 1,000 places of the view (95th percentile). The targets are 16 ms per frame and picking under 1 ms; the
+limits, about twice the first measurements on a desktop, hold for the 500 pages (other sizes are only reported). It
+is not yet a step of the `bench` jobs of CI.
+
 `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`)
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks
 of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with git on the path, committed, packed
