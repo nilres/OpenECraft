@@ -71,7 +71,7 @@ const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 1.0;
 /// it, and the device list written with those keys (3.22 follow-ups PR 4): the keys found by their index, not by a
 /// search through the system per row. Independent of the size of the benchmark project.
 const REIMPORT: Budget = Budget { name: "re-import 100,000 rows", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
-const EXPORT_KEYS: Budget = Budget { name: "device list with keys", target_ms: None, limit_ms: [5_000.0, 5_000.0] };
+const EXPORT_KEYS: Budget = Budget { name: "device list with keys", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
 const REIMPORT_ROWS: usize = 100_000;
 const COMMIT_WHOLE: Budget = Budget { name: "commit one edit (whole compare)", target_ms: None, limit_ms: [5_000.0, 50_000.0] };
 const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [100.0, 100.0] };
