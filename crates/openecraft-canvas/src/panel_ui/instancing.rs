@@ -20,7 +20,8 @@ const MIN_TRIANGLES: usize = 24;
 /// them (the item's colour otherwise).
 #[derive(Debug, Default, PartialEq)]
 pub(super) struct Mesh {
-    pub tris: Vec<(Tri, Option<[u8; 3]>)>,
+    pub tris: Vec<Tri>,
+    pub colors: Vec<Option<[u8; 3]>>,
 }
 
 /// An item drawn with a mesh: where (`map` of the mesh's points), in which colour
@@ -73,24 +74,40 @@ pub(super) fn tri_normal(t: &Tri) -> V3 {
 }
 
 /// The affine map that takes the corners of `from` to those of `to` (the same number of
-/// triangles), by least squares; `None` when the corners are flat or the map misses one by
-/// more than a hundredth of a millimetre and a millionth of the coordinates.
+/// triangles), by least squares over a sample of them; `None` when the corners are flat or
+/// the map misses one by more than a hundredth of a millimetre and a millionth of its
+/// coordinates.
 pub(super) fn fit(from: &[Tri], to: &[Tri]) -> Option<Affine> {
-    let pts = || from.iter().flatten().zip(to.iter().flatten());
-    let n = (from.len() * 3) as f64;
-    if n < 4.0 || from.len() != to.len() {
+    if from.len() * 3 < 4 || from.len() != to.len() {
         return None;
     }
+    let pts = || from.iter().flatten().zip(to.iter().flatten());
+    // A sample suffices for a map that has to hit every corner; all of them when it is flat.
+    let map = solve(pts().step_by((from.len() * 3 / SAMPLE).max(1))).or_else(|| solve(pts()))?;
+    pts().all(|(p, q)| {
+        let tolerance = 0.01 + 1e-6 * q.iter().fold(0.0f32, |m, v| m.max(v.abs()));
+        apply(&map, *p).iter().zip(q).all(|(a, b)| (a - b).abs() <= tolerance)
+    }).then_some(map)
+}
+
+/// Corners [`fit`] solves its map from.
+const SAMPLE: usize = 48;
+
+/// The affine map that takes the first of the pairs of points to the second by least squares.
+fn solve<'a>(pts: impl Iterator<Item = (&'a V3, &'a V3)> + Clone) -> Option<Affine> {
     // About the middles of both, in f64: the coordinates of a large layout are far from 0.
-    let mid = |p: &mut dyn Iterator<Item = &V3>| {
-        let mut s = [0.0f64; 3];
-        p.for_each(|q| (0..3).for_each(|k| s[k] += q[k] as f64));
-        s.map(|v| v / n)
-    };
-    let (a0, b0) = (mid(&mut from.iter().flatten()), mid(&mut to.iter().flatten()));
-    // Normal equations: (X^T X) M^T = X^T Y with X the centred corners of `from`.
+    let (mut a0, mut b0, mut n) = ([0.0f64; 3], [0.0f64; 3], 0.0);
+    for (p, q) in pts.clone() {
+        for k in 0..3 {
+            a0[k] += p[k] as f64;
+            b0[k] += q[k] as f64;
+        }
+        n += 1.0;
+    }
+    let (a0, b0) = (a0.map(|v| v / n), b0.map(|v| v / n));
+    // Normal equations: (X^T X) M^T = X^T Y with X the centred points of `from`.
     let (mut xx, mut xy) = ([[0.0f64; 3]; 3], [[0.0f64; 3]; 3]);
-    for (p, q) in pts() {
+    for (p, q) in pts {
         let x: [f64; 3] = std::array::from_fn(|k| p[k] as f64 - a0[k]);
         let y: [f64; 3] = std::array::from_fn(|k| q[k] as f64 - b0[k]);
         for i in 0..3 {
@@ -103,13 +120,10 @@ pub(super) fn fit(from: &[Tri], to: &[Tri]) -> Option<Affine> {
     let inv = invert(xx)?;
     // Row i of the map: the coefficients of y_i.
     let lin: [[f64; 3]; 3] = std::array::from_fn(|i| std::array::from_fn(|j| (0..3).map(|k| inv[j][k] * xy[k][i]).sum()));
-    let map: Affine = std::array::from_fn(|i| {
+    Some(std::array::from_fn(|i| {
         let t = b0[i] - (0..3).map(|j| lin[i][j] * a0[j]).sum::<f64>();
         [lin[i][0] as f32, lin[i][1] as f32, lin[i][2] as f32, t as f32]
-    });
-    let far = to.iter().flatten().flatten().fold(0.0f32, |m, v| m.max(v.abs()));
-    let tolerance = 0.01 + far * 1e-6;
-    pts().all(|(p, q)| apply(&map, *p).iter().zip(q).all(|(a, b)| (a - b).abs() <= tolerance)).then_some(map)
+    }))
 }
 
 /// The inverse of a 3 × 3 matrix; `None` when it is (nearly) singular.
@@ -128,25 +142,25 @@ fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {
 }
 
 impl Instancer {
-    /// An item's model as it is drawn (`placed`: its triangles in view coordinates, with
-    /// their own colours), its colour (`base`, for all triangles when `all`), tint and
+    /// An item's model as it is drawn (`tris` in view coordinates, and their own `colors`),
+    /// its colour (`base`, for all triangles when `all`), tint and
     /// object: an instance of a mesh of the same shape, or the first of a new mesh.
     /// `false` when it is drawn on its own (too few triangles, or too many shapes alike).
-    pub fn add(&mut self, placed: &[(Tri, Option<[u8; 3]>)], base: egui::Color32, all: bool, tint: u32, obj: Option<usize>) -> bool {
-        if placed.len() < MIN_TRIANGLES {
+    pub fn add(&mut self, tris: &[Tri], colors: &[Option<[u8; 3]>], base: egui::Color32, all: bool, tint: u32, obj: Option<usize>) -> bool {
+        if tris.len() < MIN_TRIANGLES || colors.len() != tris.len() {
             return false;
         }
+        // Models alike have as many triangles and the same colours; a sample of them keys.
         let key = {
             use std::hash::{Hash, Hasher};
             let mut h = std::collections::hash_map::DefaultHasher::new();
-            placed.iter().for_each(|(_, c)| c.hash(&mut h));
-            (placed.len(), h.finish())
+            colors.iter().step_by((colors.len() / SAMPLE).max(1)).for_each(|c| c.hash(&mut h));
+            (tris.len(), h.finish())
         };
-        let to: Vec<Tri> = placed.iter().map(|(t, _)| *t).collect();
         let tries = self.shapes.entry(key).or_default();
         for &mesh in tries.iter() {
-            let from: Vec<Tri> = self.out.meshes[mesh].tris.iter().map(|(t, _)| *t).collect();
-            if let Some(map) = fit(&from, &to) {
+            let m = &self.out.meshes[mesh];
+            if let Some(map) = (m.colors == colors).then(|| fit(&m.tris, tris)).flatten() {
                 self.out.instances.push(Instance { mesh, map, base, all, tint, obj });
                 return true;
             }
@@ -155,12 +169,11 @@ impl Instancer {
             return false;
         }
         // A new mesh about the middle of the model; the instance moves it back.
-        let n = (to.len() * 3) as f64;
-        let mid: [f64; 3] = std::array::from_fn(|k| to.iter().flatten().map(|q| q[k] as f64).sum::<f64>() / n);
+        let n = (tris.len() * 3) as f64;
+        let mid: [f64; 3] = std::array::from_fn(|k| tris.iter().flatten().map(|q| q[k] as f64).sum::<f64>() / n);
         let mid = mid.map(|v| v as f32);
-        let tris = placed.iter().map(|(t, c)| (t.map(|q| sub(q, mid)), *c)).collect();
         let mesh = self.out.meshes.len();
-        self.out.meshes.push(Mesh { tris });
+        self.out.meshes.push(Mesh { tris: tris.iter().map(|t| t.map(|q| sub(q, mid))).collect(), colors: colors.to_vec() });
         tries.push(mesh);
         let map = [[1.0, 0.0, 0.0, mid[0]], [0.0, 1.0, 0.0, mid[1]], [0.0, 0.0, 1.0, mid[2]]];
         self.out.instances.push(Instance { mesh, map, base, all, tint, obj });

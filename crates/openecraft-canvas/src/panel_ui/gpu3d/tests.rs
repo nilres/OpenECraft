@@ -307,14 +307,14 @@ fn instanced_scene() -> Scene3d {
     use super::super::instancing::{Instance, Instances, Mesh};
     use super::super::scene3d::Tint;
     let tinted = |t: u32| SceneFace { tint: t, ..face(3, None, None, false) };
-    let tri = |z: f32| ([[0.0, 0.0, z], [1.0, 0.0, z], [0.0, 1.0, z]], None);
+    let tri = |z: f32| [[0.0, 0.0, z], [1.0, 0.0, z], [0.0, 1.0, z]];
     let map = [[1.0, 0.0, 0.0, 5.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]];
     let instance = |mesh: usize, tint: u32, obj: Option<usize>| Instance { mesh, map, base: Color32::GREEN, all: tint == 2, tint, obj };
     Scene3d {
         faces: vec![tinted(0), tinted(1), tinted(NO_TINT)],
         tints: vec![Tint { item: (0, 1), drive: false }; 3],
         instances: Instances {
-            meshes: vec![Mesh { tris: vec![tri(0.0), ([[0.0; 3], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], Some([1, 2, 3]))] }, Mesh { tris: vec![tri(1.0)] }],
+            meshes: vec![Mesh { tris: vec![tri(0.0), [[0.0; 3], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]], colors: vec![None, Some([1, 2, 3])] }, Mesh { tris: vec![tri(1.0)], colors: vec![None] }],
             instances: vec![instance(0, 0, Some(0)), instance(1, 1, Some(1)), instance(0, 2, None)],
         },
         ..Default::default()

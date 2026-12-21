@@ -224,7 +224,8 @@ fn models_of_the_same_shape_are_instances_drawn_where_and_as_their_faces_are() {
     for i in &inst.instances {
         // The faces of its item (those with an area), in order, are its mesh's triangles mapped.
         let faces: Vec<&SceneFace> = scene.faces.iter().filter(|f| f.tint == i.tint).collect();
-        let mesh = inst.meshes[i.mesh].tris.iter().filter(|(t, _)| {
+        let m = &inst.meshes[i.mesh];
+        let mesh = m.tris.iter().zip(&m.colors).filter(|(t, _)| {
             let w = t.map(|q| apply(&i.map, q));
             norm(cross(sub(w[1], w[0]), sub(w[2], w[0]))) != [0.0; 3]
         });

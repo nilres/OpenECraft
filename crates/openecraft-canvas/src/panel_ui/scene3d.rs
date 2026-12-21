@@ -1656,7 +1656,7 @@ impl PanelUi {
                     let first = s.faces.len();
                     // The model in view coordinates, for the graphics card to draw it as an
                     // instance of another one's of the same shape (not when cut at a joint).
-                    let mut world: Vec<(vec3::Tri, Option<[u8; 3]>)> = Vec::new();
+                    let (mut world, mut own_colors): (Vec<vec3::Tri>, Vec<Option<[u8; 3]>>) = (Vec::new(), Vec::new());
                     let item_base = base;
                     let placed = panel::place_triangles(e, it, tris).into_iter().zip(colors).flat_map(|(tri, own)| {
                         if cut {
@@ -1672,18 +1672,19 @@ impl PanelUi {
                         };
                         let w = tri.map(up).map(|q| if turns { swing(leaf, q) } else { q });
                         let n = norm(cross(sub(w[1], w[0]), sub(w[2], w[0])));
+                        let w = w.map(|q| pose.apply(q));
                         if !cut {
-                            world.push((w.map(|q| pose.apply(q)), own));
+                            world.push(w);
+                            own_colors.push(own);
                         }
                         if n == [0.0; 3] {
                             continue; // no area
                         }
                         let normal = pose.turn(n);
-                        let w = w.map(|q| pose.apply(q));
                         s.faces.push(SceneFace { pts: [w[0], w[1], w[2], w[2]], n: 3, normal, color: lit(base, normal), layer, side: None, obj, item: Some((k, it.id)), outline: false, decal: false, pv: None, tint: NO_TINT });
                     }
                     if !cut && it.kind != ItemKind::Duct {
-                        instancer.add(&world, item_base, highlight.is_some(), tint, obj);
+                        instancer.add(&world, &own_colors, item_base, highlight.is_some(), tint, obj);
                     }
                     // A model beyond the item's box (the frame and cover of a panel in
                     // front of the plate it is): its object is the model's bounds.

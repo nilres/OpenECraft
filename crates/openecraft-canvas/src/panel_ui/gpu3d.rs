@@ -285,7 +285,7 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
     if instanced {
         for m in &inst.meshes {
             let first = meshes.len() as i32 / MESH_STRIDE;
-            for (t, own) in &m.tris {
+            for (t, own) in m.tris.iter().zip(&m.colors) {
                 let normal = tri_normal(t).map(|c| (c * 127.0).round() as i8 as u8);
                 let [r, g, b] = own.unwrap_or_default();
                 for q in t {
