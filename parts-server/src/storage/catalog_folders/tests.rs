@@ -502,6 +502,24 @@ fn file_names_are_ones_a_parts_folder_can_hold() {
     assert_eq!(safe_name("console.pdf"), "console.pdf");
     let long = safe_name(&format!("{}.pdf", "x".repeat(200)));
     assert_eq!((long.chars().count(), long.ends_with(".pdf")), (120, true));
+    // Cut after a space: no space at the end, and the name stays as it is when made safe again.
+    let cut = safe_name(&format!("{} {}", "x".repeat(119), "y".repeat(100)));
+    assert_eq!(cut, "x".repeat(119));
+    assert_eq!(safe_name(&cut), cut);
+}
+
+#[test]
+fn an_attachment_of_the_same_name_in_another_case_is_replaced_also_beyond_ascii() {
+    let path = temp_file("parts.sqlite");
+    let dir = path.with_extension("parts");
+    drop(database(&path));
+    let mut store = on_folders(&path, &dir);
+    store.attach("ann", "ACME.K1", "\u{dc}bersicht.pdf", None, b"%PDF-1".to_vec()).unwrap();
+    let p = store.attach("ann", "ACME.K1", "\u{fc}bersicht.pdf", None, b"%PDF-2".to_vec()).unwrap().unwrap();
+    let names: Vec<&str> = p.attachments.iter().map(|a| a.name.as_str()).filter(|n| n.ends_with("bersicht.pdf")).collect();
+    assert_eq!(names, ["\u{fc}bersicht.pdf"]);
+    assert_eq!(std::fs::read(beside(&dir, "acme", "ACME.K1", "\u{fc}bersicht.pdf")).unwrap(), b"%PDF-2");
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
 /// Start (open and index) and a search of a large catalog, on the database alone and on parts

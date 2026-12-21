@@ -157,6 +157,8 @@ pub fn safe_name(name: &str) -> String {
         let ext: String = plain.rfind('.').filter(|&i| i > 0 && plain.len() - i <= 16).map(|i| plain[i..].to_string()).unwrap_or_default();
         let keep = 120 - ext.chars().count();
         plain = plain.chars().take(keep).collect::<String>() + &ext;
+        // Cut after a space or a dot, the name would end in one again.
+        plain = plain.trim_end_matches(['.', ' ']).to_string();
     }
     plain
 }
