@@ -120,7 +120,7 @@ ihre Bezeichnung das Netz benennt; Geräteboxen und Symbole, deren eigenes
 Bibliothekssymbol fehlt, werden nicht getauscht.
 **Alle N Symbole dieses Typs ersetzen** in dieser Auswahl ersetzt stattdessen alle
 Platzierungen dieses Symboltyps im Projekt (ein Maßstab wird übergangen), jede
-behält ihren Maßstab, in einem Rückgängig-Schritt; Platzierungen auf freigegebenen
+behält ihren Maßstab, in einem Rückgängig-Schritt (`replace_symbol_for_all`); Platzierungen auf freigegebenen
 Seiten und auf Seiten, die von anderen Benutzern gesperrt sind, bleiben unverändert.
 Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
 des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der

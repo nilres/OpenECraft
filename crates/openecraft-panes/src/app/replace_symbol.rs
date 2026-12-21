@@ -1,5 +1,6 @@
 //! Replace symbol: picks the symbol the selected symbols of a page are drawn with instead, with previews, and
-//! exchanges them (or every symbol of the same type in the project) by the command `update_symbol` (`ops::replace_symbol`).
+//! exchanges them by the command `update_symbol` (`ops::replace_symbol`), or every symbol of the same type in the project
+//! (`ops::replace_symbol_for_all`, the command `replace_symbol_for_all`).
 
 use crate::editor::symbol_icon;
 use crate::session::Session;
@@ -63,17 +64,7 @@ pub enum Act {
 }
 
 /// What [`replace_all_step`] did.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct ReplacedAll {
-    /// Placements drawn with the chosen symbol now.
-    pub replaced: usize,
-    /// Placements on released pages, left as they were.
-    pub released: usize,
-    /// Placements on generated pages (reports, forms), left as they were.
-    pub generated: usize,
-    /// Placements on pages another user of a shared project holds, left as they were.
-    pub held: usize,
-}
+pub use openecraft_core::ops::ReplacedForAll as ReplacedAll;
 
 /// The message after [`replace_all_step`]: what was replaced with `name`, and what was left on
 /// pages that may not change or are locked by other users.
@@ -89,41 +80,6 @@ pub fn replaced_all_message(name: &str, done: &ReplacedAll) -> String {
         told.push(tr_fmt!("{} on pages locked by other users were left as they are", done.held));
     }
     told.join("\n")
-}
-
-/// The placements of `current` in the project: those on editable pages, and the pages and counts left out.
-struct Related {
-    targets: Vec<(usize, u64)>,
-    /// Ids of released pages that have placements of `current`.
-    released_pages: Vec<u64>,
-    /// Placements on released pages and on generated pages.
-    released: usize,
-    generated: usize,
-    /// Placements on pages `held` (ids locked by other users).
-    held: usize,
-}
-
-/// Collects every placement of `current` (a scale factor is passed over) in the project. Placements on pages
-/// that may not change or are `held` (page ids locked by other users) are counted and left as they are.
-fn related(prj: &Project, current: &str, held: &BTreeSet<u64>) -> Related {
-    let mut out = Related { targets: Vec::new(), released_pages: Vec::new(), released: 0, generated: 0, held: 0 };
-    for (i, pg) in prj.pages.iter().enumerate() {
-        let ids: Vec<u64> = pg.symbols.iter().filter(|s| symlib::scale_of(&s.sym).0 == current).map(|s| s.id).collect();
-        if ids.is_empty() {
-            continue;
-        }
-        if pg.locked {
-            out.released += ids.len();
-            out.released_pages.push(pg.id);
-        } else if !pg.is_editable() {
-            out.generated += ids.len();
-        } else if held.contains(&pg.id) {
-            out.held += ids.len();
-        } else {
-            out.targets.extend(ids.into_iter().map(|id| (i, id)));
-        }
-    }
-    out
 }
 
 /// The symbols of the selection `selection` on page `page` that Replace symbol exchanges: all but device boxes.
@@ -188,7 +144,7 @@ impl Picker {
         match &self.all {
             Some((g, h, n)) if *g == generation && h == held => *n,
             _ => {
-                let n = related(prj, current, held).targets.len();
+                let n = ops::of_symbol_type(prj, current, held).placed.len();
                 self.all = Some((generation, held.clone(), n));
                 n
             }
@@ -227,34 +183,19 @@ pub fn replace_step(session: &mut Session, plugins: &Plugins, picker: &Picker, k
 }
 
 /// Draws every placement in the project of the symbol type the selected symbols are drawn with (`picker.current`) as
-/// `key`, by the command `update_symbol` in one undo step (an edit still open committed first). Placements on pages
-/// that may not change, generated pages and the pages `held` (ids locked by other users) are left as they are and
-/// counted. A page or a symbol gone meanwhile, a selection of different symbols and a switched off plugin is refused;
-/// nothing changes then, nor when the command refuses a symbol.
+/// `key`, each at its scale, in one undo step `replace_symbol_for_all` (`ops::replace_symbol_for_all`; an edit still
+/// open committed first). Placements on released pages, generated pages and the pages `held` (ids locked by other
+/// users) are left as they are and counted. A page or a symbol gone meanwhile, a selection of different symbols and a
+/// switched off plugin is refused; nothing changes then, nor when a placement cannot take the symbol.
 pub fn replace_all_step(session: &mut Session, plugins: &Plugins, picker: &Picker, key: &str, held: &BTreeSet<u64>) -> Result<ReplacedAll, String> {
-    let command = plugins.command("update_symbol").ok_or_else(|| tr("The plugin of this command is switched off").to_string())?;
+    plugins.command("replace_symbol_for_all").ok_or_else(|| tr("The plugin of this command is switched off").to_string())?;
     session.prj.pages.iter().find(|pg| pg.id == picker.page).filter(|pg| picker.ids.iter().all(|id| pg.symbols.iter().any(|s| s.id == *id))).ok_or_else(stale)?;
     let current = picker.current.as_deref().ok_or_else(|| tr("The selected symbols are drawn with different symbols").to_string())?;
-    let related = related(&session.prj, current, held);
-    if related.targets.is_empty() {
-        if !related.released_pages.is_empty() {
-            return Err(openecraft_core::model::released::Refusal::of(&session.prj, related.released_pages).message());
-        }
-        if related.held > 0 {
-            return Err(tr_fmt!("{} on pages locked by other users were left as they are", related.held));
-        }
-        return Err(tr("No editable symbol of this type was found").to_string());
+    let found = ops::of_symbol_type(&session.prj, current, held);
+    if found.placed.is_empty() && found.released_pages.is_empty() && found.held > 0 {
+        return Err(tr_fmt!("{} on pages locked by other users were left as they are", found.held));
     }
-    let batch: openecraft_api::Batch = related
-        .targets
-        .iter()
-        .map(|(page, id)| {
-            let name = openecraft_core::structure::page_full_name(&session.prj.pages[*page]);
-            (command.clone(), json!({ "page": name, "id": id, "symbol": key }).as_object().cloned().unwrap_or_default())
-        })
-        .collect();
-    session.run_batch(plugins, &batch, openecraft_core::engine::Origin::Editor)?;
-    Ok(ReplacedAll { replaced: related.targets.len(), released: related.released, generated: related.generated, held: related.held })
+    super::edit_step(session, "replace_symbol_for_all", |prj| ops::replace_symbol_for_all(prj, current, key, held))
 }
 
 /// The body of the dialog: the current symbol, the search, the tiles of the choices by category and the preview of the

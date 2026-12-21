@@ -125,7 +125,7 @@ désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le p
 symbole de bibliothèque manque ne sont pas échangés.
 **Remplacer tous les N symboles de ce type** dans ce sélecteur remplace tous les
 placements de ce type de symbole dans le projet (un facteur d'échelle est ignoré),
-chacun gardant son échelle, en une seule étape d'annulation ; les placements sur les
+chacun gardant son échelle, en une seule étape d'annulation (`replace_symbol_for_all`) ; les placements sur les
 pages libérées et sur les pages verrouillées par d'autres utilisateurs restent
 inchangés.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**

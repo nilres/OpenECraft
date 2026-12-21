@@ -125,7 +125,7 @@ nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de 
 falta no se intercambian.
 **Reemplazar los N símbolos de este tipo** en ese selector reemplaza todas las
 colocaciones de ese tipo de símbolo en el proyecto (se ignora el factor de escala),
-cada una conserva su escala, en un solo paso de deshacer; las colocaciones en páginas
+cada una conserva su escala, en un solo paso de deshacer (`replace_symbol_for_all`); las colocaciones en páginas
 liberadas y en páginas bloqueadas por otros usuarios permanecen como estaban.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
