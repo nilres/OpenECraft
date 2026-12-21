@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkter hänvisar till: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid form: {}	Ogiltigt formulär: {}
-Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
 Invalid report definition: {}	Ogiltig rapportdefinition: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
@@ -1562,7 +1561,6 @@ Unknown insulation: {}	Okänd isolering: {}
 Unknown jump style: {}	Okänd hoppstil: {}
 Unknown jumper kind: {}	Okänd bygeltyp: {}
 Unknown jumping wire: {}	Okänd hoppande ledning: {}
-Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (one of {})	Okänd typ av biblioteksobjekt: {} (en av {})
 Unknown kind of mounting plane: {}	Okänd typ av monteringsplan: {}
 Unknown kind: {}	Okänd typ: {}
@@ -1768,12 +1766,3 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
 {}: {} is too large	{}: {} är för stort
-Item numbers of the project's symbols and function definitions	Objektnummer för projektets symboler och funktionsdefinitioner
-Item number {} of symbol {} does not fit the numbering scheme of symbols	Objektnummer {} för symbol {} passar inte symbolernas numreringsschema
-Item number {} of function definition {} does not fit the numbering scheme of function definitions	Objektnummer {} för funktionsdefinition {} passar inte funktionsdefinitionernas numreringsschema
-Symbols {} and {} have the same item number {}	Symbolerna {} och {} har samma objektnummer {}
-Function definitions {} and {} have the same item number {}	Funktionsdefinitionerna {} och {} har samma objektnummer {}
-Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har objektnummer {} från den medföljande definitionen {}
-Item number {} of symbol {} names {} connection points, the symbol has {}	Objektnummer {} för symbol {} anger {} anslutningspunkter, symbolen har {}
-Item number {} of function definition {} names {} connection points, the definition has {}	Objektnummer {} för funktionsdefinition {} anger {} anslutningspunkter, definitionen har {}
-Item number {} has {} segments, the numbering scheme of its kind has {}	Objektnummer {} har {} segment, numreringsschemat för dess typ har {}

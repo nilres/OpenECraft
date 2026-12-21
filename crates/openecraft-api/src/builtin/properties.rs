@@ -698,7 +698,7 @@ fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
         "letter": d.letter,
         "symbol": d.symbol,
         "pins": d.pins,
-        "number": if d.builtin { functions::number(&d.key).unwrap_or_default() } else { d.number.as_str() },
+        "number": if d.builtin { functions::number(&d.key) } else { Some(d.number.as_str()).filter(|n| !n.is_empty()) },
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,

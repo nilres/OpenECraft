@@ -312,6 +312,7 @@ Insulation test voltage (V)	绝缘测试电压 (V)
 Integration	集成
 Internal (bottom)	内部（下）
 Interruption point	中断点
+Invalid item number: {}	无效的条目编号：{}
 Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
@@ -878,6 +879,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框

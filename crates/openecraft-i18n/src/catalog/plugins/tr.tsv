@@ -542,7 +542,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid form: {}	Geçersiz form: {}
-Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid region type: {}	Geçersiz bölge türü: {}
 Invalid report definition: {}	Geçersiz rapor tanımı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
@@ -1565,7 +1564,6 @@ Unknown insulation: {}	Bilinmeyen yalıtım: {}
 Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
-Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
 Unknown kind of library item: {} (one of {})	Bilinmeyen kütüphane öğesi türü: {} ({} içinden biri)
 Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
 Unknown kind: {}	Bilinmeyen tür: {}
@@ -1771,12 +1769,3 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 {}: {} is too large	{}: {} çok büyük
-Item numbers of the project's symbols and function definitions	Projenin sembollerinin ve fonksiyon tanımlarının öğe numaraları
-Item number {} of symbol {} does not fit the numbering scheme of symbols	{1} sembolünün {0} öğe numarası sembollerin numaralandırma şemasına uymuyor
-Item number {} of function definition {} does not fit the numbering scheme of function definitions	{1} fonksiyon tanımının {0} öğe numarası fonksiyon tanımlarının numaralandırma şemasına uymuyor
-Symbols {} and {} have the same item number {}	{} ve {} sembolleri aynı {} öğe numarasına sahip
-Function definitions {} and {} have the same item number {}	{} ve {} fonksiyon tanımları aynı {} öğe numarasına sahip
-Function definition {} has the item number {} of the built-in definition {}	{0} fonksiyon tanımı, birlikte gelen {2} tanımının {1} öğe numarasına sahip
-Item number {} of symbol {} names {} connection points, the symbol has {}	{1} sembolünün {0} öğe numarası {2} bağlantı noktası belirtiyor, sembolün {3} noktası var
-Item number {} of function definition {} names {} connection points, the definition has {}	{1} fonksiyon tanımının {0} öğe numarası {2} bağlantı noktası belirtiyor, tanımın {3} noktası var
-Item number {} has {} segments, the numbering scheme of its kind has {}	{} öğe numarasının {} segmenti var, türünün numaralandırma şemasında {} var

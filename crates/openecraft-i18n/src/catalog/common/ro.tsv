@@ -318,6 +318,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid item number: {}	Număr de element nevalid: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
@@ -885,6 +886,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută

@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid form: {}	Érvénytelen űrlap: {}
-Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid region type: {}	Érvénytelen tartománytípus: {}
 Invalid report definition: {}	Érvénytelen jelentésdefiníció: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
@@ -1562,7 +1561,6 @@ Unknown insulation: {}	Ismeretlen szigetelés: {}
 Unknown jump style: {}	Ismeretlen átugrási stílus: {}
 Unknown jumper kind: {}	Ismeretlen áthidalástípus: {}
 Unknown jumping wire: {}	Ismeretlen átugró vezeték: {}
-Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (one of {})	Ismeretlen könyvtárelem-fajta: {} ({} egyike)
 Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}
 Unknown kind: {}	Ismeretlen típus: {}
@@ -1768,12 +1766,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 {}: {} is too large	{}: a(z) {} túl nagy
-Item numbers of the project's symbols and function definitions	A projekt szimbólumainak és funkciódefinícióinak tételszámai
-Item number {} of symbol {} does not fit the numbering scheme of symbols	A(z) {1} szimbólum {0} tételszáma nem illik a szimbólumok számozási sémájába
-Item number {} of function definition {} does not fit the numbering scheme of function definitions	A(z) {1} funkciódefiníció {0} tételszáma nem illik a funkciódefiníciók számozási sémájába
-Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
-Function definitions {} and {} have the same item number {}	A(z) {} és {} funkciódefiníciónak azonos a tételszáma: {}
-Function definition {} has the item number {} of the built-in definition {}	A(z) {} funkciódefiníció tételszáma {}, a(z) {} beépített definícióé
-Item number {} of symbol {} names {} connection points, the symbol has {}	A(z) {1} szimbólum {0} tételszáma {2} csatlakozási pontot jelöl, a szimbólumnak {3} van
-Item number {} of function definition {} names {} connection points, the definition has {}	A(z) {1} funkciódefiníció {0} tételszáma {2} csatlakozási pontot jelöl, a definíciónak {3} van
-Item number {} has {} segments, the numbering scheme of its kind has {}	A(z) {} tételszámnak {} szegmense van, a fajtája számozási sémájának {}

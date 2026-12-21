@@ -866,6 +866,8 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
     symbol.key = shipped_key;
     symbol.library.clear();
     symbol.sort_key.clear();
+    // A shipped symbol has its number in `item_schemes/symbols.tsv`.
+    symbol.number.clear();
     symbol.based_on.clear();
     Ok(symbol)
 }

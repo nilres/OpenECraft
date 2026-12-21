@@ -852,7 +852,6 @@ Invalid Bézier offsets	Virheelliset Bezier-siirtymät
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid form: {}	Virheellinen lomake: {}
 Invalid frame artwork: {}	Virheellinen piirustuskehyksen grafiikka: {}
-Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid local wire route query	Virheellinen paikallisen johdinreitin kysely
 Invalid mounting parent	Virheellinen ylempi asennuskohde
 Invalid path area: {}	Virheellinen virtatiealue: {}
@@ -2396,7 +2395,6 @@ Unknown item: {}	Tuntematon kohde: {}
 Unknown jump style: {}	Tuntematon hyppytyyli: {}
 Unknown jumper kind: {}	Tuntematon siltalaji: {}
 Unknown jumping wire: {}	Tuntematon hyppäävä johdin: {}
-Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (one of {})	Tuntematon kirjaston kohteen laji: {} (yksi seuraavista: {})
 Unknown kind of mounting plane: {}	Tuntematon asennustason laji: {}
 Unknown kind: {}	Tuntematon laji: {}
@@ -2716,12 +2714,3 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is too large	{}: {} on liian suuri
-Item numbers of the project's symbols and function definitions	Projektin symbolien ja toimintomääritysten nimikenumerot
-Item number {} of symbol {} does not fit the numbering scheme of symbols	Symbolin {1} nimikenumero {0} ei sovi symbolien numerointikaavaan
-Item number {} of function definition {} does not fit the numbering scheme of function definitions	Toimintomäärityksen {1} nimikenumero {0} ei sovi toimintomääritysten numerointikaavaan
-Symbols {} and {} have the same item number {}	Symboleilla {} ja {} on sama nimikenumero {}
-Function definitions {} and {} have the same item number {}	Toimintomäärityksillä {} ja {} on sama nimikenumero {}
-Function definition {} has the item number {} of the built-in definition {}	Toimintomäärityksellä {0} on toimitetun määrityksen {2} nimikenumero {1}
-Item number {} of symbol {} names {} connection points, the symbol has {}	Symbolin {1} nimikenumero {0} ilmoittaa {2} liitäntäpistettä, symbolilla on {3}
-Item number {} of function definition {} names {} connection points, the definition has {}	Toimintomäärityksen {1} nimikenumero {0} ilmoittaa {2} liitäntäpistettä, määrityksellä on {3}
-Item number {} has {} segments, the numbering scheme of its kind has {}	Nimikenumerossa {} on {} segmenttiä, sen lajin numerointikaavassa on {}

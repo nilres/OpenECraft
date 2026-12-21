@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
 Invalid answer of the plugin: {}	Risposta del plugin non valida: {}
 Invalid form: {}	Modulo non valido: {}
-Invalid item number: {}	Numero di elemento non valido: {}
 Invalid region type: {}	Tipo di regione non valido: {}
 Invalid report definition: {}	Definizione di report non valida: {}
 Invalid title block elements: {}	Elementi del cartiglio non validi: {}
@@ -1562,7 +1561,6 @@ Unknown insulation: {}	Isolamento sconosciuto: {}
 Unknown jump style: {}	Stile di salto sconosciuto: {}
 Unknown jumper kind: {}	Tipo di ponticello sconosciuto: {}
 Unknown jumping wire: {}	Filo che salta sconosciuto: {}
-Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (one of {})	Tipo di elemento di libreria sconosciuto: {} (uno di {})
 Unknown kind of mounting plane: {}	Tipo di piano di montaggio sconosciuto: {}
 Unknown kind: {}	Tipo sconosciuto: {}
@@ -1768,12 +1766,3 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
 {}: {} is too large	{}: {} è troppo grande
-Item numbers of the project's symbols and function definitions	Numeri di elemento dei simboli e delle definizioni di funzione del progetto
-Item number {} of symbol {} does not fit the numbering scheme of symbols	Il numero di elemento {} del simbolo {} non corrisponde allo schema di numerazione dei simboli
-Item number {} of function definition {} does not fit the numbering scheme of function definitions	Il numero di elemento {} della definizione di funzione {} non corrisponde allo schema di numerazione delle definizioni di funzione
-Symbols {} and {} have the same item number {}	I simboli {} e {} hanno lo stesso numero di elemento {}
-Function definitions {} and {} have the same item number {}	Le definizioni di funzione {} e {} hanno lo stesso numero di elemento {}
-Function definition {} has the item number {} of the built-in definition {}	La definizione di funzione {} ha il numero di elemento {} della definizione integrata {}
-Item number {} of symbol {} names {} connection points, the symbol has {}	Il numero di elemento {} del simbolo {} indica {} punti di connessione, il simbolo ne ha {}
-Item number {} of function definition {} names {} connection points, the definition has {}	Il numero di elemento {} della definizione di funzione {} indica {} punti di connessione, la definizione ne ha {}
-Item number {} has {} segments, the numbering scheme of its kind has {}	Il numero di elemento {} ha {} segmenti, lo schema di numerazione del suo tipo ne ha {}

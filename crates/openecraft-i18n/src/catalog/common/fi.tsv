@@ -348,6 +348,7 @@ Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 Intersection	Leikkauspiste
+Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
@@ -957,6 +958,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko

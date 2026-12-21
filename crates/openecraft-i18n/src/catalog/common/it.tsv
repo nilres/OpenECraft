@@ -318,6 +318,7 @@ Integration	Integrazione
 Internal (bottom)	Interno (sotto)
 Internal separation	Segregazione interna
 Interruption point	Punto di interruzione
+Invalid item number: {}	Numero di elemento non valido: {}
 Invalid segment name: {}	Nome del segmento non valido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
@@ -885,6 +886,7 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
 Unknown macro box	Riquadro macro sconosciuto

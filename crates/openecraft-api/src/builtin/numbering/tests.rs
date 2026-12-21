@@ -65,15 +65,17 @@ fn symbol_records_name_their_set() {
     assert!(run(&mut s, "library_items", json!({ "kind": "panel_macro" })).unwrap()["count"].as_u64().unwrap() > 0);
 }
 
-/// In a registry shared with other plugins only the numbering commands need no project.
+/// In a registry shared with other plugins only the commands of the shipped numbers need no project.
 #[test]
-fn only_the_numbering_commands_need_no_project_in_a_shared_registry() {
+fn only_the_commands_of_shipped_numbers_need_no_project_in_a_shared_registry() {
     let mut reg = Registry::default();
     crate::builtin::management::Management.register(&mut reg).unwrap();
     let before = reg.commands.len();
     Numbering.register(&mut reg).unwrap();
     assert!(before > 0 && reg.commands[..before].iter().all(|c| c.needs_project), "the commands of the plugin before stay as they were");
-    assert!(reg.commands[before..].iter().all(|c| !c.needs_project));
+    let free: Vec<&str> = reg.commands[before..].iter().filter(|c| !c.needs_project).map(|c| c.name.as_str()).collect();
+    assert_eq!(free, ["list_numbering_schemes", "library_items"]);
+    assert_eq!(reg.commands.len() - before, 4, "the numbers of the project's items need it");
 }
 
 /// Blanks around a segment, leading zeros and the case of a letter do not hide an item.
@@ -120,7 +122,7 @@ fn item_numbers_of_the_project_are_set_listed_and_taken_back() {
     assert_eq!(run(&mut s, "list_function_definitions", json!({})).unwrap().as_array().map(|a| a.iter().any(|d| d["key"] == "fn.no" && d["number"] == "1.10.20.10.2.0")), Some(true), "a built-in definition shows its derived number");
     // A copy under another key leaves the number to its base.
     let copy = run(&mut s, "define_function", json!({ "key": "fn.copy", "from": "fn.own" })).unwrap();
-    assert_eq!(copy["number"], "");
+    assert_eq!(copy["number"], Value::Null);
     // Empty takes it back.
     let cleared = run(&mut s, "set_item_number", json!({ "kind": "symbol", "key": "user:relay", "number": " " })).unwrap();
     assert_eq!(cleared["number"], Value::Null);
