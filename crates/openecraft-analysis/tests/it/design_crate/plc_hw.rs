@@ -306,6 +306,40 @@ fn stations_named_by_older_files_are_referred_to_by_id() {
 }
 
 #[test]
+fn the_ids_of_stations_and_bus_systems_are_object_ids_the_counter_passes() {
+    let mut prj = line(BusKind::Profinet);
+    prj.plc_cards.insert("-A1".into(), PlcCard { station: prj.plc.station_id("ET1"), ..Default::default() });
+    let ids: Vec<u64> = prj.plc.networks.iter().map(|n| n.id).chain(prj.plc.stations.iter().map(|s| s.id)).collect();
+    let all = prj.object_ids();
+    assert!(ids.iter().all(|id| *id != 0 && all.contains(id)), "{ids:?}");
+    // As after a git merge of two branches of one project folder: the counter stored is below the IDs.
+    prj.next_id = 1;
+    prj.normalize();
+    let fresh = prj.new_id();
+    assert!(!ids.contains(&fresh), "a new object gets the ID of a station or bus system");
+    assert!(ids.iter().all(|id| openecraft_core::objectid::counter_of(*id) < openecraft_core::objectid::counter_of(fresh)));
+    // A card and a station whose station and bus system were deleted (by ID) say so instead of naming the hidden ID.
+    prj.plc.stations.retain(|s| s.name != "ET1");
+    prj.plc.networks.clear();
+    let found = messages(&prj);
+    assert!(found.iter().any(|m| m == "PLC card -A1: its station was deleted"), "{found:?}");
+    assert!(found.iter().any(|m| m == "Station CPU: its bus system was deleted"), "{found:?}");
+}
+
+#[test]
+fn a_baseline_with_plc_stations_is_written_in_the_newest_format() {
+    use openecraft_core::model::compare::{Baseline, Stored};
+    let mut prj = Project::default();
+    let before = prj.file_format();
+    assert!(before < NEWEST_FORMAT, "{before:?}");
+    let mut kept = Project::default();
+    let id = kept.new_id();
+    kept.plc.stations.push(Station { id, name: "CPU".into(), ..Default::default() });
+    prj.baselines.push(Baseline { name: "B1".into(), project: Stored(std::sync::Arc::new(kept)), ..Default::default() });
+    assert_eq!(prj.file_format(), NEWEST_FORMAT, "0.1.7 reads the stations of the baseline only by name");
+}
+
+#[test]
 fn a_card_that_is_a_variant_has_the_description_of_its_base() {
     use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartRef};
     let mut prj = Project::default();

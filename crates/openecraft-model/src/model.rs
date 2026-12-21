@@ -4150,8 +4150,6 @@ impl Project {
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
         let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
-        // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
-        let stations = self.plc.stations.iter().any(|s| s.id != 0);
         let linked = self.strips.values().any(|d| !d.links.is_empty());
         // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
         let refined = self.preplanning.newest_format();
@@ -4159,7 +4157,7 @@ impl Project {
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
         // The builds before read a variant without its base and would show it without the base's data.
         let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
-        if variants || stations || self.holds_newest() {
+        if variants || self.holds_newest() {
             return NEWEST_FORMAT;
         }
         if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
@@ -4174,11 +4172,13 @@ impl Project {
     }
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
-    /// row or a property of its own) or a grid operator profile with checks, also in the project kept
-    /// by a revision or a baseline.
+    /// row or a property of its own), a grid operator profile with checks or a PLC station with its ID, also
+    /// in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
-        profile_checks || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
+        let stations = self.plc.stations.iter().any(|s| s.id != 0);
+        profile_checks || stations || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
