@@ -214,9 +214,9 @@ fn devices_named_by_id_are_replayed_by_their_tags() {
     p.pages[0].symbols[0].set_tag("-K1");
     let row = crate::model::DeviceData { description: "Pump".into(), ..Default::default() };
     let text = line(1, vec![
-        TypedOp::Device { tag: "-K1".into(), before: None, after: Some(Box::new(row.clone())) },
+        TypedOp::Device { tag: "-K1".into(), id: None, before: None, after: Some(Box::new(row.clone())) },
         TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolTag, before: Value::Text("-K1".into()), after: Value::Text("-K2".into()) },
-        TypedOp::Device { tag: "-K9".into(), before: None, after: Some(Box::new(row.clone())) },
+        TypedOp::Device { tag: "-K9".into(), id: None, before: None, after: Some(Box::new(row.clone())) },
     ])
     .to_json();
     let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
@@ -233,4 +233,81 @@ fn devices_named_by_id_are_replayed_by_their_tags() {
     assert!(p.devices.get("?99").is_none() && p.devices.len() == 1, "no row under an id the project lacks");
     let again = replay_all(&mut p, &[read]);
     assert_eq!((again.applied, again.already), (0, 2), "replayed twice, the same project");
+}
+
+/// A project with the device -K1 (id 77) and its row.
+fn with_device() -> Project {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    p.devices.insert("-K1".into(), crate::model::DeviceData { description: "Pump".into(), ..Default::default() });
+    p.adopt_device_id("-K1");
+    p
+}
+
+/// A line of version 1 names the device row by its tag only: it replays as before the id form.
+#[test]
+fn a_device_row_of_a_line_of_version_1_is_replayed_by_its_tag() {
+    let mut p = with_device();
+    let v1 = r#"{"v":1,"seq":1,"client":"1","session":"a1b2","time":"2026-12-03T14:05:09.120Z","front_end":"editor","command":"test","ops":[{"typed":{"device":{"tag":"-K1","before":{"description":"Pump"},"after":{"description":"Fan"}}}}]}"#;
+    let read: Line = serde_json::from_str(v1).unwrap();
+    assert!(matches!(&read.ops[0], LineOp::Typed(TypedOp::Device { id: None, .. })));
+    let report = replay_all(&mut p, std::slice::from_ref(&read));
+    assert_eq!((report.applied, report.conflicts.len()), (1, 0));
+    assert_eq!(p.devices.get("-K1").unwrap().description, "Fan");
+}
+
+/// A line of version 2 carries the id of the device of a row op: a device renamed between the
+/// write and the replay is still the one changed, deleted or given back by an undo, and a second
+/// replay finds all done (roadmap 2.2b PR 5).
+#[test]
+fn a_device_row_of_version_2_follows_its_id_to_a_renamed_device() {
+    let base = with_device();
+    let mut changed = base.clone();
+    changed.devices.get_mut("-K1").unwrap().description = "Fan".into();
+    let edit = line_between(1, &base, &changed);
+    assert!(edit.to_json().contains(r#""tag":"-K1","id":77"#), "{}", edit.to_json());
+    let mut gone = changed.clone();
+    gone.devices.remove("-K1");
+    gone.names.remove("-K1");
+    let delete = line_between(2, &changed, &gone);
+    let undo = line(3, delete.ops.iter().rev().map(|op| match op {
+        LineOp::Typed(op) => op.inverse(),
+        _ => unreachable!(),
+    }).collect());
+    let read = |l: &Line| serde_json::from_str::<Line>(&l.to_json()).unwrap();
+    let (edit, delete, undo) = (read(&edit), read(&delete), read(&undo));
+
+    let mut p = base.clone();
+    TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }.apply(&mut p).unwrap();
+    let report = replay_all(&mut p, std::slice::from_ref(&edit));
+    assert_eq!((report.applied, report.conflicts.len()), (1, 0), "{:?}", report.conflicts);
+    assert_eq!((p.devices.get("-K2").unwrap().description.as_str(), p.devices.get("-K1")), ("Fan", None));
+    assert_eq!(replay_all(&mut p, std::slice::from_ref(&edit)).already, 1, "replayed twice, the same project");
+
+    let report = replay_all(&mut p, std::slice::from_ref(&delete));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    assert!(p.devices.get("-K2").is_none() && p.names.get("-K2").is_none());
+    let again = replay_all(&mut p, std::slice::from_ref(&delete));
+    assert_eq!((again.applied, again.already, again.conflicts.len()), (0, 2, 0), "{:?}", again.conflicts);
+
+    // The undo gives the device back under the tag of the line: its id is free again.
+    let report = replay_all(&mut p, std::slice::from_ref(&undo));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    assert_eq!((p.names.get("-K1"), p.devices.get("-K1").map(|d| d.description.as_str())), (Some(&77), Some("Fan")));
+}
+
+/// A row op of version 2 whose device is gone while another device holds its tag is a conflict,
+/// not a change of that other device.
+#[test]
+fn a_device_row_of_version_2_never_changes_another_device_of_its_tag() {
+    let base = with_device();
+    let mut changed = base.clone();
+    changed.devices.get_mut("-K1").unwrap().description = "Fan".into();
+    let edit = line_between(1, &base, &changed);
+    let mut p = base.clone();
+    p.names.insert("-K1".into(), 88);
+    p.adopt_device_id("-K1");
+    let report = replay_all(&mut p, &[edit]);
+    assert_eq!((report.applied, report.conflicts.len()), (0, 1));
+    assert_eq!(p.devices.get("-K1").unwrap().description, "Pump");
 }

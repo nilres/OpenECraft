@@ -254,3 +254,43 @@ fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
     fs.write(&first, changed.as_bytes()).unwrap();
     assert_eq!(query(&fs, dir(), &Query::default())["broken"], serde_json::json!([{ "kind": "changed", "segment": "12/2026-12-03-a1b2.jsonl", "by": "12/2026-12-03-e5f6.jsonl" }]));
 }
+
+/// A query by the id of a device answers the same for lines of version 1, whose row ops name the
+/// device by its tag only, as for lines of version 2, which carry its id: across a rename too, and
+/// never with the row of another device (roadmap 2.2b PR 5).
+#[test]
+fn a_query_by_device_answers_the_same_for_lines_of_both_versions() {
+    let row = |tag: &str, id: Option<u64>, before: Option<&str>, after: Option<&str>| {
+        let data = |d: Option<&str>| d.map(|d| Box::new(crate::model::DeviceData { description: d.into(), ..Default::default() }));
+        TypedOp::Device { tag: tag.into(), id, before: data(before), after: data(after) }
+    };
+    let txns = |v2: bool| {
+        let id = |id: u64| v2.then_some(id);
+        [
+            vec![row("-K1", None, None, Some("Pump")), TypedOp::DeviceId { tag: "-K1".into(), before: None, after: Some(77) }],
+            vec![row("-K1", id(77), Some("Pump"), Some("Fan"))],
+            vec![TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }],
+            vec![row("-K5", id(99), Some("Valve"), Some("Gate"))],
+            vec![row("-K2", id(77), Some("Fan"), Some("Fan 2"))],
+            vec![row("-K2", id(77), Some("Fan 2"), None), TypedOp::DeviceId { tag: "-K2".into(), before: Some(77), after: None }],
+        ]
+    };
+    let answer = |v2: bool| {
+        let fs = MemoryFs::default();
+        let lines: Vec<Line> = txns(v2)
+            .into_iter()
+            .enumerate()
+            .map(|(i, ops)| {
+                let mut line = Line::at(i as u64 + 1, 12, "a1b2", &Txn::new(ClientId(12), Origin::Editor, "edit", 0, ops.into_iter().map(Op::Typed).collect()), 1_796_256_000_000);
+                line.v = if v2 { 2 } else { 1 };
+                line
+            })
+            .collect();
+        keep(&fs, dir(), &lines).unwrap();
+        query(&fs, dir(), &Query { object: Some(77), ..Query::default() })
+    };
+    let (v1, v2) = (answer(false), answer(true));
+    assert_eq!(v1["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>(), [1, 2, 3, 5, 6]);
+    assert_eq!(v1["lines"][3]["ops"][0], serde_json::json!({ "device": { "objects": [77], "of": "-K2" } }));
+    assert_eq!(v1, v2);
+}
