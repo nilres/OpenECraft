@@ -18,6 +18,7 @@
 //!
 //! An item the project pinned at its revision (`Standards::revision_pins`, roadmap 3.8) is
 //! never replaced or removed by a sync: its row is [`Case::Pinned`] whatever the source holds.
+//! A master library the project follows has its rows [`Row::followed`] taken without asking.
 
 use crate::fsys::FileSystem;
 use crate::model::Project;
@@ -140,6 +141,13 @@ impl Row {
     /// The name `take` gives the row: `<kind>:<key>`.
     pub fn name(&self) -> String {
         format!("{}:{}", self.kind, self.key)
+    }
+
+    /// Taken without asking when the project follows the source (roadmap 3.8: a master library in
+    /// the follow mode *apply*): only an item newer in the source that is taken by default, never a
+    /// new one, one the user decides, a newer project copy or a pinned item.
+    pub fn followed(&self) -> bool {
+        self.case == Case::SourceNewer && self.by_default
     }
 
     /// The ID the item has in the project after a take: the project's (matched by key), else the source's.

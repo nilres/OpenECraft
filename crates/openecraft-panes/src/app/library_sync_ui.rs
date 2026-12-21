@@ -6,7 +6,8 @@
 //! chosen. The take is one undo step; the save that writes it records the sync in the history
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
 //! the browser has no folders yet. A row shows the fields the source changes in the item
-//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff).
+//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff). A
+//! master the project follows ([`follow`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
 
 use super::library_items_ui::time_text;
 use crate::session::Session;
@@ -138,6 +139,24 @@ impl SyncDialog {
         session.fold_now();
         Ok(n)
     }
+}
+
+/// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
+/// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
+/// the number taken and the plan of what is left, read again after the take.
+pub fn follow(fs: Fs, session: &mut Session, source: &Path) -> Result<(usize, SyncDialog), String> {
+    let mut d = SyncDialog::read(fs.clone(), session, source)?;
+    for r in &d.plan.rows {
+        if let Some(c) = d.chosen.get_mut(&r.name()) {
+            *c = r.followed();
+        }
+    }
+    let n = d.apply(session)?;
+    if n == 0 {
+        d.reset();
+        return Ok((0, d));
+    }
+    Ok((n, SyncDialog::read(fs, session, source)?))
 }
 
 /// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer.

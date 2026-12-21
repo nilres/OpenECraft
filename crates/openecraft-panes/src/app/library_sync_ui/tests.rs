@@ -216,3 +216,49 @@ fn only_a_master_this_user_trusted_is_read_when_a_project_opens() {
     assert_eq!(trust.may_read(Some(r"\\foreign-host\share")), None, "only the exact folder trusted");
     assert_eq!(trust.asking.as_deref(), Some(r"\\foreign-host\share"));
 }
+
+#[test]
+fn following_the_master_takes_its_newer_items_as_one_step_and_keeps_the_rest() {
+    let (original, copy, dir) = pair("follow");
+    // The master (the copy): x newer, y new; z changed in the project later; w pinned.
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X master");
+    rename(&mut c, "user:z", "Z master");
+    rename(&mut c, "user:w", "W master");
+    super::super::edit_copy(&mut c, "add_symbol", |p| {
+        p.symbols.push(UserSymbol { key: "user:y".into(), name: "Y".into(), ..Default::default() });
+        Ok(())
+    })
+    .unwrap();
+    c.fold_now();
+    drop(c);
+    let mut o = open(&original, || 2_000_000);
+    // The project takes z from the master, then changes it: its copy is newer.
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
+    for r in ["symbol:user:x", "symbol:user:y", "symbol:user:w"] {
+        d.choose(r, false);
+    }
+    assert_eq!(d.apply(&mut o), Ok(1));
+    rename(&mut o, "user:z", "Z project");
+    let w = library::items(&o.prj).unwrap().items.into_iter().find(|i| i.key == "user:w").unwrap();
+    super::super::edit_copy(&mut o, "pin_library_revision", |p| {
+        p.standards.revision_pins.entry("symbol".into()).or_default().insert(w.id.clone());
+        Ok(())
+    })
+    .unwrap();
+    let before = o.prj.clone();
+
+    let (n, left) = follow(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
+    assert_eq!(n, 1, "only x");
+    assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z"), name(&o.prj, "user:w"), name(&o.prj, "user:y")), (Some("X master".into()), Some("Z project".into()), Some("user:w".into()), None));
+    // What is left is offered: the new item, the newer project copy and the pinned one.
+    let cases: BTreeMap<&str, Case> = left.rows().map(|r| (r.key.as_str(), r.case)).collect();
+    assert_eq!(cases, BTreeMap::from([("user:w", Case::Pinned), ("user:y", Case::New), ("user:z", Case::OlderInSource)]));
+    assert!(!left.has_newer());
+    // A second follow takes nothing; one undo takes the follow back.
+    assert_eq!(follow(openecraft_core::fsys::native(), &mut o, &copy).unwrap().0, 0);
+    o.undo();
+    assert_eq!(o.prj.symbols, before.symbols);
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
