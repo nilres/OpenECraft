@@ -38,6 +38,7 @@ A let line is a variable, not an element	Bir let satırı bir değişkendir, ö�
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A level, a sort and an input of a view need a format	Bir görünümün düzeyi, sıralaması ve girişi için biçim gerekir
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kamaşma değerlendirmesinin sınır değeri 10 ile 40 arasındadır; 0 kullanımınkini alır
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Bir PCT döngüsü, güvenlik fonksiyonu, değişiklik talebi veya muayene kaydı cihazının adından farklı bir etiket gösteriyor
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
@@ -1086,6 +1087,7 @@ Loads behind it: {}	Arkasındaki yükler: {}
 Location of the page	Sayfanın konumu
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn'de en uzun kaçak akım rölesi açma süresi (ms)
 Longest RCD trip time at IΔn (ms)	IΔn'de en uzun kaçak akım rölesi açma süresi (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT döngüleri, güvenlik fonksiyonları, değişiklik talepleri ve muayene kayıtları etiketlerinin cihazına bağlandı
 Louvre blind, 80 mm slats	Panjur, 80 mm lamel
 Low voltage main distribution	Alçak gerilim ana dağıtım
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Alçak gerilim anahtarlama düzenleri: anma çeşitlilik faktörü, sıcaklık artışı, dokümantasyon

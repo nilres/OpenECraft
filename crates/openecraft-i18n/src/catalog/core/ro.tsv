@@ -38,6 +38,7 @@ A let line is a variable, not an element	O linie let este o variabilă, nu un el
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A level, a sort and an input of a view need a format	Un nivel, o sortare și o intrare ale unei vizualizări au nevoie de un format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	O limită a indicelui de orbire se află între 10 și 40; 0 preia pe cea a utilizării
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	O buclă AMC, o funcție de siguranță, o cerere de modificare sau o înregistrare de verificare afișează un identificator diferit de numele dispozitivului său
 A luminaire turns in steps of 90°	Un corp de iluminat se rotește în pași de 90°
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
@@ -1087,6 +1088,7 @@ Loads behind it: {}	Consumatori în aval: {}
 Location of the page	Locul de montare al paginii
 Longest RCD trip time at 5 × IΔn (ms)	Timp maxim de declanșare DDR la 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Timp maxim de declanșare DDR la IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Bucle AMC, funcții de siguranță, cereri de modificare și înregistrări de verificare legate de dispozitivul identificatorului lor
 Louvre blind, 80 mm slats	Jaluzea cu lamele orientabile, lamele de 80 mm
 Low voltage main distribution	Distribuție principală de joasă tensiune
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Ansambluri de aparataj de joasă tensiune: factor de diversitate nominal, încălzire, documentație

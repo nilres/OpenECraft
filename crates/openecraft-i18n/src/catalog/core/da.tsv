@@ -38,6 +38,7 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A level, a sort and an input of a view need a format	Et niveau, en sortering og et input i en visning skal have et format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En grænse for blændingsvurderingen ligger mellem 10 og 40; 0 bruger den for anvendelsen
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	En PCT-sløjfe, en sikkerhedsfunktion, en ændringsanmodning eller en inspektionspost viser en anden betegnelse end navnet på sin enhed
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
@@ -1087,6 +1088,7 @@ Loads behind it: {}	Efterfølgende belastninger: {}
 Location of the page	Sidens placering
 Longest RCD trip time at 5 × IΔn (ms)	Længste HPFI-udløsetid ved 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Længste HPFI-udløsetid ved IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT-sløjfer, sikkerhedsfunktioner, ændringsanmodninger og inspektionsposter bundet til enheden for deres betegnelse
 Louvre blind, 80 mm slats	Lamelgardin, 80 mm lameller
 Low voltage main distribution	Lavspændingshovedfordeling
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Lavspændingstavler: mærkesamtidighedsfaktor, temperaturstigning, dokumentation

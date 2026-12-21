@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
 /// and [`Project::bind_devices_of`] take.
-const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_options"];
+const REF_FIELDS: [&str; 9] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection"];
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -290,10 +290,10 @@ impl Project {
     /// with the text and the reference of every device of the cabinet layouts (enclosures and panel
     /// items, their device and their owner), of the harnesses (connectors at the nodes, end
     /// treatments, and the device tag of both connection points of a connection, without the pin)
-    /// and of the accessories of field cables: the references that name a device or a cable by id,
+    /// and of the accessories of field cables, and of the devices the side tables list (loops, safety
+    /// subsystems, change requests, inspection records): the references that name a device or a cable by id,
     /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
-    /// `only` names the one field of the project to walk (`pages`, `layout`, `harnesses`, `field`,
-    /// `model_options`); `None` walks them all.
+    /// `only` names the one field of the project to walk ([`REF_FIELDS`]); `None` walks them all.
     fn each_ref_mut(
         &mut self,
         only: Option<&str>,
@@ -357,6 +357,19 @@ impl Project {
                 held(at, at_device);
             }
         }
+        // The side tables that list devices (roadmap 2.2b PR 4): loops, safety subsystems, change requests, inspection records.
+        let mut list = |field: &str, texts: &mut dyn Iterator<Item = &mut crate::model::device_ref::DeviceText>| {
+            if walks(field) {
+                texts.for_each(|t| {
+                    let (text, r) = t.parts_mut();
+                    held(text, r);
+                });
+            }
+        };
+        list("pct_loops", &mut self.pct_loops.iter_mut().flat_map(|l| &mut l.devices));
+        list("electrical", &mut self.electrical.safety.iter_mut().flat_map(|f| &mut f.subsystems).flat_map(|s| s.devices.iter_mut().chain(&mut s.channel2)));
+        list("review", &mut self.review.requests.iter_mut().flat_map(|r| &mut r.devices));
+        list("inspection", &mut self.inspection.results.iter_mut().map(|r| &mut r.circuit).chain(self.inspection.sources.iter_mut().map(|crate::model::inspection::SourceResult { device, .. }| device)));
         if walks("model_options") {
             for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
                 match &mut parked.item {
@@ -611,6 +624,20 @@ impl Project {
                 && h.ends.iter().all(|e| held(&e.device, e.device_ref))
         }) && self.field.accessories.iter().all(|a| held(&a.at, a.at_device));
         (devices.get(), with_cables.get(), layout, harnesses)
+    }
+
+    /// Whether the devices listed by the side tables (loops, safety subsystems, change requests,
+    /// inspection records) agree with their devices: a bound one shows the name of its row, an unbound
+    /// one a tag without a row.
+    pub fn side_refs_agree(&self) -> bool {
+        let held = |t: &crate::model::device_ref::DeviceText| match t.id() {
+            Some(id) => self.names.tag_of(id) == Some(t.as_str()),
+            None => t.is_empty() || !self.names.contains_key(t.as_str()),
+        };
+        self.pct_loops.iter().flat_map(|l| &l.devices).all(held)
+            && self.electrical.safety.iter().flat_map(|f| &f.subsystems).flat_map(|s| s.devices.iter().chain(&s.channel2)).all(held)
+            && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
+            && self.inspection.results.iter().map(|r| &r.circuit).chain(self.inspection.sources.iter().map(|s| &s.device)).all(held)
     }
 
     /// Keeps the rows of the four device tables under the ids `names` has for their tags.

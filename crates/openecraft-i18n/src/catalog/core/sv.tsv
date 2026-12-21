@@ -38,6 +38,7 @@ A let line is a variable, not an element	En let-rad är en variabel, inte ett el
 A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
 A level, a sort and an input of a view need a format	En nivå, en sortering och en inmatning i en vy behöver ett format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ett gränsvärde för bländningsvärderingen ligger mellan 10 och 40; 0 tar det för användningen
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	En instrumentslinga, en säkerhetsfunktion, en ändringsbegäran eller en besiktningspost visar en annan beteckning än namnet på sin apparat
 A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
@@ -1087,6 +1088,7 @@ Loads behind it: {}	Laster efter den: {}
 Location of the page	Sidans placering
 Longest RCD trip time at 5 × IΔn (ms)	Längsta utlösningstid för jordfelsbrytare vid 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Längsta utlösningstid för jordfelsbrytare vid IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Instrumentslingor, säkerhetsfunktioner, ändringsbegäranden och besiktningsposter bundna till apparaten för sin beteckning
 Louvre blind, 80 mm slats	Lamellgardin, 80 mm lameller
 Low voltage main distribution	Lågspänningshuvudcentral
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Kopplingsutrustningar för lågspänning: märklastfaktor, temperaturstegring, dokumentation

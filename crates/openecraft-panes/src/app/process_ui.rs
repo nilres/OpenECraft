@@ -401,7 +401,11 @@ pub fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
                         ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
                         ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
                         ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
-                        tags_edit(ui, ("ldevices", i), &mut d.devices, "-KF101", 120.0);
+                        let mut tags: Vec<String> = d.devices.iter().map(|t| t.to_string()).collect();
+                        tags_edit(ui, ("ldevices", i), &mut tags, "-KF101", 120.0);
+                        if d.devices != tags {
+                            openecraft_core::model::device_ref::set_texts(&mut d.devices, tags);
+                        }
                     }
                     None => {
                         ui.label(&l.name);

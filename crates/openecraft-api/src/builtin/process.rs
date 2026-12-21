@@ -426,7 +426,7 @@ fn set_pct_loop(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         }
         if let Some(d) = a.str("devices") {
-            l.devices = crate::builtin::common::words(d).into_iter().map(String::from).collect();
+            openecraft_core::model::device_ref::set_texts(&mut l.devices, crate::builtin::common::words(d).into_iter().map(String::from));
         }
         if let Some(new) = a.str("new_name") {
             l.name = new.trim().into();

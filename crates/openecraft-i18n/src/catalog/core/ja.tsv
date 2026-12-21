@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A level, a sort and an input of a view need a format	ビューのレベル、並べ替え、入力には書式が必要です
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	グレア評価の上限は10～40です。0は用途の値になります
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	計装ループ、安全機能、変更依頼または点検記録に、そのデバイスの名前と異なるタグが表示されています
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
@@ -1050,6 +1051,7 @@ Loads behind it: {}	下位の負荷: {}
 Location of the page	ページの取付場所
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn での RCD 最長動作時間 (ms)
 Longest RCD trip time at IΔn (ms)	IΔn での RCD 最長動作時間 (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	計装ループ、安全機能、変更依頼と点検記録をタグのデバイスに結び付けました
 Louvre blind, 80 mm slats	ルーバーブラインド、スラット80 mm
 Low voltage main distribution	低圧主配電
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	低電圧開閉装置アセンブリ: 定格分散率、温度上昇、ドキュメント

@@ -38,6 +38,7 @@ A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A level, a sort and an input of a view need a format	Poziom, sortowanie i pole widoku wymagają formatu
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Wartość graniczna wskaźnika olśnienia mieści się między 10 a 40; 0 przyjmuje wartość dla przeznaczenia
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Pętla AKPiA, funkcja bezpieczeństwa, wniosek o zmianę lub wpis protokołu badań pokazuje oznaczenie inne niż nazwa jego urządzenia
 A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
@@ -1097,6 +1098,7 @@ Loads behind it: {}	Odbiorniki za nim: {}
 Location of the page	Miejsce montażu strony
 Longest RCD trip time at 5 × IΔn (ms)	Najdłuższy czas zadziałania RCD przy 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Najdłuższy czas zadziałania RCD przy IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Pętle AKPiA, funkcje bezpieczeństwa, wnioski o zmianę i wpisy protokołu badań powiązane z urządzeniem swojego oznaczenia
 Louvre blind, 80 mm slats	Żaluzja fasadowa, lamele 80 mm
 Low voltage main distribution	Główna rozdzielnica niskiego napięcia
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Rozdzielnice i sterownice niskonapięciowe: znamionowy współczynnik obciążenia, przyrost temperatury, dokumentacja

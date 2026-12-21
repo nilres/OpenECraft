@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 줄은 요소가 아니라 변수�
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A level, a sort and an input of a view need a format	보기의 수준, 정렬 및 입력에는 형식이 필요합니다
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	눈부심 등급 한계는 10~40 사이입니다. 0은 용도의 값을 따릅니다
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	PCT 루프, 안전 기능, 변경 요청 또는 검사 기록이 장치 이름과 다른 태그를 표시합니다
 A luminaire turns in steps of 90°	조명기구는 90° 단위로 회전합니다
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
@@ -1036,6 +1037,7 @@ Loads behind it: {}	하위 부하: {}
 Location of the page	페이지 위치
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn에서 RCD 최장 동작 시간 (ms)
 Longest RCD trip time at IΔn (ms)	IΔn에서 RCD 최장 동작 시간 (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT 루프, 안전 기능, 변경 요청과 검사 기록을 태그의 장치에 연결했습니다
 Louvre blind, 80 mm slats	루버 블라인드, 80 mm 슬랫
 Low voltage main distribution	저압 주 배전
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	저압 개폐 장치 조립품: 정격 부등률, 온도 상승, 문서

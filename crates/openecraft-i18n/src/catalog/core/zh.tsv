@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A level, a sort and an input of a view need a format	视图的级别、排序和输入需要格式
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	眩光评级的限值介于 10 和 40 之间；0 采用用途的值
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	PCT 回路、安全功能、变更请求或检验记录显示的标识符与其设备名称不同
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
@@ -1033,6 +1034,7 @@ Loads behind it: {}	下游负载：{}
 Location of the page	页的位置
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn 时 RCD 最长动作时间 (ms)
 Longest RCD trip time at IΔn (ms)	IΔn 时 RCD 最长动作时间 (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT 回路、安全功能、变更请求和检验记录已关联到其标识符对应的设备
 Louvre blind, 80 mm slats	百叶帘，80 mm 叶片
 Low voltage main distribution	低压总配电
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	低压成套开关设备：额定分散系数、温升、文档

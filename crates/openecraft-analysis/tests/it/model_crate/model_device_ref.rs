@@ -1483,3 +1483,314 @@ fn renaming_a_device_reorders_only_the_connections_at_it() {
     assert_eq!(last(&prj), ["-K1:13", "-Z9:1"]);
     assert!(four_agree(&prj));
 }
+
+// ---- Loops, safety subsystems, change requests and inspection records name their devices by id ----
+
+/// The kind, the text and the bound id of every device the side tables list.
+fn side_holders(prj: &Project) -> Vec<(&'static str, String, Option<u64>)> {
+    let mut v = Vec::new();
+    for t in prj.pct_loops.iter().flat_map(|l| &l.devices) {
+        v.push(("loop", t.to_string(), t.id()));
+    }
+    for s in prj.electrical.safety.iter().flat_map(|f| &f.subsystems) {
+        v.extend(s.devices.iter().map(|t| ("channel", t.to_string(), t.id())));
+        v.extend(s.channel2.iter().map(|t| ("channel2", t.to_string(), t.id())));
+    }
+    for t in prj.review.requests.iter().flat_map(|r| &r.devices) {
+        v.push(("request", t.to_string(), t.id()));
+    }
+    v.extend(prj.inspection.results.iter().map(|r| ("circuit", r.circuit.to_string(), r.circuit.id())));
+    v.extend(prj.inspection.sources.iter().map(|s| ("source", s.device.to_string(), s.device.id())));
+    v
+}
+
+/// The demo project with a loop listing -K1 and -S1, a safety subsystem with -S1 and -K1 on its two
+/// channels, a change request naming -M1 and a tag without a device, and inspection records of -F1 and -T1.
+fn side_tabled() -> Project {
+    use openecraft_core::model::{inspection, process, review, safety};
+    let mut prj = sample::demo_project();
+    prj.pct_loops.push(process::PctLoop { name: "101".into(), devices: vec!["-K1".into(), "-S1".into()], ..Default::default() });
+    let sub = safety::Subsystem { name: "Stop".into(), devices: vec!["-S1".into()], channel2: vec!["-K1".into()], ..Default::default() };
+    prj.electrical.safety.push(safety::SafetyFunction { name: "SF1".into(), subsystems: vec![sub], ..Default::default() });
+    prj.review.requests.push(review::ChangeRequest { id: 900, rev: 1, number: "CR-1".into(), devices: vec!["-M1".into(), "-NOROW".into()], ..Default::default() });
+    prj.inspection.results.push(inspection::TestResult { circuit: "-F1".into(), rev: 1, ..Default::default() });
+    prj.inspection.sources.push(inspection::SourceResult { device: "-T1".into(), rev: 1, ..Default::default() });
+    prj.sync_device_ids();
+    prj
+}
+
+fn with_sides_agree(prj: &Project) -> bool {
+    four_agree(prj) && prj.side_refs_agree()
+}
+
+/// Whether every holder bound to `id` shows `tag` and there is at least one.
+fn shows(prj: &Project, id: u64, tag: &str) -> bool {
+    let bound: Vec<_> = side_holders(prj).into_iter().filter(|h| h.2 == Some(id)).collect();
+    !bound.is_empty() && bound.iter().all(|h| h.1 == tag)
+}
+
+#[test]
+fn the_side_tables_are_bound_after_building_and_reading_and_their_exchange_form_is_unchanged() {
+    for (key, prj) in examples().into_iter().chain([("side_tabled", side_tabled())]) {
+        assert!(prj.side_refs_agree(), "{key} built");
+        let mut unbound = Project::from_json(&prj.to_json()).unwrap();
+        unbound.unbind_devices();
+        assert!(side_holders(&unbound).iter().all(|h| h.2.is_none()), "{key}: unbound");
+        assert_eq!(prj.to_json(), unbound.to_json(), "{key}");
+        assert_eq!(prj, unbound, "{key}: ids take no part in ==");
+        let back = Project::from_json(&prj.to_json()).unwrap();
+        assert!(back.side_refs_agree(), "{key} read");
+        assert_eq!(side_holders(&back), side_holders(&prj), "{key} read: the same holders are bound");
+        for (kind, tag, id) in side_holders(&back) {
+            assert_eq!(id, back.names.get(tag.as_str()).copied(), "{key} {kind} {tag}");
+        }
+    }
+    let holders = side_holders(&side_tabled());
+    for kind in ["loop", "channel", "channel2", "request", "circuit", "source"] {
+        assert!(holders.iter().any(|h| h.0 == kind && h.2.is_some()), "{kind}: {holders:?}");
+    }
+    assert!(holders.iter().any(|h| h.1 == "-NOROW" && h.2.is_none()), "a tag without a device stays unbound");
+}
+
+#[test]
+fn the_old_file_form_of_the_side_tables_round_trips_unchanged() {
+    let prj = side_tabled();
+    let json = prj.to_json();
+    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(value["pct_loops"][0]["devices"], serde_json::json!(["-K1", "-S1"]));
+    assert_eq!(value["review"]["requests"][0]["devices"], serde_json::json!(["-M1", "-NOROW"]));
+    assert_eq!(value["inspection"]["results"][0]["circuit"], "-F1");
+    assert_eq!(value["inspection"]["sources"][0]["device"], "-T1");
+    assert_eq!(Project::from_json(&json).unwrap().to_json(), json);
+}
+
+#[test]
+fn renaming_a_device_row_shows_the_new_tag_in_the_side_tables() {
+    let mut prj = side_tabled();
+    let (k1, f1) = (prj.names["-K1"], prj.names["-F1"]);
+    prj.names.rename("-K1", "-K9");
+    prj.names.rename("-F1", "-F9");
+    assert!(!prj.side_refs_agree(), "the texts are behind the rows");
+    prj.refresh_device_tags();
+    assert!(with_sides_agree(&prj));
+    assert!(shows(&prj, k1, "-K9") && shows(&prj, f1, "-F9"));
+}
+
+#[test]
+fn the_rename_of_a_device_moves_the_side_tables_and_a_merge_joins_the_other_device() {
+    let mut prj = side_tabled();
+    let (k1, m1) = (prj.names["-K1"], prj.names["-M1"]);
+    openecraft_core::ops::rename_device(&mut prj, "-K1", "-K7");
+    openecraft_core::ops::rename_device(&mut prj, "-M1", "-M7");
+    assert!(with_sides_agree(&prj));
+    assert!(shows(&prj, k1, "-K7") && shows(&prj, m1, "-M7"));
+    assert_eq!(prj.review.requests[0].rev, 2, "a request that named the device gets a new revision");
+    let s1 = prj.names["-S1"];
+    openecraft_core::ops::rename_device(&mut prj, "-K7", "-S1");
+    assert!(with_sides_agree(&prj));
+    assert!(side_holders(&prj).iter().filter(|h| h.1 == "-S1").all(|h| h.2 == Some(s1)));
+    assert!(side_holders(&prj).iter().all(|h| h.2 != Some(k1)));
+}
+
+/// Decision 10 of plan 2.2: a placed function retagged leaves its device. The sole function of a device moved to a
+/// free tag renames the device, so the side tables follow; a function of a device with others leaves them with it.
+#[test]
+fn retagging_a_placed_function_moves_the_side_tables_only_when_the_device_is_renamed() {
+    let mut prj = side_tabled();
+    let functions = |prj: &Project, tag: &str| prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).map(|s| s.id).collect::<Vec<_>>();
+    let (k1, t1) = (prj.names["-K1"], prj.names["-T1"]);
+    assert_eq!(functions(&prj, "-T1").len(), 1, "-T1 has one function");
+    let t1_function = functions(&prj, "-T1")[0];
+    assert!(openecraft_core::placement_ops::retag(&mut prj, t1_function, "-T8").unwrap());
+    prj.sync_device_ids();
+    assert!(with_sides_agree(&prj));
+    assert_eq!(prj.names.get("-T8"), Some(&t1), "the device is renamed and keeps its id");
+    assert!(shows(&prj, t1, "-T8"));
+    let contact = *functions(&prj, "-K1").last().unwrap();
+    assert!(functions(&prj, "-K1").len() > 1);
+    assert!(openecraft_core::placement_ops::retag(&mut prj, contact, "-K8").unwrap());
+    prj.sync_device_ids();
+    assert!(with_sides_agree(&prj));
+    assert!(shows(&prj, k1, "-K1"), "the device -K1 stays in the loop and the safety function");
+}
+
+#[test]
+fn deleting_a_device_leaves_its_tag_in_the_side_tables_unbound() {
+    let mut prj = side_tabled();
+    let m1 = prj.names["-M1"];
+    for pg in &mut prj.pages {
+        pg.symbols.retain(|s| s.tag != "-M1");
+    }
+    prj.devices.remove("-M1");
+    prj.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|it| it.tag != "-M1"));
+    prj.sync_device_ids();
+    assert!(!prj.names.contains_key("-M1"));
+    assert!(with_sides_agree(&prj));
+    assert!(side_holders(&prj).iter().any(|h| h.1 == "-M1" && h.2.is_none()));
+    assert!(side_holders(&prj).iter().all(|h| h.2 != Some(m1)));
+}
+
+#[test]
+fn entering_a_tag_into_a_side_table_joins_that_device_and_an_edit_keeps_the_ids_of_the_others() {
+    let mut prj = side_tabled();
+    let (k1, s1, p1) = (prj.names["-K1"], prj.names["-S1"], prj.names["-P1"]);
+    // A list edited in a form or a command: the tags that stay keep their ids.
+    prj.names.rename("-K1", "-K5");
+    openecraft_core::model::device_ref::set_texts(&mut prj.pct_loops[0].devices, ["-P1".to_string(), "-K1".into(), "-S1".into()]);
+    let ids: Vec<_> = prj.pct_loops[0].devices.iter().map(|t| t.id()).collect();
+    assert_eq!(ids, [None, Some(k1), Some(s1)]);
+    prj.names.rename("-K5", "-K1");
+    prj.sync_device_ids();
+    assert_eq!(prj.pct_loops[0].devices.iter().map(|t| t.id()).collect::<Vec<_>>(), [Some(p1), Some(k1), Some(s1)]);
+    prj.inspection.results[0].circuit.set("-K1");
+    prj.sync_device_ids();
+    assert_eq!(prj.inspection.results[0].circuit.id(), Some(k1));
+    assert!(with_sides_agree(&prj));
+}
+
+#[test]
+fn a_side_table_bound_to_another_device_is_repaired() {
+    let mut prj = side_tabled();
+    let k1 = prj.names["-K1"];
+    // A row renamed without the walk that follows it: the texts are behind the row.
+    prj.names.rename("-S1", "-S5");
+    assert!(!prj.side_refs_agree());
+    let v = openecraft_core::verify::verify_with(&prj, &openecraft_core::analysis::Analysis::build(&prj));
+    assert!(v.findings.iter().any(|i| i.message == "A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device"), "{:?}", v.findings);
+    let done = openecraft_core::verify::repair(&mut prj);
+    assert!(done.iter().any(|d| d == "Loops, safety functions, change requests and inspection records bound to the device of their tag"), "{done:?}");
+    assert!(prj.side_refs_agree());
+    assert_eq!(prj.pct_loops[0].devices[0].id(), Some(k1));
+    assert_eq!(prj.pct_loops[0].devices[1].id(), None, "-S1 names no device now");
+}
+
+/// A device renamed only in its row by a patch of the names, forward and back, and by whole-field ops of
+/// each side table and of the names in either order.
+#[test]
+fn a_side_table_or_names_change_decides_the_text_forward_and_back() {
+    use openecraft_core::engine::{FieldValue, Op, Patch, TypedOp};
+    use std::sync::Arc;
+    let before = side_tabled();
+    let (k1, s1) = (before.names["-K1"], before.names["-S1"]);
+    let check = |prj: &Project, k: &str, s: &str, what: &str| {
+        assert!(with_sides_agree(prj), "{what}");
+        assert!(shows(prj, k1, k) && shows(prj, s1, s), "{what}: {:?}", side_holders(prj));
+    };
+    let mut after = before.clone();
+    after.names.rename("-K1", "-K1X");
+    after.names.rename("-S1", "-S1X");
+    let patch = Patch::between(&before, &after).unwrap();
+    let mut prj = before.clone();
+    Op::Rebase(Box::new(patch.clone())).apply(&mut prj).unwrap();
+    check(&prj, "-K1X", "-S1X", "names patch forward");
+    Op::Rebase(Box::new(patch.inverse())).apply(&mut prj).unwrap();
+    check(&prj, "-K1", "-S1", "names patch back");
+    let mut both = before.clone();
+    openecraft_core::ops::rename_device(&mut both, "-K1", "-K1Y");
+    openecraft_core::ops::rename_device(&mut both, "-S1", "-S1Y");
+    for field in ["pct_loops", "electrical", "review", "inspection"] {
+        for order in [[true, false], [false, true]] {
+            let value = |p: &Project| match field {
+                "pct_loops" => FieldValue::pct_loops(p.pct_loops.clone()),
+                "electrical" => FieldValue::electrical(p.electrical.clone()),
+                "review" => FieldValue::review(p.review.clone()),
+                _ => FieldValue::inspection(p.inspection.clone()),
+            };
+            let ops: Vec<TypedOp> = order
+                .iter()
+                .map(|first| {
+                    let (b, a) = if *first { (value(&before), value(&both)) } else { (FieldValue::names(before.names.clone()), FieldValue::names(both.names.clone())) };
+                    TypedOp::SetField { before: Arc::new(b), after: Arc::new(a) }
+                })
+                .collect();
+            let mut prj = before.clone();
+            ops.iter().for_each(|op| Op::Typed(op.clone()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            check(&prj, "-K1Y", "-S1Y", &format!("{field} forward {order:?}"));
+            ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            check(&prj, "-K1", "-S1", &format!("{field} back {order:?}"));
+        }
+    }
+}
+
+#[test]
+fn undo_and_redo_of_a_rename_keep_the_side_tables_with_their_devices() {
+    let mut prj = side_tabled();
+    let k1 = prj.names["-K1"];
+    let mut history = History::new(&prj);
+    let snapshot = prj.clone();
+    openecraft_core::ops::rename_device(&mut prj, "-K1", "-K1Q");
+    assert!(shows(&snapshot, k1, "-K1") && snapshot.side_refs_agree());
+    super::commit(&mut history, &prj);
+    assert!(history.committed().side_refs_agree());
+    history.undo(&mut prj);
+    assert!(with_sides_agree(&prj));
+    assert!(shows(&prj, k1, "-K1"));
+    history.redo(&mut prj);
+    assert!(with_sides_agree(&prj));
+    assert!(shows(&prj, k1, "-K1Q"));
+}
+
+/// Text and id of every side-table holder agree after every step of a random run: tags typed into the
+/// lists, records added, devices renamed (also into each other), rows renamed alone, undo and redo.
+#[test]
+fn id_and_text_of_the_side_tables_agree_after_every_step_of_a_random_run() {
+    let mut prj = side_tabled();
+    let mut history = History::new(&prj);
+    let mut seed = 23u64;
+    let mut next = move || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) as usize
+    };
+    for step in 0..400 {
+        let tags: Vec<String> = prj.names.keys().cloned().collect();
+        let tag = if next() % 3 > 0 { tags[next() % tags.len()].clone() } else { format!("-HL{step}") };
+        match next() % 12 {
+            0 => {
+                let mut texts: Vec<String> = prj.pct_loops[0].devices.iter().map(|t| t.to_string()).collect();
+                if texts.len() > 3 {
+                    texts.remove(next() % texts.len());
+                }
+                texts.push(tag);
+                openecraft_core::model::device_ref::set_texts(&mut prj.pct_loops[0].devices, texts);
+                prj.sync_device_ids();
+            }
+            1 => {
+                let s = &mut prj.electrical.safety[0].subsystems[0];
+                let list = if next() % 2 == 0 { &mut s.devices } else { &mut s.channel2 };
+                openecraft_core::model::device_ref::set_texts(list, [tag]);
+                prj.sync_device_ids();
+            }
+            2 => {
+                openecraft_core::inspection::set(&mut prj, &tag, openecraft_core::inspection::Field::Remark, &format!("r{step}")).unwrap();
+                prj.sync_device_ids();
+            }
+            3 => {
+                prj.review.requests[0].devices.push(tag.into());
+                prj.sync_device_ids();
+            }
+            4 | 5 => {
+                let old = tags[next() % tags.len()].clone();
+                let new = if next() % 3 == 0 { tags[next() % tags.len()].clone() } else { format!("{old}x") };
+                if openecraft_core::ops::rename_problem(&prj, &old, &new).is_none() {
+                    openecraft_core::ops::rename_device(&mut prj, &old, &new);
+                }
+            }
+            6 | 7 => _ = history.undo(&mut prj),
+            8 | 9 => _ = history.redo(&mut prj),
+            _ => {
+                let mut names = prj.names.clone();
+                let old = tags[next() % tags.len()].clone();
+                if !names.contains_key(format!("{old}r").as_str()) {
+                    names.rename(&old, &format!("{old}r"));
+                    prj.names = names;
+                    prj.settle_device_refs();
+                }
+            }
+        }
+        assert!(with_sides_agree(&prj), "after step {step}");
+        super::commit(&mut history, &prj);
+        assert!(with_sides_agree(history.committed()), "committed after step {step}");
+    }
+}

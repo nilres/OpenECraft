@@ -372,10 +372,11 @@ impl App {
                         for (si, (s, r)) in f.subsystems.iter_mut().zip(&e.subsystems).enumerate() {
                             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(90.0));
                             for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel; empty = like the first"))] {
-                                let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &list.join(" "), |t| parse_tags(t).join(" "), hint, 120.0);
+                                let shown = list.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ");
+                                let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &shown, |t| parse_tags(t).join(" "), hint, 120.0);
                                 resp.on_hover_text(tip);
                                 if let Some(text) = typed {
-                                    *list = parse_tags(&text);
+                                    openecraft_core::model::device_ref::set_texts(list, parse_tags(&text));
                                 }
                             }
                             combo(ui, ("sf_cat", fi, si), &mut s.category, &Category::ALL, |c| c.title().into());

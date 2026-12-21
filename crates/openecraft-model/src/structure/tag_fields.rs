@@ -141,10 +141,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Pin, &mut m.to);
     }
     for r in &mut prj.inspection.results {
-        f(Kind::Device, &mut r.circuit);
+        f(Kind::Device, r.circuit.parts_mut().0);
     }
     for s in &mut prj.inspection.sources {
-        f(Kind::Device, &mut s.device);
+        f(Kind::Device, s.device.parts_mut().0);
     }
     for s in &mut prj.plc.stations {
         f(Kind::Device, &mut s.tag);
@@ -181,14 +181,13 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Cable, &mut r.cable);
     }
     for l in &mut prj.pct_loops {
-        l.devices.iter_mut().for_each(|t| f(Kind::Device, t));
+        l.devices.iter_mut().for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for s in prj.electrical.safety.iter_mut().flat_map(|x| x.subsystems.iter_mut()) {
-        s.devices.iter_mut().for_each(|t| f(Kind::Device, t));
-        s.channel2.iter_mut().for_each(|t| f(Kind::Device, t));
+        s.devices.iter_mut().chain(&mut s.channel2).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for r in &mut prj.review.requests {
-        r.devices.iter_mut().for_each(|t| f(Kind::Device, t));
+        r.devices.iter_mut().for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for b in &mut prj.report_blocks {
         f(Kind::Tags, &mut b.groups);

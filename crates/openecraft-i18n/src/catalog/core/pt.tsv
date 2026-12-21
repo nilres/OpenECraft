@@ -38,6 +38,7 @@ A let line is a variable, not an element	Uma linha let é uma variável, não um
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A level, a sort and an input of a view need a format	Um nível, uma ordenação e uma entrada de uma vista precisam de um formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Um limite do índice de ofuscamento fica entre 10 e 40; 0 adota o do uso
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Uma malha de instrumentação, função de segurança, solicitação de alteração ou registro de inspeção mostra um identificador diferente do nome do seu dispositivo
 A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
@@ -1087,6 +1088,7 @@ Loads behind it: {}	Cargas a jusante: {}
 Location of the page	Localização da página
 Longest RCD trip time at 5 × IΔn (ms)	Tempo máximo de disparo do DR a 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Tempo máximo de disparo do DR a IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Malhas de instrumentação, funções de segurança, solicitações de alteração e registros de inspeção vinculados ao dispositivo do seu identificador
 Louvre blind, 80 mm slats	Persiana de venezianas, lamelas de 80 mm
 Low voltage main distribution	Quadro geral de baixa tensão
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Conjuntos de manobra e controle de baixa tensão: fator de diversidade nominal, elevação de temperatura, documentação

@@ -38,6 +38,7 @@ A let line is a variable, not an element	Рядок let — це змінна, �
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A level, a sort and an input of a view need a format	Рівню, сортуванню та полю введення подання потрібен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Межа оцінки засліплення лежить між 10 і 40; 0 бере значення призначення
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Контур КВПіА, функція безпеки, запит на зміну або запис перевірки показує позначення, відмінне від імені свого пристрою
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
@@ -1086,6 +1087,7 @@ Loads behind it: {}	Навантаження за ним: {}
 Location of the page	Розташування сторінки
 Longest RCD trip time at 5 × IΔn (ms)	Найбільший час спрацювання ПЗВ при 5 × IΔn (мс)
 Longest RCD trip time at IΔn (ms)	Найбільший час спрацювання ПЗВ при IΔn (мс)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Контури КВПіА, функції безпеки, запити на зміну та записи перевірки прив’язано до пристрою свого позначення
 Louvre blind, 80 mm slats	Жалюзі-рафсторі, ламелі 80 mm
 Low voltage main distribution	Головний розподільний щит НН
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Низьковольтні комплектні пристрої розподілу та керування: номінальний коефіцієнт одночасності, перевищення температури, документація

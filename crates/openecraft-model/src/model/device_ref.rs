@@ -136,6 +136,13 @@ impl PartialEq<&str> for DeviceText {
     }
 }
 
+/// Makes `list` show `texts` in their order: an element whose text stays keeps its id, a new text is
+/// unbound until [`crate::Project::bind_devices`] (an edit of a list of tags in a form or a command).
+pub fn set_texts(list: &mut Vec<DeviceText>, texts: impl IntoIterator<Item = String>) {
+    let mut old = std::mem::take(list);
+    *list = texts.into_iter().map(|t| old.iter().position(|o| o.text == t).map_or_else(|| t.into(), |i| old.remove(i))).collect();
+}
+
 /// The device tag of a connection point `tag:pin` (the whole text without a pin): a device tag
 /// holds no `:` ([`crate::ops::check_tag`]).
 pub fn point_tag(point: &str) -> &str {
