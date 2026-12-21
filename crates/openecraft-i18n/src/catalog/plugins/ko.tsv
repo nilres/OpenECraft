@@ -9,8 +9,6 @@ A copper bar needs at least one segment	동바에는 구간이 하나 이상 필
 A mounting plane cannot be parallel to {}	장착면은 {}와(과) 평행할 수 없음
 A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
 A new page type needs the built-in type it is based on: {}	새 페이지 유형에는 기반이 되는 기본 제공 유형이 필요합니다: {}
-A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
-A page needs a name	페이지에는 이름이 필요합니다
 A page type key is lower case letters, digits and _: {}	페이지 유형 키는 소문자, 숫자, _로 구성됩니다: {}
 A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
 A report definition named {} exists already	{}라는 이름의 보고서 정의가 이미 있습니다
@@ -543,7 +541,6 @@ Invalid form: {}	잘못된 양식: {}
 Invalid item number: {}	잘못된 항목 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
-Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
 Invalid view definition: {}	잘못된 보기 정의: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
@@ -1210,7 +1207,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	station:port 형식의 두 번째 포트
 Seconds for the whole way (default: 1)	전체 이동 경로에 걸리는 시간(초, 기본값: 1)
 Segment path, e.g. Plant/Area 1	세그먼트 경로(예: Plant/Area 1)
-Segment {} already exists	세그먼트 {}이(가) 이미 있습니다
 Segments not to use, comma separated	사용하지 않을 구간(쉼표로 구분)
 Selective up to this short-circuit current in kA (0: not given)	이 단락 전류(kA)까지 선택 차단(0: 지정 안 됨)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	부품 번호별 제조업체 표에 따른 장치 쌍의 선택 차단 및 백업 보호. 항목을 추가, 대체 또는 제거합니다

@@ -277,7 +277,7 @@ fn copying_and_comparing_big_values_costs_steps() {
         "{:?}",
         out.value.kind()
     );
-    assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
+    assert!(start.elapsed() < crate::timing::limit(std::time::Duration::from_secs(10)), "{:?}", start.elapsed());
     // A small value stays one step per node.
     assert_eq!(run("1 + 1").steps, 3);
 }

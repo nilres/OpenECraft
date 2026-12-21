@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Una barra di rame richiede almeno un tra
 A mounting plane cannot be parallel to {}	Un piano di montaggio non può essere parallelo a {}
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
 A new page type needs the built-in type it is based on: {}	Un nuovo tipo di pagina richiede il tipo predefinito su cui si basa: {}
-A page named {} already exists	Esiste già una pagina denominata {}
-A page needs a name	Una pagina ha bisogno di un nome
 A page type key is lower case letters, digits and _: {}	La chiave di un tipo di pagina è fatta di lettere minuscole, cifre e _: {}
 A page type that connects automatically must be analysed	Un tipo di pagina che collega automaticamente deve essere analizzato
 A report definition named {} exists already	Esiste già una definizione di report chiamata {}
@@ -547,7 +545,6 @@ Invalid form: {}	Modulo non valido: {}
 Invalid item number: {}	Numero di elemento non valido: {}
 Invalid region type: {}	Tipo di regione non valido: {}
 Invalid report definition: {}	Definizione di report non valida: {}
-Invalid segment name: {}	Nome del segmento non valido: {}
 Invalid title block elements: {}	Elementi del cartiglio non validi: {}
 Invalid value for {}: {}	Valore non valido per {}: {}
 Invalid view definition: {}	Definizione di vista non valida: {}
@@ -1226,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Seconda porta come stazione:porta
 Seconds for the whole way (default: 1)	Secondi per l'intera corsa (predefinito: 1)
 Segment path, e.g. Plant/Area 1	Percorso del segmento, ad es. Plant/Area 1
-Segment {} already exists	Il segmento {} esiste già
 Segments not to use, comma separated	Tratti da non utilizzare, separati da virgola
 Selective up to this short-circuit current in kA (0: not given)	Selettivo fino a questa corrente di cortocircuito in kA (0: non indicata)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selettività e protezione di back-up di coppie di dispositivi dalle tabelle dei produttori, per codice articolo; aggiunge, sostituisce o rimuove una voce

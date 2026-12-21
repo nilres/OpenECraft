@@ -827,3 +827,19 @@ fn the_components_of_an_assembly_come_from_the_bill_of_parts() {
     assert_eq!(lines, [["1", "3", "T.ASM"], ["1.1", "6", "T.SUB"], ["1.2", "24", "T.SCREW"]]);
     assert_eq!(t.rows[0][7], "-K1, -K2");
 }
+
+/// Roadmap 2.22 PR 5: a variant that stores only what differs shows its base's data in the bill of
+/// materials and the device list, and its own where it sets a field.
+#[test]
+fn a_variant_shows_the_data_of_its_base_in_the_reports() {
+    use openecraft_core::parts::{Part, PartRef};
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), type_number: "C-9".into(), description: "Contactor".into(), price: 12.5, ..Default::default() });
+    prj.parts.push(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), description: "Contactor 24 V".into(), ..Default::default() });
+    let id = prj.new_id();
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.24V".into(), count: 1, total: true, id, ..Default::default() });
+    prj.sync_device_ids();
+    let t = bom(&prj, &Index::build(&prj), &[], &[]);
+    let line = t.rows.iter().find(|r| r[3] == "T.24V").unwrap();
+    assert_eq!([line[4].as_str(), line[5].as_str(), line[6].as_str(), line[9].as_str()], ["C-9", "Maker", "Contactor 24 V", "12.50"]);
+}

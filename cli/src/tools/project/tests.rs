@@ -228,13 +228,37 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     let id = out["project_id"].as_str().unwrap();
     assert_ne!(id, before);
     assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
-    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    assert_eq!(s.project().unwrap().info.id, id, "the exchange GUIDs follow the new ID");
+    let mut after = s.project().unwrap().clone();
+    after.info.id = before.clone();
+    assert_eq!(after.to_json(), project, "the project stays as it is");
     let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert!(reopened.get("copy_of").is_none(), "{reopened}");
     assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
     // A project file has no project ID.
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}
+
+#[test]
+fn save_as_gives_the_project_an_id_of_its_own() {
+    let dir = temp_dir("project-save-as-id");
+    let (first, folder) = (dir.join("a.oec"), dir.join("b").join("b.oecproj"));
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": first.to_str().unwrap() })).unwrap();
+    let id = s.project().unwrap().info.id.clone();
+    assert!(!id.is_empty());
+    // Saved again in place: the same project.
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().info.id, id);
+    // Saved as a folder: a project of its own, whose folder has the project's ID.
+    run(&mut s, "save_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    let new = s.project().unwrap().info.id.clone();
+    assert_ne!(new, id);
+    assert_eq!(openecraft_core::store::layout::project_key(&folder), Some(new.clone()));
+    assert_eq!(run(&mut s, "open_project", json!({ "path": first.to_str().unwrap() })).map(|_| s.project().unwrap().info.id.clone()).unwrap(), id);
+    run(&mut s, "open_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    assert_eq!(s.project().unwrap().info.id, new);
 }
 
 #[test]
@@ -505,6 +529,31 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
 }
 
 #[test]
+fn an_import_scheme_of_the_company_library_is_used_in_another_project() {
+    let dir = temp_dir("project-import-company-scheme");
+    let company = dir.join("company");
+    std::fs::create_dir_all(&company).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    run(&mut s, "save_project", json!({ "path": company.join("company.oecproj").to_str().unwrap() })).unwrap();
+    assert_eq!(std::fs::read_dir(company.join("library/general/import_scheme")).unwrap().count(), 1, "the scheme is a library file");
+
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP" })).is_err(), "no master library: no scheme");
+    run(&mut s, "set_library_master", json!({ "folder": company.to_str().unwrap() })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(1), Some("erp")), "{done}");
+    assert!(s.project().unwrap().devices.get("-K91").is_some());
+    assert!(s.project().unwrap().integration.import_schemes.is_empty(), "the scheme stays in the company library");
+}
+
+#[test]
 fn a_batch_of_a_thousand_commands_analyses_once_and_undoes_as_one_step() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
@@ -568,4 +617,30 @@ fn a_project_from_before_iso_text_heights_names_the_command_that_takes_its_sizes
     let size = s.project().unwrap().pages[0].texts[0].size;
     assert!((size - 1.795).abs() < 1e-4, "{size}");
     assert!(openecraft_core::text_sizes::is_iso(s.project().unwrap()));
+}
+
+#[test]
+fn a_dry_run_batch_answers_with_the_changes_and_changes_nothing() {
+    let dir = temp_dir("project-dry-batch");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    run(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() })).unwrap();
+    let page = s.project().unwrap().pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let (before, state, files) = (s.project().unwrap().clone(), s.state(), folder_bytes(&dir.join("plant")));
+    let steps = json!([
+        { "command": "add_text", "args": { "page": page, "x": 20, "y": 20, "text": "dry" } },
+        { "command": "set_page", "args": { "page": page, "description": "Dry run" } },
+    ]);
+    let out = run(&mut s, "batch", json!({ "steps": steps, "dry_run": true })).unwrap();
+    assert_eq!((out["dry_run"].clone(), out["steps"].clone()), (json!(true), json!(2)), "{out}");
+    assert!(*s.project().unwrap() == before, "the project stays");
+    assert_eq!(s.state(), state, "the history stays");
+    assert_eq!(folder_bytes(&dir.join("plant")), files, "the folder stays");
+    assert_eq!(run(&mut s, "project_info", json!({})).unwrap()["unsaved"], false);
+    let changes = out["changes"]["changes"].as_array().unwrap();
+    assert!(changes.iter().any(|c| c["kind"] == "added" && c["object"] == "Text"), "{out}");
+    assert!(changes.iter().any(|c| c["kind"] == "changed" && c["object"] == "Page" && c["new"] == "Dry run"), "{out}");
+    // The same steps without dry_run make exactly these changes.
+    run(&mut s, "batch", json!({ "steps": steps })).unwrap();
+    assert_eq!(openecraft_api::output::changes_json(&before, s.project().unwrap()), out["changes"]);
 }

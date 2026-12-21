@@ -1,0 +1,95 @@
+{
+  "id": "cd09ce51b73ad310017eebf72384871a",
+  "name": "Temperature switch NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "temp_nc",
+  "item": {
+    "name": "Temperature switch NC",
+    "key": "temp_nc",
+    "library": "",
+    "letter": "B",
+    "class": "temperature_sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8, "y": -1.5},
+            {"x": -4, "y": -1.5},
+            {"x": -4, "y": 1.5},
+            {"x": -8, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -6, "y": 0},
+          "text": "θ",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "12"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SensorNc"
+  }
+}

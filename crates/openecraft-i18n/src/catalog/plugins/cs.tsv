@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Měděná přípojnice potřebuje alespo
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
 A new page type needs the built-in type it is based on: {}	Nový typ stránky potřebuje vestavěný typ, ze kterého vychází: {}
-A page named {} already exists	Stránka s názvem {} již existuje
-A page needs a name	Stránka musí mít název
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
@@ -547,7 +545,6 @@ Invalid form: {}	Neplatný formulář: {}
 Invalid item number: {}	Neplatné číslo položky: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
-Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
 Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 Invalid view definition: {}	Neplatná definice pohledu: {}
@@ -1226,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Druhý port jako stanice:port
 Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
-Segment {} already exists	Segment {} již existuje
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou
 Selective up to this short-circuit current in kA (0: not given)	Selektivní až do tohoto zkratového proudu v kA (0: neuvedeno)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku

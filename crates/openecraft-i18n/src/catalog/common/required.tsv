@@ -346,6 +346,7 @@ Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
 Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
+Invalid segment name: {}	Ungültiger Segmentname: {}	Nom de segment non valide : {}	Nombre de segmento no válido: {}
 Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
@@ -406,6 +407,7 @@ Location along the segment, 0 … 1	Position entlang des Segments, 0 … 1	Posit
 Locked	Gesperrt	Verrouillé	Bloqueada
 Locked by {}	Gesperrt von {}	Verrouillé par {}	Bloqueado por {}
 Logo	Logo	Logo	Logotipo
+Loop	Stelle	Boucle	Lazo
 Loop impedance Zs (Ω)	Schleifenimpedanz Zs (Ω)	Impédance de boucle Zs (Ω)	Impedancia de bucle Zs (Ω)
 Luminaires	Leuchten	Luminaires	Luminarias
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Leuchten ohne Lichtverteilung und ohne Lichtstrom bleiben dunkel: {}	Les luminaires sans distribution lumineuse ni flux lumineux restent éteints : {}	Las luminarias sin distribución luminosa ni flujo luminoso permanecen apagadas: {}
@@ -548,6 +550,7 @@ Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}
 Not a settings file: {}	Keine Einstellungsdatei: {}	Pas un fichier de réglages : {}	No es un archivo de ajustes: {}
 Not a symbol id: {}	Keine Symbol-ID: {}	Pas un identifiant de symbole : {}	No es un id de símbolo: {}
 Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de cartouches : {}	No es un archivo de cajetines: {}
+Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Spécification de conception non valide : {}	No es una especificación de diseño válida: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not applicable	Entfällt	Sans objet	No aplicable
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
@@ -795,6 +798,7 @@ Search parts	Artikel suchen	Rechercher des articles	Buscar artículos
 Searching…	Suche läuft…	Recherche…	Buscando…
 Section	Abschnitt	Section	Sección
 Segment	Abschnitt	Tronçon	Tramo
+Segment {} already exists	Segment {} gibt es schon	Le segment {} existe déjà	El segmento {} ya existe
 Select	Auswählen	Sélectionner	Seleccionar
 Select a part in the tree or create a new one.	Wählen Sie einen Artikel im Baum oder legen Sie einen neuen an.	Sélectionnez un article dans l'arborescence ou créez-en un nouveau.	Selecciona un artículo en el árbol o crea uno nuevo.
 Select a placed symbol	Wählen Sie ein platziertes Symbol	Sélectionnez un symbole placé	Seleccione un símbolo colocado

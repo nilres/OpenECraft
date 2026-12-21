@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Bir bakır bara için en az bir segment 
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
 A new page type needs the built-in type it is based on: {}	Yeni bir sayfa tipi, dayandığı yerleşik tipe ihtiyaç duyar: {}
-A page named {} already exists	{} adlı bir sayfa zaten var
-A page needs a name	Bir sayfanın adı olmalı
 A page type key is lower case letters, digits and _: {}	Bir sayfa tipi anahtarı küçük harf, rakam ve _ içerir: {}
 A page type that connects automatically must be analysed	Otomatik bağlayan bir sayfa tipi analiz edilmelidir
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var
@@ -548,7 +546,6 @@ Invalid form: {}	Geçersiz form: {}
 Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid region type: {}	Geçersiz bölge türü: {}
 Invalid report definition: {}	Geçersiz rapor tanımı: {}
-Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
 Invalid value for {}: {}	{} için geçersiz değer: {}
 Invalid view definition: {}	Geçersiz görünüm tanımı: {}
@@ -1229,7 +1226,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	istasyon:port biçiminde ikinci port
 Seconds for the whole way (default: 1)	Tüm yolun saniye cinsinden süresi (varsayılan: 1)
 Segment path, e.g. Plant/Area 1	Segment yolu, ör. Plant/Area 1
-Segment {} already exists	{} segmenti zaten var
 Segments not to use, comma separated	Kullanılmayacak segmentler, virgülle ayrılmış
 Selective up to this short-circuit current in kA (0: not given)	kA cinsinden bu kısa devre akımına kadar seçici (0: verilmemiş)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Üretici tablolarından cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre; bir giriş ekler, değiştirir veya kaldırır

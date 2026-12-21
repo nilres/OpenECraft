@@ -1222,7 +1222,7 @@ fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<St
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
-fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
@@ -1521,7 +1521,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim().to_string();
     let db = parts::PartsDb::default();
-    let part = parts::lookup(prj, None, &number).or_else(|| parts::catalog().iter().find(|p| p.number == number)).cloned();
+    let part = parts::find_part(prj, None, &number).map(std::borrow::Cow::into_owned);
     let part = part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let i = editable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;

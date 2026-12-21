@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Szyna miedziana wymaga co najmniej jedne
 A mounting plane cannot be parallel to {}	Płaszczyzna montażowa nie może być równoległa do {}
 A new formula {} needs its formula	Nowa formuła {} wymaga podania formuły
 A new page type needs the built-in type it is based on: {}	Nowy typ strony wymaga wbudowanego typu, na którym się opiera: {}
-A page named {} already exists	Strona o nazwie {} już istnieje
-A page needs a name	Strona musi mieć nazwę
 A page type key is lower case letters, digits and _: {}	Klucz typu strony składa się z małych liter, cyfr i _: {}
 A page type that connects automatically must be analysed	Typ strony, który łączy automatycznie, musi być analizowany
 A report definition named {} exists already	Definicja raportu o nazwie {} już istnieje
@@ -548,7 +546,6 @@ Invalid form: {}	Nieprawidłowy formularz: {}
 Invalid item number: {}	Nieprawidłowy numer elementu: {}
 Invalid region type: {}	Nieprawidłowy typ obszaru: {}
 Invalid report definition: {}	Nieprawidłowa definicja raportu: {}
-Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 Invalid title block elements: {}	Nieprawidłowe elementy tabliczki rysunkowej: {}
 Invalid value for {}: {}	Nieprawidłowa wartość dla {}: {}
 Invalid view definition: {}	Nieprawidłowa definicja widoku: {}
@@ -1227,7 +1224,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Drugi port jako stacja:port
 Seconds for the whole way (default: 1)	Sekundy na całą drogę (domyślnie: 1)
 Segment path, e.g. Plant/Area 1	Ścieżka segmentu, np. Plant/Area 1
-Segment {} already exists	Segment {} już istnieje
 Segments not to use, comma separated	Odcinki, których nie należy używać, rozdzielone przecinkami
 Selective up to this short-circuit current in kA (0: not given)	Selektywny do tego prądu zwarciowego w kA (0: nie podano)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektywność i ochrona wsteczna par urządzeń z tabel producentów, według numeru artykułu; dodaje, zastępuje lub usuwa wpis

@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Uma barra de cobre precisa de pelo menos
 A mounting plane cannot be parallel to {}	Um plano de montagem não pode ser paralelo a {}
 A new formula {} needs its formula	Uma nova fórmula {} precisa de sua fórmula
 A new page type needs the built-in type it is based on: {}	Um novo tipo de página precisa do tipo integrado em que se baseia: {}
-A page named {} already exists	Já existe uma página chamada {}
-A page needs a name	Uma página precisa de um nome
 A page type key is lower case letters, digits and _: {}	A chave de um tipo de página tem letras minúsculas, dígitos e _: {}
 A page type that connects automatically must be analysed	Um tipo de página que liga automaticamente tem de ser analisado
 A report definition named {} exists already	Já existe uma definição de relatório chamada {}
@@ -547,7 +545,6 @@ Invalid form: {}	Formulário inválido: {}
 Invalid item number: {}	Número de item inválido: {}
 Invalid region type: {}	Tipo de região inválido: {}
 Invalid report definition: {}	Definição de relatório inválida: {}
-Invalid segment name: {}	Nome de segmento inválido: {}
 Invalid title block elements: {}	Elementos de selo inválidos: {}
 Invalid value for {}: {}	Valor inválido para {}: {}
 Invalid view definition: {}	Definição de vista inválida: {}
@@ -1226,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Segunda porta como estação:porta
 Seconds for the whole way (default: 1)	Segundos para o curso inteiro (padrão: 1)
 Segment path, e.g. Plant/Area 1	Caminho do segmento, por exemplo, Plant/Area 1
-Segment {} already exists	O segmento {} já existe
 Segments not to use, comma separated	Trechos a não usar, separados por vírgula
 Selective up to this short-circuit current in kA (0: not given)	Seletivo até esta corrente de curto-circuito em kA (0: não informado)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Seletividade e proteção back-up de pares de dispositivos a partir das tabelas dos fabricantes, por número de peça; adiciona, substitui ou remove uma entrada

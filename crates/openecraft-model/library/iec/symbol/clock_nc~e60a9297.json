@@ -1,0 +1,93 @@
+{
+  "id": "1c49ed81237c46fedd9a967ccb196749",
+  "name": "Time switch contact NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "clock_nc",
+  "item": {
+    "name": "Time switch contact NC",
+    "key": "clock_nc",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Nc"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 1.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -6.5, "y": -1.125},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -5.675, "y": 0.45000002},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "21"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "22"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "Nc"
+  }
+}

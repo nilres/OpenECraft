@@ -250,6 +250,29 @@ fn changes_after_the_copy_are_kept_in_the_folders() {
 }
 
 #[test]
+fn a_part_deleted_after_the_copy_is_gone_from_the_database_too() {
+    let path = temp_file("parts.sqlite");
+    let dir = path.with_extension("parts");
+    drop(database(&path));
+    let mut store = on_folders(&path, &dir);
+    let file = store.get("ACME.K1").unwrap().unwrap().attachments[0].id.clone();
+    assert!(store.remove("root", "ACME.K1", "licence expired").unwrap());
+    assert!(store.delete("ann", "ACME.k2").unwrap());
+    assert!(store.file(&file).unwrap().is_none(), "the file only the removed part used is cleaned up");
+    // Removed on disk.
+    std::fs::remove_file(dir.join("_/parts/LOOSE/1.json")).unwrap();
+    assert_eq!(store.reindex().unwrap(), 1);
+    drop(store);
+    let db = SqliteBackend::open(&path).unwrap();
+    for number in ["ACME.K1", "ACME.k2", "LOOSE.1"] {
+        assert!(db.part(number).unwrap().is_none(), "{number} is not kept in the database");
+    }
+    assert!(db.part("ACME.K3").unwrap().is_some(), "the other parts stay there");
+    drop(db);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
 fn a_new_server_installs_the_bundled_catalogs_as_parts_folders() {
     let path = temp_file("new.sqlite");
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();

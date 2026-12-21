@@ -9,8 +9,6 @@ A copper bar needs at least one segment	銅バーには 1 つ以上の区間が�
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
-A page named {} already exists	{} という名前のページは既に存在します
-A page needs a name	ページには名前が必要です
 A page type key is lower case letters, digits and _: {}	ページタイプのキーは小文字、数字、_ で構成されます：{}
 A page type that connects automatically must be analysed	自動接続するページタイプは解析対象である必要があります
 A report definition named {} exists already	{} という名前のレポート定義は既に存在します
@@ -543,7 +541,6 @@ Invalid form: {}	無効なフォーム: {}
 Invalid item number: {}	無効な項目番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
 Invalid report definition: {}	無効なレポート定義: {}
-Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 Invalid view definition: {}	無効なビュー定義: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
@@ -1210,7 +1207,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	2 つ目のポート (ステーション:ポート)
 Seconds for the whole way (default: 1)	全行程にかかる秒数 (既定: 1)
 Segment path, e.g. Plant/Area 1	セグメントパス (例: Plant/Area 1)
-Segment {} already exists	セグメント {} はすでに存在します
 Segments not to use, comma separated	使用しない区間 (カンマ区切り)
 Selective up to this short-circuit current in kA (0: not given)	この短絡電流 (kA) まで選択遮断 (0: 指定なし)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	メーカーの表に基づくデバイスペアの選択遮断とバックアップ保護 (部品番号ごと)。エントリを追加、置換、または削除します

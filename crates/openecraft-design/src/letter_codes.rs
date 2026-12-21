@@ -445,13 +445,20 @@ fn national(def: &SymbolDef) -> bool {
     matches!(def.category, Category::Gb | Category::Gost | Category::Jis)
 }
 
-/// The class of a symbol: by its key (the Swiss terminals by the IEC terminals they are
-/// drawn like), otherwise by its function kind; None for symbols of no class (contacts,
+/// The class of a symbol: the one its shipped file names (the Swiss terminals that of the IEC
+/// terminals they are drawn like), else [`class_by_key`]; None for symbols of no class (contacts,
 /// graphics, fluid and process components, user symbols).
 pub fn class_of_symbol(def: &SymbolDef) -> Option<&'static str> {
     if national(def) || !def.library.is_empty() {
         return None;
     }
+    let key = crate::symbols::iec_equivalent(def.key).unwrap_or(def.key);
+    crate::symbols::shipped_class(key).or_else(|| class_by_key(def))
+}
+
+/// The class of a built-in symbol by its key, otherwise by its function kind, which the shipped
+/// files were written from (roadmap 3.32); the reference of the tests until plan PR 4.
+pub fn class_by_key(def: &SymbolDef) -> Option<&'static str> {
     let key = crate::symbols::iec_equivalent(def.key).unwrap_or(def.key);
     if let Some((class, _)) = SYMBOLS.iter().find(|(_, keys)| keys.contains(&key)) {
         return Some(class);
@@ -594,7 +601,7 @@ fn classify(prj: &Project, only: Option<&str>) -> BTreeMap<String, Classified> {
         if let Some(class) = device_class(prj, tag) {
             out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Device });
         } else if !out.contains_key(tag) {
-            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::lookup(prj, None, &r.number).and_then(class_of_part)) {
+            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::project_part(prj, &r.number).and_then(|p| class_of_part(&p))) {
                 out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Part });
             }
         }

@@ -1,0 +1,176 @@
+{
+  "id": "e901fa8f711d037561e3dbcc7110fca7",
+  "name": "Inverter / charger",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inverter_charger",
+  "item": {
+    "name": "Inverter / charger",
+    "key": "inverter_charger",
+    "library": "",
+    "letter": "T",
+    "class": "converter",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 35, "y": 0},
+            {"x": 35, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 12},
+          "b": {"x": 35, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 6, "y": 4},
+          "text": "~",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 26, "y": 8.5},
+          "text": "=",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 12, "y": 6},
+            {"x": 20, "y": 6}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 20, "y": 6},
+            {"x": 18.6, "y": 5.2},
+            {"x": 18.6, "y": 6.8}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 12, "y": 6},
+            {"x": 13.4, "y": 5.2},
+            {"x": 13.4, "y": 6.8}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 12},
+          "b": {"x": 24, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 32, "y": 12},
+          "b": {"x": 32, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "ACin-L"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "ACin-N"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "PE"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "ACout1-L"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "ACout1-N"
+      },
+      {
+        "pos": {"x": 24, "y": 16},
+        "label": "DC+"
+      },
+      {
+        "pos": {"x": 32, "y": 16},
+        "label": "DC-"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "PowerSupply"
+  }
+}

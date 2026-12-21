@@ -1,0 +1,82 @@
+{
+  "id": "0d930ab0c661046e7dde95fe485f75d2",
+  "name": "Bimetal switch NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "thermo_no",
+  "item": {
+    "name": "Bimetal switch NO",
+    "key": "thermo_no",
+    "library": "",
+    "letter": "B",
+    "class": "sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5, "y": 0},
+            {"x": -6, "y": 0},
+            {"x": -6, "y": -1.2},
+            {"x": -7.2, "y": -1.2},
+            {"x": -7.2, "y": 0},
+            {"x": -8, "y": 0}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Sensor"
+  }
+}

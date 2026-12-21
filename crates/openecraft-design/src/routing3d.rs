@@ -417,13 +417,13 @@ pub fn tube_diameter(size: &str) -> f32 {
     digits.replace(',', ".").parse::<f32>().ok().filter(|v| *v > 0.0).unwrap_or(8.0)
 }
 
-fn part_subgroup<'a>(prj: &'a Project, number: &str) -> Option<&'a str> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number).map(|p| p.subgroup.as_str())
+fn in_subgroup(prj: &Project, number: &str, subgroup: &str) -> bool {
+    crate::parts::find_part(prj, None, number).is_some_and(|p| p.subgroup == subgroup)
 }
 
 /// Items of a subgroup (accessories) in an enclosure.
 pub fn accessories<'a>(prj: &'a Project, ei: usize, subgroup: &str) -> Vec<&'a PanelItem> {
-    prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Accessory && part_subgroup(prj, &i.part) == Some(subgroup)).collect()
+    prj.layout.enclosures[ei].items.iter().filter(|i| i.kind == ItemKind::Accessory && in_subgroup(prj, &i.part, subgroup)).collect()
 }
 
 /// The ways for cables into an enclosure: cable glands and cable entry flanges (a
@@ -452,7 +452,7 @@ impl Glands {
     /// cable heads (`near`), the middle where none is free.
     pub fn slot(&mut self, prj: &Project, g: &PanelItem, diameter: f32, at: impl Fn([f32; 2]) -> V3, near: V3) -> V3 {
         let middle = at([0.0; 2]);
-        let cutout = (part_subgroup(prj, &g.part) == Some("Cable entry")).then(|| panel::part_by_number(prj, &g.part).and_then(|p| p.tech_value("Cutout")).map(panel::busbars::numbers)).flatten().filter(|c| c.len() >= 2);
+        let cutout = (in_subgroup(prj, &g.part, "Cable entry")).then(|| panel::part_by_number(prj, &g.part).and_then(|p| p.tech_value("Cutout").map(panel::busbars::numbers))).flatten().filter(|c| c.len() >= 2);
         let through = self.through.entry(g.id).or_default();
         let q = match cutout {
             Some(c) => {
@@ -523,7 +523,7 @@ impl Glands {
         if candidates.is_empty() {
             return Entry::None;
         }
-        let free = |g: &PanelItem| part_subgroup(prj, &g.part) == Some("Cable entry") || !self.taken.contains_key(&g.id);
+        let free = |g: &PanelItem| in_subgroup(prj, &g.part, "Cable entry") || !self.taken.contains_key(&g.id);
         let fits = |g: &PanelItem| panel::clamping_range(prj, &g.part).is_none_or(|(min, max)| diameter >= min && diameter <= max);
         let key = |g: &PanelItem, d: f32| (!fits(g), d);
         let Some(best) = candidates.into_iter().filter(|(g, _)| free(g)).min_by(|a, b| key(a.0, a.1).partial_cmp(&key(b.0, b.1)).unwrap_or(std::cmp::Ordering::Equal).then(a.0.id.cmp(&b.0.id))) else {

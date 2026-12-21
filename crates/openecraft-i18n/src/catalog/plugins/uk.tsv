@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Мідній шині потрібна �
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
-A page named {} already exists	Сторінка з назвою {} вже існує
-A page needs a name	Сторінці потрібна назва
 A page type key is lower case letters, digits and _: {}	Ключ типу сторінки складається з малих літер, цифр і _: {}
 A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
 A report definition named {} exists already	Визначення звіту з назвою {} уже існує
@@ -547,7 +545,6 @@ Invalid form: {}	Недійсна форма: {}
 Invalid item number: {}	Неприпустимий номер елемента: {}
 Invalid region type: {}	Неприпустимий тип області: {}
 Invalid report definition: {}	Неприпустиме визначення звіту: {}
-Invalid segment name: {}	Недійсна назва сегмента: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
 Invalid value for {}: {}	Неприпустиме значення для {}: {}
 Invalid view definition: {}	Неприпустиме визначення подання: {}
@@ -1226,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Другий порт у форматі станція:порт
 Seconds for the whole way (default: 1)	Секунд на весь шлях (за замовчуванням: 1)
 Segment path, e.g. Plant/Area 1	Шлях сегмента, напр. Plant/Area 1
-Segment {} already exists	Сегмент {} уже існує
 Segments not to use, comma separated	Ділянки, яких слід уникати, через кому
 Selective up to this short-circuit current in kA (0: not given)	Селективний до цього струму короткого замикання в kA (0: не задано)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективність і резервний захист пар пристроїв із таблиць виробників за номером виробу; додає, замінює або вилучає запис

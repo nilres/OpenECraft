@@ -9,8 +9,6 @@ A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szü
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
 A new page type needs the built-in type it is based on: {}	Egy új oldaltípushoz kell a beépített típus, amelyre épül: {}
-A page named {} already exists	Már létezik {} nevű oldal
-A page needs a name	Az oldalnak nevet kell adni
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
@@ -547,7 +545,6 @@ Invalid form: {}	Érvénytelen űrlap: {}
 Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid region type: {}	Érvénytelen tartománytípus: {}
 Invalid report definition: {}	Érvénytelen jelentésdefiníció: {}
-Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
 Invalid value for {}: {}	Érvénytelen érték ehhez: {}: {}
 Invalid view definition: {}	Érvénytelen nézetdefiníció: {}
@@ -1226,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Második port állomás:port alakban
 Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
-Segment {} already exists	A(z) {} szegmens már létezik
 Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasztva
 Selective up to this short-circuit current in kA (0: not given)	Szelektív eddig a zárlati áramig, kA-ban (0: nincs megadva)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Készülékpárok szelektivitása és tartalékvédelme a gyártói táblázatokból, cikkszám szerint; bejegyzést ad hozzá, cserél le vagy távolít el

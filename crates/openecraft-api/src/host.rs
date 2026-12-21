@@ -1,12 +1,12 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::forms::ViewDef;
-use openecraft_core::history::History;
+use openecraft_core::history::{BatchMark, History};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::ext::{CheckQueries, ReportSourceFn};
@@ -97,6 +97,118 @@ impl ReportList {
     }
 }
 
+/// An imperative, open-ended batch transaction on `history` and `prj` (roadmap 2.18 / 2.50):
+/// callers interleave reads on the in-flight project with mutating commands, joining every
+/// committed step immediately so the whole sequence becomes one undo step and one recompute.
+/// Calling [`DynamicBatch::rollback`] reverts every step and restores the prior redo stack.
+pub struct DynamicBatch<'a> {
+    history: &'a mut History,
+    prj: &'a mut Project,
+    origin: EngineOrigin,
+    sync_ids: bool,
+    known: bool,
+    mark: BatchMark,
+    made: bool,
+    kept: Vec<String>,
+}
+
+impl<'a> DynamicBatch<'a> {
+    pub fn begin(history: &'a mut History, prj: &'a mut Project, origin: EngineOrigin, sync_ids: bool, known: bool) -> DynamicBatch<'a> {
+        let mark = history.batch_mark();
+        DynamicBatch { history, prj, origin, sync_ids, known, mark, made: false, kept: Vec::new() }
+    }
+
+    pub fn project(&self) -> &Project {
+        self.prj
+    }
+
+    pub fn made(&self) -> bool {
+        self.made
+    }
+
+    pub fn read(&mut self, f: impl FnOnce(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        f(self.prj)
+    }
+
+    /// Runs a registered plugin command inside the batch: read-only commands read the in-flight
+    /// project without creating a history step; mutating commands run via [`Plugins::run_txn`]
+    /// and join into the single batch transaction.
+    pub fn step_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
+        if command.effect == crate::Effect::Read {
+            return plugins.run_read(command, self.prj, args);
+        }
+        let state = self.history.state();
+        self.history.set_known(self.known || self.made);
+        let ran = plugins.run_txn(command, self.history, self.prj, self.origin, self.sync_ids, args);
+        self.history.set_known(false);
+        let (value, kept) = ran?;
+        self.kept.extend(kept);
+        if self.history.state() != state {
+            if self.made {
+                self.history.join_batch();
+            }
+            self.made = true;
+        }
+        Ok(value)
+    }
+
+    /// Runs a non-plugin host mutation (e.g. `add_page`, `assign_part`, `set_project_info`)
+    /// inside the same batch transaction by diffing against the committed state and joining.
+    pub fn step_change(&mut self, name: &str, f: impl FnOnce(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        let before = self.prj.clone();
+        let state = self.history.state();
+        let result = f(self.prj);
+        let value = match result {
+            Ok(v) => v,
+            Err(e) => {
+                *self.prj = before;
+                return Err(e);
+            }
+        };
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
+            .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
+        {
+            *self.prj = before;
+            return Err(reason);
+        }
+        let ops: Vec<_> = openecraft_core::engine::diff(self.history.committed(), self.prj)
+            .into_iter()
+            .map(openecraft_core::engine::Op::Typed)
+            .collect();
+        if !ops.is_empty() {
+            let own = std::mem::replace(&mut self.history.origin, self.origin);
+            let done = self.history.track_ops(self.prj, ops, name);
+            self.history.origin = own;
+            if !done {
+                *self.prj = before;
+                return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
+            }
+        }
+        if self.history.state() != state {
+            if self.made {
+                self.history.join_batch();
+            }
+            self.made = true;
+        }
+        Ok(value)
+    }
+
+    /// Names the joined undo step `name` and returns any `structure_kept` warnings.
+    pub fn commit(self, name: &str) -> Vec<String> {
+        if self.made {
+            self.history.name_last(name);
+        }
+        self.kept
+    }
+
+    /// Reverts every step made in this batch and restores the redo stack from [`DynamicBatch::begin`].
+    pub fn rollback(self) {
+        if self.made {
+            self.history.take_back_batch(self.prj, self.mark);
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Plugins {
     loaded: Vec<Loaded>,
@@ -110,13 +222,15 @@ pub struct Plugins {
     models: crate::builtin::simulation::Models,
     /// The reports of the enabled plugins, for the built-in report blocks.
     reports: crate::builtin::reports::Reports,
+    /// The translators of the enabled plugins, for the built-in `machine_translate`.
+    translators: crate::builtin::languages::Translators,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -190,13 +304,17 @@ impl Plugins {
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    /// Hands the device models of the enabled plugins to the built-in simulation, their reports to the report blocks and
+    /// their translators to `machine_translate`.
     fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
         }
         if let Ok(mut reports) = self.reports.write() {
             *reports = self.report_list();
+        }
+        if let Ok(mut translators) = self.translators.write() {
+            *translators = self.translators().cloned().collect();
         }
     }
 
@@ -263,6 +381,11 @@ impl Plugins {
 
     pub fn checks(&self) -> impl Iterator<Item = &Check> {
         self.enabled().flat_map(|r| &r.checks)
+    }
+
+    /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
+    pub fn explanation(&self, issue: &Issue) -> Option<String> {
+        self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())
     }
 
     pub fn reports(&self) -> impl Iterator<Item = &Report> {
@@ -426,6 +549,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.device_models)
     }
 
+    /// The machine translations of the project texts, the built-in ones first.
+    pub fn translators(&self) -> impl Iterator<Item = &Translator> {
+        self.enabled().flat_map(|r| &r.translators)
+    }
+
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {
         self.enabled().flat_map(|r| &r.prompts)
     }
@@ -501,7 +629,9 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)))) {
+        // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
+        let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(prevented))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -530,6 +660,7 @@ impl Plugins {
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
             openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::line::follow(prj, history.committed(), None);
             openecraft_core::checks::follow(prj, history.committed(), None);
             openecraft_core::model::jumper_links::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
@@ -550,7 +681,9 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj))) {
+        // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
@@ -705,6 +838,8 @@ impl Plugins {
                         openecraft_core::checks::follow(p, before, named.as_deref());
                         // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
                         openecraft_core::model::jumper_links::follow(p, before, named.as_deref());
+                        // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+                        openecraft_core::line::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();

@@ -1,0 +1,90 @@
+{
+  "id": "33d0e32fb1e0a1e90b22820cd9958f9e",
+  "name": "Current transformer",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "ct",
+  "item": {
+    "name": "Current transformer",
+    "key": "ct",
+    "library": "",
+    "letter": "T",
+    "class": "current_transformer",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 3,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.1, "y": -2.1},
+          "b": {"x": 4, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 8, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.1, "y": 2.1},
+          "b": {"x": 4, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 4},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "P1"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "P2"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "S1"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "S2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "CurrentTransformer"
+  }
+}
