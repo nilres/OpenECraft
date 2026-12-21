@@ -5,6 +5,7 @@
 //! "16 A" or the setting range "2.5 - 4 A"); fuse bases and fuse switch disconnectors
 //! protect at the rated current of the fuse links put into them ([`FUSE_LINK`]).
 
+use std::borrow::Cow;
 use crate::electrical::ConditionsExt;
 use openecraft_i18n::tr_fmt;
 use crate::model::*;
@@ -63,11 +64,12 @@ pub fn capacity(prj: &Project, mm2: f32) -> Option<f32> {
 
 
 
-pub fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+/// A part of the project or the built-in catalog, a variant resolved (roadmap 2.22).
+pub fn part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
-pub fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<&'a Part> {
+pub fn device_parts<'a>(prj: &'a Project, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| part(prj, &r.number)).collect()).unwrap_or_default()
 }
 
@@ -104,7 +106,7 @@ pub fn isolates_only(prj: &Project, tag: &str) -> bool {
 }
 
 /// The fuse link of a device (the one with the highest rated current), if it has one.
-pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<&'a Part> {
+pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
     let current = |p: &Part| parse_current(&p.current).unwrap_or(0.0);
     device_parts(prj, tag).into_iter().filter(|p| p.subgroup == FUSE_LINK && parse_current(&p.current).is_some()).max_by(|a, b| current(a).total_cmp(&current(b)))
 }
@@ -133,10 +135,10 @@ fn rated_current(prj: &Project, tag: &str, symbol: Option<&SymbolInst>) -> Optio
 /// Portal come, with the function of the protective symbol the device is drawn with
 /// (`symbol`, else looked up by the tag). Accessories never protect this way, and fuse
 /// bases are left out of it: without templates their links cannot be told from the base.
-pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(&'a Part, FnKind)> {
+pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(Cow<'a, Part>, FnKind)> {
     let parts = device_parts(prj, tag);
-    let templated: Vec<(&Part, FnKind)> =
-        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (*p, f.kind))).collect();
+    let templated: Vec<(Cow<Part>, FnKind)> =
+        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (p.clone(), f.kind))).collect();
     if !templated.is_empty() || tag.is_empty() {
         return templated;
     }
@@ -423,8 +425,9 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
             // circuit breaker, not the breaker), all parts if none does.
             let parts = device_parts(prj, &s.tag);
             let kind = kind_of(prj, s);
-            let providing: Vec<&Part> = parts.iter().copied().filter(|p| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k))).collect();
-            for part in if providing.is_empty() { parts } else { providing } {
+            let providing: Vec<&Part> = parts.iter().map(|p| &**p).filter(|p| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k))).collect();
+            let all: Vec<&Part> = parts.iter().map(|p| &**p).collect();
+            for part in if providing.is_empty() { all } else { providing } {
                 if let Some(i) = parse_current(&part.current) {
                     if load.as_ref().is_none_or(|l| i > l.1) {
                         load = Some((s.tag.clone(), i, parse_voltage(&part.voltage), by));

@@ -11,6 +11,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{dist_to_segment, p, P, GRID};
+use crate::model::standards::{Standards, GENERAL};
 use crate::model::Project;
 use crate::symbols::{self, Anchor, Category, FieldKind, Func, PinDef, Prim, SymbolDef, SymbolRef, SymbolDomain};
 use serde::{Deserialize, Serialize};
@@ -21,6 +22,8 @@ pub use crate::model::symlib::{order_cmp, UserPin, UserSymbol};
 pub mod ema;
 mod front_view;
 
+/// The kind of library item of symbols.
+const SYMBOL: &str = "symbol";
 /// Keys of user symbols start with this prefix.
 pub const PREFIX: &str = "user:";
 /// Snap of graphics in the symbol editor (pins snap to the 4 mm grid).
@@ -112,6 +115,9 @@ impl Default for UserSymbol {
             pin_label_sides: Default::default(),
             directed_junction: false,
             bridges: Vec::new(),
+            category: None,
+            function_kind: None,
+            latching: false,
         }
     }
 }
@@ -156,12 +162,12 @@ pub fn to_def(u: &UserSymbol) -> SymbolDef {
     SymbolDef {
         key: intern(&u.key),
         name: intern(&u.name),
-        category: match u.domain {
+        category: u.category.unwrap_or(match u.domain {
             SymbolDomain::Electrical if u.single_line => Category::SingleLine,
             SymbolDomain::Electrical => Category::User,
             SymbolDomain::Fluid => Category::Fluid,
             SymbolDomain::Process => Category::Process,
-        },
+        }),
         library: intern(&u.library),
         letter: intern(&u.letter),
         func: u.func,
@@ -304,6 +310,9 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
             ("pin_label_sides", &u.pin_label_sides).hash(&mut h);
         }
         if u.directed_junction { "directed_junction".hash(&mut h); }
+        if let Some(category) = u.category { ("category", format!("{category:?}")).hash(&mut h); }
+        if let Some(kind) = u.function_kind { ("function_kind", kind).hash(&mut h); }
+        if u.latching { "latching".hash(&mut h); }
     }
     h.finish()
 }
@@ -324,7 +333,7 @@ pub fn front_views() -> FrontViews {
 /// The user symbols of one project by key, rebuilt when the list changes. A
 /// [`Project`] carries one; clones of a project share it until their symbols differ.
 #[derive(Clone, Default)]
-pub struct SymbolCache(Arc<Mutex<Option<(crate::model::symlib::SymbolList, Defs, Scaled)>>>, front_view::FrontCache);
+pub struct SymbolCache(Arc<Mutex<Option<(crate::model::symlib::SymbolList, Defs, Scaled)>>>, front_view::FrontCache, Arc<Mutex<Option<Arc<SymbolStandards>>>>);
 
 /// Most scaled symbols kept: dragging a factor looks up a new one in every frame.
 pub const MAX_SCALED: usize = 64;
@@ -338,18 +347,102 @@ impl SymbolCache {
     pub fn front_view(&self, part: &openecraft_parts::Part) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>> {
         part.model_2d.clone().or_else(|| self.1.get(part))
     }
-    /// The symbols of a project with the user symbols `list`, as a snapshot.
-    pub fn table(&self, list: &crate::model::symlib::SymbolList) -> Symbols {
+    /// The symbols of a project with the user symbols `list` and the standards `standards`,
+    /// as a snapshot.
+    pub fn table(&self, list: &crate::model::symlib::SymbolList, standards: &Standards) -> Symbols {
+        let standards = self.standards(standards);
         if list.is_empty() {
-            return Symbols::default();
+            return Symbols { standards, ..Symbols::default() };
         }
         let mut cache = self.0.lock().unwrap_or_else(|e| e.into_inner());
         if cache.as_ref().is_none_or(|(have, _, _)| !have.same_snapshot(list)) {
             let defs = list.iter().map(|u| (u.key.clone(), Arc::new(to_def(u)))).collect();
             *cache = Some((list.clone(), Arc::new(defs), Scaled::default()));
         }
-        Symbols { user: cache.as_ref().map(|(_, defs, _)| defs.clone()), scaled: cache.as_ref().map(|(_, _, s)| s.clone()).unwrap_or_default() }
+        Symbols { user: cache.as_ref().map(|(_, defs, _)| defs.clone()), scaled: cache.as_ref().map(|(_, _, s)| s.clone()).unwrap_or_default(), standards }
     }
+
+    /// The list of standards of `standards` for symbols, kept while it stays the same.
+    fn standards(&self, standards: &Standards) -> Option<Arc<SymbolStandards>> {
+        if SymbolStandards::is_default(standards) {
+            return None;
+        }
+        let mut cache = self.2.lock().unwrap_or_else(|e| e.into_inner());
+        if cache.as_ref().is_none_or(|have| !have.is_of(standards)) {
+            *cache = Some(Arc::new(SymbolStandards::of(standards)));
+        }
+        cache.clone()
+    }
+}
+
+/// A project's list of standards for symbols and its pins of symbols (roadmap 3.32): a key
+/// resolves from the standard it is pinned to, else from the first standard of the list
+/// with a drawing of it, else as without a list ([`symbols::builtin`]). The standards other
+/// than General are the shipped ones ([`symbols::drawing`]); an alias draws as its
+/// standard, whatever the list ([`symbols::alias`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SymbolStandards {
+    /// The list of symbols, General last ([`Standards::list`]).
+    pub list: Vec<String>,
+    /// The pins of symbols to a standard of the list, by key.
+    pub pins: std::collections::BTreeMap<String, String>,
+}
+
+impl SymbolStandards {
+    /// Whether `standards` resolve every symbol as a project without a list does.
+    pub fn is_default(standards: &Standards) -> bool {
+        Self::listed(standards).all(|s| s == GENERAL) && standards.pins.get(SYMBOL).is_none_or(|p| p.is_empty())
+    }
+
+    /// The list of symbols of `standards` ([`Standards::list`]) without a new vector: every
+    /// lookup of a symbol asks.
+    fn listed(standards: &Standards) -> impl Iterator<Item = &str> {
+        let own = standards.kinds.get(SYMBOL).unwrap_or(&standards.order);
+        own.iter().enumerate().filter(move |(i, s)| *s != GENERAL && !own[..*i].contains(*s)).map(|(_, s)| s.as_str()).chain(std::iter::once(GENERAL))
+    }
+
+    fn pins_of<'a>(standards: &'a Standards, list: &'a [String]) -> impl Iterator<Item = (&'a String, &'a String)> {
+        standards.pins.get(SYMBOL).into_iter().flatten().filter(move |(_, s)| list.contains(*s))
+    }
+
+    pub fn of(standards: &Standards) -> SymbolStandards {
+        let list: Vec<String> = Self::listed(standards).map(str::to_string).collect();
+        let pins = Self::pins_of(standards, &list).map(|(k, s)| (k.clone(), s.clone())).collect();
+        SymbolStandards { list, pins }
+    }
+
+    fn is_of(&self, standards: &Standards) -> bool {
+        self.list.iter().map(String::as_str).eq(Self::listed(standards)) && self.pins.iter().eq(Self::pins_of(standards, &self.list))
+    }
+
+    /// The standard the shipped symbol `key` resolves from, its drawing and whether it is
+    /// pinned there; `None` for a key no standard of the list draws (and for a user symbol).
+    pub fn resolve(&self, key: &str) -> Option<(&'static str, &'static SymbolDef, bool)> {
+        if let Some((standard, _)) = symbols::alias(key) {
+            return symbols::builtin(key).map(|d| (standard, d, true));
+        }
+        if let Some((standard, def)) = self.pins.get(key).and_then(|s| symbols::drawing(s, key)) {
+            return Some((standard, def, true));
+        }
+        self.list.iter().find_map(|s| symbols::drawing(s, key)).map(|(standard, def)| (standard, def, false))
+    }
+}
+
+/// The standard the shipped symbol `key` resolves from with the list `standards` (`None`:
+/// without a list), whether it is pinned there and its drawing.
+pub fn resolve(standards: Option<&SymbolStandards>, key: &str) -> Option<(&'static str, &'static SymbolDef, bool)> {
+    if key.starts_with(PREFIX) {
+        return None;
+    }
+    if let Some(found) = standards.and_then(|s| s.resolve(key)) {
+        return Some(found);
+    }
+    let def = symbols::builtin(key)?;
+    let standard = match symbols::alias(key) {
+        Some((standard, _)) => standard,
+        None => symbols::standards_of(key).first().copied().unwrap_or(GENERAL),
+    };
+    Some((standard, def, symbols::alias(key).is_some()))
 }
 
 /// The symbols a project can place: the built-in ones and its user symbols. A cheap
@@ -358,19 +451,30 @@ impl SymbolCache {
 pub struct Symbols {
     pub user: Option<Defs>,
     pub scaled: Scaled,
+    /// The project's list of standards for symbols; `None`: without a list.
+    pub standards: Option<Arc<SymbolStandards>>,
 }
 
 impl Symbols {
     /// Whether both tables share the same immutable definition snapshot.
     pub fn same_snapshot(&self, other: &Self) -> bool {
-        match (&self.user, &other.user) {
+        let user = match (&self.user, &other.user) {
             (None, None) => true,
             (Some(a), Some(b)) => Arc::ptr_eq(a, b),
             _ => false,
-        }
+        };
+        let standards = match (&self.standards, &other.standards) {
+            (None, None) => true,
+            (Some(a), Some(b)) => Arc::ptr_eq(a, b),
+            _ => false,
+        };
+        user && standards
     }
 
     pub fn get(&self, key: &str) -> Option<SymbolRef> {
+        if let Some(d) = self.standards.as_deref().and_then(|s| s.resolve(key)) {
+            return Some(SymbolRef::Builtin(d.1));
+        }
         if let Some(d) = symbols::builtin(key) {
             return Some(SymbolRef::Builtin(d));
         }
@@ -473,6 +577,9 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         pin_label_sides: def.pin_label_sides.clone(),
         directed_junction: def.directed_junction,
         bridges: def.bridges.clone(),
+        category: None,
+        function_kind: None,
+        latching: false,
     }
 }
 
@@ -686,6 +793,56 @@ pub fn next_pin_label(u: &UserSymbol) -> String {
 
 pub fn snap(q: P, step: f32) -> P {
     p((q.x / step).round() * step, (q.y / step).round() * step)
+}
+
+/// The symbol `key` of the project as a shipped symbol (roadmap 3.32), to be written by
+/// `storage::library::shipped_symbol_file`: under the key `shipped_key` (none: [`shipped_key_of`]), without its
+/// library, sort key and the built-in symbol it copies, in the category `category` (none: its own, else the one its
+/// domain gives; never User symbols), of the function kind `function_kind` (none: its own, else that of the built-in
+/// symbol it copies, whose class and latching it takes too when it has none). Refused for a key a shipped symbol has,
+/// one of a user symbol, a symbol with [`problems`] and a device symbol without a function kind.
+pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, category: Option<Category>, function_kind: Option<openecraft_parts::FnKind>) -> Result<UserSymbol, String> {
+    let mut symbol = prj.symbols.iter().find(|s| s.key == key).cloned().ok_or_else(|| tr_fmt!("No symbol {} in the project", key))?;
+    let shipped_key = shipped_key.map(str::trim).filter(|k| !k.is_empty()).map_or_else(|| shipped_key_of(key), str::to_string);
+    if !(shipped_key.starts_with(|c: char| c.is_ascii_lowercase()) && shipped_key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')) {
+        return Err(tr_fmt!("{} is no key of a shipped symbol: lowercase letters, digits and _", shipped_key));
+    }
+    if symbols::builtin(&shipped_key).is_some() {
+        return Err(tr_fmt!("A shipped symbol has the key {} already", shipped_key));
+    }
+    if let Some(problem) = problems(&symbol).into_iter().next() {
+        return Err(problem);
+    }
+    let category = category.or(symbol.category).unwrap_or_else(|| to_def(&symbol).category);
+    if category == Category::User {
+        return Err(tr("A shipped symbol needs a category of the Insert center other than User symbols").to_string());
+    }
+    let base = Some(symbol.based_on.as_str()).filter(|b| !b.is_empty());
+    symbol.function_kind = function_kind.or(symbol.function_kind).or_else(|| base.and_then(symbols::iec_kind));
+    // Devices of these categories have a function definition (parts and function templates).
+    let device = matches!(category, Category::Coils | Category::Contacts | Category::Switches | Category::Sensors | Category::Protection | Category::Loads | Category::Measuring | Category::Power);
+    if device && symbol.function_kind.is_none() {
+        return Err(tr_fmt!("A shipped symbol of the category {} needs a function kind", category.title()));
+    }
+    if let Some(base) = base {
+        if symbol.class.is_empty() {
+            symbol.class = symbols::shipped_class(base).unwrap_or_default().to_string();
+        }
+        symbol.latching |= symbols::latching(base);
+    }
+    symbol.category = Some(category);
+    symbol.key = shipped_key;
+    symbol.library.clear();
+    symbol.sort_key.clear();
+    symbol.based_on.clear();
+    Ok(symbol)
+}
+
+/// The key a symbol of the project `key` has as a shipped symbol by default: without [`PREFIX`], in lowercase,
+/// every other character than a letter or digit a `_`.
+pub fn shipped_key_of(key: &str) -> String {
+    let key = key.strip_prefix(PREFIX).unwrap_or(key);
+    key.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
 }
 
 #[cfg(test)]

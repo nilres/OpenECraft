@@ -272,7 +272,7 @@ the cable definitions of a cable) or `ids` (objects), `entire_project` (the whol
 whatever the scope), `completed_only` (only the accepted messages: those still found stay,
 those of the scope no longer found are listed as `resolved`) and `scheme` (a check scheme
 of the project by its name or ID, a check scheme file or its JSON, for this run only: two
-schemes of one project give their own messages for the same project). A local check that has an entry for some pages
+schemes of one project give their own messages for the same project), and `fail_on` (`error` or `warning`: the tool fails when a message of that severity or a higher one is open, with the result as JSON on the last line, for scripts and CI). A local check that has an entry for some pages
 (`readability`) is computed only for the pages of the scope;
 every other check runs whole and
 keeps its messages on the pages or objects of the scope,

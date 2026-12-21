@@ -25,7 +25,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
 
 - Konfigurationsdatei (`--config <file>` oder `OPENECRAFT_PARTS_SERVER_CONFIG`): eine
   TOML-Datei mit den Einstellungen der Kommandozeilenoptionen unter ihren Namen (`bind`,
-  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; siehe
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Optionen auf der Kommandozeile oder in der Umgebung haben Vorrang; relative Pfade
@@ -37,6 +37,32 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `<name>.files/` daneben. Eine `.json`-Datendatei wählt den JSON-Speicher. Neue
   Datenbanken werden mit dem Beispielkatalog und den mitgelieferten Herstellerkatalogen
   gefüllt; `--migrate-from` kopiert eine vorhandene Datenbank in eine neue.
+- Artikelordner (`--parts <Ordner>`, standardmäßig `<data>.parts` neben der Datenbank):
+  Artikel und Kataloge liegen wie überall sonst in einem Artikelordner je Katalog
+  (`<Ordner>/abb/`, `<Ordner>/_/` für Artikel ohne Katalog) mit seiner `catalog.json` und
+  einer JSON-Datei je Artikel unter `parts/`, Bild und 3D-Modell daneben. Der Server
+  indiziert sie nur: Suche, Listen und Dashboard antworten aus einem Index in
+  `.cache/parts-server-index.json` jedes Ordners, der nach dem Löschen aus den
+  Artikeldateien neu aufgebaut wird. Die Datenbank behält Benutzer, Verlauf, angehängte
+  Dateien, Favoriten, Bibliotheken und Einreichungen. Eine außerhalb des Servers
+  geänderte Artikeldatei (eine Bearbeitung, ein `git pull`) wird beim nächsten Start neu
+  gelesen und erhält einen Verlaufseintrag ohne Benutzer; eine Artikeldatei, die gelöscht
+  wurde, während der Server stand, erhält einen Eintrag *Gelöscht* (solange der Index ihres
+  Ordners erhalten ist), und ein 3D-Modell neben einer unveränderten Artikeldatei wird im
+  Dashboard gezählt. Beim ersten Start dieser
+  Version werden die Artikel einer vorhandenen Datenbank in die Ordner kopiert, jeder
+  Artikel zurückgelesen und verglichen; die Datenbank behält ihre Artikel, und eine
+  fehlgeschlagene Kopie lässt den Server auf der Datenbank (das Protokoll nennt den Grund).
+- Kataloge als ZIP-Archive: `GET /catalogs/{id}/parts.zip` liefert einen Katalog als
+  ZIP-Archiv seines Artikelordners (`catalog.json`, die Artikeldateien, ihre Bilder und
+  3D-Modelle, die angehängten Dateien unter `files/`), `POST /catalogs/{id}/parts.zip`
+  importiert ein solches Archiv (auch eines mit dem Ordner eine Ebene tiefer, wie ein
+  Dateimanager ihn packt) in den Katalog, der aus seiner `catalog.json` angelegt wird,
+  wenn er fehlt. Die Qualitätsprüfung (die Prüfungen von `check_parts`, ein Artikel ohne
+  Lizenz erhält die der `catalog.json`) läuft über das Archiv: ein Artikel mit einem
+  Fehler und eine Datei, die zu keinem Artikel gehört, werden in der Antwort aufgelistet
+  (`failed`), die anderen Artikel importiert. Ein Name, der den Ordner verlässt, wird
+  abgelehnt.
 - Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>/` (ein Artikelordner:
   `catalog.json` und eine Datei je Artikel unter `parts/`, aufgelistet in `openecraft_parts::bundled`, die auch die
   Beispielprojekte verwenden) sind kuratierte Startsätze echter
@@ -179,7 +205,11 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   128 Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische
   Daten, Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss
   existieren, und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt
-  enthält.
+  enthält. Die Dateiprüfungen der Qualitätsprüfung laufen bei jedem Import: ein Artikel,
+  dessen Bild kein Base64 ist oder dessen Datei den Namen eines 3D-Modells hätte, wird
+  ausgelassen und in der Antwort aufgelistet (`failed`), die anderen werden importiert.
+  Ein vorgeschlagener Artikel wird bei der Freigabe erneut geprüft, mit der Lizenz seines
+  Katalogs, wenn er keine nennt, und mit den Dateiprüfungen.
 - Jede Änderung ist eine neue Revision; jeder Artikel behält seine Revision, den
   Zeitpunkt der Änderung und die letzten 20 Fassungen (Verlauf; `--history-keep <n>`
   oder `OPENECRAFT_HISTORY_KEEP`, und `--history-max-age-days <Tage>` oder
@@ -211,7 +241,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Leistung und die Zeilen `Name: value` der technischen Daten), sortiert und
   seitenweise, mit Facetten, die die passenden Artikel je Wert zählen (höchstens 150
   Werte je Facette, die häufigsten). Die technischen Daten bieten zusätzlich *Series* (die
-  Produktreihe aus der Typnummer, `3RT2015-1BB41` → `3RT20`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
+  Produktreihe aus der Typnummer, `CL09D400MWJ` → `CL09`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
   *2D view*, *Datasheet* und *EPLAN macro* (`yes` für die Artikel, die eines haben);
   Werte ohne Inhalt (`-`, `?`, Dateipfade) entfallen.
 - Webseite: `http://<server>:8090/` – Dashboard, Suche mit Facetten, Artikeldetails mit
@@ -280,6 +310,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   JSON oder BMEcat), `GET /export.csv` (alle Artikel oder die der Abfrage in der Adresse:
   `q`, Gruppen, Hersteller, Katalog, Lebenszyklus, Sortierung), `GET /export.json` (dasselbe als
   JSON-Artikelliste, die `/import` liest), `GET /backup`, `POST /compact`, `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (ein Katalog als ZIP-Archiv seines Artikelordners),
   `GET /bundled`, `POST /bundled/{id}` (einen mitgelieferten Katalog installieren), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (mit ihren offenen Sitzungen und
@@ -490,6 +521,8 @@ fragt, bevor nicht gespeicherte Änderungen verworfen werden und bevor ein Artik
 gelöscht wird. *Dateien und Verlauf* über dem Artikeleditor lädt die Dateien eines
 Artikels hoch, entfernt sie und zeigt seine Änderungen; *Kataloge* pflegt die
 Herstellerkataloge (mit ihren Logos: *Logo wählen…*, *Logo entfernen*, für einen Katalog
-ohne nicht gespeicherte Änderungen) und *Benutzer* (Administratoren) die Konten und
+ohne nicht gespeicherte Änderungen; *Als ZIP exportieren…* speichert einen Katalog als
+ZIP-Archiv seines Artikelordners, *ZIP importieren…* importiert eines und listet die
+Artikel auf, die nicht bestanden) und *Benutzer* (Administratoren) die Konten und
 Rollen. *Logos* neben dem Sprachmenü zeigt die Logos in der Katalogliste an oder blendet
 sie aus (wird gemerkt).

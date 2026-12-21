@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local", "trade": "fluid" }, { "name": "global_one" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local", "trade": "fluid" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -154,6 +154,9 @@ fn external_plugins_answer_json_requests() {
     let fix = issues[4].fix.as_ref().unwrap();
     assert_eq!((fix.title(), fix.command.as_str(), &fix.args), ("Name it".to_string(), "set_title", &json!({ "title": "T" })));
     assert!(issues[0].fix.is_none());
+    // The explanation of the check goes with each of its messages; a check without one has none.
+    assert_eq!(p.explanation(&issues[0]).as_deref(), Some("Give the project a title."));
+    assert_eq!(p.explanation(&Issue { check: "global_one".into(), ..issues[0].clone() }), None);
     assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
@@ -296,7 +299,7 @@ fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
     // The export asks the plugin like the editor does: its rows are in the PDF, with
     // a link for each row that leads somewhere.
     let args = json!({ "format": "pdf" }).as_object().unwrap().clone();
-    let pdf = openecraft_pdf::pdf::decoded::contents(&crate::output::export_content(&p, &prj, &Args(&args), None).unwrap().text().unwrap());
+    let pdf = openecraft_pdf::pdf::decoded::contents(&crate::output::export_content(&p, Some(&openecraft_core::fsys::MemoryFs::default()), &prj, &Args(&args), None).unwrap().text().unwrap());
     assert!(pdf.contains("(Cover sheet) Tj") && pdf.contains("(Gone) Tj"));
     assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
     assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
@@ -1489,4 +1492,31 @@ fn an_external_plugin_with_a_broken_view_is_refused() {
     let e = p.add(&viewer("device.tag &"), Origin::External("viewer".into())).unwrap_err();
     assert!(e.contains("viewer") && e.contains("The formula ends too early"), "{e}");
     assert!(p.list().is_empty() && p.views().next().is_none());
+}
+
+#[test]
+fn translators_are_read_from_describe_and_answered_by_translate() {
+    let info = Info { id: "translate".into(), name: Text::Owned("Translate".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "translators": [{ "name": "upper", "title": "Upper case", "help": "Capitals" }] })),
+        Some("translate") => {
+            assert_eq!((req["name"].as_str(), req["source"].as_str(), req["target"].as_str()), (Some("upper"), Some("en"), Some("de")));
+            assert!(req.get("project").is_none(), "only the lines leave the host");
+            let lines: Vec<Value> = req["lines"].as_array().unwrap().iter().map(|l| l.as_str().map_or(Value::Null, |l| l.to_uppercase().into())).collect();
+            Ok(json!({ "translations": lines }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("translate".into())).unwrap();
+    let t = p.translators().next().unwrap();
+    assert_eq!((crate::params::text(&t.title), crate::params::text(&t.help)), ("Upper case", "Capitals"));
+    let mut prj = demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    let missing = openecraft_core::translation::missing(&prj, "de");
+    let c = p.command("machine_translate").unwrap().clone();
+    let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
+    assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
+    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
 }

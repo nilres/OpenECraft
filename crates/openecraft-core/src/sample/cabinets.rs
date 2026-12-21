@@ -144,7 +144,7 @@ fn profile(prj: &mut Project, enc: usize, kind: ItemKind, part: &str, a: (f32, f
 }
 
 /// Duct frame around the plate (`w` × 1950 mm) with horizontal ducts between the rails.
-fn ducts_and_rails(prj: &mut Project, enc: usize, w: f32, rails: &[f32], ducts: &[f32]) {
+pub(super) fn ducts_and_rails(prj: &mut Project, enc: usize, w: f32, rails: &[f32], ducts: &[f32]) {
     let d = panel::DUCT_PART;
     profile(prj, enc, ItemKind::Duct, d, (0.0, 20.0), (w, 20.0));
     profile(prj, enc, ItemKind::Duct, d, (0.0, 1930.0), (w, 1930.0));
@@ -158,7 +158,7 @@ fn ducts_and_rails(prj: &mut Project, enc: usize, w: f32, rails: &[f32], ducts: 
     }
 }
 
-fn enclosure(prj: &mut Project, part: &str, name: &str) -> usize {
+pub(super) fn enclosure(prj: &mut Project, part: &str, name: &str) -> usize {
     let mut e = panel::new_enclosure(prj, part, name);
     e.build.gland_plate = true;
     prj.layout.enclosures.push(e);

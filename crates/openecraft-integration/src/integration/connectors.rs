@@ -58,8 +58,8 @@ fn objects(rows: &[Row]) -> Value {
     Value::Array(rows.iter().map(object).collect())
 }
 
-fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn part(prj: &Project, number: &str) -> Option<Part> {
+    crate::parts::find_part(prj, None, number).map(std::borrow::Cow::into_owned)
 }
 
 fn page_kind(k: PageKind) -> &'static str {
@@ -85,7 +85,7 @@ fn items(prj: &Project, an: &Analysis) -> Vec<Row> {
     bom(prj, an)
         .into_iter()
         .map(|l| {
-            let p = part(prj, &l.part).cloned().unwrap_or_default();
+            let p = part(prj, &l.part).unwrap_or_default();
             let link = prj.integration.items.get(&l.part).cloned().unwrap_or_default();
             vec![
                 (Field::PartNumber, l.part.clone()),
@@ -115,7 +115,7 @@ fn devices(prj: &Project) -> Vec<Row> {
         .iter()
         .map(|(tag, d)| {
             let number = d.parts.first().map(|r| r.number.clone()).unwrap_or_default();
-            let p = part(prj, &number).cloned().unwrap_or_default();
+            let p = part(prj, &number).unwrap_or_default();
             vec![
                 (Field::Tag, tag.clone()),
                 (Field::PartNumber, number),
@@ -338,7 +338,7 @@ pub fn procurement(prj: &Project, an: &Analysis) -> String {
     let mut rows: Vec<(String, String, Row)> = bom(prj, an)
         .into_iter()
         .map(|l| {
-            let p = part(prj, &l.part).cloned().unwrap_or_default();
+            let p = part(prj, &l.part).unwrap_or_default();
             let link = prj.integration.items.get(&l.part).cloned().unwrap_or_default();
             let need = (l.quantity - link.stock.unwrap_or(0.0)).max(0.0);
             let pack = p.pack_quantity.max(1) as f32;

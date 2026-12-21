@@ -51,6 +51,9 @@ pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Syn
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
+/// Translates lines of the project texts from the source language into a target language ([`Translator`]):
+/// one answer per line, `None` for a line it cannot translate.
+pub type TranslateFn = dyn Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -177,6 +180,8 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// What its messages mean and how to fix them (roadmap 6.10), shown beside each message.
+    pub explanation: Option<Text>,
     /// The trade of the check (F15.2): `electrical`, `fluid`, `installation`, `process`, …; empty: every trade. A
     /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
     /// does not run it.
@@ -316,6 +321,7 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
             trade: String::new(),
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
@@ -331,6 +337,7 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
             trade: String::new(),
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
@@ -342,6 +349,12 @@ impl Check {
         if let Reads::Declared(d) = &mut self.reads {
             d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
         }
+        self
+    }
+
+    /// Gives the check the explanation of its messages ([`Check::explanation`]).
+    pub fn explained(mut self, text: impl Into<Text>) -> Check {
+        self.explanation = Some(text.into());
         self
     }
 
@@ -635,6 +648,29 @@ pub struct PluginPane {
     pub run: Arc<PaneFn>,
 }
 
+/// A machine translation of the project texts (roadmap 4.13): the lines without a translation go to it only on an
+/// explicit command (`machine_translate`, the Languages pane), and what it answers is filled as machine-made
+/// (`crate::translation::fill`). A service it calls keeps its address and key in the settings of its plugin.
+#[derive(Clone)]
+pub struct Translator {
+    pub name: String,
+    pub title: Text,
+    /// What it translates with, in the lists of translators.
+    pub help: Text,
+    pub run: Arc<TranslateFn>,
+}
+
+impl Translator {
+    /// The translations of `lines` from `source` into `target` by line; lines without one are left out.
+    pub fn translate(&self, lines: &[String], source: &str, target: &str) -> Result<BTreeMap<String, String>, String> {
+        let answers = (self.run)(lines, source, target)?;
+        if answers.len() != lines.len() {
+            return Err(openecraft_i18n::tr_fmt!("The translator {} gave {} answers for {} lines", self.name, answers.len(), lines.len()));
+        }
+        Ok(lines.iter().zip(answers).filter_map(|(l, t)| Some((l.clone(), t.filter(|t| !t.trim().is_empty())?))).collect())
+    }
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -676,6 +712,8 @@ pub struct Registry {
     /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
     pub symbols: Vec<crate::model::symlib::UserSymbol>,
     pub events: Vec<EventHandler>,
+    /// Machine translations of the project texts.
+    pub translators: Vec<Translator>,
 }
 
 impl Registry {
@@ -720,7 +758,15 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, trade: String::new() });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new() });
+        self
+    }
+
+    /// Gives the check added last the explanation of its messages ([`Check::explanation`]).
+    pub fn explain(&mut self, text: impl Into<Text>) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.explanation = Some(text.into());
+        }
         self
     }
 
@@ -945,6 +991,18 @@ impl Registry {
         self
     }
 
+    /// A machine translation of the project texts ([`Translator`]).
+    pub fn translator(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        help: impl Into<Text>,
+        run: impl Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.translators.push(Translator { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -959,7 +1017,8 @@ impl Registry {
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s)
+        let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t)
     }
 }
 

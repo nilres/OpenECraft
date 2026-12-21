@@ -5,7 +5,7 @@
 
 use crate::host::{is_failure, run_checks};
 use crate::Check;
-use openecraft_core::analysis::Analysis;
+use openecraft_core::analysis::QueryDb;
 use openecraft_core::error_kind::{coded, ErrorKind};
 use openecraft_core::issue::Issue;
 use openecraft_core::model::checks::CheckType;
@@ -30,8 +30,10 @@ pub fn prevented<'a>(checks: impl IntoIterator<Item = &'a Check>, before: &Proje
         return None;
     }
     // shortcut: both projects run the guarding checks whole; ask the queries of 2.4 for what changed when an edit gets slow.
+    // The 3D routing is not searched (the slowest part of an analysis): both sides take the same empty one, so it makes no new message.
     let found = |prj: &Project| -> Vec<Issue> {
-        let issues = run_checks(checks.iter().copied(), prj, &Analysis::build(prj));
+        let an = QueryDb::default().analyse_kept(prj, &openecraft_core::routing3d::Routing::default());
+        let issues = run_checks(checks.iter().copied(), prj, &an);
         issues.into_iter().filter(|i| !i.accepted && !is_failure(i) && prj.check_settings.check_type(&i.code()) == CheckType::Prevent).collect()
     };
     let new = found(after);

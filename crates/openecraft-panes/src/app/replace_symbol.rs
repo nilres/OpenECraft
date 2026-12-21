@@ -1,5 +1,6 @@
 //! Replace symbol: picks the symbol the selected symbols of a page are drawn with instead, with previews, and
-//! exchanges it by the command `update_symbol` (`ops::replace_symbol`).
+//! exchanges them by the command `update_symbol` (`ops::replace_symbol`), or every symbol of the same type in the project
+//! (`ops::replace_symbol_for_all`, the command `replace_symbol_for_all`).
 
 use crate::editor::symbol_icon;
 use crate::session::Session;
@@ -49,13 +50,36 @@ pub struct Picker {
     pub chosen: Option<String>,
     /// The search field takes the focus when the dialog opens.
     pub focus: bool,
+    /// The number of editable placements of `current` in the project, with the generation of the project and the
+    /// pages held by others it was counted for.
+    all: Option<(u64, BTreeSet<u64>, usize)>,
 }
 
 /// What the user did in the dialog.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Act {
     Replace(String),
+    ReplaceAll(String),
     Cancel,
+}
+
+/// What [`replace_all_step`] did.
+pub use openecraft_core::ops::ReplacedForAll as ReplacedAll;
+
+/// The message after [`replace_all_step`]: what was replaced with `name`, and what was left on
+/// pages that may not change or are locked by other users.
+pub fn replaced_all_message(name: &str, done: &ReplacedAll) -> String {
+    let mut told = vec![tr_fmt!("Symbols replaced by {}: {}", name, done.replaced)];
+    if done.released > 0 {
+        told.push(tr_fmt!("{} on released pages were left as they are", done.released));
+    }
+    if done.generated > 0 {
+        told.push(tr_fmt!("{} on generated pages were left as they are", done.generated));
+    }
+    if done.held > 0 {
+        told.push(tr_fmt!("{} on pages locked by other users were left as they are", done.held));
+    }
+    told.join("\n")
 }
 
 /// The symbols of the selection `selection` on page `page` that Replace symbol exchanges: all but device boxes.
@@ -87,7 +111,7 @@ impl Picker {
         // The category of the symbol first, then the categories in their order; within one the order of the library.
         choices.sort_by_key(|c| (Some(c.category) != category, Category::ALL.iter().position(|x| *x == c.category)));
         let same_pins = pins.is_some_and(|n| choices.iter().any(|c| c.pins == n));
-        Ok(Self { page: pg.id, ids, current, pins, tag, choices, query: String::new(), same_pins, chosen: None, focus: true })
+        Ok(Self { page: pg.id, ids, current, pins, tag, choices, query: String::new(), same_pins, chosen: None, focus: true, all: None })
     }
 
     /// The choices the search and the filter of the connection points leave.
@@ -110,6 +134,20 @@ impl Picker {
             Some(n) if c.pins > n => Some(tr_fmt!("Connection points the new symbol has in addition: {}", c.pins - n)),
             Some(_) => None,
             None => Some(tr("The selected symbols have different numbers of connection points").to_string()),
+        }
+    }
+
+    /// The number of editable placements of the current symbol in the project, not counting those on the pages `held`
+    /// by other users; counted again only when the project (its `generation`) or `held` changed.
+    pub fn count_all(&mut self, prj: &Project, generation: u64, held: &BTreeSet<u64>) -> usize {
+        let Some(current) = self.current.as_deref() else { return 0 };
+        match &self.all {
+            Some((g, h, n)) if *g == generation && h == held => *n,
+            _ => {
+                let n = ops::of_symbol_type(prj, current, held).placed.len();
+                self.all = Some((generation, held.clone(), n));
+                n
+            }
         }
     }
 
@@ -144,9 +182,25 @@ pub fn replace_step(session: &mut Session, plugins: &Plugins, picker: &Picker, k
     Ok(picker.ids.len())
 }
 
+/// Draws every placement in the project of the symbol type the selected symbols are drawn with (`picker.current`) as
+/// `key`, each at its scale, in one undo step `replace_symbol_for_all` (`ops::replace_symbol_for_all`; an edit still
+/// open committed first). Placements on released pages, generated pages and the pages `held` (ids locked by other
+/// users) are left as they are and counted. A page or a symbol gone meanwhile, a selection of different symbols and a
+/// switched off plugin is refused; nothing changes then, nor when a placement cannot take the symbol.
+pub fn replace_all_step(session: &mut Session, plugins: &Plugins, picker: &Picker, key: &str, held: &BTreeSet<u64>) -> Result<ReplacedAll, String> {
+    plugins.command("replace_symbol_for_all").ok_or_else(|| tr("The plugin of this command is switched off").to_string())?;
+    session.prj.pages.iter().find(|pg| pg.id == picker.page).filter(|pg| picker.ids.iter().all(|id| pg.symbols.iter().any(|s| s.id == *id))).ok_or_else(stale)?;
+    let current = picker.current.as_deref().ok_or_else(|| tr("The selected symbols are drawn with different symbols").to_string())?;
+    let found = ops::of_symbol_type(&session.prj, current, held);
+    if found.placed.is_empty() && found.released_pages.is_empty() && found.held > 0 {
+        return Err(tr_fmt!("{} on pages locked by other users were left as they are", found.held));
+    }
+    super::edit_step(session, "replace_symbol_for_all", |prj| ops::replace_symbol_for_all(prj, current, key, held))
+}
+
 /// The body of the dialog: the current symbol, the search, the tiles of the choices by category and the preview of the
 /// chosen one with its buttons. A tile is chosen by a click, taken by a double click or Enter.
-pub fn picker_ui(ui: &mut egui::Ui, prj: &Project, picker: &mut Picker, can_replace: bool) -> Option<Act> {
+pub fn picker_ui(ui: &mut egui::Ui, prj: &Project, generation: u64, picker: &mut Picker, can_replace: bool, held: &BTreeSet<u64>) -> Option<Act> {
     let mut act = None;
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Drawn with")).weak());
@@ -259,7 +313,23 @@ pub fn picker_ui(ui: &mut egui::Ui, prj: &Project, picker: &mut Picker, can_repl
         let button = ui.add_enabled(target.is_some() && can_replace, egui::Button::new(tr("Replace")));
         let button = if can_replace { button } else { button.on_disabled_hover_text(tr("The plugin of this command is switched off")) };
         if button.clicked() {
-            act = target.map(Act::Replace);
+            act = target.clone().map(Act::Replace);
+        }
+        let count = picker.count_all(prj, generation, held);
+        let all = ui.add_enabled(target.is_some() && can_replace && count > 0, egui::Button::new(tr_fmt!("Replace all {} symbols of this type", count)));
+        let all = if !can_replace {
+            all.on_disabled_hover_text(tr("The plugin of this command is switched off"))
+        } else if picker.current.is_none() {
+            all.on_disabled_hover_text(tr("The selected symbols are drawn with different symbols"))
+        } else if count == 0 {
+            all.on_disabled_hover_text(tr("No editable symbol of this type was found"))
+        } else if target.is_none() {
+            all.on_disabled_hover_text(tr("Choose the symbol to draw instead"))
+        } else {
+            all.on_hover_text(tr("Replaces every placement of this symbol type in the project as one undo step; released pages and pages locked by other users stay as they are"))
+        };
+        if all.clicked() {
+            act = target.map(Act::ReplaceAll);
         }
         if ui.button(tr("Cancel")).clicked() {
             act = Some(Act::Cancel);

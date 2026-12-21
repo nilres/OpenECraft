@@ -2,14 +2,30 @@
 //! translation dictionary. Output per language: `export` with `language`.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Ctx, Info, Plugin, Registry};
+use crate::{Ctx, Info, Plugin, Registry, Translator};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::translation::{self, normalize_code};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+use std::sync::{Arc, RwLock};
 
-pub struct Languages;
+/// The command that sends the open lines to a translator: a front end with a window runs it beside the window.
+pub const MACHINE_TRANSLATE: &str = "machine_translate";
+
+/// The translators of the enabled plugins of a host, kept current by `Plugins`.
+pub type Translators = Arc<RwLock<Vec<Translator>>>;
+
+pub struct Languages {
+    translators: Translators,
+}
+
+impl Languages {
+    pub fn new(translators: Translators) -> Languages {
+        Languages { translators }
+    }
+}
 
 impl Plugin for Languages {
     fn info(&self) -> Info {
@@ -17,7 +33,22 @@ impl Plugin for Languages {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        let t = self.translators.clone();
+        reg.command_ctx(
+            MACHINE_TRANSLATE,
+            tr_const!("Sends the lines of the project texts without a translation into a language to a translator of a plugin and fills its answers, marked as machine-made"),
+            vec![
+                param("language", Kind::Str, tr_const!("Target language code")),
+                optional("translator", Kind::Str, tr_const!("Name of the translator; empty: the first one")),
+            ],
+            move |c, a| {
+                // The lock is not held while the translator works.
+                let list = t.read().map(|l| l.clone()).unwrap_or_default();
+                machine_translate(c, a, &list)
+            },
+        );
+        Ok(())
     }
 }
 
@@ -186,19 +217,46 @@ fn fill_translations(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     for (line, t) in a.value("translations").and_then(Value::as_object).ok_or_else(bad)? {
         made.insert(line.clone(), t.as_str().ok_or_else(bad)?.to_string());
     }
+    fill(ctx, &lang, &made)
+}
+
+/// Fills `made` into `lang` as one step: the answer of `list` with how many lines were filled and skipped.
+fn fill(ctx: &mut Ctx, lang: &str, made: &BTreeMap<String, String>) -> Result<Value, String> {
     ctx.edit(|prj| {
         if lang == prj.languages.source {
             return Err(tr_fmt!("{} is the source language", lang));
         }
-        if !prj.languages.targets.contains(&lang) {
-            prj.languages.targets.push(lang.clone());
+        if !prj.languages.targets.iter().any(|t| t == lang) {
+            prj.languages.targets.push(lang.to_string());
         }
-        let (filled, skipped) = translation::fill(prj, &lang, &made);
+        let (filled, skipped) = translation::fill(prj, lang, made);
         let mut v = list(prj)?;
         v["filled"] = filled.into();
         v["skipped"] = skipped.into();
         Ok(v)
     })
+}
+
+/// The translator `name` of `list`, or the first one.
+pub fn translator<'a>(list: &'a [Translator], name: Option<&str>) -> Result<&'a Translator, String> {
+    match name.filter(|n| !n.is_empty()) {
+        Some(n) => list.iter().find(|t| t.name == n).ok_or_else(|| tr_fmt!("Unknown translator: {}", n)),
+        None => list.first().ok_or_else(|| tr("No plugin offers a translator").to_string()),
+    }
+}
+
+fn machine_translate(ctx: &mut Ctx, a: &Args, list: &[Translator]) -> Result<Value, String> {
+    let lang = code(a.req("language"))?;
+    let t = translator(list, a.str("translator"))?;
+    let prj = ctx.project();
+    if lang == prj.languages.source {
+        return Err(tr_fmt!("{} is the source language", lang));
+    }
+    let lines = translation::missing(prj, &lang);
+    let made = if lines.is_empty() { BTreeMap::new() } else { t.translate(&lines, &prj.languages.source, &lang)? };
+    let mut v = fill(ctx, &lang, &made)?;
+    v["translator"] = t.name.clone().into();
+    Ok(v)
 }
 
 fn collect_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

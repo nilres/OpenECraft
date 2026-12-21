@@ -56,6 +56,39 @@ fn a_kind_set_to_prevent_refuses_an_edit_that_makes_it_and_names_page_and_tag() 
     assert_eq!(h.undo_steps(), steps + 1);
 }
 
+/// The runs of the check of [`Counted`] and whether each had the 3D routing searched.
+static RUNS: std::sync::Mutex<Vec<bool>> = std::sync::Mutex::new(Vec::new());
+
+/// A check that finds nothing and notes its runs in [`RUNS`].
+struct Counted;
+
+impl Plugin for Counted {
+    fn info(&self) -> Info {
+        Info { id: "counted".into(), name: Text::Borrowed("Counted"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.check("counted_runs", "Counted", |_, an| {
+            RUNS.lock().unwrap().push(!an.routes_pending);
+            Ok(Vec::new())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_command_runs_the_guarding_checks_once_and_searches_no_routing() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Counted, Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let (a, _, _) = tags(&prj);
+    go(&p, &mut h, &mut prj, "set_message_type", json!({ "code": "counted_runs", "type": "prevent" })).unwrap();
+    RUNS.lock().unwrap().clear();
+    go(&p, &mut h, &mut prj, "rename_device", json!({ "tag": a, "new_tag": format!("{a}X") })).unwrap();
+    assert_eq!(*RUNS.lock().unwrap(), vec![false], "one run on the project after the step, without a routing search");
+}
+
 #[test]
 fn messages_already_there_block_no_other_edit() {
     let mut p = Plugins::new(Vec::<String>::new());

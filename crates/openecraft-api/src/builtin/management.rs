@@ -89,6 +89,26 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_revision_marking,
     },
     CtxSpec {
+        name: "revision_index",
+        help: tr_const!("Reports how the revision index is numbered: the numbering scheme the project uses (empty: the built-in counting, A, B, ... Z, AA), its schemes, the index of the next revision and a preview of the scheme. Chooses the scheme by its name, and checks a typed index: an index that breaks the sequence gets the index expected instead; a revision created with it anyway continues the count from it"),
+        params: &[
+            optional("scheme", Kind::Str, tr_const!("Name of the numbering scheme to use; empty: the built-in counting")),
+            optional("index", Kind::Str, tr_const!("A typed index to check against the sequence")),
+            optional("count", Kind::Int, tr_const!("Number of indexes in the preview (default 5)")),
+        ],
+        run: revision_index,
+    },
+    CtxSpec {
+        name: "set_revision_index_scheme",
+        help: tr_const!("Adds or replaces a numbering scheme of the revision index, a library item: separators (fixed text) and one counter, numeric or counting through the characters given (with A, K and S: A, K, S, AA, AK), with a minimum width and a filler; with remove it removes the scheme of the name"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("elements", Kind::List, tr_const!("The elements in their order: objects of the kind separator with a text, or of the kind counter with its characters (empty: numeric), width and filler")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: set_revision_index_scheme,
+    },
+    CtxSpec {
         name: "checkpoint",
         help: tr_const!("Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints"),
         params: &[
@@ -290,6 +310,77 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.beside_pages().edit(|prj| {
         revision::set_marking(prj, style, since).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
         Ok(report(prj))
+    })
+}
+
+/// The numbering of the revision index as `revision_index` and `set_revision_index_scheme` report it.
+fn index_report(prj: &Project, count: usize) -> Value {
+    use openecraft_core::revision;
+    let schemes: Vec<&str> = prj.revision_marking.index_schemes.iter().map(|s| s.name.as_str()).collect();
+    let scheme = prj.revision_index_scheme();
+    json!({
+        "scheme": scheme.map(|s| s.name.as_str()).unwrap_or_default(),
+        "schemes": schemes,
+        "next": revision::next_name(prj),
+        "preview": scheme.map(|s| s.preview(count)).unwrap_or_default(),
+    })
+}
+
+fn revision_index(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let count = a.int("count").map_or(5, |n| n.clamp(0, 100) as usize);
+    let checked = |prj: &Project, mut out: Value| {
+        if let Some(index) = a.str("index") {
+            let expected = revision::breaks_sequence(prj, index);
+            out["index"] = json!({ "index": index.trim(), "fits": expected.is_none(), "expected": expected });
+        }
+        out
+    };
+    match a.str("scheme") {
+        None => Ok(checked(ctx.project(), index_report(ctx.project(), count))),
+        Some(name) => ctx.beside_pages().edit(|prj| {
+            revision::set_index_scheme(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Ok(checked(prj, index_report(prj, count)))
+        }),
+    }
+}
+
+fn set_revision_index_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision_index::{Element, IndexScheme};
+    let name = a.req("name").trim().to_string();
+    if name.is_empty() {
+        return Err(tr("A numbering scheme of the revision index needs a name").to_string());
+    }
+    let remove = a.flag("remove");
+    let scheme = if remove {
+        None
+    } else {
+        let elements: Vec<Element> = serde_json::from_value(a.value("elements").cloned().unwrap_or_else(|| json!([]))).map_err(|e| tr_fmt!("Elements of the scheme: {}", e))?;
+        let scheme = IndexScheme { name: name.clone(), elements, ..IndexScheme::default() };
+        scheme.check()?;
+        Some(scheme)
+    };
+    ctx.beside_pages().edit(|prj| {
+        let id = prj.library_id(openecraft_core::model::revision_index::KIND, &name);
+        let marking = &mut prj.revision_marking;
+        let at = marking.index_schemes.iter().position(|s| s.name == name);
+        let schemes = &mut marking.index_schemes;
+        match (scheme, at) {
+            (None, None) => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No numbering scheme of the revision index {}", name))),
+            (None, Some(i)) => {
+                schemes.remove(i);
+                // The project no longer uses the scheme it removed: it counts as before.
+                if marking.index_scheme == id {
+                    marking.index_scheme.clear();
+                }
+            }
+            (Some(mut scheme), Some(i)) => {
+                scheme.extra = std::mem::take(&mut schemes[i].extra);
+                schemes[i] = scheme;
+            }
+            (Some(scheme), None) => schemes.push(scheme),
+        }
+        Ok(index_report(prj, 5))
     })
 }
 
