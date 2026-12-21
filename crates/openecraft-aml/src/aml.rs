@@ -515,7 +515,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
     // A station of the project keeps its ID, a new one gets one.
     for st in stations {
         match prj.plc.stations.iter_mut().find(|s| s.name == st.name) {
-            Some(s) => *s = Station { id: s.id, ..st },
+            // The file has no rack rows: the station keeps its own.
+            Some(s) => *s = Station { id: s.id, racks: std::mem::take(&mut s.racks), ..st },
             None => {
                 let id = prj.new_id();
                 prj.plc.stations.push(Station { id, ..st });
@@ -601,7 +602,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         let c = prj.plc_cards.entry(tag.clone()).or_default();
         c.station = station;
         c.station_name.clear();
-        c.rack = rack.to_string();
+        c.rack = 0;
+        c.rack_number = rack.to_string();
         c.slot = slot.to_string();
         match (ri, ro) {
             (Some(i), Some(o)) => {
@@ -621,6 +623,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         }
     }
     prj.plc.add_descriptions(new_desc);
+    prj.settle_racks();
     for m in &p.modules {
         res.addresses += crate::plc::readdress(prj, &m.tag);
     }

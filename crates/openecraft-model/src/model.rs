@@ -2725,8 +2725,13 @@ pub struct PlcCard {
     /// First byte of the outputs when it differs from the inputs' (mixed modules).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub output_byte: Option<u32>,
-    #[serde(skip_serializing_if = "stored_default")]
-    pub rack: String,
+    /// Hidden ID of the rack of its station the card is plugged into (0: none; roadmap 2.30 PR 3).
+    #[serde(rename = "rack_id", skip_serializing_if = "is_zero")]
+    pub rack: u64,
+    /// The rack by its number, as older files, clips and cards without station hold it: put on
+    /// the rack of that number of the card's station by [`Project::settle_racks`].
+    #[serde(rename = "rack", skip_serializing_if = "String::is_empty")]
+    pub rack_number: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub slot: String,
     #[serde(skip_serializing_if = "stored_default")]
@@ -4311,7 +4316,26 @@ impl Project {
             prj.plc.resolve_own_names();
             prj.plc.resolve_cards(&mut prj.plc_cards);
         }
+        // Racks (PR 3): one per number the cards of a station name; a baseline takes the IDs of the
+        // racks of the same station and number here.
+        self.settle_racks();
+        let racks: BTreeMap<(String, String), u64> = self.plc.stations.iter().flat_map(|s| s.racks.iter().map(|r| ((s.name.clone(), r.number.clone()), r.id))).collect();
+        let unsettled = |p: &Project| p.plc.stations.iter().flat_map(|s| &s.racks).any(|r| r.id == 0) || p.plc_cards.values().any(|c| c.station != 0 && !c.rack_number.is_empty());
+        for b in baselines.iter_mut().filter(|b| unsettled(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            let (mut hw, mut cards) = (std::mem::take(&mut prj.plc), std::mem::take(&mut prj.plc_cards));
+            hw.settle_racks(&mut cards, |st, n| racks.get(&(st.to_string(), n.to_string())).copied().unwrap_or_else(|| self.new_id()));
+            (prj.plc, prj.plc_cards) = (hw, cards);
+        }
         self.baselines = baselines;
+    }
+
+    /// Gives the racks of the PLC stations without ID one and puts the cards on the racks of their
+    /// station by number, making the racks a station lacks ([`plc_hw::Hardware::settle_racks`]).
+    pub fn settle_racks(&mut self) {
+        let (mut hw, mut cards) = (std::mem::take(&mut self.plc), std::mem::take(&mut self.plc_cards));
+        hw.settle_racks(&mut cards, |_, _| self.new_id());
+        (self.plc, self.plc_cards) = (hw, cards);
     }
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their

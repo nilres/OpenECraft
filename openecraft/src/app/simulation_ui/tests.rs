@@ -196,10 +196,10 @@ fn drawn_in(ctx: &egui::Context, height: f32, mut pane: impl FnMut(&mut egui::Ui
 #[test]
 fn an_alt_click_follows_a_value_in_the_timing_diagram() {
     let (mut app, ctx) = app();
-    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    let texts = drawn(&ctx, |ui| simulation_timing_pane(&mut app.simulation, ui));
     assert!(texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
     app.run(&ctx, Cmd::SimulationRun);
-    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    let texts = drawn(&ctx, |ui| simulation_timing_pane(&mut app.simulation, ui));
     assert!(texts.iter().any(|t| t.contains("Nothing has changed yet")), "{texts:?}");
     // A click changes states, an Alt+click puts a probe at the lamp.
     let (page, start) = symbol_at(&app, "-S2");
@@ -211,7 +211,7 @@ fn an_alt_click_follows_a_value_in_the_timing_diagram() {
     let rows = |app: &App| app.simulation.sim.diagram().traces.len();
     let with_probe = rows(&app);
     assert!(with_probe >= 3, "-S2, -K1 and the probe");
-    let texts = drawn(&ctx, |ui| app.simulation_timing_pane(ui));
+    let texts = drawn(&ctx, |ui| simulation_timing_pane(&mut app.simulation, ui));
     for expected in ["-S2", "-K1", "-P1"] {
         assert!(texts.iter().any(|t| t.contains(expected)), "{expected}: {texts:?}");
     }
@@ -246,13 +246,17 @@ fn the_running_simulation_is_exported_and_its_currents_move() {
 fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
     let (mut app, ctx) = opened(openecraft_core::sample::demo_project());
     assert!(app.cmd_enabled(Cmd::SimulationPlc));
-    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    let texts = drawn(&ctx, |ui| {
+        simulation_plc_pane(&app.session, &app.plugins, &mut app.simulation, ui);
+    });
     assert!(texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
     // Apply writes the program into the project; one that cannot be read says where.
     app.simulation.program.text = "Fault := Nothing;".into();
     app.simulation_apply_program(&ctx);
     assert_eq!(app.session.prj.simulation.program, "Fault := Nothing;");
-    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    let texts = drawn(&ctx, |ui| {
+        simulation_plc_pane(&app.session, &app.plugins, &mut app.simulation, ui);
+    });
     assert!(texts.iter().any(|t| t.contains("NOTHING")), "{texts:?}");
     app.simulation.program.text = "Fault := Reset;".into();
     app.simulation.program.cycle_ms = 20;
@@ -262,7 +266,9 @@ fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
     // The running PLC lists its inputs, outputs and variables.
     app.run(&ctx, Cmd::SimulationRun);
     app.simulation.sim.tick(0.1);
-    let texts = drawn(&ctx, |ui| app.simulation_plc_pane(ui));
+    let texts = drawn(&ctx, |ui| {
+        simulation_plc_pane(&app.session, &app.plugins, &mut app.simulation, ui);
+    });
     for expected in ["Part_present", "Fault", "I0.1", "BOOL", "The PLC runs", "20 ms"] {
         assert!(texts.iter().any(|t| t.contains(expected)), "{expected}: {texts:?}");
     }
@@ -354,3 +360,39 @@ fn the_pane_lists_the_motions_and_its_form_stores_one_in_the_project() {
     assert_eq!(app.session.prj.simulation.motions.len(), 1);
 }
 
+
+#[test]
+fn the_timing_and_plc_panes_draw_without_the_app_and_write_nothing() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    while session.opening().is_some() {
+        session.opening_shown();
+        session.refresh(&plugins, false);
+    }
+    let (before, rev) = (Project::clone(&session.prj), session.history.rev);
+    let mut st = SimulationUi::default();
+    let ctx = egui::Context::default();
+    // Stopped: the timing diagram asks for a run, the program of the project is taken into the pane.
+    let texts = drawn(&ctx, |ui| simulation_timing_pane(&mut st, ui));
+    assert!(texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
+    let mut apply = true;
+    drawn(&ctx, |ui| apply = simulation_plc_pane(&session, &plugins, &mut st, ui));
+    assert!(!apply);
+    assert_eq!((st.program.text.as_str(), st.program.checked), (session.prj.simulation.program.as_str(), session.analysis.id));
+    // Running: the PLC lists its variables, the diagram its rows once a value was set by hand.
+    st.sim.start(&session.prj, &session.analysis, &plugins);
+    st.sim.tick(0.1);
+    let texts = drawn(&ctx, |ui| {
+        apply = simulation_plc_pane(&session, &plugins, &mut st, ui);
+    });
+    assert!(!apply && texts.iter().any(|t| t == "Fault"), "{texts:?}");
+    let fault = st.sim.watch().iter().position(|w| w.name == "Fault").expect("the output Fault");
+    st.sim.set_variable(openecraft_core::simulation::plc::Variable::Point(fault), Some(Value::Bool(true)));
+    st.sim.tick(0.1);
+    let texts = drawn(&ctx, |ui| simulation_timing_pane(&mut st, ui));
+    assert!(!texts.iter().any(|t| t.contains("Run the simulation")), "{texts:?}");
+    assert_eq!((Project::clone(&session.prj), session.history.rev), (before, rev));
+    session.commit(true);
+    assert_eq!(session.history.rev, rev);
+}
