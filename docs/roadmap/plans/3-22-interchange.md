@@ -132,8 +132,9 @@ Save as and *Give new ID*, the key of the working-copy records) and `ProjectInfo
 base of the exchange GUIDs). Save as "Plant A" to "Plant B" gives both projects the same GUIDs, so an ERP export of B
 updates A's records. The fix keeps one ID in the project data, so that it travels with a single project file:
 
-- `ProjectInfo::id` is the project's ID; the manifest of a folder writes the same value (`ProjectFolder::save_to`)
-  instead of its own.
+- `ProjectInfo::id` is the project's ID; a new folder writes the same value into its manifest
+  (`ProjectFolder::create_at_in`) instead of an ID of its own, and a project saved over an existing folder takes
+  that folder's ID (`layout::id_at`).
 - A folder opened with both IDs takes the manifest's ID into the project (the key of its working-copy records stays
   as it is). A project without an ID gets one with its first file, Save as, a copy or *New project ID*; not when it
   is opened (other GUIDs on every open until a save) nor on a save in place (a rebase step in the folder's history).
@@ -146,18 +147,22 @@ updates A's records. The fix keeps one ID in the project data, so that it travel
 
 **PR 2 (M). Import schemes and export profiles as library items.** `Integration::import_schemes` and
 `Integration::export_profiles` become the library kinds `import_scheme` and `export_profile` (`storage/library.rs`
-`KINDS`, files under `schemes/import` and `schemes/export` as `storage.md` places them), with the levels of library
-items (company, project) and the sync of 3.8. A folder of the layout before keeps them in the project data and moves
-them on the next save, as the labeling schemes did (folder layout 11). The commands `set_import_scheme`,
+`KINDS`, keyed by name, files under `library/general/<kind>/` as every kind, taken out of `integration/import_schemes`
+and `integration/export_profiles` of the index; not `schemes/import` and `schemes/export` as `storage.md` first
+placed them), with the levels of library items (company, project) and the sync of 3.8. A folder of the layout before
+keeps them in the project data and moves them on the next save, as the labeling schemes did (folder layout 11); a
+new folder layout and archive version. The commands `set_import_scheme`,
 `list_import_schemes`, `remove_import_scheme` and those of the export profiles stay and write the library item;
 `import_into` and `export` find a scheme or profile of the company library too. Test: a scheme of the company library
 is used in a second project, a project file with schemes in `Integration` opens and moves them.
 
 **PR 3 (S). Import conversions in the format language.** The conversion of a field of an import scheme is a
-`format_lang` expression over `value` (`upper(trim(value))`, `"X" + value`, `replace(value, "a", "b")`) instead of
-the pipe steps of PR 4a (`trim|upper|prefix:X`). A scheme with pipe steps is converted once when it is read
-(`trim` → `trim(value)`, `prefix:X` → `"X" + value`, `strip:X` and `replace:a=b` → `replace(...)`), so files of
-older versions open unchanged in their result. The preview's scheme editor shows an expression with its error, as
+`format_lang` expression over `value` (`upper(trim(value))`, `"X" & value`, `regex_replace(value, "a", "b")`)
+instead of the pipe steps of PR 4a (`trim|upper|prefix:X`). A scheme with pipe steps is converted once when it is
+read (`trim` → `trim(value)`, `prefix:X` → `if starts_with(value, "X") { value } else { "X" & value }`, `suffix:X`
+alike with `ends_with`, `strip:X` → `part(...)` behind `starts_with`, `replace:a=b` → `regex_replace` with `a`
+escaped; `replace` of the format language maps through a replacement table), so files of older versions open
+unchanged in their result. The preview's scheme editor shows an expression with its error, as
 other format-language fields do. Test: each pipe step gives the same value as its expression; a wrong expression is
 reported in the column status, not applied.
 
