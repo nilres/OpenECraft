@@ -77,7 +77,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   comme inclus). Elle prend les articles des appareils dans le relevé des articles, une
   ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
   d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
-  lui-même par ses ensembles.
+  lui-même par ses ensembles. Les fichiers XML EPLAN et EDZ donnent les composants à partir
+  de `<assemblyposition>` et `<moduleposition>` (`count`) ; l'export XML EPLAN les écrit
+  comme `<assemblyposition>`.
 - **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
   *Portail de données*, `variant_of` dans les données de l'article). Il n'enregistre que ce
   qui diffère : chaque champ qu'il laisse vide, à zéro ou sans entrée prend à la lecture la
@@ -89,6 +91,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   (ou la première, si aucune n'est 1) garde le numéro d'article, une autre sans numéro propre
   est numérotée `<numéro d'article>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …), une avec son
   propre `P_ARTICLE_PARTNR` garde celui-ci.
+  L'export XML EPLAN écrit chaque article comme un `<part>` à part, une variante d'article
+  complète, avec ses positions d'accessoires, de sorte que les articles importés se relisent
+  tels qu'ils étaient.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

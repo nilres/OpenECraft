@@ -432,6 +432,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Gentag adgangskoden
 Replace the roles and grants with those of the file?	Vil du erstatte rollerne og tildelingerne med dem fra filen?
 Replaced by {}	Erstattet af {}
+Required accessories: {}	Påkrævet tilbehør: {}
 Resistors	Modstande
 Restore from a file	Gendan fra en fil
 Return flushing filters, all-autom.	Returskyllefiltre, fuldautomatiske

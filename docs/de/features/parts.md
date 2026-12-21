@@ -73,7 +73,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   enthalten). Sie nimmt die Artikel der Betriebsmittel aus der Artikelaufstellung, eine Zeile
   je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
   einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
-  Baugruppen selbst enthält.
+  Baugruppen selbst enthält. EPLAN-XML- und EDZ-Dateien liefern die Komponenten aus
+  `<assemblyposition>` und `<moduleposition>` (`count`); der EPLAN-XML-Export schreibt sie
+  als `<assemblyposition>`.
 - **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
   Registerkarte *Data Portal*, `variant_of` in den Artikeldaten). Er speichert nur, was
   abweicht: Jedes Feld, das er leer, auf null oder ohne Einträge lässt, übernimmt beim Lesen
@@ -85,6 +87,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   erste, wenn keine 1 ist) behält die Artikelnummer, eine weitere ohne eigene Artikelnummer
   wird `<Artikelnummer>-V<P_ARTICLE_VARIANT>` nummeriert (`-V2`, `-V3`, …), eine mit eigener
   `P_ARTICLE_PARTNR` behält diese.
+  Der EPLAN-XML-Export schreibt jeden Artikel als eigenen `<part>`, eine Artikelvariante
+  vollständig, mit seinen Zubehörpositionen, sodass importierte Artikel so zurückgelesen
+  werden, wie sie waren.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab

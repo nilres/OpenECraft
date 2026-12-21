@@ -432,6 +432,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Powtórz hasło
 Replace the roles and grants with those of the file?	Zastąpić role i przydziały tymi z pliku?
 Replaced by {}	Zastąpiony przez {}
+Required accessories: {}	Wymagane akcesoria: {}
 Resistors	Rezystory
 Restore from a file	Przywróć z pliku
 Return flushing filters, all-autom.	Filtry płukane wstecznie, w pełni automatyczne
