@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Okänt format {}: ange oec, oecp eller
 Unknown letter code scheme: {}	Okänt schema för bokstavskoder: {}
 Unknown pane: {}	Okänd panel: {}
 Unknown plugin: {}	Okänt plugin: {}
+Unknown role: {}	Okänd roll: {}
 Unknown structure template: {}	Okänd strukturmall: {}
 Unknown template {}: give a built-in one ({}) or a project file	Okänd mall {}: ange en inbyggd ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Okänt värde för {}: {} (möjliga: {})

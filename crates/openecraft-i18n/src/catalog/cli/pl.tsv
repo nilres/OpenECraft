@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Nieznany format {}: podaj oec, oecp lu
 Unknown letter code scheme: {}	Nieznany system kodów literowych: {}
 Unknown pane: {}	Nieznany panel: {}
 Unknown plugin: {}	Nieznana wtyczka: {}
+Unknown role: {}	Nieznana rola: {}
 Unknown structure template: {}	Nieznany szablon struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Nieznany szablon {}: podaj wbudowany ({}) lub plik projektu
 Unknown {}: {} (possible: {})	Nieznana wartość {}: {} (możliwe: {})

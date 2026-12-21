@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Neznámý formát {}: zadejte oec, oec
 Unknown letter code scheme: {}	Neznámý systém písmenných kódů: {}
 Unknown pane: {}	Neznámý panel: {}
 Unknown plugin: {}	Neznámý plugin: {}
+Unknown role: {}	Neznámá role: {}
 Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor
 Unknown {}: {} (possible: {})	Neznámá hodnota pro {}: {} (možné: {})

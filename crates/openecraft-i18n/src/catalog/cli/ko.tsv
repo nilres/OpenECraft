@@ -305,6 +305,7 @@ Unknown format {}: give oec, oecp or oecz	알 수 없는 형식 {}: oec, oecp �
 Unknown letter code scheme: {}	알 수 없는 문자 코드 스키마: {}
 Unknown pane: {}	알 수 없는 창: {}
 Unknown plugin: {}	알 수 없는 플러그인: {}
+Unknown role: {}	알 수 없는 역할: {}
 Unknown structure template: {}	알 수 없는 구조 템플릿: {}
 Unknown template {}: give a built-in one ({}) or a project file	알 수 없는 템플릿 {}: 기본 제공 템플릿({}) 또는 프로젝트 파일을 지정하십시오
 Unknown {}: {} (possible: {})	알 수 없는 {}: {}(가능한 값: {})

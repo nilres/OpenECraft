@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Onbekende indeling {}: geef oec, oecp 
 Unknown letter code scheme: {}	Onbekend lettercodeschema: {}
 Unknown pane: {}	Onbekend paneel: {}
 Unknown plugin: {}	Onbekende plugin: {}
+Unknown role: {}	Onbekende rol: {}
 Unknown structure template: {}	Onbekende structuursjabloon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Onbekende sjabloon {}: geef een ingebouwde ({}) of een projectbestand op
 Unknown {}: {} (possible: {})	Onbekend voor {}: {} (mogelijk: {})

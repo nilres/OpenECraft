@@ -325,6 +325,7 @@ Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oe
 Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
 Unknown pane: {}	Ismeretlen panel: {}
 Unknown plugin: {}	Ismeretlen bővítmény: {}
+Unknown role: {}	Ismeretlen szerepkör: {}
 Unknown structure template: {}	Ismeretlen struktúrasablon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ismeretlen sablon: {}; adjon meg egy beépítettet ({}) vagy egy projektfájlt
 Unknown {}: {} (possible: {})	Ismeretlen {}: {} (lehetséges: {})

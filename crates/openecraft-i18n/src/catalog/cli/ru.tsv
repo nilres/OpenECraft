@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Неизвестный формат {}
 Unknown letter code scheme: {}	Неизвестная система буквенных кодов: {}
 Unknown pane: {}	Неизвестная панель: {}
 Unknown plugin: {}	Неизвестный плагин: {}
+Unknown role: {}	Неизвестная роль: {}
 Unknown structure template: {}	Неизвестный шаблон структуры: {}
 Unknown template {}: give a built-in one ({}) or a project file	Неизвестный шаблон {}: укажите встроенный ({}) или файл проекта
 Unknown {}: {} (possible: {})	Неизвестное значение {}: {} (допустимо: {})

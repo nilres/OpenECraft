@@ -394,6 +394,7 @@ Unknown letter code scheme: {}	Tuntematon kirjaintunnusskeema: {}
 Unknown library: {}	Tuntematon kirjasto: {}
 Unknown pane: {}	Tuntematon ruutu: {}
 Unknown plugin: {}	Tuntematon laajennus: {}
+Unknown role: {}	Tuntematon rooli: {}
 Unknown structure template: {}	Tuntematon rakennemalli: {}
 Unknown template {}: give a built-in one ({}) or a project file	Tuntematon malli {}: anna sisäänrakennettu malli ({}) tai projektitiedosto
 Unknown {}: {} (possible: {})	Tuntematon {}: {} (mahdolliset: {})

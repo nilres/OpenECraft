@@ -305,6 +305,7 @@ Unknown format {}: give oec, oecp or oecz	不明な形式 {}: oec、oecp、oecz 
 Unknown letter code scheme: {}	不明な英字コードスキーム: {}
 Unknown pane: {}	不明なペイン: {}
 Unknown plugin: {}	不明なプラグイン: {}
+Unknown role: {}	不明なロール: {}
 Unknown structure template: {}	不明な構造テンプレート: {}
 Unknown template {}: give a built-in one ({}) or a project file	不明なテンプレート {}: 組み込みのもの ({}) かプロジェクトファイルを指定してください
 Unknown {}: {} (possible: {})	不明な {}: {} (使用可能: {})

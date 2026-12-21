@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Ukendt format {}: angiv oec, oecp elle
 Unknown letter code scheme: {}	Ukendt skema for bogstavkoder: {}
 Unknown pane: {}	Ukendt panel: {}
 Unknown plugin: {}	Ukendt plugin: {}
+Unknown role: {}	Ukendt rolle: {}
 Unknown structure template: {}	Ukendt strukturskabelon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ukendt skabelon {}: angiv en indbygget ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Ukendt {}: {} (mulige: {})

@@ -324,6 +324,7 @@ Unknown format {}: give oec, oecp or oecz	Bilinmeyen biçim {}: oec, oecp veya o
 Unknown letter code scheme: {}	Bilinmeyen harf kodu düzeni: {}
 Unknown pane: {}	Bilinmeyen panel: {}
 Unknown plugin: {}	Bilinmeyen eklenti: {}
+Unknown role: {}	Bilinmeyen rol: {}
 Unknown structure template: {}	Bilinmeyen yapı şablonu: {}
 Unknown template {}: give a built-in one ({}) or a project file	Bilinmeyen şablon {}: yerleşik bir şablon ({}) veya bir proje dosyası belirtin
 Unknown {}: {} (possible: {})	Bilinmeyen {}: {} (olası: {})
