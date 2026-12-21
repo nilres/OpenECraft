@@ -13,6 +13,7 @@ pub enum Outcome {
     /// The pages went to the system (the spooling may still run).
     Started,
     /// The user closed the dialog without printing.
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
     Cancelled,
     /// The system has no print dialog for the app (why).
     #[cfg_attr(target_os = "windows", allow(dead_code))]
