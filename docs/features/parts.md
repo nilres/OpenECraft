@@ -45,8 +45,10 @@ used, so a large database opens quickly.
   the setting `project.skip_required_accessories` is on, and the check
   `required_accessories` reports a device that lacks it. Command line / MCP:
   `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
-  `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`; BMEcat
+  references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
+  `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory
+  list gives its parts, required when it is inserted complete).
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
@@ -68,7 +70,9 @@ used, so a large database opens quickly.
   empty, at zero or without entries takes the value of its base part when the part is
   read, along a chain of variants. A field cannot be set back to empty by a variant.
   Selecting a variant brings its base into the project; the check `variant_cycle`
-  reports a part that is a variant of itself.
+  reports a part that is a variant of itself. CSV column `Variant of`; in EPLAN XML and
+  EDZ files the further variants of a part (`P_ARTICLE_VARIANT` 2, 3, …) become variants
+  of its first, numbered `<part number>-V2`, `-V3`, ….
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the

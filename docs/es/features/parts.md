@@ -55,8 +55,10 @@ rápido.
   `required_accessories` informa de un dispositivo al que le falta. Línea
   de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
-  `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
-  `P_ARTICLE_ISACCESSORY`.
+  `Fits`, `Required accessories`; referencias BMEcat de los tipos `accessories` y
+  `base_product`; XML de EPLAN y EDZ `P_ARTICLE_ISACCESSORY` y `<accessoryposition>`
+  (`necessary`: obligatorio; una lista de accesorios da sus artículos, obligatorios cuando
+  se inserta completa).
 - **Enlaces** a las páginas y archivos del fabricante (pestaña *Enlaces*): la hoja de
   datos y una lista de enlaces, cada uno con su tipo (página del producto, hoja de
   datos, manual, certificado, dibujo, modelo 3D, datos EPLAN (EDZ), descripción del
@@ -80,7 +82,10 @@ rápido.
   cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
   base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
   campo. Elegir una variante trae su artículo base al proyecto; la comprobación
-  `variant_cycle` informa de un artículo que es una variante de sí mismo.
+  `variant_cycle` informa de un artículo que es una variante de sí mismo. Columna CSV
+  `Variant of`; en los archivos XML de EPLAN y EDZ, las variantes siguientes de un artículo
+  (`P_ARTICLE_VARIANT` 2, 3, …) pasan a ser variantes de la primera, numeradas
+  `<número de artículo>-V2`, `-V3`, ….
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

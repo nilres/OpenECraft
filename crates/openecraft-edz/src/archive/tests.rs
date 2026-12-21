@@ -153,6 +153,27 @@ fn without_manifest_the_files_belong_to_the_only_part() {
 }
 
 #[test]
+fn an_edz_file_gives_the_required_accessories_and_the_variants_of_its_parts() {
+    let part = r#"<partsmanagement>
+ <part P_ARTICLE_PARTNR="SIE.3RT2015" P_ARTICLE_DESCR1="Contactor" P_ARTICLE_MANUFACTURER="SIE">
+  <variant P_ARTICLE_VARIANT="1" P_ARTICLE_VOLTAGE="24 V DC">
+   <accessoryposition partnr="SIE.3RT2916-1BB00" necessary="1" pos="1"/>
+   <accessoryposition partnr="SIE.3RH2911-1HA11" necessary="0" pos="2"/>
+  </variant>
+  <variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V AC"/>
+ </part>
+</partsmanagement>"#;
+    let lists = r#"<partsmanagement><accessorylist P_PART_ACCESSORYLIST_NAME="SIE.SET" P_ARTICLEACCESSORYLIST_INSERT_COMPLETE="1"><accessorylistposition partnr="SIE.CLIP" pos="1"/></accessorylist></partsmanagement>"#;
+    let with_list = part.replace(r#"necessary="0" pos="2"/>"#, r#"necessary="0" pos="2"/><accessoryposition partnr="SIE.SET" necessary="1" pos="3"/>"#);
+    let edz = read(&archive(&[("items/partxml/p.part.xml", with_list.as_bytes()), ("items/partxml/lists.xml", lists.as_bytes())])).unwrap();
+    let k = &edz.parts[0];
+    assert_eq!(k.accessories, ["SIE.3RT2916-1BB00", "SIE.3RH2911-1HA11", "SIE.CLIP"]);
+    assert_eq!(k.required_accessories, ["SIE.3RT2916-1BB00", "SIE.CLIP"], "the accessory list of another file of the archive");
+    let v = &edz.parts[1];
+    assert_eq!((v.number.as_str(), v.variant_of.as_str(), v.voltage.as_str(), v.description.as_str()), ("SIE.3RT2015-V2", "SIE.3RT2015", "230 V AC", ""));
+}
+
+#[test]
 fn archives_without_parts_and_other_files_are_refused() {
     assert!(read(&archive(&[("items/picture/logo.png", b"PNG")])).is_err());
     assert!(read(b"7z\xBC\xAF\x27\x1Cbroken").is_err());

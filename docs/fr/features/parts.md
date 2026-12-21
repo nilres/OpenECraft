@@ -55,8 +55,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
   `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
-  colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
-  `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
+  colonnes CSV `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` ;
+  références BMEcat des types `accessories` et `base_product` ; XML EPLAN et EDZ
+  `P_ARTICLE_ISACCESSORY` et `<accessoryposition>` (`necessary` : obligatoire ; une liste
+  d'accessoires donne ses articles, obligatoires quand elle est insérée complète).
 - **Liens** vers les pages et fichiers du fabricant (onglet *Liens*) : la fiche
   technique et une liste de liens, chacun avec son type (page produit, fiche technique,
   manuel, certificat, dessin, modèle 3D, données EPLAN (EDZ), description d'appareil
@@ -81,6 +83,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   valeur de son article de base, le long d'une chaîne de variantes. Une variante ne peut pas
   vider à nouveau un champ. Choisir une variante apporte son article de base dans le
   projet ; la vérification `variant_cycle` signale un article qui est une variante de lui-même.
+  Colonne CSV `Variant of` ; dans les fichiers XML EPLAN et EDZ, les variantes suivantes d'un
+  article (`P_ARTICLE_VARIANT` 2, 3, …) deviennent des variantes de sa première, numérotées
+  `<numéro d'article>-V2`, `-V3`, ….
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

@@ -583,19 +583,81 @@ fn collect<'a>(el: &'a Element, name: &str, out: &mut Vec<&'a Element>) {
     }
 }
 
-/// The parts of an EPLAN parts XML file; a part with variants gives one part per
-/// variant with its own part number.
+/// The part number this reader gives variant `variant` of part `partnr`: the part's own number for
+/// its first variant (`1` or none), `{partnr}-V{variant}` for a further one. EPLAN writes the part
+/// number on the `<part>` only and tells its variants apart by `P_ARTICLE_VARIANT`; an accessory
+/// names its part by both (`<accessoryposition partnr variant>`).
+pub fn variant_number(partnr: &str, variant: &str) -> String {
+    match variant.trim() {
+        "" | "1" => partnr.to_string(),
+        v => format!("{partnr}-V{v}"),
+    }
+}
+
+/// A yes of an EPLAN Bool attribute.
+fn flag(v: Option<&str>) -> bool {
+    v.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+}
+
+/// The children named `name`, in the order of their `pos`.
+fn by_pos<'a>(el: &'a Element, name: &'a str) -> Vec<&'a Element> {
+    let mut found: Vec<&Element> = el.all(name).collect();
+    found.sort_by(|a, b| num(attr(a, "pos")).total_cmp(&num(attr(b, "pos"))));
+    found
+}
+
+/// An accessory list (`<accessorylist>`): its accessories, and whether choosing it inserts them all
+/// (`P_ARTICLEACCESSORYLIST_INSERT_COMPLETE`).
+struct AccessoryList {
+    complete: bool,
+    numbers: Vec<String>,
+}
+
+fn accessory_list(el: &Element) -> AccessoryList {
+    let complete = flag(attr(el, "P_ARTICLEACCESSORYLIST_INSERT_COMPLETE").or_else(|| attr(el, "P_ARTICLE_ACCESSORYLIST_INSERT_COMPLETE")));
+    let numbers = by_pos(el, "accessorylistposition").into_iter().filter_map(|p| Some(variant_number(attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default()))).collect();
+    AccessoryList { complete, numbers }
+}
+
+/// The accessories of a part from its `<accessoryposition>`s (those of the variant, otherwise those
+/// of the part), in their order: a `necessary` one is a required accessory too. A position naming
+/// an accessory list of the documents gives the list's accessories, required when the position is
+/// necessary and the list is inserted complete.
+fn read_accessories(part: &mut Part, positions: &[&Element], lists: &HashMap<String, AccessoryList>) {
+    for p in positions {
+        let Some(number) = attr(p, "partnr").map(str::trim) else { continue };
+        let necessary = flag(attr(p, "necessary"));
+        let (numbers, required) = match lists.get(number) {
+            Some(list) => (list.numbers.clone(), necessary && list.complete),
+            None => (vec![variant_number(number, attr(p, "variant").unwrap_or_default())], necessary),
+        };
+        for n in numbers {
+            if required && !part.required_accessories.contains(&n) {
+                part.required_accessories.push(n.clone());
+            }
+            if !part.accessories.contains(&n) {
+                part.accessories.push(n);
+            }
+        }
+    }
+}
+
+/// The parts of an EPLAN parts XML file. A part with several variants gives one part per variant:
+/// the first with the part number, each further one a part variant of it
+/// ([`Part::variant_of`], [`variant_number`]) that keeps only what differs.
 pub fn from_eplan_xml(text: &str) -> Result<Vec<Part>, String> {
     from_eplan_documents(&[text])
 }
 
 /// The parts of several EPLAN parts XML documents (parts, connection point
-/// definitions, drilling patterns). Parts get the connection points and mounting holes
-/// they refer to (`P_ARTICLE_REF_TERMINAL_NAME`, `P_ARTICLE_REF_CONSTRUCTION_NAME`).
+/// definitions, drilling patterns, accessory lists). Parts get the connection points and mounting
+/// holes they refer to (`P_ARTICLE_REF_TERMINAL_NAME`, `P_ARTICLE_REF_CONSTRUCTION_NAME`) and
+/// their accessories ([`read_accessories`]).
 pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
     let roots = texts.iter().map(|t| xml::parse(t.trim_start_matches('\u{feff}'))).collect::<Result<Vec<_>, _>>()?;
     let mut terminals = HashMap::new();
     let mut constructions = HashMap::new();
+    let mut lists = HashMap::new();
     let mut parts = Vec::new();
     for root in &roots {
         let mut found = Vec::new();
@@ -608,13 +670,33 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
         for c in found {
             constructions.insert(attr(c, "P_PART_CONSTRUCTION_NAME").unwrap_or_default().to_string(), drill_holes(c));
         }
+        let mut found = Vec::new();
+        collect(root, "accessorylist", &mut found);
+        for l in found {
+            if let Some(name) = attr(l, "P_PART_ACCESSORYLIST_NAME") {
+                lists.insert(name.trim().to_string(), accessory_list(l));
+            }
+        }
     }
     for root in &roots {
         let mut elements = Vec::new();
         collect(root, "part", &mut elements);
         for el in elements {
-            let variants: Vec<&Element> = el.all("variant").collect();
-            let read: Vec<Part> = if variants.is_empty() { part_of(el, None).into_iter().collect() } else { variants.into_iter().filter_map(|v| part_of(el, Some(v))).collect() };
+            let variants: Vec<Option<&Element>> = el.all("variant").map(Some).collect();
+            let variants = if variants.is_empty() { vec![None] } else { variants };
+            let mut read: Vec<Part> = Vec::new();
+            for (i, v) in variants.into_iter().enumerate() {
+                let Some(mut part) = part_of(el, v) else { continue };
+                // A further variant without a number of its own (EPLAN writes it on the part only).
+                if i > 0 && v.is_some_and(|v| attr(v, "P_ARTICLE_PARTNR").is_none()) {
+                    let id = v.and_then(|v| attr(v, "P_ARTICLE_VARIANT")).map(str::to_string).unwrap_or_else(|| (i + 1).to_string());
+                    part.number = format!("{}-V{}", part.number, id.trim());
+                }
+                let own: Vec<&Element> = v.map(|v| by_pos(v, "accessoryposition")).unwrap_or_default();
+                let positions = if own.is_empty() { by_pos(el, "accessoryposition") } else { own };
+                read_accessories(&mut part, &positions, &lists);
+                read.push(part);
+            }
             let points = attr(el, "P_ARTICLE_REF_TERMINAL_NAME").and_then(|n| terminals.get(n));
             let own = attr(el, "P_ARTICLE_REF_CONSTRUCTION_NAME");
             let holes = own.and_then(|n| constructions.get(n));
@@ -624,6 +706,7 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
             let positions: Vec<&Element> = el.all("constructionPosition").collect();
             let offset = positions.iter().find(|c| position_name(c).is_none_or(|n| Some(n) == own)).map(|c| offset_of(c)).unwrap_or_default();
             let further: Vec<(&str, [f32; 2])> = positions.iter().filter_map(|c| Some((position_name(c).filter(|n| Some(*n) != own)?, offset_of(c)))).collect();
+            let start = parts.len();
             for mut part in read {
                 if let Some(points) = points {
                     part.connection_points = connection_points(points, part.height);
@@ -662,6 +745,12 @@ pub fn from_eplan_documents(texts: &[&str]) -> Result<Vec<Part>, String> {
                     }
                 }
                 parts.push(part);
+            }
+            // The further variants keep only what differs from the first.
+            if let Some((first, rest)) = parts[start..].split_first_mut() {
+                for part in rest {
+                    *part = crate::variant::sparse(first, part);
+                }
             }
         }
     }

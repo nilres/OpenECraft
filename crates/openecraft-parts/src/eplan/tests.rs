@@ -64,6 +64,7 @@ fn parts_and_variants_are_read() {
     assert_eq!(parts[1].number, "PXC.UT2,5-BU");
     assert_eq!(parts[1].description, "Feed-through terminal, blue");
     assert_eq!(parts[2].description, "Feed-through terminal", "variants take what they do not set from the part");
+    assert_eq!((parts[1].variant_of.as_str(), parts[2].variant_of.as_str()), ("", "PXC.UT2,5-BU"), "the further variant is one of the first");
     assert!(from_eplan_xml("<partsmanagement/>").is_err());
     // The generic import recognises the format.
     assert_eq!(crate::import(SAMPLE).unwrap().len(), 3);
@@ -427,4 +428,58 @@ fn a_circuit_breaker_of_contacts_without_a_function_is_a_breaker_of_its_poles() 
     // A pin 0 written twice has no odd number before it.
     assert_eq!(part("0&#10;0").0, FnKind::Generic);
     assert_eq!(part("1&#10;0&#10;1&#10;2").0, FnKind::Generic);
+}
+
+const VARIANTS: &str = r#"<partsmanagement>
+ <accessorylist P_PART_ACCESSORYLIST_NAME="ACME.SET" P_ARTICLEACCESSORYLIST_INSERT_COMPLETE="1">
+  <accessorylistposition partnr="ACME.CLIP" pos="2"/>
+  <accessorylistposition partnr="ACME.LABEL" variant="2" pos="1"/>
+ </accessorylist>
+ <accessorylist P_PART_ACCESSORYLIST_NAME="ACME.CHOICE">
+  <accessorylistposition partnr="ACME.BLUE" pos="1"/>
+ </accessorylist>
+ <part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_DESCR1="Contactor" P_ARTICLE_WIDTH="45">
+  <accessoryposition partnr="ACME.SUP" necessary="1" pos="1"/>
+  <variant P_ARTICLE_VARIANT="1" P_ARTICLE_VOLTAGE="24 V">
+   <accessoryposition partnr="ACME.AUX" necessary="0" pos="3"/>
+   <accessoryposition partnr="ACME.SUP" variant="1" necessary="1" pos="1"/>
+   <accessoryposition partnr="ACME.SET" necessary="1" pos="4"/>
+   <accessoryposition partnr="ACME.CHOICE" necessary="1" pos="5"/>
+   <accessoryposition partnr="ACME.AUX" variant="2" necessary="true" pos="2"/>
+  </variant>
+  <variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V" />
+ </part>
+</partsmanagement>"#;
+
+#[test]
+fn variants_of_one_part_number_become_part_variants() {
+    let parts = from_eplan_xml(VARIANTS).unwrap();
+    let numbers: Vec<&str> = parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["ACME.K1", "ACME.K1-V2"], "EPLAN writes the part number on the part only");
+    let (first, second) = (&parts[0], &parts[1]);
+    assert_eq!((first.variant_of.as_str(), first.description.as_str(), first.voltage.as_str()), ("", "Contactor", "24 V"));
+    // The further variant keeps only what differs and takes the rest from the first.
+    assert_eq!((second.variant_of.as_str(), second.voltage.as_str(), second.description.as_str(), second.width), ("ACME.K1", "230 V", "", 0.0));
+    let resolved = crate::variant::resolve(second, &|n| parts.iter().find(|p| p.number == n));
+    assert_eq!((resolved.description.as_str(), resolved.manufacturer.as_str(), resolved.width, resolved.voltage.as_str()), ("Contactor", "ACME", 45.0, "230 V"));
+    assert_eq!(variant_number("ACME.K1", "1"), "ACME.K1");
+    assert_eq!(variant_number("ACME.K1", ""), "ACME.K1");
+    assert_eq!(variant_number("ACME.K1", "2"), "ACME.K1-V2");
+}
+
+#[test]
+fn accessories_are_read_with_their_required_flag() {
+    let parts = from_eplan_xml(VARIANTS).unwrap();
+    let k1 = &parts[0];
+    // In the order of their positions; an accessory names a variant of its part, a list gives its parts.
+    assert_eq!(k1.accessories, ["ACME.SUP", "ACME.AUX-V2", "ACME.AUX", "ACME.LABEL-V2", "ACME.CLIP", "ACME.BLUE"]);
+    // Necessary ones are required; a list only when it is inserted complete.
+    assert_eq!(k1.required_accessories, ["ACME.SUP", "ACME.AUX-V2", "ACME.LABEL-V2", "ACME.CLIP"]);
+    // A variant without positions of its own takes those of the part, and keeps them only as it
+    // differs from the first variant.
+    let alone = from_eplan_xml(r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K2"><accessoryposition partnr="ACME.SUP" necessary="1" pos="1"/><variant P_ARTICLE_VARIANT="1"/></part></partsmanagement>"#).unwrap();
+    assert_eq!((alone[0].accessories.clone(), alone[0].required_accessories.clone()), (vec!["ACME.SUP".to_string()], vec!["ACME.SUP".to_string()]));
+    assert_eq!((parts[1].accessories.clone(), parts[1].required_accessories.clone()), (vec!["ACME.SUP".to_string()], vec!["ACME.SUP".to_string()]));
+    // Parts without positions have no accessories.
+    assert!(from_eplan_xml(SAMPLE).unwrap().iter().all(|p| p.accessories.is_empty() && p.required_accessories.is_empty()));
 }

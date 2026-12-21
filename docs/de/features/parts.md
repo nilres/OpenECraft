@@ -52,8 +52,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
   Befehlszeile / MCP:
   `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
-  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
-  `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
+  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`;
+  BMEcat-Referenzen der Arten `accessories` und `base_product`; EPLAN-XML und EDZ
+  `P_ARTICLE_ISACCESSORY` und `<accessoryposition>` (`necessary`: erforderlich; eine
+  Zubehörliste gibt ihre Artikel, erforderlich, wenn sie komplett eingefügt wird).
 - **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
   eine Liste von Links, jeder mit seiner Art (Produktseite, Datenblatt, Handbuch,
   Zertifikat, Zeichnung, 3D-Modell, EPLAN-Daten (EDZ), Gerätebeschreibung (GSD, ESI),
@@ -77,6 +79,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   den Wert seines Basisartikels, entlang einer Kette von Varianten. Eine Variante kann ein
   Feld nicht wieder leeren. Die Auswahl einer Variante bringt ihren Basisartikel ins
   Projekt; die Prüfung `variant_cycle` meldet einen Artikel, der eine Variante seiner selbst ist.
+  CSV-Spalte `Variant of`; in EPLAN-XML- und EDZ-Dateien werden die weiteren Varianten eines
+  Artikels (`P_ARTICLE_VARIANT` 2, 3, …) Varianten seiner ersten, nummeriert
+  `<Artikelnummer>-V2`, `-V3`, ….
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
