@@ -28,7 +28,7 @@ openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, 
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
 openecraft-session ─► openecraft-remote (project server link, start-up projects) ─► openecraft-panes (panes, dialogs and tools outside App) ─► editor
-openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
+openecraft-auth (parts) ─► parts-server (core, parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
 openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for agents, MCP) ─► editor, cli
@@ -298,8 +298,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions and revision styles, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 17, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes and export profiles, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 20, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 12, versions 1 to 11 still read; the files of
    a commit take their places as one step of the save journal `store/fold`

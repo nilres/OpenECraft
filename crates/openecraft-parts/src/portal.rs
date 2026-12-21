@@ -523,9 +523,9 @@ pub fn search_attributes(part: &Part, has: Has) -> Vec<(String, String)> {
 }
 
 /// The product series of a type number, in upper case: its first word (up to a space,
-/// `-`, `/`, `.` or a bracket), of a Siemens order number (`3RT2015-1BB41`) the first
-/// five characters (`3RT20`), of a longer code its first letters and number
+/// `-`, `/`, `.` or a bracket), of a longer code its first letters and number
 /// (`CL09D400MWJ` → `CL09`) or first number and letters (`140DAI35300` → `140DAI`).
+/// No rule of one manufacturer (#756): a part's own Series line names its series exactly.
 pub fn series(type_number: &str) -> Option<String> {
     let word: String = type_number
         .trim()
@@ -537,10 +537,6 @@ pub fn series(type_number: &str) -> Option<String> {
     let chars: Vec<char> = word.chars().collect();
     if chars.is_empty() {
         return None;
-    }
-    let siemens = chars.len() >= 7 && chars[0].is_ascii_digit() && chars[1].is_ascii_alphabetic() && chars[2].is_ascii_alphabetic() && chars[3..7].iter().all(char::is_ascii_digit);
-    if siemens {
-        return Some(chars[..5].iter().collect());
     }
     if chars.len() <= 6 {
         return Some(word);
