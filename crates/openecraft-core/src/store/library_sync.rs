@@ -18,6 +18,7 @@
 //!
 //! An item the project pinned at its revision (`Standards::revision_pins`, roadmap 3.8) is
 //! never replaced or removed by a sync: its row is [`Case::Pinned`] whatever the source holds.
+//! A master library the project follows has its rows [`Row::followed`] taken without asking.
 
 use crate::fsys::FileSystem;
 use crate::model::Project;
@@ -140,6 +141,13 @@ impl Row {
     /// The name `take` gives the row: `<kind>:<key>`.
     pub fn name(&self) -> String {
         format!("{}:{}", self.kind, self.key)
+    }
+
+    /// Taken without asking when the project follows the source (roadmap 3.8: a master library in
+    /// the follow mode *apply*): only an item newer in the source that is taken by default, never a
+    /// new one, one the user decides, a newer project copy or a pinned item.
+    pub fn followed(&self) -> bool {
+        self.case == Case::SourceNewer && self.by_default
     }
 
     /// The ID the item has in the project after a take: the project's (matched by key), else the source's.
@@ -432,16 +440,22 @@ pub fn folder_of(fs: &dyn FileSystem, path: &Path) -> Result<std::path::PathBuf,
 pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &Path) -> Result<(std::path::PathBuf, Side, Side), String> {
     let source_dir = folder_of(fs, source)?;
     let theirs = side_of(fs, &source_dir)?;
+    Ok((source_dir, our_side(fs, prj, folder)?, theirs))
+}
+
+/// The project's side of a sync: the items as the project `prj` holds them now, not as its folder
+/// was last written, with the history of the folder `folder` (none: not in one) and its pins. Made
+/// again after a take without reading the source again ([`sides`]).
+pub fn our_side(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>) -> Result<Side, String> {
     let mut ours = match folder {
         Some(dir) => side_of(fs, dir)?,
         None => Side::default(),
     };
-    // The items as the project holds them now, not as its folder was last written.
     let files = library::files(prj)?;
     ours.items = library::items_of(&files)?.items;
     ours.files = files.into_iter().filter(|(rel, _)| library::is_file(rel)).collect();
     ours.pinned = prj.standards.revision_pins.iter().flat_map(|(kind, ids)| ids.iter().map(move |id| (kind.clone(), id.clone()))).collect();
-    Ok((source_dir, ours, theirs))
+    Ok(ours)
 }
 
 /// What a sync gives the tool: its answer and, unless it was a dry run or nothing is taken,
@@ -500,6 +514,35 @@ pub fn sync_json(plan: &SyncPlan, source: &Path, dry_run: bool, chosen: &dyn Fn(
         "kept": plan.rows.iter().filter(|r| r.case != Case::Same).count() - taken,
         "notes": notes,
     })
+}
+
+/// The items of `kinds` of the company library, the master library of General
+/// (`Standards::master`, a project folder or library folder), read from its library files as an
+/// open reads them; none when the project has no master library. Only the folders of these kinds are
+/// read.
+pub fn company_items(fs: &dyn FileSystem, prj: &Project, kinds: &[&str]) -> Result<Option<Project>, String> {
+    let Some(master) = prj.standards.master(crate::model::standards::GENERAL) else { return Ok(None) };
+    let dir = folder_of(fs, Path::new(master))?;
+    let base = dir.join(library::DIR).join(library::STANDARD);
+    let mut files = Files::new();
+    for kind in kinds {
+        let at = format!("{}/{}", library::DIR, library::STANDARD);
+        for entry in fs.list(&base.join(kind)).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir) {
+            let rel = format!("{at}/{kind}/{}", entry.path.file_name().map(|n| n.to_string_lossy()).unwrap_or_default());
+            if library::is_file(&rel) {
+                files.insert(rel, fs.read(&entry.path).map_err(|e| tr_fmt!("Cannot read {}: {}", entry.path.display(), openecraft_i18n::io_error(&e)))?);
+            }
+        }
+        if let Ok(order) = fs.read(&base.join(format!("{kind}.order.json"))) {
+            files.insert(format!("{at}/{kind}.order.json"), order);
+        }
+    }
+    let kinds: BTreeSet<String> = kinds.iter().map(|k| k.to_string()).collect();
+    library::with_files(&Project::default(), &kinds, |library| {
+        library.extend(files);
+        Ok(())
+    })
+    .map(Some)
 }
 
 #[cfg(test)]

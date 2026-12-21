@@ -468,6 +468,7 @@ Choose file…	Wybierz plik…
 Choose image…	Wybierz obraz…
 Choose pages	Wybierz strony
 Choose the building.	Wybierz budynek.
+Choose the symbol to draw instead	Wybierz symbol rysowany zamiast niego
 Chooses the pages whose structure starts with this	Wybiera strony, których struktura zaczyna się od tego
 Circle	Okrąg
 Circuits of a generic manifold	Obiegi rozdzielacza ogólnego
@@ -1537,7 +1538,6 @@ Logo on the cover page	Logo na stronie tytułowej
 Longer values are drawn smaller (0 = no limit)	Dłuższe wartości są rysowane mniejsze (0 = bez ograniczenia)
 Looking for updates…	Szukanie aktualizacji…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Szuka nowej wersji OpenECraft w serwisie GitHub; Ustawienia › Aktualizacje decydują, czy jest instalowana w tle
-Loop	Pętla
 Lower edge	Dolna krawędź
 Lowered	Opuszczona
 Lowest fault current	Najmniejszy prąd zwarcia
@@ -3748,6 +3748,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} z {} przewodów
 {} of {} wires assigned to cores of {}	Przypisano {} z {} przewodów do żył kabla {}
 {} of {} wires numbered	Ponumerowano {} z {} przewodów
+{} on generated pages were left as they are	Pozostawione bez zmian na generowanych stronach: {}
 {} on released pages were left as they are	Pozostawione bez zmian na wydanych stronach: {}
 {} on {}	{} na {}
 {} options switched	Przełączone opcje: {}

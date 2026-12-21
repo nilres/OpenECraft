@@ -1,15 +1,18 @@
 # English<TAB>Suomi – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' is not an identifying letter	'{}' ei ole tunnistekirjain
 (all)	(kaikki)
 (no entries)	(ei merkintöjä)
 (no structure)	(ei rakennetta)
 (none)	(ei mitään)
 (optional)	(valinnainen)
 --json needs a JSON object	--json vaatii JSON-objektin
+2D view	2D-näkymä
 3D	3D
 3D model	3D-malli
 3D routing	3D-reititys
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
+A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Valaisin lasketaan pelkästä valovirrastaan: anna sen osalle valonjako
 A motion named {} already exists	Liike nimeltä {} on jo olemassa
 A routing path needs {} points at least	Reitityspolku tarvitsee vähintään {} pistettä
@@ -21,6 +24,7 @@ Access token	Käyttöoikeustokeni
 Accessories	Tarvikkeet
 Accessory	Tarvike
 Actuated	Aktivoitu
+Actuator	Toimilaite
 Add	Lisää
 Add a PDF of all pages	Lisää kaikista sivuista PDF
 Add an item	Lisää kohta
@@ -32,6 +36,7 @@ Administrator	Järjestelmänvalvoja
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
 Angle	Kulma
+Applies to	Koskee kohdetta
 Apply	Käytä
 Approve	Hyväksy
 Approvers	Hyväksyjät
@@ -39,7 +44,9 @@ Archive	Arkisto
 Area	Alue
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
 Aspect	Aspekti
+Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
 At rest	Lepotilassa
+Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attribuuttitunnisteet tai tekstit paikkamerkkeineen: TAG={placeholder};… (attribuutit ilman paikkamerkkiä jätetään pois)
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu
@@ -48,6 +55,7 @@ Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
 Bill of materials	Osaluettelo
+Block of the drawing that holds the title block (default: the drawing itself)	Piirustuksen lohko, joka sisältää nimiön (oletus: itse piirustus)
 Bold	Lihavointi
 Bottom	Pohja
 Bottom with removable gland plate	Pohja irrotettavalla läpivientilevyllä
@@ -56,6 +64,8 @@ Breaking capacity	Katkaisukyky
 Breaking capacity of {} below the fault current at the origin	Kohteen {} katkaisukyky alle liittymiskohdan vikavirran
 Bridge	Silta
 Building	Rakennus
+Building (location, e.g. +B1)	Rakennus (sijainti, esim. +B1)
+Building entry	Taloliittymän sisäänvienti
 Buildings	Rakennukset
 Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
 Bundles	Niput
@@ -87,6 +97,7 @@ Change	Muutos
 Changing the data or the results afterwards takes the signature away.	Tietojen tai tulosten muuttaminen jälkikäteen poistaa allekirjoituksen.
 Channel	Kanava
 Characteristic	Ominaiskäyrä
+Charging points	Latauspisteet
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
@@ -143,6 +154,7 @@ Cores	Johtimet
 Corner	Kulma
 Cost of running closer than the segregation distance	Kustannus kulkemisesta erotteluetäisyyttä lähempänä
 Count	Lukumäärä
+Count once for the whole device or terminal strip	Laske kerran koko laitteelle tai riviliitinrimoille
 Cover sheet	Kansilehti
 Created by	Luonut
 Cross reference text	Ristiviittauksen teksti
@@ -193,6 +205,8 @@ Discard changes	Hylkää muutokset
 Discard the unsaved changes of {}?	Hylätäänkö kohteen {} tallentamattomat muutokset?
 Disconnector, main switch	Erotin, pääkytkin
 Display	Esitys
+Distribution	Jakelu
+Distribution board overview	Jakokeskuksen yleiskuva
 Document	Dokumentti
 Documentation	Dokumentaatio
 Documents	Dokumentit
@@ -205,7 +219,10 @@ Downloading {}…	Ladataan {}…
 Drag to turn the model	Käännä mallia vetämällä
 Drawing	Piirustus
 Drawings	Piirustukset
+Drilling pattern	Porauskuvio
+Drilling pattern {}	Porauskuvio {}
 EMC clearance	EMC-etäisyys
+EPLAN macro	EPLAN-makro
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
@@ -218,21 +235,26 @@ Emergency stop	Hätäpysäytys
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tyhjä: oletus. Anna muut arvot, jos standardin painos, jonka mukaan asennus tarkastetaan, poikkeaa.
 Enclosure	Kotelo
 Enclosures	Kotelot
+Endpoint	Päätepiste
 Engineering	Suunnittelu
 Enterprise integration	Yritysintegraatio
 Equipotential bonding	Potentiaalintasaus
 Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
+Exclude from bill of materials	Jätä pois osaluettelosta
 Export as CSV…	Vie CSV-muodossa…
 Export as JSON…	Vie JSON-muodossa…
 Export failed: {}	Vienti epäonnistui: {}
+Extension	Laajennus
 External (top)	Ulkoinen (ylhäällä)
 External loop impedance Ze (Ω)	Ulkoinen silmukkaimpedanssi Ze (Ω)
 Face	Pinta
 Failed	Epäonnistui
+Fan	Puhallin
 Fastening	Kiinnitys
 Favorites	Suosikit
+Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Läpivientiriviliittimet: riviliittimen molempien puolien johtimet saavat saman johdinnumeron yhteyksiä numeroitaessa
 Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
 File	Tiedosto
@@ -256,6 +278,7 @@ Frame	Kehys
 Frequency	Taajuus
 Frequency converter	Taajuusmuuttaja
 From	Mistä
+Front	Edestä
 Full page name	Sivun koko nimi
 Function	Toiminto
 Function (=)	Toiminto (=)
@@ -272,17 +295,21 @@ Gives up a subproject: its pages are unlocked again	Hylkää aliprojektin: sen s
 Gland plate	Läpivientilevy
 Glare rating	Häikäisyluku
 Graphics	Grafiikka
+Grid operator	Verkkoyhtiö
 Group	Ryhmä
 Group the pages by structure	Ryhmittele sivut rakenteen mukaan
 Groups	Ryhmät
 Harness	Johtosarja
 Harness data	Johtosarjan tiedot
 Harness tag, e.g. -WH1	Johtosarjan tunnus, esim. -WH1
+Harness tag, e.g. -WH1 (default: all harnesses)	Johtosarjan tunnus, esim. -WH1 (oletus: kaikki johtosarjat)
 Harness {} has no wires	Johtosarjassa {} ei ole johtoja
 Harnesses	Johtosarjat
+Heat pump	Lämpöpumppu
 Heating	Lämmitys
 Height	Korkeus
 Height above floor	Korkeus lattiasta
+Hide automatic wire and cable labels	Piilota automaattiset johdin- ja kaapelimerkinnät
 Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
 Hose no.	Letkunro
@@ -293,10 +320,12 @@ Identifying letter	Tunnuskirjain
 Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
+Images	Kuvat
 Import	Tuonti
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
 Incomplete	Keskeneräinen
+Infer panel rotation from part dimensions	Päättele keskuksen kiertokulma osan mitoista
 Input	Tulo
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
 Inspection and test report	Tarkastus- ja testauspöytäkirja
@@ -316,6 +345,9 @@ Integration	Integraatio
 Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
+Intersection	Leikkauspiste
+Invalid segment name: {}	Virheellinen segmentin nimi: {}
+Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
 Item ids (default: the whole page as a page macro)	Kohteiden tunnisteet (oletus: koko sivu sivumakrona)
@@ -347,6 +379,8 @@ Length	Pituus
 Letter-code class	Kirjaintunnuksen luokka
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Kirjaimet A:sta Z:aan, muut hyväksytyt tunnukset |-merkin jälkeen (QA|FC); tyhjä: symbolien kirjaimet
 Level	Pinnankorkeus
+Level {} has no floor plan	Kerroksella {} ei ole pohjapiirustusta
+Level: its name or number (1 = the lowest)	Kerros: nimi tai numero (1 = alin)
 Library items	Kirjaston kohteet
 Lifecycle	Elinkaari
 Light	Vaalea
@@ -356,8 +390,10 @@ Limit (%)	Raja (%)
 Limit of the glare rating	Häikäisyluvun raja
 Limits	Raja-arvot
 Line	Viiva
+Line types	Viivatyypit
 Linear motor	Lineaarimoottori
 Lines	Viivat
+Lines run in the zone	Johdot kulkevat asennusalueella
 Link	Linkki
 Linked	Linkitetty
 Links	Linkit
@@ -367,9 +403,11 @@ Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
 Location	Sijainti
 Location (+)	Sijainti (+)
+Location along the segment, 0 … 1	Sijainti osuudella, 0 … 1
 Locked	Lukittu
 Locked by {}	Lukinnut: {}
 Logo	Logo
+Loop	Piiri
 Loop impedance Zs (Ω)	Silmukkaimpedanssi Zs (Ω)
 Luminaires	Valaisimet
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Valaisimet ilman valonjakoa ja ilman valovirtaa pysyvät pimeinä: {}
@@ -378,6 +416,7 @@ MTTFd (years)	MTTFd (vuotta)
 Machine	Kone
 Macro name	Makron nimi
 Macro of the library (default: its only macro)	Kirjaston makro (oletus: sen ainoa makro)
+Macro placeholder values by name	Makron paikkamerkkien arvot nimen mukaan
 Main	Pää
 Main earthing busbar (device) it is connected to; empty: none	Päämaadoituskisko (laite), johon se on liitetty; tyhjä: ei mitään
 Main earthing terminal	Päämaadoituskisko
@@ -390,21 +429,27 @@ Markers	Merkinnät
 Marking	Merkinnät
 Match case	Sama kirjainkoko
 Material	Materiaali
+Material owner device tag	Materiaalin omistavan laitteen tunnus
 Measured at the origin	Mitattu liittymiskohdassa
 Median {} %	Mediaani {} %
 Medium	Väliaine
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
+Method	Menetelmä
 Metre	Metri
+Midpoint	Keskipiste
 Millimetre	Millimetri
+Miniature circuit breaker	Johdonsuojakatkaisija
 Minimum digits of the counter (leading zeros)	Laskurin vähimmäisnumeromäärä (etunollat)
 Missing parameter: {}	Puuttuva parametri: {}
 Missing value for --{}	Puuttuva arvo valitsimelle --{}
 Model import failed: {}	Mallin tuonti epäonnistui: {}
+Model view {}	Mallinäkymä {}
 Module	Moduuli
 Modules	Moduulit
 Modules in series	Moduulit sarjassa
 Modules side by side in a row	Moduulit vierekkäin rivissä
 Motor	Moottori
+Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor protection switch	Moottorinsuojakytkin
 Mounted	Asennettu
 Mounting	Asennus
@@ -421,6 +466,8 @@ Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
 Name of the template	Mallin nimi
+Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)
+Names changed because the target does not accept them: {}	Nimet muutettu, koska kohde ei hyväksy niitä: {}
 Net	Verkko
 Never	Ei koskaan
 New group	Uusi ryhmä
@@ -432,6 +479,7 @@ Next inspection	Seuraava tarkastus
 Next page	Seuraava sivu
 No	Ei
 No Vault item matches a part of the project	Mikään Vault-nimike ei vastaa projektin osaa
+No building named {}	Rakennusta nimeltä {} ei löydy
 No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
@@ -441,13 +489,18 @@ No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
 No escape route {}	Ei poistumisreittiä {}
+No export profile named {}	Vientiprofiilia nimeltä {} ei löydy
 No fixing {}	Ei kiinnitystä {}
 No furniture {}	Ei kalustetta {}
+No harness {}	Johtosarjaa {} ei löydy
+No import scheme named {}	Tuontimääritystä nimeltä {} ei löydy
 No item with id {}	Ei kohdetta tunnisteella {}
 No item {}	Ei kohdetta {}
 No items to save in {}	Ei tallennettavia kohteita kohteessa {}
 No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
 No layer {}	Ei tasoa {}
+No level {} in {}	Kerrosta {} ei löydy kohteesta {}
+No line type {}	Viivatyyppiä {} ei löydy
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
 No observer {}	Ei tarkkailijaa {}
@@ -470,6 +523,7 @@ No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment {}	Segmenttiä {} ei ole
+No socket outlet, switch or light {}	Pistorasiaa, kytkintä tai valaisinta {} ei löydy
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
 No such building	Ei tällaista rakennusta
@@ -498,11 +552,13 @@ Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
 Not a valid rule set file: {}	Ei kelvollinen sääntökokoelmatiedosto: {}
 Not applicable	Ei sovellu
+Not in the file	Ei tiedostossa
 Not in the schematic	Ei piirikaaviossa
 Not passed	Hylätty
 Not rated	Ei arvioitu
 Not signed	Ei allekirjoitettu
 Not tested	Ei testattu
+Not valid answers of the wizard: {}	Ohjatun toiminnon vastaukset eivät kelpaa: {}
 Note	Huomautus
 Notes	Huomautukset
 Number	Numero
@@ -553,6 +609,8 @@ Page templates	Sivumallit
 Page to put it under	Sivu, jonka alle se sijoitetaan
 Page type	Sivutyyppi
 Page {}	Sivu {}
+Page {} is a fixed page output from another project	Sivu {} on toisen projektin kiinteä tulostesivu
+Page {} is no report page	Sivu {} ei ole raporttisivu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
 Pages	Sivut
@@ -573,6 +631,7 @@ Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Hyväksytty
 Password	Salasana
+Perpendicular	Kohtisuora
 Phase sequence	Vaihejärjestys
 Phases	Vaiheet
 Phone	Puhelin
@@ -583,6 +642,7 @@ Pin	Nasta
 Pin layout: {}	Nastajärjestys: {}
 Pin side	Nastapuoli
 Place	Paikka
+Placed wire labels	Sijoitetut johdinmerkinnät
 Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
 Plate on stand-offs	Levy välitapeilla
@@ -657,6 +717,7 @@ Rear	Takaa
 Rear wall	Takaseinä
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
+Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Nimiön suorakulmio piirustusyksiköissä: x1,y1,x2,y2 (oletus: luetun alueen rajat)
 Rectangular	Suorakulmainen
 Redo	Tee uudelleen
 Reference drawings	Viitepiirustukset
@@ -666,6 +727,7 @@ Reflectance of the floor	Lattian heijastuskerroin
 Reflectance of the walls	Seinien heijastuskerroin
 Refresh	Päivitä
 Register entry	Rekisterimerkintä
+Regular expression a value has to match	Säännöllinen lauseke, jota arvon on vastattava
 Reject	Hylkää
 Relative humidity	Suhteellinen kosteus
 Relay	Rele
@@ -695,6 +757,7 @@ Reserve	Varaus
 Reset filter	Nollaa suodatin
 Resistor	Vastus
 Resolution	Erottelukyky
+Resolution of the scan in dots per inch	Skannauksen tarkkuus pisteinä tuumaa kohden (DPI)
 Responsible for the content	Sisällöstä vastaa
 Result	Tulos
 Reviewer	Tarkastaja
@@ -707,6 +770,7 @@ Role	Rooli
 Roof	Katto
 Room	Tila
 Room (location, e.g. +ROOM1); without: every room	Tila (sijainti, esim. +ROOM1); ilman: jokainen tila
+Room thermostat	Huonetermostaatti
 Rooms	Tilat
 Rotation	Kierto
 Round	Pyöreä
@@ -724,6 +788,7 @@ Saved catalog {}	Luettelo {} tallennettiin
 Saved user {}	Käyttäjä {} tallennettiin
 Saved {}	Tallennettu {}
 Scale	Mittakaava
+Scale of the drawing: 100 for 1:100	Piirustuksen mittakaava: 100 arvolle 1:100
 Scenarios	Skenaariot
 Schematic	Piirikaavio
 Screw	Ruuvi
@@ -732,11 +797,14 @@ Search parts	Hae osia
 Searching…	Haetaan…
 Section	Osio
 Segment	Osuus
+Segment {} already exists	Segmentti {} on jo olemassa
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
+Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
 Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
+Series	Sarja
 Server	Palvelin
 Service space	Huoltotila
 Settings	Asetukset
@@ -780,6 +848,7 @@ Standard	Standardi
 Standards	Standardit
 Start	Aloitus
 Started	Aloitettu
+Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now	Aloittaa uuden revision, jos muutos muokkaisi hyväksyttyjä sivuja: niiden lukitus avataan ja revisio säilyttää nykyisen tilan
 State	Tila
 Status	Tila
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
@@ -794,6 +863,7 @@ Summary	Yhteenveto
 Supplier	Toimittaja
 Supply	Syöttö
 Supply system	Syöttöverkko
+Surge arrester	Ylijännitesuoja
 Swing frame	Kääntökehys
 Symbol	Symboli
 Symbol key	Symbolin avain
@@ -805,6 +875,7 @@ T-junction	T-haara
 Table of contents	Sisällysluettelo
 Tables	Taulukot
 Tag	Tunnus
+Tangent	Tangentti
 Target	Kohde
 Task area	Tehtäväalue
 Technical data	Tekniset tiedot
@@ -823,8 +894,10 @@ Tested by	Testaaja
 Text	Teksti
 Text to find	Etsittävä teksti
 Texts	Tekstit
+The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	PE-riviliittimet kytkeytyvät asennuskiskoon: yhdistettyinä toisiinsa ja keskuksen muihin vastaaviin riviliitinrimoihin
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
+The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
@@ -845,7 +918,9 @@ The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkit
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Tontin vertailupisteellä ei ole leveys- ja pituusastetta: aurinkoa ei voi sijoittaa
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
+The ridge (or the slope of a shed roof) runs along z instead of x	Harja (tai pulpettikaton kallistus) kulkee z-akselin suuntaisesti x-akselin sijaan
 The scheme needs a name	Skeema tarvitsee nimen
+The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The sign-in was cancelled	Kirjautuminen peruttiin
 The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
@@ -875,6 +950,7 @@ Unknown	Tuntematon
 Unknown column: {}	Tuntematon sarake: {}
 Unknown command: {}	Tuntematon komento: {}
 Unknown connector: {}	Tuntematon konnektori: {}
+Unknown device or part: {}	Tuntematon laite tai osa: {}
 Unknown device: {}	Tuntematon laite: {}
 Unknown enclosure system: {}	Tuntematon kotelojärjestelmä: {}
 Unknown face: {}	Tuntematon pinta: {}
@@ -886,6 +962,7 @@ Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko
 Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
+Unknown page: {}	Tuntematon sivu: {}
 Unknown parameter: {}	Tuntematon parametri: {}
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
@@ -909,6 +986,7 @@ VAT ID	ALV-tunniste
 Value	Arvo
 Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
+Verified	Todennettu
 Version	Versio
 Viewer	Katselija
 Visual inspection	Silmämääräinen tarkastus
@@ -917,6 +995,7 @@ Voltage (V)	Jännite (V)
 Voltage drop	Jännitteenalenema
 Voltage drop (%)	Jännitteenalenema (%)
 Wall	Seinä
+Wall penetration	Seinäläpivienti
 Wall zone	Seinävyöhyke
 Warning	Varoitus
 Warnings	Varoitukset
@@ -931,19 +1010,25 @@ Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen 
 Wire colours	Johtovärit
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi
+Wire type	Johdintyyppi
 Wired	Johdotettu
 Wires	Johdot
 Wiring	Johdotus
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Siellä tehdään työtä, joka on vaarallista pimeässä: alue pitää kymmenyksen valaistusvoimakkuudestaan, vähintään 15 lx, hätäkäytössä
 Working plane	Työtaso
+X (mm)	X (mm)
 X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
+Y (mm)	Y (mm)
 Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
 Yes	Kyllä
+Zoom in	Lähennä
+Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
 access denied	pääsy estetty
 approved	hyväksytty
 bonded	liitetty
 file or folder not found	tiedostoa tai kansiota ei löytynyt
+k / c / d / x	k / c / d / x
 landscape	vaaka
 left	vasemmalle
 missing	puuttuu
@@ -968,13 +1053,18 @@ yes	kyllä
 {} %	{} %
 {} ({})	{} ({})
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
+{} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä
 {} cannot be operated by hand	Laitetta {} ei voi käyttää käsin
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
+{} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} kumoa-toimintoa varten säilytettyä piirustusta ei voitu lukea kansiosta, johon projekti oli aiemmin tallennettu: säilytä kyseinen kansio
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
+{} is locked and cannot be changed	{} on lukittu eikä sitä voi muuttaa
 {} is missing at this revision	{} puuttuu tästä revisiosta
+{} is no 19-inch rack	{} ei ole 19 tuuman räkki
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a room	{} ei ole huone
 {} is not defined	{} ei ole määritetty
 {} is used by: {}	Kohdetta {} käyttää: {}
 {} lx	{} lx

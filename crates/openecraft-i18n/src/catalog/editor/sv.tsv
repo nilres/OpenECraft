@@ -468,6 +468,7 @@ Choose file…	Välj fil…
 Choose image…	Välj bild…
 Choose pages	Välj sidor
 Choose the building.	Välj byggnaden.
+Choose the symbol to draw instead	Välj symbolen som ritas i stället
 Chooses the pages whose structure starts with this	Väljer de sidor vars struktur börjar med det här
 Circle	Cirkel
 Circuits of a generic manifold	Kretsar för en generisk fördelare
@@ -1536,7 +1537,6 @@ Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
 Looking for updates…	Söker efter uppdateringar…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
-Loop	Slinga
 Lower edge	Nederkant
 Lowered	Neddragen
 Lowest fault current	Lägsta felström
@@ -3743,6 +3743,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} av {} ledningar
 {} of {} wires assigned to cores of {}	{} av {} ledningar tilldelade ledare i {}
 {} of {} wires numbered	{} av {} ledningar numrerade
+{} on generated pages were left as they are	{} på genererade sidor lämnades oförändrade
 {} on released pages were left as they are	{} på frisläppta sidor lämnades oförändrade
 {} on {}	{} på {}
 {} options switched	{} alternativ växlade

@@ -137,8 +137,7 @@ pub fn pieces(prj: &Project) -> Vec<Piece> {
     }
     for e in &prj.layout.enclosures {
         for it in e.items.iter().filter(|i| i.kind == ItemKind::Busbar) {
-            let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == it.part);
-            let (w, t) = bar_profile(part);
+            let (w, t) = bar_profile(crate::parts::find_part(prj, None, &it.part).as_deref());
             for k in 0..crate::production::bar_count(&prj.parts, &it.part) {
                 v.push(Piece { label: format!("{} {} L{}", e.name, it.id, k + 1), enclosure: e.name.clone(), width: w, thickness: t, length: it.length(), system: true });
             }

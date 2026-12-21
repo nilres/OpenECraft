@@ -250,3 +250,34 @@ fn update_writes_the_edits_and_leaves_the_parts_others_added_or_changed() {
     assert!(update(&fs, dir, &[part("ACME.K7"), part("ACME.K7")], &[part("ACME.K7")], &["ACME.K1".into()]).is_err());
     assert!(fs.exists(&dir.join("parts/ACME/K1.json")) && !fs.exists(&dir.join("parts/ACME/K7.json")));
 }
+
+#[test]
+fn one_part_is_read_as_the_whole_folder_reads_it() {
+    let (fs, dir) = folder(&[with_files(), part("ACME.K2")]);
+    fs.create_dir_all(&dir.join("files/ACME/K2")).unwrap();
+    fs.write(&dir.join("files/ACME/K2/sheet.pdf"), b"%PDF-").unwrap();
+    fs.write(&dir.join(CATALOG), br#"{ "catalog": { "licence": "CC-BY 4.0" } }"#).unwrap();
+    let mut no_licence = part("ACME.K3");
+    no_licence.licence.clear();
+    update(&fs, dir, &[no_licence.clone()], &[no_licence], &[]).unwrap();
+    let licence = licence(&fs, dir);
+    assert_eq!(licence, "CC-BY 4.0");
+    for whole in read(&fs, dir) {
+        let rel = format!("{PARTS}/{}.json", part_file::stem(&whole.number));
+        assert_eq!(read_part(&fs, dir, &rel, &licence), Some(whole), "{rel}");
+    }
+    assert_eq!(read_part(&fs, dir, "parts/ACME/K1.mesh.json", ""), None, "a 3D model is no part");
+}
+
+#[test]
+fn every_bundled_part_is_read_alone_as_the_folder_reads_it() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-parts/catalogs");
+    for id in openecraft_parts::bundled::ids() {
+        let dir = root.join(id);
+        let licence = licence(&crate::fsys::Native, &dir);
+        for whole in read(&crate::fsys::Native, &dir) {
+            let rel = format!("{PARTS}/{}.json", part_file::stem(&whole.number));
+            assert_eq!(read_part(&crate::fsys::Native, &dir, &rel, &licence).as_ref(), Some(&whole), "{id}: {rel}");
+        }
+    }
+}

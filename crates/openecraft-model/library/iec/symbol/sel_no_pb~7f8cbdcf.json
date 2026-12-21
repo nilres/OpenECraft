@@ -1,0 +1,110 @@
+{
+  "id": "aa001ff5d4a42d90c6f4b38038ed9f78",
+  "name": "Selector switch NO, position diagram B",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sel_no_pb",
+  "item": {
+    "name": "Selector switch NO, position diagram B",
+    "key": "sel_no_pb",
+    "library": "",
+    "letter": "S",
+    "class": "manual_switch",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -4, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 1.5},
+          "b": {"x": -6, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": -2.5},
+          "b": {"x": -6.7524443, "y": -4.5673237},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.889252, "y": -4.943201},
+          "r": 0.35,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": -2.5},
+          "b": {"x": -5.2475557, "y": -4.5673237},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SwitchNo"
+  }
+}

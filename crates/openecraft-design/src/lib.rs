@@ -19,6 +19,7 @@ pub mod installation;
 pub mod interchange;
 pub mod letter_codes;
 pub mod lighting;
+pub mod line;
 pub mod loads;
 pub mod macro_boxes;
 pub mod macros;
