@@ -1,0 +1,1 @@
+- **Wires reach the terminals of every strip:** a terminal strip whose parts list starts with an end bracket, an end plate or another part without functions is placed and wired as a strip again: with the size of its terminals and a connection point per terminal, instead of as the bracket with the terminals stacked in front of it and every wire ending in the middle of the strip.

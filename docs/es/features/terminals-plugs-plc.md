@@ -17,7 +17,7 @@ longitud de la regleta en el armario, puntos de conexión por borne); **accesori
 automáticos** a partir de los datos técnicos de los artículos de borne
 (`End bracket: …`, `End plate: …`, `Jumper: …` con artículos de puente `Poles: n`; un artículo de soporte final en la
 lista de artículos de la regleta, grupo de productos `End bracket`, sustituye al de los
-datos técnicos): un
+datos técnicos, esté donde esté en la lista): un
 soporte final en ambos extremos, una tapa final después del último borne de cada
 artículo, puentes enchufables de la longitud más corta que encaje (cortados si son más
 largos, con los dientes partidos en los bornes intermedios) – en la lista de

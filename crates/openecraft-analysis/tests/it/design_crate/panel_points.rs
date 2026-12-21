@@ -276,3 +276,20 @@ fn a_strip_placed_whole_twice_resolves_to_its_first_placement() {
     prj.layout.enclosures[ei].items.push(second);
     assert_eq!(openecraft_core::panel::locate_symbol(&prj,&source).unwrap().1.id,whole.id);
 }
+
+#[test]
+fn a_strip_with_an_accessory_first_in_its_parts_keeps_its_points_per_terminal() {
+    let mut prj = demo_project();
+    let it = item(&prj, "-X1");
+    let before = device_points(&prj, &it);
+    assert!(before.iter().all(|p| !p.terminal.is_empty()));
+    let size = openecraft_core::panel::device_size(&prj, "-X1").unwrap();
+    // An end bracket without functions listed before the terminals.
+    prj.parts.push(Part { number: "T.BRACKET".into(), width: 9.5, height: 54.6, depth: 26.0, ..Default::default() });
+    let parts = &mut prj.devices.get_mut("-X1").unwrap().parts;
+    parts.insert(0, openecraft_core::parts::PartRef { number: "T.BRACKET".into(), count: 2, total: false, ..Default::default() });
+    let now = openecraft_core::panel::device_size(&prj, "-X1").unwrap();
+    assert_eq!((now.part.as_str(), now.h), (size.part.as_str(), size.h));
+    assert!(openecraft_core::panel::assembly(&prj, "-X1").is_none());
+    assert_eq!(device_points(&prj, &it), before);
+}

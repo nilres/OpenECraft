@@ -17,7 +17,7 @@ technischen Daten `Terminal type: PE`, alle anderen deren Durchgangsklemmen-Arti
 **automatisches Zubehör**
 aus den technischen Daten der Klemmenartikel (`End bracket: …`, `End plate: …`,
 `Jumper: …` mit Brückenartikeln `Poles: n`; ein Endhalter-Artikel in der Artikelliste
-der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten): ein Endhalter an beiden Enden, ein
+der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten, wo er in der Liste auch steht): ein Endhalter an beiden Enden, ein
 Abschlussdeckel nach der letzten Klemme jedes Artikels, Steckbrücken der kürzesten
 passenden Länge (gekürzt, wenn länger, Zinken ausgebrochen bei Klemmen dazwischen) – in
 der Stückliste, im Klemmenplan, im Schaltschrankaufbau (2D / 3D) und in der Prüfung;
