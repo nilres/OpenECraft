@@ -33,3 +33,8 @@ openecraft-session = { path = "../openecraft-session" }
 [[bench]]
 name = "frame"
 harness = false
+
+# The 3D view of a large panel layout (roadmap 1.18).
+[[bench]]
+name = "view3d"
+harness = false

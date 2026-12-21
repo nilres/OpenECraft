@@ -16,9 +16,15 @@ pub fn catalog() -> &'static [Part] {
 }
 
 /// Function kind represented by a library symbol (the symbols of the national sets
-/// as the IEC symbols they are drawn like).
+/// as the IEC symbols they are drawn like): the one its shipped file names, else [`kind_by_key`].
 pub fn kind_of_symbol(key: &str) -> Option<FnKind> {
     let key = symbols::iec_equivalent(key).unwrap_or(key);
+    symbols::iec_kind(key).or_else(|| kind_by_key(key))
+}
+
+/// The function kinds of the built-in symbols by key, which their shipped files were written
+/// from (roadmap 3.32); the reference of the tests until plan PR 4.
+pub fn kind_by_key(key: &str) -> Option<FnKind> {
     Some(match key {
         "coil" | "coil_on" | "coil_off" | "nfpa_coil" | "nfpa_tr_coil" => FnKind::Coil,
         "valve" | "nfpa_sol" => FnKind::Valve,
@@ -84,7 +90,7 @@ pub fn kind_of_symbol(key: &str) -> Option<FnKind> {
         "res" | "cap" | "diode" | "led" | "inductor" | "varistor" | "potentiometer" | "cap_pol" | "zener" | "photodiode" | "npn" | "pnp" | "nmos" | "thyristor" | "triac" | "ntc" | "ldr"
         | "optocoupler" | "bridge_rect" | "inst_switch" | "inst_switch2" | "inst_dimmer" | "inst_push" | "inst_lamp" | "inst_luminaire" | "inst_socket2" | "inst_junction" | "inst_motion"
         | "inst_board" | "earth_electrode" | "box1" | "box2" | "box4" | "jbox" | "jbox3" | "conn_box" | "conn_box3" => FnKind::Generic,
-        _ => return symbols::iec_kind(key),
+        _ => return None,
     })
 }
 

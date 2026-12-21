@@ -1,0 +1,114 @@
+{
+  "id": "422ef488d2308c04f84211df84160943",
+  "name": "Changeover switch, cam profile operated",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co_camprof",
+  "item": {
+    "name": "Changeover switch, cam profile operated",
+    "key": "co_camprof",
+    "library": "",
+    "letter": "B",
+    "class": "sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 1.5,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -7.2, "y": -1.5000001},
+            {"x": -7.176148, "y": -1.6811733},
+            {"x": -7.106218, "y": -1.85},
+            {"x": -6.9949746, "y": -1.9949747},
+            {"x": -6.85, "y": -2.1062179},
+            {"x": -6.6811733, "y": -2.1761482},
+            {"x": -6.5, "y": -2.2},
+            {"x": -6.3188267, "y": -2.176148},
+            {"x": -6.15, "y": -2.1062179},
+            {"x": -6.0050254, "y": -1.9949749},
+            {"x": -5.893782, "y": -1.8500001},
+            {"x": -5.823852, "y": -1.6811734},
+            {"x": -5.8, "y": -1.4999999}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Sensor"
+  }
+}

@@ -292,6 +292,8 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
+        // Files before the core rows of the cables (plan 2.29, PR 2) get them from their wires, as in the editor's session.
+        openecraft_core::line::migrate(&mut prj);
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
@@ -1074,6 +1076,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
     if let Some(h) = history {
         prj.follow_library_ids(h.committed());
         openecraft_core::conndef::follow(prj, h.committed(), None);
+        openecraft_core::line::follow(prj, h.committed(), None);
         openecraft_core::checks::follow(prj, h.committed(), None);
         openecraft_core::model::jumper_links::follow(prj, h.committed(), None);
     }
