@@ -569,6 +569,7 @@ Key figures of the project and a list of its device tags	A projekt mutatói és 
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
 Key of a project symbol (list_symbols)	Projektszimbólum kulcsa (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Annak a beépített típusnak a kulcsa, amelynek oldalai felvehetik (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	Az elem kulcsa: a neve; a nyomtatási stílustáblánál project; egy szimbólum kulcsa
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	A fektetett elem kulcsa: a kábel jele, cső esetén hose:honnan|hová, vezeték esetén honnan|hová
 Key of the type	A típus kulcsa
 Key of the type (list_page_types)	A típus kulcsa (list_page_types)

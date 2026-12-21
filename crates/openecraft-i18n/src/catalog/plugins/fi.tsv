@@ -569,6 +569,7 @@ Key figures of the project and a list of its device tags	Projektin tunnusluvut j
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
 Key of a project symbol (list_symbols)	Projektisymbolin avain (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Sen sisäänrakennetun tyypin avain, jonka sivut voivat ottaa sen (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	Kohteen avain: sen nimi; piirtotyylitaulukolle project; symbolin avain
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Reititetyn kohteen avain: kaapelin tunnus, putken hose:mistä|mihin, johdon mistä|mihin
 Key of the type	Tyypin avain
 Key of the type (list_page_types)	Tyypin avain (list_page_types)

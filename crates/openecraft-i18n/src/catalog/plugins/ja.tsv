@@ -563,6 +563,7 @@ Key figures of the project and a list of its device tags	プロジェクトの�
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
 Key of a project symbol (list_symbols)	プロジェクトシンボルのキー (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	そのページがこのタイプを取れる組み込みタイプのキー (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	項目のキー: その名前。印刷スタイルテーブルは project。シンボルはそのキー
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	配線済み項目のキー: ケーブルの記号、チューブは hose:始点|終点、電線は 始点|終点
 Key of the type	タイプのキー
 Key of the type (list_page_types)	タイプのキー (list_page_types)

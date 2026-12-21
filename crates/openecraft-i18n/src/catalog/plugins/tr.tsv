@@ -570,6 +570,7 @@ Key figures of the project and a list of its device tags	Projenin temel gösterg
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projenin temel göstergeleri: sayfalar, semboller, teller, cihazlar, parçalar, kablolar ve kontrol sonuçları
 Key of a project symbol (list_symbols)	Bir proje sembolünün anahtarı (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Sayfaları bu tipi alabilecek yerleşik tipin anahtarı (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	Öğenin anahtarı: adı; çizim stili tablosu için project; bir sembolün anahtarı
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Döşenen öğenin anahtarı: kablo etiketi, tüp için hose:nereden|nereye, tel için nereden|nereye
 Key of the type	Tipin anahtarı
 Key of the type (list_page_types)	Tipin anahtarı (list_page_types)

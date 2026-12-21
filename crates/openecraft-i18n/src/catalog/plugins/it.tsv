@@ -569,6 +569,7 @@ Key figures of the project and a list of its device tags	Indicatori del progetto
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
 Key of a project symbol (list_symbols)	Chiave di un simbolo del progetto (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Chiave del tipo predefinito le cui pagine possono assumerlo (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa; la chiave di un simbolo
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Chiave dell'elemento instradato: la sigla del cavo, hose:da|a di un tubo, da|a di un conduttore
 Key of the type	Chiave del tipo
 Key of the type (list_page_types)	Chiave del tipo (list_page_types)

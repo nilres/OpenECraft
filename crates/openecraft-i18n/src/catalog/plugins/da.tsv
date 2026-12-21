@@ -569,6 +569,7 @@ Key figures of the project and a list of its device tags	Projektets nøgletal og
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
 Key of a project symbol (list_symbols)	Nøgle for et projektsymbol (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Nøgle for den indbyggede type, hvis sider må tage den (list_page_types)
+Key of the item: its name; project for the plot style table; the key of a symbol	Elementets nøgle: dets navn; project for plotstiltabellen; nøglen til et symbol
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nøgle for det førte element: kablets betegnelse, hose:fra|til for et rør, fra|til for en ledning
 Key of the type	Typens nøgle
 Key of the type (list_page_types)	Typens nøgle (list_page_types)

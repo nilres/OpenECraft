@@ -38,10 +38,28 @@ pub(super) struct Shipped {
     /// The index of every key of `defs`.
     index: HashMap<&'static str, usize>,
     /// Every drawing by standard and key, the standards in the order of [`STANDARDS`].
-    drawings: Vec<(&'static str, HashMap<&'static str, SymbolDef>)>,
+    drawings: Vec<(&'static str, HashMap<&'static str, At>)>,
+    /// The drawings that are not the first of their key.
+    others: Vec<SymbolDef>,
     kinds: HashMap<&'static str, FnKind>,
     classes: HashMap<&'static str, &'static str>,
     latching: HashSet<&'static str>,
+}
+
+/// Where a drawing is: in `defs`, as the first drawing of its key, or in `others`.
+#[derive(Clone, Copy)]
+enum At {
+    First(usize),
+    Other(usize),
+}
+
+impl Shipped {
+    fn at(&self, at: At) -> &SymbolDef {
+        match at {
+            At::First(i) => &self.defs[i],
+            At::Other(i) => &self.others[i],
+        }
+    }
 }
 
 pub(super) fn get() -> &'static Shipped {
@@ -76,7 +94,7 @@ fn files(all: &[Folder]) -> Vec<(&'static str, &'static str, &'static str)> {
 }
 
 fn load(all: &[Folder]) -> Shipped {
-    let mut shipped = Shipped { defs: Vec::new(), index: HashMap::new(), drawings: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
+    let mut shipped = Shipped { defs: Vec::new(), index: HashMap::new(), drawings: Vec::new(), others: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
     for (folder, stem, text) in files(all) {
         let (standard, item) = read_file(text).unwrap_or_else(|e| panic!("library/{folder}/symbol/{stem}.json: {e}"));
         assert_eq!(standard, folder, "library/{folder}/symbol/{stem}.json names another standard");
@@ -84,16 +102,22 @@ fn load(all: &[Folder]) -> Shipped {
         if shipped.drawings.last().is_none_or(|d| d.0 != folder) {
             shipped.drawings.push((folder, HashMap::new()));
         }
-        let previous = shipped.drawings.last_mut().expect("standard").1.insert(def.key, def.clone());
+        let first = !shipped.index.contains_key(def.key);
+        let at = if first { At::First(shipped.defs.len()) } else { At::Other(shipped.others.len()) };
+        let previous = shipped.drawings.last_mut().expect("standard").1.insert(def.key, at);
         assert!(previous.is_none(), "library/{folder}/symbol/{stem}.json: a second drawing of {} in {folder}", def.key);
         // The first drawing of a key is the one without a list of standards; a later one is
         // found by its standard, and by its alias if it has one.
-        let key = match shipped.index.contains_key(def.key) {
-            false => def.key,
-            true => match national::nfpa_alias(def.key).filter(|_| folder == "nfpa") {
-                Some(alias) => alias,
-                None => continue,
-            },
+        let (key, def) = match first {
+            true => (def.key, def),
+            false => {
+                let alias = national::nfpa_alias(def.key).filter(|_| folder == "nfpa");
+                shipped.others.push(def);
+                match alias {
+                    Some(alias) => (alias, shipped.others.last().expect("drawing").clone()),
+                    None => continue,
+                }
+            }
         };
         if let Some(kind) = item.function_kind {
             // A 4-pole main switch is written as a 3-pole one and told by its connection points.
@@ -108,8 +132,12 @@ fn load(all: &[Folder]) -> Shipped {
         shipped.index.insert(key, shipped.defs.len());
         shipped.defs.push(SymbolDef { key, ..def });
     }
-    let drawings = &shipped.drawings;
-    national::add(&mut shipped.defs, |standard, key| drawings.iter().find(|d| d.0 == standard).and_then(|d| d.1.get(key)).cloned());
+    let (drawings, others) = (&shipped.drawings, &shipped.others);
+    // The Swiss drawings are of IEC keys, read before them: never the first of their key.
+    national::add(&mut shipped.defs, |standard, key| match *drawings.iter().find(|d| d.0 == standard)?.1.get(key)? {
+        At::First(_) => None,
+        At::Other(i) => Some(others[i].clone()),
+    });
     for (i, def) in shipped.defs.iter().enumerate() {
         shipped.index.entry(def.key).or_insert(i);
     }
@@ -124,8 +152,9 @@ pub(super) fn builtin(key: &str) -> Option<&'static SymbolDef> {
 
 /// The drawing of `key` in the shipped standard `standard`, with the standard's name.
 pub fn drawing(standard: &str, key: &str) -> Option<(&'static str, &'static SymbolDef)> {
-    let (name, drawings) = get().drawings.iter().find(|d| d.0 == standard)?;
-    drawings.get(key).map(|def| (*name, def))
+    let shipped = get();
+    let (name, drawings) = shipped.drawings.iter().find(|d| d.0 == standard)?;
+    drawings.get(key).map(|&at| (*name, shipped.at(at)))
 }
 
 /// The shipped standards with a drawing of `key`, in the order of [`STANDARDS`].

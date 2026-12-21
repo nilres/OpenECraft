@@ -77,8 +77,8 @@ fn a_symbol_file_without_an_entry_in_the_order_file_is_read_after_the_listed_one
     let all: Vec<Folder> = FILES.iter().map(|f| if f.0 == "general" { ("general", order, files) } else { *f }).collect();
     let shipped = load(&all);
     // The last of the files, before the national sets; the Swiss drawings of IEC keys are
-    // found by their standard only.
-    let read = all.iter().filter(|f| f.0 != "ch").map(|f| f.2.len()).sum::<usize>() - national::NFPA.len();
+    // found by their standard only, the NFPA ones also by their old keys.
+    let read = all.iter().filter(|f| f.0 != "ch").map(|f| f.2.len()).sum::<usize>();
     assert_eq!(shipped.defs[read - 1].key, "acme_lamp", "the last of the files");
     let want = format!("{:?}", to_def(&source)).replacen(&format!("key: {:?}", source.key), "key: \"acme_lamp\"", 1);
     assert_eq!(format!("{:?}", shipped.defs[read - 1]), want);
