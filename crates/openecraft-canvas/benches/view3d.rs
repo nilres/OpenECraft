@@ -12,7 +12,8 @@
 //! and clicks on items with the frame that shows them selected: one in the current enclosure
 //! selects it, one in another enclosure switches to it too (the camera is fitted again); the
 //! scene stays, only the colours of the selection change. The bytes of the vertices the
-//! graphics card gets are reported.
+//! graphics card gets are reported, and the memory taken: what the scene holds and the
+//! most taken while it is built and while items are clicked (counted by the allocator).
 
 use egui::epaint::Primitive;
 use egui::{pos2, vec2, Event, Pos2, RawInput, Rect, Vec2};
@@ -21,7 +22,62 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::parts::PartsDb;
 use openecraft_core::sample::{layout_bench_project, BENCH_SEED, LAYOUT_BENCH_PAGES};
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
+
+/// The system allocator, counting the bytes taken now and the most taken since
+/// [`Heap::mark`].
+struct Heap;
+
+static NOW: AtomicUsize = AtomicUsize::new(0);
+static PEAK: AtomicUsize = AtomicUsize::new(0);
+
+impl Heap {
+    fn took(n: usize) {
+        let now = NOW.fetch_add(n, Ordering::Relaxed) + n;
+        PEAK.fetch_max(now, Ordering::Relaxed);
+    }
+
+    /// Megabytes taken now.
+    fn now() -> f64 {
+        NOW.load(Ordering::Relaxed) as f64 / 1e6
+    }
+
+    /// Megabytes taken at most since the last mark; marks again.
+    fn mark() -> f64 {
+        let peak = PEAK.swap(NOW.load(Ordering::Relaxed), Ordering::Relaxed);
+        peak as f64 / 1e6
+    }
+}
+
+// SAFETY: every call goes on to the system allocator unchanged; only sizes are counted.
+unsafe impl GlobalAlloc for Heap {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        let p = unsafe { System.alloc(layout) };
+        if !p.is_null() {
+            Heap::took(layout.size());
+        }
+        p
+    }
+
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+        unsafe { System.dealloc(ptr, layout) };
+        NOW.fetch_sub(layout.size(), Ordering::Relaxed);
+    }
+
+    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+        let p = unsafe { System.realloc(ptr, layout, new_size) };
+        if !p.is_null() {
+            NOW.fetch_sub(layout.size(), Ordering::Relaxed);
+            Heap::took(new_size);
+        }
+        p
+    }
+}
+
+#[global_allocator]
+static HEAP: Heap = Heap;
 
 const SCREEN: Vec2 = vec2(1920.0, 1080.0);
 
@@ -225,9 +281,13 @@ fn main() {
     let items: usize = prj.layout.enclosures.iter().map(|e| e.items.len()).sum();
     println!("{what}: {} enclosures, {items} items, {} devices", prj.layout.enclosures.len(), prj.devices.len());
     let mut h = Harness::new(prj);
+    let before = Heap::now();
+    Heap::mark();
     let (build, _) = h.frame(Vec::new());
     let settled = h.settle();
     let mut ok = report(&what, enforced, &BUILD, build, &format!("   (wires laid out after {settled} more frames)"));
+    let built = Heap::mark();
+    println!("{what:<10} {:<30} {:>10.1} MB   (at most {:.1} MB more while it was built; {before:.1} MB before: project, analysis)", "memory of the scene", Heap::now() - before, built - before);
     let (instanced, plain) = h.ui.vertex_bytes_3d();
     println!("{what:<10} {:<30} {:>10.1} MB   ({:.1} MB without instances)", "vertices for the graphics card", instanced as f64 / 1e6, plain as f64 / 1e6);
     let times = orbit(&mut h, 120);
@@ -241,7 +301,9 @@ fn main() {
     let times = zoom_in(&mut h, 12);
     ok &= report(&what, enforced, &ZOOM, median(&times), &format!("   (max {:.2} ms)", times.iter().copied().fold(0.0, f64::max)));
     picks(&mut h, &mut ok, "zoomed in");
+    Heap::mark();
     let c = clicks(&mut h, 10);
+    println!("{what:<10} {:<30} {:>10.1} MB   (most memory taken while clicking, all included)", "memory while clicking", Heap::mark());
     for (budget, times) in [(&SELECT, &c.select), (&SWITCH, &c.switch)] {
         if times.is_empty() {
             println!("{what:<10} {:<30} no item to click", budget.name);
