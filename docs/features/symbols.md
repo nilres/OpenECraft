@@ -161,3 +161,7 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 A key a shipped symbol has already is refused, and so are a symbol with problems the editor shows, the category
 *User symbols* and a device symbol without a function template.
+
+The files are the only source of the shipped symbols: a shipped symbol is changed in its file, and its name is
+checked against the catalog and the fonts from there. The old keys of the national sets and of NFPA (`gb_coil_km`,
+`ch_term`, `nfpa_no`) are listed in `symbol.aliases.json` beside the folder of the standard whose drawing they name.

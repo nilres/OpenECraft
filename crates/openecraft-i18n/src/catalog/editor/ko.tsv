@@ -766,7 +766,6 @@ Deselect	선택 해제
 Designation side	명칭 쪽
 Designations separated by blanks; empty: those of the symbol	공백으로 구분된 명칭, 비워 두면 심볼의 명칭
 Destination: each end shows the connection point at the other end	목적지: 각 끝에 반대쪽 끝의 연결 지점 표시
-Device box	장치 박스
 Device description (GSDML, ESI)	장치 설명(GSDML, ESI)
 Device descriptions	장치 설명
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET(GSDML) 및 EtherCAT(ESI) 장치의 장치 설명
@@ -1919,7 +1918,7 @@ Opens	열림 방식
 Opens its properties (in the 3D view: turns the view to it)	속성을 엽니다 (3D 뷰에서: 뷰를 그쪽으로 돌림)
 Opens the downloaded disk image: drag OpenECraft into Applications	다운로드한 디스크 이미지를 엽니다: OpenECraft를 응용 프로그램으로 드래그하십시오
 Opens the page of the release	릴리스 페이지를 엽니다
-Opens the pages for printing in the browser with its print dialog	브라우저의 인쇄 대화 상자로 인쇄할 페이지를 엽니다
+Opens the print dialog of the system with the pages; in the browser, the browser's	인쇄 대화 상자로 인쇄할 페이지를 엽니다
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr)과 같은 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다
 Open…	열기…
 Operate	조작
@@ -2153,7 +2152,6 @@ Print all pages…	모든 페이지 인쇄…
 Print current page…	현재 페이지 인쇄…
 Printed	인쇄됨
 Printing and export	인쇄 및 내보내기
-Printing failed: {}	인쇄 실패: {}
 Priority	우선순위
 Production	생산
 Production wire list and bill of materials	생산용 전선 목록 및 자재 명세서

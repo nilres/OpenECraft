@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Açıklama (sayfa makrol
 Designation	Tanım
 Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
-Device connection box three-phase	Üç fazlı cihaz bağlantı kutusu
+Device box	Cihaz kutusu
 Device connection point	Cihaz bağlantı noktası
 Device description	Cihaz tanımı
 Device tag	Cihaz etiketi
@@ -324,8 +324,6 @@ Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
 Jumper	Köprü
-Junction box with terminals	Klemensli buat
-Junction box with terminals three-phase	Üç fazlı klemensli buat
 Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
@@ -615,6 +613,7 @@ Press	Pres
 Previous page	Önceki sayfa
 Price	Fiyat
 Price unit	Fiyat birimi
+Printing failed: {}	Yazdırma başarısız oldu: {}
 Privacy	Gizlilik
 Problem	Sorun
 Problems	Sorunlar

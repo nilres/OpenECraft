@@ -645,6 +645,7 @@ Designer	Konstrukteur	Concepteur	Proyectista
 Desk	Schreibtisch	Bureau	Escritorio
 Developed length (mm)	Gestreckte Länge (mm)	Longueur développée (mm)	Longitud desarrollada (mm)
 Device connection box	Geräteanschlussdose	Boîte de raccordement d'appareil	Caja de conexión de aparato
+Device connection box three-phase	Geräteanschlussdose dreiphasig	Boîte de raccordement d'appareil triphasée	Caja de conexión de aparato trifásica
 Device connection diagram	Geräteanschlussplan	Plan de raccordement des appareils	Esquema de conexión de equipos
 Device connection outlet	Geräteanschlussdose	Boîte de raccordement d'appareil	Caja de conexión de aparato
 Device data of {} without symbol or panel item	Gerätedaten von {} ohne Symbol oder Aufbauelement	Données d'appareil de {} sans symbole ni élément d'implantation	Datos de dispositivo de {} sin símbolo ni elemento de montaje
@@ -1233,6 +1234,8 @@ Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Junction box	Abzweigdose	Boîte de dérivation	Caja de derivación
+Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
+Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Keep a backup of a project file when it is saved	Beim Speichern eine Sicherung der Projektdatei behalten	Conserver une sauvegarde du fichier de projet à l'enregistrement	Conservar una copia de seguridad del archivo de proyecto al guardarlo
 Keep free	Freihalten	Garder libre	Mantener libre
 Kelvin	Kelvin	Kelvin	Kelvin
@@ -1455,6 +1458,7 @@ Motion detector	Bewegungsmelder	Détecteur de mouvement	Detector de movimiento
 Motion {} of the simulation: no device {} in the circuit	Bewegung {} der Simulation: kein Betriebsmittel {} in der Schaltung	Mouvement {} de la simulation : aucun appareil {} dans le circuit	Movimiento {} de la simulación: no hay ningún aparato {} en el circuito
 Motion {} of the simulation: nothing moves it	Bewegung {} der Simulation: Nichts bewegt sie	Mouvement {} de la simulation : rien ne le déplace	Movimiento {} de la simulación: nada lo mueve
 Motor (NFPA)	Motor (NFPA)	Moteur (NFPA)	Motor (NFPA)
+Motor (blind, window drive)	Motor (Rollladen, Fensterantrieb)	Moteur (volet, ouvre-fenêtre)	Motor (persiana, accionamiento de ventana)
 Motor (single-line)	Motor (einpolig dargestellt)	Moteur (unifilaire)	Motor (unifilar)
 Motor 1-phase	Motor 1-phasig	Moteur monophasé	Motor monofásico
 Motor 1-phase with auxiliary winding	Motor 1-phasig mit Hilfswicklung	Moteur monophasé avec enroulement auxiliaire	Motor monofásico con devanado auxiliar
@@ -1783,6 +1787,7 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
+PLC card {}: its station was deleted	SPS-Karte {}: ihre Station wurde gelöscht	Carte automate {} : sa station a été supprimée	Tarjeta PLC {}: su estación se eliminó
 PLC card {}: station {} does not exist	SPS-Karte {}: Station {} existiert nicht	Carte automate {} : la station {} n'existe pas	Tarjeta PLC {}: la estación {} no existe
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
@@ -2201,6 +2206,7 @@ Room 001	Raum 001	Pièce 001	Sala 001
 Room 002	Raum 002	Pièce 002	Sala 002
 Room 101	Raum 101	Pièce 101	Sala 101
 Room floor	Raumboden	Sol de la salle	Suelo de la sala
+Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Room {} asks for a daylight factor of {} % and has no window to the sky	Raum {} fordert einen Tageslichtquotienten von {} % und hat kein Fenster zum Himmel	La salle {} demande un facteur de lumière du jour de {} % et n'a aucune fenêtre vers le ciel	La sala {} requiere un factor de luz diurna del {} % y no tiene ninguna ventana hacia el cielo
 Room {} asks for a daylight factor of {} %: half of its working plane reaches {} %	Raum {} fordert einen Tageslichtquotienten von {} %: die Hälfte seiner Nutzebene erreicht {} %	La salle {} demande un facteur de lumière du jour de {} % : la moitié de son plan utile atteint {} %	La sala {} requiere un factor de luz diurna del {} %: la mitad de su plano de trabajo alcanza el {} %
 Room {} has a use for the lighting calculation but no luminaires	Raum {} hat eine Nutzung für die Lichtberechnung, aber keine Leuchten	La salle {} a un usage pour le calcul d'éclairage mais aucun luminaire	La sala {} tiene un uso para el cálculo de iluminación pero ninguna luminaria
@@ -2457,6 +2463,7 @@ Station name (PROFINET)	Gerätename (PROFINET)	Nom de station (PROFINET)	Nombre 
 Station name {} is used {} times	Stationsname {} wird {}-mal verwendet	Le nom de station {} est utilisé {} fois	El nombre de estación {} se usa {} veces
 Station {} is not connected to bus {}	Station {} ist nicht mit Bus {} verbunden	La station {} n'est pas reliée au bus {}	La estación {} no está conectada al bus {}
 Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nicht	Station {} : le système de bus {} n'existe pas	Estación {}: el sistema de bus {} no existe
+Station {}: its bus system was deleted	Station {}: ihr Bussystem wurde gelöscht	Station {} : son système de bus a été supprimé	Estación {}: su sistema de bus se eliminó
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias

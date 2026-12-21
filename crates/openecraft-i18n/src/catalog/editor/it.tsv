@@ -785,7 +785,6 @@ Deselect	Deseleziona
 Designation side	Lato della designazione
 Designations separated by blanks; empty: those of the symbol	Designazioni separate da spazi; vuoto: quelle del simbolo
 Destination: each end shows the connection point at the other end	Destinazione: ogni estremità mostra il punto di connessione dell'altra estremità
-Device box	Box dispositivo
 Device description (GSDML, ESI)	Descrizione dispositivo (GSDML, ESI)
 Device descriptions	Descrizioni dispositivo
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Descrizioni dispositivo di dispositivi PROFINET (GSDML) ed EtherCAT (ESI)
@@ -1967,7 +1966,7 @@ Opens	Apertura
 Opens its properties (in the 3D view: turns the view to it)	Apre le sue proprietà (nella vista 3D: ruota la vista verso di esso)
 Opens the downloaded disk image: drag OpenECraft into Applications	Apre l'immagine disco scaricata: trascina OpenECraft in Applicazioni
 Opens the page of the release	Apre la pagina della versione
-Opens the pages for printing in the browser with its print dialog	Apre le pagine per la stampa nel browser con la relativa finestra di stampa
+Opens the print dialog of the system with the pages; in the browser, the browser's	Apre la finestra di stampa del sistema con le pagine; nel browser, quella del browser
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Apre il file di progetto di un altro programma, come Elektroplanung (.epr), come nuovo progetto
 Open…	Apri…
 Operate	Aziona
@@ -2207,7 +2206,6 @@ Print all pages…	Stampa tutte le pagine…
 Print current page…	Stampa la pagina corrente…
 Printed	Stampato
 Printing and export	Stampa ed esportazione
-Printing failed: {}	Stampa non riuscita: {}
 Priority	Priorità
 Production	Produzione
 Production wire list and bill of materials	Lista conduttori di produzione e distinta base

@@ -154,50 +154,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
         } else if langs.dictionary.is_empty() {
             ui.weak(tr("The dictionary is empty: collect the texts from the project."));
         }
-        let filter = st.filter.to_lowercase();
-        let targets = langs.targets.clone();
-        let width = ((ui.available_width() - 40.0) / (targets.len() + 1) as f32).max(120.0);
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("dictionary").striped(true).num_columns(targets.len() + 1).show(ui, |ui| {
-                ui.label(RichText::new(language_name(&langs.source)).strong());
-                for l in &targets {
-                    ui.label(RichText::new(language_name(l)).strong());
-                }
-                ui.end_row();
-                for (line, tr_map) in langs.dictionary.iter_mut() {
-                    if !filter.is_empty() && !line.to_lowercase().contains(&filter) && !tr_map.values().any(|t| t.to_lowercase().contains(&filter)) {
-                        continue;
-                    }
-                    if let Some(l) = &st.untranslated {
-                        if tr_map.get(l).is_some_and(|t| !t.trim().is_empty()) {
-                            continue;
-                        }
-                    }
-                    ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
-                    for l in &targets {
-                        let mut value = tr_map.get(l).cloned().unwrap_or_default();
-                        let machine = langs.machine.get(line).is_some_and(|m| m.contains(l));
-                        let mut edit = egui::TextEdit::singleline(&mut value).desired_width(width);
-                        if machine {
-                            edit = edit.text_color(crate::style::warning());
-                        }
-                        let resp = ui.add(edit);
-                        let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
-                        if resp.changed() {
-                            if machine {
-                                translation::unmark(&mut langs.machine, line, l);
-                            }
-                            if value.is_empty() {
-                                tr_map.remove(l);
-                            } else {
-                                tr_map.insert(l.clone(), value);
-                            }
-                        }
-                    }
-                    ui.end_row();
-                }
-            });
-        });
+        dictionary_grid(ui, st, &mut langs);
     });
     let mut out = LanguagesOut { import_csv, pdf, ..Default::default() };
     if let Err(error) = open_languages(session, langs) {
@@ -230,6 +187,55 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
         out.csv = Some(translation::to_csv(&session.prj));
     }
     out
+}
+
+/// The dictionary as a grid: a column per language, the lines the filter and the untranslated choice keep; an edit of
+/// a machine translation marks it reviewed.
+fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_core::translation::Languages) {
+    let filter = st.filter.to_lowercase();
+    let targets = langs.targets.clone();
+    let width = ((ui.available_width() - 40.0) / (targets.len() + 1) as f32).max(120.0);
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("dictionary").striped(true).num_columns(targets.len() + 1).show(ui, |ui| {
+            ui.label(RichText::new(language_name(&langs.source)).strong());
+            for l in &targets {
+                ui.label(RichText::new(language_name(l)).strong());
+            }
+            ui.end_row();
+            for (line, tr_map) in langs.dictionary.iter_mut() {
+                if !filter.is_empty() && !line.to_lowercase().contains(&filter) && !tr_map.values().any(|t| t.to_lowercase().contains(&filter)) {
+                    continue;
+                }
+                if let Some(l) = &st.untranslated {
+                    if tr_map.get(l).is_some_and(|t| !t.trim().is_empty()) {
+                        continue;
+                    }
+                }
+                ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
+                for l in &targets {
+                    let mut value = tr_map.get(l).cloned().unwrap_or_default();
+                    let machine = langs.machine.get(line).is_some_and(|m| m.contains(l));
+                    let mut edit = egui::TextEdit::singleline(&mut value).desired_width(width);
+                    if machine {
+                        edit = edit.text_color(crate::style::warning());
+                    }
+                    let resp = ui.add(edit);
+                    let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
+                    if resp.changed() {
+                        if machine {
+                            translation::unmark(&mut langs.machine, line, l);
+                        }
+                        if value.is_empty() {
+                            tr_map.remove(l);
+                        } else {
+                            tr_map.insert(l.clone(), value);
+                        }
+                    }
+                }
+                ui.end_row();
+            }
+        });
+    });
 }
 
 /// The languages `after` instead of the project's, as an edit that stays open while the user types: one undo step at

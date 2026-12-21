@@ -512,6 +512,7 @@ Description of the page's location (structure management)	Beschrijving van de lo
 Designer	Ontwerper
 Desk	Bureau
 Device connection box	Apparaataansluitdoos
+Device connection box three-phase	Apparaataansluitdoos driefasig
 Device connection diagram	Apparaataansluitschema
 Device data of {} without symbol or panel item	Apparaatgegevens van {} zonder symbool of montage-element
 Device description file	Apparaatbeschrijvingsbestand
@@ -1013,6 +1014,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
+Junction box with terminals	Aftakdoos met klemmen
+Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
 Kelvin	Kelvin
