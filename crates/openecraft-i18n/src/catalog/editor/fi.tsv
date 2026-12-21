@@ -2507,7 +2507,7 @@ Opens a project in a window of its own beside the open ones; the panes follow th
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
 Opens the downloaded disk image: drag OpenECraft into Applications	Avaa ladatun levykuvan: vedä OpenECraft Apit-kansioon
 Opens the page of the release	Avaa julkaisun sivun
-Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
+Opens the print dialog of the system with the pages; in the browser, the browser's	Avaa järjestelmän tulostusikkunan sivuineen; selaimessa selaimen tulostusikkunan
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
 Open…	Avaa…
 Operate	Käytä
@@ -2797,7 +2797,6 @@ Print all pages…	Tulosta kaikki sivut…
 Print current page…	Tulosta nykyinen sivu…
 Printed	Tulostetaan
 Printing and export	Tulostus ja vienti
-Printing failed: {}	Tulostus epäonnistui: {}
 Priority	Prioriteetti
 Product designation levels	Tuotetunnuksen tasot
 Production	Tuotanto

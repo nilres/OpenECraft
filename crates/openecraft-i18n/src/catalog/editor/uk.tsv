@@ -1965,7 +1965,7 @@ Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
 Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
-Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
+Opens the print dialog of the system with the pages; in the browser, the browser's	Відкриває системне діалогове вікно друку зі сторінками; у браузері вікно браузера
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
 Open…	Відкрити…
 Operate	Привести в дію
@@ -2205,7 +2205,6 @@ Print all pages…	Друк усіх сторінок…
 Print current page…	Друк поточної сторінки…
 Printed	Друкується
 Printing and export	Друк та експорт
-Printing failed: {}	Помилка друку: {}
 Priority	Пріоритет
 Production	Виробництво
 Production wire list and bill of materials	Виробничий перелік проводів і специфікація

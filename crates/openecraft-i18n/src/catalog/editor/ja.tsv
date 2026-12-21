@@ -1920,7 +1920,7 @@ Opens	開き方
 Opens its properties (in the 3D view: turns the view to it)	プロパティを開く（3Dビューでは：ビューをそこへ向ける）
 Opens the downloaded disk image: drag OpenECraft into Applications	ダウンロードしたディスクイメージを開きます：OpenECraft を「アプリケーション」にドラッグしてください
 Opens the page of the release	リリースのページを開きます
-Opens the pages for printing in the browser with its print dialog	ブラウザーの印刷ダイアログでページを印刷用に開きます
+Opens the print dialog of the system with the pages; in the browser, the browser's	印刷ダイアログでページを印刷用に開きます
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます
 Open…	開く…
 Operate	操作
@@ -2155,7 +2155,6 @@ Print all pages…	すべてのページを印刷…
 Print current page…	現在のページを印刷…
 Printed	印刷済み
 Printing and export	印刷とエクスポート
-Printing failed: {}	印刷に失敗しました: {}
 Priority	優先度
 Production	製造
 Production wire list and bill of materials	製造用電線リストと部品表

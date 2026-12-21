@@ -1966,7 +1966,7 @@ Opens	Öppnas
 Opens its properties (in the 3D view: turns the view to it)	Öppnar dess egenskaper (i 3D-vyn: vrider vyn mot den)
 Opens the downloaded disk image: drag OpenECraft into Applications	Öppnar den hämtade skivavbilden: dra OpenECraft till Program
 Opens the page of the release	Öppnar versionens sida
-Opens the pages for printing in the browser with its print dialog	Öppnar sidorna för utskrift i webbläsaren med dess utskriftsdialog
+Opens the print dialog of the system with the pages; in the browser, the browser's	Öppnar systemets utskriftsdialog med sidorna; i webbläsaren webbläsarens
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öppnar projektfilen från ett annat program, till exempel Elektroplanung (.epr), som ett nytt projekt
 Open…	Öppna…
 Operate	Manövrera
@@ -2206,7 +2206,6 @@ Print all pages…	Skriv ut alla sidor…
 Print current page…	Skriv ut aktuell sida…
 Printed	Utskriven
 Printing and export	Utskrift och export
-Printing failed: {}	Utskriften misslyckades: {}
 Priority	Prioritet
 Production	Tillverkning
 Production wire list and bill of materials	Tillverkningsledningslista och stycklista
