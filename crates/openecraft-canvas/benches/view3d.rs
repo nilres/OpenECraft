@@ -10,8 +10,9 @@
 //! camera orbits (UI pass and tessellation; the time of the graphics card itself is not
 //! measured, as in `frame.rs`), picking the item under the pointer at 1,000 places of the view,
 //! and clicks on items with the frame that shows them selected: one in the current enclosure
-//! selects it, one in another enclosure switches to it too (the camera is fitted again); the
-//! scene stays, only the colours of the selection change. The bytes of the vertices the
+//! selects it, one in another enclosure switches to it too (the camera is fitted again), one
+//! that meets a wire in front of the item selects the wire; the scene stays, only the colours
+//! of the selection change. The bytes of the vertices the
 //! graphics card gets are reported, and the memory taken: what the scene holds and the
 //! most taken while it is built and while items are clicked (counted by the allocator).
 
@@ -96,6 +97,7 @@ const ORBIT: Budget = Budget { name: "orbit, frame p95", unit: "ms", target: Som
 const ZOOM: Budget = Budget { name: "zoom at the pointer, frame median", unit: "ms", target: Some(16.0), limit: 10.0 };
 const SELECT: Budget = Budget { name: "select an item, 2 frames median", unit: "ms", target: Some(33.0), limit: 50.0 };
 const SWITCH: Budget = Budget { name: "switch enclosure, 2 frames median", unit: "ms", target: Some(33.0), limit: 50.0 };
+const WIRE: Budget = Budget { name: "select a wire, 2 frames median", unit: "ms", target: Some(33.0), limit: 50.0 };
 const PICK: Budget = Budget { name: "pick p95", unit: "ms", target: Some(1.0), limit: 2.0 };
 
 fn percentile(v: &[f64], p: f64) -> f64 {
@@ -201,7 +203,9 @@ struct Clicks {
     /// selected: of those in the current enclosure and of those in another one.
     select: Vec<f64>,
     switch: Vec<f64>,
-    /// Clicks that picked something else (a wire in front of the item).
+    /// Of those that picked a wire in front of the item.
+    wire: Vec<f64>,
+    /// Clicks that picked something else.
     other: usize,
 }
 
@@ -230,12 +234,10 @@ fn clicks(h: &mut Harness, n: usize) -> Clicks {
             h.frame(vec![button(at, true)]);
             let click = h.frame(vec![button(at, false)]).0;
             let ms = click + h.frame(Vec::new()).0;
-            if h.ui.selection.iter().copied().collect::<Vec<_>>() != [id] || h.ui.enclosure != k {
-                // The wire selected changes how the wires are drawn: shown again without it
-                // before the next click.
+            if h.ui.selected_wire.is_some() {
+                out.wire.push(ms);
+            } else if h.ui.selection.iter().copied().collect::<Vec<_>>() != [id] || h.ui.enclosure != k {
                 out.other += 1;
-                h.ui.selected_wire = None;
-                h.frame(Vec::new());
             } else if here {
                 out.select.push(ms);
             } else {
@@ -304,7 +306,7 @@ fn main() {
     Heap::mark();
     let c = clicks(&mut h, 10);
     println!("{what:<10} {:<30} {:>10.1} MB   (most memory taken while clicking, all included)", "memory while clicking", Heap::mark());
-    for (budget, times) in [(&SELECT, &c.select), (&SWITCH, &c.switch)] {
+    for (budget, times) in [(&SELECT, &c.select), (&SWITCH, &c.switch), (&WIRE, &c.wire)] {
         if times.is_empty() {
             println!("{what:<10} {:<30} no item to click", budget.name);
             continue;
@@ -312,7 +314,7 @@ fn main() {
         ok &= report(&what, enforced, budget, median(times), &format!("   ({} clicks, max {:.1} ms)", times.len(), times.iter().copied().fold(0.0, f64::max)));
     }
     if c.other > 0 {
-        println!("{what:<10} {} clicks picked a wire in front of the item and are left out", c.other);
+        println!("{what:<10} {} clicks picked something else and are left out", c.other);
     }
     if !ok {
         eprintln!("3D view budget exceeded");

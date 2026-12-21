@@ -74,7 +74,7 @@ fn tube_face(n: u8) -> TubeFace {
 }
 
 fn line(stripe: Option<Color32>) -> SceneLine {
-    SceneLine { a: [0.0; 3], b: [100.0, 0.0, 0.0], color: Color32::BLUE, stripe, least: 1.5, diameter: 2.4, tube: false }
+    SceneLine { a: [0.0; 3], b: [100.0, 0.0, 0.0], color: Color32::BLUE, stripe, least: 1.5, diameter: 2.4, ..Default::default() }
 }
 
 #[test]
@@ -206,7 +206,7 @@ fn tubes_are_drawn_as_faces_instead_of_their_lines() {
 }
 
 fn frame_of(eye: V3, f: f32) -> Frame {
-    Frame { camera: Camera { eye, right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f }, opacity: 1.0, hide_front: false, background: Color32::BLACK, tints: Vec::new() }
+    Frame { camera: Camera { eye, right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f }, opacity: 1.0, hide_front: false, background: Color32::BLACK, tints: Vec::new(), highlight: Highlight::default() }
 }
 
 const VIEWPORT: Rect = Rect { min: Pos2::ZERO, max: Pos2::new(800.0, 600.0) };
@@ -421,4 +421,25 @@ fn instances_out_of_view_are_left_out() {
     // Object 0 out of view: the instance of no object stays.
     assert_eq!(visible_instances(&g.spans, &[false, true]), (vec![1, 2], vec![(0, 0, 1), (1, 1, 1)]));
     assert_eq!(visible_instances(&g.spans, &[false, false]), (vec![1], vec![(0, 0, 1)]));
+}
+
+#[test]
+fn a_highlight_makes_only_the_lines_again() {
+    use super::super::scene3d::{Looks, SceneWay, Top, WayOf};
+    let mut scene = Scene3d::default();
+    for wi in 0..2 {
+        let points = vec![[0.0, wi as f32 * 10.0, 0.0], [100.0, wi as f32 * 10.0, 0.0]];
+        let looks = Looks { least: [3.5, 1.0], dimmed: (Color32::DARK_BLUE, None) };
+        scene.ways.push(SceneWay { of: WayOf::Wire(wi), looks, top: Some(Top::Line { points: points.clone(), diameter: 0.0 }) });
+        scene.wires.push(SceneWire { line: SceneLine { a: points[0], b: points[1], way: wi as u32, ..line(Some(Color32::YELLOW)) }, inside: None });
+    }
+    let (_, [wires, stripes, top]) = lines(&scene, &Highlight::default(), 0);
+    assert_eq!((wires.count, stripes.count, top.count), (12, 12, 0));
+    // The first selected: on top, the other dimmed without its stripe.
+    let (data, [wires, stripes, top]) = lines(&scene, &Highlight { wire: Some(0), ..Default::default() }, 0);
+    assert_eq!((wires.count, stripes.count, top.count), (6, 0, 6));
+    let color = |v: i32| &data[v as usize * LINE_STRIDE as usize + 24..v as usize * LINE_STRIDE as usize + 28];
+    let least = |v: i32| f32::from_ne_bytes(data[v as usize * LINE_STRIDE as usize + 36..][..4].try_into().unwrap());
+    assert_eq!((color(wires.first), least(wires.first)), (&Color32::DARK_BLUE.to_array()[..], 1.0));
+    assert_eq!((color(top.first), least(top.first)), (&super::super::wire_highlight().to_array()[..], 3.5));
 }

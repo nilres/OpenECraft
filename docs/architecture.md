@@ -689,8 +689,9 @@ them in 3D, drawn by the graphics card, in a headless `egui::Context` of 1920 ×
 scene (the first frame), a frame while the camera orbits (95th percentile of 120; the UI pass and tessellation, not the
 graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, at 1,000 places of the view (95th
 percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
-enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
-(`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
+enclosure that switches to it and fits the camera again, one that meets a wire in front of the item and selects the
+wire; all only change the colours of the selection, the scene stays (`Scene3d::tints`; a wire, cable, tube or earthing
+line selected also takes other widths and comes on top through `scene3d::Highlight` and `Scene3d::ways`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
 models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The scene of such a
 layout holds millions of faces: a face (`SceneFace`) is kept to 96 bytes and a face of the tubes, which only the
 graphics card draws, to 56 (`TubeFace`); a round wire or tube is kept as its way (`RoundTube`) and meshed only for the
