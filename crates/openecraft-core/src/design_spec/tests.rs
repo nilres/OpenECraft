@@ -102,6 +102,20 @@ fn the_sheet_and_the_json_are_the_same_specification() {
 }
 
 #[test]
+fn blank_rows_of_a_sheet_are_skipped() {
+    let mut rows = crate::xlsx::rows_of_csv(SAMPLE_SHEET);
+    rows.insert(5, Vec::new());
+    rows.push(vec![String::new(); 5]);
+    assert_eq!(DesignSpec::from_rows(&rows).unwrap(), sample());
+}
+
+#[test]
+fn the_plc_function_is_described_in_the_language_of_the_user() {
+    let prj = openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || build(&sample()).unwrap());
+    assert_eq!(prj.structures.entry(Aspect::Function, "PLC").unwrap().description, "SPS");
+}
+
+#[test]
 fn a_wrong_sheet_is_refused() {
     let rows = |t: &str| crate::xlsx::rows_of_csv(t);
     assert!(DesignSpec::from_rows(&rows("colour;red\n")).unwrap_err().contains("colour"));

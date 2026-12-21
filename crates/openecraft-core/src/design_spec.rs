@@ -108,6 +108,10 @@ impl DesignSpec {
         let mut spec = DesignSpec::default();
         let mut header: Option<Vec<String>> = None;
         for row in rows {
+            // Empty rows: the gaps of a workbook, formatted rows below the last load.
+            if row.iter().all(|c| c.trim().is_empty()) {
+                continue;
+            }
             let cell = |i: usize| row.get(i).map(|c| c.trim()).unwrap_or_default();
             let Some(columns) = &header else {
                 match cell(0).to_ascii_lowercase().as_str() {
@@ -212,7 +216,7 @@ pub fn build(spec: &DesignSpec) -> Result<Project, String> {
         }
     }
     if inputs + outputs > 0 {
-        prj.structures.define(Aspect::Function, PLC, "PLC");
+        prj.structures.define(Aspect::Function, PLC, tr("PLC"));
         let cards = |n: usize, first: usize, part: &'static str| (0..n.div_ceil(CARD_POINTS)).map(move |c| (card(first, c * CARD_POINTS), part));
         let all: Vec<(String, &str)> = cards(inputs, 1, "GEN.PLC-DI16").chain(cards(outputs, 2, "GEN.PLC-DO16")).collect();
         add_devices(&mut prj, &all.iter().map(|(t, p)| (t.as_str(), *p)).collect::<Vec<_>>());
