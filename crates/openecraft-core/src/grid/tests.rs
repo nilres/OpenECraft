@@ -76,7 +76,10 @@ fn the_checks_of_the_profiles_in_effect_run_national_first() {
     let mut national = bundled().iter().find(|p| p.id == "de").unwrap().clone();
     national.checks.push(check("A part is named"));
     let local = Profile { id: "de-local".into(), name: "Local grid".into(), country: "DE".into(), checks: vec![check("A cabinet part is named")], ..Default::default() };
+    assert!(prj.file_format() < crate::model::NEWEST_FORMAT);
     add_profiles(&mut prj, vec![national, local]);
+    // The builds of 0.1.7 would drop the checks of the profiles: the project needs the newest format.
+    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
     let texts = |prj: &Project| problems(prj).iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect::<Vec<_>>();
     let name = bundled().iter().find(|p| p.id == "de").unwrap().name.clone();
     assert_eq!(texts(&prj), [format!("=MC: A part is named ({name})")]);
