@@ -1,0 +1,45 @@
+{
+  "id": "90193dec7b89f6529ea5738a7708e4fb",
+  "name": "HAG.CDB640E",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.CDB640E",
+  "item": {
+    "number": "HAG.CDB640E",
+    "type_number": "CDB640E",
+    "order_number": "CDB640E",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Residual current circuit breaker 4P 40 A, 30 mA, type B, 10 kA, 4 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Residual current device",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "40 A",
+    "power": "",
+    "tech_data": "Rated residual current: 30 mA\nType: B (AC, pulsating and smooth DC residual currents)\nPoles: 4\nModules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 90,
+    "depth": 75,
+    "weight": 0.6,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "ResidualCurrent",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

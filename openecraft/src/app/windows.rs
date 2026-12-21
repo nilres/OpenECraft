@@ -599,8 +599,12 @@ impl App {
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
         // Closed, the selection draws nothing; open, it only reads the project and the chosen part is a step.
         if self.parts_ui.selector_open() {
-            if let Some((tag, number)) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
-                if let Err(e) = assign_part(&mut self.session, &self.parts_db, &tag, &number) {
+            if let Some(c) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
+                let done = match &c.replace {
+                    Some(old) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
+                    None => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number),
+                };
+                if let Err(e) = done {
                     self.notify_error(ctx, e);
                 }
             }

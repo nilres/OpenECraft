@@ -730,12 +730,12 @@ pub fn is_terminal_part(part: &Part) -> bool {
 }
 
 /// Terminal parts of a strip in the order of its parts list (project parts first,
-/// then the built-in catalog).
+/// then the built-in catalog), variants resolved.
 fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<std::borrow::Cow<'a, Part>> {
     let Some(data) = prj.devices.get(strip) else { return Vec::new() };
     data.parts
         .iter()
-        .filter_map(|r| crate::parts::find_part(prj, None, &r.number))
+        .filter_map(|r| part_by_number(prj, &r.number))
         .filter(|p| is_terminal_part(p))
         .collect()
 }
@@ -744,8 +744,8 @@ fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<std::borrow::Cow<'a,
 /// its first other terminal part; either falls back to the first terminal part.
 pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<std::borrow::Cow<'a, Part>> {
     let mut parts = terminal_parts(prj, strip);
-    let i = parts.iter().position(|p| is_pe_part(p) == pe).unwrap_or(0);
-    (i < parts.len()).then(|| parts.swap_remove(i))
+    let k = parts.iter().position(|p| is_pe_part(p) == pe).unwrap_or(0);
+    (k < parts.len()).then(|| parts.swap_remove(k))
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
@@ -1191,6 +1191,23 @@ pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
         v.extend(chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).map(|c| (strip.clone(), c.keys)));
     }
     v
+}
+
+/// The terminals a jumper joins to others, by page and symbol index: those with the keys of
+/// [`jumper_groups`], found in the same one walk of the pages, so that no key is looked up per terminal.
+pub fn jumpered_terminals(prj: &Project) -> std::collections::HashSet<(usize, usize)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    let mut out = std::collections::HashSet::new();
+    if linked.is_empty() {
+        return out;
+    }
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        let keys: std::collections::HashSet<String> = chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).flat_map(|c| c.keys).collect();
+        out.extend(list.iter().filter(|t| keys.contains(&t.key)).map(|t| (t.page, t.sym)));
+    }
+    out
 }
 
 /// What is wrong with a link of a jumper (plan 2.21, decision 8).

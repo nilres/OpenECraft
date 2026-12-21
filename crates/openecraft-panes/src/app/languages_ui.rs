@@ -144,7 +144,17 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
                     ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
                     for l in &targets {
                         let mut value = tr_map.get(l).cloned().unwrap_or_default();
-                        if ui.add(egui::TextEdit::singleline(&mut value).desired_width(width)).changed() {
+                        let machine = langs.machine.get(line).is_some_and(|m| m.contains(l));
+                        let mut edit = egui::TextEdit::singleline(&mut value).desired_width(width);
+                        if machine {
+                            edit = edit.text_color(crate::style::warning());
+                        }
+                        let resp = ui.add(edit);
+                        let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
+                        if resp.changed() {
+                            if machine {
+                                translation::unmark(&mut langs.machine, line, l);
+                            }
                             if value.is_empty() {
                                 tr_map.remove(l);
                             } else {

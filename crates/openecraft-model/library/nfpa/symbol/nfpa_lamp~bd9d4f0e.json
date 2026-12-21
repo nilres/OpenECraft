@@ -1,0 +1,97 @@
+{
+  "id": "34a4f841315290b8ccd8a7ee00251dad",
+  "name": "Pilot light (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_lamp",
+  "item": {
+    "name": "Pilot light (NFPA)",
+    "key": "nfpa_lamp",
+    "library": "",
+    "letter": "P",
+    "class": "signal_lamp",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "R",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.167767, "y": 2.167767},
+          "b": {"x": 3.167767, "y": 3.167767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.167767, "y": -2.167767},
+          "b": {"x": 3.167767, "y": -3.167767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.167767, "y": 2.167767},
+          "b": {"x": -3.167767, "y": 3.167767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.167767, "y": -2.167767},
+          "b": {"x": -3.167767, "y": -3.167767},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": 0},
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "X1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "X2"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa",
+    "function_kind": "Signal"
+  }
+}

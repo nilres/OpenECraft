@@ -14,7 +14,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::P;
 use crate::model::*;
-use crate::model::plc_hw::Station;
+use crate::model::plc_hw::{BusSystem, Station};
 use crate::ops::{self, Clip};
 use crate::subproject::tags_of;
 use std::collections::{BTreeMap, BTreeSet};
@@ -353,15 +353,20 @@ impl Stations {
         let source = from.plc.stations.iter().find(|s| s.name == name)?;
         // A controller of its own controller keeps its name.
         self.0.insert(name.to_string(), name.to_string());
-        if !source.network.is_empty() && to.plc.network(&source.network).is_none() {
-            if let Some(net) = from.plc.network(&source.network) {
-                to.plc.networks.push(net.clone());
+        // The bus system of that name in `to`, or the source's under a new ID.
+        let bus = match from.plc.bus(source.bus) {
+            Some(net) if to.plc.network(&net.name).is_none() => {
+                let id = to.new_id();
+                to.plc.networks.push(BusSystem { id, ..net.clone() });
                 copied.networks.push(net.name.clone());
+                id
             }
-        }
+            Some(net) => to.plc.bus_id(&net.name),
+            None => 0,
+        };
         let controller = self.take(from, to, &source.controller, heads, copied).unwrap_or_else(|| source.controller.clone());
         let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
-        let station = Station { controller, tag, ..source.clone() };
+        let station = Station { controller, tag, bus, ..source.clone() };
         let alike = |x: &&Station| Station { name: x.name.clone(), tag: x.tag.clone(), ..station.clone() } == **x;
         let same = to.plc.stations.iter().find(|x| x.name == name);
         let taken = match same {
@@ -420,7 +425,10 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             parts.insert(c.part.clone());
         }
         let id = to.new_id();
-        to.cables.push(Cable { id, ..c.clone() });
+        let mut cable = Cable { id, ..c.clone() };
+        // Its cores keep their connections until the symbols they name have their new ids.
+        cable.renew_ids(|_| true, || to.new_id());
+        to.cables.push(cable);
     }
     parts
 }
@@ -516,9 +524,11 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
     let stage = staged(from, chosen, to, &mut copied);
+    let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
-    let values = stage.pages.iter().flat_map(|p| p.values.keys().chain(p.symbols.iter().flat_map(|s| s.values.keys())))
+    // The keys of the fields of a page or a symbol are built in: no definition to copy.
+    let values = stage.pages.iter().flat_map(|p| p.values.rest().keys().chain(p.symbols.iter().flat_map(|s| s.values.rest().keys())))
         .chain(tags.iter().filter_map(|t| stage.devices.get(t)).flat_map(|d| d.values.keys()))
         .chain(stage.cables.iter().filter(|c| tags.contains(&c.tag)).flat_map(|c| c.values.keys()));
     copy_properties(&stage, to, values, &mut copied);
@@ -602,6 +612,10 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             strip.links = crate::model::jumper_links::remapped(&kept, |id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
         }
     }
+    // The cores of the copied cables carry the connections between the copies; one to a symbol not copied is freed.
+    for c in &mut to.cables[first_cable..] {
+        c.remap_connections(|id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
+    }
     to.move_values_to_rows();
     to.sync_device_ids();
     Ok(copied)
@@ -630,7 +644,7 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     copy_layers(from, to, clip_layers(&clip), &mut copied);
     copy_line_types(from, to, clip.shapes.iter().map(|s| &s.line_type), &mut copied);
     copy_classes(from, to, clip.wires.iter().map(|w| &w.class).chain(clip.conn_defs.iter().map(|c| &c.class)), &mut copied);
-    let values = clip.symbols.iter().flat_map(|s| s.values.keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
+    let values = clip.symbols.iter().flat_map(|s| s.values.rest().keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
     copy_properties(from, to, values, &mut copied);
     let parts: BTreeSet<String> = to.parts.iter().map(|p| p.number.clone()).collect();
     let cards: BTreeSet<String> = to.plc_cards.keys().cloned().collect();

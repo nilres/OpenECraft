@@ -188,7 +188,7 @@ impl Clip {
             }
         }
         let cable_tags:BTreeSet<_>=self.symbols.iter().map(|s|s.tag.as_str())
-            .chain(self.symbols.iter().filter_map(|s|s.values.get("function.cable").map(String::as_str)))
+            .chain(self.symbols.iter().map(|s|s.values.cable()))
             .chain(self.wires.iter().map(|w|w.cable.as_str()))
             .chain(self.conn_defs.iter().map(|x|x.cable.as_str()))
             .chain(self.cable_defs.iter().map(|x|x.cable.as_str())).filter(|t|!t.is_empty()).collect();
@@ -207,7 +207,7 @@ impl Clip {
         if !project.property_rows.is_empty() {
             for s in &mut self.symbols {
                 for (key, text) in crate::properties::row_texts(project, s.id) {
-                    s.values.entry(key).or_insert(text);
+                    s.values.insert_missing(key, text);
                 }
             }
             for (tag, device) in &mut self.devices {
@@ -273,7 +273,13 @@ impl Clip {
         for (tag, card) in cards {
             if let Some(station) = project.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
                 if !self.plc_stations.iter().any(|s| s.name == station.name) {
-                    self.plc_stations.push(station.clone());
+                    // The clip names the bus system: its ID means nothing in the project it is pasted into.
+                    let mut station = station.clone();
+                    if station.bus != 0 {
+                        station.network_name = project.plc.bus_name(station.bus).to_string();
+                        station.bus = 0;
+                    }
+                    self.plc_stations.push(station);
                 }
             }
             self.plc_cards.entry(tag).or_insert(card);

@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ett 
 A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
+A page named {} already exists	Det finns redan en sida med namnet {}
+A page needs a name	En sida behöver ett namn
 A pair the current passes through joins connection point {} to itself	Ett par som strömmen passerar förbinder anslutningspunkten {} med sig själv
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Ett planeringsstöd, inget verifikat enligt en standard: rummets underhållsvärde för belysningsstyrkan utifrån armaturernas ljusfördelningar och det ljus som dess ytor och möbler reflekterar, utan dagsljus
@@ -522,6 +524,7 @@ Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
 Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | , :
+Device tag {} must not contain the reserved character {}	Apparatbeteckningen {} får inte innehålla det reserverade tecknet {}
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte
@@ -1292,8 +1295,6 @@ Nibbling	Nibbling
 No blind is \"{}\": {}	Inget solskydd är \"{}\": {}
 No client number is left for this working copy	Inget klientnummer finns kvar för denna arbetskopia
 No connection between {} and {}	Ingen förbindelse mellan {} och {}
-No connection {}	Ingen förbindelse {}
-No core {} on cable {}	Ingen ledare {} i kabeln {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
 No document embedded - choose a file in the page properties	Inget dokument inbäddat - välj en fil i sidegenskaperna
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
@@ -1399,6 +1400,7 @@ Only {}	Endast {}
 Open	Öppen
 Open area	Öppen yta
 Open connection point {} ({})	Öppen anslutningspunkt {} ({})
+Open connection points of terminals on a jumper	Öppna anslutningspunkter på plintar med bygel
 OpenDocument file	OpenDocument-fil
 Operating hours	Drifttimmar
 Operating range of the coil	Spolens arbetsområde
@@ -2077,6 +2079,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbeteckningen {} innehåller tecknet {} för en sidaspekt: sidbeteckningar med den är tvetydiga
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Strukturbeteckningen {} får inte innehålla det reserverade tecknet {}
 Structure identifiers	Strukturbeteckningar
 Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
@@ -2707,6 +2710,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
+{} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash i en kopia av en av de två grenarna, checka in och slå samman igen (en sammanslagning, inte en rebase: git pull --no-rebase); ställ in sammanslagningsdrivrutinen; att ta en version skulle behålla ID:n som används två gånger
@@ -2752,6 +2756,7 @@ yellow	gul
 {} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} är fäst vid projektets revision: lossa den först (pin_library_revision med unpin)
 {} is placed at the missing node {}	{} är placerad vid den saknade noden {}
 {} is planned twice ({} and {})	{} är planerad två gånger ({} och {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)

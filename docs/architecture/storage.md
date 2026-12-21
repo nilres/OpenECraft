@@ -252,7 +252,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 2026.12.20, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
@@ -570,6 +570,32 @@ file another program changed, is always searched, and parts that share a number 
 are compared, never a model or picture. The editor keeps the index read from disk per history state, and the
 narrowing too until an edit not committed yet changes the searched text of a part (`Narrowing::fits`). The command line and MCP (`parts_search` without a server) and
 the text filter of the project's parts in the editor's parts pane use it.
+
+**Parts folders (built, 3.10, #1071).** `store::parts_folder`: the parts of a manufacturer catalog, of a parts database
+or of an export, outside a project, in the same part files. `catalog.json` holds the catalog (`catalog`: id, name,
+manufacturer, version, licence, links) and the links every part gets (`part_links`); `parts/<prefix>/<rest>.json`
+is the library file of a part as a project folder writes it below `library/general/part/`, so a part file moves
+between a project and a parts folder as it is. Beside a part file are its picture (`<rest>.jpg`, the JPEG the part
+holds in base64) and its 3D model (`<rest>.mesh.json`, the mesh written by `storage::canonical`); its other files
+(datasheets, manuals) are in `files/<prefix>/<rest>/<name>`. `read` puts them into the part in memory (picture,
+`model_3d`, an attachment per file of its folder with the path as its `id`), and `write` takes them out again, so
+nothing that reads parts changes and a model or picture never makes a part file long. A part without a licence takes
+the one of `catalog.json`. `check` is the quality gate over a folder: a file that is no part, picture or model
+(`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
+a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
+refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
+parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
+`check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
+`build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
+whose content differs (`\r\n` of a checkout counts as `\n`), through a temporary file, and removes the part files,
+pictures and models of parts gone; `catalog.json`, `.cache/` and `files/` stay. `update` writes only the edits of a
+list since a base (the parts changed, the numbers removed), so parts another program added or changed meanwhile stay.
+The editor keeps its parts database in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one
+active, `parts/default/` of the app's data first (a folder of the private file system in the browser); the first
+start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
+value; *Reset* starts a new empty folder. Its saves use `update` from the parts it read or wrote last. Not built yet:
+the parts server in parts folders, the search index of a parts folder (the editor reads the whole folder at start),
+the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

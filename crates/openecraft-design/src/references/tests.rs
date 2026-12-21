@@ -268,7 +268,7 @@ fn a_huge_part_count_does_not_stall_the_order() {
     prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![crate::model::PartRef { number: "K".into(), count: u32::MAX, total: true, ..Default::default() }], ..Default::default() });
     let started = std::time::Instant::now();
     assert_eq!(aux_ids(&prj), [10, 11]);
-    assert!(started.elapsed().as_secs() < 2);
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(2)));
 }
 
 #[test]

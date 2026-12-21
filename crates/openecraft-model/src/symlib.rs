@@ -87,6 +87,7 @@ impl Default for UserSymbol {
             key: String::new(),
             ema_revision: None,
             source_data: None,
+            based_on: String::new(),
             plc_point: None,
             plc_channel: None,
             plc_channels: Vec::new(),
@@ -111,6 +112,9 @@ impl Default for UserSymbol {
             pin_label_sides: Default::default(),
             directed_junction: false,
             bridges: Vec::new(),
+            category: None,
+            function_kind: None,
+            latching: false,
         }
     }
 }
@@ -155,12 +159,12 @@ pub fn to_def(u: &UserSymbol) -> SymbolDef {
     SymbolDef {
         key: intern(&u.key),
         name: intern(&u.name),
-        category: match u.domain {
+        category: u.category.unwrap_or(match u.domain {
             SymbolDomain::Electrical if u.single_line => Category::SingleLine,
             SymbolDomain::Electrical => Category::User,
             SymbolDomain::Fluid => Category::Fluid,
             SymbolDomain::Process => Category::Process,
-        },
+        }),
         library: intern(&u.library),
         letter: intern(&u.letter),
         func: u.func,
@@ -303,6 +307,9 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
             ("pin_label_sides", &u.pin_label_sides).hash(&mut h);
         }
         if u.directed_junction { "directed_junction".hash(&mut h); }
+        if let Some(category) = u.category { ("category", format!("{category:?}")).hash(&mut h); }
+        if let Some(kind) = u.function_kind { ("function_kind", kind).hash(&mut h); }
+        if u.latching { "latching".hash(&mut h); }
     }
     h.finish()
 }
@@ -404,6 +411,17 @@ impl std::fmt::Debug for SymbolCache {
     }
 }
 
+/// `name`, or with the first free number after it (`Heater (copy) 2`) when a symbol of the library `library` has it
+/// already: the names of the symbols of a library stay apart in the lists, as their keys do.
+pub fn unique_name(existing: &[UserSymbol], library: &str, name: &str) -> String {
+    let name = name.trim();
+    let taken = |n: &str| existing.iter().any(|u| u.library.trim() == library.trim() && u.name.trim() == n);
+    if !taken(name) {
+        return name.to_string();
+    }
+    (2..).map(|n| format!("{name} {n}")).find(|n| !taken(n)).unwrap_or_default()
+}
+
 /// A new unique key for a symbol name, e.g. `user:motor_starter_2`.
 pub fn new_key(existing: &[UserSymbol], name: &str) -> String {
     let slug: String = name
@@ -427,11 +445,12 @@ pub fn new_key(existing: &[UserSymbol], name: &str) -> String {
 
 /// Editable copy of a built-in (or other) symbol.
 pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
-    let name = format!("{} (copy)", def.name);
+    let name = unique_name(existing, "User", &format!("{} (copy)", def.name));
     UserSymbol {
         key: new_key(existing, &name),
         ema_revision: None,
         source_data: None,
+        based_on: def.key.to_string(),
         name,
         library: "User".into(),
         sort_key: String::new(),
@@ -460,12 +479,25 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         pin_label_sides: def.pin_label_sides.clone(),
         directed_junction: def.directed_junction,
         bridges: def.bridges.clone(),
+        category: None,
+        function_kind: None,
+        latching: false,
     }
 }
 
 /// Number of placed instances of a symbol, at any scale.
 pub fn usage(prj: &Project, key: &str) -> usize {
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| scale_of(&s.sym).0 == key).count()
+}
+
+/// The number of placed instances of every symbol the pages use, at any scale ([`usage`] of all of them in one
+/// pass): the keys of user and built-in symbols alike.
+pub fn usage_counts(prj: &Project) -> HashMap<String, usize> {
+    let mut counts = HashMap::new();
+    for s in prj.pages.iter().flat_map(|pg| pg.symbols.iter()) {
+        *counts.entry(scale_of(&s.sym).0.to_string()).or_insert(0) += 1;
+    }
+    counts
 }
 
 /// The key of the user symbol of `prj` that a symbol selected on page `page` is placed

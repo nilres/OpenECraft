@@ -1,13 +1,20 @@
 #![allow(unused_imports)]
 use openecraft_core::plc_hw::*;
 // uses of the module
-use openecraft_core::devdesc::{BusKind, DescPort, DeviceDescription, ModuleKind};
-use openecraft_core::model::*;
-use openecraft_core::issue::{Issue, Severity};
-use openecraft_i18n::tr_fmt;
-use std::collections::{BTreeMap, HashMap};
-use openecraft_core::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
-use openecraft_core::model::plc_hw::card_address;
+use openecraft_core::devdesc::{BusKind, DescPort, DeviceDescription, ModuleKind};
+
+use openecraft_core::model::*;
+
+use openecraft_core::issue::{Issue, Severity};
+
+use openecraft_i18n::tr_fmt;
+
+use std::collections::{BTreeMap, HashMap};
+
+use openecraft_core::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Scheme, Station, StationKind};
+
+use openecraft_core::model::plc_hw::card_address;
+
 use openecraft_core::model::plc_hw::{card_word_address, parse_word_address, word_width};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::sample::demo_project;
@@ -18,8 +25,8 @@ fn an_imported_cpu_without_network_data_does_not_gain_profinet_ports() {
     prj.plc.descriptions.push(DeviceDescription {id:"SourceCPU".into(),kind:ModuleKind::Cpu,..Default::default()});
     let mut station=Station {name:"Source".into(),device:"SourceCPU".into(),..Default::default()};
     assert!(ports(&prj,&station).is_empty());
-    prj.plc.networks.push(BusSystem {name:"Configured".into(),kind:BusKind::EtherCat,..Default::default()});
-    station.network="Configured".into();
+    prj.plc.networks.push(BusSystem {id:7,name:"Configured".into(),kind:BusKind::EtherCat,..Default::default()});
+    station.bus=7;
     assert_eq!(ports(&prj,&station).iter().map(|p|p.name.as_str()).collect::<Vec<_>>(),["IN","OUT"]);
     assert!(ports(&prj,&station).iter().all(|p|p.bus==BusKind::EtherCat));
 }
@@ -51,7 +58,7 @@ fn automatic_configuration_of_the_demo() {
     let res = auto_configure(&mut prj, false);
     assert_eq!((res.stations, res.networks, res.assigned), (1, 1, 2));
     let st = &prj.plc.stations[0];
-    assert_eq!((st.name.as_str(), st.kind, st.device.as_str(), st.network.as_str()), ("PLC1", StationKind::Controller, "GEN.CPU-PN", "BUS_1"));
+    assert_eq!((st.name.as_str(), st.kind, st.device.as_str(), prj.plc.bus_name(st.bus)), ("PLC1", StationKind::Controller, "GEN.CPU-PN", "BUS_1"));
     assert_eq!(st.address, "192.168.0.1");
     let mods = modules(&prj, "PLC1");
     assert_eq!(mods.iter().map(|m| (m.card.as_str(), m.slot)).collect::<Vec<_>>(), [("-A1", 2), ("-A2", 3)]);
@@ -122,9 +129,9 @@ fn checks_of_the_hardware() {
     auto_configure(&mut prj, false);
     prj.plc_cards.get_mut("-A2").unwrap().slot = "2".into();
     prj.plc_cards.get_mut("-A1").unwrap().device = "GEN.PLC-DI8".into();
-    prj.plc.stations.push(Station { name: "HMI".into(), kind: StationKind::Hmi, network: "BUS_1".into(), address: "192.168.0.1".into(), ..Default::default() });
-    prj.plc.connections.push(BusConnection { network: "BUS_1".into(), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("PLC1", "X9"), cable: String::new() });
-    prj.plc.connections.push(BusConnection { network: "BUS_1".into(), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("NONE", "P1"), cable: String::new() });
+    prj.plc.stations.push(Station { name: "HMI".into(), kind: StationKind::Hmi, bus: prj.plc.bus_id("BUS_1"), address: "192.168.0.1".into(), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("PLC1", "X9"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("NONE", "P1"), ..Default::default() });
     let m = messages(&prj);
     for expected in [
         "PLC1: slot 2 of rack 0 is used by -A1 and -A2",
@@ -160,10 +167,11 @@ fn renaming_stations_and_devices() {
 /// Controller and two remote I/O stations on one bus system of `kind`.
 fn line(kind: BusKind) -> Project {
     let mut prj = demo_project();
-    prj.plc.networks.push(BusSystem { name: "NET".into(), kind, subnet: String::new() });
-    prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), network: "NET".into(), ..Default::default() });
+    let bus = prj.new_id();
+    prj.plc.networks.push(BusSystem { id: bus, name: "NET".into(), kind, subnet: String::new() });
+    prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), bus, ..Default::default() });
     for n in ["ET1", "ET2"] {
-        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller: "CPU".into(), network: "NET".into(), ..Default::default() });
+        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller: "CPU".into(), bus, ..Default::default() });
     }
     prj
 }
@@ -181,15 +189,50 @@ fn line_buses_take_two_cables_per_port() {
     connect(&mut prj, PortRef::new("ET1", "X1"), PortRef::new("ET2", "X1"), "").unwrap();
     connect(&mut prj, PortRef::new("CPU", "X1"), PortRef::new("ET1", "X1"), "").unwrap();
     assert!(messages(&prj).iter().all(|m| !m.contains("more than")), "{:?}", messages(&prj));
-    prj.plc.connections.push(BusConnection { network: "NET".into(), a: PortRef::new("ET1", "X1"), b: PortRef::new("CPU", "X1"), cable: String::new() });
-    prj.plc.connections.push(BusConnection { network: "NET".into(), a: PortRef::new("ET1", "X1"), b: PortRef::new("ET2", "X1"), cable: String::new() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1"), b: PortRef::new("CPU", "X1"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1"), b: PortRef::new("ET2", "X1"), ..Default::default() });
     assert!(messages(&prj).iter().any(|m| m == "Port ET1:X1 has more than 2 cables"), "{:?}", messages(&prj));
 
     // Ethernet ports take one cable.
     let mut prj = line(BusKind::Profinet);
     auto_configure(&mut prj, false);
-    prj.plc.connections.push(BusConnection { network: "NET".into(), a: PortRef::new("ET1", "X1 P1"), b: PortRef::new("ET2", "X1 P2"), cable: String::new() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1 P1"), b: PortRef::new("ET2", "X1 P2"), ..Default::default() });
     assert!(messages(&prj).iter().any(|m| m == "Port ET1:X1 P1 is connected more than once"));
+}
+
+#[test]
+fn bus_systems_named_by_older_files_are_referred_to_by_id() {
+    let mut prj = line(BusKind::Profinet);
+    auto_configure(&mut prj, false);
+    assert_eq!(prj.plc.connections.len(), 2);
+    // As files before roadmap 2.30 PR 1: bus systems without ID, which stations and connections name.
+    let mut v = serde_json::to_value(&prj).unwrap();
+    for n in v["plc"]["networks"].as_array_mut().unwrap() {
+        n.as_object_mut().unwrap().remove("id");
+    }
+    for key in ["stations", "connections"] {
+        for r in v["plc"][key].as_array_mut().unwrap() {
+            let r = r.as_object_mut().unwrap();
+            r.remove("bus");
+            r.insert("network".into(), "NET".into());
+        }
+    }
+    let mut old: Project = serde_json::from_value(v).unwrap();
+    old.normalize();
+    let id = old.plc.bus_id("NET");
+    assert_ne!(id, 0);
+    assert!(old.plc.stations.iter().all(|s| s.bus == id && s.network_name.is_empty()));
+    assert!(old.plc.connections.iter().all(|c| c.bus == id && c.network_name.is_empty()));
+    assert_eq!(messages(&old), messages(&prj));
+    let again: Project = serde_json::from_str(&serde_json::to_string(&old).unwrap()).unwrap();
+    assert_eq!(again.plc, old.plc, "saved and reloaded");
+    // A name without a bus system stays and is reported.
+    let mut v = serde_json::to_value(&old).unwrap();
+    v["plc"]["stations"][0].as_object_mut().unwrap().insert("network".into(), "GONE".into());
+    let mut gone: Project = serde_json::from_value(v).unwrap();
+    gone.normalize();
+    assert_eq!(gone.plc.stations[0].network_name, "GONE");
+    assert!(messages(&gone).iter().any(|m| m == "Station CPU: bus system GONE does not exist"), "{:?}", messages(&gone));
 }
 
 #[test]

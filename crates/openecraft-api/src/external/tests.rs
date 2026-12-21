@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local" }, { "name": "global_one" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -152,6 +152,9 @@ fn external_plugins_answer_json_requests() {
     let fix = issues[4].fix.as_ref().unwrap();
     assert_eq!((fix.title(), fix.command.as_str(), &fix.args), ("Name it".to_string(), "set_title", &json!({ "title": "T" })));
     assert!(issues[0].fix.is_none());
+    // The explanation of the check goes with each of its messages; a check without one has none.
+    assert_eq!(p.explanation(&issues[0]).as_deref(), Some("Give the project a title."));
+    assert_eq!(p.explanation(&Issue { check: "global_one".into(), ..issues[0].clone() }), None);
     assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
@@ -200,7 +203,7 @@ fn plugin_programs_that_hang_are_stopped() {
     let start = Instant::now();
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
-    assert!(start.elapsed() < Duration::from_secs(20));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(20)));
 }
 
 #[test]
@@ -768,6 +771,47 @@ fn an_external_plugin_is_told_only_of_the_areas_it_subscribed_to_with_the_steps(
     assert_eq!(req["pages"], json!([]));
     assert!(!req["enclosures"].as_array().unwrap().is_empty(), "{req}");
     assert_eq!(req["steps"], json!([{ "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+}
+
+#[test]
+fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
+    let plugin = |events: Value, log: Arc<std::sync::Mutex<Vec<Value>>>| {
+        let info = Info { id: "object_events".into(), name: Text::Owned("Object events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "events": events.clone() })),
+            Some("event") => {
+                log.lock().unwrap().push(req.clone());
+                Ok(json!({}))
+            }
+            m => Err(format!("unexpected {m:?}")),
+        }))
+    };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin(json!([{ "event": "changed", "kinds": ["created"], "objects": ["symbol"] }]), sent.clone()), Origin::External("events".into())).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = openecraft_core::history::History::new(&prj);
+    let args = |v: Value| v.as_object().unwrap().clone();
+    let told = crate::Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(sent.lock().unwrap().is_empty(), "an enclosure is no symbol");
+    let told = crate::Told::at(&h);
+    let placed = p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap().0;
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!(req["objects"], json!({ "created": { "symbol": [placed["id"]] } }), "{req}");
+    assert_eq!(req["pages"], json!([]), "no areas asked for");
+    // Its undo deletes the symbol: nothing for a subscriber to created ones.
+    let told = crate::Told::at(&h);
+    assert_eq!(h.undo(&mut prj), None);
+    assert_eq!(p.change_event(&h, told).unwrap().objects["deleted"]["symbol"], vec![placed["id"].as_u64().unwrap()]);
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert_eq!(sent.lock().unwrap().len(), 1);
+    // A misspelled kind refuses the plugin.
+    let err = Plugins::default().add(&plugin(json!([{ "event": "changed", "objects": ["symbols"] }]), sent), Origin::External("events".into())).unwrap_err();
+    assert!(err.contains("symbols"), "{err}");
 }
 
 #[test]

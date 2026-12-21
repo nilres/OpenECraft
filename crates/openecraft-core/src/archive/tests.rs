@@ -106,14 +106,14 @@ fn old_files_are_converted() {
     // Its part references have ids now, which only the newest format keeps (roadmap 2.22).
     assert_eq!(prj.format, NEWEST_FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    let written = format!("\"format\": {}", NEWEST_FORMAT.shown());
+    let written = format!("\"format\": {}", NEWEST_FORMAT.number());
     assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
     assert_eq!(current, Conversion { from: NEWEST_FORMAT, steps: Vec::new() });
-    let newer = prj.to_json().replace(&written, "\"format\": 99");
+    let newer = prj.to_json().replace(&written, &format!("\"format\": {}", (NEWEST_FORMAT + 1).number()));
     let err = convert(&newer).unwrap_err();
-    assert!(err.contains("format 99"), "{err}");
+    assert!(err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
     assert!(convert("{ nope").is_err());
 }
 
@@ -219,7 +219,9 @@ fn the_steps_of_each_fixture_are_reported() {
     assert_eq!(steps(5), vec!["23 structure identifiers of pages and structure boxes saved as row ids".to_string()]);
     assert_eq!(steps(6), vec!["13 structure identifiers of report blocks and pre-planning saved as row ids".to_string()]);
     let (prj, _) = convert(FIXTURES[3].1).unwrap();
-    assert_eq!(prj.devices["-M1"].values.keys().map(String::as_str).collect::<Vec<_>>(), ["device.technical"]);
+    // The built-in value is a row too since format 11 (#1211).
+    assert!(prj.devices.get("-M1").is_none_or(|d| d.values.is_empty()));
+    assert!(!crate::properties::get(&prj, &crate::properties::Object::Device("-M1".into()), "device.technical").is_empty());
 }
 
 /// A file of a build before 2.20 has definition points without `line` / `t`: they are

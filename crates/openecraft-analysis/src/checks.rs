@@ -18,7 +18,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analysis) -> Vec<Issue> + Send + Sync + 'static) -> Check {
-    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None }
+    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None, explanation: None }
 }
 
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
@@ -31,11 +31,12 @@ fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run:
 pub fn builtin() -> Vec<Check> {
     vec![
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
+        reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
         Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), assembly_components(prj, p))).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
         Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
-        Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
+        Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
         reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_wires(prj, rd.netlist(), rd.open())),
@@ -53,7 +54,8 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
             v
         }),
-        reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
+        reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Rest, Area::Connections], |prj, rd| check_cable_cores(prj, rd.connections())),
+        reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
@@ -100,13 +102,13 @@ pub fn builtin() -> Vec<Check> {
                 openecraft_core::names::problems(&Project { names: ids.clone(), cables, harnesses, structures: openecraft_core::model::structure::Structures { segments: segments.clone(), ..Default::default() }, ..Project::default() })
             },
         ),
-        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)),
-        reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
-        reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
+        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
+        reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
+        reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
         Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
-        reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
+        reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)).explained(tr_const!("A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.")),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())
         })
@@ -118,7 +120,7 @@ pub fn builtin() -> Vec<Check> {
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
-        Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
+        Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage(), prj.library_ids.get(openecraft_core::props::KIND).cloned().unwrap_or_default()), |(db, used, ids)| db.unused_schemes(used, &|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id(openecraft_core::props::KIND, name))).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()).explained(tr_const!("No object of the project uses this property arrangement. Fix: assign it where it is needed, or delete it from the project.")),
     ]
 }
 
@@ -178,7 +180,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         for (at, l) in all.iter().enumerate() {
             let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
             let target = Some((l.page, l.sym_id));
-            let set = openecraft_core::references::chain_direction(s);
+            let set = openecraft_core::references::chain_direction(prj, s);
             if l.page == first && set == Some(false) {
                 v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label).discriminated(""));
                 continue;
@@ -404,6 +406,36 @@ fn check_translations(counts: &[(String, usize)]) -> Vec<Issue> {
         .collect()
 }
 
+/// The open connection points of the netlist `nl`. A terminal that a jumper joins to others is fed
+/// by it, so its free clamps are listed only with `on_jumpers` (check `jumpered_open_points`,
+/// off by default) and the other open points only without (roadmap 2.21).
+fn open_points(prj: &Project, nl: &Netlist, on_jumpers: bool) -> Vec<Issue> {
+    let mut v = Vec::new();
+    let mut unconnected: Vec<_> = nl.unconnected.clone();
+    unconnected.sort();
+    let jumpered = openecraft_core::strips::jumpered_terminals(prj);
+    for &(pi, sid, pin) in &unconnected {
+        if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
+            if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
+                continue; // reported by the fluid check
+            }
+            let terminal = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len());
+            if (terminal.is_some() && jumpered.contains(&(pi, si))) != on_jumpers {
+                continue;
+            }
+            // A free clamp beside a wired one on the same side of a terminal is no open end.
+            if let Some(def) = terminal {
+                if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
+                    continue;
+                }
+            }
+            let d = pin_designation(prj, PinRef { page: pi, sym: si, pin });
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)).discriminated(pin.to_string()));
+        }
+    }
+    v
+}
+
 /// Project check ("Prüfläufe"): finds typical engineering mistakes.
 pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     let mut v = check_function_parts(prj);
@@ -509,23 +541,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             }
         }
     }
-    let mut unconnected: Vec<_> = nl.unconnected.clone();
-    unconnected.sort();
-    for &(pi, sid, pin) in &unconnected {
-        if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
-            if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
-                continue; // reported by the fluid check
-            }
-            // A free clamp beside a wired one on the same side of a terminal is no open end.
-            if let Some(def) = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len()) {
-                if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
-                    continue;
-                }
-            }
-            let d = pin_designation(prj, PinRef { page: pi, sym: si, pin });
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)).discriminated(pin.to_string()));
-        }
-    }
+    v.extend(open_points(prj, nl, false));
     for net in &nl.nets {
         if net.name.contains(" / ") {
             let target = net.pins.first().map(|p| (p.page, prj.pages[p.page].symbols[p.sym].id));
@@ -565,6 +581,10 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
 
 /// A part of a device without an accessory it does not work without (roadmap 2.22, decision 9).
 fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
+    // Most projects have no part that requires an accessory: their devices are not walked.
+    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| !p.required_accessories.is_empty()) {
+        return Vec::new();
+    }
     let mut issues = Vec::new();
     for (tag, data) in &prj.devices {
         for (of, number) in openecraft_core::parts::missing_required_accessories(prj, None, tag) {
@@ -864,6 +884,36 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
                 v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: device tag without device name", s.tag).discriminated(""));
             }
         }
+    }
+    v
+}
+
+/// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
+/// not drawn, a connection carried by two cores and a group shield over a core the cable lacks.
+fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
+    let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
+    let mut carried: BTreeMap<connection::ConnectionKey, Vec<u64>> = BTreeMap::new();
+    let mut v = Vec::new();
+    for c in &prj.cables {
+        let names = c.core_list();
+        for r in &c.core_rows {
+            if !names.contains(&r.name) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} has data but is not a core of the cable", c.tag, r.name).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            let Some(key) = r.connection else { continue };
+            if !drawn.contains(&key) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {}, which is not drawn", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            carried.entry(key).or_default().push(r.id);
+        }
+        for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
+            if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));
+            }
+        }
+    }
+    for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
+        v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
     v
 }

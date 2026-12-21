@@ -1,0 +1,50 @@
+{
+  "id": "2f938879a6dc5cd66d4d8f7aa06f4c53",
+  "name": "HAG.LT153",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LT153",
+  "item": {
+    "number": "HAG.LT153",
+    "type_number": "LT153",
+    "order_number": "LT153",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "NH fuse switch disconnector size NH1, 3P, 250 A, for 60 mm busbar systems, M10 bolt",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse switch disconnector",
+    "identifier": "Q",
+    "price": 678.2,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "250 A",
+    "power": "",
+    "tech_data": "Fuse size: NH1\nBusbar system: 60 mm\nConnection: M10 bolt\nStandard: IEC 60947-3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 184,
+    "height": 306,
+    "depth": 110,
+    "weight": 3.4,
+    "mounting": "Busbar 60 mm",
+    "mounting_data": {
+      "power_loss": 23
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "HAG.UE31E1B"
+    ]
+  }
+}

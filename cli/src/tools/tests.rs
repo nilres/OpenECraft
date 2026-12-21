@@ -45,9 +45,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // the system dictionary of this computer, which all projects share; 131: `plugin_pane`
     // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
     // segments of a project folder on disk; 133: `sync_library` reads another folder's library
-    // files and history. 130: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
-    // are commands of the plugin `report_blocks`.
-    assert!(all().count() <= 130, "the project commands are plugin commands: {}", all().count());
+    // files and history; 134: `check_parts` reads a parts folder or catalog file on disk. 131: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
+    // are commands of the plugin `report_blocks`. 132: `run_code` runs plugin commands from
+    // a script as one step of the session's undo history, like `batch`.
+    assert!(all().count() <= 132, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

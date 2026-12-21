@@ -1,0 +1,48 @@
+{
+  "id": "3fd159cdf5689b5840cf0498afe818d4",
+  "name": "LDV.4058075463868",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075463868",
+  "item": {
+    "number": "LDV.4058075463868",
+    "type_number": "ECO CLASS DAMP PROOF 1200 42 W 4000 K IP65 TH",
+    "order_number": "4058075463868",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED batten luminaire ECO CLASS DAMP PROOF GEN 2 1200, 42 W, 5040 lm, 4000 K, IP65, 1210 x 70.5 mm, for surface mounting on ceilings or walls",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Batten luminaire",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "42 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 5040 lm\nColour temperature: 4000 K\nProtection: IP65\nImpact resistance: IK08\nProtection class: II\nDimmable: no\nEAN: 4058075463868",
+    "certificates": "",
+    "datasheet": "",
+    "width": 1210,
+    "height": 70.5,
+    "depth": 70.4,
+    "weight": 1.15,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "47421afaa1e0b0933250eddcd2dcf198",
+  "name": "Capacitor, polarized",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "cap_pol",
+  "item": {
+    "name": "Capacitor, polarized",
+    "key": "cap_pol",
+    "library": "",
+    "letter": "C",
+    "class": "capacitor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -0.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.5, "y": -0.8},
+          "b": {"x": 2.5, "y": -0.8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.5, "y": 0.6},
+            {"x": 2.5, "y": 0.6},
+            {"x": 2.5, "y": 1.2},
+            {"x": -2.5, "y": 1.2}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1.2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 2.2, "y": -2.2},
+          "text": "+",
+          "size": 1.8,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "+"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "-"
+      }
+    ],
+    "bridges": [],
+    "category": "passive",
+    "function_kind": "Generic"
+  }
+}

@@ -163,7 +163,7 @@ fn values_are_stored_per_object() {
     set(&mut prj, &dev, "device.supplementary[7]", "spare").unwrap();
     assert_eq!(get(&prj, &dev, "device.speed"), "1450");
     assert_eq!(display(&prj, &dev, "device.speed"), "1450 rpm");
-    assert_eq!(prj.devices["-M1"].values["device.supplementary[7]"], "spare");
+    assert_eq!(prj.device_own("-M1", "device.supplementary[7]").unwrap_or_default(), "spare");
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::Stored);
     set(&mut prj, &dev, "device.speed", "").unwrap();
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::None);
@@ -182,13 +182,13 @@ fn values_are_stored_per_object() {
 
     let page = Object::Page(prj.pages[0].id);
     set(&mut prj, &page, "page.drawing_number", "D-100").unwrap();
-    assert_eq!(prj.pages[0].values["page.drawing_number"], "D-100");
+    assert_eq!(get(&prj, &page, "page.drawing_number"), "D-100");
     let cable = Object::Cable("-W1".into());
     set(&mut prj, &cable, "cable.drag_chain", "1").unwrap();
     assert_eq!(display(&prj, &cable, "cable.drag_chain"), "Yes");
     assert_eq!(get(&prj, &cable, "cable.core_count"), "4");
     set(&mut prj, &Object::Project, "project.customer", "ACME").unwrap();
-    assert_eq!(prj.info.properties["project.customer"], "ACME");
+    assert_eq!(get(&prj, &Object::Project, "project.customer"), "ACME");
 }
 
 #[test]
@@ -464,8 +464,8 @@ fn quantity_is_parsed_with_its_unit_stored_in_si_and_shown_in_the_unit_asked() {
     set(&mut prj, &dev, "user.power", "2 hp").unwrap();
     assert_eq!(get(&prj, &dev, "user.power"), "1491.399744");
     set(&mut prj, &dev, "user.power", "300").unwrap();
-    assert_eq!(get(&prj, &dev, "user.power"), "300000", "no unit means the unit of the property");
-    set(&mut prj, &dev, "user.power", "5.5").unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "300", "no unit means SI (#1211)");
+    set(&mut prj, &dev, "user.power", "5500").unwrap();
     assert_eq!(display(&prj, &dev, "user.power"), "5.5 kW");
     set_value(&mut prj, &dev, "user.power", &PropValue::Quantity { si: 750.0, group: openecraft_core::units::UnitGroup::Power }).unwrap();
     assert_eq!(display(&prj, &dev, "user.power"), "0.75 kW");
@@ -495,8 +495,8 @@ fn temperature_quantity_converts_with_its_offset() {
     let (mut prj, dev) = typed("user.t", DataType::Quantity, "temperature", "degC");
     set(&mut prj, &dev, "user.t", "25 °C").unwrap();
     assert_eq!(get(&prj, &dev, "user.t"), "298.15");
-    assert_eq!(display(&prj, &dev, "user.t"), "25 degC");
-    assert_eq!(get_value(&prj, &dev, "user.t").display_in("degF").as_deref(), Some("77 degF"));
+    assert_eq!(display(&prj, &dev, "user.t"), "25 °C");
+    assert_eq!(get_value(&prj, &dev, "user.t").display_in("degF").as_deref(), Some("77 °F"));
 }
 
 #[test]
@@ -643,7 +643,8 @@ fn assert_chain_equals_frozen(name: &str, prj: &Project) {
         // A block property has no frozen value: its format computes it.
         for d in defs.iter().filter(|d| d.format.is_empty() && classes.contains(&d.class)) {
             let key = d.key.as_str();
-            let (old, new) = (frozen::get(prj, &obj, key), get(prj, &obj, key));
+            // The old order gave a built-in quantity in its unit; it is stored in SI now (#1211).
+            let (old, new) = (openecraft_core::properties::from_map(d, &frozen::get(prj, &obj, key)).into_owned(), get(prj, &obj, key));
             assert_eq!(new, old, "{name}: {key} of {obj:?}");
             assert_eq!(get_value(prj, &obj, key), d.parse_value(&old), "{name}: typed {key}");
             let (old_o, new_o) = (frozen::origin(prj, &obj, key), origin(prj, &obj, key));
@@ -799,6 +800,53 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
     assert!(OverrideLevel::parse_list("sometimes").is_err());
     // Built-in properties keep their levels, so none loses an editable value.
     assert!(builtin().iter().all(|d| d.override_levels.is_empty()));
+}
+
+#[test]
+fn the_walk_skips_a_function_default_once_the_definition_no_longer_allows_the_function_level() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "F".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    functions::assign(&mut prj, 10, &k).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("F".to_string(), Origin::FunctionDefinition));
+    define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d.clone() }).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("A".to_string(), Origin::Default));
+    assert_eq!(inherited(&prj, &dev, "custom.zone").as_deref(), Some("A"));
+    define(&mut prj, PropDef { override_levels: Vec::new(), ..d }).unwrap();
+    assert_eq!(get(&prj, &dev, "custom.zone"), "F", "the default of the function definition was kept");
+}
+
+#[test]
+fn a_value_kept_at_a_level_no_longer_allowed_is_reported_and_keeps_no_other_edit_from_being_saved() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set(&mut prj, &dev, "custom.zone", "Z").unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone"), None, "an own value that applies is not reported");
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "F".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    define(&mut prj, PropDef { override_levels: vec!["project".into()], ..d }).unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone").as_deref(), Some("Z"));
+    assert_eq!(get(&prj, &dev, "custom.zone"), "A");
+    // The function definition keeps its default at the level and can still be changed otherwise.
+    let mut f = prj.property_db.functions.iter().find(|x| x.key == k).unwrap().clone();
+    f.description = "Fan".into();
+    functions::define(&mut prj, f.clone()).unwrap();
+    let saved = prj.property_db.functions.iter().find(|x| x.key == k).unwrap();
+    assert_eq!((saved.description.as_str(), saved.defaults.get("custom.zone").map(String::as_str)), ("Fan", Some("F")));
+    f.defaults.insert("custom.zone".into(), "G".into());
+    assert!(functions::define(&mut prj, f).is_err(), "a changed default at the level is still refused");
+    // The kept own value can be removed.
+    set(&mut prj, &dev, "custom.zone", "").unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone"), None);
 }
 
 #[test]
@@ -1012,4 +1060,16 @@ fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
     assert_eq!(values(), plain);
     drop(kept);
     assert_eq!(values(), plain);
+}
+
+/// Regression: core designations renamed through the property keep their rows at their places.
+#[test]
+fn renamed_cable_cores_keep_their_rows() {
+    let mut prj = Project::default();
+    let (id, row) = (prj.new_id(), prj.new_id());
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "1 2 3".into(), ..Default::default() });
+    prj.cables[0].core_row_mut("2", || row).unwrap().spare = true;
+    set(&mut prj, &Object::Cable("-W1".into()), "cable.cores", "BN BK GY").unwrap();
+    assert_eq!(prj.cables[0].cores, "BN BK GY");
+    assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
 }

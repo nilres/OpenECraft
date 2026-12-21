@@ -9,7 +9,7 @@ use crate::netlist::Netlist;
 use crate::plc_hw::{self, BusKind, BusSystem, DescPort, DeviceDescription, ModuleKind, PortRef, Scheme, Station, StationKind};
 use crate::xml::{self, Element, Writer};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// The system of the foreign keys of AutomationML: the IDs of the elements of the file.
 pub const SYSTEM: &str = "automationml";
@@ -122,7 +122,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
                 if !st.tag.is_empty() {
                     attribute(&mut w, "DeviceTag", "xs:string", &st.tag);
                 }
-                let bus = hw.network(&st.network).map(|n| n.kind).or(desc.as_ref().and_then(|d| d.bus())).unwrap_or_default();
+                let bus = hw.bus(st.bus).map(|n| n.kind).or(desc.as_ref().and_then(|d| d.bus())).unwrap_or_default();
                 w.open("InternalElement", &[("ID", &iface_id(st)), ("Name", &format!("{} interface", bus.title()))]);
                 if !st.address.is_empty() {
                     attribute(&mut w, "NetworkAddress", "xs:string", &st.address);
@@ -192,11 +192,11 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         }
         w.empty("ExternalInterface", &[("ID", &guid(&format!("subnet/{}/node", net.name))), ("Name", "Node"), ("RefBaseClassPath", &format!("{INTERFACES}/LogicalEndPoint"))]);
         let subnet_node = format!("{}:Node", guid(&format!("subnet/{}", net.name)));
-        for st in hw.stations.iter().filter(|s| s.network == net.name) {
+        for st in hw.stations.iter().filter(|s| s.bus == net.id) {
             let a = format!("{}:Node", iface_id(st));
             w.empty("InternalLink", &[("Name", &format!("{} - {}", st.name, net.name)), ("RefPartnerSideA", &a), ("RefPartnerSideB", &subnet_node)]);
         }
-        for (i, c) in hw.connections.iter().filter(|c| c.network == net.name).enumerate() {
+        for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
             let side = |p: &PortRef| hw.station(&p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
             let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.clone() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
@@ -428,7 +428,7 @@ impl Parsed {
                         self.ends.insert(format!("{id}:{}", i.attr("Name").unwrap_or("")), End::Subnet(name.clone()));
                     }
                     self.ends.insert(id.to_string(), End::Subnet(name.clone()));
-                    self.networks.push(BusSystem { name, kind, subnet: value(item, "SubnetAddress").unwrap_or_default() });
+                    self.networks.push(BusSystem { name, kind, subnet: value(item, "SubnetAddress").unwrap_or_default(), ..Default::default() });
                 }
                 _ => self.walk(item),
             }
@@ -479,7 +479,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         match (p.resolve(a), p.resolve(b)) {
             (Some(End::Node(st)), Some(End::Subnet(net))) | (Some(End::Subnet(net)), Some(End::Node(st))) => {
                 if let Some(s) = stations.iter_mut().find(|s| s.name == st) {
-                    s.network = net;
+                    s.network_name = net;
                 }
             }
             (Some(End::Port(sa, pa)), Some(End::Port(sb, pb))) => {
@@ -492,7 +492,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
     for st in &mut stations {
         let (order, ports) = p.heads.get(&st.name).cloned().unwrap_or_default();
         let Some(order) = order else { continue };
-        let bus = p.networks.iter().find(|n| n.name == st.network).map(|n| n.kind).unwrap_or_default();
+        let bus = p.networks.iter().find(|n| n.name == st.network_name).map(|n| n.kind).unwrap_or_default();
         let (d, new) = description_for(prj, &order, || DeviceDescription {
             id: order.clone(),
             name: order.clone(),
@@ -517,13 +517,20 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             None => prj.plc.stations.push(st),
         }
     }
+    // A bus system of the project keeps its ID, a new one gets one; the stations take them by name.
     for net in p.networks.clone() {
-        prj.plc.connections.retain(|c| c.network != net.name);
+        let id = prj.plc.bus_id(&net.name);
+        prj.plc.connections.retain(|c| id == 0 || c.bus != id);
         match prj.plc.networks.iter_mut().find(|n| n.name == net.name) {
-            Some(n) => *n = net,
-            None => prj.plc.networks.push(net),
+            Some(n) => *n = BusSystem { id, ..net },
+            None => {
+                let id = prj.new_id();
+                prj.plc.networks.push(BusSystem { id, ..net });
+            }
         }
     }
+    let ids: BTreeMap<String, u64> = prj.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+    prj.plc.resolve_bus_names(|name| ids.get(name).copied());
     for (a, b, cable) in connections {
         if plc_hw::connect(prj, a, b, &cable).is_ok() {
             res.connections += 1;

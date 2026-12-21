@@ -111,6 +111,9 @@ pub struct UserSymbol {
     /// Stable source identifiers and vendor properties retained by importers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_data: Option<Shared<serde_json::Value>>,
+    /// The key of the built-in symbol this one is a copy of (empty: none): the Insert center lists it beside that one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub based_on: String,
     pub name: String,
     /// Library (group in the symbol list), e.g. the company name.
     pub library: String,
@@ -162,6 +165,16 @@ pub struct UserSymbol {
     pub directed_junction: bool,
     /// Pins that are connected inside the symbol (terminals).
     pub bridges: Vec<(usize, usize)>,
+    /// Category of the Insert center; absent: from `domain` and `single_line` (shipped symbols
+    /// name theirs, roadmap 3.32).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub category: Option<crate::symbols::Category>,
+    /// Kind of function it stands for (parts and function templates).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub function_kind: Option<openecraft_parts::FnKind>,
+    /// A hand-operated switch that stays in its position ([`crate::symbols::latching`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub latching: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

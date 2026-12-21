@@ -209,8 +209,8 @@ pub fn plate_box(min: V3, max: V3) -> Vec<Tri> {
 
 /// Surface of an item in enclosure coordinates: the part's 3D model, or its box.
 pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part]) -> Vec<Tri> {
-    let part = device_part(it, parts);
-    let mesh = part.as_ref().and_then(|p| p.model_3d.as_ref());
+    let part = (it.kind == ItemKind::Device).then(|| crate::parts::part_in(parts, &it.part)).flatten();
+    let mesh = part.as_deref().and_then(|p| p.model_3d.as_ref());
     match mesh.map(|m| place_mesh(m, it)).filter(|t| !t.is_empty()) {
         Some(tris) => place_triangles(e, it, tris),
         None => {
@@ -218,13 +218,6 @@ pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part])
             plate_box(min, max)
         }
     }
-}
-
-/// The part of device `it` among `parts`, a variant with what it takes from its bases there
-/// (roadmap 2.22).
-fn device_part<'a>(it: &PanelItem, parts: &'a [crate::parts::Part]) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
-    let find = |n: &str| parts.iter().find(|p| p.number == n);
-    find(&it.part).filter(|_| it.kind == ItemKind::Device).map(|p| crate::parts::variant::resolve(p, &find))
 }
 
 /// Snaps a value to the plate grid.
@@ -340,7 +333,7 @@ pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) ->
 /// as its part lies the way that fits, however short it is (a section of a 185 mm
 /// system shorter than the system is wide); otherwise along its longer side.
 pub fn bars_along_x(parts: &[crate::parts::Part], bar: &PanelItem) -> bool {
-    let (wide, _) = part_profile(ItemKind::Busbar, parts.iter().find(|x| x.number == bar.part));
+    let (wide, _) = part_profile(ItemKind::Busbar, crate::parts::part_in(parts, &bar.part).as_deref());
     let (across_y, across_x) = ((bar.h - wide).abs() < 0.5, (bar.w - wide).abs() < 0.5);
     if across_y != across_x {
         across_y
@@ -1164,8 +1157,8 @@ pub fn tech_number(part: &crate::parts::Part, name: &str) -> Option<f32> {
 /// Clamping range of a cable gland part in mm (technical data "Clamping range min" /
 /// "max"), from the project's parts or the catalog.
 pub fn clamping_range(prj: &Project, part: &str) -> Option<(f32, f32)> {
-    let p = &*crate::parts::find_part(prj, None, part)?;
-    Some((tech_number(p, "Clamping range min")?, tech_number(p, "Clamping range max")?))
+    let p = part_by_number(prj, part)?;
+    Some((tech_number(&p, "Clamping range min")?, tech_number(&p, "Clamping range max")?))
 }
 
 /// Faces an accessory can be mounted on (part data `Faces: Left, Right`); all faces
@@ -1379,7 +1372,7 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
             if joint {
                 continue;
             }
-            let modelled = |it: &PanelItem| device_part(it, parts).is_some_and(|p| p.model_3d.is_some());
+            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && crate::parts::part_in(parts, &it.part).is_some_and(|p| p.model_3d.is_some());
             if (modelled(a) || modelled(b)) && !surfaces_intersect(&item_surface(e, a, parts), &item_surface(e, b, parts)) {
                 continue;
             }

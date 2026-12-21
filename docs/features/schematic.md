@@ -8,6 +8,11 @@ Pages, devices and their structure, live cross references, editing tools, naviga
 
 Multi-line schematic pages (A3, 10 columns / 6 rows, title block),
 cover sheet and generated report pages. Page navigator with reordering.
+A plot frame drawn freely can declare its own path areas (columns and rows of any
+width); its texts, the cross references and the path numbers follow them.
+In the plot frame tab, **Path areas** › **Set one by one** turns the even columns
+and rows into areas whose edges and sizes can be changed and are shown over the
+preview; **Even** goes back to the grid.
 
 ## Device-oriented engineering
 

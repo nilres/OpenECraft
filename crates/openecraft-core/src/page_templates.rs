@@ -96,7 +96,7 @@ pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
         scale: page.scale,
         grid: page.own_grid().unwrap_or(0.0),
         structure: Dt::of_page(page),
-        values: page.values.clone(),
+        values: page.values.iter().map(|(k, v)| (k.to_string(), v.to_string())).chain(prj.row_values(page.id)).collect(),
         content: ops::copy_with_data(prj, page_i, &all),
     }
 }

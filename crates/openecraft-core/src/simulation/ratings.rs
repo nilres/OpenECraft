@@ -98,8 +98,9 @@ pub struct Assumption {
     pub value: f64,
 }
 
+/// A number set on a device, in the unit of its property (ms, kW, bar).
 pub(super) fn number(prj: &Project, tag: &str, key: &str) -> Option<f64> {
-    stored(prj, &Object::Device(tag.into()), key)?.trim().replace(',', ".").parse().ok()
+    crate::properties::number_in_unit(prj, &Object::Device(tag.into()), key)
 }
 
 /// The part of a device with a function of this kind, otherwise its first part.

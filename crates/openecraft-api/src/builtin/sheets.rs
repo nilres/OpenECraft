@@ -87,6 +87,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("margin_y", Kind::Num, tr_const!("Distance of the border from the top and bottom paper edges in mm; null or equal to margin: margin on all sides")),
             optional("columns", Kind::Int, tr_const!("Number of columns")),
             optional("rows", Kind::Int, tr_const!("Number of rows")),
+            optional("column_areas", Kind::Str, tr_const!("Path areas of the columns of a freely drawn frame as left edge:width in paper mm, separated by commas (20:40,60:25); empty: the even columns")),
+            optional("row_areas", Kind::Str, tr_const!("Path areas of the rows as top edge:height in paper mm, separated by commas; empty: the even rows")),
             optional("column_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("row_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("column_numbering", Kind::Str, tr_const!("Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)")),
@@ -269,6 +271,8 @@ fn frame_json(f: &PlotFrame) -> Value {
         "margin_y": f.margin_y,
         "columns": f.columns,
         "rows": f.rows,
+        "column_areas": f.column_areas,
+        "row_areas": f.row_areas,
         "column_labels": snake(f.column_labels),
         "row_labels": snake(f.row_labels),
         "column_numbering": f.column_numbering.key(),
@@ -287,6 +291,19 @@ fn labels(s: &str) -> Result<Labels, String> {
         "letters" => Ok(Labels::Letters),
         _ => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown labels: {}", s))),
     }
+}
+
+/// `20:40,60:25`: path areas as `[start, size]` in mm.
+fn path_areas(s: &str) -> Result<Vec<[f32; 2]>, String> {
+    let areas = s.split(',').map(str::trim).filter(|t| !t.is_empty()).map(|t| {
+        let (at, size) = t.split_once(':').and_then(|(a, b)| Some((a.trim().parse::<f32>().ok()?, b.trim().parse::<f32>().ok()?))).filter(|(a, b)| (0.0..=5000.0).contains(a) && *b > 0.0 && *b <= 5000.0).ok_or_else(|| tr_fmt!("Invalid path area: {}", t))?;
+        Ok([at, size])
+    });
+    let areas = areas.collect::<Result<Vec<_>, String>>()?;
+    if areas.len() > 60 {
+        return Err(tr("A frame has at most 60 path areas per direction").into());
+    }
+    Ok(areas)
 }
 
 fn list_frames(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -333,6 +350,12 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(r) = int_in(a, "rows", 1, 40)? {
             f.rows = r as usize;
+        }
+        if let Some(v) = a.str("column_areas") {
+            f.column_areas = path_areas(v)?;
+        }
+        if let Some(v) = a.str("row_areas") {
+            f.row_areas = path_areas(v)?;
         }
         if let Some(l) = a.str("column_labels") {
             f.column_labels = labels(l)?;

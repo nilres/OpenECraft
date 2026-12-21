@@ -5,7 +5,7 @@ use openecraft_i18n::tr;
 use openecraft_core::geom::{p, P, R};
 use serde::{Deserialize, Serialize};
 use std::sync::{Arc, OnceLock};
-use openecraft_core::symbols::iec::kind as iec_kind;
+use openecraft_core::symbols::iec_kind;
 use openecraft_core::symbols::national::iec_equivalent;
 
 #[test]

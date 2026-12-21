@@ -21,7 +21,7 @@ fn explicitly_bound_markers_follow_current_cable_material_without_cached_part_se
     prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     prj.cables.push(Cable {tag:"-Shared".into(),part:"CABLE".into(),..Default::default()});
     let mut marker=SymbolInst {tag:"Custom caption".into(),values:BTreeMap::from([
-        ("function.cable".into(),"-Shared".into()),("function.part_number".into(),"OLD CACHE".into())]),..Default::default()};
+        ("function.cable".into(),"-Shared".into()),("function.part_number".into(),"OLD CACHE".into())]).into(),..Default::default()};
     let device=SymbolInst {tag:"-Shared".into(),..Default::default()};
     assert_eq!(marker.selected_part_number(&prj),Some("CABLE"));assert_eq!(marker.assigned_part_number(&prj,1),Some("CABLE"));
     assert_eq!(marker.assigned_part_number(&prj,2),None);assert_eq!(device.selected_part_number(&prj),Some("MOTOR"));

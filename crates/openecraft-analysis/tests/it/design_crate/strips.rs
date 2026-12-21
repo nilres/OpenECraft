@@ -68,6 +68,24 @@ fn jumpers_join_potentials() {
 }
 
 #[test]
+fn a_terminal_variant_takes_the_functions_and_width_of_its_base() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut base = terminal_part(&prj, "-X1", false).unwrap().into_owned();
+    base.number = "TB.BASE".into();
+    base.width = 7.5;
+    let variant = openecraft_core::parts::Part { number: "TB.VARIANT".into(), variant_of: "TB.BASE".into(), description: "Blue".into(), ..Default::default() };
+    prj.parts.extend([base, variant]);
+    for r in &mut prj.devices.get_mut("-X1").unwrap().parts {
+        if r.number == "GEN.TB-2.5" {
+            r.number = "TB.VARIANT".into();
+        }
+    }
+    assert_eq!(terminal_part(&prj, "-X1", false).unwrap().number, "TB.VARIANT");
+    let own: Vec<f32> = strip_layout(&prj, "-X1").iter().filter(|e| e.part == "TB.VARIANT").map(|e| e.width).collect();
+    assert!(!own.is_empty() && own.iter().all(|w| *w == 7.5), "{own:?}");
+}
+
+#[test]
 fn every_terminal_gets_its_part() {
     let prj = demo_project();
     assert_eq!(terminal_part(&prj, "-X1", false).unwrap().number, "GEN.TB-2.5");

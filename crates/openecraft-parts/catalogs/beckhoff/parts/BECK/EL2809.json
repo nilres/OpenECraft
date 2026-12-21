@@ -1,0 +1,202 @@
+{
+  "id": "4c3dd177ec0464d85fe3a633c9852b73",
+  "name": "BECK.EL2809",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EL2809",
+  "item": {
+    "number": "BECK.EL2809",
+    "type_number": "EL2809",
+    "order_number": "EL2809",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "EtherCAT terminal digital output 16 x 24 V DC, 0.5 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Digital output module",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "0.5 A",
+    "power": "",
+    "tech_data": "Bus: EtherCAT\nChannels: 16",
+    "certificates": "",
+    "datasheet": "",
+    "width": 12,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PlcOutput",
+        "pins": "DO1",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO2",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO3",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO4",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO5",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO6",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO7",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO8",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO9",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO10",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO11",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO12",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO13",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO14",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO15",
+        "description": ""
+      },
+      {
+        "kind": "PlcOutput",
+        "pins": "DO16",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "DO1",
+        "pos": [3.6, 30, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO2",
+        "pos": [8.4, 30, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO3",
+        "pos": [3.6, 36.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO4",
+        "pos": [8.4, 36.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO5",
+        "pos": [3.6, 43.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO6",
+        "pos": [8.4, 43.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO7",
+        "pos": [3.6, 49.8, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO8",
+        "pos": [8.4, 49.8, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO9",
+        "pos": [3.6, 56.4, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO10",
+        "pos": [8.4, 56.4, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO11",
+        "pos": [3.6, 63, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO12",
+        "pos": [8.4, 63, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO13",
+        "pos": [3.6, 69.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO14",
+        "pos": [8.4, 69.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO15",
+        "pos": [3.6, 76.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DO16",
+        "pos": [8.4, 76.2, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

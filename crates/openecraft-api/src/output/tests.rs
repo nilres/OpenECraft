@@ -270,7 +270,7 @@ fn run_view_refuses_unknown_views_inputs_areas_and_paths() {
     assert_eq!(refused(json!({})), "Give either view or definition");
     assert_eq!(refused(json!({ "view": view, "definition": "{}" })), "Give either view or definition");
     assert!(refused(json!({ "definition": "{" })).starts_with("Invalid view definition: "));
-    assert_eq!(refused(json!({ "definition": "{\"root\": \"cable\"}" })), "A view cannot list this kind of object yet");
+    assert_eq!(refused(json!({ "definition": "{\"root\": \"function\"}" })), "A view cannot list this kind of object yet");
     assert_eq!(refused(json!({ "view": view, "inputs": { "word": "K" } })), "The view devices_by_type has no input named word");
     assert_eq!(refused(json!({ "view": view, "inputs": { "text": 1 } })), "The value of the input text must be a text");
 }
@@ -296,4 +296,78 @@ fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
     let resolved = |items: Vec<(usize, u64)>| check_run_json(&p, &prj, &CheckRun { scope: RunScope::Items(items), completed_only: true, ..Default::default() })["resolved"].as_array().unwrap().len();
     assert_eq!(resolved(vec![(0, 3)]), 0, "one of its objects is out of the scope");
     assert_eq!(resolved(vec![(0, 3), (0, 7)]), 1);
+}
+
+#[test]
+fn project_info_takes_built_in_quantities_in_si() {
+    let mut prj = demo_project();
+    let a = args(serde_json::json!({ "properties": { "device.leakage_current": 0.03 } }));
+    set_project_info(&mut prj, &Args(&a), None).unwrap();
+    assert_eq!(openecraft_core::properties::get(&prj, &openecraft_core::properties::Object::Project, "device.leakage_current"), "0.03");
+    prj.normalize();
+    assert_eq!(openecraft_core::properties::get(&prj, &openecraft_core::properties::Object::Project, "device.leakage_current"), "0.03");
+}
+
+#[test]
+fn a_run_takes_a_check_scheme_of_the_project_by_its_name_or_id() {
+    use openecraft_core::model::checks::CheckScheme;
+    let mut prj = demo_project();
+    let all = run("check", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let checks = |v: &Value| v["issues"].as_array().unwrap().iter().map(|i| i["check"].as_str().unwrap().to_string()).collect::<std::collections::BTreeSet<_>>();
+    let found = checks(&all).into_iter().next().expect("the demo project has a finding");
+    let s = &mut prj.check_settings;
+    let mut loose = CheckScheme { name: "loose".into(), ..CheckScheme::default() };
+    loose.change(&found, |e| e.enabled = false);
+    let loose = s.add(loose);
+    s.add(CheckScheme { name: "strict".into(), ..CheckScheme::default() });
+    let used = s.add(CheckScheme { name: "used".into(), ..CheckScheme::default() });
+    s.scheme_id = used.clone();
+    let strict = run("check", Some(&mut prj), json!({ "scheme": "strict" }), &mut NoFiles).unwrap();
+    let by_id = run("check", Some(&mut prj), json!({ "scheme": loose }), &mut NoFiles).unwrap();
+    assert!(checks(&strict).contains(&found));
+    assert!(!checks(&by_id).contains(&found), "{found} is switched off in the scheme loose");
+    // The project keeps the scheme it uses.
+    assert_eq!(prj.check_settings.scheme_id, used);
+    // A name no scheme has is a file; without one it is refused, naming the scheme.
+    let unknown = run("check", Some(&mut prj), json!({ "scheme": "lax" }), &mut NoFiles).unwrap_err();
+    assert!(unknown.contains("lax"), "{unknown}");
+    assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
+}
+
+#[test]
+fn run_view_lists_the_numbering_units_and_the_cables() {
+    let mut prj = demo_project();
+    let units = openecraft_view::wire_units(&prj, &Analysis::build(&prj));
+    let found = run("run_view", Some(&mut prj), json!({ "view": "connections", "inputs": { "text": "" } }), &mut NoFiles).unwrap();
+    assert_eq!(found["total"].as_u64(), Some(units.len() as u64), "{found}");
+    let first = &found["rows"][0];
+    assert_eq!((first["title"].as_str(), first["object"].as_str()), (Some(units[0].title().as_str()), Some(format!("wire:{}", units[0].wires[0].1).as_str())));
+    assert_eq!((first["page"].as_str(), first["item"].as_u64()), (Some(prj.pages[units[0].wires[0].0].name.as_str()), Some(units[0].wires[0].1)));
+    let cables = run("run_view", Some(&mut prj), json!({ "view": "cables" }), &mut NoFiles).unwrap();
+    assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
+}
+
+/// Each message of a check gives its explanation (roadmap 6.10), and the list of checks gives it too.
+#[test]
+fn check_messages_give_the_explanation_of_their_check() {
+    struct Explained;
+    impl crate::Plugin for Explained {
+        fn info(&self) -> crate::Info {
+            crate::Info { id: "explained".into(), name: crate::Text::Borrowed("Explained"), version: "1".into(), description: crate::Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+            reg.check("always", "Always", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "x", None)])).explain("Why and how to fix it.");
+            reg.check("unexplained", "Unexplained", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "y", None)]));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Explained, crate::Origin::BuiltIn).unwrap();
+    let found = check_run_json(&p, &demo_project(), &CheckRun::default());
+    let explanation = |check: &str| found["issues"].as_array().unwrap().iter().find(|i| i["check"] == check).unwrap()["explanation"].clone();
+    assert_eq!((explanation("always"), explanation("unexplained")), (json!("Why and how to fix it."), Value::Null));
+    let mut prj = demo_project();
+    let list = run("list_checks", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let pages = list.as_array().unwrap().iter().find(|c| c["name"] == "page_numbers").unwrap().clone();
+    assert!(pages["explanation"].as_str().is_some_and(|t| t.contains("same name")), "{pages}");
 }

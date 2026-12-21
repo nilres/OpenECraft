@@ -562,8 +562,8 @@ fn beyond_walls(e: &panel::Enclosure, q: [f32; 2]) -> bool {
 pub fn feed_of(prj: &Project, tag: &str) -> Option<(String, String)> {
     prj.cables
         .iter()
-        .find(|c| c.values.get("cable.target").is_some_and(|t| t == tag))
-        .map(|c| (c.tag.clone(), c.values.get("cable.source").cloned().unwrap_or_default()))
+        .find(|c| c.own(prj, "cable.target").is_some_and(|t| t == tag))
+        .map(|c| (c.tag.clone(), c.own(prj, "cable.source").map(|v| v.into_owned()).unwrap_or_default()))
 }
 
 /// A point of a cable run: x, z of the plant, height above its floor, its floor above
@@ -933,7 +933,7 @@ fn legs(prj: &Project, nl: &Netlist, conns: &[Connection], routes: Routes, poses
             }
             Some(leg(&pa, &pb) / 1000.0 + BOX_RESERVE)
         };
-        let known = cable.filter(|x| x.length > 0.0 && x.values.get(FIXED_LENGTH).is_some_and(|v| v == "true")).map(|x| x.length);
+        let known = cable.filter(|x| x.length > 0.0 && x.own(prj, FIXED_LENGTH).is_some_and(|v| v == "true")).map(|x| x.length);
         let length = known.or(routed).or_else(estimate);
         out.push(Leg { cable_type: cable.map(|x| x.cable_type.clone()).unwrap_or_default(), cable: c.cable.clone(), mm2, length, routed: routed.is_some(), from, to });
     }
@@ -1119,7 +1119,9 @@ pub fn write_cables(prj: &mut Project, list: &[Circuit]) -> usize {
     let mut n = 0;
     for l in list.iter().flat_map(|c| &c.legs) {
         let (Some(length), false) = (l.length, l.cable.is_empty()) else { continue };
-        if let Some(cable) = prj.cables.iter_mut().find(|x| x.tag == l.cable && x.values.get(FIXED_LENGTH).is_none_or(|v| v != "true")) {
+        let fixed = |x: &crate::model::Cable| x.own(prj, FIXED_LENGTH).is_some_and(|v| v == "true");
+        let Some(i) = prj.cables.iter().position(|x| x.tag == l.cable && !fixed(x)) else { continue };
+        if let Some(cable) = prj.cables.get_mut(i) {
             cable.length = (length * 2.0).ceil() / 2.0;
             n += 1;
         }
@@ -1291,6 +1293,7 @@ fn continuation(prj: &mut Project, k: usize) -> usize {
     page.location = src.location.clone();
     page.product = src.product.clone();
     page.values = src.values.clone();
+    page.values.extend(prj.row_values(src.id));
     let at = crate::ops::insert_page(prj, k + 1, page);
     prj.layout.installation_pages.push(id);
     at
@@ -1569,11 +1572,9 @@ pub fn into_schematic(prj: &mut Project, breaker: &str, item: u64, opts: &Option
         for d in drawn.iter_mut().filter(|d| chain.contains(&d.from) && d.kind == Kind::Light) {
             d.from = tag.clone();
         }
-        for x in prj.cables.iter_mut() {
-            let moves = x.values.get("cable.source").is_some_and(|s| chain.contains(s)) && x.values.get("cable.target").is_some_and(|t| lights.contains(&t.as_str()));
-            if moves {
-                x.values.insert("cable.source".into(), tag.clone());
-            }
+        let moved: Vec<String> = prj.cables.iter().filter(|x| x.own(prj, "cable.source").is_some_and(|s| chain.iter().any(|c| *c == *s)) && x.own(prj, "cable.target").is_some_and(|t| lights.contains(&&*t))).map(|x| x.tag.clone()).collect();
+        for x in moved {
+            prj.put_cable_value(&x, "cable.source", &tag);
         }
     }
     prj.cables.push(c);
@@ -1657,7 +1658,7 @@ fn new_page(prj: &mut Project, c: &electrical::Circuit, labels: &[String]) -> Re
     page.location = src.location.clone();
     page.product = src.product.clone();
     // Each device its own cable from the one before it.
-    page.values.insert("page.cable_per_connection".into(), "true".into());
+    page.values.set_cable_per_connection(true);
     // The labels the page is drawn with.
     page.values.insert(LABELS.into(), labels.join(" "));
     let k = crate::ops::insert_page(prj, c.page + 1, page);
@@ -1690,9 +1691,9 @@ pub fn drawn_on(prj: &Project, page: usize) -> Vec<Drawn> {
         let at: Vec<P> = (0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror)).collect();
         // Its cable: the one ending at it, else the first at its connection points (the
         // lights behind a switch hang on one of them with their own cables).
-        let own = prj.cables.iter().find(|c| c.values.get("cable.target").is_some_and(|t| *t == s.tag)).map(|c| c.tag.clone());
+        let own = prj.cables.iter().find(|c| c.own(prj, "cable.target").is_some_and(|t| t == s.tag)).map(|c| c.tag.clone());
         let cable = own.or_else(|| at.iter().find_map(|q| pg.wires.iter().find(|w| !w.cable.is_empty() && (w.a.same(*q) || w.b.same(*q)))).map(|w| w.cable.clone())).unwrap_or_default();
-        let from = prj.cables.iter().find(|c| !cable.is_empty() && c.tag == cable).and_then(|c| c.values.get("cable.source")).cloned().unwrap_or_default();
+        let from = prj.cables.iter().find(|c| !cable.is_empty() && c.tag == cable).and_then(|c| c.own(prj, "cable.source")).map(|v| v.into_owned()).unwrap_or_default();
         let travel = travel_of(&s.sym, part_of_device(prj, &s.tag).as_deref());
         out.push((s.pos.x, Drawn { id: s.id, function: s.function, tag: s.tag.clone(), sym: s.sym.clone(), pins: s.pins.clone(), text: s.function_text.clone(), kind: drawn_kind(&s.sym), cable, from, travel }));
     }
@@ -1924,9 +1925,9 @@ fn pins_of(def: &SymbolRef, kind: Kind, at: P, n: usize) -> (P, u8, Vec<Option<P
 fn draw(prj: &mut Project, page: usize, drawn: &[Drawn], breaker: &str, labels: &[String]) {
     let from = sources(prj, drawn, breaker);
     for (d, f) in drawn.iter().zip(&from) {
-        if let Some(c) = prj.cables.iter_mut().find(|c| !d.cable.is_empty() && c.tag == d.cable) {
-            c.values.insert("cable.source".into(), f.clone());
-            c.values.insert("cable.target".into(), d.tag.clone());
+        if !d.cable.is_empty() && prj.cable(&d.cable).is_some() {
+            prj.put_cable_value(&d.cable, "cable.source", f);
+            prj.put_cable_value(&d.cable, "cable.target", &d.tag);
         }
     }
     let n = labels.len().max(3);
@@ -2037,10 +2038,10 @@ fn draw(prj: &mut Project, page: usize, drawn: &[Drawn], breaker: &str, labels: 
     // two-way switch working alone (its output the lights hang on). Those of an
     // intermediate switch at the end of the circuit stay open: its last switch is missing.
     for t in travellers.iter().filter(|t| !t.used && t.out.is_some()) {
-        let s = &mut prj.pages[page].symbols[t.sym];
+        let s = &prj.pages[page].symbols[t.sym];
         let free: Vec<String> = t.ends.iter().zip(&t.pins).filter(|(e, _)| !t.out.is_some_and(|o| o.same(**e))).filter_map(|(_, &i)| s.pins.get(i).cloned()).collect();
         if !free.is_empty() {
-            s.values.insert(crate::netlist::UNUSED_PINS.into(), free.join(" "));
+            prj.pages[page].symbols[t.sym].values.set_unused_pins(&free.join(" "));
         }
     }
 }

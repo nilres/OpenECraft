@@ -11,8 +11,14 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus
@@ -150,6 +156,13 @@ una sala.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
   dispositivo con cantidad (contactor + bloque auxiliar).
+- **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
+  dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
+  en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
+  entre reemplazar y añadir. El nuevo artículo conserva el lugar, la cantidad y las
+  funciones vinculadas al anterior; las designaciones de los puntos de conexión se
+  mantienen («Aplicar designaciones» toma las del nuevo artículo). En la línea de
+  comandos / MCP: `replace_part`.
 - Las plantillas de función gobiernan los **contactos de reserva** en la imagen de
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
