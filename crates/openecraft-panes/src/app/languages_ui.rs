@@ -331,3 +331,45 @@ pub fn languages_step(session: &mut Session, st: &mut LanguagesUi, step: Step) -
         }
     }
 }
+
+/// The text with its last line put in place of `line`, the indent kept: what a chosen suggestion makes of a field.
+pub fn with_last_line(text: &str, line: &str) -> String {
+    let (head, last) = text.rsplit_once('\n').map_or(("", text), |(h, l)| (h, l));
+    let indent = &last[..last.len() - last.trim_start().len()];
+    if text.contains('\n') { format!("{head}\n{indent}{line}") } else { format!("{indent}{line}") }
+}
+
+/// The lines of the dictionaries that match the last line of a translatable text field, in a popup under it while
+/// the field has the keyboard (or the pointer is on the popup), at least two letters typed. Gives the text of the
+/// field and the suggestion clicked. Only the dictionaries are read: nothing leaves the computer while typing.
+pub fn suggestion_popup(field: &egui::Response, prj: &openecraft_core::model::Project, text: &str) -> Option<(String, translation::Suggestion)> {
+    let id = egui::Popup::default_response_id(field);
+    let on_popup = field.ctx.read_response(id).is_some_and(|r| r.contains_pointer());
+    let typed = text.rsplit('\n').next().unwrap_or_default().trim();
+    if !(field.has_focus() || on_popup) || typed.chars().count() < 2 {
+        return None;
+    }
+    // A line typed in full whose translations the project has all already offers nothing.
+    let found: Vec<translation::Suggestion> = translation::suggestions(prj, typed, 8)
+        .into_iter()
+        .filter(|s| s.text != typed || s.translations.keys().any(|l| prj.languages.lookup(&s.text, l).is_none()))
+        .collect();
+    if found.is_empty() {
+        return None;
+    }
+    let mut chosen = None;
+    egui::Popup::from_response(field).id(id).open(true).close_behavior(egui::PopupCloseBehavior::IgnoreClicks).width(field.rect.width()).show(|ui| {
+        for s in found {
+            ui.horizontal(|ui| {
+                if ui.selectable_label(false, &s.text).clicked() {
+                    chosen = Some((with_last_line(text, &s.text), s.clone()));
+                }
+                ui.weak(s.translations.iter().map(|(l, t)| format!("{l}: {t}")).collect::<Vec<_>>().join(", "));
+            });
+        }
+    });
+    chosen
+}
+
+#[cfg(test)]
+mod tests;

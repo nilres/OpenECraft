@@ -109,6 +109,10 @@ impl App {
                 if r.changed() {
                     out.opens.push(Open::FunctionText { page: page_id, symbols: ids.clone(), text: text.clone() });
                 }
+                if let Some((chosen_text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &text) {
+                    text.clone_from(&chosen_text);
+                    out.steps.push(Step::Suggestion { text: Open::FunctionText { page: page_id, symbols: ids.clone(), text: chosen_text }, chosen });
+                }
                 ui.end_row();
                 ui.label(tr("Mirror"));
                 let mut m = mirror_all;
@@ -171,7 +175,10 @@ impl App {
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| {
                 ui.label(tr("Description"));
-                ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
+                let r = ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
+                if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &description) {
+                    out.steps.push(Step::Suggestion { text: Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text }, chosen });
+                }
                 if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
                     open_page_props = true;
                 }
@@ -847,8 +854,12 @@ impl App {
                     }
                     if def.func.has_tag() {
                         ui.label(tr("Function text"));
-                        let field = egui::TextEdit::multiline(&mut edited.function_text).desired_rows(2).desired_width(ui.available_width().max(140.0));
-                        ui.add_enabled(held.is_none(), field).on_disabled_hover_text(&why);
+                        let written = &mut edited.function_text;
+                        let field = egui::TextEdit::multiline(written).desired_rows(2).desired_width(ui.available_width().max(140.0));
+                        let r = ui.add_enabled(held.is_none(), field).on_disabled_hover_text(&why);
+                        if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, written) {
+                            out.steps.push(Step::Suggestion { text: Open::FunctionText { page: page_id, symbols: vec![s.id], text }, chosen });
+                        }
                         ui.end_row();
                     }
                     ui.label(tr("Function definition"));
