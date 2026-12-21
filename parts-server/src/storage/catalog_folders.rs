@@ -18,7 +18,7 @@ use openecraft_core::fsys::{FileSystem, Native};
 use openecraft_core::storage::part_file;
 use openecraft_core::storage::stamps::{self, Stamp};
 use openecraft_core::store::parts_folder::{self, CATALOG, PARTS};
-use openecraft_core::store::parts_index::{self, open_index, Beside};
+use openecraft_core::store::parts_index::{self, open_index_gone, Beside};
 use openecraft_parts::portal::{brief, content, Catalog, ChangeKind, Submission};
 use openecraft_parts::Part;
 use serde::{Deserialize, Serialize};
@@ -60,6 +60,9 @@ pub(crate) struct Indexed {
     stamp: Stamp,
     part: Part,
     models: u8,
+    /// Its 3D model is a file beside the part file.
+    #[serde(default)]
+    mesh: bool,
     /// Made from the file in this refresh: its content differs from the one indexed before.
     #[serde(skip)]
     fresh: bool,
@@ -72,9 +75,17 @@ impl parts_index::Indexed for Indexed {
 
     fn of(part: &Part, stamp: Stamp, beside: &Beside) -> Indexed {
         // The 3D model is a file beside the part file.
-        let mesh = beside.rel.strip_suffix(".json").map(|stem| format!("{stem}.mesh.json"));
-        let models = model_flags(part) | if mesh.is_some_and(|m| beside.has(&m)) { HAS_3D } else { 0 };
-        Indexed { stamp, part: lite(part), models, fresh: true }
+        let mesh = has_mesh(beside);
+        let models = model_flags(part) | if mesh { HAS_3D } else { 0 };
+        Indexed { stamp, part: lite(part), models, mesh, fresh: true }
+    }
+
+    fn beside(&mut self, beside: &Beside) {
+        let mesh = has_mesh(beside);
+        if mesh != self.mesh {
+            self.mesh = mesh;
+            self.models = if mesh { self.models | HAS_3D } else { self.models & !HAS_3D };
+        }
     }
 
     fn stamp(&self) -> &Stamp {
@@ -84,6 +95,11 @@ impl parts_index::Indexed for Indexed {
     fn set_stamp(&mut self, stamp: Stamp) {
         self.stamp = stamp;
     }
+}
+
+/// Whether the 3D model of the part file `beside.rel` is a file beside it.
+fn has_mesh(beside: &Beside) -> bool {
+    beside.rel.strip_suffix(".json").is_some_and(|stem| beside.has(&format!("{stem}.mesh.json")))
 }
 
 /// What the index keeps of a part: the fields of [`slim`] and those the dashboard and the yes/no
@@ -146,6 +162,9 @@ pub struct FolderBackend {
     /// [`FolderBackend::refresh`] compares with their history; true where the index of their
     /// folder was built anew (every file of it read anew).
     pending: HashMap<String, bool>,
+    /// The numbers of the part files removed while the server was stopped (in the index of
+    /// their folder, no longer on disk), which the next refresh gives a `Deleted` entry.
+    gone: Vec<String>,
     /// The catalogs by their folder.
     catalogs: BTreeMap<String, Catalog>,
 }
@@ -154,8 +173,8 @@ impl FolderBackend {
     /// Opens the parts folders below `dir` (made a server's by [`MARKER`]), bringing their
     /// indexes up to date.
     pub fn open(inner: Box<dyn Backend>, dir: &Path) -> io::Result<FolderBackend> {
-        let (parts, catalogs, pending) = scan(dir)?;
-        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending: pending.into_iter().collect(), catalogs };
+        let (parts, catalogs, pending, gone) = scan(dir)?;
+        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending: pending.into_iter().collect(), gone, catalogs };
         backend.relist();
         Ok(backend)
     }
@@ -184,7 +203,8 @@ impl FolderBackend {
     pub fn refresh(&mut self) -> io::Result<Vec<Outside>> {
         // A file read anew now is one the server wrote since it opened, or another program
         // changed: the hash the server noted tells them apart.
-        let (parts, catalogs, _) = scan(&self.dir)?;
+        let (parts, catalogs, _, mut gone) = scan(&self.dir)?;
+        gone.append(&mut self.gone);
         let pending = std::mem::take(&mut self.pending);
         let mut out = Vec::new();
         let mut unknown = 0;
@@ -213,6 +233,16 @@ impl FolderBackend {
         }
         for number in self.parts.keys().filter(|n| !parts.contains_key(*n)) {
             out.push(Outside { number: number.clone(), known: true, part: None });
+        }
+        // Removed while the server was stopped: a part the history still holds (not one the server
+        // deleted itself, nor one it moved to another folder).
+        gone.sort();
+        gone.dedup();
+        for number in gone.into_iter().filter(|n| !parts.contains_key(n) && !self.parts.contains_key(n)) {
+            let last = self.inner.history(&number)?.into_iter().next();
+            if last.is_some_and(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)) {
+                out.push(Outside { number, known: true, part: None });
+            }
         }
         out.sort_by(|a, b| a.number.cmp(&b.number));
         self.parts = parts;
@@ -293,11 +323,13 @@ impl FolderBackend {
 /// in two files is taken from the first folder (by name) and logged.
 /// Also gives the numbers of the files read anew (their content is not the one indexed before),
 /// with whether the index of their folder was built anew.
-type Scanned = (HashMap<String, Loc>, BTreeMap<String, Catalog>, Vec<(String, bool)>);
+/// And the numbers of the files gone since their index was written.
+type Scanned = (HashMap<String, Loc>, BTreeMap<String, Catalog>, Vec<(String, bool)>, Vec<String>);
 
 fn scan(dir: &Path) -> io::Result<Scanned> {
     let mut parts: HashMap<String, Loc> = HashMap::new();
     let mut fresh = Vec::new();
+    let mut gone = Vec::new();
     let mut catalogs = BTreeMap::new();
     let mut folders: Vec<_> = FS.list(dir)?.into_iter().filter(|e| e.stat.is_dir && !e.name.starts_with('.')).collect();
     folders.sort_by(|a, b| a.name.cmp(&b.name));
@@ -310,7 +342,8 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
             Ok(Err(e)) => log::warn!("{}: {e}", path.join(CATALOG).display()),
             Err(_) => {}
         }
-        let (index, refresh) = open_index::<Indexed>(FS, path, &format!("{PARTS}/")).ok_or_else(|| other(format!("the index of {} cannot be written", path.display())))?;
+        let (index, refresh, removed) = open_index_gone::<Indexed>(FS, path, &format!("{PARTS}/")).ok_or_else(|| other(format!("the index of {} cannot be written", path.display())))?;
+        gone.extend(removed.into_iter().map(|entry| entry.part.number));
         for (rel, entry) in index {
             let number = entry.part.number.clone();
             if let Some(first) = parts.get(&number) {
@@ -323,7 +356,7 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
             parts.insert(number, Loc { folder: folder.name.clone(), rel, hash: entry.stamp.hash, part: entry.part, models: entry.models });
         }
     }
-    Ok((parts, catalogs, fresh))
+    Ok((parts, catalogs, fresh, gone))
 }
 
 /// The backend of a server with the parts folders below `dir`: the folders of a server that has

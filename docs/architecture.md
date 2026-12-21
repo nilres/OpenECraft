@@ -292,7 +292,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/parts_folder` is a parts folder (the part files of a
-   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/layout` is the project folder `Name.oecproj`:
+   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/parts_zip` packs a parts
+   folder into a ZIP archive and unpacks one into memory (the catalog export and import of the parts server); `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)

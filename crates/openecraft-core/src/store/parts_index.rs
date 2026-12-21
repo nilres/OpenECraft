@@ -83,6 +83,9 @@ pub trait Indexed: Clone + PartialEq + Serialize + serde::de::DeserializeOwned {
     fn of(part: &Part, stamp: Stamp, beside: &Beside) -> Self;
     fn stamp(&self) -> &Stamp;
     fn set_stamp(&mut self, stamp: Stamp);
+    /// Takes the files listed beside the unchanged part file `beside.rel` again (a 3D model
+    /// added or removed beside it); by default nothing.
+    fn beside(&mut self, _beside: &Beside) {}
 }
 
 /// The part file an entry is made of ([`Indexed::of`]) and the other files listed beside it.
@@ -364,6 +367,12 @@ pub fn open_in(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(Parts
 /// [`open_in`] for an index of entries `E` in its own file ([`Indexed::FILE`]): the entries by
 /// the path of their part file in `dir`.
 pub fn open_index<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(BTreeMap<String, E>, Refresh)> {
+    open_index_gone(fs, dir, part_dir).map(|(index, refresh, _)| (index, refresh))
+}
+
+/// [`open_index`], with the entries of the index on disk whose part file is gone (removed, or no
+/// longer holding a part) since it was written: none when it was built anew.
+pub fn open_index_gone<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(BTreeMap<String, E>, Refresh, Vec<E>)> {
     let cache = dir.join(CACHE);
     let path = cache.join(E::FILE);
     if fs.link_target(&cache).is_some() || fs.link_target(&path).is_some() {
@@ -387,8 +396,11 @@ pub fn open_index<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -
     let mut index = BTreeMap::new();
     for file in listed {
         let old = known.get(&file.name);
+        let beside = Beside { rel: &file.name, names: &names };
         if let Some(entry) = old.filter(|entry| file.through(fs).is_some_and(|stat| entry.stamp().holds(&stat, resolution))) {
-            index.insert(file.name.clone(), entry.clone());
+            let mut entry = entry.clone();
+            entry.beside(&beside);
+            index.insert(file.name.clone(), entry);
             continue;
         }
         let Ok(content) = fs.read(&file.path) else { continue };
@@ -398,11 +410,12 @@ pub fn open_index<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -
             Some(entry) => {
                 let mut entry = entry.clone();
                 entry.set_stamp(stamp);
+                entry.beside(&beside);
                 index.insert(file.name.clone(), entry);
             }
             None => {
                 if let Some(part) = library::read_part(&content) {
-                    index.insert(file.name.clone(), E::of(&part, stamp, &Beside { rel: &file.name, names: &names }));
+                    index.insert(file.name.clone(), E::of(&part, stamp, &beside));
                 }
             }
         }
@@ -410,7 +423,8 @@ pub fn open_index<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -
     if refresh.rebuilt || index != known {
         refresh.written = encode(&index).is_some_and(|bytes| write(fs, &path, &bytes));
     }
-    Some((index, refresh))
+    let gone = known.into_iter().filter(|(name, _)| !index.contains_key(name)).map(|(_, entry)| entry).collect();
+    Some((index, refresh, gone))
 }
 
 /// Writes the index through a temporary file of a name of its own, made new: never through

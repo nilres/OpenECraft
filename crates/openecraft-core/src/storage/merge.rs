@@ -158,7 +158,10 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
     let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
     let page_order = index || name == "project.json";
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group, at: Vec::new(), conflicts: Vec::new() };
+    // A record of the property values is that of an object that exists elsewhere: added on both
+    // sides, its values merge by property.
+    let records = group && !values_file(path);
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group: records, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its pages are
     // merged as the order of the pages like those of the index, `page_order`; `m.index`
     // stays off for it).
@@ -329,6 +332,12 @@ fn group_file(path: &str) -> bool {
     let Some(at) = path.rfind("data/") else { return false };
     let rest = &path[at..];
     super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is a group file of the property values of objects (`data/property_rows/0.0-255.json`).
+fn values_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    path.rfind("data/").is_some_and(|at| super::group_kind(&path[at..]) == Some(super::ROWS))
 }
 
 /// The file is the order of a grouped kind (`data/cables/order.json`).

@@ -207,6 +207,45 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     out
 }
 
+/// [`check`] for parts that are in no folder yet (an import, a suggestion on the parts server):
+/// the parts written into a parts folder in memory whose `catalog.json` has the licence
+/// `licence`, and that folder checked, each finding with the index of its part. A part [`write`]
+/// refuses is a finding of its own: a picture that is no base64 (`read`), a file that would
+/// have the name of a 3D model (`clash`). Fails only when the parts cannot be written together
+/// (two parts of the same file).
+pub fn check_unwritten(parts: &[Part], licence: &str) -> Result<Vec<(usize, FileFinding)>, String> {
+    let mut out = Vec::new();
+    let mut kept = Vec::new();
+    for (i, part) in parts.iter().enumerate() {
+        let file = format!("{PARTS}/{}.json", part_file::stem(&part.number));
+        let error = |check, text, args| (i, FileFinding { file: file.clone(), number: part.number.clone(), finding: Finding::error(check, text, args) });
+        if taken(std::slice::from_ref(part)).is_err() {
+            out.push(error("clash", tr_const!("the file of the part would have the name of a 3D model: {}"), vec![file.clone()]));
+        } else if !part.picture.is_empty() && base64::decode(&part.picture).is_none() {
+            out.push(error("read", tr_const!("the picture of the part is no base64"), Vec::new()));
+        } else {
+            kept.push(i);
+        }
+    }
+    let fs = crate::fsys::MemoryFs::new();
+    let dir = Path::new("/parts");
+    fs.create_dir_all(&dir.join(PARTS)).map_err(|e| e.to_string())?;
+    if !licence.is_empty() {
+        let head = serde_json::json!({ "catalog": { "licence": licence } });
+        fs.write(&dir.join(CATALOG), head.to_string().as_bytes()).map_err(|e| e.to_string())?;
+    }
+    let mine: Vec<Part> = kept.iter().map(|&i| Part { attachments: parts[i].attachments.iter().filter(|a| !a.id.starts_with(&format!("{FILES}/"))).cloned().collect(), ..parts[i].clone() }).collect();
+    write(&fs, dir, &mine)?;
+    let by_number: BTreeMap<&str, usize> = kept.iter().map(|&i| (parts[i].number.as_str(), i)).collect();
+    for finding in check(&fs, dir) {
+        if let Some(&i) = by_number.get(finding.number.as_str()) {
+            out.push((i, finding));
+        }
+    }
+    out.sort_by_key(|(i, _)| *i);
+    Ok(out)
+}
+
 /// `bytes` with each `\r\n` as `\n`.
 fn unix_line_ends(bytes: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(bytes.len());
