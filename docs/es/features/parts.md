@@ -76,7 +76,9 @@ rápido.
   con el precio como incluido). Toma los artículos de los equipos de la relación de
   artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
   componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
-  contiene a sí mismo a través de sus conjuntos.
+  contiene a sí mismo a través de sus conjuntos. Los archivos XML de EPLAN y EDZ dan los
+  componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
+  exportación XML de EPLAN los escribe como `<assemblyposition>`.
 - **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
   *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
   cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
@@ -85,7 +87,9 @@ rápido.
   `variant_cycle` informa de un artículo que es una variante de sí mismo. Columna CSV
   `Variant of`; en los archivos XML de EPLAN y EDZ, las variantes siguientes de un artículo
   (`P_ARTICLE_VARIANT` 2, 3, …) pasan a ser variantes de la primera, numeradas
-  `<número de artículo>-V2`, `-V3`, ….
+  `<número de artículo>-V2`, `-V3`, …. La exportación XML de EPLAN escribe una variante
+  como un `<variant>` más de su artículo base, con sus posiciones de accesorios, de modo
+  que los artículos se vuelven a leer tal como eran.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

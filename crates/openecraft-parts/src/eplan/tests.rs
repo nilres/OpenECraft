@@ -483,3 +483,54 @@ fn accessories_are_read_with_their_required_flag() {
     // Parts without positions have no accessories.
     assert!(from_eplan_xml(SAMPLE).unwrap().iter().all(|p| p.accessories.is_empty() && p.required_accessories.is_empty()));
 }
+
+const COMPONENTS: &str = r#"<partsmanagement>
+ <part P_ARTICLE_PARTNR="ACME.SET" P_ARTICLE_DESCR1="Motor starter set">
+  <assemblyposition partnr="ACME.K1" count="1" pos="2"/>
+  <assemblyposition partnr="ACME.Q1" variant="2" count="2" pos="1"/>
+  <moduleposition partnr="ACME.BRIDGE" pos="1"/>
+  <assemblyposition partnr="ACME.K1" count="0,5" pos="3"/>
+  <variant P_ARTICLE_VARIANT="1"/>
+  <variant P_ARTICLE_VARIANT="2" P_ARTICLE_DESCR1="Motor starter set, large">
+   <assemblyposition partnr="ACME.K2" count="3" pos="1"/>
+  </variant>
+ </part>
+</partsmanagement>"#;
+
+#[test]
+fn assembly_and_module_positions_are_the_components() {
+    let parts = from_eplan_xml(COMPONENTS).unwrap();
+    let set = &parts[0];
+    // Assembly positions by `pos`, then module positions; a part named twice adds up, a missing count is 1.
+    let found: Vec<(&str, f32)> = set.components.iter().map(|c| (c.number.as_str(), c.quantity)).collect();
+    assert_eq!(found, [("ACME.Q1-V2", 2.0), ("ACME.K1", 1.5), ("ACME.BRIDGE", 1.0)]);
+    // A variant with positions of its own has those, kept as they differ from the first.
+    assert_eq!((parts[1].number.as_str(), parts[1].components.len(), parts[1].components[0].number.as_str(), parts[1].components[0].quantity), ("ACME.SET-V2", 1, "ACME.K2", 3.0));
+    assert!(from_eplan_xml(SAMPLE).unwrap().iter().all(|p| p.components.is_empty()));
+}
+
+#[test]
+fn accessories_components_and_variants_survive_the_eplan_round_trip() {
+    let mut parts = from_eplan_xml(VARIANTS).unwrap();
+    parts.extend(from_eplan_xml(COMPONENTS).unwrap());
+    parts.extend(from_eplan_xml(SAMPLE).unwrap());
+    // A further variant of a part of the export that an accessory names.
+    parts.push(Part { number: "ACME.K1-V3".into(), variant_of: "ACME.K1".into(), voltage: "400 V".into(), accessories: vec!["ACME.CLIP".into()], required_accessories: vec!["ACME.CLIP".into()], ..Default::default() });
+    parts[0].accessories.push("ACME.K1-V3".into());
+    // EPLAN names a variant by up to three characters, not only digits.
+    parts.push(Part { number: "ACME.K1-VA".into(), variant_of: "ACME.K1".into(), voltage: "110 V".into(), ..Default::default() });
+    let xml = to_eplan_xml(&parts);
+    assert!(xml.contains(r#"<accessoryposition partnr="ACME.K1" variant="3" necessary="0""#), "{xml}");
+    assert!(xml.contains(r#"<assemblyposition partnr="ACME.Q1-V2" count="2" pos="1" />"#), "a variant of a part outside the export goes by its number: {xml}");
+    assert!(xml.contains(r#"<variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V">"#), "{xml}");
+    assert!(xml.contains(r#"<variant P_ARTICLE_VARIANT="A" P_ARTICLE_VOLTAGE="110 V" />"#), "{xml}");
+    let back = from_eplan_xml(&xml).unwrap();
+    let key = |p: &Part| (p.number.clone(), p.variant_of.clone(), p.description.clone(), p.voltage.clone(), p.accessories.clone(), p.required_accessories.clone(), p.components.clone());
+    let mut want: Vec<_> = parts.iter().map(key).collect();
+    let mut got: Vec<_> = back.iter().map(key).collect();
+    want.sort_by(|a, b| a.0.cmp(&b.0));
+    got.sort_by(|a, b| a.0.cmp(&b.0));
+    assert_eq!(got, want);
+    // Variants are written under their base, after the first.
+    assert_eq!(back.iter().map(|p| p.number.as_str()).take(4).collect::<Vec<_>>(), ["ACME.K1", "ACME.K1-V2", "ACME.K1-V3", "ACME.K1-VA"]);
+}

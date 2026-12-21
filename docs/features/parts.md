@@ -64,7 +64,9 @@ used, so a large database opens quickly.
   them under the assembly (nested assemblies resolved at any depth, priced as included).
   It takes the parts of the devices from the bill of parts, one row per part reference
   with its device by id and the components of an assembly below it; the check
-  `assembly_cycle` reports a part that contains itself through its assemblies.
+  `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
+  and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
+  (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
 - **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
   `variant_of` in the part data). It stores only what differs: every field it leaves
   empty, at zero or without entries takes the value of its base part when the part is
@@ -72,7 +74,9 @@ used, so a large database opens quickly.
   Selecting a variant brings its base into the project; the check `variant_cycle`
   reports a part that is a variant of itself. CSV column `Variant of`; in EPLAN XML and
   EDZ files the further variants of a part (`P_ARTICLE_VARIANT` 2, 3, …) become variants
-  of its first, numbered `<part number>-V2`, `-V3`, ….
+  of its first, numbered `<part number>-V2`, `-V3`, …. The EPLAN XML export writes a
+  variant as a further `<variant>` of its base, with its accessory positions, so that
+  the parts read back as they were.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the

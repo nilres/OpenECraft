@@ -134,3 +134,6 @@ and, from PR 2 on, an update of `docs/features/parts.md` and its translations. E
   it is.
 - Quantities in decimals for part references.
 - ~~Reading `required` flags and variants from EDZ and the CSV import~~: done in #1355.
+- ~~Components (`<assemblyposition>`, `<moduleposition>`) from EDZ and EPLAN parts XML, and accessory positions,
+  components and variants in the EPLAN parts XML export~~: done in #1381. Still left out: `<variantx>`, writing
+  accessory lists and the part type (assembly, module) to EPLAN.
