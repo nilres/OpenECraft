@@ -341,7 +341,7 @@ fn as_role_limits_the_commands_to_the_rights_of_the_role() {
     assert_eq!(inv.options.role.as_deref(), Some("viewer"));
     let mut s = crate::testing::session();
     crate::testing::run(&mut s, "new_project", json!({ "demo": true })).unwrap();
-    s.plugins.set_rights(openecraft_core::collab::Rights::of_role(openecraft_core::collab::ProjectRole::Viewer));
+    s.set_role(openecraft_core::collab::ProjectRole::Viewer);
     assert!(crate::testing::run(&mut s, "list_pages", json!({})).is_ok());
     let refused = crate::testing::run(&mut s, "add_page", json!({ "name": "9" })).unwrap_err();
     assert_eq!(openecraft_api::kind_of(&refused), openecraft_api::ErrorKind::Refused, "{refused}");

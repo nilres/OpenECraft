@@ -216,7 +216,7 @@ impl App {
         }
         match action {
             Some(Action::LoadCompany) => self.parts_ui.server.library(ctx, openecraft_parts::api::FORMS_LIBRARY),
-            Some(Action::PublishCompany) => {
+            Some(Action::PublishCompany) if self.may_export(ctx) => {
                 let json = serde_json::to_string(&FormLibrary::of(&self.session.prj)).unwrap_or_default();
                 self.parts_ui.server.save_library(ctx, openecraft_parts::api::FORMS_LIBRARY, &json);
             }

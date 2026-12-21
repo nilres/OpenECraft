@@ -375,3 +375,8 @@ wire {} on page {}	vodič {} na stránce {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak zkontrolujte jeho soubory
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak spusťte fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Otevře projekt z projektového serveru (--project-server, OPENECRAFT_PROJECT_SERVER) s právy, která k němu server dává; změny se neposílají zpět, save_project s cestou zapíše kopii
+Name of the project on the project server	Název projektu na projektovém serveru
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Není zvolen projektový server: zadejte jej pomocí --project-server nebo OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	Projektový server nemá pro tohoto uživatele projekt {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} je sdílený projekt: příkazový řádek neposílá změny na projektový server, nic nebylo změněno. Změňte jej v editoru

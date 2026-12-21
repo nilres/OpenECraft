@@ -4712,3 +4712,18 @@ fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
     s.prj.test_edit().pages[1].name.push('X');
     assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
 }
+
+/// Roadmap 4.11: a direct edit named like a command needs the right per function of the command.
+#[test]
+fn a_direct_edit_needs_the_right_per_function_of_its_command() {
+    use openecraft_core::collab::Rights;
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: None, functions: Some(Default::default()) };
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "import_symbols");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "set_project_info");
+    assert_eq!((s.prj.info.name.as_str(), s.refused.len()), ("changed", 1));
+}

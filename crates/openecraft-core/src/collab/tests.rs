@@ -673,3 +673,21 @@ fn a_change_needs_the_right_of_what_it_changes() {
     assert!(Rights::of_role(ProjectRole::Manager).refused(&before, &marked).is_none());
     assert_eq!(crate::error_kind::kind_of(&refusal(FunctionRight::Export.title())), crate::error_kind::ErrorKind::Refused);
 }
+
+/// Roadmap 4.11: the rights per function follow from what the server grants, not from the role of the user, which may
+/// belong to other projects; two limits together allow what both allow.
+#[test]
+fn the_rights_of_a_server_and_of_a_role_only_take_away() {
+    use ProjectRight::*;
+    let functions = |granted: &[ProjectRight]| Rights::of_server(granted, Some(ProjectRole::Admin)).functions.unwrap().into_iter().collect::<Vec<_>>();
+    assert_eq!(functions(&[View]), ProjectRole::Viewer.function_rights());
+    assert_eq!(functions(&[View, Review]), ProjectRole::Reviewer.function_rights());
+    assert_eq!(functions(&[View, EditPages]).len(), ProjectRole::Editor.function_rights().len());
+    assert!(functions(ProjectRole::Manager.rights()).contains(&FunctionRight::Release));
+    assert_eq!(Rights::of_server(&[], None), Rights::default(), "an old server without accounts");
+    assert_eq!(Rights::of_server(&[], Some(ProjectRole::Viewer)), Rights::of_role(ProjectRole::Viewer));
+    let (viewer, admin) = (Rights::of_role(ProjectRole::Viewer), Rights::of_role(ProjectRole::Admin));
+    assert_eq!(admin.and(&viewer), viewer);
+    assert_eq!(viewer.and(&admin), viewer);
+    assert_eq!(Rights::default().and(&viewer), viewer);
+}

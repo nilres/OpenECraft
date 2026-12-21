@@ -1925,7 +1925,10 @@ impl Session {
             kept
         };
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
-        let rights = || self.rights.refused(self.history.committed(), &self.prj);
+        let rights = || {
+            let function = openecraft_api::builtin::right(command).and_then(|r| self.rights.function(r).err());
+            function.or_else(|| self.rights.refused(self.history.committed(), &self.prj))
+        };
         let prevented = || openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj);
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(rights).or_else(prevented) {
             self.drop_open();

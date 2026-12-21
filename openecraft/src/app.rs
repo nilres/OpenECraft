@@ -2063,11 +2063,15 @@ impl App {
 }
 
 impl App {
-    /// The rights on the open project (roadmap 4.11) given to the commands and the direct edits alike.
-    fn follow_rights(&mut self) {
-        let rights = self.remote.project_rights();
+    /// The rights on the project in `session` (roadmap 4.11) given to the commands and the direct edits alike: the
+    /// project server limits the main project only.
+    pub(crate) fn follow_rights(&mut self) {
+        let rights = if self.current == crate::projects::MAIN { self.remote.project_rights() } else { Default::default() };
         if *self.plugins.rights() != rights {
             self.plugins.set_rights(rights.clone());
+        }
+        // A project opened in between has a session of its own.
+        if self.session.rights != rights {
             self.session.rights = rights;
         }
     }

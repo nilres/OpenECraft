@@ -352,3 +352,8 @@ wire {} on page {}	页 {1} 上的导线 {0}
 {} on page {}	页 {1} 上的 {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} 由旧版本写入：请用编辑器或命令行打开并保存一次，然后检查其文件
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} 由旧版本写入：请用编辑器或命令行打开并保存一次，然后运行 fmt
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	打开项目服务器上的项目 (--project-server, OPENECRAFT_PROJECT_SERVER)，使用服务器授予的权限；更改不会发送回服务器，save_project 指定路径时写入副本
+Name of the project on the project server	项目服务器上的项目名称
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	未选择项目服务器：请用 --project-server 或 OPENECRAFT_PROJECT_SERVER 指定
+The project server has no project {} for this user	项目服务器上没有此用户的项目 {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} 是共享项目：命令行不会将更改发送到项目服务器，未作任何更改。请在编辑器中更改

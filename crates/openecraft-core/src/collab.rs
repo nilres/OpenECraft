@@ -695,6 +695,41 @@ impl Rights {
         self.functions.as_ref().is_none_or(|set| set.contains(&right))
     }
 
+    /// [`Rights::may_function`] with the refusal of a missing right.
+    pub fn function(&self, right: FunctionRight) -> Result<(), String> {
+        if self.may_function(right) { Ok(()) } else { Err(refusal(right.title())) }
+    }
+
+    /// The rights on a shared project from what its server grants (`role`: of a server too old to tell the rights;
+    /// neither: no limit). The server knows no rights per function: they follow from the project rights, as the
+    /// built-in role with those has them.
+    pub fn of_server(granted: &[ProjectRight], role: Option<ProjectRole>) -> Rights {
+        let granted = match role {
+            _ if !granted.is_empty() => granted,
+            Some(role) => role.rights(),
+            None => return Rights::default(),
+        };
+        let like = if granted.contains(&ProjectRight::ManageAccess) {
+            ProjectRole::Manager
+        } else if granted.contains(&ProjectRight::EditPages) || granted.contains(&ProjectRight::EditProject) {
+            ProjectRole::Editor
+        } else {
+            ProjectRole::Viewer
+        };
+        Rights { project: Some(granted.iter().copied().collect()), functions: Some(like.function_rights().iter().copied().collect()) }
+    }
+
+    /// What both `self` and `other` allow.
+    pub fn and(&self, other: &Rights) -> Rights {
+        fn both<R: Copy + Ord>(a: &Option<BTreeSet<R>>, b: &Option<BTreeSet<R>>) -> Option<BTreeSet<R>> {
+            match (a, b) {
+                (Some(a), Some(b)) => Some(a & b),
+                (a, b) => a.clone().or_else(|| b.clone()),
+            }
+        }
+        Rights { project: both(&self.project, &other.project), functions: both(&self.functions, &other.functions) }
+    }
+
     /// Whether something of the project may be changed: its pages, its data or its review records.
     pub fn may_change(&self) -> bool {
         [ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| self.may(*r))
@@ -729,7 +764,12 @@ impl Rights {
 
 /// The refusal of an operation for a missing right (its English title).
 pub fn refusal(title: &'static str) -> String {
-    crate::error_kind::coded(crate::error_kind::ErrorKind::Refused, openecraft_i18n::tr_fmt!("Needs the right {}", openecraft_i18n::tr(title)))
+    crate::error_kind::coded(crate::error_kind::ErrorKind::Refused, needs(title))
+}
+
+/// Which right is missing (its English title), as shown at a command that is greyed out for it.
+pub fn needs(title: &'static str) -> String {
+    openecraft_i18n::tr_fmt!("Needs the right {}", openecraft_i18n::tr(title))
 }
 
 /// A user of the project server (without credentials).

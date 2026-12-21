@@ -82,9 +82,9 @@ impl CommandBridge for CheckedBatchBridge<'_, '_> {
             }
             let plugins = self.plugins;
             if eff == Effect::Read {
-                return self.batch.read(|prj| (t.run)(plugins, Some(prj), &Args(&args), &mut NoFiles));
+                return self.batch.read(|prj| output::run(t, plugins, Some(prj), &Args(&args), &mut NoFiles));
             }
-            return self.batch.step_change(self.plugins, t.name, |prj| (t.run)(plugins, Some(prj), &Args(&args), &mut NoFiles));
+            return self.batch.step_change(self.plugins, t.name, |prj| output::run(t, plugins, Some(prj), &Args(&args), &mut NoFiles));
         }
 
         if let Some(t) = output::HOSTED.iter().find(|t| t.name == name) {

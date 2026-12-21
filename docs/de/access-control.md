@@ -352,6 +352,28 @@ Administratoren alle. Eine abgelehnte Änderung lässt das Projekt, wie es war, 
 `refused`). Ein aus einer Datei geöffnetes Projekt behält jedes Recht; die Kommandozeile und MCP nehmen mit
 `--as-role viewer` die Rechte einer Rolle an (sie fügt nie Rechte hinzu).
 
+Alles, was das Projekt verlässt, braucht *Export*: Exporte, Ausdrucke, Vorschauen, in eine Datei geschriebene Berichte,
+Freigabelinks, Kopien und Vorlagen des Projekts, in den Vault gelegte Dateien und auf dem Artikelserver veröffentlichte
+Bibliotheken, im Editor, in der Kommandozeile und in MCP gleich. Der Editor graut die Befehle aus, deren Recht fehlt,
+und nennt das Recht in ihrem Tooltip.
+
+Die Kommandozeile und MCP öffnen ein geteiltes Projekt mit den Rechten, die der Projektserver darauf gibt:
+
+```bash
+openecraft-cli --project-server http://127.0.0.1:8091 --project-token <token> --project "Plant 1" list_pages
+```
+
+`OPENECRAFT_PROJECT_SERVER` und `OPENECRAFT_PROJECT_TOKEN` nennen Server und Token ebenso, auch für das MCP-Werkzeug
+`open_shared_project`. `--as-role` nimmt von dem, was der Server gibt, nur weg. Änderungen werden nicht an den Server
+zurückgesendet: Ein Befehl, der das geteilte Projekt ändert, schlägt fehl, und `save_project` mit einem Pfad schreibt
+eine Kopie.
+
+Diese Prüfungen sagen es dem Benutzer früh; ablehnen tut der Projektserver. Er prüft die Rechte am Projekt (ansehen,
+prüfen, Seiten bearbeiten, Projektdaten bearbeiten) bei jeder Anfrage, was auch immer das Programm tut. Die Rechte je
+Funktion kennt er nicht: Sie folgen aus den Rechten am Projekt (wer den Zugriff verwaltet, hat alle, wer Seiten oder
+Daten bearbeitet, die eines Bearbeiters, alle anderen *Export*). Er kann auch nicht verhindern, was jemand aus einem
+Projekt macht, das er ansehen darf: Ein Export, ein Ausdruck oder eine Kopie entsteht aus der Kopie auf seinem Rechner.
+
 ## Die Einstellungsdatei
 
 `access.json` im Datenverzeichnis des Projektservers, `<data>.access.json` neben der

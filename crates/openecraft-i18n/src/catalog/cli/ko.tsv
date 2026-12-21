@@ -352,3 +352,8 @@ wire {} on page {}	페이지 {1}의 전선 {0}
 {} on page {}	페이지 {1}의 {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 파일을 검사하십시오
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{}은(는) 이전 버전으로 작성되었습니다: 편집기 또는 명령줄로 열어 한 번 저장한 다음 fmt를 실행하십시오
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	프로젝트 서버의 프로젝트 (--project-server, OPENECRAFT_PROJECT_SERVER)를 서버가 부여한 권한으로 엽니다. 변경 내용은 다시 보내지 않으며, save_project에 경로를 지정하면 복사본을 씁니다
+Name of the project on the project server	프로젝트 서버의 프로젝트 이름
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	프로젝트 서버가 선택되지 않았습니다: --project-server 또는 OPENECRAFT_PROJECT_SERVER로 지정하세요
+The project server has no project {} for this user	프로젝트 서버에 이 사용자의 프로젝트 {}이(가) 없습니다
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{}은(는) 공유 프로젝트입니다: 명령줄은 변경 내용을 프로젝트 서버로 보내지 않으며, 아무것도 변경되지 않았습니다. 편집기에서 변경하세요

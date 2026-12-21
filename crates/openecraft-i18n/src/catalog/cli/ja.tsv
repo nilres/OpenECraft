@@ -352,3 +352,8 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} on page {}	ページ {1} 上の {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	プロジェクトサーバーのプロジェクト (--project-server, OPENECRAFT_PROJECT_SERVER) を、サーバーが与える権限で開きます。変更は送り返されません。save_project にパスを指定するとコピーを書き込みます
+Name of the project on the project server	プロジェクトサーバー上のプロジェクトの名前
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	プロジェクトサーバーが選択されていません: --project-server または OPENECRAFT_PROJECT_SERVER で指定してください
+The project server has no project {} for this user	プロジェクトサーバーにこのユーザーのプロジェクト {} はありません
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} は共有プロジェクトです: コマンドラインは変更をプロジェクトサーバーに送信しません。何も変更されていません。エディターで変更してください

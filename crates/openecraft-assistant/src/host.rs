@@ -357,7 +357,7 @@ const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server d
 
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
-    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
+    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
     ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
     ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
@@ -672,7 +672,7 @@ impl Host for ProjectHost<'_> {
         }
         if let Some(t) = output::find(name) {
             params::check(t.params, args)?;
-            let mut run = |prj: &mut Project| (t.run)(plugins, Some(prj), &Args(args), &mut NoFiles);
+            let mut run = |prj: &mut Project| output::run(t, plugins, Some(prj), &Args(args), &mut NoFiles);
             if output::effect_of(t, args) == Effect::Read {
                 return self.work.read(&mut run);
             }
@@ -1002,6 +1002,7 @@ impl Host for EditorHost<'_> {
             "preview" => {
                 let tool = output::find(name).ok_or_else(|| missing(self, name))?;
                 params::check(tool.params, args)?;
+                self.project.plugins.may_export()?;
                 let prj = self.project.work.project();
                 let page = match given(args, "page") {
                     Some(p) => openecraft_api::builtin::common::page_index(prj, p.as_str().unwrap_or_default())?,

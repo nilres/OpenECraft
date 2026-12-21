@@ -375,3 +375,8 @@ wire {} on page {}	draad {} op pagina {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel, sla het één keer op en controleer daarna de bestanden
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel en sla het eenmaal op, voer daarna fmt uit
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Opent een project van de projectserver (--project-server, OPENECRAFT_PROJECT_SERVER) met de rechten die de server erop geeft; wijzigingen worden niet teruggestuurd, save_project met een pad schrijft een kopie
+Name of the project on the project server	Naam van het project op de projectserver
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Geen projectserver gekozen: geef deze op met --project-server of OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	De projectserver heeft geen project {} voor deze gebruiker
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} is een gedeeld project: de opdrachtregel stuurt geen wijzigingen naar de projectserver, er is niets gewijzigd. Wijzig het in de editor

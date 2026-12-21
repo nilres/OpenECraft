@@ -375,3 +375,8 @@ wire {} on page {}	{} teli, {} sayfasında
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} daha eski bir sürüm tarafından yazıldı: düzenleyici veya komut satırıyla açıp bir kez kaydedin, ardından dosyalarını denetleyin
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} daha eski bir sürüm tarafından yazıldı: düzenleyici veya komut satırıyla açıp bir kez kaydedin, ardından fmt çalıştırın
 {}: {} conflicts, the values of this side were kept: {}	{}: {} çakışma, bu tarafın değerleri korundu: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Proje sunucusundaki bir projeyi (--project-server, OPENECRAFT_PROJECT_SERVER) sunucunun verdiği haklarla açar; değişiklikler geri gönderilmez, yol verilen save_project bir kopya yazar
+Name of the project on the project server	Projenin proje sunucusundaki adı
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Proje sunucusu seçilmedi: --project-server veya OPENECRAFT_PROJECT_SERVER ile belirtin
+The project server has no project {} for this user	Proje sunucusunda bu kullanıcı için {} projesi yok
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} paylaşılan bir proje: komut satırı proje sunucusuna değişiklik göndermez, hiçbir şey değiştirilmedi. Düzenleyicide değiştirin

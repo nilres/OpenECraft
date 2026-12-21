@@ -475,3 +475,8 @@ wire {} on page {}	johto {} sivulla {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Avaa projektipalvelimen projektin (--project-server, OPENECRAFT_PROJECT_SERVER) palvelimen antamilla oikeuksilla; muutoksia ei lähetetä takaisin, save_project polun kanssa kirjoittaa kopion
+Name of the project on the project server	Projektin nimi projektipalvelimella
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Projektipalvelinta ei ole valittu: anna se valitsimella --project-server tai muuttujalla OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	Projektipalvelimella ei ole projektia {} tälle käyttäjälle
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} on jaettu projekti: komentorivi ei lähetä muutoksia projektipalvelimelle, mitään ei muutettu. Muuta se editorissa

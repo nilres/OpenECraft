@@ -545,6 +545,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
+    s.plugins.may_export()?;
     let lib = openecraft_core::forms::FormLibrary::of(s.project()?);
     if lib.is_empty() {
         return Err(tr("The project has no title blocks, report schemes or plot frames of its own").into());
@@ -557,6 +558,7 @@ fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
 fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_core::grid;
     if a.flag("publish") {
+        s.plugins.may_export()?;
         let profiles = s.project()?.grid.profiles.clone();
         if profiles.is_empty() {
             return Err(tr("The project brings no grid operator profiles along").into());

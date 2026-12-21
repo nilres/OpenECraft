@@ -375,3 +375,8 @@ wire {} on page {}	провод {} на листе {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записан более старой версией: откройте его в редакторе или командной строке, сохраните один раз, затем проверьте его файлы
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записан более старой версией: откройте его в редакторе или в командной строке и сохраните один раз, затем запустите fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Открывает проект с сервера проектов (--project-server, OPENECRAFT_PROJECT_SERVER) с правами, которые даёт на него сервер; изменения не отправляются обратно, save_project с путём записывает копию
+Name of the project on the project server	Имя проекта на сервере проектов
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Сервер проектов не выбран: укажите его в --project-server или OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	На сервере проектов нет проекта {} для этого пользователя
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} – общий проект: командная строка не отправляет изменения на сервер проектов, ничего не изменено. Измените его в редакторе

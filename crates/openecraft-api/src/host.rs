@@ -607,17 +607,36 @@ impl Plugins {
         self.may_run(crate::builtin::right(name), effect)
     }
 
+    /// Whether the rights allow what needs the right per function `right`, else the refusal.
+    pub fn may(&self, right: FunctionRight) -> Result<(), String> {
+        self.rights.function(right)
+    }
+
+    /// The one check of every way out of the project (files, prints, share links, uploads): the right to export.
+    pub fn may_export(&self) -> Result<(), String> {
+        self.may(FunctionRight::Export)
+    }
+
     fn may_run(&self, right: Option<FunctionRight>, effect: crate::Effect) -> Result<(), String> {
+        self.lacks(right, effect).map_or(Ok(()), |title| Err(collab::refusal(title)))
+    }
+
+    /// The right (its English title) missing for `command` ([`Plugins::allowed`]), for a front end that greys it out.
+    pub fn missing_right(&self, command: &Command) -> Option<&'static str> {
+        self.lacks(command.right.as_deref().and_then(FunctionRight::from_name), command.effect)
+    }
+
+    fn lacks(&self, right: Option<FunctionRight>, effect: crate::Effect) -> Option<&'static str> {
         // Reading needs no right per function, except exporting what is read.
         let right = right.filter(|r| effect != crate::Effect::Read || *r == FunctionRight::Export);
         if let Some(right) = right.filter(|r| !self.rights.may_function(*r)) {
-            return Err(collab::refusal(right.title()));
+            return Some(right.title());
         }
         // Who may only review runs a command that changes review records or inspection results: what it changed is checked after it.
         if effect == crate::Effect::Change && !self.rights.may_change() {
-            return Err(collab::refusal(ProjectRight::EditProject.title()));
+            return Some(ProjectRight::EditProject.title());
         }
-        Ok(())
+        None
     }
 
     /// Checks the arguments (renamed parameters are also taken by their old names) and

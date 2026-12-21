@@ -22,6 +22,10 @@ pub struct Options {
     pub json: Option<String>,
     /// `--as-role viewer|reviewer|editor|manager|admin`: the commands run with the rights of that role (roadmap 4.11).
     pub role: Option<String>,
+    /// `--project-server <url>`: `--project` names a shared project of this project server.
+    pub project_server: Option<String>,
+    /// `--project-token <token>`: the token of the project server.
+    pub project_token: Option<String>,
     /// `--upgrade`: a project of an older file format may be written over.
     pub upgrade: bool,
     pub help: bool,
@@ -108,6 +112,8 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
             "templates" => &mut inv.options.templates,
             "author" => &mut inv.options.author,
             "json" => &mut inv.options.json,
+            "project-server" => &mut inv.options.project_server,
+            "project-token" => &mut inv.options.project_token,
             "as-role" | "as_role" => &mut inv.options.role,
             _ => {
                 inv.params.push((name.replace('-', "_"), value));

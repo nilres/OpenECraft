@@ -59,6 +59,10 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
+        // Another file than its own is a copy that leaves the project.
+        if save_as && !self.may_export(ctx) {
+            return;
+        }
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
         // The project folder gets what its journal holds at once (Save folds).
@@ -468,6 +472,9 @@ impl App {
     /// in a folder of its own), without one downloads it. Nothing is written over: not
     /// the open project's own file, nor any other.
     pub(super) fn write_copy(&mut self, ctx: &egui::Context, c: &CopyProject, path: Option<String>) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let copy = match c.copy(&self.session.prj) {
             Ok(copy) => copy,
             Err(e) => return self.notify_error(ctx, e),
@@ -546,10 +553,10 @@ impl App {
             match action {
                 PartsAction::Import => self.io.open(ctx, Purpose::Parts),
                 PartsAction::ImportModel(kind) => self.io.open(ctx, Purpose::Model(kind)),
-                PartsAction::Export { name, filter, content } => self.export(ctx, name, filter, content),
+                PartsAction::Export { name, filter, content } => self.save_bytes(ctx, name, filter, content.as_bytes()),
                 PartsAction::SaveFile { name, data } => {
                     let ext = name.rsplit('.').next().filter(|e| *e != name).unwrap_or("bin").to_string();
-                    self.export_bytes(ctx, name.clone(), (tr("File"), &ext), &data);
+                    self.save_bytes(ctx, name.clone(), (tr("File"), &ext), &data);
                 }
                 PartsAction::ImportMacros(text) => self.import_macros(ctx, &text),
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
@@ -673,6 +680,9 @@ impl App {
     }
 
     fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let (title, extension) = (text(&e.title).to_string(), e.extension.clone());
         let mut snapshot = self.session.snapshot(&self.plugins);
         let (e, lang) = (e.clone(), lang.map(String::from));
@@ -715,6 +725,7 @@ impl App {
     /// File name and content of an export, made at once; exporters that take a page get
     /// the current one.
     pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
+        self.plugins.may_export()?;
         if lang.is_none() {
             self.session.analysis_now(&self.plugins);
         }
@@ -813,6 +824,9 @@ impl App {
     /// File › Copy share link: the project in the address of this web editor, or of the
     /// public one where the editor is no web page (`openecraft_core::share`).
     pub(super) fn copy_share_link(&mut self, ctx: &egui::Context) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let editor = openecraft_ui::io::page_address().unwrap_or_else(|| openecraft_core::share::PUBLIC_EDITOR.to_string());
         let prj = &self.session.prj;
         let link = match openecraft_core::model::page_graphics::drawings_read(|| openecraft_core::share::link(&editor, prj)) {
@@ -839,7 +853,26 @@ impl App {
         self
     }
 
+    /// Whether the rights on the open project let something of it out (roadmap 4.11); a refusal is shown.
+    pub(super) fn may_export(&mut self, ctx: &egui::Context) -> bool {
+        match self.plugins.may_export() {
+            Ok(()) => true,
+            Err(e) => {
+                self.notify_error(ctx, e);
+                false
+            }
+        }
+    }
+
+    /// Writes a file made from the open project: every export of the editor ends here, checked against the rights.
     pub(super) fn export_bytes(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: &[u8]) {
+        if self.may_export(ctx) {
+            self.save_bytes(ctx, name, filter, content);
+        }
+    }
+
+    /// Writes a file that is not of the open project: settings of the user, parts, a file of the vault.
+    pub(super) fn save_bytes(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: &[u8]) {
         match self.io.save_bytes_as(&name, filter, content) {
             Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Exported {}", io::short_name(&path))),
             Ok(None) => {}

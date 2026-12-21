@@ -375,3 +375,8 @@ wire {} on page {}	ledning {} på side {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen, gem det én gang og kontroller derefter dets filer
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen og gem det én gang, kør derefter fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Åbner et projekt på projektserveren (--project-server, OPENECRAFT_PROJECT_SERVER) med de rettigheder, serveren giver; ændringer sendes ikke tilbage, save_project med en sti skriver en kopi
+Name of the project on the project server	Projektets navn på projektserveren
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Ingen projektserver valgt: angiv den med --project-server eller OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	Projektserveren har intet projekt {} til denne bruger
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} er et delt projekt: kommandolinjen sender ikke ændringer til projektserveren, intet blev ændret. Ret det i editoren

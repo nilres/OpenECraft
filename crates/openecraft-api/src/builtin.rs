@@ -116,8 +116,8 @@ pub fn effect(name: &str) -> Effect {
     if name.starts_with("list_") || name.starts_with("get_") || READ.contains(&name) { Effect::Read } else { Effect::Change }
 }
 
-/// The right per function a built-in command or tool ([`crate::output`]) needs (roadmap 4.11); the others need only the right to change what they
-/// change.
+/// The right per function a built-in command, a tool ([`crate::output`], the command line) or a named edit of the editor
+/// needs (roadmap 4.11); the others need only the right to change what they change.
 pub fn right(name: &str) -> Option<FunctionRight> {
     use FunctionRight::*;
     Some(match name {
@@ -127,7 +127,12 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "select_part" | "apply_cable_part" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "replace_part" | "replace_device_part" | "remove_device_part" | "assign_part" => EditParts,
         "generate_meter_cabinet" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
         "set_revision_marking" | "edit_revision" | "delete_revision" | openecraft_core::model::protection::SET_PROTECTION => Release,
-        "export_enclosure_configuration" | "export_grid_profiles" => Export,
+        "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
+        "import_parts" | "import_photometry" => EditParts,
+        "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
+        "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
+        "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "output_reports" | "integration_export" => Export,
+        "save_macro" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
         _ => return None,
     })
 }

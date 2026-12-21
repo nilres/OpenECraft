@@ -375,3 +375,8 @@ wire {} on page {}	fio {} na página {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} foi gravado por uma versão mais antiga: abra-o com o editor ou a linha de comando, salve-o uma vez e depois verifique seus arquivos
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} foi gravado por uma versão mais antiga: abra-o com o editor ou a linha de comando e salve-o uma vez, depois execute fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Abre um projeto do servidor de projetos (--project-server, OPENECRAFT_PROJECT_SERVER) com os direitos que o servidor concede sobre ele; as alterações não são enviadas de volta, save_project com um caminho grava uma cópia
+Name of the project on the project server	Nome do projeto no servidor de projetos
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Nenhum servidor de projetos escolhido: indique-o com --project-server ou OPENECRAFT_PROJECT_SERVER
+The project server has no project {} for this user	O servidor de projetos não tem nenhum projeto {} para este usuário
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} é um projeto compartilhado: a linha de comando não envia alterações ao servidor de projetos, nada foi alterado. Altere-o no editor
