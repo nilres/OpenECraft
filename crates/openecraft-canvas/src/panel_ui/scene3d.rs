@@ -374,6 +374,43 @@ impl TubeFace {
     }
 }
 
+/// A round tube of a wire, cable or tube (a two-colour one with a stripe along it), kept
+/// as its way: its faces ([`vec3::tube`]) are made when the graphics card gets them,
+/// instead of millions of them kept for a large layout.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct RoundTube {
+    pub path: Vec<V3>,
+    pub diameter: f32,
+    pub color: Color32,
+    pub stripe: Option<Color32>,
+    pub sides: usize,
+    /// How many triangles it has.
+    pub count: usize,
+}
+
+impl RoundTube {
+    pub(super) fn new(path: Vec<V3>, diameter: f32, color: Color32, stripe: Option<Color32>, sides: usize) -> RoundTube {
+        // As `vec3::tube`: the points apart, a ring at each with two triangles a side
+        // between rings, and a cap of a triangle a side at both ends.
+        let mut apart = path.clone();
+        apart.dedup_by(|a, b| vec3::length(sub(*a, *b)) < 1e-3);
+        let count = if apart.len() < 2 || diameter <= 0.0 { 0 } else { 2 * sides.max(3) * apart.len() };
+        RoundTube { path, diameter, color, stripe, sides, count }
+    }
+
+    /// Its faces.
+    pub(super) fn faces(&self) -> impl Iterator<Item = TubeFace> + '_ {
+        vec3::tube(&self.path, self.diameter / 2.0, self.sides).into_iter().map(|(tri, side)| {
+            let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
+            let base = match self.stripe {
+                Some(stripe) if side < self.sides / 3 => stripe,
+                _ => self.color,
+            };
+            TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, normal, base)
+        })
+    }
+}
+
 /// A normal of length 1 as the graphics card takes it: i8 × 3.
 pub(super) fn packed_normal(n: V3) -> [i8; 3] {
     n.map(|c| (c.clamp(-1.0, 1.0) * 127.0).round() as i8)
@@ -528,7 +565,10 @@ pub(super) struct Scene3d {
     /// Lines among the equipment.
     pub wires: Vec<SceneWire>,
     /// The lines with a diameter as round tubes, bent round their corners, for the
-    /// graphics card (the processor draws the lines), with the cable ties round them.
+    /// graphics card (the processor draws the lines): their faces are made only for it
+    /// ([`RoundTube::faces`]); the flat pieces of their ends and the cable ties round them
+    /// as faces.
+    pub round_tubes: Vec<RoundTube>,
     pub tubes: Vec<TubeFace>,
     /// Boxes (min, max) of the equipment, and which of them are ducts.
     pub objects: Vec<(V3, V3)>,
@@ -1380,17 +1420,6 @@ impl PanelUi {
         // The wires to the doors are laid out with the doors open (the layout stays while
         // they turn); the parts on a door turn with it from there.
         let delta = self.door_angle - DOOR_OPEN_ANGLE;
-        // Round tubes of a wire, cable or tube (a two-colour one with a stripe along it).
-        let tube_faces = |tubes: &mut Vec<TubeFace>, path: &[V3], diameter: f32, color: Color32, stripe: Option<Color32>, sides: usize| {
-            for (tri, side) in vec3::tube(path, diameter / 2.0, sides) {
-                let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
-                let base = match stripe {
-                    Some(stripe) if side < sides / 3 => stripe,
-                    _ => color,
-                };
-                tubes.push(TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, normal, base));
-            }
-        };
         // The fingers of the cable ducts (the duct, their faces, their box) and the
         // wires, cables and tubes drawn as tubes (their way and radius): fingers a tube
         // passes through are left out.
@@ -2283,7 +2312,7 @@ impl PanelUi {
             let up = if t.rest == [0.0; 3] { [0.0, 0.0, 1.0] } else { t.rest };
             for Drawn { path, diameter, color, stripe, flat } in with_ends(points, t.diameter, t.color, t.stripe, &t.ends, up) {
                 if flat.is_empty() {
-                    tube_faces(&mut s.tubes, &path, diameter, color, stripe, t.sides);
+                    s.round_tubes.push(RoundTube::new(path.clone(), diameter, color, stripe, t.sides));
                 }
                 for tri in flat {
                     let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
@@ -2380,8 +2409,12 @@ impl PanelUi {
                 keep[i - 1]
             });
         }
-        let pts: Vec<V3> = s.faces.iter().flat_map(|f| f.pts).chain(s.wires.iter().flat_map(|w| [w.line.a, w.line.b])).chain(s.lines.iter().flat_map(|l| [l.a, l.b])).collect();
-        s.bounds = if pts.is_empty() { ([0.0; 3], [0.0; 3]) } else { bounds(&pts) };
+        // (Without a copy of the millions of corners of a large layout.)
+        let mut pts = s.faces.iter().flat_map(|f| f.pts).chain(s.wires.iter().flat_map(|w| [w.line.a, w.line.b])).chain(s.lines.iter().flat_map(|l| [l.a, l.b])).peekable();
+        s.bounds = match pts.peek() {
+            None => ([0.0; 3], [0.0; 3]),
+            Some(_) => pts.fold(([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]), |(lo, hi), q| (std::array::from_fn(|k| lo[k].min(q[k])), std::array::from_fn(|k| hi[k].max(q[k])))),
+        };
         s.reach = reach(&s.objects, &s.faces);
         s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
         s.index_picks();

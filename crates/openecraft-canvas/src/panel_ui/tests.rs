@@ -628,7 +628,7 @@ fn routed_pipes_are_round_tubes_bent_round_their_corners() {
     let mut ui = PanelUi { show_wires: true, ..Default::default() };
     let shown = ui.shown_3d(&prj, room);
     let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, room, &shown);
-    assert!(!scene.tubes.is_empty());
+    assert!(!scene.round_tubes.is_empty());
     // Its corners are arcs: more segments than the route has corners.
     let segments: Vec<_> = scene.picks.iter().filter(|(_, _, t)| matches!(t, routing_ui::RouteRef::Item(k) if *k == pipe.key)).collect();
     assert!(segments.len() > pipe.points.len(), "{} segments, {} points", segments.len(), pipe.points.len());

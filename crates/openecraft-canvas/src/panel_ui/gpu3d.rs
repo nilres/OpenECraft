@@ -256,7 +256,8 @@ fn corners(n: u8) -> usize {
 /// `scene`: each buffer is made at its size at once (a large layout has hundreds of
 /// megabytes of them, which growing by doubling would take twice).
 fn sizes(scene: &Scene3d, buckets: &[Vec<&SceneFace>], instanced: bool) -> [usize; 4] {
-    let faces = buckets.iter().flatten().map(|f| corners(f.n)).sum::<usize>() + scene.tubes.iter().map(|f| corners(f.n)).sum::<usize>();
+    let tubes = scene.round_tubes.iter().map(|t| 3 * t.count).sum::<usize>() + scene.tubes.iter().map(|f| corners(f.n)).sum::<usize>();
+    let faces = buckets.iter().flatten().map(|f| corners(f.n)).sum::<usize>() + tubes;
     let flat = scene.wires.iter().filter(|w| !w.line.tube);
     let lines = 6 * (flat.clone().count() + flat.filter(|w| w.line.stripe.is_some()).count() + scene.lines.len());
     let (meshes, instances) = match instanced {
@@ -281,6 +282,12 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
             put(faces, &[tint]);
         }
     };
+    // The round tubes made here, then the other faces of the tubes.
+    let put_tubes = |faces: &mut Vec<u8>| {
+        for t in scene.round_tubes.iter().flat_map(|t| t.faces()).chain(scene.tubes.iter().copied()) {
+            put_face(faces, &t.pts, t.n, t.normal, t.color, -1.0);
+        }
+    };
     let mut spans: Vec<Span> = Vec::new();
     let mut objects: [Vec<(usize, Span)>; 3] = Default::default();
     for (n, b) in buckets.iter().enumerate() {
@@ -289,7 +296,7 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
         let tubes = if n == 0 { tubes_at(b) } else { usize::MAX };
         for (k, face) in b.iter().enumerate() {
             if k == tubes {
-                scene.tubes.iter().for_each(|t| put_face(&mut faces, &t.pts, t.n, t.normal, t.color, -1.0));
+                put_tubes(&mut faces);
             }
             let at = faces.len() as i32 / FACE_STRIDE;
             let [r, g, b, _] = face.color.to_array();
@@ -305,7 +312,7 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
             }
         }
         if n == 0 && tubes == b.len() {
-            scene.tubes.iter().for_each(|t| put_face(&mut faces, &t.pts, t.n, t.normal, t.color, -1.0));
+            put_tubes(&mut faces);
         }
         spans.push(Span { first, count: faces.len() as i32 / FACE_STRIDE - first });
     }

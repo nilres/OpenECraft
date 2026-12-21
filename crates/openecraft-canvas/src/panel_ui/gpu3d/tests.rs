@@ -158,7 +158,7 @@ fn the_buffers_are_made_at_their_size() {
         let mut ui = super::super::PanelUi { show_wires: true, ..Default::default() };
         let shown = ui.shown_3d(&prj, 0);
         let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
-        assert!(!scene.tubes.is_empty() && !scene.faces.is_empty());
+        assert!(!scene.round_tubes.is_empty() && !scene.faces.is_empty());
         for instanced in [true, false] {
             let g = geometry(&scene, instanced);
             let lens = [g.faces.len(), g.lines.len(), g.meshes.len(), g.instances.len()];

@@ -264,3 +264,18 @@ fn a_face_keeps_what_it_belongs_to() {
     let lit_up = lit(Color32::from_rgb(200, 100, 50), [0.0, 1.0, 0.0]);
     assert_eq!((t.normal, t.color), ([0, 127, 0], [lit_up.r(), lit_up.g(), lit_up.b(), (shade([0.0, 1.0, 0.0]) * 255.0).round() as u8]));
 }
+
+#[test]
+fn a_round_tube_knows_its_triangles_before_they_are_made() {
+    let corner = vec![[0.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 0.0, 0.0005], [100.0, 80.0, 0.0], [100.0, 80.0, 40.0]];
+    for (path, diameter, sides) in [(corner.clone(), 4.0, WIRE_SIDES), (corner, 12.0, TUBE_SIDES), (vec![[0.0; 3], [0.0; 3]], 4.0, 6), (vec![[0.0; 3], [5.0, 0.0, 0.0]], 0.0, 6), (vec![[0.0; 3], [5.0, 0.0, 0.0]], 3.0, 2)] {
+        let t = RoundTube::new(path.clone(), diameter, Color32::RED, Some(Color32::YELLOW), sides);
+        let faces: Vec<TubeFace> = t.faces().collect();
+        assert_eq!(t.count, faces.len(), "{path:?} {diameter} {sides}");
+        assert!(faces.iter().all(|f| f.n == 3));
+    }
+    // The stripe along a third of the sides.
+    let t = RoundTube::new(vec![[0.0; 3], [100.0, 0.0, 0.0]], 4.0, Color32::RED, Some(Color32::YELLOW), 6);
+    let yellow = t.faces().filter(|f| f.color[0] > 0 && f.color[2] == 0 && f.color[1] > f.color[0] / 2).count();
+    assert!(yellow > 0 && yellow < t.count);
+}
