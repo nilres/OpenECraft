@@ -271,7 +271,8 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
 fn enclosure_item(prj: &Project, e: &crate::model::panel::Enclosure) -> Item {
     use openecraft_parts::cabinet::{self, PanelData};
     let mut it = Item { label: e.name.clone(), ..Default::default() };
-    let part = crate::parts::find_part(prj, None, &e.part);
+    let found = crate::parts::find_part(prj, None, &e.part);
+    let part = found.as_deref();
     it.set("name", e.name.clone());
     it.set("part", e.part.clone());
     it.set("manufacturer", part.map(|p| p.manufacturer.clone()).unwrap_or_default());
@@ -283,7 +284,7 @@ fn enclosure_item(prj: &Project, e: &crate::model::panel::Enclosure) -> Item {
             it.set(&format!("tech:{}", k.trim()), v.trim());
         }
     }
-    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).and_then(cabinet::panel)).collect();
+    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).and_then(|p| cabinet::panel(&p))).collect();
     let sum = |f: fn(&PanelData) -> u32| panels.iter().map(f).sum::<u32>().to_string();
     it.set("panels", panels.len().to_string());
     it.set("meter_places", sum(|d| d.meter_places));
