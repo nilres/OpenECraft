@@ -691,7 +691,8 @@ graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, a
 percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
 enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
 (`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
-models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The targets are 16 ms per frame and picking under 1 ms; the
+models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The targets are 16 ms
+per frame and picking under 1 ms; the
 limits, about twice the first measurements on a desktop, hold for the 500 pages (other sizes are only reported). It
 is not yet a step of the `bench` jobs of CI.
 
