@@ -47,6 +47,7 @@ Aspect	Aspekt	Aspect	Aspecto
 Assembly ratings (IEC 61439)	Bemessungswerte der Schaltgerätekombination (IEC 61439)	Caractéristiques assignées de l'ensemble (IEC 61439)	Valores asignados del conjunto (IEC 61439)
 At rest	In Ruhe	Au repos	En reposo
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attributnamen oder Texte mit ihren Platzhaltern: TAG={placeholder};… (Attribute ohne einen werden ausgelassen)	Étiquettes d'attribut ou textes avec leurs espaces réservés : TAG={placeholder};… (les attributs sans espace réservé sont omis)	Etiquetas de atributo o textos con sus marcadores de posición: TAG={placeholder};… (los atributos sin uno se omiten)
+Author	Autor	Auteur	Autor
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
@@ -188,7 +189,7 @@ Description (page macros: default the page description)	Beschreibung (Seitenmakr
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
-Device connection box three-phase	Geräteanschlussdose dreiphasig	Boîte de raccordement d'appareil triphasée	Caja de conexión de aparato trifásica
+Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device tag	Betriebsmittelkennzeichen	Repère d'appareil	Designación de dispositivo
@@ -264,6 +265,7 @@ Filter	Filter	Filtre	Filtro
 Filter circuits…	Stromkreise filtern…	Filtrer les circuits…	Filtrar circuitos…
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter devices…	Betriebsmittel filtern …	Filtrer les appareils…	Filtrar dispositivos…
+Filter projects…	Projekte filtern …	Filtrer les projets…	Filtrar proyectos…
 First fault current Id (A)	Fehlerstrom beim ersten Fehler Id (A)	Courant de premier défaut Id (A)	Corriente del primer defecto Id (A)
 Fit	Einpassen	Ajuster	Ajustar
 Fits	Passt zu	Compatible avec	Compatible con
@@ -355,8 +357,6 @@ Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
 Jumper	Brücke	Pont	Puente
-Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
-Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
@@ -449,7 +449,6 @@ Modules	Module	Modules	Módulos
 Modules in series	Module in Reihe	Modules en série	Módulos en serie
 Modules side by side in a row	Module nebeneinander in einer Reihe	Modules côte à côte dans une rangée	Módulos uno al lado de otro en una fila
 Motor	Motor	Moteur	Motor
-Motor (blind, window drive)	Motor (Rollladen, Fensterantrieb)	Moteur (volet, ouvre-fenêtre)	Motor (persiana, accionamiento de ventana)
 Motor protection switch	Motorschutzschalter	Disjoncteur-moteur	Guardamotor
 Mounted	Montiert	Monté	Montado
 Mounting	Montage	Montage	Montaje
@@ -515,6 +514,7 @@ No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron ar
 No planned device {}	Kein geplantes Gerät {}	Aucun appareil planifié {}	No hay ningún equipo planificado {}
 No plug {}	Kein Stecker {}	Aucun connecteur {}	No hay conector {}
 No project is open: use open_project or new_project first	Kein Projekt geöffnet: zuerst open_project oder new_project verwenden	Aucun projet ouvert : utilisez d'abord open_project ou new_project	No hay ningún proyecto abierto: use primero open_project o new_project
+No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
 No protection {}	Kein Schutz {}	Aucune protection {}	Ninguna protección {}
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
 No report block named {}	Kein Auswertungsblock namens {}	Aucun bloc de rapports nommé {}	Ningún bloque de informes llamado {}
@@ -676,6 +676,7 @@ Press	Presse	Presse	Prensa
 Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
 Price unit	Preiseinheit	Unité de prix	Unidad de precio
+Printing failed: {}	Drucken fehlgeschlagen: {}	Échec de l'impression : {}	Error al imprimir: {}
 Privacy	Datenschutz	Confidentialité	Privacidad
 Problem	Problem	Problème	Problema
 Problems	Probleme	Problèmes	Problemas
@@ -773,7 +774,6 @@ Role	Rolle	Rôle	Rol
 Roof	Dach	Toit	Techo
 Room	Raum	Salle	Sala
 Room (location, e.g. +ROOM1); without: every room	Raum (Ort, z. B. +ROOM1); ohne: jeder Raum	Salle (emplacement, p. ex. +ROOM1) ; sans : toutes les salles	Sala (ubicación, p. ej. +ROOM1); sin ella: todas las salas
-Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Rooms	Räume	Salles	Salas
 Rotation	Drehung	Rotation	Rotación
 Round	Rund	Rond	Redondo
@@ -1075,6 +1075,7 @@ yes	ja	oui	sí
 {} mm	{} mm	{} mm	{} mm
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} parts	{} Artikel	{} articles	{} artículos
+{} projects	{} Projekte	{} projets	{} proyectos
 {} symbols	{} Symbole	{} symboles	{} símbolos
 {} users	{} Benutzer	{} utilisateurs	{} usuarios
 {} wires	{} Leitungen	{} fils	{} hilos

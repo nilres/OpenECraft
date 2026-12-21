@@ -189,8 +189,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    native multi-device window macros. Macro resolution also visits primitive text
    and literal attribute-block rows in these lower-layer definitions. The built-in library is static
    (`symbols::builtin`), read once from the shipped symbol files of `openecraft-model/library/` as the
-   symbol files of a project are read (`symbols::shipped` through `symlib::to_def`, roadmap 3.32; the Rust
-   tables they were written from stay for the tests, `symbols::tables`); the user symbols of a project are resolved through
+   symbol files of a project are read (`symbols::shipped` through `symlib::to_def`, roadmap 3.32; the old keys
+   of the national sets and of NFPA from the alias files beside them, `symbols::alias`); the user symbols of a project are resolved through
    `Project::symbol` / `Project::symbol_table()` (`symlib::Symbols`, a snapshot the
    editing functions take as a parameter), never through process-wide state.
 3. `model` with its data submodules (`model/panel.rs`, `model/forms.rs`, …): the
@@ -687,8 +687,12 @@ as an artifact when it fails.
 enclosures of 1200 × 2000 mm with ducts, a new enclosure where one is full, five to a line-up; `PanelUi` shows all of
 them in 3D, drawn by the graphics card, in a headless `egui::Context` of 1920 × 1080 points. It times the build of the
 scene (the first frame), a frame while the camera orbits (95th percentile of 120; the UI pass and tessellation, not the
-graphics card), a frame that selects an item by a click and `PanelUi::item_at_3d`, the pick of the item under the
-pointer, at 1,000 places of the view (95th percentile). The targets are 16 ms per frame and picking under 1 ms; the
+graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, at 1,000 places of the view (95th
+percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
+enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
+(`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
+models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The targets are 16 ms
+per frame and picking under 1 ms; the
 limits, about twice the first measurements on a desktop, hold for the 500 pages (other sizes are only reported). It
 is not yet a step of the `bench` jobs of CI.
 

@@ -679,7 +679,7 @@ fn cover_rows_sit_centred_inside_their_box() {
     prj.info.company = "Schaltanlagenbau Musterstadt GmbH & Co. KG, Werk Nord".into();
     let cover = prj.pages.iter().position(|pg| pg.kind == PageKind::Cover).unwrap();
     let mut d = Rec::default();
-    draw_cover(&mut d, &prj, &crate::frame::of_page(&prj, cover));
+    draw_cover(&mut d, &prj, &crate::frame::of_page(&prj, cover), false);
     let (a, b) = *d.rects.last().unwrap();
     let rows: Vec<_> = d.texts.iter().filter(|t| t.0.y > a.y).collect();
     assert_eq!(rows.len(), 10);

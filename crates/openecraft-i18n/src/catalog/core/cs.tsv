@@ -512,6 +512,7 @@ Description of the page's location (structure management)	Popis umístění str�
 Designer	Konstruktér
 Desk	Psací stůl
 Device connection box	Přípojná krabice spotřebiče
+Device connection box three-phase	Přípojná krabice spotřebiče třífázová
 Device connection diagram	Schéma připojení přístroje
 Device data of {} without symbol or panel item	Data přístroje {} bez symbolu nebo prvku rozváděče
 Device description file	Soubor popisu přístroje
@@ -1013,6 +1014,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
 Junction box	Odbočná krabice
+Junction box with terminals	Odbočná krabice se svorkami
+Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
 Kelvin	Kelvin

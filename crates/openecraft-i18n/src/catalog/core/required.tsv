@@ -71,6 +71,7 @@ A numbering scheme of the revision index needs exactly one counter	Ein Nummernsc
 A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
 A page named {} already exists: {}	Eine Seite mit dem Namen {} existiert bereits: {}	Une page nommée {} existe déjà : {}	Ya existe una página llamada {}: {}
 A page needs a name	Eine Seite braucht einen Namen	Une page doit avoir un nom	Una página necesita un nombre
+A page template needs a name	Eine Seitenvorlage braucht einen Namen	Un modèle de page doit avoir un nom	Una plantilla de página necesita un nombre
 A pair the current passes through joins connection point {} to itself	Ein Paar, durch das der Strom fließt, verbindet den Anschlusspunkt {} mit sich selbst	Une paire que le courant traverse relie le point de connexion {} à lui-même	Un par que atraviesa la corriente une el punto de conexión {} consigo mismo
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Ein Papierbereichs-Layout je Seite (AutoCAD 2004) statt der Seiten nebeneinander im Modellbereich	Une présentation de l'espace papier par page (AutoCAD 2004) au lieu des pages côte à côte dans l'espace objet	Una presentación del espacio papel por página (AutoCAD 2004) en lugar de las páginas una junto a otra en el espacio modelo
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
@@ -186,6 +187,7 @@ An option cannot hide all pages	Eine Option kann nicht alle Seiten ausblenden	Un
 Analog input module	Analogeingabebaugruppe	Module d'entrées analogiques	Módulo de entradas analógicas
 Analog output module	Analogausgabebaugruppe	Module de sorties analogiques	Módulo de salidas analógicas
 Analysis	Analyse	Analyse	Análisis
+Another drawing of {} needs its connection points: the same designations in the same places	Eine weitere Zeichnung von {} braucht seine Anschlusspunkte: dieselben Bezeichnungen an denselben Stellen	Un autre dessin de {} a besoin de ses points de connexion : les mêmes repères aux mêmes endroits	Otro dibujo de {} necesita sus puntos de conexión: las mismas designaciones en los mismos lugares
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Ein anderes Programm, das das Projekt geöffnet hat, hat Änderungen im Operationsjournal, die noch nicht in den Dateien sind: sie bleiben ihm überlassen	Un autre programme qui a ouvert le projet a des modifications dans le journal des transactions qui ne sont pas encore dans les fichiers : elles lui sont laissées	Otro programa que tiene el proyecto abierto tiene cambios en el diario de operaciones que aún no están en los archivos: se le dejan a él
 Another section here has this number	Ein anderer Abschnitt hier hat bereits diese Nummer	Une autre section ici porte déjà ce numéro	Otra sección aquí ya tiene este número
 Antenna outlet	Antennendose	Prise d'antenne	Toma de antena
@@ -377,6 +379,7 @@ Canteen, break room	Kantine, Pausenraum	Cantine, salle de pause	Comedor, sala de
 Capacitive sensor, 2-wire	Kapazitiver Sensor, 2-Leiter	Capteur capacitif, 2 fils	Sensor capacitivo, 2 hilos
 Capacitive sensor, 3-wire	Kapazitiver Sensor, 3-Leiter	Capteur capacitif, 3 fils	Sensor capacitivo, 3 hilos
 Capacitor	Kondensator	Condensateur	Condensador
+Capacitor (NFPA)	Kondensator (NFPA)	Condensateur (NFPA)	Condensador (NFPA)
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
 Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
@@ -562,6 +565,7 @@ Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interrupto
 Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
+Cover sheet layout	Layout des Deckblatts	Mise en page de la page de garde	Diseño de la portada
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima, Erwärmungsnachweis und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire, vérification de l'échauffement et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario, verificación del calentamiento y cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
@@ -645,6 +649,7 @@ Designer	Konstrukteur	Concepteur	Proyectista
 Desk	Schreibtisch	Bureau	Escritorio
 Developed length (mm)	Gestreckte Länge (mm)	Longueur développée (mm)	Longitud desarrollada (mm)
 Device connection box	Geräteanschlussdose	Boîte de raccordement d'appareil	Caja de conexión de aparato
+Device connection box three-phase	Geräteanschlussdose dreiphasig	Boîte de raccordement d'appareil triphasée	Caja de conexión de aparato trifásica
 Device connection diagram	Geräteanschlussplan	Plan de raccordement des appareils	Esquema de conexión de equipos
 Device connection outlet	Geräteanschlussdose	Boîte de raccordement d'appareil	Caja de conexión de aparato
 Device data of {} without symbol or panel item	Gerätedaten von {} ohne Symbol oder Aufbauelement	Données d'appareil de {} sans symbole ni élément d'implantation	Datos de dispositivo de {} sin símbolo ni elemento de montaje
@@ -893,6 +898,7 @@ Flat plug	Flachstecker	Languette mâle	Terminal faston macho
 Flat receptacle	Flachsteckhülse	Clip femelle	Terminal faston hembra
 Flat roof	Flachdach	Toit plat	Cubierta plana
 Float switch NC	Schwimmerschalter Öffner	Interrupteur à flotteur NF	Interruptor de flotador NC
+Float switch NC (NFPA)	Schwimmerschalter Öffner (NFPA)	Interrupteur à flotteur NF (NFPA)	Interruptor de flotador NC (NFPA)
 Float switch NO	Schwimmerschalter Schließer	Interrupteur à flotteur NO	Interruptor de flotador NA
 Float switch NO (NFPA)	Schwimmerschalter Schließer (NFPA)	Interrupteur à flotteur NO (NFPA)	Interruptor de flotador NA (NFPA)
 Floor area	Grundfläche	Surface au sol	Superficie del suelo
@@ -903,6 +909,7 @@ Flow meter	Durchflussmesser	Débitmètre	Caudalímetro
 Flow rate	Volumenstrom	Débit	Caudal
 Flow sensor	Durchflusssensor	Capteur de débit	Sensor de caudal
 Flow switch NC	Strömungsschalter Öffner	Contrôleur de débit NF	Interruptor de caudal NC
+Flow switch NC (NFPA)	Strömungsschalter Öffner (NFPA)	Contrôleur de débit NF (NFPA)	Interruptor de caudal NC (NFPA)
 Flow switch NO	Strömungsschalter Schließer	Contrôleur de débit NO	Interruptor de caudal NA
 Flow switch NO (NFPA)	Strömungsschalter Schließer (NFPA)	Contrôleur de débit NO (NFPA)	Interruptor de caudal NA (NFPA)
 Fluid	Fluid	Fluide	Fluido
@@ -917,6 +924,7 @@ Flush-mounted in the floor	Unterputz im Fußboden	Encastré dans le sol	Empotrad
 Flush-mounted in the wall	Unterputz in der Wand	Encastré dans le mur	Empotrado en la pared
 Foot (length)	Fuß	Pied	Pie
 Foot switch NC	Fußschalter Öffner	Interrupteur à pédale NF	Interruptor de pedal NC
+Foot switch NC (NFPA)	Fußschalter Öffner (NFPA)	Interrupteur à pied NF (NFPA)	Interruptor de pie NC (NFPA)
 Foot switch NO	Fußschalter Schließer	Interrupteur à pédale NO	Interruptor de pedal NA
 Foot switch NO (NFPA)	Fußschalter Schließer (NFPA)	Interrupteur à pied NO (NFPA)	Interruptor de pie NA (NFPA)
 Force	Kraft	Force	Fuerza
@@ -1233,6 +1241,8 @@ Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Junction box	Abzweigdose	Boîte de dérivation	Caja de derivación
+Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
+Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Keep a backup of a project file when it is saved	Beim Speichern eine Sicherung der Projektdatei behalten	Conserver une sauvegarde du fichier de projet à l'enregistrement	Conservar una copia de seguridad del archivo de proyecto al guardarlo
 Keep free	Freihalten	Garder libre	Mantener libre
 Kelvin	Kelvin	Kelvin	Kelvin
@@ -1455,6 +1465,7 @@ Motion detector	Bewegungsmelder	Détecteur de mouvement	Detector de movimiento
 Motion {} of the simulation: no device {} in the circuit	Bewegung {} der Simulation: kein Betriebsmittel {} in der Schaltung	Mouvement {} de la simulation : aucun appareil {} dans le circuit	Movimiento {} de la simulación: no hay ningún aparato {} en el circuito
 Motion {} of the simulation: nothing moves it	Bewegung {} der Simulation: Nichts bewegt sie	Mouvement {} de la simulation : rien ne le déplace	Movimiento {} de la simulación: nada lo mueve
 Motor (NFPA)	Motor (NFPA)	Moteur (NFPA)	Motor (NFPA)
+Motor (blind, window drive)	Motor (Rollladen, Fensterantrieb)	Moteur (volet, ouvre-fenêtre)	Motor (persiana, accionamiento de ventana)
 Motor (single-line)	Motor (einpolig dargestellt)	Moteur (unifilaire)	Motor (unifilar)
 Motor 1-phase	Motor 1-phasig	Moteur monophasé	Motor monofásico
 Motor 1-phase with auxiliary winding	Motor 1-phasig mit Hilfswicklung	Moteur monophasé avec enroulement auxiliaire	Motor monofásico con devanado auxiliar
@@ -1514,6 +1525,7 @@ NC contact, on-delay	Öffner, einschaltverzögert	Contact NF, temporisé à l'ap
 NC contact, on-delay KT (GB)	Öffner, einschaltverzögert KT (GB)	Contact NF, temporisé à l'appel KT (GB)	Contacto NC, temporizado a la conexión KT (GB)
 NC contact, on-delay KT (GOST)	Öffner, einschaltverzögert KT (GOST)	Contact NF, temporisé à l'appel KT (GOST)	Contacto NC, temporizado a la conexión KT (GOST)
 NC contact, on-delay TLR (JIS)	Öffner, einschaltverzögert TLR (JIS)	Contact NF, temporisé à l'appel TLR (JIS)	Contacto NC, temporizado a la conexión TLR (JIS)
+NC contact, timed closing (NFPA)	Öffner, verzögert schließend (NFPA)	Contact NF, fermeture temporisée (NFPA)	Contacto NC, cierre temporizado (NFPA)
 NC contact, timed opening (NFPA)	Öffner, verzögert öffnend (NFPA)	Contact NF, ouverture temporisée (NFPA)	Contacto NC, apertura temporizada (NFPA)
 NF C 63-023 (French colour code)	NF C 63-023 (französischer Farbcode)	NF C 63-023 (code couleur français)	NF C 63-023 (código de colores francés)
 NFPA / JIC	NFPA / JIC	NFPA / JIC	NFPA / JIC
@@ -1530,6 +1542,7 @@ NO contact, on-delay KT (GB)	Schließer, einschaltverzögert KT (GB)	Contact NO,
 NO contact, on-delay KT (GOST)	Schließer, einschaltverzögert KT (GOST)	Contact NO, temporisé à l'appel KT (GOST)	Contacto NA, temporizado a la conexión KT (GOST)
 NO contact, on-delay TLR (JIS)	Schließer, einschaltverzögert TLR (JIS)	Contact NO, temporisé à l'appel TLR (JIS)	Contacto NA, temporizado a la conexión TLR (JIS)
 NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Contact NO, fermeture temporisée (NFPA)	Contacto NA, cierre temporizado (NFPA)
+NO contact, timed opening (NFPA)	Schließer, verzögert öffnend (NFPA)	Contact NO, ouverture temporisée (NFPA)	Contacto NA, apertura temporizada (NFPA)
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name des Systems, zu dem die IDs der Datei gehören, z. B. erp (Standard: csv)	Nom du système auquel appartiennent les ID du fichier, p. ex. erp (par défaut : csv)	Nombre del sistema al que pertenecen los ID del archivo, p. ej. erp (por defecto: csv)
@@ -1578,6 +1591,7 @@ No numbering scheme of the revision index with the ID {}	Kein Nummernschema des 
 No object of the project uses this property arrangement. Fix: assign it where it is needed, or delete it from the project.	Kein Objekt des Projekts verwendet diese Eigenschaftsanordnung. Behebung: Sie zuweisen, wo sie gebraucht wird, oder aus dem Projekt löschen.	Aucun objet du projet n'utilise cette disposition de propriétés. Correction : l'attribuer là où elle est nécessaire, ou la supprimer du projet.	Ningún objeto del proyecto usa esta disposición de propiedades. Corrección: asignarla donde se necesite o borrarla del proyecto.
 No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
 No page or page item with id {}	Keine Seite und kein Seitenelement mit der ID {}	Aucune page ni élément de page avec l'ID {}	No hay ninguna página ni elemento de página con el ID {}
+No page template {}	Keine Seitenvorlage {}	Aucun modèle de page {}	No hay plantilla de página {}
 No part found: {}	Kein Artikel gefunden: {}	Aucun article trouvé : {}	Ningún artículo encontrado: {}
 No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf der Seite	Aucune vue de connexions avec cet ID sur la page	Ninguna vista de conexiones con este ID en la página
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
@@ -1597,6 +1611,7 @@ No subproject {}	Kein Teilprojekt {}	Aucun sous-projet {}	No hay ningún subproy
 No such inner wall	Keine solche Innenwand	Aucun mur intérieur de ce type	No existe esa pared interior
 No such page or level	Keine solche Seite oder keine solche Etage	Page ou niveau introuvable	No existe esa página o nivel
 No such reference drawing on the page	Keine solche Referenzzeichnung auf der Seite	Aucun dessin de référence de ce type sur la page	No existe ese dibujo de referencia en la página
+No such revision	Keine solche Revision	Aucune révision de ce type	No existe esa revisión
 No surge arrester in the main supply ({})	Kein Überspannungsableiter in der Hauptstromversorgung ({})	Pas de parafoudre dans l'alimentation principale ({})	Ningún descargador de sobretensiones en la alimentación principal ({})
 No surge protective device at the supply (IEC 60364-4-44)	Kein Überspannungsschutz an der Einspeisung (IEC 60364-4-44)	Pas de parafoudre à l'alimentation (IEC 60364-4-44)	Sin protector contra sobretensiones en la alimentación (IEC 60364-4-44)
 No symbol libraries in the EPLAN project export	Keine Symbolbibliotheken im EPLAN-Projektexport	Aucune bibliothèque de symboles dans l'export de projet EPLAN	No hay bibliotecas de símbolos en la exportación de proyecto de EPLAN
@@ -1783,6 +1798,7 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
+PLC card {}: its station was deleted	SPS-Karte {}: ihre Station wurde gelöscht	Carte automate {} : sa station a été supprimée	Tarjeta PLC {}: su estación se eliminó
 PLC card {}: station {} does not exist	SPS-Karte {}: Station {} existiert nicht	Carte automate {} : la station {} n'existe pas	Tarjeta PLC {}: la estación {} no existe
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
@@ -1828,6 +1844,7 @@ Page types	Seitentypen	Types de page	Tipos de página
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
+Page {} is no cover sheet	Seite {} ist kein Deckblatt	La page {} n'est pas une page de garde	La página {} no es una portada
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
 Page {} is protected: remove its protection to change or delete it	Seite {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	La page {} est protégée : retirez sa protection pour la modifier ou la supprimer	La página {} está protegida: quite su protección para cambiarla o borrarla
 Page {} is released: it cannot be changed	Seite {} ist freigegeben: sie kann nicht geändert werden	La page {} est validée : elle ne peut pas être modifiée	La página {} está liberada: no se puede modificar
@@ -2005,6 +2022,7 @@ Pressure relief valve	Druckbegrenzungsventil	Limiteur de pression	Válvula limit
 Pressure sensor	Drucksensor	Capteur de pression	Sensor de presión
 Pressure switch	Druckschalter	Pressostat	Presostato
 Pressure switch NC	Druckschalter Öffner	Pressostat NF	Presostato NC
+Pressure switch NC (NFPA)	Druckschalter Öffner (NFPA)	Pressostat NF (NFPA)	Presostato NC (NFPA)
 Pressure switch NO	Druckschalter Schließer	Pressostat NO	Presostato NA
 Pressure switch NO (NFPA)	Druckschalter Schließer (NFPA)	Pressostat NO (NFPA)	Presostato NA (NFPA)
 Previous page number in section	Vorherige Seitennummer im Abschnitt	Numéro de page précédent dans la section	Número de página anterior en la sección
@@ -2051,6 +2069,7 @@ Protective hose	Schutzschlauch	Gaine de protection	Manguera protectora
 Protective, earthing and bonding conductors present and adequate	Schutz-, Erdungs- und Potentialausgleichsleiter vorhanden und ausreichend	Conducteurs de protection, de terre et d'équipotentialité présents et adéquats	Conductores de protección, de tierra y equipotenciales presentes y adecuados
 Proximity sensor	Näherungsschalter	Détecteur de proximité	Detector de proximidad
 Proximity sensor NO	Näherungsschalter Schließer	Capteur de proximité NO	Sensor de proximidad NA
+Proximity switch NC (NFPA)	Näherungsschalter Öffner (NFPA)	Détecteur de proximité NF (NFPA)	Detector de proximidad NC (NFPA)
 Proximity switch NO (NFPA)	Näherungsschalter Schließer (NFPA)	Détecteur de proximité NO (NFPA)	Detector de proximidad NA (NFPA)
 Pull button NC	Zugtaster Öffner	Bouton à tirer NF	Pulsador de tracción NC
 Pull button NC, latching	Zugtaster Öffner, rastend	Bouton à tirer NF, à accrochage	Pulsador de tracción NC, con enclavamiento
@@ -2174,6 +2193,7 @@ Residual current device 4-pole	Fehlerstromschutzschalter 4-polig	Interrupteur di
 Residual current device {} A	Fehlerstromschutzschalter {} A	Interrupteur différentiel {} A	Interruptor diferencial {} A
 Residual current type	Fehlerstromtyp	Type de courant différentiel	Tipo de corriente diferencial
 Resistance	Widerstand	Résistance	Resistencia
+Resistor (NFPA)	Widerstand (NFPA)	Résistance (NFPA)	Resistencia (NFPA)
 Response time	Ansprechzeit	Temps de réponse	Tiempo de respuesta
 Results	Ergebnisse	Résultats	Resultados
 Return / exhaust line	Rücklauf- / Abluftleitung	Conduite de retour / d'échappement	Línea de retorno / escape
@@ -2201,6 +2221,7 @@ Room 001	Raum 001	Pièce 001	Sala 001
 Room 002	Raum 002	Pièce 002	Sala 002
 Room 101	Raum 101	Pièce 101	Sala 101
 Room floor	Raumboden	Sol de la salle	Suelo de la sala
+Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Room {} asks for a daylight factor of {} % and has no window to the sky	Raum {} fordert einen Tageslichtquotienten von {} % und hat kein Fenster zum Himmel	La salle {} demande un facteur de lumière du jour de {} % et n'a aucune fenêtre vers le ciel	La sala {} requiere un factor de luz diurna del {} % y no tiene ninguna ventana hacia el cielo
 Room {} asks for a daylight factor of {} %: half of its working plane reaches {} %	Raum {} fordert einen Tageslichtquotienten von {} %: die Hälfte seiner Nutzebene erreicht {} %	La salle {} demande un facteur de lumière du jour de {} % : la moitié de son plan utile atteint {} %	La sala {} requiere un factor de luz diurna del {} %: la mitad de su plano de trabajo alcanza el {} %
 Room {} has a use for the lighting calculation but no luminaires	Raum {} hat eine Nutzung für die Lichtberechnung, aber keine Leuchten	La salle {} a un usage pour le calcul d'éclairage mais aucun luminaire	La sala {} tiene un uso para el cálculo de iluminación pero ninguna luminaria
@@ -2457,6 +2478,7 @@ Station name (PROFINET)	Gerätename (PROFINET)	Nom de station (PROFINET)	Nombre 
 Station name {} is used {} times	Stationsname {} wird {}-mal verwendet	Le nom de station {} est utilisé {} fois	El nombre de estación {} se usa {} veces
 Station {} is not connected to bus {}	Station {} ist nicht mit Bus {} verbunden	La station {} n'est pas reliée au bus {}	La estación {} no está conectada al bus {}
 Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nicht	Station {} : le système de bus {} n'existe pas	Estación {}: el sistema de bus {} no existe
+Station {}: its bus system was deleted	Station {}: ihr Bussystem wurde gelöscht	Station {} : son système de bus a été supprimé	Estación {}: su sistema de bus se eliminó
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias
@@ -2545,6 +2567,7 @@ System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this p
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-Stück auf Seite {} passt nicht zu seinen Verbindungslinien: es braucht eine Linie in seiner Richtung, zwei quer dazu und keinen Anschlusspunkt dort	La pièce en T en page {} ne correspond pas à ses fils : il lui faut un fil dans sa direction, deux en travers et aucun point de connexion à cet endroit	La pieza en T en la página {} no se ajusta a sus cables: necesita un cable en su dirección, dos transversales y ningún punto de conexión allí
 TN system	TN-System	schéma TN	esquema TN
 TT system	TT-System	schéma TT	esquema TT
+Tabloid ladder (NFPA)	Tabloid Leiter (NFPA)	Tabloid échelle (NFPA)	Tabloid escalera (NFPA)
 Tabloid landscape	Tabloid quer	Tabloid paysage	Tabloid horizontal
 Tachometer	Drehzahlmesser	Tachymètre	Tacómetro
 Taking the keys of the standard {} would change the drawing of {}	Die Schlüssel der Norm {} zu übernehmen würde die Zeichnung von {} ändern	Reprendre les clés de la norme {} changerait le dessin de {}	Adoptar las claves de la norma {} cambiaría el dibujo de {}
@@ -2564,6 +2587,7 @@ Temperature range	Temperaturbereich	Plage de température	Rango de temperatura
 Temperature sensor	Temperatursensor	Capteur de température	Sensor de temperatura
 Temperature switch	Temperaturschalter	Thermostat	Termostato
 Temperature switch NC	Temperaturschalter Öffner	Thermostat NF	Termostato NC
+Temperature switch NC (NFPA)	Temperaturschalter Öffner (NFPA)	Thermostat NF (NFPA)	Termostato NC (NFPA)
 Temperature switch NO (NFPA)	Temperaturschalter Schließer (NFPA)	Thermostat NO (NFPA)	Termostato NA (NFPA)
 Terminal XT (GB)	Klemme XT (GB)	Borne XT (GB)	Borne XT (GB)
 Terminal XT (GOST)	Klemme XT (GOST)	Borne XT (GOST)	Borne XT (GOST)
@@ -2647,6 +2671,7 @@ The coordinates of the reference point must be numbers	Die Koordinaten des Bezug
 The coordinates of the reference point {} are not valid	Die Koordinaten des Bezugspunkts {} sind ungültig	Les coordonnées du point de référence {} ne sont pas valides	Las coordenadas del punto de referencia {} no son válidas
 The corners of the plot boundary must be numbers	Die Ecken der Grundstücksgrenze müssen Zahlen sein	Les sommets de la limite du terrain doivent être des nombres	Las esquinas del límite de la parcela deben ser números
 The counter n stands alone in the format or as pad(n, width)	Der Zähler n steht im Format allein oder als pad(n, width)	Le compteur n figure seul dans le format ou comme pad(n, width)	El contador n va solo en el formato o como pad(n, width)
+The cover sheet {} has its own layout already	Das Deckblatt {} hat bereits ein eigenes Layout	La page de garde {} a déjà sa propre mise en page	La portada {} ya tiene su propio diseño
 The date is outside the years 1 to 9999	Das Datum liegt außerhalb der Jahre 1 bis 9999	La date est en dehors des années 1 à 9999	La fecha está fuera de los años 1 a 9999
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Das Tageslicht des Grundstücks ist auf einen Zeitpunkt gestellt, und sein Bezugspunkt hat keine Breite und Länge: Die Sonne lässt sich nicht einordnen	La lumière du jour du terrain est réglée sur un moment, et son point de référence n'a ni latitude ni longitude : le soleil ne peut pas être situé	La luz diurna de la parcela está ajustada a un momento, y su punto de referencia no tiene latitud ni longitud: no se puede situar el sol
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Das Demoprojekt: SPS-Ein- und -Ausgänge, Aufbauplan des Gehäuses mit Tragschienen, Kabelkanälen und Türgeräten, Türkabelbaum und Motorkabel.	Le projet de démonstration : entrées et sorties d'automate, implantation de l'armoire avec rails, goulottes et appareils de porte, faisceau de porte et câble moteur.	El proyecto de demostración: entradas y salidas del PLC, disposición del armario con carriles, canaletas y equipos de puerta, mazo de puerta y cable del motor.
@@ -2819,6 +2844,7 @@ The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
 The specification has no loads	Die Spezifikation hat keine Verbraucher	La spécification n'a aucune charge	La especificación no tiene cargas
+The standard {} has a drawing of {} already	Die Norm {} hat bereits eine Zeichnung von {}	La norme {} a déjà un dessin de {}	La norma {} ya tiene un dibujo de {}
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, der Netzbetreiber stellt ein {} bereit ({})	L'alimentation est en {}, le gestionnaire de réseau fournit un {} ({})	La alimentación es {}, la distribuidora ofrece un {} ({})
@@ -2842,6 +2868,7 @@ The weather file states no latitude and longitude	Die Wetterdatei nennt keine Br
 The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de feuille	El libro no tiene ninguna hoja
 The working plane has to lie between the floor and the ceiling at {} mm	Die Nutzebene muss zwischen dem Boden und der Decke auf {} mm liegen	Le plan utile doit se trouver entre le sol et le plafond à {} mm	El plano de trabajo debe estar entre el suelo y el techo a {} mm
 The year of weather does not hold the 8760 hours of a year	Das Wetterjahr enthält nicht die 8760 Stunden eines Jahres	L'année météorologique ne contient pas les 8760 heures d'une année	El año meteorológico no contiene las 8760 horas de un año
+There is a page template {} already	Es gibt bereits eine Seitenvorlage {}	Il existe déjà un modèle de page {}	Ya existe una plantilla de página {}
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja
@@ -2972,6 +2999,7 @@ Unit of length of imported 3D models that name none	Längeneinheit importierter 
 Unit of measurement	Maßeinheit	Unité de mesure	Unidad de medida
 Unit price	Einzelpreis	Prix unitaire	Precio unitario
 Units	Einheiten	Unités	Unidades
+Units of measurement	Maßeinheiten	Unités de mesure	Unidades de medida
 Units {} to {} are outside the rack ({} U)	Die Einheiten {} bis {} liegen außerhalb des Racks ({} HE)	Les unités {} à {} sont hors de la baie ({} U)	Las unidades {} a {} están fuera del rack ({} U)
 Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les unités {} à {} sont occupées par {}	Las unidades {} a {} están ocupadas por {}
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
@@ -3338,6 +3366,7 @@ yellow	gelb	jaune	amarillo
 {} has no {} free rack units	{} hat keine {} freien Höheneinheiten	{} n'a pas {} unités libres	{} no tiene {} unidades libres
 {} has nothing to manufacture	{} hat nichts zu fertigen	{} n'a rien à fabriquer	{} no tiene nada que fabricar
 {} has several values: a format computes one	{} hat mehrere Werte: ein Format berechnet einen	{} a plusieurs valeurs : un format en calcule une	{} tiene varios valores: un formato calcula uno
+{} has the function kind {} in every standard, not {}	{} hat in jeder Norm die Funktionsart {}, nicht {}	{} a le type de fonction {} dans chaque norme, pas {}	{} tiene el tipo de función {} en todas las normas, no {}
 {} has three phases: it needs a three-phase protective device	{} hat drei Phasen: es braucht ein dreipoliges Schutzorgan	{} a trois phases : il lui faut un appareil de protection triphasé	{} tiene tres fases: necesita un dispositivo de protección trifásico
 {} has values: remove them before changing its unit group or type	{} hat Werte: Sie vor dem Ändern von Einheitengruppe oder Typ entfernen	{} a des valeurs : les supprimer avant de changer le groupe d’unités ou le type	{} tiene valores: elimínelos antes de cambiar el grupo de unidades o el tipo
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} enthält einen Merge-Konflikt von git: Zwei Arbeitskopien nahmen dieselbe Clientnummer. Den Merge abbrechen (git merge --abort), resolve_client_clash in einer Kopie eines der beiden Zweige ausführen, committen und erneut mergen (ein Merge, kein Rebase: git pull --no-rebase); den Merge-Treiber einrichten; eine Version zu übernehmen ließe doppelt vergebene IDs bestehen	{} contient un conflit de fusion de git : deux copies de travail ont pris le même numéro de client. Annulez la fusion (git merge --abort), exécutez resolve_client_clash dans une copie de l'une des deux branches, validez et fusionnez à nouveau (une fusion, pas un rebase : git pull --no-rebase) ; configurez le pilote de fusion ; garder une seule version laisserait des identifiants utilisés deux fois	{} contiene un conflicto de fusión de git: dos copias de trabajo tomaron el mismo número de cliente. Cancele la fusión (git merge --abort), ejecute resolve_client_clash en una copia de una de las dos ramas, confirme y fusione de nuevo (una fusión, no un rebase: git pull --no-rebase); configure el controlador de fusión; quedarse con una versión mantendría identificadores usados dos veces
@@ -3371,6 +3400,7 @@ yellow	gelb	jaune	amarillo
 {} is declared twice	{} ist doppelt deklariert	{} est déclaré deux fois	{} está declarado dos veces
 {} is defined twice	{} ist doppelt definiert	{} est défini deux fois	{} está definido dos veces
 {} is device {} already	{} ist schon das Betriebsmittel {}	{} est déjà l'appareil {}	{} ya es el dispositivo {}
+{} is drawn in {} already: General holds the symbols no other standard draws	{} wird bereits in {} gezeichnet: Allgemein enthält die Symbole, die keine andere Norm zeichnet	{} est déjà dessiné dans {} : Général contient les symboles qu'aucune autre norme ne dessine	{} ya se dibuja en {}: General contiene los símbolos que ninguna otra norma dibuja
 {} is inside the region {} but has another structure	{} liegt in der Region {}, hat aber eine andere Struktur	{} se trouve dans la région {} mais a une autre structure	{} está dentro de la región {} pero tiene otra estructura
 {} is inside the structure box {} but has another structure	{} liegt im Strukturkasten {}, hat aber eine andere Struktur	{} se trouve dans le cadre de structure {} mais a une autre structure	{} está dentro del recuadro de estructura {} pero tiene otra estructura
 {} is larger than {} MiB	{} ist größer als {} MiB	{} dépasse {} Mio	{} ocupa más de {} MiB

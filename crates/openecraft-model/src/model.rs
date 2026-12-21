@@ -146,8 +146,12 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// properties as `"client.counter"` ([`crate::properties::PropId`]; #1211, step b), where
 /// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
 /// of the rows, so they refuse the file. Only a project that holds a property id (a value
-/// row, a property of its own) or a part variant (`Part::variant_of`, which those builds would
-/// show without the data of its base) is written in it; every other stays in [`DATED_FORMAT`] or older.
+/// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
+/// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
+/// which those builds would drop on a save) or a PLC station is written in it; every other stays in
+/// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
+/// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
+/// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -2726,9 +2730,13 @@ pub struct PlcCard {
     pub slot: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
-    /// Station of the hardware configuration the card is plugged into.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub station: String,
+    /// Hidden ID of the station of the hardware configuration the card is plugged into (0: none).
+    #[serde(rename = "station_id", skip_serializing_if = "is_zero")]
+    pub station: u64,
+    /// The station by name, as older files, clips and macros hold it: resolved to `station`
+    /// where a station has that name, otherwise kept and reported.
+    #[serde(rename = "station", skip_serializing_if = "String::is_empty")]
+    pub station_name: String,
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
@@ -4115,7 +4123,7 @@ impl Project {
     }
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a property id
-    /// (a value row, a property of its own), else [`DATED_FORMAT`] while it holds a definition
+    /// (a value row, a property of its own), a part variant or a PLC station, else [`DATED_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
     /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
@@ -4149,7 +4157,7 @@ impl Project {
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
         // The builds before read a variant without its base and would show it without the base's data.
         let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
-        if variants || self.holds_prop_ids() {
+        if variants || self.holds_newest() {
             return NEWEST_FORMAT;
         }
         if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
@@ -4163,10 +4171,14 @@ impl Project {
         if held { STANDARDS_FORMAT } else { FORMAT }
     }
 
-    /// Whether the files of the project write a property id ([`NEWEST_FORMAT`]): a value row or a
-    /// property of its own, also in the project kept by a revision or a baseline.
-    fn holds_prop_ids(&self) -> bool {
-        !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_prop_ids()) || self.baselines.iter().any(|b| b.project.0.holds_prop_ids())
+    /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
+    /// row or a property of its own), a grid operator profile with checks or a PLC station with its ID, also
+    /// in the project kept by a revision or a baseline.
+    fn holds_newest(&self) -> bool {
+        let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
+        // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
+        let stations = self.plc.stations.iter().any(|s| s.id != 0);
+        profile_checks || stations || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
@@ -4227,7 +4239,7 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
-                self.upgrade_bus_ids();
+                self.upgrade_plc_ids();
                 let floor = self.property_rows.next_prop_of(self.client);
                 self.property_db.assign_ids_above(self.client, floor);
                 // Values of files before format 4, and of built-in quantities before #1211, become rows.
@@ -4264,25 +4276,37 @@ impl Project {
         }
     }
 
-    /// Gives the bus systems of older files their hidden IDs and resolves the names that stations
-    /// and connections refer to them by (roadmap 2.30 PR 1); a baseline takes the IDs of the
-    /// bus systems of the same name here, so that it still equals what it was taken of.
-    fn upgrade_bus_ids(&mut self) {
+    /// Gives the bus systems and stations of older files their hidden IDs and resolves the names
+    /// that stations, connections and cards refer to them by (roadmap 2.30 PR 1 and 2); a baseline
+    /// takes the IDs of the bus systems and stations of the same name here, so that it still equals
+    /// what it was taken of. Also for hardware built by name, as an import or a test builds it.
+    pub fn upgrade_plc_ids(&mut self) {
         for i in 0..self.plc.networks.len() {
             if self.plc.networks[i].id == 0 {
                 self.plc.networks[i].id = self.new_id();
             }
         }
+        for i in 0..self.plc.stations.len() {
+            if self.plc.stations[i].id == 0 {
+                self.plc.stations[i].id = self.new_id();
+            }
+        }
         let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
-        self.plc.resolve_bus_names(|name| ids.get(name).copied());
+        let stations = self.plc.station_ids();
+        self.plc.resolve_own_names();
+        self.plc.resolve_cards(&mut self.plc_cards);
         let mut baselines = std::mem::take(&mut self.baselines);
-        for b in baselines.iter_mut().filter(|b| b.project.0.plc.networks.iter().any(|n| n.id == 0)) {
-            let hw = &mut std::sync::Arc::make_mut(&mut b.project.0).plc;
-            for n in hw.networks.iter_mut().filter(|n| n.id == 0) {
+        let old = |p: &Project| p.plc.networks.iter().any(|n| n.id == 0) || p.plc.stations.iter().any(|s| s.id == 0);
+        for b in baselines.iter_mut().filter(|b| old(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            for n in prj.plc.networks.iter_mut().filter(|n| n.id == 0) {
                 n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
             }
-            let own: BTreeMap<String, u64> = hw.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
-            hw.resolve_bus_names(|name| own.get(name).copied());
+            for s in prj.plc.stations.iter_mut().filter(|s| s.id == 0) {
+                s.id = stations.get(&s.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            prj.plc.resolve_own_names();
+            prj.plc.resolve_cards(&mut prj.plc_cards);
         }
         self.baselines = baselines;
     }

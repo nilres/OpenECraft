@@ -1077,17 +1077,18 @@ fn the_3d_scene_is_built_again_only_when_what_it_shows_changes() {
     assert_eq!(id(&ui), built);
     assert_ne!(first.len(), 0);
     assert_ne!(format!("{first:?}"), format!("{turned:?}"));
-    // A selection, the ceiling, a moved item and a new analysis build it again.
+    // A selection and what is linked to it only colour the scene: the same one.
     let room = ui.enclosure;
     let item = prj.layout.enclosures[room].items[0].id;
     ui.selection.insert(item);
-    room_shapes(&mut ui, &mut prj, &an, 1.5);
+    let selected_shapes = room_shapes(&mut ui, &mut prj, &an, 1.5);
     let selected = id(&ui);
-    assert_ne!(selected, built);
+    assert_eq!(selected, built);
+    assert_ne!(format!("{selected_shapes:?}"), format!("{turned:?}"), "drawn in the colour of the selection");
     ui.linked.insert(item + 1);
     room_shapes(&mut ui, &mut prj, &an, 1.5);
-    assert_ne!(id(&ui), selected);
-    let selected = id(&ui);
+    assert_eq!(id(&ui), selected);
+    // The ceiling, a moved item and a new analysis build it again.
     ui.hide_ceiling = true;
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     assert_ne!(id(&ui), selected);
@@ -1131,7 +1132,7 @@ fn clicking_in_the_3d_view_picks_from_the_scene_with_the_graphics_card_too() {
         let (eye, right, up, fwd) = cam.basis();
         let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(1200.0, 800.0));
         let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
-        let prims = view3d::project(&scene, &camera, rect, ui.wall_opacity, false);
+        let prims = view3d::project(&scene, &[], &camera, rect, ui.wall_opacity, false);
         // The centre of a device face that nothing picked is drawn over, clicked.
         let centre = |pts: &[egui::Pos2]| (pts.iter().fold(egui::Vec2::ZERO, |a, q| a + q.to_vec2()) / pts.len() as f32).to_pos2();
         let top = |q: egui::Pos2| prims.iter().rev().find_map(|p| match p {
@@ -2014,6 +2015,9 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     ui.selected_array = Some(id);
     let s = scene(&mut ui);
     assert!(s.faces.iter().any(|f| f.pv == Some(id) && f.color.r() > 200 && f.color.b() < 120));
+    // A changed selection colour shows at once in the cells of the selected array.
+    let green = openecraft_core::settings::with_levels(user_levels(&[(openecraft_core::settings::SELECTION_COLOR, "#00ff00")]), || scene(&mut ui));
+    assert!(green.faces.iter().any(|f| f.pv == Some(id) && f.color.g() > f.color.r() && f.color.g() > f.color.b()));
     // The attic alone: the array over it with its cabling, the roof window seen from
     // outside on its ceiling too.
     ui.toggle_building();
@@ -3123,7 +3127,7 @@ pub(super) fn field_of_boxes(n: usize) -> scene3d::Scene3d {
         let top = [[x, 20.0, z], [x + 20.0, 20.0, z], [x + 20.0, 20.0, z + 20.0], [x, 20.0, z + 20.0]];
         let front = [[x, 0.0, z], [x + 20.0, 0.0, z], [x + 20.0, 20.0, z], [x, 20.0, z]];
         for (pts, normal) in [(top, [0.0, 1.0, 0.0]), (front, [0.0, 0.0, -1.0])] {
-            s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None });
+            s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None, tint: scene3d::NO_TINT });
         }
     }
     s.reach = scene3d::reach(&s.objects, &s.faces);
@@ -3138,7 +3142,7 @@ fn projecting_a_field_of_boxes_leaves_out_those_outside_the_view() {
     let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
     let (right, up, fwd) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
     let camera = gpu3d::Camera { eye: [100.0, 30.0, -200.0], right, up, fwd, f: 1600.0 };
-    let shown = view3d::project(&scene, &camera, rect, 1.0, false);
+    let shown = view3d::project(&scene, &[], &camera, rect, 1.0, false);
     assert!(!shown.is_empty());
     assert!(shown.len() < scene.faces.len() / 2, "{} of {}", shown.len(), scene.faces.len());
 }
@@ -3157,7 +3161,7 @@ fn bench_project_of_a_large_layout() {
         let runs = 20;
         let mut n = 0;
         for _ in 0..runs {
-            n = view3d::project(&scene, &camera, rect, 1.0, false).len();
+            n = view3d::project(&scene, &[], &camera, rect, 1.0, false).len();
         }
         println!("{} objects, {what} (f {f}): {} primitives in view, project {:?}", scene.objects.len(), n, t.elapsed() / runs);
     }
@@ -3269,7 +3273,7 @@ fn picking_through_the_tree_agrees_with_the_painted_faces() {
         let up = vec3::cross(right, fwd);
         let eye = [0, 1, 2].map(|k| mid[k] - fwd[k] * size * 0.7);
         let camera = gpu3d::Camera { eye, right, up, fwd, f: 700.0 };
-        let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+        let prims = view3d::project(&scene, &[], &camera, rect, 1.0, false);
         for gx in 0..40 {
             for gy in 0..30 {
                 let ptr = egui::pos2(10.0 + gx as f32 * 20.0 + 0.37, 10.0 + gy as f32 * 20.0 + 0.61);
@@ -3596,6 +3600,7 @@ fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
         outline: true,
         decal: false,
         pv: None,
+        tint: scene3d::NO_TINT,
     };
     let front = |x0: f32, x1: f32, y0: f32, y1: f32, z: f32| [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
     let mut scene = scene3d::Scene3d::default();
@@ -3609,7 +3614,7 @@ fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
     let screen = |(lo, hi): (vec3::V3, vec3::V3)| view3d::screen_rect(&camera, rect, lo, hi).unwrap();
     assert!(!screen(scene.objects[0]).intersects(screen(scene.objects[1])), "the item boxes are apart");
     assert!(screen(scene.reach[0]).intersects(screen(scene.objects[1])));
-    let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+    let prims = view3d::project(&scene, &[], &camera, rect, 1.0, false);
     let at = |obj: u64| prims.iter().position(|p| matches!(p, view3d::Prim::Face { item: Some((0, o)), .. } if *o == obj)).unwrap();
     assert!(at(1) < at(0), "object 1 is painted before the model of object 0 that covers it");
 }
@@ -3673,12 +3678,21 @@ fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
     prj.layout.enclosures.push(e);
     let an = Analysis::build(&prj);
     let mut ui = PanelUi::default();
-    ui.selection.insert(5);
     let shown = ui.shown_3d(&prj, 0);
-    // The colours of the faces of the item, the same ui: a changed colour shows at once.
-    let mut colors = || ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).faces.iter().filter(|f| f.item == Some((0, 5))).map(|f| f.color).collect::<Vec<_>>();
+    let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    ui.selection.insert(5);
+    assert_eq!(ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).id, scene.id, "the same scene");
+    // The colours of the faces of the item as drawn, the same ui: a changed colour shows at once.
+    let item_faces: Vec<&scene3d::SceneFace> = scene.faces.iter().filter(|f| f.item == Some((0, 5))).collect();
+    assert!(!item_faces.is_empty() && item_faces.iter().all(|f| f.tint != scene3d::NO_TINT));
+    let colors = || {
+        let tints = ui.tints_3d(&scene, 0);
+        item_faces.iter().map(|f| tints[f.tint as usize].map(|c| scene3d::lit(c, f.normal))).collect::<Option<Vec<Color32>>>().unwrap_or_default()
+    };
     let orange = colors();
     assert!(!orange.is_empty() && orange.iter().all(|c| c.r() > c.b()), "{orange:?}");
-    let green = with_levels(user_levels(&[(SELECTION_COLOR, "#00ff00")]), &mut colors);
+    let green = with_levels(user_levels(&[(SELECTION_COLOR, "#00ff00")]), colors);
     assert!(!green.is_empty() && green.iter().all(|c| c.g() > c.r() && c.g() > c.b()), "{green:?}");
+    // Not in another enclosure than the one shown.
+    assert!(ui.tints_3d(&scene, 1).iter().all(Option::is_none));
 }
