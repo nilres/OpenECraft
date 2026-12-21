@@ -691,8 +691,11 @@ graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, a
 percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
 enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
 (`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
-models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The targets are 16 ms
-per frame and picking under 1 ms; the
+models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The scene of such a
+layout holds millions of faces: a face (`SceneFace`) is kept to 96 bytes and a face of the tubes, which only the
+graphics card draws, to 56 (`TubeFace`); a round wire or tube is kept as its way (`RoundTube`) and meshed only for the
+graphics card, the vertex buffers are made at their size, and the old scene is dropped before a new one is built. The
+bench counts the memory the scene holds, the most taken while it is built and while clicking. The targets are 16 ms per frame and picking under 1 ms; the
 limits, about twice the first measurements on a desktop, hold for the 500 pages (other sizes are only reported). It
 is not yet a step of the `bench` jobs of CI.
 

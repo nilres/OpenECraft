@@ -432,6 +432,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Повторіть пароль
 Replace the roles and grants with those of the file?	Замінити ролі та призначення даними з файлу?
 Replaced by {}	Замінено на {}
+Required accessories: {}	Обов'язкові аксесуари: {}
 Resistors	Резистори
 Restore from a file	Відновити з файлу
 Return flushing filters, all-autom.	Фільтри зворотного промивання, повністю автомат.
