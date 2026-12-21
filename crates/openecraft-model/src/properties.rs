@@ -2155,12 +2155,13 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
-/// A part of the project by its number.
-fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    match kept_symbols(prj, |k| k.parts.get(number).copied()) {
+/// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    let part = match kept_symbols(prj, |k| k.parts.get(number).copied()) {
         Some(i) => i.map(|i| &prj.parts[i]),
         None => crate::parts::lookup(prj, None, number),
-    }
+    }?;
+    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
 }
 
 /// Part data: of a part, the selected part of a function, or all parts of a device.
@@ -2173,7 +2174,7 @@ pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
-    let parts: Vec<&Part> = match obj {
+    let parts: Vec<std::borrow::Cow<Part>> = match obj {
         Object::Part(number) => project_part(prj, number).into_iter().collect(),
         Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
@@ -2281,7 +2282,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
-            let parts: Vec<(&Part, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
+            let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);
             Some(match key {

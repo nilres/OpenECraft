@@ -264,11 +264,8 @@ pub fn busbar_holders(e: &Enclosure) -> usize {
 
 /// Number of parallel bars of a busbar system (part data `Bars: 3`).
 pub fn bar_count(parts: &[Part], part: &str) -> usize {
-    parts
-        .iter()
-        .find(|x| x.number == part)
-        .and_then(|x| x.tech_value("Bars"))
-        .and_then(|v| v.parse().ok())
+    crate::parts::part_in(parts, part)
+        .and_then(|x| x.tech_value("Bars").and_then(|v| v.parse().ok()))
         .unwrap_or(3)
         .clamp(1, 8)
 }
@@ -278,11 +275,8 @@ pub fn bar_count(parts: &[Part], part: &str) -> usize {
 /// otherwise evenly spaced.
 pub fn bar_centres(parts: &[Part], part: &str, across: f32) -> Vec<f32> {
     let n = bar_count(parts, part);
-    let distance = parts
-        .iter()
-        .find(|x| x.number == part)
-        .and_then(|x| x.tech_value("Centre distance"))
-        .and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok())
+    let distance = crate::parts::part_in(parts, part)
+        .and_then(|x| x.tech_value("Centre distance").and_then(|v| v.trim().trim_end_matches("mm").trim().parse::<f32>().ok()))
         .filter(|c| n > 1 && *c > 0.0 && (n - 1) as f32 * c < across);
     match distance {
         Some(c) => {
