@@ -1768,3 +1768,12 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
 {}: {} is too large	{}: {} er for stort
+Item numbers of the project's symbols and function definitions	Elementnumre for projektets symboler og funktionsdefinitioner
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Elementnummer {} for symbol {} passer ikke til symbolernes nummereringsskema
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Elementnummer {} for funktionsdefinition {} passer ikke til funktionsdefinitionernes nummereringsskema
+Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
+Function definitions {} and {} have the same item number {}	Funktionsdefinitionerne {} og {} har samme elementnummer {}
+Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har elementnummer {} fra den medfølgende definition {}
+Item number {} of symbol {} names {} connection points, the symbol has {}	Elementnummer {} for symbol {} angiver {} tilslutningspunkter, symbolet har {}
+Item number {} of function definition {} names {} connection points, the definition has {}	Elementnummer {} for funktionsdefinition {} angiver {} tilslutningspunkter, definitionen har {}
+Item number {} has {} segments, the numbering scheme of its kind has {}	Elementnummer {} har {} segmenter, nummereringsskemaet for dets type har {}

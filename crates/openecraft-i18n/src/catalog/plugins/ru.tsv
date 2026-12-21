@@ -1768,3 +1768,12 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
 {}: {} is too large	{}: {} слишком велико
+Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер элемента {} символа {} не соответствует схеме нумерации символов
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер элемента {} определения функции {} не соответствует схеме нумерации определений функций
+Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
+Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
+Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер элемента {} определения функции {} указывает {} точек подключения, у определения их {}
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер элемента {} имеет {} сегментов, схема нумерации его вида имеет {}

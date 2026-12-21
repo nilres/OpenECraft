@@ -128,6 +128,9 @@ pub struct UserSymbol {
     /// ones, by name (roadmap 2.15).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
+    /// Item number given in the project (roadmap 3.7, `crate::item_schemes`); empty: none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub number: String,
     /// Identifying letter(s) for new device tags.
     pub letter: String,
     /// Letter-code class of its devices (`crate::letter_codes`); empty: none.

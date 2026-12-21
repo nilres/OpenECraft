@@ -259,8 +259,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   orden de número; un símbolo nombra también su conjunto de símbolos (`set`), ya que sus
   copias en los otros conjuntos comparten su número. Ambos funcionan sin proyecto.
   `list_macros` da el número de cada macro de un archivo de biblioteca de macros (los
-  niveles de su categoría y luego su nombre). Los números se derivan, los archivos del
-  proyecto no cambian.
+  niveles de su categoría y luego su nombre). Los números de los elementos suministrados
+  se derivan. Un símbolo o una definición de función del proyecto guarda un número propio:
+  `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` lo asigna
+  (un `--number` vacío lo retira), `list_item_numbers` los lista. Se rechaza un número que
+  no se ajusta al esquema de su tipo, que tiene otro elemento del tipo (o, para una
+  definición de función, uno suministrado) o cuyo segmento de puntos de conexión difiere
+  de los puntos de conexión del elemento, y la comprobación `item_numbers` informa de un
+  número así escrito a mano en los archivos.
 - **Normas**: un proyecto lista sus normas en un orden, y los marcos, las macros 3D, las
   plantillas de página y la tabla de estilos de trazado se buscan por su clave en la primera
   norma que los tiene, hasta General (los demás elementos de biblioteca son por ahora solo

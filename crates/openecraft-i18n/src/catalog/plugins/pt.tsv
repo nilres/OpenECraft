@@ -1768,3 +1768,12 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
 {}: {} is too large	{}: {} é grande demais
+Item numbers of the project's symbols and function definitions	Números de item dos símbolos e definições de função do projeto
+Item number {} of symbol {} does not fit the numbering scheme of symbols	O número de item {} do símbolo {} não se ajusta ao esquema de numeração dos símbolos
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	O número de item {} da definição de função {} não se ajusta ao esquema de numeração das definições de função
+Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo número de item {}
+Function definitions {} and {} have the same item number {}	As definições de função {} e {} têm o mesmo número de item {}
+Function definition {} has the item number {} of the built-in definition {}	A definição de função {} tem o número de item {} da definição integrada {}
+Item number {} of symbol {} names {} connection points, the symbol has {}	O número de item {} do símbolo {} indica {} pontos de conexão, o símbolo tem {}
+Item number {} of function definition {} names {} connection points, the definition has {}	O número de item {} da definição de função {} indica {} pontos de conexão, a definição tem {}
+Item number {} has {} segments, the numbering scheme of its kind has {}	O número de item {} tem {} segmentos, o esquema de numeração do seu tipo tem {}

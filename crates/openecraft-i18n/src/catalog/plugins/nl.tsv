@@ -1768,3 +1768,12 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
 {}: {} is too large	{}: {} is te groot
+Item numbers of the project's symbols and function definitions	Itemnummers van de symbolen en functiedefinities van het project
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Itemnummer {} van symbool {} past niet in het nummeringsschema van symbolen
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Itemnummer {} van functiedefinitie {} past niet in het nummeringsschema van functiedefinities
+Symbols {} and {} have the same item number {}	Symbolen {} en {} hebben hetzelfde itemnummer {}
+Function definitions {} and {} have the same item number {}	Functiedefinities {} en {} hebben hetzelfde itemnummer {}
+Function definition {} has the item number {} of the built-in definition {}	Functiedefinitie {} heeft het itemnummer {} van de meegeleverde definitie {}
+Item number {} of symbol {} names {} connection points, the symbol has {}	Itemnummer {} van symbool {} noemt {} aansluitpunten, het symbool heeft er {}
+Item number {} of function definition {} names {} connection points, the definition has {}	Itemnummer {} van functiedefinitie {} noemt {} aansluitpunten, de definitie heeft er {}
+Item number {} has {} segments, the numbering scheme of its kind has {}	Itemnummer {} heeft {} segmenten, het nummeringsschema van zijn soort heeft er {}

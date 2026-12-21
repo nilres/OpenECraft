@@ -1771,3 +1771,12 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 {}: {} is too large	{}: {} çok büyük
+Item numbers of the project's symbols and function definitions	Projenin sembollerinin ve fonksiyon tanımlarının öğe numaraları
+Item number {} of symbol {} does not fit the numbering scheme of symbols	{1} sembolünün {0} öğe numarası sembollerin numaralandırma şemasına uymuyor
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	{1} fonksiyon tanımının {0} öğe numarası fonksiyon tanımlarının numaralandırma şemasına uymuyor
+Symbols {} and {} have the same item number {}	{} ve {} sembolleri aynı {} öğe numarasına sahip
+Function definitions {} and {} have the same item number {}	{} ve {} fonksiyon tanımları aynı {} öğe numarasına sahip
+Function definition {} has the item number {} of the built-in definition {}	{0} fonksiyon tanımı, birlikte gelen {2} tanımının {1} öğe numarasına sahip
+Item number {} of symbol {} names {} connection points, the symbol has {}	{1} sembolünün {0} öğe numarası {2} bağlantı noktası belirtiyor, sembolün {3} noktası var
+Item number {} of function definition {} names {} connection points, the definition has {}	{1} fonksiyon tanımının {0} öğe numarası {2} bağlantı noktası belirtiyor, tanımın {3} noktası var
+Item number {} has {} segments, the numbering scheme of its kind has {}	{} öğe numarasının {} segmenti var, türünün numaralandırma şemasında {} var

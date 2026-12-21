@@ -261,7 +261,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Nummer geordnet; ein Symbol nennt auch seinen Symbolsatz (`set`), da seine Kopien in den
   anderen Sätzen seine Nummer teilen. Beide laufen ohne Projekt. `list_macros` gibt die
   Nummer jedes Makros einer Makrobibliotheksdatei an (die Ebenen seiner Kategorie, dann
-  sein Name). Die Nummern werden abgeleitet, die Projektdateien ändern sich nicht.
+  sein Name). Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
+  eine Funktionsdefinition des Projekts hat eine eigene Nummer:
+  `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
+  (eine leere `--number` nimmt sie zurück), `list_item_numbers` listet sie auf. Eine
+  Nummer, die nicht zum Schema ihrer Art passt, die ein anderes Element der Art (bei einer
+  Funktionsdefinition auch ein mitgeliefertes) hat oder deren Segment der Anschlusspunkte
+  von den Anschlusspunkten des Elements abweicht, wird abgelehnt, und die Prüfung
+  `item_numbers` meldet eine solche Nummer, die von Hand in die Dateien geschrieben wurde.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   3D-Makros, Seitenvorlagen und die Plotstiltabelle werden über ihren Schlüssel in der
   ersten Norm gesucht, die sie hat, bis hinunter zu General (die übrigen

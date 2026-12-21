@@ -1768,3 +1768,12 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
 {}: {} is too large	{}: {} je příliš velké
+Item numbers of the project's symbols and function definitions	Čísla položek symbolů a definic funkcí projektu
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Číslo položky {} symbolu {} neodpovídá schématu číslování symbolů
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Číslo položky {} definice funkce {} neodpovídá schématu číslování definic funkcí
+Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné číslo položky {}
+Function definitions {} and {} have the same item number {}	Definice funkcí {} a {} mají stejné číslo položky {}
+Function definition {} has the item number {} of the built-in definition {}	Definice funkce {} má číslo položky {} dodávané definice {}
+Item number {} of symbol {} names {} connection points, the symbol has {}	Číslo položky {} symbolu {} udává {} připojovacích bodů, symbol jich má {}
+Item number {} of function definition {} names {} connection points, the definition has {}	Číslo položky {} definice funkce {} udává {} připojovacích bodů, definice jich má {}
+Item number {} has {} segments, the numbering scheme of its kind has {}	Číslo položky {} má {} segmentů, schéma číslování jeho druhu má {}
