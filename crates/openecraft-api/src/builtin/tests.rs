@@ -760,3 +760,30 @@ fn bring_to_front_and_send_to_back_order_the_placements_and_keep_their_order() {
     assert_eq!(ids(&saved), ids(&prj), "the order is saved");
     assert_eq!((report(&mut prj), messages(&prj)), (devices, issues), "the order of drawing changes no report and no check");
 }
+
+/// The built-in checks without an explanation of their messages yet (roadmap 6.10, plan
+/// `docs/roadmap/plans/6-10-check-fixes.md`): the list only shrinks, PR 2 empties it.
+const UNEXPLAINED: &[&str] = &[
+    "accessories", "assembly_cycle", "assembly_ratings", "buildings", "busbar_ratings", "busbars", "cable_cores", "cable_definitions", "cable_sizing", "clamp_wires", "climate",
+    "conflicting_definition_points", "connection_symbols", "connectors", "daylight", "devices", "duct_fill", "emc", "emergency_lighting", "enclosure_models", "expensive_formats",
+    "ferrule_sizes", "field_wiring", "fluid_and_process", "foreign_keys", "grid_operator", "harnesses", "installation", "integration", "irregular_tags", "jumpered_open_points",
+    "letter_codes", "lighting", "loads", "mounting_marks", "mounting_pages", "moved_lines", "panel_layout", "panel_manufacturing", "part_lifecycle", "plc_hardware", "plugs",
+    "potentials", "preplanning", "readability", "required_accessories", "routing_3d", "rule_sets", "safety", "separation", "short_circuit", "simulation_motions",
+    "simulation_program", "simulation_scenarios", "single_line", "standards", "structure", "temperature_rise", "terminal_clamps", "terminal_strips_and_plc", "title_blocks",
+    "translations", "twin_ferrules", "variant_cycle", "wires", "wiring_marks",
+];
+
+#[test]
+fn every_built_in_check_explains_its_messages() {
+    let p = Plugins::new(Vec::<String>::new());
+    let missing: Vec<&str> = p.checks().filter(|c| c.explanation.is_none()).map(|c| c.name.as_str()).filter(|n| !UNEXPLAINED.contains(n)).collect();
+    assert!(missing.is_empty(), "built-in checks without an explanation: {missing:?}");
+    let explained: Vec<&str> = UNEXPLAINED.iter().copied().filter(|n| p.checks().any(|c| c.name == *n && c.explanation.is_some())).collect();
+    assert!(explained.is_empty(), "explained now, take them off UNEXPLAINED: {explained:?}");
+    let gone: Vec<&str> = UNEXPLAINED.iter().copied().filter(|n| !p.checks().any(|c| c.name == *n)).collect();
+    assert!(gone.is_empty(), "no such built-in checks: {gone:?}");
+    // An explanation says how to fix the messages, in the catalog like every text.
+    for c in p.checks().filter_map(|c| c.explanation.as_ref().map(|e| (c.name.as_str(), e))) {
+        assert!(c.1.contains("Fix: "), "{}: {}", c.0, c.1);
+    }
+}
