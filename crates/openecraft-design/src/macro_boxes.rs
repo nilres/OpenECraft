@@ -179,6 +179,10 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
         prj.pages[pi].symbols.iter_mut().filter(|s| again.contains(&s.id) && mains.contains(&s.tag)).for_each(|s| s.auxiliary = true);
         // Further placements of the replaced functions, in the box and elsewhere, stay theirs.
         crate::placements::renumbered(prj, &new);
+        // So do the cores that carry their connections.
+        for c in &mut prj.cables {
+            c.remap_connections(|id| Some(new.get(&id).copied().unwrap_or(id)));
+        }
         let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };
         if let Some(x) = prj.pages[pi].macro_boxes.iter_mut().find(|x| x.id == id) {
             x.items = ids.into_iter().chain(wires).collect();

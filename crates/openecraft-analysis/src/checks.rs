@@ -33,6 +33,9 @@ pub fn builtin() -> Vec<Check> {
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
+        reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
+        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.components.iter().map(|c| c.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
+        Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
@@ -51,6 +54,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
             v
         }),
+        reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Rest, Area::Connections], |prj, rd| check_cable_cores(prj, rd.connections())),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
@@ -176,7 +180,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         for (at, l) in all.iter().enumerate() {
             let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
             let target = Some((l.page, l.sym_id));
-            let set = openecraft_core::references::chain_direction(s);
+            let set = openecraft_core::references::chain_direction(prj, s);
             if l.page == first && set == Some(false) {
                 v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label).discriminated(""));
                 continue;
@@ -575,6 +579,58 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         .collect()
 }
 
+/// A part of a device without an accessory it does not work without (roadmap 2.22, decision 9).
+fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
+    // Most projects have no part that requires an accessory: their devices are not walked.
+    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| !p.required_accessories.is_empty()) {
+        return Vec::new();
+    }
+    let mut issues = Vec::new();
+    for (tag, data) in &prj.devices {
+        for (of, number) in openecraft_core::parts::missing_required_accessories(prj, None, tag) {
+            let part = data.parts.iter().find(|r| r.id == of).map_or("", |r| r.number.as_str());
+            let target = idx.devices.get(tag.as_str()).and_then(|d| d.mains.first().or(d.auxs.first()).or(d.others.first())).map(|l| (l.page, l.sym_id));
+            issues.push(openecraft_core::issue!(Severity::Warning, target, "{}: part {} lacks its required accessory {}", tag, part, number).discriminated(format!("{part} {number}")));
+        }
+    }
+    issues
+}
+
+/// A part of the project that contains itself through its assemblies (roadmap 2.22 PR 4): each
+/// part on the way round is reported. `parts` holds the number and component numbers of each
+/// part of the project; the built-in catalog gives the others.
+fn check_assembly_cycles(parts: &[(String, Vec<String>)]) -> Vec<Issue> {
+    let components = |number: &str| match parts.iter().find(|(n, _)| n == number) {
+        Some((_, c)) => c.clone(),
+        None => openecraft_core::parts::catalog().iter().find(|p| p.number == number).map(|p| p.components.iter().map(|c| c.number.clone()).collect()).unwrap_or_default(),
+    };
+    parts
+        .iter()
+        .filter_map(|(number, _)| {
+            let mut way = openecraft_core::parts::assembly_cycle(number, &components)?;
+            way.push(number.clone());
+            Some(openecraft_core::issue!(Severity::Warning, None, "Part {} contains itself: {}", number, way.join(" > ")).discriminated(number.clone()))
+        })
+        .collect()
+}
+
+/// A part variant whose chain of bases comes back to it (roadmap 2.22 PR 5): each part on the
+/// way round is reported. `parts` holds the number and base of each part of the project; the
+/// built-in catalog gives the others.
+fn check_variant_cycles(parts: &[(String, String)]) -> Vec<Issue> {
+    use openecraft_core::parts::{catalog, variant, Part};
+    let own: Vec<Part> = parts.iter().map(|(number, variant_of)| Part { number: number.clone(), variant_of: variant_of.clone(), ..Default::default() }).collect();
+    let find = |n: &str| own.iter().find(|p| p.number == n).or_else(|| catalog().iter().find(|p| p.number == n));
+    own.iter()
+        .filter(|p| !p.variant_of.is_empty())
+        .filter_map(|p| {
+            let mut way = variant::cycle(&p.number, &find)?;
+            way.push(p.number.clone());
+            Some(openecraft_core::issue!(Severity::Warning, None, "Part {} is a variant of itself: {}", p.number, way.join(" > ")).discriminated(p.number.clone()))
+        })
+        .collect()
+}
+
 /// A function of a device: page, symbol id and whether it is a main function.
 type FunctionAt = (usize, u64, bool);
 
@@ -822,6 +878,36 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
                 v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: device tag without device name", s.tag).discriminated(""));
             }
         }
+    }
+    v
+}
+
+/// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
+/// not drawn, a connection carried by two cores and a group shield over a core the cable lacks.
+fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
+    let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
+    let mut carried: BTreeMap<connection::ConnectionKey, Vec<u64>> = BTreeMap::new();
+    let mut v = Vec::new();
+    for c in &prj.cables {
+        let names = c.core_list();
+        for r in &c.core_rows {
+            if !names.contains(&r.name) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} has data but is not a core of the cable", c.tag, r.name).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            let Some(key) = r.connection else { continue };
+            if !drawn.contains(&key) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {}, which is not drawn", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            carried.entry(key).or_default().push(r.id);
+        }
+        for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
+            if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));
+            }
+        }
+    }
+    for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
+        v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
     v
 }

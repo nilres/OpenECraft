@@ -34,6 +34,9 @@ pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
 /// `page.search_direction` wins.
 pub const SEARCH_DIRECTION: &str = "project.search_direction";
 
+/// Selecting a part for a device does not add its required accessories (roadmap 2.22).
+pub const SKIP_REQUIRED_ACCESSORIES: &str = "project.skip_required_accessories";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 

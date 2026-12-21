@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En g
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A page named {} already exists	Der findes allerede en side med navnet {}
+A page needs a name	En side skal have et navn
 A pair the current passes through joins connection point {} to itself	Et par, som strømmen løber igennem, forbinder tilslutningspunktet {} med sig selv
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Et planlægningshjælpemiddel, ikke en dokumentation efter en standard: rummets vedligeholdte belysningsstyrke ud fra lysfordelingerne for dets armaturer og det lys, dets flader og møbler reflekterer, uden dagslys
@@ -135,6 +137,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
+Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
 Author of the last revision	Forfatter til den seneste revision
@@ -1292,8 +1295,6 @@ Nibbling	Nibling
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
-No connection {}	Ingen forbindelse {}
-No core {} on cable {}	Ingen leder {} i kabel {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
 No document embedded - choose a file in the page properties	Intet dokument integreret - vælg en fil i sideegenskaberne
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plads til en kabelforskruning på de flader, kablet kan gå ud gennem: skab plads eller tilføj en kabelindføringsflange
@@ -1537,6 +1538,7 @@ Part differs	Artikel afviger
 Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
+Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
 Partition {}	Skillevæg {}
@@ -2753,6 +2755,7 @@ yellow	gul
 {} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
 {} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} er fastgjort til projektets revision: frigør det først (pin_library_revision med unpin)
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}
 {} is planned twice ({} and {})	{} er planlagt to gange ({} og {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} er kun selektiv over for {} op til {} A (kortslutningsstrøm {} A)

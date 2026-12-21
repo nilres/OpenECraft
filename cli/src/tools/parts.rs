@@ -301,7 +301,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Checks parts with the quality gate of the parts server: a parts folder (part files below parts/) or a catalog file in the form of the bundled catalogs. Errors are files that are no part or are named or written otherwise than a project writes them, parts the parts server would refuse and part numbers given twice or in another case; warnings are values that do not fit together (a current far above power over voltage). Fails if there are errors, with the findings as JSON on the last line"),
         params: &[
             param("path", Kind::Str, tr_const!("Parts folder or catalog file (JSON)")),
-            optional("check", Kind::Str, tr_const!("Only the findings of this check: part, duplicate, number_case, current_power, read, file_name or canonical")),
+            optional("check", Kind::Str, tr_const!("Only the findings of this check: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash or stray")),
         ],
         needs_project: false,
         run: check_parts,

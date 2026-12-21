@@ -1,1 +1,0 @@
-- **Terminal blocks in older revisions:** the revisions of older projects (and the baselines they now hold) put their multi-level terminals on blocks too when the file opens, instead of keeping the levels of the strip that nothing reads any more.

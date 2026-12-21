@@ -436,6 +436,8 @@ No cable {}	Немає кабелю {}
 No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
+No connection {}	Немає з’єднання {}
+No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
@@ -690,6 +692,7 @@ Required	Потрібно
 Required illuminance	Потрібна освітленість
 Required uniformity	Потрібна рівномірність
 Reserve	Резерв
+Reset filter	Скинути фільтр
 Resistor	Резистор
 Resolution	Роздільна здатність
 Responsible for the content	Відповідальний за зміст
@@ -794,6 +797,7 @@ Supply system	Мережа живлення
 Swing frame	Поворотна рама
 Symbol	Символ
 Symbol key	Ключ символу
+Symbol: {}	Символ: {}
 Symbolic address	Символьна адреса
 Symbols	Символи
 System	Система

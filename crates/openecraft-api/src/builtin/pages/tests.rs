@@ -420,3 +420,22 @@ fn the_reference_rules_are_set_by_commands() {
     run(&mut s, "set_properties", json!({ "object": "function:12", "values": { (references::DISPLAY_PROPERTY): "Never" } })).unwrap();
     assert_eq!(listed(&mut s), 0);
 }
+
+#[test]
+fn set_page_refuses_a_page_name_with_the_kind_of_its_failure() {
+    use crate::builtin::step_testing::refused;
+    let (p, mut prj) = setup();
+    let (first, second) = (prj.pages[0].name.clone(), prj.pages[1].name.clone());
+    let e = refused(&p, &prj, "set_page", json!({ "page": first, "name": second }));
+    assert!(e.contains(&second), "{e}");
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::NameConflict);
+    let e = refused(&p, &prj, "set_page", json!({ "page": first, "name": ".a" }));
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::OutOfRange);
+    // Two pages of one name and other structures: naming them fails with their full names.
+    prj.pages[0].function = "X8".into();
+    prj.pages[1].name = first.clone();
+    prj.pages[1].function = "X9".into();
+    let e = refused(&p, &prj, "set_page", json!({ "page": first, "description": "d" }));
+    assert!(e.contains(&format!("=X9/{first}")), "{e}");
+    assert_eq!(crate::kind_of(&e), crate::ErrorKind::NameConflict);
+}

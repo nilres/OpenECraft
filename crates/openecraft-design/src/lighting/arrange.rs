@@ -112,7 +112,7 @@ fn candidates(e: &Enclosure) -> Vec<Candidate> {
 /// of its own to try in, so that it is what placing it in the project makes of it.
 fn template(prj: &Project, ri: usize, part: &str) -> Result<Light, String> {
     let e = &prj.layout.enclosures[ri];
-    let pd = installation::find_part(prj, part).ok_or_else(|| tr_fmt!("Unknown part: {}", part))?;
+    let pd = &*installation::find_part(prj, part).ok_or_else(|| tr_fmt!("Unknown part: {}", part))?;
     if installation::kind_of(pd) != Some(Kind::Light) || !installation::on_ceiling(pd) {
         return Err(tr_fmt!("{} is no luminaire for the ceiling", part));
     }

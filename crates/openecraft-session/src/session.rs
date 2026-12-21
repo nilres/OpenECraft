@@ -1725,6 +1725,40 @@ impl Session {
         Ok(values)
     }
 
+    /// Runs an imperative dynamic batch (e.g. `run_code`): commits and flushes to disk only when
+    /// the callback returns `Ok((value, true))`; rolls back cleanly without flushing on `false`
+    /// (`dry_run`) or `Err`.
+    pub fn with_dynamic_batch<T>(
+        &mut self,
+        origin: openecraft_core::engine::Origin,
+        step_name: &str,
+        f: impl FnOnce(&mut openecraft_api::DynamicBatch<'_>) -> Result<(T, bool), String>,
+    ) -> Result<T, String> {
+        self.commit(true);
+        let known = self.prj.open.is_empty();
+        let mut batch = openecraft_api::DynamicBatch::begin(&mut self.history, &mut self.prj.project, origin, true, known);
+        match f(&mut batch) {
+            Ok((value, true)) => {
+                let made = batch.made();
+                let kept = batch.commit(step_name);
+                if made {
+                    self.prj.changed();
+                    self.structure_kept.extend(kept);
+                    self.flush_store();
+                }
+                Ok(value)
+            }
+            Ok((value, false)) => {
+                batch.rollback();
+                Ok(value)
+            }
+            Err(e) => {
+                batch.rollback();
+                Err(e)
+            }
+        }
+    }
+
     /// How many times the project was written to its project folder since the session began: once per change, once
     /// per batch.
     pub fn store_writes(&self) -> u64 {
@@ -2905,6 +2939,17 @@ impl Session {
             self.refused.extend(self.history.undo(&mut self.prj.project));
         }
         self.clamp_page();
+    }
+
+    /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):
+    /// a step made on trial that turned out not to be wanted (the symbols of a part put into the project to place it,
+    /// then nothing placed). Gives whether there was one.
+    pub fn take_back(&mut self, mark: openecraft_core::history::BatchMark) -> bool {
+        self.prj.open.clear();
+        self.prj.changed();
+        let taken = self.history.take_back_batch(&mut self.prj.project, mark);
+        self.clamp_page();
+        taken
     }
 
     /// Applies the step taken back last again; the current page stays inside the project as in [`Self::undo`].

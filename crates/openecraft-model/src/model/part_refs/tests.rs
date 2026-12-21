@@ -80,6 +80,23 @@ fn one_main_part_and_an_accessory_without_its_row_is_attached_again() {
 }
 
 #[test]
+fn an_accessory_of_an_accessory_stays_and_a_cycle_is_attached_again() {
+    // Roadmap 2.22 PR 4: the bill of parts lists accessories of accessories; a sync keeps them.
+    let mut prj = project();
+    let acc = |number: &str, id: u64, of: u64| PartRef { id, role: PartRole::Accessory, accessory_of: of, ..row(number) };
+    let rows = vec![PartRef { id: 101, ..row("K") }, acc("AUX", 102, 101), acc("COVER", 103, 102)];
+    prj.devices.entry("-K1".into()).or_default().parts = rows.clone();
+    assert!(settled(prj.devices.values()));
+    prj.sync_device_ids();
+    assert_eq!(prj.devices["-K1"].parts, rows);
+    // Two accessories that accompany each other reach no part: both go to the part again.
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { id: 201, ..row("K") }, acc("AUX", 202, 203), acc("COVER", 203, 202)];
+    assert!(!settled(prj.devices.values()));
+    prj.sync_device_ids();
+    assert_eq!(prj.devices["-K1"].parts.iter().map(|r| r.accessory_of).collect::<Vec<_>>(), [0, 201, 201]);
+}
+
+#[test]
 fn removing_a_row_takes_its_accessories() {
     let rows = vec![
         PartRef { id: 1, ..row("K") },

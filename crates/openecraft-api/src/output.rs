@@ -266,7 +266,20 @@ pub const ADD_TITLE_BLOCK_IMAGE: Hosted = Hosted {
 pub const BATCH: Hosted = Hosted {
     name: "batch",
     help: tr_const!("Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page"),
-    params: &[param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]"))],
+    params: &[
+        param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]")),
+        optional("dry_run", Kind::Bool, tr_const!("Change nothing: run the commands on a copy and answer with the changes they would make to each object")),
+    ],
+    effect: Effect::Change,
+};
+
+pub const RUN_CODE: Hosted = Hosted {
+    name: "run_code",
+    help: tr_const!("Preferred tool for AI agents running multi-step edits, loops, bulk updates or read-then-decide logic: executes one synchronous JavaScript program (no await) calling oec.<command>(args) on the command registry as a single batch and one undo step, keeping project data inside the engine. Use dry_run: true to preview the structured diff without applying. Every call is checked against the caller's rights and tool allowlist"),
+    params: &[
+        param("code", Kind::Str, tr_const!("Synchronous JavaScript program calling oec.<command>(args); the final expression is returned as JSON")),
+        optional("dry_run", Kind::Bool, tr_const!("Preview changes as a structured diff without applying them (default: false)")),
+    ],
     effect: Effect::Change,
 };
 
@@ -280,6 +293,23 @@ pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
 }
 
+/// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
+    let mut copy = prj.clone();
+    let mut history = openecraft_core::history::History::new(&copy);
+    let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
+    let mut out = batch_json(results);
+    out["dry_run"] = json!(true);
+    out["changes"] = changes_json(prj, &copy);
+    Ok(out)
+}
+
+/// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
+pub fn changes_json(before: &Project, after: &Project) -> Value {
+    crate::builtin::management::changes_json(after, before, &openecraft_core::compare::changes::changes(before, after))
+}
+
 /// The item of the `steps` of [`BATCH`] as JSON schema.
 pub fn batch_step_schema() -> Value {
     json!({
@@ -291,7 +321,7 @@ pub fn batch_step_schema() -> Value {
 }
 
 /// The tools of [`Hosted`].
-pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH];
+pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH, RUN_CODE];
 
 /// The project of `project_info` with the counts of `issues` (its check); the front end
 /// adds its file and undo history.
@@ -355,6 +385,12 @@ pub fn set_project_info(prj: &mut Project, a: &Args, logo: Option<Option<openecr
         for (k, v) in values {
             if openecraft_core::settings::defs().any(|d| d.key == k) {
                 openecraft_core::settings::set(prj, &k, &v)?;
+                continue;
+            }
+            // A property of the project is checked and kept as a row like every value of the API (a quantity in SI, #1211).
+            if let Some(d) = openecraft_core::properties::valid_key(prj, &k) {
+                let checked = if v.trim().is_empty() { String::new() } else { d.check(&v)? };
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Project, &k, &checked);
                 continue;
             }
             let info = &mut prj.info;
@@ -880,16 +916,14 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             codes.push((kind, structure::check_code(kind, v)?));
         }
     }
-    if let Some(name) = a.str("name").map(str::trim) {
-        if name.is_empty() {
-            return Err(tr("A page needs a name").into());
+    let name = match a.str("name") {
+        Some(name) => {
+            let mut like = Page::default();
+            like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
+            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
         }
-        let mut like = Page::default();
-        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
-            return Err(tr_fmt!("A page named {} already exists", name));
-        }
-    }
+        None => None,
+    };
     let mut i = match template {
         Some(mut t) => {
             t.kind = kind;
@@ -910,8 +944,8 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(f) = a.str("frame") {
         pg.frame = f.into();
     }
-    if let Some(name) = a.str("name") {
-        pg.name = name.into();
+    if let Some(name) = name {
+        pg.name = name;
     }
     if let Some(d) = a.str("description") {
         pg.description = d.into();

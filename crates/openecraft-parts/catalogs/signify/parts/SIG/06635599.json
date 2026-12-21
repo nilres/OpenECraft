@@ -1,0 +1,48 @@
+{
+  "id": "cf89f77c454a32c26e055f07bc612a5b",
+  "name": "SIG.06635599",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIG.06635599",
+  "item": {
+    "number": "SIG.06635599",
+    "type_number": "WL120V LED12S/840 PSU WH",
+    "order_number": "06635599",
+    "manufacturer": "Signify",
+    "supplier": "",
+    "description": "Philips CoreLine Wall-mounted WL120V LED12S/840, 18 W, 1200 lm, 4000 K, IP65, round 344 mm, white, surface-mounted on walls",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Wall light",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "18 W",
+    "tech_data": "Mounting height: 2000 mm\nLuminous flux: 1200 lm\nColour temperature: 4000 K\nProtection: IP65\nImpact resistance: IK10\nProtection class: I\nDimmable: no\n12NC: 910503910012\nEAN: 8718696066355",
+    "certificates": "",
+    "datasheet": "",
+    "width": 344,
+    "height": 344,
+    "depth": 120,
+    "weight": 1.65,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}
