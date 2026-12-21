@@ -1143,8 +1143,7 @@ pub fn shipped_symbol_file(symbol: &crate::model::symlib::UserSymbol, standard: 
     let dir = item_dir(kind);
     let (path, bytes) = files.iter().find(|(path, _)| path.starts_with(&dir)).ok_or_else(|| tr_fmt!("No symbol {} in the project", symbol.key))?;
     let mut envelope: Envelope = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
-    let plain = |s: &str| s == STANDARD || s == "iec";
-    if !plain(standard) || crate::symbols::standards_of(&symbol.key).into_iter().any(|other| other != standard && plain(other)) {
+    if !crate::model::symlib::shipped_file_has_project_id(standard, &symbol.key) {
         envelope.id = Project::derived_standard_library_id(standard, kind.name, &symbol.key);
     }
     envelope.standard = standard.to_string();
