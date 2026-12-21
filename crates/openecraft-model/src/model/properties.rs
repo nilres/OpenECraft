@@ -245,6 +245,27 @@ impl PropId {
         crate::objectid::counter_of(self.0)
     }
 
+    /// The text `client.counter` in `buf`, without the formatting machinery: every value row
+    /// writes one.
+    fn text(self, buf: &mut [u8; 26]) -> &str {
+        let mut at = buf.len();
+        for (i, mut n) in [u64::from(self.client()), self.counter()].into_iter().rev().enumerate() {
+            if i == 1 {
+                at -= 1;
+                buf[at] = b'.';
+            }
+            loop {
+                at -= 1;
+                buf[at] = b'0' + (n % 10) as u8;
+                n /= 10;
+                if n == 0 {
+                    break;
+                }
+            }
+        }
+        std::str::from_utf8(&buf[at..]).expect("digits")
+    }
+
     /// Reads `"client.counter"`, also an id given as its whole number ([`PropId::from_number`]).
     pub fn parse(text: &str) -> Option<PropId> {
         let text = text.trim();
@@ -267,13 +288,13 @@ impl PropId {
 
 impl std::fmt::Display for PropId {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}.{}", self.client(), self.counter())
+        f.write_str(self.text(&mut [0; 26]))
     }
 }
 
 impl Serialize for PropId {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.collect_str(self)
+        s.serialize_str(self.text(&mut [0; 26]))
     }
 }
 
