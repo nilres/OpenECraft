@@ -122,7 +122,7 @@ impl Default for ShipForm {
 
 impl ShipForm {
     /// The standards a symbol is saved to.
-    pub const STANDARDS: [&'static str; 3] = ["iec", "nfpa", "general"];
+    pub const STANDARDS: [&'static str; 4] = ["iec", "nfpa", "ch", "general"];
 }
 
 /// *Export as shipped symbol…* of the symbol `key`: the standard, the key, the category and the function kind of the file; whether *Export…*

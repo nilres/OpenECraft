@@ -13,6 +13,8 @@ cualquier ancho); sus textos, las referencias cruzadas y los números de ruta la
 En la pestaña del marco, **Áreas de ruta** › **Definir uno por uno** convierte las
 columnas y filas uniformes en áreas cuyos bordes y tamaños se pueden cambiar y se
 muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
+La comprobación *Áreas de ruta de los marcos* (`plot_frame_areas`) avisa de áreas que
+se solapan, están fuera del borde o no tienen ancho ni alto.
 
 La portada integrada (título, descripción y un recuadro con empresa, autor, fecha, revisión y
 número de páginas) se edita como cualquier página: *Editar el diseño de la portada* en la

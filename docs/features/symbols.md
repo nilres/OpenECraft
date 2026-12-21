@@ -146,7 +146,7 @@ step.
 ## Contributing a symbol
 
 The shipped symbols are library files in the source code, one JSON file per symbol in the folder of its standard:
-`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` or `general`). At run time they are read only; a
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` or `general`). At run time they are read only; a
 project changes a copy of them. A new shipped symbol is one such file, its item number and the translations of its
 name; it needs no Rust change:
 
@@ -171,8 +171,12 @@ The command line does the same:
 openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-A key a shipped symbol has already is refused, and so are a symbol with problems the editor shows, the category
-*User symbols* and a device symbol without a function template.
+A key a shipped symbol has in other standards gives another drawing of it in the chosen standard, as the square Swiss
+terminals of `ch` are: it keeps the connection points of the key (the same designations in the same places), its
+function template and its class, so that a project that changes its standard keeps its wires, and it keeps the item
+number of the key. Refused are a key the chosen standard draws already, in `general` a key another standard draws
+(General holds the symbols no other standard draws), an old key of a national set or of NFPA, a symbol with problems
+the editor shows, the category *User symbols* and a device symbol without a function template.
 
 The files are the only source of the shipped symbols: a shipped symbol is changed in its file, and its name is
 checked against the catalog and the fonts from there. The old keys of the national sets and of NFPA (`gb_coil_km`,

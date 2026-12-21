@@ -763,9 +763,9 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     d.begin_symbol(def, s);
     if tag != s.tag || s.is_placement() {
         let f = prj.function_of(s);
-        draw_symbol_resolved(d, def, &SymbolInst { tag, label: f.label.clone(), function_text: f.function_text.clone(), ..s.clone() }, ink, &property, &reference_lines, Some(&picture));
+        draw_symbol_resolved(d, def, &SymbolInst { tag, label: f.label.clone(), function_text: f.function_text.clone(), ..s.clone() }, ink, (&property, &reference_lines, Some(&picture), Some(&prj.structures.notation)));
     } else {
-        draw_symbol_resolved(d, def, s, ink, &property, &reference_lines, Some(&picture));
+        draw_symbol_resolved(d, def, s, ink, (&property, &reference_lines, Some(&picture), Some(&prj.structures.notation)));
     }
     draw_annotations(d, prj, idx, page_i, export, xrefs, def, s, ink);
     d.end_symbol();
@@ -804,18 +804,19 @@ pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef
 
 /// Draws only the symbol graphics (used for canvas, ghost and library previews).
 pub fn draw_symbol(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink) {
-    draw_symbol_resolved(d, def, s, ink, &|key| s.values.get(key).cloned().unwrap_or_default(), &[], None);
+    draw_symbol_resolved(d, def, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default(), &[], None, None));
 }
 
 /// The pictures of the parts of a placed symbol ([`Prim::PartPicture`]); none where no
 /// project is at hand (previews), which show the placeholders' frames.
 type Pictures<'a> = Option<&'a dyn Fn(PictureSource) -> Option<crate::document::Document>>;
 
-/// What the fields of a placed symbol show: its properties, its cross references and the
-/// pictures of its parts.
-type Resolve<'a> = (&'a dyn Fn(&str) -> String, &'a [references::Reference], Pictures<'a>);
+/// What the fields of a placed symbol show: its properties, its cross references, the
+/// pictures of its parts and the notation its tag fields are shown in (the tag of the
+/// instance stays in the default notation, which the fields parse).
+type Resolve<'a> = (&'a dyn Fn(&str) -> String, &'a [references::Reference], Pictures<'a>, Option<&'a crate::structure::notation::Notation>);
 
-fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference], pictures: Pictures) {
+fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink, resolve: Resolve) {
     // A device box drawn to its size.
     if let Some(sz) = s.size {
         let c = [p(0.0, 0.0), p(sz.x, 0.0), sz, p(0.0, sz.y)].map(|q| s.pos + q.transform(s.rot, false));
@@ -832,9 +833,9 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         for pin in def.pins.iter().skip(preview.pins.len()) {
             preview.pins.push(pin.label.into());
         }
-        draw_prims_resolved(d, &def.prims, &preview, ink, (property, refs, pictures), labels);
+        draw_prims_resolved(d, &def.prims, &preview, ink, resolve, labels);
     } else {
-        draw_prims_resolved(d, &def.prims, s, ink, (property, refs, pictures), labels);
+        draw_prims_resolved(d, &def.prims, s, ink, resolve, labels);
     }
     if let Some(place) = potential {
         potential::draw_label(d, place, s, ink);
@@ -845,21 +846,23 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
 
 /// Symbol graphics placed like the instance `s` (also used by the symbol editor).
 pub fn draw_prims(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink) {
-    draw_prims_resolved(d, prims, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default(), &[], None), true);
+    draw_prims_resolved(d, prims, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default(), &[], None, None), true);
 }
 
-fn field_text(s: &SymbolInst, kind: FieldKind) -> String {
+/// The text of a field; the tag fields parse the stored tag and show it in `notation`.
+fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
+    let show = |t: &str| notation.map_or_else(|| t.to_owned(), |n| n.show(t));
     match kind {
         FieldKind::Label => s.label.clone(),
         FieldKind::FunctionText => s.function_text.clone(),
-        FieldKind::Tag => s.tag.clone(),
-        FieldKind::TagName => crate::structure::Dt::parse(&s.tag).name,
+        FieldKind::Tag => show(&s.tag),
+        FieldKind::TagName => show(&crate::structure::Dt::parse(&s.tag).name),
         FieldKind::Pin(i) => s.pins.get(i).cloned().unwrap_or_default(),
         FieldKind::Product(levels) => {
             let dt = crate::structure::Dt::parse(&s.tag);
             let product = if dt.product.is_empty() { dt.name } else { format!("-{}{}", dt.product, dt.name) };
             let start = product.rmatch_indices('-').nth(levels.saturating_sub(1)).map_or(0, |(i, _)| i);
-            product[start..].to_owned()
+            show(&product[start..])
         }
     }
 }
@@ -867,7 +870,7 @@ fn field_text(s: &SymbolInst, kind: FieldKind) -> String {
 /// Symbol graphics, with or without the label fields (`labels`). Graphics with a colour
 /// of their own keep it in the line and frame inks (a coloured logo in the artwork of a
 /// plot frame), not when highlighted or greyed.
-fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink, (property, refs, pictures): Resolve, labels: bool) {
+fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink, (property, refs, pictures, notation): Resolve, labels: bool) {
     let tf = |q: P| s.pos + q.transform(s.rot, s.mirror);
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     let own = |color: &Option<[u8; 3]>, base: Ink| if matches!(ink, Ink::Line | Ink::Frame) { color.map(Ink::Color).unwrap_or(base) } else { base };
@@ -875,7 +878,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     let graphics = || *bounds.get_or_init(|| crate::symbols::bounds_of(prims, std::iter::empty()));
     for prim in prims {
         match prim {
-            Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs),
+            Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs, notation),
             Prim::Line { a, b, dashed } => d.line(tf(*a), tf(*b), SYMBOL_W, ink, *dashed),
             Prim::Poly { pts, closed, fill } => {
                 let v: Vec<P> = pts.iter().map(|q| tf(*q)).collect();
@@ -914,21 +917,14 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
                 let name = match kind {
-                    FieldKind::TagName => crate::structure::Dt::parse(&s.tag).name,
-                    FieldKind::Product(levels) => {
-                        let dt = crate::structure::Dt::parse(&s.tag);
-                        let product = if dt.product.is_empty() { dt.name } else { format!("-{}{}", dt.product, dt.name) };
-                        let start = product.rmatch_indices('-').nth(levels.saturating_sub(1)).map_or(0, |(i, _)| i);
-                        product[start..].to_owned()
-                    }
+                    FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_) => field_text(s, *kind, notation),
                     _ => String::new(),
                 };
                 let t = match kind {
                     FieldKind::Label if !labels => continue,
                     FieldKind::Label => &s.label,
                     FieldKind::FunctionText => &s.function_text,
-                    FieldKind::Tag => &s.tag,
-                    FieldKind::TagName | FieldKind::Product(_) => &name,
+                    FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_) => &name,
                     FieldKind::Pin(index) => {
                         s.pins.get(*index).map_or("", String::as_str)
                     }
@@ -951,7 +947,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     }
 }
 
-fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference]) {
+fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference], notation: Option<&crate::structure::notation::Notation>) {
     // Text, page and symbol of a cross reference, field.
     let mut lines: Vec<(String, Option<LinkTarget>, Option<String>)> = Vec::new();
     for row in &block.rows {
@@ -961,7 +957,7 @@ fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, 
         }
         let (value, field) = match row {
             BlockRow::Property(key) => (property(key), Some(key.clone())),
-            BlockRow::Field(kind) => (field_text(s, *kind), Some(field_name(*kind))),
+            BlockRow::Field(kind) => (field_text(s, *kind, notation), Some(field_name(*kind))),
             BlockRow::Text(text) => (text.clone(), None),
         };
         if !value.is_empty() { lines.extend(value.split('\n').map(|line| (line.trim_end_matches('\r').to_owned(), None, field.clone()))); }
@@ -1630,7 +1626,7 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { prj.function_of(s).function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(references::in_tag_block(prj, idx, page_i, def, s).into_iter().map(|r| TagLine { text: r.text, size: 2.0, reference: true, target: r.page.map(|page| (page, r.sym_id)), field: None }));
-    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
+    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(prj.structures.notation.show(&structure::relative_at(&prj.pages[page_i], s.pos, &s.tag)), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
         lines.splice(0..0, tag);
@@ -2056,7 +2052,7 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                 }
                 _ => None,
             };
-            draw_prims_resolved(d, std::slice::from_ref(filled.as_ref().unwrap_or(prim)), &instance, Ink::Frame, (&property, &[], Some(&|_| None)), true);
+            draw_prims_resolved(d, std::slice::from_ref(filled.as_ref().unwrap_or(prim)), &instance, Ink::Frame, (&property, &[], Some(&|_| None), None), true);
         }
         return;
     }
@@ -2575,13 +2571,10 @@ impl PageTags<'_> {
         PageTags { short: true, min_size: PAGE_TAG_MIN, numbers }
     }
 
-    /// The tag of a device as printed.
-    fn text(&self, e: &Enclosure, it: &PanelItem) -> String {
-        if self.short {
-            crate::structure::marked_tag(&it.tag, &e.name)
-        } else {
-            it.tag.clone()
-        }
+    /// The tag of a device as printed, in the notation of the project.
+    fn text(&self, prj: &Project, e: &Enclosure, it: &PanelItem) -> String {
+        let tag = if self.short { crate::structure::marked_tag(&it.tag, &e.name) } else { it.tag.clone() };
+        prj.structures.notation.show(&tag)
     }
 
     /// The text height for the height `wanted` by the size of the device.
@@ -2649,7 +2642,7 @@ fn numbered_tags(prj: &Project, e: &Enclosure, faces: &[Face], k: f32) -> (BTree
     for face in faces {
         let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == *face && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
         for it in reading_order(items) {
-            let text = tags.text(e, it);
+            let text = tags.text(prj, e, it);
             if tag_fits(it, &text, tags.size(tag_size(it, k, tag_labelled(prj, it))), k) {
                 continue;
             }
@@ -3032,7 +3025,7 @@ fn draw_enclosure_tagged(
                 d.rect(a, b, 0.0, Ink::Fill, true);
                 let size = tags.size((it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k);
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), &tags.text(e, it), size, Anchor::Center, VAnchor::Middle, text_ink);
+                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), &tags.text(prj, e, it), size, Anchor::Center, VAnchor::Middle, text_ink);
                 d.rect(a, b, 0.3, ink, false);
             }
             ItemKind::Device => {
@@ -3047,7 +3040,7 @@ fn draw_enclosure_tagged(
                 // The tag, or its number where the tag does not fit the device.
                 let size = tags.size(tag_size(it, k, model.is_some() || on_bars.is_some()));
                 let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
-                let label = number.map_or_else(|| tags.text(e, it), |n| n.number.to_string());
+                let label = number.map_or_else(|| tags.text(prj, e, it), |n| n.number.to_string());
                 let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n.rank, &label, size, k)));
                 match model.as_deref() {
                     // Busbar terminals across the bars: each upright on its bar.

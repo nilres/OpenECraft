@@ -139,7 +139,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   24 V CC, les pages de puissance et de commande de chaque moteur sous sa propre
   fonction (`=M1`), dessinées par les modèles de démarreurs moteur et dimensionnées
   d'après sa puissance (`direct_on_line`, `star_delta`, `reversing`, jusqu'à 15 kW), et
-  les pages d'évaluation ; une seule étape à annuler.
+  les pages d'évaluation ; une seule étape à annuler. Le type `kind` d'une charge est
+  `motor` (par défaut), `outlet` ou `lighting` (un circuit 230 V avec son disjoncteur,
+  les phases à tour de rôle) ou `valve` (24 V CC, commandée par une sortie d'une carte
+  API `=PLC-A2`) ; le disjoncteur moteur de chaque moteur signale à une entrée de
+  `=PLC-A1`. `--sheet` prend la spécification en CSV à la place : lignes `name`,
+  `description`, `company`, `date`, puis l'en-tête `tag;description;kind;starter;power_kw`
+  et une charge par ligne ; `generate_from_specification_file --path line3.xlsx` la lit
+  dans un fichier JSON, CSV ou Excel.
 - **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
   d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires,
   annotations et approbations, et le nom comparé aux approbateurs, tant qu'aucun nom

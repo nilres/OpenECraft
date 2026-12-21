@@ -644,7 +644,7 @@ fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn remove_resolved_state(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     let prj = ctx.project();
-    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().map(|c| c.name).filter(|n| openecraft_core::checks::is_enabled(prj, n)).collect();
+    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().filter(|c| c.runs(prj)).map(|c| c.name).collect();
     let ids = maintenance::resolved_state(prj, &openecraft_analysis::checked_analysis(prj).issues, &ran);
     if !ids.is_empty() {
         ctx.beside_pages().edit(|prj| Ok(maintenance::remove_resolved_state(prj, &ids)))?;

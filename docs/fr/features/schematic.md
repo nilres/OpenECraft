@@ -13,6 +13,8 @@ largeur quelconque) ; ses textes, les renvois et les numéros de chemin les suiv
 Dans l'onglet du cadre, **Zones de chemin** › **Définir un par un** change les colonnes
 et lignes régulières en zones dont les bords et tailles se modifient et s'affichent
 sur l'aperçu ; **Régulier** revient à la grille.
+La vérification *Zones de chemin des cadres* (`plot_frame_areas`) avertit des zones qui
+se chevauchent, sont hors de la bordure ou n'ont pas de largeur ni de hauteur.
 
 La page de garde intégrée (titre, description et un cadre avec société, auteur, date,
 révision et nombre de pages) se modifie comme toute page : *Modifier la mise en page de la
