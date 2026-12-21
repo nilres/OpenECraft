@@ -305,8 +305,9 @@ fn values_out_of_range_are_refused_not_corrected() {
     let mut prj = demo_project();
     let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
     assert_eq!(run("set_frame", serde_json::json!({ "name": "Tiny", "columns": 0 })).unwrap_err(), "columns must be between 1 and 60");
-    assert_eq!(run("set_wire_numbering", serde_json::json!({ "start": -5 })).unwrap_err(), "start must not be negative");
-    assert_eq!(run("set_wire_numbering", serde_json::json!({ "step": 0 })).unwrap_err(), "step must be at least 1");
+    // The ranges of the parameters refuse before the command runs (#1260).
+    assert_eq!(run("set_wire_numbering", serde_json::json!({ "start": -5 })).unwrap_err(), "Parameter start must be between 0 and 4294967295 (got -5)");
+    assert_eq!(run("set_wire_numbering", serde_json::json!({ "step": 0 })).unwrap_err(), "Parameter step must be between 1 and 4294967295 (got 0)");
     assert!(run("set_wire_numbering", serde_json::json!({ "format": "{bogus}" })).unwrap_err().starts_with("Unknown placeholder {bogus}"));
     assert!(run("set_wire_numbering", serde_json::json!({ "format": "{page}.{n}" })).is_ok());
     assert!(run("renumber_devices", serde_json::json!({ "format": "{letter}{x}" })).is_err());

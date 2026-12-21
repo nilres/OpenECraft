@@ -273,6 +273,16 @@ pub const BATCH: Hosted = Hosted {
     effect: Effect::Change,
 };
 
+pub const RUN_CODE: Hosted = Hosted {
+    name: "run_code",
+    help: tr_const!("Preferred tool for AI agents running multi-step edits, loops, bulk updates or read-then-decide logic: executes one synchronous JavaScript program (no await) calling oec.<command>(args) on the command registry as a single batch and one undo step, keeping project data inside the engine. Use dry_run: true to preview the structured diff without applying. Every call is checked against the caller's rights and tool allowlist"),
+    params: &[
+        param("code", Kind::Str, tr_const!("Synchronous JavaScript program calling oec.<command>(args); the final expression is returned as JSON")),
+        optional("dry_run", Kind::Bool, tr_const!("Preview changes as a structured diff without applying them (default: false)")),
+    ],
+    effect: Effect::Change,
+};
+
 /// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
 pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
     plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
@@ -311,7 +321,7 @@ pub fn batch_step_schema() -> Value {
 }
 
 /// The tools of [`Hosted`].
-pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH];
+pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH, RUN_CODE];
 
 /// The project of `project_info` with the counts of `issues` (its check); the front end
 /// adds its file and undo history.

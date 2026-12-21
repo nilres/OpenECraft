@@ -76,7 +76,7 @@ blocks, project management). An area lists its commands in a `CTX_COMMANDS` tabl
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The tools a front end with an open
 project runs itself, since they need its undo history, its file or the machine (`undo`, `redo`,
-`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), are defined once in
+`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), are defined once in
 `openecraft_api::output::HOSTED`, and what they change in the project is shared; the MCP server
 and the AI assistant of the editor run them on the open project, each change one undo step there, and its
 `find_tools` and `describe_tool` name the tools of the headless server it leaves out, with why. The project checks themselves are registry

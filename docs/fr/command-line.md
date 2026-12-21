@@ -46,6 +46,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
   `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
   nouvelle valeurs).
+- **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
+  appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
+  et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape
+  d'annulation, et si une commande échoue ou est refusée, tout le programme est annulé. Le programme
+  n'a accès ni aux fichiers, ni au réseau, ni à l'horloge ; chaque appel est vérifié comme un appel
+  isolé (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). La valeur de sa dernière expression est la
+  réponse, avec ce qu'il a écrit avec `console.log`. `--dry_run` annule les modifications et répond
+  avec elles, comme pour `batch`. `describe_tool` montre la signature TypeScript de chaque commande
+  (`tsSignature`).
 - **Exécutions sans surveillance :** `run_script` exécute les mêmes étapes sur plusieurs projets
   l'un après l'autre : `--files "a.oec;b.oecproj"` ou `--folder <dossier>` (avec ses
   sous-dossiers) les choisit, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -654,7 +663,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient) ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient), et `run_code`, un programme de l'agent en une seule étape d'annulation, qui attend l'utilisateur à chaque fois, même avec `dry_run` ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
 l'éditeur : `open_page` ouvre une page par nom, par appareil (la page de sa fonction principale)
 ou par position, `close_page` ferme l'onglet d'une page (par défaut la page affichée ; `others` ferme
 plutôt tous les autres onglets, le dernier onglet reste ouvert), `save_project` enregistre le projet

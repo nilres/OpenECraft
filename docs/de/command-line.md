@@ -46,6 +46,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
   Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
   aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
+- **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
+  die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
+  Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt
+  ein Befehl fehl oder wird er abgelehnt, wird das ganze Programm zurückgenommen. Das Programm hat
+  keinen Zugriff auf Dateien, das Netzwerk oder die Uhr; jeder Aufruf wird wie ein eigener Aufruf
+  geprüft (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). Der Wert seines letzten Ausdrucks ist die
+  Antwort, mit dem, was es mit `console.log` geschrieben hat. `--dry_run` nimmt die Änderungen zurück
+  und antwortet mit ihnen, wie bei `batch`. `describe_tool` zeigt die TypeScript-Signatur jedes
+  Befehls (`tsSignature`).
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -655,7 +664,7 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden); er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden), und `run_code`, ein Programm des Agenten als ein Rückgängig-Schritt, das jedes Mal auf den Benutzer wartet, auch mit `dry_run`; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
 nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
 schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das
