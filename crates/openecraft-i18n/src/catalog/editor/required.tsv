@@ -2506,7 +2506,7 @@ Opens a project in a window of its own beside the open ones; the panes follow th
 Opens its properties (in the 3D view: turns the view to it)	Öffnet seine Eigenschaften (in der 3D-Ansicht: dreht die Ansicht dorthin)	Ouvre ses propriétés (dans la vue 3D : tourne la vue vers lui)	Abre sus propiedades (en la vista 3D: gira la vista hacia él)
 Opens the downloaded disk image: drag OpenECraft into Applications	Öffnet das heruntergeladene Disk-Image: OpenECraft in Programme ziehen	Ouvre l'image disque téléchargée : faites glisser OpenECraft dans Applications	Abre la imagen de disco descargada: arrastre OpenECraft a Aplicaciones
 Opens the page of the release	Öffnet die Seite der Version	Ouvre la page de la version	Abre la página de la versión
-Opens the pages for printing in the browser with its print dialog	Öffnet die Seiten zum Drucken im Browser mit dessen Druckdialog	Ouvre les pages pour l'impression dans le navigateur avec sa boîte de dialogue d'impression	Abre las páginas para imprimir en el navegador con su diálogo de impresión
+Opens the print dialog of the system with the pages; in the browser, the browser's	Öffnet den Druckdialog des Systems mit den Seiten; im Browser den des Browsers	Ouvre la boîte de dialogue d'impression du système avec les pages ; dans le navigateur, celle du navigateur	Abre el diálogo de impresión del sistema con las páginas; en el navegador, el del navegador
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öffnet die Projektdatei eines anderen Programms, etwa von Elektroplanung (.epr), als neues Projekt	Ouvre le fichier de projet d'un autre programme, par exemple Elektroplanung (.epr), comme nouveau projet	Abre el archivo de proyecto de otro programa, como Elektroplanung (.epr), como proyecto nuevo
 Open…	Öffnen…	Ouvrir…	Abrir…
 Operate	Betätigen	Actionner	Accionar
@@ -2796,7 +2796,6 @@ Print all pages…	Alle Seiten drucken…	Imprimer toutes les pages…	Imprimir 
 Print current page…	Aktuelle Seite drucken…	Imprimer la page actuelle…	Imprimir la página actual…
 Printed	Gedruckt	Imprimé	Impreso
 Printing and export	Drucken und Ausgabe	Impression et export	Impresión y exportación
-Printing failed: {}	Drucken fehlgeschlagen: {}	Échec de l'impression : {}	Error al imprimir: {}
 Priority	Priorität	Priorité	Prioridad
 Product designation levels	Produktkennzeichnungsebenen	Niveaux de désignation de produit	Niveles de designación de producto
 Production	Fertigung	Production	Producción

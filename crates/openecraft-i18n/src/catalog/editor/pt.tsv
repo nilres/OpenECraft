@@ -1967,7 +1967,7 @@ Opens	Abertura
 Opens its properties (in the 3D view: turns the view to it)	Abre suas propriedades (na vista 3D: gira a vista para ele)
 Opens the downloaded disk image: drag OpenECraft into Applications	Abre a imagem de disco baixada: arraste o OpenECraft para Aplicativos
 Opens the page of the release	Abre a página da versão
-Opens the pages for printing in the browser with its print dialog	Abre as páginas para impressão no navegador com a caixa de diálogo de impressão dele
+Opens the print dialog of the system with the pages; in the browser, the browser's	Abre a caixa de diálogo de impressão do sistema com as páginas; no navegador, a do navegador
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Abre o arquivo de projeto de outro programa, como o Elektroplanung (.epr), como um novo projeto
 Open…	Abrir…
 Operate	Acionar
@@ -2207,7 +2207,6 @@ Print all pages…	Imprimir todas as páginas…
 Print current page…	Imprimir a página atual…
 Printed	Impresso
 Printing and export	Impressão e exportação
-Printing failed: {}	Falha na impressão: {}
 Priority	Prioridade
 Production	Produção
 Production wire list and bill of materials	Lista de fios de produção e lista de materiais

@@ -1916,7 +1916,7 @@ Opens	开启方式
 Opens its properties (in the 3D view: turns the view to it)	打开其属性（在三维视图中：将视图转向它）
 Opens the downloaded disk image: drag OpenECraft into Applications	打开已下载的磁盘映像：将 OpenECraft 拖到“应用程序”中
 Opens the page of the release	打开该版本的页面
-Opens the pages for printing in the browser with its print dialog	在浏览器中打开页并使用其打印对话框打印
+Opens the print dialog of the system with the pages; in the browser, the browser's	打开页并使用打印对话框打印
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	将其他程序（如 Elektroplanung (.epr)）的项目文件作为新项目打开
 Open…	打开…
 Operate	操作
@@ -2151,7 +2151,6 @@ Print all pages…	打印所有页…
 Print current page…	打印当前页…
 Printed	已打印
 Printing and export	打印和导出
-Printing failed: {}	打印失败：{}
 Priority	优先级
 Production	生产
 Production wire list and bill of materials	生产导线列表和物料清单

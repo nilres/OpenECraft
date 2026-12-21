@@ -5,8 +5,9 @@ Exports PDF, DXF / DWG, SVG et 3D, import DXF / DWG, la couche d'intégration d'
 ## Sorties / échange de données
 
 **PDF** de toutes les pages ou d'une sélection de pages (`1-3, 5` ;
-également pour le document HTML d'impression ; *Fichier › Imprimer* ouvre toutes les
-pages ou la page courante dans le navigateur avec sa boîte de dialogue d'impression)
+également pour le document HTML d'impression ; *Fichier › Imprimer* propose toutes les
+pages ou la page courante dans la boîte de dialogue d'impression du système, dans le
+navigateur dans la sienne)
 avec des signets par page, des références croisées et des lignes de rapport cliquables
 (les liens vers des pages non incluses sont supprimés) ; les textes au-delà du Latin-1
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
