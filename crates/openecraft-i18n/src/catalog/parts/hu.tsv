@@ -437,6 +437,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Jelszó ismét
 Replace the roles and grants with those of the file?	Lecseréli a szerepköröket és a hozzárendeléseket a fájlban lévőkre?
 Replaced by {}	Helyettesítője: {}
+Required accessories: {}	Kötelező tartozékok: {}
 Resistors	Ellenállások
 Restore from a file	Visszaállítás fájlból
 Return flushing filters, all-autom.	Visszaöblítő szűrők, teljesen automatikus
@@ -707,4 +708,3 @@ you	Ön
 ⬆ Upload file…	⬆ Fájl feltöltése…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Alkatrészfájl feltöltése (CSV / JSON)…
 🗑 Delete	🗑 Törlés
-Required accessories: {}	Kötelező tartozékok: {}

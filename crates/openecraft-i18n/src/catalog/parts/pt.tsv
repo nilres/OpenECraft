@@ -434,6 +434,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Repetir a senha
 Replace the roles and grants with those of the file?	Substituir as funções e as concessões pelas do arquivo?
 Replaced by {}	Substituído por {}
+Required accessories: {}	Acessórios obrigatórios: {}
 Resistors	Resistores
 Restore from a file	Restaurar de um arquivo
 Return flushing filters, all-autom.	Filtros de retrolavagem totalmente automáticos
@@ -689,4 +690,3 @@ you	você
 ⬆ Upload file…	⬆ Enviar arquivo…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Enviar arquivo de peças (CSV / JSON)…
 🗑 Delete	🗑 Excluir
-Required accessories: {}	Acessórios obrigatórios: {}

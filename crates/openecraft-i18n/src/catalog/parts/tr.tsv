@@ -434,6 +434,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Parolayı yinele
 Replace the roles and grants with those of the file?	Roller ve yetki atamaları dosyadakilerle değiştirilsin mi?
 Replaced by {}	{} ile değiştirildi
+Required accessories: {}	Zorunlu aksesuarlar: {}
 Resistors	Dirençler
 Restore from a file	Bir dosyadan geri yükle
 Return flushing filters, all-autom.	Geri yıkamalı filtreler, tam otomatik
@@ -689,4 +690,3 @@ you	siz
 ⬆ Upload file…	⬆ Dosya yükle…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Parça dosyasını karşıya yükle (CSV / JSON)…
 🗑 Delete	🗑 Sil
-Required accessories: {}	Zorunlu aksesuarlar: {}

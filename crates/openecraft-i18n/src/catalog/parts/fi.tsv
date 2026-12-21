@@ -456,6 +456,7 @@ Repeat password	Toista salasana
 Replace the roles and grants with those of the file?	Korvataanko roolit ja myönnöt tiedoston rooleilla ja myönnöillä?
 Replaced by {}	Korvattu osalla {}
 Request removal	Pyydä poistoa
+Required accessories: {}	Vaaditut tarvikkeet: {}
 Resistors	Vastukset
 Restore from a file	Palauta tiedostosta
 Return flushing filters, all-autom.	Huuhtelusuodattimet, täysautomaattiset
@@ -741,4 +742,3 @@ you	sinä
 ⬆ Upload file…	⬆ Lataa tiedosto palvelimelle…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Lataa osatiedosto palvelimelle (CSV / JSON)…
 🗑 Delete	🗑 Poista
-Required accessories: {}	Vaaditut tarvikkeet: {}

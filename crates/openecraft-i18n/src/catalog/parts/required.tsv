@@ -460,6 +460,7 @@ Repeat password	Passwort wiederholen	Répéter le mot de passe	Repetir la contra
 Replace the roles and grants with those of the file?	Rollen und Zuweisungen durch die der Datei ersetzen?	Remplacer les rôles et les attributions par ceux du fichier ?	¿Sustituir los roles y las asignaciones por los del archivo?
 Replaced by {}	Ersetzt durch {}	Remplacé par {}	Sustituido por {}
 Request removal	Entfernen anfragen	Demander le retrait	Solicitar eliminación
+Required accessories: {}	Erforderliches Zubehör: {}	Accessoires obligatoires : {}	Accesorios obligatorios: {}
 Resistors	Widerstände	Résistances	Resistencias
 Restore from a file	Aus einer Datei wiederherstellen	Restaurer depuis un fichier	Restaurar desde un archivo
 Return flushing filters, all-autom.	Rückspülfilter vollautomatisch	Filtres à lavage à contre-courant automatiques	Filtros de relavado totalmente automático
@@ -746,4 +747,3 @@ you	Sie	vous	usted
 ⬆ Upload file…	⬆ Datei hochladen…	⬆ Téléverser un fichier…	⬆ Subir archivo…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Artikeldatei hochladen (CSV / JSON)…	⬆ Envoyer un fichier d'articles (CSV / JSON)…	⬆ Subir archivo de artículos (CSV / JSON)…
 🗑 Delete	🗑 Löschen	🗑 Supprimer	🗑 Eliminar
-Required accessories: {}	Erforderliches Zubehör: {}	Accessoires obligatoires : {}	Accesorios obligatorios: {}

@@ -434,6 +434,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Zopakovat heslo
 Replace the roles and grants with those of the file?	Nahradit role a přidělení těmi ze souboru?
 Replaced by {}	Nahrazeno artiklem {}
+Required accessories: {}	Povinné příslušenství: {}
 Resistors	Rezistory
 Restore from a file	Obnovit ze souboru
 Return flushing filters, all-autom.	Samočisticí filtry se zpětným proplachem, plně automatické
@@ -689,4 +690,3 @@ you	vy
 ⬆ Upload file…	⬆ Nahrát soubor…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Nahrát soubor artiklů (CSV / JSON)…
 🗑 Delete	🗑 Odstranit
-Required accessories: {}	Povinné příslušenství: {}

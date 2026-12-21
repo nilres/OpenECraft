@@ -433,6 +433,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	重复密码
 Replace the roles and grants with those of the file?	是否用文件中的角色和授权替换现有的？
 Replaced by {}	已由 {} 替代
+Required accessories: {}	必需附件：{}
 Resistors	电阻器
 Restore from a file	从文件恢复
 Return flushing filters, all-autom.	全自动反冲洗过滤器
@@ -686,4 +687,3 @@ you	您
 ⬆ Upload file…	⬆ 上传文件…
 ⬆ Upload parts file (CSV / JSON)…	⬆ 上传部件文件 (CSV / JSON)…
 🗑 Delete	🗑 删除
-Required accessories: {}	必需附件：{}
