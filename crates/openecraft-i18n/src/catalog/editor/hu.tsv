@@ -469,6 +469,7 @@ Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
 Choose pages	Oldalak kiválasztása
 Choose the building.	Válassza ki az épületet.
+Choose the symbol to draw instead	Válassza ki a helyette rajzolandó szimbólumot
 Chooses the pages whose structure starts with this	Kiválasztja azokat az oldalakat, amelyek struktúrája ezzel kezdődik
 Circle	Kör
 Circuits of a generic manifold	Általános osztó körei
@@ -785,7 +786,6 @@ Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
-Device box	Eszközdoboz
 Device description (GSDML, ESI)	Eszközleírás (GSDML, ESI)
 Device descriptions	Eszközleírások
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET- (GSDML) és EtherCAT- (ESI) eszközök eszközleírásai
@@ -1539,7 +1539,6 @@ Logo on the cover page	Logó a fedlapon
 Longer values are drawn smaller (0 = no limit)	A hosszabb értékek kisebben jelennek meg (0 = nincs korlát)
 Looking for updates…	Frissítések keresése…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Az OpenECraft új verzióját keresi a GitHubon; a Beállítások › Frissítések határozza meg, hogy a háttérben települ-e
-Loop	Kör
 Lower edge	Alsó él
 Lowered	Leengedett
 Lowest fault current	Legkisebb hibaáram
@@ -1972,7 +1971,7 @@ Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
 Opens the downloaded disk image: drag OpenECraft into Applications	Megnyitja a letöltött lemezképet: húzza az OpenECraftot az Alkalmazások mappába
 Opens the page of the release	Megnyitja a kiadás oldalát
-Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
+Opens the print dialog of the system with the pages; in the browser, the browser's	Megnyitja a rendszer nyomtatási párbeszédablakát az oldalakkal; a böngészőben a böngészőét
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
 Operate	Működtetés
@@ -2212,7 +2211,6 @@ Print all pages…	Összes oldal nyomtatása…
 Print current page…	Aktuális oldal nyomtatása…
 Printed	Nyomtatott
 Printing and export	Nyomtatás és exportálás
-Printing failed: {}	A nyomtatás sikertelen: {}
 Priority	Prioritás
 Production	Gyártás
 Production wire list and bill of materials	Gyártási vezetéklista és anyagjegyzék
@@ -3749,6 +3747,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} vezeték
 {} of {} wires assigned to cores of {}	{0} / {1} vezeték hozzárendelve a(z) {2} ereihez
 {} of {} wires numbered	{} / {} vezeték számozva
+{} on generated pages were left as they are	{} a generált oldalakon változatlan maradt
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} options switched	{} opció átkapcsolva

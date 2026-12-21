@@ -18,7 +18,7 @@ techniques contiennent `Terminal type: PE`, toutes les autres son article de pas
 (`End bracket: …`, `End plate: …`,
 `Jumper: …` avec des articles de pont `Poles: n` ; un article de butée d'arrêt dans la
 liste d'articles du bornier, groupe de produits `End bracket`, remplace celui des données
-techniques) : une butée d'arrêt aux deux
+techniques, où qu'il figure dans la liste) : une butée d'arrêt aux deux
 extrémités, un flasque d'extrémité après la dernière borne de chaque article, des ponts
 enfichables de la plus courte longueur qui convient (coupés s'ils sont plus longs, dents
 cassées aux bornes intermédiaires) – dans la nomenclature, le plan de bornes,
@@ -28,7 +28,7 @@ commutateur pour les accessoires automatiques.
 **Bornes à étages** : une borne à l'étage 2 ou supérieur se trouve sur le bloc de la
 borne qui la précède (un article par bloc, données techniques `Levels: 2`) ; le plan de
 bornes liste chaque étage, la disposition sur le rail et la nomenclature comptent les
-blocs, et la vérification signale plus d'étages que l'article n'en a. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
+blocs, et la vérification signale plus d'étages que l'article n'en a. Dans l'implantation, une borne d'un étage supérieur est câblée aux points de raccordement de son bloc, même avec une désignation propre. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
 `id`, l'id du symbole donné par `get_strip` ; un numéro de borne comme `3@2` dans la
 table des bornes, les propriétés, la fenêtre des borniers, `set_properties` ou le libellé
 de `place_symbol` / `update_symbol` ; le champ *Étage de borne* des propriétés ; ou le
@@ -73,7 +73,11 @@ raccordement de leur bloc (les articles n'ont pas de points par étage), et un f
 deux étages d'une désignation est traité comme un fil entre deux bornes du bornier. **Types de pont** :
 ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jumper`) et
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
-doivent rester sur un seul étage. Commandes :
+doivent rester sur un seul étage. **Pas de fil là où il y a un pont** : les bornes sur un pont (autre que
+filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une ligne entre deux
+d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
+ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
+un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

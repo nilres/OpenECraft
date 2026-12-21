@@ -17,7 +17,7 @@ technischen Daten `Terminal type: PE`, alle anderen deren Durchgangsklemmen-Arti
 **automatisches Zubehör**
 aus den technischen Daten der Klemmenartikel (`End bracket: …`, `End plate: …`,
 `Jumper: …` mit Brückenartikeln `Poles: n`; ein Endhalter-Artikel in der Artikelliste
-der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten): ein Endhalter an beiden Enden, ein
+der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten, wo er in der Liste auch steht): ein Endhalter an beiden Enden, ein
 Abschlussdeckel nach der letzten Klemme jedes Artikels, Steckbrücken der kürzesten
 passenden Länge (gekürzt, wenn länger, Zinken ausgebrochen bei Klemmen dazwischen) – in
 der Stückliste, im Klemmenplan, im Schaltschrankaufbau (2D / 3D) und in der Prüfung;
@@ -26,7 +26,7 @@ einen Schalter für das automatische Zubehör.
 **Etagenklemmen**: Eine Klemme auf Etage 2 oder höher sitzt auf dem Block der
 Klemme davor (ein Artikel je Block, technische Daten `Levels: 2`); der Klemmenplan
 listet jede Etage, der Aufbau auf der Schiene und die Stückliste zählen Blöcke,
-und die Prüfung meldet mehr Etagen, als der Artikel hat. Die Etage lässt sich auch am Klemmensymbol selbst setzen (`set_terminal` mit `id`, der
+und die Prüfung meldet mehr Etagen, als der Artikel hat. Im Aufbau wird eine Klemme auf einer oberen Etage an die Anschlusspunkte ihres Blocks verdrahtet, auch mit einer eigenen Bezeichnung. Die Etage lässt sich auch am Klemmensymbol selbst setzen (`set_terminal` mit `id`, der
 Symbol-Id aus `get_strip`; eine Klemmennummer wie `3@2` in der Tabelle der Klemmen, den
 Eigenschaften, dem Fenster Klemmenleisten, `set_properties` oder der Beschriftung von
 `place_symbol` / `update_symbol`; das Feld *Klemmenetage* der Eigenschaften; oder das
@@ -73,7 +73,12 @@ Klemmenleisten (Zubehör lässt sie, wie sie ist). Im Aufbauplan landen die ober
 Blocks (Artikel haben keine Punkte je Etage), und ein Draht zwischen zwei Etagen einer
 Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brückenarten**: Steckbrücken
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
-Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
+Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. **Keine
+Drähte, wo eine Brücke ist**: Klemmen an einer Brücke (außer einer Drahtbrücke), an einer
+Sammelschiene oder auf der Tragschiene sind schon verbunden; eine Linie zwischen zweien
+von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht verdrahtet,
+abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
+Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

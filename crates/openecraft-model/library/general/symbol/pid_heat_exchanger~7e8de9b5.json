@@ -1,0 +1,94 @@
+{
+  "id": "f09daf1615ce2f5c0fda10417b2e076b",
+  "name": "Heat exchanger",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_heat_exchanger",
+  "item": {
+    "name": "Heat exchanger",
+    "key": "pid_heat_exchanger",
+    "library": "",
+    "letter": "EP",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Process",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 4,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": 0},
+            {"x": -1.5, "y": -2},
+            {"x": 1.5, "y": 2},
+            {"x": 4, "y": 0}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 0},
+          "b": {"x": -8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "process",
+    "function_kind": "FluidComponent"
+  }
+}

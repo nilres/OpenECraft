@@ -64,6 +64,11 @@ Un dispositivo generado, o el que nombra el comando `refine_planned_device`, es 
 detalle de su dispositivo planificado: el dispositivo planificado conserva su ID, queda
 vinculado al dispositivo por ID (también tras renombrar el dispositivo) y le da su
 descripción y su artículo donde el dispositivo no los tiene.
+Los objetos de planificación son los tramos y, en un tramo, funciones, lazos, contenedores
+de planificación y planes de conexiones (`create_planning_object`; un objeto va en un tramo
+o en uno de sus contenedores, nunca en una función). Cada uno tiene un nivel de detalle
+(`set_planning_level`, 0 para el más grueso); la comprobación `preplanning` informa de un
+nivel por encima del ajuste `project.max_planning_level` (3 sin valor).
 
 ## Ingeniería unifilar / multifilar
 

@@ -26,8 +26,8 @@ fn parallel_core_routes_reach_connections_and_regenerated_cable_reports_without_
     assert_eq!(connections.len(),2);
     let by_core:std::collections::BTreeMap<_,_>=connections.iter().map(|c|(c.core.as_str(),c)).collect();
     assert_eq!(by_core.keys().copied().collect::<Vec<_>>(),["OG","WH"]);
-    assert_eq!(by_core["OG"].wires,[(0,8),(0,10),(0,9)]);
-    assert_eq!(by_core["WH"].wires,[(0,8),(0,11),(0,12),(0,13),(0,9)]);
+    assert_eq!(*by_core["OG"].wires,[(0,8),(0,10),(0,9)]);
+    assert_eq!(*by_core["WH"].wires,[(0,8),(0,11),(0,12),(0,13),(0,9)]);
     assert_eq!(by_core["OG"].color,"OG");assert_eq!(by_core["WH"].color,"WH");
     assert!(connections.iter().all(|c|c.route_traced && c.cable=="-W1"));
     // Two cores between the same connection points share the key; wires without a core are one connection.
@@ -42,5 +42,59 @@ fn parallel_core_routes_reach_connections_and_regenerated_cable_reports_without_
     let report=analysis.report(&prj,openecraft_core::model::ReportKind::CableConnections).unwrap();
     for core in ["OG","WH"] {
         assert!(report.rows.iter().any(|row|row[0]=="-W1" && row[4]==core && !row[3].is_empty() && !row[5].is_empty()));
+    }
+}
+
+/// The number of connections of a project.
+fn count(prj: &Project) -> usize {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    connections(prj, &nl, &open).len()
+}
+
+#[test]
+fn connections_of_the_demo_and_the_examples_stay_as_before_their_wires_were_shared() {
+    // Taken with the connections that cloned the wires of their net for each pair (before #1305's follow-up), when
+    // their values were also compared once (#1321): a change of the examples or of what connections() finds updates
+    // these numbers on purpose. Their values change with any field of a connection, so they are not pinned here.
+    let expected: &[(&str, usize)] = &[
+        ("demo", 34),
+        ("lamp_circuit", 5),
+        ("self_holding_relay", 15),
+        ("star_delta_starter", 53),
+        ("conveyor", 34),
+        ("pneumatic_press", 16),
+        ("pump_station", 50),
+        ("engineering_workflow", 36),
+        ("cabinet_lineup", 55),
+        ("electrical_room", 59),
+        ("pump_room", 59),
+        ("building_services", 363),
+        ("connector_handling", 59),
+        ("pv_transformer_metering", 162),
+        ("industrial_main_distribution", 276),
+        ("plant_buildings", 59),
+        ("office_building", 59),
+        ("office_installation_plans", 59),
+        ("mounting_planes", 15),
+        ("office_lighting", 0),
+        ("bench_project(60)", 1149),
+    ];
+    let mut all = vec![("demo", openecraft_core::sample::demo_project())];
+    all.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)())));
+    all.push(("bench_project(60)", openecraft_core::sample::bench_project(60, 1)));
+    let got: Vec<(&str, usize)> = all.iter().map(|(k, prj)| (*k, count(prj))).collect();
+    assert_eq!(got, expected, "{}", got.iter().map(|(k, n)| format!("(\"{k}\", {n}),\n")).collect::<String>());
+}
+
+#[test]
+fn connections_of_one_net_share_its_wire_list() {
+    let prj = openecraft_core::sample::bench_project(20, 1);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = connections(&prj, &nl, &open);
+    let untraced: Vec<_> = all.iter().filter(|c| !c.route_traced && !c.wires.is_empty()).collect();
+    let lists: std::collections::HashSet<*const (usize, u64)> = untraced.iter().map(|c| c.wires.as_ptr()).collect();
+    assert!(untraced.len() > 2 * lists.len(), "{} connections, {} lists", untraced.len(), lists.len());
+    for (x, y) in untraced.iter().zip(&untraced[1..]) {
+        assert_eq!(x.wires == y.wires, std::sync::Arc::ptr_eq(&x.wires, &y.wires), "equal lists are one");
     }
 }

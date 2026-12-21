@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Beskrivelse (sidemakroer
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
-Device connection box three-phase	Apparattilslutningsdåse trefaset
+Device box	Enhedsboks
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -316,6 +316,7 @@ Integration	Integration
 Internal (bottom)	Intern (nederst)
 Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
+Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
 Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
-Junction box with terminals	Samledåse med klemmer
-Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
@@ -370,6 +369,7 @@ Location (+)	Placering (+)
 Locked	Låst
 Locked by {}	Låst af {}
 Logo	Logo
+Loop	Sløjfe
 Loop impedance Zs (Ω)	Sløjfeimpedans Zs (Ω)
 Luminaires	Armaturer
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturer uden lysfordeling og uden lysstrøm forbliver mørke: {}
@@ -613,6 +613,7 @@ Press	Presse
 Previous page	Forrige side
 Price	Pris
 Price unit	Prisenhed
+Printing failed: {}	Udskrivningen mislykkedes: {}
 Privacy	Privatliv
 Problem	Problem
 Problems	Problemer
@@ -732,6 +733,7 @@ Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
 Segment	Afsnit
+Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste

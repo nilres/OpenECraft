@@ -1,15 +1,17 @@
 //! The standards of the project (roadmap 3.6): the ordered list that every lookup of a
 //! library item walks down to General, the lists of single kinds, pinned items and the
 //! items of the standards other than General (`openecraft_core::model::standards`). A
-//! standard holds the kinds of `standards::HELD` only; the commands refuse the others.
+//! standard holds the kinds of `standards::HELD` only; the commands refuse the others. Symbols
+//! (`standards::SHIPPED`) are listed and pinned too, but the standards other than General
+//! that draw them are shipped with the program: they cannot be copied or removed.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::standards::{Library, Standards, GENERAL, HELD, KINDS};
+use openecraft_core::model::standards::{Library, Standards, GENERAL, HELD, KINDS, SHIPPED};
 use openecraft_core::frame;
 use openecraft_core::model::Project;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct StandardsPlugin;
@@ -24,8 +26,8 @@ impl Plugin for StandardsPlugin {
     }
 }
 
-const KIND: &str = tr_const!("Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table");
-const KEY: &str = tr_const!("Key of the item: its name; project for the plot style table");
+const KIND: &str = tr_const!("Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol");
+const KEY: &str = tr_const!("Key of the item: its name; project for the plot style table; the key of a symbol");
 
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
@@ -81,10 +83,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_master(p, a)),
     },
     CtxSpec {
+        name: "set_library_follow",
+        help: tr_const!("Sets how the project follows the master library of General: offer lists its newer items in Synchronize library for the user to take; apply takes the items newer in the master without asking, as one undo step, when the project is opened and on Synchronize library (never a new item, one changed on both sides, a newer project copy or a pinned item)"),
+        params: &[param("mode", Kind::Str, tr_const!("offer or apply"))],
+        run: |c, a| c.edit(|p| set_follow(p, a)),
+    },
+    CtxSpec {
         name: "resolve_library_item",
         help: tr_const!("Shows which standard a key of a library item resolves from and which standards have it"),
         params: &[param("kind", Kind::Str, KIND), param("key", Kind::Str, KEY)],
         run: |c, a| resolve(c.project(), a),
+    },
+    CtxSpec {
+        name: "adopt_standard_keys",
+        help: tr_const!("Rewrites the old keys of national and NFPA symbols the pages place (gb_coil_km, ch_term, nfpa_no) to the keys they draw (coil, term, no) and puts their standard first in the list of symbols; refused for keys of several standards and when a symbol would be drawn otherwise"),
+        params: &[],
+        run: |c, _| c.edit(|p| p.adopt_standard_keys().map(|done| json!({ "rewritten": done, "standards": show(p) }))),
     },
 ];
 
@@ -96,16 +110,37 @@ fn show(prj: &Project) -> Value {
         "kinds": s.kinds.keys().map(|k| (k.clone(), json!(s.list(k)))).collect::<serde_json::Map<_, _>>(),
         "pins": s.pins,
         "masters": s.masters,
+        "followed": s.followed,
         "items": s.libraries.iter().map(|(name, lib)| (name.clone(), Value::Object(count(lib)))).collect::<serde_json::Map<_, _>>(),
     })
 }
 
+/// The kind `name` names: one of [`HELD`] or of [`SHIPPED`].
 fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
     let kind = a.req(name).trim();
-    if KINDS.contains(&kind) && !Standards::holds_kind(kind) {
-        return Err(tr_fmt!("A standard cannot hold {} yet: only {}", kind, HELD.join(", ")));
+    let listed = || HELD.iter().chain(&SHIPPED).copied().collect::<Vec<_>>().join(", ");
+    if KINDS.contains(&kind) && !Standards::lists_kind(kind) {
+        return Err(tr_fmt!("A standard cannot hold {} yet: only {}", kind, listed()));
     }
-    HELD.iter().copied().find(|k| *k == kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of library item: {} (one of {})", kind, HELD.join(", "))))
+    HELD.iter().chain(&SHIPPED).copied().find(|k| *k == kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of library item: {} (one of {})", kind, listed())))
+}
+
+/// The kind `name` names, of the ones a standard of the project holds ([`HELD`]): the
+/// symbols of the standards are shipped with the program.
+fn held_kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
+    let kind = kind_of(a, name)?;
+    if SHIPPED.contains(&kind) {
+        return Err(tr_fmt!("The standards draw the symbols shipped with the program, which cannot be copied into a standard or removed from it: pin a symbol to a standard or change the list instead"));
+    }
+    Ok(kind)
+}
+
+/// Whether the standard `standard` has the item `key` of `kind`: a shipped drawing of a symbol.
+fn has(prj: &Project, kind: &str, key: &str, standard: &str) -> bool {
+    match SHIPPED.contains(&kind) {
+        true => openecraft_core::symbols::drawing(standard, key).is_some(),
+        false => prj.shelf(standard).is_some_and(|s| s.has(kind, key)),
+    }
 }
 
 fn standard_of(text: &str) -> Result<String, String> {
@@ -170,9 +205,26 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn set_master(prj: &mut Project, a: &Args) -> Result<Value, String> {
     match a.req("folder").trim() {
-        "" => prj.standards.masters.remove(GENERAL),
+        "" => {
+            prj.standards.followed.remove(GENERAL);
+            prj.standards.masters.remove(GENERAL)
+        }
         folder => prj.standards.masters.insert(GENERAL.to_string(), folder.to_string()),
     };
+    Ok(show(prj))
+}
+
+fn set_follow(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    match a.req("mode").trim() {
+        "offer" => {
+            prj.standards.followed.remove(GENERAL);
+        }
+        "apply" if prj.standards.master(GENERAL).is_none() => return Err(tr("The project has no master library to follow: set it first (set_library_master)").to_string()),
+        "apply" => {
+            prj.standards.followed.insert(GENERAL.to_string());
+        }
+        other => return Err(tr_fmt!("Unknown mode {}: offer or apply", other)),
+    }
     Ok(show(prj))
 }
 
@@ -202,7 +254,7 @@ fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if !list.contains(&standard.as_str()) {
         return Err(tr_fmt!("The standard {} is not in the list of {}: {}", standard, kind, list.join(", ")));
     }
-    if !prj.shelf(&standard).is_some_and(|s| s.has(kind, &key)) {
+    if !has(prj, kind, &key, &standard) {
         return Err(tr_fmt!("The standard {} has no {} {}", standard, kind, key));
     }
     prj.standards.pins.entry(kind.to_string()).or_default().insert(key, standard);
@@ -255,7 +307,7 @@ fn other_standard(a: &Args) -> Result<String, String> {
 }
 
 fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let kind = kind_of(a, "kind")?;
+    let kind = held_kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
     // Only into a standard of the kind's list: one no list names would hold it unused.
@@ -273,7 +325,7 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let kind = kind_of(a, "kind")?;
+    let kind = held_kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
     let before = found_frames(prj);
@@ -294,9 +346,12 @@ fn resolve(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn resolve_of(prj: &Project, kind: &str, key: &str) -> Result<Value, String> {
-    let at = prj.resolve(kind, key);
+    let at = if SHIPPED.contains(&kind) { prj.symbol_standard(key) } else { prj.resolve(kind, key) };
     let list = prj.standards.list(kind);
-    let have: Vec<&str> = list.iter().copied().filter(|s| prj.shelf(s).is_some_and(|shelf| shelf.has(kind, key))).collect();
+    let have: Vec<&str> = match SHIPPED.contains(&kind) {
+        true => openecraft_core::symbols::standards_of(key),
+        false => list.iter().copied().filter(|s| has(prj, kind, key, s)).collect(),
+    };
     Ok(json!({
         "kind": kind,
         "key": key,

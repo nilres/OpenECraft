@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Beschrijving (paginamacr
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
-Device connection box three-phase	Apparaataansluitdoos driefasig
+Device box	Apparaatbox
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -316,6 +316,7 @@ Integration	Integratie
 Internal (bottom)	Intern (onder)
 Internal separation	Interne scheiding
 Interruption point	Onderbrekingspunt
+Invalid segment name: {}	Ongeldige segmentnaam: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
 Item ids (default: the whole page as a page macro)	Element-id's (standaard: de hele pagina als paginamacro)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
 Join the Discord server	Word lid van de Discord-server
 Jumper	Brug
-Junction box with terminals	Aftakdoos met klemmen
-Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
@@ -370,6 +369,7 @@ Location (+)	Plaats (+)
 Locked	Vergrendeld
 Locked by {}	Vergrendeld door {}
 Logo	Logo
+Loop	Lus
 Loop impedance Zs (Ω)	Lusimpedantie Zs (Ω)
 Luminaires	Armaturen
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturen zonder lichtverdeling en zonder lichtstroom blijven donker: {}
@@ -613,6 +613,7 @@ Press	Pers
 Previous page	Vorige pagina
 Price	Prijs
 Price unit	Prijseenheid
+Printing failed: {}	Afdrukken mislukt: {}
 Privacy	Privacy
 Problem	Probleem
 Problems	Problemen
@@ -732,6 +733,7 @@ Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
 Segment	Segment
+Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
 Selection list	Keuzelijst

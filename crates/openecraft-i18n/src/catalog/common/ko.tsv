@@ -172,7 +172,7 @@ Description (page macros: default the page description)	설명(페이지 매크�
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
-Device connection box three-phase	3상 기기 연결 박스
+Device box	장치 박스
 Device connection point	장치 연결 지점
 Device description	장치 설명
 Device tag	장치 태그
@@ -310,6 +310,7 @@ Insulation test voltage (V)	절연 시험 전압 (V)
 Integration	통합
 Internal (bottom)	내부(아래)
 Interruption point	중단점
+Invalid segment name: {}	잘못된 세그먼트 이름: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	이 이름들의 소유자와 제휴하지 않았으며 그들의 승인이나 후원을 받지 않았습니다.
 Italic	기울임꼴
 Item ids (default: the whole page as a page macro)	항목 ID(기본값: 페이지 전체를 페이지 매크로로)
@@ -317,8 +318,6 @@ Its MPP tracker (input), from 1	해당 MPP 트래커 (입력), 1부터
 Job	작업
 Join the Discord server	Discord 서버 참여
 Jumper	점퍼
-Junction box with terminals	단자가 있는 정션 박스
-Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
@@ -364,6 +363,7 @@ Location (+)	위치 (+)
 Locked	잠김
 Locked by {}	{}이(가) 잠금
 Logo	로고
+Loop	루프
 Loop impedance Zs (Ω)	루프 임피던스 Zs (Ω)
 Luminaires	조명기구
 Luminaires without a light distribution and without a luminous flux stay dark: {}	배광과 광속이 없는 조명기구는 꺼져 있습니다: {}
@@ -607,6 +607,7 @@ Press	프레스
 Previous page	이전 페이지
 Price	가격
 Price unit	가격 단위
+Printing failed: {}	인쇄 실패: {}
 Privacy	개인정보 보호
 Problem	문제
 Problems	문제
@@ -725,6 +726,7 @@ Search parts	부품 검색
 Searching…	검색 중…
 Section	구역
 Segment	구간
+Segment {} already exists	세그먼트 {}이(가) 이미 있습니다
 Select	선택
 Select a part in the tree or create a new one.	트리에서 부품을 선택하거나 새 부품을 만드세요.
 Selection list	선택 목록

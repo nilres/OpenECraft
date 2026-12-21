@@ -498,7 +498,8 @@ impl Macro {
             .flat_map(|clip| {
                 clip.symbols
                     .iter()
-                    .flat_map(|s| s.values.keys())
+                    // The keys of the fields of a symbol are built in.
+                    .flat_map(|s| s.values.rest().keys())
                     .chain(clip.devices.values().flat_map(|d| d.values.keys()))
                     .chain(clip.cables.iter().flat_map(|c| c.values.keys()))
                     .chain(clip.regions.iter().flat_map(|r| r.values.keys()))

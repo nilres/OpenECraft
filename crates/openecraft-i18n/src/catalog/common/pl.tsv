@@ -177,7 +177,7 @@ Description (page macros: default the page description)	Opis (makra stron: domy�
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
-Device connection box three-phase	Puszka przyłączeniowa urządzenia trójfazowa
+Device box	Skrzynka urządzenia
 Device connection point	Punkt przyłączeniowy urządzenia
 Device description	Opis urządzenia
 Device tag	Oznaczenie urządzenia
@@ -320,6 +320,7 @@ Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
 Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
+Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
 Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
@@ -327,8 +328,6 @@ Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
 Join the Discord server	Dołącz do serwera Discord
 Jumper	Mostek
-Junction box with terminals	Puszka rozgałęźna z zaciskami
-Junction box with terminals three-phase	Puszka rozgałęźna z zaciskami trójfazowa
 Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
@@ -374,6 +373,7 @@ Location (+)	Miejsce montażu (+)
 Locked	Zablokowana
 Locked by {}	Zablokowane przez {}
 Logo	Logo
+Loop	Pętla
 Loop impedance Zs (Ω)	Impedancja pętli zwarcia Zs (Ω)
 Luminaires	Oprawy
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Oprawy bez rozsyłu światła i bez strumienia świetlnego pozostają ciemne: {}
@@ -617,6 +617,7 @@ Press	Prasa
 Previous page	Poprzednia strona
 Price	Cena
 Price unit	Jednostka ceny
+Printing failed: {}	Drukowanie nie powiodło się: {}
 Privacy	Prywatność
 Problem	Problem
 Problems	Problemy
@@ -736,6 +737,7 @@ Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
 Segment	Odcinek
+Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru

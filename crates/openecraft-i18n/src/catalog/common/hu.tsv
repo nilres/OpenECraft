@@ -177,7 +177,7 @@ Description (page macros: default the page description)	Leírás (oldalmakrók: 
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
-Device connection box three-phase	Háromfázisú készülékcsatlakozó doboz
+Device box	Eszközdoboz
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -318,6 +318,7 @@ Integration	Integráció
 Internal (bottom)	Belső (alul)
 Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
+Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
 Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
@@ -325,8 +326,6 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
-Junction box with terminals	Kötődoboz kapcsokkal
-Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
@@ -372,6 +371,7 @@ Location (+)	Szerelési hely (+)
 Locked	Zárolt
 Locked by {}	Zárolta: {}
 Logo	Logó
+Loop	Kör
 Loop impedance Zs (Ω)	Hurokimpedancia Zs (Ω)
 Luminaires	Lámpatestek
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Fényeloszlás és fényáram nélküli lámpatestek sötétek maradnak: {}
@@ -615,6 +615,7 @@ Press	Prés
 Previous page	Előző oldal
 Price	Ár
 Price unit	Áregység
+Printing failed: {}	A nyomtatás sikertelen: {}
 Privacy	Adatvédelem
 Problem	Probléma
 Problems	Problémák
@@ -734,6 +735,7 @@ Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
 Segment	Szakasz
+Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista

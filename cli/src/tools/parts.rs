@@ -829,7 +829,7 @@ fn eplan_symbols(project: &mut openecraft_core::model::Project, path: &std::path
         }
     }
     if !numbers.is_empty() {
-        openecraft_core::parts::link_unassigned_plc_parts(project, &openecraft_core::parts::PartsDb { parts: Vec::new() }, None);
+        openecraft_core::parts::link_unassigned_plc_parts(project, &openecraft_core::parts::PartsDb::new(Vec::new()), None);
         project.refresh_rail_mounts();
     }
     let report = variant_report(project, &variants);

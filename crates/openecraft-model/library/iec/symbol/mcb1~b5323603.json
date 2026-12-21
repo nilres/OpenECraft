@@ -1,0 +1,149 @@
+{
+  "id": "576c8d166a2e84af507f8799aae34808",
+  "name": "Motor protection switch 1-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "mcb1",
+  "item": {
+    "name": "Motor protection switch 1-pole",
+    "key": "mcb1",
+    "library": "",
+    "letter": "Q",
+    "class": "motor_protection",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -2.7},
+          "b": {"x": 0.7, "y": -1.3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -1.3},
+          "b": {"x": 0.7, "y": -2.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": -0.9, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -14, "y": -1.5},
+            {"x": -5, "y": -1.5},
+            {"x": -5, "y": 1.5},
+            {"x": -14, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5.5, "y": 0},
+            {"x": -6.5, "y": 0},
+            {"x": -6.5, "y": -1.2},
+            {"x": -7.7, "y": -1.2},
+            {"x": -7.7, "y": 0},
+            {"x": -8.5, "y": 0}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -11.5, "y": 0},
+          "text": "I>",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -9.5, "y": -1.5},
+          "b": {"x": -9.5, "y": -4},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -11, "y": -7},
+            {"x": -8, "y": -7},
+            {"x": -8, "y": -4},
+            {"x": -11, "y": -4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -9.5, "y": -7},
+          "b": {"x": -9.5, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -11, "y": -5.5},
+          "b": {"x": -8, "y": -5.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "MotorProtection"
+  }
+}

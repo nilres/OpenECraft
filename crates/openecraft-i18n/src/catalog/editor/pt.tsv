@@ -468,6 +468,7 @@ Choose file…	Escolher arquivo…
 Choose image…	Escolher imagem…
 Choose pages	Escolher páginas
 Choose the building.	Escolha o edifício.
+Choose the symbol to draw instead	Escolha o símbolo a desenhar no lugar
 Chooses the pages whose structure starts with this	Escolhe as páginas cuja estrutura começa com isto
 Circle	Círculo
 Circuits of a generic manifold	Circuitos de um coletor genérico
@@ -784,7 +785,6 @@ Deselect	Desmarcar
 Designation side	Lado da designação
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Destination: each end shows the connection point at the other end	Destino: cada extremidade mostra o ponto de conexão da outra extremidade
-Device box	Caixa de dispositivo
 Device description (GSDML, ESI)	Descrição de dispositivo (GSDML, ESI)
 Device descriptions	Descrições de dispositivo
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Descrições de dispositivos PROFINET (GSDML) e EtherCAT (ESI)
@@ -1536,7 +1536,6 @@ Logo on the cover page	Logotipo na capa
 Longer values are drawn smaller (0 = no limit)	Valores mais longos são desenhados menores (0 = sem limite)
 Looking for updates…	Procurando atualizações…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Procura uma nova versão do OpenECraft no GitHub; Configurações › Atualizações decide se ela é instalada em segundo plano
-Loop	Malha
 Lower edge	Borda inferior
 Lowered	Abaixada
 Lowest fault current	Menor corrente de falta
@@ -1967,7 +1966,7 @@ Opens	Abertura
 Opens its properties (in the 3D view: turns the view to it)	Abre suas propriedades (na vista 3D: gira a vista para ele)
 Opens the downloaded disk image: drag OpenECraft into Applications	Abre a imagem de disco baixada: arraste o OpenECraft para Aplicativos
 Opens the page of the release	Abre a página da versão
-Opens the pages for printing in the browser with its print dialog	Abre as páginas para impressão no navegador com a caixa de diálogo de impressão dele
+Opens the print dialog of the system with the pages; in the browser, the browser's	Abre a caixa de diálogo de impressão do sistema com as páginas; no navegador, a do navegador
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Abre o arquivo de projeto de outro programa, como o Elektroplanung (.epr), como um novo projeto
 Open…	Abrir…
 Operate	Acionar
@@ -2207,7 +2206,6 @@ Print all pages…	Imprimir todas as páginas…
 Print current page…	Imprimir a página atual…
 Printed	Impresso
 Printing and export	Impressão e exportação
-Printing failed: {}	Falha na impressão: {}
 Priority	Prioridade
 Production	Produção
 Production wire list and bill of materials	Lista de fios de produção e lista de materiais
@@ -3743,6 +3741,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} de {} fios
 {} of {} wires assigned to cores of {}	{} de {} fios atribuídos às veias de {}
 {} of {} wires numbered	{} de {} fios numerados
+{} on generated pages were left as they are	{} em páginas geradas foram mantidas como estão
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} options switched	{} opções comutadas

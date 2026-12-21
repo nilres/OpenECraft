@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Descrição (macros de p
 Designation	Designação
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (gerador fotovoltaico) ao qual os módulos pertencem; suas peças então os contam na lista de materiais
-Device connection box three-phase	Caixa de ligação de aparelho trifásica
+Device box	Caixa de dispositivo
 Device connection point	Ponto de conexão do dispositivo
 Device description	Descrição de dispositivo
 Device tag	Identificador de dispositivo
@@ -316,6 +316,7 @@ Integration	Integração
 Internal (bottom)	Interno (embaixo)
 Internal separation	Separação interna
 Interruption point	Ponto de interrupção
+Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
 Item ids (default: the whole page as a page macro)	IDs dos itens (padrão: a página inteira como macro de página)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	O seu rastreador MPP (entrada), a partir de 1
 Job	Ordem de serviço
 Join the Discord server	Entrar no servidor Discord
 Jumper	Ponte
-Junction box with terminals	Caixa de derivação com bornes
-Junction box with terminals three-phase	Caixa de derivação com bornes trifásica
 Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
@@ -370,6 +369,7 @@ Location (+)	Localização (+)
 Locked	Bloqueada
 Locked by {}	Bloqueado por {}
 Logo	Logotipo
+Loop	Malha
 Loop impedance Zs (Ω)	Impedância de laço Zs (Ω)
 Luminaires	Luminárias
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Luminárias sem distribuição luminosa e sem fluxo luminoso permanecem apagadas: {}
@@ -613,6 +613,7 @@ Press	Prensa
 Previous page	Página anterior
 Price	Preço
 Price unit	Unidade de preço
+Printing failed: {}	Falha na impressão: {}
 Privacy	Privacidade
 Problem	Problema
 Problems	Problemas
@@ -732,6 +733,7 @@ Search parts	Pesquisar peças
 Searching…	Pesquisando…
 Section	Seção
 Segment	Trecho
+Segment {} already exists	O segmento {} já existe
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
 Selection list	Lista de seleção

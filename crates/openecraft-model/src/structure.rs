@@ -29,6 +29,7 @@ use crate::sort_key;
 use std::collections::{BTreeMap, BTreeSet};
 pub use page_name::PageNameError;
 
+pub mod notation;
 pub mod page_name;
 pub mod segments;
 pub mod tag_fields;
@@ -300,8 +301,10 @@ pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
 /// part, else its part number; None without a part.
 pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
     let number = &prj.devices.get(tag)?.parts.first()?.number;
-    let part = prj.parts.iter().find(|p| p.number == *number);
-    let ty = part.map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
+    // A variant takes the type number of its base (roadmap 2.22).
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let part = find(number).map(|p| openecraft_parts::variant::resolve(p, &find));
+    let ty = part.as_ref().map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
     (!ty.trim().is_empty()).then(|| format!("%{}", ty.trim()))
 }
 
@@ -981,8 +984,8 @@ impl Structures {
         serde_json::from_str(text).map_err(|e| tr_fmt!("Not a structure template: {}", e))
     }
 
-    /// Takes the aspects, the page tree and the page numbering of a template file
-    /// (those it sets), adds its identifiers and codes (descriptions of defined ones
+    /// Takes the aspects, the page tree, the page numbering and a notation that passes
+    /// [`notation::check`] of a template file (those it sets), adds its identifiers and codes (descriptions of defined ones
     /// stay) and work areas. Returns the number of identifiers and codes added.
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
@@ -993,6 +996,9 @@ impl Structures {
         }
         if !other.page_numbers.is_default() {
             self.page_numbers = other.page_numbers;
+        }
+        if !other.notation.is_empty() && notation::check(&other.notation).is_ok() {
+            self.notation = other.notation.clone();
         }
         let mut n = 0;
         for p in &other.page_aspects {
