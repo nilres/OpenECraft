@@ -54,7 +54,6 @@ use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeMap, SerializeStruct};
 use serde::{Deserialize, Serialize, Serializer};
 use serde_json::value::RawValue;
-use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -979,48 +978,58 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
         }
     }
     // The values of the objects are rows again; the rest is added as it is.
-    let objects = project.remove(ROWS).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
-    let rest = project.remove(ROWS_REST).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
-    let indexed = indexed.map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
+    let objects = project.remove(ROWS);
+    let rest = project.remove(ROWS_REST);
     if objects.is_some() || rest.is_some() || indexed.is_some() {
-        let mut rows = objects.map(rows_of_objects).unwrap_or_default();
-        rows.extend(indexed.into_iter().flatten().chain(rest.into_iter().flatten()));
+        let mut rows = objects.map(|raw| rows_of_objects(&raw)).transpose().map_err(unwritable)?.unwrap_or_default();
+        for raw in indexed.iter().chain(&rest) {
+            rows.extend(serde_json::from_str::<Vec<&RawValue>>(raw.get()).map_err(unwritable)?.into_iter().map(RawValue::to_owned));
+        }
         project.insert(ROWS.into(), raw(&rows));
     }
     Ok(())
 }
 
 /// The records of the property rows `rows` (as `PropRows` writes them) as a record per object
-/// ([`ROWS`]) and the rows that are none ([`ROWS_REST`]).
-fn rows_by_object(rows: &RawValue) -> Result<(Vec<Value>, Vec<Value>), serde_json::Error> {
+/// ([`ROWS`]) and the rows that are none ([`ROWS_REST`]). The values are taken over as their
+/// text: a project has many rows.
+fn rows_by_object(rows: &RawValue) -> Result<(Vec<Box<RawValue>>, Vec<Box<RawValue>>), serde_json::Error> {
     use crate::model::properties::PropId;
-    let list: Vec<Value> = serde_json::from_str(rows.get())?;
-    let mut objects: BTreeMap<u64, Vec<(PropId, u16, Value)>> = BTreeMap::new();
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Row<'a> {
+        object: u64,
+        prop: PropId,
+        #[serde(default)]
+        index: u16,
+        #[serde(borrow)]
+        value: &'a RawValue,
+    }
+    let list: Vec<&RawValue> = serde_json::from_str(rows.get())?;
+    let mut objects: BTreeMap<u64, Vec<(PropId, u16, &RawValue)>> = BTreeMap::new();
     let mut rest = Vec::new();
     for record in list {
-        let Some(fields) = record.as_object().filter(|f| f.keys().all(|k| matches!(k.as_str(), "object" | "prop" | "index" | "value"))) else {
-            rest.push(record);
-            continue;
-        };
-        let object = fields.get("object").and_then(Value::as_u64).filter(|id| keyed(*id));
-        let prop = fields.get("prop").and_then(|p| serde_json::from_value::<PropId>(p.clone()).ok()).filter(|p| !p.is_none());
-        let index = match fields.get("index") {
-            None => Some(0),
-            Some(i) => i.as_u64().and_then(|i| u16::try_from(i).ok()),
-        };
-        match (object, prop, index, fields.get("value")) {
-            (Some(object), Some(prop), Some(index), Some(value)) => objects.entry(object).or_default().push((prop, index, value.clone())),
-            _ => rest.push(record),
+        match serde_json::from_str::<Row>(record.get()) {
+            Ok(row) if keyed(row.object) && !row.prop.is_none() => objects.entry(row.object).or_default().push((row.prop, row.index, row.value)),
+            _ => rest.push(record.to_owned()),
         }
     }
     let objects = objects
         .into_iter()
         .map(|(object, mut values)| {
             values.sort_by_key(|(prop, index, _)| (*prop, *index));
-            let values: serde_json::Map<String, Value> = values.into_iter().map(|(prop, index, value)| (value_key(prop, index), value)).collect();
-            serde_json::json!({ "id": object, "values": values })
+            let mut text = format!("{{\"id\":{object},\"values\":{{");
+            for (at, (prop, index, value)) in values.into_iter().enumerate() {
+                if at > 0 {
+                    text.push(',');
+                }
+                text.push_str(&format!("\"{}\":", value_key(prop, index)));
+                text.push_str(value.get());
+            }
+            text.push_str("}}");
+            RawValue::from_string(text)
         })
-        .collect();
+        .collect::<Result<_, _>>()?;
     Ok((objects, rest))
 }
 
@@ -1031,35 +1040,36 @@ fn value_key(prop: crate::model::properties::PropId, index: u16) -> String {
 
 /// The rows of the records per object of the split files ([`rows_by_object`]); a value whose key
 /// is no property id is kept under that key, so nothing is lost.
-fn rows_of_objects(objects: Vec<Value>) -> Vec<Value> {
+fn rows_of_objects(objects: &RawValue) -> Result<Vec<Box<RawValue>>, serde_json::Error> {
+    #[derive(Deserialize)]
+    struct Object<'a> {
+        #[serde(borrow)]
+        id: &'a RawValue,
+        #[serde(borrow)]
+        values: BTreeMap<String, &'a RawValue>,
+    }
+    let list: Vec<&RawValue> = serde_json::from_str(objects.get())?;
     let mut rows = Vec::new();
-    for record in objects {
-        let (Some(object), Some(values)) = (record.get("id").cloned(), record.get("values").and_then(Value::as_object)) else {
-            rows.push(record);
+    for record in list {
+        let Ok(object) = serde_json::from_str::<Object>(record.get()) else {
+            rows.push(record.to_owned());
             continue;
         };
-        for (key, value) in values {
+        for (key, value) in object.values {
             let (prop, index) = match key.strip_suffix(']').and_then(|k| k.split_once('[')) {
                 Some((prop, index)) => (prop, index.parse::<u16>().ok()),
                 None => (key.as_str(), Some(0)),
             };
-            let mut row = serde_json::Map::new();
-            match index {
-                Some(0) => {}
-                Some(index) => {
-                    row.insert("index".into(), index.into());
-                }
-                None => {
-                    row.insert("key".into(), key.clone().into());
-                }
-            }
-            row.insert("object".into(), object.clone());
-            row.insert("prop".into(), prop.into());
-            row.insert("value".into(), value.clone());
-            rows.push(Value::Object(row));
+            let at = match index {
+                Some(0) => String::new(),
+                Some(index) => format!("\"index\":{index},"),
+                None => format!("\"key\":{},", serde_json::to_string(&key)?),
+            };
+            let row = format!("{{{at}\"object\":{},\"prop\":{},\"value\":{}}}", object.id.get(), serde_json::to_string(prop)?, value.get());
+            rows.push(RawValue::from_string(row)?);
         }
     }
-    rows
+    Ok(rows)
 }
 
 /// The index `content` when its files can be taken one by one (the open cache, plan 3.27,
