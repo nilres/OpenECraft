@@ -36,3 +36,18 @@ fn conditions() {
     assert!(holds("missing", Op::Empty, "") && !holds("missing", Op::NotEmpty, ""));
     assert!(!holds("missing", Op::AtLeast, "1"));
 }
+
+#[test]
+fn enclosures_are_items_with_their_size_and_grid() {
+    use crate::model::panel::{Enclosure, EnclosureKind};
+    let mut prj = Project::default();
+    prj.grid.operator = "de-avacon".into();
+    prj.layout.enclosures.push(Enclosure { name: "+F1".into(), width: 800.0, height: 1100.0, depth: 210.0, ..Default::default() });
+    prj.layout.enclosures.push(Enclosure { name: "Kitchen".into(), kind: EnclosureKind::Room, ..Default::default() });
+    let items = items(&prj, &[], Scope::Enclosure);
+    assert_eq!(items.iter().map(|i| i.label.as_str()).collect::<Vec<_>>(), ["+F1"]);
+    let it = &items[0];
+    assert_eq!([it.get("height"), it.get("meter_places"), it.get("apz"), it.get("mountings"), it.get("grid_operator")], ["1100", "0", "no", "", "de-avacon"]);
+    let check = Check::new(Scope::Enclosure, &[], ("height", Op::AtLeast, "1400"), Level::Warning, "Tall enough");
+    assert!(!check.require.holds(it));
+}
