@@ -9,14 +9,19 @@
 //!
 //! The attached files of a part are also written beside it (`files/<prefix>/<rest>/<name>`, as
 //! in every parts folder), so that a folder holds whole parts. The database keeps every file as
-//! well and serves them by their id: a file changed or removed in the folder by another program
-//! loses nothing.
+//! well and serves them by their id: a file removed in the folder by another program loses
+//! nothing and stays attached, one it replaced becomes the current file ([`take_in`]), the old one
+//! that of the history.
+//!
+//! Changes other programs make are read at start ([`FolderBackend::refresh`]) and, while the server
+//! runs, by the looks of [`super::outside`] ([`FolderBackend::take`]).
 //!
 //! An existing database with parts is copied into parts folders once ([`attach`]): every part is
 //! written, read back and compared before the server uses the folders. The parts stay in the
 //! database (so an older server still finds them; a part deleted or removed later is deleted
 //! there too); a copy that fails leaves the server on the database and logs why.
 
+use super::outside::{self, Content, Group, Seen};
 use super::{model_flags, search_text, slim, Backend, Change, Compaction, Snapshot, StoredFile, Trimmed, HistoryLimit, HAS_3D};
 use crate::auth::{sha256_hex, Account};
 use openecraft_core::fsys::{FileSystem, Native};
@@ -55,8 +60,8 @@ struct Marker {
 
 /// The `catalog.json` of a folder, as a bundled catalog has it.
 #[derive(Serialize, Deserialize)]
-struct CatalogFile {
-    catalog: Catalog,
+pub(super) struct CatalogFile {
+    pub(super) catalog: Catalog,
     #[serde(default)]
     part_links: Vec<serde_json::Value>,
 }
@@ -171,6 +176,47 @@ fn mirrored(attachments: &[Attachment]) -> Vec<&Attachment> {
     attachments.iter().filter(|a| !a.id.starts_with(&format!("{FILES}/")) && safe_name(&a.name) == a.name && taken.insert(a.name.to_lowercase())).collect()
 }
 
+/// `part` read from the file `parts/<stem>.json` of the parts folder `dir`, with the files another
+/// program put beside it, or replaced, taken in: named by the hash of their content, as every file
+/// of the server, and given back to be stored. A file larger than the server takes in a request is
+/// left out. Fails when a file cannot be read now.
+pub(super) fn take_in(dir: &Path, stem: &str, mut part: Part) -> io::Result<(Part, Vec<StoredFile>)> {
+    let prefix = format!("{FILES}/");
+    let own: HashSet<String> = mirrored(&part.attachments).into_iter().map(|a| a.name.clone()).collect();
+    let mut files = Vec::new();
+    let mut kept = Vec::new();
+    for mut a in std::mem::take(&mut part.attachments) {
+        let dropped = a.id.starts_with(&prefix);
+        let path = dir.join(&prefix).join(stem).join(&a.name);
+        let len = if dropped || own.contains(&a.name) { outside::mark(&path)?.map(|m| m.len) } else { None };
+        let junk = dropped && a.name.split('/').any(outside::junk);
+        let Some(len) = len.filter(|_| !junk) else {
+            // One of the server that is gone from the folder: the database has it.
+            if !dropped {
+                kept.push(a);
+            }
+            continue;
+        };
+        if len > openecraft_parts::api::MAX_BODY as u64 {
+            log::warn!("{} is larger than the server takes: not attached", path.display());
+            if !dropped {
+                kept.push(a);
+            }
+            continue;
+        }
+        let data = FS.read(&path)?;
+        let id = sha256_hex(&data);
+        if a.id != id {
+            a.id = id;
+            a.size = data.len() as u64;
+            files.push(StoredFile { id: a.id.clone(), name: a.name.clone(), data });
+        }
+        kept.push(a);
+    }
+    part.attachments = kept;
+    Ok((part, files))
+}
+
 /// The folder of the attached files of a part in its parts folder (`files/SIE/3RT2015-1BB41`).
 fn files_of(number: &str) -> String {
     format!("{FILES}/{}", part_file::stem(number))
@@ -221,6 +267,12 @@ pub struct FolderBackend {
     gone: Vec<String>,
     /// The catalogs by their folder.
     catalogs: BTreeMap<String, Catalog>,
+    /// The files of the folders as the server last read or wrote them ([`outside`]).
+    seen: Seen,
+    /// The other files that hold a part of the index, by its number ([`FolderBackend::take`]).
+    twice: HashMap<String, Vec<String>>,
+    /// The parts the last [`FolderBackend::take`] dropped from the index.
+    undo: Vec<(String, Loc)>,
 }
 
 impl FolderBackend {
@@ -228,7 +280,7 @@ impl FolderBackend {
     /// indexes up to date.
     pub fn open(inner: Box<dyn Backend>, dir: &Path) -> io::Result<FolderBackend> {
         let (parts, catalogs, pending, gone) = scan(dir)?;
-        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending: pending.into_iter().collect(), gone, catalogs };
+        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending: pending.into_iter().collect(), gone, catalogs, seen: Seen::new(), twice: HashMap::new(), undo: Vec::new() };
         backend.relist();
         Ok(backend)
     }
@@ -253,24 +305,26 @@ impl FolderBackend {
         part
     }
 
-    /// `part` of the parts folder `folder` with the files of its folder that no attachment of the
-    /// server names (another program put them there) taken in: named by the hash of their
-    /// content, as every file of the server, and given back to be stored.
-    fn take_in(&self, folder: &str, mut part: Part) -> (Part, Vec<StoredFile>) {
-        let mut files = Vec::new();
-        let prefix = format!("{FILES}/");
-        for a in part.attachments.iter_mut().filter(|a| a.id.starts_with(&prefix)) {
-            match FS.read(&self.dir.join(folder).join(&a.id)) {
-                Ok(data) => {
-                    a.id = sha256_hex(&data);
-                    a.size = data.len() as u64;
+    /// The files of `part` that the database lacks although its attachments name them (a part file
+    /// another server wrote, with its files beside it), from the parts folder `folder`.
+    fn missing_files(&self, folder: &str, part: &Part, files: &mut Vec<StoredFile>) -> io::Result<()> {
+        let known: HashSet<String> = self.parts.get(&part.number).map(|l| l.part.attachments.iter().map(|a| a.id.clone()).collect()).unwrap_or_default();
+        for a in mirrored(&part.attachments) {
+            if known.contains(&a.id) || files.iter().any(|f| f.id == a.id) || self.inner.file(&a.id)?.is_some() {
+                continue;
+            }
+            if let Ok(data) = FS.read(&self.dir.join(folder).join(files_of(&part.number)).join(&a.name)) {
+                if sha256_hex(&data) == a.id {
                     files.push(StoredFile { id: a.id.clone(), name: a.name.clone(), data });
                 }
-                Err(e) => log::warn!("{folder}/{}: {e}", a.id),
             }
         }
-        part.attachments.retain(|a| !a.id.starts_with(&prefix));
-        (part, files)
+        Ok(())
+    }
+
+    /// The part as the server last stored it, none when it was deleted or never stored.
+    fn last(&self, number: &str) -> io::Result<Option<Part>> {
+        Ok(self.inner.history(number)?.into_iter().next().filter(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)).and_then(|s| s.part))
     }
 
     /// Writes the attached files of every part beside it that are not there yet (a server of an
@@ -308,6 +362,8 @@ impl FolderBackend {
     /// the server last wrote them, and the catalogs. A file whose part is the one of the newest
     /// history entry of its number is the server's own (written before a stop).
     pub fn refresh(&mut self) -> io::Result<Vec<Outside>> {
+        // Listed before the files are read: what changes meanwhile is found by the next look.
+        self.seen = outside::list(&self.dir)?;
         // A file read anew now is one the server wrote since it opened, or another program
         // changed: the hash the server noted tells them apart.
         let (parts, catalogs, _, mut gone) = scan(&self.dir)?;
@@ -320,16 +376,18 @@ impl FolderBackend {
             if old.is_some_and(|old| old.hash == loc.hash && old.folder == loc.folder) && !pending.contains_key(number) {
                 continue;
             }
+            let mut placed = false;
             let (part, files) = match parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "") {
                 Some(part) => {
-                    let (part, files) = self.take_in(&loc.folder, part);
+                    let (mut part, mut files) = self.taken(loc, part);
+                    placed = Self::give_catalog(&catalogs, &loc.folder, &mut part);
+                    self.missing_files(&loc.folder, &part, &mut files)?;
                     (Some(part), files)
                 }
                 None => (None, Vec::new()),
             };
-            // The part as the server last stored it, none when it was deleted or never stored.
-            let last = self.inner.history(number)?.into_iter().next().filter(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)).and_then(|s| s.part);
-            if part.as_ref().zip(last.as_ref()).is_some_and(|(p, l)| content(p) == content(l)) {
+            let last = self.last(number)?;
+            if !placed && part.as_ref().zip(last.as_ref()).is_some_and(|(p, l)| content(p) == content(l)) {
                 continue;
             }
             // A part without history in a folder whose index was built anew (deleted, or of
@@ -357,6 +415,27 @@ impl FolderBackend {
                 out.push(Outside { number, known: true, part: None, files: Vec::new() });
             }
         }
+        // A file put beside a part whose own file is unchanged, or replaced by one of another size.
+        let reported: HashSet<String> = out.iter().map(|o| o.number.clone()).collect();
+        for number in self.with_new_files(&parts) {
+            let loc = &parts[&number];
+            if reported.contains(&number) {
+                continue;
+            }
+            if let Some(part) = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "") {
+                let (part, files) = self.taken(loc, part);
+                if !files.is_empty() {
+                    out.push(Outside { number, known: true, part: Some(part), files });
+                }
+            }
+        }
+        // A part file that is served from none of them (its part is in another one too, or it holds
+        // none) is noticed by the first look, which says so and waits for the other to go.
+        let served: HashSet<(&str, &str)> = parts.values().map(|l| (l.folder.as_str(), l.rel.as_str())).collect();
+        self.seen.retain(|rel, _| {
+            let Some((folder, file)) = rel.split_once('/') else { return true };
+            !(file.starts_with(&format!("{PARTS}/")) && file.ends_with(".json") && !file.ends_with(".mesh.json")) || served.contains(&(folder, file))
+        });
         out.sort_by(|a, b| a.number.cmp(&b.number));
         self.parts = parts;
         self.catalogs = catalogs;
@@ -364,12 +443,222 @@ impl FolderBackend {
         Ok(out)
     }
 
+    /// [`take_in`] for the part file of `loc`; a file that cannot be read now is left for later.
+    fn taken(&self, loc: &Loc, part: Part) -> (Part, Vec<StoredFile>) {
+        let stem = loc.rel.strip_prefix(&format!("{PARTS}/")).and_then(|r| r.strip_suffix(".json")).unwrap_or(&loc.rel);
+        take_in(&self.dir.join(&loc.folder), stem, part.clone()).unwrap_or_else(|e| {
+            log::warn!("the files beside {}/{} cannot be read: {e}", loc.folder, loc.rel);
+            let mut part = part;
+            part.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/")));
+            (part, Vec::new())
+        })
+    }
+
+    /// The numbers of `parts` with a file beside them that their attachments do not name, or name
+    /// with another size.
+    fn with_new_files(&self, parts: &HashMap<String, Loc>) -> Vec<String> {
+        let mut beside: HashMap<(&str, &str), Vec<(&str, u64)>> = HashMap::new();
+        for (rel, mark) in &self.seen {
+            let Some((folder, file)) = rel.split_once('/') else { continue };
+            if let Some((stem, name)) = file.strip_prefix(&format!("{FILES}/")).and_then(|f| f.match_indices('/').nth(1).map(|(i, _)| (&f[..i], &f[i + 1..]))) {
+                beside.entry((folder, stem)).or_default().push((name, mark.len));
+            }
+        }
+        if beside.is_empty() {
+            return Vec::new();
+        }
+        let new = |loc: &Loc| {
+            let stem = loc.rel.strip_prefix(&format!("{PARTS}/")).and_then(|r| r.strip_suffix(".json"))?;
+            let files = beside.get(&(loc.folder.as_str(), stem))?;
+            Some(files.iter().any(|(name, len)| !loc.part.attachments.iter().any(|a| a.name == *name && a.size == *len)))
+        };
+        parts.iter().filter(|(_, loc)| new(loc) == Some(true)).map(|(number, _)| number.clone()).collect()
+    }
+
+    /// Gives `part`, put by another program into the folder of a catalog without naming one, that
+    /// catalog, so that it stays there. Whether it did.
+    fn give_catalog(catalogs: &BTreeMap<String, Catalog>, folder: &str, part: &mut Part) -> bool {
+        match catalogs.get(folder).filter(|c| part.catalog.trim().is_empty() && folder_of(&c.id) == folder && folder != NO_CATALOG) {
+            Some(catalog) => {
+                part.catalog = catalog.id.clone();
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Notes the file `path` as it is now: written or removed by the server itself.
+    fn note(&mut self, path: &Path) {
+        let Ok(rel) = path.strip_prefix(&self.dir) else { return };
+        let rel = rel.to_string_lossy().replace('\\', "/");
+        match outside::mark(path) {
+            Ok(Some(mark)) => {
+                self.seen.insert(rel, mark);
+            }
+            Ok(None) => {
+                self.seen.remove(&rel);
+            }
+            Err(_) => {}
+        }
+    }
+
+    /// Notes the part file `rel` of the parts folder `folder`, its picture and its 3D model.
+    fn note_part(&mut self, folder: &str, rel: &str) {
+        let path = self.dir.join(folder).join(rel);
+        let name = path.file_name().and_then(|n| n.to_str()).and_then(|n| n.strip_suffix(".json")).unwrap_or_default().to_string();
+        for end in ["json", "jpg", "mesh.json"] {
+            self.note(&path.with_file_name(format!("{name}.{end}")));
+        }
+    }
+
+    /// Takes the changed files of parts another program made ([`outside::look`]) into the index and
+    /// returns the parts that are not as the server last stored them. Files changed again since
+    /// they were read are left for the next look.
+    pub(super) fn take(&mut self, read: Vec<(Group, Content)>) -> io::Result<Vec<Outside>> {
+        let mut out: Vec<Outside> = Vec::new();
+        // The parts whose files these were.
+        let mut held: HashMap<(String, String), String> = HashMap::new();
+        {
+            let rels: Vec<String> = read.iter().map(|(g, _)| g.rel()).collect();
+            let places: HashSet<(&str, &str)> = read.iter().zip(&rels).map(|((g, _), rel)| (g.folder.as_str(), rel.as_str())).collect();
+            for (number, loc) in self.parts.iter().filter(|(_, l)| places.contains(&(l.folder.as_str(), l.rel.as_str()))) {
+                held.insert((loc.folder.clone(), loc.rel.clone()), number.clone());
+            }
+        }
+        self.undo.clear();
+        for (group, content_now) in read {
+            if !group.holds(&self.dir) {
+                continue;
+            }
+            let rel = group.rel();
+            for (file, _) in group.files.iter().filter(|(file, now)| now.is_none() && self.seen.contains_key(file) && file.contains(&format!("/{FILES}/"))) {
+                log::warn!("{file} was removed outside the server: a part that names it keeps it from the database");
+            }
+            let held = held.get(&(group.folder.clone(), rel.clone())).filter(|n| self.parts.get(*n).is_some_and(|l| l.folder == group.folder && l.rel == rel)).cloned();
+            match content_now {
+                Content::Catalog(catalog) => {
+                    self.catalogs.insert(group.folder.clone(), *catalog);
+                }
+                Content::Gone if group.stem.is_empty() => {
+                    self.catalogs.remove(&group.folder);
+                }
+                Content::Gone => {
+                    if let Some(number) = held {
+                        let loc = self.forget(&number);
+                        self.undo.extend(loc.map(|l| (number.clone(), l)));
+                        out.push(Outside { number, known: true, part: None, files: Vec::new() });
+                    }
+                }
+                Content::Broken => log::warn!("{}/{} holds no part: what the server knew stays until the file is written again", group.folder, if group.stem.is_empty() { CATALOG } else { &rel }),
+                Content::Part { mut part, hash, mut files } => {
+                    let placed = Self::give_catalog(&self.catalogs, &group.folder, &mut part);
+                    let number = part.number.clone();
+                    // The file of a part that is in another file too: the first is served.
+                    if let Some(first) = self.parts.get(&number).filter(|l| l.folder != group.folder || l.rel != rel) {
+                        if FS.is_file(&self.dir.join(&first.folder).join(&first.rel)) {
+                            log::warn!("part {number} is in {}/{} and in {}/{rel}: the first is served", first.folder, first.rel, group.folder);
+                            self.twice.entry(number).or_default().push(format!("{}/{rel}", group.folder));
+                            self.saw(&group);
+                            continue;
+                        }
+                    }
+                    if let Some(before) = held.filter(|n| *n != number) {
+                        let loc = self.forget(&before);
+                        self.undo.extend(loc.map(|l| (before.clone(), l)));
+                        out.push(Outside { number: before, known: true, part: None, files: Vec::new() });
+                    }
+                    self.missing_files(&group.folder, &part, &mut files)?;
+                    let last = self.last(&number)?;
+                    let old = self.parts.get(&number);
+                    let same = match &last {
+                        Some(last) => content(last) == content(&part),
+                        // A part stored without history (the example catalog of a new server).
+                        None => old.is_some_and(|old| old.hash == hash) && files.is_empty() && group.files.iter().all(|(file, now)| file.ends_with(&rel) || self.seen.get(file) == now.as_ref()),
+                    };
+                    let known = last.is_some() || old.is_some();
+                    let list = self.lower.entry(number.to_lowercase()).or_default();
+                    if !list.contains(&number) {
+                        list.push(number.clone());
+                    }
+                    self.parts.insert(number.clone(), Loc { models: model_flags(&part), part: lite(&part), folder: group.folder.clone(), rel, hash });
+                    if placed || !same {
+                        out.push(Outside { number, known, part: Some(*part), files });
+                    }
+                }
+            }
+            self.saw(&group);
+        }
+        // Removed in one file and there in another: one change.
+        let there: HashSet<String> = out.iter().filter(|o| o.part.is_some()).map(|o| o.number.clone()).collect();
+        out.retain(|o| o.part.is_some() || !there.contains(&o.number));
+        Ok(out)
+    }
+
+    /// The groups of files that are not as the server last read or wrote them ([`outside::changed`]).
+    pub(super) fn changed(&self, listed: &Seen) -> Vec<Group> {
+        outside::changed(&self.seen, listed)
+    }
+
+    /// Whether the server wrote the files of `group` as they are now.
+    pub(super) fn own(&self, group: &Group) -> bool {
+        group.files.iter().all(|(rel, now)| self.seen.get(rel) == now.as_ref())
+    }
+
+    /// Looks at the files of these paths again at the next look: their change was not stored. The
+    /// parts [`FolderBackend::take`] dropped come back, so that they are missed again.
+    pub(super) fn unsee(&mut self, paths: Vec<String>) {
+        for (number, loc) in std::mem::take(&mut self.undo) {
+            let list = self.lower.entry(number.to_lowercase()).or_default();
+            if !list.contains(&number) {
+                list.push(number.clone());
+            }
+            self.parts.entry(number).or_insert(loc);
+        }
+        for rel in paths {
+            self.seen.insert(rel, Default::default());
+        }
+    }
+
+    pub(super) fn dir(&self) -> &Path {
+        &self.dir
+    }
+
+    /// Notes the files of `group` as they were read.
+    fn saw(&mut self, group: &Group) {
+        for (rel, now) in &group.files {
+            match now {
+                Some(mark) => {
+                    self.seen.insert(rel.clone(), *mark);
+                }
+                None => {
+                    self.seen.remove(rel);
+                }
+            }
+        }
+    }
+
+    /// Drops the part `number` from the index; another file that holds it is found by the next look.
+    fn forget(&mut self, number: &str) -> Option<Loc> {
+        let loc = self.parts.remove(number);
+        let key = number.to_lowercase();
+        if let Some(list) = self.lower.get_mut(&key) {
+            list.retain(|x| x != number);
+            if list.is_empty() {
+                self.lower.remove(&key);
+            }
+        }
+        for rel in self.twice.remove(number).unwrap_or_default() {
+            self.seen.remove(&rel);
+        }
+        loc
+    }
+
     /// Writes the attached files of `parts` beside them, before their part files: the content from
-    /// `files` (those of the change) or the database. Returns the files of the folders that no
-    /// part names any more (an attachment removed or replaced, a part deleted or moved to another
-    /// catalog), which [`FolderBackend::drop_files`] removes once the change is stored.
-    fn place(&self, parts: &[Part], deleted: &[String], files: &[StoredFile]) -> Vec<(PathBuf, String)> {
-        let mut stale = Vec::new();
+    /// `files` (those of the change) or the database. Returns the files written, and those of the
+    /// folders that no part names any more (an attachment removed or replaced, a part deleted or
+    /// moved to another catalog), which [`FolderBackend::drop_files`] removes once the change is stored.
+    fn place(&self, parts: &[Part], deleted: &[String], files: &[StoredFile]) -> (Vec<PathBuf>, Vec<(PathBuf, String)>) {
+        let (mut written, mut stale) = (Vec::new(), Vec::new());
         for p in parts {
             let folder = folder_of(&p.catalog);
             let dir = self.dir.join(&folder).join(files_of(&p.number));
@@ -403,12 +692,12 @@ impl FolderBackend {
                 };
                 match data {
                     // The database keeps the file too: one not written beside the part is still served.
-                    Some(data) if !FS.read(&path).is_ok_and(|d| d == data) => {
-                        if let Err(e) = put_file(&path, &data) {
-                            log::warn!("the file {} of part {} is not written beside it: {e}", a.name, p.number);
-                        }
-                    }
-                    Some(_) => {}
+                    Some(data) if !FS.read(&path).is_ok_and(|d| d == data) => match put_file(&path, &data) {
+                        Ok(()) => written.push(path),
+                        Err(e) => log::warn!("the file {} of part {} is not written beside it: {e}", a.name, p.number),
+                    },
+                    // Another program put it there.
+                    Some(_) => written.push(path),
                     None => log::warn!("the file {} ({}) of part {} is missing in the database", a.name, a.id, p.number),
                 }
             }
@@ -427,7 +716,7 @@ impl FolderBackend {
                 stale.extend(mirrored(&old.part.attachments).into_iter().map(|b| (old_dir.join(&b.name), b.id.clone())));
             }
         }
-        stale
+        (written, stale)
     }
 
     /// Removes the files [`FolderBackend::place`] found no part names any more, each only when the
@@ -481,14 +770,7 @@ impl FolderBackend {
         }
         for numbers in removed.values() {
             for n in numbers {
-                self.parts.remove(n);
-                let key = n.to_lowercase();
-                if let Some(list) = self.lower.get_mut(&key) {
-                    list.retain(|x| x != n);
-                    if list.is_empty() {
-                        self.lower.remove(&key);
-                    }
-                }
+                self.forget(n);
             }
         }
         for (folder, mine) in changed {
@@ -804,10 +1086,27 @@ impl Backend for FolderBackend {
         let deleted = change.deleted.clone();
         let catalogs = std::mem::take(&mut change.catalogs);
         let deleted_catalogs = std::mem::take(&mut change.deleted_catalogs);
-        let stale = self.place(&parts, &deleted, &change.files);
-        self.write(&parts, &deleted, &catalogs, &deleted_catalogs)?;
+        // The part files the change removes: of deleted parts and of those that move.
+        let places = |parts: &HashMap<String, Loc>| -> Vec<(String, String)> { change.deleted.iter().chain(change.history.iter().map(|h| &h.number)).filter_map(|n| parts.get(n)).map(|l| (l.folder.clone(), l.rel.clone())).collect() };
+        let before = places(&self.parts);
+        let (mut written, stale) = self.place(&parts, &deleted, &change.files);
+        let done = self.write(&parts, &deleted, &catalogs, &deleted_catalogs);
+        // Its own files are no change of another program, also when the change is not stored.
+        written.extend(catalogs.iter().map(|c| &c.id).chain(&deleted_catalogs).map(|id| self.dir.join(folder_of(id)).join(CATALOG)));
+        for p in &parts {
+            self.note_part(&folder_of(&p.catalog), &format!("{PARTS}/{}.json", part_file::stem(&p.number)));
+        }
+        for (folder, rel) in before {
+            self.note_part(&folder, &rel);
+        }
+        done?;
         self.inner.commit(change)?;
+        let gone: Vec<PathBuf> = stale.iter().map(|(path, _)| path.clone()).collect();
         self.drop_files(stale);
+        // A file left because another program changed it is one to be found.
+        for path in written.into_iter().chain(gone.into_iter().filter(|path| !FS.is_file(path))) {
+            self.note(&path);
+        }
         Ok(())
     }
 
@@ -833,6 +1132,10 @@ impl Backend for FolderBackend {
 
     fn refresh(&mut self) -> io::Result<Vec<Outside>> {
         FolderBackend::refresh(self)
+    }
+
+    fn folders(&mut self) -> Option<&mut FolderBackend> {
+        Some(self)
     }
 }
 

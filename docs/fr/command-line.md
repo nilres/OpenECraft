@@ -584,18 +584,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   crée ou met à jour (avec un `.cache/.gitignore`) : les seuls fichiers qu'elle écrit, qui
   ne font pas partie du projet et sont reconstruits à partir des fichiers d'articles
   lorsqu'ils manquent.
-- `check_parts --path` vérifie des articles avec le contrôle qualité du serveur d'articles :
-  un dossier d'articles (un fichier par article sous `parts/`, comme un dossier de projet
-  écrit ses articles) ou un fichier de catalogue de la forme des catalogues fournis. Les
-  erreurs sont les fichiers qui ne contiennent pas d'article (`read`), nommés ou écrits
-  autrement qu'un projet les écrit (`file_name`, `canonical`), une image ou un modèle 3D
-  dans le fichier d'article au lieu d'à côté (`beside`), un fichier d'article à la place d'un modèle 3D (`clash`), les fichiers qui n'appartiennent à
-  aucun article (`stray`), les articles que le serveur
-  d'articles refuserait (`part`) et les numéros d'article donnés deux fois ou dans une autre
-  casse (`duplicate`, `number_case`) ; il échoue s'il y en a, avec les constats en JSON
-  sur la dernière ligne. Les avertissements sont des valeurs qui ne vont pas ensemble, un
-  courant très supérieur à la puissance divisée par la tension (`current_power`).
-  `--check` montre les constats d'un seul contrôle.
+- `check_parts --path` vérifie des articles avec le contrôle qualité du serveur d'articles
+  : un dossier d'articles (un fichier par article sous `parts/`, comme un dossier de
+  projet écrit ses articles) ou un fichier de catalogue de la forme des catalogues
+  fournis. Les erreurs sont les fichiers qui ne contiennent pas d'article (`read`), nommés
+  ou écrits autrement qu'un projet les écrit (`file_name`, `canonical`), une image ou un
+  modèle 3D dans le fichier d'article au lieu d'à côté (`beside`), un fichier d'article à
+  la place d'un modèle 3D (`clash`), les fichiers qui n'appartiennent à aucun article
+  (`stray`), les articles que le serveur d'articles refuserait (`part`) et les numéros
+  d'article donnés deux fois ou dans une autre casse (`duplicate`, `number_case`) ; il
+  échoue s'il y en a, avec les constats en JSON sur la dernière ligne. Les avertissements
+  sont des valeurs qui ne vont pas ensemble, un courant très supérieur à la puissance
+  divisée par la tension (`current_power`). `--check` montre les constats d'un seul
+  contrôle. Une licence manquante n'est une erreur qu'avec `--shared true`, pour des
+  articles destinés aux articles partagés d'OpenECraft.
 - `new_project --path` ne remplace pas un fichier existant, sauf si `overwrite` est donné.
   `search_projects` cherche dans le dossier courant, sauf si une base de données ou un
   dossier est donné.

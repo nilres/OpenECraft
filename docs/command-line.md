@@ -532,11 +532,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   catalog file in the form of the bundled catalogs. Errors are files that are no part
   (`read`), named or written otherwise than a project writes them (`file_name`,
   `canonical`), a picture or 3D model inside a part file instead of beside it (`beside`),
-  a part file in the place of a 3D model (`clash`), files that belong to no part (`stray`), parts the parts server would refuse (`part`) and
-  part numbers given twice or in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  a part file in the place of a 3D model (`clash`), files that belong to no part
+  (`stray`), parts the parts server would refuse (`part`) and part numbers given twice or
+  in another case (`duplicate`, `number_case`); it fails if there are any, with the
   findings as JSON on the last line. Warnings are values that do not fit together, a
   current far above power over voltage (`current_power`). `--check` shows the findings of
-  one check alone.
+  one check alone. A missing licence is an error only with `--shared true`, for parts
+  meant for the shared parts of OpenECraft.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
 - **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)

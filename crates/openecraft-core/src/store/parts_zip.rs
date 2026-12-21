@@ -58,8 +58,8 @@ struct Head {
 
 impl Unpacked {
     /// The findings of the quality gate over the folder ([`parts_folder::check`]).
-    pub fn check(&self) -> Vec<FileFinding> {
-        parts_folder::check(&self.fs, &self.dir)
+    pub fn check(&self, shared: bool) -> Vec<FileFinding> {
+        parts_folder::check(&self.fs, &self.dir, shared)
     }
 
     /// The catalog of its `catalog.json`; none without one or when it does not read.
