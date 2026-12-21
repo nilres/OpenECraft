@@ -562,7 +562,7 @@ Key figures of the project and a list of its device tags	プロジェクトの�
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
 Key of a project symbol (list_symbols)	プロジェクトシンボルのキー (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	そのページがこのタイプを取れる組み込みタイプのキー (list_page_types)
-Key of the item: its name; project for the plot style table	項目のキー: その名前。印刷スタイルテーブルは project
+Key of the item: its name; project for the plot style table; the key of a symbol	項目のキー: その名前。印刷スタイルテーブルは project。シンボルはそのキー
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	配線済み項目のキー: ケーブルの記号、チューブは hose:始点|終点、電線は 始点|終点
 Key of the type	タイプのキー
 Key of the type (list_page_types)	タイプのキー (list_page_types)
@@ -570,7 +570,7 @@ Key, e.g. user.coupling_relay	キー (例: user.coupling_relay)
 Key, e.g. user.customer_code	キー (例: user.customer_code)
 Keys of the routes, comma separated (all if missing)	ルートのキー (カンマ区切り、省略時はすべて)
 Kind of furniture: desk, shelf, partition or machine	家具の種類: desk、shelf、partition または machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	規格が含められるライブラリ項目の種類: plot_frame、macro、page_template、plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	規格が含められるライブラリ項目の種類: plot_frame、macro、page_template、plot_style_table、symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes が示すライブラリ項目の種類。例: symbol, function_definition, part, plot_frame (マクロライブラリファイルのマクロの番号: list_macros)
 Kind: machining, punching or busbar	種類: machining、punching または busbar
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）

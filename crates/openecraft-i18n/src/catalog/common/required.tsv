@@ -188,7 +188,7 @@ Description (page macros: default the page description)	Beschreibung (Seitenmakr
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
-Device connection box three-phase	Geräteanschlussdose dreiphasig	Boîte de raccordement d'appareil triphasée	Caja de conexión de aparato trifásica
+Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device tag	Betriebsmittelkennzeichen	Repère d'appareil	Designación de dispositivo
@@ -355,8 +355,6 @@ Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
 Jumper	Brücke	Pont	Puente
-Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
-Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
@@ -449,7 +447,6 @@ Modules	Module	Modules	Módulos
 Modules in series	Module in Reihe	Modules en série	Módulos en serie
 Modules side by side in a row	Module nebeneinander in einer Reihe	Modules côte à côte dans une rangée	Módulos uno al lado de otro en una fila
 Motor	Motor	Moteur	Motor
-Motor (blind, window drive)	Motor (Rollladen, Fensterantrieb)	Moteur (volet, ouvre-fenêtre)	Motor (persiana, accionamiento de ventana)
 Motor protection switch	Motorschutzschalter	Disjoncteur-moteur	Guardamotor
 Mounted	Montiert	Monté	Montado
 Mounting	Montage	Montage	Montaje
@@ -487,6 +484,7 @@ No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No ha
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
+No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
 No escape route {}	Kein Rettungsweg {}	Pas de chemin d'évacuation {}	No hay ruta de evacuación {}
 No export profile named {}	Kein Exportprofil namens {}	Aucun profil d'exportation nommé {}	Ningún perfil de exportación llamado {}
@@ -503,6 +501,7 @@ No level {} in {}	Keine Ebene {} in {}	Pas de niveau {} dans {}	No hay nivel {} 
 No line type {}	Kein Linientyp {}	Aucun type de trait {}	No hay tipo de línea {}
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
+No numbering scheme of the revision index {}	Kein Nummernschema des Revisionsindex {}	Aucun schéma de numérotation de l'indice de révision {}	Ningún esquema de numeración del índice de revisión {}
 No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
@@ -674,6 +673,7 @@ Press	Presse	Presse	Prensa
 Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
 Price unit	Preiseinheit	Unité de prix	Unidad de precio
+Printing failed: {}	Drucken fehlgeschlagen: {}	Échec de l'impression : {}	Error al imprimir: {}
 Privacy	Datenschutz	Confidentialité	Privacidad
 Problem	Problem	Problème	Problema
 Problems	Probleme	Problèmes	Problemas
@@ -771,7 +771,6 @@ Role	Rolle	Rôle	Rol
 Roof	Dach	Toit	Techo
 Room	Raum	Salle	Sala
 Room (location, e.g. +ROOM1); without: every room	Raum (Ort, z. B. +ROOM1); ohne: jeder Raum	Salle (emplacement, p. ex. +ROOM1) ; sans : toutes les salles	Sala (ubicación, p. ej. +ROOM1); sin ella: todas las salas
-Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Rooms	Räume	Salles	Salas
 Rotation	Drehung	Rotation	Rotación
 Round	Rund	Rond	Redondo
@@ -921,6 +920,7 @@ The required values are not reached	Die geforderten Werte werden nicht erreicht	
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
+The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto

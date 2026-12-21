@@ -63,6 +63,21 @@ dibujan en el editor de símbolos (líneas, rectángulos, círculos, textos, cam
 identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función como función
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
+
+La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
+(comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
+delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,
+interruptores, interruptores automáticos, fusibles, pilotos y válvulas toman sus dibujos
+NFPA. Los símbolos colocados se quedan como están y sus puntos de conexión no se mueven.
+Un símbolo que la lista no dibuja se dibuja como lo dibuja IEC, y la comprobación
+*Elementos de normas más abajo en la lista* lo nombra; `pin_library_item --kind symbol`
+mantiene un símbolo en otra norma. GB, GOST y JIS dibujan como IEC; sus letras de
+dispositivo son los esquemas de códigos de letras GB/T 7159, GOST 2.710 y JIS C 0401. El centro de
+inserción ya no ofrece las claves antiguas de los juegos nacionales y de los símbolos NFPA
+con gemelo IEC (`gb_coil_km`, `ch_term`, `nfpa_no`): las páginas que los colocan se
+dibujan como antes, y `adopt_standard_keys` los reescribe a las claves IEC y pone su
+norma delante, siempre que el proyecto use un solo juego y nada se dibuje de otro modo.
+
 **Editar símbolo** en el menú contextual de un símbolo colocado o, para el seleccionado,
 en *Datos maestros › Símbolos* abre el editor de
 símbolos en su definición; un cambio en él vale para cada colocación del símbolo en el
@@ -123,6 +138,10 @@ símbolo se elimina. Los potenciales, puntos de interrupción, nodos de conexió
 gráficos solo se intercambian con símbolos de su propio tipo, ya que su designación
 nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de biblioteca
 falta no se intercambian.
+**Reemplazar los N símbolos de este tipo** en ese selector reemplaza todas las
+colocaciones de ese tipo de símbolo en el proyecto (se ignora el factor de escala),
+cada una conserva su escala, en un solo paso de deshacer (`replace_symbol_for_all`); las colocaciones en páginas
+liberadas y en páginas bloqueadas por otros usuarios permanecen como estaban.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña
@@ -162,3 +181,8 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 Se rechaza una clave que ya tiene un símbolo incluido, y también un símbolo con problemas que muestra el editor, la
 categoría *Símbolos de usuario* y un símbolo de dispositivo sin plantilla de función.
+
+Los archivos son la única fuente de los símbolos incluidos: un símbolo incluido se cambia en su archivo, y desde allí
+se comprueba su nombre con el catálogo y las fuentes. Las claves antiguas de los conjuntos nacionales y de NFPA
+(`gb_coil_km`, `ch_term`, `nfpa_no`) figuran en `symbol.aliases.json`, junto a la carpeta de la norma cuyo dibujo
+nombran.

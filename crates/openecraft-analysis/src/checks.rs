@@ -34,7 +34,7 @@ pub fn builtin() -> Vec<Check> {
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
-        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.components.iter().map(|c| c.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
+        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), assembly_components(prj, p))).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
         Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
@@ -223,7 +223,9 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
 /// templates are copied where they are used; the plot style table has one key, so the first
 /// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
-    (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect()
+    let frames = (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string()));
+    let symbols = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.sym.starts_with(openecraft_core::symlib::PREFIX)).map(|s| ("symbol", s.sym.clone()));
+    frames.chain(symbols).collect()
 }
 
 /// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
@@ -326,12 +328,15 @@ fn quoted(text: &str) -> String {
 }
 
 /// Library items the project uses (`used`) taken from a standard further down the list than
-/// the first that has their kind (roadmap 3.6): an IEC plot frame in an NFPA project.
+/// the first that has their kind (roadmap 3.6): an IEC plot frame or symbol in an NFPA project.
 fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static str, String)>) -> Vec<Issue> {
     use openecraft_core::issue;
     prj.lower_standard_items(used)
         .into_iter()
-        .map(|l| issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first))
+        .map(|l| match l.kind {
+            "symbol" => issue!(Severity::Warning, None, "Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it", l.key, l.standard, l.first),
+            _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+        })
         .collect()
 }
 
@@ -594,6 +599,13 @@ fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         }
     }
     issues
+}
+
+/// The component numbers of part `p` of the project, a variant's taken from its bases when it
+/// has none of its own (roadmap 2.22).
+fn assembly_components(prj: &Project, p: &openecraft_core::parts::Part) -> Vec<String> {
+    let part = openecraft_core::parts::variant::resolve(p, &|n| openecraft_core::parts::stored_part(prj, None, n));
+    part.components.iter().map(|c| c.number.clone()).collect()
 }
 
 /// A part of the project that contains itself through its assemblies (roadmap 2.22 PR 4): each

@@ -271,6 +271,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
     },
     CtxSpec {
+        name: "replace_symbol_for_all",
+        help: tr_const!("Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), param("replacement", Kind::Str, tr_const!("Key of the symbol to draw them with, from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol_for_all(p, a)),
+    },
+    CtxSpec {
         name: "place_part",
         help: tr_const!("Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)"),
         params: &[
@@ -1177,9 +1183,10 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let function_texts: std::collections::HashMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
     let defaults: std::collections::HashMap<_, _> = prj.symbols.iter().map(|u| (u.key.as_str(), &u.default_values)).collect();
     let user: Vec<SymbolRef> = prj.symbols.iter().filter_map(|u| prj.symbol(&u.key)).collect();
+    // Each shipped key as the project's standards draw it.
     let list = symbols::library()
         .iter()
-        .map(SymbolRef::Builtin)
+        .filter_map(|d| prj.symbol(d.key))
         .chain(user)
         .filter(|d| query.is_empty() || d.key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
         .filter(|d| category.as_ref().is_none_or(|c| snake(d.category) == *c))
@@ -1422,6 +1429,14 @@ fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
     symbol_def(prj, key)?;
     let done = ops::copy_symbol_for_all(prj, key, a.str("name").unwrap_or_default(), &BTreeSet::new())?;
     Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
+}
+
+fn replace_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let new = symbol_def(prj, a.req("replacement"))?.key;
+    let done = ops::replace_symbol_for_all(prj, key, new, &BTreeSet::new())?;
+    Ok(json!({ "replaced": done.replaced, "left_on_released_pages": done.released, "left_on_generated_pages": done.generated }))
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {

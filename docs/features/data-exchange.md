@@ -5,8 +5,8 @@ PDF, DXF / DWG, SVG and 3D exports, DXF / DWG import, the enterprise integration
 ## Output / data exchange
 
 **PDF** of all pages or a page selection (`1-3, 5`;
-also for the HTML print document; *File › Print* opens all or the current page in the
-browser with its print dialog) with bookmarks per page, clickable cross
+also for the HTML print document; *File › Print* offers all or the current page in the
+print dialog of the system, in the browser in its print dialog) with bookmarks per page, clickable cross
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, **DXF** and **DWG** (AutoCAD 2004 in

@@ -519,6 +519,7 @@ Description of the page's location (structure management)	Opis miejsca montażu 
 Designer	Konstruktor
 Desk	Biurko
 Device connection box	Puszka przyłączeniowa urządzenia
+Device connection box three-phase	Puszka przyłączeniowa urządzenia trójfazowa
 Device connection diagram	Schemat podłączeń urządzeń
 Device data of {} without symbol or panel item	Dane urządzenia {} bez symbolu lub elementu zabudowy
 Device description file	Plik opisu urządzenia
@@ -1023,6 +1024,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
 Junction box	Puszka rozgałęźna
+Junction box with terminals	Puszka rozgałęźna z zaciskami
+Junction box with terminals three-phase	Puszka rozgałęźna z zaciskami trójfazowa
 Keep a backup of a project file when it is saved	Zachowaj kopię zapasową pliku projektu przy zapisie
 Keep free	Zachowaj wolne
 Kelvin	Kelwin

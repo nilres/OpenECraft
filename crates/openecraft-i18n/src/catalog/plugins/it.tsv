@@ -568,7 +568,7 @@ Key figures of the project and a list of its device tags	Indicatori del progetto
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
 Key of a project symbol (list_symbols)	Chiave di un simbolo del progetto (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Chiave del tipo predefinito le cui pagine possono assumerlo (list_page_types)
-Key of the item: its name; project for the plot style table	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa
+Key of the item: its name; project for the plot style table; the key of a symbol	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa; la chiave di un simbolo
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Chiave dell'elemento instradato: la sigla del cavo, hose:da|a di un tubo, da|a di un conduttore
 Key of the type	Chiave del tipo
 Key of the type (list_page_types)	Chiave del tipo (list_page_types)
@@ -579,7 +579,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Netlist KiCad della scheda (contenuto del file .net)
 KiCad symbol library: the content of a .kicad_sym	Libreria di simboli KiCad (contenuto del file .kicad_sym)
 Kind of furniture: desk, shelf, partition or machine	Tipo di arredo: desk, shelf, partition o machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Tipo di elemento di libreria che una norma può contenere: plot_frame, macro, page_template o plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	Tipo di elemento di libreria che una norma può contenere: plot_frame, macro, page_template, plot_style_table o symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Tipo di elemento di libreria come lo chiama list_numbering_schemes, ad es. symbol, function_definition, part, plot_frame (i numeri delle macro di un file di libreria delle macro: list_macros)
 Kind: machining, punching or busbar	Tipo: machining, punching o busbar
 Known length of the cable in m (taken instead of the 3D route)	Lunghezza nota del cavo in m (usata al posto del percorso 3D)

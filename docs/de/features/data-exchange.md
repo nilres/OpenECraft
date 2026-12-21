@@ -5,8 +5,8 @@ PDF-, DXF- / DWG-, SVG- und 3D-Exporte, DXF- / DWG-Import, die Schicht für die 
 ## Ausgabe / Datenaustausch
 
 **PDF** aller Seiten oder einer Seitenauswahl (`1-3, 5`;
-auch für das HTML-Druckdokument; *Datei › Drucken* öffnet alle Seiten oder die aktuelle
-Seite im Browser mit dessen Druckdialog) mit Lesezeichen je Seite, anklickbaren
+auch für das HTML-Druckdokument; *Datei › Drucken* bietet alle Seiten oder die aktuelle
+Seite im Druckdialog des Systems an, im Browser in dessen Druckdialog) mit Lesezeichen je Seite, anklickbaren
 Querverweisen und Auswertungszeilen (Links auf ausgelassene Seiten entfallen); Texte jenseits von Latin-1 wie Polnisch, Tschechisch, Türkisch,
 Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift Ubuntu
 geschrieben, durchsuchbar und kopierbar, **DXF** und **DWG**

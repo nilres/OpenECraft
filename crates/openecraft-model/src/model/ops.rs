@@ -153,13 +153,16 @@ impl Clip {
 
     /// Resolve a portable definition before consulting the destination project.
     pub fn symbol(&self, project: &Project, key: &str) -> Option<crate::symbols::SymbolRef> {
-        self.symbol_cache.table(&self.symbol_defs).get(key).or_else(|| project.symbol(key))
+        if !key.starts_with(crate::symlib::PREFIX) {
+            return project.symbol(key);
+        }
+        self.symbol_cache.table(&self.symbol_defs, &project.standards).get(key).or_else(|| project.symbol(key))
     }
 
     /// Full visible extent for previews; insertion still uses the clip's anchor.
     pub fn drawing_bounds(&self) -> R {
         let mut bounds = self.bounds();
-        let symbols = self.symbol_cache.table(&self.symbol_defs);
+        let symbols = self.symbol_cache.table(&self.symbol_defs, &Default::default());
         for instance in &self.symbols {
             if let Some(definition) = symbols.get(&instance.sym) {
                 let b = definition.bounds;
@@ -199,11 +202,8 @@ impl Clip {
         }
         for number in self.devices.values().flat_map(|d|d.parts.iter().map(|p|p.number.as_str()))
             .chain(self.cables.iter().map(|c|c.part.as_str())).filter(|n|!n.is_empty()) {
-            if !self.parts.iter().any(|p| p.number == number) {
-                if let Some(part) = project.parts.iter().find(|p| p.number == number) {
-                    self.parts.push(part.clone());
-                }
-            }
+            // A variant comes with its bases, or it would lose what it takes from them (roadmap 2.22).
+            openecraft_parts::variant::push_with_bases(&mut self.parts, number, &|n| project.parts.iter().find(|p| p.number == n).cloned());
         }
         // The rows of the copied objects travel as text in their values (a pasted object has
         // new ids); the text is read like a row and becomes one again when it is changed.

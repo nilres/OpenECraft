@@ -5,8 +5,8 @@ Exportaciones PDF, DXF / DWG, SVG y 3D, importación DXF / DWG, la capa de integ
 ## Salida / intercambio de datos
 
 **PDF** de todas las páginas o de una selección de páginas (`1-3, 5`;
-también para el documento HTML de impresión; *Archivo › Imprimir* abre todas las páginas
-o la actual en el navegador con su diálogo de impresión) con marcadores por página,
+también para el documento HTML de impresión; *Archivo › Imprimir* ofrece todas las páginas
+o la actual en el diálogo de impresión del sistema, en el navegador en el suyo) con marcadores por página,
 referencias cruzadas y filas de informes en las que se puede hacer clic (los enlaces a
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente

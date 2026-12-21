@@ -511,6 +511,7 @@ Description of the page's location (structure management)	Описание ме�
 Designer	Разработчик
 Desk	Стол
 Device connection box	Соединительная коробка для подключения прибора
+Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
 Device connection diagram	Схема подключения устройств
 Device data of {} without symbol or panel item	Данные устройства {} без символа или элемента компоновки
 Device description file	Файл описания устройства
@@ -1012,6 +1013,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
 Junction box	Распределительная коробка
+Junction box with terminals	Распределительная коробка с клеммами
+Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Keep a backup of a project file when it is saved	Сохранять резервную копию файла проекта при сохранении
 Keep free	Оставить свободным
 Kelvin	Кельвин

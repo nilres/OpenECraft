@@ -181,6 +181,7 @@ A terminal strip without terminals: add spare terminals to it, or place terminal
 A value of its own ({}) is kept but does not apply: the definition allows no value per object	Ein eigener Wert ({}) bleibt erhalten, gilt aber nicht: die Definition erlaubt keinen Wert je Objekt	Une valeur propre ({}) est conservée mais ne s'applique pas : la définition n'autorise aucune valeur par objet	Se conserva un valor propio ({}) pero no se aplica: la definición no permite ningún valor por objeto
 A way through free air costs this many times the way in a duct or routing path	Ein Weg durch freien Raum kostet so viel mal mehr als im Kanal oder Verlegeweg	Un chemin à l'air libre coûte autant de fois plus que dans une goulotte ou un chemin de routage	Un recorrido por aire libre cuesta tantas veces más que en una canaleta o ruta de tendido
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Ein Arbeitsbereich beschränkt die Seiten und Betriebsmittel im Navigator auf einen Teil des Projekts. Filter: leer = beliebig, * = beliebige Zeichen; A1 umfasst auch A1.2.	Une zone de travail limite les pages et appareils du navigateur à une partie du projet. Filtres : vide = tout, * = caractères quelconques ; A1 couvre aussi A1.2.	Un área de trabajo limita las páginas y dispositivos del navegador a una parte del proyecto. Filtros: vacío = cualquiera, * = cualquier carácter; A1 incluye también A1.2.
+A, B, ... Z, AA or 01, 02, ...	A, B, ... Z, AA oder 01, 02, ...	A, B, ... Z, AA ou 01, 02, ...	A, B, ... Z, AA o 01, 02, ...
 AI agents on this computer (MCP)	KI-Agenten auf diesem Computer (MCP)	Agents IA sur cet ordinateur (MCP)	Agentes de IA en este equipo (MCP)
 AI assistant	KI-Assistent	Assistant IA	Asistente de IA
 API key of the service	API-Schlüssel des Dienstes	Clé API du service	Clave API del servicio
@@ -487,6 +488,7 @@ Building {} at x {} m, z {} m	Gebäude {} bei x {} m, z {} m	Bâtiment {} à x {
 Building {} at x {} m, z {} m, turned {}°	Gebäude {} bei x {} m, z {} m, um {}° gedreht	Bâtiment {} à x {} m, z {} m, tourné de {}°	Edificio {} en x {} m, z {} m, girado {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebäude {} bei x {} m, z {} m, um {}° gedreht: es steht außerhalb der Grundstücksgrenze	Bâtiment {} à x {} m, z {} m, tourné de {}° : il se trouve hors de la limite de la parcelle	Edificio {} en x {} m, z {} m, girado {}°: está fuera del límite de la parcela
 Buildings of the plant: levels with their rooms, shafts through the levels, links between buildings and the site plan	Gebäude der Anlage: Ebenen mit ihren Räumen, Schächte durch die Ebenen, Verbindungen zwischen Gebäuden und der Lageplan	Bâtiments de l'installation : niveaux avec leurs pièces, gaines à travers les niveaux, liaisons entre bâtiments et plan de masse	Edificios de la instalación: niveles con sus salas, patinillos a través de los niveles, enlaces entre edificios y el plano de situación
+Built-in counting	Eingebaute Zählung	Comptage intégré	Conteo integrado
 Built-in frames cannot be changed; copy one to adapt it.	Eingebaute Rahmen sind nicht änderbar; zum Anpassen kopieren.	Les cadres intégrés ne sont pas modifiables ; copiez-en un pour l'adapter.	Los marcos integrados no se pueden cambiar; copie uno para adaptarlo.
 Built-in style	Eingebauter Stil	Style intégré	Estilo integrado
 Built-in symbol: read only. Copy it into the project to change it.	Integriertes Symbol: schreibgeschützt. Kopieren Sie es in das Projekt, um es zu ändern.	Symbole intégré : en lecture seule. Copiez-le dans le projet pour le modifier.	Símbolo integrado: solo lectura. Cópielo en el proyecto para modificarlo.
@@ -624,6 +626,7 @@ Choose folder…	Ordner wählen…	Choisir le dossier…	Elegir carpeta…
 Choose image…	Bild wählen…	Choisir une image…	Elegir imagen…
 Choose pages	Seiten wählen	Choisir les pages	Elegir páginas
 Choose the building.	Das Gebäude wählen.	Choisir le bâtiment.	Elija el edificio.
+Choose the symbol to draw instead	Wählen Sie das Symbol, das stattdessen gezeichnet wird	Choisissez le symbole à dessiner à la place	Elija el símbolo que se dibujará en su lugar
 Choose the symbol to draw instead. A double click replaces at once.	Wählen Sie das Symbol, das stattdessen gezeichnet wird. Ein Doppelklick ersetzt sofort.	Choisissez le symbole à dessiner à la place. Un double-clic remplace aussitôt.	Elija el símbolo que se dibujará en su lugar. Un doble clic lo reemplaza de inmediato.
 Chooses the pages whose structure starts with this	Wählt die Seiten, deren Struktur damit beginnt	Choisit les pages dont la structure commence par ceci	Elige las páginas cuya estructura empieza por esto
 Chosen: the item is removed from the project, as in the source	Gewählt: das Element wird wie in der Quelle aus dem Projekt entfernt	Choisi : l'élément est supprimé du projet, comme dans la source	Elegido: el elemento se elimina del proyecto, como en el origen
@@ -1048,7 +1051,6 @@ Deselect	Abwählen	Désélectionner	Deseleccionar
 Designation side	Seite der Bezeichnung	Côté de la désignation	Lado de la designación
 Designations separated by blanks; empty: those of the symbol	Bezeichnungen durch Leerzeichen getrennt; leer: die des Symbols	Désignations séparées par des espaces ; vide : celles du symbole	Designaciones separadas por espacios; vacío: las del símbolo
 Destination: each end shows the connection point at the other end	Ziel: jedes Ende zeigt den Anschluss am anderen Ende	Destination : chaque extrémité indique le point de connexion à l'autre extrémité	Destino: cada extremo muestra el punto de conexión del otro extremo
-Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
 Device box: draw a box of any size as a device (power supply, measuring instrument, control module)	Gerätebox: einen Kasten beliebiger Größe als Betriebsmittel zeichnen (Netzteil, Messgerät, Steuerbaugruppe)	Boîte d'appareil : dessiner une boîte de taille quelconque comme appareil (alimentation, appareil de mesure, module de commande)	Caja de dispositivo: dibuja una caja de cualquier tamaño como dispositivo (fuente de alimentación, instrumento de medida, módulo de control)
 Device connection point: placed on a device box it is a connection of its device, numbered on	Geräteanschlusspunkt: auf eine Gerätebox gesetzt, ist er ein Anschluss ihres Betriebsmittels, weiternummeriert	Point de connexion d'appareil : placé sur une boîte d'appareil, il est une connexion de son appareil, numérotée à la suite	Punto de conexión del dispositivo: colocado en una caja de dispositivo es una conexión de su dispositivo, numerada a continuación
 Device description (GSDML, ESI)	Gerätebeschreibung (GSDML, ESI)	Description d'appareil (GSDML, ESI)	Descripción de dispositivo (GSDML, ESI)
@@ -1752,6 +1754,7 @@ Include manually set numbers	Manuell gesetzte Nummern einbeziehen	Inclure les nu
 Incoming point	Ankommender Punkt	Point entrant	Punto entrante
 Increment	Schrittweite	Incrément	Incremento
 Index	Index	Indice	Índice
+Index numbering	Indexnummerierung	Numérotation de l'indice	Numeración del índice
 Indices	Indizes	Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Erstprüfung (IEC 60364-6, DIN VDE 0100-600): aus dem Schaltplan ausgefüllt, die Ergebnisse hier eingetragen	Vérification initiale (IEC 60364-6, DIN VDE 0100-600) : remplie à partir du schéma, les résultats saisis ici	Verificación inicial (IEC 60364-6, DIN VDE 0100-600): rellenada a partir del esquema, los resultados introducidos aquí
 Inner walls	Innenwände	Murs intérieurs	Paredes interiores
@@ -2518,7 +2521,7 @@ Opens a project in a window of its own beside the open ones; the panes follow th
 Opens its properties (in the 3D view: turns the view to it)	Öffnet seine Eigenschaften (in der 3D-Ansicht: dreht die Ansicht dorthin)	Ouvre ses propriétés (dans la vue 3D : tourne la vue vers lui)	Abre sus propiedades (en la vista 3D: gira la vista hacia él)
 Opens the downloaded disk image: drag OpenECraft into Applications	Öffnet das heruntergeladene Disk-Image: OpenECraft in Programme ziehen	Ouvre l'image disque téléchargée : faites glisser OpenECraft dans Applications	Abre la imagen de disco descargada: arrastre OpenECraft a Aplicaciones
 Opens the page of the release	Öffnet die Seite der Version	Ouvre la page de la version	Abre la página de la versión
-Opens the pages for printing in the browser with its print dialog	Öffnet die Seiten zum Drucken im Browser mit dessen Druckdialog	Ouvre les pages pour l'impression dans le navigateur avec sa boîte de dialogue d'impression	Abre las páginas para imprimir en el navegador con su diálogo de impresión
+Opens the print dialog of the system with the pages; in the browser, the browser's	Öffnet den Druckdialog des Systems mit den Seiten; im Browser den des Browsers	Ouvre la boîte de dialogue d'impression du système avec les pages ; dans le navigateur, celle du navigateur	Abre el diálogo de impresión del sistema con las páginas; en el navegador, el del navegador
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öffnet die Projektdatei eines anderen Programms, etwa von Elektroplanung (.epr), als neues Projekt	Ouvre le fichier de projet d'un autre programme, par exemple Elektroplanung (.epr), comme nouveau projet	Abre el archivo de proyecto de otro programa, como Elektroplanung (.epr), como proyecto nuevo
 Open…	Öffnen…	Ouvrir…	Abrir…
 Operate	Betätigen	Actionner	Accionar
@@ -2800,6 +2803,7 @@ Press a key…	Taste drücken…	Appuyez sur une touche…	Pulse una tecla…
 Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
+Preview: {}	Vorschau: {}	Aperçu : {}	Vista previa: {}
 Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
 Previous item	Vorheriges Teil	Élément précédent	Elemento anterior
 Previous open pane	Vorheriges offenes Fenster	Panneau ouvert précédent	Panel abierto anterior
@@ -2812,7 +2816,6 @@ Print all pages…	Alle Seiten drucken…	Imprimer toutes les pages…	Imprimir 
 Print current page…	Aktuelle Seite drucken…	Imprimer la page actuelle…	Imprimir la página actual…
 Printed	Gedruckt	Imprimé	Impreso
 Printing and export	Drucken und Ausgabe	Impression et export	Impresión y exportación
-Printing failed: {}	Drucken fehlgeschlagen: {}	Échec de l'impression : {}	Error al imprimir: {}
 Priority	Priorität	Priorité	Prioridad
 Product designation levels	Produktkennzeichnungsebenen	Niveaux de désignation de produit	Niveles de designación de producto
 Production	Fertigung	Production	Producción
@@ -3039,6 +3042,7 @@ Reopen last project	Letztes Projekt wieder öffnen	Rouvrir le dernier projet	Vol
 Repair {} findings	{} Befunde reparieren	Réparer {} constats	Reparar {} hallazgos
 Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
+Replace all {} symbols of this type	Alle {} Symbole dieses Typs ersetzen	Remplacer tous les {} symboles de ce type	Reemplazar los {} símbolos de este tipo
 Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo…
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
@@ -3051,6 +3055,7 @@ Replace {}	{} ersetzen	Remplacer {}	Reemplazar {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Durch die Fassung auf dem Projektserver ersetzt: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Remplacé par la version du serveur de projets : {}. Votre version est conservée dans le volet Serveur de projets.	Reemplazado por la versión del servidor de proyectos: {}. Su versión se conserva en el panel Servidor de proyectos.
 Replaced when the configurator generates again; switch off to keep the page	Wird beim nächsten Erzeugen ersetzt; ausschalten, um die Seite zu behalten	Remplacée lors de la prochaine génération ; désactiver pour garder la page	Se reemplaza al volver a generar; desactivar para conservar la página
 Replaced while you held no lock	Ersetzt, während Sie keine Sperre hielten	Remplacé alors que vous ne déteniez aucun verrou	Reemplazado mientras no tenía ningún bloqueo
+Replaces every placement of this symbol type in the project as one undo step; released pages and pages locked by other users stay as they are	Ersetzt jede Platzierung dieses Symboltyps im Projekt in einem Rückgängig-Schritt; freigegebene Seiten und von anderen Benutzern gesperrte Seiten bleiben unverändert	Remplace tous les placements de ce type de symbole dans le projet en une seule étape d'annulation ; les pages libérées et les pages verrouillées par d'autres utilisateurs restent inchangées	Reemplaza todas las colocaciones de este tipo de símbolo en el proyecto en un solo paso de deshacer; las páginas liberadas y las páginas bloqueadas por otros usuarios permanecen como estaban
 Replaces in free texts, function texts, page, device and cable descriptions; released pages stay	Ersetzt in freien Texten, Funktionstexten, Seiten-, Betriebsmittel- und Kabelbeschreibungen; freigegebene Seiten bleiben	Remplace dans les textes libres, textes de fonction, descriptions de pages, d'appareils et de câbles ; les pages validées restent	Reemplaza en textos libres, textos de función, descripciones de páginas, dispositivos y cables; las páginas liberadas se mantienen
 Replaces the GEN.* parts in the database with the current example catalog (including models)	Ersetzt die GEN.*-Artikel in der Datenbank durch den aktuellen Beispielkatalog (inklusive Modelle)	Remplace les articles GEN.* de la base par le catalogue d'exemple actuel (modèles inclus)	Reemplaza los artículos GEN.* de la base de datos por el catálogo de ejemplo actual (incluidos los modelos)
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersetzt die Firmenbibliothek durch die eigenen Schriftfelder, Auswertungsschemata und Zeichnungsrahmen des Projekts (Bearbeiter des Artikelservers)	Remplace la bibliothèque de l'entreprise par les cartouches, schémas d'évaluation et cadres de dessin du projet (éditeurs du serveur d'articles)	Sustituye la biblioteca de la empresa por los cajetines, esquemas de informe y marcos de dibujo propios del proyecto (editores del servidor de artículos)
@@ -4595,6 +4600,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} attached to {}	{} an {} angereiht	{} juxtaposée à {}	{} alineada con {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} gehört zu einem Projektordner. Wählen Sie diesen Ordner: Der Browser fragt, ob er seine Dateien lesen darf, behält eine Kopie des Projekts in seinem eigenen Dateisystem und öffnet sie dort. Der Ordner auf Ihrem Computer bleibt, wie er ist.	{} appartient à un dossier de projet. Choisissez ce dossier : le navigateur demande à lire ses fichiers, conserve une copie du projet dans son propre système de fichiers et l'y ouvre. Le dossier de votre ordinateur reste tel quel.	{} pertenece a una carpeta de proyecto. Elija esa carpeta: el navegador pide leer sus archivos, guarda una copia del proyecto en su propio sistema de archivos y la abre allí. La carpeta de su equipo queda como está.
 {} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} gehört zu einem geteilten Projekt, einem Ordner mit Dateien. Wählen Sie diesen Ordner, um das Projekt zu öffnen; der Browser fragt, ob er seine Dateien lesen darf.	{} appartient à un projet fractionné, un dossier de fichiers. Choisissez ce dossier pour ouvrir le projet ; le navigateur demande l'autorisation de lire ses fichiers.	{} pertenece a un proyecto dividido, una carpeta de archivos. Elija esa carpeta para abrir el proyecto; el navegador pide permiso para leer sus archivos.
+{} breaks the sequence of the numbering scheme, which continues with {}. Create it again to use it; the numbering continues from it.	{} unterbricht die Folge des Nummernschemas, das mit {} fortfährt. Erneut erstellen, um ihn zu verwenden; die Nummerierung wird von ihm aus fortgesetzt.	{} rompt la séquence du schéma de numérotation, qui continue avec {}. Créez-le à nouveau pour l'utiliser ; la numérotation continue à partir de lui.	{} rompe la secuencia del esquema de numeración, que continúa con {}. Créelo de nuevo para usarlo; la numeración continúa a partir de él.
 {} bundles, {} branch points	{} Bündel, {} Abzweigpunkte	{} faisceaux, {} points de dérivation	{} haces, {} puntos de derivación
 {} bundles, {} branch points, {} cable ties	{} Bündel, {} Abzweigpunkte, {} Kabelbinder	{} faisceaux, {} points de dérivation, {} colliers de serrage	{} haces, {} puntos de derivación, {} bridas
 {} bus cables created	{} Buskabel angelegt	{} câbles de bus créés	{} cables de bus creados
@@ -4755,6 +4761,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} wires	{} von {} Drähten	{} fils sur {}	{} de {} cables
 {} of {} wires assigned to cores of {}	{} von {} Leitungen den Adern von {} zugewiesen	{} fils sur {} affectés aux âmes de {}	{} de {} hilos asignados a los núcleos de {}
 {} of {} wires numbered	{} von {} Leitungen nummeriert	{} fils sur {} numérotés	{} de {} hilos numerados
+{} on generated pages were left as they are	{} auf generierten Seiten blieben unverändert	{} sur des pages générées sont restées inchangées	{} en páginas generadas se dejaron como estaban
 {} on pages locked by other users were left as they are	{} auf von anderen Benutzern gesperrten Seiten blieben unverändert	{} sur des pages verrouillées par d'autres utilisateurs sont restées inchangées	{} en páginas bloqueadas por otros usuarios se dejaron como estaban
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}

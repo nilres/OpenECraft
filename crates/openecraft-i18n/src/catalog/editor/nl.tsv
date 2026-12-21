@@ -468,6 +468,7 @@ Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
 Choose pages	Pagina's kiezen
 Choose the building.	Kies het gebouw.
+Choose the symbol to draw instead	Kies het symbool dat in plaats daarvan wordt getekend
 Chooses the pages whose structure starts with this	Kiest de pagina's waarvan de structuur hiermee begint
 Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
@@ -784,7 +785,6 @@ Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
 Destination: each end shows the connection point at the other end	Bestemming: elk uiteinde toont het aansluitpunt aan het andere uiteinde
-Device box	Apparaatbox
 Device description (GSDML, ESI)	Apparaatbeschrijving (GSDML, ESI)
 Device descriptions	Apparaatbeschrijvingen
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Apparaatbeschrijvingen van PROFINET-apparaten (GSDML) en EtherCAT-apparaten (ESI)
@@ -1966,7 +1966,7 @@ Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
 Opens the downloaded disk image: drag OpenECraft into Applications	Opent de gedownloade schijfkopie: sleep OpenECraft naar Apps
 Opens the page of the release	Opent de pagina van de versie
-Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
+Opens the print dialog of the system with the pages; in the browser, the browser's	Opent het afdrukdialoogvenster van het systeem met de pagina's; in de browser dat van de browser
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
 Open…	Openen…
 Operate	Bedienen
@@ -2206,7 +2206,6 @@ Print all pages…	Alle pagina's afdrukken…
 Print current page…	Huidige pagina afdrukken…
 Printed	Afgedrukt
 Printing and export	Afdrukken en exporteren
-Printing failed: {}	Afdrukken mislukt: {}
 Priority	Prioriteit
 Production	Productie
 Production wire list and bill of materials	Productiedraadlijst en stuklijst
@@ -3742,6 +3741,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} van {} draden
 {} of {} wires assigned to cores of {}	{} van {} draden toegewezen aan aders van {}
 {} of {} wires numbered	{} van {} draden genummerd
+{} on generated pages were left as they are	{} op gegenereerde pagina's zijn ongewijzigd gelaten
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld

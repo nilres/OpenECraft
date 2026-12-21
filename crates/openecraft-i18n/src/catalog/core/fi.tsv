@@ -633,6 +633,7 @@ Designer	Suunnittelija
 Desk	Työpöytä
 Developed length (mm)	Oikaistu pituus (mm)
 Device connection box	Laitteen liitäntärasia
+Device connection box three-phase	Laitteen liitäntärasia kolmivaiheinen
 Device connection diagram	Laitteen liitäntäkaavio
 Device connection outlet	Laiteliitäntärasia
 Device data of {} without symbol or panel item	Laitteen {} laitetiedot ilman symbolia tai asennusosaa
@@ -1214,6 +1215,8 @@ Jumper kind	Siltatyyppi
 Jumpers	Sillat
 Junction	Liitospiste
 Junction box	Jakorasia
+Junction box with terminals	Jakorasia liittimillä
+Junction box with terminals three-phase	Jakorasia liittimillä kolmivaiheinen
 Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
 Kelvin	Kelvin
@@ -1433,6 +1436,7 @@ Motion detector	Liiketunnistin
 Motion {} of the simulation: no device {} in the circuit	Simulaation liike {}: virtapiirissä ei ole laitetta {}
 Motion {} of the simulation: nothing moves it	Simulaation liike {}: mikään ei liikuta sitä
 Motor (NFPA)	Moottori (NFPA)
+Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor (single-line)	Moottori (yksiviivakaavio)
 Motor 1-phase	Moottori 1-vaiheinen
 Motor 1-phase with auxiliary winding	Moottori, 1-vaiheinen, apukäämillä
@@ -2174,6 +2178,7 @@ Room 001	Tila 001
 Room 002	Tila 002
 Room 101	Tila 101
 Room floor	Huoneen lattia
+Room thermostat	Huonetermostaatti
 Room {} asks for a daylight factor of {} % and has no window to the sky	Tila {} vaatii päivänvalokertoimen {} % eikä siinä ole ikkunaa taivaalle
 Room {} asks for a daylight factor of {} %: half of its working plane reaches {} %	Tila {} vaatii päivänvalokertoimen {} %: puolet sen työtasosta saavuttaa {} %
 Room {} has a use for the lighting calculation but no luminaires	Tilalla {} on käyttötarkoitus valaistuslaskentaa varten mutta ei valaisimia
@@ -2773,7 +2778,6 @@ The row lies on a released page	Rivi on vapautetulla sivulla
 The rules ask for a surge arrester in the main supply: one is planned	Säännöt edellyttävät ylijännitesuojaa pääsyöttöön: sellainen on suunniteltu
 The rules of {} have not been compared with their documents: check them there	Kohteen {} sääntöjä ei ole verrattu niiden asiakirjoihin: tarkista ne sieltä
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
-The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
 The source has no file of the library item {}	Lähteessä ei ole kirjastokohteen {} tiedostoa

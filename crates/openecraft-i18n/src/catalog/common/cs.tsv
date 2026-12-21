@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Popis (makra stránek: v
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
-Device connection box three-phase	Přípojná krabice spotřebiče třífázová
+Device box	Box zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -324,8 +324,6 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
-Junction box with terminals	Odbočná krabice se svorkami
-Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
@@ -615,6 +613,7 @@ Press	Lis
 Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
+Printing failed: {}	Tisk selhal: {}
 Privacy	Ochrana soukromí
 Problem	Problém
 Problems	Problémy

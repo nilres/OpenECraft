@@ -562,7 +562,7 @@ Key figures of the project and a list of its device tags	프로젝트의 주요 
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	프로젝트의 주요 지표: 페이지, 심볼, 전선, 장치, 부품, 케이블 및 검사 결과
 Key of a project symbol (list_symbols)	프로젝트 심볼의 키 (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	그 페이지가 이 유형을 가질 수 있는 기본 제공 유형의 키 (list_page_types)
-Key of the item: its name; project for the plot style table	항목의 키: 이름. 플롯 스타일 테이블은 project
+Key of the item: its name; project for the plot style table; the key of a symbol	항목의 키: 이름. 플롯 스타일 테이블은 project. 심볼은 그 키
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	배선된 항목의 키: 케이블 표시, 튜브는 hose:시작|끝, 전선은 시작|끝
 Key of the type	유형의 키
 Key of the type (list_page_types)	유형의 키 (list_page_types)
@@ -570,7 +570,7 @@ Key, e.g. user.coupling_relay	키(예: user.coupling_relay)
 Key, e.g. user.customer_code	키(예: user.customer_code)
 Keys of the routes, comma separated (all if missing)	쉼표로 구분된 경로 키(없으면 모두)
 Kind of furniture: desk, shelf, partition or machine	가구 종류: desk, shelf, partition 또는 machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	표준에 넣을 수 있는 라이브러리 항목 종류: plot_frame, macro, page_template 또는 plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	표준에 넣을 수 있는 라이브러리 항목 종류: plot_frame, macro, page_template, plot_style_table 또는 symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes가 부르는 라이브러리 항목 종류, 예: symbol, function_definition, part, plot_frame (매크로 라이브러리 파일의 매크로 번호: list_macros)
 Kind: machining, punching or busbar	종류: machining, punching 또는 busbar
 Known length of the cable in m (taken instead of the 3D route)	케이블의 알려진 길이 m(3D 경로 대신 사용)

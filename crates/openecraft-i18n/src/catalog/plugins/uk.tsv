@@ -568,7 +568,7 @@ Key figures of the project and a list of its device tags	Ключові пока
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключові показники проєкту: сторінки, символи, проводи, пристрої, вироби, кабелі та результати перевірок
 Key of a project symbol (list_symbols)	Ключ символу проєкту (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Ключ вбудованого типу, сторінки якого можуть його прийняти (list_page_types)
-Key of the item: its name; project for the plot style table	Ключ елемента: його назва; project для таблиці стилів друку
+Key of the item: its name; project for the plot style table; the key of a symbol	Ключ елемента: його назва; project для таблиці стилів друку; ключ символу
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ прокладеного елемента: позначення кабелю, hose:від|до для трубки, від|до для проводу
 Key of the type	Ключ типу
 Key of the type (list_page_types)	Ключ типу (list_page_types)
@@ -579,7 +579,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Список з’єднань KiCad плати (вміст файлу .net)
 KiCad symbol library: the content of a .kicad_sym	Бібліотека символів KiCad (вміст файлу .kicad_sym)
 Kind of furniture: desk, shelf, partition or machine	Вид меблів: desk, shelf, partition або machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Вид елемента бібліотеки, який може містити стандарт: plot_frame, macro, page_template або plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	Вид елемента бібліотеки, який може містити стандарт: plot_frame, macro, page_template, plot_style_table або symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Вид елемента бібліотеки, як його називає list_numbering_schemes, напр. symbol, function_definition, part, plot_frame (номери макросів файлу бібліотеки макросів: list_macros)
 Kind: machining, punching or busbar	Тип: machining, punching або busbar
 Known length of the cable in m (taken instead of the 3D route)	Відома довжина кабелю в m (береться замість 3D-траси)

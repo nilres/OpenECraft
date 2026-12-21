@@ -468,6 +468,7 @@ Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
 Choose pages	Вибрати сторінки
 Choose the building.	Виберіть будівлю.
+Choose the symbol to draw instead	Виберіть символ, який буде намальовано замість нього
 Chooses the pages whose structure starts with this	Вибирає сторінки, структура яких починається з цього
 Circle	Коло
 Circuits of a generic manifold	Контури типового розподільника
@@ -783,7 +784,6 @@ Deselect	Скасувати вибір
 Designation side	Сторона позначення
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Destination: each end shows the connection point at the other end	Призначення: кожен кінець показує точку підключення на іншому кінці
-Device box	Блок пристрою
 Device description (GSDML, ESI)	Опис пристрою (GSDML, ESI)
 Device descriptions	Описи пристроїв
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Описи пристроїв PROFINET (GSDML) і EtherCAT (ESI)
@@ -1965,7 +1965,7 @@ Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
 Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
-Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
+Opens the print dialog of the system with the pages; in the browser, the browser's	Відкриває системне діалогове вікно друку зі сторінками; у браузері вікно браузера
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
 Open…	Відкрити…
 Operate	Привести в дію
@@ -2205,7 +2205,6 @@ Print all pages…	Друк усіх сторінок…
 Print current page…	Друк поточної сторінки…
 Printed	Друкується
 Printing and export	Друк та експорт
-Printing failed: {}	Помилка друку: {}
 Priority	Пріоритет
 Production	Виробництво
 Production wire list and bill of materials	Виробничий перелік проводів і специфікація
@@ -3741,6 +3740,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} з {} проводів
 {} of {} wires assigned to cores of {}	{} з {} проводів призначено жилам {}
 {} of {} wires numbered	Пронумеровано {} з {} проводів
+{} on generated pages were left as they are	На згенерованих сторінках залишено без змін: {}
 {} on released pages were left as they are	На затверджених сторінках залишено без змін: {}
 {} on {}	{} на {}
 {} options switched	Перемкнуто опцій: {}

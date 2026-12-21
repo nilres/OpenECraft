@@ -511,6 +511,7 @@ Description of the page's location (structure management)	Опис розташ�
 Designer	Конструктор
 Desk	Письмовий стіл
 Device connection box	Приєднувальна коробка приладу
+Device connection box three-phase	Приєднувальна коробка приладу трифазна
 Device connection diagram	Схема підключення пристроїв
 Device data of {} without symbol or panel item	Дані пристрою {} без символу чи елемента компонування
 Device description file	Файл опису пристрою
@@ -1012,6 +1013,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Junction box with terminals	Відгалужувальна коробка з клемами
+Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін

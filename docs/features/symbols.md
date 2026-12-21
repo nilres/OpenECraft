@@ -53,6 +53,21 @@ IEC terminals in strips, numbering and reports. Own symbols are drawn in the sym
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+
+The project's list of standards decides how the shipped symbols are drawn (command
+`set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every
+terminal is drawn square, with `nfpa` the coils, contacts, push buttons, switches,
+breakers, fuses, lamps and valves take their NFPA drawings. The placed symbols stay as
+they are, and their connection points do not move. A symbol the list does not draw is
+drawn as IEC draws it, and the check *Items from standards further down the list* names
+it; `pin_library_item --kind symbol` keeps one symbol in another standard. GB, GOST and
+JIS draw like IEC; their device letters are the letter-code schemes GB/T 7159, GOST 2.710
+and JIS C 0401. The Insert center no longer offers the old keys of the national sets and
+of the NFPA symbols with an IEC twin (`gb_coil_km`, `ch_term`, `nfpa_no`): pages that
+place them draw as before, and `adopt_standard_keys` rewrites them to the IEC keys and
+puts their standard first, as long as the project uses one set only and nothing would be
+drawn otherwise.
+
 **Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
 the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
 A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the
@@ -103,6 +118,10 @@ symbol does not have leave their wires open; a function definition that does not
 the new symbol is cleared. Potentials, interruption points, junctions and graphics are
 only exchanged with symbols of their own kind, since their designation names the net;
 device boxes and symbols whose own library symbol is missing are not exchanged.
+**Replace all N symbols of this type** in that picker replaces every placement of
+that symbol type in the project instead (a scale factor is passed over), each
+keeping its scale, in one undo step (`replace_symbol_for_all`); placements on released pages and on pages
+locked by other users stay as they are.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of
@@ -142,3 +161,7 @@ openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/
 
 A key a shipped symbol has already is refused, and so are a symbol with problems the editor shows, the category
 *User symbols* and a device symbol without a function template.
+
+The files are the only source of the shipped symbols: a shipped symbol is changed in its file, and its name is
+checked against the catalog and the fonts from there. The old keys of the national sets and of NFPA (`gb_coil_km`,
+`ch_term`, `nfpa_no`) are listed in `symbol.aliases.json` beside the folder of the standard whose drawing they name.

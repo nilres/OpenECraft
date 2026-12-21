@@ -1736,6 +1736,35 @@ fn copy_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
 }
 
 #[test]
+fn replace_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (0, 2), (1, 3), (2, 4)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.pages[0].symbols.push(SymbolInst { id: 5, sym: "lamp".into(), ..Default::default() });
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        pg.id = 100 + i as u64;
+    }
+    prj.pages[1].locked = true;
+    let held: BTreeSet<u64> = [102].into();
+    let found = of_symbol_type(&prj, "heater", &held);
+    assert_eq!((found.placed, found.released_pages, found.released, found.held), (vec![(0, 1), (0, 2)], vec![101], 1, 1));
+    let done = replace_symbol_for_all(&mut prj, "heater", "lamp", &held).unwrap();
+    assert_eq!(done, ReplacedForAll { replaced: 2, released: 1, generated: 0, held: 1 });
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, ["lamp", "lamp", "lamp", "heater", "heater"]);
+    // Nothing left to change: the released page refuses, an unknown symbol is named.
+    let before = prj.clone();
+    let err = replace_symbol_for_all(&mut prj, "heater", "lamp", &held).unwrap_err();
+    assert!(err.contains("released pages"), "{err}");
+    assert!(replace_symbol_for_all(&mut prj, "lamp", "no_such_symbol", &held).unwrap_err().contains("no_such_symbol"));
+    assert_eq!(prj, before);
+}
+
+#[test]
 fn copying_a_symbol_twice_gives_two_names() {
     use openecraft_core::model::SymbolInst;
     let mut prj = Project::default();
