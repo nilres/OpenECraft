@@ -258,10 +258,11 @@ impl PanelUi {
                 painter.line_segment([pa.0, pb.0], stroke);
             }
         }
-        // Only what lands in the view is laid out (thousands of names in a large layout).
+        // Only names that land in the view are laid out (thousands in a large layout);
+        // warnings are readable from anywhere.
         let in_view = rect.expand(100.0);
         for label in &scene.labels {
-            if let Some((q, z)) = project_view(label.at).filter(|(q, _)| in_view.contains(*q)) {
+            if let Some((q, z)) = project_view(label.at).filter(|(q, _)| label.warning || in_view.contains(*q)) {
                 let size = (label.size * 0.25 * camera.f / z).clamp(0.0, 18.0);
                 if label.warning {
                     // Readable from anywhere: on a pale box, in the colour of errors.

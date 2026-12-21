@@ -2216,7 +2216,7 @@ impl Scene3d {
         self.object_item = vec![None; self.objects.len()];
         self.object_faces = vec![Vec::new(); self.objects.len()];
         self.loose_faces.clear();
-        let mut groups: std::collections::HashMap<(Option<(usize, u64)>, Option<u64>), usize> = std::collections::HashMap::new();
+        let mut groups = std::collections::HashMap::new();
         let mut boxes: Vec<(V3, V3)> = Vec::new();
         for (i, f) in self.faces.iter().enumerate() {
             match f.obj {
