@@ -56,7 +56,7 @@ impl App {
             .iter()
             .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
-            .map(|s| structure::relative_at(pg, s.pos, &s.tag))
+            .map(|s| prj.structures.notation.show(&structure::relative_at(pg, s.pos, &s.tag)))
             .collect();
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !b.structure.get(*a).is_empty()).collect();
@@ -78,7 +78,7 @@ impl App {
                 ui.end_row();
             }
             ui.label(tr("Description"));
-            ui.add(egui::TextEdit::singleline(&mut b.description).desired_width(160.0));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut b.description, 160.0));
             ui.end_row();
             ui.label(tr("Structure in the box"));
             ui.label(RichText::new(if effective.is_empty() { "–".to_string() } else { effective.clone() }).monospace());
@@ -140,7 +140,7 @@ impl App {
             .iter()
             .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
-            .map(|s| structure::relative_at(pg, s.pos, &s.tag))
+            .map(|s| prj.structures.notation.show(&structure::relative_at(pg, s.pos, &s.tag)))
             .collect();
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !r.assigns.get(*a).is_empty()).collect();
@@ -157,7 +157,7 @@ impl App {
         ui.add(egui::Label::new(RichText::new(tr("Devices whose main function lies in the region take the identifiers set here; empty aspects are inherited from the page or an enclosing region or box.")).weak()).wrap());
         egui::Grid::new("regprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Name"));
-            ui.add(egui::TextEdit::singleline(&mut r.name).desired_width(160.0));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut r.name, 160.0));
             ui.end_row();
             ui.label(tr("Type"));
             let mut kinds: Vec<&str> = REGION_KINDS.iter().map(|(k, _)| *k).collect();
@@ -1010,7 +1010,7 @@ impl App {
                         let buffer = ui.make_persistent_id(("layer_name", &l.name));
                         let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| l.name.clone());
                         let problem = graphics::layer_rename_problem(&names, &l.name, &name);
-                        let mut edit = egui::TextEdit::singleline(&mut name).desired_width(110.0);
+                        let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut name, 110.0);
                         if problem.is_some() {
                             edit = edit.text_color(error);
                         }
@@ -1343,7 +1343,7 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
             let buffer = ui.make_persistent_id(("line_type_pattern", i));
             let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
             let parsed = graphics::parse_pattern(&text);
-            let mut edit = egui::TextEdit::singleline(&mut text).desired_width(110.0);
+            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut text, 110.0);
             if parsed.is_none() {
                 edit = edit.text_color(ui.visuals().error_fg_color);
             }

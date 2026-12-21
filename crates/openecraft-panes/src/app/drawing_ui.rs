@@ -409,7 +409,7 @@ pub fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
         ui.end_row();
         ui.label(tr("Link"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut t.link).desired_width(150.0));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.link, 150.0));
             if openecraft_parts::api::is_web_link(&t.link) {
                 if ui.button(tr("Open link")).on_hover_text(tr("Ctrl + click on the text opens it as well")).clicked() {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(t.link.trim().to_string()));
