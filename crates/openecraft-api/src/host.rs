@@ -552,7 +552,9 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj))) {
+        // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
