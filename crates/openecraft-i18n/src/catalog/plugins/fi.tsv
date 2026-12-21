@@ -545,7 +545,6 @@ Invalid form: {}	Virheellinen lomake: {}
 Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
 Invalid report definition: {}	Virheellinen raporttimääritys: {}
-Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
 Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 Invalid view definition: {}	Virheellinen näkymämääritys: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Toinen portti muodossa asema:portti
 Seconds for the whole way (default: 1)	Koko matkan kesto sekunteina (oletus: 1)
 Segment path, e.g. Plant/Area 1	Segmentin polku, esim. Plant/Area 1
-Segment {} already exists	Segmentti {} on jo olemassa
 Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilkuilla erotettuina
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän

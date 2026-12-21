@@ -2,17 +2,20 @@
 //! segment templates, the comparison with the schematic as check and report, and the
 //! exchange as CSV / Excel. Segments are named by their path (`Plant/Area 1`).
 
-use crate::builtin::common::{num_in, NO_MAX};
+use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry, Table, Text};
 use openecraft_core::ext::Export;
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
-use openecraft_core::preplanning::{self as pp, PlannedDevice};
+use openecraft_core::preplanning::{self as pp, PlannedDevice, PlanningKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 const SEGMENT: &str = tr_const!("Segment path, e.g. Plant/Area 1");
+const LEVEL: &str = tr_const!("Level of detail, 0 for the roughest");
+/// The levels a command takes; the check reports those above the setting `project.max_planning_level`.
+const MAX_LEVEL: i64 = 99;
 
 pub struct Preplanning;
 
@@ -101,6 +104,24 @@ impl Plugin for Preplanning {
                 refine_planned_device,
             )
             .command_ctx(
+                "create_planning_object",
+                tr_const!("Creates a planning object: a segment below a segment, or a function, loop, container or connection plan in a segment or in a container of it"),
+                vec![
+                    param("kind", Kind::Str, tr_const!("segment, function, loop, container or connection_plan")),
+                    param("name", Kind::Str, tr_const!("Name of a segment, tag of any other object")),
+                    optional("segment", Kind::Str, tr_const!("Segment path: the parent of a segment (empty: top level), the segment of any other object")),
+                    optional("container", Kind::Str, tr_const!("Tag of the container in the segment the object goes into")),
+                    optional("level", Kind::Int, LEVEL),
+                ],
+                create_planning_object,
+            )
+            .command_ctx(
+                "set_planning_level",
+                tr_const!("Sets the level of detail of a segment or of a planning object in it"),
+                vec![param("segment", Kind::Str, SEGMENT), optional("tag", Kind::Str, tr_const!("Tag of the planning object (empty: the segment)")), param("level", Kind::Int, LEVEL)],
+                set_planning_level,
+            )
+            .command_ctx(
                 "save_segment_template",
                 tr_const!("Saves the planned devices of a segment as a template"),
                 vec![param("segment", Kind::Str, SEGMENT), param("name", Kind::Str, tr_const!("Name of the template"))],
@@ -158,10 +179,11 @@ fn tree_json(prj: &Project) -> Value {
                         pp::State::Engineered => "engineered",
                         pp::State::PartDiffers => "part_differs",
                     };
-                    json!({ "id": d.id, "refined": pp::refined_tag(prj, d), "tag": tag, "kind": d.kind, "description": d.description, "power": d.power, "voltage": d.voltage, "part": d.part, "macro": d.macro_name, "state": state })
+                    let container = s.devices.iter().find(|c| d.parent != 0 && c.id == d.parent).map(|c| c.tag.clone());
+                    json!({ "id": d.id, "refined": pp::refined_tag(prj, d), "object": d.object.key(), "container": container, "level": d.level, "tag": tag, "kind": d.kind, "description": d.description, "power": d.power, "voltage": d.voltage, "part": d.part, "macro": d.macro_name, "state": state })
                 })
                 .collect();
-            json!({ "path": pp::path(prj, s.id), "depth": depth, "description": s.description, "function": function, "location": location, "power": pp::power(prj, s.id), "devices": devices })
+            json!({ "path": pp::path(prj, s.id), "depth": depth, "level": s.level, "description": s.description, "function": function, "location": location, "power": pp::power(prj, s.id), "devices": devices })
         })
         .collect();
     let templates: Vec<String> = prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
@@ -251,6 +273,39 @@ fn refine_planned_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let d = &pp::segment(prj, id).ok_or_else(|| tr("Unknown segment").to_string())?.devices[i];
         Ok(json!({ "id": d.id, "refined": pp::refined_tag(prj, d) }))
+    })
+}
+
+fn create_planning_object(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let kind = PlanningKind::parse(a.req("kind")).ok_or_else(|| tr_fmt!("Unknown kind of planning object: {}", a.req("kind")))?;
+    let level = int_in(a, "level", 0, MAX_LEVEL)?.unwrap_or(0) as u32;
+    ctx.edit(|prj| {
+        let seg = match a.str("segment").filter(|p| !p.trim().is_empty()) {
+            Some(p) => find(prj, p)?,
+            None => 0,
+        };
+        let container = match a.str("container").map(str::trim).filter(|t| !t.is_empty()) {
+            Some(t) => pp::segment(prj, seg).and_then(|s| s.devices.iter().find(|d| d.tag == t)).map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No planned device {}", t)))?,
+            None => 0,
+        };
+        let id = pp::create_object(prj, kind, seg, container, a.req("name"), level)?;
+        Ok(match pp::segment(prj, id) {
+            Some(_) => json!({ "id": id, "path": pp::path(prj, id) }),
+            None => json!({ "id": id }),
+        })
+    })
+}
+
+fn set_planning_level(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let level = int_in(a, "level", 0, MAX_LEVEL)?.unwrap_or(0) as u32;
+    ctx.edit(|prj| {
+        let id = find(prj, a.req("segment"))?;
+        let s = pp::segment_mut(prj, id).ok_or_else(|| tr("Unknown segment").to_string())?;
+        match a.str("tag").map(str::trim).filter(|t| !t.is_empty()) {
+            Some(t) => s.devices.iter_mut().find(|d| d.tag == t).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No planned device {}", t)))?.level = level,
+            None => s.level = level,
+        }
+        Ok(json!({ "level": level }))
     })
 }
 

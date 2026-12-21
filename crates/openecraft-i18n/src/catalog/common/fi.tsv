@@ -316,6 +316,7 @@ Integration	Integraatio
 Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
+Invalid segment name: {}	Virheellinen segmentin nimi: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
 Item ids (default: the whole page as a page macro)	Kohteiden tunnisteet (oletus: koko sivu sivumakrona)
@@ -370,6 +371,7 @@ Location (+)	Sijainti (+)
 Locked	Lukittu
 Locked by {}	Lukinnut: {}
 Logo	Logo
+Loop	Piiri
 Loop impedance Zs (Ω)	Silmukkaimpedanssi Zs (Ω)
 Luminaires	Valaisimet
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Valaisimet ilman valonjakoa ja ilman valovirtaa pysyvät pimeinä: {}
@@ -732,6 +734,7 @@ Search parts	Hae osia
 Searching…	Haetaan…
 Section	Osio
 Segment	Osuus
+Segment {} already exists	Segmentti {} on jo olemassa
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
 Selection list	Valintaluettelo

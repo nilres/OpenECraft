@@ -1912,6 +1912,7 @@ Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los
 Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
 Letters, digits, space, - _ . (up to 64 characters)	Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen)	Lettres, chiffres, espace, - _ . (64 caractères au plus)	Letras, dígitos, espacio, - _ . (hasta 64 caracteres)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage einer Etagenklemme: obere Etagen sitzen auf dem Block der Klemme davor, oder auf dem Block ihrer Bezeichnung, wenn eine Klemme davon ihre Etage am Symbol hat	Étage d'une borne à étages : les étages supérieurs sont sur le bloc de la borne précédente, ou sur le bloc de leur repère si une de ses bornes a son étage sur le symbole	Piso de un borne de varios pisos: los pisos superiores están en el bloque del borne anterior, o en el bloque de su designación si uno de sus bornes tiene su piso en el símbolo
+Level of detail	Detaillierungsgrad	Niveau de détail	Nivel de detalle
 Level of this kind of message	Stufe dieser Meldungsart	Niveau de ce type de message	Nivel de este tipo de mensaje
 Level on top	Ebene oben	Niveau au-dessus	Nivel encima
 Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinzugefügt; neue Räume kommen auf sie	Niveau {} ajouté au bâtiment {} ; les nouvelles pièces y vont	Nivel {} añadido al edificio {}; los nuevos recintos van en él
@@ -1977,7 +1978,6 @@ Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo
 Longer values are drawn smaller (0 = no limit)	Längere Werte werden kleiner gezeichnet (0 = keine Begrenzung)	Les valeurs plus longues sont dessinées plus petites (0 = sans limite)	Los valores más largos se dibujan más pequeños (0 = sin límite)
 Looking for updates…	Suche nach Updates…	Recherche de mises à jour…	Buscando actualizaciones…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft; Einstellungen › Updates legt fest, ob sie im Hintergrund installiert wird	Recherche une nouvelle version d'OpenECraft sur GitHub ; Paramètres › Mises à jour décide si elle est installée en arrière-plan	Busca una nueva versión de OpenECraft en GitHub; Ajustes › Actualizaciones decide si se instala en segundo plano
-Loop	Stelle	Boucle	Lazo
 Lower edge	Unterkante	Bord inférieur	Borde inferior
 Lowered	Heruntergelassen	Descendu	Bajada
 Lowest fault current	Kleinster Fehlerstrom	Courant de défaut minimal	Corriente de defecto mínima
@@ -2721,6 +2721,7 @@ Places the devices not placed yet one after the other: a click in the site plan 
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
 Placing {}	Platzieren: {}	Placement de {}	Colocando {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Geräte im Übersichtsschaltplan planen, den Stromlaufplan erzeugen und beide synchron halten	Planifier les appareils dans le schéma unifilaire, générer le schéma développé et garder les deux synchronisés	Planificar los equipos en el esquema unifilar, generar el esquema desarrollado y mantener ambos sincronizados
+Planning object	Planungsobjekt	Objet de planification	Objeto de planificación
 Plant layout	Anlagenlayout	Plan d'installation	Plano de la instalación
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Anlagenlayout, Trassennetz, Feldkabelplanung, Potentialausgleich und Kabelzubehör	Plan d'installation, réseau de cheminement, planification des câbles de terrain, liaison équipotentielle et accessoires de câble	Plano de la instalación, red de recorridos, planificación de cables de campo, conexión equipotencial y accesorios de cable
 Plant segments with planned devices before the schematic	Anlagensegmente mit geplanten Geräten vor dem Schaltplan	Segments d'installation avec les appareils planifiés avant le schéma	Segmentos de la planta con los equipos planificados antes del esquema

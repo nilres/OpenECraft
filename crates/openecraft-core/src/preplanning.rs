@@ -9,7 +9,7 @@ use crate::issue::{Issue, Severity};
 use crate::macros::MacroLibrary;
 use crate::model::Project;
 use crate::structure::Dt;
-pub use crate::model::preplanning::{PlannedDevice, Preplanning, Segment, SegmentTemplate};
+pub use crate::model::preplanning::{PlannedDevice, PlanningKind, Preplanning, Segment, SegmentTemplate};
 use openecraft_i18n::tr;
 use std::collections::{BTreeMap, HashSet};
 
@@ -72,7 +72,7 @@ pub fn tree(prj: &Project) -> Vec<(usize, &Segment)> {
             return;
         }
         let mut kids: Vec<&Segment> = all.iter().filter(|s| s.parent == parent && s.id != parent).collect();
-        kids.sort_by(|a, b| crate::model::natural_cmp(&a.name, &b.name));
+        kids.sort_by(|a, b| crate::model::natural_cmp(&a.sort_key, &b.sort_key).then_with(|| crate::model::natural_cmp(&a.name, &b.name)));
         for k in kids {
             out.push((depth, k));
             walk(all, k.id, depth + 1, out);
@@ -210,7 +210,7 @@ pub fn apply_template(prj: &mut Project, seg: u64, template: &str) -> Result<usi
     let mut n = 0;
     for d in t.devices {
         if !s.devices.iter().any(|x| x.tag == d.tag) {
-            s.devices.push(PlannedDevice { id: 0, refined: 0, ..d });
+            s.devices.push(PlannedDevice { id: 0, refined: 0, parent: 0, ..d });
             n += 1;
         }
     }
@@ -220,7 +220,7 @@ pub fn apply_template(prj: &mut Project, seg: u64, template: &str) -> Result<usi
 /// Saves the devices of a segment as a template (replacing one of the same name).
 pub fn save_template(prj: &mut Project, seg: u64, name: &str) -> Result<(), String> {
     let s = segment(prj, seg).ok_or_else(|| tr("Unknown segment").to_string())?;
-    let devices = s.devices.iter().map(|d| PlannedDevice { id: 0, refined: 0, ..d.clone() }).collect();
+    let devices = s.devices.iter().map(|d| PlannedDevice { id: 0, refined: 0, parent: 0, ..d.clone() }).collect();
     let t = SegmentTemplate { name: name.trim().to_string(), description: s.description.clone(), devices };
     prj.preplanning.templates.retain(|x| x.name != t.name);
     prj.preplanning.templates.push(t);
@@ -323,6 +323,58 @@ pub fn refine(prj: &mut Project, seg: u64, i: usize, tag: &str) -> bool {
     true
 }
 
+/// The name of a kind of planning object, translated.
+pub fn kind_title(kind: PlanningKind) -> &'static str {
+    match kind {
+        PlanningKind::Segment => tr("Segment"),
+        PlanningKind::Function => tr("Function"),
+        PlanningKind::Loop => tr("Loop"),
+        PlanningKind::Container => tr("Planning container"),
+        PlanningKind::ConnectionPlan => tr("Connection plan"),
+    }
+}
+
+/// Creates a planning object (roadmap 2.28): a segment below the segment `seg` (0: at the
+/// top), or an object of another kind in the segment `seg`, below its container `container`
+/// (0: the segment itself). The parent of an object must be a segment or a container; the
+/// tag of a planned object is unique in its segment. Returns the new id.
+pub fn create_object(prj: &mut Project, kind: PlanningKind, seg: u64, container: u64, name: &str, level: u32) -> Result<u64, String> {
+    let name = name.trim();
+    if kind == PlanningKind::Segment {
+        if container != 0 {
+            return Err(tr("A segment is placed below a segment, not in a container").into());
+        }
+        if name.is_empty() || name.contains(PATH_SEP) {
+            return Err(openecraft_i18n::tr_fmt!("Invalid segment name: {}", name));
+        }
+        if seg != 0 && segment(prj, seg).is_none() {
+            return Err(tr("Unknown segment").into());
+        }
+        if prj.preplanning.segments.iter().any(|s| s.parent == seg && s.name == name) {
+            return Err(openecraft_i18n::tr_fmt!("Segment {} already exists", name));
+        }
+        let id = add_segment(prj, seg, name);
+        if let Some(s) = segment_mut(prj, id) {
+            s.level = level;
+        }
+        return Ok(id);
+    }
+    let s = segment(prj, seg).ok_or_else(|| tr("Unknown segment").to_string())?;
+    if name.is_empty() {
+        return Err(tr("A planning object needs a tag").into());
+    }
+    if s.devices.iter().any(|d| d.tag == name) {
+        return Err(openecraft_i18n::tr_fmt!("{} is already planned in this segment", name));
+    }
+    if container != 0 && !s.devices.iter().any(|d| d.id == container && d.object == PlanningKind::Container) {
+        return Err(tr("The parent of a planning object must be a segment or a container").into());
+    }
+    let id = prj.new_id();
+    let d = PlannedDevice { id, tag: name.to_string(), object: kind, parent: container, level, ..Default::default() };
+    segment_mut(prj, seg).ok_or_else(|| tr("Unknown segment").to_string())?.devices.push(d);
+    Ok(id)
+}
+
 const HEADER: [&str; 8] = ["Segment", "Tag", "Kind", "Description", "Power (kW)", "Voltage", "Part", "Macro"];
 
 /// The planned devices as CSV (`;`, header [`HEADER`]); segments without devices get a
@@ -396,7 +448,8 @@ pub fn import_rows(prj: &mut Project, rows: &[Vec<String>]) -> Result<(usize, us
         let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse::<f32>().ok().filter(|p| p.is_finite() && *p >= 0.0).unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7), ..Default::default() };
         match s.devices.iter_mut().find(|x| x.tag == tag) {
             Some(x) => {
-                let d = PlannedDevice { id: x.id, refined: x.refined, ..d };
+                // The columns the exchange does not hold are kept.
+                let d = PlannedDevice { id: x.id, refined: x.refined, object: x.object, parent: x.parent, level: x.level, sort_key: x.sort_key.clone(), ..d };
                 if *x != d {
                     *x = d;
                     updated += 1;
@@ -411,8 +464,9 @@ pub fn import_rows(prj: &mut Project, rows: &[Vec<String>]) -> Result<(usize, us
     Ok((created, added, updated))
 }
 
-/// Check: planned devices with another part in the schematic, tags planned twice.
-pub fn issues(prj: &Project, idx: &Index) -> Vec<Issue> {
+/// Check: planned devices with another part in the schematic, tags planned twice, levels of
+/// detail above `max_level` (the setting `project.max_planning_level`).
+pub fn issues(prj: &Project, idx: &Index, max_level: usize) -> Vec<Issue> {
     let mut out = Vec::new();
     let mut seen: BTreeMap<String, String> = BTreeMap::new();
     for row in rows(prj, idx) {
@@ -421,6 +475,15 @@ pub fn issues(prj: &Project, idx: &Index) -> Vec<Issue> {
         }
         if let Some(first) = seen.insert(row.tag.clone(), row.path.clone()) {
             out.push(crate::issue!(Severity::Error, None, "{} is planned twice ({} and {})", row.tag, first, row.path));
+        }
+    }
+    let most = max_level;
+    for (_, s) in tree(prj) {
+        if s.level as usize > most {
+            out.push(crate::issue!(Severity::Warning, None, "{}: level of detail {} is above the highest level {}", path(prj, s.id), s.level, most));
+        }
+        for d in s.devices.iter().filter(|d| d.level as usize > most) {
+            out.push(crate::issue!(Severity::Warning, None, "{}: level of detail {} is above the highest level {}", full_tag(prj, s.id, d), d.level, most));
         }
     }
     let open = rows(prj, idx).iter().filter(|r| r.state == State::Planned).count();
