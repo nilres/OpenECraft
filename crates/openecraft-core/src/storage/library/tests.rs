@@ -93,6 +93,7 @@ fn with_every_kind() -> Project {
     with_check_schemes(&mut prj);
     with_view_definitions(&mut prj);
     with_revision_styles(&mut prj);
+    with_index_schemes(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -163,6 +164,14 @@ fn with_revision_styles(prj: &mut Project) {
     red.rules.get_mut(&Change::Added).unwrap().objects.insert(Object::Wire, Mark { color: Some([255, 0, 0]), ..Mark::default() });
     prj.revision_marking.styles.push(red);
     prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), rules: [(Change::Changed, Rule { mark: Mark { cloud: Some(true), ..Mark::default() }, ..Rule::default() })].into(), ..RevisionStyle::default() });
+}
+
+/// Gives `prj` two numbering schemes of the revision index, the kind of folder layout 20 (roadmap F19.4).
+fn with_index_schemes(prj: &mut Project) {
+    use crate::model::revision_index::{Element, IndexScheme};
+    let counter = |characters: &str, width| Element::Counter { characters: characters.into(), width, filler: String::new() };
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![counter("AKS", 0)], ..IndexScheme::default() });
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "Numbers".into(), elements: vec![Element::Separator { text: "Rev. ".into() }, counter("", 2)], ..IndexScheme::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -851,6 +860,35 @@ fn a_view_definition_is_a_file_of_its_own_that_leaves_the_forms() {
     assert_eq!(order, ["devices_by_place", "all_devices"].map(storage::file_stem));
     let forms = String::from_utf8_lossy(&files["data/forms.json"]);
     assert!(!forms.contains("view_defs"), "{forms}");
+}
+
+#[test]
+fn a_numbering_scheme_of_the_revision_index_is_a_file_of_its_own_that_leaves_the_index_which_names_the_one_used_by_id() {
+    let mut prj = with_every_kind();
+    let id = prj.library_id("revision_index_scheme", "Numbers");
+    assert!(crate::uuid::is_v7(&id), "{id}");
+    prj.choose_revision_index_scheme(&id).unwrap();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("AKS", "\"AKS\""), ("Numbers", "\"Rev. \"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("revision_index_scheme", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("revision_index_scheme", key));
+        assert_eq!(envelope.id, prj.library_id("revision_index_scheme", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/revision_index_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["AKS", "Numbers"].map(storage::file_stem));
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    let marking = &index["project"]["revision_marking"];
+    assert_eq!(marking["index_scheme"], id.as_str(), "the project names its scheme in the index by its ID");
+    assert!(marking.get("index_schemes").is_none(), "{marking}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.revision_marking, prj.revision_marking);
+    assert_eq!(read.library_ids["revision_index_scheme"], prj.library_ids["revision_index_scheme"]);
+    assert_eq!(read.revision_index_scheme().unwrap().name, "Numbers");
+    assert_eq!(crate::revision::next_name(&read), "Rev. 01");
 }
 
 #[test]

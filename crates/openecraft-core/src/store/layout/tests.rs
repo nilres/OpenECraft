@@ -3202,3 +3202,43 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
     }
     same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
 }
+
+/// `prj` with a numbering scheme of the revision index, the kind folder layout 20 added, chosen by its ID.
+fn with_index_scheme(mut prj: Project) -> Project {
+    use crate::model::revision_index::{Element, IndexScheme};
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }], ..IndexScheme::default() });
+    prj.sync_library_ids(&was);
+    let id = prj.library_id("revision_index_scheme", "AKS");
+    prj.choose_revision_index_scheme(&id).unwrap();
+    prj
+}
+
+#[test]
+fn a_folder_of_layout_19_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
+    use crate::store::ProjectStore;
+    let prj = demo_project();
+    let dir = temp_dir("layout-19-index-scheme").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    std::fs::write(&manifest, r#"{"layout": 19}"#).unwrap();
+    let with_scheme = with_index_scheme(prj.clone());
+    ProjectFolder::open(&manifest).unwrap().save(&with_scheme).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files: Vec<String> = disk(&dir).keys().filter(|rel| rel.starts_with("library/general/revision_index_scheme")).cloned().collect();
+    assert_eq!(files.len(), 2, "{files:?}");
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == with_scheme);
+    let id = base.revision_marking.index_scheme.clone();
+    let mut renamed = base.clone();
+    renamed.revision_marking.index_schemes[0].name = "Letters".into();
+    renamed.sync_library_ids(&base);
+    let set = store.changes(Some(&base), &renamed, false).unwrap();
+    store.commit(&set).unwrap();
+    let read = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    assert!(read == renamed);
+    assert_eq!(read.library_id("revision_index_scheme", "Letters"), id);
+    assert_eq!(read.revision_index_scheme().unwrap().name, "Letters");
+    assert_eq!(crate::revision::next_name(&read), "A");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
