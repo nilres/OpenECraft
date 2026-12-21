@@ -1435,13 +1435,13 @@ async fn a_copy_lies_beside_its_original() {
 #[tokio::test]
 async fn a_client_that_skips_the_checks_is_still_refused() {
     let app = app(Some(TOKEN));
-    let t = sign_in(&app, &[("vic", Some(ProjectRole::Viewer), &[]), ("dora", None, &[])]).await;
+    let t = sign_in(&app, &[("vic", Some(ProjectRole::Viewer), &[]), ("dora", None, &["data"])]).await;
     let (vic, dora) = (&t[0], &t[1]);
     let req = CreateRequest { name: "Plant 1".into(), user: String::new(), project: two_pages() };
     assert_eq!(with(&app, "POST", "/api/v1/projects", TOKEN, &req).await.0, StatusCode::CREATED);
     let mut policy: Settings<ProjectRight> = serde_json::from_str(&with(&app, "GET", "/api/v1/access", TOKEN, &()).await.1).unwrap();
-    policy.policy.roles.insert("data".into(), [ProjectRight::View, ProjectRight::EditProject].into_iter().collect());
-    policy.policy.grants.push(Grant::new(Subject::User("dora".into()), "data", "Plant 1"));
+    policy.policy.roles.push(openecraft_parts::access::Role { name: "data".into(), description: String::new(), rights: [ProjectRight::View, ProjectRight::EditProject].into() });
+    policy.policy.grants.push(Grant::new(Subject::Group("data".into()), "data", "Plant 1"));
     let (s, text) = with(&app, "PUT", "/api/v1/access", TOKEN, &policy.policy).await;
     assert!(s.is_success(), "{text}");
 

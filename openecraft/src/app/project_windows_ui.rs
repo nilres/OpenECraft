@@ -31,7 +31,6 @@ impl App {
         std::mem::swap(&mut self.editor, &mut p.editor);
         std::mem::swap(&mut self.review_ui, &mut p.review_ui);
         p.project = std::mem::replace(&mut self.current, project);
-        self.follow_rights();
         self.lighting.follow_project();
         // Keys and gestures are settings of the user, not of a project: they go along.
         self.editor.shortcuts = p.editor.shortcuts.clone();
@@ -39,6 +38,7 @@ impl App {
         // What the Review pane lists and the markup the tools draw are the user's choices too.
         let (shown, parked) = (&mut self.review_ui, &p.review_ui);
         (shown.all_pages, shown.show_done, shown.pen, shown.markup_text) = (parked.all_pages, parked.show_done, parked.pen, parked.markup_text.clone());
+        self.follow_rights();
     }
 
     /// Runs `f` with the main project in `session`: the project server and the vault
