@@ -245,9 +245,11 @@ library keeps its ID and the level it came from (`company` or a standard), and a
 matches it by that ID. Per kind of message or check a scheme also sets the type of check:
 `offline` (on a check run, the default), `online`, `module`, `none` (the level off) or `prevent`: an
 edit that makes a new message of a kind set to prevent is refused, naming page, device and
-position (error code `conflict`); messages already there block no other edit. Commands:
+position (error code `conflict`); messages already there block no other edit. A scheme may keep the checks of some trades only
+(`electrical`, `fluid`, `process`, `installation`, `mechanical`): the checks of the others do not run under it, those of no
+trade always do. Commands:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
-`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 

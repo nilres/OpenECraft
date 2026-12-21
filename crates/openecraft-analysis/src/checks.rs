@@ -18,7 +18,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analysis) -> Vec<Issue> + Send + Sync + 'static) -> Check {
-    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None }
+    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None, trade: String::new() }
 }
 
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
@@ -27,9 +27,23 @@ fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run:
     Check::reading(name, title, areas, move |rd| Ok(run(&rd.view(areas), rd)))
 }
 
+/// The trade of a built-in check ([`Check::trade`]): empty for those of the project as a whole (pages, names, parts,
+/// languages, settings), else the trade of what it checks.
+pub fn trade_of(check: &str) -> &'static str {
+    match check {
+        "assembly_cycle" | "variant_cycle" | "part_number_case" | "accessories" | "required_accessories" | "integration" | "foreign_keys" | "structure" | "irregular_tags"
+        | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
+        | "property_arrangements" | "preplanning" => "",
+        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" => "mechanical",
+        "fluid_and_process" => "fluid",
+        "buildings" | "installation" => "installation",
+        _ => "electrical",
+    }
+}
+
 /// The built-in checks in the order their issues are listed.
 pub fn builtin() -> Vec<Check> {
-    vec![
+    let checks = vec![
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
@@ -121,7 +135,8 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage(), prj.library_ids.get(openecraft_core::props::KIND).cloned().unwrap_or_default()), |(db, used, ids)| db.unused_schemes(used, &|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id(openecraft_core::props::KIND, name))).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
-    ]
+    ];
+    checks.into_iter().map(|c| { let trade = trade_of(&c.name); c.of_trade(trade) }).collect()
 }
 
 /// Symbols of devices drawn in a representation type the project does not use
@@ -207,7 +222,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
 /// Issues of the built-in checks the project enables, named by their check and with the
 /// project's settings applied (like the host runs them), errors first.
 pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
-    let found = builtin().into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).flat_map(|c| {
+    let found = builtin().into_iter().filter(|c| c.runs(prj)).flat_map(|c| {
         (c.run)(prj, an).unwrap_or_default().into_iter().map(move |mut i| {
             i.check = c.name.clone();
             i

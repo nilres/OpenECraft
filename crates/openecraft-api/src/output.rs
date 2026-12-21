@@ -467,7 +467,7 @@ pub fn resolved<'a>(plugins: &Plugins, prj: &'a Project, run: &CheckRun, issues:
     let ran = |id: &str| {
         let check = crate::accepted_check(id);
         let code = id.split(':').next().unwrap_or_default();
-        plugins.checks().any(|c| c.name == check) && openecraft_core::checks::is_enabled(prj, check) && !failed.contains(check) && prj.check_settings.level(code) != Some(Level::Off)
+        plugins.checks().any(|c| c.name == check && c.runs(prj)) && !failed.contains(check) && prj.check_settings.level(code) != Some(Level::Off)
     };
     let objects = |id: &str| openecraft_core::issue::parse_key(id).map(|(_, _, ids)| ids).unwrap_or_default();
     let scope = run.object_ids(prj);
@@ -572,7 +572,7 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
 
 fn list_checks(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
+    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "trade": c.trade, "enabled": c.runs(prj) })).collect();
     Ok(Value::Array(list))
 }
 

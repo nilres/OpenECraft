@@ -301,6 +301,9 @@ struct CheckDesc {
     /// The parts of the project the check reads, as those of a report ([`ReportDesc::reads`]).
     #[serde(default)]
     reads: Vec<String>,
+    /// The trade of the check (`electrical`, `fluid`, …; empty: every trade), see `openecraft_core::ext::Check::trade`.
+    #[serde(default)]
+    trade: String,
 }
 
 /// The issues of a `check` answer.
@@ -706,7 +709,8 @@ impl Plugin for External {
         for c in desc.checks {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
             reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g)? }))?, prj.pages.len()))
-                .scope(c.scope);
+                .scope(c.scope)
+                .check_trade(&c.trade);
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {

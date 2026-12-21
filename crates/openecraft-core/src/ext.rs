@@ -177,6 +177,10 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// The trade of the check (F15.2): `electrical`, `fluid`, `installation`, `process`, …; empty: every trade. A
+    /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
+    /// does not run it.
+    pub trade: String,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -312,6 +316,7 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -326,6 +331,7 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -337,6 +343,17 @@ impl Check {
             d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
         }
         self
+    }
+
+    /// Gives the check its trade ([`Check::trade`]).
+    pub fn of_trade(mut self, trade: &str) -> Check {
+        self.trade = trade.into();
+        self
+    }
+
+    /// The check runs on `prj`: switched on in its check scheme, and of a trade the scheme keeps.
+    pub fn runs(&self, prj: &Project) -> bool {
+        prj.check_settings.is_enabled(&self.name) && prj.check_settings.keeps_trade(&self.trade)
     }
 
     /// Marks the check as local.
@@ -703,7 +720,7 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, trade: String::new() });
         self
     }
 
@@ -713,6 +730,14 @@ impl Registry {
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
             c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+        }
+        self
+    }
+
+    /// Gives the check added last its trade ([`Check::trade`]; every trade when not said).
+    pub fn check_trade(&mut self, trade: &str) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.trade = trade.into();
         }
         self
     }

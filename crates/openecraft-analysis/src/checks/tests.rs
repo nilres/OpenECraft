@@ -1182,3 +1182,11 @@ fn a_variant_that_is_its_own_base_is_reported() {
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
     assert_eq!(report(&prj), ["Part ZZ.A is a variant of itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B is a variant of itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
+
+#[test]
+fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
+    let checks = builtin();
+    let trade = |name: &str| checks.iter().find(|c| c.name == name).expect("registered").trade.as_str();
+    assert_eq!((trade("devices"), trade("fluid_and_process"), trade("installation"), trade("duct_fill"), trade("page_numbers")), ("electrical", "fluid", "installation", "mechanical", ""));
+    assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
+}
