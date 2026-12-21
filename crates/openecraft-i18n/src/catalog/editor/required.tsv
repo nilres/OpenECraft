@@ -90,6 +90,7 @@
 3D macro	3D-Makro	Macro 3D	Macro 3D
 3D macro {} inserted	3D-Makro {} eingefügt	Macro 3D {} insérée	Macro 3D {} insertada
 3D macro {} saved	3D-Makro {} gespeichert	Macro 3D {} enregistrée	Macro 3D {} guardada
+3D macro {} saved, {} placements updated in {}	3D-Makro {} gespeichert, {} Platzierungen in {} aktualisiert	Macro 3D {} enregistrée, {} placements mis à jour dans {}	Macro 3D {} guardada, {} colocaciones actualizadas en {}
 3D topology	3D-Topologie	Topologie 3D	Topología 3D
 3D view in new window	3D-Ansicht in neuem Programmfenster	Vue 3D dans une nouvelle fenêtre	Vista 3D en una ventana nueva
 4. Draw wires with the wire tool ({}); they end on connection points. Potentials and interruption points name the nets across pages.	4. Verbindungen mit dem Verbindungswerkzeug ({}) zeichnen; sie enden an Anschlusspunkten. Potenziale und Unterbrechungsstellen benennen die Netze seitenübergreifend.	4. Tracez des fils avec l'outil fil ({}) ; ils se terminent sur les points de connexion. Les potentiels et les points d'interruption nomment les réseaux entre les pages.	4. Dibuje conductores con la herramienta de conductor ({}); terminan en los puntos de conexión. Los potenciales y los puntos de interrupción nombran las redes entre páginas.
@@ -639,6 +640,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Claude subscription (Claude Code)	Claude-Abo (Claude Code)	Abonnement Claude (Claude Code)	Suscripción de Claude (Claude Code)
 Clear	Leeren	Effacer	Borrar
 Clear the search	Suche leeren	Effacer la recherche	Borrar la búsqueda
+Clear the value for the project	Wert des Projekts entfernen	Effacer la valeur du projet	Borrar el valor del proyecto
 Clearance	Abstand	Distance	Distancia
 Clearance (mm)	Abstand (mm)	Dégagement (mm)	Separación (mm)
 Click	Klicken	Clic	Clic
@@ -1918,6 +1920,7 @@ Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los
 Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
 Letters, digits, space, - _ . (up to 64 characters)	Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen)	Lettres, chiffres, espace, - _ . (64 caractères au plus)	Letras, dígitos, espacio, - _ . (hasta 64 caracteres)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage einer Etagenklemme: obere Etagen sitzen auf dem Block der Klemme davor, oder auf dem Block ihrer Bezeichnung, wenn eine Klemme davon ihre Etage am Symbol hat	Étage d'une borne à étages : les étages supérieurs sont sur le bloc de la borne précédente, ou sur le bloc de leur repère si une de ses bornes a son étage sur le symbole	Piso de un borne de varios pisos: los pisos superiores están en el bloque del borne anterior, o en el bloque de su designación si uno de sus bornes tiene su piso en el símbolo
+Level of detail	Detaillierungsgrad	Niveau de détail	Nivel de detalle
 Level of this kind of message	Stufe dieser Meldungsart	Niveau de ce type de message	Nivel de este tipo de mensaje
 Level on top	Ebene oben	Niveau au-dessus	Nivel encima
 Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinzugefügt; neue Räume kommen auf sie	Niveau {} ajouté au bâtiment {} ; les nouvelles pièces y vont	Nivel {} añadido al edificio {}; los nuevos recintos van en él
@@ -1983,7 +1986,6 @@ Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo
 Longer values are drawn smaller (0 = no limit)	Längere Werte werden kleiner gezeichnet (0 = keine Begrenzung)	Les valeurs plus longues sont dessinées plus petites (0 = sans limite)	Los valores más largos se dibujan más pequeños (0 = sin límite)
 Looking for updates…	Suche nach Updates…	Recherche de mises à jour…	Buscando actualizaciones…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft; Einstellungen › Updates legt fest, ob sie im Hintergrund installiert wird	Recherche une nouvelle version d'OpenECraft sur GitHub ; Paramètres › Mises à jour décide si elle est installée en arrière-plan	Busca una nueva versión de OpenECraft en GitHub; Ajustes › Actualizaciones decide si se instala en segundo plano
-Loop	Stelle	Boucle	Lazo
 Lower edge	Unterkante	Bord inférieur	Borde inferior
 Lowered	Heruntergelassen	Descendu	Bajada
 Lowest fault current	Kleinster Fehlerstrom	Courant de défaut minimal	Corriente de defecto mínima
@@ -2730,6 +2732,7 @@ Places the devices not placed yet one after the other: a click in the site plan 
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
 Placing {}	Platzieren: {}	Placement de {}	Colocando {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Geräte im Übersichtsschaltplan planen, den Stromlaufplan erzeugen und beide synchron halten	Planifier les appareils dans le schéma unifilaire, générer le schéma développé et garder les deux synchronisés	Planificar los equipos en el esquema unifilar, generar el esquema desarrollado y mantener ambos sincronizados
+Planning object	Planungsobjekt	Objet de planification	Objeto de planificación
 Plant layout	Anlagenlayout	Plan d'installation	Plano de la instalación
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Anlagenlayout, Trassennetz, Feldkabelplanung, Potentialausgleich und Kabelzubehör	Plan d'installation, réseau de cheminement, planification des câbles de terrain, liaison équipotentielle et accessoires de câble	Plano de la instalación, red de recorridos, planificación de cables de campo, conexión equipotencial y accesorios de cable
 Plant segments with planned devices before the schematic	Anlagensegmente mit geplanten Geräten vor dem Schaltplan	Segments d'installation avec les appareils planifiés avant le schéma	Segmentos de la planta con los equipos planificados antes del esquema
@@ -3344,6 +3347,7 @@ Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para 
 Set one by one	Einzeln festlegen	Définir un par un	Definir uno por uno
 Set scale	Maßstab setzen	Définir l'échelle	Fijar escala
 Set the cable lengths to the planned cut lengths	Kabellängen auf die geplanten Schnittlängen setzen	Régler les longueurs de câble sur les longueurs de coupe prévues	Fijar las longitudes de cable en las longitudes de corte planificadas
+Set this value for the whole project	Diesen Wert für das ganze Projekt setzen	Définir cette valeur pour tout le projet	Fijar este valor para todo el proyecto
 Set value	Wert setzen	Définir la valeur	Establecer valor
 Sets every choice back to what the sync proposes	Setzt jede Wahl auf den Vorschlag des Abgleichs zurück	Remet chaque choix à ce que la synchronisation propose	Restablece cada elección a lo que propone la sincronización
 Sets the aspects of the pages and adds the template's identifiers	Setzt die Aspekte der Seiten und fügt die Kennzeichen der Vorlage hinzu	Définit les aspects des pages et ajoute les identificateurs du modèle	Establece los aspectos de las páginas y añade los identificadores de la plantilla
@@ -3720,6 +3724,7 @@ The address of the service must start with https:// or http://	Die Adresse des D
 The agent programs of subscriptions run only in the desktop app.	Die Agentenprogramme von Abos laufen nur in der Desktop-App.	Les programmes d'agent des abonnements ne fonctionnent que dans l'application de bureau.	Los programas de agente de las suscripciones solo funcionan en la aplicación de escritorio.
 The answer reached its length limit.	Die Antwort hat ihre Längengrenze erreicht.	La réponse a atteint sa longueur maximale.	La respuesta alcanzó su límite de longitud.
 The aspect ratio is kept.	Das Seitenverhältnis bleibt erhalten.	Les proportions sont conservées.	Se mantiene la relación de aspecto.
+The assemblies inserted from a 3D macro the sync changes take its new items, in the same undo step	Die aus einem 3D-Makro eingefügten Baugruppen, das der Abgleich ändert, übernehmen seine neuen Elemente, im selben Rückgängig-Schritt	Les ensembles insérés à partir d'une macro 3D que la synchronisation modifie prennent ses nouveaux éléments, dans la même étape d'annulation	Los conjuntos insertados a partir de una macro 3D que cambia la sincronización toman sus nuevos elementos, en el mismo paso de deshacer
 The assistant may change the project; you allow each change	Der Assistent darf das Projekt ändern; Sie erlauben jede Änderung	L'assistant peut modifier le projet ; vous autorisez chaque modification	El asistente puede cambiar el proyecto; usted permite cada cambio
 The assistant reads the project and answers; it changes nothing	Der Assistent liest das Projekt und antwortet; er ändert nichts	L'assistant lit le projet et répond ; il ne modifie rien	El asistente lee el proyecto y responde; no cambia nada
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Der Assistent sendet Ihre Anfragen, was dazu mitgeht (Seite, Auswahl, Meldungen der Prüfung) und die Ergebnisse seiner Werkzeuge an den gewählten KI-Dienst. Dessen Bedingungen bestimmen, was damit geschieht.	L'assistant envoie vos requêtes, ce qui les accompagne (page, sélection, messages du contrôle) et les résultats de ses outils au service IA choisi. Ses conditions décident de ce qu'il en advient.	El asistente envía sus solicitudes, lo que las acompaña (página, selección, mensajes de la comprobación) y los resultados de sus herramientas al servicio de IA elegido. Sus condiciones deciden qué ocurre con ellos.
@@ -4154,7 +4159,9 @@ Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquem
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
 Update every placement of this macro	Jede Platzierung dieses Makros aktualisieren	Mettre à jour chaque placement de cette macro	Actualizar cada colocación de esta macro
+Update its {} placements	Seine {} Platzierungen aktualisieren	Mettre à jour ses {} placements	Actualizar sus {} colocaciones
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
+Update placed 3D macros	Platzierte 3D-Makros aktualisieren	Mettre à jour les macros 3D placées	Actualizar las macros 3D colocadas
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
 Updates	Updates	Mises à jour	Actualizaciones
@@ -4688,6 +4695,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} items, {} %	{} Elemente, {} %	{} éléments, {} %	{} elementos, {} %
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.
 {} library items synchronized	{} Bibliothekselemente abgeglichen	{} éléments de bibliothèque synchronisés	{} elementos de biblioteca sincronizados
+{} library items taken from the master library the project follows	{} Bibliothekselemente aus der Stammbibliothek übernommen, der das Projekt folgt	{} éléments de bibliothèque repris de la bibliothèque maître que suit le projet	{} elementos de biblioteca tomados de la biblioteca maestra que sigue el proyecto
 {} links created, {} function texts copied	{} Verknüpfungen erstellt, {} Funktionstexte übernommen	{} liens créés, {} textes de fonction copiés	{} vínculos creados, {} textos de función copiados
 {} lm	{} lm	{} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, eine Notleuchte: dunkel, solange das Netz da ist	{} lm, un bloc de secours : éteint tant que le secteur est présent	{} lm, una luminaria de emergencia: apagada mientras hay red

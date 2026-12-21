@@ -377,6 +377,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.checks)
     }
 
+    /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
+    pub fn explanation(&self, issue: &Issue) -> Option<String> {
+        self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())
+    }
+
     pub fn reports(&self) -> impl Iterator<Item = &Report> {
         self.enabled().flat_map(|r| &r.reports)
     }
@@ -613,7 +618,9 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)))) {
+        // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
+        let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(prevented))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -642,6 +649,7 @@ impl Plugins {
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
             openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::line::follow(prj, history.committed(), None);
             openecraft_core::checks::follow(prj, history.committed(), None);
             openecraft_core::model::jumper_links::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
@@ -662,7 +670,9 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj))) {
+        // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
@@ -817,6 +827,8 @@ impl Plugins {
                         openecraft_core::checks::follow(p, before, named.as_deref());
                         // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
                         openecraft_core::model::jumper_links::follow(p, before, named.as_deref());
+                        // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+                        openecraft_core::line::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();

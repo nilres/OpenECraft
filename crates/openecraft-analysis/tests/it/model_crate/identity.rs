@@ -190,6 +190,8 @@ fn the_core_rows_and_shields_of_cables_are_object_ids() {
     let (row, shield) = (prj.new_id(), prj.new_id());
     let c = prj.cables.iter_mut().find(|c| !c.core_list().is_empty()).unwrap();
     let name = c.core_list()[0].clone();
+    // The demo carries the rows of its wires (plan 2.29, PR 2): the row is made anew.
+    c.core_rows.retain(|r| r.name != name);
     c.core_row_mut(&name, || row).unwrap();
     c.shields.push(openecraft_core::model::line::Shield { id: shield, ..Default::default() });
     let ids = prj.object_ids();

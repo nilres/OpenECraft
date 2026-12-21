@@ -405,7 +405,7 @@ pub fn listed_user_symbols(prj: &Project, db: &PartsDb) -> Vec<SymbolRef> {
     let represented: std::collections::HashSet<&str> = prj
         .parts
         .iter()
-        .chain(&db.parts)
+        .chain(db.summaries())
         .filter(|p| p.eplan_variants.iter().any(|v| !v["symbol"]["plc_channel"].is_null()))
         .flat_map(|p| &p.eplan_variants)
         .filter_map(|v| v["symbol"]["key"].as_str())

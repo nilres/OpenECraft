@@ -228,13 +228,37 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     let id = out["project_id"].as_str().unwrap();
     assert_ne!(id, before);
     assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
-    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    assert_eq!(s.project().unwrap().info.id, id, "the exchange GUIDs follow the new ID");
+    let mut after = s.project().unwrap().clone();
+    after.info.id = before.clone();
+    assert_eq!(after.to_json(), project, "the project stays as it is");
     let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert!(reopened.get("copy_of").is_none(), "{reopened}");
     assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
     // A project file has no project ID.
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}
+
+#[test]
+fn save_as_gives_the_project_an_id_of_its_own() {
+    let dir = temp_dir("project-save-as-id");
+    let (first, folder) = (dir.join("a.oec"), dir.join("b").join("b.oecproj"));
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": first.to_str().unwrap() })).unwrap();
+    let id = s.project().unwrap().info.id.clone();
+    assert!(!id.is_empty());
+    // Saved again in place: the same project.
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().info.id, id);
+    // Saved as a folder: a project of its own, whose folder has the project's ID.
+    run(&mut s, "save_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    let new = s.project().unwrap().info.id.clone();
+    assert_ne!(new, id);
+    assert_eq!(openecraft_core::store::layout::project_key(&folder), Some(new.clone()));
+    assert_eq!(run(&mut s, "open_project", json!({ "path": first.to_str().unwrap() })).map(|_| s.project().unwrap().info.id.clone()).unwrap(), id);
+    run(&mut s, "open_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    assert_eq!(s.project().unwrap().info.id, new);
 }
 
 #[test]
