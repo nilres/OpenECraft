@@ -140,3 +140,20 @@ fn a_scheme_keeping_only_electrical_drops_the_findings_of_a_fluid_check() {
     assert!(run(&mut s, "set_check_scheme_trades", json!({ "name": "electrical", "trades": "fluid power" })).is_err());
     assert!(run(&mut s, "set_check_scheme_trades", json!({ "name": "missing", "trades": "fluid" })).is_err());
 }
+
+#[test]
+fn the_checks_of_the_built_in_plugins_have_their_trades() {
+    let s = demo_session();
+    let trade = |name: &str| s.plugins.checks().find(|c| c.name == name).expect("registered").trade.clone();
+    let names = ["panel_layout", "panel_manufacturing", "duct_fill", "lighting", "emergency_lighting", "daylight", "buildings"];
+    assert_eq!(names.map(trade), ["mechanical", "mechanical", "mechanical", "installation", "installation", "installation", "installation"]);
+}
+
+#[test]
+fn a_scheme_with_trades_is_written_in_the_newest_format() {
+    let mut prj = Project::default();
+    let id = prj.check_settings.add(CheckScheme { name: "electrical".into(), ..CheckScheme::default() });
+    assert!(prj.file_format() < openecraft_core::model::NEWEST_FORMAT, "0.1.7 reads a scheme without trades as it is");
+    prj.check_settings.schemes.iter_mut().find(|s| s.id == id).unwrap().trades = vec!["electrical".into()];
+    assert_eq!(prj.file_format(), openecraft_core::model::NEWEST_FORMAT, "0.1.7 would drop the trades on a save");
+}
