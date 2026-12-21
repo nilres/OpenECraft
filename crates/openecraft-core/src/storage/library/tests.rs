@@ -95,6 +95,7 @@ fn with_every_kind() -> Project {
     with_revision_styles(&mut prj);
     with_interchange(&mut prj);
     with_index_schemes(&mut prj);
+    with_segment_definitions(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -183,6 +184,14 @@ fn with_index_schemes(prj: &mut Project) {
     let counter = |characters: &str, width| Element::Counter { characters: characters.into(), width, filler: String::new() };
     prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![counter("AKS", 0)], ..IndexScheme::default() });
     prj.revision_marking.index_schemes.push(IndexScheme { name: "Numbers".into(), elements: vec![Element::Separator { text: "Rev. ".into() }, counter("", 2)], ..IndexScheme::default() });
+}
+
+/// Gives `prj` two segment definitions, the kind of folder layout 24 (roadmap 2.28), one nesting the other.
+fn with_segment_definitions(prj: &mut Project) {
+    use crate::model::preplanning::{DefinitionChild, PlanningKind, SegmentDefinition};
+    let child = DefinitionChild { key: "segment.2".into(), count: 2, sort_key: String::new() };
+    prj.preplanning.definitions.push(SegmentDefinition { key: "segment.1".into(), name: "Line".into(), kind: PlanningKind::Segment, children: vec![child], user_defined: true, ..Default::default() });
+    prj.preplanning.definitions.push(SegmentDefinition { key: "segment.2".into(), name: "-M".into(), kind: PlanningKind::Function, user_defined: true, ..Default::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -969,7 +978,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
     assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
     // Read back: the project as it was, without IDs of its own for the schemes and profiles (nor for
-    // the numbering schemes of the revision index, files from layout 22).
+    // the numbering schemes of the revision index, files from layout 22, and the segment definitions, from 24).
     let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
@@ -977,6 +986,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
     without.library_ids.remove("revision_index_scheme");
+    without.library_ids.remove("segment_definition");
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1096,6 +1106,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
     without.library_ids.remove("revision_index_scheme");
+    without.library_ids.remove("segment_definition");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
@@ -1692,4 +1703,24 @@ fn the_nfpa_drawings_under_iec_keys_keep_the_ids_of_their_old_keys() {
         assert_eq!((envelope.key.as_str(), envelope.id), (key, Project::derived_standard_library_id("nfpa", "symbol", old)), "{old}");
         assert!(!root.join(format!("{}.json", stem_of(old))).exists(), "{old} has one file only");
     }
+}
+
+#[test]
+fn a_segment_definition_is_a_file_of_its_own_that_leaves_the_preplanning() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("segment.1", "\"Line\""), ("segment.2", "\"-M\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("segment_definition", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("segment_definition", key));
+        assert_eq!(envelope.id, prj.library_id("segment_definition", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let record = String::from_utf8_lossy(&files["data/preplanning.json"]).to_string();
+    assert!(!record.contains("segment.1"), "{record}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.preplanning, prj.preplanning);
+    assert_eq!(read.library_ids["segment_definition"], prj.library_ids["segment_definition"]);
 }

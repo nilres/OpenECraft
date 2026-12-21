@@ -268,6 +268,11 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   version knew them: the first save or commit of a folder of layout 21 only raises its layout, and the mark of the
   index stays `"library": 2`. Older builds refuse a folder of layout 22 by its layout and an archive of it by the
   archive version 16.
+- Ninth slice (folder layout 24): the segment definitions of the pre-planning (`Preplanning::definitions`, roadmap
+  2.28) are the kind `segment_definition`, keyed by their key, taken out of the pre-planning record
+  (`data/preplanning.json`, `definitions`). No earlier version knew them: the first save or commit of a folder of
+  layout 23 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
+  layout 24 by its layout and an archive of it by the archive version 17.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own

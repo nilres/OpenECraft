@@ -28,6 +28,7 @@ pub fn state_color(s: State) -> Color32 {
         State::Planned => crate::style::neutral(),
         State::Engineered => crate::style::ok(),
         State::PartDiffers => crate::style::warning(),
+        State::Gone => crate::style::error(),
     }
 }
 

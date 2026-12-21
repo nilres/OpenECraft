@@ -179,8 +179,9 @@ impl Project {
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
     /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
-    /// import scheme, an export profile and a numbering scheme of the revision index by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 25] {
+    /// import scheme, an export profile and a numbering scheme of the revision index by its name; a
+    /// segment definition by its key.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 26] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -211,6 +212,7 @@ impl Project {
             ("import_scheme", names(&self.integration.import_schemes, |s| &s.name)),
             ("export_profile", names(&self.integration.export_profiles, |p| &p.name)),
             ("revision_index_scheme", names(&self.revision_marking.index_schemes, |s| &s.name)),
+            ("segment_definition", names(&self.preplanning.definitions, |d| &d.key)),
         ]
     }
 
