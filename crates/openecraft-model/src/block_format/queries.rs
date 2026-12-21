@@ -96,9 +96,14 @@ fn block_read(db: &Db, dep: Dep) -> Result<u64, Error> {
 fn fingerprint(prj: &Project, dep: &Dep) -> u64 {
     let text = match dep {
         Dep::Value(obj, key) => properties::get(prj, obj, key),
+        // What `Reader::value_of` reads: whether there is an own value, and then the value `get` gives
+        // (for a definition `get` does not compute by its format, such as a part's, not that own value).
         Dep::Own(obj, key) => match properties::def(prj, key) {
-            Some(d) if !d.read_only && !d.field && d.class != crate::model::properties::ObjectClass::Part => format!("{:?}", properties::block_own(prj, obj, d, key)),
-            _ => properties::get(prj, obj, key),
+            Some(d) => match properties::block_own(prj, obj, d, key) {
+                Some(own) => format!("own {own:?} {:?}", properties::get(prj, obj, key)),
+                None => "none".to_string(),
+            },
+            None => properties::get(prj, obj, key),
         },
         Dep::Element(node, name) => format!("{:?}", path::element_value(prj, node, name)),
         Dep::Hop(node, name) => match path::hop(prj, node, name) {

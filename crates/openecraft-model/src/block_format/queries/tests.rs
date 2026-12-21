@@ -168,6 +168,25 @@ fn a_symbol_swap_that_changes_the_classes_of_a_read_function_is_seen() {
     assert_eq!(values.get(&prj, &dev(2), "user.terms"), both);
 }
 
+/// An own value that turns up for a part's property with a format (a definition `define` refuses,
+/// read from a library file; an import writes the map) is read instead of the format, though
+/// `properties::get` gives the part value either way (review of #1358).
+#[test]
+fn an_own_value_of_a_part_property_with_a_format_is_seen() {
+    let mut prj = project();
+    define(&mut prj, block("user.pp", ObjectClass::Device, "\"F\"", &["object"])).unwrap();
+    define(&mut prj, block("user.reads", ObjectClass::Device, "user.pp", &["library"])).unwrap();
+    prj.property_db.properties.iter_mut().find(|d| d.key == "user.pp").unwrap().class = ObjectClass::Part;
+    let mut values = BlockValues::new();
+    values.sync(&prj);
+    assert_eq!(values.get(&prj, &dev(2), "user.reads"), properties::get(&prj, &dev(2), "user.reads"));
+    assert_eq!(values.get(&prj, &dev(2), "user.reads"), "F");
+
+    prj.devices.get_mut("-M2").unwrap().values.insert("user.pp".into(), "own".into());
+    values.sync(&prj);
+    assert_eq!(values.get(&prj, &dev(2), "user.reads"), properties::get(&prj, &dev(2), "user.reads"));
+}
+
 #[test]
 fn a_property_without_a_format_is_read_as_it_is() {
     let prj = project();
