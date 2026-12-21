@@ -152,10 +152,15 @@ impl Harness {
         (ms, vertices)
     }
 
-    /// Frames until the wires, cables and tubes are laid out on their thread: how many.
+    /// Frames until the wires, cables and tubes are laid out on their thread: how many. It
+    /// gives up after 10 minutes and says so.
     fn settle(&mut self) -> usize {
-        let mut n = 0;
-        while self.ui.laying_out_3d() && n < 10_000 {
+        let (mut n, start) = (0, Instant::now());
+        while self.ui.laying_out_3d() {
+            if start.elapsed().as_secs() >= 600 {
+                eprintln!("the wires were not laid out after {n} frames: the results are of the scene without them");
+                break;
+            }
             std::thread::sleep(std::time::Duration::from_millis(5));
             self.frame(Vec::new());
             n += 1;
