@@ -160,13 +160,13 @@ fn zoom_in(h: &mut Harness, n: usize) -> Vec<f64> {
     (0..n).map(|_| h.frame(vec![Event::PointerMoved(at), Event::Zoom(1.3)]).0).collect()
 }
 
-/// Prints one result and returns whether it is within its CI limit (enforced on the project of
+/// Prints one result and returns whether it is within its limit (enforced on the project of
 /// [`LAYOUT_BENCH_PAGES`] pages only).
 fn report(what: &str, enforced: bool, b: &Budget, value: f64, extra: &str) -> bool {
     let target = b.target.map_or("-".to_string(), |t| format!("{t:.0}"));
     let over = enforced && value > b.limit;
     let note = if over { "OVER LIMIT" } else if b.target.is_some_and(|t| value > t) { "over target" } else { "ok" };
-    println!("{what:<10} {:<30} {value:>10.2} {:<2}   target {target:>5}   CI limit {:>8.0}   {note}{extra}", b.name, b.unit, b.limit);
+    println!("{what:<10} {:<30} {value:>10.2} {:<2}   target {target:>5}   limit {:>8.0}   {note}{extra}", b.name, b.unit, b.limit);
     !over
 }
 

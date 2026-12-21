@@ -213,7 +213,7 @@ pub fn layout_bench_project(pages: usize, seed: u64) -> Project {
             let n = prj.layout.enclosures.len();
             let e = super::cabinets::enclosure(&mut prj, LAYOUT_CABINET, &format!("+L{}", n + 1));
             super::cabinets::ducts_and_rails(&mut prj, e, LAYOUT_PLATE, &LAYOUT_RAILS, &LAYOUT_DUCTS);
-            if n % LAYOUT_LINEUP != 0 {
+            if !n.is_multiple_of(LAYOUT_LINEUP) {
                 prj.layout.enclosures[e].bayed_to = prj.layout.enclosures[e - 1].id;
             }
             (enc, rail, x) = (Some(e), 0, 70.0);
