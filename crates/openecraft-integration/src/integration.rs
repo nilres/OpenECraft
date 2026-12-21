@@ -388,7 +388,7 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
     let link = || prj.integration.items.get(key).cloned().unwrap_or_default();
     Some(match target {
         Target::Part => {
-            let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == key)?;
+            let part = crate::parts::find_part(prj, None, key)?;
             match field {
                 Field::ErpNumber => link().erp_number,
                 Field::ItemId => link().item_id,

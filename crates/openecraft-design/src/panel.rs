@@ -209,7 +209,8 @@ pub fn plate_box(min: V3, max: V3) -> Vec<Tri> {
 
 /// Surface of an item in enclosure coordinates: the part's 3D model, or its box.
 pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part]) -> Vec<Tri> {
-    let mesh = parts.iter().find(|p| it.kind == ItemKind::Device && p.number == it.part).and_then(|p| p.model_3d.as_ref());
+    let part = (it.kind == ItemKind::Device).then(|| crate::parts::part_in(parts, &it.part)).flatten();
+    let mesh = part.as_deref().and_then(|p| p.model_3d.as_ref());
     match mesh.map(|m| place_mesh(m, it)).filter(|t| !t.is_empty()) {
         Some(tris) => place_triangles(e, it, tris),
         None => {
@@ -332,7 +333,7 @@ pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) ->
 /// as its part lies the way that fits, however short it is (a section of a 185 mm
 /// system shorter than the system is wide); otherwise along its longer side.
 pub fn bars_along_x(parts: &[crate::parts::Part], bar: &PanelItem) -> bool {
-    let (wide, _) = part_profile(ItemKind::Busbar, parts.iter().find(|x| x.number == bar.part));
+    let (wide, _) = part_profile(ItemKind::Busbar, crate::parts::part_in(parts, &bar.part).as_deref());
     let (across_y, across_x) = ((bar.h - wide).abs() < 0.5, (bar.w - wide).abs() < 0.5);
     if across_y != across_x {
         across_y
@@ -632,8 +633,7 @@ pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow:
 
 /// Part `number` of the project (not the catalog), resolved like [`part_by_number`].
 pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
-    let part = prj.parts.iter().find(|p| p.number == number)?;
-    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
+    crate::parts::project_part(prj, number)
 }
 
 /// Terminal strips: one cell per element of the strip layout (terminals, end plates,
@@ -1372,7 +1372,7 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
             if joint {
                 continue;
             }
-            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && parts.iter().any(|p| p.number == it.part && p.model_3d.is_some());
+            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && crate::parts::part_in(parts, &it.part).is_some_and(|p| p.model_3d.is_some());
             if (modelled(a) || modelled(b)) && !surfaces_intersect(&item_surface(e, a, parts), &item_surface(e, b, parts)) {
                 continue;
             }

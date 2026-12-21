@@ -108,7 +108,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param(
             "scheme",
             Kind::Object,
-            tr_const!("The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); conversion steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new"),
+            tr_const!("The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))"),
         )],
         run: set_import_scheme,
     },

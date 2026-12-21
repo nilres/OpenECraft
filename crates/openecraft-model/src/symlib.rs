@@ -697,5 +697,55 @@ pub fn snap(q: P, step: f32) -> P {
     p((q.x / step).round() * step, (q.y / step).round() * step)
 }
 
+/// The symbol `key` of the project as a shipped symbol (roadmap 3.32), to be written by
+/// `storage::library::shipped_symbol_file`: under the key `shipped_key` (none: [`shipped_key_of`]), without its
+/// library, sort key and the built-in symbol it copies, in the category `category` (none: its own, else the one its
+/// domain gives; never User symbols), of the function kind `function_kind` (none: its own, else that of the built-in
+/// symbol it copies, whose class and latching it takes too when it has none). Refused for a key a shipped symbol has,
+/// one of a user symbol, a symbol with [`problems`] and a device symbol without a function kind.
+pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, category: Option<Category>, function_kind: Option<openecraft_parts::FnKind>) -> Result<UserSymbol, String> {
+    let mut symbol = prj.symbols.iter().find(|s| s.key == key).cloned().ok_or_else(|| tr_fmt!("No symbol {} in the project", key))?;
+    let shipped_key = shipped_key.map(str::trim).filter(|k| !k.is_empty()).map_or_else(|| shipped_key_of(key), str::to_string);
+    if !(shipped_key.starts_with(|c: char| c.is_ascii_lowercase()) && shipped_key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')) {
+        return Err(tr_fmt!("{} is no key of a shipped symbol: lowercase letters, digits and _", shipped_key));
+    }
+    if symbols::builtin(&shipped_key).is_some() {
+        return Err(tr_fmt!("A shipped symbol has the key {} already", shipped_key));
+    }
+    if let Some(problem) = problems(&symbol).into_iter().next() {
+        return Err(problem);
+    }
+    let category = category.or(symbol.category).unwrap_or_else(|| to_def(&symbol).category);
+    if category == Category::User {
+        return Err(tr("A shipped symbol needs a category of the Insert center other than User symbols").to_string());
+    }
+    let base = Some(symbol.based_on.as_str()).filter(|b| !b.is_empty());
+    symbol.function_kind = function_kind.or(symbol.function_kind).or_else(|| base.and_then(symbols::iec_kind));
+    // Devices of these categories have a function definition (parts and function templates).
+    let device = matches!(category, Category::Coils | Category::Contacts | Category::Switches | Category::Sensors | Category::Protection | Category::Loads | Category::Measuring | Category::Power);
+    if device && symbol.function_kind.is_none() {
+        return Err(tr_fmt!("A shipped symbol of the category {} needs a function kind", category.title()));
+    }
+    if let Some(base) = base {
+        if symbol.class.is_empty() {
+            symbol.class = symbols::shipped_class(base).unwrap_or_default().to_string();
+        }
+        symbol.latching |= symbols::latching(base);
+    }
+    symbol.category = Some(category);
+    symbol.key = shipped_key;
+    symbol.library.clear();
+    symbol.sort_key.clear();
+    symbol.based_on.clear();
+    Ok(symbol)
+}
+
+/// The key a symbol of the project `key` has as a shipped symbol by default: without [`PREFIX`], in lowercase,
+/// every other character than a letter or digit a `_`.
+pub fn shipped_key_of(key: &str) -> String {
+    let key = key.strip_prefix(PREFIX).unwrap_or(key);
+    key.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+}
+
 #[cfg(test)]
 mod tests;

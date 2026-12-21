@@ -91,6 +91,9 @@ A section number must not be empty or contain a dot	Eine Abschnittsnummer darf n
 A segment is placed below a segment, not in a container	Ein Abschnitt liegt unter einem Abschnitt, nicht in einem Container	Un tronçon se place sous un tronçon, pas dans un conteneur	Un tramo se coloca bajo un tramo, no en un contenedor
 A segment of the operation journal cannot be read and stays: {}	Ein Segment des Operationsjournals kann nicht gelesen werden und bleibt erhalten: {}	Un segment du journal des transactions ne peut pas être lu et est conservé : {}	Un segmento del diario de operaciones no se puede leer y se conserva: {}
 A shaft is at least {} mm wide and deep	Ein Schacht ist mindestens {} mm breit und tief	Une gaine a au moins {} mm de large et de profondeur	Un patinillo tiene al menos {} mm de ancho y de fondo
+A shipped symbol has the key {} already	Ein mitgeliefertes Symbol hat bereits den Schlüssel {}	Un symbole livré a déjà la clé {}	Un símbolo incluido ya tiene la clave {}
+A shipped symbol needs a category of the Insert center other than User symbols	Ein mitgeliefertes Symbol braucht eine andere Kategorie des Einfügezentrums als Benutzersymbole	Un symbole livré a besoin d'une autre catégorie du centre d'insertion que Symboles utilisateur	Un símbolo incluido necesita una categoría del centro de inserción distinta de Símbolos de usuario
+A shipped symbol of the category {} needs a function kind	Ein mitgeliefertes Symbol der Kategorie {} braucht eine Funktionsart	Un symbole livré de la catégorie {} a besoin d'un type de fonction	Un símbolo incluido de la categoría {} necesita un tipo de función
 A small board in its enclosure: cover sheet, single-line overview, supply with incoming fuse, three outgoing circuits, mounting layout, the ratings of the assembly, bill of materials, enclosure climate, temperature-rise verification, short circuit and assembly ratings reports	Ein kleiner Verteiler in seinem Schrank: Deckblatt, Einlinienübersicht, Einspeisung mit Eingangssicherung, drei Abgänge, Montageplan, die Bemessungswerte der Schaltgerätekombination, Stückliste, Auswertungen zu Schrankklima, Erwärmungsnachweis, Kurzschluss und Bemessungswerten	Un petit tableau dans son armoire : page de garde, schéma unifilaire, alimentation avec fusible d'arrivée, trois départs, implantation, les caractéristiques assignées de l'ensemble, nomenclature, rapports de climatisation d'armoire, de vérification de l'échauffement, de court-circuit et des caractéristiques assignées	Un pequeño cuadro en su armario: portada, esquema unifilar, alimentación con fusible de entrada, tres salidas, distribución de montaje, los valores asignados del conjunto, lista de materiales, informes de clima del armario, de verificación del calentamiento, de cortocircuito y de valores asignados
 A stair leads up: its upper level must be above the one it starts on	Eine Treppe führt hinauf: ihre obere Ebene muss über der liegen, auf der sie beginnt	Un escalier monte : son niveau supérieur doit être au-dessus de celui où il commence	Una escalera sube: su nivel superior debe estar por encima de aquel en el que empieza
 A stair needs a level above the one it starts on	Eine Treppe braucht eine Ebene über der, auf der sie beginnt	Un escalier a besoin d'un niveau au-dessus de celui où il commence	Una escalera necesita un nivel por encima de aquel en el que empieza
@@ -519,6 +522,7 @@ Control transformer TC (GB)	Steuertransformator TC (GB)	Transformateur de comman
 Control valve	Stellventil	Vanne de régulation	Válvula de control
 Control voltage type	Steuerspannungsart	Type de tension de commande	Tipo de tensión de mando
 Conventional touch voltage limit UL (V)	Vereinbarte Grenze der Berührungsspannung UL (V)	Tension limite conventionnelle de contact UL (V)	Tensión límite convencional de contacto UL (V)
+Conversion of the column {}: {}	Umrechnung der Spalte {}: {}	Conversion de la colonne {} : {}	Conversión de la columna {}: {}
 Converted from file format {} to {}: {}	Von Dateiformat {} nach {} konvertiert: {}	Converti du format de fichier {} au format {} : {}	Convertido del formato de archivo {} al {}: {}
 Conveyor	Förderer	Convoyeur	Transportador
 Conveyors	Förderer	Convoyeurs	Transportadores
@@ -1302,6 +1306,9 @@ Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
 Living room	Wohnzimmer	Séjour	Salón
 Load calculation	Lastberechnung	Bilan de puissance	Cálculo de cargas
+Load tag '{}': letters and digits, not SUP	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP	Repère de la charge « {} » : lettres et chiffres, pas SUP	Identificador de la carga '{}': letras y cifras, no SUP
+Load tag {} is used twice	Kennzeichen des Verbrauchers {} kommt zweimal vor	Le repère de charge {} est utilisé deux fois	El identificador de carga {} se usa dos veces
+Load {}: power {} kW is not above 0 and up to {} kW	Verbraucher {}: Leistung {} kW liegt nicht über 0 und bis {} kW	Charge {} : la puissance {} kW n'est pas supérieure à 0 et jusqu'à {} kW	Carga {}: la potencia {} kW no es mayor que 0 y hasta {} kW
 Loads and power supplies	Verbraucher und Stromversorgungen	Charges et alimentations	Cargas y fuentes de alimentación
 Loads behind it: {}	Nachgeschaltete Verbraucher: {}	Charges en aval : {}	Cargas aguas abajo: {}
 Local page number	Lokale Seitennummer	Numéro de page local	Número de página local
@@ -1589,6 +1596,7 @@ No surge protective device at the supply (IEC 60364-4-44)	Kein Überspannungssch
 No symbol libraries in the EPLAN project export	Keine Symbolbibliotheken im EPLAN-Projektexport	Aucune bibliothèque de symboles dans l'export de projet EPLAN	No hay bibliotecas de símbolos en la exportación de proyecto de EPLAN
 No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le projet	Ningún símbolo {} en el proyecto
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
+No template {}	Keine Vorlage {}	Aucun modèle {}	No hay plantilla {}
 No terminal {}	Keine Klemme {}	Aucune borne {}	No hay borne {}
 No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} an {} (Leitung nach {})	Aucun embout double pour {} en {} (fil vers {})	Ninguna puntera doble para {} en {} (cable hacia {})
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
@@ -2798,6 +2806,7 @@ The separator of join stays its first argument	Das Trennzeichen von join bleibt 
 The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 1 oder 2 Zeichen lang sein	Le séparateur de {} doit comporter 1 ou 2 caractères	El separador de {} debe tener 1 o 2 caracteres
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
+The specification has no loads	Die Spezifikation hat keine Verbraucher	La spécification n'a aucune charge	La especificación no tiene cargas
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, der Netzbetreiber stellt ein {} bereit ({})	L'alimentation est en {}, le gestionnaire de réseau fournit un {} ({})	La alimentación es {}, la distribuidora ofrece un {} ({})
@@ -2956,7 +2965,6 @@ Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les 
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
 Unknown connection point attribute: {}	Unbekanntes Attribut eines Anschlusspunkts: {}	Attribut de point de connexion inconnu : {}	Atributo de punto de conexión desconocido: {}
-Unknown conversion: {}	Unbekannte Umrechnung: {}	Conversion inconnue : {}	Conversión desconocida: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} dans le format	Campo desconocido {} en el formato
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
@@ -3359,8 +3367,10 @@ yellow	gelb	jaune	amarillo
 {} is no ID: an ID is a whole number of a client and a counter	{} ist keine ID: Eine ID ist eine ganze Zahl aus Client und Zähler	{} n'est pas un ID : un ID est un nombre entier formé d'un client et d'un compteur	{} no es un ID: un ID es un número entero formado por un cliente y un contador
 {} is no cabinet: only cabinets have a form of internal separation	{} ist kein Schaltschrank: Nur Schaltschränke haben eine Form der inneren Unterteilung	{} n’est pas une armoire : seules les armoires ont une forme de séparation interne	{} no es un armario: solo los armarios tienen una forma de separación interna
 {} is no cabinet: only cabinets have mounting planes	{} ist kein Schaltschrank: Nur Schaltschränke haben Montageebenen	{} n'est pas une armoire : seules les armoires ont des plans de montage	{} no es un armario: solo los armarios tienen planos de montaje
+{} is no key of a shipped symbol: lowercase letters, digits and _	{} ist kein Schlüssel eines mitgelieferten Symbols: Kleinbuchstaben, Ziffern und _	{} n'est pas une clé de symbole livré : lettres minuscules, chiffres et _	{} no es una clave de símbolo incluido: letras minúsculas, dígitos y _
 {} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)	{} ist kein Bibliothekselement des Abgleichs, das übernommen werden kann (Namen sind <kind>:<key>, wie der Probelauf sie auflistet)	{} n'est pas un élément de bibliothèque de la synchronisation pouvant être repris (les noms sont <kind>:<key>, tels que l'essai à blanc les liste)	{} no es un elemento de biblioteca de la sincronización que se pueda tomar (los nombres son <kind>:<key>, como los lista la prueba)
 {} is no luminaire for the ceiling	{} ist keine Deckenleuchte	{} n'est pas un luminaire de plafond	{} no es una luminaria de techo
+{} is no name of a standard: lowercase letters, digits and _	{} ist kein Name einer Norm: Kleinbuchstaben, Ziffern und _	{} n'est pas un nom de norme : lettres minuscules, chiffres et _	{} no es un nombre de norma: letras minúsculas, dígitos y _
 {} is no protective device of a final circuit in the schematic	{} ist kein Schutzorgan eines Endstromkreises im Schaltplan	{} n'est pas un appareil de protection d'un circuit terminal du schéma	{} no es un dispositivo de protección de un circuito final del esquema
 {} is no socket outlet, switch, light or heating element	{} ist weder Steckdose noch Schalter, Leuchte oder Heizelement	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor
 {} is no socket outlet, switch, light or heating element of circuit {}	{} ist keine Steckdose, kein Schalter, keine Leuchte und kein Heizelement des Stromkreises {}	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant du circuit {}	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor del circuito {}

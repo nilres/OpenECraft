@@ -2922,7 +2922,7 @@ fn an_archive_of_a_folder_with_revision_styles_needs_archive_version_12() {
 fn with_interchange(mut prj: Project) -> Project {
     use crate::model::integration::{ColumnMap, ExportProfile, ImportScheme};
     let was = prj.clone();
-    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: ColumnMap { column: "Tag".into(), convert: "trim|upper".into() }, ..ImportScheme::default() });
+    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: ColumnMap { column: "Tag".into(), convert: "upper(trim(value))".into() }, ..ImportScheme::default() });
     prj.integration.export_profiles.push(ExportProfile { name: "For ERP".into(), exporter: "device_list".into(), ..ExportProfile::default() });
     prj.sync_library_ids(&was);
     prj
