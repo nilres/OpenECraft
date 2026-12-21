@@ -606,7 +606,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         if !st.network_name.is_empty() {
             v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.network_name));
         } else if st.bus != 0 && hw.bus(st.bus).is_none() {
-            v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.bus));
+            v.push(crate::issue!(Severity::Error, None, "Station {}: its bus system was deleted", st.name));
         }
         // A controller named by an older file that no station has is no controller either.
         if st.kind == StationKind::IoDevice && hw.station_by_id(st.controller).is_none() {
@@ -622,7 +622,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         if !data.station_name.is_empty() {
             v.push(crate::issue!(Severity::Error, None, "PLC card {}: station {} does not exist", card, data.station_name));
         } else if data.station != 0 && hw.station_by_id(data.station).is_none() {
-            v.push(crate::issue!(Severity::Error, None, "PLC card {}: station {} does not exist", card, data.station));
+            v.push(crate::issue!(Severity::Error, None, "PLC card {}: its station was deleted", card));
         }
     }
     // Slots, channels, address ranges.

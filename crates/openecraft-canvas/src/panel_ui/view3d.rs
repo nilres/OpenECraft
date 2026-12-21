@@ -53,6 +53,13 @@ impl PanelUi {
         pick_face(&scene, &Camera { eye, right, up, fwd, f: rect.height() * 1.3 }, rect, ptr).and_then(|t| t.0)
     }
 
+    /// The bytes of the vertices the graphics card gets for the 3D scene shown last: with
+    /// the models drawn as instances of their meshes, and without (a graphics card without
+    /// instances); 0 before one was shown. The 3D view benchmark reports them.
+    pub fn vertex_bytes_3d(&self) -> (usize, usize) {
+        self.scene.as_ref().map_or((0, 0), |s| (super::gpu3d::vertex_bytes(s, true), super::gpu3d::vertex_bytes(s, false)))
+    }
+
     /// Enclosures shown in the 3D view with their poses in view coordinates (x right,
     /// y up, z towards the door): all of them at their places in the room, a room with
     /// the cabinets standing in it, or the current one or its whole line-up from the
@@ -240,15 +247,16 @@ impl PanelUi {
         let hover = resp.hover_pos().filter(|_| placing.is_some());
         // The tool that places a mounting plane needs the face under the pointer too.
         let planning = matches!(self.tool, Tool::Plane(_));
+        let tints = self.tints_3d(&scene, ei);
         let prims = if self.gpu_3d && !self.gpu.failed() {
-            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background }));
+            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone() }));
             // The faces under the pointer are only needed to focus on one, for the part
             // shown where it would go, for the tool that places a mounting plane and for the
             // sheets of the mounting planes clicked (a click picks through the tree of the boxes).
             let sheets = picking && !prj.layout.enclosures[ei].planes.is_empty();
-            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &tints, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
-            let prims = project(&scene, &camera, rect, opacity, hide_front);
+            let prims = project(&scene, &tints, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
             prims
         };
@@ -976,8 +984,9 @@ pub(super) fn overlapping_pairs(rects: &[Option<Rect>]) -> Vec<(usize, usize)> {
 
 /// The scene projected for the camera, in painting order: layer by layer, far to near,
 /// the equipment object by object in the order of their boxes (walls and plate are
-/// always behind the equipment when looking through the open door).
-pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
+/// always behind the equipment when looking through the open door). The faces of the
+/// `tints` that have a colour ([`PanelUi::tints_3d`]) are drawn in it.
+pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
     let eye = camera.eye;
     let project_view = |q: V3| camera.project(rect.center(), q);
     // Equipment outside the view is neither ordered nor projected; the order of those in
@@ -1041,7 +1050,11 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
             continue;
         }
         let glass = face.side.is_some_and(|s| scene.sides[s].glass);
-        let color = if glass { face.color.gamma_multiply(super::scene3d::GLASS_ALPHA) } else if layer == OUTER_WALLS { face.color.gamma_multiply(opacity) } else { face.color };
+        let own = match tints.get(face.tint as usize) {
+            Some(Some(tint)) => super::scene3d::lit(*tint, face.normal),
+            _ => face.color,
+        };
+        let color = if glass { own.gamma_multiply(super::scene3d::GLASS_ALPHA) } else if layer == OUTER_WALLS { own.gamma_multiply(opacity) } else { own };
         let k = key(layer, face.obj.map(|o| (o, 1)), depth / n as f32);
         push(&mut prims, k, Prim::Face { pts, z: zs, n: face.n, color, item: face.item, outline: face.outline, pv: face.pv });
     }

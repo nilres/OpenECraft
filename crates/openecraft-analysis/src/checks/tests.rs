@@ -1246,3 +1246,12 @@ fn path_areas_of_a_plot_frame_that_overlap_lie_outside_or_have_no_size_are_repor
     assert_eq!(messages, ["Plot frame Free: columns 1 and 2 overlap", "Plot frame Free: column 3 has no width", "Plot frame Free: row A lies outside the border"], "{messages:?}");
     assert!(issues.iter().all(|i| (i.severity, i.target) == (Severity::Warning, Some((1, 0)))), "{issues:?}");
 }
+
+#[test]
+fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
+    let checks = builtin();
+    let trade = |name: &str| checks.iter().find(|c| c.name == name).expect("registered").trade.as_str();
+    assert_eq!((trade("devices"), trade("fluid_and_process"), trade("installation"), trade("duct_fill"), trade("page_numbers")), ("electrical", "fluid", "installation", "mechanical", ""));
+    assert_eq!(trade("plot_frame_areas"), "", "plot frames are shared by all trades");
+    assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
+}

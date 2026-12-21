@@ -16,6 +16,17 @@ muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
 La comprobación *Áreas de ruta de los marcos* (`plot_frame_areas`) avisa de áreas que
 se solapan, están fuera del borde o no tienen ancho ni alto.
 
+La portada integrada (título, descripción y un recuadro con empresa, autor, fecha, revisión y
+número de páginas) se edita como cualquier página: *Editar el diseño de la portada* en la
+pestaña *Plantillas de página* del panel *Formularios y marcos*, que se muestra mientras hay una portada abierta
+(comando `edit_cover_layout`), coloca sus textos y su recuadro en la página como elementos
+para mover, cambiar o eliminar y desactiva el diseño integrado para esa página (propiedad de
+página *Diseño de la portada*); los textos conservan textos especiales como `{company}` como
+valores, así que siguen al proyecto. El botón de copia de una fila de la pestaña *Plantillas de página*
+hace de cualquier plantilla de página, también una integrada, una plantilla del proyecto
+(comando `copy_page_template`); una copia de la portada recibe los mismos elementos, así la
+portada propia de una empresa se diseña una vez y se inserta desde allí.
+
 ## Ingeniería orientada a dispositivos
 
 Los identificadores de dispositivo (`-K1`, `-S3`, …) se asignan automáticamente.

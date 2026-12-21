@@ -223,17 +223,26 @@ pub struct Palette {
 }
 
 impl Palette {
-    /// The colours of the theme with the selection, highlight and new object colours of the
-    /// user (`crate::env`).
+    /// The colours of the theme of the user interface (`dark`) with the selection, highlight and
+    /// new object colours of the user (`crate::env`). A dark theme keeps the sheets white on its
+    /// dark canvas unless the user chose dark sheets (`crate::env::dark_sheets`).
     pub fn new(dark: bool) -> Palette {
-        let theme = Palette::theme(dark);
+        Palette::with_sheet(dark, dark && crate::env::dark_sheets())
+    }
+
+    /// The colours of a dark or white sheet (`dark_sheet`) on the canvas of the theme (`dark`).
+    pub fn with_sheet(dark: bool, dark_sheet: bool) -> Palette {
+        let mut theme = Palette::theme(dark_sheet);
+        if dark != dark_sheet {
+            theme.canvas = Palette::theme(dark).canvas;
+        }
         Palette { selected: crate::env::selection(theme.selected), highlight: crate::env::highlight(theme.highlight), ghost: crate::env::new_object(theme.ghost), ..theme }
     }
 
     /// The selection, highlight and new object colours of the theme, in the order of
     /// `openecraft_core::settings::COLORS`: what a colour of the user replaces.
     pub fn theme_colors(dark: bool) -> [Color32; 3] {
-        let t = Palette::theme(dark);
+        let t = Palette::theme(dark && crate::env::dark_sheets());
         [t.selected, t.highlight, t.ghost]
     }
 
@@ -1664,6 +1673,7 @@ impl Editor {
         let mut out = CanvasOutput::default();
         let dark = ui.visuals().dark_mode;
         let pal = Palette::new(dark);
+        self.coords.inches = openecraft_core::us::inches(prj);
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         take_keys(ui, &resp);
         let rect = resp.rect;
@@ -2090,7 +2100,10 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w));
+                let mut s = match self.frame.rung(&prj.pages[page_i].name, w) {
+                    Some(rung) => tr_fmt!("Rung {}", rung),
+                    None => tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w)),
+                };
                 if let Some(id) = pointer_hit {
                     let page = &prj.pages[page_i];
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
@@ -2202,7 +2215,8 @@ impl Editor {
             Tool::Dimension(kind) => match self.pts.as_slice() {
                 [a] => g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true),
                 [a, b] => {
-                    let mut dm = Dimension { kind, a: *a, b: *b, scale: graphics::page_scale(&prj.pages[page_i]), ..Default::default() };
+                    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
+                    let mut dm = Dimension { kind, a: *a, b: *b, scale, unit: unit.into(), decimals, ..Default::default() };
                     dm.offset = graphics::dim_offset_through(&dm, sn);
                     render::draw_dimension(g, &dm, Ink::Ghost);
                 }
@@ -2629,7 +2643,8 @@ impl Editor {
         match self.tool.clone() {
             Tool::Dimension(kind) => {
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
-                let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale: graphics::page_scale(&prj.pages[page_i]), ..Default::default() };
+                let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
+                let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale, unit: unit.into(), decimals, ..Default::default() };
                 dm.offset = graphics::dim_offset_through(&dm, pts[2]);
                 if graphics::dim_length(&dm).abs() > 0.01 {
                     dm.id = prj.new_id();

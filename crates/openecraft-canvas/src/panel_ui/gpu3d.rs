@@ -9,7 +9,8 @@
 //! ducts are drawn after them where no wire is, by the stencil buffer), walls, ceilings
 //! and doors seen from the outside are translucent, the selected wire or route is on top.
 
-use super::scene3d::{Scene3d, SceneFace, SceneLine, SceneSide};
+use super::instancing::tri_normal;
+use super::scene3d::{light, shade, Scene3d, SceneFace, SceneLine, SceneSide, NO_TINT};
 use super::OUTER_WALLS;
 use egui::{Color32, Pos2, Rect, Vec2};
 use glow::HasContext;
@@ -134,6 +135,10 @@ struct Spans {
     /// Faces of each object of `base`, `decal` and `ducts`: grouped by object, after the
     /// faces of no object (tubes, rails, ...), so that the objects in view are a few runs.
     objects: [Vec<(usize, Span)>; 3],
+    /// The vertices of each mesh drawn as instances, and the mesh and object of each
+    /// instance in the order of their data ([`Geometry::instances`]).
+    meshes: Vec<Span>,
+    instances: Vec<(usize, Option<usize>)>,
 }
 
 /// Runs closer than this many vertices are drawn as one: a few extra vertices cost less
@@ -168,16 +173,28 @@ fn runs(whole: Span, grouped: &[(usize, Span)], seen: &[bool]) -> Vec<Span> {
     out
 }
 
-/// Bytes per vertex of a face: position, normal (f32 × 3 each), colour (u8 × 4).
-const FACE_STRIDE: i32 = 28;
+/// Bytes per vertex of a face: position (f32 × 3), normal (i8 × 3 and one spare), colour
+/// with how bright it is lit in place of its alpha (u8 × 4) and its tint (f32, -1 for none).
+const FACE_STRIDE: i32 = 24;
+/// Tints in a row of the texture of their colours.
+const TINT_ROW: usize = 1024;
+/// Bytes per vertex of a mesh drawn as instances: position (f32 × 3), normal (i8 × 3 and
+/// one spare), its own colour (u8 × 3, and 255 where it has one).
+const MESH_STRIDE: i32 = 20;
+/// Bytes per instance: its map in rows (f32 × 12), its colour (u8 × 3, and 255 when it
+/// is for all triangles) and its tint (f32, -1 for none).
+const INSTANCE_STRIDE: usize = 56;
 /// Bytes per vertex of a line: both ends (f32 × 3 each), colour (u8 × 4) and the
 /// parameters (f32 × 4: end, side, least width, diameter).
 const LINE_STRIDE: i32 = 44;
 
-/// Vertex data of a scene for the graphics card.
+/// Vertex data of a scene for the graphics card: the faces drawn on their own, the lines,
+/// the meshes drawn as instances and the instances (in the order of their meshes).
 struct Geometry {
     faces: Vec<u8>,
     lines: Vec<u8>,
+    meshes: Vec<u8>,
+    instances: Vec<u8>,
     spans: Spans,
 }
 
@@ -187,11 +204,18 @@ fn put(v: &mut Vec<u8>, xs: &[f32]) {
     }
 }
 
-fn geometry(scene: &Scene3d) -> Geometry {
+/// The vertices of `scene`; with `instanced`, the models of [`Scene3d::instances`] as
+/// instances of their meshes instead of faces.
+fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
+    let inst = &scene.instances;
+    let mut as_instance = vec![false; scene.tints.len()];
+    if instanced {
+        inst.instances.iter().for_each(|i| as_instance[i.tint as usize] = true);
+    }
     // Buckets: base, decal, ducts, then one per side.
     let mut buckets: Vec<Vec<&SceneFace>> = vec![Vec::new(); 3 + scene.sides.len()];
     // The round tubes of the wires, cables and tubes with the other faces.
-    for face in scene.faces.iter().chain(&scene.tubes) {
+    for face in scene.faces.iter().chain(&scene.tubes).filter(|f| !as_instance.get(f.tint as usize).copied().unwrap_or(false)) {
         let bucket = match face.side {
             Some(s) => 3 + s,
             None if face.obj.is_some_and(|o| scene.ducts[o]) => 2,
@@ -212,10 +236,14 @@ fn geometry(scene: &Scene3d) -> Geometry {
         for face in b {
             let at = faces.len() as i32 / FACE_STRIDE;
             let corners: &[usize] = if face.n == 4 { &[0, 1, 2, 0, 2, 3] } else { &[0, 1, 2] };
+            let normal = face.normal.map(|c| (c.clamp(-1.0, 1.0) * 127.0).round() as i8 as u8);
+            let [r, g, b, _] = face.color.to_array();
+            let lit = (shade(face.normal) * 255.0).round() as u8;
+            let tint = if face.tint == NO_TINT { -1.0 } else { face.tint as f32 };
             for &i in corners {
                 put(&mut faces, &face.pts[i]);
-                put(&mut faces, &face.normal);
-                faces.extend_from_slice(&face.color.to_array());
+                faces.extend_from_slice(&[normal[0], normal[1], normal[2], 0, r, g, b, lit]);
+                put(&mut faces, &[tint]);
             }
             let count = corners.len() as i32;
             if let (true, Some(o)) = (n < 3, face.obj) {
@@ -252,7 +280,72 @@ fn geometry(scene: &Scene3d) -> Geometry {
             add(v, if l.tube { &thin } else { l }, l.color);
         }
     });
-    Geometry { faces, lines, spans: Spans { base: spans[0], decal: spans[1], ducts: spans[2], sides: spans[3..].to_vec(), wires, stripes, top, objects } }
+    // The meshes, and the instances mesh by mesh.
+    let (mut meshes, mut mesh_spans, mut instances, mut order) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    if instanced {
+        for m in &inst.meshes {
+            let first = meshes.len() as i32 / MESH_STRIDE;
+            for (t, own) in m.tris.iter().zip(&m.colors) {
+                let normal = tri_normal(t).map(|c| (c * 127.0).round() as i8 as u8);
+                let [r, g, b] = own.unwrap_or_default();
+                for q in t {
+                    put(&mut meshes, q);
+                    meshes.extend_from_slice(&[normal[0], normal[1], normal[2], 0, r, g, b, if own.is_some() { 255 } else { 0 }]);
+                }
+            }
+            mesh_spans.push(Span { first, count: meshes.len() as i32 / MESH_STRIDE - first });
+        }
+        let mut sorted: Vec<&super::instancing::Instance> = inst.instances.iter().collect();
+        sorted.sort_by_key(|i| i.mesh);
+        for i in sorted {
+            i.map.iter().for_each(|row| put(&mut instances, row));
+            let [r, g, b, _] = i.base.to_array();
+            instances.extend_from_slice(&[r, g, b, if i.all { 255 } else { 0 }]);
+            put(&mut instances, &[if i.tint == NO_TINT { -1.0 } else { i.tint as f32 }]);
+            order.push((i.mesh, i.obj));
+        }
+    }
+    let spans = Spans { base: spans[0], decal: spans[1], ducts: spans[2], sides: spans[3..].to_vec(), wires, stripes, top, objects, meshes: mesh_spans, instances: order };
+    Geometry { faces, lines, meshes, instances, spans }
+}
+
+/// The instances to draw of those `spans` has (their indices) and, mesh by mesh, where
+/// they are among them: `(mesh, first, count)`. Those of objects out of view (`seen`) are
+/// left out.
+fn visible_instances(spans: &Spans, seen: &[bool]) -> (Vec<u32>, Vec<(usize, i32, i32)>) {
+    let (mut drawn, mut groups): (Vec<u32>, Vec<(usize, i32, i32)>) = (Vec::new(), Vec::new());
+    for (i, &(mesh, obj)) in spans.instances.iter().enumerate() {
+        if obj.is_some_and(|o| !seen.get(o).copied().unwrap_or(true)) {
+            continue;
+        }
+        match groups.last_mut() {
+            Some((m, _, count)) if *m == mesh => *count += 1,
+            _ => groups.push((mesh, drawn.len() as i32, 1)),
+        }
+        drawn.push(i as u32);
+    }
+    (drawn, groups)
+}
+
+/// The bytes of the vertices of `scene` on the graphics card: faces, lines, the shared meshes and
+/// the instances of them; `instanced` selects the layout with instances, else all are faces.
+pub(super) fn vertex_bytes(scene: &Scene3d, instanced: bool) -> usize {
+    let g = geometry(scene, instanced);
+    g.faces.len() + g.lines.len() + g.meshes.len() + g.instances.len()
+}
+
+/// The texture of the colours of `tints` for the `count` tints of a scene: `TINT_ROW` a
+/// row, opaque for a colour, transparent for none. Its size and its pixels.
+fn tint_texels(tints: &[Option<Color32>], count: usize) -> ((i32, i32), Vec<u8>) {
+    let count = count.max(1);
+    let size = (count.min(TINT_ROW), count.div_ceil(TINT_ROW));
+    let mut texels = vec![0u8; size.0 * size.1 * 4];
+    for (i, c) in tints.iter().enumerate().take(count) {
+        if let Some(c) = c {
+            texels[i * 4..i * 4 + 4].copy_from_slice(&[c.r(), c.g(), c.b(), 255]);
+        }
+    }
+    ((size.0 as i32, size.1 as i32), texels)
 }
 
 /// The renderer shared with the paint callbacks; `failed` once it could not draw.
@@ -306,12 +399,14 @@ impl Gpu {
 }
 
 /// How a frame shows the scene: the camera, the opacity of the walls seen from the
-/// outside, whether the walls in front are left out, the background.
+/// outside, whether the walls in front are left out, the background, the colours of the
+/// tints of the scene ([`super::PanelUi::tints_3d`]).
 pub(super) struct Frame {
     pub camera: Camera,
     pub opacity: f32,
     pub hide_front: bool,
     pub background: Color32,
+    pub tints: Vec<Option<Color32>>,
 }
 
 /// Framebuffer of the view: multisampled colour, depth and stencil, and the texture it
@@ -369,18 +464,66 @@ impl Program {
     }
 }
 
+/// A face of a tint with a colour (see [`tint_texels`]) is drawn in it, lit as its own.
 const FACE_VERTEX: &str = "
 uniform mat4 u_matrix;
 uniform vec3 u_eye;
+uniform sampler2D u_tints;
 in vec3 a_pos;
 in vec3 a_normal;
 in vec4 a_color;
+in float a_tint;
 out vec4 v_color;
 out float v_facing;
 void main() {
     gl_Position = u_matrix * vec4(a_pos, 1.0);
     v_color = a_color;
+    if (a_tint >= 0.0) {
+        int t = int(a_tint);
+        vec4 tint = texelFetch(u_tints, ivec2(t % 1024, t / 1024), 0);
+        if (tint.a > 0.0) {
+            v_color = vec4(tint.rgb * a_color.a, 1.0);
+        }
+    }
     v_facing = dot(a_normal, u_eye - a_pos);
+}
+";
+
+/// A triangle of a mesh drawn as an instance: mapped and lit as the face of the processor
+/// ([`super::instancing::apply`], [`super::instancing::normal`], [`shade`]).
+const INSTANCE_VERTEX: &str = "
+uniform mat4 u_matrix;
+uniform vec3 u_eye;
+uniform sampler2D u_tints;
+uniform vec3 u_light;
+in vec3 a_pos;
+in vec3 a_normal;
+in vec4 a_color;
+in vec4 i_row0;
+in vec4 i_row1;
+in vec4 i_row2;
+in vec4 i_base;
+in float i_tint;
+out vec4 v_color;
+out float v_facing;
+void main() {
+    vec4 q = vec4(a_pos, 1.0);
+    vec3 p = vec3(dot(i_row0, q), dot(i_row1, q), dot(i_row2, q));
+    vec3 c0 = vec3(i_row0.x, i_row1.x, i_row2.x);
+    vec3 c1 = vec3(i_row0.y, i_row1.y, i_row2.y);
+    vec3 c2 = vec3(i_row0.z, i_row1.z, i_row2.z);
+    vec3 n = normalize(cross(c1, c2) * a_normal.x + cross(c2, c0) * a_normal.y + cross(c0, c1) * a_normal.z);
+    vec3 base = (i_base.a > 0.5 || a_color.a < 0.5) ? i_base.rgb : a_color.rgb;
+    if (i_tint >= 0.0) {
+        int t = int(i_tint);
+        vec4 tint = texelFetch(u_tints, ivec2(t % 1024, t / 1024), 0);
+        if (tint.a > 0.0) {
+            base = tint.rgb;
+        }
+    }
+    gl_Position = u_matrix * vec4(p, 1.0);
+    v_color = vec4(base * (0.55 + 0.45 * max(dot(n, u_light), 0.0)), 1.0);
+    v_facing = dot(n, u_eye - p);
 }
 ";
 
@@ -462,6 +605,8 @@ void main() {
 const F_MATRIX: usize = 0;
 const F_EYE: usize = 1;
 const F_ALPHA: usize = 2;
+const F_TINTS: usize = 3;
+const F_LIGHT: usize = 4;
 const L_MATRIX: usize = 0;
 const L_VIEW: usize = 1;
 const L_F: usize = 2;
@@ -478,6 +623,8 @@ struct Plan {
     looks: Vec<Look>,
     translucent: Vec<usize>,
     runs: [Vec<Span>; 3],
+    /// The instances in view and their groups ([`visible_instances`]).
+    instances: (Vec<u32>, Vec<(usize, i32, i32)>),
 }
 
 /// The processor's share of a frame, without the graphics card.
@@ -493,7 +640,7 @@ fn plan(scene: &Scene3d, spans: &Spans, frame: &Frame, viewport: Rect) -> Plan {
     // The boxes of the tree reach the faces of their objects, so nothing in view is left out.
     let seen = super::view3d::visible_objects(scene, cam, viewport);
     let part = |whole: Span, i: usize| runs(whole, &spans.objects[i], &seen);
-    Plan { matrix, looks, translucent, runs: [part(spans.base, 0), part(spans.decal, 1), part(spans.ducts, 2)] }
+    Plan { matrix, looks, translucent, runs: [part(spans.base, 0), part(spans.decal, 1), part(spans.ducts, 2)], instances: visible_instances(spans, &seen) }
 }
 
 struct Renderer {
@@ -505,6 +652,17 @@ struct Renderer {
     line_vao: glow::VertexArray,
     line_vbo: glow::Buffer,
     copy_vao: glow::VertexArray,
+    /// The meshes drawn as instances (when the graphics card can: OpenGL 3.3, WebGL 2), the
+    /// data of all instances and those in the buffer (their indices).
+    meshes: Option<Program>,
+    mesh_vao: glow::VertexArray,
+    mesh_vbo: glow::Buffer,
+    instance_vbo: glow::Buffer,
+    instances: Vec<u8>,
+    sent: Vec<u32>,
+    /// The colours of the tints ([`tint_texels`]) and the scene and colours they are of.
+    tint_texture: glow::Texture,
+    tinted: Option<(u64, Vec<Option<Color32>>)>,
     /// Scene uploaded and where its parts are.
     uploaded: u64,
     spans: Spans,
@@ -521,7 +679,7 @@ impl Renderer {
         let prefix = format!("{}{}", version.version_declaration(), if version.is_embedded() { "precision highp float;\n" } else { "" });
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
         unsafe {
-            let faces = Program::new(gl, &prefix, FACE_VERTEX, FACE_FRAGMENT, &["a_pos", "a_normal", "a_color"], &["u_matrix", "u_eye", "u_alpha"])?;
+            let faces = Program::new(gl, &prefix, FACE_VERTEX, FACE_FRAGMENT, &["a_pos", "a_normal", "a_color", "a_tint"], &["u_matrix", "u_eye", "u_alpha", "u_tints"])?;
             let lines = Program::new(gl, &prefix, LINE_VERTEX, LINE_FRAGMENT, &["a_a", "a_b", "a_color", "a_params"], &["u_matrix", "u_view", "u_f", "u_ppp", "u_scale", "u_bias", "u_near"])?;
             let copy = Program::new(gl, &prefix, COPY_VERTEX, COPY_FRAGMENT, &[], &["u_texture"])?;
             // (attribute, components, type, offset) of each layout.
@@ -530,17 +688,41 @@ impl Renderer {
                 gl.bind_buffer(glow::ARRAY_BUFFER, Some(vbo));
                 for (i, &(size, ty, offset)) in attributes.iter().enumerate() {
                     gl.enable_vertex_attrib_array(i as u32);
-                    gl.vertex_attrib_pointer_f32(i as u32, size, ty, ty == glow::UNSIGNED_BYTE, stride, offset);
+                    gl.vertex_attrib_pointer_f32(i as u32, size, ty, ty != glow::FLOAT, stride, offset);
                 }
                 gl.bind_vertex_array(None);
             };
             let (face_vao, face_vbo) = (gl.create_vertex_array()?, gl.create_buffer()?);
-            layout(face_vao, face_vbo, FACE_STRIDE, &[(3, glow::FLOAT, 0), (3, glow::FLOAT, 12), (4, glow::UNSIGNED_BYTE, 24)]);
+            layout(face_vao, face_vbo, FACE_STRIDE, &[(3, glow::FLOAT, 0), (3, glow::BYTE, 12), (4, glow::UNSIGNED_BYTE, 16), (1, glow::FLOAT, 20)]);
             let (line_vao, line_vbo) = (gl.create_vertex_array()?, gl.create_buffer()?);
             layout(line_vao, line_vbo, LINE_STRIDE, &[(3, glow::FLOAT, 0), (3, glow::FLOAT, 12), (4, glow::UNSIGNED_BYTE, 24), (4, glow::FLOAT, 28)]);
             let copy_vao = gl.create_vertex_array()?;
+            // Instances need OpenGL 3.3 or OpenGL ES 3 (WebGL 2).
+            let v = gl.version();
+            let meshes = if v.is_embedded || (v.major, v.minor) >= (3, 3) {
+                // A driver that rejects the program draws the faces instead.
+                Program::new(gl, &prefix, INSTANCE_VERTEX, FACE_FRAGMENT, &["a_pos", "a_normal", "a_color", "i_row0", "i_row1", "i_row2", "i_base", "i_tint"], &["u_matrix", "u_eye", "u_alpha", "u_tints", "u_light"]).ok()
+            } else {
+                None
+            };
+            let (mesh_vao, mesh_vbo, instance_vbo) = (gl.create_vertex_array()?, gl.create_buffer()?, gl.create_buffer()?);
+            layout(mesh_vao, mesh_vbo, MESH_STRIDE, &[(3, glow::FLOAT, 0), (3, glow::BYTE, 12), (4, glow::UNSIGNED_BYTE, 16)]);
+            if meshes.is_some() {
+                gl.bind_vertex_array(Some(mesh_vao));
+                for i in 3..8 {
+                    gl.enable_vertex_attrib_array(i);
+                    gl.vertex_attrib_divisor(i, 1);
+                }
+                gl.bind_vertex_array(None);
+            }
+            let tint_texture = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_2D, Some(tint_texture));
+            for (name, value) in [(glow::TEXTURE_MIN_FILTER, glow::NEAREST), (glow::TEXTURE_MAG_FILTER, glow::NEAREST), (glow::TEXTURE_WRAP_S, glow::CLAMP_TO_EDGE), (glow::TEXTURE_WRAP_T, glow::CLAMP_TO_EDGE)] {
+                gl.tex_parameter_i32(glow::TEXTURE_2D, name, value as i32);
+            }
+            gl.bind_texture(glow::TEXTURE_2D, None);
             let samples = gl.get_parameter_i32(glow::MAX_SAMPLES).clamp(0, SAMPLES);
-            Ok(Renderer { faces, lines, copy, face_vao, face_vbo, line_vao, line_vbo, copy_vao, uploaded: 0, spans: Spans::default(), target: None, samples })
+            Ok(Renderer { faces, lines, copy, face_vao, face_vbo, line_vao, line_vbo, copy_vao, meshes, mesh_vao, mesh_vbo, instance_vbo, instances: Vec::new(), sent: Vec::new(), tint_texture, tinted: None, uploaded: 0, spans: Spans::default(), target: None, samples })
         }
     }
 
@@ -591,24 +773,87 @@ impl Renderer {
         }
     }
 
+    /// Sends a new scene and the colours of its tints when they changed (a new selection only
+    /// sends the colours).
+    fn upload(&mut self, gl: &glow::Context, scene: &Scene3d, frame: &Frame) {
+        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+        unsafe {
+            if self.uploaded != scene.id {
+                let g = geometry(scene, self.meshes.is_some());
+                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.face_vbo));
+                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &g.faces, glow::STATIC_DRAW);
+                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.line_vbo));
+                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &g.lines, glow::STATIC_DRAW);
+                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.mesh_vbo));
+                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &g.meshes, glow::STATIC_DRAW);
+                gl.bind_buffer(glow::ARRAY_BUFFER, None);
+                (self.uploaded, self.spans, self.instances) = (scene.id, g.spans, g.instances);
+                self.sent = vec![u32::MAX];
+            }
+            // A new selection only sends the colours of the tints.
+            if self.tinted.as_ref().is_none_or(|(id, tints)| *id != scene.id || *tints != frame.tints) {
+                let ((w, h), texels) = tint_texels(&frame.tints, scene.tints.len());
+                gl.bind_texture(glow::TEXTURE_2D, Some(self.tint_texture));
+                gl.tex_image_2d(glow::TEXTURE_2D, 0, glow::RGBA8 as i32, w, h, 0, glow::RGBA, glow::UNSIGNED_BYTE, glow::PixelUnpackData::Slice(Some(&texels)));
+                gl.bind_texture(glow::TEXTURE_2D, None);
+                self.tinted = Some((scene.id, frame.tints.clone()));
+            }
+        }
+    }
+
+    /// Sends the instances in view (`drawn`) when they changed.
+    fn send_instances(&mut self, gl: &glow::Context, drawn: Vec<u32>) {
+        if drawn != self.sent {
+            let data: Vec<u8> = drawn.iter().flat_map(|&i| &self.instances[i as usize * INSTANCE_STRIDE..(i as usize + 1) * INSTANCE_STRIDE]).copied().collect();
+            // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+            unsafe {
+                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.instance_vbo));
+                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &data, glow::STREAM_DRAW);
+                gl.bind_buffer(glow::ARRAY_BUFFER, None);
+            }
+            self.sent = drawn;
+        }
+    }
+
+    /// Draws the groups of instances in view; `false` when instances are not drawn (the
+    /// program of the faces is then still in use).
+    fn draw_instances(&self, gl: &glow::Context, matrix: &[f32; 16], eye: [f32; 3], groups: &[(usize, i32, i32)]) -> bool {
+        let Some(meshes) = &self.meshes else {
+            return false;
+        };
+        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+        unsafe {
+            let l = light();
+            gl.use_program(Some(meshes.program));
+            gl.uniform_matrix_4_f32_slice(meshes.uniform(gl, F_MATRIX).as_ref(), false, matrix);
+            gl.uniform_3_f32(meshes.uniform(gl, F_EYE).as_ref(), eye[0], eye[1], eye[2]);
+            gl.uniform_1_f32(meshes.uniform(gl, F_ALPHA).as_ref(), 1.0);
+            gl.uniform_1_i32(meshes.uniform(gl, F_TINTS).as_ref(), 0);
+            gl.uniform_3_f32(meshes.uniform(gl, F_LIGHT).as_ref(), l[0], l[1], l[2]);
+            gl.bind_vertex_array(Some(self.mesh_vao));
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.instance_vbo));
+            for &(mesh, first, count) in groups {
+                // WebGL 2 has no first instance: the data of the first one is pointed at.
+                let at = first * INSTANCE_STRIDE as i32;
+                for (k, (size, ty, offset)) in [(4, glow::FLOAT, 0), (4, glow::FLOAT, 16), (4, glow::FLOAT, 32), (4, glow::UNSIGNED_BYTE, 48), (1, glow::FLOAT, 52)].into_iter().enumerate() {
+                    gl.vertex_attrib_pointer_f32(3 + k as u32, size, ty, ty != glow::FLOAT, INSTANCE_STRIDE as i32, at + offset);
+                }
+                let span = self.spans.meshes[mesh];
+                gl.draw_arrays_instanced(glow::TRIANGLES, span.first, span.count, count);
+            }
+            gl.bind_buffer(glow::ARRAY_BUFFER, None);
+        }
+        true
+    }
+
     fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, window: Option<glow::Framebuffer>, scene: &Scene3d, frame: &Frame) -> Result<(), String> {
         let viewport = info.viewport_in_pixels();
         let size = (viewport.width_px.max(1), viewport.height_px.max(1));
         let cam = &frame.camera;
         // The scene is uploaded first: the parts the frame is planned from are known then.
-        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
-        unsafe {
-            if self.uploaded != scene.id {
-                let g = geometry(scene);
-                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.face_vbo));
-                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &g.faces, glow::STATIC_DRAW);
-                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.line_vbo));
-                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &g.lines, glow::STATIC_DRAW);
-                gl.bind_buffer(glow::ARRAY_BUFFER, None);
-                (self.uploaded, self.spans) = (scene.id, g.spans);
-            }
-        }
-        let Plan { matrix, looks, translucent, runs: seen_runs } = plan(scene, &self.spans, frame, info.viewport);
+        self.upload(gl, scene, frame);
+        let Plan { matrix, looks, translucent, runs: seen_runs, instances: (drawn, groups) } = plan(scene, &self.spans, frame, info.viewport);
+        self.send_instances(gl, drawn);
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; the
         // state egui needs is set again after the callback.
         unsafe {
@@ -643,11 +888,15 @@ impl Renderer {
                 }
             };
             let faces = &self.faces;
+            let tint_texture = self.tint_texture;
             let use_faces = |alpha: f32| {
                 gl.use_program(Some(faces.program));
                 gl.uniform_matrix_4_f32_slice(faces.uniform(gl, F_MATRIX).as_ref(), false, &matrix);
                 gl.uniform_3_f32(faces.uniform(gl, F_EYE).as_ref(), cam.eye[0], cam.eye[1], cam.eye[2]);
                 gl.uniform_1_f32(faces.uniform(gl, F_ALPHA).as_ref(), alpha);
+                gl.active_texture(glow::TEXTURE0);
+                gl.bind_texture(glow::TEXTURE_2D, Some(tint_texture));
+                gl.uniform_1_i32(faces.uniform(gl, F_TINTS).as_ref(), 0);
                 gl.bind_vertex_array(Some(self.face_vao));
             };
             let lines = &self.lines;
@@ -666,6 +915,9 @@ impl Renderer {
             // Everything solid but the ducts.
             use_faces(1.0);
             draw_all(&seen_runs[0]);
+            if !groups.is_empty() && self.draw_instances(gl, &matrix, cam.eye, &groups) {
+                use_faces(1.0);
+            }
             decal(true);
             draw_all(&seen_runs[1]);
             decal(false);
