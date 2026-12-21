@@ -97,7 +97,7 @@ thread_local! {
 /// What of a binding identifies a format in the cache: the one place that knows how a
 /// binding names its property.
 fn feed_binding(h: &mut Fnv, b: &Binding) {
-    for n in [b.start as u64, b.end as u64, u64::from(b.id.0)] {
+    for n in [b.start as u64, b.end as u64, b.id.0] {
         h.bytes(&n.to_le_bytes());
     }
 }

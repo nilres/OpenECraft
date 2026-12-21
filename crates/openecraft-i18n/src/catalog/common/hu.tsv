@@ -318,6 +318,7 @@ Integration	Integráció
 Internal (bottom)	Belső (alul)
 Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
+Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
 Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
@@ -370,6 +371,7 @@ Location (+)	Szerelési hely (+)
 Locked	Zárolt
 Locked by {}	Zárolta: {}
 Logo	Logó
+Loop	Kör
 Loop impedance Zs (Ω)	Hurokimpedancia Zs (Ω)
 Luminaires	Lámpatestek
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Fényeloszlás és fényáram nélküli lámpatestek sötétek maradnak: {}
@@ -732,6 +734,7 @@ Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
 Segment	Szakasz
+Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista

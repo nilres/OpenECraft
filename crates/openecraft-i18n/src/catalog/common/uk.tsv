@@ -316,6 +316,7 @@ Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
 Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
+Invalid segment name: {}	Недійсна назва сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	Ідентифікатори елементів (за замовчуванням: уся сторінка як макрос сторінки)
@@ -368,6 +369,7 @@ Location (+)	Розташування (+)
 Locked	Заблокований
 Locked by {}	Заблоковано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Опір петлі Zs (Ом)
 Luminaires	Світильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Світильники без світлорозподілу та без світлового потоку залишаються темними: {}
@@ -730,6 +732,7 @@ Search parts	Пошук виробів
 Searching…	Пошук…
 Section	Розділ
 Segment	Ділянка
+Segment {} already exists	Сегмент {} уже існує
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
 Selection list	Список вибору

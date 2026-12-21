@@ -273,8 +273,12 @@ desactivadas y los niveles de un proyecto de una versión anterior se convierten
 `project`, y un archivo de esquema se importa en un esquema. El proyecto nombra el esquema que
 usa por su ID, de modo que un cambio de nombre no cambia nada más; un esquema copiado de una
 biblioteca maestra conserva su ID y el nivel del que vino (`company` o una norma), y una
-sincronización de biblioteca lo asocia por ese ID. Comandos:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+sincronización de biblioteca lo asocia por ese ID. Por tipo de mensaje o comprobación, un esquema fija también el tipo de
+comprobación: `offline` (en una comprobación, por defecto), `online`, `module`, `none` (el nivel
+desactivado) o `prevent`: una edición que produce un mensaje nuevo de un tipo fijado en impedir se
+rechaza, con la página, el dispositivo y la posición (código de error `conflict`); los mensajes ya
+presentes no bloquean ninguna otra edición. Comandos:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
 `reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
@@ -299,7 +303,7 @@ alcance: `pages`, `structure` (las páginas de un nodo de estructura como `=A1+L
 los mensajes aceptados: los que se siguen encontrando quedan, los del alcance que ya no se
 encuentran se listan en `resolved`) y `scheme` (un esquema de comprobación del proyecto por su nombre o ID, un archivo de esquema de
 comprobación o su JSON, solo para esta ejecución: dos esquemas de un proyecto dan sus propios
-mensajes para el mismo proyecto). Una comprobación local con una entrada para algunas páginas
+mensajes para el mismo proyecto), además de `fail_on` (`error` o `warning`: la herramienta falla cuando hay un mensaje abierto de esa gravedad o de una mayor, con el resultado como JSON en la última línea, para scripts y CI). Una comprobación local con una entrada para algunas páginas
 (`readability`) solo se calcula para las páginas del alcance; cualquier otra comprobación se
 ejecuta entera y guarda sus mensajes en las páginas u objetos del alcance, así que un mensaje
 sin página solo forma parte de una comprobación de todo el proyecto.

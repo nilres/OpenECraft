@@ -44,7 +44,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   command fails, the whole batch is taken back and the error names the step, counted from 0.
   `--dry_run` changes nothing: the commands run on a copy, and the answer adds `changes`, the
   changes of every object as `compare_projects` lists them (added, removed, changed with the
-  property and its old and new value).
+  property and its old and new value), and `ops`, the typed operations of the undo step the batch
+  would record, as the operation journal writes them (`op_count` counts them). Beyond 1,000
+  changes or ops a list is left out and only the counts stay (`changes_limited`, `ops_limited`).
 - **Programs:** `run_code` runs a short JavaScript program, given as `--code`, that calls the
   commands as `oec.<command>(args)` and reads their answers, for loops and decisions over many
   objects: all its changes are one undo step, and when a command fails or is refused the whole
@@ -123,6 +125,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- **Design specification**: `generate_from_specification --specification '{"name":
+  "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` replaces the open project with the project the
+  specification yields: a cover sheet, a supply page with the mains and the 24 V DC,
+  the power and control pages of each motor under its own function (`=M1`), drawn by
+  the motor starter templates and sized from its power (`direct_on_line`, `star_delta`,
+  `reversing`, up to 15 kW), and the report pages; one step to undo.
 - **Settings of the user**: `project.identity` is the name written as creator of a new
   project, as author of a new revision and of comments, markups and approvals, and the
   name checked against the approvers, while no name is known from the project server:
@@ -269,6 +278,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
   like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. The editor keeps it beside its window, so that neither the open nor a change waits for it: after the changes written to the folder at most once a minute and when it closes, always the project as the files hold it, never a change not written yet; it also reads a folder beside its window. The first open after a git checkout or pull, or after changes the editor did not keep, reads only the files changed since (all files but the pages when one of the other files changed) and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup.
+- **History of a project folder:** `project_history` lists the operations kept in
+  `history/` in the order they were made, each change with its time (UTC), client,
+  session, front end, command and operations (a small operation whole, a created,
+  deleted or replaced object by its kind and the IDs it touches). `--object <id>`,
+  `--client`, `--session`, `--front_end`, `--command`, `--since` and `--until` (UTC,
+  `2026-12-03` or `2026-12-03T14:05`, the end included) filter it; `--limit` gives the
+  latest changes that match (200, `0` for all), `matched` how many matched. `broken`
+  names the segments that are missing, were changed after another followed them or
+  cannot be read, and `check` warns of them. The editor's MCP endpoint offers it too.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
@@ -645,6 +663,7 @@ plugin names it in its answer (`"code"`, see [plugins](plugins.md#protocol)).
 | `out_of_range` | 14 | a value outside its range |
 | `needs_upgrade` | 15 | the file or plugin was written for a newer version |
 | `cancelled` | 16 | stopped before it was done: a plugin that did not answer in time, a request the user of the editor stopped |
+| `conflict` | 17 | the change makes a message of a kind the check scheme sets to prevent errors (`set_message_type`) |
 
 `OPENECRAFT_LOG` names a log file of the command line and the MCP server: it gets the
 name and code of every failed command and the panics (failed debug asserts too), one line

@@ -545,7 +545,6 @@ Invalid form: {}	Formular nevalid: {}
 Invalid item number: {}	Număr de element nevalid: {}
 Invalid region type: {}	Tip de regiune nevalid: {}
 Invalid report definition: {}	Definiție de raport nevalidă: {}
-Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
 Invalid value for {}: {}	Valoare nevalidă pentru {}: {}
 Invalid view definition: {}	Definiție de vizualizare nevalidă: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Al doilea port ca stație:port
 Seconds for the whole way (default: 1)	Secunde pentru întreaga cursă (implicit: 1)
 Segment path, e.g. Plant/Area 1	Calea segmentului, de ex. Plant/Area 1
-Segment {} already exists	Segmentul {} există deja
 Segments not to use, comma separated	Segmente care nu trebuie folosite, separate prin virgule
 Selective up to this short-circuit current in kA (0: not given)	Selectiv până la acest curent de scurtcircuit în kA (0: neindicat)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectivitatea și protecția de rezervă a perechilor de dispozitive din tabelele producătorilor, după numărul de articol; adaugă, înlocuiește sau elimină o intrare

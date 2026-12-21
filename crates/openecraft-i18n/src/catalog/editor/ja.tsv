@@ -1497,7 +1497,6 @@ Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
 Looking for updates…	更新を確認しています…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
-Loop	ループ
 Lower edge	下端
 Lowered	下げた
 Lowest fault current	最小故障電流

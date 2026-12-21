@@ -228,8 +228,8 @@ pub struct MeterPlace {
     pub mounting: Option<MeterMounting>,
 }
 
-fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// The panels in the field grids of the project's enclosures.
@@ -237,7 +237,7 @@ pub fn panels(prj: &Project) -> Vec<(&Enclosure, PanelData, String)> {
     let mut out = Vec::new();
     for e in &prj.layout.enclosures {
         for it in &e.items {
-            if let Some(d) = part(prj, &it.part).and_then(cabinet::panel) {
+            if let Some(d) = part(prj, &it.part).and_then(|p| cabinet::panel(&p)) {
                 out.push((e, d, it.part.clone()));
             }
         }
@@ -257,7 +257,7 @@ pub fn meter_places(prj: &Project) -> Vec<MeterPlace> {
 }
 
 /// The parts of the project's devices with their tags.
-fn device_parts(prj: &Project) -> Vec<(&str, &Part)> {
+fn device_parts(prj: &Project) -> Vec<(&str, std::borrow::Cow<'_, Part>)> {
     let mut out = Vec::new();
     for (tag, d) in &prj.devices {
         for r in &d.parts {
@@ -347,7 +347,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     let devices = device_parts(prj);
     let n = places.len();
     if n > 0 {
-        let sls: Vec<(&str, &Part)> = devices.iter().copied().filter(|(_, p)| cabinet::is_selective(p)).collect();
+        let sls: Vec<(&str, &Part)> = devices.iter().map(|(t, p)| (*t, &**p)).filter(|(_, p)| cabinet::is_selective(p)).collect();
         // A transformer-rated metering has no selective main circuit breaker.
         let transformer = devices.iter().filter(|(_, p)| has(p, FnKind::CurrentTransformer)).map(|(t, _)| *t).collect::<std::collections::BTreeSet<_>>().len();
         let direct = n.saturating_sub(transformer);
@@ -367,7 +367,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
     }
     if rq.surge_protection == Some(true) && n > 0 {
-        let spds: Vec<&Part> = devices.iter().map(|(_, p)| *p).filter(|p| p.functions.iter().filter(|f| f.kind == FnKind::SurgeProtection).count() >= 3).collect();
+        let spds: Vec<&Part> = devices.iter().map(|(_, p)| &**p).filter(|p| p.functions.iter().filter(|f| f.kind == FnKind::SurgeProtection).count() >= 3).collect();
         if spds.is_empty() {
             out.push(crate::issue!(Severity::Warning, None, "No surge arrester in the main supply ({})", name));
         } else if rq.surge_type1 == Some(true) && !spds.iter().any(|p| p.tech_value("Type").is_some_and(|t| t.contains('1'))) {

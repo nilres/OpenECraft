@@ -57,7 +57,8 @@ fn other_standards_hold_other_drawings_of_the_iec_keys() {
     for &&Alias { alias: old, key, .. } in &twins {
         let (standard, nfpa) = drawing("nfpa", key).unwrap_or_else(|| panic!("{key}"));
         assert_eq!(standard, "nfpa");
-        assert_eq!(format!("{:?}", SymbolDef { key: old, ..nfpa.clone() }), format!("{:?}", super::super::builtin(old).unwrap()), "{old}");
+        assert_eq!(format!("{:?}", SymbolDef { key: old, category: super::super::Category::Nfpa, ..nfpa.clone() }), format!("{:?}", super::super::builtin(old).unwrap()), "{old}");
+        assert_eq!(nfpa.category, super::super::builtin(key).unwrap().category, "{key} keeps the category of its key");
         assert_eq!(super::super::builtin(key).unwrap().prims, drawing("iec", key).unwrap().1.prims, "{key} draws as IEC without a list");
         assert_eq!(standards_of(key), ["iec", "nfpa"]);
         assert_eq!(alias(old), Some(("nfpa", key)));

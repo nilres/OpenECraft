@@ -291,8 +291,12 @@ Einstellungen ändern dieses. Die abgeschalteten Prüfungen und Stufen eines Pro
 früheren Version werden zu seinem Schema `project`, und eine Schemadatei wird in ein Schema
 importiert. Das Projekt nennt das verwendete Schema über seine ID, sodass eine Umbenennung sonst
 nichts ändert; ein aus einer Stammbibliothek kopiertes Schema behält seine ID und die Ebene, aus
-der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es über diese ID zu. Befehle:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es über diese ID zu. Je Meldungsart oder Prüfung legt ein Schema auch die Prüfart fest:
+`offline` (bei einem Prüflauf, der Standard), `online`, `module`, `none` (die Stufe aus) oder `prevent`:
+eine Bearbeitung, die eine neue Meldung einer auf Verhindern gesetzten Art erzeugt, wird abgelehnt,
+mit Seite, Gerät und Position (Fehlercode `conflict`); schon vorhandene Meldungen blockieren keine
+andere Bearbeitung. Befehle:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
 `reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
@@ -316,7 +320,7 @@ Umfang: `pages`, `structure` (die Seiten eines Strukturknotens wie `=A1+L1` oder
 (Objekte), `entire_project` (das ganze Projekt unabhängig vom Umfang), `completed_only` (nur die
 akzeptierten Meldungen: die noch gefundenen bleiben, die nicht mehr gefundenen des Umfangs
 stehen unter `resolved`) und `scheme` (ein Prüfschema des Projekts nach Name oder ID, eine Prüfschemadatei oder ihr JSON,
-nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen).
+nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen), dazu `fail_on` (`error` oder `warning`: das Werkzeug scheitert, wenn eine Meldung dieses oder eines höheren Schweregrads offen ist, mit dem Ergebnis als JSON in der letzten Zeile, für Skripte und CI).
 Eine lokale Prüfung mit einem Einstieg für einige Seiten (`readability`) wird nur für die Seiten
 des Umfangs berechnet; jede andere Prüfung läuft ganz und behält ihre Meldungen auf den Seiten
 oder Objekten des Umfangs, eine Meldung ohne Seite gehört also nur zu einem Lauf über das ganze

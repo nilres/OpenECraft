@@ -23,7 +23,7 @@ fn the_stored_project_and_parts_replace_the_start_up_ones() {
     let store = store("replace");
     let ctx = egui::Context::default();
     let mut parts = PartsDb::default();
-    parts.parts.push(openecraft_parts::Part { number: "P1".into(), ..Default::default() });
+    parts.push(openecraft_parts::Part { number: "P1".into(), ..Default::default() });
     // A first run saves.
     let mut first = Autosave::start(store.clone(), &ctx, &PartsDb::default());
     let mut session = Session::new(named("stored"), None);
@@ -38,7 +38,7 @@ fn the_stored_project_and_parts_replace_the_start_up_ones() {
     let mut db = PartsDb::default();
     assert!(next.poll(&mut session, &mut db));
     assert_eq!(session.prj.info.name, "stored");
-    assert!(db.parts.iter().any(|p| p.number == "P1"));
+    assert!(db.iter().any(|p| p.number == "P1"));
 }
 
 #[test]
@@ -53,10 +53,10 @@ fn values_arriving_after_a_change_do_not_replace_it() {
     session.prj.test_edit().info.name = "edited".into();
     session.commit(true);
     let mut parts = PartsDb::default();
-    parts.parts.push(openecraft_parts::Part { number: "new".into(), ..Default::default() });
+    parts.push(openecraft_parts::Part { number: "new".into(), ..Default::default() });
     assert!(!autosave.poll(&mut session, &mut parts));
     assert_eq!(session.prj.info.name, "edited");
-    assert!(parts.parts.iter().any(|p| p.number == "new"));
+    assert!(parts.iter().any(|p| p.number == "new"));
 }
 
 #[test]
@@ -235,7 +235,7 @@ fn bare_channels() -> (Project, PartsDb) {
         card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
         prj.pages[0].symbols.push(SymbolInst { id: u64::from(i) + 2, sym: key, tag: "-A3".into(), ..Default::default() });
     }
-    (prj, PartsDb { parts: vec![card] })
+    (prj, PartsDb::new(vec![card]))
 }
 
 fn last_command(session: &Session) -> String {
@@ -678,7 +678,7 @@ fn with_parts_folders(store: &Store, disk: &std::sync::Arc<openecraft_core::fsys
 #[test]
 fn the_stored_parts_database_moves_into_a_parts_folder_and_stays_in_the_store() {
     let store = store("parts-folder");
-    let stored = PartsDb { parts: vec![openecraft_parts::Part { number: "ACME.K1".into(), description: "Contactor".into(), ..Default::default() }] };
+    let stored = PartsDb::new(vec![openecraft_parts::Part { number: "ACME.K1".into(), description: "Contactor".into(), ..Default::default() }]);
     store.store(PARTS, stored.to_json().into_bytes());
     let disk = openecraft_core::fsys::MemoryFs::shared();
     let mut autosave = with_parts_folders(&store, &disk);
@@ -693,7 +693,7 @@ fn the_stored_parts_database_moves_into_a_parts_folder_and_stays_in_the_store() 
     autosave.save(&session, &parts);
     autosave.finish();
     let dir = std::path::Path::new("/parts").join(crate::parts_folders::DEFAULT);
-    assert_eq!(crate::parts_folders::open(&*disk, &dir), parts);
+    assert_eq!(crate::parts_folders::open(&(disk.clone() as openecraft_core::fsys::Fs), &dir), parts);
     let mut earlier = Autosave::start(store.clone(), &egui::Context::default(), &PartsDb::default());
     let mut again = PartsDb::default();
     earlier.poll(&mut session, &mut again);

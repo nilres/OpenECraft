@@ -305,6 +305,23 @@ fn nfpa_draws_the_iec_keys_of_its_twins_and_a_pin_takes_one_back() {
     assert_eq!(prj.symbol("coil").unwrap().prims, crate::symbols::builtin("nfpa_coil").unwrap().prims);
 }
 
+/// Another standard's drawing of a key keeps the category of the key: the checks go by it (the
+/// electro-fluid links count the solenoid coils of `Category::Coils`).
+#[test]
+fn a_drawing_of_another_standard_keeps_the_category_of_its_key() {
+    let mut prj = Project::default();
+    prj.standards.order = vec!["nfpa".into(), "ch".into()];
+    let twins = crate::symbols::national::NFPA.iter().map(|e| (e.1, "nfpa"));
+    for (key, standard) in twins.chain(["term", "term_pe", "term_n", "term_4"].map(|k| (k, "ch"))) {
+        assert_eq!(prj.symbol_standard(key).unwrap().standard, standard, "{key}");
+        assert_eq!(prj.symbol(key).unwrap().category, crate::symbols::builtin(key).unwrap().category, "{key}");
+    }
+    assert_eq!(prj.symbol("valve").unwrap().category, crate::symbols::Category::Coils);
+    assert_eq!(prj.symbol("coil").unwrap().category, crate::symbols::Category::Coils);
+    assert_eq!(crate::symbols::builtin("nfpa_coil").unwrap().category, crate::symbols::Category::Nfpa, "an alias keeps its own");
+    assert_eq!(crate::symbols::builtin("ch_term").unwrap().category, crate::symbols::Category::Ch);
+}
+
 #[test]
 fn a_project_saved_before_with_old_keys_draws_as_before() {
     for list in [vec![], vec!["nfpa".to_string()], vec!["ch".to_string(), "nfpa".to_string()]] {

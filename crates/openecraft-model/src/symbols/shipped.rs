@@ -179,9 +179,12 @@ fn load(all: &[Folder]) -> Shipped {
             true => (def.key, def),
             false => {
                 let alias = inline.get(&(folder, def.key)).copied();
-                shipped.others.push(def);
+                // Another drawing of a key is still that key: the checks go by its category
+                // (the solenoid coils of the electro-fluid links); an alias keeps its own.
+                let category = shipped.defs[shipped.index[def.key]].category;
+                shipped.others.push(SymbolDef { category, ..def.clone() });
                 match alias {
-                    Some(alias) => (alias, shipped.others.last().expect("drawing").clone()),
+                    Some(alias) => (alias, def),
                     None => continue,
                 }
             }

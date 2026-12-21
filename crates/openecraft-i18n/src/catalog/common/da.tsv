@@ -316,6 +316,7 @@ Integration	Integration
 Internal (bottom)	Intern (nederst)
 Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
+Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
 Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
@@ -368,6 +369,7 @@ Location (+)	Placering (+)
 Locked	Låst
 Locked by {}	Låst af {}
 Logo	Logo
+Loop	Sløjfe
 Loop impedance Zs (Ω)	Sløjfeimpedans Zs (Ω)
 Luminaires	Armaturer
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturer uden lysfordeling og uden lysstrøm forbliver mørke: {}
@@ -730,6 +732,7 @@ Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
 Segment	Afsnit
+Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste

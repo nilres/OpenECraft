@@ -93,6 +93,7 @@ fn with_every_kind() -> Project {
     with_check_schemes(&mut prj);
     with_view_definitions(&mut prj);
     with_revision_styles(&mut prj);
+    with_interchange(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -163,6 +164,16 @@ fn with_revision_styles(prj: &mut Project) {
     red.rules.get_mut(&Change::Added).unwrap().objects.insert(Object::Wire, Mark { color: Some([255, 0, 0]), ..Mark::default() });
     prj.revision_marking.styles.push(red);
     prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), rules: [(Change::Changed, Rule { mark: Mark { cloud: Some(true), ..Mark::default() }, ..Rule::default() })].into(), ..RevisionStyle::default() });
+}
+
+/// Gives `prj` two import schemes and an export profile, the kinds of folder layout 20 (plan 3.22
+/// follow-ups PR 2).
+fn with_interchange(prj: &mut Project) {
+    use crate::model::integration::{ColumnMap, ExportProfile, ImportScheme};
+    let column = |c: &str| ColumnMap { column: c.into(), convert: String::new() };
+    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: column("Tag"), id: column("No"), ..ImportScheme::default() });
+    prj.integration.import_schemes.push(ImportScheme { name: "PLM".into(), key: column("BMK"), ..ImportScheme::default() });
+    prj.integration.export_profiles.push(ExportProfile { name: "Device list for ERP".into(), exporter: "device_list".into(), options: [("system".to_string(), "erp".to_string())].into(), ..ExportProfile::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -880,6 +891,63 @@ fn a_revision_style_is_a_file_of_its_own_that_leaves_the_index_which_names_the_o
     assert_eq!(read.revision_style().name, "Red wires");
 }
 
+fn integration_of(files: &Files) -> serde_json::Value {
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    index["project"]["integration"].clone()
+}
+
+#[test]
+fn import_schemes_and_export_profiles_are_files_of_their_own_that_leave_the_integration() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (kind, key, holds) in [("import_scheme", "ERP", "\"Tag\""), ("import_scheme", "PLM", "\"BMK\""), ("export_profile", "Device list for ERP", "\"device_list\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path(kind, key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), (kind, key));
+        assert_eq!(envelope.id, prj.library_id(kind, key));
+        assert!(crate::uuid::is_v7(&envelope.id), "{}", envelope.id);
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/import_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["ERP", "PLM"].map(storage::file_stem));
+    let integration = integration_of(&files);
+    assert!(integration.get("import_schemes").is_none() && integration.get("export_profiles").is_none(), "{integration}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.integration, prj.integration);
+    for kind in ["import_scheme", "export_profile"] {
+        assert_eq!(read.library_ids[kind], prj.library_ids[kind]);
+    }
+}
+
+#[test]
+fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_integration() {
+    let prj = with_every_kind();
+    let old = layout_19_files(&prj);
+    assert!(old.keys().any(|p| p.starts_with("library/general/revision_style/")));
+    assert!(!old.keys().any(|p| p.starts_with("library/general/import_scheme") || p.starts_with("library/general/export_profile")));
+    let integration = integration_of(&old);
+    assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
+    assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
+    // Read back: the project as it was, without IDs of its own for the schemes and profiles.
+    let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&old)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    let mut without = prj.clone();
+    without.library_ids.remove("import_scheme");
+    without.library_ids.remove("export_profile");
+    assert!(read == without);
+    // The next save moves them into files of their own, with the IDs derived from their names.
+    let mut new = storage::split(&read).unwrap();
+    extract(&mut new).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&new[&item_path("import_scheme", "ERP")]).unwrap();
+    assert_eq!(envelope.id, derived_id(&KINDS[22], "ERP"));
+    assert!(new.contains_key(&item_path("export_profile", "Device list for ERP")));
+    let integration = integration_of(&new);
+    assert!(integration.get("import_schemes").is_none() && integration.get("export_profiles").is_none(), "{integration}");
+}
+
 #[test]
 fn a_labeling_scheme_is_a_file_of_its_own_that_leaves_the_marking_settings() {
     let mut prj = with_every_kind();
@@ -985,6 +1053,8 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("check_scheme");
     without.library_ids.remove("view_definition");
     without.library_ids.remove("revision_style");
+    without.library_ids.remove("import_scheme");
+    without.library_ids.remove("export_profile");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();

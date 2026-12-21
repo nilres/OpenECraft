@@ -316,6 +316,7 @@ Integration	Integratie
 Internal (bottom)	Intern (onder)
 Internal separation	Interne scheiding
 Interruption point	Onderbrekingspunt
+Invalid segment name: {}	Ongeldige segmentnaam: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
 Item ids (default: the whole page as a page macro)	Element-id's (standaard: de hele pagina als paginamacro)
@@ -368,6 +369,7 @@ Location (+)	Plaats (+)
 Locked	Vergrendeld
 Locked by {}	Vergrendeld door {}
 Logo	Logo
+Loop	Lus
 Loop impedance Zs (Ω)	Lusimpedantie Zs (Ω)
 Luminaires	Armaturen
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturen zonder lichtverdeling en zonder lichtstroom blijven donker: {}
@@ -730,6 +732,7 @@ Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
 Segment	Segment
+Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
 Selection list	Keuzelijst

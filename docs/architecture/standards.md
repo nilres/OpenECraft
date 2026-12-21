@@ -177,6 +177,10 @@ Public descriptions only; the exact content of each is **not confirmed**.
   example `=`, `location`, `document`); `crates/openecraft-core/src/page_tree.rs` builds the tree and sorts pages from
   it, the command `set_page_tree` in `crates/openecraft-api/src/builtin/structure.rs` sets it, and PDF bookmarks follow
   it (`pdf.rs`).
+- **Notation of structure identifiers.** `Structures::notation` (`crates/openecraft-model/src/structure/notation.rs`)
+  holds the prefixes and level separators that differ from EPLAN's defaults, and `notation::check` refuses one that
+  breaks the rules above; the commands `structure_notation` and `set_structure_notation` read and set it. Tags are
+  not yet written or read in it (plan 4.6, PR 3).
 - **Symbol sets.** The shipped symbols are library files of their standards in `crates/openecraft-model/library/`
   (roadmap 3.32): `iec` (IEC 60617, single-line included), `nfpa` (the NFPA drawings, 19 of them under the key of
   their IEC twin with the same connection points), `ch` (the square terminals under the IEC keys `term`, `term_pe`,

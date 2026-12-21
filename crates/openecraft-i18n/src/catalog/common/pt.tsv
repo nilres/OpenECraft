@@ -316,6 +316,7 @@ Integration	Integração
 Internal (bottom)	Interno (embaixo)
 Internal separation	Separação interna
 Interruption point	Ponto de interrupção
+Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
 Item ids (default: the whole page as a page macro)	IDs dos itens (padrão: a página inteira como macro de página)
@@ -368,6 +369,7 @@ Location (+)	Localização (+)
 Locked	Bloqueada
 Locked by {}	Bloqueado por {}
 Logo	Logotipo
+Loop	Malha
 Loop impedance Zs (Ω)	Impedância de laço Zs (Ω)
 Luminaires	Luminárias
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Luminárias sem distribuição luminosa e sem fluxo luminoso permanecem apagadas: {}
@@ -730,6 +732,7 @@ Search parts	Pesquisar peças
 Searching…	Pesquisando…
 Section	Seção
 Segment	Trecho
+Segment {} already exists	O segmento {} já existe
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
 Selection list	Lista de seleção
