@@ -1177,13 +1177,14 @@ fn wires_between_levels_of_one_designation_are_not_internal() {
     let wire = |b| Connection {
         key: openecraft_core::netlist::connection_key(&prj, pin(first.sym, 1), b),
         net: String::new(), potential: String::new(), a: pin(first.sym, 1), b, color: String::new(), cross_section: String::new(), wire_type: String::new(),
-        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), wires: Default::default(), route_traced: false,
+        number: String::new(), cable: String::new(), core: String::new(), harness: String::new(), joint: "", wires: Default::default(), route_traced: false,
     };
     let wires = [wire(pin(n - 2, 0)), wire(pin(n - 1, 0))];
     // Placed whole, both ends are on the strip: like any wire between two of its
-    // terminals, it is not routed through the ducts, and not open either.
+    // terminals, it is a link of one device (in the wiring, not laid through the ducts),
+    // and not open.
     let (routed, open) = virtual_wiring(&prj, &wires);
-    assert!(!routed.iter().any(|w| w.to == "-X1:1@2") && !open.iter().any(|w| w.to == "-X1:1@2"));
+    assert!(routed.iter().filter(|w| w.to == "-X1:1@2").all(|w| w.links_one_device()) && !open.iter().any(|w| w.to == "-X1:1@2"));
     for e in &mut prj.layout.enclosures {
         e.items.retain(|it| it.tag != "-X1");
     }

@@ -42,3 +42,15 @@ fn titles_are_the_names_as_words() {
         assert_eq!(title(name), expected);
     }
 }
+
+#[test]
+fn a_translator_answers_by_line_and_a_wrong_count_is_an_error() {
+    let mut r = Registry::default();
+    r.translator("upper", "Upper", "Capitals", |lines, _, target| Ok(lines.iter().map(|l| (l != "skip").then(|| format!("{target}:{}", l.to_uppercase()))).collect()));
+    r.translator("short", "Short", "", |_, _, _| Ok(vec![Some("x".into())]));
+    assert_eq!(r.names().collect::<Vec<_>>(), [("translator", "upper"), ("translator", "short")]);
+    let lines = ["Motor".to_string(), "skip".to_string()];
+    let got = r.translators[0].translate(&lines, "en", "de").unwrap();
+    assert_eq!(got, BTreeMap::from([("Motor".to_string(), "de:MOTOR".to_string())]));
+    assert!(r.translators[1].translate(&lines, "en", "de").unwrap_err().contains("short"));
+}

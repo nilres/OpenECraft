@@ -9,7 +9,11 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::TypedOp;
 use openecraft_integration::integration::{self, Profile, Unplaced};
 use openecraft_kicad::kicad;
+use openecraft_core::fsys::FileSystem;
+use openecraft_core::interchange;
+use openecraft_core::model::integration::{ExportProfile, ImportScheme};
 use openecraft_core::model::Project;
+use openecraft_core::store::library_sync;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -156,6 +160,32 @@ fn set_import_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let scheme: openecraft_core::model::integration::ImportScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("scheme: {e}")))?;
     let name = scheme.name.clone();
     ctx.edit(|prj| openecraft_core::interchange::put_scheme(prj, scheme).map(|()| json!({ "scheme": name, "schemes": prj.integration.import_schemes.len() })))
+}
+
+/// The import scheme `name` of the project, else that of its company library
+/// (`library_sync::company_items` on `fs`): the project's own wins. `import_into` reads it.
+pub fn import_scheme(fs: &dyn FileSystem, prj: &Project, name: &str) -> Result<ImportScheme, String> {
+    let own = interchange::scheme(prj, name);
+    if own.is_ok() {
+        return own.cloned();
+    }
+    match library_sync::company_items(fs, prj, &["import_scheme"])? {
+        Some(company) => interchange::scheme(&company, name).cloned(),
+        None => own.cloned(),
+    }
+}
+
+/// The export profile `name` of the project, else that of its company library: the project's own
+/// wins. `export` reads it.
+pub fn export_profile(fs: &dyn FileSystem, prj: &Project, name: &str) -> Result<ExportProfile, String> {
+    let own = interchange::profile(prj, name);
+    if own.is_ok() {
+        return own.cloned();
+    }
+    match library_sync::company_items(fs, prj, &["export_profile"])? {
+        Some(company) => interchange::profile(&company, name).cloned(),
+        None => own.cloned(),
+    }
 }
 
 pub fn connector(a: &Args) -> Result<&'static integration::Connector, String> {

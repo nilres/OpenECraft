@@ -129,8 +129,9 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]), and planned devices refined into a device
-/// ([`preplanning::PlannedDevice::refined`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]) and planning objects with a kind, container, level
+/// of detail or order ([`preplanning::PlannedDevice::object`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
 /// accepted messages as open again, drop the couplings of plugs, sort strips by designation and

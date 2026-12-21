@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
   Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
   Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
-  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert),
+  und `ops`, die typisierten Operationen des Rückgängig-Schritts, den der Stapel aufzeichnen würde,
+  wie das Operationsjournal sie schreibt (`op_count` zählt sie). Über 1.000 Änderungen oder
+  Operationen entfällt eine Liste und nur die Anzahlen bleiben (`changes_limited`, `ops_limited`).
 - **Programme:** `run_code` führt ein kurzes JavaScript-Programm aus, angegeben als `--code`, das
   die Befehle als `oec.<command>(args)` aufruft und ihre Antworten liest, für Schleifen und
   Entscheidungen über viele Objekte: Alle seine Änderungen sind ein Rückgängig-Schritt, und schlägt

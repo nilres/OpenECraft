@@ -44,7 +44,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Si un comando falla, se revierte todo el lote y el error indica el paso, contado desde 0.
   `--dry_run` no cambia nada: los comandos se ejecutan en una copia, y la respuesta añade
   `changes`, los cambios de cada objeto tal como los lista `compare_projects` (añadido, eliminado,
-  cambiado con la propiedad y sus valores antiguo y nuevo).
+  cambiado con la propiedad y sus valores antiguo y nuevo), y `ops`, las operaciones tipadas del
+  paso de deshacer que el lote registraría, tal como las escribe el diario de operaciones
+  (`op_count` las cuenta). Por encima de 1.000 cambios u operaciones se omite una lista y solo
+  quedan los recuentos (`changes_limited`, `ops_limited`).
 - **Programas:** `run_code` ejecuta un programa JavaScript corto, dado con `--code`, que llama a
   los comandos como `oec.<command>(args)` y lee sus respuestas, para bucles y decisiones sobre
   muchos objetos: todos sus cambios son un solo paso de deshacer, y si un comando falla o se
