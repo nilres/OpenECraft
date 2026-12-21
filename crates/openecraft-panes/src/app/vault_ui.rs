@@ -270,6 +270,14 @@ fn import(v: &Vault, st: &mut VaultUi, prj: &Project, db: &PartsDb, ui: &mut egu
     });
 }
 
+/// The title `offers` give `what`; an export they no longer offer (its plugin switched off) keeps its name.
+fn offer_title(offers: &[Offer], what: &What) -> String {
+    offers.iter().find(|o| o.what == *what).map(|o| o.title.clone()).unwrap_or_else(|| match what {
+        What::Export(name) => name.clone(),
+        _ => String::new(),
+    })
+}
+
 /// The file name `offers` give `what` (empty for one they do not offer).
 fn name_of(offers: &[Offer], what: &What) -> String {
     offers.iter().find(|o| o.what == *what).map(|o| o.name.clone()).unwrap_or_default()
@@ -285,7 +293,7 @@ fn export(v: &Vault, st: &mut VaultUi, offers: &[Offer], ui: &mut egui::Ui, acti
         st.name = name_of(offers, &st.what);
     }
     let mut what = st.what.clone();
-    let selected = offers.iter().find(|o| o.what == what).map(|o| o.title.clone()).unwrap_or_default();
+    let selected = offer_title(offers, &what);
     let field_w = (ui.available_width() - 140.0).clamp(150.0, 360.0);
     egui::Grid::new("vault_export").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
         ui.label(tr("Put into the vault"));
@@ -316,3 +324,6 @@ fn export(v: &Vault, st: &mut VaultUi, offers: &[Offer], ui: &mut egui::Ui, acti
         actions.push(Action::Upload);
     }
 }
+
+#[cfg(test)]
+mod tests;
