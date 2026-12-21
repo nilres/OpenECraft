@@ -74,7 +74,7 @@ pub struct TablesOut {
 
 pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) -> TablesOut {
     let kind = st.kind;
-    let all = tables::rows_in(&session.prj, &session.analysis.netlist, &session.analysis.open, kind, &st.units);
+    let all = tables::rows_with(session.values(), &session.analysis.netlist, &session.analysis.open, kind, &st.units);
     let (rows, filter_error) = tables::filter_rows(&session.prj, kind, &all, &st.filter).map_or_else(|e| (Vec::new(), Some(e)), |rows| (rows, None));
     let columns = kind.columns();
     let prop_columns = tables::property_columns(&session.prj, kind, &st.units);

@@ -5,6 +5,7 @@
 //! reads `5.5 kW` as well as a bare number in the unit of its column.
 
 use super::*;
+use crate::block_format::queries::Reader;
 use crate::properties::{self, Object, ObjectClass};
 use crate::schema::path::{self, Comparison, Path};
 use crate::schema::Schema;
@@ -99,8 +100,13 @@ pub fn object_of(prj: &Project, kind: TableKind, key: &str) -> Option<Object> {
 /// A cell of a property column: a quantity as `5.5 kW` in the unit of the view, other
 /// values as stored.
 pub fn property_cell(prj: &Project, obj: &Object, col: &PropColumn) -> String {
-    let stored = properties::get(prj, obj, &col.key);
-    match properties::def(prj, &col.key) {
+    property_cell_with(Reader::plain(prj), obj, col)
+}
+
+/// [`property_cell`] with the values read through `values` (a session's kept block values).
+pub fn property_cell_with(values: Reader<'_>, obj: &Object, col: &PropColumn) -> String {
+    let stored = values.get(obj, &col.key);
+    match properties::def(values.prj, &col.key) {
         Some(d) if d.unit_group().is_some() => d.format_in(&stored, &col.unit),
         _ => stored,
     }
@@ -109,13 +115,19 @@ pub fn property_cell(prj: &Project, obj: &Object, col: &PropColumn) -> String {
 /// The rows with the property columns after the cells of the table, quantities in the
 /// units of `units` (key of the property → unit symbol).
 pub fn rows_in(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind, units: &ViewUnits) -> Vec<Row> {
+    rows_with(Reader::plain(prj), nl, open, kind, units)
+}
+
+/// [`rows_in`] with the property columns read through `values` (a session's kept block values).
+pub fn rows_with(values: Reader<'_>, nl: &Netlist, open: &Netlist, kind: TableKind, units: &ViewUnits) -> Vec<Row> {
+    let prj = values.prj;
     let mut out = rows(prj, nl, open, kind);
     let cols = property_columns(prj, kind, units);
     if !cols.is_empty() {
         let _kept = (kind == TableKind::Devices).then(|| properties::keep_device_symbols(prj));
         for r in &mut out {
             let obj = object_of(prj, kind, &r.key);
-            r.cells.extend(cols.iter().map(|c| obj.as_ref().map(|o| property_cell(prj, o, c)).unwrap_or_default()));
+            r.cells.extend(cols.iter().map(|c| obj.as_ref().map(|o| property_cell_with(values, o, c)).unwrap_or_default()));
         }
     }
     out

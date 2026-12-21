@@ -78,6 +78,9 @@ const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_m
 const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: None, limit_ms: [200.0, 200.0] };
 const BLOCK_PAGE: Budget = Budget { name: "  a page of them, all edited", target_ms: Some(100.0), limit_ms: [50.0, 50.0] };
 const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [400.0, 400.0] };
+const BLOCK_TABLE_PLAIN: Budget = Budget { name: "devices table, every value computed", target_ms: None, limit_ms: [1500.0, 1500.0] };
+const BLOCK_TABLE: Budget = Budget { name: "devices table, block values kept", target_ms: None, limit_ms: [1500.0, 1500.0] };
+const BLOCK_TABLE_EDIT: Budget = Budget { name: "  the same after an edit of one", target_ms: None, limit_ms: [1500.0, 1500.0] };
 const BLOCK_ROWS: usize = 10_000;
 /// The block properties a page shows in [`block_budgets`].
 const BLOCK_PAGE_ROWS: usize = 200;
@@ -570,7 +573,53 @@ fn block_budgets() -> bool {
         all(&mut values, &prj);
         assert_eq!(values.computed(), before + BLOCK_ROWS);
     }));
-    ok
+    ok & block_table_budgets()
+}
+
+/// The devices table of the tables pane drawn again (roadmap 2.7 PR 7b) on the benchmark project of 500 pages with a block
+/// property column that reads the device's code and a value of the project: every value computed as before
+/// (`tables::rows_in`) and read through the session (`tables::rows_with`), measured in turns; then after an edit
+/// of one device's code (one value computed again).
+fn block_table_budgets() -> bool {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::tables::{self, TableKind};
+    let user = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() };
+    let mut prj = bench_project(SCALING_SIZES[0], BENCH_SEED);
+    define(&mut prj, user("user.code", ObjectClass::Device)).expect("define");
+    define(&mut prj, user("user.prefix", ObjectClass::Project)).expect("define");
+    let format = FormatDef { text: "project.user.prefix & \"-\" & user.code".into(), ..Default::default() };
+    define(&mut prj, PropDef { format, ..user("user.label", ObjectClass::Device) }).expect("define");
+    let tags = prj.all_tags();
+    for (i, tag) in tags.iter().enumerate() {
+        set(&mut prj, &Object::Device(tag.clone()), "user.code", &format!("C{i}")).expect("code");
+    }
+    let mut s = Session::new(prj, None);
+    let units = Default::default();
+    let plain = |s: &Session| tables::rows_in(&s.prj, &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
+    let kept = |s: &Session| tables::rows_with(s.values(), &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
+    assert_eq!(kept(&s), plain(&s));
+    let (mut a, mut b) = (Vec::new(), Vec::new());
+    for _ in 0..7 {
+        a.push(median_ms(1, || assert!(!plain(&s).is_empty())));
+        b.push(median_ms(1, || assert!(!kept(&s).is_empty())));
+    }
+    println!("    devices table: {} devices", tags.len());
+    let mut ok = report_on("    block", 0, &BLOCK_TABLE_PLAIN, median(a));
+    ok &= report_on("    block", 0, &BLOCK_TABLE, median(b));
+    let mut n = 0;
+    let first = Object::Device(tags[0].clone());
+    let mut drawn = Vec::new();
+    for _ in 0..5 {
+        n += 1;
+        let mut after: Project = (*s.prj).clone();
+        set(&mut after, &first, "user.code", &format!("N{n}")).expect("code");
+        let ops = openecraft_core::engine::diff(&s.prj, &after).into_iter().map(Op::Typed).collect();
+        s.edit_ops(openecraft_core::engine::Origin::default(), "set_property", ops).expect("edit");
+        let before = s.block_values_computed();
+        drawn.push(median_ms(1, || assert!(!kept(&s).is_empty())));
+        assert_eq!(s.block_values_computed(), before + 1);
+    }
+    ok & report_on("    block", 0, &BLOCK_TABLE_EDIT, median(drawn))
 }
 
 /// The sizes of [`own_edit_budgets`]: four times the pages.

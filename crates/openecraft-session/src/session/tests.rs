@@ -4722,3 +4722,59 @@ fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() 
     assert_eq!(s.block_value(&k2, "user.label"), "Xa");
     assert_eq!(s.block_values_computed(), 5);
 }
+
+/// Roadmap 2.7 PR 7b: what the front ends read through the session (the properties pane, the tables pane) equals
+/// `properties::get` on the demo and every example with block properties added, after edits, undo, redo and a change
+/// of the language, which computes the block properties again.
+#[test]
+fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_examples() {
+    use openecraft_core::properties::{self, define, keys_of, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::tables::{self, TableKind};
+    let user = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() };
+    let block = |key: &str, class, text: &str| PropDef { format: FormatDef { text: text.into(), ..Default::default() }, ..user(key, class) };
+    let projects = std::iter::once(demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for mut prj in projects {
+        define(&mut prj, user("user.code", ObjectClass::Device)).unwrap();
+        define(&mut prj, user("user.prefix", ObjectClass::Project)).unwrap();
+        define(&mut prj, block("user.label", ObjectClass::Device, "project.user.prefix & \"-\" & user.code")).unwrap();
+        define(&mut prj, block("user.f_label", ObjectClass::Function, "\"F:\" & device.user.code")).unwrap();
+        let mut objects = vec![Object::Project];
+        objects.extend(prj.pages.iter().take(20).map(|p| Object::Page(p.id)));
+        objects.extend(prj.all_tags().into_iter().take(30).map(Object::Device));
+        objects.extend(prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.is_placement()).take(30).map(|s| Object::Function(s.id)));
+        objects.extend(prj.cables.iter().take(10).map(|c| Object::Cable(c.tag.clone())));
+        let Some(first) = prj.all_tags().into_iter().next() else { continue };
+        let first = Object::Device(first);
+        let s = std::cell::RefCell::new(Session::new(prj, None));
+        let same = |what: &str| {
+            let s = s.borrow();
+            let values = s.values();
+            for obj in objects.iter().filter(|o| o.exists(&s.prj)) {
+                for (k, _) in keys_of(&s.prj, obj, false, false) {
+                    assert_eq!(values.get(obj, &k), properties::get(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                    assert_eq!(values.display(obj, &k), properties::display(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                }
+            }
+            let (nl, open) = (&s.analysis.netlist, &s.analysis.open);
+            for kind in [TableKind::Devices, TableKind::Cables] {
+                assert_eq!(tables::rows_with(values, nl, open, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
+            }
+        };
+        same("opened");
+        let edit = |key: &str, obj: &Object, value: &str| {
+            let (obj, key, value) = (obj.clone(), key.to_string(), value.to_string());
+            s.borrow_mut().edit(openecraft_core::engine::Origin::default(), "set_property", move |p| set(p, &obj, &key, &value).unwrap());
+        };
+        edit("user.code", &first, "c1");
+        same("device edited");
+        edit("user.prefix", &Object::Project, "P");
+        same("project edited");
+        s.borrow_mut().undo();
+        same("undone");
+        s.borrow_mut().redo();
+        same("redone");
+        let computed = s.borrow().block_values_computed();
+        openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same("in German"));
+        assert!(s.borrow().block_values_computed() > computed, "a change of the language computes the block properties again");
+    }
+}

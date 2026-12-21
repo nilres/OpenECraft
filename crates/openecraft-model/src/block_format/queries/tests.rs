@@ -174,3 +174,21 @@ fn on_random_edits_the_kept_values_equal_a_full_computation() {
         same_as_full(&mut values, &prj);
     }
 }
+
+/// Roadmap 2.7 PR 7b: a reader gives what `properties::get` and `properties::display` give, with kept values computed
+/// once.
+#[test]
+fn a_reader_gives_the_values_of_properties_get_and_keeps_block_properties() {
+    let prj = project();
+    let values = RefCell::new(BlockValues::new());
+    values.borrow_mut().sync(&prj);
+    for _ in 0..2 {
+        for reader in [Reader::plain(&prj), Reader::kept(&prj, &values)] {
+            for (obj, key) in all(&prj).into_iter().chain([(Object::Project, "project.name"), (dev(1), "user.code")]) {
+                assert_eq!(reader.get(&obj, key), properties::get(&prj, &obj, key), "{obj:?} {key}");
+                assert_eq!(reader.display(&obj, key), properties::display(&prj, &obj, key), "{obj:?} {key}");
+            }
+        }
+    }
+    assert_eq!(values.borrow().computed(), 4 * DEVICES);
+}

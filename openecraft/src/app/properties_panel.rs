@@ -1137,7 +1137,7 @@ impl App {
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header(ui, tr("Device properties"));
                     let object = properties::Object::Device(edited.tag.clone());
-                    let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
+                    let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.properties_ui.device_grid, "devgrid");
                     out.opens.extend(grid_edits(&object, edits));
                 });
                 ui.add_space(6.0);
@@ -1172,7 +1172,7 @@ impl App {
             ui_kit::card(ui, |ui| {
                 ui_kit::card_header(ui, tr("Function properties"));
                 let object = properties::Object::Function(s.id);
-                let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
+                let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.properties_ui.function_grid, "fngrid");
                 out.opens.extend(grid_edits(&object, edits));
             });
         }

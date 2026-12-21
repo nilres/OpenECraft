@@ -6,7 +6,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::block_format;
+use openecraft_core::block_format::{self, queries::Reader};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::letter_codes;
@@ -840,7 +840,8 @@ pub fn anchor_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debu
 
 // ----------------------------------------------------------------------- values
 
-pub fn values_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out) {
+pub fn values_tab(ui: &mut egui::Ui, values: Reader<'_>, st: &mut PropertiesUi, out: &mut Out) {
+    let prj = values.prj;
     let stats = properties::statistics(prj);
     if !stats.is_empty() {
         ui.weak(stats.iter().map(|(c, n)| format!("{}: {n}", c.title())).collect::<Vec<_>>().join("   "));
@@ -886,7 +887,7 @@ pub fn values_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: 
     card(ui, |ui| match obj {
         Some(obj) if obj.exists(prj) => {
             egui::ScrollArea::vertical().id_salt("values_grid").auto_shrink([false, false]).show(ui, |ui| {
-                out.steps.extend(property_grid_edits(ui, prj, &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
+                out.steps.extend(property_grid_edits(ui, values, &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
             });
         }
         _ => {
@@ -918,9 +919,10 @@ impl GridEdit {
     }
 }
 
-/// All properties of an object, grouped, with editors for the changeable ones; reads the project and gives what the
-/// user asked for.
-pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
+/// All properties of an object, grouped, with editors for the changeable ones; reads the project (block properties
+/// through `values`) and gives what the user asked for.
+pub fn property_grid_edits(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
+    let prj = values.prj;
     let mut edits = Vec::new();
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(110.0));
@@ -947,7 +949,7 @@ pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &
         egui::CollapsingHeader::new(format!("{} ({})", g.title(), rows.len())).id_salt((id_source, g)).open(if !f.is_empty() || st.filled { Some(true) } else { None }).default_open(open).show(ui, |ui| {
             egui::Grid::new((id_source, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
                 for (k, d) in rows {
-                    property_row(ui, prj, obj, st, k, d, &mut edits);
+                    property_row(ui, values, obj, st, k, d, &mut edits);
                     ui.end_row();
                 }
             });
@@ -971,7 +973,8 @@ pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &
 /// Width of the value column of the property grid (egui shrinks grid columns otherwise).
 pub const VALUE_WIDTH: f32 = 200.0;
 
-pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+pub fn property_row(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+    let prj = values.prj;
     let name = d.title_of(k);
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
     let title = ui.add(egui::Label::new(&name).sense(egui::Sense::click())).on_hover_text(&hover);
@@ -980,7 +983,7 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
     // a property its definition allows no value of its own for; one kept from before is marked.
     let no_own = !d.field && !d.setting && !d.allows(OverrideLevel::Object);
     if d.read_only || d.class == ObjectClass::Part || !d.editable() || no_own {
-        let v = properties::display(prj, obj, k);
+        let v = values.display(obj, k);
         let failure = if d.format.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
         let kept = properties::unapplied(prj, obj, k);
         ui.horizontal(|ui| {
@@ -1003,16 +1006,16 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
         return;
     }
     if !d.setting && properties::project_value_allowed(d, k) {
-        project_menu(prj, obj, &title, k, d, edits);
+        project_menu(values, obj, &title, k, d, edits);
     }
     let own = if d.field {
-        properties::get(prj, obj, k)
+        values.get(obj, k)
     } else if d.setting {
         openecraft_core::settings::project_value(prj, k).unwrap_or_default()
     } else {
         properties::stored(prj, obj, k).unwrap_or_default().to_string()
     };
-    let inherited = if own.is_empty() && !d.field { properties::display(prj, obj, k) } else { String::new() };
+    let inherited = if own.is_empty() && !d.field { values.display(obj, k) } else { String::new() };
     // A block property that may be overridden shows the failure of its format as the hint.
     let failure = if d.format.is_empty() || !own.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
     let mut commit = None;
@@ -1129,8 +1132,9 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
 }
 
 /// The menu of a row's name: the value shown set for the whole project, or the project value cleared (roadmap 2.14).
-fn project_menu(prj: &Project, obj: &Object, title: &egui::Response, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
-    let value = properties::get(prj, obj, k);
+fn project_menu(values: Reader<'_>, obj: &Object, title: &egui::Response, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+    let prj = values.prj;
+    let value = values.get(obj, k);
     let project = properties::project_default(prj, k);
     title.context_menu(|ui| {
         if ui.add_enabled(!value.is_empty() && properties::from_map(d, project) != value, egui::Button::new(tr("Set this value for the whole project"))).clicked() {

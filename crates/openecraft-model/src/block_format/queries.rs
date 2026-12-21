@@ -180,5 +180,40 @@ impl BlockValues {
     }
 }
 
+/// How a front end reads the values of a project: through the values a session keeps
+/// ([`Reader::kept`]), or computed on every read where there is none ([`Reader::plain`]).
+/// Both give what `properties::get` gives.
+#[derive(Clone, Copy)]
+pub struct Reader<'a> {
+    pub prj: &'a Project,
+    values: Option<&'a RefCell<BlockValues>>,
+}
+
+impl<'a> Reader<'a> {
+    /// Every value computed when it is read.
+    pub fn plain(prj: &'a Project) -> Self {
+        Reader { prj, values: None }
+    }
+
+    /// Values from `values`, which must be synced with `prj` ([`BlockValues::sync`]).
+    pub fn kept(prj: &'a Project, values: &'a RefCell<BlockValues>) -> Self {
+        Reader { prj, values: Some(values) }
+    }
+
+    /// The value of a property, as `properties::get` gives it.
+    pub fn get(&self, obj: &Object, key: &str) -> String {
+        match self.values.and_then(|v| v.try_borrow_mut().ok()) {
+            Some(mut values) => values.get(self.prj, obj, key),
+            None => properties::get(self.prj, obj, key),
+        }
+    }
+
+    /// The value as shown, as `properties::display` gives it.
+    pub fn display(&self, obj: &Object, key: &str) -> String {
+        let v = self.get(obj, key);
+        properties::def(self.prj, key).map(|d| d.format(&v)).unwrap_or(v)
+    }
+}
+
 #[cfg(test)]
 mod tests;
