@@ -77,7 +77,7 @@ pub const INDEX: &str = "project.oecp";
 /// 6: one file per part named by its number, `data/parts/<prefix>/<rest>.json`
 /// ([`Rule::Part`], [`part_file`]); the part files of layout 5 and before are read as before.
 /// 7: the property values of an object as one JSON object keyed by property id, in a record
-/// per object in group files by its id (`data/property_rows/0.16-31.json`, [`ROWS`]); the
+/// per object in group files by its id (`data/property_rows/0.256-511.json`, [`ROWS`]); the
 /// property rows of the index of layout 6 and before are read as before.
 pub const LAYOUT: u32 = 7;
 /// The layout that put the graphics of a page in a file of its own.
@@ -97,6 +97,9 @@ const ROWS: &str = "property_rows";
 const ROWS_REST: &str = "property_rows_rest";
 /// Records of a kind per group file: an aligned range of the counter of their ids.
 pub const GROUP: u64 = 16;
+/// Records of the property values ([`ROWS`]) per group file: they are small, and a file read or
+/// written costs more than its bytes.
+const ROWS_GROUP: u64 = 256;
 /// A record whose canonical file is larger than this leaves its group for a file of its own ...
 pub const ALONE_ABOVE: usize = 64 * 1024;
 /// ... and goes back below this: no file changes for a record that only grows and shrinks a
@@ -663,7 +666,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
         if !rest.is_empty() {
             project.insert(ROWS_REST.into(), raw(&rest));
         }
-    } else if kept.fields.contains(&ROWS) && !prj.property_rows.is_empty() {
+    } else if kept.fields.contains(&ROWS) && prj.property_rows.any_raw_or(|(object, prop, _)| !keyed(object) || prop.is_none()) {
         // The files of the values stay; the index with the rest is written again.
         let (_, rest) = rows_by_object(&raw(&prj.property_rows)).map_err(unwritable)?;
         if !rest.is_empty() {
@@ -1423,10 +1426,12 @@ pub(crate) fn parse_id_key(key: &str) -> Option<u64> {
 }
 
 /// The group file of the record `id` of the folder of a kind: the range of [`GROUP`]
-/// counters of its client that holds it (`data/cables/0.16-31.json`).
+/// counters of its client that holds it (`data/cables/0.16-31.json`), of [`ROWS_GROUP`] for
+/// the values.
 pub fn group_path(folder: &str, id: u64) -> String {
-    let first = objectid::counter_of(id) / GROUP * GROUP;
-    format!("{folder}/{}.{first}-{}.json", objectid::client_of(id), first + GROUP - 1)
+    let size = if folder.rsplit('/').next() == Some(ROWS) { ROWS_GROUP } else { GROUP };
+    let first = objectid::counter_of(id) / size * size;
+    format!("{folder}/{}.{first}-{}.json", objectid::client_of(id), first + size - 1)
 }
 
 /// The file of the record `id` when it is too large for its group (`data/cables/0.52.json`).

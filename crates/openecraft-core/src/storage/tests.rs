@@ -1167,6 +1167,7 @@ fn property_values_are_written_per_object_in_group_files() {
     assert!(group.contains(&key), "{group}");
     assert!(!files.contains_key("data/property_rows/order.json"));
     // A save that keeps the files of the values writes the index with the rest again.
+    assert!(prj.property_rows.any_raw_or(|_| false) && !prj.property_rows.extract(|o| o != a).any_raw_or(|_| false));
     let mut edited = prj.clone();
     edited.pages[1].description = "Changed".into();
     let (since, kept) = split_since(&edited, Some(&prj)).unwrap();
