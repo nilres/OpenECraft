@@ -3780,3 +3780,6 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+The standard {} has a drawing of {} already	Die Norm {} hat bereits eine Zeichnung von {}	La norme {} a déjà un dessin de {}	La norma {} ya tiene un dibujo de {}
+Another drawing of {} needs its connection points: the same designations in the same places	Eine weitere Zeichnung von {} braucht seine Anschlusspunkte: dieselben Bezeichnungen an denselben Stellen	Un autre dessin de {} a besoin de ses points de connexion : les mêmes repères aux mêmes endroits	Otro dibujo de {} necesita sus puntos de conexión: las mismas designaciones en los mismos lugares
+{} has the function kind {} in every standard, not {}	{} hat in jeder Norm die Funktionsart {}, nicht {}	{} a le type de fonction {} dans chaque norme, pas {}	{} tiene el tipo de función {} en todas las normas, no {}

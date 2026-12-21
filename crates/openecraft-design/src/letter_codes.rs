@@ -16,6 +16,7 @@ use crate::structure::{letters_of, Dt};
 use crate::symbols::{Category, ContactKind, Func, SymbolDef};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, Mutex, OnceLock};
 
 pub use crate::model::structure::LetterScheme;
 
@@ -373,20 +374,32 @@ fn letters_of_classes<'a>(defs: impl Iterator<Item = &'a SymbolDef>) -> BTreeMap
     letters.into_iter().map(|(class, v)| (class, v.join("|"))).collect()
 }
 
+/// The letters of the classes as the project's standards draw them: without a list of standards
+/// those of the first drawings, read once; with one, those of the drawings the list gives, kept
+/// while the list and its pins stay the same (the Structure pane asks every frame). They read
+/// the shipped symbols only, which do not change while the program runs, so the list is all
+/// they depend on.
+fn letters_of_standards(prj: &Project) -> Arc<BTreeMap<&'static str, String>> {
+    static PLAIN: OnceLock<Arc<BTreeMap<&'static str, String>>> = OnceLock::new();
+    type Listed = (Vec<String>, BTreeMap<String, String>, Arc<BTreeMap<&'static str, String>>);
+    static LISTED: Mutex<Option<Listed>> = Mutex::new(None);
+    let table = prj.symbol_table();
+    let Some(standards) = table.standards.as_deref() else {
+        return PLAIN.get_or_init(|| Arc::new(letters_of_classes(crate::symbols::library().iter()))).clone();
+    };
+    let mut cache = LISTED.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((_, _, letters)) = cache.as_ref().filter(|(list, pins, _)| *list == standards.list && *pins == standards.pins) {
+        return letters.clone();
+    }
+    let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| table.get(d.key)).collect();
+    let letters = Arc::new(letters_of_classes(drawn.iter().map(|d| &**d)));
+    *cache = Some((standards.list.clone(), standards.pins.clone(), letters.clone()));
+    letters
+}
+
 /// The classes of the project with the letters of their symbols and their codes.
 pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
-    // Without a list of standards the letters are those of the first drawings, read once; with
-    // one, those of the drawings the project's standards give.
-    static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
-    let own;
-    let table = prj.symbol_table();
-    let letters = if table.standards.is_none() {
-        LETTERS.get_or_init(|| letters_of_classes(crate::symbols::library().iter()))
-    } else {
-        let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| table.get(d.key)).collect();
-        own = letters_of_classes(drawn.iter().map(|d| &**d));
-        &own
-    };
+    let letters = letters_of_standards(prj);
     let s = scheme(prj);
     classes(prj)
         .into_iter()

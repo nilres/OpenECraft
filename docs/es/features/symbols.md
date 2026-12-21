@@ -150,7 +150,7 @@ estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.
 ## Contribuir un símbolo
 
 Los símbolos incluidos son archivos de biblioteca del código fuente, un archivo JSON por símbolo en la carpeta de su
-norma: `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` o `general`). En ejecución solo se leen;
+norma: `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` o `general`). En ejecución solo se leen;
 un proyecto cambia una copia de ellos. Un nuevo símbolo incluido es uno de esos archivos, su número de artículo y las
 traducciones de su nombre; no necesita ningún cambio en el código Rust:
 
@@ -175,8 +175,12 @@ La línea de comandos hace lo mismo:
 openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-Se rechaza una clave que ya tiene un símbolo incluido, y también un símbolo con problemas que muestra el editor, la
-categoría *Símbolos de usuario* y un símbolo de dispositivo sin plantilla de función.
+Una clave que un símbolo incluido tiene en otras normas da otro dibujo de él en la norma elegida, como lo son los
+bornes suizos cuadrados de `ch`: conserva los puntos de conexión de la clave (las mismas designaciones en los mismos
+lugares), su plantilla de función y su clase, para que un proyecto que cambia de norma conserve sus conexiones, y
+conserva el número de artículo de la clave. Se rechazan una clave que la norma elegida ya dibuja, una clave antigua de
+un conjunto nacional o de NFPA, un símbolo con problemas que muestra el editor, la categoría *Símbolos de usuario* y un
+símbolo de dispositivo sin plantilla de función.
 
 Los archivos son la única fuente de los símbolos incluidos: un símbolo incluido se cambia en su archivo, y desde allí
 se comprueba su nombre con el catálogo y las fuentes. Las claves antiguas de los conjuntos nacionales y de NFPA

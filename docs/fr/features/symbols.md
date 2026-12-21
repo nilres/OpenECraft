@@ -151,7 +151,7 @@ estimées s'affichent à chaque modification ; un enregistrement est une seule �
 ## Contribuer un symbole
 
 Les symboles livrés sont des fichiers de bibliothèque du code source, un fichier JSON par symbole dans le dossier de
-sa norme : `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` ou `general`). À l'exécution, ils sont
+sa norme : `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` ou `general`). À l'exécution, ils sont
 en lecture seule ; un projet en modifie une copie. Un nouveau symbole livré est un tel fichier, son numéro d'article
 et les traductions de son nom ; il ne demande aucune modification du code Rust :
 
@@ -176,8 +176,12 @@ La ligne de commande fait de même :
 openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-Une clé qu'un symbole livré a déjà est refusée, de même qu'un symbole avec des problèmes que l'éditeur affiche, la
-catégorie *Symboles utilisateur* et un symbole d'appareil sans modèle de fonction.
+Une clé qu'un symbole livré a dans d'autres normes donne un autre dessin de celui-ci dans la norme choisie, comme le
+sont les bornes suisses carrées de `ch` : il garde les points de connexion de la clé (les mêmes repères aux mêmes
+endroits), son modèle de fonction et sa classe, afin qu'un projet qui change de norme garde ses liaisons, et il garde
+le numéro d'article de la clé. Sont refusés une clé que la norme choisie dessine déjà, une ancienne clé d'un jeu
+national ou de NFPA, un symbole avec des problèmes que l'éditeur affiche, la catégorie *Symboles utilisateur* et un
+symbole d'appareil sans modèle de fonction.
 
 Les fichiers sont la seule source des symboles livrés : un symbole livré se modifie dans son fichier, et c'est de là
 que son nom est vérifié par rapport au catalogue et aux polices. Les anciennes clés des jeux nationaux et de NFPA

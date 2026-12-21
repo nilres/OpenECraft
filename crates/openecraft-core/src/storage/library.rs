@@ -1130,7 +1130,8 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
 
 /// The shipped symbol file of `symbol` (roadmap 3.32, prepared by `symlib::shipped_symbol`): the file a project
 /// folder writes for it, in the standard `standard` with the ID of a shipped symbol of it (that of a project file
-/// for `iec` and `general`). The path below the shipped library folder (`iec/symbol/<stem>.json`) and the bytes.
+/// for `iec` and `general`, unless the other of the two draws the key too). The path below the shipped library folder
+/// (`iec/symbol/<stem>.json`) and the bytes.
 pub fn shipped_symbol_file(symbol: &crate::model::symlib::UserSymbol, standard: &str) -> Result<(String, Vec<u8>), String> {
     if !(standard.starts_with(|c: char| c.is_ascii_lowercase()) && standard.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')) {
         return Err(tr_fmt!("{} is no name of a standard: lowercase letters, digits and _", standard));
@@ -1142,7 +1143,8 @@ pub fn shipped_symbol_file(symbol: &crate::model::symlib::UserSymbol, standard: 
     let dir = item_dir(kind);
     let (path, bytes) = files.iter().find(|(path, _)| path.starts_with(&dir)).ok_or_else(|| tr_fmt!("No symbol {} in the project", symbol.key))?;
     let mut envelope: Envelope = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
-    if standard != STANDARD && standard != "iec" {
+    let plain = |s: &str| s == STANDARD || s == "iec";
+    if !plain(standard) || crate::symbols::standards_of(&symbol.key).into_iter().any(|other| other != standard && plain(other)) {
         envelope.id = Project::derived_standard_library_id(standard, kind.name, &symbol.key);
     }
     envelope.standard = standard.to_string();

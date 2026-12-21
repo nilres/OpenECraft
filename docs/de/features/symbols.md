@@ -146,7 +146,7 @@ die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein 
 ## Ein Symbol beitragen
 
 Die mitgelieferten Symbole sind Bibliotheksdateien im Quellcode, eine JSON-Datei pro Symbol im Ordner seiner Norm:
-`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` oder `general`). Zur Laufzeit werden sie nur
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` oder `general`). Zur Laufzeit werden sie nur
 gelesen; ein Projekt ändert eine Kopie davon. Ein neues mitgeliefertes Symbol ist eine solche Datei, seine
 Artikelnummer und die Übersetzungen seines Namens; es braucht keine Änderung am Rust-Code:
 
@@ -172,8 +172,12 @@ Die Kommandozeile macht dasselbe:
 openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-Ein Schlüssel, den ein mitgeliefertes Symbol schon hat, wird abgelehnt, ebenso ein Symbol mit Problemen, die der
-Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.
+Ein Schlüssel, den ein mitgeliefertes Symbol in anderen Normen hat, ergibt eine weitere Zeichnung davon in der gewählten
+Norm, wie es die quadratischen Schweizer Klemmen von `ch` sind: Sie behält die Anschlusspunkte des Schlüssels (dieselben
+Bezeichnungen an denselben Stellen), seine Funktionsvorlage und seine Klasse, damit ein Projekt, das seine Norm
+wechselt, seine Verbindungen behält, und sie behält die Artikelnummer des Schlüssels. Abgelehnt werden ein Schlüssel,
+den die gewählte Norm schon zeichnet, ein alter Schlüssel eines nationalen Satzes oder von NFPA, ein Symbol mit
+Problemen, die der Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.
 
 Die Dateien sind die einzige Quelle der mitgelieferten Symbole: Ein mitgeliefertes Symbol wird in seiner Datei
 geändert, und von dort wird sein Name gegen den Katalog und die Schriften geprüft. Die alten Schlüssel der nationalen

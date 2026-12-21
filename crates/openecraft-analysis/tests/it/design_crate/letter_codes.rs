@@ -80,6 +80,28 @@ fn every_class_a_shipped_symbol_names_is_a_class_of_the_schemes() {
     assert_eq!(code_rows(&Project::default()).iter().find(|r| r.class == "valve").unwrap().symbols, "QM");
 }
 
+/// The letters of a list of standards are kept while the list stays the same (3.32 PR 5): every
+/// change of the list or of its pins gives the letters of the new one.
+#[test]
+fn the_letters_of_a_list_of_standards_follow_its_changes() {
+    let valve = |prj: &Project| code_rows(prj).into_iter().find(|r| r.class == "valve").unwrap().symbols;
+    let mut prj = Project::default();
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    assert_eq!(valve(&prj), "M");
+    assert_eq!(valve(&prj), "M", "kept");
+    assert_eq!(valve(&Project::default()), "QM");
+    assert_eq!(valve(&prj), "M");
+    prj.standards.pins.entry("symbol".into()).or_default().insert("valve".into(), "iec".into());
+    assert_eq!(valve(&prj), "QM", "pinned to IEC");
+    prj.standards.pins.clear();
+    assert_eq!(valve(&prj), "M");
+    prj.standards.order = vec!["iec".into(), "nfpa".into()];
+    assert_eq!(valve(&prj), "QM", "IEC first");
+    let mut clone = prj.clone();
+    clone.standards.order.reverse();
+    assert_eq!((valve(&prj), valve(&clone), valve(&prj)), ("QM".to_string(), "M".to_string(), "QM".to_string()), "two projects in turn");
+}
+
 #[test]
 fn the_default_letters_of_the_symbols_fit_the_edition_of_2009() {
     let s = resolve(&LetterScheme { name: "iec_81346_2009".into(), ..Default::default() });
