@@ -591,6 +591,18 @@ impl Project {
         self.bind_devices();
     }
 
+    /// Names what a file named by id (the store form of roadmap 2.2b PR 5) by the tags of the ids:
+    /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]).
+    pub(crate) fn resolve_device_keys(&mut self) {
+        let names = &self.names;
+        let tag_of = |id| names.tag_of(id);
+        self.devices.resolve_keys(tag_of);
+        self.strips.resolve_keys(tag_of);
+        self.plugs.resolve_keys(tag_of);
+        self.plc_cards.resolve_keys(tag_of);
+        self.refresh_device_tags();
+    }
+
     /// Makes the text of every bound holder the tag of its device or cable: after the row of a
     /// device or a cable got another name, every symbol (a cable symbol also its `function.cable`
     /// value), wire, connection definition, cable definition, enclosure, panel item, harness

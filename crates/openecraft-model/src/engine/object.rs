@@ -192,6 +192,28 @@ macro_rules! page_objects {
     };
 }
 
+/// Reads the device key of an op (roadmap 2.2b PR 5): a tag, or the id of the device, which a
+/// journal line of version 2 may give (`journal::READ_VERSION`). An id is kept as
+/// [`PENDING_MARK`](crate::model::structure_refs::PENDING_MARK) and its digits until the replay
+/// names it by the tag the project has for it ([`key_id`]). Written as the tag.
+fn device_key<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum DeviceKey {
+        Id(u64),
+        Tag(String),
+    }
+    Ok(match DeviceKey::deserialize(d)? {
+        DeviceKey::Id(id) => format!("{}{id}", crate::model::structure_refs::PENDING_MARK),
+        DeviceKey::Tag(tag) => tag,
+    })
+}
+
+/// The id of a device key read as an id ([`device_key`]); none for a tag.
+pub(crate) fn key_id(key: &str) -> Option<u64> {
+    key.strip_prefix(crate::model::structure_refs::PENDING_MARK)?.parse().ok()
+}
+
 /// Deletes (last first), reorders, then creates (first first) for one list of a page; the
 /// pairs that stay but differ go to `changed`. `None` when ids repeat.
 fn diff_list<T: PartialEq>(
@@ -310,7 +332,8 @@ pub enum PropRef {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Value {
-    Text(String),
+    /// A text; for [`PropRef::SymbolTag`] a journal line of version 2 may give the id of the device ([`device_key`]).
+    Text(#[serde(deserialize_with = "device_key")] String),
     Pos(P),
     /// Quarter turns.
     Quarters(u8),
@@ -475,11 +498,21 @@ pub enum TypedOp {
     /// Sets the row of a device in the device table of the project (keyed by tag): created
     /// (`before` is `None`), deleted (`after` is `None`) or changed. Ids of devices live in
     /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`].
-    Device { tag: String, before: Option<Box<DeviceData>>, after: Option<Box<DeviceData>> },
+    Device {
+        #[serde(deserialize_with = "device_key")]
+        tag: String,
+        before: Option<Box<DeviceData>>,
+        after: Option<Box<DeviceData>>,
+    },
     /// Gives the device `tag` its hidden id (`before` is `None`), takes it away (`after` is `None`)
     /// or sets another one: the entry of `Project::names`. A created or deleted device carries its
     /// id this way, so that undo and redo restore the same one.
-    DeviceId { tag: String, before: Option<u64>, after: Option<u64> },
+    DeviceId {
+        #[serde(deserialize_with = "device_key")]
+        tag: String,
+        before: Option<u64>,
+        after: Option<u64>,
+    },
     /// Renames the device `id` from the tag `before` to `after`: the entry of `Project::names` and
     /// the device row of the tag (if there is one) move, the id stays. Stale when the id is not at `before`,
     /// Invalid when `after` is in use (a join is not this op). The inverse has `before` and `after`

@@ -203,3 +203,34 @@ fn a_counter_is_raised_once_and_never_taken_back() {
     let behind = replay_all(&mut p, &[line(3, vec![allocate(Some(3), Some(4))])]);
     assert_eq!((counter(&p), behind.merged), (Some(4), 1));
 }
+
+/// A line of version 2 names devices by id: the replay names them by the tags the project has
+/// for them, after the ops before them; an id the project lacks is a conflict (roadmap 2.2b PR 5).
+#[test]
+fn devices_named_by_id_are_replayed_by_their_tags() {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    p.names.insert("-K2".into(), 78);
+    p.pages[0].symbols[0].set_tag("-K1");
+    let row = crate::model::DeviceData { description: "Pump".into(), ..Default::default() };
+    let text = line(1, vec![
+        TypedOp::Device { tag: "-K1".into(), before: None, after: Some(Box::new(row.clone())) },
+        TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolTag, before: Value::Text("-K1".into()), after: Value::Text("-K2".into()) },
+        TypedOp::Device { tag: "-K9".into(), before: None, after: Some(Box::new(row.clone())) },
+    ])
+    .to_json();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    v["v"] = 2.into();
+    v["ops"][0]["typed"]["device"]["tag"] = 77.into();
+    v["ops"][1]["typed"]["set_prop"]["after"]["text"] = 78.into();
+    v["ops"][2]["typed"]["device"]["tag"] = 99.into();
+    let read: Line = serde_json::from_value(v).unwrap();
+    let report = replay_all(&mut p, std::slice::from_ref(&read));
+    assert_eq!(p.devices.get("-K1"), Some(&row));
+    assert_eq!(p.pages[0].symbols[0].tag, "-K2");
+    assert_eq!((report.applied, report.conflicts.len()), (2, 1));
+    assert_eq!((report.conflicts[0].target.as_str(), report.conflicts[0].property.as_str()), ("device:?99", "id"));
+    assert!(p.devices.get("?99").is_none() && p.devices.len() == 1, "no row under an id the project lacks");
+    let again = replay_all(&mut p, &[read]);
+    assert_eq!((again.applied, again.already), (0, 2), "replayed twice, the same project");
+}

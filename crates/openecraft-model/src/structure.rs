@@ -253,8 +253,9 @@ pub fn reserved_in(s: &str) -> Option<char> {
 }
 
 /// A structure identifier of `aspect` as entered (`CAB1`, `+CAB1`), without its
-/// prefix. Blanks, reserved characters and the signs that separate the aspects of a
-/// tag are refused instead of dropped; a product may have levels (`U1-A2`).
+/// prefix. Blanks, reserved characters, a leading `~` (the mark of a key by id,
+/// `device_ref::ID_MARK`) and the signs that separate the aspects of a tag are refused
+/// instead of dropped; a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, true)
 }
@@ -267,7 +268,9 @@ pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
 
 fn identifier(aspect: Aspect, s: &str, reserved: bool) -> Result<String, String> {
     let id = s.trim().trim_start_matches(['=', '+', '-', '#']);
-    if let Some(c) = reserved_in(id).filter(|_| reserved) {
+    // A leading `~` marks a key by id in the store form (`device_ref::ID_MARK`).
+    let marked = id.starts_with(crate::model::device_ref::ID_MARK).then_some(crate::model::device_ref::ID_MARK);
+    if let Some(c) = reserved_in(id).or(marked).filter(|_| reserved) {
         return Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c));
     }
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);

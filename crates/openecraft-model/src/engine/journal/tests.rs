@@ -85,7 +85,7 @@ fn a_torn_line_in_the_middle_is_an_error() {
 #[test]
 fn a_line_of_a_newer_format_is_an_error() {
     let mut line = line_of(1, 0, "s", &txn(vec![]));
-    line.v = VERSION + 1;
+    line.v = READ_VERSION + 1;
     let text = line.to_json() + &line_of(2, 0, "s", &txn(vec![])).to_json();
     assert!(read_segment(text.as_bytes()).unwrap_err().message.contains("newer"));
 }
@@ -93,7 +93,7 @@ fn a_line_of_a_newer_format_is_an_error() {
 #[test]
 fn a_complete_last_line_of_a_newer_format_is_an_error_not_a_torn_line() {
     let mut line = line_of(7, 0, "s", &txn(vec![]));
-    line.v = VERSION + 1;
+    line.v = READ_VERSION + 1;
     let read = lines(line.to_json().as_bytes());
     assert_eq!((read.lines.len(), read.error.map(|e| e.line), read.max_seq), (0, Some(1), 7));
     let trailing = line.to_json() + "\n";
@@ -134,4 +134,22 @@ fn a_line_with_a_number_that_is_not_finite_is_refused() {
         let line = line_of(2, 0, "s", &txn(vec![scale(x)]));
         assert!(line.encode().is_err(), "{x} would be written as null");
     }
+}
+
+/// Line version 2 may name a device by its id where version 1 has its tag (roadmap 2.2b PR 5):
+/// both read, the id kept for the replay to name; lines are still written in version 1.
+#[test]
+fn a_line_of_version_2_reads_devices_named_by_id() {
+    let ops = vec![device_id(), Op::Typed(TypedOp::Device { tag: "-K1".into(), before: None, after: Some(Default::default()) })];
+    let line = line_of(1, 0, "s", &txn(ops));
+    assert_eq!(line.v, 1);
+    let old = line.to_json();
+    let mut v: serde_json::Value = serde_json::from_str(&old).unwrap();
+    v["v"] = 2.into();
+    v["ops"][1]["typed"]["device"]["tag"] = 77.into();
+    let read = read_segment((old.clone() + &v.to_string() + "\n").as_bytes()).unwrap();
+    assert_eq!(read[0], line, "a line of version 1 reads as it was");
+    let LineOp::Typed(TypedOp::Device { tag, .. }) = &read[1].ops[1] else { panic!("{:?}", read[1].ops) };
+    assert_eq!(crate::engine::object::key_id(tag), Some(77));
+    assert_eq!(crate::engine::object::key_id("-K1"), None);
 }

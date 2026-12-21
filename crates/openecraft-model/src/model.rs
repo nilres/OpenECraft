@@ -4076,6 +4076,7 @@ impl Project {
     /// An error names the place in the file (`pages[2].kind: …`): read a second time
     /// with the path tracked, so that reading a valid file costs nothing more.
     pub fn read_json(text: &str) -> Result<Project, String> {
+        device_ref::take_read_ids();
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
@@ -4096,6 +4097,11 @@ impl Project {
     fn resolve_references(&mut self) {
         self.resolve_structure_refs();
         self.resolve_names();
+        // shortcut: parts read on other threads (the open cache, `structure_refs::reading_part`) do not
+        // report keys by id; nothing writes them before the store form switches (roadmap 2.2b PR 5c).
+        if device_ref::take_read_ids() {
+            self.resolve_device_keys();
+        }
     }
 
     /// Content of a project file: the store form, the pages name their structure identifiers by row

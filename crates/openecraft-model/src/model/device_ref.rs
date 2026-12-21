@@ -61,17 +61,78 @@ impl Eq for CableRef {}
 pub trait Reference: Copy + Default {
     /// The id, `None` when not bound.
     fn id(self) -> Option<u64>;
+
+    /// The text that waits for the tags of the ids of the key `key` of the store form ([`key_id`])
+    /// and the reference to them; none when `key` is a text.
+    fn of_key(key: &str) -> Option<(String, Self)>;
 }
 
 impl Reference for DeviceRef {
     fn id(self) -> Option<u64> {
         DeviceRef::id(self)
     }
+
+    fn of_key(key: &str) -> Option<(String, Self)> {
+        key_id(key).map(|(id, pin)| (waiting_text(id, pin), DeviceRef(id)))
+    }
 }
 
 impl Reference for CableRef {
     fn id(self) -> Option<u64> {
         CableRef::id(self)
+    }
+
+    fn of_key(key: &str) -> Option<(String, Self)> {
+        key_id(key).filter(|(_, pin)| pin.is_none()).map(|(id, _)| (waiting_text(id, None), CableRef(id)))
+    }
+}
+
+/// Marks a key of the store form that names a device or a cable by its id (roadmap 2.2b PR 5): `~17`,
+/// a connection point `~17:A1`. No device tag starts with it (`check_tag`: a tag starts with its prefix).
+pub const ID_MARK: char = '~';
+
+/// The key of the store form of the device or cable `id`, with the pin of a connection point: `~17`, `~17:A1`.
+pub fn id_key(id: u64, pin: Option<&str>) -> String {
+    pin.map_or_else(|| format!("{ID_MARK}{id}"), |pin| format!("{ID_MARK}{id}:{pin}"))
+}
+
+/// The id and the pin of a key of the store form ([`id_key`]); none for a text: only digits
+/// between the mark and the pin, and not 0.
+pub fn key_id(key: &str) -> Option<(u64, Option<&str>)> {
+    let rest = key.strip_prefix(ID_MARK)?;
+    let (digits, pin) = rest.split_once(':').map_or((rest, None), |(d, pin)| (d, Some(pin)));
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    digits.parse().ok().filter(|id| *id != 0).map(|id| (id, pin))
+}
+
+/// The text of a key by id until the project is read: `?17`, `?17:A1`; [`crate::Project::refresh_device_tags`]
+/// puts the tag of the id in place of `?17`, an id the project lacks keeps it (`verify` reports it).
+fn waiting_text(id: u64, pin: Option<&str>) -> String {
+    let text = super::structure_refs::missing_row_text(id);
+    pin.map_or_else(|| text.clone(), |pin| format!("{text}:{pin}"))
+}
+
+thread_local! {
+    /// A key by id was read ([`RefText`], the keys of `ByDevice`): the project read resolves them.
+    static READ_IDS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Whether a key by id was read since the last call.
+pub(crate) fn take_read_ids() -> bool {
+    READ_IDS.with(|r| r.replace(false))
+}
+
+/// The tag a row of a table by device is read under: its key, or for a key by id (`~17`) the text
+/// that waits for the tag of the id (`?17`, `ByDevice::resolve_keys`).
+pub(crate) fn read_key(key: String) -> String {
+    match key_id(&key) {
+        Some((id, None)) => {
+            READ_IDS.with(|r| r.set(true));
+            waiting_text(id, None)
+        }
+        _ => key,
     }
 }
 
@@ -103,6 +164,17 @@ impl Reference for RouteRef {
     fn id(self) -> Option<u64> {
         self.cable.id().or(self.ends[0].id()).or(self.ends[1].id())
     }
+
+    /// `~17:A1|~23:B2`, `hose:~17:A1|~23:B2` (an end may be a text) or the cable route `~9`.
+    fn of_key(key: &str) -> Option<(String, Self)> {
+        let (hose, rest) = key.strip_prefix("hose:").map_or(("", key), |rest| ("hose:", rest));
+        let Some((a, b)) = rest.split_once('|') else {
+            return CableRef::of_key(key).map(|(text, cable)| (text, RouteRef { cable, ..Default::default() }));
+        };
+        let end = |t: &str| DeviceRef::of_key(t).unwrap_or_else(|| (t.to_string(), DeviceRef::default()));
+        let ((ta, ra), (tb, rb)) = (end(a), end(b));
+        (ra.id().is_some() || rb.id().is_some()).then(|| (format!("{hose}{ta}|{tb}"), RouteRef { ends: [ra, rb], cable: CableRef::default() }))
+    }
 }
 
 /// The key of a route (frozen routes, control points, layings; `routing3d::RoutedItem::key`): its
@@ -114,9 +186,12 @@ pub type RouteText = RefText<RouteRef>;
 /// [`CableText`], [`RouteText`]).
 /// It is written as the text alone, so lists of them keep their file and exchange form; a new
 /// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
+/// It is read as a text or as the store form by id (roadmap 2.2b PR 5): `{"id": 17}`,
+/// `{"id": 17, "pin": "A1"}` or a key of [`Reference::of_key`] (`~17`, also as a map key), bound to
+/// the id with a text that waits for its tag until the project is read.
 /// The text is set with [`RefText::set`] (the walks of `identity.rs` and `tag_fields.rs`
 /// borrow both through [`RefText::parts_mut`]).
-#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
 #[serde(transparent)]
 pub struct RefText<R: Reference> {
     text: String,
@@ -145,9 +220,60 @@ impl<R: Reference> RefText<R> {
         self.reference = R::default();
     }
 
+    /// A text read: bound to the ids of a key of the store form, else unbound.
+    fn read(text: String) -> Self {
+        match R::of_key(&text) {
+            Some((text, reference)) => {
+                READ_IDS.with(|r| r.set(true));
+                RefText { text, reference }
+            }
+            None => text.into(),
+        }
+    }
+
     /// The text and the reference, for the walks that bind, refresh and rename them.
     pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut R) {
         (&mut self.text, &mut self.reference)
+    }
+}
+
+impl<'de, R: Reference> serde::Deserialize<'de> for RefText<R> {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        struct Form<R>(std::marker::PhantomData<R>);
+
+        impl<'de, R: Reference> serde::de::Visitor<'de> for Form<R> {
+            type Value = RefText<R>;
+
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("a text or a reference by id")
+            }
+
+            fn visit_str<E: serde::de::Error>(self, v: &str) -> Result<RefText<R>, E> {
+                Ok(RefText::read(v.to_string()))
+            }
+
+            fn visit_string<E: serde::de::Error>(self, v: String) -> Result<RefText<R>, E> {
+                Ok(RefText::read(v))
+            }
+
+            fn visit_map<A: serde::de::MapAccess<'de>>(self, mut map: A) -> Result<RefText<R>, A::Error> {
+                let (mut id, mut pin) = (None, None);
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "id" => id = Some(map.next_value::<u64>()?),
+                        "pin" => pin = Some(map.next_value::<String>()?),
+                        _ => {
+                            map.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                let id = id.ok_or_else(|| serde::de::Error::missing_field("id"))?;
+                let read = RefText::read(id_key(id, pin.as_deref()));
+                read.id().map(|_| read).ok_or_else(|| serde::de::Error::custom(format!("no reference by id {id}")))
+            }
+        }
+
+        d.deserialize_any(Form(std::marker::PhantomData))
     }
 }
 
@@ -238,3 +364,6 @@ pub fn set_texts(list: &mut Vec<DeviceText>, texts: impl IntoIterator<Item = Str
 pub fn point_tag(point: &str) -> &str {
     point.split_once(':').map_or(point, |(tag, _)| tag)
 }
+
+#[cfg(test)]
+mod tests;

@@ -15,7 +15,7 @@ use serde_json::Value as Json;
 use crate::model::Project;
 
 use super::journal::{Line, LineOp};
-use super::object::{find, id_count, TypedOp};
+use super::object::{find, id_count, key_id, PropRef, TypedOp, Value};
 use super::op::{on_page, Op};
 
 /// A change of a line that the project holds otherwise: what it addresses, the property and
@@ -77,7 +77,15 @@ pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
             }
             LineOp::ReplaceProject => continue,
         };
-        match replay_op(p, op) {
+        // A device named by its id (line version 2) is named by its tag now, after the ops before it.
+        let named = match named(p, op) {
+            Ok(named) => named,
+            Err(id) => {
+                report.conflicts.push(Conflict { seq: line.seq, target: format!("device:{}", crate::model::structure_refs::missing_row_text(id)), property: "id".into(), ours: None });
+                continue;
+            }
+        };
+        match replay_op(p, named.as_ref().unwrap_or(op)) {
             Outcome::Applied(op) => {
                 report.applied += 1;
                 done.push(Op::Typed(op));
@@ -97,6 +105,31 @@ pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
             p.settle_device_refs();
         }
     }
+}
+
+/// `op` with the devices it names by id ([`key_id`]) named by the tags `p` has for them; none when
+/// it names none so; the id when `p` has no device with it.
+fn named(p: &Project, op: &TypedOp) -> Result<Option<TypedOp>, u64> {
+    let tag = |key: &str| key_id(key).map(|id| p.names.tag_of(id).map(str::to_string).ok_or(id)).transpose();
+    let text = |v: &Value| match v {
+        Value::Text(key) => tag(key),
+        _ => Ok(None),
+    };
+    Ok(match op {
+        TypedOp::Device { tag: key, before, after } => tag(key)?.map(|tag| TypedOp::Device { tag, before: before.clone(), after: after.clone() }),
+        TypedOp::DeviceId { tag: key, before, after } => tag(key)?.map(|tag| TypedOp::DeviceId { tag, before: *before, after: *after }),
+        TypedOp::SetProp { object, page, prop: PropRef::SymbolTag, before, after } => match (text(before)?, text(after)?) {
+            (None, None) => None,
+            (b, a) => Some(TypedOp::SetProp {
+                object: *object,
+                page: *page,
+                prop: PropRef::SymbolTag,
+                before: b.map_or_else(|| before.clone(), Value::Text),
+                after: a.map_or_else(|| after.clone(), Value::Text),
+            }),
+        },
+        _ => None,
+    })
 }
 
 /// Applies `op`; an op that does not apply (a place that is gone, an id held twice) is a conflict without an op.
