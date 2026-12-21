@@ -377,6 +377,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.checks)
     }
 
+    /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
+    pub fn explanation(&self, issue: &Issue) -> Option<String> {
+        self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())
+    }
+
     pub fn reports(&self) -> impl Iterator<Item = &Report> {
         self.enabled().flat_map(|r| &r.reports)
     }
