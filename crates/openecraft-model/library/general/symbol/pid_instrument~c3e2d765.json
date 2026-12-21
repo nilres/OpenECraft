@@ -1,0 +1,59 @@
+{
+  "id": "69fdf7e52f103e75a6640938ae5a37d2",
+  "name": "Instrument (PCT loop)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_instrument",
+  "item": {
+    "name": "Instrument (PCT loop)",
+    "key": "pid_instrument",
+    "library": "",
+    "letter": "B",
+    "func": "Overview",
+    "domain": "Process",
+    "default_label": "TI 1",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 4,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 0},
+          "b": {"x": 4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": true
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": -1.2},
+          "size": 1.8,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "process"
+  }
+}

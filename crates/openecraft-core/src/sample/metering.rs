@@ -89,7 +89,7 @@ pub(super) fn project() -> Project {
         page(&mut prj, reports, n, desc, PageKind::Report(kind.into()), "", "");
     }
 
-    let db = PartsDb { parts: crate::parts::bundled::default_parts() };
+    let db = PartsDb::new(crate::parts::bundled::default_parts());
     assign_parts(&mut prj, &db, DEVICES);
     for (tag, part, count) in COUNTED {
         crate::parts::add_to_device(&mut prj, &db, tag, part, *count);

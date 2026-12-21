@@ -87,7 +87,7 @@ fn a_part_picked_from_the_database_comes_into_the_project_in_the_same_step() {
     let mut part = PartsDb::default().get("GEN.CBL-4G1.5").expect("cable part").clone();
     part.number = "TEST.CBL".into();
     part.type_number = "TEST 4G1.5".into();
-    let db = PartsDb { parts: vec![part.clone()] };
+    let db = PartsDb::new(vec![part.clone()]);
     let i = session.prj.cables.iter().position(|c| c.tag == "-W1").unwrap();
     let id = session.prj.cables[i].id;
     assert!(session.prj.parts.iter().all(|p| p.number != "TEST.CBL"));

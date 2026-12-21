@@ -61,6 +61,9 @@ impl App {
                             if del.clicked() {
                                 action = Some(Action::Delete(si, prj.symbols[si].key.clone()));
                             }
+                            if ship_menu(ui, &mut se.ship, &prj.symbols[si].key) {
+                                action = Some(Action::SaveShipped(prj.symbols[si].key.clone()));
+                            }
                         });
                     });
                 });
@@ -222,6 +225,17 @@ impl App {
                     self.set_workspace(super::Workspace::Schematic);
                     self.editor.set_tool(Tool::Place(key));
                     self.notify(ctx, tr_fmt!("Click into the page to place {}", tr(name)));
+                }
+            }
+            Some(Action::SaveShipped(key)) => {
+                let form = &self.symed.ship;
+                let file = symlib::shipped_symbol(&self.session.prj, &key, Some(&form.key), form.category, form.function_kind).and_then(|symbol| openecraft_core::storage::library::shipped_symbol_file(&symbol, form.standard));
+                match file {
+                    Ok((path, bytes)) => {
+                        let name = path.rsplit('/').next().unwrap_or_default().to_string();
+                        self.export_bytes(ctx, name, (tr("OpenECraft symbol file"), "json"), &bytes);
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
             Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),

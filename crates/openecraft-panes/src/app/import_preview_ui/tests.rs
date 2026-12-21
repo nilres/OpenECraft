@@ -133,6 +133,7 @@ fn a_scheme_is_edited_saved_as_one_step_and_reads_the_file() {
     assert_eq!(session.history.log().entries().last().unwrap().txn.command, "set_import_scheme");
     let saved = &session.prj.integration.import_schemes[0];
     assert_eq!(saved.fields.len(), 1, "fields without a column are left out");
+    assert!(saved.key.convert.starts_with("if starts_with(value"), "steps typed as before are saved as an expression: {}", saved.key.convert);
     st.refresh(&session);
     let p = st.proposal.as_ref().unwrap().as_ref().unwrap();
     assert_eq!((p.scheme.as_str(), p.count(Action::Add)), ("ERP", 2), "{p:?}");

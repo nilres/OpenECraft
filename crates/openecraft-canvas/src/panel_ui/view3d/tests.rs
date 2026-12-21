@@ -154,3 +154,42 @@ fn the_row_of_view_buttons_and_the_view_cube_do_not_cover_each_other() {
     let wide = Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 600.0));
     assert_eq!(bar_rect(wide, size, cube).center().x, 600.0, "in the middle where there is room");
 }
+
+#[test]
+fn faces_of_no_object_are_picked_through_their_groups_as_one_by_one() {
+    // Rails of 40 items, each of many small faces at its own depth, some in front of
+    // others; PV arrays among them.
+    let mut s = Scene3d::default();
+    for k in 0..40u64 {
+        let (x, y, z) = ((k % 8) as f32 * 60.0 - 240.0, (k / 8) as f32 * 50.0 - 120.0, 300.0 + (k * 37 % 11) as f32 * 40.0);
+        let (item, pv) = if k % 5 == 4 { (None, Some(k)) } else { (Some((0, k)), None) };
+        for j in 0..30 {
+            let (x0, y0) = (x + (j % 6) as f32 * 15.0, y + (j / 6) as f32 * 15.0);
+            let pts = [[x0, y0, z + j as f32], [x0 + 15.0, y0, z + j as f32], [x0 + 15.0, y0 + 15.0, z + j as f32], [x0, y0 + 15.0, z + j as f32]];
+            s.faces.push(super::super::scene3d::SceneFace { pts, n: 4, normal: [0.0, 0.0, -1.0], color: Color32::GRAY, layer: EQUIPMENT, side: None, obj: None, item, outline: false, decal: false, pv });
+        }
+    }
+    s.index_picks();
+    assert_eq!(s.loose_faces.len(), 40);
+    let (cam, rect) = camera();
+    let one_by_one = |ptr: Pos2| {
+        let dir = cam.ray(ptr - rect.center());
+        let mut best: Option<Picked> = None;
+        for f in &s.faces {
+            if let Some(t) = ray_face(cam.eye, dir, f).filter(|t| best.is_none_or(|b| *t < b.2)) {
+                best = Some((f.item, f.pv, t));
+            }
+        }
+        best
+    };
+    let mut hits = 0;
+    for gx in 0..60 {
+        for gy in 0..40 {
+            let ptr = egui::pos2(-1000.0 + gx as f32 * 33.0 + 0.37, -1000.0 + gy as f32 * 50.0 + 0.61);
+            let expect = one_by_one(ptr);
+            assert_eq!(pick_face(&s, &cam, rect, ptr), expect, "at {ptr:?}");
+            hits += expect.is_some() as usize;
+        }
+    }
+    assert!(hits > 100, "{hits}");
+}

@@ -137,6 +137,56 @@ impl Bvh {
         best
     }
 
+    /// Visits the boxes the ray enters before `limit` (along `dir`), in no particular
+    /// order: `visit(i, t)` gets each with where the ray enters it and answers the limit
+    /// from then on (the nearest hit found so far), which leaves out the rest of the tree
+    /// beyond it.
+    pub fn ray_each(&self, origin: V3, dir: V3, mut limit: f32, mut visit: impl FnMut(usize, f32) -> f32) {
+        let mut stack = Vec::with_capacity(64);
+        if !self.nodes.is_empty() {
+            stack.push(0usize);
+        }
+        while let Some(n) = stack.pop() {
+            let node = &self.nodes[n];
+            if !ray_box(origin, dir, &node.bounds).is_some_and(|t| t < limit) {
+                continue;
+            }
+            if node.count == 0 {
+                stack.push(node.first as usize);
+                stack.push(n + 1);
+                continue;
+            }
+            for &i in &self.order[node.first as usize..(node.first + node.count) as usize] {
+                if let Some(t) = ray_box(origin, dir, &self.boxes[i as usize]).filter(|&t| t < limit) {
+                    limit = visit(i as usize, t);
+                }
+            }
+        }
+    }
+
+    /// Sets `out` to the boxes that touch or overlap `query`, in ascending order.
+    pub fn overlapping(&self, query: &Aabb, out: &mut Vec<usize>) {
+        out.clear();
+        let touches = |b: &Aabb| (0..3).all(|k| b.0[k] <= query.1[k] && b.1[k] >= query.0[k]);
+        let mut stack = Vec::with_capacity(64);
+        if !self.nodes.is_empty() {
+            stack.push(0usize);
+        }
+        while let Some(n) = stack.pop() {
+            let node = &self.nodes[n];
+            if !touches(&node.bounds) {
+                continue;
+            }
+            if node.count == 0 {
+                stack.push(node.first as usize);
+                stack.push(n + 1);
+            } else {
+                out.extend(self.order[node.first as usize..(node.first + node.count) as usize].iter().map(|&i| i as usize).filter(|&i| touches(&self.boxes[i])));
+            }
+        }
+        out.sort_unstable();
+    }
+
     /// Sets `seen` (one entry per box) to which boxes may lie inside `frustum`.
     pub fn cull(&self, frustum: &Frustum, seen: &mut Vec<bool>) {
         seen.clear();

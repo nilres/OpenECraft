@@ -353,6 +353,9 @@ pub(super) struct SceneLabel {
     pub warning: bool,
 }
 
+/// Faces in a run of [`Scene3d::face_runs`].
+pub(super) const FACE_RUN: usize = 32;
+
 /// The content of the 3D view; see the module documentation.
 #[derive(Default)]
 pub(super) struct Scene3d {
@@ -386,9 +389,14 @@ pub(super) struct Scene3d {
     pub object_item: Vec<Option<(usize, u64)>>,
     /// The faces of each of `objects` that are an item's, for the exact hit in its box.
     pub object_faces: Vec<Vec<u32>>,
-    /// Faces pickable that belong to no object (rails, cutouts, PV arrays), see
-    /// [`Scene3d::index_picks`].
-    pub loose_faces: Vec<usize>,
+    /// Faces pickable that belong to no object (rails, cutouts, PV arrays), grouped by
+    /// what they are (item or PV array), see [`Scene3d::index_picks`].
+    pub loose_faces: Vec<Vec<u32>>,
+    /// A tree over the boxes of the groups of `loose_faces`.
+    pub loose_bvh: openecraft_core::parts::bvh::Bvh,
+    /// A tree over the boxes of runs of [`FACE_RUN`] faces in their order (those of an item
+    /// lie together): the solid face under the pointer without a test of every face.
+    pub face_runs: openecraft_core::parts::bvh::Bvh,
     /// Front edges of the enclosures.
     pub outlines: Vec<(V3, V3)>,
     /// The boundary of the plot on the ground and the reference point.
@@ -2137,10 +2145,16 @@ impl PanelUi {
         // inside a device are not seen.
         let cut: Vec<usize> = (0..s.objects.len()).filter(|&i| s.ducts[i] || exact[i]).collect();
         let cut_boxes: Vec<(V3, V3)> = cut.iter().map(|&i| if s.ducts[i] { (s.objects[i].0.map(|v| v - 0.5), s.objects[i].1.map(|v| v + 0.5)) } else { s.objects[i] }).collect();
+        // Each segment is cut by the boxes near it only, found through a tree of the boxes.
+        let cut_tree = openecraft_core::parts::bvh::Bvh::build(&cut_boxes);
+        let (mut near, mut near_boxes) = (Vec::new(), Vec::new());
         for l in equipment_wires {
             let at = |t: f32| [0, 1, 2].map(|k| l.a[k] + (l.b[k] - l.a[k]) * t);
-            for (t0, t1, inside) in vec3::split_by_boxes(l.a, l.b, &cut_boxes) {
-                let inside = inside.map(|c| cut[c]);
+            cut_tree.overlapping(&bounds(&[l.a, l.b]), &mut near);
+            near_boxes.clear();
+            near_boxes.extend(near.iter().map(|&c| cut_boxes[c]));
+            for (t0, t1, inside) in vec3::split_by_boxes(l.a, l.b, &near_boxes) {
+                let inside = inside.map(|c| cut[near[c]]);
                 if inside.is_some_and(|i| !s.ducts[i]) {
                     continue;
                 }
@@ -2196,11 +2210,14 @@ impl Scene3d {
         self.reach.get(i).copied().unwrap_or(self.objects[i])
     }
 
-    /// Fills `object_item`, `object_faces` and `loose_faces` from the faces, for [`super::view3d::pick_face`].
+    /// Fills `object_item`, `object_faces`, `loose_faces` and the trees from the faces,
+    /// for [`super::view3d::pick_face`] and [`super::view3d::solid_depth_at`].
     pub(super) fn index_picks(&mut self) {
         self.object_item = vec![None; self.objects.len()];
         self.object_faces = vec![Vec::new(); self.objects.len()];
         self.loose_faces.clear();
+        let mut groups = std::collections::HashMap::new();
+        let mut boxes: Vec<(V3, V3)> = Vec::new();
         for (i, f) in self.faces.iter().enumerate() {
             match f.obj {
                 Some(o) => {
@@ -2209,10 +2226,28 @@ impl Scene3d {
                         self.object_faces[o].push(i as u32);
                     }
                 }
-                None if f.item.is_some() || f.pv.is_some() => self.loose_faces.push(i),
+                None if f.item.is_some() || f.pv.is_some() => {
+                    let face = bounds(&f.pts[..f.n as usize]);
+                    let g = *groups.entry((f.item, f.pv)).or_insert_with(|| {
+                        self.loose_faces.push(Vec::new());
+                        boxes.push(face);
+                        boxes.len() - 1
+                    });
+                    self.loose_faces[g].push(i as u32);
+                    boxes[g] = (std::array::from_fn(|k| boxes[g].0[k].min(face.0[k])), std::array::from_fn(|k| boxes[g].1[k].max(face.1[k])));
+                }
                 None => {}
             }
         }
+        self.loose_bvh = openecraft_core::parts::bvh::Bvh::build(&boxes);
+        let runs: Vec<(V3, V3)> = self
+            .faces
+            .chunks(FACE_RUN)
+            .map(|run| {
+                run.iter().flat_map(|f| &f.pts[..f.n as usize]).fold(([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]), |(lo, hi), q| (std::array::from_fn(|k| lo[k].min(q[k])), std::array::from_fn(|k| hi[k].max(q[k]))))
+            })
+            .collect();
+        self.face_runs = openecraft_core::parts::bvh::Bvh::build(&runs);
     }
 }
 

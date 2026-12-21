@@ -1,0 +1,140 @@
+{
+  "id": "a50200920e4e43893062e5e4425dd076",
+  "name": "Energy meter 3-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "kwh3",
+  "item": {
+    "name": "Energy meter 3-phase",
+    "key": "kwh3",
+    "library": "",
+    "letter": "P",
+    "class": "meter",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 27, "y": 0},
+            {"x": 27, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 12, "y": 6},
+          "text": "Wh",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 12},
+          "b": {"x": 16, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 12},
+          "b": {"x": 24, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "4"
+      },
+      {
+        "pos": {"x": 16, "y": 16},
+        "label": "6"
+      },
+      {
+        "pos": {"x": 24, "y": 16},
+        "label": "N'"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Meter"
+  }
+}

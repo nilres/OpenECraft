@@ -523,6 +523,26 @@ fn projects() -> Vec<(String, Project)> {
     all
 }
 
+/// Plan 2.29, PR 2: synced, every sample holds core rows equal to the cores of its wires, and they are no finding.
+#[test]
+fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
+    for (key, mut prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        // The samples changed after they were built had no edit to sync their rows.
+        openecraft_core::line::sync(&mut prj);
+        let an = Analysis::build(&prj);
+        let mut wires: BTreeMap<(String, String), BTreeSet<connection::ConnectionKey>> = BTreeMap::new();
+        for c in an.connections.iter().filter(|c| prj.cable(&c.cable).is_some_and(|cable| cable.core_list().contains(&c.core))) {
+            wires.entry((c.cable.clone(), c.core.clone())).or_default().insert(c.key);
+        }
+        let rows: BTreeMap<(String, String), connection::ConnectionKey> = prj.cables.iter().flat_map(|c| c.core_rows.iter().filter_map(move |r| r.connection.map(|k| ((c.tag.clone(), r.name.clone()), k)))).collect();
+        assert_eq!(rows.keys().collect::<Vec<_>>(), wires.keys().collect::<Vec<_>>(), "{key}");
+        for (core, k) in &rows {
+            assert!(wires[core].contains(k), "{key}: {core:?}");
+        }
+        assert_eq!(check_cable_cores(&prj, &an.connections), [], "{key}");
+    }
+}
+
 #[test]
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
@@ -1042,7 +1062,7 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
         let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
         let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
         assert_eq!(stored, keys, "{name}");
-        assert!(former.is_empty() || prj.file_format() == openecraft_core::model::NEWEST_FORMAT, "{name}");
+        assert!(former.is_empty() || prj.file_format() >= openecraft_core::model::DATED_FORMAT, "{name}");
         let again = run_builtin(&prj, &an);
         assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
         assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
@@ -1054,6 +1074,8 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
 fn cable_cores_report_stale_rows_keys_and_shields_and_a_connection_carried_twice() {
     let mut prj = demo_project();
     prj.normalize();
+    // Without the rows the demo takes from its wires: the rows below are all there are.
+    prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     let connections = openecraft_core::netlist::connections(&prj, &nl, &open);
     let key = connections[0].key;
@@ -1168,6 +1190,18 @@ fn an_assembly_that_contains_itself_is_reported() {
     assert!(report(&prj).is_empty(), "{:?}", report(&prj));
     let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
+    assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
+}
+
+/// Roadmap 2.22: a variant contains the components of its base.
+#[test]
+fn an_assembly_that_contains_itself_through_the_base_of_a_variant_is_reported() {
+    use openecraft_core::parts::{Component, Part};
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.C", "ZZ.A"), Part { number: "ZZ.B".into(), variant_of: "ZZ.C".into(), ..Default::default() }]);
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
 

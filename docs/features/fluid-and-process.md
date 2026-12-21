@@ -57,6 +57,11 @@ devices not engineered yet, and the exchange as CSV / Excel (commands
 `refine_planned_device`, is the refinement of its planned device: the planned device
 keeps its ID, is linked to the device by ID (also after a rename of the device) and
 gives it its description and part where the device has none.
+Planning objects are segments and, in a segment, functions, loops, containers and
+connection plans (`create_planning_object`; an object goes into a segment or into a
+container of it, never into a function). Each has a level of detail (`set_planning_level`,
+0 for the roughest); the check `preplanning` reports a level above the setting
+`project.max_planning_level` (3 without a value).
 
 ## Single-line / multi-line engineering
 

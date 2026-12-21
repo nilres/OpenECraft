@@ -304,3 +304,16 @@ fn stations_named_by_older_files_are_referred_to_by_id() {
     assert_eq!(gone.plc_cards["-A1"].station_name, "GONE");
     assert!(messages(&gone).iter().any(|m| m == "PLC card -A1: station GONE does not exist"), "{:?}", messages(&gone));
 }
+
+#[test]
+fn a_card_that_is_a_variant_has_the_description_of_its_base() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartRef};
+    let mut prj = Project::default();
+    let functions = (0..8).map(|i| FunctionTemplate::new(FnKind::PlcInput, &format!("{}", i + 1))).collect();
+    prj.parts.push(Part { number: "DI8".into(), group: "PLC".into(), functions, ..Default::default() });
+    prj.parts.push(Part { number: "DI8.SPRING".into(), variant_of: "DI8".into(), description: "Spring terminals".into(), ..Default::default() });
+    prj.devices.insert("-A2".into(), DeviceData { parts: vec![PartRef { number: "DI8.SPRING".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let d = description_of(&prj, "-A2").expect("the variant is a PLC card");
+    assert_eq!((d.kind, d.inputs), (ModuleKind::DigitalInput, 8));
+    assert_eq!(find_description(&prj, "DI8.SPRING").map(|d| d.inputs), Some(8));
+}

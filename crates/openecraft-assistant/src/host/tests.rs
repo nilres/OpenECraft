@@ -169,6 +169,11 @@ fn the_editor_host_offers_the_library_tools_with_a_folder_and_answers_as_the_sha
     let history = host.call("library_history", &args(json!({ "kind": "symbol" }))).unwrap();
     let expected = openecraft_core::store::history::answer(Some(&openecraft_core::store::history::library(&*fs, &dir)), &prj, Some("symbol"), None).unwrap();
     assert_eq!(history, expected);
+    assert!(names.contains(&"project_history".to_string()));
+    assert_eq!(host.effect("project_history", &args(json!({}))), Some(Effect::Read));
+    let operations = host.call("project_history", &args(json!({ "limit": 5 }))).unwrap();
+    let query = openecraft_core::store::journal_history::Query { limit: 5, ..Default::default() };
+    assert_eq!(operations, openecraft_core::store::journal_history::query(&*fs, &dir, &query));
     let source = company.parent().unwrap().display().to_string();
     let dry = host.call("sync_library", &args(json!({ "source": source, "dry_run": true }))).unwrap();
     assert_eq!(dry, library_sync::sync(&*fs, &prj, Some(&dir), Path::new(&source), true, &[]).unwrap().answer);
@@ -393,4 +398,35 @@ fn the_editor_host_closes_no_tab_while_the_user_is_editing() {
     let mut host = EditorHost::new(&plugins, &mut work, 0, Vec::new()).with_tabs(ids);
     assert!(host.call("close_page", &Map::new()).unwrap_err().contains("editing"));
     assert!(host.closed.is_empty());
+}
+
+/// A plugin whose translator must not be asked.
+struct NeverAsked;
+
+impl openecraft_api::Plugin for NeverAsked {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "never".into(), name: openecraft_api::Text::Owned("Never".into()), version: "1".into(), description: openecraft_api::Text::Owned(String::new()) }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.translator("never", "Never", "", |_, _, _| panic!("a translator asked on the window's thread"));
+        Ok(())
+    }
+}
+
+/// A translator may wait for a service: the editor's agents do not run it on the window's thread, also not in a batch.
+#[test]
+fn the_editor_host_runs_no_translator() {
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&NeverAsked, Origin::External("never".into())).unwrap();
+    let mut prj = demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    assert!(!host.tools().iter().any(|t| t.name == "machine_translate"));
+    let e = host.call("machine_translate", &args(json!({ "language": "de" }))).unwrap_err();
+    assert_eq!(openecraft_api::kind_of(&e), openecraft_api::ErrorKind::Refused);
+    assert!(e.contains("Languages pane"), "{e}");
+    let batch = args(json!({ "steps": [{ "command": "machine_translate", "args": { "language": "de" } }] }));
+    assert_eq!(openecraft_api::kind_of(&host.call("batch", &batch).unwrap_err()), openecraft_api::ErrorKind::Refused);
 }

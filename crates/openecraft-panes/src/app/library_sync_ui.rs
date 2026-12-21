@@ -6,7 +6,8 @@
 //! chosen. The take is one undo step; the save that writes it records the sync in the history
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
 //! the browser has no folders yet. A row shows the fields the source changes in the item
-//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff).
+//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff). A
+//! master the project follows ([`follow`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
 
 use super::library_items_ui::time_text;
 use crate::session::Session;
@@ -33,6 +34,8 @@ pub struct SyncDialog {
     chosen: BTreeMap<String, bool>,
     /// The writes of the project the plan was made for.
     made: (u64, u64),
+    /// The take updates the placements of the 3D macros it changes too.
+    pub update_placements: bool,
     /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
     pub shown: Option<(String, Option<Vec<Field>>)>,
 }
@@ -45,12 +48,27 @@ impl SyncDialog {
         session.fold_now();
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
+        Ok(SyncDialog::planned(fs, folder, source, ours, theirs, session))
+    }
+
+    /// The dialog of the sides `ours` and `theirs` of a sync of the session's project, the rows
+    /// the rule proposes chosen.
+    fn planned(fs: Fs, folder: Option<PathBuf>, source: PathBuf, ours: Side, theirs: Side, session: &Session) -> SyncDialog {
         let plan = library_sync::plan(&ours, &theirs);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
-        Ok(dialog)
+        dialog
+    }
+
+    /// The plan made again for the session's project as it is now, with the source as it was
+    /// read: a master on a slow share is not read a second time.
+    fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
+        session.fold_now();
+        let folder = folder_of(session);
+        let ours = library_sync::our_side(&*self.fs, &session.prj, folder.as_deref())?;
+        Ok(SyncDialog::planned(self.fs, folder, self.source, ours, self.theirs, session))
     }
 
     /// Shows the diff of the row of the name `name` (none: no diff).
@@ -101,7 +119,11 @@ impl SyncDialog {
     /// The project with the chosen rows taken and the notes for the save that writes it; none:
     /// nothing chosen.
     pub fn take(&self, prj: &Project) -> Result<Option<(Project, Vec<Synced>)>, String> {
-        library_sync::apply(prj, &self.ours, &self.theirs, &self.plan, |r| self.is_chosen(r))
+        let mut taken = library_sync::apply(prj, &self.ours, &self.theirs, &self.plan, |r| self.is_chosen(r))?;
+        if let (Some((next, _)), true) = (&mut taken, self.update_placements) {
+            openecraft_api::builtin::library::panel_macro_placements(prj, next, true);
+        }
+        Ok(taken)
     }
 
     /// Takes the chosen rows into the session's project as one undo step `sync_library`, the
@@ -111,7 +133,9 @@ impl SyncDialog {
     pub fn apply(&mut self, session: &mut Session) -> Result<usize, String> {
         if writes(session) != self.made || folder_of(session) != self.folder {
             let chosen = std::mem::take(&mut self.chosen);
+            let update_placements = self.update_placements;
             *self = SyncDialog::read(self.fs.clone(), session, &self.source.clone())?;
+            self.update_placements = update_placements;
             for (name, c) in chosen {
                 self.choose(&name, c);
             }
@@ -138,6 +162,25 @@ impl SyncDialog {
         session.fold_now();
         Ok(n)
     }
+}
+
+/// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
+/// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
+/// the number taken and the plan of what is left, made again after the take from the source as
+/// it was read (the master is read once).
+pub fn follow(fs: Fs, session: &mut Session, source: &Path) -> Result<(usize, SyncDialog), String> {
+    let mut d = SyncDialog::read(fs, session, source)?;
+    for r in &d.plan.rows {
+        if let Some(c) = d.chosen.get_mut(&r.name()) {
+            *c = r.followed();
+        }
+    }
+    let n = d.apply(session)?;
+    if n == 0 {
+        d.reset();
+        return Ok((0, d));
+    }
+    Ok((n, d.replan(session)?))
 }
 
 /// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer.
@@ -314,6 +357,7 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
             action = Some(Action::Apply);
         }
         ui.weak(tr_fmt!("{} of {} items chosen", n, d.rows().count()));
+        ui.checkbox(&mut d.update_placements, tr("Update placed 3D macros")).on_hover_text(tr("The assemblies inserted from a 3D macro the sync changes take its new items, in the same undo step"));
         if ui.button(tr("Proposal")).on_hover_text(tr("Sets every choice back to what the sync proposes")).clicked() {
             d.reset();
         }

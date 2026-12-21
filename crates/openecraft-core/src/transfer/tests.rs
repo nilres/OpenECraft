@@ -913,6 +913,48 @@ fn a_planned_connection_is_copied_with_both_its_symbols() {
     assert!(crate::conndef::orphans(&to).is_empty());
 }
 
+/// The source with the part of a device of `page` made a variant of a base part only the
+/// source has, which gives it its manufacturer (roadmap 2.22); the number of the variant.
+fn with_variant(src: &mut Project, page: u64) -> String {
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let number = src.pages[i].symbols.iter().filter_map(|s| src.devices.get(&s.tag)).flat_map(|d| d.parts.iter().map(|p| p.number.clone())).next().expect("the page has a device with a part");
+    src.parts.push(Part { number: "T.BASE".into(), manufacturer: "Base maker".into(), ..Default::default() });
+    let part = src.parts.iter_mut().find(|p| p.number == number).unwrap();
+    part.variant_of = "T.BASE".into();
+    part.manufacturer.clear();
+    number
+}
+
+#[test]
+fn a_copied_page_brings_the_bases_of_its_variant_parts() {
+    let (mut src, page) = source();
+    let number = with_variant(&mut src, page);
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.parts.contains(&number) && r.parts.contains(&"T.BASE".to_string()), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+    assert!(to.parts.iter().find(|p| p.number == number).unwrap().manufacturer.is_empty(), "the variant stays as it is stored");
+    // A target that has the variant but not its base gets the base.
+    let mut to = target();
+    to.parts.push(src.parts.iter().find(|p| p.number == number).unwrap().clone());
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.parts.contains(&"T.BASE".to_string()) && !r.parts.contains(&number), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+}
+
+#[test]
+fn copied_objects_bring_the_bases_of_their_variant_parts() {
+    let (mut src, page) = source();
+    let number = with_variant(&mut src, page);
+    let mut to = Project::new_default();
+    let target_page = to.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap().id;
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let sel: BTreeSet<u64> = src.pages[i].symbols.iter().filter(|s| src.devices.get(&s.tag).is_some_and(|d| d.parts.iter().any(|p| p.number == number))).map(|s| s.id).collect();
+    let r = copy_objects(&src, page, &sel, &mut to, target_page, Some(p(200.0, 200.0))).unwrap();
+    assert!(r.parts.contains(&"T.BASE".to_string()), "{:?}", r.parts);
+    assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
+}
+
 /// Regression: a duplicated cable gets new ids for its core rows and shields, and its cores carry the
 /// connections between the copies, not those of the originals.
 #[test]
