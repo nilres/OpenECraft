@@ -28,6 +28,15 @@ changed box updates every placement of that macro alone; the command `update_mac
 undo step and answer with the pages touched (`pages`). Each placement keeps its device
 tags and placeholder values.
 
+**3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
+Saving a 3D macro again under its name (*Save as 3D macro…*)
+or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every
+assembly of it the macro's new items in the same undo step: each stays where it is on
+its face (also when moved by hand), and its items keep their ids and placed devices.
+The command `update_panel_macro` (`macro`) does the same and lists the enclosures;
+`save_panel_macro` with `update` and `sync_library` with `update_placements` too, and
+without them they give the placements to update (`placements`, `panel_macros`).
+
 **Command line and MCP**: `save_macro` saves items of a page (`ids`) or the whole page
 as a macro or a further `variant` of one in a macro library file, with the project data
 it uses, as the editor does; `list_macros` and `delete_macro` show and remove macros

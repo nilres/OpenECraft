@@ -44,7 +44,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Si un comando falla, se revierte todo el lote y el error indica el paso, contado desde 0.
   `--dry_run` no cambia nada: los comandos se ejecutan en una copia, y la respuesta añade
   `changes`, los cambios de cada objeto tal como los lista `compare_projects` (añadido, eliminado,
-  cambiado con la propiedad y sus valores antiguo y nuevo).
+  cambiado con la propiedad y sus valores antiguo y nuevo), y `ops`, las operaciones tipadas del
+  paso de deshacer que el lote registraría, tal como las escribe el diario de operaciones
+  (`op_count` las cuenta). Por encima de 1.000 cambios u operaciones se omite una lista y solo
+  quedan los recuentos (`changes_limited`, `ops_limited`).
 - **Programas:** `run_code` ejecuta un programa JavaScript corto, dado con `--code`, que llama a
   los comandos como `oec.<command>(args)` y lee sus respuestas, para bucles y decisiones sobre
   muchos objetos: todos sus cambios son un solo paso de deshacer, y si un comando falla o se
@@ -298,6 +301,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. El editor lo guarda junto a su ventana, de modo que ni la apertura ni un cambio lo esperan: tras los cambios escritos en la carpeta como mucho una vez por minuto y al cerrarse, siempre el proyecto tal como lo contienen los archivos, nunca un cambio aún no escrito; también lee una carpeta junto a su ventana. La primera apertura tras un git checkout o pull, o tras cambios que el editor no guardó, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+- **Historial de una carpeta de proyecto:** `project_history` lista las operaciones
+  guardadas en `history/` en el orden en que se hicieron, cada cambio con su hora (UTC),
+  cliente, sesión, interfaz, comando y operaciones (una operación pequeña entera, un
+  objeto creado, eliminado o reemplazado por su tipo y los ID que toca). `--object <id>`,
+  `--client`, `--session`, `--front_end`, `--command`, `--since` y `--until` (UTC,
+  `2026-12-03` o `2026-12-03T14:05`, incluido el final) lo filtran; `--limit` da los
+  cambios coincidentes más recientes (200, `0` para todos), `matched` cuántos
+  coincidieron. `broken` nombra los segmentos que faltan, se cambiaron después de que
+  otro los siguiera o no se pueden leer, y `check` avisa de ellos. El punto de acceso MCP
+  del editor también lo ofrece.
 - **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
   artículos que nada nombra, identificadores de estructura y códigos de página que
   nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
@@ -707,6 +720,7 @@ lo nombra en su respuesta (`"code"`, véase [plugins](plugins.md#protocolo)).
 | `out_of_range` | 14 | un valor fuera de su rango |
 | `needs_upgrade` | 15 | el archivo o el plugin se escribió para una versión más reciente |
 | `cancelled` | 16 | detenido antes de terminar: un plugin que no respondió a tiempo, una petición que el usuario del editor detuvo |
+| `conflict` | 17 | el cambio produce un mensaje de un tipo que el esquema de comprobación fija en impedir errores (`set_message_type`) |
 
 `OPENECRAFT_LOG` nombra un archivo de registro de la línea de comandos y del servidor MCP:
 recibe el nombre y el código de cada comando fallido y los pánicos (también los debug

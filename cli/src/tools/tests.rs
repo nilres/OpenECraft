@@ -46,8 +46,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
     // segments of a project folder on disk; 133: `sync_library` reads another folder's library
     // files and history; 134: `check_parts` reads a parts folder or catalog file on disk. 131: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
-    // are commands of the plugin `report_blocks`.
-    assert!(all().count() <= 131, "the project commands are plugin commands: {}", all().count());
+    // are commands of the plugin `report_blocks`. 132: `run_code` runs plugin commands from
+    // a script as one step of the session's undo history, like `batch`. 133: `project_history`
+    // reads the history segments of a project folder on disk.
+    assert!(all().count() <= 133, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -280,4 +282,32 @@ fn the_editor_offers_every_tool_or_says_why_not() {
     for (name, _) in HEADLESS_ONLY {
         assert!(name.ends_with('*') || find(name).is_some(), "{name} is no tool of the headless server");
     }
+}
+
+/// The agent skill set (`skill/`, roadmap 3.21): every kind of file the skill lists has a
+/// context file, and every command a context file names under `## Commands` exists.
+#[test]
+fn the_skill_names_only_commands_that_exist() {
+    let skill = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skill");
+    let read = |p: &std::path::Path| std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{}: {e}", p.display())).replace("\r\n", "\n");
+    let main = read(&skill.join("SKILL.md"));
+    let linked: Vec<&str> = main.split("](files/").skip(1).map(|rest| rest.split(')').next().unwrap()).collect();
+    let mut files: Vec<String> = std::fs::read_dir(skill.join("files")).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    files.sort();
+    let mut listed: Vec<String> = linked.iter().map(|s| s.to_string()).collect();
+    listed.sort();
+    listed.dedup();
+    assert_eq!(listed, files, "the table of SKILL.md lists every context file");
+    let s = session();
+    let mut named = 0;
+    for (name, text) in std::iter::once(("SKILL.md".to_string(), main.clone())).chain(files.iter().map(|f| (f.clone(), read(&skill.join("files").join(f))))) {
+        let section = text.split("\n## Commands\n").nth(1).unwrap_or_else(|| panic!("{name} has no section ## Commands"));
+        let commands: Vec<&str> = section.lines().filter_map(|l| l.strip_prefix("- `")).map(|l| l.split('`').next().unwrap()).collect();
+        assert!(!commands.is_empty(), "{name} names no command");
+        for command in commands {
+            assert!(lookup(&s, command).is_some(), "{name} names the command {command}, which does not exist");
+            named += 1;
+        }
+    }
+    assert!(named > 20, "{named}");
 }

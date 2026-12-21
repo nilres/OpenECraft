@@ -292,6 +292,8 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
+        // Files before the core rows of the cables (plan 2.29, PR 2) get them from their wires, as in the editor's session.
+        openecraft_core::line::migrate(&mut prj);
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
@@ -474,7 +476,19 @@ impl Session {
         self.keep_original(&path)?;
         // Another file than the one it was read from: the project is this session's there.
         let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
-        let saved = self.write_to(path, synced)?;
+        // Saved as another file: a project of its own, with an ID of its own (that of a
+        // project folder saved over); a project without an ID gets one with its first file.
+        let before = self.project()?.info.id.clone();
+        let renew = if self.path.is_some() { new } else { before.is_empty() };
+        if renew {
+            self.take_project_id(layout::id_at(&path));
+        }
+        let id = self.project()?.info.id.clone();
+        let synced = synced.map(|mut prj| {
+            prj.info.id = id;
+            prj
+        });
+        let saved = self.write_to(path, synced).inspect_err(|_| self.take_project_id(before.clone()))?;
         if new {
             self.raise = None;
         }
@@ -704,8 +718,29 @@ impl Session {
             self.keep_older(&path)?;
         }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
+        self.take_project_id(id.clone());
         self.work_on_copy();
         Ok(id)
+    }
+
+    /// The project takes the project ID `id`, the base of the GUIDs of its objects in
+    /// exchange files: no step of its own, nor a change to save.
+    fn take_project_id(&mut self, id: String) {
+        let Some(prj) = self.project.as_mut() else { return };
+        if prj.info.id == id {
+            return;
+        }
+        prj.info.id.clone_from(&id);
+        if let Some(h) = &mut self.history {
+            h.rebase(prj, |p| {
+                let mut p = p.clone();
+                p.info.id.clone_from(&id);
+                p
+            });
+        }
+        if let Some(saved) = self.saved.as_mut() {
+            saved.info.id = id;
+        }
     }
 
     /// The copy keeps the project ID of its original: it is no longer told as a copy.
@@ -804,11 +839,14 @@ impl Session {
         manifest.parent().map(Path::to_path_buf)
     }
 
-    /// What the check of the history of the open project folder finds
-    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    /// What the check of the history of the open project folder finds: the library items
+    /// (`LibraryHistory::check`) and the segments of its history that fail their hash chain (`journal_history::check`).
     pub fn history_check(&self) -> Vec<String> {
-        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
-        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
+        let (Some(history), Some(prj), Some(dir)) = (self.library_history(), self.project.as_ref(), self.folder()) else { return Vec::new() };
+        let mut notes = openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default();
+        let broken = openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, &dir);
+        notes.extend(broken.iter().map(|b| tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", b.segment())));
+        notes
     }
 
     /// Adds a warning to the answer of the tool that runs.
@@ -1074,6 +1112,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
     if let Some(h) = history {
         prj.follow_library_ids(h.committed());
         openecraft_core::conndef::follow(prj, h.committed(), None);
+        openecraft_core::line::follow(prj, h.committed(), None);
         openecraft_core::checks::follow(prj, h.committed(), None);
         openecraft_core::model::jumper_links::follow(prj, h.committed(), None);
     }

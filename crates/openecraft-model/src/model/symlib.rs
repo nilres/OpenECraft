@@ -165,6 +165,16 @@ pub struct UserSymbol {
     pub directed_junction: bool,
     /// Pins that are connected inside the symbol (terminals).
     pub bridges: Vec<(usize, usize)>,
+    /// Category of the Insert center; absent: from `domain` and `single_line` (shipped symbols
+    /// name theirs, roadmap 3.32).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub category: Option<crate::symbols::Category>,
+    /// Kind of function it stands for (parts and function templates).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub function_kind: Option<openecraft_parts::FnKind>,
+    /// A hand-operated switch that stays in its position ([`crate::symbols::latching`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub latching: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

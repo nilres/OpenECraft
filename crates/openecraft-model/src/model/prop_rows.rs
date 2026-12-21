@@ -11,8 +11,9 @@
 use super::prop_value::{self, PropValue};
 use super::properties::PropId;
 use crate::units::UnitGroup;
+use serde::ser::{SerializeMap, SerializeSeq};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 /// The hidden id of an object (`crate::objectid`); the project itself is 0.
@@ -181,28 +182,6 @@ impl PropRows {
         self.rows.extend(other.rows);
     }
 
-    fn records(&self) -> Vec<Value> {
-        let mut out: Vec<Value> = self
-            .rows
-            .iter()
-            .map(|(&(object, prop, index), cell)| match cell {
-                Cell::Raw(record) => record.clone(),
-                Cell::Value(v) => {
-                    let mut record = Map::new();
-                    record.insert("object".into(), object.into());
-                    record.insert("prop".into(), prop.0.into());
-                    if index > 0 {
-                        record.insert("index".into(), index.into());
-                    }
-                    record.insert("value".into(), encode(v));
-                    Value::Object(record)
-                }
-            })
-            .collect();
-        out.extend(self.stray.iter().cloned());
-        out
-    }
-
     fn from_records(records: Vec<Value>) -> PropRows {
         let mut rows = PropRows::default();
         for record in records {
@@ -276,9 +255,68 @@ pub fn decode(v: &Value) -> Option<PropValue> {
     }
 }
 
+/// A row as written, its fields in the order of a JSON object (`index` left out for 0).
+struct Record<'a> {
+    key: RowKey,
+    value: &'a PropValue,
+}
+
+impl Serialize for Record<'_> {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        let (object, prop, index) = self.key;
+        let mut m = s.serialize_map(Some(if index > 0 { 4 } else { 3 }))?;
+        if index > 0 {
+            m.serialize_entry("index", &index)?;
+        }
+        m.serialize_entry("object", &object)?;
+        m.serialize_entry("prop", &prop.0)?;
+        m.serialize_entry("value", &Encoded(self.value))?;
+        m.end()
+    }
+}
+
+/// [`encode`] written straight to a serializer.
+struct Encoded<'a>(&'a PropValue);
+
+fn one<S: Serializer, T: Serialize + ?Sized>(s: S, tag: &str, value: &T) -> Result<S::Ok, S::Error> {
+    let mut m = s.serialize_map(Some(1))?;
+    m.serialize_entry(tag, value)?;
+    m.end()
+}
+
+impl Serialize for Encoded<'_> {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self.0 {
+            PropValue::None => s.serialize_unit(),
+            PropValue::Text(t) => one(s, "text", t),
+            PropValue::Int(n) => one(s, "int", n),
+            PropValue::Real(x) => one(s, "real", &number_value(*x)),
+            PropValue::Bool(b) => one(s, "bool", b),
+            PropValue::Date(t) => one(s, "date", t),
+            PropValue::DateTime(t) => one(s, "datetime", t),
+            PropValue::Quantity { si, group } => {
+                let mut m = s.serialize_map(Some(2))?;
+                m.serialize_entry("group", group.key())?;
+                m.serialize_entry("quantity", &number_value(*si))?;
+                m.end()
+            }
+        }
+    }
+}
+
 impl Serialize for PropRows {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.records().serialize(s)
+        let mut seq = s.serialize_seq(Some(self.len()))?;
+        for (key, cell) in &self.rows {
+            match cell {
+                Cell::Raw(record) => seq.serialize_element(record)?,
+                Cell::Value(value) => seq.serialize_element(&Record { key: *key, value })?,
+            }
+        }
+        for record in &self.stray {
+            seq.serialize_element(record)?;
+        }
+        seq.end()
     }
 }
 

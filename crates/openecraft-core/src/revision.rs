@@ -126,9 +126,10 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
         (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
-    let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();
+    let (ov, nv) = (o.values.to_map(), n.values.to_map());
+    let keys: std::collections::BTreeSet<&String> = ov.keys().chain(nv.keys()).collect();
     for k in keys {
-        let (a, b) = (o.values.get(k).cloned().unwrap_or_default(), n.values.get(k).cloned().unwrap_or_default());
+        let (a, b) = (ov.get(k).cloned().unwrap_or_default(), nv.get(k).cloned().unwrap_or_default());
         if a != b {
             d.push(Detail { field: tr_const!("Property"), old: format!("{k} = {}", shown(&a)), new: format!("{k} = {}", shown(&b)) });
         }

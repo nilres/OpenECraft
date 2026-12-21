@@ -1,0 +1,104 @@
+{
+  "id": "406e7586e3b9a0f4be72942ff7d2c24b",
+  "name": "Emergency stop NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "estop",
+  "item": {
+    "name": "Emergency stop NC",
+    "key": "estop",
+    "library": "",
+    "letter": "S",
+    "class": "manual_switch",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": -1.8},
+          "b": {"x": -4, "y": 1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": 1.8},
+            {"x": -4.465874, "y": 1.7386664},
+            {"x": -4.9, "y": 1.5588456},
+            {"x": -5.272792, "y": 1.2727921},
+            {"x": -5.5588455, "y": 0.9000001},
+            {"x": -5.7386665, "y": 0.46587443},
+            {"x": -5.8, "y": -1.57361e-7},
+            {"x": -5.7386665, "y": -0.4658743},
+            {"x": -5.5588455, "y": -0.9},
+            {"x": -5.2727923, "y": -1.2727921},
+            {"x": -4.8999996, "y": -1.5588458},
+            {"x": -4.465874, "y": -1.7386665},
+            {"x": -4, "y": -1.8}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "12"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "PushbuttonNc",
+    "latching": true
+  }
+}

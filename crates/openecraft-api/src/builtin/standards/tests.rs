@@ -231,3 +231,32 @@ fn setting_the_master_library_is_a_typed_step() {
     assert_eq!(set.standards.master(GENERAL), Some("//share/company/library"));
     step(&p, &set, "set_library_master", json!({ "folder": "" }), true, &[]);
 }
+
+#[test]
+fn the_master_library_is_followed_only_while_it_is_set() {
+    let mut s = demo_session();
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap_err().contains("set_library_master"), "nothing to follow");
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "always" })).is_err());
+    run(&mut s, "set_library_master", json!({ "folder": "//share/company/library" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL), "offered by default");
+    let shown = run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    assert_eq!(shown["followed"], json!(["general"]));
+    assert!(s.project().unwrap().standards.follows(GENERAL));
+    run(&mut s, "set_library_follow", json!({ "mode": "offer" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL));
+    // Taking the master back takes the follow mode with it.
+    run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
+    assert!(s.project().unwrap().standards.followed.is_empty());
+}
+
+#[test]
+fn setting_the_follow_mode_is_a_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    assert!(crate::builtin::TYPED.contains(&"set_library_follow") && p.command("set_library_follow").unwrap().ctx.is_some());
+    let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
+    let followed = step(&p, &set, "set_library_follow", json!({ "mode": "apply" }), true, &[]);
+    assert!(followed.standards.follows(GENERAL));
+    step(&p, &followed, "set_library_follow", json!({ "mode": "offer" }), true, &[]);
+}

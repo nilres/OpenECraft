@@ -24,7 +24,7 @@ fn a_model_from_the_vault_is_one_step_for_a_project_part_and_none_for_a_database
     let mut prj = openecraft_core::sample::demo_project();
     prj.parts.push(Part { number: "PRJ.MODEL".into(), ..Default::default() });
     let mut session = crate::session::Session::new(prj, None);
-    let mut db = PartsDb { parts: vec![Part { number: "DB.MODEL".into(), ..Default::default() }] };
+    let mut db = PartsDb::new(vec![Part { number: "DB.MODEL".into(), ..Default::default() }]);
     let obj = "v 0 0 0\nv 30 0 0\nv 30 20 0\nv 0 20 10\nf 1 2 3\nf 1 3 4\n";
     let msg = one_step(&mut session, "assign_model", |s| import_part_model(s, &mut db, "PRJ.MODEL", ModelKind::Mesh3d, "part.obj", obj.as_bytes()).unwrap());
     assert!(msg.contains("part.obj"), "{msg}");
@@ -35,6 +35,6 @@ fn a_model_from_the_vault_is_one_step_for_a_project_part_and_none_for_a_database
     // A part of the database only: the database takes the model, the project does not change.
     let (before, rev, writes) = (Project::clone(&session.prj), session.history.rev, session.prj.writes());
     import_part_model(&mut session, &mut db, "DB.MODEL", ModelKind::Mesh3d, "part.obj", obj.as_bytes()).unwrap();
-    assert!(db.parts[0].model_3d.is_some());
+    assert!(db.iter().next().unwrap().model_3d.is_some());
     assert_eq!((Project::clone(&session.prj), session.history.rev, session.prj.writes()), (before, rev, writes));
 }
