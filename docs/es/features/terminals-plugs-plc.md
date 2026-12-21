@@ -236,7 +236,8 @@ espacio como `_`; como máximo 24 caracteres para STEP 7, 32 para Control Expert
 Studio 5000, 128 para TIA Portal), los mantiene únicos y lista tras la exportación cada nombre
 simbólico que cambió. La lista para TwinCAT 3 se probó con TwinCAT 3.1.4024: *Agregar ›
 Elemento existente* la toma sin cambios, y como es `qualified_only`, el programa nombra sus
-variables con el nombre de la lista, `GVL_IO.Start`.
+variables con el nombre de la lista, `GVL_IO.Start`. La simulación puede funcionar con el
+propio TwinCAT ([Un PLC externo](simulation.md#un-plc-externo)).
 
 ## Marcado
 

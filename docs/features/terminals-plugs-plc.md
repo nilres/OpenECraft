@@ -217,7 +217,8 @@ length its tool accepts (`ä` as `ae`, a space as `_`; at most 24 characters for
 Control Expert, 40 for Studio 5000, 128 for TIA Portal), keeps them unique and lists every
 symbolic name it changed after the export. The TwinCAT 3 list was tested with TwinCAT 3.1.4024:
 *Add › Existing Item* takes it unchanged, and since it is `qualified_only` the program names
-its variables with the list's name, `GVL_IO.Start`.
+its variables with the list's name, `GVL_IO.Start`. The simulation can run with TwinCAT
+itself ([An external PLC](simulation.md#an-external-plc)).
 
 ## Marking
 

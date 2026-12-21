@@ -242,7 +242,8 @@ les caractères et la longueur que son outil accepte (`ä` en `ae`, une espace e
 les garde uniques et liste après l'export chaque nom symbolique qu'il a modifié. La liste pour
 TwinCAT 3 a été essayée avec TwinCAT 3.1.4024 : *Ajouter › Élément existant* la reprend telle
 quelle, et comme elle est `qualified_only`, le programme nomme ses variables avec le nom de la
-liste, `GVL_IO.Start`.
+liste, `GVL_IO.Start`. La simulation peut tourner avec TwinCAT lui-même ([Un automate
+externe](simulation.md#un-automate-externe)).
 
 ## Marquage
 

@@ -448,7 +448,7 @@ pub fn structured_text() -> PlcBackend {
     let make = |setup: &PlcSetup, _: &Args| -> Result<Option<Box<dyn PlcProgram>>, PlcError> {
         Ok(StProgram::compile(&setup.points, &setup.program)?.map(|p| Box::new(p) as Box<dyn PlcProgram>))
     };
-    PlcBackend { name: STRUCTURED_TEXT.into(), title: tr_const!("Built-in program").into(), params: Vec::new(), kind: PlcKind::Program(Arc::new(make)) }
+    PlcBackend { name: STRUCTURED_TEXT.into(), title: tr_const!("Built-in program").into(), params: Vec::new(), kind: PlcKind::Program(Arc::new(make)), starts: None }
 }
 
 /// Links a PLC outside the simulation and checks that it keeps time as the setup asks.

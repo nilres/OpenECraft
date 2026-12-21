@@ -377,7 +377,7 @@ mod outside {
                     Answer::At(delay) => Ok(Box::new(Link { program: StProgram::compile(&setup.points, &setup.program)?, delay, closed: closed.clone() })),
                 }
             };
-            reg.plc_backend(PlcBackend { name: "outside".into(), title: Text::Owned("Outside".into()), params: Vec::new(), kind: PlcKind::Link(Arc::new(open)) });
+            reg.plc_backend(PlcBackend { name: "outside".into(), title: Text::Owned("Outside".into()), params: Vec::new(), kind: PlcKind::Link(Arc::new(open)), starts: None });
             Ok(())
         }
     }

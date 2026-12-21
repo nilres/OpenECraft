@@ -507,6 +507,7 @@ impl Plugin for Gateway {
             title: Text::Owned("Test gateway".into()),
             params: vec![optional("broken", Kind::Bool, "")],
             kind: PlcKind::Link(Arc::new(open)),
+            starts: None,
         });
         Ok(())
     }

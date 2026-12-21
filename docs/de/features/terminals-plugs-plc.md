@@ -253,7 +253,8 @@ Studio 5000, 128 für TIA Portal), hält sie eindeutig und listet nach dem Expor
 symbolischen Namen, den er geändert hat. Die Liste für TwinCAT 3 wurde mit TwinCAT 3.1.4024
 erprobt: *Hinzufügen › Vorhandenes Element* übernimmt sie unverändert, und da sie
 `qualified_only` ist, nennt das Programm ihre Variablen mit dem Namen der Liste,
-`GVL_IO.Start`.
+`GVL_IO.Start`. Die Simulation kann mit TwinCAT selbst laufen ([Eine externe
+SPS](simulation.md#eine-externe-sps)).
 
 ## Beschriftung
 

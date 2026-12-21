@@ -707,6 +707,8 @@ pub struct PlcBackend {
     /// Its settings (an AMS Net ID, an address): of the computer, not of the project.
     pub params: Vec<Param>,
     pub kind: PlcKind,
+    /// The program a link starts, with its folder: the user allows it before it first runs.
+    pub starts: Option<String>,
 }
 
 impl PlcBackend {
