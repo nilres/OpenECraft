@@ -379,10 +379,11 @@ pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
     // one, those of the drawings the project's standards give.
     static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
     let own;
-    let letters = if crate::symlib::SymbolStandards::is_default(&prj.standards) {
+    let table = prj.symbol_table();
+    let letters = if table.standards.is_none() {
         LETTERS.get_or_init(|| letters_of_classes(crate::symbols::library().iter()))
     } else {
-        let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| prj.symbol(d.key)).collect();
+        let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| table.get(d.key)).collect();
         own = letters_of_classes(drawn.iter().map(|d| &**d));
         &own
     };
