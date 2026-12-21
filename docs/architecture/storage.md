@@ -647,7 +647,13 @@ engine gives them so that every format behaves alike.
 **Foreign keys.** Records of the kind `foreign_keys` hold (object ID, system, foreign ID), unique on (system, foreign ID).
 A system is a name such as a PLC exchange format, an automation markup language, a spreadsheet round trip or a
 customer's ERP. A foreign key is data of the project: it is set by an operation, so it is logged, undone and shared,
-and an object can have one per system.
+and an object can have one per system. The keys of each system are a file of their own since split layout 7 and folder layout 20
+(`data/foreign_keys/<x>/<system>~<hash>.json`, one entry per foreign ID; the index of layout 6 and before held them all),
+so a re-import that changes the keys of one system rewrites only its file, and two branches that record different
+keys of a system merge key by key. In memory the keys of a system are shared between copies of the project until one
+of them changes them, with an index by object beside the map by foreign ID, built the first time an object is looked
+up: an import or an export of 100,000 rows finds each key without a search through the system (part of the speed
+benchmark).
 
 **Import.** An importer reads a file and produces **proposed operations**, never writes:
 
