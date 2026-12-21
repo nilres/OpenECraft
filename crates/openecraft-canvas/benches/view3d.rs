@@ -155,7 +155,7 @@ impl Harness {
     /// Frames until the wires, cables and tubes are laid out on their thread: how many.
     fn settle(&mut self) -> usize {
         let mut n = 0;
-        while self.ui.busy() && n < 10_000 {
+        while self.ui.laying_out_3d() && n < 10_000 {
             std::thread::sleep(std::time::Duration::from_millis(5));
             self.frame(Vec::new());
             n += 1;
@@ -234,6 +234,8 @@ fn clicks(h: &mut Harness, n: usize) -> Clicks {
             h.frame(vec![button(at, true)]);
             let click = h.frame(vec![button(at, false)]).0;
             let ms = click + h.frame(Vec::new()).0;
+            // A new scene may lay its wires out again: done before the next click.
+            h.settle();
             if h.ui.selected_wire.is_some() {
                 out.wire.push(ms);
             } else if h.ui.selection.iter().copied().collect::<Vec<_>>() != [id] || h.ui.enclosure != k {

@@ -53,6 +53,12 @@ impl PanelUi {
         pick_face(&scene, &Camera { eye, right, up, fwd, f: rect.height() * 1.3 }, rect, ptr).and_then(|t| t.0)
     }
 
+    /// The wires, cables and tubes of the 3D scene are being laid out on their thread: it is
+    /// built again when that is done. The 3D view benchmark waits for it.
+    pub fn laying_out_3d(&self) -> bool {
+        self.layouts.progress().is_some()
+    }
+
     /// The bytes of the vertices the graphics card gets for the 3D scene shown last: with
     /// the models drawn as instances of their meshes, and without (a graphics card without
     /// instances); 0 before one was shown. The 3D view benchmark reports them.
