@@ -334,7 +334,7 @@ fn attached_files_are_kept_beside_their_part() {
     let p = store.attach("ann", "ACME.K1", "SHEET.pdf", None, b"%PDF-3".to_vec()).unwrap().unwrap();
     assert_eq!(p.attachments.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["SHEET.pdf"]);
     assert_eq!(std::fs::read(beside(&dir, "acme", "ACME.K1", "SHEET.pdf")).unwrap(), b"%PDF-3");
-    assert_eq!(std::fs::read_dir(sheet.parent().unwrap()).unwrap().count(), 1, "one file");
+    assert_eq!(names_in(sheet.parent().unwrap()), ["SHEET.pdf"], "one file, of the new name");
     assert_eq!(store.file(&first[0].id).unwrap().unwrap().data, b"%PDF-1", "the old version in the history");
     // Detached: the file and its folder go, the content stays for the history.
     let id = p.attachments[0].id.clone();
@@ -365,6 +365,40 @@ fn attached_files_are_kept_beside_their_part() {
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
+/// The names of the files in `dir`, sorted.
+fn names_in(dir: &Path) -> Vec<String> {
+    let mut names: Vec<_> = std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    names.sort();
+    names
+}
+
+/// Deletes the index of every parts folder below `dir`.
+fn delete_indexes(dir: &Path) {
+    for folder in std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path()).filter(|p| p.is_dir()) {
+        std::fs::remove_dir_all(folder.join(".cache")).ok();
+    }
+}
+
+#[test]
+fn a_name_changed_only_in_case_keeps_its_file() {
+    let path = temp_file("parts.sqlite");
+    let dir = path.with_extension("parts");
+    drop(database(&path));
+    let mut store = on_folders(&path, &dir);
+    store.attach("ann", "ACME.K1", "sheet.pdf", None, b"%PDF-1".to_vec()).unwrap();
+    let p = store.attach("ann", "ACME.K1", "SHEET.PDF", None, b"%PDF-1".to_vec()).unwrap().unwrap();
+    assert_eq!(p.attachments.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["SHEET.PDF"]);
+    let files = dir.join("acme").join(files_of("ACME.K1"));
+    assert_eq!(names_in(&files), ["SHEET.PDF"]);
+    assert_eq!(std::fs::read(files.join("SHEET.PDF")).unwrap(), b"%PDF-1");
+    drop(store);
+    delete_indexes(&dir);
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 0);
+    assert_eq!(store.get("ACME.K1").unwrap().unwrap().attachments, p.attachments);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
 #[test]
 fn a_rebuilt_index_takes_attached_files_as_they_are() {
     let path = temp_file("parts.sqlite");
@@ -378,16 +412,12 @@ fn a_rebuilt_index_takes_attached_files_as_they_are() {
     store.put_parts_with_files("ann", vec![odd.clone()], files.iter().map(|f| f.1.clone()).collect()).unwrap();
     let stored = store.get("ODD.1").unwrap().unwrap();
     assert_eq!(stored.attachments, odd.attachments);
-    let mut names: Vec<_> = std::fs::read_dir(dir.join("acme").join(files_of("ODD.1"))).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
-    names.sort();
-    assert_eq!(names, ["Sheet.pdf", "plain.pdf"], "the others are kept by the database alone");
+    assert_eq!(names_in(&dir.join("acme").join(files_of("ODD.1"))), ["Sheet.pdf", "plain.pdf"], "the others are kept by the database alone");
     for f in &files {
         assert_eq!(store.file(&f.0.id).unwrap().unwrap().data, f.1.data);
     }
     drop(store);
-    for folder in std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path()).filter(|p| p.is_dir()) {
-        std::fs::remove_dir_all(folder.join(".cache")).ok();
-    }
+    delete_indexes(&dir);
     let mut store = on_folders(&path, &dir);
     assert_eq!(store.reindex().unwrap(), 0, "no change");
     assert_eq!(store.get("ODD.1").unwrap().unwrap(), stored);

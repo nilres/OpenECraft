@@ -373,11 +373,24 @@ impl FolderBackend {
             let dir = self.dir.join(&folder).join(files_of(&p.number));
             let old = self.parts.get(&p.number);
             let wanted = mirrored(&p.attachments);
+            let before: Vec<&Attachment> = old.filter(|o| o.folder == folder).map(|o| mirrored(&o.part.attachments)).unwrap_or_default();
             for a in &wanted {
                 let path = dir.join(&a.name);
-                let kept = old.is_some_and(|o| o.folder == folder && mirrored(&o.part.attachments).iter().any(|b| b.name == a.name && b.id == a.id));
-                if kept && FS.is_file(&path) {
+                if before.iter().any(|b| b.name == a.name && b.id == a.id) && FS.is_file(&path) {
                     continue;
+                }
+                // The same name in another case is the same file where case is ignored: it goes first,
+                // so that the file takes the new name.
+                if let Some(b) = before.iter().find(|b| b.name != a.name && b.name.to_lowercase() == a.name.to_lowercase()) {
+                    let old_path = dir.join(&b.name);
+                    if FS.is_file(&old_path) && !self.stored(&old_path, &b.id) {
+                        log::warn!("{} differs from the stored file: not replaced by {}", old_path.display(), a.name);
+                        continue;
+                    }
+                    if let Err(e) = FS.remove_file(&old_path).or_else(|e| if FS.is_file(&old_path) { Err(e) } else { Ok(()) }) {
+                        log::warn!("{}: {e}", old_path.display());
+                        continue;
+                    }
                 }
                 let data = match files.iter().find(|f| f.id == a.id) {
                     Some(f) => Some(f.data.clone()),
@@ -400,7 +413,7 @@ impl FolderBackend {
             if let Some(old) = old {
                 let old_dir = self.dir.join(&old.folder).join(files_of(&p.number));
                 for b in mirrored(&old.part.attachments) {
-                    if old.folder != folder || !wanted.iter().any(|a| a.name == b.name) {
+                    if old.folder != folder || !wanted.iter().any(|a| a.name.to_lowercase() == b.name.to_lowercase()) {
                         stale.push((old_dir.join(&b.name), b.id.clone()));
                     }
                 }
@@ -423,8 +436,7 @@ impl FolderBackend {
             if !FS.is_file(&path) {
                 continue;
             }
-            let kept = self.inner.file(&id).ok().flatten().is_some_and(|f| FS.read(&path).is_ok_and(|d| d == f.data));
-            if !kept {
+            if !self.stored(&path, &id) {
                 log::warn!("{} is no longer attached but differs from the stored file: left in place", path.display());
                 continue;
             }
@@ -433,6 +445,11 @@ impl FolderBackend {
                 Err(e) => log::warn!("{}: {e}", path.display()),
             }
         }
+    }
+
+    /// Whether the file `path` holds the content the database keeps under `id`.
+    fn stored(&self, path: &Path, id: &str) -> bool {
+        self.inner.file(id).ok().flatten().is_some_and(|f| FS.read(path).is_ok_and(|d| d == f.data))
     }
 
     /// Writes the parts and catalogs of a change into their folders.
