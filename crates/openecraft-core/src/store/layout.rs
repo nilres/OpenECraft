@@ -682,13 +682,9 @@ impl ProjectFolder {
     /// `stop`: the read is part of a write of the cache that is to stop (a refresh,
     /// [`ProjectFolder::refresh_cache`]).
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
+        // A folder of an older version has another ID than its project: the project keeps its
+        // own, so that the GUIDs of exchange files written before stay.
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
-        // One ID for the folder and the project: the manifest's, which the working copies
-        // of the folder are recorded under (a project of an older version had its own). A
-        // project without one gets it when it is saved.
-        if !self.manifest.id.is_empty() && !loaded.project.info.id.is_empty() {
-            loaded.project.info.id.clone_from(&self.manifest.id);
-        }
         // The revisions whose records name their snapshots get their pages and projects.
         let (dir, fs) = (self.dir(), &*self.fs);
         snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files));

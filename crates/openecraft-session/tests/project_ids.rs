@@ -176,11 +176,14 @@ fn a_folder_and_its_project_have_one_id() {
     ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
     let manifest = manifest_in(&dir.join("plant"));
     assert_eq!(layout::project_key(&manifest).as_deref(), Some("project"), "the folder takes the project's ID");
-    // A folder of an older version had an ID of its own in its manifest: the project takes
-    // that one, which its working copies are recorded under.
+    // A folder of an older version has an ID of its own in its manifest: the project keeps
+    // its own ID, and the GUIDs of exchange files written before stay.
     let text = std::fs::read_to_string(&manifest).unwrap().replace("\"id\": \"project\"", "\"id\": \"folder\"");
     std::fs::write(&manifest, text).unwrap();
-    assert_eq!(open(&manifest).prj.info.id, "folder");
+    assert_eq!(layout::project_key(&manifest).as_deref(), Some("folder"));
+    let old = open(&manifest);
+    assert_eq!(old.prj.info.id, "project");
+    assert_eq!(old.prj.guid(7), prj.guid(7));
     // A project without an ID stays without one in its folder (as a project file of an
     // older version does) until it is saved as another file.
     ProjectFolder::create(&dir.join("new"), &Project::default()).unwrap();
