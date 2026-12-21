@@ -513,7 +513,7 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     let mut s = session();
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no tag column without a scheme");
-    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper" }], "missing": "delete" });
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper(value)" }], "missing": "delete" });
     run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
     let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
     assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(2), Some("erp")), "{done}");

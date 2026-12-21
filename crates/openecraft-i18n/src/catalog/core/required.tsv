@@ -520,6 +520,7 @@ Control transformer TC (GB)	Steuertransformator TC (GB)	Transformateur de comman
 Control valve	Stellventil	Vanne de régulation	Válvula de control
 Control voltage type	Steuerspannungsart	Type de tension de commande	Tipo de tensión de mando
 Conventional touch voltage limit UL (V)	Vereinbarte Grenze der Berührungsspannung UL (V)	Tension limite conventionnelle de contact UL (V)	Tensión límite convencional de contacto UL (V)
+Conversion of the column {}: {}	Umrechnung der Spalte {}: {}	Conversion de la colonne {} : {}	Conversión de la columna {}: {}
 Converted from file format {} to {}: {}	Von Dateiformat {} nach {} konvertiert: {}	Converti du format de fichier {} au format {} : {}	Convertido del formato de archivo {} al {}: {}
 Conveyor	Förderer	Convoyeur	Transportador
 Conveyors	Förderer	Convoyeurs	Transportadores
@@ -2957,7 +2958,6 @@ Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les 
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
 Unknown connection point attribute: {}	Unbekanntes Attribut eines Anschlusspunkts: {}	Attribut de point de connexion inconnu : {}	Atributo de punto de conexión desconocido: {}
-Unknown conversion: {}	Unbekannte Umrechnung: {}	Conversion inconnue : {}	Conversión desconocida: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} dans le format	Campo desconocido {} en el formato
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
