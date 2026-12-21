@@ -13,6 +13,8 @@ width); its texts, the cross references and the path numbers follow them.
 In the plot frame tab, **Path areas** › **Set one by one** turns the even columns
 and rows into areas whose edges and sizes can be changed and are shown over the
 preview; **Even** goes back to the grid.
+The check *Path areas of the plot frames* (`plot_frame_areas`) warns about areas that
+overlap, lie outside the border or have no width or height.
 
 ## Device-oriented engineering
 

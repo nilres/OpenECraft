@@ -7,6 +7,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::ext::Check;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
+use openecraft_core::model::frame::PlotFrame;
 use openecraft_core::netlist::{pin_designation, Netlist, PinRef};
 use openecraft_core::panel::{self, RoutedWire};
 use crate::reports::{fill_spot, loc_str};
@@ -104,6 +105,7 @@ pub fn builtin() -> Vec<Check> {
         ),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
+        Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
         Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
@@ -144,6 +146,40 @@ fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
 
 fn check_representation_types(found: &[(usize, u64, String, &'static str)]) -> Vec<Issue> {
     found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty).discriminated(*ty)).collect()
+}
+
+/// The plot frames of the project with path areas of their own, each with the first page that uses it.
+fn frames_with_areas(prj: &Project) -> Vec<(PlotFrame, Option<usize>)> {
+    let frames = prj.resolved_items("plot_frame", |s| s.plot_frame, |f| &f.name);
+    let used = |name: &str| (0..prj.pages.len()).find(|&pi| openecraft_core::frame::page_frame_name(prj, pi) == name);
+    frames.into_iter().filter(|f| !f.column_areas.is_empty() || !f.row_areas.is_empty()).map(|f| (f.clone(), used(&f.name))).collect()
+}
+
+/// Path areas of plot frames that overlap one another, lie outside the border or have no size.
+fn check_plot_frame_areas(frames: &[(PlotFrame, Option<usize>)]) -> Vec<Issue> {
+    const EPS: f32 = 0.01;
+    let mut v = Vec::new();
+    for (f, page) in frames {
+        let (name, target, b) = (openecraft_core::frame::display_name(&f.name), page.map(|pi| (pi, 0)), f.border());
+        for (columns, areas, (lo, hi)) in [(true, &f.column_areas, (b.min.x, b.max.x)), (false, &f.row_areas, (b.min.y, b.max.y))] {
+            let label = |i: usize| if columns { f.column_labels.label(i) } else { f.row_labels.label(i) };
+            for (i, &[at, size]) in areas.iter().enumerate() {
+                if size.is_nan() || size <= 0.0 {
+                    v.push(if columns { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: column {} has no width", name, label(i)) } else { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: row {} has no height", name, label(i)) });
+                    continue;
+                }
+                if at < lo - EPS || at + size > hi + EPS {
+                    v.push(if columns { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: column {} lies outside the border", name, label(i)) } else { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: row {} lies outside the border", name, label(i)) });
+                }
+                for (j, &[at2, size2]) in areas.iter().enumerate().skip(i + 1) {
+                    if size2 > 0.0 && at < at2 + size2 - EPS && at2 < at + size - EPS {
+                        v.push(if columns { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: columns {} and {} overlap", name, label(i), label(j)) } else { openecraft_core::issue!(Severity::Warning, target, "Plot frame {}: rows {} and {} overlap", name, label(i), label(j)) });
+                    }
+                }
+            }
+        }
+    }
+    v
 }
 
 /// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross

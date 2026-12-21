@@ -1217,3 +1217,32 @@ fn a_variant_that_is_its_own_base_is_reported() {
     prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
     assert_eq!(report(&prj), ["Part ZZ.A is a variant of itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B is a variant of itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
+
+/// Plan 4.7, PR 3: path areas that overlap, lie outside the border or have no size are reported, on the first page
+/// that uses the frame; the built-in frames and the examples have none.
+#[test]
+fn path_areas_of_a_plot_frame_that_overlap_lie_outside_or_have_no_size_are_reported() {
+    let check = builtin().into_iter().find(|c| c.name == "plot_frame_areas").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
+    for (key, prj) in projects() {
+        assert!(run(&prj).is_empty(), "{key}");
+    }
+    let mut prj = demo_project();
+    let mut frame = openecraft_core::frame::of_page(&prj, 1);
+    frame.name = "Free".into();
+    // The even grid written as areas is no finding.
+    frame.column_areas = (0..frame.column_count()).map(|i| { let (x, w) = frame.column_span(i); [x, w] }).collect();
+    frame.row_areas = (0..frame.row_count()).map(|i| { let (y, h) = frame.row_span(i); [y, h] }).collect();
+    openecraft_core::frame::set(&mut prj, frame.clone()).unwrap();
+    prj.pages[1].frame = "Free".into();
+    assert!(run(&prj).is_empty(), "{:?}", run(&prj));
+    let b = frame.border();
+    frame.column_areas[1][0] -= 5.0;
+    frame.column_areas[2][1] = 0.0;
+    frame.row_areas[0][0] = b.min.y - 10.0;
+    openecraft_core::frame::set(&mut prj, frame).unwrap();
+    let issues = run(&prj);
+    let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
+    assert_eq!(messages, ["Plot frame Free: columns 1 and 2 overlap", "Plot frame Free: column 3 has no width", "Plot frame Free: row A lies outside the border"], "{messages:?}");
+    assert!(issues.iter().all(|i| (i.severity, i.target) == (Severity::Warning, Some((1, 0)))), "{issues:?}");
+}
