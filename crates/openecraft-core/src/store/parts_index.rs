@@ -1,6 +1,7 @@
-//! The search index of the parts of a project folder (roadmap 3.10): `.cache/parts-index.json`,
-//! the number and the searched text (`Part::text_fields`, in lower case)
-//! of every library file of a part, with the file's stamp (`storage::stamps`).
+//! The search index of the parts of a project folder or a parts folder (roadmap 3.10):
+//! `.cache/parts-index.json`, the number, the searched text (`Part::text_fields`, in lower case)
+//! and a summary ([`Summary`]) of every library file of a part, with the file's stamp
+//! (`storage::stamps`). A parts folder opens from it and reads a part file when the part is used.
 //!
 //! - The index is a cache, never the project: it is rebuilt from the part files when it is
 //!   missing, damaged or of another format, version or list of searched fields; a file whose
@@ -23,7 +24,7 @@ use crate::fsys::FileSystem;
 use crate::storage::library;
 use crate::storage::stamps::{self, Listed, Stamp};
 use openecraft_parts::api::{PartQuery, SearchResult};
-use openecraft_parts::{Part, TEXT_FIELDS};
+use openecraft_parts::{FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
@@ -34,7 +35,7 @@ pub const FILE: &str = "parts-index.json";
 /// The format named by the header of the index.
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
-pub const VERSION: u32 = 2;
+pub const VERSION: u32 = 3;
 /// The `.gitignore` the cache folder gets, the one of the open cache: nothing of it goes into git.
 const IGNORE: &[u8] = cache::IGNORE_ALL;
 
@@ -47,11 +48,101 @@ pub struct Entry {
     pub number: String,
     /// The fields of [`Part::text_fields`] in lower case, one per line.
     pub text: String,
+    pub summary: Summary,
 }
 
 impl Entry {
     fn of(part: &Part, stamp: Stamp) -> Entry {
-        Entry { stamp: storable(stamp), number: part.number.clone(), text: text(part) }
+        Entry { stamp: storable(stamp), number: part.number.clone(), text: text(part), summary: Summary::of(part) }
+    }
+}
+
+/// What a part tree, its filter, the search, the update check of the data portal, the choice of
+/// accessories and the insert center read of a part ([`openecraft_parts::PartFilter`]), beside its number: a parts folder shows its parts from it without reading their files.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Summary {
+    pub type_number: String,
+    pub order_number: String,
+    pub manufacturer: String,
+    pub supplier: String,
+    pub description: String,
+    pub top_group: TopGroup,
+    pub group: String,
+    pub subgroup: String,
+    pub catalog: String,
+    pub accessory: bool,
+    /// [`Part::wall_mountable`].
+    pub wall: bool,
+    /// [`Part::floor_standing`].
+    pub floor: bool,
+    /// What the update check of the data portal compares.
+    pub revision: u64,
+    pub portal_id: String,
+    /// The main parts an accessory fits ([`openecraft_parts::accessory::fits`]).
+    pub fits: Vec<String>,
+    /// The function templates: whether the part is a device and its main function.
+    pub functions: Vec<FunctionTemplate>,
+    /// Of each EPLAN representation the key of its symbol and its PLC channel
+    /// ([`Part::has_eplan_representations`], the symbols of PLC cards).
+    pub representations: Vec<serde_json::Value>,
+}
+
+impl Summary {
+    pub fn of(part: &Part) -> Summary {
+        let p = part;
+        Summary {
+            type_number: p.type_number.clone(),
+            order_number: p.order_number.clone(),
+            manufacturer: p.manufacturer.clone(),
+            supplier: p.supplier.clone(),
+            description: p.description.clone(),
+            top_group: p.top_group,
+            group: p.group.clone(),
+            subgroup: p.subgroup.clone(),
+            catalog: p.catalog.clone(),
+            accessory: p.accessory,
+            wall: part.wall_mountable(),
+            floor: part.floor_standing(),
+            revision: p.revision,
+            portal_id: p.portal_id.clone(),
+            fits: p.fits.clone(),
+            functions: p.functions.clone(),
+            representations: p
+                .eplan_variants
+                .iter()
+                .filter(|v| v["symbol"].is_object())
+                .map(|v| serde_json::json!({ "symbol": { "key": v["symbol"]["key"], "plc_channel": v["symbol"]["plc_channel"] } }))
+                .collect(),
+        }
+    }
+
+    /// The part `number` as far as the summary knows it: the fields of the summary, the rest
+    /// empty.
+    pub fn part(&self, number: &str) -> Part {
+        let s = self.clone();
+        let mut part = Part {
+            number: number.to_string(),
+            type_number: s.type_number,
+            order_number: s.order_number,
+            manufacturer: s.manufacturer,
+            supplier: s.supplier,
+            description: s.description,
+            top_group: s.top_group,
+            group: s.group,
+            subgroup: s.subgroup,
+            catalog: s.catalog,
+            accessory: s.accessory,
+            revision: s.revision,
+            portal_id: s.portal_id,
+            fits: s.fits,
+            functions: s.functions,
+            eplan_variants: s.representations.into_iter().map(Shared::new).collect(),
+            ..Default::default()
+        };
+        part.mounting_data.wall_mount = s.wall;
+        part.mounting_data.floor_mount = s.floor;
+        part
     }
 }
 
@@ -209,6 +300,12 @@ impl Narrowing {
 /// the index is a link, or `.cache/` cannot be written. Never fails otherwise: what cannot be
 /// read is left out.
 pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
+    open_in(fs, dir, &library::part_dir())
+}
+
+/// [`open`] for the part files below `part_dir` of `dir` (`library/general/part/` of a project
+/// folder, `parts/` of a parts folder), the 3D models beside them left out.
+pub fn open_in(fs: &dyn FileSystem, dir: &Path, part_dir: &str) -> Option<(PartsIndex, Refresh)> {
     let cache = dir.join(CACHE);
     let path = cache.join(FILE);
     if fs.link_target(&cache).is_some() || fs.link_target(&path).is_some() {
@@ -225,11 +322,10 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
     let known = fs.read(&path).ok().and_then(|bytes| PartsIndex::decode(&bytes));
     let mut refresh = Refresh { rebuilt: known.is_none(), ..Default::default() };
     let known = known.unwrap_or_default();
-    let part_dir = library::part_dir();
-    let listed: Vec<Listed> = walk_listed(fs, &dir.join(&part_dir))
+    let listed: Vec<Listed> = walk_listed(fs, &dir.join(part_dir))
         .into_iter()
         .map(|(path, stat)| Listed { name: rel_path(dir, &path), path, stat })
-        .filter(|file| file.name.starts_with(part_dir.as_str()) && file.name.ends_with(".json"))
+        .filter(|file| file.name.starts_with(part_dir) && file.name.ends_with(".json") && !file.name.ends_with(".mesh.json"))
         .collect();
     let resolution = stamps::resolution(listed.iter().map(|file| &file.stat));
     let mut index = PartsIndex::default();

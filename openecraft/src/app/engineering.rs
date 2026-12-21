@@ -734,7 +734,7 @@ impl App {
         let material = marking::material(&markers);
         let mut choices: Vec<(String, String)> = self
             .parts_db
-            .parts
+            .summaries()
             .iter()
             .chain(parts::catalog())
             .filter(|p| p.group == "Marking")

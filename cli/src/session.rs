@@ -811,11 +811,14 @@ impl Session {
         manifest.parent().map(Path::to_path_buf)
     }
 
-    /// What the check of the history of the open project folder finds
-    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    /// What the check of the history of the open project folder finds: the library items
+    /// (`LibraryHistory::check`) and the segments of its history that fail their hash chain (`journal_history::check`).
     pub fn history_check(&self) -> Vec<String> {
-        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
-        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
+        let (Some(history), Some(prj), Some(dir)) = (self.library_history(), self.project.as_ref(), self.folder()) else { return Vec::new() };
+        let mut notes = openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default();
+        let broken = openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, &dir);
+        notes.extend(broken.iter().map(|b| tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", b.segment())));
+        notes
     }
 
     /// Adds a warning to the answer of the tool that runs.

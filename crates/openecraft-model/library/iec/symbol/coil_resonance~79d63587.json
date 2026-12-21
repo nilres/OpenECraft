@@ -1,0 +1,120 @@
+{
+  "id": "befb5cb5826c712026a398361d7c3538",
+  "name": "Relay coil, resonant",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "coil_resonance",
+  "item": {
+    "name": "Relay coil, resonant",
+    "key": "coil_resonance",
+    "library": "",
+    "letter": "K",
+    "class": "relay",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": -2},
+            {"x": -3, "y": -2},
+            {"x": -3, "y": 2},
+            {"x": -6, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5.2, "y": -1.4},
+          "b": {"x": -5.2, "y": 0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.8, "y": -1.4},
+          "b": {"x": -3.8, "y": 0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3.8, "y": 0.4},
+            {"x": -3.823852, "y": 0.5811733},
+            {"x": -3.8937821, "y": 0.75},
+            {"x": -4.0050254, "y": 0.8949747},
+            {"x": -4.15, "y": 1.0062178},
+            {"x": -4.3188267, "y": 1.076148},
+            {"x": -4.5, "y": 1.1},
+            {"x": -4.6811733, "y": 1.076148},
+            {"x": -4.85, "y": 1.0062177},
+            {"x": -4.9949746, "y": 0.8949747},
+            {"x": -5.106218, "y": 0.75},
+            {"x": -5.176148, "y": 0.5811734},
+            {"x": -5.2, "y": 0.39999995}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4.5, "y": 1.1},
+          "b": {"x": -4.5, "y": 2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

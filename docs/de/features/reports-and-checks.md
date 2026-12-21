@@ -316,7 +316,7 @@ Umfang: `pages`, `structure` (die Seiten eines Strukturknotens wie `=A1+L1` oder
 (Objekte), `entire_project` (das ganze Projekt unabhängig vom Umfang), `completed_only` (nur die
 akzeptierten Meldungen: die noch gefundenen bleiben, die nicht mehr gefundenen des Umfangs
 stehen unter `resolved`) und `scheme` (ein Prüfschema des Projekts nach Name oder ID, eine Prüfschemadatei oder ihr JSON,
-nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen).
+nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen), dazu `fail_on` (`error` oder `warning`: das Werkzeug scheitert, wenn eine Meldung dieses oder eines höheren Schweregrads offen ist, mit dem Ergebnis als JSON in der letzten Zeile, für Skripte und CI).
 Eine lokale Prüfung mit einem Einstieg für einige Seiten (`readability`) wird nur für die Seiten
 des Umfangs berechnet; jede andere Prüfung läuft ganz und behält ihre Meldungen auf den Seiten
 oder Objekten des Umfangs, eine Meldung ohne Seite gehört also nur zu einem Lauf über das ganze

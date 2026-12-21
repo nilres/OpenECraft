@@ -62,6 +62,7 @@ pub static TOOLS: &[Tool] = &[
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
             optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
+            optional("fail_on", Kind::Str, tr_const!("error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -546,7 +547,23 @@ fn in_structure_node(page: &structure::Dt, node: &str) -> bool {
 }
 
 fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let prj = need(prj)?;
+    let fail_on = match a.str("fail_on").map(str::trim).filter(|s| !s.is_empty()) {
+        None => None,
+        Some("error") => Some(false),
+        Some("warning") => Some(true),
+        Some(other) => return Err(tr_fmt!("Unknown severity {}: give error or warning", other)),
+    };
+    let v = check_scheme(plugins, need(prj)?, a, files)?;
+    let count = |key: &str| v[key].as_u64().unwrap_or(0);
+    let (errors, warnings) = (count("errors"), count("warnings"));
+    match fail_on {
+        Some(with_warnings) if errors > 0 || (with_warnings && warnings > 0) => Err(format!("{}\n{v}", tr_fmt!("The check found {} errors and {} warnings", errors, warnings))),
+        _ => Ok(v),
+    }
+}
+
+/// [`check`] without `fail_on`.
+fn check_scheme(plugins: &Plugins, prj: &mut Project, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let run = check_run_of(prj, a)?;
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));

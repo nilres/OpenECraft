@@ -299,7 +299,7 @@ alcance: `pages`, `structure` (las páginas de un nodo de estructura como `=A1+L
 los mensajes aceptados: los que se siguen encontrando quedan, los del alcance que ya no se
 encuentran se listan en `resolved`) y `scheme` (un esquema de comprobación del proyecto por su nombre o ID, un archivo de esquema de
 comprobación o su JSON, solo para esta ejecución: dos esquemas de un proyecto dan sus propios
-mensajes para el mismo proyecto). Una comprobación local con una entrada para algunas páginas
+mensajes para el mismo proyecto), además de `fail_on` (`error` o `warning`: la herramienta falla cuando hay un mensaje abierto de esa gravedad o de una mayor, con el resultado como JSON en la última línea, para scripts y CI). Una comprobación local con una entrada para algunas páginas
 (`readability`) solo se calcula para las páginas del alcance; cualquier otra comprobación se
 ejecuta entera y guarda sus mensajes en las páginas u objetos del alcance, así que un mensaje
 sin página solo forma parte de una comprobación de todo el proyecto.

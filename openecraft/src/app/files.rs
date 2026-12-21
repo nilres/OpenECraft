@@ -557,7 +557,7 @@ impl App {
             },
             None => {
                 let before = self.parts_db.reset();
-                self.notify(ctx, tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, self.parts_db.parts.len()));
+                self.notify(ctx, tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, self.parts_db.len()));
             }
         }
     }
@@ -1507,7 +1507,7 @@ impl App {
             Ok(list) => {
                 let merged = if merge {
                     let shipped: Vec<parts::Part> = parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
-                    parts::merge::merge_imported(list, self.parts_db.parts.iter().chain(&shipped))
+                    parts::merge::merge_imported(list, self.parts_db.iter().chain(&shipped))
                 } else {
                     parts::merge::Merged { parts: list, ..Default::default() }
                 };
