@@ -1192,6 +1192,18 @@ fn an_assembly_that_contains_itself_is_reported() {
     assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
 }
 
+/// Roadmap 2.22: a variant contains the components of its base.
+#[test]
+fn an_assembly_that_contains_itself_through_the_base_of_a_variant_is_reported() {
+    use openecraft_core::parts::{Component, Part};
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.C", "ZZ.A"), Part { number: "ZZ.B".into(), variant_of: "ZZ.C".into(), ..Default::default() }]);
+    assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
+}
+
 /// Roadmap 2.22 PR 5: every part on the way of a variant that is its own base is reported.
 #[test]
 fn a_variant_that_is_its_own_base_is_reported() {

@@ -468,6 +468,7 @@ Choose file…	Выбрать файл…
 Choose image…	Выбрать изображение…
 Choose pages	Выбрать листы
 Choose the building.	Выберите здание.
+Choose the symbol to draw instead	Выберите символ, который будет нарисован вместо него
 Chooses the pages whose structure starts with this	Выбирает листы, структура которых начинается с этого
 Circle	Окружность
 Circuits of a generic manifold	Контуры типового распределителя
@@ -3741,6 +3742,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} из {} проводов
 {} of {} wires assigned to cores of {}	{} из {} проводов назначены жилам {}
 {} of {} wires numbered	Пронумеровано проводов: {} из {}
+{} on generated pages were left as they are	На создаваемых листах оставлено без изменений: {}
 {} on released pages were left as they are	На выпущенных листах оставлено без изменений: {}
 {} on {}	{} на {}
 {} options switched	Переключено опций: {}

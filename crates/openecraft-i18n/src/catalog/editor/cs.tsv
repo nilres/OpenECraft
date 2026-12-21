@@ -468,6 +468,7 @@ Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
 Choose pages	Vybrat stránky
 Choose the building.	Vyberte budovu.
+Choose the symbol to draw instead	Vyberte symbol, který se nakreslí místo něj
 Chooses the pages whose structure starts with this	Vybere stránky, jejichž struktura tímto začíná
 Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
@@ -3742,6 +3743,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} z {} vodičů
 {} of {} wires assigned to cores of {}	{} z {} vodičů přiřazeno k žílám {}
 {} of {} wires numbered	Očíslováno {} z {} vodičů
+{} on generated pages were left as they are	{} na vytvořených stránkách zůstalo beze změny
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} options switched	Přepnuto {} voleb

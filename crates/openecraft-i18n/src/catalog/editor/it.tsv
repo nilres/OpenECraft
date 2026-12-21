@@ -468,6 +468,7 @@ Choose file…	Scegli file…
 Choose image…	Scegli immagine…
 Choose pages	Scegli pagine
 Choose the building.	Scegliere l'edificio.
+Choose the symbol to draw instead	Scegliere il simbolo da disegnare al suo posto
 Chooses the pages whose structure starts with this	Sceglie le pagine la cui struttura inizia con questo
 Circle	Cerchio
 Circuits of a generic manifold	Circuiti di un collettore generico
@@ -3742,6 +3743,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} di {} conduttori
 {} of {} wires assigned to cores of {}	{} di {} conduttori assegnati alle anime di {}
 {} of {} wires numbered	{} di {} conduttori numerati
+{} on generated pages were left as they are	{} su pagine generate sono stati lasciati invariati
 {} on released pages were left as they are	{} su pagine rilasciate sono stati lasciati invariati
 {} on {}	{} su {}
 {} options switched	{} opzioni commutate

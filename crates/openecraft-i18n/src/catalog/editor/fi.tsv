@@ -620,6 +620,7 @@ Choose folder…	Valitse kansio…
 Choose image…	Valitse kuva…
 Choose pages	Valitse sivut
 Choose the building.	Valitse rakennus.
+Choose the symbol to draw instead	Valitse symboli, joka piirretään tilalle
 Choose the symbol to draw instead. A double click replaces at once.	Valitse tilalle piirrettävä symboli. Kaksoisnapsautus korvaa heti.
 Chooses the pages whose structure starts with this	Valitsee sivut, joiden rakenne alkaa tällä
 Chosen: the item is removed from the project, as in the source	Valittu: kohde poistetaan projektista lähteen mukaisesti
@@ -4725,6 +4726,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} wires	{}/{} johtoa
 {} of {} wires assigned to cores of {}	{}/{} johtoa määritetty kaapelin {} johtimille
 {} of {} wires numbered	{}/{} johtoa numeroitu
+{} on generated pages were left as they are	{} luoduilla sivuilla jätettiin ennalleen
 {} on pages locked by other users were left as they are	{} muiden käyttäjien lukitsemilla sivuilla jätettiin ennalleen
 {} on released pages were left as they are	{} vapautetuilla sivuilla jätettiin ennalleen
 {} on {}	{} palvelimella {}
