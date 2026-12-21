@@ -4714,6 +4714,25 @@ fn block_values_follow_a_language_change_without_an_edit() {
     assert_eq!(s.block_values_computed(), 2);
 }
 
+/// A block property that shows a setting of this computer follows a change of the setting with no edit of the
+/// project, as the reports do (review of #1371).
+#[test]
+fn block_values_follow_a_setting_of_this_computer_without_an_edit() {
+    use openecraft_core::properties::{define, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let mut prj = Project::default();
+    define(&mut prj, PropDef { key: "user.steps".into(), name: "user.steps".into(), class: ObjectClass::Device, group: Group::User, format: FormatDef { text: "project.undo_steps".into(), ..Default::default() }, ..Default::default() }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    let s = Session::new(prj, None);
+    let with = |steps: &str| with_levels(Levels { user: [(UNDO_STEPS.to_string(), steps.to_string())].into(), ..Default::default() }, || s.values().get(&k1, "user.steps"));
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with("4322"), "4322");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
 /// Roadmap 2.7 PR 7: the session keeps the values of block properties over edits, undo and redo, and computes
 /// again only those whose reads changed.
 #[test]

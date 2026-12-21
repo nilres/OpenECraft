@@ -253,8 +253,9 @@ pub struct Session {
     index_rev: u64,
     /// The values of the block properties kept between edits.
     block_values: std::cell::RefCell<openecraft_core::block_format::queries::BlockValues>,
-    /// The generation of the project the block values were synced at.
-    block_values_gen: std::cell::Cell<Option<u64>>,
+    /// The generation of the project and the stamp of the settings of this computer the block
+    /// values were synced at.
+    block_values_gen: std::cell::Cell<Option<(u64, u64)>>,
     /// The views asked for, kept to be updated when asked again ([`Session::view`]).
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
@@ -2806,10 +2807,11 @@ impl Session {
     }
 
     /// The values of the project as the front ends read them: block properties kept between
-    /// edits ([`Session::block_value`]), synced with the project first.
+    /// edits ([`Session::block_value`]), synced with the project first and when a setting of this
+    /// computer changed, which a format may show (`settings::stamp`, as the reports).
     /// A changed language is seen by `BlockValues::get` itself.
     pub fn values(&self) -> openecraft_core::block_format::queries::Reader<'_> {
-        let generation = self.prj.generation();
+        let generation = (self.prj.generation(), openecraft_core::settings::stamp());
         if self.block_values_gen.get() != Some(generation) {
             if let Ok(mut values) = self.block_values.try_borrow_mut() {
                 values.sync(&self.prj);
