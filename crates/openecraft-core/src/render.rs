@@ -854,7 +854,7 @@ pub fn draw_prims(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink) {
 }
 
 /// The text of a field; the tag fields parse the stored tag and show it in `notation`.
-fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
+pub fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
     let show = |t: &str| notation.map_or_else(|| t.to_owned(), |n| n.show(t));
     match kind {
         FieldKind::Label => s.label.clone(),
