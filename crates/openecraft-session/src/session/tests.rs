@@ -4714,6 +4714,7 @@ fn block_values_follow_a_language_change_without_an_edit() {
     assert_eq!(s.block_values_computed(), 2);
 }
 
+/// Block values follow edits, undo and redo of the session, and an edit computes
 /// again only those whose reads changed.
 #[test]
 fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() {
