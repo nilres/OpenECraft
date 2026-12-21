@@ -369,6 +369,10 @@ fn builtin_property_ids_never_change() {
 
 #[test]
 fn property_ids_are_written_client_dot_counter_and_old_numbers_keep_their_meaning() {
+    let last = (1u64 << 47) - 1;
+    for (id, text) in [(PropId(0), "0.0".to_string()), (PropId(12), "0.12".into()), (PropId::make(u16::MAX, last), format!("{}.{last}", u16::MAX))] {
+        assert_eq!((id.to_string(), serde_json::to_string(&id).unwrap()), (text.clone(), format!("\"{text}\"")));
+    }
     let (builtin, own, other) = (PropId(12), PropId::make(0, PropId::FIRST_CUSTOM + 3), PropId::make(5, PropId::FIRST_CUSTOM));
     assert_eq!(serde_json::to_value([builtin, own, other]).unwrap(), serde_json::json!(["0.12", "0.65539", "5.65536"]));
     assert_eq!(serde_json::from_value::<Vec<PropId>>(serde_json::json!(["0.12", "0.65539", "5.65536"])).unwrap(), vec![builtin, own, other]);
