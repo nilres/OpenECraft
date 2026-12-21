@@ -66,7 +66,7 @@ fn shipped_symbols_only_use_characters_of_the_bundled_fonts() {
     let font = FontId::new(14.0, FontFamily::Proportional);
     let mut missing: BTreeMap<char, String> = BTreeMap::new();
     let mut seen = String::new();
-    let drawings = symbols::library().iter().flat_map(|d| symbols::standards_of(d.key).into_iter().filter_map(move |s| symbols::drawing(s, d.key)).map(|(s, def)| (s, def)).chain(std::iter::once(("", d))));
+    let drawings = symbols::library().iter().flat_map(|d| symbols::standards_of(d.key).into_iter().filter_map(move |s| symbols::drawing(s, d.key)).chain(std::iter::once(("", d))));
     for (standard, def) in drawings {
         // Debug writes every text of the symbol and keeps its printable characters.
         for c in format!("{def:?}").chars().filter(|c| !c.is_ascii() && !c.is_whitespace()) {
