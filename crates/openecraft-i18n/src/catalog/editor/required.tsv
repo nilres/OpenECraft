@@ -90,6 +90,7 @@
 3D macro	3D-Makro	Macro 3D	Macro 3D
 3D macro {} inserted	3D-Makro {} eingefügt	Macro 3D {} insérée	Macro 3D {} insertada
 3D macro {} saved	3D-Makro {} gespeichert	Macro 3D {} enregistrée	Macro 3D {} guardada
+3D macro {} saved, {} placements updated in {}	3D-Makro {} gespeichert, {} Platzierungen in {} aktualisiert	Macro 3D {} enregistrée, {} placements mis à jour dans {}	Macro 3D {} guardada, {} colocaciones actualizadas en {}
 3D topology	3D-Topologie	Topologie 3D	Topología 3D
 3D view in new window	3D-Ansicht in neuem Programmfenster	Vue 3D dans une nouvelle fenêtre	Vista 3D en una ventana nueva
 4. Draw wires with the wire tool ({}); they end on connection points. Potentials and interruption points name the nets across pages.	4. Verbindungen mit dem Verbindungswerkzeug ({}) zeichnen; sie enden an Anschlusspunkten. Potenziale und Unterbrechungsstellen benennen die Netze seitenübergreifend.	4. Tracez des fils avec l'outil fil ({}) ; ils se terminent sur les points de connexion. Les potentiels et les points d'interruption nomment les réseaux entre les pages.	4. Dibuje conductores con la herramienta de conductor ({}); terminan en los puntos de conexión. Los potenciales y los puntos de interrupción nombran las redes entre páginas.
@@ -207,6 +208,7 @@ Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
 Add an AI service	KI-Dienst hinzufügen	Ajouter un service IA	Añadir un servicio de IA
+Add column	Spalte hinzufügen	Ajouter une colonne	Añadir columna
 Add control point	Stützpunkt hinzufügen	Ajouter un point de passage	Añadir punto de paso
 Add default property	Standardeigenschaft hinzufügen	Ajouter une propriété par défaut	Añadir propiedad predeterminada
 Add dimension	Bemaßung hinzufügen	Ajouter une cote	Añadir cota
@@ -423,6 +425,7 @@ Back	Zurück	Retour	Atrás
 Back to a rectangle of the room's width and depth	Zurück zu einem Rechteck aus Breite und Tiefe des Raums	Revenir à un rectangle de la largeur et de la profondeur de la salle	Volver a un rectángulo del ancho y la profundidad de la sala
 Back to its automatic place	Zurück an seinen automatischen Platz	Retour à son emplacement automatique	Volver a su posición automática
 Back to main window	Zurück ins Hauptfenster	Retour dans la fenêtre principale	Volver a la ventana principal
+Back to the even columns and rows	Zurück zu gleichmäßigen Spalten und Zeilen	Revenir aux colonnes et lignes régulières	Volver a columnas y filas uniformes
 Back to the project (Esc)	Zurück zum Projekt (Esc)	Retour au projet (Échap)	Volver al proyecto (Esc)
 Back to the workspace (Esc)	Zurück zum Arbeitsbereich (Esc)	Retour à l'espace de travail (Échap)	Volver al espacio de trabajo (Esc)
 Back to what the part of the window says, or to the usual values	Zurück auf das, was der Artikel des Fensters angibt, oder auf die üblichen Werte	Revenir à ce qu'indique l'article de la fenêtre, ou aux valeurs habituelles	Volver a lo que indica el artículo de la ventana, o a los valores habituales
@@ -636,6 +639,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Claude subscription (Claude Code)	Claude-Abo (Claude Code)	Abonnement Claude (Claude Code)	Suscripción de Claude (Claude Code)
 Clear	Leeren	Effacer	Borrar
 Clear the search	Suche leeren	Effacer la recherche	Borrar la búsqueda
+Clear the value for the project	Wert des Projekts entfernen	Effacer la valeur du projet	Borrar el valor del proyecto
 Clearance	Abstand	Distance	Distancia
 Clearance (mm)	Abstand (mm)	Dégagement (mm)	Separación (mm)
 Click	Klicken	Clic	Clic
@@ -768,6 +772,7 @@ Columns / rows	Spalten / Zeilen	Colonnes / lignes	Columnas / filas
 Columns not imported: {}	Nicht importierte Spalten: {}	Colonnes non importées : {}	Columnas no importadas: {}
 Columns × rows	Spalten × Zeilen	Colonnes × lignes	Columnas × filas
 Columns, filter, sort order and rows of the report pages	Spalten, Filter, Sortierung und Zeilen der Auswertungsseiten	Colonnes, filtre, tri et lignes des pages de rapport	Columnas, filtro, orden y filas de las páginas de informe
+Columns: left edge / width (mm)	Spalten: linke Kante / Breite (mm)	Colonnes : bord gauche / largeur (mm)	Columnas: borde izquierdo / ancho (mm)
 Columns: {}	Spalten: {}	Colonnes : {}	Columnas: {}
 Comma	Komma	Virgule	Coma
 Command	Befehl	Commande	Comando
@@ -1304,6 +1309,8 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Estimated along the installation zones: not all connections are routed in 3D yet	Entlang der Installationszonen geschätzt: noch nicht alle Verbindungen sind in 3D verlegt	Estimée le long des zones d'installation : toutes les connexions ne sont pas encore tracées en 3D	Estimada a lo largo de las zonas de instalación: todavía no todas las conexiones están trazadas en 3D
 Estimated from the luminous flux of its part	Aus dem Lichtstrom ihres Artikels geschätzt	Estimée à partir du flux lumineux de son article	Estimada a partir del flujo luminoso de su artículo
 Estimated steps	Geschätzte Schritte	Étapes estimées	Pasos estimados
+Even	Gleichmäßig	Régulier	Uniforme
+Even columns and rows	Gleichmäßige Spalten und Zeilen	Colonnes et lignes régulières	Columnas y filas uniformes
 Evenness	Größte zu kleinste	Plus grand sur plus petit	Mayor entre menor
 Every change of the assistant is an undo step of its own	Jede Änderung des Assistenten ist ein eigener Rückgängig-Schritt	Chaque modification de l'assistant est une étape d'annulation à part	Cada cambio del asistente es un paso de deshacer propio
 Every command of the editor and of the plugins by name	Jeder Befehl des Editors und der Plugins nach Namen	Toutes les commandes de l'éditeur et des plugins par leur nom	Todos los comandos del editor y de los plugins por nombre
@@ -2656,6 +2663,9 @@ Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path	Pfad	Chemin	Ruta
+Path areas	Pfadbereiche	Zones de chemin	Áreas de ruta
+Path areas with their own position and size, e.g. for a freely drawn frame	Pfadbereiche mit eigener Lage und Größe, z. B. für einen frei gezeichneten Rahmen	Zones de chemin avec leur propre position et taille, p. ex. pour un cadre dessiné librement	Áreas de ruta con posición y tamaño propios, p. ej. para un marco dibujado libremente
+Path areas: {} columns, {} rows	Pfadbereiche: {} Spalten, {} Zeilen	Zones de chemin : {} colonnes, {} lignes	Áreas de ruta: {} columnas, {} filas
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Weg für Kabel, Schläuche oder Drähte über der Platte: Eckpunkte klicken, Doppelklick oder Enter zum Abschließen	Chemin pour câbles, tuyaux ou fils au-dessus de la plaque : cliquer les angles, double-clic ou Entrée pour terminer	Ruta para mangueras, tubos o cables sobre la placa: haga clic en las esquinas, doble clic o Intro para terminar
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
@@ -3158,6 +3168,7 @@ Rows of tables behind each other	Reihen von Modultischen hintereinander	Rangées
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Reihen geneigter Modultische auf Pfosten vor dem, was in der Anlage steht, nach vorn ausgerichtet; an ihren Platz verschieben	Rangées de tables inclinées sur pieux devant ce qui se trouve dans l'installation, orientées vers l'avant ; déplacez-le à sa place	Filas de mesas inclinadas sobre postes delante de lo que hay en la instalación, orientadas hacia delante; muévalo a su sitio
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Zeilen auf freigegebenen Seiten können nicht geändert werden. Ein Zeilenumbruch in einem Text wird als \\n geschrieben.	Les lignes sur des pages validées ne peuvent pas être modifiées. Un saut de ligne dans un texte s'écrit \\n.	Las filas en páginas liberadas no se pueden cambiar. Un salto de línea en un texto se escribe como \\n.
 Rows per page	Zeilen pro Seite	Lignes par page	Filas por página
+Rows: top edge / height (mm)	Zeilen: obere Kante / Höhe (mm)	Lignes : bord supérieur / hauteur (mm)	Filas: borde superior / alto (mm)
 Rule libraries	Regelbibliotheken	Bibliothèques de règles	Bibliotecas de reglas
 Rule set {}	Regelwerk {}	Jeu de règles {}	Conjunto de reglas {}
 Rule sets and verification	Regelwerke und Prüfung	Jeux de règles et vérification	Conjuntos de reglas y verificación
@@ -3331,8 +3342,10 @@ Service space in front	Serviceraum davor	Espace de service devant	Espacio de ser
 Set base point	Basispunkt setzen	Définir le point de base	Fijar punto base
 Set by hand	Von Hand setzen	Régler à la main	Fijar a mano
 Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para el proyecto
+Set one by one	Einzeln festlegen	Définir un par un	Definir uno por uno
 Set scale	Maßstab setzen	Définir l'échelle	Fijar escala
 Set the cable lengths to the planned cut lengths	Kabellängen auf die geplanten Schnittlängen setzen	Régler les longueurs de câble sur les longueurs de coupe prévues	Fijar las longitudes de cable en las longitudes de corte planificadas
+Set this value for the whole project	Diesen Wert für das ganze Projekt setzen	Définir cette valeur pour tout le projet	Fijar este valor para todo el proyecto
 Set value	Wert setzen	Définir la valeur	Establecer valor
 Sets every choice back to what the sync proposes	Setzt jede Wahl auf den Vorschlag des Abgleichs zurück	Remet chaque choix à ce que la synchronisation propose	Restablece cada elección a lo que propone la sincronización
 Sets the aspects of the pages and adds the template's identifiers	Setzt die Aspekte der Seiten und fügt die Kennzeichen der Vorlage hinzu	Définit les aspects des pages et ajoute les identificateurs du modèle	Establece los aspectos de las páginas y añade los identificadores de la plantilla
@@ -3710,6 +3723,7 @@ The address of the service must start with https:// or http://	Die Adresse des D
 The agent programs of subscriptions run only in the desktop app.	Die Agentenprogramme von Abos laufen nur in der Desktop-App.	Les programmes d'agent des abonnements ne fonctionnent que dans l'application de bureau.	Los programas de agente de las suscripciones solo funcionan en la aplicación de escritorio.
 The answer reached its length limit.	Die Antwort hat ihre Längengrenze erreicht.	La réponse a atteint sa longueur maximale.	La respuesta alcanzó su límite de longitud.
 The aspect ratio is kept.	Das Seitenverhältnis bleibt erhalten.	Les proportions sont conservées.	Se mantiene la relación de aspecto.
+The assemblies inserted from a 3D macro the sync changes take its new items, in the same undo step	Die aus einem 3D-Makro eingefügten Baugruppen, das der Abgleich ändert, übernehmen seine neuen Elemente, im selben Rückgängig-Schritt	Les ensembles insérés à partir d'une macro 3D que la synchronisation modifie prennent ses nouveaux éléments, dans la même étape d'annulation	Los conjuntos insertados a partir de una macro 3D que cambia la sincronización toman sus nuevos elementos, en el mismo paso de deshacer
 The assistant may change the project; you allow each change	Der Assistent darf das Projekt ändern; Sie erlauben jede Änderung	L'assistant peut modifier le projet ; vous autorisez chaque modification	El asistente puede cambiar el proyecto; usted permite cada cambio
 The assistant reads the project and answers; it changes nothing	Der Assistent liest das Projekt und antwortet; er ändert nichts	L'assistant lit le projet et répond ; il ne modifie rien	El asistente lee el proyecto y responde; no cambia nada
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Der Assistent sendet Ihre Anfragen, was dazu mitgeht (Seite, Auswahl, Meldungen der Prüfung) und die Ergebnisse seiner Werkzeuge an den gewählten KI-Dienst. Dessen Bedingungen bestimmen, was damit geschieht.	L'assistant envoie vos requêtes, ce qui les accompagne (page, sélection, messages du contrôle) et les résultats de ses outils au service IA choisi. Ses conditions décident de ce qu'il en advient.	El asistente envía sus solicitudes, lo que las acompaña (página, selección, mensajes de la comprobación) y los resultados de sus herramientas al servicio de IA elegido. Sus condiciones deciden qué ocurre con ellos.
@@ -4143,7 +4157,9 @@ Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquem
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
 Update every placement of this macro	Jede Platzierung dieses Makros aktualisieren	Mettre à jour chaque placement de cette macro	Actualizar cada colocación de esta macro
+Update its {} placements	Seine {} Platzierungen aktualisieren	Mettre à jour ses {} placements	Actualizar sus {} colocaciones
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
+Update placed 3D macros	Platzierte 3D-Makros aktualisieren	Mettre à jour les macros 3D placées	Actualizar las macros 3D colocadas
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
 Updates	Updates	Mises à jour	Actualizaciones
@@ -4677,6 +4693,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} items, {} %	{} Elemente, {} %	{} éléments, {} %	{} elementos, {} %
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.
 {} library items synchronized	{} Bibliothekselemente abgeglichen	{} éléments de bibliothèque synchronisés	{} elementos de biblioteca sincronizados
+{} library items taken from the master library the project follows	{} Bibliothekselemente aus der Stammbibliothek übernommen, der das Projekt folgt	{} éléments de bibliothèque repris de la bibliothèque maître que suit le projet	{} elementos de biblioteca tomados de la biblioteca maestra que sigue el proyecto
 {} links created, {} function texts copied	{} Verknüpfungen erstellt, {} Funktionstexte übernommen	{} liens créés, {} textes de fonction copiés	{} vínculos creados, {} textos de función copiados
 {} lm	{} lm	{} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, eine Notleuchte: dunkel, solange das Netz da ist	{} lm, un bloc de secours : éteint tant que le secteur est présent	{} lm, una luminaria de emergencia: apagada mientras hay red

@@ -122,3 +122,55 @@ fn bench_pick() {
     println!("200000 boxes: build {build:?}, pick {pick:?} mean / {worst:?} worst (brute force {brute_time:?}), cull {cull:?}");
     assert!(worst.as_micros() < 1000, "picking takes {worst:?}");
 }
+
+#[test]
+fn overlapping_boxes_equal_brute_force() {
+    let mut rng = Rng(11);
+    let boxes = scene(&mut rng, 3000, 20_000.0);
+    let bvh = Bvh::build(&boxes);
+    let mut out = Vec::new();
+    for _ in 0..300 {
+        let lo = rng.v3(20_000.0);
+        let query = (lo, [lo[0] + rng.next() * 900.0, lo[1] + rng.next() * 900.0, lo[2] + rng.next() * 900.0]);
+        bvh.overlapping(&query, &mut out);
+        let expect: Vec<usize> = (0..boxes.len()).filter(|&i| (0..3).all(|k| boxes[i].0[k] <= query.1[k] && boxes[i].1[k] >= query.0[k])).collect();
+        assert_eq!(out, expect);
+    }
+    // A box touching the query only at a face counts.
+    let touching = Bvh::build(&[([0.0; 3], [1.0; 3]), ([2.0, 0.0, 0.0], [3.0, 1.0, 1.0])]);
+    touching.overlapping(&([1.0, 0.5, 0.5], [1.5, 0.5, 0.5]), &mut out);
+    assert_eq!(out, vec![0]);
+    Bvh::default().overlapping(&([0.0; 3], [1.0; 3]), &mut out);
+    assert!(out.is_empty());
+}
+
+#[test]
+fn ray_each_visits_what_the_ray_enters_before_the_limit() {
+    let mut rng = Rng(5);
+    let boxes = scene(&mut rng, 2000, 10_000.0);
+    let bvh = Bvh::build(&boxes);
+    for _ in 0..200 {
+        let origin = [rng.next() * 10_000.0, 500.0 + rng.next() * 1000.0, -2000.0];
+        let dir = [rng.next() - 0.5, -0.2 * rng.next(), 1.0];
+        // A fixed limit: every box entered before it, once.
+        let limit = 3000.0 + rng.next() * 6000.0;
+        let mut seen = Vec::new();
+        bvh.ray_each(origin, dir, limit, |i, t| {
+            assert_eq!(ray_box(origin, dir, &boxes[i]), Some(t));
+            seen.push(i);
+            limit
+        });
+        seen.sort_unstable();
+        let expect: Vec<usize> = (0..boxes.len()).filter(|&i| ray_box(origin, dir, &boxes[i]).is_some_and(|t| t < limit)).collect();
+        assert_eq!(seen, expect);
+        // The limit lowered to each hit: the nearest box, as `ray` finds it.
+        let mut nearest: Option<(usize, f32)> = None;
+        bvh.ray_each(origin, dir, f32::INFINITY, |i, t| {
+            if nearest.is_none_or(|b| t < b.1 || (t == b.1 && i < b.0)) {
+                nearest = Some((i, t));
+            }
+            nearest.map_or(f32::INFINITY, |b| b.1)
+        });
+        assert_eq!(nearest.map(|b| b.1), bvh.ray(origin, dir, |_| true).map(|b| b.1));
+    }
+}

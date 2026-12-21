@@ -721,7 +721,7 @@ fn imported_parts_refresh_the_project_as_one_named_step() {
     let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
     one_named_step(&mut app, "import_parts", |app| app.add_parts(&ctx, Ok(vec![part.clone()]), false, source));
     assert_eq!(app.session.prj.parts.iter().find(|p| p.number == part.number).unwrap().description, "Imported description");
-    assert!(app.parts_db.parts.iter().any(|p| p.number == part.number && p.description == "Imported description"));
+    assert!(app.parts_db.iter().any(|p| p.number == part.number && p.description == "Imported description"));
 }
 
 #[test]
@@ -735,7 +735,7 @@ fn a_model_read_for_a_part_of_the_project_is_one_named_step() {
     assert!(app.session.prj.parts.iter().find(|p| p.number == number).unwrap().model_2d.is_some());
     // A model for a part of the database is no change of the project.
     let (before, rev) = (snapshot(&app), app.session.history.rev);
-    let db = app.parts_db.parts.first().expect("the database has parts").number.clone();
+    let db = app.parts_db.summaries().first().expect("the database has parts").number.clone();
     app.parts_ui.ask_model(crate::parts_ui::Source::Database, db);
     app.model_read(&ctx, "front.svg", read());
     assert!(snapshot(&app) == before && app.session.history.rev == rev);
@@ -758,13 +758,13 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
     let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
     // Refused at the commit: the project is taken back, no undo step stays.
-    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.parts.clone());
+    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.to_vec());
     app.messages.clear();
     app.add_parts(&ctx, Ok(vec![card]), false, source);
     assert!(snapshot(&app) == before, "the project is as it was");
     assert_eq!(app.session.history.log().entries().len(), steps, "no undo step");
     assert!(!errors(&app).is_empty(), "the failure is told");
-    assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
+    assert!(app.parts_db.to_vec() == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
 

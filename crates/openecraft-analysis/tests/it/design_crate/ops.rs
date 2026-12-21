@@ -143,7 +143,7 @@ use openecraft_core::geom::p;
 fn invalid_cable_tag_drafts_do_not_change_inventory_or_drawing_references() {
     let mut prj=Project {cables:vec![Cable {id:10,tag:"-W1".into(),..Default::default()},Cable {id:20,tag:"-W2".into(),..Default::default()}],..Default::default()};
     prj.pages[0].wires.push(Wire {id:30,cable:"-W1".into(),core:"BN".into(),..Default::default()});
-    prj.pages[0].symbols.push(SymbolInst {id:31,tag:"-W1".into(),values:BTreeMap::from([("function.cable".into(),"-W1".into())]),..Default::default()});
+    prj.pages[0].symbols.push(SymbolInst {id:31,tag:"-W1".into(),values:BTreeMap::from([("function.cable".into(),"-W1".into())]).into(),..Default::default()});
     let baseline=prj.clone();
     for value in [""," ","-W2","W3","-W 3","-W3;4"] {
         assert!(rename_project_cable(&mut prj,10,value).is_err());assert_eq!(prj,baseline,"{value}");
@@ -163,7 +163,7 @@ fn explicit_cable_marker_articles_retarget_even_when_the_old_article_is_shared()
     prj.cables.push(Cable {tag:"-Shared".into(),part:"OLD".into(),..Default::default()});
     prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,tag,bound) in [(1,"-Shared",true),(2,"Custom caption",true),(3,"-Shared",false)] {
-        let mut symbol=SymbolInst {id,tag:tag.into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()};
+        let mut symbol=SymbolInst {id,tag:tag.into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]).into(),..Default::default()};
         if bound {symbol.values.insert("function.cable".into(),"-Shared".into());}
         prj.pages[0].symbols.push(symbol);
     }
@@ -180,7 +180,7 @@ fn cable_renames_follow_explicit_markers_definitions_and_inactive_options() {
     use openecraft_core::model::options::{Item,ModelOption,Parked};
     let mut prj=Project::default();
     prj.cables.push(Cable {id:100,tag:"-Shared".into(),cores:"BN BU".into(),..Default::default()});
-    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]),..Default::default()},
+    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]).into(),..Default::default()},
                             SymbolInst {id:2,tag:"-Shared".into(),function_text:"Motor".into(),..Default::default()}];
     prj.devices.insert("-Shared".into(),DeviceData::default());
     prj.field.places.push(openecraft_core::field::Place {tag:"-Shared".into(),..Default::default()});
@@ -215,7 +215,7 @@ fn cable_renames_follow_explicit_markers_definitions_and_inactive_options() {
 fn device_rename_preserves_a_shared_explicit_cable_marker_and_its_route() {
     let mut prj=Project::default();
     prj.cables.push(Cable {tag:"-Shared".into(),..Default::default()});
-    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]),..Default::default()},
+    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]).into(),..Default::default()},
                             SymbolInst {id:2,tag:"-Shared".into(),..Default::default()}];
     prj.field.route_mut("-Shared").via.push(9);
     prj.field.places.push(openecraft_core::field::Place {tag:"-Shared".into(),..Default::default()});
@@ -233,7 +233,7 @@ fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_share
     prj.cables.push(Cable {id:10,tag:"-Shared".into(),part:"OLD".into(),length:25.,cores:"BN BU".into(),..Default::default()});
     prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,number) in [(1,"OLD"),(2,"MOTOR"),(3,"MISSING")] {
-        prj.pages[0].symbols.push(SymbolInst {id,tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),number.into())]),..Default::default()});
+        prj.pages[0].symbols.push(SymbolInst {id,tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),number.into())]).into(),..Default::default()});
     }
     let before=serde_json::to_value(&prj).unwrap();
     let part=Part {number:"NEW".into(),tech_data:"Outer diameter: 6.3 mm".into(),..Default::default()};
@@ -256,7 +256,7 @@ fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_share
 fn ordinary_device_article_references_are_not_retargeted_as_cable_material() {
     let mut prj=Project::default();
     prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
-    prj.pages[0].symbols.push(SymbolInst {tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()});
+    prj.pages[0].symbols.push(SymbolInst {tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]).into(),..Default::default()});
     assert_eq!(retarget_cable_part_references(&mut prj,"-Shared","OLD","NEW"),0);
     assert_eq!(prj.pages[0].symbols[0].selected_part_number(&prj),Some("OLD"));
 }
@@ -269,7 +269,7 @@ fn portable_cables_keep_core_links_and_reserve_incoming_tags_across_structures()
     for (id,tag) in [(1,"=SRC+OLD-W1"),(2,"=SRC+OLD-W2")] {
         clip.cables.push(Cable {id,tag:tag.into(),cores:"BN BU".into(),length:25.,part:"C1".into(),diameter:6.3,..Default::default()});
         clip.symbols.push(SymbolInst {id:id+10,sym:"coil".into(),tag:tag.into(),pos:p(id as f32*10.,0.),
-            values:BTreeMap::from([("function.cable".into(),tag.into())]),..Default::default()});
+            values:BTreeMap::from([("function.cable".into(),tag.into())]).into(),..Default::default()});
         clip.wires.push(Wire {id:id+20,a:p(0.,id as f32*5.),b:p(40.,id as f32*5.),cable:tag.into(),core:"BN".into(),..Default::default()});
     }
     clip.conn_defs.push(ConnDef {id:40,pos:p(20.,5.),cable:"=SRC+OLD-W1".into(),core:"BU".into(),..Default::default()});

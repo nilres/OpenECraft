@@ -605,9 +605,11 @@ list since a base (the parts changed, the numbers removed), so parts another pro
 The editor keeps its parts database in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one
 active, `parts/default/` of the app's data first (a folder of the private file system in the browser); the first
 start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
-value; *Reset* starts a new empty folder. Its saves use `update` from the parts it read or wrote last. Not built yet:
-the parts server in parts folders, the search index of a parts folder (the editor reads the whole folder at start),
-the variants of 2.22.
+value; *Reset* starts a new empty folder. A parts folder opens from its search index (`store::parts_index::open_in`
+over `parts/`, which also keeps a summary of each part: the fields of the tree, its filter, the search, the update
+check of the data portal, the choice of accessories and the insert center) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
+save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. Not
+built yet: the parts server in parts folders, the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

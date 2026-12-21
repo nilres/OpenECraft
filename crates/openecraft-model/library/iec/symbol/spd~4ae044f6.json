@@ -1,0 +1,91 @@
+{
+  "id": "e0fc10229604c3a330d9aa6faf9fb87e",
+  "name": "Surge protective device",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "spd",
+  "item": {
+    "name": "Surge protective device",
+    "key": "spd",
+    "library": "",
+    "letter": "F",
+    "class": "surge_protection",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": -3},
+            {"x": 1.2, "y": -3},
+            {"x": 1.2, "y": 3},
+            {"x": -1.2, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.4, "y": 3},
+          "b": {"x": 1, "y": -0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1, "y": -0.6},
+          "b": {"x": 2.4, "y": -0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.6, "y": 3.4},
+            {"x": -1.6, "y": 3.1},
+            {"x": -2.2, "y": 2.4}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "SurgeProtection"
+  }
+}

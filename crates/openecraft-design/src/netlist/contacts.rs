@@ -2,7 +2,7 @@
 use super::*;
 
 pub(super) fn enabled(prj:&Project,page:&Page)->bool {
-    page.values.get("page.explicit_wire_junctions").is_some_and(|v|v=="true") || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
+    page.values.explicit_wire_junctions() || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
 }
 
 pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBases)->PageScan {

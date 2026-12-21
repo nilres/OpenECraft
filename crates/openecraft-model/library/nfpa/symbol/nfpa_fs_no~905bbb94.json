@@ -1,0 +1,95 @@
+{
+  "id": "5729f7af3ef8a69b65ebfdb5b9308257",
+  "name": "Float switch NO (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_fs_no",
+  "item": {
+    "name": "Float switch NO (NFPA)",
+    "key": "nfpa_fs_no",
+    "library": "",
+    "letter": "B",
+    "class": "level_sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3.1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3.1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.5, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.8, "y": -0.2},
+          "b": {"x": -3.5, "y": -0.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.5, "y": -0.2},
+          "b": {"x": -3.5, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -3.5, "y": 2.5},
+          "r": 1,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}
