@@ -25,7 +25,7 @@ switch for the automatic accessories.
 **Multi-level terminals**: a terminal on level 2 or higher sits on the block of the
 terminal before it (one part per block, tech data `Levels: 2`); the terminal
 diagram lists every level, the rail layout and the bill of materials count blocks,
-and the check reports more levels than the part has. The level can also be set on the terminal symbol itself (`set_terminal` with `id`, the
+and the check reports more levels than the part has. In the panel layout a terminal on an upper level is wired to the connection points of its block, also with a designation of its own. The level can also be set on the terminal symbol itself (`set_terminal` with `id`, the
 symbol id from `get_strip`; a terminal number such as `3@2` in the terminals table, the
 properties, the terminal strip window, `set_properties` or the label of `place_symbol` /
 `update_symbol`; the field *Terminal level* of the properties; or the `level` field of

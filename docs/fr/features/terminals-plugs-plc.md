@@ -28,7 +28,7 @@ commutateur pour les accessoires automatiques.
 **Bornes à étages** : une borne à l'étage 2 ou supérieur se trouve sur le bloc de la
 borne qui la précède (un article par bloc, données techniques `Levels: 2`) ; le plan de
 bornes liste chaque étage, la disposition sur le rail et la nomenclature comptent les
-blocs, et la vérification signale plus d'étages que l'article n'en a. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
+blocs, et la vérification signale plus d'étages que l'article n'en a. Dans l'implantation, une borne d'un étage supérieur est câblée aux points de raccordement de son bloc, même avec une désignation propre. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
 `id`, l'id du symbole donné par `get_strip` ; un numéro de borne comme `3@2` dans la
 table des bornes, les propriétés, la fenêtre des borniers, `set_properties` ou le libellé
 de `place_symbol` / `update_symbol` ; le champ *Étage de borne* des propriétés ; ou le
