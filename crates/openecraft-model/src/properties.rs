@@ -1052,25 +1052,46 @@ pub fn remove_unknown_rows(prj: &mut Project) -> usize {
 /// key, level and number of values. The walk does not read them ([`provide`]); they apply again when the
 /// level is allowed again. Region values count as the object level, which they stand in for.
 pub fn disallowed_values(prj: &Project) -> Vec<(String, OverrideLevel, usize)> {
-    let mut out = Vec::new();
-    for d in prj.property_db.properties.iter().filter(|d| !d.override_levels.is_empty()) {
-        let of = |k: &String| split_key(k).0 == d.key;
-        for level in OverrideLevel::ALL.into_iter().filter(|l| !d.allows(*l)) {
-            let n = match level {
-                OverrideLevel::Project => prj.property_db.project_defaults.keys().filter(|k| of(k)).count(),
-                OverrideLevel::Function => prj.property_db.functions.iter().map(|f| f.defaults.keys().filter(|k| of(k)).count()).sum(),
-                OverrideLevel::Object => {
-                    let maps = prj.info.properties.keys().filter(|k| of(k)).count()
-                        + prj.pages.iter().map(|pg| pg.values.entries().iter().filter(|(k, _)| of(k)).count()).sum::<usize>()
-                        + prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.values.entries().iter().filter(|(k, _)| of(k)).count()).sum::<usize>()
-                        + prj.pages.iter().flat_map(|pg| pg.regions.iter()).map(|r| r.values.keys().filter(|k| of(k)).count()).sum::<usize>()
-                        + prj.devices.values().map(|x| x.values.keys().filter(|k| of(k)).count()).sum::<usize>()
-                        + prj.cables.iter().map(|c| c.values.keys().filter(|k| of(k)).count()).sum::<usize>();
-                    maps + prj.property_rows.count_prop(d.id)
+    let narrowed: Vec<&PropDef> = prj.property_db.properties.iter().filter(|d| !d.override_levels.is_empty()).collect();
+    if narrowed.is_empty() {
+        return Vec::new();
+    }
+    // The slice of a check, read with every analysis: one walk per level for all definitions.
+    let mut counts: HashMap<(&str, &str), usize> = HashMap::new();
+    for level in OverrideLevel::ALL {
+        let keys: std::collections::BTreeSet<&str> = narrowed.iter().filter(|d| !d.allows(level)).map(|d| d.key.as_str()).collect();
+        if keys.is_empty() {
+            continue;
+        }
+        let mut count = |k: &str| {
+            if let Some(key) = keys.get(split_key(k).0) {
+                *counts.entry((*key, level.key())).or_default() += 1;
+            }
+        };
+        match level {
+            OverrideLevel::Project => prj.property_db.project_defaults.keys().for_each(|k| count(k)),
+            OverrideLevel::Function => prj.property_db.functions.iter().flat_map(|f| f.defaults.keys()).for_each(|k| count(k)),
+            OverrideLevel::Object => {
+                prj.info.properties.keys().for_each(|k| count(k));
+                for pg in &prj.pages {
+                    pg.values.iter().for_each(|(k, _)| count(k.as_ref()));
+                    pg.symbols.iter().flat_map(|s| s.values.iter()).for_each(|(k, _)| count(k.as_ref()));
+                    pg.regions.iter().flat_map(|r| r.values.keys()).for_each(|k| count(k));
                 }
-            };
-            if n > 0 {
-                out.push((d.key.clone(), level, n));
+                prj.devices.values().flat_map(|x| x.values.keys()).for_each(|k| count(k));
+                prj.cables.iter().flat_map(|c| c.values.keys()).for_each(|k| count(k));
+                let ids: HashMap<PropId, &str> = narrowed.iter().filter(|d| keys.contains(d.key.as_str())).map(|d| (d.id, d.key.as_str())).collect();
+                for (id, n) in prj.property_rows.counts(|id| ids.contains_key(&id)) {
+                    *counts.entry((ids[&id], level.key())).or_default() += n;
+                }
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for d in &narrowed {
+        for level in OverrideLevel::ALL {
+            if let Some(n) = counts.get(&(d.key.as_str(), level.key())).filter(|n| **n > 0) {
+                out.push((d.key.clone(), level, *n));
             }
         }
     }

@@ -912,6 +912,25 @@ fn values_at_levels_no_longer_allowed_are_listed_per_level_and_removed() {
 }
 
 #[test]
+fn values_at_levels_no_longer_allowed_are_counted_per_property_with_their_indices() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let zone = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    let note = PropDef { key: "custom.note".into(), name: "Note".into(), class: ObjectClass::Device, indices: 2, ..Default::default() };
+    define(&mut prj, zone.clone()).unwrap();
+    define(&mut prj, note.clone()).unwrap();
+    set(&mut prj, &dev, "custom.zone", "Z").unwrap();
+    set(&mut prj, &dev, "custom.note[1]", "N1").unwrap();
+    set(&mut prj, &dev, "custom.note[2]", "N2").unwrap();
+    set_project_default(&mut prj, "custom.note[1]", "P").unwrap();
+    define(&mut prj, PropDef { override_levels: vec!["project".into()], ..zone }).unwrap();
+    define(&mut prj, PropDef { override_levels: vec!["function".into()], ..note }).unwrap();
+    assert_eq!(disallowed_values(&prj), [("custom.zone".to_string(), OverrideLevel::Object, 1), ("custom.note".to_string(), OverrideLevel::Project, 1), ("custom.note".to_string(), OverrideLevel::Object, 2)]);
+    assert_eq!(remove_disallowed_values(&mut prj), 4);
+    assert!(disallowed_values(&prj).is_empty());
+}
+
+#[test]
 fn project_defaults_come_along_with_a_merge_without_replacing_the_projects_own() {
     let mut prj = project();
     let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };

@@ -44,6 +44,7 @@ fn values_at_levels_no_longer_allowed_are_reported_with_the_fix_that_removes_the
     define(&mut prj, d.clone()).unwrap();
     set_project_default(&mut prj, "user.zone", "P").unwrap();
     let check = builtin().into_iter().find(|c| c.name == "values_at_disallowed_levels").expect("registered");
+    assert_eq!(check.trade, "", "a check of the property definitions runs under a scheme of any trade");
     let run = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap();
     assert!(run(&prj).is_empty(), "the project level is allowed");
     define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d }).unwrap();
