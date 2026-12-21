@@ -37,6 +37,26 @@ fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
 }
 
 #[test]
+fn values_at_levels_no_longer_allowed_are_reported_with_the_fix_that_removes_them() {
+    use openecraft_core::properties::{define, set_project_default, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let d = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set_project_default(&mut prj, "user.zone", "P").unwrap();
+    let check = builtin().into_iter().find(|c| c.name == "values_at_disallowed_levels").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap();
+    assert!(run(&prj).is_empty(), "the project level is allowed");
+    define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d }).unwrap();
+    let issues = run(&prj);
+    assert_eq!(issues.len(), 1);
+    assert_eq!((issues[0].severity, issues[0].message()), (Severity::Warning, "user.zone keeps values for the project that its definition no longer allows (1 in all)".to_string()));
+    let fix = issues[0].fix.as_ref().expect("a quick fix");
+    assert_eq!((fix.command.as_str(), &fix.args), ("remove_disallowed_values", &serde_json::json!({})));
+    openecraft_core::properties::remove_disallowed_values(&mut prj);
+    assert!(run(&prj).is_empty());
+}
+
+#[test]
 fn the_expensive_formats_check_fires_above_its_limit_only() {
     use openecraft_core::block_format::EXPENSIVE_STEPS;
     use openecraft_core::properties::{define, FormatDef, Group, ObjectClass, PropDef};

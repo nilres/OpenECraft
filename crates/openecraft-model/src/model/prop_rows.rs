@@ -147,6 +147,13 @@ impl PropRows {
         before - self.len()
     }
 
+    /// Removes the rows of the properties `pick` takes. Returns how many.
+    pub fn remove_props(&mut self, pick: impl Fn(PropId) -> bool) -> usize {
+        let before = self.rows.len();
+        self.rows.retain(|k, _| !pick(k.1));
+        before - self.rows.len()
+    }
+
     /// Removes the rows of objects `live` does not hold, except those of properties
     /// `known` does not know and those that cannot be decoded (they stay, hidden).
     /// Returns the number removed.
