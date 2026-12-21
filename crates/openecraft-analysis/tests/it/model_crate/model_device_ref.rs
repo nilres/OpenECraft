@@ -1501,6 +1501,31 @@ fn side_holders(prj: &Project) -> Vec<(&'static str, String, Option<u64>)> {
     }
     v.extend(prj.inspection.results.iter().map(|r| ("circuit", r.circuit.to_string(), r.circuit.id())));
     v.extend(prj.inspection.sources.iter().map(|s| ("source", s.device.to_string(), s.device.id())));
+    // Part 2: per-device records.
+    let mut push = |kind: &'static str, t: &DeviceText| v.push((kind, t.to_string(), t.id()));
+    for g in &prj.fluid.groups {
+        push("group", &g.tag);
+        g.members.iter().for_each(|t| push("member", t));
+    }
+    prj.fluid.links.values().flatten().for_each(|t| push("link", t));
+    prj.plc.stations.iter().for_each(|s| push("station", &s.tag));
+    for pl in prj.layout.manufacturing.bars.iter().filter_map(|b| b.place.as_ref()) {
+        push("joint", &pl.start_joint);
+        push("joint", &pl.end_joint);
+    }
+    for a in prj.layout.plot.solar.iter().chain(prj.layout.buildings.iter().flat_map(|b| b.roofs.iter().flat_map(|r| &r.solar))) {
+        push("pv", &a.device);
+        push("earthing", &a.earthing);
+        push("combiner", &a.combiner);
+        a.strings.iter().for_each(|s| push("inverter", &s.inverter));
+    }
+    prj.layout.buildings.iter().flat_map(|b| &b.electrodes).for_each(|e| push("electrode", &e.busbar));
+    for m in &prj.simulation.motions {
+        m.forward.iter().chain(&m.back).for_each(|t| push("motion", t));
+        m.switches.iter().for_each(|c| push("cam", &c.device));
+    }
+    prj.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(|s| s.device()).for_each(|t| push("step", t));
+    v.retain(|h| !h.1.is_empty());
     v
 }
 
@@ -1515,8 +1540,30 @@ fn side_tabled() -> Project {
     prj.review.requests.push(review::ChangeRequest { id: 900, rev: 1, number: "CR-1".into(), devices: vec!["-M1".into(), "-NOROW".into()], ..Default::default() });
     prj.inspection.results.push(inspection::TestResult { circuit: "-F1".into(), rev: 1, ..Default::default() });
     prj.inspection.sources.push(inspection::SourceResult { device: "-T1".into(), rev: 1, ..Default::default() });
+    side_tabled_2(&mut prj);
     prj.sync_device_ids();
     prj
+}
+
+/// Part 2: a fluid group -K1 of -S1 and a member without a device, -QM1 linked to -K1 and -M1, a PLC station
+/// headed by -S1, a copper bar joined to -K1 and to bar L2, a solar array of -M1 earthed at -S1 with combiner
+/// and inverter -K1, an earth electrode at -S1, a motion and a scenario of -K1, -M1 and -S1.
+fn side_tabled_2(prj: &mut Project) {
+    use openecraft_core::model::{electrofluid, manufacturing, panel, plc_hw, simulation};
+    let [bar, string, pv, electrode, building]: [u64; 5] = std::array::from_fn(|_| prj.new_id());
+    prj.fluid.groups.push(electrofluid::DeviceGroup { tag: "-K1".into(), members: vec!["-S1".into(), "-NOGRP".into()], ..Default::default() });
+    prj.fluid.links.insert("-QM1".into(), vec!["-K1".into(), "-M1".into()]);
+    prj.plc.stations.push(plc_hw::Station { name: "ST9".into(), tag: "-S1".into(), ..Default::default() });
+    let place = manufacturing::BarPlace { start_joint: "-K1".into(), end_joint: "L2".into(), ..Default::default() };
+    prj.layout.manufacturing.bars.push(manufacturing::CopperBar { id: bar, name: "L9".into(), place: Some(place), ..Default::default() });
+    let string = panel::PvString { id: string, name: "S1".into(), inverter: "-K1".into(), ..Default::default() };
+    prj.layout.plot.solar.push(panel::PvArray { id: pv, device: "-M1".into(), earthing: "-S1".into(), combiner: "-K1".into(), strings: vec![string], ..Default::default() });
+    let electrode = panel::Electrode { id: electrode, busbar: "-S1".into(), ..Default::default() };
+    prj.layout.buildings.push(panel::Building { id: building, name: "B9".into(), electrodes: vec![electrode], ..Default::default() });
+    let cam = simulation::Cam { device: "-S1".into(), from: 90.0, to: 100.0 };
+    prj.simulation.motions.push(simulation::Motion { name: "Slide".into(), forward: vec!["-K1".into()], back: vec!["-M1".into()], switches: vec![cam], ..Default::default() });
+    let steps = vec![simulation::Step::Set { device: "-S1".into(), on: true }, simulation::Step::Expect { device: "-K1".into(), state: simulation::Expected::On }, simulation::Step::Fault { device: "-M1".into(), fault: None }];
+    prj.simulation.scenarios.push(simulation::Scenario { name: "Start".into(), steps, ..Default::default() });
 }
 
 fn with_sides_agree(prj: &Project) -> bool {
@@ -1546,10 +1593,11 @@ fn the_side_tables_are_bound_after_building_and_reading_and_their_exchange_form_
         }
     }
     let holders = side_holders(&side_tabled());
-    for kind in ["loop", "channel", "channel2", "request", "circuit", "source"] {
+    for kind in ["loop", "channel", "channel2", "request", "circuit", "source", "group", "member", "link", "station", "joint", "pv", "earthing", "combiner", "inverter", "electrode", "motion", "cam", "step"] {
         assert!(holders.iter().any(|h| h.0 == kind && h.2.is_some()), "{kind}: {holders:?}");
     }
     assert!(holders.iter().any(|h| h.1 == "-NOROW" && h.2.is_none()), "a tag without a device stays unbound");
+    assert!(holders.iter().any(|h| h.1 == "-NOGRP" && h.2.is_none()) && holders.iter().any(|h| h.1 == "L2" && h.2.is_none()), "a member without a device and a joint to a bar stay unbound");
 }
 
 #[test]
@@ -1561,6 +1609,25 @@ fn the_old_file_form_of_the_side_tables_round_trips_unchanged() {
     assert_eq!(value["review"]["requests"][0]["devices"], serde_json::json!(["-M1", "-NOROW"]));
     assert_eq!(value["inspection"]["results"][0]["circuit"], "-F1");
     assert_eq!(value["inspection"]["sources"][0]["device"], "-T1");
+    assert_eq!(value["fluid"]["groups"][0]["tag"], "-K1");
+    assert_eq!(value["fluid"]["groups"][0]["members"], serde_json::json!(["-S1", "-NOGRP"]));
+    assert_eq!(value["fluid"]["links"], serde_json::json!({"-QM1": ["-K1", "-M1"]}));
+    assert_eq!(value["plc"]["stations"][0]["tag"], "-S1");
+    let bar = value["layout"]["manufacturing"]["bars"].as_array().unwrap().iter().find(|b| b["name"] == "L9").unwrap();
+    assert_eq!((&bar["place"]["start_joint"], &bar["place"]["end_joint"]), (&serde_json::json!("-K1"), &serde_json::json!("L2")));
+    let pv = value["layout"]["plot"]["solar"].as_array().unwrap().last().unwrap();
+    assert_eq!([&pv["device"], &pv["earthing"], &pv["combiner"], &pv["strings"][0]["inverter"]], [&serde_json::json!("-M1"), &serde_json::json!("-S1"), &serde_json::json!("-K1"), &serde_json::json!("-K1")]);
+    let building = value["layout"]["buildings"].as_array().unwrap().last().unwrap();
+    assert_eq!(building["electrodes"][0]["busbar"], "-S1");
+    let motion = value["simulation"]["motions"].as_array().unwrap().last().unwrap();
+    assert_eq!((&motion["forward"], &motion["back"], &motion["switches"][0]["device"]), (&serde_json::json!(["-K1"]), &serde_json::json!(["-M1"]), &serde_json::json!("-S1")));
+    let steps = &value["simulation"]["scenarios"].as_array().unwrap().last().unwrap()["steps"];
+    assert_eq!(steps[0], serde_json::json!({"Set": {"device": "-S1", "on": true}}));
+    // An empty device of a solar array or an electrode is left out as before.
+    let mut empty = prj.clone();
+    empty.layout.plot.solar.last_mut().unwrap().combiner.set("");
+    let value: serde_json::Value = serde_json::from_str(&empty.to_json()).unwrap();
+    assert!(value["layout"]["plot"]["solar"].as_array().unwrap().last().unwrap().get("combiner").is_none());
     assert_eq!(Project::from_json(&json).unwrap().to_json(), json);
 }
 
@@ -1656,12 +1723,14 @@ fn a_side_table_bound_to_another_device_is_repaired() {
     prj.names.rename("-S1", "-S5");
     assert!(!prj.side_refs_agree());
     let v = openecraft_core::verify::verify_with(&prj, &openecraft_core::analysis::Analysis::build(&prj));
-    assert!(v.findings.iter().any(|i| i.message == "A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device"), "{:?}", v.findings);
+    assert!(v.findings.iter().any(|i| i.message == "A list of devices outside the pages shows a tag other than the name of its device"), "{:?}", v.findings);
     let done = openecraft_core::verify::repair(&mut prj);
-    assert!(done.iter().any(|d| d == "Loops, safety functions, change requests and inspection records bound to the device of their tag"), "{done:?}");
+    assert!(done.iter().any(|d| d == "Lists of devices outside the pages bound to the device of their tag"), "{done:?}");
     assert!(prj.side_refs_agree());
     assert_eq!(prj.pct_loops[0].devices[0].id(), Some(k1));
     assert_eq!(prj.pct_loops[0].devices[1].id(), None, "-S1 names no device now");
+    assert_eq!(prj.plc.stations[0].tag.id(), None, "nor at the PLC station");
+    assert_eq!(prj.fluid.groups[0].tag.id(), Some(k1));
 }
 
 /// A device renamed only in its row by a patch of the names, forward and back, and by whole-field ops of
@@ -1688,12 +1757,16 @@ fn a_side_table_or_names_change_decides_the_text_forward_and_back() {
     let mut both = before.clone();
     openecraft_core::ops::rename_device(&mut both, "-K1", "-K1Y");
     openecraft_core::ops::rename_device(&mut both, "-S1", "-S1Y");
-    for field in ["pct_loops", "electrical", "review", "inspection"] {
+    for field in ["pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "layout"] {
         for order in [[true, false], [false, true]] {
             let value = |p: &Project| match field {
                 "pct_loops" => FieldValue::pct_loops(p.pct_loops.clone()),
                 "electrical" => FieldValue::electrical(p.electrical.clone()),
                 "review" => FieldValue::review(p.review.clone()),
+                "fluid" => FieldValue::fluid(p.fluid.clone()),
+                "plc" => FieldValue::plc(p.plc.clone()),
+                "simulation" => FieldValue::simulation(p.simulation.clone()),
+                "layout" => FieldValue::layout(p.layout.clone()),
                 _ => FieldValue::inspection(p.inspection.clone()),
             };
             let ops: Vec<TypedOp> = order
@@ -1746,7 +1819,7 @@ fn id_and_text_of_the_side_tables_agree_after_every_step_of_a_random_run() {
     for step in 0..400 {
         let tags: Vec<String> = prj.names.keys().cloned().collect();
         let tag = if next() % 3 > 0 { tags[next() % tags.len()].clone() } else { format!("-HL{step}") };
-        match next() % 12 {
+        match next() % 17 {
             0 => {
                 let mut texts: Vec<String> = prj.pct_loops[0].devices.iter().map(|t| t.to_string()).collect();
                 if texts.len() > 3 {
@@ -1777,6 +1850,42 @@ fn id_and_text_of_the_side_tables_agree_after_every_step_of_a_random_run() {
                     openecraft_core::ops::rename_device(&mut prj, &old, &new);
                 }
             }
+            12 => {
+                let mut texts: Vec<String> = prj.fluid.groups[0].members.iter().map(|t| t.to_string()).collect();
+                texts.rotate_left(1);
+                texts.truncate(2);
+                texts.push(tag);
+                openecraft_core::model::device_ref::set_texts(&mut prj.fluid.groups[0].members, texts);
+                prj.sync_device_ids();
+            }
+            13 => {
+                let list = &mut prj.simulation.motions.last_mut().unwrap().forward;
+                openecraft_core::model::device_ref::set_texts(list, [tag]);
+                prj.sync_device_ids();
+            }
+            14 => {
+                match next() % 4 {
+                    0 => prj.plc.stations[0].tag.set(tag),
+                    1 => prj.layout.plot.solar.last_mut().unwrap().strings[0].inverter.set(tag),
+                    2 => prj.layout.buildings.last_mut().unwrap().electrodes[0].busbar.set(tag),
+                    _ => prj.layout.manufacturing.bars.iter_mut().find_map(|b| b.place.as_mut()).unwrap().end_joint.set(tag),
+                }
+                prj.sync_device_ids();
+            }
+            15 => {
+                let step = prj.simulation.scenarios.last_mut().unwrap().steps.iter_mut().find_map(|s| s.device_mut()).unwrap();
+                step.set(tag);
+                prj.sync_device_ids();
+            }
+            16 => {
+                let links = prj.fluid.links.entry("-QM1".into()).or_default();
+                let mut texts: Vec<String> = links.iter().map(|t| t.to_string()).collect();
+                texts.retain(|t| *t != tag);
+                texts.insert(0, tag);
+                texts.truncate(3);
+                openecraft_core::model::device_ref::set_texts(links, texts);
+                prj.sync_device_ids();
+            }
             6 | 7 => _ = history.undo(&mut prj),
             8 | 9 => _ = history.redo(&mut prj),
             _ => {
@@ -1794,3 +1903,4 @@ fn id_and_text_of_the_side_tables_agree_after_every_step_of_a_random_run() {
         assert!(with_sides_agree(history.committed()), "committed after step {step}");
     }
 }
+

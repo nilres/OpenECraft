@@ -266,10 +266,10 @@ fn set_motion(prj: &mut Project, a: &Args) -> Result<Value, String> {
         list.len() - 1
     });
     if let Some(tags) = a.str("forward") {
-        list[i].forward = motion::tags(tags);
+        openecraft_core::model::device_ref::set_texts(&mut list[i].forward, motion::tags(tags));
     }
     if let Some(tags) = a.str("back") {
-        list[i].back = motion::tags(tags);
+        openecraft_core::model::device_ref::set_texts(&mut list[i].back, motion::tags(tags));
     }
     if let Some(returns) = a.value("returns").and_then(Value::as_bool) {
         list[i].returns = returns;

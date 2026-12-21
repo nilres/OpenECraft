@@ -38,7 +38,7 @@ A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A level, a sort and an input of a view need a format	Egy nézet szintjéhez, rendezéséhez és beviteléhez formátum kell
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	A káprázási érték határa 10 és 40 között van; a 0 a használat értékét veszi
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Egy PCT-kör, biztonsági funkció, módosítási kérelem vagy ellenőrzési bejegyzés a készüléke nevétől eltérő azonosítót mutat
+A list of devices outside the pages shows a tag other than the name of its device	Az oldalakon kívüli készüléklista a készüléke nevétől eltérő azonosítót mutat
 A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
@@ -1077,6 +1077,7 @@ Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
 List of values	Értékek listája
+Lists of devices outside the pages bound to the device of their tag	Az oldalakon kívüli készüléklisták az azonosítójuk készülékéhez kötve
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
@@ -1087,7 +1088,6 @@ Loads behind it: {}	Utána kapcsolt fogyasztók: {}
 Location of the page	Az oldal szerelési helye
 Longest RCD trip time at 5 × IΔn (ms)	Áram-védőkapcsoló leghosszabb kioldási ideje 5 × IΔn-nél (ms)
 Longest RCD trip time at IΔn (ms)	Áram-védőkapcsoló leghosszabb kioldási ideje IΔn-nél (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT-körök, biztonsági funkciók, módosítási kérelmek és ellenőrzési bejegyzések az azonosítójuk készülékéhez kötve
 Louvre blind, 80 mm slats	Lamellás redőny, 80 mm-es lamellák
 Low voltage main distribution	Kisfeszültségű főelosztó
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Kisfeszültségű kapcsoló- és vezérlőberendezések: névleges egyidejűségi tényező, melegedés, dokumentáció

@@ -38,7 +38,7 @@ A let line is a variable, not an element	Una riga let è una variabile, non un e
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
 A level, a sort and an input of a view need a format	Un livello, un ordinamento e un input di una vista richiedono un formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Un limite dell'indice di abbagliamento è compreso tra 10 e 40; 0 prende quello dell'uso
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Un loop PCT, una funzione di sicurezza, una richiesta di modifica o un record di verifica mostra una sigla diversa dal nome del suo dispositivo
+A list of devices outside the pages shows a tag other than the name of its device	Un elenco di dispositivi fuori dalle pagine mostra una sigla diversa dal nome del suo dispositivo
 A luminaire turns in steps of 90°	Un apparecchio di illuminazione ruota a passi di 90°
 A name expected at the end of the program	È atteso un nome alla fine del programma
 A name expected instead of {}	È atteso un nome al posto di {}
@@ -1078,6 +1078,7 @@ Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
 List of values	Elenco di valori
+Lists of devices outside the pages bound to the device of their tag	Elenchi di dispositivi fuori dalle pagine collegati al dispositivo della loro sigla
 Literal braces	Parentesi graffe letterali
 Litre per minute	Litro al minuto
 Litre per second	Litro al secondo
@@ -1088,7 +1089,6 @@ Loads behind it: {}	Utenze a valle: {}
 Location of the page	Luogo della pagina
 Longest RCD trip time at 5 × IΔn (ms)	Tempo di intervento massimo del differenziale a 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Tempo di intervento massimo del differenziale a IΔn (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	Loop PCT, funzioni di sicurezza, richieste di modifica e record di verifica collegati al dispositivo della loro sigla
 Louvre blind, 80 mm slats	Frangisole orientabile, lamelle da 80 mm
 Low voltage main distribution	Quadro generale di bassa tensione
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Quadri di bassa tensione: fattore di contemporaneità nominale, sovratemperatura, documentazione

@@ -171,7 +171,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
         push(Severity::Warning, tr("A harness or a cable accessory shows a tag other than the name of its device").to_string(), None, true);
     }
     if !prj.side_refs_agree() {
-        push(Severity::Warning, tr("A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device").to_string(), None, true);
+        push(Severity::Warning, tr("A list of devices outside the pages shows a tag other than the name of its device").to_string(), None, true);
     }
 
     // Device data.
@@ -302,7 +302,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         done.push(tr("Harnesses and cable accessories bound to the device of their tag").to_string());
     }
     if !side {
-        done.push(tr("Loops, safety functions, change requests and inspection records bound to the device of their tag").to_string());
+        done.push(tr("Lists of devices outside the pages bound to the device of their tag").to_string());
     }
 
     let tags = used_tags(prj);

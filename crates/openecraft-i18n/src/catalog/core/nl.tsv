@@ -38,7 +38,7 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A level, a sort and an input of a view need a format	Een niveau, een sortering en een invoer van een weergave hebben een formaat nodig
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een verblindingswaarde-limiet ligt tussen 10 en 40; 0 neemt die van het gebruik
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Een PCT-lus, veiligheidsfunctie, wijzigingsverzoek of keuringsrecord toont een andere aanduiding dan de naam van zijn apparaat
+A list of devices outside the pages shows a tag other than the name of its device	Een lijst met apparaten buiten de pagina's toont een andere code dan de naam van zijn apparaat
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
@@ -1078,6 +1078,7 @@ Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
 List of values	Lijst met waarden
+Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1088,7 +1089,6 @@ Loads behind it: {}	Belastingen erachter: {}
 Location of the page	Locatie van de pagina
 Longest RCD trip time at 5 × IΔn (ms)	Langste aanspreektijd aardlekschakelaar bij 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Langste aanspreektijd aardlekschakelaar bij IΔn (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	PCT-lussen, veiligheidsfuncties, wijzigingsverzoeken en keuringsrecords gekoppeld aan het apparaat van hun aanduiding
 Louvre blind, 80 mm slats	Lamellenjaloezie, lamellen van 80 mm
 Low voltage main distribution	Laagspanningshoofdverdeling
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Laagspanningsschakel- en verdeelinrichtingen: nominale gelijktijdigheidsfactor, temperatuurstijging, documentatie

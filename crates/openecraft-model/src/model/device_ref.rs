@@ -112,6 +112,13 @@ impl std::ops::Deref for DeviceText {
     }
 }
 
+/// Equal as its text, so lists of them join like lists of tags.
+impl std::borrow::Borrow<str> for DeviceText {
+    fn borrow(&self) -> &str {
+        &self.text
+    }
+}
+
 impl std::fmt::Display for DeviceText {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(&self.text)

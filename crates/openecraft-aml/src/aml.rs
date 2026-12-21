@@ -113,7 +113,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
             w.open("InternalElement", &[("ID", &guid(&format!("{}/{rack_name}", st.name))), ("Name", &rack_name)]);
             attribute(&mut w, "PositionNumber", "xs:int", &rack.to_string());
             if rack == 0 {
-                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.clone() };
+                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.to_string() };
                 w.open("InternalElement", &[("ID", &guid(&format!("{}/head", st.name))), ("Name", &head)]);
                 attribute(&mut w, "PositionNumber", "xs:int", &plc_hw::head_slot(st).to_string());
                 if let Some(t) = type_identifier(desc.as_ref()) {
@@ -366,7 +366,7 @@ impl Parsed {
                 self.modules.push(ParsedModule { id: item.attr("ID").unwrap_or("").to_string(), tag, station: st.name.clone(), rack: rack.unwrap_or(0), slot: pos.unwrap_or(0), order: order_number(item), ranges });
             } else if let Some(order) = order_number(item).filter(|_| !self.heads.contains_key(&st.name)) {
                 if let Some(t) = value(item, "DeviceTag") {
-                    st.tag = t;
+                    st.tag.set(t);
                 }
                 self.heads.insert(st.name.clone(), (Some(order), Vec::new()));
                 let mut own = Vec::new();

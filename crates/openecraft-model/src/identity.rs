@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
 /// and [`Project::bind_devices_of`] take.
-const REF_FIELDS: [&str; 9] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection"];
+const REF_FIELDS: [&str; 12] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation"];
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -291,7 +291,8 @@ impl Project {
     /// items, their device and their owner), of the harnesses (connectors at the nodes, end
     /// treatments, and the device tag of both connection points of a connection, without the pin)
     /// and of the accessories of field cables, and of the devices the side tables list (loops, safety
-    /// subsystems, change requests, inspection records): the references that name a device or a cable by id,
+    /// subsystems, change requests, inspection records, fluid groups and links, PLC station heads, solar
+    /// arrays, earth electrodes, bar joints, simulation motions and steps): the references that name a device or a cable by id,
     /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
     /// `only` names the one field of the project to walk ([`REF_FIELDS`]); `None` walks them all.
     fn each_ref_mut(
@@ -323,6 +324,23 @@ impl Project {
                     held(owner_device, owner);
                 }
             }
+        }
+        // Side tables of the layout (roadmap 2.2b PR 4): bar joints, solar arrays, earth electrodes.
+        let mut text = |t: &mut crate::model::device_ref::DeviceText| {
+            let (text, r) = t.parts_mut();
+            held(text, r);
+        };
+        if walks("layout") {
+            for pl in self.layout.manufacturing.bars.iter_mut().filter_map(|b| b.place.as_mut()) {
+                text(&mut pl.start_joint);
+                text(&mut pl.end_joint);
+            }
+            let buildings = self.layout.buildings.iter_mut();
+            for a in self.layout.plot.solar.iter_mut().chain(buildings.flat_map(|b| b.roofs.iter_mut().flat_map(|r| &mut r.solar))) {
+                let crate::model::panel::PvArray { device, earthing, combiner, strings, .. } = a;
+                [device, earthing, combiner].into_iter().chain(strings.iter_mut().map(|s| &mut s.inverter)).for_each(&mut text);
+            }
+            self.layout.buildings.iter_mut().flat_map(|b| &mut b.electrodes).for_each(|e| text(&mut e.busbar));
         }
         if walks("harnesses") {
             for h in &mut self.harnesses {
@@ -370,6 +388,10 @@ impl Project {
         list("electrical", &mut self.electrical.safety.iter_mut().flat_map(|f| &mut f.subsystems).flat_map(|s| s.devices.iter_mut().chain(&mut s.channel2)));
         list("review", &mut self.review.requests.iter_mut().flat_map(|r| &mut r.devices));
         list("inspection", &mut self.inspection.results.iter_mut().map(|r| &mut r.circuit).chain(self.inspection.sources.iter_mut().map(|crate::model::inspection::SourceResult { device, .. }| device)));
+        list("fluid", &mut self.fluid.groups.iter_mut().flat_map(|crate::model::electrofluid::DeviceGroup { tag, members, .. }| std::iter::once(tag).chain(members)).chain(self.fluid.links.values_mut().flatten()));
+        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag));
+        let sim = &mut self.simulation;
+        list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
             for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
                 match &mut parked.item {
@@ -627,7 +649,8 @@ impl Project {
     }
 
     /// Whether the devices listed by the side tables (loops, safety subsystems, change requests,
-    /// inspection records) agree with their devices: a bound one shows the name of its row, an unbound
+    /// inspection records, fluid groups and links, PLC station heads, solar arrays, earth electrodes,
+    /// bar joints, simulation) agree with their devices: a bound one shows the name of its row, an unbound
     /// one a tag without a row.
     pub fn side_refs_agree(&self) -> bool {
         let held = |t: &crate::model::device_ref::DeviceText| match t.id() {
@@ -638,6 +661,13 @@ impl Project {
             && self.electrical.safety.iter().flat_map(|f| &f.subsystems).flat_map(|s| s.devices.iter().chain(&s.channel2)).all(held)
             && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
             && self.inspection.results.iter().map(|r| &r.circuit).chain(self.inspection.sources.iter().map(|s| &s.device)).all(held)
+            && self.fluid.groups.iter().flat_map(|g| std::iter::once(&g.tag).chain(&g.members)).chain(self.fluid.links.values().flatten()).all(held)
+            && self.plc.stations.iter().map(|s| &s.tag).all(held)
+            && self.layout.manufacturing.bars.iter().filter_map(|b| b.place.as_ref()).flat_map(|pl| [&pl.start_joint, &pl.end_joint]).all(held)
+            && self.layout.plot.solar.iter().chain(self.layout.buildings.iter().flat_map(|b| b.roofs.iter().flat_map(|r| &r.solar))).all(|a| [&a.device, &a.earthing, &a.combiner].into_iter().chain(a.strings.iter().map(|s| &s.inverter)).all(held))
+            && self.layout.buildings.iter().flat_map(|b| &b.electrodes).all(|e| held(&e.busbar))
+            && self.simulation.motions.iter().flat_map(|m| m.forward.iter().chain(&m.back).chain(m.switches.iter().map(|c| &c.device))).all(held)
+            && self.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(crate::model::simulation::Step::device).all(held)
     }
 
     /// Keeps the rows of the four device tables under the ids `names` has for their tags.

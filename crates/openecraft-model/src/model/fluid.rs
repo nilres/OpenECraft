@@ -73,7 +73,7 @@ pub struct FluidSettings {
     /// Fluid device tag → electrical devices that actuate or monitor it (solenoid
     /// coils, position and pressure switches).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub links: BTreeMap<String, Vec<String>>,
+    pub links: BTreeMap<String, Vec<super::device_ref::DeviceText>>,
 }
 
 impl Default for FluidSettings {

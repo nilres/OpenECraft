@@ -436,7 +436,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
         }
         let (kind, base) = if d.kind == ModuleKind::Cpu { (StationKind::Controller, "PLC") } else { (StationKind::IoDevice, "IO") };
         let name = next_name(prj, base);
-        prj.plc.stations.push(Station { name, kind, tag, device: d.id.clone(), ..Default::default() });
+        prj.plc.stations.push(Station { name, kind, tag: tag.into(), device: d.id.clone(), ..Default::default() });
         res.stations += 1;
     }
     if prj.plc.stations.is_empty() && !cards.is_empty() {

@@ -136,7 +136,10 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(tr("Device tag"));
-                    ui.add(egui::TextEdit::singleline(&mut st.tag).desired_width(120.0));
+                    let mut tag = st.tag.to_string();
+                    if ui.add(egui::TextEdit::singleline(&mut tag).desired_width(120.0)).changed() {
+                        st.tag.set(tag);
+                    }
                     ui.label(tr("Head (CPU / coupler)"));
                     combo(ui, "plchead", &mut st.device, &heads, 200.0);
                     ui.end_row();

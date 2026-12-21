@@ -51,7 +51,7 @@ pub fn with_letters(tag: &str, new: &str) -> Option<String> {
 }
 
 /// Electrical devices linked to a fluid device.
-pub fn linked<'a>(prj: &'a Project, tag: &str) -> &'a [String] {
+pub fn linked<'a>(prj: &'a Project, tag: &str) -> &'a [device_ref::DeviceText] {
     prj.fluid.links.get(tag).map(Vec::as_slice).unwrap_or(&[])
 }
 
@@ -95,8 +95,8 @@ pub fn entries(prj: &Project, idx: &Index) -> Vec<Entry> {
         let electrical = links
             .iter()
             .map(|t| match main_of(prj, idx, t) {
-                Some((d, _, l)) => (t.clone(), tr(d.name).to_string(), l.reference(prj)),
-                None => (t.clone(), String::new(), String::new()),
+                Some((d, _, l)) => (t.to_string(), tr(d.name).to_string(), l.reference(prj)),
+                None => (t.to_string(), String::new(), String::new()),
             })
             .collect();
         v.push(Entry { tag: tag.clone(), function: tr(def.name).into(), location: loc.reference(prj), solenoids: solenoids(&def), electrical, target: Some((loc.page, loc.sym_id)) });
@@ -193,11 +193,11 @@ pub fn synchronize(prj: &mut Project) -> Sync {
         let Some(coil) = with_letters(tag, "MB") else { continue };
         let is_coil = main_of(prj, &idx, &coil).is_some_and(|(d, _, _)| d.category == Category::Coils);
         if is_coil && fluid_devices_of(prj, &coil).is_empty() {
-            prj.fluid.links.entry(tag.clone()).or_default().push(coil.clone());
+            prj.fluid.links.entry(tag.clone()).or_default().push(coil.as_str().into());
             sync.linked.push((tag.clone(), coil));
         }
     }
-    let pairs: Vec<(String, String)> = prj.fluid.links.iter().flat_map(|(f, els)| els.iter().map(move |e| (f.clone(), e.clone()))).collect();
+    let pairs: Vec<(String, String)> = prj.fluid.links.iter().flat_map(|(f, els)| els.iter().map(move |e| (f.clone(), e.to_string()))).collect();
     for (f, e) in pairs {
         let text = |prj: &Project, tag: &str| main_of(prj, &idx, tag).map(|(_, s, l)| (s.function_text.clone(), l));
         let (Some((tf, lf)), Some((te, le))) = (text(prj, &f), text(prj, &e)) else { continue };

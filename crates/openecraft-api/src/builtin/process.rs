@@ -300,7 +300,7 @@ fn set_fluid_group(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let i = match prj.fluid.groups.iter().position(|g| g.tag == tag) {
             Some(i) => i,
             None => {
-                prj.fluid.groups.push(DeviceGroup { tag: tag.clone(), ..Default::default() });
+                prj.fluid.groups.push(DeviceGroup { tag: tag.as_str().into(), ..Default::default() });
                 prj.fluid.groups.len() - 1
             }
         };
@@ -317,10 +317,10 @@ fn set_fluid_group(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             g.slots = n as u32;
         }
         if let Some(m) = a.str("members") {
-            g.members = crate::builtin::common::words(m).into_iter().map(String::from).collect();
+            openecraft_core::model::device_ref::set_texts(&mut g.members, crate::builtin::common::words(m).into_iter().map(String::from));
         }
         if let Some(new) = a.str("new_name") {
-            g.tag = new.trim().into();
+            g.tag.set(new.trim());
         }
         groups_json(prj)
     })
@@ -361,7 +361,7 @@ fn link_fluid_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if devices.is_empty() {
             prj.fluid.links.remove(&tag);
         } else {
-            prj.fluid.links.insert(tag, devices);
+            openecraft_core::model::device_ref::set_texts(prj.fluid.links.entry(tag).or_default(), devices);
         }
         electro_fluid_json(prj)
     })

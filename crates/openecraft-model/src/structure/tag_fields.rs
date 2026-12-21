@@ -113,8 +113,8 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         }
     }
     for pl in prj.layout.manufacturing.bars.iter_mut().filter_map(|b| b.place.as_mut()) {
-        f(Kind::Device, &mut pl.start_joint);
-        f(Kind::Device, &mut pl.end_joint);
+        f(Kind::Device, pl.start_joint.parts_mut().0);
+        f(Kind::Device, pl.end_joint.parts_mut().0);
     }
     for t in &mut prj.layout.terminations {
         f(Kind::Pin, &mut t.at);
@@ -133,7 +133,7 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
     for b in &mut prj.layout.buildings {
-        b.electrodes.iter_mut().for_each(|e| f(Kind::Device, &mut e.busbar));
+        b.electrodes.iter_mut().for_each(|e| f(Kind::Device, e.busbar.parts_mut().0));
         b.roofs.iter_mut().flat_map(|r| r.solar.iter_mut()).for_each(|a| solar(a, f));
     }
     for m in &mut prj.wiring_marks {
@@ -147,28 +147,23 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         f(Kind::Device, s.device.parts_mut().0);
     }
     for s in &mut prj.plc.stations {
-        f(Kind::Device, &mut s.tag);
+        f(Kind::Device, s.tag.parts_mut().0);
     }
     for c in &mut prj.plc.connections {
         f(Kind::Cable, &mut c.cable);
     }
-    for g in &mut prj.fluid.groups {
-        f(Kind::Device, &mut g.tag);
-        g.members.iter_mut().for_each(|t| f(Kind::Device, t));
+    for crate::model::electrofluid::DeviceGroup { tag, members, .. } in &mut prj.fluid.groups {
+        std::iter::once(tag).chain(members).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     rekey(&mut prj.fluid.links, Kind::Device, f, |kept, moved| kept.extend(moved));
     for t in prj.fluid.links.values_mut().flatten() {
-        f(Kind::Device, t);
+        f(Kind::Device, t.parts_mut().0);
     }
     for m in &mut prj.simulation.motions {
-        m.forward.iter_mut().chain(&mut m.back).for_each(|t| f(Kind::Device, t));
-        m.switches.iter_mut().for_each(|c| f(Kind::Device, &mut c.device));
+        m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|c| &mut c.device)).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
-    for step in prj.simulation.scenarios.iter_mut().flat_map(|s| &mut s.steps) {
-        use crate::model::simulation::Step;
-        if let Step::Set { device, .. } | Step::Expect { device, .. } | Step::Fault { device, .. } = step {
-            f(Kind::Device, device);
-        }
+    for t in prj.simulation.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut) {
+        f(Kind::Device, t.parts_mut().0);
     }
     for p in &mut prj.field.places {
         f(Kind::Place, &mut p.tag);
@@ -243,10 +238,7 @@ pub fn changes(text: &mut String, edit: impl FnOnce(&mut String)) -> bool {
 }
 
 fn solar(a: &mut PvArray, f: &mut dyn FnMut(Kind, &mut String)) {
-    f(Kind::Device, &mut a.device);
-    f(Kind::Device, &mut a.earthing);
-    f(Kind::Device, &mut a.combiner);
-    a.strings.iter_mut().for_each(|s| f(Kind::Device, &mut s.inverter));
+    [&mut a.device, &mut a.earthing, &mut a.combiner].into_iter().chain(a.strings.iter_mut().map(|s| &mut s.inverter)).for_each(|t| f(Kind::Device, t.parts_mut().0));
 }
 
 /// Moves the entries of a map to the keys `f` changes. An entry that exists under the

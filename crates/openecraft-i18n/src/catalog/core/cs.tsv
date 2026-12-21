@@ -38,7 +38,7 @@ A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A level, a sort and an input of a view need a format	Úroveň, řazení a vstup pohledu potřebují formát
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Mezní hodnota hodnocení oslnění leží mezi 10 a 40; 0 převezme hodnotu využití
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Smyčka MaR, bezpečnostní funkce, požadavek na změnu nebo záznam revize zobrazuje jiné označení než název svého přístroje
+A list of devices outside the pages shows a tag other than the name of its device	Seznam přístrojů mimo stránky zobrazuje jiné označení než název svého přístroje
 A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
@@ -1078,6 +1078,7 @@ Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
 List of values	Seznam hodnot
+Lists of devices outside the pages bound to the device of their tag	Seznamy přístrojů mimo stránky svázány s přístrojem svého označení
 Literal braces	Složené závorky (doslovně)
 Litre per minute	Litr za minutu
 Litre per second	Litr za sekundu
@@ -1088,7 +1089,6 @@ Loads behind it: {}	Následné spotřebiče: {}
 Location of the page	Umístění stránky
 Longest RCD trip time at 5 × IΔn (ms)	Nejdelší vybavovací doba chrániče při 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Nejdelší vybavovací doba chrániče při IΔn (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	Smyčky MaR, bezpečnostní funkce, požadavky na změnu a záznamy revize svázány s přístrojem svého označení
 Louvre blind, 80 mm slats	Žaluzie s lamelami 80 mm
 Low voltage main distribution	Hlavní rozváděč nízkého napětí
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Rozváděče nízkého napětí: jmenovitý součinitel soudobosti, oteplení, dokumentace

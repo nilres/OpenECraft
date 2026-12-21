@@ -57,7 +57,7 @@ pub struct Station {
     pub name: String,
     pub kind: StationKind,
     /// Device tag of the CPU / bus coupler / drive.
-    pub tag: String,
+    pub tag: super::device_ref::DeviceText,
     /// Device description of the head (CPU, coupler).
     pub device: String,
     pub scheme: Scheme,

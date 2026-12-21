@@ -38,7 +38,7 @@ A let line is a variable, not an element	Строка let — это перем�
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A level, a sort and an input of a view need a format	Уровню, сортировке и полю ввода представления нужен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Предел оценки блескости лежит между 10 и 40; 0 берёт значение назначения
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Контур КИПиА, функция безопасности, запрос на изменение или запись проверки показывает обозначение, отличное от имени своего устройства
+A list of devices outside the pages shows a tag other than the name of its device	Список устройств вне страниц показывает обозначение, отличное от имени своего устройства
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
@@ -1077,6 +1077,7 @@ Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
 List of values	Список значений
+Lists of devices outside the pages bound to the device of their tag	Списки устройств вне страниц привязаны к устройству своего обозначения
 Literal braces	Фигурные скобки (буквально)
 Litre per minute	Литр в минуту
 Litre per second	Литр в секунду
@@ -1087,7 +1088,6 @@ Loads behind it: {}	Нижестоящие нагрузки: {}
 Location of the page	Место установки листа
 Longest RCD trip time at 5 × IΔn (ms)	Наибольшее время срабатывания УЗО при 5 × IΔn (мс)
 Longest RCD trip time at IΔn (ms)	Наибольшее время срабатывания УЗО при IΔn (мс)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	Контуры КИПиА, функции безопасности, запросы на изменение и записи проверки привязаны к устройству своего обозначения
 Louvre blind, 80 mm slats	Жалюзи с ламелями 80 mm
 Low voltage main distribution	Главный распределительный щит НН
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Низковольтные комплектные устройства: номинальный коэффициент разновремённости, превышение температуры, документация

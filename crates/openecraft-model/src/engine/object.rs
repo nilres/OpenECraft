@@ -649,7 +649,7 @@ impl TypedOp {
                 // names not yet restored.
                 match after.name() {
                     "pages" => p.bind_devices_of("pages"),
-                    "names" | "cables" | "layout" | "harnesses" | "field" | "pct_loops" | "electrical" | "review" | "inspection" => p.bind_unbound_devices(),
+                    "names" | "cables" | "layout" | "harnesses" | "field" | "pct_loops" | "electrical" | "review" | "inspection" | "fluid" | "plc" | "simulation" => p.bind_unbound_devices(),
                     _ => {}
                 }
                 if matches!(after.name(), "devices" | "strips" | "plugs" | "plc_cards" | "names") {
