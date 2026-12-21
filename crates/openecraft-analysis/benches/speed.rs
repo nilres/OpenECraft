@@ -74,10 +74,10 @@ const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 1.0;
 const REIMPORT: Budget = Budget { name: "re-import 100,000 rows", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
 const EXPORT_KEYS: Budget = Budget { name: "device list with keys", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
 const REIMPORT_ROWS: usize = 100_000;
-const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_ms: None, limit_ms: [1_000.0, 1_000.0] };
-const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: None, limit_ms: [500.0, 500.0] };
-const BLOCK_PAGE: Budget = Budget { name: "  a page of them, all edited", target_ms: Some(100.0), limit_ms: [100.0, 100.0] };
-const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [1_000.0, 1_000.0] };
+const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_ms: None, limit_ms: [500.0, 500.0] };
+const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: None, limit_ms: [200.0, 200.0] };
+const BLOCK_PAGE: Budget = Budget { name: "  a page of them, all edited", target_ms: Some(100.0), limit_ms: [50.0, 50.0] };
+const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [400.0, 400.0] };
 const BLOCK_ROWS: usize = 10_000;
 /// The block properties a page shows in [`block_budgets`].
 const BLOCK_PAGE_ROWS: usize = 200;

@@ -624,6 +624,13 @@ targets yet, so the limits are the measurements with a wide margin for slower an
 machines; they are lowered towards the targets as the architecture lands, and a limit never
 goes up without a reason in its commit.
 
+    cargo bench -p openecraft-analysis --bench speed -- block    # the block properties only
+
+Before the projects it measures 10,000 block properties of devices that read their device and the project (roadmap
+2.7 PR 7, `block_format::queries`): all computed, brought up to date after an edit of one device (all asked for) and
+after an edit of the project value all of them read (the values of one page asked for: the budget of
+[speed.md](architecture/speed.md), and all of them).
+
     cargo bench -p openecraft-analysis --bench reads             # 2,000 pages
     cargo bench -p openecraft-analysis --bench reads -- 1000     # another size
 
