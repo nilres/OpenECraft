@@ -194,14 +194,14 @@ fn templates_and_imports_do_not_copy_or_drop_the_ids() {
 fn a_refined_planned_device_needs_the_newest_file_format() {
     let mut prj = Project::default();
     let plain = prj.file_format();
-    assert!(plain < crate::model::NEWEST_FORMAT);
+    assert!(plain < crate::model::DATED_FORMAT);
     let seg = add_segment(&mut prj, 0, "Plant");
     segment_mut(&mut prj, seg).unwrap().devices.push(device("-M1", 1.0));
     assert_eq!(prj.file_format(), plain, "a planned device that was not refined");
     let d = &mut segment_mut(&mut prj, seg).unwrap().devices[0];
     (d.id, d.refined) = (7, 8);
     // The builds before would drop the link: a renamed device would be generated again.
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
 }
 
 #[test]

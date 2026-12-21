@@ -9,6 +9,7 @@ use openecraft_api::params::{self, optional, param, Args, Kind, Param};
 use openecraft_api::{coded, Batch, Command, Effect, ErrorKind, Origin, Plugins};
 use openecraft_api::builtin::devices;
 use openecraft_api::builtin::history as history_tools;
+use openecraft_api::builtin::languages::MACHINE_TRANSLATE;
 use openecraft_api::builtin::library::{self as library_tools, FolderTool};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::fsys::Fs;
@@ -885,7 +886,7 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
 pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     let editor = EDITOR_TOOLS.iter().map(|(name, help, params)| ToolInfo { name: name.to_string(), help: help.to_string(), params: params.to_vec(), effect: Effect::Read, open_world: false });
     let save = ToolInfo { name: SAVE_PROJECT.0.to_string(), help: SAVE_PROJECT.1.to_string(), params: Vec::new(), effect: Effect::Change, open_world: false };
-    project_tools(plugins).into_iter().chain(editor).chain([save]).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
+    project_tools(plugins).into_iter().filter(|t| t.name != MACHINE_TRANSLATE).chain(editor).chain([save]).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
 }
 
 /// What a call of a tool of [`editor_tools`] does; it needs no project.
@@ -902,6 +903,17 @@ pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -
         return Some(if dry { Effect::Read } else { Effect::Change });
     }
     project_effect(plugins, name, args)
+}
+
+const TRANSLATOR_IN_THE_EDITOR: &str = "machine_translate waits for the translation service of a plugin, which the editor does not \
+do on its window's thread: the user starts it in the Languages pane (Machine translation), or translate the lines of missing_words \
+yourself and fill them in with fill_translations";
+
+/// Whether a call runs a translator of a plugin (`machine_translate`), also as a step of a batch.
+fn runs_a_translator(name: &str, args: &Map<String, Value>) -> bool {
+    name == MACHINE_TRANSLATE
+        || (name == output::BATCH.name
+            && args.get("steps").and_then(Value::as_array).into_iter().flatten().any(|s| s.get("command").and_then(Value::as_str) == Some(MACHINE_TRANSLATE)))
 }
 
 /// The page `page` and the items `ids` on it, as the model reads them.
@@ -1002,6 +1014,7 @@ impl Host for EditorHost<'_> {
                 }
                 Ok(output::preview_page(self.project.plugins, prj, page, &Args(&args)))
             }
+            _ if runs_a_translator(name, args) => Err(coded(ErrorKind::Refused, TRANSLATOR_IN_THE_EDITOR.into())),
             _ if !self.tools().iter().any(|t| t.name == name) => Err(missing(self, name)),
             _ => self.project.call(name, args),
         }

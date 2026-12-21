@@ -298,8 +298,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions and revision styles, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 17, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes and export profiles, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 20, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 12, versions 1 to 11 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
