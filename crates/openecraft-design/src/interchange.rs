@@ -383,6 +383,12 @@ pub fn file_columns(incoming: &Incoming) -> Vec<String> {
 /// A field whose conversion cannot be read or fails on a value is left out and
 /// [`Status::Invalid`]; such a conversion of the tag or the ID is an error.
 pub fn map(incoming: &Incoming, scheme: &ImportScheme) -> Result<(Incoming, Vec<ColumnStatus>), String> {
+    // The conversions of a large file run on all threads.
+    map_on(incoming, scheme, if incoming.records.len() < 1000 { 1 } else { openecraft_base::parallel::threads() })
+}
+
+/// [`map`] on at most `threads` threads.
+fn map_on(incoming: &Incoming, scheme: &ImportScheme, threads: usize) -> Result<(Incoming, Vec<ColumnStatus>), String> {
     check_columns(scheme)?;
     let source = |r: &Record| -> BTreeMap<String, String> {
         if !r.source.is_empty() {
@@ -447,8 +453,6 @@ pub fn map(incoming: &Incoming, scheme: &ImportScheme) -> Result<(Incoming, Vec<
         })();
         (record, failed)
     };
-    // The conversions of a large file run on all threads.
-    let threads = if incoming.records.len() < 1000 { 1 } else { openecraft_base::parallel::threads() };
     let mut records = Vec::with_capacity(incoming.records.len());
     for (record, failed) in openecraft_base::parallel::par_map_n(&incoming.records, threads, one) {
         for (i, e) in failed {
