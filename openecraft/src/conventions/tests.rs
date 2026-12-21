@@ -651,7 +651,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
-    ("design_spec", &["geom", "model", "ops", "parts", "potentials", "project_templates", "sample", "structure", "symbols", "transfer"]),
+    ("design_spec", &["geom", "model", "ops", "parts", "potentials", "project_templates", "sample", "structure", "symbols", "transfer", "xlsx"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure", "uuid"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "issue", "model", "objectid"]),

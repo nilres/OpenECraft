@@ -1315,7 +1315,7 @@ Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
 Living room	Wohnzimmer	Séjour	Salón
 Load calculation	Lastberechnung	Bilan de puissance	Cálculo de cargas
-Load tag '{}': letters and digits, not SUP	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP	Repère de la charge « {} » : lettres et chiffres, pas SUP	Identificador de la carga '{}': letras y cifras, no SUP
+Load tag '{}': letters and digits, not SUP or PLC	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP oder PLC	Repère de la charge « {} » : lettres et chiffres, pas SUP ni PLC	Identificador de la carga '{}': letras y cifras, no SUP ni PLC
 Load tag {} is used twice	Kennzeichen des Verbrauchers {} kommt zweimal vor	Le repère de charge {} est utilisé deux fois	El identificador de carga {} se usa dos veces
 Load {}: power {} kW is not above 0 and up to {} kW	Verbraucher {}: Leistung {} kW liegt nicht über 0 und bis {} kW	Charge {} : la puissance {} kW n'est pas supérieure à 0 et jusqu'à {} kW	Carga {}: la potencia {} kW no es mayor que 0 y hasta {} kW
 Loads and power supplies	Verbraucher und Stromversorgungen	Charges et alimentations	Cargas y fuentes de alimentación
@@ -2412,6 +2412,7 @@ Socket outlet, splash-proof	Steckdose, spritzwassergeschützt	Prise étanche aux
 Socket outlets and power	Steckdosen und Kraft	Prises de courant et force	Tomas de corriente y fuerza
 Socket outlets office	Steckdosen Büro	Prises de courant bureau	Tomas de corriente oficina
 Socket outlets workshop	Steckdosen Werkstatt	Prises de courant atelier	Tomas de corriente taller
+Socket outlets {}	Steckdosen {}	Prises de courant {}	Tomas de corriente {}
 Socket side (female)	Buchsenseite (weiblich)	Côté douilles (femelle)	Lado de casquillos (hembra)
 Sockets {}	Steckdosen {}	Prises {}	Enchufes {}
 Soft starter	Sanftanlasser	Démarreur progressif	Arrancador suave
@@ -3023,6 +3024,7 @@ Valve actuator	Ventilantrieb	Servomoteur de vanne	Actuador de válvula
 Valve actuator (open / close)	Ventilantrieb (Auf / Zu)	Servomoteur de vanne (ouvert / fermé)	Actuador de válvula (abrir / cerrar)
 Valve function	Ventilfunktion	Fonction du distributeur	Función de la válvula
 Valve terminal	Ventilinsel	Terminal de distributeurs	Terminal de válvulas
+Valve {}	Ventil {}	Vanne {}	Válvula {}
 Valve, solenoid valve	Ventil, Magnetventil	Vanne, électrovanne	Válvula, electroválvula
 Var-hour meter	Blindenergiezähler	Compteur d'énergie réactive	Contador de energía reactiva
 Variant {} is the macro itself; delete the macro instead	Variante {} ist das Makro selbst; löschen Sie stattdessen das Makro	La variante {} est la macro elle-même ; supprimez plutôt la macro	La variante {} es la propia macro; elimine la macro en su lugar
@@ -3263,6 +3265,7 @@ the picture of the part is no base64	das Bild des Artikels ist kein Base64	l'ima
 the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
 turquoise	türkis	turquoise	turquesa
+unknown row {}	unbekannte Zeile {}	ligne inconnue {}	fila desconocida {}
 unlimited	unbegrenzt	illimité	ilimitado
 used: colour of the wire or core	belegt: Farbe der Ader oder Kabelader	utilisée : couleur du fil ou du conducteur	usado: color del cable o conductor
 via cable ducts	über Kabelkanäle	par les goulottes	por las canaletas
@@ -3474,6 +3477,7 @@ yellow	gelb	jaune	amarillo
 {} planned devices are not in the schematic yet	{} geplante Geräte sind noch nicht im Schaltplan	{} appareils planifiés ne sont pas encore dans le schéma	{} equipos planificados aún no están en el esquema
 {} poles	{} Pole	{} pôles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
+{} ready	{} bereit	{} prêt	{} listo
 {} regions were left out: a region cannot belong to a model option	{} Regionen wurden ausgelassen: Eine Region kann nicht zu einer Modelloption gehören	{} régions ont été omises : une région ne peut pas appartenir à une option de modèle	Se omitieron {} regiones: una región no puede pertenecer a una opción de modelo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} Revisionszeilen von Bibliothekselementen konnten nicht in die Historie des Projektordners geschrieben werden und wurden verworfen	{} lignes de révision d'éléments de bibliothèque n'ont pas pu être écrites dans l'historique du dossier de projet et ont été abandonnées	{} líneas de revisión de elementos de biblioteca no se pudieron escribir en el historial de la carpeta del proyecto y se descartaron
