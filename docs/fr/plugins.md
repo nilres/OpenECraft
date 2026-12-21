@@ -478,7 +478,7 @@ projet ouvert (`Plugins::set_rights`, un projet partagé : donnés par le serveu
 étape qui modifie une page sans `edit_pages` ou les données du projet sans `edit_project`, est refusé avec le type
 d'erreur `refused` et le projet reste tel qu'il était, dans l'éditeur, en ligne de commande et dans MCP de la même
 façon. Lire ne demande aucun droit par fonction, sauf `export`. Les annotations de revue et les résultats
-d'inspection demandent `review` ou un droit de modification, et commencer, libérer ou supprimer une révision
+d'inspection demandent `review` ou un droit de modification, et commencer, diffuser ou supprimer une révision
 (aussi avec `start_revision`) demande `release`.
 
 `graphics` d'une commande, d'une vérification, d'un rapport, d'un export ou d'un prompt de `describe` vaut `false`

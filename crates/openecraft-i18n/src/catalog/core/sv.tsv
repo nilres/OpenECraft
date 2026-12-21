@@ -615,6 +615,7 @@ East-west on a flat roof	Öst-väst på platt tak
 Edit pages	Redigera sidor
 Edit parts	Redigera artiklar
 Edit project data	Redigera projektdata
+Edit the library	Redigera biblioteket
 Efficiency	Verkningsgrad
 Efficiency class	Verkningsgradsklass
 Electrical data	Elektriska data
@@ -1288,6 +1289,7 @@ Names section {}, which the files do not have	Nämner avsnittet {}, som filerna 
 Names snapshot {}, which the files do not have	Nämner ögonblicksbilden {}, som filerna inte har
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
+Needs the right {}	Kräver rättigheten {}
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)

@@ -615,6 +615,7 @@ East-west on a flat roof	Oost-west op een plat dak
 Edit pages	Pagina's bewerken
 Edit parts	Artikelen bewerken
 Edit project data	Projectgegevens bewerken
+Edit the library	Bibliotheek bewerken
 Efficiency	Rendement
 Efficiency class	Efficiëntieklasse
 Electrical data	Elektrische gegevens
@@ -1287,6 +1288,7 @@ Names section {}, which the files do not have	Noemt sectie {}, die de bestanden 
 Names snapshot {}, which the files do not have	Noemt snapshot {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
+Needs the right {}	Vereist het recht {}
 Net {}	Net {}
 Nets	Netten
 Network (m)	Net (m)
