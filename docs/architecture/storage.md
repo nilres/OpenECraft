@@ -599,7 +599,8 @@ check of the data portal, the choice of accessories and the insert center) and r
 save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. The
 parts server keeps its parts and catalogs in parts folders too, one per catalog below `--parts`
 (`parts-server/src/storage/catalog_folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
-database the rest (users, history, files). Not built yet: the variants of 2.22.
+database the rest (users, history, files). The attached files of a part are written beside it as well; the database
+keeps them too and serves them by their id. Not built yet: the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

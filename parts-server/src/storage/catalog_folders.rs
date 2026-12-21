@@ -7,6 +7,11 @@
 //! backend keeps what is no part data: accounts, history, files, favorites, libraries,
 //! submissions, notes and the revision.
 //!
+//! The attached files of a part are also written beside it (`files/<prefix>/<rest>/<name>`, as
+//! in every parts folder), so that a folder holds whole parts. The database keeps every file as
+//! well and serves them by their id: a file changed or removed in the folder by another program
+//! loses nothing.
+//!
 //! An existing database with parts is copied into parts folders once ([`attach`]): every part is
 //! written, read back and compared before the server uses the folders. The parts stay in the
 //! database (never deleted, so an older server still finds them); a copy that fails leaves the
@@ -17,9 +22,9 @@ use crate::auth::{sha256_hex, Account};
 use openecraft_core::fsys::{FileSystem, Native};
 use openecraft_core::storage::part_file;
 use openecraft_core::storage::stamps::{self, Stamp};
-use openecraft_core::store::parts_folder::{self, CATALOG, PARTS};
+use openecraft_core::store::parts_folder::{self, CATALOG, FILES, PARTS};
 use openecraft_core::store::parts_index::{self, open_index_gone, Beside};
-use openecraft_parts::portal::{brief, content, Catalog, ChangeKind, Submission};
+use openecraft_parts::portal::{brief, content, Attachment, Catalog, ChangeKind, Submission};
 use openecraft_parts::Part;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -43,6 +48,9 @@ struct Marker {
     revision: u64,
     /// The parts copied.
     parts: usize,
+    /// The attached files of the parts are written beside them (servers of an earlier version
+    /// get them at their next start, [`FolderBackend::place_files`]).
+    files: bool,
 }
 
 /// The `catalog.json` of a folder, as a bundled catalog has it.
@@ -129,6 +137,50 @@ pub struct Outside {
     pub known: bool,
     /// The part now; none when its file is gone.
     pub part: Option<Part>,
+    /// The files another program put in the folder of the part, which its attachments now name
+    /// by the hash of their content, as every file of the server.
+    pub files: Vec<StoredFile>,
+}
+
+/// `name` as the name of a file in the folder of a part: no folders, no characters or names a
+/// file system refuses (`CON.pdf`, a trailing dot), at most 120 characters.
+pub fn safe_name(name: &str) -> String {
+    let plain: String = name.chars().map(|c| if c.is_control() || "/\\:*?\"<>|".contains(c) { '_' } else { c }).collect();
+    let plain = plain.trim().trim_start_matches('.').trim_end_matches(['.', ' ']);
+    let mut plain = if plain.is_empty() { "file".to_string() } else { plain.to_string() };
+    let stem = plain.split('.').next().unwrap_or_default().trim_end().to_lowercase();
+    let numbered = (stem.starts_with("com") || stem.starts_with("lpt")) && stem.len() == 4 && stem.ends_with(|c: char| c.is_ascii_digit());
+    if ["con", "prn", "aux", "nul"].contains(&stem.as_str()) || numbered {
+        plain.insert(0, '_');
+    }
+    if plain.chars().count() > 120 {
+        let ext: String = plain.rfind('.').filter(|&i| i > 0 && plain.len() - i <= 16).map(|i| plain[i..].to_string()).unwrap_or_default();
+        let keep = 120 - ext.chars().count();
+        plain = plain.chars().take(keep).collect::<String>() + &ext;
+    }
+    plain
+}
+
+/// The attachments of a part whose files are written beside it, under their own name: those of
+/// the server (an id that is no path), with a [`safe_name`] that no attachment before took in
+/// another case. The others are kept by the database alone.
+fn mirrored(attachments: &[Attachment]) -> Vec<&Attachment> {
+    let mut taken = HashSet::new();
+    attachments.iter().filter(|a| !a.id.starts_with(&format!("{FILES}/")) && safe_name(&a.name) == a.name && taken.insert(a.name.to_lowercase())).collect()
+}
+
+/// The folder of the attached files of a part in its parts folder (`files/SIE/3RT2015-1BB41`).
+fn files_of(number: &str) -> String {
+    format!("{FILES}/{}", part_file::stem(number))
+}
+
+/// Removes the folder `dir` and the folder above it when they are empty.
+fn remove_empty(dir: &Path) {
+    if std::fs::remove_dir(dir).is_ok() {
+        if let Some(parent) = dir.parent() {
+            let _ = std::fs::remove_dir(parent);
+        }
+    }
 }
 
 /// The parts folder of a catalog id: the id in lower case where it is a plain name, otherwise
@@ -190,11 +242,64 @@ impl FolderBackend {
     /// The part of a known file, read whole.
     fn read(&self, loc: &Loc) -> Option<Part> {
         // The licence of the catalog is not given to the part: the file holds the part as stored.
-        let part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "");
-        if part.is_none() {
-            log::warn!("part file {}/{} cannot be read", loc.folder, loc.rel);
+        let mut part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "");
+        match part.as_mut() {
+            // A file another program put beside the part is served once a refresh took it in.
+            Some(p) => p.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/"))),
+            None => log::warn!("part file {}/{} cannot be read", loc.folder, loc.rel),
         }
         part
+    }
+
+    /// `part` of the parts folder `folder` with the files of its folder that no attachment of the
+    /// server names (another program put them there) taken in: named by the hash of their
+    /// content, as every file of the server, and given back to be stored.
+    fn take_in(&self, folder: &str, mut part: Part) -> (Part, Vec<StoredFile>) {
+        let mut files = Vec::new();
+        let prefix = format!("{FILES}/");
+        for a in part.attachments.iter_mut().filter(|a| a.id.starts_with(&prefix)) {
+            match FS.read(&self.dir.join(folder).join(&a.id)) {
+                Ok(data) => {
+                    a.id = sha256_hex(&data);
+                    a.size = data.len() as u64;
+                    files.push(StoredFile { id: a.id.clone(), name: a.name.clone(), data });
+                }
+                Err(e) => log::warn!("{folder}/{}: {e}", a.id),
+            }
+        }
+        part.attachments.retain(|a| !a.id.starts_with(&prefix));
+        (part, files)
+    }
+
+    /// Writes the attached files of every part beside it that are not there yet (a server of an
+    /// earlier version), each read back and compared. Returns the files written and those that
+    /// could not be: the database still serves them.
+    fn place_files(&self) -> (usize, usize) {
+        let (mut written, mut failed) = (0, 0);
+        for (number, loc) in &self.parts {
+            let dir = self.dir.join(&loc.folder).join(files_of(number));
+            for a in mirrored(&loc.part.attachments) {
+                let path = dir.join(&a.name);
+                if FS.is_file(&path) {
+                    continue;
+                }
+                match self.inner.file(&a.id) {
+                    Ok(Some(file)) => match put_file(&path, &file.data) {
+                        Ok(()) => written += 1,
+                        Err(e) => {
+                            log::warn!("the file {} of part {number} is not written beside it: {e}", a.name);
+                            failed += 1;
+                        }
+                    },
+                    Ok(None) => log::warn!("the file {} ({}) of part {number} is missing in the database", a.name, a.id),
+                    Err(e) => {
+                        log::warn!("the file {} of part {number} cannot be read: {e}", a.name);
+                        failed += 1;
+                    }
+                }
+            }
+        }
+        (written, failed)
     }
 
     /// Reads the folders again: the part files another program added, changed or removed since
@@ -213,7 +318,13 @@ impl FolderBackend {
             if old.is_some_and(|old| old.hash == loc.hash && old.folder == loc.folder) && !pending.contains_key(number) {
                 continue;
             }
-            let part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "");
+            let (part, files) = match parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "") {
+                Some(part) => {
+                    let (part, files) = self.take_in(&loc.folder, part);
+                    (Some(part), files)
+                }
+                None => (None, Vec::new()),
+            };
             // The part as the server last stored it, none when it was deleted or never stored.
             let last = self.inner.history(number)?.into_iter().next().filter(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)).and_then(|s| s.part);
             if part.as_ref().zip(last.as_ref()).is_some_and(|(p, l)| content(p) == content(l)) {
@@ -226,13 +337,13 @@ impl FolderBackend {
                 unknown += 1;
                 continue;
             }
-            out.push(Outside { number: number.clone(), known: last.is_some() || old.is_some_and(|_| !pending.contains_key(number)), part });
+            out.push(Outside { number: number.clone(), known: last.is_some() || old.is_some_and(|_| !pending.contains_key(number)), part, files });
         }
         if unknown > 0 {
             log::info!("{unknown} parts without history in parts folders whose index was built anew: taken as they are");
         }
         for number in self.parts.keys().filter(|n| !parts.contains_key(*n)) {
-            out.push(Outside { number: number.clone(), known: true, part: None });
+            out.push(Outside { number: number.clone(), known: true, part: None, files: Vec::new() });
         }
         // Removed while the server was stopped: a part the history still holds (not one the server
         // deleted itself, nor one it moved to another folder).
@@ -241,7 +352,7 @@ impl FolderBackend {
         for number in gone.into_iter().filter(|n| !parts.contains_key(n) && !self.parts.contains_key(n)) {
             let last = self.inner.history(&number)?.into_iter().next();
             if last.is_some_and(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)) {
-                out.push(Outside { number, known: true, part: None });
+                out.push(Outside { number, known: true, part: None, files: Vec::new() });
             }
         }
         out.sort_by(|a, b| a.number.cmp(&b.number));
@@ -249,6 +360,79 @@ impl FolderBackend {
         self.catalogs = catalogs;
         self.relist();
         Ok(out)
+    }
+
+    /// Writes the attached files of `parts` beside them, before their part files: the content from
+    /// `files` (those of the change) or the database. Returns the files of the folders that no
+    /// part names any more (an attachment removed or replaced, a part deleted or moved to another
+    /// catalog), which [`FolderBackend::drop_files`] removes once the change is stored.
+    fn place(&self, parts: &[Part], deleted: &[String], files: &[StoredFile]) -> Vec<(PathBuf, String)> {
+        let mut stale = Vec::new();
+        for p in parts {
+            let folder = folder_of(&p.catalog);
+            let dir = self.dir.join(&folder).join(files_of(&p.number));
+            let old = self.parts.get(&p.number);
+            let wanted = mirrored(&p.attachments);
+            for a in &wanted {
+                let path = dir.join(&a.name);
+                let kept = old.is_some_and(|o| o.folder == folder && mirrored(&o.part.attachments).iter().any(|b| b.name == a.name && b.id == a.id));
+                if kept && FS.is_file(&path) {
+                    continue;
+                }
+                let data = match files.iter().find(|f| f.id == a.id) {
+                    Some(f) => Some(f.data.clone()),
+                    None => self.inner.file(&a.id).unwrap_or_else(|e| {
+                        log::warn!("the file {} of part {} cannot be read: {e}", a.name, p.number);
+                        None
+                    }).map(|f| f.data),
+                };
+                match data {
+                    // The database keeps the file too: one not written beside the part is still served.
+                    Some(data) if !FS.read(&path).is_ok_and(|d| d == data) => {
+                        if let Err(e) = put_file(&path, &data) {
+                            log::warn!("the file {} of part {} is not written beside it: {e}", a.name, p.number);
+                        }
+                    }
+                    Some(_) => {}
+                    None => log::warn!("the file {} ({}) of part {} is missing in the database", a.name, a.id, p.number),
+                }
+            }
+            if let Some(old) = old {
+                let old_dir = self.dir.join(&old.folder).join(files_of(&p.number));
+                for b in mirrored(&old.part.attachments) {
+                    if old.folder != folder || !wanted.iter().any(|a| a.name == b.name) {
+                        stale.push((old_dir.join(&b.name), b.id.clone()));
+                    }
+                }
+            }
+        }
+        for number in deleted {
+            if let Some(old) = self.parts.get(number) {
+                let old_dir = self.dir.join(&old.folder).join(files_of(number));
+                stale.extend(mirrored(&old.part.attachments).into_iter().map(|b| (old_dir.join(&b.name), b.id.clone())));
+            }
+        }
+        stale
+    }
+
+    /// Removes the files [`FolderBackend::place`] found no part names any more, each only when the
+    /// database holds the same content (a file another program changed stays), and their
+    /// folders when that leaves them empty.
+    fn drop_files(&self, stale: Vec<(PathBuf, String)>) {
+        for (path, id) in stale {
+            if !FS.is_file(&path) {
+                continue;
+            }
+            let kept = self.inner.file(&id).ok().flatten().is_some_and(|f| FS.read(&path).is_ok_and(|d| d == f.data));
+            if !kept {
+                log::warn!("{} is no longer attached but differs from the stored file: left in place", path.display());
+                continue;
+            }
+            match FS.remove_file(&path) {
+                Ok(()) => remove_empty(path.parent().unwrap_or(&path)),
+                Err(e) => log::warn!("{}: {e}", path.display()),
+            }
+        }
     }
 
     /// Writes the parts and catalogs of a change into their folders.
@@ -365,11 +549,18 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
 /// database. Fails only when the folders of a server cannot be opened.
 pub fn attach(inner: Box<dyn Backend>, dir: &Path) -> io::Result<Box<dyn Backend>> {
     if dir.join(MARKER).is_file() {
-        return Ok(Box::new(FolderBackend::open(inner, dir)?));
+        let backend = FolderBackend::open(inner, dir)?;
+        let marker = read_marker(dir);
+        if !marker.files {
+            let (written, failed) = backend.place_files();
+            log::info!("{written} attached files written beside their parts in {}; {failed} not (the database still serves them)", dir.display());
+            write_marker(dir, &Marker { files: true, ..marker })?;
+        }
+        return Ok(Box::new(backend));
     }
     if inner.revision() == 0 || inner.count()? == 0 {
         FS.create_dir_all(dir)?;
-        write_marker(dir, &Marker { format: MARKER_FORMAT.into(), revision: inner.revision(), parts: 0 })?;
+        write_marker(dir, &Marker { format: MARKER_FORMAT.into(), revision: inner.revision(), parts: 0, files: true })?;
         log::info!("parts kept as parts folders in {}", dir.display());
         return Ok(Box::new(FolderBackend::open(inner, dir)?));
     }
@@ -387,6 +578,22 @@ pub fn attach(inner: Box<dyn Backend>, dir: &Path) -> io::Result<Box<dyn Backend
 }
 
 const MARKER_FORMAT: &str = "openecraft.parts-server";
+
+/// Writes `data` to `path` (through a temporary file) and reads it back.
+fn put_file(path: &Path, data: &[u8]) -> io::Result<()> {
+    if let Some(parent) = path.parent() {
+        FS.create_dir_all(parent)?;
+    }
+    FS.write_atomic(path, data)?;
+    if FS.read(path)? != data {
+        return Err(other(format!("{} reads back different", path.display())));
+    }
+    Ok(())
+}
+
+fn read_marker(dir: &Path) -> Marker {
+    FS.read(&dir.join(MARKER)).ok().and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default()
+}
 
 fn write_marker(dir: &Path, marker: &Marker) -> io::Result<()> {
     FS.write_atomic(&dir.join(MARKER), &serde_json::to_vec_pretty(marker).map_err(other)?)
@@ -418,7 +625,7 @@ pub fn copy(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
         std::fs::remove_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     }
     std::fs::rename(&tmp, dir).map_err(|e| format!("{} to {}: {e}", tmp.display(), dir.display()))?;
-    write_marker(dir, &Marker { format: MARKER_FORMAT.into(), revision: from.revision(), parts: n }).map_err(|e| e.to_string())?;
+    write_marker(dir, &Marker { format: MARKER_FORMAT.into(), revision: from.revision(), parts: n, files: true }).map_err(|e| e.to_string())?;
     Ok(n)
 }
 
@@ -439,6 +646,13 @@ fn copy_into(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
             let path = dir.join(&folder);
             parts_folder::write(FS, &path, &parts).map_err(|e| format!("{folder}: {e}"))?;
             for p in &parts {
+                // The attached files beside the part, before it is read back with them.
+                for a in mirrored(&p.attachments) {
+                    match from.file(&a.id).map_err(err)? {
+                        Some(file) => put_file(&path.join(files_of(&p.number)).join(&a.name), &file.data).map_err(|e| format!("part {}: {e}", p.number))?,
+                        None => log::warn!("the file {} ({}) of part {} is missing in the database", a.name, a.id, p.number),
+                    }
+                }
                 let rel = format!("{PARTS}/{}.json", part_file::stem(&p.number));
                 if let Some(other) = written.insert(format!("{folder}/{rel}").to_lowercase(), p.number.clone()) {
                     return Err(format!("parts {other} and {} take the same file {folder}/{rel}", p.number));
@@ -569,8 +783,11 @@ impl Backend for FolderBackend {
         let deleted = std::mem::take(&mut change.deleted);
         let catalogs = std::mem::take(&mut change.catalogs);
         let deleted_catalogs = std::mem::take(&mut change.deleted_catalogs);
+        let stale = self.place(&parts, &deleted, &change.files);
         self.write(&parts, &deleted, &catalogs, &deleted_catalogs)?;
-        self.inner.commit(change)
+        self.inner.commit(change)?;
+        self.drop_files(stale);
+        Ok(())
     }
 
     fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed> {
