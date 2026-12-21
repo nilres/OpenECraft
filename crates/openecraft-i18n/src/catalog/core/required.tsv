@@ -1972,6 +1972,7 @@ Power supply load budget	Lastbilanz der Netzgeräte	Bilan de charge des alimenta
 Power supply system (feeders as levels)	Energieversorgungssystem (Abgänge als Ebenen)	Réseau d'alimentation électrique (départs comme niveaux)	Sistema de suministro eléctrico (salidas como niveles)
 PowerPoint presentation	PowerPoint-Präsentation	Présentation PowerPoint	Presentación de PowerPoint
 Pre-arcing energy	Schmelzenergie	Énergie de préarc	Energía de prearco
+Prefix {} of {} must not contain letters, digits, blanks, the signs & / : or reserved characters	Das Präfix {} von {} darf keine Buchstaben, Ziffern, Leerzeichen, die Zeichen & / : oder reservierte Zeichen enthalten	Le préfixe {} de {} ne doit contenir ni lettres, ni chiffres, ni espaces, ni les signes & / :, ni caractères réservés	El prefijo {} de {} no debe contener letras, dígitos, espacios, los signos & / : ni caracteres reservados
 Preset counter, 1 stage	Vorwahlzähler, 1-stufig	Compteur à présélection, 1 seuil	Contador preseleccionable, 1 etapa
 Preset counter, 2 stages	Vorwahlzähler, 2-stufig	Compteur à présélection, 2 seuils	Contador preseleccionable, 2 etapas
 Pressure	Druck	Pression	Presión
@@ -2292,6 +2293,8 @@ Sensing principle	Erfassungsprinzip	Principe de détection	Principio de detecci�
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
 Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
+Separator {} of {} is the prefix of {}: {} would read as a level of {} or as {}	Das Trennzeichen {} von {} ist das Präfix von {}: {} wäre eine Ebene von {} oder {}	Le séparateur {} de {} est le préfixe de {} : {} se lirait comme un niveau de {} ou comme {}	El separador {} de {} es el prefijo de {}: {} se leería como un nivel de {} o como {}
+Separator {} of {} must not contain letters, digits, blanks, the signs & / : or reserved characters	Das Trennzeichen {} von {} darf keine Buchstaben, Ziffern, Leerzeichen, die Zeichen & / : oder reservierte Zeichen enthalten	Le séparateur {} de {} ne doit contenir ni lettres, ni chiffres, ni espaces, ni les signes & / :, ni caractères réservés	El separador {} de {} no debe contener letras, dígitos, espacios, los signos & / : ni caracteres reservados
 Sequential (1, 2, 3 …)	Fortlaufend (1, 2, 3 …)	Séquentiel (1, 2, 3 …)	Secuencial (1, 2, 3 …)
 Serial number	Seriennummer	Numéro de série	Número de serie
 Series switch (installation)	Serienschalter (Installation)	Interrupteur double allumage (installation)	Interruptor doble (instalación)
@@ -2732,6 +2735,7 @@ The plot boundary encloses no area	Die Grundstücksgrenze umschließt keine Flä
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Die Grundstücksgrenze ist kein Polygon: Sie kreuzt sich selbst oder hat weniger als drei Ecken	La limite du terrain n'est pas un polygone : elle se croise ou a moins de trois sommets	El límite de la parcela no es un polígono: se cruza consigo mismo o tiene menos de tres esquinas
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Der Plotrahmen {} kommt aus der Norm {}: Um den des Projekts zu ändern, entfernen Sie ihn aus der Norm oder nehmen Sie die Norm aus der Liste	Le cadre {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El marco {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Die Plotstiltabelle kommt aus der Norm {}: Um die des Projekts zu ändern, entfernen Sie sie aus der Norm oder nehmen Sie die Norm aus der Liste	La table de styles de tracé vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La tabla de estilos de trazado viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
+The prefix of {} must be 1 to 4 characters long	Das Präfix von {} muss 1 bis 4 Zeichen lang sein	Le préfixe de {} doit comporter de 1 à 4 caractères	El prefijo de {} debe tener de 1 a 4 caracteres
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
 The project cannot be written as files: {}	Das Projekt kann nicht als Dateien geschrieben werden: {}	Le projet ne peut pas être écrit sous forme de fichiers : {}	El proyecto no se puede escribir como archivos: {}
 The project does not open: {}	Das Projekt lässt sich nicht öffnen: {}	Le projet ne s'ouvre pas : {}	El proyecto no se abre: {}
@@ -2780,6 +2784,7 @@ The rules of {} have not been compared with their documents: check them there	Di
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
 The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The separator of join stays its first argument	Das Trennzeichen von join bleibt sein erstes Argument	Le séparateur de join reste son premier argument	El separador de join sigue siendo su primer argumento
+The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 1 oder 2 Zeichen lang sein	Le séparateur de {} doit comporter 1 ou 2 caractères	El separador de {} debe tener 1 o 2 caracteres
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
@@ -3240,6 +3245,7 @@ yellow	gelb	jaune	amarillo
 {} already has a value that wins over its format	{} hat schon einen Wert, der Vorrang vor seinem Format hat	{} a déjà une valeur qui l'emporte sur son format	{} ya tiene un valor que prevalece sobre su formato
 {} already has values	{} hat bereits Werte	{} a déjà des valeurs	{} ya tiene valores
 {} and {} are not selective	{} und {} sind nicht selektiv	{} et {} ne sont pas sélectifs	{} y {} no son selectivos
+{} and {} have the same prefix {}: {} would read as either	{} und {} haben dasselbe Präfix {}: {} wäre beides	{} et {} ont le même préfixe {} : {} se lirait comme l'un ou l'autre	{} y {} tienen el mismo prefijo {}: {} se leería como cualquiera de los dos
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} und {} enthalten verschiedene Werte von {}: die Zusammenführung einer Seitendatei einer früheren Version. Entfernen Sie ihn aus einer der beiden Dateien und öffnen Sie das Projekt dann erneut	{} et {} contiennent des valeurs différentes de {} : la fusion d'un fichier de page d'une version antérieure. Retirez-la de l'un des deux fichiers, puis ouvrez de nouveau le projet	{} y {} contienen valores distintos de {}: la fusión de un archivo de página de una versión anterior. Quítelo de uno de los dos archivos y vuelva a abrir el proyecto
 {} and {} join more than one connection	{} und {} verbinden mehr als eine Verbindung	{} et {} relient plus d'une liaison	{} y {} unen más de una conexión
 {} belongs inside join	{} gehört in join	{} doit se trouver dans join	{} debe estar dentro de join
