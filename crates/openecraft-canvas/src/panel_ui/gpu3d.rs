@@ -327,7 +327,8 @@ fn visible_instances(spans: &Spans, seen: &[bool]) -> (Vec<u32>, Vec<(usize, i32
     (drawn, groups)
 }
 
-/// The bytes of the vertices of `scene` on the graphics card: faces and lines.
+/// The bytes of the vertices of `scene` on the graphics card: faces, lines, the shared meshes and
+/// the instances of them; `instanced` selects the layout with instances, else all are faces.
 pub(super) fn vertex_bytes(scene: &Scene3d, instanced: bool) -> usize {
     let g = geometry(scene, instanced);
     g.faces.len() + g.lines.len() + g.meshes.len() + g.instances.len()
