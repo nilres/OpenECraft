@@ -457,6 +457,7 @@ Choose file…	选择文件…
 Choose image…	选择图像…
 Choose pages	选择页
 Choose the building.	请选择建筑物。
+Choose the symbol to draw instead	选择要改画的符号
 Chooses the pages whose structure starts with this	选择结构以此开头的页
 Circle	圆
 Circuits of a generic manifold	通用分配器的回路数
@@ -3633,6 +3634,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} 条导线
 {} of {} wires assigned to cores of {}	已将 {} / {} 条导线分配给 {} 的芯线
 {} of {} wires numbered	已为 {} / {} 根导线编号
+{} on generated pages were left as they are	生成页上的 {} 个保持不变
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项

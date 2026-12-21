@@ -447,12 +447,13 @@ pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     (unused, kept)
 }
 
-/// `used` with what its parts name (accessories, components of an assembly, the successor), at any depth.
+/// `used` with what its parts name (accessories, components of an assembly, the successor, the base
+/// of a variant), at any depth.
 fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> std::collections::BTreeSet<String> {
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
-            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str()));
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain((!p.variant_of.is_empty()).then_some(p.variant_of.as_str()));
             for m in named {
                 if used.insert(m.to_string()) {
                     todo.push(m);
@@ -495,20 +496,7 @@ pub fn part_in<'a>(parts: &'a [Part], number: &str) -> Option<Cow<'a, Part>> {
 /// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
 /// met before ends there.
 pub fn copy_with_bases(prj: &mut Project, number: &str, find: &dyn Fn(&str) -> Option<Part>) {
-    let mut seen: Vec<String> = Vec::new();
-    let mut next = number.to_string();
-    while !next.is_empty() && !seen.contains(&next) {
-        let base = match prj.parts.iter().find(|p| p.number == next) {
-            Some(p) => p.variant_of.clone(),
-            None => {
-                let Some(p) = find(&next) else { return };
-                let base = p.variant_of.clone();
-                prj.parts.push(p);
-                base
-            }
-        };
-        seen.push(std::mem::replace(&mut next, base));
-    }
+    variant::push_with_bases(&mut prj.parts, number, find);
 }
 
 /// The parts a device uses, resolved (unknown numbers are left out).

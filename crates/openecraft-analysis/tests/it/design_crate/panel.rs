@@ -514,6 +514,17 @@ fn collisions_use_the_3d_models() {
 }
 
 #[test]
+fn collisions_use_the_3d_model_of_the_base_of_a_variant() {
+    let ct = openecraft_core::parts::catalog().iter().find(|p| p.number == "GEN.MPS-4-6.3A").unwrap().clone();
+    let var = openecraft_core::parts::Part { number: "X.VAR".into(), variant_of: ct.number.clone(), ..Default::default() };
+    let parts = vec![ct.clone(), var];
+    let (w, h, d) = (ct.width, ct.height, ct.depth);
+    let dev = |id, x: f32, y: f32, z: f32| PanelItem { id, kind: ItemKind::Device, part: "X.VAR".into(), x, y, w, h, d, z, ..Default::default() };
+    let e = Enclosure { items: vec![dev(1, 100.0, 100.0, 0.0), dev(2, 100.0, 100.0 + h * 0.75, d * 0.6 + 2.0)], ..Default::default() };
+    assert!(collisions(&e, &parts).is_empty());
+}
+
+#[test]
 fn door_devices() {
     let prj = demo_project();
     let e = &prj.layout.enclosures[0];

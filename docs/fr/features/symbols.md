@@ -139,6 +139,11 @@ nouveau symbole est supprimée. Les potentiels, points d'interruption, jonctions
 graphiques ne sont échangés qu'avec des symboles de leur propre type, car leur
 désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le propre
 symbole de bibliothèque manque ne sont pas échangés.
+**Remplacer tous les N symboles de ce type** dans ce sélecteur remplace tous les
+placements de ce type de symbole dans le projet (un facteur d'échelle est ignoré),
+chacun gardant son échelle, en une seule étape d'annulation (`replace_symbol_for_all`) ; les placements sur les
+pages libérées et sur les pages verrouillées par d'autres utilisateurs restent
+inchangés.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,

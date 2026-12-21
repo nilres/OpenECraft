@@ -138,6 +138,10 @@ símbolo se elimina. Los potenciales, puntos de interrupción, nodos de conexió
 gráficos solo se intercambian con símbolos de su propio tipo, ya que su designación
 nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de biblioteca
 falta no se intercambian.
+**Reemplazar los N símbolos de este tipo** en ese selector reemplaza todas las
+colocaciones de ese tipo de símbolo en el proyecto (se ignora el factor de escala),
+cada una conserva su escala, en un solo paso de deshacer (`replace_symbol_for_all`); las colocaciones en páginas
+liberadas y en páginas bloqueadas por otros usuarios permanecen como estaban.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña

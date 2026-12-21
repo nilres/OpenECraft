@@ -97,6 +97,12 @@ impl PropRows {
         self.rows.range(object_range(object)).next().is_some()
     }
 
+    /// Whether a record is kept as it was read (no row this version reads) or has a key for
+    /// which `odd` holds.
+    pub fn any_raw_or(&self, odd: impl Fn(RowKey) -> bool) -> bool {
+        !self.stray.is_empty() || self.rows.iter().any(|(k, cell)| matches!(cell, Cell::Raw(_)) || odd(*k))
+    }
+
     /// Whether any row has this property (also one this version cannot read).
     pub fn has_prop(&self, prop: PropId) -> bool {
         self.rows.keys().any(|k| k.1 == prop)

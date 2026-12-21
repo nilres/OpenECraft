@@ -468,6 +468,7 @@ Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
 Choose pages	Alegere pagini
 Choose the building.	Alegeți clădirea.
+Choose the symbol to draw instead	Alegeți simbolul care se desenează în loc
 Chooses the pages whose structure starts with this	Alege paginile a căror structură începe cu aceasta
 Circle	Cerc
 Circuits of a generic manifold	Circuitele unui distribuitor generic
@@ -3740,6 +3741,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} din {} conductoare
 {} of {} wires assigned to cores of {}	{} din {} conductoare atribuite firelor lui {}
 {} of {} wires numbered	{} din {} conductoare numerotate
+{} on generated pages were left as they are	{} de pe pagini generate au fost lăsate neschimbate
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} options switched	{} opțiuni comutate
