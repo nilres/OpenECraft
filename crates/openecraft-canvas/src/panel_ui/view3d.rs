@@ -11,7 +11,7 @@ use super::nav3d;
 use crate::commands::Cmd;
 use crate::gestures::{MouseAction, Role};
 use super::routing_ui::{ControlDrag, RouteMenu, RouteRef, PICK};
-use super::scene3d::{Scene3d, EQUIPMENT, ON_TOP};
+use super::scene3d::{Scene3d, SceneFace, EQUIPMENT, FACE_RUN, ON_TOP};
 use super::{PanelUi, RoofTarget, Tool, DOOR_ANGLES, OUTER_WALLS};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
@@ -39,6 +39,18 @@ impl PanelUi {
         if let Some(ei) = self.enclosure_index(prj) {
             self.view_3d(ui, &mut CopyOnWrite::direct(prj), ei, an);
         }
+    }
+
+    /// The item under `ptr` in the 3D view of the current enclosure drawn in `rect`, seen
+    /// with its camera: what a click there picks before wires and mounting planes (the
+    /// boxes of the equipment through the tree of the scene). `None` before the view was
+    /// shown. The 3D view benchmark measures picking with it.
+    pub fn item_at_3d(&mut self, ctx: &egui::Context, prj: &Project, an: &Analysis, rect: Rect, ptr: Pos2) -> Option<(usize, u64)> {
+        let ei = self.enclosure_index(prj)?;
+        let (eye, right, up, fwd) = self.cam?.basis();
+        let shown = self.shown_3d(prj, ei);
+        let scene = self.scene_3d(ctx, prj, an, ei, &shown);
+        pick_face(&scene, &Camera { eye, right, up, fwd, f: rect.height() * 1.3 }, rect, ptr).and_then(|t| t.0)
     }
 
     /// Enclosures shown in the 3D view with their poses in view coordinates (x right,
@@ -246,8 +258,10 @@ impl PanelUi {
                 painter.line_segment([pa.0, pb.0], stroke);
             }
         }
+        // Only what lands in the view is laid out (thousands of names in a large layout).
+        let in_view = rect.expand(100.0);
         for label in &scene.labels {
-            if let Some((q, z)) = project_view(label.at) {
+            if let Some((q, z)) = project_view(label.at).filter(|(q, _)| in_view.contains(*q)) {
                 let size = (label.size * 0.25 * camera.f / z).clamp(0.0, 18.0);
                 if label.warning {
                     // Readable from anywhere: on a pale box, in the colour of errors.
@@ -260,7 +274,10 @@ impl PanelUi {
                 }
             }
         }
-        for q in scene.branches.iter().filter_map(|q| project_view(*q)) {
+        // The branch points near enough to tell apart (level of detail): thousands of
+        // them in a large layout seen from afar cost more to draw than the whole scene.
+        let near = |(q, z): &(Pos2, f32)| *z <= BRANCH_DEPTH * camera.f && in_view.contains(*q);
+        for q in scene.branches.iter().filter_map(|q| project_view(*q)).filter(near) {
             painter.circle(q.0, 3.5, Color32::WHITE, Stroke::new(1.5, Color32::from_rgb(60, 60, 60)));
         }
         // While the 3D routing is searched again after a change, the routes shown are
@@ -712,12 +729,17 @@ impl PanelUi {
     }
 }
 
+/// The branch points of the bundles are drawn closer to the eye than this many focal
+/// lengths: where 50 mm are at least 10 points.
+pub(super) const BRANCH_DEPTH: f32 = 5.0;
+
 /// Item, PV array and depth of what a pointer is on.
 type Picked = (Option<(usize, u64)>, Option<u64>, f32);
 
 /// The item or PV array nearest to the eye on the ray through `ptr` and its depth: the
 /// boxes of the equipment through the tree of the scene, the faces of what has no box
-/// (rails, cutouts, PV arrays) one by one. Items only; walls and wires never block.
+/// (rails, cutouts, PV arrays) through the tree of their groups. Items only; walls and
+/// wires never block.
 pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2) -> Option<Picked> {
     let dir = camera.ray(ptr - rect.center());
     // The step along the ray is one in depth: `t` is the depth `project` gives. The
@@ -735,9 +757,18 @@ pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2)
             best = Some((scene.object_item[i], None, t));
         }
     }
-    for f in scene.loose_faces.iter().map(|&i| &scene.faces[i]) {
-        if let Some(t) = ray_face(camera.eye, dir, f).filter(|t| best.is_none_or(|b| *t < b.2)) {
-            best = Some((f.item, f.pv, t));
+    // The faces of no object (rails, cutouts, PV arrays): the groups of them the ray
+    // meets, nearest box first, as long as a box begins before the nearest face found.
+    tried.clear();
+    while let Some((g, t)) = scene.loose_bvh.ray(camera.eye, dir, |g| !tried.contains(&g)) {
+        if best.is_some_and(|b| t >= b.2) {
+            break;
+        }
+        tried.push(g);
+        for f in scene.loose_faces[g].iter().map(|&i| &scene.faces[i as usize]) {
+            if let Some(t) = ray_face(camera.eye, dir, f).filter(|t| best.is_none_or(|b| *t < b.2)) {
+                best = Some((f.item, f.pv, t));
+            }
         }
     }
     best
@@ -1144,34 +1175,44 @@ pub(super) fn solid_depth_at(scene: &Scene3d, camera: &Camera, at: Vec2, opacity
     let eye = camera.eye;
     let dir = camera.ray(at);
     let mut best: Option<f32> = None;
-    for face in &scene.faces {
-        let layer = match face.side.map(|s| &scene.sides[s]) {
-            Some(side) if side.glass => continue,
-            Some(side) => match side.layer(eye, hide_front) {
-                Some(layer) => layer,
-                None => continue,
-            },
-            None => face.layer,
-        };
-        if face.color.a() < 255 || layer == OUTER_WALLS && opacity < 1.0 {
-            continue;
+    // The runs of faces the ray enters before the nearest face found.
+    let runs = scene.face_runs.len() == scene.faces.len().div_ceil(FACE_RUN);
+    let mut visit = |faces: &[SceneFace]| {
+        for face in faces {
+            let layer = match face.side.map(|s| &scene.sides[s]) {
+                Some(side) if side.glass => continue,
+                Some(side) => match side.layer(eye, hide_front) {
+                    Some(layer) => layer,
+                    None => continue,
+                },
+                None => face.layer,
+            };
+            if face.color.a() < 255 || layer == OUTER_WALLS && opacity < 1.0 {
+                continue;
+            }
+            let a = face.pts[0];
+            let towards = dot(face.normal, dir);
+            if towards >= 0.0 || dot(face.normal, sub(eye, a)) <= 0.0 {
+                continue; // back face
+            }
+            let t = dot(face.normal, sub(a, eye)) / towards;
+            if best.is_some_and(|b| t >= b) {
+                continue;
+            }
+            let hit = vec3::add(eye, vec3::scale(dir, t));
+            let pts = &face.pts[..face.n as usize];
+            let sides = (0..pts.len()).map(|i| dot(vec3::cross(sub(pts[(i + 1) % pts.len()], pts[i]), sub(hit, pts[i])), face.normal));
+            let (lo, hi) = sides.fold((0.0f32, 0.0f32), |(lo, hi), d| (lo.min(d), hi.max(d)));
+            if (lo >= 0.0 || hi <= 0.0) && hi > lo {
+                best = Some(t);
+            }
         }
-        let a = face.pts[0];
-        let towards = dot(face.normal, dir);
-        if towards >= 0.0 || dot(face.normal, sub(eye, a)) <= 0.0 {
-            continue; // back face
-        }
-        let t = dot(face.normal, sub(a, eye)) / towards;
-        if best.is_some_and(|b| t >= b) {
-            continue;
-        }
-        let hit = vec3::add(eye, vec3::scale(dir, t));
-        let pts = &face.pts[..face.n as usize];
-        let sides = (0..pts.len()).map(|i| dot(vec3::cross(sub(pts[(i + 1) % pts.len()], pts[i]), sub(hit, pts[i])), face.normal));
-        let (lo, hi) = sides.fold((0.0f32, 0.0f32), |(lo, hi), d| (lo.min(d), hi.max(d)));
-        if (lo >= 0.0 || hi <= 0.0) && hi > lo {
-            best = Some(t);
-        }
+        best.unwrap_or(f32::INFINITY)
+    };
+    if runs {
+        scene.face_runs.ray_each(eye, dir, f32::INFINITY, |r, _| visit(&scene.faces[r * FACE_RUN..((r + 1) * FACE_RUN).min(scene.faces.len())]));
+    } else {
+        visit(&scene.faces);
     }
     best
 }
@@ -1263,3 +1304,4 @@ fn bar_rect(rect: Rect, size: Vec2, cube: Vec2) -> Rect {
 
 #[cfg(test)]
 mod tests;
+

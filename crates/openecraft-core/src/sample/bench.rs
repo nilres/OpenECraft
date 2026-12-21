@@ -170,5 +170,60 @@ pub fn big_page_project(seed: u64) -> Project {
     prj
 }
 
+/// Pages of the project of [`layout_bench_project`]: the large panel layout of the 3D view
+/// benchmark (roadmap 1.18).
+pub const LAYOUT_BENCH_PAGES: usize = 500;
+
+/// Enclosures of the panel layout of [`layout_bench_project`]: their part, the width of their
+/// mounting plate inside the duct frame, the heights of the rails and of the ducts between them.
+const LAYOUT_CABINET: &str = "GEN.TS-1200X2000X600";
+const LAYOUT_PLATE: f32 = 1150.0;
+const LAYOUT_RAILS: [f32; 6] = [300.0, 560.0, 820.0, 1080.0, 1340.0, 1600.0];
+const LAYOUT_DUCTS: [f32; 7] = [170.0, 430.0, 690.0, 950.0, 1210.0, 1470.0, 1730.0];
+/// Enclosures bayed side by side to a line-up.
+const LAYOUT_LINEUP: usize = 5;
+
+/// [`bench_project`] of `pages` pages with a panel layout: all of its devices side by side on
+/// the rails of enclosures of 1200 × 2000 mm with a duct frame and ducts between the rails,
+/// in the order of the pages (so that the wires of a page stay in one enclosure), a new
+/// enclosure where one is full, five of them bayed to a line-up. The large panel layout of
+/// the 3D view benchmark (`benches/view3d.rs` of `openecraft-canvas`, roadmap 1.18).
+pub fn layout_bench_project(pages: usize, seed: u64) -> Project {
+    let mut prj = bench_project(pages, seed);
+    prj.info.name = format!("Benchmark panel layout of {pages} pages");
+    let db = PartsDb::default();
+    for part in [LAYOUT_CABINET, crate::panel::RAIL_PART, crate::panel::DUCT_PART] {
+        crate::parts::ensure_in_project(&mut prj, &db, part);
+    }
+    let mut tags: Vec<String> = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for sym in prj.pages.iter().flat_map(|pg| &pg.symbols) {
+        if prj.devices.contains_key(&sym.tag) && seen.insert(sym.tag.clone()) {
+            tags.push(sym.tag.clone());
+        }
+    }
+    let mut enc: Option<usize> = None;
+    let (mut rail, mut x) = (LAYOUT_RAILS.len(), 0.0);
+    for tag in &tags {
+        let (w, h) = crate::panel::device_size(&prj, tag).map_or((40.0, 40.0), |d| (d.w, d.h));
+        if x + w > LAYOUT_PLATE - 60.0 {
+            (rail, x) = (rail + 1, 70.0);
+        }
+        if enc.is_none() || rail >= LAYOUT_RAILS.len() {
+            let n = prj.layout.enclosures.len();
+            let e = super::cabinets::enclosure(&mut prj, LAYOUT_CABINET, &format!("+L{}", n + 1));
+            super::cabinets::ducts_and_rails(&mut prj, e, LAYOUT_PLATE, &LAYOUT_RAILS, &LAYOUT_DUCTS);
+            if n % LAYOUT_LINEUP != 0 {
+                prj.layout.enclosures[e].bayed_to = prj.layout.enclosures[e - 1].id;
+            }
+            (enc, rail, x) = (Some(e), 0, 70.0);
+        }
+        let e = enc.expect("an enclosure");
+        crate::panel::place_device(&mut prj, e, tag, p(x, LAYOUT_RAILS[rail] - h / 2.0));
+        x += crate::panel::snap(w + 10.0);
+    }
+    prj
+}
+
 #[cfg(test)]
 mod tests;
