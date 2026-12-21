@@ -56,8 +56,8 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     let mut pick = LayoutPick::default();
     let Some(page) = prj.pages.get(page_i) else { return pick };
     for s in page.symbols.iter().filter(|s| sel.contains(&s.id)) {
-        if let Some(tag) = s.values.get("function.cable").filter(|t| !t.is_empty()) {
-            push(&mut pick.cables, tag.clone());
+        if let Some(tag) = Some(s.values.cable()).filter(|t| !t.is_empty()) {
+            push(&mut pick.cables, tag.to_string());
         }
         if s.tag.is_empty() {
             continue;
