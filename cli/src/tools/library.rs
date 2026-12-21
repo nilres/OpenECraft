@@ -2,17 +2,31 @@
 //! its library from another folder (PR 4): the tools `library_history` and `sync_library`,
 //! defined in `openecraft_api::builtin::library` with the editor's host, which answers alike
 //! (`openecraft_core::store::{history, library_sync}`). The items with their hashes are the
-//! command `list_library_items` of the plugin `library`.
+//! command `list_library_items` of the plugin `library`. The tool `project_history` (roadmap
+//! 3.15) queries the operations kept in the history of the folder
+//! (`openecraft_api::builtin::history`).
 
 use super::{Args, Tool};
 use crate::session::Session;
+use openecraft_api::builtin::history::{self, QUERY};
 use openecraft_api::builtin::library::{HISTORY, SYNC};
-use serde_json::Value;
+use openecraft_i18n::tr;
+use serde_json::{json, Value};
 
 pub static TOOLS: &[Tool] = &[
     Tool { name: HISTORY.name, help: HISTORY.help, params: HISTORY.params, needs_project: true, run: library_history },
     Tool { name: SYNC.name, help: SYNC.help, params: SYNC.params, needs_project: true, run: sync_library },
+    Tool { name: QUERY.name, help: QUERY.help, params: QUERY.params, needs_project: true, run: project_history },
 ];
+
+/// [`QUERY`] on the folder of the open project; `unsaved` tells of changes the history lacks yet.
+fn project_history(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.project()?;
+    let dir = s.folder().ok_or_else(|| tr("The project is not in a project folder and keeps no history of its operations."))?;
+    let mut answer = history::query(&openecraft_core::fsys::Native, &dir, a)?;
+    answer["unsaved"] = json!(s.unsaved());
+    Ok(answer)
+}
 
 fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
     openecraft_api::builtin::library::history(s.project()?, s.library_history().as_ref(), a)
