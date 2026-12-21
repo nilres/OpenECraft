@@ -44,9 +44,9 @@ fn a_function_keeps_its_template_before_its_designations() {
     assert_eq!(kept, [1, 2]);
     let mut alone = Project::default();
     alone.pages[0].symbols.push(SymbolInst { template: 1, ..no(9, 0.0, &[]) });
-    assert_eq!(alone.file_format(), crate::model::NEWEST_FORMAT, "the builds before would lose the template");
+    assert_eq!(alone.file_format(), crate::model::DATED_FORMAT, "the builds before would lose the template");
     alone.pages[0].symbols[0].template = 0;
-    assert_ne!(alone.file_format(), crate::model::NEWEST_FORMAT);
+    assert!(alone.file_format() < crate::model::DATED_FORMAT);
     // The second contact, without designations, keeps the third template: the order of the places does not decide.
     prj.pages[0].symbols[1].template = 3;
     let pairing = pair_templates(&prj, None, "-K1");
