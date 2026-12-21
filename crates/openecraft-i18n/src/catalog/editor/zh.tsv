@@ -457,6 +457,7 @@ Choose file…	选择文件…
 Choose image…	选择图像…
 Choose pages	选择页
 Choose the building.	请选择建筑物。
+Choose the symbol to draw instead	选择要改画的符号
 Chooses the pages whose structure starts with this	选择结构以此开头的页
 Circle	圆
 Circuits of a generic manifold	通用分配器的回路数
@@ -1495,7 +1496,6 @@ Logo on the cover page	封面上的标志
 Longer values are drawn smaller (0 = no limit)	较长的值将以较小字号绘制（0 = 无限制）
 Looking for updates…	正在检查更新…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	在 GitHub 上查找 OpenECraft 的新版本；设置 › 更新 决定是否在后台安装
-Loop	回路
 Lower edge	下边缘
 Lowered	已降下
 Lowest fault current	最小故障电流
@@ -3635,6 +3635,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} 条导线
 {} of {} wires assigned to cores of {}	已将 {} / {} 条导线分配给 {} 的芯线
 {} of {} wires numbered	已为 {} / {} 根导线编号
+{} on generated pages were left as they are	生成页上的 {} 个保持不变
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项

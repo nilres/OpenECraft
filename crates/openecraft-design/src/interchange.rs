@@ -18,6 +18,8 @@ use crate::model::{DeviceData, PartRef, Project};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub use openecraft_base::import_conversion::Conversion;
+
 /// The fields of a device record an import sets.
 pub const DEVICE_FIELDS: [&str; 2] = ["description", "part"];
 
@@ -158,6 +160,9 @@ pub struct ColumnStatus {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub field: String,
     pub status: Status,
+    /// Why the conversion of an [`Status::Invalid`] column cannot be applied.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub error: String,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -168,6 +173,9 @@ pub enum Status {
     Missing,
     /// The file has the column, the scheme does not read it.
     Ignored,
+    /// The conversion of the column cannot be read or fails on a value of the file
+    /// ([`ColumnStatus::error`] says why): the column is not imported.
+    Invalid,
 }
 
 impl Proposal {
@@ -231,38 +239,29 @@ pub fn device_list_csv(prj: &Project, system: &str) -> String {
     out
 }
 
-/// Converts a value of the file by the steps of `expr`, separated by `|`: `trim`, `upper`,
-/// `lower`, `prefix:<text>` and `suffix:<text>` (added unless the value has it already),
-/// `strip:<text>` (removed from the start), `replace:<old>=<new>`. An empty value stays
-/// empty.
+/// Converts a value of the file by the conversion `expr`, an expression of the format language
+/// over `value` (or the steps of older versions, see [`Conversion`]). An empty value stays empty.
 pub fn convert(value: &str, expr: &str) -> Result<String, String> {
-    let mut v = value.trim().to_string();
-    for step in expr.split('|').map(str::trim).filter(|s| !s.is_empty()) {
-        let (name, arg) = step.split_once(':').unwrap_or((step, ""));
-        if v.is_empty() {
-            continue;
-        }
-        v = match name.trim() {
-            "trim" => v.trim().to_string(),
-            "upper" => v.to_uppercase(),
-            "lower" => v.to_lowercase(),
-            "prefix" if v.starts_with(arg) => v,
-            "prefix" => format!("{arg}{v}"),
-            "suffix" if v.ends_with(arg) => v,
-            "suffix" => format!("{v}{arg}"),
-            "strip" => v.strip_prefix(arg).map(str::to_string).unwrap_or(v),
-            "replace" => match arg.split_once('=') {
-                Some((old, new)) if !old.is_empty() => v.replace(old, new),
-                _ => return Err(openecraft_i18n::tr_fmt!("Unknown conversion: {}", step)),
-            },
-            _ => return Err(openecraft_i18n::tr_fmt!("Unknown conversion: {}", step)),
-        };
-    }
-    Ok(v)
+    Conversion::parse(expr)?.apply(value)
 }
 
-/// Why a scheme cannot be used: no name, no tag column, an unknown field or conversion.
+/// The columns of a scheme: the tag, the ID (none: the file has none) and each field.
+fn columns_of(scheme: &ImportScheme) -> impl Iterator<Item = (&str, &crate::model::integration::ColumnMap)> {
+    std::iter::once(("tag", &scheme.key)).chain((!scheme.id.is_empty()).then_some(("id", &scheme.id))).chain(scheme.fields.iter().map(|f| (f.field.as_str(), &f.from)))
+}
+
+/// Why a scheme cannot be saved: no name, no tag column, an unknown field, or a conversion that
+/// cannot be read.
 pub fn check_scheme(s: &ImportScheme) -> Result<(), String> {
+    check_columns(s)?;
+    for (_, c) in columns_of(s) {
+        Conversion::parse(&c.convert).map_err(|e| openecraft_i18n::tr_fmt!("Conversion of the column {}: {}", c.column.trim(), e))?;
+    }
+    Ok(())
+}
+
+/// Why a scheme cannot be used: no name, no tag column, an unknown field.
+fn check_columns(s: &ImportScheme) -> Result<(), String> {
     if s.name.trim().is_empty() {
         return Err(openecraft_i18n::tr("An import scheme needs a name").to_string());
     }
@@ -272,16 +271,18 @@ pub fn check_scheme(s: &ImportScheme) -> Result<(), String> {
     if let Some(f) = s.fields.iter().find(|f| !DEVICE_FIELDS.contains(&f.field.as_str())) {
         return Err(openecraft_i18n::tr_fmt!("Unknown field: {}", f.field));
     }
-    for c in std::iter::once(&s.key).chain([&s.id]).chain(s.fields.iter().map(|f| &f.from)) {
-        convert("x", &c.convert)?;
-    }
     Ok(())
 }
 
 /// Adds the import scheme to the project, or replaces the one of its name; fields without a
-/// column are left out.
+/// column are left out, conversion steps of older versions become expressions.
 pub fn put_scheme(prj: &mut Project, mut scheme: ImportScheme) -> Result<(), String> {
     scheme.fields.retain(|f| !f.from.is_empty());
+    for c in std::iter::once(&mut scheme.key).chain([&mut scheme.id]).chain(scheme.fields.iter_mut().map(|f| &mut f.from)) {
+        if let Some(expr) = openecraft_base::import_conversion::upgrade(&c.convert) {
+            c.convert = expr;
+        }
+    }
     check_scheme(&scheme)?;
     let schemes = &mut prj.integration.import_schemes;
     match schemes.iter_mut().find(|s| s.name == scheme.name) {
@@ -379,8 +380,16 @@ pub fn file_columns(incoming: &Incoming) -> Vec<String> {
 
 /// The records of `incoming` read by `scheme`: tag, ID and fields from the columns it names,
 /// converted; and what it found of its columns in the file. A column is matched without case.
+/// A field whose conversion cannot be read or fails on a value is left out and
+/// [`Status::Invalid`]; such a conversion of the tag or the ID is an error.
 pub fn map(incoming: &Incoming, scheme: &ImportScheme) -> Result<(Incoming, Vec<ColumnStatus>), String> {
-    check_scheme(scheme)?;
+    // The conversions of a large file run on all threads.
+    map_on(incoming, scheme, if incoming.records.len() < 1000 { 1 } else { openecraft_base::parallel::threads() })
+}
+
+/// [`map`] on at most `threads` threads.
+fn map_on(incoming: &Incoming, scheme: &ImportScheme, threads: usize) -> Result<(Incoming, Vec<ColumnStatus>), String> {
+    check_columns(scheme)?;
     let source = |r: &Record| -> BTreeMap<String, String> {
         if !r.source.is_empty() {
             return r.source.iter().map(|(k, v)| (k.trim().to_lowercase(), v.clone())).collect();
@@ -391,29 +400,74 @@ pub fn map(incoming: &Incoming, scheme: &ImportScheme) -> Result<(Incoming, Vec<
         s
     };
     let file = file_columns(incoming);
-    let wanted: Vec<(&str, &crate::model::integration::ColumnMap)> =
-        std::iter::once(("tag", &scheme.key)).chain((!scheme.id.is_empty()).then_some(("id", &scheme.id))).chain(scheme.fields.iter().map(|f| (f.field.as_str(), &f.from))).collect();
+    let wanted: Vec<(&str, &crate::model::integration::ColumnMap)> = columns_of(scheme).collect();
     let has = |c: &str| incoming.records.iter().any(|r| source(r).contains_key(&c.trim().to_lowercase()));
+    // Each conversion read once, its column in lower case.
+    let read: Vec<(String, Result<Conversion, String>)> = wanted.iter().map(|(_, c)| (c.column.trim().to_lowercase(), Conversion::parse(&c.convert))).collect();
     let mut columns: Vec<ColumnStatus> = wanted
         .iter()
-        .map(|(field, c)| ColumnStatus { column: c.column.trim().to_string(), field: field.to_string(), status: if has(&c.column) { Status::Found } else { Status::Missing } })
+        .zip(&read)
+        .map(|((field, c), (_, conversion))| {
+            let (status, error) = match conversion {
+                _ if !has(&c.column) => (Status::Missing, String::new()),
+                Err(e) => (Status::Invalid, e.clone()),
+                Ok(_) => (Status::Found, String::new()),
+            };
+            ColumnStatus { column: c.column.trim().to_string(), field: field.to_string(), status, error }
+        })
         .collect();
     if !incoming.records.is_empty() && !has(&scheme.key.column) {
         return Err(openecraft_i18n::tr_fmt!("The file has no column {}", scheme.key.column.trim()));
     }
-    columns.extend(file.iter().filter(|c| !wanted.iter().any(|(_, w)| w.column.trim().eq_ignore_ascii_case(c))).map(|c| ColumnStatus { column: c.clone(), field: String::new(), status: Status::Ignored }));
-    let value = |s: &BTreeMap<String, String>, c: &crate::model::integration::ColumnMap| convert(s.get(&c.column.trim().to_lowercase()).map_or("", String::as_str), &c.convert);
-    let mut records = Vec::with_capacity(incoming.records.len());
-    for r in &incoming.records {
+    // The tag and the ID: a conversion that cannot be read stops the import.
+    let keys = if scheme.id.is_empty() { 1 } else { 2 };
+    let named = |i: usize, e: &str| openecraft_i18n::tr_fmt!("Conversion of the column {}: {}", wanted[i].1.column.trim(), e);
+    if let Some((i, e)) = read[..keys].iter().enumerate().find_map(|(i, (_, c))| c.as_ref().err().map(|e| (i, e))) {
+        return Err(named(i, e));
+    }
+    columns.extend(file.iter().filter(|c| !wanted.iter().any(|(_, w)| w.column.trim().eq_ignore_ascii_case(c))).map(|c| ColumnStatus { column: c.clone(), field: String::new(), status: Status::Ignored, error: String::new() }));
+    let value = |s: &BTreeMap<String, String>, i: usize| -> Result<String, String> {
+        let (column, conversion) = &read[i];
+        let Ok(conversion) = conversion else { return Ok(String::new()) };
+        conversion.apply(s.get(column).map_or("", String::as_str))
+    };
+    let found: Vec<bool> = columns.iter().map(|c| c.status == Status::Found).collect();
+    // A record and the fields whose conversion failed on it.
+    let one = |r: &Record| -> (Result<Record, String>, Vec<(usize, String)>) {
         let s = source(r);
-        let mut fields = BTreeMap::new();
-        for f in &scheme.fields {
-            if s.contains_key(&f.from.column.trim().to_lowercase()) {
-                fields.insert(f.field.clone(), value(&s, &f.from)?);
+        let (mut fields, mut failed) = (BTreeMap::new(), Vec::new());
+        for (i, f) in scheme.fields.iter().enumerate().map(|(i, f)| (i + keys, f)) {
+            if !found[i] || !s.contains_key(&read[i].0) {
+                continue;
+            }
+            match value(&s, i) {
+                Ok(v) => {
+                    fields.insert(f.field.clone(), v);
+                }
+                Err(e) => failed.push((i, e)),
             }
         }
-        let foreign = if scheme.id.is_empty() { String::new() } else { value(&s, &scheme.id)? };
-        records.push(Record { kind: r.kind, foreign, key: value(&s, &scheme.key)?, fields, source: BTreeMap::new() });
+        let record = (|| {
+            let foreign = if keys == 1 { String::new() } else { value(&s, 1).map_err(|e| named(1, &e))? };
+            Ok(Record { kind: r.kind, foreign, key: value(&s, 0).map_err(|e| named(0, &e))?, fields, source: BTreeMap::new() })
+        })();
+        (record, failed)
+    };
+    let mut records = Vec::with_capacity(incoming.records.len());
+    for (record, failed) in openecraft_base::parallel::par_map_n(&incoming.records, threads, one) {
+        for (i, e) in failed {
+            if columns[i].status == Status::Found {
+                (columns[i].status, columns[i].error) = (Status::Invalid, e);
+            }
+        }
+        records.push(record?);
+    }
+    // A field that failed on a value is left out of the records before it too.
+    let failed: BTreeSet<&str> = scheme.fields.iter().enumerate().filter(|(i, _)| columns[i + keys].status == Status::Invalid).map(|(_, f)| f.field.as_str()).collect();
+    if !failed.is_empty() {
+        for r in &mut records {
+            r.fields.retain(|k, _| !failed.contains(k.as_str()));
+        }
     }
     let system = if scheme.system.trim().is_empty() { incoming.system.clone() } else { scheme.system.trim().to_string() };
     Ok((Incoming { system, records, left_out: incoming.left_out.clone() }, columns))

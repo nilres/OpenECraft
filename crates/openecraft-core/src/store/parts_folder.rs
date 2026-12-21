@@ -158,6 +158,42 @@ pub fn read(fs: &dyn FileSystem, dir: &Path) -> Vec<Part> {
     scan(fs, dir).parts
 }
 
+/// The licence of the catalog of the parts folder `dir` (`catalog.json`), the one of its parts
+/// that name none; empty without one.
+pub fn licence(fs: &dyn FileSystem, dir: &Path) -> String {
+    fs.read(&dir.join(CATALOG)).ok().and_then(|bytes| serde_json::from_slice::<Head>(&bytes).ok()).map(|head| head.catalog.licence).unwrap_or_default()
+}
+
+/// The part of the part file `rel` (`parts/<prefix>/<rest>.json`) of the parts folder `dir`, the
+/// files beside it put in as [`read`] puts them, and `licence` when it names none: one part read
+/// without the others (plan 3.10, decision 11). None when the file holds no part.
+pub fn read_part(fs: &dyn FileSystem, dir: &Path, rel: &str, licence: &str) -> Option<Part> {
+    let stem = rel.strip_suffix(".json").filter(|_| !rel.ends_with(MODEL))?;
+    let folder = format!("{FILES}/{}/", stem.strip_prefix(&format!("{PARTS}/"))?);
+    let mut part = library::read_part(&fs.read(&dir.join(rel)).ok()?)?;
+    part.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/")));
+    if let Ok(bytes) = fs.read(&dir.join(format!("{stem}{PICTURE}"))) {
+        part.picture = base64::encode(&bytes);
+    }
+    if let Ok(bytes) = fs.read(&dir.join(format!("{stem}{MODEL}"))) {
+        if library::read_part(&bytes).is_none() {
+            part.model_3d = serde_json::from_slice::<Mesh3d>(&bytes).ok().map(Shared::new);
+        }
+    }
+    let mut files: Vec<(String, u64)> = walk_listed(fs, &dir.join(&folder)).into_iter().map(|(path, stat)| (rel_path(dir, &path), stat.len)).collect();
+    files.sort();
+    for (rel, size) in files {
+        let name = rel[folder.len()..].to_string();
+        if !part.attachments.iter().any(|a| a.name == name) {
+            part.attachments.push(Attachment { kind: AttachmentKind::guess(&name), id: rel, name, size });
+        }
+    }
+    if part.licence.trim().is_empty() {
+        part.licence = licence.to_string();
+    }
+    Some(part)
+}
+
 /// The findings of the parts folder `dir`, file by file: a file that is no part, picture or 3D
 /// model (`read`), a part file whose name is not the one of its number (`file_name`) or that is
 /// not laid out as [`canonical`] writes it (`canonical`), a picture or 3D model in the part
@@ -169,6 +205,45 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     let mut out = scan.findings;
     out.extend(check_parts(&scan.parts).into_iter().map(|(i, finding)| FileFinding { file: scan.files[i].clone(), number: scan.parts[i].number.clone(), finding }));
     out
+}
+
+/// [`check`] for parts that are in no folder yet (an import, a suggestion on the parts server):
+/// the parts written into a parts folder in memory whose `catalog.json` has the licence
+/// `licence`, and that folder checked, each finding with the index of its part. A part [`write`]
+/// refuses is a finding of its own: a picture that is no base64 (`read`), a file that would
+/// have the name of a 3D model (`clash`). Fails only when the parts cannot be written together
+/// (two parts of the same file).
+pub fn check_unwritten(parts: &[Part], licence: &str) -> Result<Vec<(usize, FileFinding)>, String> {
+    let mut out = Vec::new();
+    let mut kept = Vec::new();
+    for (i, part) in parts.iter().enumerate() {
+        let file = format!("{PARTS}/{}.json", part_file::stem(&part.number));
+        let error = |check, text, args| (i, FileFinding { file: file.clone(), number: part.number.clone(), finding: Finding::error(check, text, args) });
+        if taken(std::slice::from_ref(part)).is_err() {
+            out.push(error("clash", tr_const!("the file of the part would have the name of a 3D model: {}"), vec![file.clone()]));
+        } else if !part.picture.is_empty() && base64::decode(&part.picture).is_none() {
+            out.push(error("read", tr_const!("the picture of the part is no base64"), Vec::new()));
+        } else {
+            kept.push(i);
+        }
+    }
+    let fs = crate::fsys::MemoryFs::new();
+    let dir = Path::new("/parts");
+    fs.create_dir_all(&dir.join(PARTS)).map_err(|e| e.to_string())?;
+    if !licence.is_empty() {
+        let head = serde_json::json!({ "catalog": { "licence": licence } });
+        fs.write(&dir.join(CATALOG), head.to_string().as_bytes()).map_err(|e| e.to_string())?;
+    }
+    let mine: Vec<Part> = kept.iter().map(|&i| Part { attachments: parts[i].attachments.iter().filter(|a| !a.id.starts_with(&format!("{FILES}/"))).cloned().collect(), ..parts[i].clone() }).collect();
+    write(&fs, dir, &mine)?;
+    let by_number: BTreeMap<&str, usize> = kept.iter().map(|&i| (parts[i].number.as_str(), i)).collect();
+    for finding in check(&fs, dir) {
+        if let Some(&i) = by_number.get(finding.number.as_str()) {
+            out.push((i, finding));
+        }
+    }
+    out.sort_by_key(|(i, _)| *i);
+    Ok(out)
 }
 
 /// `bytes` with each `\r\n` as `\n`.

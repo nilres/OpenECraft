@@ -148,7 +148,7 @@ pub(super) fn project() -> Project {
 /// The parts a new parts server starts with: the generic catalog and the bundled
 /// manufacturer catalogs.
 fn server_parts() -> PartsDb {
-    PartsDb { parts: crate::parts::bundled::default_parts() }
+    PartsDb::new(crate::parts::bundled::default_parts())
 }
 
 /// Device tags and their parts.

@@ -68,7 +68,7 @@ pub static TOOLS: &[Tool] = &[
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
             optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
-            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -289,8 +289,8 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n.trim())).transpose()?;
+    let mut proposal = interchange::propose_with(prj, &incoming, scheme.as_ref())?;
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),

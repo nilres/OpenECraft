@@ -224,6 +224,12 @@ impl Project {
         prj
     }
 
+    /// Gives the project a new ID: a project of its own, whose objects have other GUIDs in
+    /// exchange files.
+    pub fn renew_id(&mut self) {
+        self.info.id = crate::uuid::v7();
+    }
+
     /// The GUID of the object `id` in exchange files ([`crate::objectid::guid`]).
     pub fn guid(&self, id: u64) -> String {
         crate::objectid::guid(&self.info.id, id)

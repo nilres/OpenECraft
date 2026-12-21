@@ -340,6 +340,7 @@ fn a_row_of_the_grid_asks_for_the_step_of_its_object() {
     let obj = Object::Device("-K1".into());
     assert!(matches!(GridEdit::Set("device.note".into(), "x".into()).step(&obj), Step::Set(o, k, v) if o == obj && k == "device.note" && v == "x"));
     assert!(matches!(GridEdit::Freeze("device.note".into()).step(&obj), Step::Freeze(o, k) if o == obj && k == "device.note"));
+    assert!(matches!(GridEdit::Project("device.note".into(), "x".into()).step(&obj), Step::Project(k, v) if k == "device.note" && v == "x"));
 }
 
 #[test]
@@ -476,4 +477,30 @@ fn a_circuit_breaker_definition_gets_a_residual_current_release_in_one_step_that
     assert!(releases(&session));
     session.undo();
     assert!(!releases(&session));
+}
+
+/// Roadmap 2.14: the menu of a row sets the value for the whole project in one undo step; every object without a
+/// value of its own shows it, one with its own keeps it, and clearing the project value is one step too.
+#[test]
+fn a_value_set_for_the_project_from_the_grid_shows_on_every_object_without_its_own() {
+    let (mut session, mut st) = (session(), PropertiesUi::default());
+    let tags: Vec<String> = session.prj.devices.keys().take(2).cloned().collect();
+    let (own, other) = (Object::Device(tags[0].clone()), Object::Device(tags[1].clone()));
+    one_step(&mut session, &mut st, "set_property_value", Step::Set(own.clone(), "user.note".into(), "Mine".into()));
+    one_step(&mut session, &mut st, "set_project_value", Step::Project("user.note".into(), "Plant".into()));
+    assert_eq!(properties::get_origin(&session.prj, &other, "user.note"), ("Plant".to_string(), properties::Origin::Project));
+    assert_eq!(properties::get(&session.prj, &own, "user.note"), "Mine");
+    assert_eq!(properties::inherited_origin(&session.prj, &own, "user.note"), Some(("Plant".to_string(), properties::Origin::Project)));
+    one_step(&mut session, &mut st, "set_project_value", Step::Project("user.note".into(), String::new()));
+    assert_eq!(properties::get(&session.prj, &other, "user.note"), "");
+    // A definition that does not allow the project level refuses it, and the grid shows why.
+    let mut d = properties::def(&session.prj, "user.note").unwrap().clone();
+    d.override_levels = vec!["object".into()];
+    let mut prj = project(&session);
+    properties::define(&mut prj, d).unwrap();
+    let mut session = Session::new(prj, None);
+    let (before, rev) = (project(&session), session.history.rev);
+    run_steps(&mut session, &plugins(), &mut st, Out { steps: vec![Step::Project("user.note".into(), "Plant".into())], ..Default::default() });
+    assert!(st.values_grid.error.is_some());
+    assert_eq!((project(&session), session.history.rev), (before, rev));
 }

@@ -118,12 +118,12 @@ fn a_message_accepted_by_the_key_of_its_objects_is_written_in_format_11() {
 
     accept(&mut prj, &keyed, true, "spare", "", "");
     assert!(prj.check_settings.accepted[1].keyed);
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
     let json = prj.to_json();
-    assert!(json.contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT.number())));
+    assert!(json.contains(&format!("\"format\": {},", crate::model::DATED_FORMAT.number())));
     let back = Project::from_json(&json).unwrap();
     assert_eq!(back.check_settings.accepted, prj.check_settings.accepted);
-    assert_eq!(back.file_format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(back.file_format(), crate::model::DATED_FORMAT);
     assert!(apply_settings(&back, vec![keyed.clone(), plain.clone()]).iter().all(|i| i.accepted));
 
     accept(&mut prj, &keyed, false, "", "", "");
@@ -147,7 +147,7 @@ fn following_the_former_keys_marks_them_for_format_11() {
     assert!(former_keys_to_follow(&prj, &issues));
     assert_eq!(follow_former_keys(&mut prj, &issues), 2);
     assert!(prj.check_settings.accepted.iter().all(|x| x.keyed));
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
     assert!(!former_keys_to_follow(&prj, &issues));
     assert_eq!(follow_former_keys(&mut prj, &issues), 0, "once");
 }

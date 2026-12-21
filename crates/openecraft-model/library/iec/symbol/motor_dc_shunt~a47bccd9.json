@@ -1,0 +1,155 @@
+{
+  "id": "f026ed31702a08672b391f5ff5aeda9b",
+  "name": "Motor DC, shunt-wound",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "motor_dc_shunt",
+  "item": {
+    "name": "Motor DC, shunt-wound",
+    "key": "motor_dc_shunt",
+    "library": "",
+    "letter": "M",
+    "class": "motor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0.8765249, "y": 4.0956564},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 3},
+          "b": {"x": 7.123475, "y": 4.0956564},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 4, "y": 8},
+          "r": 5,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4, "y": 7},
+          "text": "M",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4, "y": 10},
+          "text": "=",
+          "size": 2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 14},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 20, "y": -4},
+          "b": {"x": 20, "y": 14},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 16, "y": 14},
+            {"x": 16.034075, "y": 14.25882},
+            {"x": 16.133974, "y": 14.5},
+            {"x": 16.292892, "y": 14.707107},
+            {"x": 16.5, "y": 14.866025},
+            {"x": 16.74118, "y": 14.965926},
+            {"x": 17, "y": 15},
+            {"x": 17.25882, "y": 14.965926},
+            {"x": 17.5, "y": 14.866026},
+            {"x": 17.707108, "y": 14.707107},
+            {"x": 17.866026, "y": 14.5},
+            {"x": 17.965925, "y": 14.258819},
+            {"x": 18, "y": 14}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 18, "y": 14},
+            {"x": 18.034075, "y": 14.25882},
+            {"x": 18.133974, "y": 14.5},
+            {"x": 18.292892, "y": 14.707107},
+            {"x": 18.5, "y": 14.866025},
+            {"x": 18.74118, "y": 14.965926},
+            {"x": 19, "y": 15},
+            {"x": 19.25882, "y": 14.965926},
+            {"x": 19.5, "y": 14.866026},
+            {"x": 19.707108, "y": 14.707107},
+            {"x": 19.866026, "y": 14.5},
+            {"x": 19.965925, "y": 14.258819},
+            {"x": 20, "y": 14}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "A2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "E1"
+      },
+      {
+        "pos": {"x": 20, "y": -4},
+        "label": "E2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "MotorDc"
+  }
+}

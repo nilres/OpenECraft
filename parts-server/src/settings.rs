@@ -28,6 +28,11 @@ pub struct Args {
     /// [default: parts-db.sqlite].
     #[arg(long)]
     data: Option<PathBuf>,
+    /// Folder of the parts and catalogs: one parts folder per catalog with one JSON file
+    /// per part, as everywhere else; the parts of an existing database are copied there
+    /// once [default: `<data>.parts` next to the database].
+    #[arg(long, env = "OPENECRAFT_PARTS")]
+    parts: Option<PathBuf>,
     /// Copy all data of this database into a new, empty `--data` database first
     /// (e.g. `--migrate-from parts-db.json` when changing to SQLite).
     #[arg(long)]
@@ -97,6 +102,7 @@ struct File {
     bind: Option<SocketAddr>,
     storage: Option<StorageKind>,
     data: Option<PathBuf>,
+    parts: Option<PathBuf>,
     token: Option<String>,
     admin_user: Option<String>,
     install_catalogs: Vec<String>,
@@ -121,6 +127,8 @@ pub struct Settings {
     pub bind: SocketAddr,
     pub storage: StorageKind,
     pub data: PathBuf,
+    /// The folder of the parts folders.
+    pub parts: PathBuf,
     pub migrate_from: Option<PathBuf>,
     /// Administrator token (not empty).
     pub token: Option<String>,
@@ -175,6 +183,7 @@ impl Settings {
         };
         let data = args.data.or(file.data.map(in_file)).unwrap_or_else(|| PathBuf::from("parts-db.sqlite"));
         let access = args.access.or(file.access.map(in_file)).unwrap_or_else(|| data.with_extension("access.json"));
+        let parts = args.parts.or(file.parts.map(in_file)).unwrap_or_else(|| data.with_extension("parts"));
         Settings {
             bind: args.bind.or(file.bind).unwrap_or(SocketAddr::from(([127, 0, 0, 1], DEFAULT_PORT))),
             storage: StorageKind::resolve(args.storage.or(file.storage), &data),
@@ -196,6 +205,7 @@ impl Settings {
             master_data: args.master_data.or(file.master_data.map(in_file)),
             max_upload_gb: args.max_upload_gb.or(file.max_upload_gb).unwrap_or(crate::uploads::DEFAULT_MAX_GB).max(1),
             data,
+            parts,
             access,
         }
     }

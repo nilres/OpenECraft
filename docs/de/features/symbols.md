@@ -59,6 +59,22 @@ Klemmenleisten, Nummerierung und Berichten wie die IEC-Klemmen. Eigene Symbole w
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+
+Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
+werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
+wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,
+Schalter, Leistungsschalter, Sicherungen, Leuchten und Ventile ihre NFPA-Zeichnungen. Die
+platzierten Symbole bleiben, wie sie sind, und ihre Anschlusspunkte verschieben sich nicht.
+Ein Symbol, das die Liste nicht zeichnet, wird gezeichnet, wie IEC es zeichnet, und die
+Prüfung *Elemente aus Normen weiter unten in der Liste* nennt es;
+`pin_library_item --kind symbol` hält ein Symbol in einer anderen Norm. GB, GOST und JIS
+zeichnen wie IEC; ihre Kennbuchstaben sind die Schemata von Kennbuchstaben GB/T 7159,
+GOST 2.710 und JIS C 0401. Das Einfügezentrum bietet die alten Schlüssel der nationalen
+Sätze und der NFPA-Symbole mit IEC-Gegenstück (`gb_coil_km`, `ch_term`, `nfpa_no`) nicht
+mehr an: Seiten, die sie setzen, werden wie bisher gezeichnet, und `adopt_standard_keys`
+schreibt sie auf die IEC-Schlüssel um und stellt ihre Norm nach vorn, solange das Projekt
+nur einen Satz verwendet und nichts anders gezeichnet würde.
+
 **Symbol bearbeiten** im Kontextmenü eines platzierten Symbols oder, für das ausgewählte,
 unter *Stammdaten › Symbole* öffnet den Symboleditor mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im
 Projekt.
@@ -118,6 +134,10 @@ nicht zum neuen Symbol passt, wird entfernt. Potenziale, Unterbrechungsstellen,
 Verbindungsknoten und Grafiken werden nur mit Symbolen ihrer eigenen Art getauscht, da
 ihre Bezeichnung das Netz benennt; Geräteboxen und Symbole, deren eigenes
 Bibliothekssymbol fehlt, werden nicht getauscht.
+**Alle N Symbole dieses Typs ersetzen** in dieser Auswahl ersetzt stattdessen alle
+Platzierungen dieses Symboltyps im Projekt (ein Maßstab wird übergangen), jede
+behält ihren Maßstab, in einem Rückgängig-Schritt (`replace_symbol_for_all`); Platzierungen auf freigegebenen
+Seiten und auf Seiten, die von anderen Benutzern gesperrt sind, bleiben unverändert.
 Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
 des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der
 **Eigenschaftsdatenbank** oder im Menüband) bearbeitet es als Text oder, auf der
@@ -126,3 +146,35 @@ eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und L
 **Eigenschaft hinzufügen** fügt eine Eigenschaft als neuen Teil an, und **Hinzufügen** bietet
 Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
 die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.
+
+## Ein Symbol beitragen
+
+Die mitgelieferten Symbole sind Bibliotheksdateien im Quellcode, eine JSON-Datei pro Symbol im Ordner seiner Norm:
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` oder `general`). Zur Laufzeit werden sie nur
+gelesen; ein Projekt ändert eine Kopie davon. Ein neues mitgeliefertes Symbol ist eine solche Datei, seine
+Artikelnummer und die Übersetzungen seines Namens; es braucht keine Änderung am Rust-Code:
+
+1. Das Symbol im Symboleditor eines Projekts zeichnen und dort prüfen (Anschlusspunkte im Raster, Funktion,
+   Kennbuchstabe).
+2. **Als mitgeliefertes Symbol exportieren…** unter seinen Eigenschaften: Norm, Schlüssel (Standard: der Schlüssel
+   ohne `user:`), Kategorie des Einfügezentrums und für ein Gerät die Funktionsvorlage (Standard: die des integrierten
+   Symbols, das es kopiert) wählen, dann **Exportieren…**. Die Datei ist die, die ein Projektordner für das Symbol unter
+   diesem Schlüssel schreibt, ohne seine Bibliothek und seinen Sortierschlüssel.
+3. Die Datei in den Ordner ihrer Norm legen. Die Reihenfolgedatei `symbol.order.json` daneben kann bleiben, wie sie
+   ist: Ein Symbol, das sie nicht nennt, folgt den genannten.
+4. `cargo run -p openecraft-model --example number_items` gibt dem Symbol seine feste Artikelnummer, eine Zeile am Ende
+   von `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Den Namen des Symbols mit seiner deutschen, französischen und spanischen Übersetzung in eine Katalogdatei eintragen
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) und `cargo run -p openecraft-i18n --example tidy`
+   ausführen.
+6. Einen Pull Request mit diesen Änderungen öffnen; `cargo test` prüft die Datei (kanonisch, nach ihrem Schlüssel
+   benannt, im Ordner ihrer Norm), ihre Nummer und ihren Namen.
+
+Die Kommandozeile macht dasselbe:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
+```
+
+Ein Schlüssel, den ein mitgeliefertes Symbol schon hat, wird abgelehnt, ebenso ein Symbol mit Problemen, die der
+Editor zeigt, die Kategorie *Benutzersymbole* und ein Gerätesymbol ohne Funktionsvorlage.

@@ -2123,7 +2123,7 @@ fn a_saved_working_copy_opens_with_the_index_as_from_its_files() {
     bound_alike(&loaded.project, &files, "working copy");
 }
 
-/// The foreign keys of each system are files of their own (split layout 7): commits that change the keys of one
+/// The foreign keys of each system are files of their own (split layout 8): commits that change the keys of one
 /// system, take away all keys of another and then every key open with the keys they left, from the files as from the
 /// cache, and leave no file of a system without keys.
 #[test]

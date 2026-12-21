@@ -1,0 +1,122 @@
+{
+  "id": "d18248fce4e45da7f0a2aff55c8287da",
+  "name": "Inverter DC/AC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "psu_dcac",
+  "item": {
+    "name": "Inverter DC/AC",
+    "key": "psu_dcac",
+    "library": "",
+    "letter": "T",
+    "class": "converter",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 19, "y": 0},
+            {"x": 19, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 12},
+          "b": {"x": 19, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 1.5, "y": 3.5},
+          "text": "=",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 14.5, "y": 8.5},
+          "text": "~",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 12},
+          "b": {"x": 16, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L+"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "M"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 16, "y": 16},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "power",
+    "function_kind": "PowerSupply"
+  }
+}
