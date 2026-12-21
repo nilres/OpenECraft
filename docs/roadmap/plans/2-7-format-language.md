@@ -196,7 +196,7 @@ one is evaluated inside it as before (budget, nesting and cycle messages unchang
 of its own. Visible first, jobs and cancelling wait for 1.3 and 2.5.
 **State 2026-12-21 (#1371, PR 7b).** The properties pane (device and function grids, the Values tab) and the property
 columns of the tables pane read through `Session::values` (`block_format::queries::Reader`), synced by the project's
-generation and the language. Without a session the values are still computed on every read: the page canvas and title
+generation (`BlockValues::get` syncs again for a changed language). Without a session the values are still computed on every read: the page canvas and title
 blocks (`render`, `forms`), reports (built by the analysis, also in the background), search, and the built-in commands of
 the command line and MCP server (`fn(&mut Project, &Args)`).
 - Scope: a query `block_value(ObjectId, PropId)` in the session's `Db`; the reads recorded since PR 2 become

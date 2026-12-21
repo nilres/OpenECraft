@@ -253,8 +253,8 @@ pub struct Session {
     index_rev: u64,
     /// The values of the block properties kept between edits.
     block_values: std::cell::RefCell<openecraft_core::block_format::queries::BlockValues>,
-    /// The generation of the project and the language they were synced at.
-    block_synced: std::cell::Cell<Option<(u64, openecraft_i18n::Lang)>>,
+    /// The generation of the project the block values were synced at.
+    block_values_gen: std::cell::Cell<Option<u64>>,
     /// The views asked for, kept to be updated when asked again ([`Session::view`]).
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
@@ -632,7 +632,7 @@ impl Session {
             index_db: Default::default(),
             index_rev: 0,
             block_values: Default::default(),
-            block_synced: Default::default(),
+            block_values_gen: Default::default(),
             views: Default::default(),
             told,
             telling: Slots::default(),
@@ -2806,13 +2806,14 @@ impl Session {
     }
 
     /// The values of the project as the front ends read them: block properties kept between
-    /// edits ([`Session::block_value`]), synced with the project and the language first.
+    /// edits ([`Session::block_value`]), synced with the project first.
+    /// A changed language is seen by `BlockValues::get` itself.
     pub fn values(&self) -> openecraft_core::block_format::queries::Reader<'_> {
-        let now = (self.prj.generation(), openecraft_i18n::lang());
-        if self.block_synced.get() != Some(now) {
+        let generation = self.prj.generation();
+        if self.block_values_gen.get() != Some(generation) {
             if let Ok(mut values) = self.block_values.try_borrow_mut() {
                 values.sync(&self.prj);
-                self.block_synced.set(Some(now));
+                self.block_values_gen.set(Some(generation));
             }
         }
         openecraft_core::block_format::queries::Reader::kept(&self.prj, &self.block_values)

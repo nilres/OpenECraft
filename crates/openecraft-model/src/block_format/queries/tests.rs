@@ -39,7 +39,10 @@ fn project() -> Project {
 }
 
 /// The block properties of devices that sets, connection points and relations give.
-const SETS: [&str; 4] = ["user.out", "user.names", "user.funcs", "user.page"];
+const SETS: [&str; 5] = ["user.out", "user.names", "user.funcs", "user.page", "user.terms"];
+
+/// The formats of [`SETS`]: the last reads a property only terminals have (not bound: a built-in one).
+const FORMATS: [&str; 5] = ["count(connection_points[direction = \"out\"])", "join(\",\", connection_points.name)", "join(\",\", device_functions)", "page.name", "join(\",\", device_functions.terminal.description)"];
 
 /// Every block property of the project with its value as `properties::get` gives it now.
 fn all(prj: &Project) -> Vec<(Object, &'static str)> {
@@ -128,6 +131,44 @@ fn an_own_value_a_moved_function_and_a_changed_definition_are_seen() {
 }
 
 #[test]
+fn a_language_chosen_without_an_edit_computes_the_values_again() {
+    let prj = project();
+    let mut values = BlockValues::new();
+    values.sync(&prj);
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || same_as_full(&mut values, &prj));
+    let before = values.computed();
+    // No edit and no sync: the texts a format gives may be in the language (messages, numbers).
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same_as_full(&mut values, &prj));
+    assert_eq!(values.computed(), 2 * before);
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same_as_full(&mut values, &prj));
+    assert_eq!(values.computed(), 2 * before);
+}
+
+#[test]
+fn a_symbol_swap_that_changes_the_classes_of_a_read_function_is_seen() {
+    let mut prj = project();
+    define(&mut prj, block("user.terms", ObjectClass::Device, "join(\",\", device_functions.terminal.description)", &["library"])).unwrap();
+    // Two terminals of -M2: while one of them is none, the value is that of the other.
+    prj.pages[0].symbols[2].sym = "term".into();
+    prj.pages[0].symbols.push(SymbolInst { id: 200, sym: "term".into(), tag: tag(2), ..Default::default() });
+    set(&mut prj, &Object::Function(102), "terminal.description", "t2").unwrap();
+    set(&mut prj, &Object::Function(200), "terminal.description", "x").unwrap();
+    let mut values = BlockValues::new();
+    values.sync(&prj);
+    let both = properties::get(&prj, &dev(2), "user.terms");
+    assert_eq!(values.get(&prj, &dev(2), "user.terms"), both);
+    assert!(both.contains("t2") && both.contains('x'), "{both}");
+
+    // No longer a terminal: the property is gone from the function, and back with the symbol.
+    for sym in ["motor3", "term"] {
+        prj.pages[0].symbols[2].sym = sym.into();
+        values.sync(&prj);
+        assert_eq!(values.get(&prj, &dev(2), "user.terms"), properties::get(&prj, &dev(2), "user.terms"), "{sym}");
+    }
+    assert_eq!(values.get(&prj, &dev(2), "user.terms"), both);
+}
+
+#[test]
 fn a_property_without_a_format_is_read_as_it_is() {
     let prj = project();
     let mut values = BlockValues::new();
@@ -139,10 +180,14 @@ fn a_property_without_a_format_is_read_as_it_is() {
 #[test]
 fn on_random_edits_the_kept_values_equal_a_full_computation() {
     let mut prj = project();
-    let formats = ["count(connection_points[direction = \"out\"])", "join(\",\", connection_points.name)", "join(\",\", device_functions)", "page.name"];
-    for (key, text) in SETS.into_iter().zip(formats) {
+    for (key, text) in SETS.into_iter().zip(FORMATS) {
         define(&mut prj, block(key, ObjectClass::Device, text, &["library"])).unwrap();
     }
+    for i in 0..DEVICES {
+        prj.pages[0].symbols[i].sym = "term".into();
+        set(&mut prj, &Object::Function(100 + i as u64), "terminal.description", &format!("t{i}")).unwrap();
+    }
+    let mut lang = openecraft_i18n::Lang::En;
     let mut values = BlockValues::new();
     let mut seed = 0x2545_f491_4f6c_dd1d_u64;
     let mut next = |n: usize| {
@@ -168,10 +213,22 @@ fn on_random_edits_the_kept_values_equal_a_full_computation() {
             6 => drop(prj.pages[0].symbols[i].set_point_value(next(3), "direction", if next(2) == 0 { "" } else { "out" })),
             7 => prj.pages[0].symbols[i].pins = vec![format!("U{step}")],
             8 => prj.pages[0].name = format!("P{step}"),
+            // A symbol swap changes the classes of the function; a language is no edit at all.
+            9 => match next(3) {
+                0 => prj.pages[0].symbols[i].sym = if next(2) == 0 { "term" } else { "motor3" }.into(),
+                1 => drop(set(&mut prj, &Object::Function(100 + i as u64), "terminal.description", &format!("t{step}"))),
+                _ => {
+                    lang = [openecraft_i18n::Lang::En, openecraft_i18n::Lang::De, openecraft_i18n::Lang::Fr][next(3)];
+                    openecraft_i18n::with_lang(lang, || same_as_full(&mut values, &prj));
+                    continue;
+                }
+            },
             _ => {}
         }
-        values.sync(&prj);
-        same_as_full(&mut values, &prj);
+        openecraft_i18n::with_lang(lang, || {
+            values.sync(&prj);
+            same_as_full(&mut values, &prj);
+        });
     }
 }
 
