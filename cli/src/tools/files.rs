@@ -9,7 +9,8 @@ use crate::session::Session;
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
-use openecraft_core::storage::{self, file_check, library, merge};
+use openecraft_core::sample;
+use openecraft_core::storage::{self, file_check, library, merge, schema};
 use openecraft_core::store::{is_split_index, layout, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -51,6 +52,13 @@ pub static TOOLS: &[Tool] = &[
         params: &[param("tag", Kind::Str, tr_const!("Device tag")), param("path", Kind::Str, PROJECT)],
         needs_project: false,
         run: find_device,
+    },
+    Tool {
+        name: "file_schemas",
+        help: tr_const!("Writes a JSON Schema (draft 2020-12) for each kind of file of a project folder or split project into a folder, <kind>.schema.json: the frame of the file with the records learnt from the demo and every example project. The agent skill set holds them in skill/schemas/"),
+        params: &[param("path", Kind::Str, tr_const!("Folder to write the schemas into"))],
+        needs_project: false,
+        run: file_schemas,
     },
 ];
 
@@ -412,6 +420,30 @@ fn find_device(_: &mut Session, a: &Args) -> Result<Value, String> {
         found.push(json!({ "tag": full, "places": places }));
     }
     Ok(json!({ "devices": found }))
+}
+
+fn file_schemas(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let dir = PathBuf::from(a.req("path"));
+    let schemas = schemas()?;
+    std::fs::create_dir_all(&dir).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(&dir), openecraft_i18n::io_error(&e)))?;
+    for (kind, text) in &schemas {
+        let path = dir.join(format!("{kind}.schema.json"));
+        std::fs::write(&path, text).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(&path), openecraft_i18n::io_error(&e)))?;
+    }
+    Ok(json!({ "path": fsys::display_path(&dir), "schemas": schemas.keys().collect::<Vec<_>>() }))
+}
+
+/// The schema of each kind of file (`storage::schema`), learnt from the files of the demo and
+/// every example project, each written as a split project and as a project folder.
+pub(crate) fn schemas() -> Result<std::collections::BTreeMap<String, String>, String> {
+    let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+    let mut files = Vec::new();
+    for prj in projects {
+        let manifest = layout::Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: layout::FOLDER_LAYOUT, id: prj.info.id.clone(), standards: vec![library::STANDARD.into()] };
+        files.push((format!("project.{}", layout::EXT), serde_json::to_vec_pretty(&manifest).map_err(|e| e.to_string())?));
+        files.extend(schema::files_of(&prj)?);
+    }
+    schema::schemas(files.iter().map(|(name, content)| (name.as_str(), content.as_slice())))
 }
 
 #[cfg(test)]

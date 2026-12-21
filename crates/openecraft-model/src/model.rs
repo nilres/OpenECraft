@@ -148,7 +148,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// of the rows, so they refuse the file. Only a project that holds a property id (a value
 /// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
 /// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
-/// which those builds would drop on a save) or a PLC station is written in it; every other stays in
+/// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
+/// dropped on a save too) or a PLC station is written in it; every other stays in
 /// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
@@ -2724,8 +2725,13 @@ pub struct PlcCard {
     /// First byte of the outputs when it differs from the inputs' (mixed modules).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub output_byte: Option<u32>,
-    #[serde(skip_serializing_if = "stored_default")]
-    pub rack: String,
+    /// Hidden ID of the rack of its station the card is plugged into (0: none; roadmap 2.30 PR 3).
+    #[serde(rename = "rack_id", skip_serializing_if = "is_zero")]
+    pub rack: u64,
+    /// The rack by its number, as older files, clips and cards without station hold it: put on
+    /// the rack of that number of the card's station by [`Project::settle_racks`].
+    #[serde(rename = "rack", skip_serializing_if = "String::is_empty")]
+    pub rack_number: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub slot: String,
     #[serde(skip_serializing_if = "stored_default")]
@@ -4172,13 +4178,15 @@ impl Project {
     }
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
-    /// row or a property of its own), a grid operator profile with checks or a PLC station with its ID, also
-    /// in the project kept by a revision or a baseline.
+    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID or a
+    /// check scheme with trades, also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
         // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
         let stations = self.plc.stations.iter().any(|s| s.id != 0);
-        profile_checks || stations || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
+        let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
+        profile_checks || stations || trades || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
@@ -4308,7 +4316,26 @@ impl Project {
             prj.plc.resolve_own_names();
             prj.plc.resolve_cards(&mut prj.plc_cards);
         }
+        // Racks (PR 3): one per number the cards of a station name; a baseline takes the IDs of the
+        // racks of the same station and number here.
+        self.settle_racks();
+        let racks: BTreeMap<(String, String), u64> = self.plc.stations.iter().flat_map(|s| s.racks.iter().map(|r| ((s.name.clone(), r.number.clone()), r.id))).collect();
+        let unsettled = |p: &Project| p.plc.stations.iter().flat_map(|s| &s.racks).any(|r| r.id == 0) || p.plc_cards.values().any(|c| c.station != 0 && !c.rack_number.is_empty());
+        for b in baselines.iter_mut().filter(|b| unsettled(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            let (mut hw, mut cards) = (std::mem::take(&mut prj.plc), std::mem::take(&mut prj.plc_cards));
+            hw.settle_racks(&mut cards, |st, n| racks.get(&(st.to_string(), n.to_string())).copied().unwrap_or_else(|| self.new_id()));
+            (prj.plc, prj.plc_cards) = (hw, cards);
+        }
         self.baselines = baselines;
+    }
+
+    /// Gives the racks of the PLC stations without ID one and puts the cards on the racks of their
+    /// station by number, making the racks a station lacks ([`plc_hw::Hardware::settle_racks`]).
+    pub fn settle_racks(&mut self) {
+        let (mut hw, mut cards) = (std::mem::take(&mut self.plc), std::mem::take(&mut self.plc_cards));
+        hw.settle_racks(&mut cards, |_, _| self.new_id());
+        (self.plc, self.plc_cards) = (hw, cards);
     }
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their

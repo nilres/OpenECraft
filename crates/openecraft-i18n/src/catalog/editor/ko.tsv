@@ -295,7 +295,6 @@ At the origin	원점에
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	전원 공급점: Ik3 max {} kA, Ik1 min {} kA
 At the top level	최상위 수준
 Attach an enclosure here	여기에 외함 연결
-Author	작성자
 Auto-connect	자동 연결
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	자동 연결이 그 분기와 마주하는 빈 접속점을 찾지 못했습니다: 빠진 연결선을 여기까지 그리거나, 빈 접속점과 일직선 위에 배치하십시오
 Auto-connect selection	선택 항목 자동 연결

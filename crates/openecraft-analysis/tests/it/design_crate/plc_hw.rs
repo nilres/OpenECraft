@@ -351,3 +351,51 @@ fn a_card_that_is_a_variant_has_the_description_of_its_base() {
     assert_eq!((d.kind, d.inputs), (ModuleKind::DigitalInput, 8));
     assert_eq!(find_description(&prj, "DI8.SPRING").map(|d| d.inputs), Some(8));
 }
+
+#[test]
+fn racks_of_older_files_become_rows_of_their_station() {
+    let mut prj = line(BusKind::Profinet);
+    let et1 = prj.plc.station_id("ET1");
+    for (tag, rack, slot) in [("-A1", "0", "1"), ("-A2", "1", "1"), ("-A3", "1", "3")] {
+        prj.plc_cards.insert(tag.into(), PlcCard { station: et1, rack_number: rack.into(), slot: slot.into(), ..Default::default() });
+    }
+    // As files before roadmap 2.30 PR 3: the cards hold the rack number, the stations no racks.
+    let text = serde_json::to_string(&prj).unwrap();
+    assert!(text.contains(r#""rack":"1""#) && !text.contains("racks"), "{text}");
+    let mut old: Project = serde_json::from_str(&text).unwrap();
+    old.normalize();
+    let st = old.plc.station("ET1").unwrap();
+    assert_eq!(st.racks.iter().map(|r| r.number.as_str()).collect::<Vec<_>>(), ["0", "1"]);
+    let ids = old.object_ids();
+    assert!(st.racks.iter().all(|r| r.id != 0 && ids.contains(&r.id)), "rack IDs are object IDs");
+    assert!(old.plc_cards.values().all(|c| c.rack != 0 && c.rack_number.is_empty()));
+    assert_eq!(old.plc_cards["-A2"].rack, old.plc_cards["-A3"].rack);
+    assert_eq!(old.plc.card_rack(&old.plc_cards["-A2"]), "1");
+    assert_eq!(old.plc.card_named(&old.plc_cards["-A2"]), prj.plc.card_named(&prj.plc_cards["-A2"]), "the same by name");
+    let again: Project = serde_json::from_str(&serde_json::to_string(&old).unwrap()).unwrap();
+    assert_eq!((&again.plc, &again.plc_cards), (&old.plc, &old.plc_cards), "saved and reloaded");
+    // A slot beyond the rack's slot count, a card on a removed rack, on a rack number its station lacks.
+    let mut checked = old.clone();
+    let st = checked.plc.stations.iter_mut().find(|s| s.name == "ET1").unwrap();
+    st.racks[1].slots = 3;
+    st.racks.remove(0);
+    checked.plc_cards.get_mut("-A2").unwrap().rack_number = "7".into();
+    let found = messages(&checked);
+    assert!(found.iter().any(|m| m == "PLC card -A3: slot 3 is beyond the 3 slots of rack 1 of ET1"), "{found:?}");
+    assert!(found.iter().any(|m| m == "PLC card -A1: its rack was deleted"), "{found:?}");
+    assert!(found.iter().any(|m| m == "PLC card -A2: rack 7 of station ET1 does not exist"), "{found:?}");
+    // A card taken off its station keeps the number of its rack, also when the rack goes.
+    let mut off = old.clone();
+    let mut card = off.plc_cards["-A2"].clone();
+    off.plc.leave_station(&mut card);
+    assert_eq!((card.station, card.rack, card.rack_number.as_str()), (0, 0, "1"));
+    off.plc_cards.insert("-A2".into(), card);
+    off.plc.stations.iter_mut().for_each(|s| s.racks.clear());
+    assert_eq!(off.plc.card_rack(&off.plc_cards["-A2"]), "1");
+    // A removed station leaves its cards their rack number, which they take to the next station.
+    remove_station(&mut old, "ET1");
+    assert_eq!(old.plc_cards["-A3"].rack_number, "1");
+    old.plc_cards.get_mut("-A3").unwrap().station = old.plc.station_id("ET2");
+    old.settle_racks();
+    assert_eq!(old.plc.station("ET2").unwrap().racks.iter().map(|r| r.number.as_str()).collect::<Vec<_>>(), ["1"]);
+}

@@ -40,6 +40,7 @@ Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
 At rest	I vila
+Author	Författare
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjälp
@@ -242,6 +243,7 @@ Filter	Filter
 Filter circuits…	Filtrera kretsar…
 Filter connections…	Filtrera förbindelser…
 Filter devices…	Filtrera apparater…
+Filter projects…	Filtrera projekt…
 First fault current Id (A)	Felström vid första fel Id (A)
 Fit	Anpassa
 Fits	Passar till
@@ -460,6 +462,7 @@ No parts found	Inga artiklar hittades
 No planned device {}	Ingen planerad apparat {}
 No plug {}	Inget kontaktdon {}
 No project is open: use open_project or new_project first	Inget projekt är öppet: använd först open_project eller new_project
+No projects found	Inga projekt hittades
 No protection {}	Inget skydd {}
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
@@ -983,6 +986,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
 {} parts	{} artiklar
+{} projects	{} projekt
 {} symbols	{} symboler
 {} users	{} användare
 {} wires	{} ledningar

@@ -275,7 +275,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files
-   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::stamps` is the one table of file
+   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files (the `file_schemas` tool, `skill/schemas/`, plan 3.21 PR 2); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages and the projects of the revisions of a project folder as lists of
    file hashes in `revisions/` (plan 3.19), a release or a checkpoint whose pages are those of its project as one
@@ -696,8 +696,15 @@ as an artifact when it fails.
 enclosures of 1200 × 2000 mm with ducts, a new enclosure where one is full, five to a line-up; `PanelUi` shows all of
 them in 3D, drawn by the graphics card, in a headless `egui::Context` of 1920 × 1080 points. It times the build of the
 scene (the first frame), a frame while the camera orbits (95th percentile of 120; the UI pass and tessellation, not the
-graphics card), a frame that selects an item by a click and `PanelUi::item_at_3d`, the pick of the item under the
-pointer, at 1,000 places of the view (95th percentile). The targets are 16 ms per frame and picking under 1 ms; the
+graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, at 1,000 places of the view (95th
+percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
+enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
+(`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
+models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The scene of such a
+layout holds millions of faces: a face (`SceneFace`) is kept to 96 bytes and a face of the tubes, which only the
+graphics card draws, to 56 (`TubeFace`); a round wire or tube is kept as its way (`RoundTube`) and meshed only for the
+graphics card, the vertex buffers are made at their size, and the old scene is dropped before a new one is built. The
+bench counts the memory the scene holds, the most taken while it is built and while clicking. The targets are 16 ms per frame and picking under 1 ms; the
 limits, about twice the first measurements on a desktop, hold for the 500 pages (other sizes are only reported). It
 is not yet a step of the `bench` jobs of CI.
 

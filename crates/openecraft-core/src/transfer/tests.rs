@@ -606,6 +606,25 @@ fn copied_objects_follow_the_option_rules_of_pages() {
 }
 
 #[test]
+fn copied_objects_put_their_cards_on_the_racks_of_the_copied_station() {
+    use crate::model::plc_hw::{Rack, Station};
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    let racks = vec![Rack { id: 9, number: "1".into(), slots: 8, ..Default::default() }];
+    src.plc.stations.push(Station { id: 5, name: "S1".into(), racks, ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: 5, rack: 9, slot: "3".into(), ..Default::default() });
+    let sel: BTreeSet<u64> = [src.pages[0].symbols[0].id].into();
+    let mut to = Project::new_default();
+    let onto = to.pages[0].id;
+    copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap();
+    let st = to.plc.station("S1").unwrap();
+    assert!(st.racks.iter().all(|r| r.id != 0), "the copied racks have IDs of the target");
+    assert_eq!(st.racks.iter().map(|r| (r.number.as_str(), r.slots)).collect::<Vec<_>>(), [("1", 8)]);
+    let card = &to.plc_cards["-A2"];
+    assert_eq!((card.rack, card.rack_number.as_str()), (st.racks[0].id, ""), "the card is on the copied rack");
+}
+
+#[test]
 fn copied_objects_follow_the_station_rules_of_pages_and_report_their_new_tags() {
     use crate::model::plc_hw::Station;
     let (mut src, pages) = across_pages();

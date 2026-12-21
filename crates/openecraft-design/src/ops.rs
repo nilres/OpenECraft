@@ -1400,6 +1400,10 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         }
         prj.plc_cards.insert(to, card);
     }
+    // The clip names racks by number: the station's rack of that number, made where it lacks one.
+    if !clip.plc_cards.is_empty() {
+        prj.settle_racks();
+    }
 }
 
 /// Pastes the clip so that its top-left corner lands on `at`. Tags move into the
@@ -1724,6 +1728,16 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
         return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c));
     }
     Ok(())
+}
+
+/// [`check_tag`] that also refuses the characters of the project's notation
+/// ([`crate::structure::notation::Notation::reserved_in`]).
+pub fn check_tag_in(n: &crate::structure::notation::Notation, tag: &str) -> Result<(), String> {
+    check_tag(tag)?;
+    match n.reserved_in(tag) {
+        Some(c) => Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c)),
+        None => Ok(()),
+    }
 }
 
 /// A legacy imported prefix may contain spaces; renaming keeps it unchanged.
