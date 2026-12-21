@@ -510,7 +510,7 @@ fn a_cable_text_that_bypassed_the_setter_is_repaired() {
     assert!(!prj.refs_agree().1);
     let done = openecraft_core::verify::repair(&mut prj);
     assert!(prj.refs_agree().1);
-    assert!(done.iter().any(|d| d == "Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag"), "{done:?}");
+    assert!(done.iter().any(|d| d == "Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag"), "{done:?}");
 }
 
 #[test]
@@ -657,11 +657,11 @@ fn a_snapshot_keeps_its_cable_texts_when_the_project_renames_a_cable() {
 }
 
 /// Text and id of every holder (devices and cables) agree after every step of a random run: cables
-/// typed into wires, cables renamed and added, devices renamed beside them, a text that bypasses
+/// typed into wires and side tables, cables renamed and added, devices renamed beside them, a text that bypasses
 /// the setter, undo and redo; no sync after a rename.
 #[test]
 fn id_and_text_of_cables_agree_after_every_step_of_a_random_run() {
-    let mut prj = cabled_project();
+    let mut prj = side_cabled();
     let mut history = History::new(&prj);
     let mut seed = 7u64;
     let mut next = move || {
@@ -670,7 +670,18 @@ fn id_and_text_of_cables_agree_after_every_step_of_a_random_run() {
     };
     for step in 0..500 {
         let wires: Vec<(usize, usize)> = prj.pages.iter().enumerate().flat_map(|(p, pg)| (0..pg.wires.len()).map(move |w| (p, w))).collect();
-        match next() % 12 {
+        match next() % 13 {
+            12 => {
+                // A cable typed into a bus connection, a field route or a cable accessory.
+                let tags: Vec<String> = prj.cables.iter().map(|c| c.tag.clone()).collect();
+                let tag = if next() % 3 > 0 && !tags.is_empty() { tags[next() % tags.len()].clone() } else { format!("-WS{step}") };
+                match next() % 3 {
+                    0 => prj.plc.connections[0].cable.set(tag),
+                    1 => prj.field.routes[0].cable.set(tag),
+                    _ => prj.field.accessories[0].cable.set(tag),
+                }
+                prj.sync_device_ids();
+            }
             0..=2 => {
                 // A cable typed into a wire: one that exists, or one that does not.
                 let (p, w) = wires[next() % wires.len()];
@@ -1904,3 +1915,156 @@ fn id_and_text_of_the_side_tables_agree_after_every_step_of_a_random_run() {
     }
 }
 
+// ---- Bus connections, field routes and cable accessories name their cable by id (part 3) ----
+
+/// [`cabled_project`] with a bus connection on -WT1, a field route of -WT2 and a cable accessory of -WT1.
+fn side_cabled() -> Project {
+    use openecraft_core::model::{field, plc_hw};
+    let mut prj = cabled_project();
+    prj.plc.connections.push(plc_hw::BusConnection { cable: "-WT1".into(), ..Default::default() });
+    prj.field.routes.push(field::RouteDef { cable: "-WT2".into(), ..Default::default() });
+    let id = prj.new_id();
+    prj.field.accessories.push(field::Accessory { id, cable: "-WT1".into(), count: 1, ..Default::default() });
+    prj.sync_device_ids();
+    prj
+}
+
+/// The kind, text and bound id of the cable of every bus connection, field route and cable accessory.
+fn side_cable_holders(prj: &Project) -> Vec<(&'static str, String, Option<u64>)> {
+    let mut v: Vec<_> = prj.plc.connections.iter().map(|c| ("bus", c.cable.to_string(), c.cable.id())).collect();
+    v.extend(prj.field.routes.iter().map(|r| ("route", r.cable.to_string(), r.cable.id())));
+    v.extend(prj.field.accessories.iter().map(|a| ("accessory", a.cable.to_string(), a.cable.id())));
+    v.retain(|h| !h.1.is_empty());
+    v
+}
+
+#[test]
+fn the_side_cables_are_bound_after_building_and_reading_and_their_exchange_form_is_unchanged() {
+    let prj = side_cabled();
+    assert!(prj.refs_agree().1);
+    let holders = side_cable_holders(&prj);
+    for kind in ["bus", "route", "accessory"] {
+        assert!(holders.iter().any(|h| h.0 == kind && h.2.is_some()), "{kind}: {holders:?}");
+    }
+    for (kind, tag, id) in &holders {
+        assert_eq!(*id, Some(cable_id(&prj, tag)), "{kind} {tag}");
+    }
+    let json = prj.to_json();
+    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(value["plc"]["connections"][0]["cable"], "-WT1");
+    assert_eq!(value["field"]["routes"][0]["cable"], "-WT2");
+    assert_eq!(value["field"]["accessories"][0]["cable"], "-WT1");
+    let mut unbound = Project::from_json(&json).unwrap();
+    unbound.unbind_devices();
+    assert!(side_cable_holders(&unbound).iter().all(|h| h.2.is_none()));
+    assert_eq!(unbound.to_json(), json);
+    assert_eq!(prj, unbound, "ids take no part in ==");
+    let back = Project::from_json(&json).unwrap();
+    assert!(back.refs_agree().1);
+    assert_eq!(side_cable_holders(&back), holders);
+    // A cable that does not exist stays unbound and agrees.
+    let mut prj = prj;
+    prj.field.routes[0].cable.set("-NOCABLE");
+    prj.sync_device_ids();
+    assert_eq!(prj.field.routes[0].cable.id(), None);
+    assert!(prj.refs_agree().1);
+}
+
+#[test]
+fn the_side_cables_follow_the_row_and_the_rename_of_their_cable() {
+    let mut prj = side_cabled();
+    let (w1, w2) = (cable_id(&prj, "-WT1"), cable_id(&prj, "-WT2"));
+    prj.cables.iter_mut().find(|c| c.id == w1).unwrap().tag = "-WT1X".into();
+    assert!(!prj.refs_agree().1, "the texts are behind the row");
+    prj.refresh_device_tags();
+    assert!(prj.refs_agree().1);
+    assert_eq!(prj.plc.connections[0].cable, "-WT1X");
+    assert_eq!(prj.field.accessories[0].cable, "-WT1X");
+    openecraft_core::ops::rename_project_cable(&mut prj, w2, "-WT2Z").unwrap();
+    assert!(prj.refs_agree().1);
+    assert_eq!((prj.field.routes[0].cable.as_str(), prj.field.routes[0].cable.id()), ("-WT2Z", Some(w2)));
+    // A device renamed to nothing of a cable leaves them alone.
+    let device = prj.names.keys().next().unwrap().clone();
+    openecraft_core::ops::rename_device(&mut prj, &device, "-WT1Q");
+    assert_eq!(side_cable_holders(&prj).iter().map(|h| h.2).collect::<Vec<_>>(), [Some(w1), Some(w2), Some(w1)]);
+}
+
+#[test]
+fn a_side_cable_behind_its_row_is_repaired() {
+    let mut prj = side_cabled();
+    let w2 = cable_id(&prj, "-WT2");
+    // A row renamed without the walk that follows it: the texts are behind the row.
+    prj.cables.iter_mut().find(|c| c.tag == "-WT1").unwrap().tag = "-WT1R".into();
+    assert!(!prj.refs_agree().1);
+    let v = openecraft_core::verify::verify_with(&prj, &openecraft_core::analysis::Analysis::build(&prj));
+    assert!(v.findings.iter().any(|i| i.message == "A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable"), "{:?}", v.findings);
+    let done = openecraft_core::verify::repair(&mut prj);
+    assert!(done.iter().any(|d| d == "Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag"), "{done:?}");
+    assert!(prj.refs_agree().1);
+    assert_eq!(prj.plc.connections[0].cable.id(), None, "-WT1 names no cable now");
+    assert_eq!(prj.field.routes[0].cable.id(), Some(w2));
+}
+
+#[test]
+fn a_cable_removed_clears_its_bus_connection_and_undo_binds_it_again() {
+    let mut prj = side_cabled();
+    let mut history = History::new(&prj);
+    let index = prj.cables.iter().position(|c| c.tag == "-WT1").unwrap();
+    openecraft_core::ops::remove_cable(&mut prj, index);
+    prj.sync_device_ids();
+    assert!(prj.refs_agree().1);
+    assert_eq!((prj.plc.connections[0].cable.as_str(), prj.plc.connections[0].cable.id()), ("", None));
+    assert!(prj.field.accessories.is_empty());
+    super::commit(&mut history, &prj);
+    history.undo(&mut prj);
+    assert!(prj.refs_agree().1);
+    let id = cable_id(&prj, "-WT1");
+    assert_eq!(prj.plc.connections[0].cable.id(), Some(id));
+    assert_eq!(prj.field.accessories[0].cable.id(), Some(id));
+}
+
+/// A cable renamed only in its row by a patch of the cables, forward and back, and by whole-field ops of
+/// the PLC hardware or the field wiring and of the cables in either order.
+#[test]
+fn a_side_table_or_cables_change_decides_the_cable_text_forward_and_back() {
+    use openecraft_core::engine::{FieldValue, Op, Patch, TypedOp};
+    use std::sync::Arc;
+    let before = side_cabled();
+    let (w1, w2) = (cable_id(&before, "-WT1"), cable_id(&before, "-WT2"));
+    let check = |prj: &Project, a: &str, b: &str, what: &str| {
+        assert!(prj.refs_agree().1, "{what}");
+        let holders = side_cable_holders(prj);
+        assert!(holders.iter().all(|h| h.2 == Some(if h.1 == a { w1 } else { w2 }) && (h.1 == a || h.1 == b)), "{what}: {holders:?}");
+    };
+    let mut after = before.clone();
+    after.cables.iter_mut().find(|c| c.id == w1).unwrap().tag = "-WT1X".into();
+    after.cables.iter_mut().find(|c| c.id == w2).unwrap().tag = "-WT2X".into();
+    let patch = Patch::between(&before, &after).unwrap();
+    let mut prj = before.clone();
+    Op::Rebase(Box::new(patch.clone())).apply(&mut prj).unwrap();
+    check(&prj, "-WT1X", "-WT2X", "cables patch forward");
+    Op::Rebase(Box::new(patch.inverse())).apply(&mut prj).unwrap();
+    check(&prj, "-WT1", "-WT2", "cables patch back");
+    let mut both = before.clone();
+    openecraft_core::ops::rename_project_cable(&mut both, w1, "-WT1Y").unwrap();
+    openecraft_core::ops::rename_project_cable(&mut both, w2, "-WT2Y").unwrap();
+    for field in ["plc", "field"] {
+        for order in [[true, false], [false, true]] {
+            let value = |p: &Project| if field == "plc" { FieldValue::plc(p.plc.clone()) } else { FieldValue::field(p.field.clone()) };
+            let ops: Vec<TypedOp> = order
+                .iter()
+                .map(|first| {
+                    let (b, a) = if *first { (value(&before), value(&both)) } else { (FieldValue::cables(before.cables.clone()), FieldValue::cables(both.cables.clone())) };
+                    TypedOp::SetField { before: Arc::new(b), after: Arc::new(a) }
+                })
+                .collect();
+            let mut prj = before.clone();
+            ops.iter().for_each(|op| Op::Typed(op.clone()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            check(&prj, "-WT1Y", "-WT2Y", &format!("{field} forward {order:?}"));
+            ops.iter().rev().for_each(|op| Op::Typed(op.inverse()).apply(&mut prj).unwrap());
+            prj.settle_device_refs();
+            check(&prj, "-WT1", "-WT2", &format!("{field} back {order:?}"));
+        }
+    }
+}

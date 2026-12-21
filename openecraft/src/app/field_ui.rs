@@ -659,9 +659,11 @@ impl App {
                     }
                     ui.end_row();
                     for (i, a) in field.accessories.iter_mut().enumerate() {
-                        egui::ComboBox::from_id_salt(("fac", i)).width(80.0).selected_text(a.cable.clone()).show_ui(ui, |ui| {
+                        egui::ComboBox::from_id_salt(("fac", i)).width(80.0).selected_text(a.cable.as_str()).show_ui(ui, |ui| {
                             for c in &cables {
-                                ui.selectable_value(&mut a.cable, c.clone(), c);
+                                if ui.selectable_label(a.cable == *c, c).clicked() {
+                                    a.cable.set(c.clone());
+                                }
                             }
                         });
                         let shown = if a.at.is_empty() { tr("both ends").to_string() } else { a.at.clone() };

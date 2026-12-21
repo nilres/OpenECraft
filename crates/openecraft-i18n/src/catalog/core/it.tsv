@@ -75,7 +75,7 @@ A value expected instead of {}	È atteso un valore al posto di {}
 A variable needs a name	Una variabile richiede un nome
 A view cannot list this kind of object yet	Una vista non può ancora elencare questo tipo di oggetto
 A whole number expected instead of {}	È atteso un numero intero al posto di {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Un conduttore, simbolo di cavo, definizione di collegamento o definizione di cavo mostra una sigla diversa dal nome del suo cavo
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Un conduttore, simbolo di cavo, definizione di collegamento, definizione di cavo, collegamento bus o cavo di campo mostra una sigla diversa dal nome del suo cavo
 A0 landscape	A0 orizzontale
 A1 landscape	A1 orizzontale
 A2 landscape	A2 orizzontale
@@ -2543,7 +2543,7 @@ Wire number {} is used for {} different potentials	Il numero conduttore {} è us
 Wire refers to unknown connection class {}	Il collegamento fa riferimento alla classe di collegamento sconosciuta {}
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
 Wires at connection points	Conduttori ai punti di connessione
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento e definizioni di cavo collegati al cavo della loro sigla
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento, definizioni di cavo, collegamenti bus e cavi di campo collegati al cavo della loro sigla
 Wires, cables and tubes	Conduttori, cavi e tubi
 Wiring machine	Macchina per la lavorazione dei conduttori
 Wiring machine job list (CSV)	Elenco commesse per la macchina di lavorazione dei conduttori (CSV)

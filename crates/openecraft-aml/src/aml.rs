@@ -198,7 +198,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         }
         for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
             let side = |p: &PortRef| hw.station(&p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
-            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.clone() };
+            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.to_string() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
         }
         role(&mut w, "Subnet");

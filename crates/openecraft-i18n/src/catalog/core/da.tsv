@@ -75,7 +75,7 @@ A value expected instead of {}	Der forventes en værdi i stedet for {}
 A variable needs a name	En variabel skal have et navn
 A view cannot list this kind of object yet	En visning kan endnu ikke vise denne slags objekter
 A whole number expected instead of {}	Der forventes et heltal i stedet for {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition eller en kabeldefinition viser en anden betegnelse end navnet på sit kabel
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition, en kabeldefinition, en busforbindelse eller et feltkabel viser en anden betegnelse end navnet på sit kabel
 A0 landscape	A0 liggende
 A1 landscape	A1 liggende
 A2 landscape	A2 liggende
@@ -2542,7 +2542,7 @@ Wire number {} is used for {} different potentials	Ledningsnummeret {} bruges ti
 Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte forbindelsesklasse {}
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
 Wires at connection points	Ledninger ved tilslutningspunkter
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner og kabeldefinitioner bundet til kablet for deres betegnelse
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
 Wiring machine	Ledningsbearbejdningsmaskine
 Wiring machine job list (CSV)	Ordreliste til ledningsbearbejdningsmaskine (CSV)

@@ -75,7 +75,7 @@ A value expected instead of {}	Вместо {} ожидается значени
 A variable needs a name	Переменной нужно имя
 A view cannot list this kind of object yet	Представление пока не может показывать объекты этого вида
 A whole number expected instead of {}	Вместо {} ожидается целое число
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения или определение кабеля показывает обозначение, отличное от имени своего кабеля
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения, определение кабеля, шинное соединение или полевой кабель показывает обозначение, отличное от имени своего кабеля
 A0 landscape	A0 альбомная
 A1 landscape	A1 альбомная
 A2 landscape	A2 альбомная
@@ -2541,7 +2541,7 @@ Wire number {} is used for {} different potentials	Номер провода {} 
 Wire refers to unknown connection class {}	Соединение ссылается на неизвестный класс соединения {}
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wires at connection points	Провода в точках подключения
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Провода, символы кабелей, определения соединений и определения кабелей привязаны к кабелю своего обозначения
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов
 Wiring machine job list (CSV)	Список заданий для автомата обработки проводов (CSV)

@@ -70,7 +70,7 @@ A value expected instead of {}	{} ではなく値が必要です
 A variable needs a name	変数には名前が必要です
 A view cannot list this kind of object yet	ビューはこの種類のオブジェクトをまだ一覧表示できません
 A whole number expected instead of {}	{} ではなく整数が必要です
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続またはフィールドケーブルに、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -2467,7 +2467,7 @@ Wire number {} is used for {} different potentials	電線番号 {} が {} 個の
 Wire refers to unknown connection class {}	接続が不明な接続クラス {} を参照しています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続、フィールドケーブルをタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)

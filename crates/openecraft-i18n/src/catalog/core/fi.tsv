@@ -75,7 +75,7 @@ A value expected instead of {}	Odotetaan arvoa eikä {}
 A variable needs a name	Muuttuja tarvitsee nimen
 A view cannot list this kind of object yet	Näkymä ei voi vielä luetella tällaisia kohteita
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely tai kaapelimäärittely näyttää muun tunnuksen kuin kaapelinsa nimen
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely, kaapelimäärittely, väyläyhteys tai kenttäkaapeli näyttää muun tunnuksen kuin kaapelinsa nimen
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -2543,7 +2543,7 @@ Wire number {} is used for {} different potentials	Johtonumeroa {} käytetään 
 Wire refers to unknown connection class {}	Johdin viittaa tuntemattomaan yhteysluokkaan {}
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)

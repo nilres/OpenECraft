@@ -323,7 +323,7 @@ impl App {
                         ui.label(self.session.prj.plc.bus_name(c.bus));
                         ui.label(c.a.to_string());
                         ui.label(c.b.to_string());
-                        ui.label(&c.cable);
+                        ui.label(c.cable.as_str());
                         match self.session.prj.cable(&c.cable) {
                             Some(cable) => ui.label(&cable.cable_type),
                             None if c.cable.is_empty() => ui.label(""),

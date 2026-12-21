@@ -11,6 +11,12 @@
 //! Not visited: texts people typed, page codes (`&EFS`), revisions, baselines, the
 //! source records of importers, and names of enclosures and buildings (often a location,
 //! but free text), and the ends of field bonds (bonding points by name, not devices).
+//!
+//! Visited and bound to an id (roadmap 2.2b PR 3 and 4): the holders of [`crate::model::device_ref`]. Visited
+//! and kept as text, the named exceptions of plan 2.2: free-text property values (`device.material_owner`,
+//! `device.driven_by`, `cable.source`, `cable.target`, further designations, and a `function.cable` other than
+//! the tag of its cable symbol), field places (a device tag or a location), and the rows themselves (cables,
+//! harnesses, the tables by device). Connection points `tag:pin` and route keys follow with the store form.
 
 use super::{Aspect, FURTHER_DESIGNATIONS};
 use crate::model::options::Item;
@@ -149,8 +155,8 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     for s in &mut prj.plc.stations {
         f(Kind::Device, s.tag.parts_mut().0);
     }
-    for c in &mut prj.plc.connections {
-        f(Kind::Cable, &mut c.cable);
+    for crate::model::plc_hw::BusConnection { cable, .. } in &mut prj.plc.connections {
+        cable_text(f, cable);
     }
     for crate::model::electrofluid::DeviceGroup { tag, members, .. } in &mut prj.fluid.groups {
         std::iter::once(tag).chain(members).for_each(|t| f(Kind::Device, t.parts_mut().0));
@@ -168,12 +174,12 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     for p in &mut prj.field.places {
         f(Kind::Place, &mut p.tag);
     }
-    for a in &mut prj.field.accessories {
-        f(Kind::Cable, &mut a.cable);
-        f(Kind::Device, &mut a.at);
+    for crate::model::field::Accessory { cable, at, .. } in &mut prj.field.accessories {
+        cable_text(f, cable);
+        f(Kind::Device, at);
     }
-    for r in &mut prj.field.routes {
-        f(Kind::Cable, &mut r.cable);
+    for crate::model::field::RouteDef { cable, .. } in &mut prj.field.routes {
+        cable_text(f, cable);
     }
     for l in &mut prj.pct_loops {
         l.devices.iter_mut().for_each(|t| f(Kind::Device, t.parts_mut().0));
@@ -207,6 +213,12 @@ fn cable(f: &mut dyn FnMut(Kind, &mut String), text: &mut String, r: &mut crate:
     } else if changes(text, |t| f(Kind::Cable, t)) {
         *r = Default::default();
     }
+}
+
+/// A [`cable`] text of a side table: a bus connection, a field route, a cable accessory.
+fn cable_text(f: &mut dyn FnMut(Kind, &mut String), t: &mut crate::model::device_ref::CableText) {
+    let (text, r) = t.parts_mut();
+    cable(f, text, r);
 }
 
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(Kind, &mut String)) {

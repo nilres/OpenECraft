@@ -380,14 +380,14 @@ pub fn add_bus_cable(prj: &mut Project, i: usize) {
     let tag = crate::ops::add_cable(prj, "");
     let cable = prj.cables.iter_mut().find(|x| x.tag == tag).unwrap();
     if !c.cable.is_empty() {
-        cable.tag = c.cable.clone();
+        cable.tag = c.cable.to_string();
     }
     cable.cable_type = ty.into();
     cable.cores = cores.into();
     cable.cross_section = cs.into();
     cable.bus = Some(bus);
     cable.description = description;
-    prj.plc.connections[i].cable = cable.tag.clone();
+    prj.plc.connections[i].cable.set(cable.tag.clone());
 }
 
 // ------------------------------------------------------------------ automatic configuration

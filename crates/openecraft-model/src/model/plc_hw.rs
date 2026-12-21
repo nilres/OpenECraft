@@ -121,8 +121,8 @@ pub struct BusConnection {
     pub network_name: String,
     pub a: PortRef,
     pub b: PortRef,
-    /// Cable tag (cables of the project).
-    pub cable: String,
+    /// Cable tag (cables of the project), bound to the cable by id.
+    pub cable: super::device_ref::CableText,
 }
 
 /// One end of a bus connection: a port of a station.

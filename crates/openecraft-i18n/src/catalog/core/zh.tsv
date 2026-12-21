@@ -69,7 +69,7 @@ A value expected instead of {}	此处应为值，而不是 {}
 A variable needs a name	变量需要名称
 A view cannot list this kind of object yet	视图还不能列出此类对象
 A whole number expected instead of {}	此处应为整数，而不是 {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	导线、电缆符号、连接定义或电缆定义显示的标识符与其电缆名称不同
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	导线、电缆符号、连接定义、电缆定义、总线连接或现场电缆显示的标识符与其电缆名称不同
 A0 landscape	A0 横向
 A1 landscape	A1 横向
 A2 landscape	A2 横向
@@ -2438,7 +2438,7 @@ Wire number {} is used for {} different potentials	线号 {} 用于 {} 个不同
 Wire refers to unknown connection class {}	连接引用了未知的连接类别 {}
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
 Wires at connection points	连接点处的导线
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	导线、电缆符号、连接定义和电缆定义已关联到其标识符对应的电缆
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
 Wiring machine	导线加工机
 Wiring machine job list (CSV)	导线加工机作业清单 (CSV)

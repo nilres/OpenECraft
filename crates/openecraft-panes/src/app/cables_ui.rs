@@ -60,7 +60,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
     }
     let mut bus_links: std::collections::HashMap<String, usize> = Default::default();
     for l in session.prj.plc.connections.iter().filter(|l| !l.cable.is_empty()) {
-        *bus_links.entry(l.cable.clone()).or_default() += 1;
+        *bus_links.entry(l.cable.to_string()).or_default() += 1;
     }
     let structure = structure::page_structure(&session.prj.pages[session.page]);
     let mut cables = session.prj.cables.clone();

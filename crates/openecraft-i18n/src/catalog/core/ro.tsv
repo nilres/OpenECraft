@@ -75,7 +75,7 @@ A value expected instead of {}	Se așteaptă o valoare în loc de {}
 A variable needs a name	O variabilă are nevoie de un nume
 A view cannot list this kind of object yet	O vizualizare nu poate lista încă acest tip de obiect
 A whole number expected instead of {}	Se așteaptă un număr întreg în loc de {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Un conductor, un simbol de cablu, o definiție de conexiune sau o definiție de cablu afișează un identificator diferit de numele cablului său
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Un conductor, un simbol de cablu, o definiție de conexiune, o definiție de cablu, o conexiune de magistrală sau un cablu de câmp afișează un identificator diferit de numele cablului său
 A0 landscape	A0 vedere
 A1 landscape	A1 vedere
 A2 landscape	A2 vedere
@@ -2543,7 +2543,7 @@ Wire number {} is used for {} different potentials	Numărul de conductor {} este
 Wire refers to unknown connection class {}	Conexiunea se referă la clasa de conexiune necunoscută {}
 Wire {} – {} changed after it was wired	Conductorul {} – {} a fost modificat după cablare
 Wires at connection points	Conductoare la punctele de conexiune
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune și definiții de cablu legate de cablul identificatorului lor
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune, definiții de cablu, conexiuni de magistrală și cabluri de câmp legate de cablul identificatorului lor
 Wires, cables and tubes	Conductoare, cabluri și tuburi
 Wiring machine	Automat de prelucrare a conductoarelor
 Wiring machine job list (CSV)	Listă de lucrări pentru automatul de prelucrare a conductoarelor (CSV)

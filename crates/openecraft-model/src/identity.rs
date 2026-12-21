@@ -290,7 +290,8 @@ impl Project {
     /// with the text and the reference of every device of the cabinet layouts (enclosures and panel
     /// items, their device and their owner), of the harnesses (connectors at the nodes, end
     /// treatments, and the device tag of both connection points of a connection, without the pin)
-    /// and of the accessories of field cables, and of the devices the side tables list (loops, safety
+    /// and of the accessories of field cables, the cables of bus connections, field routes and cable
+    /// accessories, and of the devices the side tables list (loops, safety
     /// subsystems, change requests, inspection records, fluid groups and links, PLC station heads, solar
     /// arrays, earth electrodes, bar joints, simulation motions and steps): the references that name a device or a cable by id,
     /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
@@ -375,6 +376,18 @@ impl Project {
                 held(at, at_device);
             }
         }
+        // The cables of the side tables (roadmap 2.2b PR 4): bus connections, field routes and cable accessories.
+        let mut cable_text = |field: &str, texts: &mut dyn Iterator<Item = &mut crate::model::device_ref::CableText>| {
+            if walks(field) {
+                for t in texts.filter(|t| !t.is_empty() || t.id().is_some()) {
+                    let (text, r) = t.parts_mut();
+                    cable(&cables, text, r);
+                }
+            }
+        };
+        cable_text("plc", &mut self.plc.connections.iter_mut().map(|crate::model::plc_hw::BusConnection { cable, .. }| cable));
+        let routes = self.field.routes.iter_mut().map(|crate::model::field::RouteDef { cable, .. }| cable);
+        cable_text("field", &mut routes.chain(self.field.accessories.iter_mut().map(|crate::model::field::Accessory { cable, .. }| cable)));
         // The side tables that list devices (roadmap 2.2b PR 4): loops, safety subsystems, change requests, inspection records.
         let mut list = |field: &str, texts: &mut dyn Iterator<Item = &mut crate::model::device_ref::DeviceText>| {
             if walks(field) {
@@ -585,7 +598,8 @@ impl Project {
         );
     }
 
-    /// Whether the symbols agree with their devices, the cable holders with their cables, the
+    /// Whether the symbols agree with their devices, the cable holders (also bus connections, field
+    /// routes and cable accessories) with their cables, the
     /// layout devices and the harness and accessory devices with their devices, in one walk over
     /// the project: `(devices, cables, layout, harnesses)`.
     pub fn refs_agree(&self) -> (bool, bool, bool, bool) {
@@ -645,6 +659,8 @@ impl Project {
                 && h.nodes.iter().flat_map(|n| &n.connectors).all(|c| held(c, crate::model::device_ref::DeviceRef(c.id().unwrap_or(0))))
                 && h.ends.iter().all(|e| held(&e.device, e.device_ref))
         }) && self.field.accessories.iter().all(|a| held(&a.at, a.at_device));
+        let f = &self.field;
+        self.plc.connections.iter().map(|c| &c.cable).chain(f.routes.iter().map(|r| &r.cable)).chain(f.accessories.iter().map(|a| &a.cable)).for_each(|t| cab(t, crate::model::device_ref::CableRef(t.id().unwrap_or(0))));
         (devices.get(), with_cables.get(), layout, harnesses)
     }
 

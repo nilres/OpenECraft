@@ -1843,7 +1843,7 @@ pub fn rename_cable(prj: &mut Project, old: &str, new: &str) {
     if !ordinary_device_identity(prj,old) {edit_material_owner_references(prj,old,new);}
     edit_cable_references(prj,old,new);
     for c in prj.plc.connections.iter_mut().filter(|c| c.cable == old) {
-        c.cable = new.to_string();
+        c.cable.set(new);
     }
     prj.field.rename_cable(old, new);
     use crate::structure::tag_fields::{visit, Kind};
@@ -1955,7 +1955,7 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
     if !ordinary_device_identity(prj,&cable.tag) {edit_material_owner_references(prj,&cable.tag,"");}
     edit_cable_references(prj,&cable.tag,"");
     for c in prj.plc.connections.iter_mut().filter(|c| c.cable == cable.tag) {
-        c.cable.clear();
+        c.cable.set("");
     }
     prj.field.routes.retain(|route|route.cable!=cable.tag);
     prj.field.accessories.retain(|accessory|accessory.cable!=cable.tag);

@@ -57,55 +57,81 @@ impl PartialEq for CableRef {
 
 impl Eq for CableRef {}
 
-/// An element of a list that names a device: its text (a device tag, or a connection point
-/// `tag:pin` whose tag part is the device) and the [`DeviceRef`] of that device, in memory only.
-/// It is written as the text alone, so lists of them keep their file and exchange form; a new
-/// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
-/// The text is set with [`DeviceText::set`] (the walks of `identity.rs` and `tag_fields.rs`
-/// borrow both through [`DeviceText::parts_mut`]).
-#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-#[serde(transparent)]
-pub struct DeviceText {
-    text: String,
-    #[serde(skip)]
-    device: DeviceRef,
+/// The id a [`RefText`] keeps beside its text: [`DeviceRef`] or [`CableRef`].
+pub trait Reference: Copy + Default {
+    /// The id, `None` when not bound.
+    fn id(self) -> Option<u64>;
 }
 
-impl DeviceText {
+impl Reference for DeviceRef {
+    fn id(self) -> Option<u64> {
+        DeviceRef::id(self)
+    }
+}
+
+impl Reference for CableRef {
+    fn id(self) -> Option<u64> {
+        CableRef::id(self)
+    }
+}
+
+/// An element of a list that names a device: its text (a device tag, or a connection point
+/// `tag:pin` whose tag part is the device) and the [`DeviceRef`] of that device, in memory only.
+pub type DeviceText = RefText<DeviceRef>;
+
+/// A field of a side table that names a cable (a bus connection, a field route, a cable
+/// accessory): its text and the [`CableRef`] of that cable, in memory only (roadmap 2.2b PR 4).
+pub type CableText = RefText<CableRef>;
+
+/// A text that names a device or a cable and its reference `R`, in memory only ([`DeviceText`],
+/// [`CableText`]).
+/// It is written as the text alone, so lists of them keep their file and exchange form; a new
+/// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
+/// The text is set with [`RefText::set`] (the walks of `identity.rs` and `tag_fields.rs`
+/// borrow both through [`RefText::parts_mut`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(transparent)]
+pub struct RefText<R: Reference> {
+    text: String,
+    #[serde(skip)]
+    reference: R,
+}
+
+impl<R: Reference> RefText<R> {
     pub fn as_str(&self) -> &str {
         &self.text
     }
 
-    /// The id of the device, `None` when not bound.
+    /// The id of the device or cable, `None` when not bound.
     pub fn id(&self) -> Option<u64> {
-        self.device.id()
+        self.reference.id()
     }
 
     /// Sets the text; the element is unbound until [`crate::Project::bind_devices`] looks it up.
     pub fn set(&mut self, text: impl Into<String>) {
         self.text = text.into();
-        self.device = Default::default();
+        self.reference = R::default();
     }
 
     /// The text and the reference, for the walks that bind, refresh and rename them.
-    pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut DeviceRef) {
-        (&mut self.text, &mut self.device)
+    pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut R) {
+        (&mut self.text, &mut self.reference)
     }
 }
 
-impl From<String> for DeviceText {
+impl<R: Reference> From<String> for RefText<R> {
     fn from(text: String) -> Self {
-        DeviceText { text, device: Default::default() }
+        RefText { text, reference: R::default() }
     }
 }
 
-impl From<&str> for DeviceText {
+impl<R: Reference> From<&str> for RefText<R> {
     fn from(text: &str) -> Self {
         text.to_string().into()
     }
 }
 
-impl std::ops::Deref for DeviceText {
+impl<R: Reference> std::ops::Deref for RefText<R> {
     type Target = str;
     fn deref(&self) -> &str {
         &self.text
@@ -113,31 +139,31 @@ impl std::ops::Deref for DeviceText {
 }
 
 /// Equal as its text, so lists of them join like lists of tags.
-impl std::borrow::Borrow<str> for DeviceText {
+impl<R: Reference> std::borrow::Borrow<str> for RefText<R> {
     fn borrow(&self) -> &str {
         &self.text
     }
 }
 
-impl std::fmt::Display for DeviceText {
+impl<R: Reference> std::fmt::Display for RefText<R> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(&self.text)
     }
 }
 
-impl PartialEq<String> for DeviceText {
+impl<R: Reference> PartialEq<String> for RefText<R> {
     fn eq(&self, other: &String) -> bool {
         self.text == *other
     }
 }
 
-impl PartialEq<str> for DeviceText {
+impl<R: Reference> PartialEq<str> for RefText<R> {
     fn eq(&self, other: &str) -> bool {
         self.text == other
     }
 }
 
-impl PartialEq<&str> for DeviceText {
+impl<R: Reference> PartialEq<&str> for RefText<R> {
     fn eq(&self, other: &&str) -> bool {
         self.text == *other
     }
