@@ -60,7 +60,7 @@ pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
-/// definitions are files; none before. Layouts 15 to 21 kept 2: no version wrote its view definitions,
+/// definitions are files; none before. Layouts 15 to 22 kept 2: no version wrote its view definitions,
 /// its revision styles, its import schemes, its export profiles or its numbering schemes of the revision index into a record of a folder. Reading takes a record item
 /// that differs from the file of its key for a conflict only beside an index of the version the kind is
 /// in files from ([`filed_from`]): beside an older one the record is that of an upgrade save that

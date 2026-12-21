@@ -260,13 +260,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   first save or commit of a folder of layout 19 moves them out of its index; the mark of the index stays
   `"library": 2`. Older builds refuse a folder of layout 20 by its layout and an archive of it by the archive
   version 15.
-- Eighth slice (folder layout 21): the numbering schemes of the revision index (`revision_marking.index_schemes`,
+- Eighth slice (folder layout 22): the numbering schemes of the revision index (`revision_marking.index_schemes`,
   roadmap F19.4: separators and one counter, numeric or through the characters given) are the kind
   `revision_index_scheme`, keyed by their name, taken out of the revision marking of the index
   (`revision_marking/index_schemes`), as the revision styles are. The index keeps the scheme the project uses by its
   library ID (`revision_marking.index_scheme`); none, or an ID no scheme has, is the built-in counting. No earlier
-  version knew them: the first save or commit of a folder of layout 20 only raises its layout, and the mark of the
-  index stays `"library": 2`. Older builds refuse a folder of layout 21 by its layout and an archive of it by the
+  version knew them: the first save or commit of a folder of layout 21 only raises its layout, and the mark of the
+  index stays `"library": 2`. Older builds refuse a folder of layout 22 by its layout and an archive of it by the
   archive version 16.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
@@ -521,7 +521,11 @@ saved without its stamps looks at the files on disk; the archive of a folder kee
 a split without any files, such as `storage::split` of a new archive, decides by the 64 KB alone). The merge
 driver merges a group file record by record, and a group file new on both branches holds the records both added;
 the same ID added on both is a conflict. A group file whose last record goes stays as `{}` while its kind has
-records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left.
+records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left. The property values of the objects are in group files of their own
+since split layout 7 and folder layout 21 (`data/property_rows/0.256-511.json`, 256 objects a file, [#1211](https://github.com/nilres/OpenECraft/issues/1211)):
+a record per object, `{"id": 17, "values": {"0.12": …, "3.65536[2]": …}}`, its values one JSON object keyed by
+property ID (an index in brackets), without an order file; the index keeps only rows this version cannot place
+(`property_rows_rest`). An edit of a value rewrites the group file of its object, not the index.
 
 Stale files go by what the store holds, not by the project before: a commit that writes a kind removes every file
 of the kind's records the new files do not hold (a record file of layout 4 a merge brought in, the second copy of a

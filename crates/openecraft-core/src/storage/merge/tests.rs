@@ -1385,3 +1385,41 @@ fn property_ids_merge_across_the_formats_that_write_them() {
     let (_, conflicts) = merged("data/rows.json", &rows("196608", "x"), &rows(r#""2.65536""#, "x"), &rows("196608", "y"));
     assert!(conflicts.is_empty(), "{conflicts:?}");
 }
+
+#[test]
+fn values_of_one_object_merge_by_property() {
+    use crate::model::prop_value::PropValue;
+    use crate::model::properties::PropId;
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("base".into())));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.property_rows.set(a, PropId(5), 0, Some(PropValue::Bool(true)));
+    theirs.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("theirs".into())));
+    theirs.property_rows.set(b, PropId(12), 0, Some(PropValue::Text("b".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(merged.property_rows.get(a, PropId(5), 0), Some(&PropValue::Bool(true)));
+    assert_eq!(merged.property_rows.get(b, PropId(12), 0), Some(&PropValue::Text("b".into())));
+    // The same value changed on both sides is a conflict that keeps ours.
+    ours.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("ours".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("ours".into())));
+}
+
+#[test]
+fn values_given_to_one_object_on_both_sides_merge_by_property() {
+    // The object had no values in the base: both sides add its record.
+    let ours = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": true}}}}"#;
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.12": {"text": "x"}}}}"#;
+    for base in ["", "{}"] {
+        let (out, conflicts) = merged("data/property_rows/0.0-255.json", base, ours, theirs);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert!(out.contains("\"0.5\"") && out.contains("\"0.12\""), "{out}");
+    }
+    // The same value given on both sides is a conflict.
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": false}}}}"#;
+    assert_eq!(merged("data/property_rows/0.0-255.json", "", ours, theirs).1.len(), 1);
+}

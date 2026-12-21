@@ -292,14 +292,15 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/parts_folder` is a parts folder (the part files of a
-   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/layout` is the project folder `Name.oecproj`:
+   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/parts_zip` packs a parts
+   folder into a ZIP archive and unpacks one into memory (the catalog export and import of the parts server); `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
    by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes, export profiles and numbering schemes of the revision index, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 21, the files of `storage::canonical`, with or without library
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 22, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 16, versions 1 to 15 still read; the files of
    a commit take their places as one step of the save journal `store/fold`

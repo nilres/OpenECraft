@@ -3268,7 +3268,7 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
     same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
 }
 
-/// `prj` with a numbering scheme of the revision index, the kind folder layout 21 added, chosen by its ID.
+/// `prj` with a numbering scheme of the revision index, the kind folder layout 22 added, chosen by its ID.
 fn with_index_scheme(mut prj: Project) -> Project {
     use crate::model::revision_index::{Element, IndexScheme};
     let was = prj.clone();
@@ -3280,12 +3280,12 @@ fn with_index_scheme(mut prj: Project) -> Project {
 }
 
 #[test]
-fn a_folder_of_layout_20_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
+fn a_folder_of_layout_21_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
     use crate::store::ProjectStore;
     let prj = demo_project();
-    let dir = temp_dir("layout-20-index-scheme").join("plant");
+    let dir = temp_dir("layout-21-index-scheme").join("plant");
     let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
-    std::fs::write(&manifest, r#"{"layout": 20}"#).unwrap();
+    std::fs::write(&manifest, r#"{"layout": 21}"#).unwrap();
     let with_scheme = with_index_scheme(prj.clone());
     ProjectFolder::open(&manifest).unwrap().save(&with_scheme).unwrap();
     assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);

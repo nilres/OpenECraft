@@ -177,7 +177,7 @@ fn with_interchange(prj: &mut Project) {
     prj.integration.export_profiles.push(ExportProfile { name: "Device list for ERP".into(), exporter: "device_list".into(), options: [("system".to_string(), "erp".to_string())].into(), ..ExportProfile::default() });
 }
 
-/// Gives `prj` two numbering schemes of the revision index, the kind of folder layout 21 (roadmap F19.4).
+/// Gives `prj` two numbering schemes of the revision index, the kind of folder layout 22 (roadmap F19.4).
 fn with_index_schemes(prj: &mut Project) {
     use crate::model::revision_index::{Element, IndexScheme};
     let counter = |characters: &str, width| Element::Counter { characters: characters.into(), width, filler: String::new() };
@@ -969,7 +969,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
     assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
     // Read back: the project as it was, without IDs of its own for the schemes and profiles (nor for
-    // the numbering schemes of the revision index, files from layout 21).
+    // the numbering schemes of the revision index, files from layout 22).
     let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
