@@ -1,0 +1,163 @@
+use super::*;
+use crate::model::properties::{FormatDef, Group, ObjectClass, PropDef};
+use crate::model::{DeviceData, SymbolInst};
+use crate::properties::{define, set};
+
+const DEVICES: usize = 6;
+
+fn tag(i: usize) -> String {
+    format!("-M{i}")
+}
+
+fn dev(i: usize) -> Object {
+    Object::Device(tag(i))
+}
+
+fn user(key: &str, class: ObjectClass) -> PropDef {
+    PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() }
+}
+
+fn block(key: &str, class: ObjectClass, text: &str, overrides: &[&str]) -> PropDef {
+    PropDef { override_levels: overrides.iter().map(|s| s.to_string()).collect(), format: FormatDef { text: text.into(), ..Default::default() }, ..user(key, class) }
+}
+
+/// Devices `-M0` .. with a code, a label of their code, a label reading the label (a block
+/// property inside a block property), a constant and functions 100 .. reading their device's code.
+fn project() -> Project {
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code", ObjectClass::Device)).unwrap();
+    define(&mut prj, block("user.label", ObjectClass::Device, "\"X\" & user.code", &["object"])).unwrap();
+    define(&mut prj, block("user.outer", ObjectClass::Device, "\"<\" & user.label & \">\"", &["library"])).unwrap();
+    define(&mut prj, block("user.fixed", ObjectClass::Device, "\"F\"", &["library"])).unwrap();
+    define(&mut prj, block("user.f_label", ObjectClass::Function, "\"F:\" & device.user.code", &["library"])).unwrap();
+    for i in 0..DEVICES {
+        prj.devices.insert(tag(i), DeviceData::default());
+        set(&mut prj, &dev(i), "user.code", &format!("c{i}")).unwrap();
+        prj.pages[0].symbols.push(SymbolInst { id: 100 + i as u64, sym: "motor3".into(), tag: tag(i), ..Default::default() });
+    }
+    prj
+}
+
+/// Every block property of the project with its value as `properties::get` gives it now.
+fn all(prj: &Project) -> Vec<(Object, &'static str)> {
+    let mut out = Vec::new();
+    for i in 0..DEVICES {
+        for key in ["user.label", "user.outer", "user.fixed"] {
+            out.push((dev(i), key));
+        }
+        out.push((Object::Function(100 + i as u64), "user.f_label"));
+    }
+    out.retain(|(o, _)| o.exists(prj));
+    out
+}
+
+/// Asks for every value and compares it with a full computation.
+fn same_as_full(values: &mut BlockValues, prj: &Project) {
+    for (obj, key) in all(prj) {
+        assert_eq!(values.get(prj, &obj, key), properties::get(prj, &obj, key), "{obj:?} {key}");
+    }
+}
+
+#[test]
+fn after_an_edit_only_the_block_properties_that_read_it_are_computed_again() {
+    let mut prj = project();
+    let mut values = BlockValues::new();
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.computed(), 4 * DEVICES);
+    assert_eq!(values.get(&prj, &dev(3), "user.outer"), "<Xc3>");
+
+    // Asked again without an edit: nothing is computed or looked at.
+    let looked = values.looked_at();
+    same_as_full(&mut values, &prj);
+    assert_eq!((values.computed(), values.looked_at()), (4 * DEVICES, looked));
+
+    // The code of -M3: its label, the label around it and the label of its function.
+    set(&mut prj, &dev(3), "user.code", "new").unwrap();
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.computed(), 4 * DEVICES + 3);
+    assert_eq!(values.get(&prj, &dev(3), "user.outer"), "<Xnew>");
+    assert_eq!(values.get(&prj, &Object::Function(103), "user.f_label"), "F:new");
+
+    // A property no format reads: nothing.
+    define(&mut prj, user("user.note", ObjectClass::Device)).unwrap();
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    let before = values.computed();
+    set(&mut prj, &dev(1), "user.note", "n").unwrap();
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.computed(), before);
+}
+
+#[test]
+fn an_own_value_a_moved_function_and_a_changed_definition_are_seen() {
+    let mut prj = project();
+    let mut values = BlockValues::new();
+    same_as_full(&mut values, &prj);
+    let start = values.computed();
+
+    // An own value wins over the format: the label and the one reading it.
+    set(&mut prj, &dev(2), "user.label", "mine").unwrap();
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.get(&prj, &dev(2), "user.outer"), "<mine>");
+    assert_eq!(values.computed(), start + 2);
+
+    // A function moved to another device reads that device's code.
+    prj.pages[0].symbols[0].tag = tag(5);
+    values.sync(&prj);
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.get(&prj, &Object::Function(100), "user.f_label"), "F:c5");
+    assert_eq!(values.computed(), start + 3);
+
+    // A definition changed: everything again.
+    define(&mut prj, block("user.fixed", ObjectClass::Device, "\"G\"", &["library"])).unwrap();
+    values.sync(&prj);
+    let before = values.computed();
+    same_as_full(&mut values, &prj);
+    assert_eq!(values.computed(), before + all(&prj).len());
+    assert_eq!(values.get(&prj, &dev(0), "user.fixed"), "G");
+}
+
+#[test]
+fn a_property_without_a_format_is_read_as_it_is() {
+    let prj = project();
+    let mut values = BlockValues::new();
+    assert_eq!(values.get(&prj, &dev(1), "user.code"), "c1");
+    assert_eq!(values.computed(), 0);
+}
+
+/// The done-when of PR 7: on random edits the kept values equal a full computation.
+#[test]
+fn on_random_edits_the_kept_values_equal_a_full_computation() {
+    let mut prj = project();
+    let mut values = BlockValues::new();
+    let mut seed = 0x2545_f491_4f6c_dd1d_u64;
+    let mut next = |n: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        (seed % n as u64) as usize
+    };
+    for step in 0..300 {
+        let i = next(DEVICES);
+        match next(7) {
+            // Refused for a device that is gone: then nothing changed.
+            0 | 1 => drop(set(&mut prj, &dev(i), "user.code", &format!("v{step}"))),
+            2 => drop(set(&mut prj, &dev(i), "user.label", if next(2) == 0 { "" } else { "own" })),
+            3 => prj.pages[0].symbols[i].tag = tag(next(DEVICES)),
+            4 => {
+                let code = prj.devices.remove(&tag(i));
+                if code.is_none() {
+                    prj.devices.insert(tag(i), DeviceData::default());
+                }
+            }
+            5 => define(&mut prj, block("user.outer", ObjectClass::Device, &format!("\"{}\" & user.label", next(3)), &["library"])).unwrap(),
+            _ => {}
+        }
+        values.sync(&prj);
+        same_as_full(&mut values, &prj);
+    }
+}

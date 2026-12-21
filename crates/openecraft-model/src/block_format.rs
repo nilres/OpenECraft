@@ -26,6 +26,7 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+pub mod queries;
 pub mod tables;
 
 /// How deep block properties may read each other.
@@ -53,6 +54,24 @@ pub struct Read {
     pub key: String,
 }
 
+/// What the value of a format depends on besides the definitions (roadmap 2.7 PR 7): each is
+/// looked at again after an edit, and only the block properties whose dependencies changed are
+/// computed again ([`queries::BlockValues`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Dep {
+    /// The value of a property that is not computed (`properties::get`).
+    Value(Object, String),
+    /// The value that wins over the format of a block property; what its format reads are
+    /// dependencies of their own.
+    Own(Object, String),
+    /// A property of a place of a set (`path::element_value`).
+    Element(Node, String),
+    /// Where a relation leads (`path::hop`) and the objects there.
+    Hop(Node, String),
+    /// The classes of an object, which decide what its names mean.
+    Classes(Object),
+}
+
 /// The result of evaluating a format.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Computed {
@@ -62,6 +81,8 @@ pub struct Computed {
     pub steps: u64,
     /// What was read, each once, in the order of the reads.
     pub reads: Vec<Read>,
+    /// What the value depends on, those of the block properties it read included, each once.
+    pub deps: Vec<Dep>,
 }
 
 // -------------------------------------------------------------------------- binding
@@ -673,7 +694,7 @@ fn enter(frame: Option<(&Object, &str)>, levels: usize) -> Result<(Guard, u64), 
 }
 
 fn failed(message: String) -> Computed {
-    Computed { value: Value::Error(message), steps: 0, reads: Vec::new() }
+    Computed { value: Value::Error(message), steps: 0, reads: Vec::new(), deps: Vec::new() }
 }
 
 /// Evaluates the format of a definition for an object: `key` is the value key of the
@@ -713,7 +734,7 @@ pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> R
 pub fn elements(prj: &Project, obj: &Object, text: &str) -> Result<Vec<Node>, String> {
     let expr = parse(text).map_err(|e| describe(text, &e))?;
     let (_guard, budget) = enter(None, format_lang::depth(&expr))?;
-    let mut reader = Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let mut reader = Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
     let found = format_lang::members(&expr, &mut reader, budget)?.ok_or_else(|| tr_fmt!("{} does not lead to a set of objects", text))?;
     Ok(found.iter().filter_map(|e| reader.nodes.get(e.0 as usize).cloned()).collect())
 }
@@ -723,14 +744,18 @@ fn run(prj: &Project, derived: Option<&dyn Derived>, obj: &Object, at: Option<&N
         Ok(g) => g,
         Err(message) => return failed(message),
     };
-    let mut reader = Reader { prj, obj, at, derived, bindings, reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let mut reader = Reader { prj, obj, at, derived, bindings, reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
     let outcome = program.run(&mut reader, budget);
     let mut value = outcome.value;
     // A nested evaluation runs out of what is left of the whole budget: say so in its terms.
     if matches!(&value, Value::Error(m) if *m == tr_fmt!("The format needs more than {} steps", budget)) {
         value = Value::Error(tr_fmt!("The format needs more than {} steps", format_lang::DEFAULT_BUDGET));
     }
-    Computed { value, steps: outcome.steps, reads: reader.reads }
+    let mut deps = reader.deps;
+    if !deps.contains(&Dep::Classes(obj.clone())) {
+        deps.push(Dep::Classes(obj.clone()));
+    }
+    Computed { value, steps: outcome.steps, reads: reader.reads, deps }
 }
 
 /// The text a computed value is stored as in a definition of this type (a quantity in SI at
@@ -796,6 +821,7 @@ pub struct Reader<'a> {
     /// The names of the format that are bound to a property.
     pub bindings: &'a [Binding],
     pub reads: Vec<Read>,
+    pub deps: Vec<Dep>,
     /// The steps the block properties read since the evaluator last asked.
     pub pending: u64,
     /// The places of sets the evaluator holds a handle of (its index), and the handle of each by its text.
@@ -807,6 +833,12 @@ impl<'a> Reader<'a> {
     fn note(&mut self, read: Read) {
         if !self.reads.contains(&read) {
             self.reads.push(read);
+        }
+    }
+
+    fn depend(&mut self, dep: Dep) {
+        if !self.deps.contains(&dep) {
+            self.deps.push(dep);
         }
     }
 
@@ -898,6 +930,7 @@ impl<'a> Reader<'a> {
         if !set_first {
             if let Some(v) = path::element_value(prj, node, &first.name).filter(|_| steps.len() == 1) {
                 self.note(Read { object: path::node_reference(prj, node), key: first.name.clone() });
+                self.depend(Dep::Element(node.clone(), first.name.clone()));
                 return Ok(Found::Value(match v {
                     PropValue::Int(n) => Value::Num(n as f64),
                     PropValue::Text(t) if t.is_empty() => Value::Empty,
@@ -913,7 +946,11 @@ impl<'a> Reader<'a> {
                 }
             }
         }
-        let Some(hopped) = path::hop(prj, node, &first.name) else {
+        let hopped = path::hop(prj, node, &first.name);
+        if hopped.is_some() {
+            self.depend(Dep::Hop(node.clone(), first.name.clone()));
+        }
+        let Some(hopped) = hopped else {
             if steps[..steps.len() - 1].iter().any(|s| s.index.is_some()) {
                 let dotted = steps.iter().map(|s| s.name.as_str()).collect::<Vec<_>>().join(".");
                 return Err(ResolveError::Message(tr_fmt!("Only the last name of {} may have an index", dotted)));
@@ -976,11 +1013,19 @@ impl<'a> Reader<'a> {
     fn value_of(&mut self, at: &Located) -> Value {
         let prj = self.prj;
         let def = at.def;
+        if !def.format.is_empty() {
+            self.depend(Dep::Own(at.object.clone(), at.key.clone()));
+        } else {
+            self.depend(Dep::Value(at.object.clone(), at.key.clone()));
+        }
         if !def.format.is_empty() && properties::block_own(prj, &at.object, def, &at.key).is_none() {
             let c = compute(prj, &at.object, def, &at.key);
             self.pending = self.pending.saturating_add(c.steps);
             for r in c.reads {
                 self.note(r);
+            }
+            for d in c.deps {
+                self.depend(d);
             }
             return match text_of(def, &c.value) {
                 Ok(text) => to_value(def.parse_value(&text), at),

@@ -251,6 +251,8 @@ pub struct Session {
     index_db: openecraft_core::index::IndexDb,
     /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    /// The values of the block properties kept between edits, and the generation of the project they were synced at.
+    block_values: (openecraft_core::block_format::queries::BlockValues, Option<u64>),
     /// The views asked for, kept to be updated when asked again ([`Session::view`]).
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
@@ -627,6 +629,7 @@ impl Session {
             index: Index::default(),
             index_db: Default::default(),
             index_rev: 0,
+            block_values: Default::default(),
             views: Default::default(),
             told,
             telling: Slots::default(),
@@ -2791,6 +2794,23 @@ impl Session {
     /// The query databases of the analysis, for counters.
     pub fn queries(&self) -> &QueryDb {
         &self.cache
+    }
+
+    /// The value of a property as `properties::get` gives it; a block property is computed again
+    /// only when something its format read changed since it was last asked for (roadmap 2.7 PR 7).
+    pub fn block_value(&mut self, obj: &openecraft_core::properties::Object, key: &str) -> String {
+        let generation = self.prj.generation();
+        let (values, synced) = &mut self.block_values;
+        if *synced != Some(generation) {
+            values.sync(&self.prj);
+            *synced = Some(generation);
+        }
+        values.get(&self.prj, obj, key)
+    }
+
+    /// The block properties computed by [`Session::block_value`] since the project was opened.
+    pub fn block_values_computed(&self) -> usize {
+        self.block_values.0.computed()
     }
 
     /// Where the analysis of the project just opened is while it is built in the
