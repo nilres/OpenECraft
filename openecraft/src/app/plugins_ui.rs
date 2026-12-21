@@ -37,7 +37,14 @@ impl App {
     }
 
     fn run_plugin_command(&mut self, c: &Command, texts: &[String]) {
-        let result = form_args(&c.params, texts).and_then(|args| self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args));
+        let result = form_args(&c.params, texts).and_then(|args| {
+            let done = self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args)?;
+            // The user named this master here: it is read without asking.
+            if let (true, Some(folder)) = (c.name == "set_library_master", args.get("folder").and_then(|v| v.as_str())) {
+                self.library_masters.trust(folder);
+            }
+            Ok(done)
+        });
         if result.is_ok() {
             self.find_ui.clear_results();
             self.unplaced_cache = Default::default();

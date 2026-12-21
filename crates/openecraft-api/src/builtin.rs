@@ -106,6 +106,7 @@ const READ: &[&str] = &[
     "fitting_places", "enclosure_weight", "make_macro", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
     "eval_format", "check_format", "query_property", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming",
+    "open_templates", "unpaired_functions",
 ];
 
 /// What the built-in command or tool `name` does: `list_…`, `get_…` and the commands of
@@ -309,7 +310,7 @@ pub const TYPED: &[&str] = &[
     "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter",
     "set_check", "set_message_level", "accept_message", "list_check_schemes", "define_check_scheme", "use_check_scheme", "delete_check_scheme",
     "list_settings", "get_setting", "set_setting", "reset_setting",
-    "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "resolve_library_item",
+    "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "set_library_master", "resolve_library_item",
     "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile", "import_kicad_board", "import_kicad_symbols",
     "add_rack", "mount_in_rack",
     "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "save_segment_template", "apply_segment_template",
@@ -350,6 +351,7 @@ pub const TYPED: &[&str] = &[
     "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced",
     "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices", "device_tags", "next_device_tag",
+    "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
     "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_place", "field_add_outline", "field_route",

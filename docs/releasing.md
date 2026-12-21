@@ -58,12 +58,12 @@ them. The release is drafted only when every job has passed.
 
 | Job | Needs | Does |
 | --- | --- | --- |
-| `test` | | `cargo test` and `cargo clippy` on Windows, Linux and macOS (debug profile) |
+| `test` | | `cargo test` and `cargo clippy` on Windows, Linux and macOS (debug profile); for a release tag without the time limits of tests (`openecraft_base::timing`) |
 | `build-windows` | | the programs with a static C runtime (`installer/windows/build.ps1 -Programs`), artifact `programs-windows` |
 | `build-linux` | | the programs in Debian 12 (`installer/linux/build.sh programs`) and `THIRD-PARTY-LICENSES.html`, artifact `programs-linux` |
 | `build-macos` | | the programs for Apple silicon and Intel (`installer/macos/build.sh programs`), artifact `programs-macos` |
 | `web` | | clippy for WebAssembly, the web editor (also with relative addresses for the website's image, artifact `website-editor`), the parts manager and the website |
-| `windows-installer` | `build-windows` | signs the programs, the setup and the MCP bundle of Windows |
+| `windows-installer` | `build-windows` | signs the programs, the setup, the portable ZIP and the MCP bundle of Windows |
 | `linux-packages` | `build-linux` | tar.gz, deb, rpm, AppImage and the MCP bundle of Linux, in Debian 12 |
 | `flatpak`, `snap` | `build-linux` | the Flatpak and the snap |
 | `macos-dmg` | `build-macos` | the universal apps, signed and notarized, the disk image and the MCP bundle of macOS |
@@ -91,13 +91,14 @@ date), and the versions of the tools are pinned. Raise them together:
 
 | File | Built by |
 | --- | --- |
-| `OpenECraft-<version>-setup.exe` | `installer/windows/build.ps1` |
+| `OpenECraft-<version>-setup.exe`, `OpenECraft-<version>-windows-x64-portable.zip` | `installer/windows/build.ps1` |
 | `openecraft_<version>_amd64.deb`, `openecraft-<version>-1.x86_64.rpm`, `OpenECraft-<version>-x86_64.AppImage` (and its `.zsync`), `OpenECraft-<version>-linux-x86_64.tar.gz` | `installer/linux/build.sh` |
 | `OpenECraft-<version>-x86_64.flatpak`, `openecraft_<version>_amd64.snap` | `installer/linux/build.sh flatpak snap` |
 | `OpenECraft-<version>-macos.dmg` | `installer/macos/build.sh` |
 | `OpenECraft-<version>-web.zip`, `OpenECraft-Parts-Manager-<version>-web.zip` | `trunk build --release` |
 | `OpenECraft-MCP-<version>-windows-x86_64.mcpb`, `-linux-x86_64.mcpb`, `-macos-universal.mcpb`, `mcp-server.json` | `installer/mcp/build.py` ([MCP registry](#mcp-registry)) |
 | `OpenECraft-KiCad-Symbols-<version>.zip`, `kicad-metadata.json` | `installer/kicad/build.py` ([KiCad packages](#kicad-packages)) |
+| `OpenECraft-<version>-macos-universal.dmg`, `OpenECraft-<version>-linux-x86_64.AppImage` (copies of the disk image and the AppImage, see below) | the workflow |
 | `THIRD-PARTY-LICENSES.html`, `SHA256SUMS`, `SHA256SUMS.txt` (the same list: launchers of other projects ask for that name) | the workflow |
 | `ghcr.io/nilres/openecraft-parts-server:<version>`, `ghcr.io/nilres/openecraft-project-server:<version>`, `ghcr.io/nilres/openecraft-web:<version>`, `ghcr.io/nilres/openecraft-website:<version>` (also `<major>.<minor>` and `latest`) | `installer/docker/Dockerfile`, pushed by the job `docker` ([installation](installation.md)) |
 
@@ -107,6 +108,20 @@ changing the packages (`openecraft_client::update::Package`). AppImageUpdate and
 similar tools do the same with the update information in the AppImage
 (`gh-releases-zsync|<owner>|<repo>|latest|OpenECraft-*-x86_64.AppImage.zsync`, set by
 `build_appimage`), so the AppImage keeps its name pattern and its `.zsync` file.
+
+[ArtCraft Launcher](https://github.com/storytold/craft-launcher) installs OpenECraft
+from the release too. It takes only files named `<name>-<version>-<os>-<arch>[-portable].<ext>`
+(`openecraft` in any case): the tar.gz already is, and the release has the portable ZIP
+of Windows (the programs in one folder, `openecraft.exe` at its top) and copies of the
+disk image (`-macos-universal.dmg`) and of the AppImage (`-linux-x86_64.AppImage`)
+under such names. Keep both sets of names: the workflow stops when a file of either is
+missing, and the editor's updater takes its own by their exact names, never the copies
+(test `updates_take_their_files_beside_the_names_of_launchers`). An editor installed
+from the copies updates itself like one from the originals (an AppImage under any name,
+the apps of either disk image); the portable ZIP has no setup, so the editor there only
+tells of a new version, as a build without the setup does. The copy of the AppImage has
+no `.zsync` of its own: the pattern of its update information would match a second one
+as well, and the existing one serves it, since both files are the same.
 
 ## MCP registry
 

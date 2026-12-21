@@ -26,8 +26,11 @@ between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and repor
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
 across wires, which become cores of the cable it names (created when new); apply_cable_part takes type and cores \
 from a cable part, set_cable sets length and description. Parts come from the project, the built-in catalog or the \
-parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). batch \
-runs many commands as one change: one undo step, checked once at the end."
+parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). For any \
+multi-step edit, loop, bulk update (tens or hundreds of items), or read-then-branch workflow, prefer run_code: write \
+one short synchronous JavaScript program calling oec.<command>(args) (no await) so project data stays in the engine, \
+commits as one undo step, and can be previewed with dry_run: true; describe_tool shows each tool's tsSignature. Use \
+single tool calls for simple one-off actions or external connectors, and batch only for static step lists without logic."
     };
 }
 
@@ -51,7 +54,7 @@ save_project saves the project to its file once the user allows it. ",
 /// The tools offered by default: what an agent needs to draw, check and export
 /// schematics. The others stay reachable through the meta tools.
 pub const CORE: &[&str] = &[
-    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo", "batch",
+    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo", "batch", "run_code",
     "list_pages", "get_page", "add_page", "set_page", "renumber_pages",
     "list_symbols", "place_symbol", "place_part", "update_symbol", "move_items", "delete_items",
     "add_wire", "connect", "route", "update_wire", "add_text", "list_potentials", "set_wire_colors", "set_wire_numbering", "renumber_wires",
@@ -302,7 +305,18 @@ pub fn meta(host: &dyn Host, offer: &Offer, name: &str, args: &Map<String, Value
                 host.tools()
                     .into_iter()
                     .find(|t| t.name == tool)
-                    .map(|t| t.describe())
+                    .map(|t| {
+                        let mut desc = t.describe();
+                        if !openecraft_codemode::is_forbidden(&t.name) {
+                            let spec = openecraft_codemode::CommandSpec {
+                                name: t.name.clone(),
+                                help: t.help.clone(),
+                                params: t.params.clone(),
+                            };
+                            desc["tsSignature"] = json!(openecraft_codemode::render_command_ts(&spec));
+                        }
+                        desc
+                    })
                     .ok_or_else(|| missing(host, &tool)),
             )
         }
@@ -382,6 +396,11 @@ pub trait Workspace {
     /// Runs the commands of `batch` as one change (`batch`, [`Plugins::run_batch`]); when one fails nothing changed.
     fn run_batch(&mut self, plugins: &Plugins, batch: &Batch) -> Result<Vec<Value>, String>;
 
+    /// Runs a sandboxed JavaScript program (`run_code`) as one dynamic batch; `dry_run` returns the diff without applying.
+    fn run_code(&mut self, _plugins: &Plugins, _code: &str, _dry_run: bool, _offer: &Offer, _read_only: bool) -> Result<Value, String> {
+        Err(coded(ErrorKind::Refused, "run_code is not supported by this workspace".to_string()))
+    }
+
     /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
 
@@ -456,6 +475,17 @@ impl Workspace for Project {
         })
     }
 
+    fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &Offer, read_only: bool) -> Result<Value, String> {
+        let tools = project_tools(plugins);
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+            if names_file(name, args) {
+                return Err(coded(ErrorKind::Refused, format!("{name} reads and writes no files here")));
+            }
+            Ok(())
+        };
+        crate::codemode::run_on_project(code, dry_run, plugins, &tools, offer, self, read_only, &mut no_files, &|| false)
+    }
+
     fn change(&mut self, _: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         let before = self.clone();
         let result = f(self);
@@ -509,7 +539,18 @@ impl<'a> ProjectHost<'a> {
             }
             "batch" => {
                 let batch = output::batch_steps(self.plugins, args)?;
+                if a.flag("dry_run") {
+                    return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
+                }
                 self.work.run_batch(self.plugins, &batch).map(output::batch_json)
+            }
+            "run_code" => {
+                let dry_run = a.flag("dry_run");
+                let res = self.work.run_code(self.plugins, a.req("code"), dry_run, &Offer::core(), false);
+                if dry_run {
+                    return res;
+                }
+                res
             }
             other => Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {other}"))),
         };
@@ -577,6 +618,10 @@ pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&st
     if tool != output::BATCH.name {
         return vec![tool.to_string()];
     }
+    // A dry run changes nothing.
+    if args.get("dry_run").and_then(Value::as_bool) == Some(true) {
+        return Vec::new();
+    }
     let mut names: Vec<String> = Vec::new();
     for step in args.get("steps").and_then(Value::as_array).into_iter().flatten() {
         let name = step.get("command").and_then(Value::as_str).unwrap_or_default();
@@ -598,6 +643,10 @@ pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) 
     if name == output::BATCH.name {
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, n, a)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
+    }
+    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
+    if name == output::RUN_CODE.name {
+        return Some(Effect::Change);
     }
     match output::find(name) {
         Some(t) => Some(output::effect_of(t, args)),

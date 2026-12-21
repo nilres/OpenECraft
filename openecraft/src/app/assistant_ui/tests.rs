@@ -533,3 +533,62 @@ fn an_agent_saves_the_project_to_its_file() {
     assert!(!app.session.dirty(), "saved");
     _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn editor_host_runs_code_mode_as_one_undo_step_with_dry_run_and_file_block() {
+    let mut plugins = Plugins::default();
+    for p in openecraft_api::builtin::plugins() {
+        plugins.add(p.as_ref(), openecraft_api::Origin::BuiltIn).unwrap();
+    }
+    let mut session = Session::new(Project::default(), None);
+
+    let (described, _, _) = mcp_call(&mut session, &plugins, "describe_tool", json!({ "name": "set_wire_numbering" }));
+    let sig = described["structuredContent"]["tsSignature"].as_str().expect("tsSignature present");
+    assert!(sig.contains(r#"scheme?: "sequential" | "page_column" | "potential" | "format";"#), "{sig}");
+    assert!(sig.contains(r#"per?: "connection" | "wire";"#), "{sig}");
+    assert!(sig.contains("range: 0..9"), "{sig}");
+
+    let (dry, changed, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); for (let i = 0; i < 10; i++) oec.add_spare_terminal({ strip: '-X1' }); ({ ok: true })",
+            "dry_run": true
+        }),
+    );
+    assert_eq!(dry["isError"], false, "{dry}");
+    assert!(!changed, "dry_run must not mark session changed");
+    assert_eq!(dry["structuredContent"]["applied"], false);
+    assert!(dry["structuredContent"]["changes_count"].as_u64().unwrap() > 0);
+    assert!(!session.prj.strips.contains_key("-X1"));
+
+    let (applied, changed, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); for (let i = 0; i < 20; i++) oec.add_spare_terminal({ strip: '-X1' }); oec.get_strip({ strip: '-X1' }).terminals.length"
+        }),
+    );
+    assert_eq!(applied["isError"], false, "{applied}");
+    assert!(changed);
+    assert_eq!(applied["structuredContent"]["applied"], true);
+    assert_eq!(applied["structuredContent"]["result"], 20);
+    assert_eq!(session.prj.strips["-X1"].spares, 20);
+    assert_eq!(session.history.undo_steps(), 1);
+    session.undo();
+    assert!(!session.prj.strips.contains_key("-X1"), "one undo reverts the whole run_code batch");
+
+    let (refused, _, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X2' }); oec.export({ format: 'csv', path: '/tmp/escape.csv' });"
+        }),
+    );
+    assert_eq!(refused["isError"], true, "{refused}");
+    assert_eq!(refused["structuredContent"]["code"], "refused", "{refused}");
+    assert!(!session.prj.strips.contains_key("-X2"), "file refusal inside editor rolls back prior commands");
+}

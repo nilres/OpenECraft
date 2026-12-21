@@ -1,1 +1,0 @@
-- **Jumpers on multi-level terminals:** a jumper on an upper level of a terminal block whose designation differs from the bottom terminal's (`1+` of the block `1`) now joins its terminals in the editor's netlist and the checks too, also when the bottom terminal is drawn on another page; before, only a full rebuild of the netlist saw it.

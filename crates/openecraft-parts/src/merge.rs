@@ -186,7 +186,7 @@ pub fn rename_references(parts: &mut [Part], renamed: &[(String, String)]) {
         }
     };
     for p in parts {
-        p.accessories.iter_mut().chain(p.required_accessories.iter_mut()).chain(p.fits.iter_mut()).chain(std::iter::once(&mut p.successor)).for_each(&rename);
+        p.accessories.iter_mut().chain(p.required_accessories.iter_mut()).chain(p.fits.iter_mut()).chain([&mut p.successor, &mut p.variant_of]).for_each(&rename);
         p.components.iter_mut().for_each(|c: &mut Component| rename(&mut c.number));
         for list in [&mut p.accessories, &mut p.required_accessories, &mut p.fits] {
             let mut seen = std::collections::BTreeSet::new();
