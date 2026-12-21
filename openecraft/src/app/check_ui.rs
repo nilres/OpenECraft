@@ -162,6 +162,7 @@ impl App {
             if sort.1 { o.reverse() } else { o }
         });
         let on = commands_on(&self.plugins);
+        let explanations: std::collections::HashMap<&str, &str> = self.plugins.checks().filter_map(|c| Some((c.name.as_str(), text(c.explanation.as_ref()?)))).collect();
         let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| self.plugins.command(c).is_some()).collect();
         let groups = by_category(&prj.check_settings, rows, |r| r.0.check.as_str());
         let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
@@ -201,7 +202,8 @@ impl App {
                         let layout = issue.target.is_none() && issue.check == "panel_layout";
                         let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
                         let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                        let r = r.on_hover_text(format!("{}{accepted}\n\n{}", issue.message(), how));
+                        let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
+                        let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
                         if r.clicked() {
                             if let Some((pg, id)) = issue.target {
                                 action = Some(Action::Jump(pg, id));
@@ -298,7 +300,7 @@ impl App {
 
     pub(super) fn check_settings_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+        let checks: Vec<(String, String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string(), c.explanation.as_ref().map_or_else(|| c.name.clone(), |t| format!("{}\n\n{}", c.name, text(t))))).collect();
         // Unknown while the issues shown are not those of the project as it is.
         let (known, stale) = self.session.stale_accepted().map_or((false, Vec::new()), |s| (true, s));
         let (mut export, mut import) = (false, false);
@@ -319,9 +321,9 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr("Checks")).strong()).default_open(true).show(ui, |ui| {
                     egui::ScrollArea::vertical().id_salt("checks").max_height(240.0).show(ui, |ui| {
-                        for (name, title) in &checks {
+                        for (name, title, hover) in &checks {
                             let mut on = !disabled.contains(name);
-                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(name).on_disabled_hover_text(plugin_off()).changed() {
+                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(hover).on_disabled_hover_text(plugin_off()).changed() {
                                 step = Some(Step::Check(name.clone(), on));
                             }
                         }

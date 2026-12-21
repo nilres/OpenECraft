@@ -242,8 +242,11 @@ change that one. The checks switched off and the levels of a project of an earli
 become its scheme `project`, and a scheme file imports into a scheme. The project names the
 scheme it uses by its ID, so a rename changes nothing else; a scheme copied from a master
 library keeps its ID and the level it came from (`company` or a standard), and a library sync
-matches it by that ID. Commands:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+matches it by that ID. Per kind of message or check a scheme also sets the type of check:
+`offline` (on a check run, the default), `online`, `module`, `none` (the level off) or `prevent`: an
+edit that makes a new message of a kind set to prevent is refused, naming page, device and
+position (error code `conflict`); messages already there block no other edit. Commands:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
 `reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
@@ -267,7 +270,7 @@ the cable definitions of a cable) or `ids` (objects), `entire_project` (the whol
 whatever the scope), `completed_only` (only the accepted messages: those still found stay,
 those of the scope no longer found are listed as `resolved`) and `scheme` (a check scheme
 of the project by its name or ID, a check scheme file or its JSON, for this run only: two
-schemes of one project give their own messages for the same project). A local check that has an entry for some pages
+schemes of one project give their own messages for the same project), and `fail_on` (`error` or `warning`: the tool fails when a message of that severity or a higher one is open, with the result as JSON on the last line, for scripts and CI). A local check that has an entry for some pages
 (`readability`) is computed only for the pages of the scope;
 every other check runs whole and
 keeps its messages on the pages or objects of the scope,

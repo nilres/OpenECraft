@@ -1,0 +1,88 @@
+{
+  "id": "b9de7025d85022424d22359cb6e31d69",
+  "name": "Thermistor PTC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "ptc",
+  "item": {
+    "name": "Thermistor PTC",
+    "key": "ptc",
+    "library": "",
+    "letter": "B",
+    "class": "temperature_sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": -3},
+            {"x": 1.2, "y": -3},
+            {"x": 1.2, "y": 3},
+            {"x": -1.2, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.2, "y": 2.6},
+          "b": {"x": -2.2, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": 2.6},
+          "b": {"x": 2.2, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 2.6, "y": 2.4},
+          "text": "θ",
+          "size": 1.6,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "T1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "T2"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Thermistor"
+  }
+}

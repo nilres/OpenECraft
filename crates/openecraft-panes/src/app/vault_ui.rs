@@ -20,7 +20,7 @@ pub fn import_part_model(session: &mut Session, db: &mut PartsDb, number: &str, 
             pe::apply_model(part, kind, name, bytes)
         });
     }
-    let part = db.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("part {} not found", number))?;
+    let part = db.get_mut(number).ok_or_else(|| tr_fmt!("part {} not found", number))?;
     pe::apply_model(part, kind, name, bytes)
 }
 

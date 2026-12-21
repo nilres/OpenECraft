@@ -30,7 +30,7 @@ fn explicit_half_turn_reverses_side_accessories_and_their_connection_points() {
 /// A project with an enclosure and devices of the given parts.
 fn project(devices: &[(&str, &[&str])]) -> Project {
     let mut prj = Project::default();
-    let db = PartsDb { parts: bundled::default_parts() };
+    let db = PartsDb::new(bundled::default_parts());
     for (tag, parts) in devices {
         for n in *parts {
             openecraft_core::parts::add_to_device(&mut prj, &db, tag, n, 1);
