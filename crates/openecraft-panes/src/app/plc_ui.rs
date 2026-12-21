@@ -69,7 +69,7 @@ pub fn open_card(session: &mut Session, card: &str, data: PlcCard) -> Result<(),
     let prj: &Project = &session.prj;
     let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
     // The scheme of the station the card is in afterwards, as `plc::set_card` asks it.
-    let rockwell = prj.plc.station(&data.station).is_some_and(|s| s.scheme == Scheme::Rockwell);
+    let rockwell = prj.plc.station_by_id(data.station).is_some_and(|s| s.scheme == Scheme::Rockwell);
     let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (rockwell && old.slot != data.slot);
     if !moved {
         // Nothing is readdressed: only the card settings change, made from the project's own field.

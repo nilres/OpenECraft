@@ -60,7 +60,7 @@ fn automatic_configuration_of_the_demo() {
     let st = &prj.plc.stations[0];
     assert_eq!((st.name.as_str(), st.kind, st.device.as_str(), prj.plc.bus_name(st.bus)), ("PLC1", StationKind::Controller, "GEN.CPU-PN", "BUS_1"));
     assert_eq!(st.address, "192.168.0.1");
-    let mods = modules(&prj, "PLC1");
+    let mods = modules(&prj, prj.plc.station_id("PLC1"));
     assert_eq!(mods.iter().map(|m| (m.card.as_str(), m.slot)).collect::<Vec<_>>(), [("-A1", 2), ("-A2", 3)]);
     // DI16 takes input bytes 0 and 1, DO16 output bytes 0 and 1.
     assert_eq!((mods[0].input_start, mods[0].input_bytes, mods[1].output_start, mods[1].output_bytes), (0, 2, 0, 2));
@@ -75,15 +75,16 @@ fn remote_io_shares_the_controller_address_space() {
     let mut prj = demo_project();
     prj.plc.stations.push(Station { name: "CPU".into(), device: "GEN.CPU-PN".into(), ..Default::default() });
     prj.plc.stations.push(Station { name: "ET1".into(), kind: StationKind::IoDevice, device: "GEN.IM-PN".into(), ..Default::default() });
-    prj.plc_cards.insert("-A1".into(), PlcCard { station: "CPU".into(), ..Default::default() });
-    prj.plc_cards.insert("-A2".into(), PlcCard { station: "ET1".into(), output_byte: Some(7), ..Default::default() });
+    prj.plc_cards.insert("-A1".into(), PlcCard { station_name: "CPU".into(), ..Default::default() });
+    prj.plc_cards.insert("-A2".into(), PlcCard { station_name: "ET1".into(), output_byte: Some(7), ..Default::default() });
+    prj.upgrade_plc_ids();
     let res = auto_configure(&mut prj, false);
     assert_eq!((res.stations, res.networks, res.assigned, res.connections), (0, 1, 0, 1));
     let et = prj.plc.station("ET1").unwrap();
-    assert_eq!((et.controller.as_str(), et.device_number, et.address.as_str()), ("CPU", 1, "192.168.0.2"));
+    assert_eq!((prj.plc.station_name(et.controller), et.device_number, et.address.as_str()), ("CPU", 1, "192.168.0.2"));
     assert_eq!(prj.plc_cards["-A2"].slot, "1", "remote I/O: modules from slot 1");
     let c = &prj.plc.connections[0];
-    assert_eq!((c.a.to_string(), c.b.to_string()), ("CPU:X1 P2".to_string(), "ET1:X1 P1".to_string()));
+    assert_eq!((prj.plc.port_text(&c.a), prj.plc.port_text(&c.b)), ("CPU:X1 P2".to_string(), "ET1:X1 P1".to_string()));
     assert_eq!(card_domain(&prj, "-A2"), "CPU");
     let a = addresses(&prj);
     assert!(a.contains(&("-A2".into(), "Q0.0".into())), "{a:?}");
@@ -130,8 +131,9 @@ fn checks_of_the_hardware() {
     prj.plc_cards.get_mut("-A2").unwrap().slot = "2".into();
     prj.plc_cards.get_mut("-A1").unwrap().device = "GEN.PLC-DI8".into();
     prj.plc.stations.push(Station { name: "HMI".into(), kind: StationKind::Hmi, bus: prj.plc.bus_id("BUS_1"), address: "192.168.0.1".into(), ..Default::default() });
-    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("PLC1", "X9"), ..Default::default() });
-    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::new("PLC1", "X1 P1"), b: PortRef::new("NONE", "P1"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::named("PLC1", "X1 P1"), b: PortRef::named("PLC1", "X9"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("BUS_1"), a: PortRef::named("PLC1", "X1 P1"), b: PortRef::named("NONE", "P1"), ..Default::default() });
+    prj.upgrade_plc_ids();
     let m = messages(&prj);
     for expected in [
         "PLC1: slot 2 of rack 0 is used by -A1 and -A2",
@@ -145,7 +147,7 @@ fn checks_of_the_hardware() {
     }
     // 3 inputs on an 8 channel module are fine; 9 are not.
     assert!(!m.iter().any(|x| x.contains("inputs used")));
-    prj.plc_cards.insert("-A9".into(), PlcCard { station: "GONE".into(), ..Default::default() });
+    prj.plc_cards.insert("-A9".into(), PlcCard { station_name: "GONE".into(), ..Default::default() });
     assert!(messages(&prj).iter().any(|x| x == "PLC card -A9: station GONE does not exist"));
 }
 
@@ -154,14 +156,16 @@ fn renaming_stations_and_devices() {
     let mut prj = demo_project();
     auto_configure(&mut prj, false);
     prj.plc.stations[0].tag = "-A0".into();
-    rename_station(&mut prj, "PLC1", "Main");
-    assert_eq!(prj.plc_cards["-A1"].station, "Main");
+    let id = prj.plc.station_id("PLC1");
+    // Cards refer to the ID: a rename changes the name only.
+    prj.plc.stations[0].name = "Main".into();
+    assert_eq!(prj.plc.card_station(&prj.plc_cards["-A1"]), "Main");
     openecraft_core::ops::rename_device(&mut prj, "-A0", "-A10");
     assert_eq!(prj.plc.stations[0].tag, "-A10");
-    connect(&mut prj, PortRef::new("Main", "X1 P1"), PortRef::new("Main", "X1 P2"), "-W1").unwrap();
-    assert!(connect(&mut prj, PortRef::new("Main", "X1 P1"), PortRef::new("Other", "X1 P2"), "").is_err());
+    connect(&mut prj, PortRef::new(id, "X1 P1"), PortRef::new(id, "X1 P2"), "-W1").unwrap();
+    assert!(connect(&mut prj, PortRef::new(id, "X1 P1"), PortRef::new(id + 1000, "X1 P2"), "").is_err());
     remove_station(&mut prj, "Main");
-    assert!(prj.plc.connections.is_empty() && prj.plc_cards["-A1"].station.is_empty());
+    assert!(prj.plc.connections.is_empty() && prj.plc_cards["-A1"].station == 0);
 }
 
 /// Controller and two remote I/O stations on one bus system of `kind`.
@@ -171,9 +175,15 @@ fn line(kind: BusKind) -> Project {
     prj.plc.networks.push(BusSystem { id: bus, name: "NET".into(), kind, subnet: String::new() });
     prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), bus, ..Default::default() });
     for n in ["ET1", "ET2"] {
-        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller: "CPU".into(), bus, ..Default::default() });
+        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller_name: "CPU".into(), bus, ..Default::default() });
     }
+    prj.upgrade_plc_ids();
     prj
+}
+
+/// A port of the station `station` of `prj`.
+fn port(prj: &Project, station: &str, port: &str) -> PortRef {
+    PortRef::new(prj.plc.station_id(station), port)
 }
 
 #[test]
@@ -182,21 +192,22 @@ fn line_buses_take_two_cables_per_port() {
     let res = auto_configure(&mut prj, false);
     assert_eq!(res.connections, 2);
     // The middle station has its incoming and outgoing cable on X1.
-    let on_et1: Vec<String> = prj.plc.connections.iter().flat_map(|c| [&c.a, &c.b]).filter(|p| p.station == "ET1").map(|p| p.port.clone()).collect();
+    let on_et1: Vec<String> = prj.plc.connections.iter().flat_map(|c| [&c.a, &c.b]).filter(|p| p.station == prj.plc.station_id("ET1")).map(|p| p.port.clone()).collect();
     assert_eq!(on_et1, ["X1", "X1"]);
     assert!(messages(&prj).is_empty(), "{:?}", messages(&prj));
     // A third cable on a full port replaces its oldest one.
-    connect(&mut prj, PortRef::new("ET1", "X1"), PortRef::new("ET2", "X1"), "").unwrap();
-    connect(&mut prj, PortRef::new("CPU", "X1"), PortRef::new("ET1", "X1"), "").unwrap();
+    let (et1, et2, cpu) = (port(&prj, "ET1", "X1"), port(&prj, "ET2", "X1"), port(&prj, "CPU", "X1"));
+    connect(&mut prj, et1.clone(), et2, "").unwrap();
+    connect(&mut prj, cpu, et1, "").unwrap();
     assert!(messages(&prj).iter().all(|m| !m.contains("more than")), "{:?}", messages(&prj));
-    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1"), b: PortRef::new("CPU", "X1"), ..Default::default() });
-    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1"), b: PortRef::new("ET2", "X1"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: port(&prj, "ET1", "X1"), b: port(&prj, "CPU", "X1"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: port(&prj, "ET1", "X1"), b: port(&prj, "ET2", "X1"), ..Default::default() });
     assert!(messages(&prj).iter().any(|m| m == "Port ET1:X1 has more than 2 cables"), "{:?}", messages(&prj));
 
     // Ethernet ports take one cable.
     let mut prj = line(BusKind::Profinet);
     auto_configure(&mut prj, false);
-    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: PortRef::new("ET1", "X1 P1"), b: PortRef::new("ET2", "X1 P2"), ..Default::default() });
+    prj.plc.connections.push(BusConnection { bus: prj.plc.bus_id("NET"), a: port(&prj, "ET1", "X1 P1"), b: port(&prj, "ET2", "X1 P2"), ..Default::default() });
     assert!(messages(&prj).iter().any(|m| m == "Port ET1:X1 P1 is connected more than once"));
 }
 
@@ -233,6 +244,99 @@ fn bus_systems_named_by_older_files_are_referred_to_by_id() {
     gone.normalize();
     assert_eq!(gone.plc.stations[0].network_name, "GONE");
     assert!(messages(&gone).iter().any(|m| m == "Station CPU: bus system GONE does not exist"), "{:?}", messages(&gone));
+}
+
+#[test]
+fn stations_named_by_older_files_are_referred_to_by_id() {
+    let mut prj = line(BusKind::Profinet);
+    for tag in ["-A1", "-A2"] {
+        prj.plc_cards.insert(tag.into(), PlcCard { station: prj.plc.station_id("ET1"), ..Default::default() });
+    }
+    auto_configure(&mut prj, false);
+    let named = prj.plc.by_name();
+    // As files before roadmap 2.30 PR 2: stations without ID, which cards, remote I/O and connections name.
+    let mut v = serde_json::to_value(&prj).unwrap();
+    let name = |id: &serde_json::Value| prj.plc.station_name(id.as_u64().unwrap()).to_string();
+    for s in v["plc"]["stations"].as_array_mut().unwrap() {
+        let s = s.as_object_mut().unwrap();
+        s.remove("id");
+        if let Some(c) = s.remove("controller_id") {
+            s.insert("controller".into(), name(&c).into());
+        }
+    }
+    for c in v["plc"]["connections"].as_array_mut().unwrap() {
+        for end in ["a", "b"] {
+            let p = c[end].as_object_mut().unwrap();
+            let id = p.remove("station_id").unwrap();
+            p.insert("station".into(), name(&id).into());
+        }
+    }
+    for (_, c) in v["plc_cards"].as_object_mut().unwrap() {
+        let c = c.as_object_mut().unwrap();
+        let id = c.remove("station_id").unwrap();
+        c.insert("station".into(), name(&id).into());
+    }
+    let mut old: Project = serde_json::from_value(v).unwrap();
+    old.normalize();
+    assert!(old.plc.stations.iter().all(|s| s.id != 0), "every station has an ID");
+    let et1 = old.plc.station_id("ET1");
+    assert_ne!(et1, 0);
+    assert!(old.plc_cards.values().all(|c| c.station == et1 && c.station_name.is_empty()));
+    assert_eq!(old.plc.station("ET2").unwrap().controller, old.plc.station_id("CPU"));
+    assert!(old.plc.connections.iter().flat_map(|c| [&c.a, &c.b]).all(|p| p.station != 0 && p.station_name.is_empty()));
+    assert_eq!(old.plc.by_name(), named);
+    assert_eq!(messages(&old), messages(&prj));
+    let again: Project = serde_json::from_str(&serde_json::to_string(&old).unwrap()).unwrap();
+    assert_eq!((&again.plc, &again.plc_cards), (&old.plc, &old.plc_cards), "saved and reloaded");
+    // A renamed station keeps its cards, remote I/O and connections without a change of any other row.
+    let mut renamed = old.clone();
+    renamed.plc.stations.iter_mut().find(|s| s.name == "CPU").unwrap().name = "Main".into();
+    assert_eq!(renamed.plc.station("ET1").unwrap().controller, old.plc.station_id("CPU"));
+    assert_eq!(renamed.plc_cards, old.plc_cards);
+    assert_eq!(messages(&renamed).len(), messages(&old).len());
+    // A name without a station stays and is reported.
+    let mut v = serde_json::to_value(&old).unwrap();
+    let card = v["plc_cards"]["-A1"].as_object_mut().unwrap();
+    card.remove("station_id");
+    card.insert("station".into(), "GONE".into());
+    let mut gone: Project = serde_json::from_value(v).unwrap();
+    gone.normalize();
+    assert_eq!(gone.plc_cards["-A1"].station_name, "GONE");
+    assert!(messages(&gone).iter().any(|m| m == "PLC card -A1: station GONE does not exist"), "{:?}", messages(&gone));
+}
+
+#[test]
+fn the_ids_of_stations_and_bus_systems_are_object_ids_the_counter_passes() {
+    let mut prj = line(BusKind::Profinet);
+    prj.plc_cards.insert("-A1".into(), PlcCard { station: prj.plc.station_id("ET1"), ..Default::default() });
+    let ids: Vec<u64> = prj.plc.networks.iter().map(|n| n.id).chain(prj.plc.stations.iter().map(|s| s.id)).collect();
+    let all = prj.object_ids();
+    assert!(ids.iter().all(|id| *id != 0 && all.contains(id)), "{ids:?}");
+    // As after a git merge of two branches of one project folder: the counter stored is below the IDs.
+    prj.next_id = 1;
+    prj.normalize();
+    let fresh = prj.new_id();
+    assert!(!ids.contains(&fresh), "a new object gets the ID of a station or bus system");
+    assert!(ids.iter().all(|id| openecraft_core::objectid::counter_of(*id) < openecraft_core::objectid::counter_of(fresh)));
+    // A card and a station whose station and bus system were deleted (by ID) say so instead of naming the hidden ID.
+    prj.plc.stations.retain(|s| s.name != "ET1");
+    prj.plc.networks.clear();
+    let found = messages(&prj);
+    assert!(found.iter().any(|m| m == "PLC card -A1: its station was deleted"), "{found:?}");
+    assert!(found.iter().any(|m| m == "Station CPU: its bus system was deleted"), "{found:?}");
+}
+
+#[test]
+fn a_baseline_with_plc_stations_is_written_in_the_newest_format() {
+    use openecraft_core::model::compare::{Baseline, Stored};
+    let mut prj = Project::default();
+    let before = prj.file_format();
+    assert!(before < NEWEST_FORMAT, "{before:?}");
+    let mut kept = Project::default();
+    let id = kept.new_id();
+    kept.plc.stations.push(Station { id, name: "CPU".into(), ..Default::default() });
+    prj.baselines.push(Baseline { name: "B1".into(), project: Stored(std::sync::Arc::new(kept)), ..Default::default() });
+    assert_eq!(prj.file_format(), NEWEST_FORMAT, "0.1.7 reads the stations of the baseline only by name");
 }
 
 #[test]
