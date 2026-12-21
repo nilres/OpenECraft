@@ -4380,11 +4380,8 @@ dependencies = [
  "log",
  "mimalloc",
  "openecraft-auth",
-<<<<<<< HEAD
- "openecraft-core",
-=======
  "openecraft-base",
->>>>>>> df1b61d6b2f025294454a8700f71ec0b79d6a892
+ "openecraft-core",
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-web",
