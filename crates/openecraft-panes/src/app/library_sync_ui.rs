@@ -6,7 +6,8 @@
 //! chosen. The take is one undo step; the save that writes it records the sync in the history
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
 //! the browser has no folders yet. A row shows the fields the source changes in the item
-//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff).
+//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff). A
+//! master the project follows ([`follow`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
 
 use super::library_items_ui::time_text;
 use crate::session::Session;
@@ -45,12 +46,27 @@ impl SyncDialog {
         session.fold_now();
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
+        Ok(SyncDialog::planned(fs, folder, source, ours, theirs, session))
+    }
+
+    /// The dialog of the sides `ours` and `theirs` of a sync of the session's project, the rows
+    /// the rule proposes chosen.
+    fn planned(fs: Fs, folder: Option<PathBuf>, source: PathBuf, ours: Side, theirs: Side, session: &Session) -> SyncDialog {
         let plan = library_sync::plan(&ours, &theirs);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
         let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
-        Ok(dialog)
+        dialog
+    }
+
+    /// The plan made again for the session's project as it is now, with the source as it was
+    /// read: a master on a slow share is not read a second time.
+    fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
+        session.fold_now();
+        let folder = folder_of(session);
+        let ours = library_sync::our_side(&*self.fs, &session.prj, folder.as_deref())?;
+        Ok(SyncDialog::planned(self.fs, folder, self.source, ours, self.theirs, session))
     }
 
     /// Shows the diff of the row of the name `name` (none: no diff).
@@ -138,6 +154,25 @@ impl SyncDialog {
         session.fold_now();
         Ok(n)
     }
+}
+
+/// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
+/// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
+/// the number taken and the plan of what is left, made again after the take from the source as
+/// it was read (the master is read once).
+pub fn follow(fs: Fs, session: &mut Session, source: &Path) -> Result<(usize, SyncDialog), String> {
+    let mut d = SyncDialog::read(fs, session, source)?;
+    for r in &d.plan.rows {
+        if let Some(c) = d.chosen.get_mut(&r.name()) {
+            *c = r.followed();
+        }
+    }
+    let n = d.apply(session)?;
+    if n == 0 {
+        d.reset();
+        return Ok((0, d));
+    }
+    Ok((n, d.replan(session)?))
 }
 
 /// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer.

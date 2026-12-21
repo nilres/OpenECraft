@@ -467,6 +467,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "page": i.target.map(|(pg, _)| prj.pages[pg].name.clone()),
                 "id": i.target.map(|(_, id)| id).filter(|id| *id != 0),
                 "fix": i.fix.as_ref().map(|f| json!({ "title": f.title(), "command": f.command, "args": f.args })),
+                "explanation": plugins.explanation(i),
             })
         })
         .collect();
@@ -593,7 +594,7 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
 
 fn list_checks(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
+    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "explanation": c.explanation.as_ref().map(text), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
     Ok(Value::Array(list))
 }
 

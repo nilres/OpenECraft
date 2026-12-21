@@ -407,3 +407,28 @@ fn a_dry_batch_of_ten_thousand_changes_answers_with_counts_only() {
     let listed = out["ops"].as_array().unwrap().len() as u64;
     assert_eq!((listed, out["ops_limited"].clone()), if ops > PREVIEW_LIMIT as u64 { (0, json!(true)) } else { (ops, json!(false)) });
 }
+
+/// Each message of a check gives its explanation (roadmap 6.10), and the list of checks gives it too.
+#[test]
+fn check_messages_give_the_explanation_of_their_check() {
+    struct Explained;
+    impl crate::Plugin for Explained {
+        fn info(&self) -> crate::Info {
+            crate::Info { id: "explained".into(), name: crate::Text::Borrowed("Explained"), version: "1".into(), description: crate::Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+            reg.check("always", "Always", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "x", None)])).explain("Why and how to fix it.");
+            reg.check("unexplained", "Unexplained", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "y", None)]));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Explained, crate::Origin::BuiltIn).unwrap();
+    let found = check_run_json(&p, &demo_project(), &CheckRun::default());
+    let explanation = |check: &str| found["issues"].as_array().unwrap().iter().find(|i| i["check"] == check).unwrap()["explanation"].clone();
+    assert_eq!((explanation("always"), explanation("unexplained")), (json!("Why and how to fix it."), Value::Null));
+    let mut prj = demo_project();
+    let list = run("list_checks", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let pages = list.as_array().unwrap().iter().find(|c| c["name"] == "page_numbers").unwrap().clone();
+    assert!(pages["explanation"].as_str().is_some_and(|t| t.contains("same name")), "{pages}");
+}
