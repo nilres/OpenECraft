@@ -2015,6 +2015,9 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     ui.selected_array = Some(id);
     let s = scene(&mut ui);
     assert!(s.faces.iter().any(|f| f.pv == Some(id) && f.color.r() > 200 && f.color.b() < 120));
+    // A changed selection colour shows at once in the cells of the selected array.
+    let green = openecraft_core::settings::with_levels(user_levels(&[(openecraft_core::settings::SELECTION_COLOR, "#00ff00")]), || scene(&mut ui));
+    assert!(green.faces.iter().any(|f| f.pv == Some(id) && f.color.g() > f.color.r() && f.color.g() > f.color.b()));
     // The attic alone: the array over it with its cabling, the roof window seen from
     // outside on its ceiling too.
     ui.toggle_building();

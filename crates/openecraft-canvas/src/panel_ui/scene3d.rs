@@ -1233,6 +1233,10 @@ impl PanelUi {
         // The colour of the user (`crate::env`) of the selected wire: a change shows at once.
         // The selection and what is linked to it are not part of the scene (`tints_3d`).
         wire_highlight().hash(&mut h);
+        // The selected PV array and earthing line are drawn in the selection colour in the scene.
+        if self.selected_array.is_some() || self.selected_earthing.is_some() {
+            crate::env::selection(Color32::TRANSPARENT).hash(&mut h);
+        }
         self.wire_index(an).hash(&mut h);
         (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
