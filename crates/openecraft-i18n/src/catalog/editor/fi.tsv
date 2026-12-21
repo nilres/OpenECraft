@@ -767,7 +767,7 @@ Delete room {} with everything on its walls? The cabinets standing in it stay, w
 Delete section	Poista osio
 Delete shaft	Poista kuilu
 Delete stair	Poista portaat
-Delete string	Poista merkkijono
+Delete string	Poista paneeliketju
 Delete template	Poista malli
 Delete the group	Poista ryhmä
 Delete the layer; its items move to the default layer	Poista taso; sen kohteet siirtyvät oletustasolle
@@ -2853,7 +2853,7 @@ Stops the calculation of the lighting; Calculate in the Lighting tab starts it a
 Stores the definition in the project: a report of its name beside the built-in ones	Tallentaa määrityksen projektiin: sen nimen mukainen raportti sisäänrakennettujen rinnalla
 Stratification (factor c)	Kerrostuminen (kerroin c)
 Strings	Merkkijonot
-Strings of this kind in parallel	Tämän tyypin merkkijonot rinnan
+Strings of this kind in parallel	Tämän tyypin paneeliketjut rinnan
 Strip along the walls that is no part of the working plane	Seinien varrella oleva kaista, joka ei kuulu työtasoon
 Strip on the rail	Rima asennuskiskolla
 Strip {} mm	Kuori {} mm
@@ -3060,7 +3060,7 @@ The middle of the view on the page in mm from the top left corner of the drawing
 The model declined the request.	Malli kieltäytyi pyynnöstä.
 The model gave no answer.	Malli ei vastannut.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Muokkausnäppäimet, joilla rulla panoroi sivuttain tai zoomaa, asetetaan kohdassa Muokkausnäppäimet.
-The modules no string takes yet in series, on the first inverter	Moduulit, joita mikään merkkijono ei vielä ota, sarjassa, ensimmäiseen vaihtosuuntaajaan
+The modules no string takes yet in series, on the first inverter	Moduulit, joita mikään paneeliketju ei vielä sisällä, sarjaan ensimmäiseen vaihtosuuntaajaan
 The name is empty or used by another report block	Nimi on tyhjä tai toinen raporttilohko käyttää sitä
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nimessä palvelimella saa olla kirjaimia, numeroita, välilyöntejä, - _ . (enintään 64 merkkiä).
 The name {} is used twice: rename one of them	Nimi {} on käytössä kahdesti: nimeä toinen uudelleen

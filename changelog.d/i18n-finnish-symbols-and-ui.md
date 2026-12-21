@@ -1,0 +1,1 @@
+- **Finnish translations:** translated all remaining 38 built-in symbols (100% of built-in symbols in Finnish) plus all missing entries in `ui`, `parts`, and `common`; standardized grounded socket labels (*Maadoitettu pistorasia*), single-line symbol suffixes (*yksiviivakaavio*), and solar PV string terminology (*paneeliketju*).

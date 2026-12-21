@@ -100,6 +100,8 @@ Address {} is used by {} and {}	Osoitetta {} käyttävät {} ja {}
 Adhesive	Liima
 Adjustable output voltage	Säädettävä lähtöjännite
 Administer the server	Hallinnoi palvelinta
+Air dryer	Ilmankuivain
+Air receiver	Paineilmasäiliö
 Alarm limit H	Hälytysraja H
 Alarm limit HH	Hälytysraja HH
 Alarm limit L	Hälytysraja L
@@ -166,23 +168,27 @@ Basis	Peruste
 Basis of the calculation	Laskennan perusta
 Bathroom	Kylpyhuone
 Battery	Akku
+Battery (single-line)	Akku (yksiviivakaavio)
 Battery capacity	Akun kapasiteetti
 Battery storage	Akkuvarasto
 Baud rate	Siirtonopeus
 Baying kit	Rivitysliitin
 Beacon, rotating	Pyörivä majakkavalo
 Bedroom	Makuuhuone
+Bell	Soittokello
 Belongs to	Kuuluu kohteeseen
 Bends	Taivutukset
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Osion ja sivunumeron välissä: ei mitään tai yksi merkki, joka ei ole kirjain, numero, välilyönti eikä /
 Bimetal switch NC	Bimetallikytkin, avautuva
 Bimetal switch NO	Bimetallikytkin, sulkeutuva
 Black box	Musta laatikko
+Black box 1 + 1 connections	Musta laatikko 1 + 1 liitäntää
 Black box 2 + 2 connections	Musta laatikko 2 + 2 liitäntää
 Black box 4 + 4 connections	Musta laatikko 4 + 4 liitäntää
 Black boxes	Mustat laatikot
 Black boxes / PLC boxes	Mustat laatikot / PLC-laatikot
 Blackout blind	Pimennyskaihdin
+Blind switch (installation)	Kaihdin- / verhokytkin (asennus)
 Blinds are lowered at {} of the {} windows to the sky	Kaihtimet on laskettu {} ikkunasta {}, jotka avautuvat taivaalle
 Bodies kept of imported 3D models with several	Säilytettävät kappaleet tuoduissa monikappaleisissa 3D-malleissa
 Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjohdin {} viittaa tuntemattomaan liitäntäpisteeseen {}
@@ -204,6 +210,7 @@ Bridge rectifier block	Siltatasasuuntaaja (lohko)
 Bridge rectifier, form B	Siltatasasuuntaaja, muoto B
 Bridge rectifier, form C	Siltatasasuuntaaja, muoto C
 Bridge rectifier, form D	Siltatasasuuntaaja, muoto D
+Buffer tank with four nozzles	Puskurisäiliö, 4 yhdettä
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Rakenna lehtien pohjapiirrokset rakennukseksi, jossa on kerrokset ja tilat asennustilassa, ovineen ja laitteineen; tällaisesta lehdestä tulee kerroksensa asennussuunnitelmasivu
 Building (levels and rooms as locations)	Rakennus (kerrokset ja tilat sijainteina)
 Building 1	Rakennus 1
@@ -227,6 +234,7 @@ By cross-section (thickest first)	Poikkipinta-alan mukaan (paksuin ensin)
 By device	Laitteen mukaan
 By position (top left first)	Paikan mukaan (vasen ylä ensin)
 By wire number	Johtonumeron mukaan
+CEE socket outlet, three-phase	Voimavirtapistorasia (CEE, 3-vaiheinen)
 CH (Switzerland)	CH (Sveitsi)
 CPU	CPU
 Cable bridge	Kaapelisilta
@@ -298,7 +306,7 @@ Checked by	Tarkastanut
 Choose the objects to copy	Valitse kopioitavat objektit
 Choose the pages of the subproject	Valitse aliprojektin sivut
 Choose the pages to copy	Valitse kopioitavat sivut
-Circuit breaker (single-line)	Katkaisija (yksinapainen esitys)
+Circuit breaker (single-line)	Katkaisija (yksiviivakaavio)
 Circuit breaker 1-pole	Johdonsuojakatkaisija 1-napainen
 Circuit breaker 1-pole (NFPA)	Johdonsuojakatkaisija, 1-napainen (NFPA)
 Circuit breaker 1-pole MCCB (JIS)	Johdonsuojakatkaisija, 1-napainen MCCB (JIS)
@@ -374,7 +382,7 @@ Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
 Connector pin-outs: mating faces and pin tables (SVG)	Liittimien nastajärjestykset: liitinpinnat ja nastataulukot (SVG)
 Contact material	Kosketinmateriaali
-Contactor (single-line)	Kontaktori (yksinapainen esitys)
+Contactor (single-line)	Kontaktori (yksiviivakaavio)
 Contactor at least (AC-3)	Kontaktori vähintään (AC-3)
 Contactor coil KM (GB)	Kontaktorin kela KM (GB)
 Contactor coil KM (GOST)	Kontaktorin kela KM (GOST)
@@ -512,6 +520,7 @@ Designer	Suunnittelija
 Desk	Työpöytä
 Device connection box	Laitteen liitäntärasia
 Device connection diagram	Laitteen liitäntäkaavio
+Device connection outlet	Laiteliitäntärasia
 Device data of {} without symbol or panel item	Laitteen {} laitetiedot ilman symbolia tai asennusosaa
 Device description file	Laitekuvaustiedosto
 Device group {} defined twice	Laiteryhmä {} määritetty kahdesti
@@ -578,9 +587,10 @@ Does not parse as JSON: {}	Ei ole kelvollista JSONia: {}
 Door (front view)	Ovi (etunäkymä)
 Door and walls	Ovi ja seinät
 Door handle and document holder	Oven kahva ja piirustustasku
+Door intercom	Ovipuhelin
 Door leaf {}	Ovilehti {}
 Door leaf {} (front view)	Ovilehti {} (etunäkymä)
-Double socket outlet with PE	Kaksoispistorasia suojakoskettimella
+Double socket outlet with PE	Maadoitettu 2-osainen pistorasia
 Downstream	Jälkeinen
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
@@ -624,6 +634,7 @@ Electronic (LSI)	Elektroninen (LSI)
 Elektroplanung project (.epr)	Elektroplanung-projekti (.epr)
 Element	Elementti
 Embedded document: attached to this page in the PDF export	Upotettu dokumentti: liitetään tähän sivuun PDF-viennissä
+Emergency light	Turvavalaisin
 Emergency lighting, {} ({}): {} lx at the darkest point, asked for {}: {}	Turvavalaistus, {} ({}): {} lx tummimmassa pisteessä, vaadittu {}: {}
 Emergency operation: no light	Hätäkäyttö: ei valoa
 Emergency operation: {} lx at the darkest point, {}	Hätäkäyttö: {} lx tummimmassa pisteessä, {}
@@ -659,7 +670,7 @@ End treatment	Pään käsittely
 Energy	Energia
 Energy limitation class	Energianrajoitusluokka
 Energy meter	Energiamittari
-Energy meter (single-line)	Energiamittari (yksiviivainen)
+Energy meter (single-line)	Energiamittari (yksiviivakaavio)
 Energy meter 3-phase	Energiamittari 3-vaiheinen
 Energy meter 3-phase, transformer-operated	Energiamittari 3-vaiheinen, virtamuuntajamittaus
 Energy meter, transformer-operated	Energiamittari, virtamuuntajamittaus
@@ -742,6 +753,7 @@ Floor area	Lattiapinta-ala
 Floor-standing baying system	Lattialle asennettava rivitettävä järjestelmä
 Flow	Virtaus
 Flow control valve, adjustable	Kuristusventtiili, säädettävä
+Flow meter	Virtausmittari
 Flow rate	Tilavuusvirta
 Flow sensor	Virtausanturi
 Flow switch NC	Virtauskytkin, avautuva
@@ -790,7 +802,7 @@ Furniture stands between the floor and the ceiling at {} mm	Kaluste seisoo latti
 Further placement of	Lisäsijoitus toiminnolle
 Further reference designations	Muut viitetunnukset
 Fuse (NFPA)	Sulake (NFPA)
-Fuse (single-line)	Sulake (yksinapainen esitys)
+Fuse (single-line)	Sulake (yksiviivakaavio)
 Fuse 2-pole	Sulake, 2-napainen
 Fuse 3-pole	Sulake 3-napainen
 Fuse F (JIS)	Sulake F (JIS)
@@ -808,6 +820,7 @@ Fuse size	Sulakekoko
 Fuse switch 1-pole	Sulakekytkin, 1-napainen
 Fuse switch 2-pole	Sulakekytkin, 2-napainen
 Fuse switch 3-pole	Sulakekytkin, 3-napainen
+Fuse switch-disconnector (single-line)	Varokekytkin (yksiviivakaavio)
 Fuse switch-disconnector 1-pole	Sulakekuormanerotin, 1-napainen
 Fuse switch-disconnector 2-pole	Sulakekuormanerotin, 2-napainen
 Fuse switch-disconnector 3-pole	Sulakekuormanerotin, 3-napainen
@@ -871,6 +884,7 @@ Heat exchanger	Lämmönvaihdin
 Heater	Lämmitin
 Heating (W)	Lämmitys (W)
 Heating element	Lämmitysvastus
+Heating element (installation)	Lämmitysvastus / sähkölämmitin (asennus)
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Height of the room	Tilan korkeus
@@ -914,6 +928,7 @@ Hour meter	Käyttötuntimittari
 House connection box	Liittymiskaappi
 Housing colour	Kotelon väri
 Housing material	Kotelon materiaali
+Hybrid inverter (PV, battery, AC)	Hybridi-invertteri (PV, akku, AC)
 Hydraulic motor	Hydraulimoottori
 Hydraulic oil	Hydrauliöljy
 Hydraulic power unit	Hydraulikoneikko
@@ -982,6 +997,7 @@ Insulation class	Eristysluokka
 Integer	Kokonaisluku
 Integrated EMC filter	Integroitu EMC-suodatin
 Intermediate relay coil KA (GB)	Apureleen kela KA (GB)
+Intermediate switch (installation)	Ristikytkin (asennus)
 Intermediate switch, manually operated	Ristikytkin, käsiohjattu
 Internal	Sisäinen
 Internal target	Sisäinen kohde
@@ -998,6 +1014,7 @@ Invalid feedback: {}	Virheellinen palaute: {}
 Invalid hole {}	Virheellinen reikä {}
 Invalid length {}	Virheellinen pituus {}
 Invalid property key: {}	Virheellinen ominaisuusavain: {}
+Inverter (single-line)	Invertteri (yksiviivakaavio)
 Inverter / charger	Invertteri / laturi
 Inverter DC/AC	Vaihtosuuntaaja DC/AC
 Inverter, DC/DC converter, charge controller	Vaihtosuuntaaja, DC/DC-muunnin, lataussäädin
@@ -1091,6 +1108,7 @@ Low voltage main distribution	Pienjännitepääkeskus
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Pienjännitekojeistot: mitoituskuormituskerroin, lämpeneminen, dokumentaatio
 Lowest insulation resistance of the mains (MΩ)	Verkon pienin eristysresistanssi (MΩ)
 Lubricant	Voiteluaine
+Lubricator (oiler)	Voitelulaite (öljysumutin)
 Luminaire	Valaisin
 Luminaire, fluorescent	Loistevalaisin
 Luminous flux (lm)	Valovirta (lm)
@@ -1203,7 +1221,7 @@ Motion detector	Liiketunnistin
 Motion {} of the simulation: no device {} in the circuit	Simulaation liike {}: virtapiirissä ei ole laitetta {}
 Motion {} of the simulation: nothing moves it	Simulaation liike {}: mikään ei liikuta sitä
 Motor (NFPA)	Moottori (NFPA)
-Motor (single-line)	Moottori (yksinapainen esitys)
+Motor (single-line)	Moottori (yksiviivakaavio)
 Motor 1-phase	Moottori 1-vaiheinen
 Motor 1-phase with auxiliary winding	Moottori, 1-vaiheinen, apukäämillä
 Motor 1-phase, 2 terminals	Moottori, 1-vaiheinen, 2 liitintä
@@ -1222,7 +1240,7 @@ Motor data	Moottorin tiedot
 Motor operator of a circuit breaker	Katkaisijan moottoriohjain
 Motor protection	Moottorinsuoja
 Motor protection (class 10)	Moottorinsuoja (luokka 10)
-Motor protection switch (single-line)	Moottorinsuojakatkaisija (yksinapainen)
+Motor protection switch (single-line)	Moottorinsuojakatkaisija (yksiviivakaavio)
 Motor protection switch 1-pole	Moottorinsuojakatkaisija, 1-napainen
 Motor protection switch 2-pole	Moottorinsuojakatkaisija, 2-napainen
 Motor running	Moottori käy
@@ -1230,6 +1248,7 @@ Motor starter direct on line	Moottorin suorakäynnistys
 Motor starter reversing	Moottorin suunnanvaihto
 Motor starter star-delta	Moottorin tähti-kolmiokäynnistys
 Motor, electronically commutated (brushless DC)	Moottori, elektronisesti kommutoitu (harjaton DC)
+Motor-operated valve	Moottoriventtiili
 Motors	Moottorit
 Motors / Loads	Moottorit / kuormat
 Motors and drives	Moottorit ja käytöt
@@ -1438,7 +1457,7 @@ Overload capacity	Ylikuormitettavuus
 Overload contact NC (NFPA)	Ylikuormakosketin, avautuva (NFPA)
 Overload heater (NFPA)	Ylikuormituslämmitin (NFPA)
 Overload relay	Ylikuormitusrele
-Overload relay (single-line)	Ylikuormarele (yksinapainen)
+Overload relay (single-line)	Ylikuormarele (yksiviivakaavio)
 Overload relay 1-pole, thermal and magnetic	Ylikuormarele, 1-napainen, terminen ja magneettinen
 Overload relay 2-pole, thermal and magnetic	Ylikuormarele, 2-napainen, terminen ja magneettinen
 Overload relay 3-pole, thermal and magnetic	Ylikuormarele, 3-napainen, terminen ja magneettinen
@@ -1490,7 +1509,9 @@ PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	PLC-muuttujat P
 PLC variables for Schneider Control Expert (XSY)	PLC-muuttujat Schneider Control Expertille (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-suunnitteluosaluettelo (JSON)
-PV strings	Aurinkopaneelien merkkijonot
+PV generator	Aurinkosähkögeneraattori (PV)
+PV generator (single-line)	Aurinkosähkögeneraattori (yksiviivakaavio)
+PV strings	Aurinkopaneeliketjut
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
@@ -1568,6 +1589,7 @@ Pin connection diagram	Pistoliittimen liitäntäkaavio
 Pin side (male)	Nastapuoli (uros)
 Pin terminal	Tappikaapelikenkä
 Pipe	Putkisto
+Pipe connection (in / out)	Putkiliitäntä (tulo / lähtö)
 Piston diameter	Männän halkaisija
 Piston rod diameter	Männänvarren halkaisija
 Planned	Suunniteltu
@@ -1729,6 +1751,7 @@ Pushbutton NO	Painike sulkeutuva
 Pyramid roof	Telttakatto
 QR code	QR-koodi
 Qty	Määrä
+Quick coupling (outlet)	Pikaliitin (lähtö)
 RCD {} mA	Vikavirtasuoja {} mA
 Radian	Radiaani
 Radiation	Säteily
@@ -1753,6 +1776,7 @@ Rated speed	Mitoituspyörimisnopeus
 Rated torque	Mitoitusvääntömomentti
 Reached	Saavutettu
 Reception	Vastaanotto
+Recessed light	Uppovalaisin
 Rectangular punch	Suorakulmainen lävistin
 Rectifier	Tasasuuntaaja
 Rectifier / inverter AC/DC, bidirectional	Tasa- / vaihtosuuntaaja AC/DC, kaksisuuntainen
@@ -1939,6 +1963,7 @@ Sensor, measuring transducer	Anturi, mittausmuunnin
 Sensors	Anturit
 Sequential (1, 2, 3 …)	Juokseva (1, 2, 3 …)
 Serial number	Sarjanumero
+Series switch (installation)	Kruunukytkin (asennus)
 Service unit	Huoltoyksikkö
 Service unit (filter, regulator, lubricator)	Huoltoyksikkö (suodatin, säädin, voitelulaite)
 Setpoint	Asetusarvo
@@ -2011,10 +2036,14 @@ Smoke alarm	Palovaroitin
 Smoke detector	Savuilmaisin
 Socket outlet	Pistorasia
 Socket outlet three-phase	Pistorasia kolmivaiheinen
+Socket outlet with PE	Maadoitettu pistorasia
+Socket outlet with switch	Kytkimellä varustettu pistorasia
+Socket outlet, splash-proof	Roiskesuojattu pistorasia (IP44)
 Socket outlets and power	Pistorasiat ja voima
 Socket side (female)	Holkkipuoli (naaras)
 Soft starter	Pehmokäynnistin
 Solar charge controller	Aurinkolatausohjain
+Solar charge controller (MPPT)	Aurinkopaneelin lataussäädin (MPPT)
 Solenoid	Solenoidi
 Solenoid (NFPA)	Solenoidi (NFPA)
 Solenoid actuator	Nostomagneetti
@@ -2032,6 +2061,7 @@ Spare part	Varaosa
 Spare terminal	Varariviliitin
 Speed	Pyörimisnopeus
 Spiral	Kierreportaat
+Spotlight	Kohdevalaisin
 Square centimetre	Neliösenttimetri
 Square metre	Neliömetri
 Square millimetre	Neliömillimetri
@@ -2113,7 +2143,7 @@ Surge suppressor	Ylijännitesuoja
 Surroundings (lx)	Ympäristö (lx)
 Swing frame {}	Kääntökehys {}
 Switch, 1-pole (installation)	Kytkin, 1-napainen (asennus)
-Switch-disconnector (single-line)	Kuormanerotin (yksinapainen)
+Switch-disconnector (single-line)	Kuormanerotin (yksiviivakaavio)
 Switch-disconnector 1-pole	Kuormanerotin, 1-napainen
 Switch-disconnector 1-pole, automatic tripping	Kuormanerotin, 1-napainen, automaattinen laukaisu
 Switch-disconnector 1-pole, rotary operated	Kuormanerotin, 1-napainen, kiertokäyttöinen
@@ -2168,6 +2198,8 @@ Terminal strip data of {} without terminals	Riviliitinriman {} tiedot ilman rivi
 Terminal strip overview	Riviliitinrimojen yleiskatsaus
 Terminal strip {}	Riviliitinrima {}
 Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
+Terminal with four connection points	4-liitäntäinen riviliitin
+Terminal with four connection points, square (CH)	4-liitäntäinen riviliitin, neliö (CH)
 Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
@@ -2379,7 +2411,7 @@ Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen
 Touch sensor, 3-wire	Kosketusanturi, 3-johtiminen
 Trade	Ala
 Transformation ratio	Muuntosuhde
-Transformer (single-line)	Muuntaja (yksinapainen esitys)
+Transformer (single-line)	Muuntaja (yksiviivakaavio)
 Transformer 1	Muuntaja 1
 Transformer 1-phase with screen	Muuntaja, 1-vaiheinen, suojavarjostimella
 Transformer 1-phase, centre tap	Muuntaja, 1-vaiheinen, keskiulosotto
@@ -2403,6 +2435,7 @@ Translation dictionary (CSV)	Käännössanasto (CSV)
 Translucent roller blind	Läpikuultava rullaverho
 Triac	Triac
 Trip class	Laukaisuluokka
+Triple socket outlet with PE	Maadoitettu 3-osainen pistorasia
 Tripping characteristic	Laukaisuominaiskäyrä
 Trunking	Johtokouru
 Tube	Putki (letku)
@@ -2466,6 +2499,7 @@ User symbols	Käyttäjän symbolit
 Utilisation (%)	Käyttöaste (%)
 Utilization category	Käyttöluokka
 Vacuum	Alipaine
+Valve actuator (open / close)	Venttiilin toimilaite (auki / kiinni)
 Valve function	Venttiilitoiminto
 Valve terminal	Venttiiliterminaali
 Valve, solenoid valve	Venttiili, magneettiventtiili
@@ -2492,6 +2526,7 @@ Voltage range	Jännitealue
 Voltage type	Jännitelaji
 Voltmeter	Jännitemittari
 Voltmeter, differential	Jännitemittari, erojännite
+Wall light	Seinävalaisin
 Wall {}	Seinä {}
 Wall {} is not at a right angle	Seinä {} ei ole suorassa kulmassa
 Wall {} is shorter than {} mm	Seinä {} on lyhyempi kuin {} mm
@@ -2528,6 +2563,7 @@ Which reference continues a wire on the other sheet: {} pairs of references were
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
 Width (mm)	Leveys (mm)
 Winding connection	Käämityksen kytkentä
+Window or door contact	Ikkuna- tai ovikosketin
 Wire assigned to unknown cable {}	Johto määritetty tuntemattomaan kaapeliin {}
 Wire colour GNYE is reserved for protective conductors ({})	Johtoväri GNYE on varattu suojajohtimille ({})
 Wire colours and cross-sections	Johtovärit ja poikkipinta-alat
@@ -2815,9 +2851,9 @@ yellow	keltainen
 {} {}: bends closer than the bend radius ({} mm)	{} {}: taivutukset tiukempia kuin taivutussäde ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: ohjauspisteet eivät jätä tilaa taipua säteellä {} mm. Se reititetään ilman ohjauspisteitään; siirrä niitä kauemmas toisistaan.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: yhdistetty yksinapaisessa kaaviossa mutta ei piirikaaviossa
-{}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-seurain {}: sen merkkijonojen jännitteet eroavat ({} V ja {} V)
-{}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-seurain {}: merkkijonot antavat {} A, enemmän kuin sen käyttämät {} A (teho rajoittuu)
-{}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-seurain {}: merkkijonojen oikosulkuvirta on {} A, enemmän kuin sen kestämät {} A
+{}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-seurain {}: paneeliketjujen jännitteet eroavat ({} V ja {} V)
+{}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-seurain {}: paneeliketjut antavat {} A, enemmän kuin sen käyttämät {} A (teho rajoittuu)
+{}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-seurain {}: paneeliketjujen oikosulkuvirta on {} A, enemmän kuin sen kestämät {} A
 {}, {} m apart	{}, {} m välein
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} vuotta on alle 3 vuotta
 {}: PV array {} covers a roof window	{}: aurinkopaneelikenttä {} peittää kattoikkunan
@@ -2920,13 +2956,13 @@ yellow	keltainen
 {}: slot {} of rack {} is used by {} and {}	{0}: telineen {2} korttipaikkaa {1} käyttävät {3} ja {4}
 {}: solenoid coil not linked to a valve	{}: magneettikelaa ei ole linkitetty venttiiliin
 {}: solenoid valve without linked solenoid coil (Fluid and process › Synchronize)	{}: magneettiventtiili ilman linkitettyä magneettikelaa (Fluidi ja prosessi › Synkronoi)
-{}: string {} of PV array {} drops to {} V at {} °C, below the MPP range of {} ({} - {} V)	{0}: aurinkopaneelikentän {2} merkkijono {1} laskee {4} °C:ssa {3} V:iin, alle laitteen {5} MPP-alueen ({6} - {7} V)
-{}: string {} of PV array {} is connected to no inverter	{0}: aurinkopaneelikentän {2} merkkijonoa {1} ei ole kytketty mihinkään vaihtosuuntaajaan
-{}: string {} of PV array {} reaches {} V at maximum power at {} °C, above the MPP range of {} ({} - {} V)	{0}: aurinkopaneelikentän {2} merkkijono {1} saavuttaa maksimiteholla {4} °C:ssa {3} V, yli laitteen {5} MPP-alueen ({6} - {7} V)
-{}: string {} of PV array {} reaches {} V at {} °C, more than the {} V system voltage of its modules	{0}: aurinkopaneelikentän {2} merkkijono {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin sen moduulien {5} V järjestelmäjännite
-{}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: aurinkopaneelikentän {2} merkkijono {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin laitteen {6} kestämät {5} V
-{}: string {} of PV array {}: {} has only {} MPP trackers	{0}: aurinkopaneelikentän {2} merkkijono {1}: laitteessa {3} on vain {4} MPP-seurainta
-{}: string {} of PV array {}: {} is no device with PV input data	{0}: aurinkopaneelikentän {2} merkkijono {1}: {3} ei ole laite, jolla on aurinkosähkötulon tiedot
+{}: string {} of PV array {} drops to {} V at {} °C, below the MPP range of {} ({} - {} V)	{0}: aurinkopaneelikentän {2} paneeliketju {1} laskee {4} °C:ssa {3} V:iin, alle laitteen {5} MPP-alueen ({6} - {7} V)
+{}: string {} of PV array {} is connected to no inverter	{0}: aurinkopaneelikentän {2} paneeliketjua {1} ei ole kytketty mihinkään vaihtosuuntaajaan
+{}: string {} of PV array {} reaches {} V at maximum power at {} °C, above the MPP range of {} ({} - {} V)	{0}: aurinkopaneelikentän {2} paneeliketju {1} saavuttaa maksimiteholla {4} °C:ssa {3} V, yli laitteen {5} MPP-alueen ({6} - {7} V)
+{}: string {} of PV array {} reaches {} V at {} °C, more than the {} V system voltage of its modules	{0}: aurinkopaneelikentän {2} paneeliketju {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin sen moduulien {5} V järjestelmäjännite
+{}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: aurinkopaneelikentän {2} paneeliketju {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin laitteen {6} kestämät {5} V
+{}: string {} of PV array {}: {} has only {} MPP trackers	{0}: aurinkopaneelikentän {2} paneeliketju {1}: laitteessa {3} on vain {4} MPP-seurainta
+{}: string {} of PV array {}: {} is no device with PV input data	{0}: aurinkopaneelikentän {2} paneeliketju {1}: {3} ei ole laite, jolla on aurinkosähkötulon tiedot
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: sen vapaa reuna osuisi kaapin sivuun
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: {} sen takapuolella osuisi kaapin sivuun
 {}: symbol {} draws no main function; exchange the symbol first	{}: symboli {} ei esitä päätoimintoa; vaihda ensin symboli
@@ -2969,7 +3005,7 @@ yellow	keltainen
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parit, joiden läpi virta kulkee, eivät sovi sen funktiomäärittelyn liitäntäpisteisiin, laskelmat päättyvät siihen
 {}: the representation type {} is not active in this project	{}: esitystyyppi {} ei ole käytössä tässä projektissa
 {}: the station has no port {}	{}: asemalla ei ole porttia {}
-{}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} merkkijonot kytkevät {} moduulia, kentässä on {}
+{}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} paneeliketjut kytkevät {} moduulia, kentässä on {}
 {}: the symbol is the function of further placements	{}: symboli on lisäsijoitusten toiminto
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} on {} mm paksu, {} ottaa enintään {} mm
@@ -3006,7 +3042,7 @@ yellow	keltainen
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} päästää läpi {} A²s virralla {} kA, kiskojärjestelmä {} kestää {} A²s
 {}: {} lies in a restricted placing area of the {}	{0}: {1} on sijoittelulta kielletyllä alueella kohteessa {2}
 {}: {} lx, {}	{}: {} lx, {}
-{}: {} modules of PV array {} are not connected to a string	{0}: aurinkopaneelikentän {2} {1} moduulia ei ole kytketty merkkijonoon
+{}: {} modules of PV array {} are not connected to a string	{0}: aurinkopaneelikentän {2} {1} moduulia ei ole kytketty paneeliketjuun
 {}: {} modules, the head has {} slots	{}: {} moduulia, pääyksikössä on {} korttipaikkaa
 {}: {} of {} mm is longer than the stock length of {} mm and has to be joined	{}: {} ({} mm) on pidempi kuin varastopituus {} mm ja se on jatkettava
 {}: {} of {} mm is shorter than {} mm and hard to cut	{}: {} ({} mm) on lyhyempi kuin {} mm ja vaikea katkaista
