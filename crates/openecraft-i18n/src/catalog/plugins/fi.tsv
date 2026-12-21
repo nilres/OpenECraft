@@ -859,7 +859,6 @@ Invalid mounting parent	Virheellinen ylempi asennuskohde
 Invalid path area: {}	Virheellinen virtatiealue: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
 Invalid report definition: {}	Virheellinen raporttimääritys: {}
-Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
 Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 Invalid view definition: {}	Virheellinen näkymämääritys: {}
@@ -1916,7 +1915,6 @@ Segment id	Osuuden ID
 Segment id (empty: all segments)	Osuuden ID (tyhjä: kaikki osuudet)
 Segment id, e.g. S1	Osuuden ID, esim. S1
 Segment path, e.g. Plant/Area 1	Segmentin polku, esim. Plant/Area 1
-Segment {} already exists	Segmentti {} on jo olemassa
 Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilkuilla erotettuina
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän

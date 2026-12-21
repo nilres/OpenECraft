@@ -48,7 +48,7 @@ fn planned_devices_are_compared_with_the_schematic() {
     assert_eq!(r[0].tag, existing);
     assert_eq!(r[0].state, State::PartDiffers);
     assert_eq!(r[1].state, State::Planned);
-    let issues = issues(&prj, &idx);
+    let issues = issues(&prj, &idx, 3);
     assert!(issues.iter().any(|i| i.severity == Severity::Warning));
     assert!(issues.iter().any(|i| i.severity == Severity::Error), "planned twice");
     assert!(issues.iter().any(|i| i.severity == Severity::Info));
@@ -202,4 +202,65 @@ fn a_refined_planned_device_needs_the_newest_file_format() {
     (d.id, d.refined) = (7, 8);
     // The builds before would drop the link: a renamed device would be generated again.
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+}
+
+#[test]
+fn planning_objects_go_below_a_segment_or_a_container_at_a_level() {
+    let mut prj = demo_project();
+    let plant = create_object(&mut prj, PlanningKind::Segment, 0, 0, "Plant", 0).unwrap();
+    let pump = create_object(&mut prj, PlanningKind::Function, plant, 0, "-M1", 1).unwrap();
+    let skid = create_object(&mut prj, PlanningKind::Container, plant, 0, "-U1", 1).unwrap();
+    let flow = create_object(&mut prj, PlanningKind::Loop, plant, skid, "FIC1", 2).unwrap();
+    let s = segment(&prj, plant).unwrap();
+    let d = |id: u64| s.devices.iter().find(|d| d.id == id).unwrap();
+    assert_eq!((d(pump).object, d(pump).parent, d(pump).level), (PlanningKind::Function, 0, 1));
+    assert_eq!((d(flow).object, d(flow).parent, d(flow).level), (PlanningKind::Loop, skid, 2));
+    assert!(create_object(&mut prj, PlanningKind::Function, plant, pump, "-M2", 1).is_err(), "a function is no parent");
+    assert!(create_object(&mut prj, PlanningKind::Segment, plant, skid, "Area", 0).is_err(), "a segment is not in a container");
+    assert!(create_object(&mut prj, PlanningKind::Function, plant, 0, "-M1", 0).is_err(), "planned twice");
+    assert!(prj.object_ids().contains(&flow));
+    assert!(prj.preplanning.newest_format());
+
+    let idx = Index::build(&prj);
+    let too_deep = |most: usize| issues(&prj, &idx, most).iter().filter(|i| i.severity == Severity::Warning && i.message().contains("FIC1")).count();
+    assert_eq!(too_deep(3), 0, "level 2 is within the default 3");
+    assert_eq!(too_deep(1), 1);
+}
+
+#[test]
+fn templates_and_imports_keep_the_kind_and_level_but_no_container() {
+    let mut prj = demo_project();
+    let a = add_segment(&mut prj, 0, "A");
+    let b = add_segment(&mut prj, 0, "B");
+    let skid = create_object(&mut prj, PlanningKind::Container, a, 0, "-U1", 1).unwrap();
+    create_object(&mut prj, PlanningKind::Loop, a, skid, "FIC1", 2).unwrap();
+    let rows = sheet(&prj);
+    import_rows(&mut prj, &rows).unwrap();
+    let kept = segment(&prj, a).unwrap().devices[1].clone();
+    assert_eq!((kept.object, kept.parent, kept.level), (PlanningKind::Loop, skid, 2), "the exchange keeps what it does not hold");
+    save_template(&mut prj, a, "Skid").unwrap();
+    apply_template(&mut prj, b, "Skid").unwrap();
+    let copy = segment(&prj, b).unwrap().devices[1].clone();
+    assert_eq!((copy.object, copy.parent, copy.level), (PlanningKind::Loop, 0, 2));
+}
+
+#[test]
+fn a_parent_without_an_id_is_a_container_or_refused() {
+    let mut prj = demo_project();
+    let a = add_segment(&mut prj, 0, "A");
+    let b = add_segment(&mut prj, 0, "B");
+    // A planned device of `plan_device` or the import has no id: it is no parent either.
+    segment_mut(&mut prj, a).unwrap().devices.push(device("-M1", 1.0));
+    assert!(container_id(&mut prj, a, "-M1").is_err(), "a function is no parent");
+    assert!(container_id(&mut prj, a, "-NONE").is_err());
+    create_object(&mut prj, PlanningKind::Container, a, 0, "-U1", 0).unwrap();
+    save_template(&mut prj, a, "Skid").unwrap();
+    apply_template(&mut prj, b, "Skid").unwrap();
+    // The copy of the container has no id until it becomes a parent.
+    let skid = container_id(&mut prj, b, "-U1").unwrap();
+    assert_ne!(skid, 0);
+    assert_eq!(container_id(&mut prj, b, "-U1"), Ok(skid));
+    let flow = create_object(&mut prj, PlanningKind::Loop, b, skid, "FIC1", 1).unwrap();
+    assert_eq!(segment(&prj, b).unwrap().devices.iter().find(|d| d.id == flow).unwrap().parent, skid);
+    assert!(prj.object_ids().contains(&skid));
 }

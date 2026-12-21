@@ -476,7 +476,19 @@ impl Session {
         self.keep_original(&path)?;
         // Another file than the one it was read from: the project is this session's there.
         let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
-        let saved = self.write_to(path, synced)?;
+        // Saved as another file: a project of its own, with an ID of its own (that of a
+        // project folder saved over); a project without an ID gets one with its first file.
+        let before = self.project()?.info.id.clone();
+        let renew = if self.path.is_some() { new } else { before.is_empty() };
+        if renew {
+            self.take_project_id(layout::id_at(&path));
+        }
+        let id = self.project()?.info.id.clone();
+        let synced = synced.map(|mut prj| {
+            prj.info.id = id;
+            prj
+        });
+        let saved = self.write_to(path, synced).inspect_err(|_| self.take_project_id(before.clone()))?;
         if new {
             self.raise = None;
         }
@@ -706,8 +718,29 @@ impl Session {
             self.keep_older(&path)?;
         }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
+        self.take_project_id(id.clone());
         self.work_on_copy();
         Ok(id)
+    }
+
+    /// The project takes the project ID `id`, the base of the GUIDs of its objects in
+    /// exchange files: no step of its own, nor a change to save.
+    fn take_project_id(&mut self, id: String) {
+        let Some(prj) = self.project.as_mut() else { return };
+        if prj.info.id == id {
+            return;
+        }
+        prj.info.id.clone_from(&id);
+        if let Some(h) = &mut self.history {
+            h.rebase(prj, |p| {
+                let mut p = p.clone();
+                p.info.id.clone_from(&id);
+                p
+            });
+        }
+        if let Some(saved) = self.saved.as_mut() {
+            saved.info.id = id;
+        }
     }
 
     /// The copy keeps the project ID of its original: it is no longer told as a copy.

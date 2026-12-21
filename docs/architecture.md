@@ -28,7 +28,7 @@ openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, 
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
 openecraft-shell, openecraft-core, openecraft-ui ─► openecraft-canvas (page editor, panel views) ─┘
 openecraft-session ─► openecraft-remote (project server link, start-up projects) ─► openecraft-panes (panes, dialogs and tools outside App) ─► editor
-openecraft-auth (parts) ─► parts-server (parts, i18n), project-server (core, parts)
+openecraft-auth (parts) ─► parts-server (core, parts, i18n), project-server (core, parts)
 openecraft-web (parts, i18n; the servers' web pages) ─► parts-server, project-server
 openecraft-api, openecraft-i18n ─► openecraft-site (the pages the build of the website writes) ─► website (its build and tests)
 openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for agents, MCP) ─► editor, cli

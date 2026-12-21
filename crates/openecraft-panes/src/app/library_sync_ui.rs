@@ -34,6 +34,8 @@ pub struct SyncDialog {
     chosen: BTreeMap<String, bool>,
     /// The writes of the project the plan was made for.
     made: (u64, u64),
+    /// The take updates the placements of the 3D macros it changes too.
+    pub update_placements: bool,
     /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
     pub shown: Option<(String, Option<Vec<Field>>)>,
 }
@@ -54,7 +56,7 @@ impl SyncDialog {
     fn planned(fs: Fs, folder: Option<PathBuf>, source: PathBuf, ours: Side, theirs: Side, session: &Session) -> SyncDialog {
         let plan = library_sync::plan(&ours, &theirs);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
         dialog
@@ -117,7 +119,11 @@ impl SyncDialog {
     /// The project with the chosen rows taken and the notes for the save that writes it; none:
     /// nothing chosen.
     pub fn take(&self, prj: &Project) -> Result<Option<(Project, Vec<Synced>)>, String> {
-        library_sync::apply(prj, &self.ours, &self.theirs, &self.plan, |r| self.is_chosen(r))
+        let mut taken = library_sync::apply(prj, &self.ours, &self.theirs, &self.plan, |r| self.is_chosen(r))?;
+        if let (Some((next, _)), true) = (&mut taken, self.update_placements) {
+            openecraft_api::builtin::library::panel_macro_placements(prj, next, true);
+        }
+        Ok(taken)
     }
 
     /// Takes the chosen rows into the session's project as one undo step `sync_library`, the
@@ -127,7 +133,9 @@ impl SyncDialog {
     pub fn apply(&mut self, session: &mut Session) -> Result<usize, String> {
         if writes(session) != self.made || folder_of(session) != self.folder {
             let chosen = std::mem::take(&mut self.chosen);
+            let update_placements = self.update_placements;
             *self = SyncDialog::read(self.fs.clone(), session, &self.source.clone())?;
+            self.update_placements = update_placements;
             for (name, c) in chosen {
                 self.choose(&name, c);
             }
@@ -349,6 +357,7 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
             action = Some(Action::Apply);
         }
         ui.weak(tr_fmt!("{} of {} items chosen", n, d.rows().count()));
+        ui.checkbox(&mut d.update_placements, tr("Update placed 3D macros")).on_hover_text(tr("The assemblies inserted from a 3D macro the sync changes take its new items, in the same undo step"));
         if ui.button(tr("Proposal")).on_hover_text(tr("Sets every choice back to what the sync proposes")).clicked() {
             d.reset();
         }

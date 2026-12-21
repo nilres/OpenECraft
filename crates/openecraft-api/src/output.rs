@@ -294,16 +294,37 @@ pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
 }
 
+/// Most changes and ops a [`preview_batch`] lists one by one; beyond it the answer has their counts only.
+pub const PREVIEW_LIMIT: usize = 1000;
+
 /// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
-/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`)
+/// and the typed ops of the step the batch would record (`ops`, as the operation journal writes them). Beyond
+/// [`PREVIEW_LIMIT`] changes or ops the list is left out (`changes_limited`, `ops_limited`) and only the counts are kept.
 pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
     let mut copy = prj.clone();
     let mut history = openecraft_core::history::History::new(&copy);
     let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
     let mut out = batch_json(results);
     out["dry_run"] = json!(true);
-    out["changes"] = changes_json(prj, &copy);
+    let mut changes = changes_json(prj, &copy);
+    let limited = changes["changes"].as_array().is_some_and(|l| l.len() > PREVIEW_LIMIT);
+    if limited {
+        changes["changes"] = json!([]);
+    }
+    out["changes"] = changes;
+    out["changes_limited"] = json!(limited);
+    let ops = history.next_undo().map_or(&[][..], |t| t.ops.as_slice());
+    out["op_count"] = json!(ops.len());
+    out["ops"] = if ops.len() > PREVIEW_LIMIT { json!([]) } else { ops_json(ops) };
+    out["ops_limited"] = json!(ops.len() > PREVIEW_LIMIT);
     Ok(out)
+}
+
+/// `ops` as the lines of the operation journal write them (`engine::journal::LineOp`): typed ops with their values,
+/// whole fields by their names.
+pub fn ops_json(ops: &[openecraft_core::engine::Op]) -> Value {
+    Value::Array(ops.iter().map(|op| serde_json::to_value(openecraft_core::engine::journal::LineOp::of(op)).unwrap_or(Value::Null)).collect())
 }
 
 /// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.

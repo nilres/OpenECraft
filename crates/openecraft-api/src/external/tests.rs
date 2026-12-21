@@ -1491,3 +1491,30 @@ fn an_external_plugin_with_a_broken_view_is_refused() {
     assert!(e.contains("viewer") && e.contains("The formula ends too early"), "{e}");
     assert!(p.list().is_empty() && p.views().next().is_none());
 }
+
+#[test]
+fn translators_are_read_from_describe_and_answered_by_translate() {
+    let info = Info { id: "translate".into(), name: Text::Owned("Translate".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "translators": [{ "name": "upper", "title": "Upper case", "help": "Capitals" }] })),
+        Some("translate") => {
+            assert_eq!((req["name"].as_str(), req["source"].as_str(), req["target"].as_str()), (Some("upper"), Some("en"), Some("de")));
+            assert!(req.get("project").is_none(), "only the lines leave the host");
+            let lines: Vec<Value> = req["lines"].as_array().unwrap().iter().map(|l| l.as_str().map_or(Value::Null, |l| l.to_uppercase().into())).collect();
+            Ok(json!({ "translations": lines }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("translate".into())).unwrap();
+    let t = p.translators().next().unwrap();
+    assert_eq!((crate::params::text(&t.title), crate::params::text(&t.help)), ("Upper case", "Capitals"));
+    let mut prj = demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    let missing = openecraft_core::translation::missing(&prj, "de");
+    let c = p.command("machine_translate").unwrap().clone();
+    let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
+    assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
+    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
+}

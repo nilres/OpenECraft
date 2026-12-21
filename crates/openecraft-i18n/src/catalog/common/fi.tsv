@@ -346,6 +346,7 @@ Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 Intersection	Leikkauspiste
+Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
@@ -406,6 +407,7 @@ Location along the segment, 0 … 1	Sijainti osuudella, 0 … 1
 Locked	Lukittu
 Locked by {}	Lukinnut: {}
 Logo	Logo
+Loop	Piiri
 Loop impedance Zs (Ω)	Silmukkaimpedanssi Zs (Ω)
 Luminaires	Valaisimet
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Valaisimet ilman valonjakoa ja ilman valovirtaa pysyvät pimeinä: {}
@@ -795,6 +797,7 @@ Search parts	Hae osia
 Searching…	Haetaan…
 Section	Osio
 Segment	Osuus
+Segment {} already exists	Segmentti {} on jo olemassa
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
 Select a placed symbol	Valitse sijoitettu symboli

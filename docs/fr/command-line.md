@@ -45,7 +45,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
   copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
   `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
-  nouvelle valeurs).
+  nouvelle valeurs), et `ops`, les opérations typées de l'étape d'annulation que le lot
+  enregistrerait, telles que le journal des opérations les écrit (`op_count` les compte). Au-delà
+  de 1 000 modifications ou opérations, une liste est omise et seuls les nombres restent
+  (`changes_limited`, `ops_limited`).
 - **Programmes :** `run_code` exécute un court programme JavaScript, donné avec `--code`, qui
   appelle les commandes sous la forme `oec.<command>(args)` et lit leurs réponses, pour des boucles
   et des décisions sur de nombreux objets : toutes ses modifications forment une seule étape
@@ -720,6 +723,7 @@ plugin le nomme dans sa réponse (`"code"`, voir [plugins](plugins.md#protocole)
 | `out_of_range` | 14 | une valeur hors de sa plage |
 | `needs_upgrade` | 15 | le fichier ou le plugin a été écrit pour une version plus récente |
 | `cancelled` | 16 | arrêté avant d'être terminé : un plugin qui n'a pas répondu à temps, une requête que l'utilisateur de l'éditeur a arrêtée |
+| `conflict` | 17 | la modification produit un message d'un type que le schéma de vérification règle sur empêcher les erreurs (`set_message_type`) |
 
 `OPENECRAFT_LOG` nomme un fichier journal de la ligne de commande et du serveur MCP : il
 reçoit le nom et le code de chaque commande échouée et les paniques (aussi les debug
