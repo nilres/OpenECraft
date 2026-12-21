@@ -473,8 +473,8 @@ A plugin in Rust says it with `.without_project()` after `reg.command(…)` and 
 (`Plugins::set_rights`, a shared project: given by the project server): a missing right, or a step that changes a page
 without `edit_pages` or project data without `edit_project`, is refused with the error kind `refused` and the project
 stays as it was, in the editor, on the command line and in MCP alike. Reading needs no right per function, except
-`export`. Review records and inspection results need `review` or a right to edit, and starting the next revision
-(`start_revision`) needs `release`.
+`export`. Review records and inspection results need `review` or a right to edit, and starting, releasing
+or removing a revision (also with `start_revision`) needs `release`.
 
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
