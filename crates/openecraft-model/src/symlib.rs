@@ -830,7 +830,7 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
         let given = function_kind.or(symbol.function_kind);
         if let (Some(kind), Some(given)) = (symbols::iec_kind(&shipped_key), given) {
             if given.for_points(symbol.pins.iter().map(|p| p.label.as_str())) != kind {
-                return Err(tr_fmt!("{} has the function kind {} in every standard, not {}", shipped_key, format!("{kind:?}"), format!("{given:?}")));
+                return Err(tr_fmt!("{} has the function kind {} in every standard, not {}", shipped_key, tr(kind.title()), tr(given.title())));
             }
         }
         // The kind as its first drawing names it (a 4-pole main switch is written as a 3-pole one).
