@@ -8,6 +8,24 @@ Seiten, Betriebsmittel und ihre Struktur, mitlaufende Querverweise, Bearbeitungs
 
 Allpolige Schaltplanseiten (A3, 10 Spalten / 6 Zeilen, Schriftfeld),
 Deckblatt und erzeugte Berichtsseiten. Seitennavigator mit Umsortieren.
+Ein frei gezeichneter Plotrahmen kann eigene Pfadbereiche festlegen (Spalten und Zeilen
+beliebiger Breite); seine Texte, die Querverweise und die Pfadnummern folgen ihnen.
+Im Reiter des Plotrahmens macht **Pfadbereiche** › **Einzeln festlegen** aus den
+gleichmäßigen Spalten und Zeilen Bereiche, deren Kanten und Größen sich ändern lassen
+und über der Vorschau gezeigt werden; **Gleichmäßig** kehrt zum Raster zurück.
+Die Prüfung *Pfadbereiche der Plotrahmen* (`plot_frame_areas`) warnt vor Bereichen, die
+sich überlappen, außerhalb des Rahmens liegen oder keine Breite oder Höhe haben.
+
+Das eingebaute Deckblatt (Titel, Beschreibung und ein Rahmen mit Firma, Ersteller, Datum,
+Revision und Seitenanzahl) wird wie jede Seite bearbeitet: *Layout des Deckblatts bearbeiten*
+im Reiter *Seitenvorlagen* des Bereichs *Formulare und Rahmen*, angezeigt, solange ein Deckblatt offen ist (Befehl
+`edit_cover_layout`), legt seine Texte und seinen Rahmen als Elemente zum Verschieben, Ändern
+oder Löschen auf die Seite und schaltet das eingebaute Layout für diese Seite aus
+(Seiteneigenschaft *Layout des Deckblatts*); die Texte behalten Sondertexte wie `{company}` als
+Werte und folgen so weiter dem Projekt. Die Kopierschaltfläche einer Zeile des Reiters
+*Seitenvorlagen* macht aus jeder Seitenvorlage, auch einer eingebauten, eine Vorlage des Projekts
+(Befehl `copy_page_template`); eine Kopie des Deckblatts erhält dieselben Elemente, so wird
+ein eigenes Deckblatt der Firma einmal gestaltet und von dort eingefügt.
 
 ## Betriebsmittelorientiertes Arbeiten
 

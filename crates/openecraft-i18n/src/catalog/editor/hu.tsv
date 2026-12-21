@@ -163,6 +163,7 @@ Add task area	Látási feladat területének hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
 Add the missing ones	A hiányzók hozzáadása
 Add to device	Hozzáadás a készülékhez
+Add to the device's parts	Hozzáadás a készülék alkatrészeihez
 Add to the pre-planning	Hozzáadás az előtervezéshez
 Add user	Felhasználó hozzáadása
 Add view	Nézet hozzáadása
@@ -301,7 +302,6 @@ At the origin	Az origóban
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	A betáplálási pontban: Ik3 max {} kA, Ik1 min {} kA
 At the top level	A legfelső szinten
 Attach an enclosure here	Szekrény sorolása ide
-Author	Szerző
 Auto-connect	Automatikus összekötés
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Az automatikus összekötés nem talált szabad csatlakozási pontot a karjaival szemben: rajzolja hozzá a hiányzó vezetékeket, vagy helyezze egy vonalba szabad csatlakozási pontokkal
 Auto-connect selection	Kijelölés automatikus összekötése
@@ -468,6 +468,7 @@ Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
 Choose pages	Oldalak kiválasztása
 Choose the building.	Válassza ki az épületet.
+Choose the symbol to draw instead	Válassza ki a helyette rajzolandó szimbólumot
 Chooses the pages whose structure starts with this	Kiválasztja azokat az oldalakat, amelyek struktúrája ezzel kezdődik
 Circle	Kör
 Circuits of a generic manifold	Általános osztó körei
@@ -784,7 +785,6 @@ Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
-Device box	Eszközdoboz
 Device description (GSDML, ESI)	Eszközleírás (GSDML, ESI)
 Device descriptions	Eszközleírások
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET- (GSDML) és EtherCAT- (ESI) eszközök eszközleírásai
@@ -1067,7 +1067,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV
 Fill	Kitöltés
 Filled	Kitöltött
 Filled arrow	Kitöltött nyíl
-Filter connections…	Összeköttetések szűrése…
 Filter…	Szűrés…
 Find	Keresés
 Find a command	Parancs keresése
@@ -1537,7 +1536,6 @@ Logo on the cover page	Logó a fedlapon
 Longer values are drawn smaller (0 = no limit)	A hosszabb értékek kisebben jelennek meg (0 = nincs korlát)
 Looking for updates…	Frissítések keresése…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Az OpenECraft új verzióját keresi a GitHubon; a Beállítások › Frissítések határozza meg, hogy a háttérben települ-e
-Loop	Kör
 Lower edge	Alsó él
 Lowered	Leengedett
 Lowest fault current	Legkisebb hibaáram
@@ -1970,7 +1968,7 @@ Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
 Opens the downloaded disk image: drag OpenECraft into Applications	Megnyitja a letöltött lemezképet: húzza az OpenECraftot az Alkalmazások mappába
 Opens the page of the release	Megnyitja a kiadás oldalát
-Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
+Opens the print dialog of the system with the pages; in the browser, the browser's	Megnyitja a rendszer nyomtatási párbeszédablakát az oldalakkal; a böngészőben a böngészőét
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
 Operate	Működtetés
@@ -2107,6 +2105,7 @@ Picture of	Kép forrása
 Pie of a circle: centre, start point and end point	Körcikk: középpont, kezdőpont és végpont
 Pin to the top of the list	Rögzítés a lista tetején
 Pin-out	Lábkiosztás
+Pinned at the project's revision	A projekt revíziójához rögzítve
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
 Pipe run {} mm – double-click or Enter to finish	Csővezeték-nyomvonal {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
@@ -2209,7 +2208,6 @@ Print all pages…	Összes oldal nyomtatása…
 Print current page…	Aktuális oldal nyomtatása…
 Printed	Nyomtatott
 Printing and export	Nyomtatás és exportálás
-Printing failed: {}	A nyomtatás sikertelen: {}
 Priority	Prioritás
 Production	Gyártás
 Production wire list and bill of materials	Gyártási vezetéklista és anyagjegyzék
@@ -2375,8 +2373,10 @@ Reopen last project	Utolsó projekt újbóli megnyitása
 Repair {} findings	{} eltérés javítása
 Replace	Csere
 Replace all	Az összes cseréje
+Replace part…	Alkatrész cseréje…
 Replace text	Szöveg cseréje
 Replace with	Csere erre
+Replace {}	{} cseréje
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Lecserélve a projektszerveren lévő változatra: {}. Az Ön változata megmarad a Projektszerver panelen.
 Replaced when the configurator generates again; switch off to keep the page	A konfigurátor következő generálásakor lecserélődik; kapcsolja ki az oldal megtartásához
 Replaced while you held no lock	Lecserélve, amikor nem volt zárolása
@@ -2603,6 +2603,7 @@ Select a file to import it	Válasszon ki egy fájlt az importáláshoz
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Válasszon ki egy funkciódefiníciót. A projektdefiníciók (félkövér) módosíthatók, és a tulajdonságkönyvtárakban tárolódnak.
 Select a macro.	Válasszon egy makrót.
 Select a part. Double click adds it to the device.	Válasszon egy alkatrészt. Dupla kattintással hozzáadja a készülékhez.
+Select a part. Double click puts it in place of {}.	Válasszon egy alkatrészt. Dupla kattintással a(z) {} helyére kerül.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Válasszon ki egy elhelyezési sémát. A séma tulajdonságokat helyez el a szimbólumok mellett; az azt használó szimbólumok frissülnek, ha a séma megváltozik.
 Select a project in the list	Válasszon egy projektet a listából
 Select a report block.	Válasszon egy kimutatásblokkot.
@@ -3091,6 +3092,7 @@ The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	A projekt ellenőrzése egy workerben fut az oldal mellett; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után a helyre mutató üzenetek a projekt következő ellenőrzéséig rejtve maradnak.
+The project keeps its revision of this item: unpin it to take the source's	A projekt megtartja ennek az elemnek a saját revízióját: oldja fel a rögzítést a forrásé átvételéhez
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Az utolsó munkamenet projektjét nem sikerült beolvasni a böngésző fájlrendszeréből. Ott marad, és a következő olyan indításkor jelenik meg újra, amely be tudja olvasni; töltse le, amit addig rajzol.
 The project of the last session is now kept in the browser's file system.	Az utolsó munkamenet projektje mostantól a böngésző fájlrendszerében van.
 The project server does not answer: changes are not saved on it until the connection is back	A projektkiszolgáló nem válaszol: a módosítások nem kerülnek oda mentésre, amíg a kapcsolat helyre nem áll
@@ -3741,6 +3743,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} vezeték
 {} of {} wires assigned to cores of {}	{0} / {1} vezeték hozzárendelve a(z) {2} ereihez
 {} of {} wires numbered	{} / {} vezeték számozva
+{} on generated pages were left as they are	{} a generált oldalakon változatlan maradt
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} options switched	{} opció átkapcsolva

@@ -35,6 +35,11 @@
 //! | GET | `/api/v1/projects/{name}/inspection?lang=de` | [`InspectionSheet`] (the inspection and test report as saved, without opening the project) |
 //! | PUT | `/api/v1/projects/{name}/inspection?lang=de` | [`InspectionUpdate`] → [`InspectionSheet`] (results of one circuit or source or the data of the report, without a lock; [`ProjectRight::Review`] or an editing right) |
 //! | GET | `/api/v1/projects/{name}/inspection.xlsx?lang=de` | the report as an Excel workbook |
+//! | PUT | `/api/v1/projects/{name}/folder` | [`ProjectMove`] → [`FolderList`] (moves the project to a folder; [`ProjectRight::EditProject`]) |
+//! | GET | `/api/v1/folders` | [`FolderList`] (the folders of the server, [`folders`]) |
+//! | POST | `/api/v1/folders` | [`FolderRequest`] → [`FolderList`] (creates a folder; [`ProjectRight::Create`] on the server) |
+//! | POST | `/api/v1/folders/rename` | [`FolderRename`] → [`FolderList`] (renames or moves a folder with what it holds) |
+//! | POST | `/api/v1/folders/delete` | [`FolderRequest`] → [`FolderList`] (deletes a folder without projects) |
 //! | POST | `/api/v1/login` | [`LoginRequest`] → [`LoginResponse`] |
 //! | GET | `/api/v1/session` | [`CurrentAccount`] (signed-in user sessions only) |
 //! | POST | `/api/v1/logout` | ends the session of the bearer token |
@@ -59,7 +64,9 @@ use openecraft_parts::api::encode_component;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
+pub mod folders;
 mod kept;
+pub use folders::{folder_path, folders_path, valid_folder, valid_folder_name, FolderList, FolderRename, FolderRequest, ProjectMove};
 pub use kept::{keep, kept_from_json, kept_to_json, restore, Kept, KeptReason, MAX_KEPT};
 
 pub const API_PREFIX: &str = "/api/v1";
@@ -134,6 +141,9 @@ pub struct ProjectSummary {
     /// The project it was copied from.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub copied_from: Option<CopySource>,
+    /// The folder the project lies in ([`folders`]); empty at the top level and from older servers.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub folder: String,
 }
 
 /// Who created a shared project and who changed it last, as the server saw it: the

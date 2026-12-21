@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ме
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A page named {} already exists	Сторінка з назвою {} вже існує
+A page needs a name	Сторінці потрібна назва
 A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
@@ -509,6 +511,7 @@ Description of the page's location (structure management)	Опис розташ�
 Designer	Конструктор
 Desk	Письмовий стіл
 Device connection box	Приєднувальна коробка приладу
+Device connection box three-phase	Приєднувальна коробка приладу трифазна
 Device connection diagram	Схема підключення пристроїв
 Device data of {} without symbol or panel item	Дані пристрою {} без символу чи елемента компонування
 Device description file	Файл опису пристрою
@@ -521,6 +524,7 @@ Device list	Перелік пристроїв
 Device marker	Табличка пристрою
 Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
 Device tag {} must not contain blanks or the separators ; | , :	Позначення {} не повинно містити пробіли та роздільники ; | , :
+Device tag {} must not contain the reserved character {}	Позначення пристрою {} не повинно містити зарезервований знак {}
 Device tag {} must start with -, =, + or #	Позначення {} має починатися з -, =, + або #
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує
@@ -1010,6 +1014,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Junction box with terminals	Відгалужувальна коробка з клемами
+Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
@@ -1292,8 +1298,6 @@ Nibbling	Висічка
 No blind is \"{}\": {}	Немає сонцезахисту \"{}\": {}
 No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
 No connection between {} and {}	Немає з'єднання між {} і {}
-No connection {}	Немає з’єднання {}
-No core {} on cable {}	Немає жили {} у кабелі {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
@@ -1399,6 +1403,7 @@ Only {}	Лише {}
 Open	Відкрито
 Open area	Антипанічна зона
 Open connection point {} ({})	Незайнята точка підключення {} ({})
+Open connection points of terminals on a jumper	Незайняті точки клем на перемичці
 OpenDocument file	Файл OpenDocument
 Operating hours	Години роботи
 Operating range of the coil	Робочий діапазон котушки
@@ -2076,6 +2081,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Структурне позначення {} містить знак {} аспекту сторінки: позначення сторінок з ним неоднозначні
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Структурне позначення {} не повинно містити зарезервований знак {}
 Structure identifiers	Структурні позначення
 Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2706,6 +2712,7 @@ yellow	жовтий
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
+{} has no part {}	У {} немає виробу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
@@ -2751,6 +2758,7 @@ yellow	жовтий
 {} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
 {} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закріплено на ревізії проєкту: спочатку відкріпіть його (pin_library_revision з unpin)
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}
 {} is planned twice ({} and {})	{} заплановано двічі ({} і {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)

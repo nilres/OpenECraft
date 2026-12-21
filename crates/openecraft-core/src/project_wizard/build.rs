@@ -87,7 +87,7 @@ pub fn project(w: &Wizard, plan: &Plan, parts: &[Part]) -> Project {
         page(&mut prj, reports, i + 1, desc, PageKind::Report(kind.into()), "");
     }
 
-    let db = PartsDb { parts: parts.to_vec() };
+    let db = PartsDb::new(parts.to_vec());
     devices(&mut prj, &db, plan);
     cabinets(&mut prj, &db, plan);
     let ids: Vec<(u64, String)> = prj.layout.enclosures.iter().map(|e| (e.id, e.name.clone())).collect();
@@ -109,7 +109,7 @@ fn device(prj: &mut Project, db: &PartsDb, tag: String, numbers: &[&str]) {
     for n in &numbers {
         crate::parts::ensure_in_project(prj, db, n);
     }
-    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false }).collect();
+    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false, ..Default::default() }).collect();
     prj.devices.insert(tag, DeviceData { parts, ..Default::default() });
 }
 
@@ -364,7 +364,7 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
             crate::parts::ensure_in_project(prj, db, number);
             let r = R::from_points(p(k as f32 * cw, 0.0), p((k + 1) as f32 * cw, rows as f32 * ch));
             let Ok(id) = panel::fit::put(prj, db, ei, number, &Place::Slot(r), r.center()) else { continue };
-            let data = db.parts.iter().find(|p| &p.number == number).and_then(cabinet::panel);
+            let data = db.get(number).and_then(cabinet::panel);
             match data {
                 Some(d) if d.role == PanelRole::Meter => {
                     set_class(prj, ei, id, METER_PANEL);

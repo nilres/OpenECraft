@@ -1,0 +1,86 @@
+{
+  "id": "7bef14d0d29ec50cf8c2870d19371922",
+  "name": "Proximity switch NO (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_prox_no",
+  "item": {
+    "name": "Proximity switch NO (NFPA)",
+    "key": "nfpa_prox_no",
+    "library": "",
+    "letter": "B",
+    "class": "position_switch",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": -1},
+          "b": {"x": 2.2, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": 1},
+          "b": {"x": 2.2, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": 0},
+            {"x": -4.5, "y": -1.5},
+            {"x": -3, "y": 0},
+            {"x": -4.5, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 0},
+          "b": {"x": -2.4, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}

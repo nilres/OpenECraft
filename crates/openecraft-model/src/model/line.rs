@@ -1,0 +1,157 @@
+//! The cores and shields of a line (roadmap 2.29, `docs/architecture/domain-model.md`,
+//! "Bundles of connections"): rows with ids beside the core designations of a [`Cable`],
+//! a core holding the [`ConnectionKey`] of the connection it carries.
+
+use super::connection::ConnectionKey;
+use super::Cable;
+use serde::{Deserialize, Serialize};
+
+/// A core of a line that carries data: its connection or its spare mark. A designation of
+/// [`Cable::cores`] without a row is a core without data.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Core {
+    pub id: u64,
+    /// The core's designation, one of [`Cable::cores`].
+    pub name: String,
+    /// The connection the core carries; `None` for a free core.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connection: Option<ConnectionKey>,
+    /// Reserved, not used.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub spare: bool,
+}
+
+/// What a shield covers.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ShieldExtent {
+    /// Every core of the line.
+    #[default]
+    All,
+    /// The cores of [`Shield::cores`].
+    Group,
+    /// Not part of the line's own build.
+    External,
+}
+
+impl ShieldExtent {
+    pub const ALL: [ShieldExtent; 3] = [ShieldExtent::All, ShieldExtent::Group, ShieldExtent::External];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            ShieldExtent::All => "all",
+            ShieldExtent::Group => "group",
+            ShieldExtent::External => "external",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<ShieldExtent> {
+        ShieldExtent::ALL.into_iter().find(|e| e.key() == key.trim())
+    }
+}
+
+/// A shield of a line.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Shield {
+    pub id: u64,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    pub extent: ShieldExtent,
+    /// The ids of the core rows a group shield covers.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub cores: Vec<u64>,
+}
+
+impl Cable {
+    /// The row of the first core named `name`.
+    pub fn core_row(&self, name: &str) -> Option<&Core> {
+        self.core_rows.iter().find(|c| c.name == name.trim())
+    }
+
+    /// The row of the core named `name`, made with the id `id()` gives when it has none.
+    /// `None` when the cable has no such core.
+    pub fn core_row_mut(&mut self, name: &str, id: impl FnOnce() -> u64) -> Option<&mut Core> {
+        let name = name.trim();
+        if !self.core_list().iter().any(|c| c == name) {
+            return None;
+        }
+        let at = match self.core_rows.iter().position(|c| c.name == name) {
+            Some(at) => at,
+            None => {
+                self.core_rows.push(Core { id: id(), name: name.into(), ..Default::default() });
+                self.core_rows.len() - 1
+            }
+        };
+        Some(&mut self.core_rows[at])
+    }
+
+    /// The core that carries `key`.
+    pub fn core_of(&self, key: ConnectionKey) -> Option<&Core> {
+        self.core_rows.iter().find(|c| c.connection == Some(key))
+    }
+
+    /// After the designations changed from `old`: a row whose name is gone takes the new
+    /// designation at its old place, when that one has no row yet, and keeps its id and data.
+    pub fn rename_core_rows(&mut self, old: &[String]) {
+        let new = self.core_list();
+        for i in 0..self.core_rows.len() {
+            let name = &self.core_rows[i].name;
+            if new.contains(name) {
+                continue;
+            }
+            let Some(place) = old.iter().position(|o| o == name).and_then(|at| new.get(at)) else { continue };
+            if !self.core_rows.iter().any(|c| &c.name == place) {
+                self.core_rows[i].name = place.clone();
+            }
+        }
+    }
+
+    /// A copy pasted as another cable: its rows and shields get the ids `id()` gives, a group
+    /// shield keeps its cores, and no core carries a connection (the copy's ends are other ones).
+    pub fn copied(&self, mut id: impl FnMut() -> u64) -> Cable {
+        let mut c = self.clone();
+        c.id = id();
+        c.renew_ids(|_| true, id);
+        c.remap_connections(|_| None);
+        c
+    }
+
+    /// Gives the rows and shields whose id `renew` names the ids `id()` gives; a group shield
+    /// follows its cores.
+    pub fn renew_ids(&mut self, mut renew: impl FnMut(u64) -> bool, mut id: impl FnMut() -> u64) {
+        let mut map = std::collections::HashMap::new();
+        for core in self.core_rows.iter_mut().filter(|c| renew(c.id)) {
+            let new = id();
+            map.insert(core.id, new);
+            core.id = new;
+        }
+        for shield in &mut self.shields {
+            if renew(shield.id) {
+                shield.id = id();
+            }
+            for k in &mut shield.cores {
+                *k = map.get(k).copied().unwrap_or(*k);
+            }
+        }
+    }
+
+    /// After symbols got new ids: the connections of the cores name the symbols `new` gives
+    /// for the old ones; a core whose end it gives none for is freed.
+    pub fn remap_connections(&mut self, new: impl Fn(u64) -> Option<u64>) {
+        for core in &mut self.core_rows {
+            let Some(key) = core.connection else { continue };
+            let [a, b] = key.ends();
+            core.connection = new(a.0).zip(new(b.0)).map(|(x, y)| ConnectionKey::new((x, a.1), (y, b.1)));
+        }
+    }
+
+    /// The ids of the rows and shields.
+    pub fn row_ids(&self) -> impl Iterator<Item = u64> + '_ {
+        self.core_rows.iter().map(|c| c.id).chain(self.shields.iter().map(|s| s.id))
+    }
+}
+
+#[cfg(test)]
+mod tests;

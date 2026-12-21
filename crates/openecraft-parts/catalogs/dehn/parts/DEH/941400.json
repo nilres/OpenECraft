@@ -1,0 +1,60 @@
+{
+  "id": "91849110025cf11fd663408fa960a2ac",
+  "name": "DEH.941400",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.941400",
+  "item": {
+    "number": "DEH.941400",
+    "type_number": "DSH TNS 255",
+    "order_number": "941400",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Combined arrester DEHNshield DSH TNS 255, TN-S system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "255 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 1 + 2 + 3 (T1 + T2 + T3)\nLightning impulse current Iimp: 12.5 kA per pole\nCircuit: 4+0",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.48,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -17,7 +17,7 @@ longitud de la regleta en el armario, puntos de conexión por borne); **accesori
 automáticos** a partir de los datos técnicos de los artículos de borne
 (`End bracket: …`, `End plate: …`, `Jumper: …` con artículos de puente `Poles: n`; un artículo de soporte final en la
 lista de artículos de la regleta, grupo de productos `End bracket`, sustituye al de los
-datos técnicos): un
+datos técnicos, esté donde esté en la lista): un
 soporte final en ambos extremos, una tapa final después del último borne de cada
 artículo, puentes enchufables de la longitud más corta que encaje (cortados si son más
 largos, con los dientes partidos en los bornes intermedios) – en la lista de
@@ -27,7 +27,7 @@ tiene un interruptor para los accesorios automáticos.
 **Bornes de varios niveles**: un borne en el nivel 2 o superior se asienta en el bloque
 del borne anterior (un artículo por bloque, dato técnico `Levels: 2`); el diagrama de
 bornes lista cada nivel, la disposición del carril y la lista de materiales cuentan
-bloques, y la comprobación notifica más niveles de los que tiene el artículo. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
+bloques, y la comprobación notifica más niveles de los que tiene el artículo. En la disposición del armario, un borne de un nivel superior se cablea a los puntos de conexión de su bloque, también con una designación propia. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
 el id del símbolo que da `get_strip`; un número de borne como `3@2` en la tabla de
 bornes, las propiedades, la ventana de regletas de bornes, `set_properties` o la
 etiqueta de `place_symbol` / `update_symbol`; el campo *Nivel de borne* de las
@@ -50,9 +50,10 @@ que los mezclaría, o un cambio de nivel que daría una misma clave a dos símbo
 rechaza con el motivo, y solo los bornes en páginas de esquema tienen niveles. La
 comprobación notifica una designación con niveles de ambos sitios, un bloque con dos
 bornes en un nivel y un nivel en el archivo del proyecto que no es de 1 a 9 (cuenta como ningún nivel, igual
-que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente pertenece a la clave de un borne y une exactamente los bornes
-de sus claves, también en un mismo nivel de un bloque a otro; sigue a su borne a otro
-nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
+que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente es una cadena de enlaces entre
+bornes: une exactamente los bornes que enlaza, también en un mismo nivel de un bloque a
+otro, y se queda en ellos cuando cambian de designación, nivel o lugar; borrar un borne en
+medio de un puente une a sus vecinos. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
 designación tiene también otro borne del esquema recibe el nuevo nivel en su propio
 símbolo, de modo que bornes colocados como `3`, `3`, `3` pasan a ser uno a uno los
 niveles de un bloque (una colocación adicional de un borne es el mismo borne); una
@@ -70,7 +71,11 @@ su bloque (los artículos no tienen puntos por nivel), y un cable entre dos nive
 designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
-enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
+enchufables y los de silleta deben quedarse en un mismo nivel. **Sin cables
+donde hay un puente**: los bornes en un puente (que no sea de cable), en una barra o en el
+carril de montaje ya están unidos; una línea entre dos de ellos figura por eso en la lista
+de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
+no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
@@ -96,8 +101,10 @@ permitidos, sin artículo de puente; una barra N interrumpida es una barra por t
 Una barra toca cada borne sobre el que descansa: una que pasa un borne que no le pertenece
 la señala la verificación de las regletas; la lista de materiales cuenta su longitud en
 metros (dato técnico `Busbar` del artículo de borne: el artículo de la barra, los anchos
-de los bornes su longitud). *Renumerar puentes 1 … n* en la ventana de la regleta numera
-los puentes en el orden de la regleta desde 1.
+de los bornes su longitud). Los números de
+puente no se guardan: las cadenas se numeran 1 … n por sí solas en el orden de la regleta,
+así que *Renumerar puentes 1 … n* en la ventana de la regleta (`renumber_jumpers`) no
+cambia nada.
 **PE por el carril de montaje** (ventana de la regleta, `set_strip pe_rail=true`): los
 bornes PE de la regleta tocan el carril de montaje y están unidos entre sí y con los de
 las demás regletas así del mismo cuadro (el armario donde están colocadas, si no sus

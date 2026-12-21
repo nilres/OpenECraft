@@ -20,7 +20,8 @@ use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
 use openecraft_core::geom::P;
 use openecraft_core::history::History;
 use openecraft_core::model::prop_value::PropValue;
-use openecraft_core::model::{Project, Shape};
+use openecraft_core::interchange;
+use openecraft_core::model::{DeviceData, Project, Shape};
 use openecraft_core::phases;
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
@@ -66,6 +67,12 @@ const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: 
 const OWN_EDIT_GROWTH: f64 = 4.5;
 /// Below this time on 2,000 pages the growth is not judged: the median of a tenth of a millisecond is mostly noise.
 const OWN_EDIT_GROWTH_FLOOR_MS: f64 = 1.0;
+/// A device list of [`REIMPORT_ROWS`] rows imported again by the foreign keys of its system, as `import_into` applies
+/// it, and the device list written with those keys (3.22 follow-ups PR 4): the keys found by their index, not by a
+/// search through the system per row. Independent of the size of the benchmark project.
+const REIMPORT: Budget = Budget { name: "re-import 100,000 rows", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
+const EXPORT_KEYS: Budget = Budget { name: "device list with keys", target_ms: None, limit_ms: [20_000.0, 20_000.0] };
+const REIMPORT_ROWS: usize = 100_000;
 const COMMIT_WHOLE: Budget = Budget { name: "commit one edit (whole compare)", target_ms: None, limit_ms: [5_000.0, 50_000.0] };
 const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [100.0, 100.0] };
 const SWITCH: Budget = Budget { name: "switch page (cold)", target_ms: Some(50.0), limit_ms: [250.0, 250.0] };
@@ -277,10 +284,15 @@ fn median(mut t: Vec<f64>) -> f64 {
 
 /// Prints one result and returns whether it is within its CI limit.
 fn report(pages: usize, size: usize, b: &Budget, ms: f64) -> bool {
+    report_on(&format!("{pages:>5} pages"), size, b, ms)
+}
+
+/// [`report`] of a measurement on something else than the benchmark project (`on`).
+fn report_on(on: &str, size: usize, b: &Budget, ms: f64) -> bool {
     let limit = b.limit_ms[size];
     let target = b.target_ms.map_or("-".to_string(), |t| format!("{t:.0}"));
     let note = if ms > limit { "OVER LIMIT" } else if b.target_ms.is_some_and(|t| ms > t) { "over target" } else { "ok" };
-    println!("{pages:>5} pages  {:<26} {ms:>10.1} ms   target {target:>5} ms   CI limit {limit:>8.0} ms   {note}", b.name);
+    println!("{on}  {:<26} {ms:>10.1} ms   target {target:>5} ms   CI limit {limit:>8.0} ms   {note}", b.name);
     ms <= limit
 }
 
@@ -466,6 +478,38 @@ fn view_budgets(pages: usize, size: usize, runs: impl Fn(usize) -> usize) -> boo
     ok
 }
 
+/// A project of [`REIMPORT_ROWS`] devices, each with a foreign key of the system `erp`, and its device list from that
+/// system with a new description for every device and a tenth more new devices: imported again as `import_into` applies
+/// it (proposed, applied to a copy, the ops of the difference applied to the project), and the device list written.
+fn reimport_budgets() -> bool {
+    let n = REIMPORT_ROWS;
+    let mut prj = Project { pages: Vec::new(), ..Default::default() };
+    for i in 0..n {
+        prj.devices.insert(format!("-K{i}"), DeviceData { description: format!("Contactor {i}"), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    for i in 0..n {
+        let id = prj.device_id(&format!("-K{i}")).expect("id");
+        prj.foreign_keys.put("erp", &format!("E{i}"), Some(id));
+    }
+    let csv: String = std::iter::once("tag;id;description\n".to_string()).chain((0..n + n / 10).map(|i| format!("-K{i};E{i};Changed {i}\n"))).collect();
+    let ms = median_ms(3, || {
+        let incoming = interchange::device_csv(&csv, "erp").expect("device list");
+        let proposal = interchange::propose(&prj, &incoming).expect("proposal");
+        assert_eq!((proposal.count(interchange::Action::Change), proposal.count(interchange::Action::Add)), (n, n / 10));
+        let mut next = prj.clone();
+        interchange::apply(&mut next, &proposal);
+        let mut out = prj.clone();
+        for op in openecraft_core::engine::diff(&prj, &next) {
+            Op::Typed(op).apply(&mut out).expect("op");
+        }
+        assert_eq!(out.foreign_keys.of_system("erp").count(), n + n / 10);
+    });
+    let mut ok = report_on("    keys", 0, &REIMPORT, ms);
+    ok &= report_on("    keys", 0, &EXPORT_KEYS, median_ms(3, || assert!(interchange::device_list_csv(&prj, "erp").len() > n)));
+    ok
+}
+
 /// The sizes of [`own_edit_budgets`]: four times the pages.
 const SCALING_SIZES: [usize; 2] = [500, 2000];
 
@@ -508,6 +552,7 @@ fn main() {
     }
     // The 2,000-page project runs nightly (D-R8): with `all`, or alone with `scaling`.
     let mut ok = own_edit_budgets(arg == "all" || arg == "scaling");
+    ok &= reimport_budgets();
     for (size, pages) in sizes {
         // The large project takes minutes per run: one run each, the small ones a median.
         let runs = |n: usize| if pages > 2000 { 1 } else { n };

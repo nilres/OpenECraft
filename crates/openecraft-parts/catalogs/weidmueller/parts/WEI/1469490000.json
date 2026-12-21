@@ -1,0 +1,45 @@
+{
+  "id": "de73c166e83a4820a719011c442b620e",
+  "name": "WEI.1469490000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WEI.1469490000",
+  "item": {
+    "number": "WEI.1469490000",
+    "type_number": "PRO ECO 240W 24V 10A",
+    "order_number": "1469490000",
+    "manufacturer": "Weidmüller",
+    "supplier": "",
+    "description": "Power supply PRO ECO 240W 24V 10A, 1-phase input, 24 V DC / 10 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Power supply",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "10 A",
+    "power": "",
+    "tech_data": "",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "L N PE + -",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

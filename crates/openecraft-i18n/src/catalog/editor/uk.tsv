@@ -162,6 +162,7 @@ Add task area	Додати зону зорової задачі
 Add the facing cutout in {}	Додати протилежний виріз у {}
 Add the missing ones	Додати відсутні
 Add to device	Додати до пристрою
+Add to the device's parts	Додати до виробів пристрою
 Add to the pre-planning	Додати до попереднього планування
 Add user	Додати користувача
 Add view	Додати вигляд
@@ -300,7 +301,6 @@ At the origin	У початку координат
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	У точці живлення: Ik3 max {} kA, Ik1 min {} kA
 At the top level	На верхньому рівні
 Attach an enclosure here	Прибудувати тут шафу
-Author	Автор
 Auto-connect	Автопідключення
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автопідключення не знайшло вільних точок підключення навпроти його гілок: проведіть до нього відсутні проводи або поставте його на одній лінії з вільними точками підключення
 Auto-connect selection	Автопідключення виділеного
@@ -467,6 +467,7 @@ Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
 Choose pages	Вибрати сторінки
 Choose the building.	Виберіть будівлю.
+Choose the symbol to draw instead	Виберіть символ, який буде намальовано замість нього
 Chooses the pages whose structure starts with this	Вибирає сторінки, структура яких починається з цього
 Circle	Коло
 Circuits of a generic manifold	Контури типового розподільника
@@ -782,7 +783,6 @@ Deselect	Скасувати вибір
 Designation side	Сторона позначення
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Destination: each end shows the connection point at the other end	Призначення: кожен кінець показує точку підключення на іншому кінці
-Device box	Блок пристрою
 Device description (GSDML, ESI)	Опис пристрою (GSDML, ESI)
 Device descriptions	Описи пристроїв
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Описи пристроїв PROFINET (GSDML) і EtherCAT (ESI)
@@ -1063,7 +1063,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших сис�
 Fill	Заповнити
 Filled	Заповнений
 Filled arrow	Залита стрілка
-Filter connections…	Фільтрувати з’єднання…
 Filter…	Фільтр…
 Find	Знайти
 Find a command	Знайти команду
@@ -1533,7 +1532,6 @@ Logo on the cover page	Логотип на титульній сторінці
 Longer values are drawn smaller (0 = no limit)	Довші значення відображаються меншими (0 = без обмеження)
 Looking for updates…	Пошук оновлень…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Шукає нову версію OpenECraft на GitHub; Параметри › Оновлення визначають, чи встановлюється вона у фоні
-Loop	Контур
 Lower edge	Нижній край
 Lowered	Опущено
 Lowest fault current	Найменший струм замикання
@@ -1964,7 +1962,7 @@ Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
 Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
-Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
+Opens the print dialog of the system with the pages; in the browser, the browser's	Відкриває системне діалогове вікно друку зі сторінками; у браузері вікно браузера
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
 Open…	Відкрити…
 Operate	Привести в дію
@@ -2101,6 +2099,7 @@ Picture of	Зображення з
 Pie of a circle: centre, start point and end point	Сектор кола: центр, початкова точка і кінцева точка
 Pin to the top of the list	Закріпити вгорі списку
 Pin-out	Розпіновка
+Pinned at the project's revision	Закріплено на ревізії проєкту
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
 Pipe run {} mm – double-click or Enter to finish	Траса трубопроводу {} мм – подвійне клацання або Enter – завершити
@@ -2203,7 +2202,6 @@ Print all pages…	Друк усіх сторінок…
 Print current page…	Друк поточної сторінки…
 Printed	Друкується
 Printing and export	Друк та експорт
-Printing failed: {}	Помилка друку: {}
 Priority	Пріоритет
 Production	Виробництво
 Production wire list and bill of materials	Виробничий перелік проводів і специфікація
@@ -2369,8 +2367,10 @@ Reopen last project	Знову відкрити останній проєкт
 Repair {} findings	Виправити результати ({})
 Replace	Замінити
 Replace all	Замінити все
+Replace part…	Замінити виріб…
 Replace text	Замінити текст
 Replace with	Замінити на
+Replace {}	Замінити {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Замінено версією із сервера проєктів: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Replaced when the configurator generates again; switch off to keep the page	Замінюється під час наступного генерування конфігуратором; вимкніть, щоб зберегти сторінку
 Replaced while you held no lock	Замінено, коли у вас не було блокування
@@ -2597,6 +2597,7 @@ Select a file to import it	Виберіть файл, щоб імпортува�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Виберіть визначення функції. Визначення проєкту (жирним) можна змінювати; вони зберігаються в бібліотеках властивостей.
 Select a macro.	Виберіть макрос.
 Select a part. Double click adds it to the device.	Виберіть виріб. Подвійне клацання додає його до пристрою.
+Select a part. Double click puts it in place of {}.	Виберіть виріб. Подвійне клацання ставить його замість {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Виберіть схему розміщення. Схема розміщує властивості поруч із символами; символи, що її використовують, оновлюються при її зміні.
 Select a project in the list	Виберіть проєкт у списку
 Select a report block.	Виберіть блок звітів.
@@ -3085,6 +3086,7 @@ The project has no reference drawings	У проєкті немає опорни�
 The project has no rooms	Проєкт не має приміщень
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів повідомлення, що вказують на місце, приховані до повторної перевірки проєкту.
+The project keeps its revision of this item: unpin it to take the source's	Проєкт зберігає свою ревізію цього елемента: відкріпіть його, щоб прийняти ревізію джерела
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Не вдалося прочитати проєкт останнього сеансу з файлової системи браузера. Він залишається там і з'явиться знову під час наступного запуску, який зможе його прочитати; завантажте те, що накреслите до того часу.
 The project of the last session is now kept in the browser's file system.	Проєкт останнього сеансу тепер зберігається у файловій системі браузера.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
@@ -3734,6 +3736,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} з {} проводів
 {} of {} wires assigned to cores of {}	{} з {} проводів призначено жилам {}
 {} of {} wires numbered	Пронумеровано {} з {} проводів
+{} on generated pages were left as they are	На згенерованих сторінках залишено без змін: {}
 {} on released pages were left as they are	На затверджених сторінках залишено без змін: {}
 {} on {}	{} на {}
 {} options switched	Перемкнуто опцій: {}

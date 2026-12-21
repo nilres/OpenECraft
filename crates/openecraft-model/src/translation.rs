@@ -16,7 +16,7 @@ pub use crate::model::translation::Languages;
 
 impl Default for Languages {
     fn default() -> Self {
-        Languages { source: "en".into(), targets: Vec::new(), dictionary: BTreeMap::new() }
+        Languages { source: "en".into(), targets: Vec::new(), dictionary: BTreeMap::new(), machine: BTreeMap::new() }
     }
 }
 
@@ -28,6 +28,11 @@ impl Languages {
     /// Source and target languages.
     pub fn all(&self) -> Vec<String> {
         std::iter::once(self.source.clone()).chain(self.targets.iter().cloned()).collect()
+    }
+
+    /// Whether the translation of `line` into `lang` was made by a machine and not set by a person since.
+    pub fn is_machine(&self, line: &str, lang: &str) -> bool {
+        self.machine.get(line.trim()).is_some_and(|l| l.contains(lang))
     }
 
     pub fn lookup(&self, line: &str, lang: &str) -> Option<&str> {
@@ -151,10 +156,10 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     for pg in &mut prj.pages {
         let page = Some(pg.id);
         f(&mut pg.description, place("page", page, pg.id, "description"));
-        values(&mut pg.values, "page", page, &pg.id.to_string(), f);
+        pg.values.edit(|v| values(v, "page", page, &pg.id.to_string(), f));
         for s in &mut pg.symbols {
             f(&mut s.function_text, place("symbol", page, s.id, "function_text"));
-            values(&mut s.values, "symbol", page, &s.id.to_string(), f);
+            s.values.edit(|v| values(v, "symbol", page, &s.id.to_string(), f));
         }
         pg.texts.iter_mut().for_each(|t| f(&mut t.text, place("text", page, t.id, "text")));
     }
@@ -365,17 +370,46 @@ pub fn remove_unused(prj: &mut Project) -> usize {
     let lines = source_lines(prj);
     let before = prj.languages.dictionary.len();
     prj.languages.dictionary.retain(|k, _| lines.contains(k));
+    prj.languages.machine.retain(|k, _| lines.contains(k));
     before - prj.languages.dictionary.len()
 }
 
-/// Sets (or with an empty text removes) the translation of a source line.
+/// Sets (or with an empty text removes) the translation of a source line, made by a person: a machine-made mark of
+/// it goes.
 pub fn set(prj: &mut Project, line: &str, lang: &str, translation: &str) {
+    unmark(&mut prj.languages.machine, line, lang);
     let entry = prj.languages.dictionary.entry(line.trim().to_string()).or_default();
     if translation.trim().is_empty() {
         entry.remove(lang);
     } else {
         entry.insert(lang.to_string(), translation.trim().to_string());
     }
+}
+
+/// Removes the machine-made mark of the translation of `line` into `lang` from the marks of [`Languages::machine`].
+pub fn unmark(machine: &mut BTreeMap<String, BTreeSet<String>>, line: &str, lang: &str) {
+    if let Some(l) = machine.get_mut(line.trim()) {
+        l.remove(lang);
+        if l.is_empty() {
+            machine.remove(line.trim());
+        }
+    }
+}
+
+/// Fills the lines without a translation into `lang` with the translations of a machine (source line → translation)
+/// and marks them machine-made. A line that has a translation already, or an empty one, is skipped. Returns how many
+/// were filled and how many skipped.
+pub fn fill(prj: &mut Project, lang: &str, translations: &BTreeMap<String, String>) -> (usize, usize) {
+    let mut filled = 0;
+    for (line, t) in translations {
+        if t.trim().is_empty() || line.trim().is_empty() || prj.languages.lookup(line, lang).is_some() {
+            continue;
+        }
+        set(prj, line, lang, t);
+        prj.languages.machine.entry(line.trim().to_string()).or_default().insert(lang.to_string());
+        filled += 1;
+    }
+    (filled, translations.len() - filled)
 }
 
 /// Dictionary as CSV for translators: one column per language, source first.

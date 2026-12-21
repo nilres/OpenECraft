@@ -277,6 +277,7 @@ pub enum Cmd {
     ReportBlocks,
     ReportDesigner,
     PartsManagement,
+    PartsFolders,
     DataPortal,
     ProjectServer,
     Vault,
@@ -438,6 +439,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::ExportWorkspaces,
     Cmd::ProjectManagement,
     Cmd::PartsManagement,
+    Cmd::PartsFolders,
     Cmd::DataPortal,
     Cmd::ProjectServer,
     Cmd::Vault,
@@ -652,7 +654,7 @@ pub static ALL: &[Def] = &[
     d(C::ImportMacros, "import_macros", tr_const!("Import macros…"), I::Macro),
     d(C::ImportSymbols, "import_symbols", tr_const!("Import symbol library…"), I::Symbol),
     d(C::ImportPageTemplates, "import_page_templates", tr_const!("Import page templates…"), I::Template),
-    d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the pages for printing in the browser with its print dialog")),
+    d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the print dialog of the system with the pages; in the browser, the browser's")),
     d(C::PrintPage, "print_page", tr_const!("Print current page…"), I::Print),
     d(C::ProjectProperties, "project_properties", tr_const!("Project properties…"), I::Info),
     d(C::ProjectMaintenance, "project_maintenance", tr_const!("Project maintenance…"), I::Settings)
@@ -998,10 +1000,12 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::LibraryItems)
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
-        .tip(tr_const!("Synchronizes the library items of the project from another project folder by their hashes and histories: newer items are taken, older ones kept (desktop only)")),
+        .tip(tr_const!("Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
+    d(C::PartsFolders, "parts_folders", tr_const!("Parts folders…"), I::Database)
+        .tip(tr_const!("The parts folders the parts database is kept in: switch, add a folder, start a new database")),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)
         .tip(tr_const!("Search the parts server by catalog, product group and technical data, add parts and check the database for updates")),

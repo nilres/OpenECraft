@@ -9,15 +9,19 @@
 //!
 //! Only the kinds of [`HELD`] can be held by a standard yet: each is read through the
 //! standards on every path (lists, lookups, checks), and an edit of General's item refuses
-//! one a standard shadows ([`Project::refuse_shadowed`]). The other library kinds
-//! ([`KINDS`]) stay General's alone.
+//! one a standard shadows ([`Project::refuse_shadowed`]). Symbols ([`SHIPPED`]) are resolved
+//! through the list as well, but the standards other than General that draw them are the
+//! ones shipped with the program (`iec`, `nfpa`, `ch`, roadmap 3.32), not libraries of the
+//! project ([`Project::symbol_standard`]). The other library kinds ([`KINDS`]) stay
+//! General's alone.
 
 use super::frame::PlotFrame;
 use super::graphics::PlotTable;
 use super::page_templates::PageTemplate;
 use super::panel::PanelMacro;
 use super::extra::Extra;
-use super::Project;
+use super::{Page, Project, SymbolInst};
+use crate::symlib::SymbolStandards;
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -28,7 +32,7 @@ pub const GENERAL: &str = "general";
 pub const ONE: &str = "project";
 
 /// The kinds of library items, as `Project::library_keys` and the library files name them.
-pub const KINDS: [&str; 22] = [
+pub const KINDS: [&str; 25] = [
     "part",
     "symbol",
     "title_block",
@@ -51,11 +55,18 @@ pub const KINDS: [&str; 22] = [
     "check_scheme",
     "view_definition",
     "revision_style",
+    "import_scheme",
+    "export_profile",
+    "revision_index_scheme",
 ];
 
 /// The kinds a standard other than General can hold: every path reads them through the
 /// standards. The other kinds of [`KINDS`] are General's alone for now.
 pub const HELD: [&str; 4] = ["plot_frame", "macro", "page_template", "plot_style_table"];
+
+/// The kinds a project's list resolves whose standards other than General are shipped with
+/// the program, read only: the symbols (`symbols::drawing`).
+pub const SHIPPED: [&str; 1] = ["symbol"];
 
 /// The standards of a project and the items of those other than General.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -71,9 +82,21 @@ pub struct Standards {
     /// Items pinned to a standard of their kind's list, by kind and key.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub pins: BTreeMap<String, BTreeMap<String, String>>,
+    /// Library items a library sync keeps at the project's revision (roadmap 3.8), by kind:
+    /// their library IDs. Any library kind, not only [`HELD`].
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub revision_pins: BTreeMap<String, BTreeSet<String>>,
     /// The items of the standards other than General, by standard.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub libraries: BTreeMap<String, Library>,
+    /// The master library of a standard, by standard: a folder of the company of the same
+    /// layout whose newer items the editor offers to take (roadmap 3.5); General's only for now.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub masters: BTreeMap<String, String>,
+    /// The standards whose master library the project follows (roadmap 3.8): the items newer in
+    /// the master are taken without asking; the others' are offered.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub followed: BTreeSet<String>,
     /// Fields this version does not know, kept as they are.
     #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
     pub extra: Extra,
@@ -87,9 +110,26 @@ impl Standards {
         *self == Standards::default()
     }
 
+    /// The folder of the master library of `standard`, if it has one.
+    pub fn master(&self, standard: &str) -> Option<&str> {
+        self.masters.get(standard).map(|m| m.trim()).filter(|m| !m.is_empty())
+    }
+
+    /// Whether the project follows the master library of `standard`: it has one, and its newer
+    /// items are taken without asking ([`Standards::followed`]).
+    pub fn follows(&self, standard: &str) -> bool {
+        self.followed.contains(standard) && self.master(standard).is_some()
+    }
+
     /// Whether a standard other than General can hold items of `kind` ([`HELD`]).
     pub fn holds_kind(kind: &str) -> bool {
         HELD.contains(&kind)
+    }
+
+    /// Whether the keys of `kind` resolve through a list of standards: the kinds of [`HELD`]
+    /// and of [`SHIPPED`].
+    pub fn lists_kind(kind: &str) -> bool {
+        HELD.contains(&kind) || SHIPPED.contains(&kind)
     }
 
     /// The name of a standard as lists and folders hold it: trimmed and in lower case;
@@ -440,7 +480,7 @@ impl Project {
     /// with General's shelf empty, as the check sees it), so what General holds decides
     /// nothing: the standards alone give the list.
     pub fn lower_standard_items(&self, used: &BTreeSet<(&'static str, String)>) -> Vec<Lower<'_>> {
-        let mut out = Vec::new();
+        let mut out = self.lower_standard_symbols(used);
         for (kind, keys) in self.resolved_keys() {
             let list = self.standards.list(kind);
             let Some(first) = list.iter().position(|s| *s != GENERAL && self.shelf(s).is_some_and(|shelf| shelf.holds(kind))) else { continue };
@@ -455,6 +495,87 @@ impl Project {
         out
     }
 
+    /// The standard the shipped symbol `key` resolves from: the one of the list for symbols it
+    /// is pinned to, else the first of the list that draws it, else the first shipped standard
+    /// that draws it (`symbols::STANDARDS`, as without a list); an alias (`ch_term`) from its
+    /// own standard, as if pinned. `None` for a user symbol and a key no standard draws.
+    pub fn symbol_standard(&self, key: &str) -> Option<Resolved<'static>> {
+        let list = (!SymbolStandards::is_default(&self.standards)).then(|| SymbolStandards::of(&self.standards));
+        crate::symlib::resolve(list.as_ref(), key).map(|(standard, _, pinned)| Resolved { standard, pinned })
+    }
+
+    /// The symbols of `used` that resolve from a shipped standard further down the list for
+    /// symbols than its first standard that draws symbols, or from one beyond the list (an IEC
+    /// symbol in a project of NFPA). Pinned symbols, aliases and General's are not listed.
+    fn lower_standard_symbols(&self, used: &BTreeSet<(&'static str, String)>) -> Vec<Lower<'_>> {
+        let list = self.standards.list("symbol");
+        let Some(first) = list.iter().position(|s| *s != GENERAL && crate::symbols::holds(s)) else { return Vec::new() };
+        let mut out = Vec::new();
+        for (_, key) in used.iter().filter(|(kind, _)| *kind == "symbol") {
+            let Some(at) = self.symbol_standard(key) else { continue };
+            let below = list.iter().position(|s| *s == at.standard).is_none_or(|i| i > first);
+            if below && !at.pinned && at.standard != GENERAL {
+                out.push(Lower { kind: "symbol", key: key.clone(), standard: at.standard, first: list[first] });
+            }
+        }
+        out
+    }
+
+    /// Rewrites the aliases of placed symbols (`gb_coil_km`, `ch_term`, `nfpa_no`) to the keys
+    /// they draw (`coil`, `term`, `no`) and puts their standard first in the list for symbols,
+    /// when they are of one standard only: what the project shows stays as it was. Refused,
+    /// naming the placements, for aliases of several standards and when a symbol would be
+    /// drawn otherwise (a plain `term` of a project that also places `ch_term`). The rewritten
+    /// placements by alias.
+    pub fn adopt_standard_keys(&mut self) -> Result<BTreeMap<String, usize>, String> {
+        let mut aliases: BTreeMap<&'static str, Vec<String>> = BTreeMap::new();
+        for page in &self.pages {
+            for s in &page.symbols {
+                if let Some((standard, _)) = crate::symbols::alias(&s.sym) {
+                    aliases.entry(standard).or_default().push(placement_name(page, s));
+                }
+            }
+        }
+        let standard = match aliases.len() {
+            0 => return Ok(BTreeMap::new()),
+            1 => *aliases.keys().next().expect("one standard"),
+            _ => {
+                let sets: Vec<String> = aliases.iter().map(|(s, at)| format!("{s} ({})", shortened(at))).collect();
+                return Err(tr_fmt!("The project places old keys of several standards: {}", sets.join("; ")));
+            }
+        };
+        let mut after = self.standards.clone();
+        let mut list: Vec<String> = after.list("symbol").into_iter().filter(|s| *s != GENERAL && *s != standard).map(str::to_string).collect();
+        let first = self.standards.list("symbol").first().copied() == Some(standard) || (standard == "iec" && SymbolStandards::is_default(&self.standards));
+        if !first {
+            list.insert(0, standard.to_string());
+            after.kinds.insert("symbol".into(), list);
+        }
+        let before_list = (!SymbolStandards::is_default(&self.standards)).then(|| SymbolStandards::of(&self.standards));
+        let after_list = (!SymbolStandards::is_default(&after)).then(|| SymbolStandards::of(&after));
+        let drawn = |list: Option<&SymbolStandards>, key: &str| crate::symlib::resolve(list, key).map(|(_, def, _)| (&def.prims, def.pins.iter().map(|p| (p.pos, p.label)).collect::<Vec<_>>()));
+        let mut changed: Vec<String> = Vec::new();
+        for page in &self.pages {
+            for s in page.symbols.iter().filter(|s| !s.sym.starts_with(crate::symlib::PREFIX)) {
+                let key = crate::symbols::alias(&s.sym).map_or(s.sym.as_str(), |(_, key)| key);
+                if drawn(before_list.as_ref(), &s.sym) != drawn(after_list.as_ref(), key) {
+                    changed.push(placement_name(page, s));
+                }
+            }
+        }
+        if !changed.is_empty() {
+            return Err(tr_fmt!("Taking the keys of the standard {} would change the drawing of {}", standard, shortened(&changed)));
+        }
+        let mut done: BTreeMap<String, usize> = BTreeMap::new();
+        for s in self.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()) {
+            if let Some((_, key)) = crate::symbols::alias(&s.sym) {
+                *done.entry(std::mem::replace(&mut s.sym, key.to_string())).or_default() += 1;
+            }
+        }
+        self.standards = after;
+        Ok(done)
+    }
+
     /// The plot frame `name` of the project's standards.
     pub fn library_plot_frame(&self, name: &str) -> Option<&PlotFrame> {
         self.resolve_with("plot_frame", name, |s| s.plot_frame.iter().find(|f| f.name == name))
@@ -463,6 +584,21 @@ impl Project {
     /// The plot style table of the project's standards.
     pub fn library_plot_table(&self) -> Option<&PlotTable> {
         self.resolve_with("plot_style_table", ONE, |s| s.plot_style_table)
+    }
+}
+
+/// A placement as the messages name it: page and tag, else page and key.
+fn placement_name(page: &Page, s: &SymbolInst) -> String {
+    let what = if s.tag.is_empty() { s.sym.as_str() } else { s.tag.as_str() };
+    format!("{} {}", page.name, what)
+}
+
+/// At most five names, then `…`.
+fn shortened(names: &[String]) -> String {
+    if names.len() > 5 {
+        format!("{}, …", names[..5].join(", "))
+    } else {
+        names.join(", ")
     }
 }
 

@@ -87,12 +87,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("margin_y", Kind::Num, tr_const!("Distance of the border from the top and bottom paper edges in mm; null or equal to margin: margin on all sides")),
             optional("columns", Kind::Int, tr_const!("Number of columns")),
             optional("rows", Kind::Int, tr_const!("Number of rows")),
+            optional("column_areas", Kind::Str, tr_const!("Path areas of the columns of a freely drawn frame as left edge:width in paper mm, separated by commas (20:40,60:25); empty: the even columns")),
+            optional("row_areas", Kind::Str, tr_const!("Path areas of the rows as top edge:height in paper mm, separated by commas; empty: the even rows")),
             optional("column_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("row_labels", Kind::Str, tr_const!("numbers or letters")),
             optional("column_numbering", Kind::Str, tr_const!("Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)")),
             optional("strips", Kind::Bool, tr_const!("Column and row strips")),
             optional("right_strip", Kind::Bool, tr_const!("Row labels also on the right of the drawing area")),
             optional("bottom_strip", Kind::Bool, tr_const!("Column labels also below the drawing area")),
+            optional("ladder", Kind::Bool, tr_const!("The rows are numbered rungs of a ladder diagram, one ladder per column (NFPA 79): cross references and device numbers name the rung")),
+            optional("first_rung", Kind::Int, tr_const!("The number of the first rung of a page: 0 or 1")),
+            optional("rungs_after_page", Kind::Bool, tr_const!("The rung numbers start with the page name (page 20: 2001)")),
             optional("artwork", Kind::Object, tr_const!("Frame drawing primitives in paper millimetres in an items array")),
             optional("title_block", Kind::Str, tr_const!("Title block of the pages with this frame that do not choose one; empty: the project default")),
             optional("title_height", Kind::Num, tr_const!("Height of the title block in mm on a 400 mm wide border; 0: the standard 32 mm")),
@@ -187,6 +192,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: save_page_template,
     },
     CtxSpec {
+        name: "copy_page_template",
+        help: tr_const!("Copies a page template, a built-in one too, as a template of the project under a new name, to be changed: a copy of a cover sheet with the built-in layout gets that layout as texts and a box that are edited like any other (their values special texts such as {company})"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the template")), param("new_name", Kind::Str, tr_const!("Name of the copy"))],
+        run: copy_page_template,
+    },
+    CtxSpec {
+        name: "edit_cover_layout",
+        help: tr_const!("Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)"),
+        params: &[PAGE],
+        run: edit_cover_layout,
+    },
+    CtxSpec {
         name: "delete_page_template",
         help: tr_const!("Deletes a page template of the project"),
         params: &[param("name", Kind::Str, tr_const!("Name of the template"))],
@@ -269,12 +286,15 @@ fn frame_json(f: &PlotFrame) -> Value {
         "margin_y": f.margin_y,
         "columns": f.columns,
         "rows": f.rows,
+        "column_areas": f.column_areas,
+        "row_areas": f.row_areas,
         "column_labels": snake(f.column_labels),
         "row_labels": snake(f.row_labels),
         "column_numbering": f.column_numbering.key(),
         "strips": f.strips,
         "right_strip": f.right_strip,
         "bottom_strip": f.bottom_strip,
+        "ladder": f.ladder.map(|l| json!({ "first_rung": l.first, "rungs_after_page": l.page_prefix })),
         "artwork": f.artwork,
         "title_block": f.title_block,
         "title_height": f.title_height(),
@@ -287,6 +307,19 @@ fn labels(s: &str) -> Result<Labels, String> {
         "letters" => Ok(Labels::Letters),
         _ => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown labels: {}", s))),
     }
+}
+
+/// `20:40,60:25`: path areas as `[start, size]` in mm.
+fn path_areas(s: &str) -> Result<Vec<[f32; 2]>, String> {
+    let areas = s.split(',').map(str::trim).filter(|t| !t.is_empty()).map(|t| {
+        let (at, size) = t.split_once(':').and_then(|(a, b)| Some((a.trim().parse::<f32>().ok()?, b.trim().parse::<f32>().ok()?))).filter(|(a, b)| (0.0..=5000.0).contains(a) && *b > 0.0 && *b <= 5000.0).ok_or_else(|| tr_fmt!("Invalid path area: {}", t))?;
+        Ok([at, size])
+    });
+    let areas = areas.collect::<Result<Vec<_>, String>>()?;
+    if areas.len() > 60 {
+        return Err(tr("A frame has at most 60 path areas per direction").into());
+    }
+    Ok(areas)
 }
 
 fn list_frames(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -334,6 +367,12 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(r) = int_in(a, "rows", 1, 40)? {
             f.rows = r as usize;
         }
+        if let Some(v) = a.str("column_areas") {
+            f.column_areas = path_areas(v)?;
+        }
+        if let Some(v) = a.str("row_areas") {
+            f.row_areas = path_areas(v)?;
+        }
         if let Some(l) = a.str("column_labels") {
             f.column_labels = labels(l)?;
         }
@@ -345,6 +384,16 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(st) = a.value("strips").and_then(Value::as_bool) {
             f.strips = st;
+        }
+        if let Some(on) = a.value("ladder").and_then(Value::as_bool) {
+            f.ladder = on.then(|| f.ladder.unwrap_or_default());
+        }
+        if let Some(first) = a.value("first_rung").and_then(Value::as_u64) {
+            let ladder = f.ladder.as_mut().ok_or_else(|| tr("The frame has no ladder rungs: give ladder true").to_string())?;
+            ladder.first = u32::try_from(first).ok().filter(|n| *n <= 1).ok_or_else(|| tr("The first rung is 0 or 1").to_string())?;
+        }
+        if let Some(after) = a.value("rungs_after_page").and_then(Value::as_bool) {
+            f.ladder.as_mut().ok_or_else(|| tr("The frame has no ladder rungs: give ladder true").to_string())?.page_prefix = after;
         }
         if let Some(st) = a.value("right_strip").and_then(Value::as_bool) {
             f.right_strip = st;
@@ -621,6 +670,24 @@ fn save_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
         page_templates::save(prj, t)?;
         Ok(json!({ "name": name, "items": items }))
+    })
+}
+
+fn copy_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let t = openecraft_core::cover::copy_template(prj, a.req("name"), a.req("new_name")).map_err(|e| crate::coded(crate::ErrorKind::NameConflict, e))?;
+        let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
+        let name = t.name.clone();
+        page_templates::save(prj, t)?;
+        Ok(json!({ "name": name, "items": items }))
+    })
+}
+
+fn edit_cover_layout(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let i = page_index(prj, a.req("page"))?;
+        let ids = openecraft_core::cover::edit_layout(prj, i)?;
+        Ok(json!({ "page": prj.pages[i].name, "items": ids }))
     })
 }
 

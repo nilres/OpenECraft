@@ -4,6 +4,7 @@
 use openecraft_base::{charset, geom, issue, parallel, raster, table, units, wallscan};
 use openecraft_model::{changes, devdesc, document, engine, frame, functions, graphics, model, parts, placements, properties, representation, sections, settings, structure, symbols, symlib, text};
 
+pub mod bill;
 pub mod cabledef;
 pub mod climate;
 pub mod conndef;
@@ -18,6 +19,7 @@ pub mod installation;
 pub mod interchange;
 pub mod letter_codes;
 pub mod lighting;
+pub mod line;
 pub mod loads;
 pub mod macro_boxes;
 pub mod macros;

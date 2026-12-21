@@ -344,7 +344,7 @@ fn the_texts_of_interruption_points_are_placed_by_the_command_of_the_plugin() {
 #[test]
 fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
     let (mut session, page, rows) = interruption_points();
-    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
+    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj, &s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
     assert!(directions(&session).iter().all(Option::is_none));
     one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), "Incoming".into())));
     assert!(directions(&session).iter().all(|d| *d == Some(false)));
@@ -387,7 +387,7 @@ fn placement_schemes_are_one_step_each() {
     // A name no one gave: the command refuses an empty one.
     refused(&mut session, Step::SaveScheme(id, String::new()));
     one_step(&mut session, "save_property_scheme", |s| run(s, Step::SaveScheme(id, "Mine".into())));
-    assert_eq!(session.prj.pages[page].symbols[row].scheme, "Mine");
+    assert_eq!(session.prj.pages[page].symbols[row].scheme, session.prj.library_id(props::KIND, "Mine"));
     refused(&mut session, Step::ApplyScheme(id, "Not a scheme".into()));
     // Placed again at another symbol it gives that one the properties.
     let other = session.prj.pages[page].symbols.iter().find(|s| s.id != id && s.props.is_empty()).expect("a symbol without placed properties").id;

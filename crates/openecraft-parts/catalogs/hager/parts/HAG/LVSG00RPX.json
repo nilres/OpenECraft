@@ -1,0 +1,48 @@
+{
+  "id": "923105b3c93c22a48995fd41f64ad75d",
+  "name": "HAG.LVSG00RPX",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LVSG00RPX",
+  "item": {
+    "number": "HAG.LVSG00RPX",
+    "type_number": "LVSG00RPX",
+    "order_number": "LVSG00RPX",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "NH fuse switch disconnector strip size NH00, 3P, 160 A, for 185 mm busbar systems, frame clamp 95 mm²",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse switch disconnector",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "160 A",
+    "power": "",
+    "tech_data": "Fuse size: NH00\nBusbar system: 185 mm\nMounting: vertical, on the busbars (hooks or perforated bars)\nOperation: handle with two release levers, lockable in OFF\nStandard: IEC 60947-3\nConnection: frame clamp 95 mm²",
+    "certificates": "",
+    "datasheet": "",
+    "width": 50,
+    "height": 671,
+    "depth": 123,
+    "weight": 2.1,
+    "mounting": "Busbar 185 mm",
+    "mounting_data": {
+      "power_loss": 12
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

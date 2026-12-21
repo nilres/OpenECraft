@@ -40,6 +40,7 @@ Area	領域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
+Author	作成者
 Automatic	自動
 Automation	自動化
 Aux	補助
@@ -173,7 +174,7 @@ Description (page macros: default the page description)	説明 (ページマク�
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
-Device connection box three-phase	三相機器接続ボックス
+Device box	機器ボックス
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
@@ -237,7 +238,9 @@ Files	ファイル
 Fill level	充填率
 Filter	フィルター
 Filter circuits…	回路を絞り込む…
+Filter connections…	接続をフィルター…
 Filter devices…	デバイスをフィルター…
+Filter projects…	プロジェクトをフィルター…
 First fault current Id (A)	一線地絡電流 Id (A)
 Fit	全体表示
 Fits	適合先
@@ -312,6 +315,7 @@ Insulation test voltage (V)	絶縁試験電圧 (V)
 Integration	統合
 Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
+Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
@@ -319,8 +323,6 @@ Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
 Jumper	ジャンパー
-Junction box with terminals	端子付きジャンクションボックス
-Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
@@ -366,6 +368,7 @@ Location (+)	取付場所 (+)
 Locked	ロック
 Locked by {}	{} がロック中
 Logo	ロゴ
+Loop	ループ
 Loop impedance Zs (Ω)	ループインピーダンス Zs (Ω)
 Luminaires	照明器具
 Luminaires without a light distribution and without a luminous flux stay dark: {}	配光も光束もない照明器具は消灯のままです: {}
@@ -422,6 +425,7 @@ Never	表示しない
 New group	新しいグループ
 New installation	新設
 New name	新しい名前
+New part number	新しい部品番号
 Next	次へ
 Next inspection	次回の点検
 Next page	次のページ
@@ -431,6 +435,8 @@ No cable {}	ケーブル {} はありません
 No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
+No connection {}	接続 {} はありません
+No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません
@@ -453,6 +459,7 @@ No parts found	部品が見つかりません
 No planned device {}	計画済みデバイス {} がありません
 No plug {}	プラグ {} はありません
 No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
+No projects found	プロジェクトが見つかりません
 No protection {}	保護 {} がありません
 No protective measure of its own	独自の保護方式なし
 No report block named {}	{} という名前のレポートブロックはありません
@@ -606,6 +613,7 @@ Press	プレス
 Previous page	前のページ
 Price	価格
 Price unit	価格単位
+Printing failed: {}	印刷に失敗しました: {}
 Privacy	プライバシー
 Problem	問題
 Problems	問題
@@ -685,6 +693,7 @@ Required	必要
 Required illuminance	必要照度
 Required uniformity	必要均斉度
 Reserve	予備
+Reset filter	フィルターをリセット
 Resistor	抵抗器
 Resolution	分解能
 Responsible for the content	コンテンツ担当者
@@ -724,6 +733,7 @@ Search parts	部品を検索
 Searching…	検索しています…
 Section	セクション
 Segment	区間
+Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト
@@ -789,6 +799,7 @@ Supply system	電源系統
 Swing frame	スイングフレーム
 Symbol	シンボル
 Symbol key	シンボルキー
+Symbol: {}	シンボル: {}
 Symbolic address	シンボリックアドレス
 Symbols	シンボル
 System	システム
@@ -969,6 +980,7 @@ yes	はい
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} parts	{} 個の部品
+{} projects	{} 件のプロジェクト
 {} symbols	{} 個のシンボル
 {} users	ユーザー {} 人
 {} wires	{} 本の電線

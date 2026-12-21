@@ -242,3 +242,42 @@ fn a_part_whose_symbol_the_project_has_needs_no_step() {
     assert_eq!(ema::part_symbol_ready(&s.prj, &part, None), ema::Ready::Symbol(Some(found)));
     drop(variants);
 }
+
+/// An editor with the part of [`card`] in its project, nothing of it in the project's symbols.
+fn card_app() -> (App, egui::Context, String) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let (part, variants) = card();
+    let mut prj = project(&session());
+    prj.parts.push(part);
+    app.replace_project(prj, None);
+    let key = variants[0].symbol.key.clone();
+    assert!(app.session.prj.symbol(&key).is_none());
+    (app, ctx, key)
+}
+
+#[test]
+fn looking_at_a_part_leaves_no_symbols_behind() {
+    let (mut app, ctx, key) = card_app();
+    let undo = app.session.history.undo_steps();
+    app.insert_entry(&ctx, Entry::Part("Card".into()));
+    assert!(app.session.prj.symbol(&key).is_some(), "its symbols are there while it is placed");
+    app.end_symbol_trial();
+    assert!(app.session.prj.symbol(&key).is_some(), "the place tool is still armed");
+    app.set_tool(Tool::Select);
+    app.end_symbol_trial();
+    assert!(app.session.prj.symbol(&key).is_none());
+    assert_eq!(app.session.history.undo_steps(), undo);
+    assert!(app.symbol_trial.is_none());
+}
+
+#[test]
+fn a_change_after_the_symbols_of_a_part_keeps_them() {
+    let (mut app, ctx, key) = card_app();
+    app.insert_entry(&ctx, Entry::Part("Card".into()));
+    app.session.prj.test_edit().pages[0].description = "Placed".into();
+    app.session.commit(true);
+    app.set_tool(Tool::Select);
+    app.end_symbol_trial();
+    assert!(app.session.prj.symbol(&key).is_some());
+}

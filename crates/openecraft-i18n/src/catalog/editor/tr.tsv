@@ -162,6 +162,7 @@ Add task area	Görev alanı ekle
 Add the facing cutout in {}	{} içine karşılıklı kesimi ekle
 Add the missing ones	Eksikleri ekle
 Add to device	Cihaza ekle
+Add to the device's parts	Cihazın parçalarına ekle
 Add to the pre-planning	Ön planlamaya ekle
 Add user	Kullanıcı ekle
 Add view	Görünüş ekle
@@ -239,6 +240,8 @@ An interruption point can have its own in its property Cross reference text	Bir 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 anlayışında açık bir elektrik CAE düzenleyicisi.
 Another gesture for the same function	Aynı işlev için başka bir hareket
+Another symbol of the library has this name	Kütüphanedeki başka bir sembol bu adı taşıyor
+Another symbol of the library {} is named {}	{} kütüphanesindeki başka bir sembolün adı {}
 Another tab of the browser edits this project – read only	Bu projeyi tarayıcının başka bir sekmesi düzenliyor – salt okunur
 Another tab of the browser holds the folder	Klasör tarayıcının başka bir sekmesi tarafından kullanılıyor
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Bu ada sahip mevcut bir makronun başka bir varyantı (ör. B), ekleme sırasında seçilir
@@ -300,7 +303,6 @@ At the origin	Orijinde
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Besleme noktasında: Ik3 maks {} kA, Ik1 min {} kA
 At the top level	En üst düzeyde
 Attach an enclosure here	Buraya pano ekle
-Author	Yazar
 Auto-connect	Otomatik bağla
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Otomatik bağla, kollarına bakan boş bağlantı noktası bulamadı: eksik telleri ona çizin ya da onu boş bağlantı noktalarıyla aynı hizaya yerleştirin
 Auto-connect selection	Seçimi otomatik bağla
@@ -324,6 +326,7 @@ Ballast	Balast
 Ballast per module	Modül başına balast
 Base point: page origin	Temel nokta: sayfa başlangıcı
 Base point: {} / {} mm	Temel nokta: {} / {} mm
+Based on the built-in symbol {} ({})	{} yerleşik sembolüne dayanır ({})
 Basement	Bodrum
 Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
@@ -367,6 +370,8 @@ Building {} at x {} m, z {} m, turned {}°	Bina {}: x {} m, z {} m, {}° döndü
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bina {}: x {} m, z {} m, {}° döndürülmüş: arsa sınırının dışında duruyor
 Built-in frames cannot be changed; copy one to adapt it.	Yerleşik çerçeveler değiştirilemez; uyarlamak için birini kopyalayın.
 Built-in style	Yerleşik stil
+Built-in symbol: read only. Copy it into the project to change it.	Yerleşik sembol: salt okunur. Değiştirmek için projeye kopyalayın.
+Built-in symbols	Yerleşik semboller
 Built-in title blocks are read only – use “Copy as new” to make your own.	Yerleşik antetler salt okunurdur – kendi antetinizi oluşturmak için “Yeni olarak kopyala” komutunu kullanın.
 Bundle Ø	Demet Ø
 Bus	Bus
@@ -467,6 +472,7 @@ Choose file…	Dosya seç…
 Choose image…	Görüntü seç…
 Choose pages	Sayfaları seç
 Choose the building.	Binayı seçin.
+Choose the symbol to draw instead	Yerine çizilecek sembolü seçin
 Chooses the pages whose structure starts with this	Yapısı bununla başlayan sayfaları seçer
 Circle	Daire
 Circuits of a generic manifold	Genel bir kollektörün devreleri
@@ -630,6 +636,7 @@ Copied the project to {}	Proje {} konumuna kopyalandı
 Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
 Copies in rows and columns	Satır ve sütunlar halinde kopyalar
+Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them	Yerleşik sembolü projenin sembollerine kopyalar ve tüm yerleşimlerini kopyayla çizer; kopyadaki değişiklik hepsinde görünür
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rapor sayfalarını sabit sayfalar olarak başka bir proje dosyasına kopyalar; bu projeden daha önce çıktısı alınan sayfalar değiştirilir
 Copies the saved workspaces, describes them, exports them one by one or puts a built-in workspace in their place	Kaydedilen çalışma alanlarını kopyalar, açıklar, tek tek dışa aktarır veya yerlerine yerleşik bir çalışma alanı koyar
 Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
@@ -642,6 +649,7 @@ Copy	Kopyala
 Copy / cut / paste (devices get new tags)	Kopyala / kes / yapıştır (cihazlar yeni etiket alır)
 Copy as new	Yeni olarak kopyala
 Copy built-in…	Yerleşik olanı kopyala…
+Copy into project and edit all {} placements	Projeye kopyala ve {} yerleşimin tümünü düzenle
 Copy of	Şunun kopyası
 Copy project	Projeyi kopyala
 Copy project…	Projeyi kopyala…
@@ -783,7 +791,6 @@ Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Destination: each end shows the connection point at the other end	Hedef: her uç, diğer uçtaki bağlantı noktasını gösterir
-Device box	Cihaz kutusu
 Device description (GSDML, ESI)	Cihaz tanımı (GSDML, ESI)
 Device descriptions	Cihaz tanımları
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET (GSDML) ve EtherCAT (ESI) cihazlarının cihaz tanımları
@@ -999,6 +1006,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
+Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
@@ -1064,7 +1072,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları
 Fill	Doldur
 Filled	Dolu
 Filled arrow	Dolu ok
-Filter connections…	Bağlantıları filtrele…
 Filter…	Filtre…
 Find	Bul
 Find a command	Komut bul
@@ -1535,7 +1542,6 @@ Logo on the cover page	Kapak sayfasındaki logo
 Longer values are drawn smaller (0 = no limit)	Daha uzun değerler daha küçük çizilir (0 = sınır yok)
 Looking for updates…	Güncellemeler aranıyor…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub'da OpenECraft'ın yeni bir sürümünü arar; Ayarlar › Güncellemeler arka planda yüklenip yüklenmeyeceğini belirler
-Loop	Döngü
 Lower edge	Alt kenar
 Lowered	İndirilmiş
 Lowest fault current	En düşük arıza akımı
@@ -1821,6 +1827,7 @@ No stations: add one or use the automatic configuration.	İstasyon yok: bir ista
 No string yet: the modules are not connected.	Henüz dizi yok: modüller bağlı değil.
 No subprojects were taken out of this project.	Bu projeden hiçbir alt proje dışarı alınmadı.
 No symbol found	Sembol bulunamadı
+No symbol is placed in the project	Projede yerleştirilmiş sembol yok
 No terminal strips: place terminals in a schematic first.	Klemens şeridi yok: önce bir şemaya klemens yerleştirin.
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 No voltage: no source reaches this wire	Gerilim yok: bu tele hiçbir kaynak ulaşmıyor
@@ -1966,7 +1973,7 @@ Opens	Açılış
 Opens its properties (in the 3D view: turns the view to it)	Özelliklerini açar (3B görünümde: görünümü ona çevirir)
 Opens the downloaded disk image: drag OpenECraft into Applications	İndirilen disk görüntüsünü açar: OpenECraft'ı Uygulamalar'a sürükleyin
 Opens the page of the release	Sürümün sayfasını açar
-Opens the pages for printing in the browser with its print dialog	Sayfaları yazdırmak için tarayıcıda yazdırma iletişim kutusuyla açar
+Opens the print dialog of the system with the pages; in the browser, the browser's	Sayfalarla sistemin yazdırma iletişim kutusunu açar; tarayıcıda tarayıcınınkini
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) gibi başka bir programın proje dosyasını yeni proje olarak açar
 Open…	Aç…
 Operate	Kumanda et
@@ -2103,6 +2110,7 @@ Picture of	Resmin kaynağı
 Pie of a circle: centre, start point and end point	Daire dilimi: merkez, başlangıç noktası ve bitiş noktası
 Pin to the top of the list	Listenin en üstüne sabitle
 Pin-out	Pin dizilimi
+Pinned at the project's revision	Projenin revizyonuna sabitlendi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Pipe run {} mm – double-click or Enter to finish	Boru güzergâhı {} mm – bitirmek için çift tıklayın veya Enter'a basın
@@ -2205,7 +2213,6 @@ Print all pages…	Tüm sayfaları yazdır…
 Print current page…	Geçerli sayfayı yazdır…
 Printed	Yazdırılır
 Printing and export	Yazdırma ve dışa aktarma
-Printing failed: {}	Yazdırma başarısız oldu: {}
 Priority	Öncelik
 Production	Üretim
 Production wire list and bill of materials	Üretim tel listesi ve malzeme listesi
@@ -2213,6 +2220,7 @@ Profile name	Profil adı
 Profiles	Profiller
 Project access	Proje erişimi
 Project and user settings in one dialog	Proje ve kullanıcı ayarları tek iletişim kutusunda
+Project copies: {}	Projedeki kopyalar: {}
 Project database	Proje veritabanı
 Project database, batch changes of project properties, subprojects, options, archives and verification	Proje veritabanı, proje özelliklerinde toplu değişiklikler, alt projeler, seçenekler, arşivler ve doğrulama
 Project default: {}	Proje varsayılanı: {}
@@ -2371,8 +2379,10 @@ Reopen last project	Son projeyi yeniden aç
 Repair {} findings	{} bulguyu onar
 Replace	Değiştir
 Replace all	Tümünü değiştir
+Replace part…	Parçayı değiştir…
 Replace text	Metni değiştir
 Replace with	Şununla değiştir
+Replace {}	{} öğesini değiştir
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Proje sunucusundaki sürümle değiştirildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Replaced when the configurator generates again; switch off to keep the page	Yapılandırıcı yeniden oluşturduğunda değiştirilir; sayfayı korumak için kapatın
 Replaced while you held no lock	Kilidiniz yokken değiştirildi
@@ -2600,6 +2610,7 @@ Select a file to import it	İçe aktarmak için bir dosya seçin
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Bir fonksiyon tanımı seçin. Proje tanımları (kalın) değiştirilebilir ve özellik kütüphanelerinde saklanır.
 Select a macro.	Bir makro seçin.
 Select a part. Double click adds it to the device.	Bir parça seçin. Çift tıklama parçayı cihaza ekler.
+Select a part. Double click puts it in place of {}.	Bir parça seçin. Çift tıklama onu {} yerine koyar.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Bir yerleştirme şeması seçin. Şema, özellikleri sembollerin yanına yerleştirir; şema değiştiğinde onu kullanan semboller güncellenir.
 Select a project in the list	Listeden bir proje seçin
 Select a report block.	Bir rapor bloğu seçin.
@@ -3088,6 +3099,7 @@ The project has no reference drawings	Projede referans çizimi yok
 The project has no rooms	Projede oda yok
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proje sayfanın yanındaki bir worker içinde kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra bir yeri gösteren iletiler proje yeniden kontrol edilene kadar gizlenir.
+The project keeps its revision of this item: unpin it to take the source's	Proje bu öğenin kendi revizyonunu korur: kaynağınkini almak için sabitlemeyi kaldırın
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Son oturumun projesi tarayıcının dosya sisteminden okunamadı. Orada kalır ve onu okuyabilen bir sonraki başlatmada yeniden görünür; o zamana kadar çizdiklerinizi indirin.
 The project of the last session is now kept in the browser's file system.	Son oturumun projesi artık tarayıcının dosya sisteminde tutuluyor.
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
@@ -3250,6 +3262,7 @@ Unlock all	Tümünün kilidini aç
 Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
 Unplaced	Yerleştirilmemiş
 Unplaced ({})	Yerleştirilmemiş ({})
+Unused	Kullanılmayan
 Update all	Tümünü güncelle
 Update part links from Vault items	Parça bağlantılarını Vault öğelerinden güncelle
 Update report blocks	Rapor bloklarını güncelle
@@ -3737,6 +3750,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} tel
 {} of {} wires assigned to cores of {}	{} / {} tel, {} kablosunun damarlarına atandı
 {} of {} wires numbered	{} / {} tel numaralandırıldı
+{} on generated pages were left as they are	Oluşturulan sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on released pages were left as they are	Yayımlanmış sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on {}	{} ({})
 {} options switched	{} seçenek değiştirildi

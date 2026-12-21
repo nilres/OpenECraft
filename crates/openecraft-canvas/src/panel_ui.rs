@@ -34,6 +34,7 @@ mod accessory_drop;
 mod cross;
 pub(crate) mod faces3d;
 mod gpu3d;
+mod instancing;
 mod grips_ui;
 mod menu_write;
 mod nav3d;
@@ -562,7 +563,7 @@ struct PatternDialog {
 /// Enclosure accessories of the parts database, the project and the catalog.
 fn accessory_parts(db: &PartsDb, prj: &Project) -> Vec<parts::Part> {
     let mut v: Vec<parts::Part> = Vec::new();
-    for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+    for p in db.matching(|p| parts::mechanics::ACCESSORY_SUBGROUPS.contains(&p.subgroup.as_str())).chain(prj.parts.iter()).chain(parts::catalog()) {
         if parts::mechanics::ACCESSORY_SUBGROUPS.contains(&p.subgroup.as_str()) && !v.iter().any(|x| x.number == p.number) {
             v.push(p.clone());
         }
@@ -766,6 +767,8 @@ pub struct PanelUi {
     pattern: Option<PatternDialog>,
     /// Name of the 3D macro being saved from the selection.
     save_macro: Option<String>,
+    /// Saving it updates the placements of the macro of its name too.
+    save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
@@ -1015,6 +1018,7 @@ impl Default for PanelUi {
             export: None,
             pattern: None,
             save_macro: None,
+            save_updates: true,
             rail_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
@@ -1688,7 +1692,7 @@ impl PanelUi {
         let mut tree = NavTree::default();
         self.track_dragged_part(ui.ctx(), prj, db);
         // An enclosure dragged (or a part only the parts server has) can be dropped here.
-        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part)| part.as_ref().is_none_or(parts::is_enclosure));
+        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part, _)| part.as_ref().is_none_or(parts::is_enclosure));
         let tree_max_h = (ui.available_height() * 0.5).max(140.0);
         // Right-clicked or dropped onto outside the rows: the background of the tree.
         let r = ui_kit::card(ui, |ui| {
@@ -1930,7 +1934,7 @@ impl PanelUi {
                 let clicked = ui
                     .horizontal(|ui| {
                         let r = ui.selectable_label(active, text).on_hover_text(&d.part).clicked();
-                        let part = prj.parts.iter().chain(db.parts.iter()).find(|p| p.number == d.part);
+                        let part = prj.parts.iter().find(|p| p.number == d.part).or_else(|| db.get(&d.part));
                         if part.is_some_and(|p| p.wall_mountable()) {
                             openecraft_ui::part_editor::wall_badge(ui);
                         }
@@ -2017,7 +2021,7 @@ impl PanelUi {
             let auto_class = prj.layout.enclosures[ei].item(id).map(|it| panel::item_class(prj, &panel::device_kinds(prj), &PanelItem { class: String::new(), ..it.clone() })).unwrap_or_default();
             let custom = custom_classes(prj);
             let choices = match prj.layout.enclosures[ei].item(id).map(|it| it.kind) {
-                Some(k) if k.is_profile() => panel::profile_choices(k, db.parts.iter().chain(&prj.parts)),
+                Some(k) if k.is_profile() => panel::profile_choices(k, db.summaries().iter().chain(&prj.parts)),
                 _ => Vec::new(),
             };
             let mut new_part = None;
@@ -2030,7 +2034,9 @@ impl PanelUi {
             };
             let mut it = e.items[idx].clone();
             let before_item = it.clone();
-            let part = prj.parts.iter().chain(parts::catalog()).find(|p| p.number == it.part).cloned();
+            // A variant resolved along its bases (roadmap 2.22).
+            let find = |n: &str| prj.parts.iter().chain(parts::catalog()).find(|p| p.number == n);
+            let part = find(&it.part).map(|p| parts::variant::resolve(p, &find).into_owned());
             let (face_w, face_h) = e.face_size(it.face);
             let room_wall = e.is_room() && matches!(it.face, Face::Wall(_) | Face::Inner(..));
             let room_height = e.height;
@@ -3217,13 +3223,21 @@ impl PanelUi {
                 ui.text_edit_singleline(name);
             });
             ui.weak(tr("Items with an anchor keep it; the others are inserted relative to the click."));
+            let placed = panel::placements(prj, name.trim());
+            if placed > 0 {
+                ui.checkbox(&mut self.save_updates, tr_fmt!("Update its {} placements", placed));
+            }
             save = ui.add_enabled_ui(!name.trim().is_empty(), |ui| icons::text_button(ui, Icon::Check, tr("Save"))).inner.clicked();
         });
         if save {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                self.status = match panel::save_macro(prj, m) {
+                self.status = match panel::save_macro(prj, m.clone()) {
+                    Ok(()) if self.save_updates && panel::placements(prj, &name) > 0 => {
+                        let done = panel::update_placements(prj, &m);
+                        tr_fmt!("3D macro {} saved, {} placements updated in {}", name, done.groups, done.enclosures.join(", "))
+                    }
                     Ok(()) => tr_fmt!("3D macro {} saved", name),
                     Err(e) => e,
                 };
@@ -3273,7 +3287,7 @@ impl PanelUi {
                     ui.label(RichText::new(tr_fmt!("Placing {}", tag)).strong());
                 }
                 if let Some((kind, part)) = profile {
-                    let choices = panel::profile_choices(kind, db.parts.iter().chain(&prj.parts));
+                    let choices = panel::profile_choices(kind, db.summaries().iter().chain(&prj.parts));
                     if let Some(picked) = profile_part_combo(ui, "profilepart", &choices, &part) {
                         self.choose_profile_part(kind, &picked);
                     }
@@ -3931,7 +3945,7 @@ impl PanelUi {
             return;
         }
         let mut list: Vec<&parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.matching(parts::Part::floor_standing).chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.floor_standing() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p);
             }
@@ -3964,7 +3978,7 @@ impl PanelUi {
             return;
         }
         let mut list: Vec<&parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.matching(parts::Part::wall_mountable).chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.wall_mountable() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p);
             }
@@ -4050,7 +4064,7 @@ impl PanelUi {
     fn put_into_schematic(&mut self, prj: &mut Project, part: &str, id: u64) {
         use openecraft_core::installation as inst;
         // Data and antenna outlets and smoke alarms have no circuit.
-        if !inst::find_part(prj, part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             self.status = tr("Placed: not connected to the mains, so not into the schematic").to_string();
             return;
         }
@@ -4075,7 +4089,7 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         let Some(it) = e.item(id).filter(|it| e.is_room() && it.tag.is_empty() && it.kind == ItemKind::Accessory) else { return };
         let part = it.part.clone();
-        if !inst::find_part(prj, &part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, &part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             return;
         }
         ui.separator();
@@ -4108,7 +4122,7 @@ impl PanelUi {
             .iter()
             .map(|(_, _, subgroups)| {
                 let mut list: Vec<&parts::Part> = Vec::new();
-                for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts()) {
+                for p in db.matching(|p| p.wall_mountable() && subgroups.contains(&p.subgroup.as_str())).chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts()) {
                     if p.wall_mountable() && subgroups.contains(&p.subgroup.as_str()) && !list.iter().any(|x| x.number == p.number) {
                         list.push(p);
                     }
@@ -4364,7 +4378,7 @@ impl PanelUi {
             return None;
         };
         let mut list: Vec<parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.tech_value("Rack units").is_some() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p.clone());
             }
@@ -4908,7 +4922,7 @@ impl PanelUi {
             (Tool::Rail | Tool::Duct | Tool::Busbar, Some(sn), _) => {
                 if let Some(a) = self.start {
                     let (kind, part) = self.profile_here().unwrap_or((ItemKind::Duct, panel::DUCT_PART.into()));
-                    let pd = prj.parts.iter().chain(&db.parts).chain(parts::catalog()).find(|x| x.number == part);
+                    let pd = prj.parts.iter().find(|x| x.number == part).or_else(|| db.get(&part)).or_else(|| parts::catalog().iter().find(|x| x.number == part));
                     let (pw, _) = panel::part_profile(kind, pd);
                     let horizontal = (sn.x - a.x).abs() >= (sn.y - a.y).abs();
                     let (r0, r1) = if horizontal {

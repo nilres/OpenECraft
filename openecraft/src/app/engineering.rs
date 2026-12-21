@@ -214,7 +214,7 @@ impl App {
                     let outdated = boxes.iter().filter(|b| b.3 == macro_boxes::State::Outdated).count();
                     ui.menu_button(tr_fmt!("Macro boxes ({})", boxes.len()), |ui| {
                         if ui.add_enabled(outdated > 0, egui::Button::new(tr_fmt!("Update {} changed macros", outdated))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library")).clicked() {
-                            action = Some(MacroAction::UpdateBoxes);
+                            action = Some(MacroAction::UpdateBoxes(None));
                             ui.close();
                         }
                         ui.separator();
@@ -235,6 +235,9 @@ impl App {
                                     }
                                     ui.label(tr_fmt!("Page {}: {}", page, name));
                                     ui.colored_label(color, state);
+                                    if *st == macro_boxes::State::Outdated && icons::button(ui, Icon::Download, tr("Update every placement of this macro")).clicked() {
+                                        action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                    }
                                     if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                         action = Some(MacroAction::SaveBox(at(*pi, *id)));
                                     }
@@ -412,7 +415,10 @@ impl App {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;
             }
-            Some(MacroAction::UpdateBoxes) => self.engineering_step(ctx, Step::UpdateBoxes),
+            Some(MacroAction::UpdateBoxes(name)) => {
+                let held = self.pages_held_by_others();
+                self.engineering_step(ctx, Step::UpdateBoxes { name, held });
+            }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {
                     self.goto_page(pi, 0);
@@ -728,7 +734,7 @@ impl App {
         let material = marking::material(&markers);
         let mut choices: Vec<(String, String)> = self
             .parts_db
-            .parts
+            .summaries()
             .iter()
             .chain(parts::catalog())
             .filter(|p| p.group == "Marking")
@@ -862,7 +868,7 @@ impl App {
                         ui.label(tr("Slot"));
                         ui.add(egui::TextEdit::singleline(&mut data.slot).desired_width(40.0));
                         ui.label(tr("Description"));
-                        ui.add(egui::TextEdit::singleline(&mut data.description).desired_width(180.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut data.description, 180.0));
                         readdress = ui
                             .add_enabled(steps::plc_on(&self.plugins), egui::Button::new(tr("Readdress card")))
                             .on_hover_text(tr("Consecutive addresses from the start byte, in schematic order"))

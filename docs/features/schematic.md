@@ -8,6 +8,23 @@ Pages, devices and their structure, live cross references, editing tools, naviga
 
 Multi-line schematic pages (A3, 10 columns / 6 rows, title block),
 cover sheet and generated report pages. Page navigator with reordering.
+A plot frame drawn freely can declare its own path areas (columns and rows of any
+width); its texts, the cross references and the path numbers follow them.
+In the plot frame tab, **Path areas** › **Set one by one** turns the even columns
+and rows into areas whose edges and sizes can be changed and are shown over the
+preview; **Even** goes back to the grid.
+The check *Path areas of the plot frames* (`plot_frame_areas`) warns about areas that
+overlap, lie outside the border or have no width or height.
+
+The built-in cover sheet (title, description and a box with company, creator, date, revision
+and number of pages) is edited like any page: *Edit cover sheet layout* in the *Page templates*
+tab of the *Forms and frames* pane, shown while a cover sheet is open (command `edit_cover_layout`),
+puts its texts and its box on the page as items to move, change or delete and switches the
+built-in layout off for that page (page property *Cover sheet layout*); the texts keep
+special texts such as `{company}` as their values, so they still follow the project. The copy
+button of a row of the *Page templates* tab makes a template of the project from any page
+template, a built-in one too (command `copy_page_template`); a copy of the cover sheet gets
+the same items, so a company's own cover sheet is laid out once and inserted from there.
 
 ## Device-oriented engineering
 

@@ -25,7 +25,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 
 - Configuration file (`--config <file>` or `OPENECRAFT_PARTS_SERVER_CONFIG`): a TOML
   file with the settings of the command line options under their names (`bind`,
-  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; see
   [`parts-server/parts-server.example.toml`](../parts-server/parts-server.example.toml)).
   Options on the command line or in the environment win; relative paths are relative to
@@ -37,8 +37,34 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   it. A `.json` data file selects JSON storage. New databases are filled with the
   example catalog and the bundled manufacturer catalogs; `--migrate-from` copies an
   existing database into a new one.
-- Bundled catalogs: `crates/openecraft-parts/catalogs/<id>.json` (a `catalog` and its
-  `parts`, listed in `openecraft_parts::bundled`, which the example projects use too)
+- Parts folders (`--parts <folder>`, default `<data>.parts` next to the database): the
+  parts and catalogs are kept as everywhere else, one parts folder per catalog
+  (`<folder>/abb/`, `<folder>/_/` for parts of no catalog) with its `catalog.json` and one
+  JSON file per part below `parts/`, its picture and 3D model beside it, its attached files
+  in `files/<prefix>/<rest>/` (the database keeps them too and serves them by their id, so a
+  file changed or removed in the folder loses nothing; a file put there by another program
+  is attached when its part file is read again). The server only
+  indexes them: the search, the lists and the dashboard answer from an index in
+  `.cache/parts-server-index.json` of each folder, rebuilt from the part files when it is
+  deleted. The database keeps the users, the history, the attached files, favorites,
+  libraries and submissions. A part file changed outside the server (an edit, a
+  `git pull`) is read again at the next start and gets a history entry that names no
+  user; a part file removed while the server was stopped gets a *Deleted* entry (while the
+  index of its folder is kept), and a 3D model put beside an unchanged part file is counted
+  on the dashboard. At the first start of this version the parts of an existing database are copied
+  into the folders, every part read back and compared; the database keeps its parts, and
+  a copy that fails leaves the server on the database (the log says why).
+- Catalogs as ZIP archives: `GET /catalogs/{id}/parts.zip` gives a catalog as a ZIP
+  archive of its parts folder (`catalog.json`, the part files, their pictures and 3D
+  models, the attached files below `files/`), `POST /catalogs/{id}/parts.zip` imports
+  such an archive (also one with the folder one level down, as a file manager packs it)
+  into the catalog, which is created from its `catalog.json` when it is missing. The
+  quality gate (the checks of `check_parts`, a part without a licence taking the one of
+  `catalog.json`) runs over the archive: a part with an error and a file that belongs to
+  no part are listed in the answer (`failed`) and the other parts are imported. A name
+  that leaves the folder is refused.
+- Bundled catalogs: `crates/openecraft-parts/catalogs/<id>/` (a parts folder: `catalog.json`
+  and a file per part below `parts/`, listed in `openecraft_parts::bundled`, which the example projects use too)
   are curated starter sets of real
   manufacturer parts: `abb` (circuit breakers, RCCB, contactors, manual motor
   starters), `beckhoff` (EtherCAT coupler and terminals), `cosmo` (stainless steel
@@ -168,7 +194,11 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Parts are checked before they are stored: part numbers have at most 128 characters,
   the other fields at most 256 (description, note, technical data, certificates and
   data sheet 20000), the catalog a part names must exist, and an import refuses a file
-  that has a part number twice.
+  that has a part number twice. The file checks of the quality gate run on every import:
+  a part whose picture is no base64 or whose file would have the name of a 3D model is
+  left out and listed in the answer (`failed`), the others are imported. A suggested part
+  is checked again when it is approved, with the licence of its catalog when it names
+  none, and with the file checks.
 - Every change is a new revision; each part keeps its revision, time of change and the
   last 20 versions (history; `--history-keep <n>` or `OPENECRAFT_HISTORY_KEEP`, and
   `--history-max-age-days <days>` or `OPENECRAFT_HISTORY_MAX_AGE_DAYS` removes older
@@ -195,8 +225,8 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   manufacturer, catalog, lifecycle and technical data (voltage, current, power and the
   `Name: value` lines of the technical data), sorted and paged, with facets that count
   the matching parts per value (at most 150 values per facet, the most frequent). The technical data
-  also offer *Series* (the product series from the type number, `3RT2015-1BB41` →
-  `3RT20`, where the part has no *Series* line of its own) and *3D model*, *2D view*, *Datasheet* and *EPLAN macro* (`yes` for the
+  also offer *Series* (the product series from the type number, `CL09D400MWJ` →
+  `CL09`, where the part has no *Series* line of its own) and *3D model*, *2D view*, *Datasheet* and *EPLAN macro* (`yes` for the
   parts that have one); values without content (`-`, `?`, file paths) are left out.
 - Web page: `http://<server>:8090/` – dashboard, search with facets, part details with
   files, links to the manufacturer's pages and files (product page, manuals, EDZ, 3D
@@ -259,6 +289,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   JSON or BMEcat), `GET /export.csv` (all parts, or those of the query in the address:
   `q`, groups, manufacturer, catalog, lifecycle, sort), `GET /export.json` (the same as a
   JSON part list that `/import` reads), `GET /backup`, `POST /compact`, `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (a catalog as a ZIP archive of its parts folder),
   `GET /bundled`, `POST /bundled/{id}` (install a bundled catalog), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (with their open sessions and last
@@ -449,6 +480,8 @@ sign in with a user name and password. Changes are saved to the server with *Sav
 (`Ctrl+S`); the editor asks before unsaved changes are discarded and before a part is
 deleted. *Files and history* above the part editor uploads and removes the files of a
 part and shows its changes; *Catalogs* maintains the manufacturer catalogs (with their
-logos: *Choose logo…*, *Remove logo*, for a catalog without unsaved changes) and *Users*
+logos: *Choose logo…*, *Remove logo*, for a catalog without unsaved changes; *Export as
+ZIP…* saves a catalog as a ZIP archive of its parts folder, *Import ZIP…* imports one and
+lists the parts that failed) and *Users*
 (administrators) the accounts and roles. *Logos* beside the language menu shows or hides
 the logos in the list of catalogs (remembered).

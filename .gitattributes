@@ -6,6 +6,7 @@ installer/docker/*.sh text eol=lf
 installer/stores/aur/** text eol=lf
 installer/stores/homebrew/** text eol=lf
 website/*.sh text eol=lf
+skill/scripts/*.sh text eol=lf
 
 # Files of the launch demo as written (docs/launch/ai/demo).
 *.pdf binary
@@ -13,3 +14,9 @@ website/*.sh text eol=lf
 # The catalog files are sorted lists of independent lines: a merge keeps both sides
 # (the catalog tests catch a text added twice).
 crates/openecraft-i18n/src/catalog/**/*.tsv merge=union
+
+# The bundled catalogs: part files as a project folder writes them (canonical form, \n line ends).
+crates/openecraft-parts/catalogs/*/**/*.json text eol=lf
+
+# The shipped symbol files, written canonically with \n line ends (roadmap 3.32).
+crates/openecraft-model/library/**/*.json text eol=lf

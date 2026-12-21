@@ -47,3 +47,29 @@ fn selected_takes_the_first_symbol_of_the_page() {
     assert_eq!(selected(&prj, 0, &sel(&[8, 7])).as_deref(), Some("user:test"));
     assert_eq!(selected(&prj, 0, &sel(&[7, 8])).as_deref(), Some("user:test"));
 }
+
+#[test]
+fn usage_counts_count_every_symbol_at_any_scale() {
+    let mut prj = placed("user:a", 1, "user:a");
+    let scaled = format!("user:a{SCALE_MARK}2");
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: scaled, ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 3, sym: "heater".into(), ..Default::default() });
+    let counts = usage_counts(&prj);
+    assert_eq!(counts.get("user:a"), Some(&2));
+    assert_eq!(counts.get("heater"), Some(&1));
+    assert_eq!(counts.get("user:a").copied(), Some(usage(&prj, "user:a")));
+}
+
+#[test]
+fn copies_of_a_symbol_get_names_of_their_own() {
+    let def = crate::symbols::builtin("heater").unwrap();
+    let mut symbols = Vec::new();
+    for _ in 0..3 {
+        let copy = from_def(def, &symbols);
+        symbols.push(copy);
+    }
+    let names: Vec<&str> = symbols.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2", "Heating element (copy) 3"]);
+    assert_eq!(unique_name(&symbols, "User", " Lamp "), "Lamp");
+    assert_eq!(unique_name(&symbols, "Plant", "Heating element (copy)"), "Heating element (copy)", "another library");
+}

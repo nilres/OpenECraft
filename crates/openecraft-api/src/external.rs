@@ -89,9 +89,11 @@ struct Description {
     events: Vec<EventDesc>,
     /// Code steps of report definitions: answered by `report_step` with the table.
     report_steps: Vec<StepDesc>,
+    /// Machine translations of the project texts: answered by `translate` with one translation per line.
+    translators: Vec<PaneDesc>,
 }
 
-/// An event by its name, or with the areas it is told of ([`crate::ProjectEvent::only`]).
+/// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum EventDesc {
@@ -100,6 +102,10 @@ enum EventDesc {
         event: String,
         #[serde(default)]
         areas: Vec<String>,
+        #[serde(default)]
+        kinds: Vec<String>,
+        #[serde(default)]
+        objects: Vec<String>,
     },
 }
 
@@ -290,6 +296,9 @@ struct CheckDesc {
     graphics: Option<bool>,
     #[serde(default)]
     title: String,
+    /// What its messages mean and how to fix them, shown beside each message.
+    #[serde(default)]
+    explanation: Option<String>,
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
     #[serde(default)]
     scope: openecraft_core::ext::Scope,
@@ -300,6 +309,9 @@ struct CheckDesc {
     /// The parts of the project the check reads, as those of a report ([`ReportDesc::reads`]).
     #[serde(default)]
     reads: Vec<String>,
+    /// The trade of the check (`electrical`, `fluid`, …; empty: every trade), see `openecraft_core::ext::Check::trade`.
+    #[serde(default)]
+    trade: String,
 }
 
 /// The issues of a `check` answer.
@@ -708,7 +720,11 @@ impl Plugin for External {
         for c in desc.checks {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
             reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g)? }))?, prj.pages.len()))
-                .scope(c.scope);
+                .scope(c.scope)
+                .check_trade(&c.trade);
+            if let Some(explanation) = c.explanation.filter(|e| !e.trim().is_empty()) {
+                reg.explain(explanation);
+            }
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {
@@ -811,19 +827,23 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, areas) = match e {
-                EventDesc::Name(e) => (e, Vec::new()),
-                EventDesc::Of { event, areas } => (event, areas),
+            let (e, of) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default()),
+                EventDesc::Of { event, areas, kinds, objects } => (event, crate::Subscription { areas, kinds, objects }),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
             }
+            let changes = openecraft_core::changes::ObjectChange::ALL.map(|c| c.name());
+            let unknown = of.kinds.iter().find(|k| !changes.contains(&k.as_str())).or_else(|| of.objects.iter().find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())));
+            if let Some(name) = unknown {
+                return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
+            }
             let t = self.transport.clone();
-            let areas: Vec<&str> = areas.iter().map(String::as_str).collect();
             // The ids of what changed, not the project: an event comes with every change.
-            reg.on_change_of(e, &areas, move |_, ev| {
+            reg.on_change_of(e, of, move |_, ev| {
                 let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
-                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps })).map(|_| ())
+                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })).map(|_| ())
             });
         }
         for s in desc.symbols {
@@ -844,6 +864,17 @@ impl Plugin for External {
             reg.prompt(p.name.clone(), text(p.title, &p.name), text(p.help, &p.name), p.params, move |prj, args| {
                 let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj, g)? }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
+            });
+        }
+        for d in desc.translators {
+            let (t, name) = (self.transport.clone(), d.name.clone());
+            reg.translator(d.name.clone(), text(d.title, &d.name), Text::Owned(d.help), move |lines, source, target| {
+                #[derive(Deserialize)]
+                struct Answer {
+                    translations: Vec<Option<String>>,
+                }
+                let a: Answer = decode(ask(&t, json!({ "method": "translate", "name": name, "lines": lines, "source": source, "target": target }))?)?;
+                Ok(a.translations)
             });
         }
         Ok(())

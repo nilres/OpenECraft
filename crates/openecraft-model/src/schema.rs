@@ -111,8 +111,9 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
         return Err(tr_fmt!("{} is already defined", new_key));
     }
     let maps: Vec<&Values> = std::iter::once(&prj.info.properties)
-        .chain(prj.pages.iter().map(|pg| &pg.values))
-        .chain(prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| &s.values))
+        // A user defined key is never a field of a page or a symbol.
+        .chain(prj.pages.iter().map(|pg| pg.values.rest()))
+        .chain(prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.values.rest()))
         .chain(prj.devices.values().map(|d| &d.values))
         .chain(prj.cables.iter().map(|c| &c.values))
         .chain(prj.property_db.functions.iter().map(|f| &f.defaults))
@@ -161,8 +162,8 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
         }
     };
     values(&mut prj.info.properties);
-    prj.pages.iter_mut().for_each(|pg| values(&mut pg.values));
-    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| values(&mut s.values));
+    prj.pages.iter_mut().for_each(|pg| pg.values.edit(&mut values));
+    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(&mut values));
     prj.devices.values_mut().for_each(|d| values(&mut d.values));
     prj.cables.iter_mut().for_each(|c| values(&mut c.values));
     prj.property_db.functions.iter_mut().for_each(|f| values(&mut f.defaults));

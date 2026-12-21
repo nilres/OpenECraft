@@ -38,7 +38,9 @@ pub struct InstallationUi {
 pub fn choices(prj: &Project) -> Vec<(String, inst::Kind, String)> {
     let mut out: Vec<(String, inst::Kind, String)> = Vec::new();
     for p in prj.parts.iter().chain(openecraft_core::parts::catalog()).chain(inst::bundled_parts()) {
-        if let Some(k) = inst::kind_of(p) {
+        // A variant is chosen by what it takes from its bases too (roadmap 2.22).
+        let p = inst::resolved(prj, p);
+        if let Some(k) = inst::kind_of(&p) {
             if !out.iter().any(|c| c.0 == p.number) {
                 out.push((p.number.clone(), k, p.description.clone()));
             }
@@ -286,7 +288,7 @@ impl InstallationUi {
                 return;
             };
             // Data and antenna outlets and smoke alarms only into the room.
-            let mains = inst::find_part(prj, &self.part).and_then(inst::kind_of).is_none_or(inst::Kind::mains);
+            let mains = inst::find_part(prj, &self.part).and_then(|p| inst::kind_of(&p)).is_none_or(inst::Kind::mains);
             steps.push(Step::PutIn {
                 part: self.part.clone(),
                 room: At::new(ri, prj.layout.enclosures[ri].id),
@@ -304,3 +306,6 @@ impl InstallationUi {
         site_plan::paint_installation(ui, size, prj, &plan, &self.circuits, None);
     }
 }
+
+#[cfg(test)]
+mod tests;
