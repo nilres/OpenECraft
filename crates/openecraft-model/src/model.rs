@@ -129,8 +129,9 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]), and planned devices refined into a device
-/// ([`preplanning::PlannedDevice::refined`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]) and planning objects with a kind, container, level
+/// of detail or order ([`preplanning::PlannedDevice::object`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
 /// accepted messages as open again, drop the couplings of plugs, sort strips by designation and
@@ -4190,6 +4191,7 @@ impl Project {
                 // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
                 let ids = self.library_ids.get("check_scheme").cloned().unwrap_or_default();
                 self.check_settings.resolve_ids(|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id("check_scheme", name)));
+                self.check_settings.schemes.iter_mut().for_each(crate::model::checks::CheckScheme::fold_none);
                 // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
                 let cs = &mut self.check_settings;
                 for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {

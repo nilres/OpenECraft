@@ -545,7 +545,6 @@ Invalid form: {}	Formulário inválido: {}
 Invalid item number: {}	Número de item inválido: {}
 Invalid region type: {}	Tipo de região inválido: {}
 Invalid report definition: {}	Definição de relatório inválida: {}
-Invalid segment name: {}	Nome de segmento inválido: {}
 Invalid title block elements: {}	Elementos de selo inválidos: {}
 Invalid value for {}: {}	Valor inválido para {}: {}
 Invalid view definition: {}	Definição de vista inválida: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Segunda porta como estação:porta
 Seconds for the whole way (default: 1)	Segundos para o curso inteiro (padrão: 1)
 Segment path, e.g. Plant/Area 1	Caminho do segmento, por exemplo, Plant/Area 1
-Segment {} already exists	O segmento {} já existe
 Segments not to use, comma separated	Trechos a não usar, separados por vírgula
 Selective up to this short-circuit current in kA (0: not given)	Seletivo até esta corrente de curto-circuito em kA (0: não informado)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Seletividade e proteção back-up de pares de dispositivos a partir das tabelas dos fabricantes, por número de peça; adiciona, substitui ou remove uma entrada

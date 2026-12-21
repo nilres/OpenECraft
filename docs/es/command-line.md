@@ -44,7 +44,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Si un comando falla, se revierte todo el lote y el error indica el paso, contado desde 0.
   `--dry_run` no cambia nada: los comandos se ejecutan en una copia, y la respuesta añade
   `changes`, los cambios de cada objeto tal como los lista `compare_projects` (añadido, eliminado,
-  cambiado con la propiedad y sus valores antiguo y nuevo).
+  cambiado con la propiedad y sus valores antiguo y nuevo), y `ops`, las operaciones tipadas del
+  paso de deshacer que el lote registraría, tal como las escribe el diario de operaciones
+  (`op_count` las cuenta). Por encima de 1.000 cambios u operaciones se omite una lista y solo
+  quedan los recuentos (`changes_limited`, `ops_limited`).
 - **Programas:** `run_code` ejecuta un programa JavaScript corto, dado con `--code`, que llama a
   los comandos como `oec.<command>(args)` y lee sus respuestas, para bucles y decisiones sobre
   muchos objetos: todos sus cambios son un solo paso de deshacer, y si un comando falla o se
@@ -709,6 +712,7 @@ lo nombra en su respuesta (`"code"`, véase [plugins](plugins.md#protocolo)).
 | `out_of_range` | 14 | un valor fuera de su rango |
 | `needs_upgrade` | 15 | el archivo o el plugin se escribió para una versión más reciente |
 | `cancelled` | 16 | detenido antes de terminar: un plugin que no respondió a tiempo, una petición que el usuario del editor detuvo |
+| `conflict` | 17 | el cambio produce un mensaje de un tipo que el esquema de comprobación fija en impedir errores (`set_message_type`) |
 
 `OPENECRAFT_LOG` nombra un archivo de registro de la línea de comandos y del servidor MCP:
 recibe el nombre y el código de cada comando fallido y los pánicos (también los debug

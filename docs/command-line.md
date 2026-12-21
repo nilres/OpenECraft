@@ -44,7 +44,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   command fails, the whole batch is taken back and the error names the step, counted from 0.
   `--dry_run` changes nothing: the commands run on a copy, and the answer adds `changes`, the
   changes of every object as `compare_projects` lists them (added, removed, changed with the
-  property and its old and new value).
+  property and its old and new value), and `ops`, the typed operations of the undo step the batch
+  would record, as the operation journal writes them (`op_count` counts them). Beyond 1,000
+  changes or ops a list is left out and only the counts stay (`changes_limited`, `ops_limited`).
 - **Programs:** `run_code` runs a short JavaScript program, given as `--code`, that calls the
   commands as `oec.<command>(args)` and reads their answers, for loops and decisions over many
   objects: all its changes are one undo step, and when a command fails or is refused the whole
@@ -654,6 +656,7 @@ plugin names it in its answer (`"code"`, see [plugins](plugins.md#protocol)).
 | `out_of_range` | 14 | a value outside its range |
 | `needs_upgrade` | 15 | the file or plugin was written for a newer version |
 | `cancelled` | 16 | stopped before it was done: a plugin that did not answer in time, a request the user of the editor stopped |
+| `conflict` | 17 | the change makes a message of a kind the check scheme sets to prevent errors (`set_message_type`) |
 
 `OPENECRAFT_LOG` names a log file of the command line and the MCP server: it gets the
 name and code of every failed command and the panics (failed debug asserts too), one line

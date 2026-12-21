@@ -100,6 +100,47 @@ fn sync_library_keeps_the_newer_item_and_takes_it_the_other_way() {
     assert_eq!(again["items"].as_array().unwrap().iter().find(|r| r["key"] == "user:x").unwrap()["case"], "older_in_source", "{again}");
 }
 
+#[test]
+fn sync_library_offers_and_updates_the_placements_of_a_changed_panel_macro() {
+    let (mut s, dir) = folder_session("library-sync-panel-macro");
+    let r = run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 })).unwrap();
+    let ids: Vec<u64> = r["items"].as_array().unwrap().iter().map(|i| i["id"].as_u64().unwrap()).collect();
+    run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" })).unwrap();
+    for x in [300, 400] {
+        run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": x, "y": 60 })).unwrap();
+    }
+    s.commit();
+    // Another session changes the macro in a copy of the folder.
+    let copy = dir.parent().unwrap().join("copy");
+    for entry in walk(&dir) {
+        let target = copy.join(entry.strip_prefix(&dir).unwrap());
+        std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+        std::fs::copy(&entry, &target).unwrap();
+    }
+    let manifest = std::fs::read_dir(&copy).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut other = session();
+    other.open(manifest.to_str().unwrap()).unwrap();
+    run(&mut other, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands" })).unwrap();
+    other.commit();
+    let members = |s: &Session| {
+        let e = &s.project().unwrap().layout.enclosures[0];
+        e.groups.iter().filter(|g| g.source == "Two glands").map(|g| e.items.iter().filter(|i| i.group == g.id).count()).collect::<Vec<_>>()
+    };
+    let source = copy.to_str().unwrap();
+    let offered = run(&mut s, "sync_library", json!({ "source": source })).unwrap();
+    assert_eq!(offered["panel_macros"], json!([{ "macro": "Two glands", "placements": 2, "updated": 0, "enclosures": [] }]), "{offered}");
+    assert_eq!(members(&s), [2, 2]);
+    // The undo makes the project's revision the newer one: taken by name.
+    run(&mut s, "undo", json!({})).unwrap();
+    let taken = run(&mut s, "sync_library", json!({ "source": source, "take": "macro:Two glands", "update_placements": true })).unwrap();
+    assert_eq!(taken["panel_macros"], json!([{ "macro": "Two glands", "placements": 2, "updated": 2, "enclosures": ["+CAB1"] }]), "{taken}");
+    assert_eq!(members(&s), [3, 3]);
+    // One undo step takes back the macro and its placements.
+    run(&mut s, "undo", json!({})).unwrap();
+    assert_eq!(members(&s), [2, 2]);
+    assert_eq!(s.project().unwrap().layout.macros.iter().find(|m| m.name == "Two glands").unwrap().items.len(), 2);
+}
+
 fn walk(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
     let mut found = Vec::new();
     for entry in std::fs::read_dir(dir).unwrap().flatten() {

@@ -62,6 +62,11 @@ oder eines, das der Befehl `refine_planned_device` nennt, ist die Detaillierung 
 geplanten Geräts: Das geplante Gerät behält seine ID, ist über die ID mit dem Gerät
 verknüpft (auch nach einer Umbenennung des Geräts) und gibt ihm seine Beschreibung und
 seinen Artikel, wo das Gerät keine hat.
+Planungsobjekte sind Abschnitte und, in einem Abschnitt, Funktionen, Stellen,
+Planungscontainer und Verbindungspläne (`create_planning_object`; ein Objekt liegt in
+einem Abschnitt oder in einem seiner Container, nie in einer Funktion). Jedes hat einen
+Detaillierungsgrad (`set_planning_level`, 0 für den gröbsten); die Prüfung `preplanning`
+meldet einen Grad über der Einstellung `project.max_planning_level` (3 ohne Wert).
 
 ## Einpolige / allpolige Projektierung
 

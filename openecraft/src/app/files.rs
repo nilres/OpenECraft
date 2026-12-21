@@ -99,7 +99,10 @@ impl App {
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
-            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| Some((path.clone(), foreign))),
+            (Some(path), false) if FileIo::can_save_in_place() => {
+                let path = path.clone();
+                self.write_with_id(&path).map(|foreign| Some((path, foreign)))
+            }
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
@@ -310,7 +313,19 @@ impl App {
                 openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
             }
         }
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
+        self.write_with_id(&path).map(|foreign| (path, foreign))
+    }
+
+    /// Writes the project to `path` ([`io::write_project`]) with the project ID it has there:
+    /// saved as another file, a project of its own with a new ID; a project without one gets
+    /// one with its first file. A failed write keeps the ID of before.
+    fn write_with_id(&mut self, path: &str) -> Result<usize, String> {
+        let before = self.session.id_for_save(path);
+        let written = io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer));
+        if written.is_err() {
+            self.session.take_project_id(before);
+        }
+        written
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a

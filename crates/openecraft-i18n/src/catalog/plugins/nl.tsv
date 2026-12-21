@@ -545,7 +545,6 @@ Invalid form: {}	Ongeldig formulier: {}
 Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid region type: {}	Ongeldig gebiedstype: {}
 Invalid report definition: {}	Ongeldige rapportdefinitie: {}
-Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
 Invalid value for {}: {}	Ongeldige waarde voor {}: {}
 Invalid view definition: {}	Ongeldige weergavedefinitie: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Tweede poort als station:poort
 Seconds for the whole way (default: 1)	Seconden voor de hele weg (standaard: 1)
 Segment path, e.g. Plant/Area 1	Segmentpad, bijv. Plant/Area 1
-Segment {} already exists	Segment {} bestaat al
 Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden door komma's
 Selective up to this short-circuit current in kA (0: not given)	Selectief tot deze kortsluitstroom in kA (0: niet opgegeven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectiviteit en back-upbeveiliging van apparaatparen uit de tabellen van de fabrikanten, op artikelnummer; voegt een item toe, vervangt of verwijdert het

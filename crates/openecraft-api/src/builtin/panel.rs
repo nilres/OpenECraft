@@ -365,8 +365,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "save_panel_macro",
         help: tr_const!("Saves items of an enclosure as a 3D macro of the project"),
-        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("ids", Kind::Ids, IDS), param("name", Kind::Str, tr_const!("Macro name"))],
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("ids", Kind::Ids, IDS),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("update", Kind::Bool, tr_const!("Also update the placements of the macro of this name (the answer gives their number as placements)")),
+        ],
         run: save_panel_macro,
+    },
+    CtxSpec {
+        name: "update_panel_macro",
+        help: tr_const!("Updates every placement of a 3D macro (the assemblies inserted from it) to its current items: each keeps its place and the devices placed in it; lists the enclosures"),
+        params: &[param("macro", Kind::Str, tr_const!("Macro name"))],
+        run: update_panel_macro,
     },
     CtxSpec {
         name: "insert_panel_macro",
@@ -1238,8 +1249,19 @@ fn save_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let name = a.req("name").trim().to_string();
         let m = panel::macro_from_items(&prj.layout.enclosures[ei], &a.ids("ids"), &name).ok_or_else(|| tr_fmt!("No items to save in {}", name))?;
         let n = m.items.len();
-        panel::save_macro(prj, m)?;
-        Ok(json!({ "name": name, "items": n }))
+        panel::save_macro(prj, m.clone())?;
+        let placements = panel::placements(prj, &name);
+        let updated = if a.flag("update") { panel::update_placements(prj, &m) } else { Default::default() };
+        Ok(json!({ "name": name, "items": n, "placements": placements, "updated": updated.groups, "enclosures": updated.enclosures }))
+    })
+}
+
+fn update_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("macro");
+        let m = panel::all_macros(prj).into_iter().find(|m| m.name == name || m.title() == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No macro named {}", name)))?;
+        let done = panel::update_placements(prj, &m);
+        Ok(json!({ "macro": m.name, "updated": done.groups, "enclosures": done.enclosures }))
     })
 }
 
