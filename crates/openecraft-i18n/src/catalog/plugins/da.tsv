@@ -545,7 +545,6 @@ Invalid form: {}	Ugyldig formular: {}
 Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid region type: {}	Ugyldig områdetype: {}
 Invalid report definition: {}	Ugyldig rapportdefinition: {}
-Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
 Invalid value for {}: {}	Ugyldig værdi for {}: {}
 Invalid view definition: {}	Ugyldig visningsdefinition: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Anden port som station:port
 Seconds for the whole way (default: 1)	Sekunder for hele vejen (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsti, f.eks. Plant/Area 1
-Segment {} already exists	Segment {} findes allerede
 Segments not to use, comma separated	Afsnit, der ikke må bruges, kommasepareret
 Selective up to this short-circuit current in kA (0: not given)	Selektiv op til denne kortslutningsstrøm i kA (0: ikke angivet)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet og backupbeskyttelse af enhedspar fra producenternes tabeller efter artikelnummer; tilføjer, erstatter eller fjerner en post

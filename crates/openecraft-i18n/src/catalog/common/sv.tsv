@@ -316,6 +316,7 @@ Integration	Integration
 Internal (bottom)	Intern (nedan)
 Internal separation	Inre uppdelning
 Interruption point	Avbrottspunkt
+Invalid segment name: {}	Ogiltigt segmentnamn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det är inte anslutet till, godkänt av eller sponsrat av ägarna till dessa namn.
 Italic	Kursiv
 Item ids (default: the whole page as a page macro)	Objekt-ID:n (standard: hela sidan som sidmakro)
@@ -368,6 +369,7 @@ Location (+)	Placering (+)
 Locked	Låst
 Locked by {}	Låst av {}
 Logo	Logotyp
+Loop	Slinga
 Loop impedance Zs (Ω)	Slingimpedans Zs (Ω)
 Luminaires	Armaturer
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturer utan ljusfördelning och utan ljusflöde förblir mörka: {}
@@ -611,6 +613,7 @@ Press	Press
 Previous page	Föregående sida
 Price	Pris
 Price unit	Prisenhet
+Printing failed: {}	Utskriften misslyckades: {}
 Privacy	Integritet
 Problem	Problem
 Problems	Problem
@@ -730,6 +733,7 @@ Search parts	Sök artiklar
 Searching…	Söker…
 Section	Avsnitt
 Segment	Avsnitt
+Segment {} already exists	Segmentet {} finns redan
 Select	Markera
 Select a part in the tree or create a new one.	Välj en artikel i trädet eller skapa en ny.
 Selection list	Vallista

@@ -118,6 +118,10 @@ symbol does not have leave their wires open; a function definition that does not
 the new symbol is cleared. Potentials, interruption points, junctions and graphics are
 only exchanged with symbols of their own kind, since their designation names the net;
 device boxes and symbols whose own library symbol is missing are not exchanged.
+**Replace all N symbols of this type** in that picker replaces every placement of
+that symbol type in the project instead (a scale factor is passed over), each
+keeping its scale, in one undo step (`replace_symbol_for_all`); placements on released pages and on pages
+locked by other users stay as they are.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of

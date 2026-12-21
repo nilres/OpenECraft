@@ -32,7 +32,7 @@ pub const GENERAL: &str = "general";
 pub const ONE: &str = "project";
 
 /// The kinds of library items, as `Project::library_keys` and the library files name them.
-pub const KINDS: [&str; 22] = [
+pub const KINDS: [&str; 25] = [
     "part",
     "symbol",
     "title_block",
@@ -55,6 +55,9 @@ pub const KINDS: [&str; 22] = [
     "check_scheme",
     "view_definition",
     "revision_style",
+    "import_scheme",
+    "export_profile",
+    "revision_index_scheme",
 ];
 
 /// The kinds a standard other than General can hold: every path reads them through the
@@ -90,6 +93,10 @@ pub struct Standards {
     /// layout whose newer items the editor offers to take (roadmap 3.5); General's only for now.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub masters: BTreeMap<String, String>,
+    /// The standards whose master library the project follows (roadmap 3.8): the items newer in
+    /// the master are taken without asking; the others' are offered.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub followed: BTreeSet<String>,
     /// Fields this version does not know, kept as they are.
     #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
     pub extra: Extra,
@@ -106,6 +113,12 @@ impl Standards {
     /// The folder of the master library of `standard`, if it has one.
     pub fn master(&self, standard: &str) -> Option<&str> {
         self.masters.get(standard).map(|m| m.trim()).filter(|m| !m.is_empty())
+    }
+
+    /// Whether the project follows the master library of `standard`: it has one, and its newer
+    /// items are taken without asking ([`Standards::followed`]).
+    pub fn follows(&self, standard: &str) -> bool {
+        self.followed.contains(standard) && self.master(standard).is_some()
     }
 
     /// Whether a standard other than General can hold items of `kind` ([`HELD`]).

@@ -228,6 +228,23 @@ fn terminals_use_the_points_of_their_own_part() {
 
 
 #[test]
+fn a_terminal_variant_uses_the_points_of_its_base() {
+    let mut prj = demo_project();
+    let points = vec![
+        ConnectionPoint { pin: "1".into(), pos: [2.6, 4.0, 30.0], exit: Exit::Up, ..Default::default() },
+        ConnectionPoint { pin: "2".into(), pos: [2.6, 44.0, 30.0], exit: Exit::Down, ..Default::default() },
+    ];
+    prj.parts.push(Part { number: "T.PE-BASE".into(), connection_points: points, ..Default::default() });
+    let pe = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-PE-2.5").unwrap();
+    pe.variant_of = "T.PE-BASE".into();
+    pe.connection_points.clear();
+    let it = item(&prj, "-X1");
+    let points = device_points(&prj, &it);
+    assert!(points.iter().filter(|p| p.terminal == "PE").all(|p| p.exact), "PE terminal: points of the base of its part");
+    assert!(points.iter().any(|p| p.terminal == "PE"));
+}
+
+#[test]
 fn the_points_of_repeated_parts_are_told_apart_by_their_number() {
     // A measured feeder strip: a current transformer behind each of its three poles,
     // their connection points numbered in the schematic (1S1 ... 3S2).

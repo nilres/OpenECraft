@@ -271,6 +271,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
     },
     CtxSpec {
+        name: "replace_symbol_for_all",
+        help: tr_const!("Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), param("replacement", Kind::Str, tr_const!("Key of the symbol to draw them with, from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol_for_all(p, a)),
+    },
+    CtxSpec {
         name: "place_part",
         help: tr_const!("Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)"),
         params: &[
@@ -1274,7 +1280,7 @@ pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String>
         out["wires_cut"] = json!(cut);
     }
     if let Some(tag) = plc_tag {
-        parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
+        parts::link_unassigned_plc_parts(prj, &parts::PartsDb::new(Vec::new()), Some(&tag));
     }
     Ok(out)
 }
@@ -1425,6 +1431,14 @@ fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
 }
 
+fn replace_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let new = symbol_def(prj, a.req("replacement"))?.key;
+    let done = ops::replace_symbol_for_all(prj, key, new, &BTreeSet::new())?;
+    Ok(json!({ "replaced": done.replaced, "left_on_released_pages": done.released, "left_on_generated_pages": done.generated }))
+}
+
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
     let items=a.value("definitions").and_then(|v|v.get("items")).filter(|v|v.is_array())
         .ok_or_else(||tr("Symbol definitions need an items array").to_string())?;
@@ -1522,7 +1536,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim().to_string();
     let db = parts::PartsDb::default();
-    let part = parts::lookup(prj, None, &number).or_else(|| parts::catalog().iter().find(|p| p.number == number)).cloned();
+    let part = parts::find_part(prj, None, &number).map(std::borrow::Cow::into_owned);
     let part = part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let i = editable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;

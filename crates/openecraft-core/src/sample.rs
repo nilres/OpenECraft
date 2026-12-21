@@ -26,7 +26,7 @@ mod site;
 mod star_delta;
 mod workflow;
 
-pub use bench::{big_page_project, bench_project, structured_bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES};
+pub use bench::{big_page_project, bench_project, layout_bench_project, structured_bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES, LAYOUT_BENCH_PAGES};
 
 /// An example project of the gallery.
 pub struct Example {
@@ -182,6 +182,8 @@ fn synced(mut prj: Project) -> Project {
     prj.sync_device_ids();
     // The values the builders wrote into the maps are rows, as a file read keeps them.
     prj.move_values_to_rows();
+    // The cores of the wires are on the rows of their cables too, as an opened file has them (plan 2.29, PR 2).
+    crate::line::sync(&mut prj);
     // In the format it is written in: part references need the newest (roadmap 2.22).
     prj.format = prj.format.max(prj.file_format());
     prj
@@ -456,6 +458,7 @@ pub fn demo_project() -> Project {
     add_simulation(&mut prj);
     prj.sync_device_ids();
     prj.move_values_to_rows();
+    crate::line::sync(&mut prj);
     prj
 }
 

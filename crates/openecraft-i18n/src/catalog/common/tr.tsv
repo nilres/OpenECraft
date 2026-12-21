@@ -316,6 +316,7 @@ Integration	Entegrasyon
 Internal (bottom)	Dahili (alt)
 Internal separation	İç ayırma
 Interruption point	Kesinti noktası
+Invalid segment name: {}	Geçersiz segment adı: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
 Item ids (default: the whole page as a page macro)	Öğe kimlikleri (varsayılan: sayfa makrosu olarak sayfanın tamamı)
@@ -368,6 +369,7 @@ Location (+)	Konum (+)
 Locked	Kilitli
 Locked by {}	{} tarafından kilitlendi
 Logo	Logo
+Loop	Döngü
 Loop impedance Zs (Ω)	Çevrim empedansı Zs (Ω)
 Luminaires	Armatürler
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Işık dağılımı ve ışık akısı olmayan armatürler karanlık kalır: {}
@@ -611,6 +613,7 @@ Press	Pres
 Previous page	Önceki sayfa
 Price	Fiyat
 Price unit	Fiyat birimi
+Printing failed: {}	Yazdırma başarısız oldu: {}
 Privacy	Gizlilik
 Problem	Sorun
 Problems	Sorunlar
@@ -730,6 +733,7 @@ Search parts	Parça ara
 Searching…	Aranıyor…
 Section	Bölüm
 Segment	Segment
+Segment {} already exists	{} segmenti zaten var
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
 Selection list	Seçim listesi

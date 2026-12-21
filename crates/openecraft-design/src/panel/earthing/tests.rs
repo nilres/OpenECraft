@@ -114,3 +114,15 @@ fn the_parts_follow_the_material_and_the_diameter() {
     assert_eq!(part(&prj, ring), "X.MY-WIRE");
     assert_eq!(Material::from_key("copper-bonded steel"), Some(Material::CopperBondedSteel));
 }
+
+#[test]
+fn a_variant_is_picked_with_the_subgroup_material_and_diameter_of_its_base() {
+    let (mut prj, bi) = building();
+    let rod = add_electrode(&mut prj, bi, ElectrodeKind::Rod, None).unwrap();
+    let e = prj.layout.buildings[bi].electrodes.iter_mut().find(|e| e.id == rod).unwrap();
+    (e.material, e.diameter) = (Some(Material::GalvanisedSteel), 25.0);
+    // Roadmap 2.22: the variant stores only its description; the first of equal parts wins.
+    prj.parts.push(Part { number: "X.ROD-FE25".into(), variant_of: "GEN.ER-ROD-FE25-1500".into(), description: "Earth rod of the site".into(), ..Default::default() });
+    let e = prj.layout.buildings[bi].electrodes.iter().find(|e| e.id == rod).unwrap();
+    assert_eq!(part_of(&prj, e), "X.ROD-FE25");
+}

@@ -468,6 +468,7 @@ Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
 Choose pages	Alegere pagini
 Choose the building.	Alegeți clădirea.
+Choose the symbol to draw instead	Alegeți simbolul care se desenează în loc
 Chooses the pages whose structure starts with this	Alege paginile a căror structură începe cu aceasta
 Circle	Cerc
 Circuits of a generic manifold	Circuitele unui distribuitor generic
@@ -1535,7 +1536,6 @@ Logo on the cover page	Sigla pe copertă
 Longer values are drawn smaller (0 = no limit)	Valorile mai lungi se desenează mai mic (0 = fără limită)
 Looking for updates…	Se caută actualizări…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Caută o versiune nouă OpenECraft pe GitHub; Setări › Actualizări decide dacă se instalează în fundal
-Loop	Buclă
 Lower edge	Margine inferioară
 Lowered	Coborâtă
 Lowest fault current	Cel mai mic curent de defect
@@ -1966,7 +1966,7 @@ Opens	Deschidere
 Opens its properties (in the 3D view: turns the view to it)	Deschide proprietățile sale (în vederea 3D: rotește vederea spre el)
 Opens the downloaded disk image: drag OpenECraft into Applications	Deschide imaginea de disc descărcată: trageți OpenECraft în Aplicații
 Opens the page of the release	Deschide pagina versiunii
-Opens the pages for printing in the browser with its print dialog	Deschide paginile pentru tipărire în browser, cu dialogul de tipărire al acestuia
+Opens the print dialog of the system with the pages; in the browser, the browser's	Deschide dialogul de tipărire al sistemului cu paginile; în browser, pe cel al browserului
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Deschide fișierul de proiect al altui program, cum ar fi Elektroplanung (.epr), ca proiect nou
 Open…	Deschidere…
 Operate	Acționare
@@ -2206,7 +2206,6 @@ Print all pages…	Tipărire toate paginile…
 Print current page…	Tipărire pagina curentă…
 Printed	Tipărit
 Printing and export	Imprimare și export
-Printing failed: {}	Tipărirea nu a reușit: {}
 Priority	Prioritate
 Production	Producție
 Production wire list and bill of materials	Listă de conductoare pentru producție și listă de materiale
@@ -3741,6 +3740,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} din {} conductoare
 {} of {} wires assigned to cores of {}	{} din {} conductoare atribuite firelor lui {}
 {} of {} wires numbered	{} din {} conductoare numerotate
+{} on generated pages were left as they are	{} de pe pagini generate au fost lăsate neschimbate
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} options switched	{} opțiuni comutate

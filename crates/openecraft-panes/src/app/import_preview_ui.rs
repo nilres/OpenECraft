@@ -396,8 +396,9 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
                     ui.horizontal_wrapped(|ui| {
                         for c in p.columns.iter().filter(|c| c.status != Status::Ignored) {
                             let (color, hover) = match c.status {
-                                Status::Found => (crate::style::ok(), tr("Found in the file")),
-                                _ => (crate::style::warning(), tr("The file has no column of this name")),
+                                Status::Found => (crate::style::ok(), tr("Found in the file").to_string()),
+                                Status::Invalid => (crate::style::error(), tr_fmt!("The conversion cannot be applied, the column is not imported: {}", c.error)),
+                                _ => (crate::style::warning(), tr("The file has no column of this name").to_string()),
                             };
                             ui.label(RichText::new(tr_fmt!("{} from {}", field_title(&c.field), c.column)).color(color)).on_hover_text(hover);
                         }
@@ -571,8 +572,11 @@ fn column_row(ui: &mut egui::Ui, id: &str, title: &str, c: &mut ColumnMap, colum
             }
         }
     });
-    ui.add(egui::TextEdit::singleline(&mut c.convert).hint_text(tr("Conversion, e.g. trim|prefix:-")).desired_width(180.0))
-        .on_hover_text(tr("Steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new"));
+    ui.add(egui::TextEdit::singleline(&mut c.convert).hint_text(tr("Conversion, e.g. upper(trim(value))")).desired_width(220.0).font(egui::TextStyle::Monospace))
+        .on_hover_text(tr("An expression of the format language over value, the text of the column, e.g. \"-\" & upper(value); empty: the text as it is"));
+    if let Err(e) = interchange::Conversion::parse(&c.convert) {
+        ui.colored_label(ui.visuals().error_fg_color, e);
+    }
     ui.end_row();
 }
 
@@ -581,7 +585,7 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut ImportScheme, columns: &[String], st
     let mut click = None;
     openecraft_ui::ui_kit::hairline(ui);
     egui::ScrollArea::horizontal().id_salt("import_scheme_editor_scroll").auto_shrink([false, true]).show(ui, |ui| {
-        egui::Grid::new("import_scheme_editor").num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
+        egui::Grid::new("import_scheme_editor").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Name"));
             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(160.0));
             ui.end_row();

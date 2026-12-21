@@ -545,7 +545,6 @@ Invalid form: {}	Ogiltigt formulär: {}
 Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
 Invalid report definition: {}	Ogiltig rapportdefinition: {}
-Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
 Invalid value for {}: {}	Ogiltigt värde för {}: {}
 Invalid view definition: {}	Ogiltig vydefinition: {}
@@ -1224,7 +1223,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Andra port som station:port
 Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
-Segment {} already exists	Segmentet {} finns redan
 Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgränsade
 Selective up to this short-circuit current in kA (0: not given)	Selektiv upp till den här kortslutningsströmmen i kA (0: inte angiven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet och back-up-skydd för apparatpar från tillverkarnas tabeller, efter artikelnummer; lägger till, ersätter eller tar bort en post

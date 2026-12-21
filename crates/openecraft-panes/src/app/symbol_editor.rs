@@ -1061,14 +1061,14 @@ pub fn delete_hit(se: &mut SymbolEditor, u: &mut UserSymbol) {
 pub fn symbol_preview(u: &UserSymbol) -> SymbolInst {
     let mut inst = SymbolInst {
         tag: "-K1".into(), label: if u.default_label.is_empty() { "1".into() } else { u.default_label.clone() },
-        function_text: u.default_function_text.clone(), values: u.default_values.clone(),
+        function_text: u.default_function_text.clone(), values: u.default_values.clone().into(),
         pins: u.pins.iter().map(|pin| pin.label.clone()).collect(), ..Default::default()
     };
     for prim in &u.prims {
         if let Prim::PropertyBlock(block) = prim {
             for row in &block.rows {
                 if let BlockRow::Property(key) = row {
-                    inst.values.entry(key.clone()).or_insert_with(|| format!("{{{key}}}"));
+                    inst.values.insert_missing(key.clone(), format!("{{{key}}}"));
                 }
             }
         }

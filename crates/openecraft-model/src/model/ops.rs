@@ -191,7 +191,7 @@ impl Clip {
             }
         }
         let cable_tags:BTreeSet<_>=self.symbols.iter().map(|s|s.tag.as_str())
-            .chain(self.symbols.iter().filter_map(|s|s.values.get("function.cable").map(String::as_str)))
+            .chain(self.symbols.iter().map(|s|s.values.cable()))
             .chain(self.wires.iter().map(|w|w.cable.as_str()))
             .chain(self.conn_defs.iter().map(|x|x.cable.as_str()))
             .chain(self.cable_defs.iter().map(|x|x.cable.as_str())).filter(|t|!t.is_empty()).collect();
@@ -202,18 +202,15 @@ impl Clip {
         }
         for number in self.devices.values().flat_map(|d|d.parts.iter().map(|p|p.number.as_str()))
             .chain(self.cables.iter().map(|c|c.part.as_str())).filter(|n|!n.is_empty()) {
-            if !self.parts.iter().any(|p| p.number == number) {
-                if let Some(part) = project.parts.iter().find(|p| p.number == number) {
-                    self.parts.push(part.clone());
-                }
-            }
+            // A variant comes with its bases, or it would lose what it takes from them (roadmap 2.22).
+            openecraft_parts::variant::push_with_bases(&mut self.parts, number, &|n| project.parts.iter().find(|p| p.number == n).cloned());
         }
         // The rows of the copied objects travel as text in their values (a pasted object has
         // new ids); the text is read like a row and becomes one again when it is changed.
         if !project.property_rows.is_empty() {
             for s in &mut self.symbols {
                 for (key, text) in crate::properties::row_texts(project, s.id) {
-                    s.values.entry(key).or_insert(text);
+                    s.values.insert_missing(key, text);
                 }
             }
             for (tag, device) in &mut self.devices {

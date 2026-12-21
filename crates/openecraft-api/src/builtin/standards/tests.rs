@@ -262,6 +262,8 @@ fn symbols_are_listed_pinned_and_resolved_through_the_standards() {
 
 #[test]
 fn adopting_the_keys_of_a_standard_is_a_command() {
+    let (p, _) = crate::builtin::step_testing::setup();
+    assert!(crate::builtin::TYPED.contains(&"adopt_standard_keys") && p.command("adopt_standard_keys").unwrap().ctx.is_some());
     let mut s = demo_session();
     run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "ch_term", "x": 380, "y": 240 })).unwrap();
     let plain = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term");
@@ -273,4 +275,33 @@ fn adopting_the_keys_of_a_standard_is_a_command() {
         assert_eq!(done["rewritten"], json!({ "ch_term": 1 }));
         assert_eq!(done["standards"]["kinds"], json!({ "symbol": ["ch", "general"] }));
     }
+}
+
+#[test]
+fn the_master_library_is_followed_only_while_it_is_set() {
+    let mut s = demo_session();
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap_err().contains("set_library_master"), "nothing to follow");
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "always" })).is_err());
+    run(&mut s, "set_library_master", json!({ "folder": "//share/company/library" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL), "offered by default");
+    let shown = run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    assert_eq!(shown["followed"], json!(["general"]));
+    assert!(s.project().unwrap().standards.follows(GENERAL));
+    run(&mut s, "set_library_follow", json!({ "mode": "offer" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL));
+    // Taking the master back takes the follow mode with it.
+    run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
+    assert!(s.project().unwrap().standards.followed.is_empty());
+}
+
+#[test]
+fn setting_the_follow_mode_is_a_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    assert!(crate::builtin::TYPED.contains(&"set_library_follow") && p.command("set_library_follow").unwrap().ctx.is_some());
+    let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
+    let followed = step(&p, &set, "set_library_follow", json!({ "mode": "apply" }), true, &[]);
+    assert!(followed.standards.follows(GENERAL));
+    step(&p, &followed, "set_library_follow", json!({ "mode": "offer" }), true, &[]);
 }

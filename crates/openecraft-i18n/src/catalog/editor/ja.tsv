@@ -459,6 +459,7 @@ Choose file…	ファイルを選択…
 Choose image…	画像を選択…
 Choose pages	ページを選択
 Choose the building.	建物を選択してください。
+Choose the symbol to draw instead	代わりに描くシンボルを選択してください
 Chooses the pages whose structure starts with this	構造がこれで始まるページを選択します
 Circle	円
 Circuits of a generic manifold	汎用ヘッダーの回路数
@@ -1497,7 +1498,6 @@ Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
 Looking for updates…	更新を確認しています…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
-Loop	ループ
 Lower edge	下端
 Lowered	下げた
 Lowest fault current	最小故障電流
@@ -1920,7 +1920,7 @@ Opens	開き方
 Opens its properties (in the 3D view: turns the view to it)	プロパティを開く（3Dビューでは：ビューをそこへ向ける）
 Opens the downloaded disk image: drag OpenECraft into Applications	ダウンロードしたディスクイメージを開きます：OpenECraft を「アプリケーション」にドラッグしてください
 Opens the page of the release	リリースのページを開きます
-Opens the pages for printing in the browser with its print dialog	ブラウザーの印刷ダイアログでページを印刷用に開きます
+Opens the print dialog of the system with the pages; in the browser, the browser's	印刷ダイアログでページを印刷用に開きます
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます
 Open…	開く…
 Operate	操作
@@ -2155,7 +2155,6 @@ Print all pages…	すべてのページを印刷…
 Print current page…	現在のページを印刷…
 Printed	印刷済み
 Printing and export	印刷とエクスポート
-Printing failed: {}	印刷に失敗しました: {}
 Priority	優先度
 Production	製造
 Production wire list and bill of materials	製造用電線リストと部品表
@@ -3641,6 +3640,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} 本の電線
 {} of {} wires assigned to cores of {}	{} / {} 本の電線を {} の心線に割り当てました
 {} of {} wires numbered	{} / {} 本の電線に番号を付けました
+{} on generated pages were left as they are	生成されるページ上の {} 個は変更されませんでした
 {} on released pages were left as they are	リリース済みページ上の {} 個は変更されませんでした
 {} on {}	{} ({})
 {} options switched	{} 個のオプションを切り替えました

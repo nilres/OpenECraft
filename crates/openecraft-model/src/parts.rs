@@ -291,7 +291,8 @@ pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>)
         return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
-    for p in prj.parts.iter().chain(&db.parts) {
+    // The symbol keys of the representations are in the summaries: no part is read.
+    for p in prj.parts.iter().chain(db.summaries()) {
         for variant in &p.eplan_variants {
             if let Some(set) = variant["symbol"]["key"].as_str().and_then(|key| owners.get_mut(key)) {
                 set.insert(&p.number);
@@ -347,10 +348,18 @@ pub fn similar<'a>(prj: Option<&'a Project>, text: &str, n: usize) -> Vec<&'a Pa
 /// Group choices with project entries taking precedence over the supplied database,
 /// or the built-in catalog when no database is supplied.
 pub fn group_choices<'a>(project_parts: &'a [Part], db: Option<&'a PartsDb>, group: &str) -> Vec<&'a Part> {
-    let fallback=match db {Some(db)=>db.parts.as_slice(),None=>catalog()};
     let mut choices=BTreeMap::new();
-    for part in project_parts.iter().chain(fallback.iter()) {
+    for part in project_parts {
         choices.entry(part.number.as_str()).or_insert(part);
+    }
+    match db {
+        // The parts of the group only are read (a database reads its parts when they are used).
+        Some(db)=>for part in db.summaries().iter().filter(|p|p.group==group) {
+            choices.entry(part.number.as_str()).or_insert_with(||db.whole(part));
+        },
+        None=>for part in catalog() {
+            choices.entry(part.number.as_str()).or_insert(part);
+        },
     }
     choices.into_values().filter(|p|p.group==group).collect()
 }
@@ -380,7 +389,7 @@ pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
     let mut n = 0;
     for p in &prj.parts {
         if db.get(&p.number).is_none() {
-            db.parts.push(p.clone());
+            db.push(p.clone());
             n += 1;
         }
     }
@@ -438,12 +447,13 @@ pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     (unused, kept)
 }
 
-/// `used` with what its parts name (accessories, components of an assembly, the successor), at any depth.
+/// `used` with what its parts name (accessories, components of an assembly, the successor, the base
+/// of a variant), at any depth.
 fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> std::collections::BTreeSet<String> {
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
-            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str()));
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain((!p.variant_of.is_empty()).then_some(p.variant_of.as_str()));
             for m in named {
                 if used.insert(m.to_string()) {
                     todo.push(m);
@@ -469,6 +479,26 @@ pub fn stored_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) 
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 
+/// Part `number` of the project (not the database or the catalog), resolved like [`find_part`].
+pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>> {
+    let part = prj.parts.iter().find(|p| p.number == number)?;
+    Some(variant::resolve(part, &|n| stored_part(prj, None, n)))
+}
+
+/// Part `number` of `parts`, a variant with the fields of its bases from `parts`, then the
+/// built-in catalog (roadmap 2.22).
+pub fn part_in<'a>(parts: &'a [Part], number: &str) -> Option<Cow<'a, Part>> {
+    let find = |n: &str| parts.iter().find(|p| p.number == n).or_else(|| catalog().iter().find(|p| p.number == n));
+    parts.iter().find(|p| p.number == number).map(|p| variant::resolve(p, &find))
+}
+
+/// Copies part `number` into the project as it is stored, a variant with its bases along the chain
+/// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
+/// met before ends there.
+pub fn copy_with_bases(prj: &mut Project, number: &str, find: &dyn Fn(&str) -> Option<Part>) {
+    variant::push_with_bases(&mut prj.parts, number, find);
+}
+
 /// The parts a device uses, resolved (unknown numbers are left out).
 pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| find_part(prj, db, &r.number)).collect()).unwrap_or_default()
@@ -486,7 +516,9 @@ pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, num
 /// the device's parts.
 pub fn accessory_choices(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(Part, String)> {
     let mains = device_parts(prj, db, tag);
-    let pool = prj.parts.iter().chain(db.map(|d| d.parts.as_slice()).unwrap_or_default()).chain(catalog());
+    // Of the database only the parts that fit a main part are read.
+    let fitting = db.into_iter().flat_map(|d| d.summaries().iter().filter(|s| mains.iter().any(|m| accessory::fits(s, m))).map(|s| d.whole(s)));
+    let pool = prj.parts.iter().chain(fitting).chain(catalog());
     let pool: Vec<&Part> = pool.collect();
     let mut out: Vec<(Part, String)> = Vec::new();
     for main in &mains {
@@ -527,9 +559,7 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (tag, data) in &prj.devices {
         for r in &data.parts {
-            // A variant of an accessory is an accessory (roadmap 2.22).
-            let stored = |n: &str| prj.parts.iter().find(|p| p.number == n);
-            let Some(acc) = stored(&r.number).map(|p| variant::resolve(p, &stored)).filter(|p| p.accessory) else { continue };
+            let Some(acc) = project_part(prj, &r.number).filter(|p| p.accessory) else { continue };
             if attached_to(prj, None, tag, &acc.number).is_none() {
                 out.push((tag.clone(), acc.number.clone()));
             }
@@ -609,7 +639,9 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
     let Some(dev) = prj.devices.get(tag) else { return Vec::new() };
     let mut v = Vec::new();
     for r in &dev.parts {
-        if let Some(p) = lookup(prj, db, &r.number) {
+        // A variant fills the functions of its base (roadmap 2.22); the parts read stay those of
+        // the project and the database, so the numbers of kept templates do not shift.
+        if let Some(p) = lookup(prj, db, &r.number).map(|p| variant::resolve(p, &|n| stored_part(prj, db, n))) {
             for _ in 0..r.quantity() {
                 v.extend(p.functions.iter().cloned());
             }
@@ -941,7 +973,7 @@ pub fn assembly_components(prj: &Project, number: &str, qty: f32) -> Vec<(String
 /// component that names a part of its own way again ends there ([`assembly_cycle`]).
 pub fn assembly_rows(prj: &Project, number: &str, qty: f32) -> Vec<(Vec<String>, String, f32)> {
     fn walk(prj: &Project, number: &str, qty: f32, path: &mut Vec<String>, out: &mut Vec<(Vec<String>, String, f32)>) {
-        let Some(part) = prj.parts.iter().chain(catalog()).find(|p| p.number == number) else { return };
+        let Some(part) = find_part(prj, None, number) else { return };
         path.push(number.to_string());
         for c in &part.components {
             if path.contains(&c.number) {

@@ -272,8 +272,12 @@ vérifications désactivées et les niveaux d'un projet d'une version antérieur
 schéma `project`, et un fichier de schéma s'importe dans un schéma. Le projet désigne le schéma
 qu'il utilise par son ID, de sorte qu'un renommage ne change rien d'autre ; un schéma copié d'une
 bibliothèque maître garde son ID et le niveau dont il vient (`company` ou une norme), et une
-synchronisation de bibliothèque l'associe par cet ID. Commandes :
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+synchronisation de bibliothèque l'associe par cet ID. Par type de message ou vérification, un schéma fixe aussi le type de
+vérification : `offline` (lors d'une vérification, par défaut), `online`, `module`, `none` (le niveau
+désactivé) ou `prevent` : une modification qui produit un nouveau message d'un type réglé sur
+empêcher est refusée, avec la page, l'appareil et la position (code d'erreur `conflict`) ; les
+messages déjà présents ne bloquent aucune autre modification. Commandes :
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
 `reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
@@ -298,7 +302,7 @@ câble) ou `ids` (des objets), `entire_project` (tout le projet quelle que soit 
 `completed_only` (seulement les messages acceptés : ceux encore trouvés restent, ceux de la
 portée qui ne sont plus trouvés sont listés sous `resolved`) et `scheme` (un schéma de vérification
 du projet par son nom ou son ID, un fichier de schéma de vérification ou son JSON, pour cette
-exécution seulement : deux schémas d'un projet donnent leurs propres messages pour le même projet). Un contrôle local doté d'une entrée
+exécution seulement : deux schémas d'un projet donnent leurs propres messages pour le même projet), ainsi que `fail_on` (`error` ou `warning` : l'outil échoue quand un message de cette gravité ou d'une gravité supérieure est ouvert, avec le résultat en JSON sur la dernière ligne, pour les scripts et la CI). Un contrôle local doté d'une entrée
 pour certaines pages (`readability`) n'est calculé que pour les pages de la portée ; tout autre
 contrôle s'exécute en entier et garde ses messages sur les pages ou objets de la portée, un
 message sans page ne fait donc partie que d'une vérification de tout le projet.

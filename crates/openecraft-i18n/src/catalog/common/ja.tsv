@@ -311,6 +311,7 @@ Insulation test voltage (V)	絶縁試験電圧 (V)
 Integration	統合
 Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
+Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
@@ -363,6 +364,7 @@ Location (+)	取付場所 (+)
 Locked	ロック
 Locked by {}	{} がロック中
 Logo	ロゴ
+Loop	ループ
 Loop impedance Zs (Ω)	ループインピーダンス Zs (Ω)
 Luminaires	照明器具
 Luminaires without a light distribution and without a luminous flux stay dark: {}	配光も光束もない照明器具は消灯のままです: {}
@@ -606,6 +608,7 @@ Press	プレス
 Previous page	前のページ
 Price	価格
 Price unit	価格単位
+Printing failed: {}	印刷に失敗しました: {}
 Privacy	プライバシー
 Problem	問題
 Problems	問題
@@ -724,6 +727,7 @@ Search parts	部品を検索
 Searching…	検索しています…
 Section	セクション
 Segment	区間
+Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト

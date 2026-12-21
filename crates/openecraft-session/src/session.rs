@@ -416,6 +416,9 @@ pub struct Session {
     checks_offered: bool,
     /// The worker refused a job of this project (it has other checks): its checks run here.
     checks_refused: bool,
+    /// The checks of the plugins with a kind of message set to prevent errors (F15.2), taken at the last refresh: a commit
+    /// that makes a new message of such a kind is refused ([`openecraft_api::prevent::prevented`]).
+    prevent_checks: Vec<Check>,
     /// The history revision and language whose checks are to be sent to the worker
     /// ([`Session::check_request`]).
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
@@ -599,6 +602,7 @@ impl Session {
     /// and the working copy are written before the history starts: no step undoes them.
     pub fn new(mut prj: Project, file_name: Option<String>) -> Session {
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         let tracked = track(file_name.as_deref());
         let working = work(&mut prj, file_name.as_deref(), None);
         let mut copies = CopyNotice::default();
@@ -687,6 +691,7 @@ impl Session {
             checks_elsewhere: false,
             checks_offered: false,
             checks_refused: false,
+            prevent_checks: Vec::new(),
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
@@ -730,6 +735,7 @@ impl Session {
         }
         let replayed = replay_journal(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), file_name.as_deref(), &mut prj);
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         self.fs = fs;
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
@@ -1558,6 +1564,7 @@ impl Session {
     /// objects under a client number registered with the new ID ([`copies::renew`]).
     pub fn new_project_id(&mut self) -> Result<String, String> {
         let id = copies::renew(self.file_name.as_deref().map(std::path::Path::new), || self.keep_counter())?;
+        self.take_project_id(id.clone());
         // The number taken is no change: it is written with the next one.
         let saved = !self.dirty();
         self.work_on_copy();
@@ -1565,6 +1572,39 @@ impl Session {
             self.mark_saved();
         }
         Ok(id)
+    }
+
+    /// The project takes the project ID `id`, the base of the GUIDs of its objects in
+    /// exchange files: no step of its own, nor a change to save.
+    pub fn take_project_id(&mut self, id: String) {
+        if self.prj.info.id == id {
+            return;
+        }
+        let saved = !self.dirty();
+        self.rebase(|p| {
+            let mut p = p.clone();
+            p.info.id.clone_from(&id);
+            p
+        });
+        if saved {
+            self.mark_saved();
+        }
+    }
+
+    /// The project is to be saved as `path`: saved as another file than its own, it becomes
+    /// a project of its own with a new project ID (that of a project folder saved over); a
+    /// project without an ID gets one with its first file. Returns the ID before, to take back
+    /// when the write fails.
+    pub fn id_for_save(&mut self, path: &str) -> String {
+        let before = self.prj.info.id.clone();
+        let renew = match self.file_name.as_deref() {
+            Some(file) => file != path,
+            None => before.is_empty(),
+        };
+        if renew {
+            self.take_project_id(layout::id_at(std::path::Path::new(path)));
+        }
+        before
     }
 
     /// Keeps the counter of a working copy in the computer's record; done before every
@@ -1866,6 +1906,8 @@ impl Session {
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             // Definition points follow their wires.
             openecraft_core::conndef::follow(prj, committed, pages);
+            // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+            openecraft_core::line::follow(prj, committed, pages);
             // The accepted messages of what the step deleted go with it.
             openecraft_core::checks::follow(prj, committed, pages);
             // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
@@ -1879,7 +1921,8 @@ impl Session {
             kept
         };
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
+        let prevented = || openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj);
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(prevented) {
             self.drop_open();
             return Err(reason);
         }
@@ -2055,6 +2098,7 @@ impl Session {
     /// front end that holds the index while it draws (and puts it back afterwards)
     /// has the next `refresh` build it.
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
+        self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();
         self.take_rebuilt(plugins);

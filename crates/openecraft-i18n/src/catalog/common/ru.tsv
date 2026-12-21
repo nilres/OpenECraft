@@ -316,6 +316,7 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
@@ -368,6 +369,7 @@ Location (+)	Место установки (+)
 Locked	Заблокирован
 Locked by {}	Заблокировано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Сопротивление петли Zs (Ом)
 Luminaires	Светильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Светильники без светораспределения и без светового потока остаются тёмными: {}
@@ -611,6 +613,7 @@ Press	Пресс
 Previous page	Предыдущий лист
 Price	Цена
 Price unit	Единица цены
+Printing failed: {}	Сбой печати: {}
 Privacy	Конфиденциальность
 Problem	Проблема
 Problems	Проблемы
@@ -730,6 +733,7 @@ Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
 Segment	Участок
+Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
 Selection list	Список выбора

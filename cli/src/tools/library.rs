@@ -3,20 +3,24 @@
 //! defined in `openecraft_api::builtin::library` with the editor's host, which answers alike
 //! (`openecraft_core::store::{history, library_sync}`). The items with their hashes are the
 //! command `list_library_items` of the plugin `library`. `export_symbol_file` writes a symbol
-//! of the project as a shipped symbol file (roadmap 3.32 PR 2).
+//! of the project as a shipped symbol file (roadmap 3.32 PR 2). The tool `project_history` (roadmap
+//! 3.15) queries the operations kept in the history of the folder
+//! (`openecraft_api::builtin::history`).
 
 use super::{Args, Tool};
 use crate::session::Session;
+use openecraft_api::builtin::history::{self, QUERY};
 use openecraft_api::builtin::library::{HISTORY, SYNC};
 use openecraft_api::params::{optional, param, Kind};
 use openecraft_core::parts::FnKind;
 use openecraft_core::symbols::Category;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub static TOOLS: &[Tool] = &[
     Tool { name: HISTORY.name, help: HISTORY.help, params: HISTORY.params, needs_project: true, run: library_history },
     Tool { name: SYNC.name, help: SYNC.help, params: SYNC.params, needs_project: true, run: sync_library },
+    Tool { name: QUERY.name, help: QUERY.help, params: QUERY.params, needs_project: true, run: project_history },
     Tool {
         name: "export_symbol_file",
         help: tr_const!("Saves a symbol of the project as a shipped symbol file: the file a project folder writes for it, in the folder of its standard below the library folder of the shipped symbols (crates/openecraft-model/library of a checkout)"),
@@ -32,6 +36,15 @@ pub static TOOLS: &[Tool] = &[
         run: export_symbol_file,
     },
 ];
+
+/// [`QUERY`] on the folder of the open project; `unsaved` tells of changes the history lacks yet.
+fn project_history(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.project()?;
+    let dir = s.folder().ok_or_else(|| tr("The project is not in a project folder and keeps no history of its operations."))?;
+    let mut answer = history::query(&openecraft_core::fsys::Native, &dir, a)?;
+    answer["unsaved"] = json!(s.unsaved());
+    Ok(answer)
+}
 
 fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let category = match a.str("category").map(str::trim).filter(|c| !c.is_empty()) {

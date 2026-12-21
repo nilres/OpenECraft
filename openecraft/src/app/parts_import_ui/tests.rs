@@ -61,7 +61,7 @@ fn an_import_opens_its_dialog_with_the_facts_of_the_parts() {
     let (mut app, ctx) = app();
     let part = parts::Part { number: "TEST.IMPORT-1".into(), description: "Relay".into(), manufacturer: "TEST".into(), ..Default::default() };
     app.add_parts(&ctx, Ok(vec![part]), false, source("parts.csv"));
-    assert!(app.parts_db.parts.iter().any(|p| p.number == "TEST.IMPORT-1"));
+    assert!(app.parts_db.iter().any(|p| p.number == "TEST.IMPORT-1"));
     let import = app.parts_import.as_ref().unwrap();
     let imported = import.report.outcome.as_ref().unwrap();
     assert_eq!(imported.len(), 1);
