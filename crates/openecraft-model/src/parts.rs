@@ -5,6 +5,7 @@
 use crate::model::Project;
 use crate::symbols::{self, Func};
 pub use openecraft_parts::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
@@ -174,6 +175,10 @@ fn ensure_with(prj: &mut Project, db: &PartsDb, number: &str, seen: &mut Vec<Str
     for c in &part.components {
         ensure_with(prj, db, &c.number, seen);
     }
+    // A variant needs its base to be resolved (roadmap 2.22).
+    if !part.variant_of.is_empty() {
+        ensure_with(prj, db, &part.variant_of, seen);
+    }
 }
 
 /// Adds `count` units of a part to a device; the part is copied from the database
@@ -206,7 +211,7 @@ pub fn replace_device_part(prj:&mut Project,tag:&str,old:&str,new:&str) {
 /// designations stay. A row of `new` already there gets the quantity of the replaced one added.
 /// The part is copied into the project; with `required`, its required accessories come with it (roadmap 2.22).
 pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     if !prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| r.number == old)) {
         return Err(openecraft_i18n::tr_fmt!("{} has no part {}", tag, old));
     }
@@ -223,7 +228,7 @@ pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: 
 /// Replaces the part of the row `id` of device `tag` by `new`, as [`replace_part`] does for the
 /// rows of a part number: the row keeps its id, place, quantity and accessories (roadmap 2.22).
 pub fn replace_row(prj: &mut Project, db: &PartsDb, tag: &str, id: u64, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     let old = prj.devices.get(tag).and_then(|d| d.parts.iter().find(|r| r.id == id && id != 0)).map(|r| r.number.clone());
     let old = old.ok_or_else(|| openecraft_i18n::tr_fmt!("{} has no part {}", tag, id))?;
     if old == new {
@@ -353,7 +358,8 @@ pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>)
         return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
-    for p in prj.parts.iter().chain(db.iter()) {
+    // The symbol keys of the representations are in the summaries: no part is read.
+    for p in prj.parts.iter().chain(db.summaries()) {
         for variant in &p.eplan_variants {
             if let Some(set) = variant["symbol"]["key"].as_str().and_then(|key| owners.get_mut(key)) {
                 set.insert(&p.number);
@@ -526,21 +532,29 @@ fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> st
 
 // ---------------------------------------------------------------------- accessories
 
-/// A part from the project, the database or the built-in catalog.
-pub fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
+/// A part from the project, the database or the built-in catalog, a variant with the fields of its
+/// base filled in (roadmap 2.22, [`variant::resolve`]).
+pub fn find_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<Cow<'a, Part>> {
+    let find = |n: &str| stored_part(prj, db, n);
+    find(number).map(|p| variant::resolve(p, &find))
+}
+
+/// A part as it is stored in the project, the database or the built-in catalog: a variant holds
+/// only what differs from its base ([`find_part`] resolves it).
+pub fn stored_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 
 /// The parts a device uses, resolved (unknown numbers are left out).
-pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<&'a Part> {
+pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| find_part(prj, db, &r.number)).collect()).unwrap_or_default()
 }
 
 /// The part of the device that accessory `number` is attached to: the first of its
 /// other parts it fits.
-pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, number: &str) -> Option<&'a Part> {
+pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, number: &str) -> Option<Cow<'a, Part>> {
     let acc = find_part(prj, db, number)?;
-    device_parts(prj, db, tag).into_iter().find(|main| accessory::fits(acc, main))
+    device_parts(prj, db, tag).into_iter().find(|main| accessory::fits(&acc, main))
 }
 
 /// Accessories of a device's parts that can still be added: from the database, the
@@ -577,7 +591,7 @@ pub fn add_accessory(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
         None => return Err(openecraft_i18n::tr_fmt!("{} fits none of the parts of {}", number, tag)),
     };
     if !prj.parts.iter().any(|p| p.number == number) {
-        if let Some(p) = find_part(prj, Some(db), number).cloned() {
+        if let Some(p) = stored_part(prj, Some(db), number).cloned() {
             prj.parts.push(p);
         }
     }
@@ -591,7 +605,9 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (tag, data) in &prj.devices {
         for r in &data.parts {
-            let Some(acc) = prj.parts.iter().find(|p| p.number == r.number && p.accessory) else { continue };
+            // A variant of an accessory is an accessory (roadmap 2.22).
+            let stored = |n: &str| prj.parts.iter().find(|p| p.number == n);
+            let Some(acc) = stored(&r.number).map(|p| variant::resolve(p, &stored)).filter(|p| p.accessory) else { continue };
             if attached_to(prj, None, tag, &acc.number).is_none() {
                 out.push((tag.clone(), acc.number.clone()));
             }
@@ -715,23 +731,27 @@ struct Placed {
     points: usize,
     /// Where it sits: page, then x and y (order of pairing and of designations).
     at: (usize, f32, f32),
+    /// The template it keeps ([`SymbolInst::template`](crate::model::SymbolInst::template)); 0 for
+    /// the channels of a PLC card, which share the card's symbol.
+    template: u32,
 }
 
 fn placed_in_order(prj: &Project, tag: &str) -> Vec<Placed> {
-    let mut at: BTreeMap<u64, (usize, f32, f32, Option<usize>)> = BTreeMap::new();
+    let mut at: BTreeMap<u64, (usize, f32, f32, Option<usize>, u32)> = BTreeMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for s in pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()) {
             // A PLC channel of a card counts its own connection points, not the card's.
             let points = kind_of_symbol(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
-            at.entry(s.id).or_insert((pi, s.pos.x, s.pos.y, points));
+            at.entry(s.id).or_insert((pi, s.pos.x, s.pos.y, points, s.template));
         }
     }
     let mut v: Vec<Placed> = all_placed_functions(prj, Some(tag))
         .into_iter()
         .map(|(_, kind, pins, id, channel)| {
-            let (page, x, y, points) = at.get(&id).copied().unwrap_or((usize::MAX, 0.0, 0.0, None));
+            let (page, x, y, points, template) = at.get(&id).copied().unwrap_or((usize::MAX, 0.0, 0.0, None, 0));
             let points = points.unwrap_or(pins.len());
-            Placed { kind, pins, id, channel, points, at: (page, x, y) }
+            let template = if channel.is_some() { 0 } else { template };
+            Placed { kind, pins, id, channel, points, at: (page, x, y), template }
         })
         .collect();
     v.sort_by(|a, b| a.at.0.cmp(&b.at.0).then(a.at.1.total_cmp(&b.at.1)).then(a.at.2.total_cmp(&b.at.2)));
@@ -740,31 +760,89 @@ fn placed_in_order(prj: &Project, tag: &str) -> Vec<Placed> {
 
 /// Pairs the function templates of a device's parts with its placed functions (further
 /// placements of a function are not functions of their own). A function keeps the
-/// template whose connection point designations it already has; the others take, in
+/// template it was paired with ([`SymbolInst::template`](crate::model::SymbolInst::template)),
+/// then the one whose connection point designations it already has; the others take, in
 /// the order of their places, the first template of their kind with as many designations
 /// as their symbol has connection points, then any of their kind.
 pub fn pair_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Pairing {
-    let mut open = available_functions(prj, db, tag);
-    let placed = placed_in_order(prj, tag);
-    let mut paired: Vec<Option<FunctionTemplate>> = vec![None; placed.len()];
-    type Fits = fn(&Placed, &FunctionTemplate) -> bool;
-    let passes: [Fits; 3] = [|f, t| !f.pins.is_empty() && t.pin_list() == f.pins, |f, t| t.pin_list().len() == f.points, |_, _| true];
-    for fits in passes {
-        for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
-            if let Some(i) = open.iter().position(|t| t.kind == f.kind && fits(f, t)) {
-                *slot = Some(open.remove(i));
-            }
-        }
-    }
-    let mut out = Pairing { open, ..Default::default() };
+    let (templates, placed, paired) = pair_indexed(prj, db, tag);
+    let mut taken = vec![false; templates.len()];
+    let mut out = Pairing::default();
     for (f, slot) in placed.iter().zip(paired) {
         let at = PlacedFn { id: f.id, channel: f.channel };
         match slot {
-            Some(t) => out.pairs.push((at, t)),
+            Some(i) => {
+                taken[i] = true;
+                out.pairs.push((at, templates[i].clone()));
+            }
             None => out.unpaired.push(at),
         }
     }
+    out.open = templates.into_iter().zip(taken).filter(|(_, t)| !t).map(|(t, _)| t).collect();
     out
+}
+
+/// The templates of the device ([`available_functions`]), its placed functions in order and the
+/// index of the template each one is paired with.
+fn pair_indexed(prj: &Project, db: Option<&PartsDb>, tag: &str) -> (Vec<FunctionTemplate>, Vec<Placed>, Vec<Option<usize>>) {
+    let templates = available_functions(prj, db, tag);
+    let mut placed = placed_in_order(prj, tag);
+    // Designations that name another template of its kind go before the template a function
+    // keeps: its number shifts when the parts of the device change.
+    for f in placed.iter_mut().filter(|f| f.template != 0 && !f.pins.is_empty()) {
+        let kept = templates.get(f.template as usize - 1).is_some_and(|t| t.pin_list() == f.pins);
+        if !kept && templates.iter().any(|t| t.kind == f.kind && t.pin_list() == f.pins) {
+            f.template = 0;
+        }
+    }
+    let mut taken = vec![false; templates.len()];
+    let mut paired: Vec<Option<usize>> = vec![None; placed.len()];
+    type Fits = fn(&Placed, usize, &FunctionTemplate) -> bool;
+    let passes: [Fits; 4] = [
+        |f, i, _| f.template as usize == i + 1,
+        |f, _, t| !f.pins.is_empty() && t.pin_list() == f.pins,
+        |f, _, t| t.pin_list().len() == f.points,
+        |_, _, _| true,
+    ];
+    for fits in passes {
+        for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
+            if let Some(i) = (0..templates.len()).find(|&i| !taken[i] && templates[i].kind == f.kind && fits(f, i, &templates[i])) {
+                taken[i] = true;
+                *slot = Some(i);
+            }
+        }
+    }
+    (templates, placed, paired)
+}
+
+/// The templates no function of device `tag` fills, each with its place in the templates of the
+/// device's parts (from 1, as [`SymbolInst::template`](crate::model::SymbolInst::template) keeps
+/// it): the functions the device can still place.
+pub fn open_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(u32, FunctionTemplate)> {
+    let (templates, _, paired) = pair_indexed(prj, db, tag);
+    templates.into_iter().enumerate().filter(|(i, _)| !paired.contains(&Some(*i))).map(|(i, t)| (i as u32 + 1, t)).collect()
+}
+
+/// The functions of device `tag` no template of its parts provides.
+pub fn unpaired_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<PlacedFn> {
+    pair_templates(prj, db, tag).unpaired
+}
+
+/// Lets every function of device `tag` keep the template it is paired with now
+/// ([`SymbolInst::template`](crate::model::SymbolInst::template)); a function without one keeps
+/// none. Returns how many changed.
+pub fn keep_templates(prj: &mut Project, db: Option<&PartsDb>, tag: &str) -> usize {
+    let (_, placed, paired) = pair_indexed(prj, db, tag);
+    let kept: BTreeMap<u64, u32> = placed.iter().zip(&paired).filter(|(f, _)| f.channel.is_none()).map(|(f, i)| (f.id, i.map_or(0, |i| i as u32 + 1))).collect();
+    let mut changed = 0;
+    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.tag == tag && !s.is_placement()) {
+        let template = kept.get(&s.id).copied().unwrap_or(0);
+        if s.template != template {
+            s.template = template;
+            changed += 1;
+        }
+    }
+    changed
 }
 
 /// Per function kind: (placed, available) for devices that have parts assigned.
@@ -854,7 +932,7 @@ pub fn main_part<'a>(prj: &'a Project, db: Option<&PartsDb>, tag: &str) -> Optio
 /// function templates ([`apply_designations`]). The part is copied into the project. With
 /// `required`, the part's required accessories it lacks are added to it.
 pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, required: bool) -> Result<Selection, String> {
-    let part = find_part(prj, Some(db), number).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
+    let part = find_part(prj, Some(db), number).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
     if part.accessory {
         return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", number));
     }
@@ -889,7 +967,12 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, req
         prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && !s.is_placement() && s.pins.iter().any(|p| !p.is_empty())).map(|s| (s.id, s.pins.clone())).collect()
     };
     let before = own(&*prj);
+    // The templates kept belong to the part before: the functions pair anew.
+    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.tag == tag) {
+        s.template = 0;
+    }
     apply_designations(prj, Some(db), tag);
+    keep_templates(prj, Some(db), tag);
     let after = own(&*prj);
     let replaced = before.into_iter().filter(|(id, pins)| after.get(id) != Some(pins)).collect();
     prj.settle_part_refs();

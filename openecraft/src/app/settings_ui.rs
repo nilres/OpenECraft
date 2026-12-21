@@ -1002,10 +1002,6 @@ impl App {
         }
     }
 
-    /// Paths, the category tree and the backup of the user (roadmap F27B.9): the folders
-    /// the dialogs of projects, templates and libraries start in, the categories the part
-    /// browser shows first and whether saving a project file keeps the older one; kept in
-    /// the user's settings file. The browser has none.
     /// The parts folders the parts database is kept in (plan 3.10, decision 10).
     fn parts_folders_settings(&mut self, ui: &mut egui::Ui) {
         use crate::parts_folders::Folders;
@@ -1077,6 +1073,10 @@ impl App {
         }
     }
 
+    /// Paths, the category tree and the backup of the user (roadmap F27B.9): the folders
+    /// the dialogs of projects, templates and libraries start in, the categories the part
+    /// browser shows first and whether saving a project file keeps the older one; kept in
+    /// the user's settings file. The browser has none.
     fn paths_settings(&mut self, ui: &mut egui::Ui) {
         use openecraft_core::settings::{self, SettingLevel, AUTO_BACKUP, FOLDERS, PART_CATEGORIES};
         let can = openecraft_ui::io::has_file_system();

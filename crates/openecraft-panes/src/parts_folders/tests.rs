@@ -182,6 +182,51 @@ fn a_failed_write_is_taken_again_by_the_next_with_its_deletions() {
 }
 
 #[test]
+fn a_switch_right_after_a_failed_write_writes_its_edits_into_the_folder_left() {
+    let fs = MemoryFs::shared();
+    migrate(&disk(&fs), Path::new("/share/parts"), &PartsDb::new(vec![part("B.1")])).unwrap();
+    let mut parts = folders(&fs, None);
+    parts.arrived(PartsDb::new(vec![part("ACME.K1")]));
+    let mut db = parts.poll().unwrap();
+    let b = parts.add("/share/parts");
+    db.upsert(part("ACME.K2"));
+    let blocked = Path::new("/data/parts").join(DEFAULT).join("parts/ACME/K2.json.tmp");
+    fs.create_dir_all(&blocked).unwrap();
+    assert!(parts.writer(&db).unwrap().run(&db).is_err());
+    fs.remove_dir(&blocked).unwrap();
+    // The failure was not taken by a poll before the switch (the save ran on another thread).
+    parts.switch(b, &db).unwrap();
+    assert_eq!(numbers(&open(&disk(&fs), &Path::new("/data/parts").join(DEFAULT))), ["ACME.K1", "ACME.K2"]);
+    assert_eq!(numbers(&parts.poll().unwrap()), ["B.1"]);
+    assert!(parts.take_trouble().is_some(), "the failed write is still told");
+}
+
+#[test]
+fn two_failed_writes_are_both_taken_again_by_the_next() {
+    let fs = MemoryFs::shared();
+    let mut parts = folders(&fs, None);
+    parts.arrived(PartsDb::new(vec![part("ACME.K1")]));
+    let mut db = parts.poll().unwrap();
+    let dir = Path::new("/data/parts").join(DEFAULT);
+    let blocked = [dir.join("parts/ACME/K2.json.tmp"), dir.join("parts/ACME/K3.json.tmp")];
+    for b in &blocked {
+        fs.create_dir_all(b).unwrap();
+    }
+    // The next save is handed out before the one before ran, and both fail.
+    db.upsert(part("ACME.K2"));
+    let first = (parts.writer(&db).unwrap(), db.clone());
+    db.upsert(part("ACME.K3"));
+    let second = (parts.writer(&db).unwrap(), db.clone());
+    assert!(first.0.run(&first.1).is_err());
+    assert!(second.0.run(&second.1).is_err());
+    for b in &blocked {
+        fs.remove_dir(b).unwrap();
+    }
+    parts.writer(&db).expect("the edits are written again").run(&db).unwrap();
+    assert_eq!(numbers(&open(&disk(&fs), &dir)), ["ACME.K1", "ACME.K2", "ACME.K3"]);
+}
+
+#[test]
 fn the_example_catalog_and_the_bundled_catalogs_move_without_a_change() {
     let fs = MemoryFs::shared();
     migrate(&disk(&fs), Path::new("/example"), &PartsDb::default()).unwrap();

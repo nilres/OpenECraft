@@ -63,6 +63,12 @@ used, so a large database opens quickly.
   It takes the parts of the devices from the bill of parts, one row per part reference
   with its device by id and the components of an assembly below it; the check
   `assembly_cycle` reports a part that contains itself through its assemblies.
+- **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
+  `variant_of` in the part data). It stores only what differs: every field it leaves
+  empty, at zero or without entries takes the value of its base part when the part is
+  read, along a chain of variants. A field cannot be set back to empty by a variant.
+  Selecting a variant brings its base into the project; the check `variant_cycle`
+  reports a part that is a variant of itself.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -147,7 +153,10 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the next template of their kind and its designations. It lists the templates left
   open (spare functions to place) and the functions no template provides. A part's
   accessories and the parts of an assembly come into the project with it. Functions whose
-  own designations it replaces are listed with the designations they had.
+  own designations it replaces are listed with the designations they had. A function keeps
+  the template it was paired with; `open_templates`, `unpaired_functions` and
+  `place_open_template` list the open templates and the functions without one and place a
+  function from an open template.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 

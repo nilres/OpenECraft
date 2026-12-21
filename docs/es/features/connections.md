@@ -301,7 +301,7 @@ borne son conexiones distintas). Numeración automática: secuencial, página/co
 (`3.4.1`) o por nombre de potencial (`L1`, `+24V`), con prefijo y valor inicial; los
 números fijados a mano se conservan. Se muestran en el esquema, en la lista de
 conexiones y en la lista de hilos del armario; comprobaciones de números en conflicto y
-duplicados. Un proyecto con números de conexión se escribe en el formato de archivo 11,
+duplicados. Un proyecto con números de conexión se escribe en el formato de archivo 2026.12.20,
 que la versión 0.1.6 y las anteriores no abren.
 
 Para hilos precortados, el proyecto puede numerar en su lugar cada hilo (*Un número
