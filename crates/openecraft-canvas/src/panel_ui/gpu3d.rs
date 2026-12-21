@@ -771,11 +771,9 @@ impl Renderer {
         }
     }
 
-    fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, window: Option<glow::Framebuffer>, scene: &Scene3d, frame: &Frame) -> Result<(), String> {
-        let viewport = info.viewport_in_pixels();
-        let size = (viewport.width_px.max(1), viewport.height_px.max(1));
-        let cam = &frame.camera;
-        // The scene is uploaded first: the parts the frame is planned from are known then.
+    /// Sends a new scene and the colours of its tints when they changed (a new selection only
+    /// sends the colours).
+    fn upload(&mut self, gl: &glow::Context, scene: &Scene3d, frame: &Frame) {
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
         unsafe {
             if self.uploaded != scene.id {
@@ -799,8 +797,10 @@ impl Renderer {
                 self.tinted = Some((scene.id, frame.tints.clone()));
             }
         }
-        let Plan { matrix, looks, translucent, runs: seen_runs, instances: (drawn, groups) } = plan(scene, &self.spans, frame, info.viewport);
-        // The instances in view, sent when they change.
+    }
+
+    /// Sends the instances in view (`drawn`) when they changed.
+    fn send_instances(&mut self, gl: &glow::Context, drawn: Vec<u32>) {
         if drawn != self.sent {
             let data: Vec<u8> = drawn.iter().flat_map(|&i| &self.instances[i as usize * INSTANCE_STRIDE..(i as usize + 1) * INSTANCE_STRIDE]).copied().collect();
             // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
@@ -811,6 +811,47 @@ impl Renderer {
             }
             self.sent = drawn;
         }
+    }
+
+    /// Draws the groups of instances in view; `false` when instances are not drawn (the
+    /// program of the faces is then still in use).
+    fn draw_instances(&self, gl: &glow::Context, matrix: &[f32; 16], eye: [f32; 3], groups: &[(usize, i32, i32)]) -> bool {
+        let Some(meshes) = &self.meshes else {
+            return false;
+        };
+        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+        unsafe {
+            let l = light();
+            gl.use_program(Some(meshes.program));
+            gl.uniform_matrix_4_f32_slice(meshes.uniform(gl, F_MATRIX).as_ref(), false, matrix);
+            gl.uniform_3_f32(meshes.uniform(gl, F_EYE).as_ref(), eye[0], eye[1], eye[2]);
+            gl.uniform_1_f32(meshes.uniform(gl, F_ALPHA).as_ref(), 1.0);
+            gl.uniform_1_i32(meshes.uniform(gl, F_TINTS).as_ref(), 0);
+            gl.uniform_3_f32(meshes.uniform(gl, F_LIGHT).as_ref(), l[0], l[1], l[2]);
+            gl.bind_vertex_array(Some(self.mesh_vao));
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.instance_vbo));
+            for &(mesh, first, count) in groups {
+                // WebGL 2 has no first instance: the data of the first one is pointed at.
+                let at = first * INSTANCE_STRIDE as i32;
+                for (k, (size, ty, offset)) in [(4, glow::FLOAT, 0), (4, glow::FLOAT, 16), (4, glow::FLOAT, 32), (4, glow::UNSIGNED_BYTE, 48), (1, glow::FLOAT, 52)].into_iter().enumerate() {
+                    gl.vertex_attrib_pointer_f32(3 + k as u32, size, ty, ty != glow::FLOAT, INSTANCE_STRIDE as i32, at + offset);
+                }
+                let span = self.spans.meshes[mesh];
+                gl.draw_arrays_instanced(glow::TRIANGLES, span.first, span.count, count);
+            }
+            gl.bind_buffer(glow::ARRAY_BUFFER, None);
+        }
+        true
+    }
+
+    fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, window: Option<glow::Framebuffer>, scene: &Scene3d, frame: &Frame) -> Result<(), String> {
+        let viewport = info.viewport_in_pixels();
+        let size = (viewport.width_px.max(1), viewport.height_px.max(1));
+        let cam = &frame.camera;
+        // The scene is uploaded first: the parts the frame is planned from are known then.
+        self.upload(gl, scene, frame);
+        let Plan { matrix, looks, translucent, runs: seen_runs, instances: (drawn, groups) } = plan(scene, &self.spans, frame, info.viewport);
+        self.send_instances(gl, drawn);
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; the
         // state egui needs is set again after the callback.
         unsafe {
@@ -872,26 +913,7 @@ impl Renderer {
             // Everything solid but the ducts.
             use_faces(1.0);
             draw_all(&seen_runs[0]);
-            if let (Some(meshes), false) = (&self.meshes, groups.is_empty()) {
-                let l = light();
-                gl.use_program(Some(meshes.program));
-                gl.uniform_matrix_4_f32_slice(meshes.uniform(gl, F_MATRIX).as_ref(), false, &matrix);
-                gl.uniform_3_f32(meshes.uniform(gl, F_EYE).as_ref(), cam.eye[0], cam.eye[1], cam.eye[2]);
-                gl.uniform_1_f32(meshes.uniform(gl, F_ALPHA).as_ref(), 1.0);
-                gl.uniform_1_i32(meshes.uniform(gl, F_TINTS).as_ref(), 0);
-                gl.uniform_3_f32(meshes.uniform(gl, F_LIGHT).as_ref(), l[0], l[1], l[2]);
-                gl.bind_vertex_array(Some(self.mesh_vao));
-                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.instance_vbo));
-                for &(mesh, first, count) in &groups {
-                    // WebGL 2 has no first instance: the data of the first one is pointed at.
-                    let at = first * INSTANCE_STRIDE as i32;
-                    for (k, (size, ty, offset)) in [(4, glow::FLOAT, 0), (4, glow::FLOAT, 16), (4, glow::FLOAT, 32), (4, glow::UNSIGNED_BYTE, 48), (1, glow::FLOAT, 52)].into_iter().enumerate() {
-                        gl.vertex_attrib_pointer_f32(3 + k as u32, size, ty, ty != glow::FLOAT, INSTANCE_STRIDE as i32, at + offset);
-                    }
-                    let span = spans.meshes[mesh];
-                    gl.draw_arrays_instanced(glow::TRIANGLES, span.first, span.count, count);
-                }
-                gl.bind_buffer(glow::ARRAY_BUFFER, None);
+            if !groups.is_empty() && self.draw_instances(gl, &matrix, cam.eye, &groups) {
                 use_faces(1.0);
             }
             decal(true);
