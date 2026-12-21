@@ -596,7 +596,7 @@ impl Plugins {
     }
 
     /// Whether the rights allow `command` before it runs: its right per function and, for a command that changes the
-    /// project, a right to edit it. What a step changed is checked after it ([`Rights::refused`]), so a command cannot
+    /// project, a right to edit or to review it. What a step changed is checked after it ([`Rights::refused`]), so a command cannot
     /// do more than its caller may.
     pub fn allowed(&self, command: &Command) -> Result<(), String> {
         self.may_run(command.right.as_deref().and_then(FunctionRight::from_name), command.effect)
@@ -613,7 +613,8 @@ impl Plugins {
         if let Some(right) = right.filter(|r| !self.rights.may_function(*r)) {
             return Err(collab::refusal(right.title()));
         }
-        if effect == crate::Effect::Change && !self.rights.may(ProjectRight::EditPages) && !self.rights.may(ProjectRight::EditProject) {
+        // Who may only review runs a command that changes review records or inspection results: what it changed is checked after it.
+        if effect == crate::Effect::Change && !self.rights.may_change() {
             return Err(collab::refusal(ProjectRight::EditProject.title()));
         }
         Ok(())
@@ -679,6 +680,9 @@ impl Plugins {
         if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
             if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
                 *prj = before.clone();
+                if !self.rights.may_function(FunctionRight::Release) {
+                    return Err(collab::refusal(FunctionRight::Release.title()));
+                }
                 let date = self.today.map(|f| f()).unwrap_or_default();
                 run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&refusal.pages, &date)));
             }

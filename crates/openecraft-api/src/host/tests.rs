@@ -695,6 +695,22 @@ mod released_pages {
         assert_eq!(prj.revisions.len(), 2);
     }
 
+    /// Starting a revision needs the right to release (roadmap 4.11): an editor cannot unlock released pages this way.
+    #[test]
+    fn a_revision_is_started_only_with_the_right_to_release() {
+        use openecraft_core::collab::{ProjectRole, Rights};
+        let (mut p, mut prj, tag, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        p.set_rights(Rights::of_role(ProjectRole::Editor));
+        let e = rename(&p, &mut h, &mut prj, &tag, true).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!((&prj, h.undo_steps()), (&before, 0));
+        p.set_rights(Rights::of_role(ProjectRole::Manager));
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(h.undo_steps(), 1);
+    }
+
     #[test]
     fn pages_a_subproject_holds_are_never_unlocked() {
         let (p, mut prj, tag, _) = released();
@@ -1985,6 +2001,26 @@ mod rights {
         p.set_rights(Rights::default());
         batch.step_change(&p, "assign_part", edit).unwrap();
         assert!(batch.made());
+    }
+
+    /// Inspection results belong to the review, as on the project server.
+    #[test]
+    fn a_reviewer_enters_inspection_results_and_edits_nothing_else() {
+        let mut p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        let mut h = History::new(&prj);
+        let header = json!({ "header": { "inspector": "Kim" } });
+        p.set_rights(Rights::of_role(ProjectRole::Viewer));
+        let e = run(&p, &mut h, &mut prj, "inspection_report", header.clone()).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        p.set_rights(Rights::of_role(ProjectRole::Reviewer));
+        run(&p, &mut h, &mut prj, "inspection_report", header).unwrap();
+        assert_eq!(h.undo_steps(), 1);
+        let before = prj.clone();
+        let tag = prj.devices.keys().next().unwrap().clone();
+        let e = run(&p, &mut h, &mut prj, "rename_device", json!({ "tag": tag, "new_tag": "-K99" })).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!((&prj, h.undo_steps()), (&before, 1));
     }
 
     #[test]

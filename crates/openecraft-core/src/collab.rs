@@ -695,10 +695,19 @@ impl Rights {
         self.functions.as_ref().is_none_or(|set| set.contains(&right))
     }
 
+    /// Whether something of the project may be changed: its pages, its data or its review records.
+    pub fn may_change(&self) -> bool {
+        [ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| self.may(*r))
+    }
+
     /// Why the change from `before` to `after` is not allowed: a page needs [`ProjectRight::EditPages`], everything
-    /// else [`ProjectRight::EditProject`]. Coded as [`ErrorKind::Refused`].
+    /// else [`ProjectRight::EditProject`]; review records and inspection results need one of them or
+    /// [`ProjectRight::Review`], as on the project server. Coded as [`ErrorKind::Refused`].
     pub fn refused(&self, before: &Project, after: &Project) -> Option<String> {
         self.project.as_ref()?;
+        if !self.may_change() && (before.review != after.review || before.inspection != after.inspection) {
+            return Some(refusal(ProjectRight::Review.title()));
+        }
         changes(before, after)
             .into_iter()
             .map(|t| match t {
