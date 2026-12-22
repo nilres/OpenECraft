@@ -4235,6 +4235,7 @@ dependencies = [
  "openecraft-jt",
  "openecraft-kicad",
  "openecraft-pdf",
+ "openecraft-visio",
  "openecraft-xt",
  "png 0.18.1",
  "resvg",
@@ -4581,6 +4582,15 @@ dependencies = [
  "openecraft-i18n",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "openecraft-visio"
+version = "0.1.7"
+dependencies = [
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-i18n",
 ]
 
 [[package]]

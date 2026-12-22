@@ -2596,6 +2596,7 @@ The PLC has no input or output {}	PLC:ssä ei ole tuloa eikä lähtöä {}
 The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
 The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
+The Visio file contains no pages	Visio-tiedosto ei sisällä sivuja
 The address {} is out of range	Osoite {} on sallitun alueen ulkopuolella
 The answer is OK, Not OK or Not applicable, not {}	Vastaus on OK, Ei OK tai Ei sovellu, ei {}
 The archive contains no project	Arkisto ei sisällä projektia
@@ -3005,6 +3006,8 @@ Vibration	Värähtely
 Vibration resistance	Värähtelynkesto
 View projects	Katsele projekteja
 Violations	Rikkomukset
+Visio drawing (.vsdx)	Visio-piirustus (.vsdx)
+Visio drawing (.vsdx, .vdx)	Visio-piirustus (.vsdx, .vdx)
 Volt	Voltti
 Volt-ampere	Volttiampeeri
 Voltage drop (V)	Jännitteenalenema (V)

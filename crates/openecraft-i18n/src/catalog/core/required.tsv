@@ -2672,6 +2672,7 @@ The PLC has no input or output {}	Die SPS hat keinen Ein- oder Ausgang {}	L'auto
 The SolidCraft design has no bodies	Das SolidCraft-Design enthält keine Körper	La conception SolidCraft ne contient aucun corps	El diseño de SolidCraft no tiene cuerpos
 The SolidCraft design is damaged	Das SolidCraft-Design ist beschädigt	La conception SolidCraft est endommagée	El diseño de SolidCraft está dañado
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Das SolidCraft-Design wurde ohne sein Modell gespeichert: in SolidCraft mit dem Modell-Cache speichern	La conception SolidCraft a été enregistrée sans son modèle : enregistrez-la dans SolidCraft avec le cache du modèle	El diseño de SolidCraft se guardó sin su modelo: guárdelo en SolidCraft con la caché del modelo
+The Visio file contains no pages	Die Visio-Datei enthält keine Seiten	Le fichier Visio ne contient aucune page	El archivo de Visio no contiene páginas
 The address {} is out of range	Die Adresse {} liegt außerhalb des Bereichs	L'adresse {} est hors de la plage	La dirección {} está fuera del rango
 The answer is OK, Not OK or Not applicable, not {}	Die Antwort ist OK, Nicht OK oder Entfällt, nicht {}	La réponse est OK, Non conforme ou Sans objet, pas {}	La respuesta es OK, No conforme o No aplicable, no {}
 The archive contains no project	Das Archiv enthält kein Projekt	L'archive ne contient aucun projet	El archivo comprimido no contiene ningún proyecto
@@ -3108,6 +3109,8 @@ Vibration	Schwingung	Vibration	Vibración
 Vibration resistance	Vibrationsfestigkeit	Résistance aux vibrations	Resistencia a vibraciones
 View projects	Projekte ansehen	Consulter les projets	Ver proyectos
 Violations	Verstöße	Violations	Infracciones
+Visio drawing (.vsdx)	Visio-Zeichnung (.vsdx)	Dessin Visio (.vsdx)	Dibujo de Visio (.vsdx)
+Visio drawing (.vsdx, .vdx)	Visio-Zeichnung (.vsdx, .vdx)	Dessin Visio (.vsdx, .vdx)	Dibujo de Visio (.vsdx, .vdx)
 Volt	Volt	Volt	Voltio
 Volt-ampere	Voltampere	Voltampère	Voltiamperio
 Voltage drop (V)	Spannungsfall (V)	Chute de tension (V)	Caída de tensión (V)
