@@ -37,7 +37,7 @@ pub fn parse(prj: &Project, spec: &str) -> Result<Vec<usize>, String> {
         });
         match range {
             Some((a, b)) => on[a.min(b)..=a.max(b)].iter_mut().for_each(|x| *x = true),
-            None => return Err(ambiguous.unwrap_or_else(|| tr_fmt!("No page named {}", item))),
+            None => return Err(ambiguous.map_or_else(|| tr_fmt!("No page named {}", item), String::from)),
         }
     }
     Ok((0..on.len()).filter(|i| on[*i]).collect())

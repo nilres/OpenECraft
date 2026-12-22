@@ -139,14 +139,15 @@ fn tolerance(length: f32) -> f32 {
     TOLERANCES.iter().find(|(up_to, _)| length <= *up_to).map(|t| t.1).unwrap_or(TOLERANCES[TOLERANCES.len() - 1].1)
 }
 
-fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    (!number.is_empty()).then(|| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)).flatten()
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    (!number.is_empty()).then(|| crate::parts::find_part(prj, None, number)).flatten()
 }
 
 /// The fields of the abstract part: number, company, version, abbreviation,
 /// description (from the parts data), mass.
 fn part_fields(x: X, prj: &Project, number: &str, fallback: &str) -> X {
     let p = find_part(prj, number);
+    let p = p.as_deref();
     let description = p.map(|p| p.description.as_str()).filter(|d| !d.is_empty()).unwrap_or(fallback);
     let x = x
         .k(t("Part_number", number))
@@ -720,7 +721,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         hx = hx.k(num("Mass_information", mass, GRAM));
     }
     hx = hx.k(t("External_references", "ER1"));
-    for (i, r) in prj.revisions.iter().enumerate() {
+    for (i, r) in prj.revisions.iter().filter(|r| r.is_revision()).enumerate() {
         hx = hx.k(cid("Change", format!("CHG{}", i + 1)).k(t("Id", r.name.as_str())).opt("Description", &r.description).opt("Change_date", &r.date).k(t("Responsible_designer", r.author.as_str())).k(t("Designer_department", prj.info.company.as_str())));
     }
     hx = hx

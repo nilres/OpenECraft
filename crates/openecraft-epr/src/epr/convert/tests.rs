@@ -137,7 +137,8 @@ fn terminals_with_the_same_number_are_levels() {
     let (prj, page) = (&got.project, &got.project.pages[0]);
     let labels: Vec<(&str, &str, u8)> = page.symbols.iter().map(|s| (s.tag.as_str(), s.label.as_str(), s.rot)).collect();
     assert_eq!(labels, [("-X7", "1", 0), ("-X7", "1.2", 1), ("-X7", "2", 0)]);
-    assert_eq!(prj.strips["-X7"].levels.get("1.2"), Some(&2));
+    assert_eq!((page.symbols[1].level, page.symbols[1].block), (Some(2), page.symbols[0].id));
+    assert_eq!(prj.terminal_key(&page.symbols[1]), "1.2");
     assert!(got.left_out.iter().any(|l| l.contains("levels")));
     // The wire through the first terminal ends on both of its sides.
     let ends = |q: P| page.wires.iter().filter(|w| w.a.same(q) || w.b.same(q)).count();

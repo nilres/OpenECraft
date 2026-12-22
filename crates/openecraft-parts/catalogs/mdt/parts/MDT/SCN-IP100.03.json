@@ -1,0 +1,45 @@
+{
+  "id": "fa7bb5f00029ec34780c255afc5abe1f",
+  "name": "MDT.SCN-IP100.03",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.SCN-IP100.03",
+  "item": {
+    "number": "MDT.SCN-IP100.03",
+    "type_number": "SCN-IP100.03",
+    "order_number": "SCN-IP100.03",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX IP router with secure, DIN rail",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "KNX system device",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: KNX\nNetwork: Ethernet (KNXnet/IP routing)",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX- LAN",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

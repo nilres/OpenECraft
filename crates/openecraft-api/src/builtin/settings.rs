@@ -56,6 +56,26 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             get(c.project(), key)
         },
     },
+    CtxSpec {
+        name: "upgrade_text_heights",
+        help: tr_const!("Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)"),
+        params: &[param("mode", Kind::Str, tr_const!("scale, scale_round or keep"))],
+        run: |c, a| {
+            use openecraft_core::text_sizes::{self, Upgrade};
+            let mode = a.req("mode");
+            let how = Upgrade::parse(mode).ok_or_else(|| openecraft_i18n::tr_fmt!("{} takes one of {}, not {}", "mode", Upgrade::KEYS.join(", "), mode))?;
+            let was = text_sizes::is_iso(c.project());
+            // A marked project is left as it is: a second scale would shrink every text again.
+            if was {
+                return Ok(json!({ "mode": Upgrade::KEYS[how as usize], "already_iso": true }));
+            }
+            c.edit(|p| {
+                text_sizes::upgrade(p, how);
+                Ok(())
+            })?;
+            Ok(json!({ "mode": Upgrade::KEYS[how as usize], "already_iso": was }))
+        },
+    },
 ];
 
 /// A setting as the commands show it.

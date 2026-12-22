@@ -1,0 +1,83 @@
+{
+  "id": "18fe92ec0801202aa419fecbe1b9e7b3",
+  "name": "Thyristor",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "thyristor",
+  "item": {
+    "name": "Thyristor",
+    "key": "thyristor",
+    "library": "",
+    "letter": "Q",
+    "class": "semiconductor_switch",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.8, "y": -1.5},
+            {"x": 1.8, "y": -1.5},
+            {"x": 0, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.8, "y": 1.5},
+          "b": {"x": 1.8, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.9, "y": 1.5},
+          "b": {"x": 4, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "K"
+      },
+      {
+        "pos": {"x": 4, "y": 4},
+        "label": "G"
+      }
+    ],
+    "bridges": [],
+    "category": "semiconductors",
+    "function_kind": "Generic"
+  }
+}

@@ -104,29 +104,37 @@ fn reports(prj: &mut Project) {
 }
 
 /// Device data with the parts of each tag; the parts without a placeholder are copied
-/// into the project from the built-in catalog.
-fn devices(prj: &mut Project, devices: &[(&str, &[&str])]) {
+/// into the project from the built-in catalog. Without its `own_supply` the circuit
+/// breaker and power supply of the 24 V DC are left out.
+fn devices(prj: &mut Project, devices: &[(&str, &[&str])], own_supply: bool) {
     let db = crate::parts::PartsDb::default();
-    for (tag, parts) in devices {
+    for (tag, parts) in devices.iter().filter(|(t, _)| own_supply || !["-F1", "-T1"].contains(t)) {
         for n in parts.iter().filter(|n| !n.contains('{')) {
             crate::parts::ensure_in_project(prj, &db, n);
         }
-        let parts = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false }).collect();
+        let parts = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false, ..Default::default() }).collect();
         prj.devices.insert(tag.to_string(), DeviceData { parts, ..Default::default() });
     }
 }
 
-/// Mains rails, the supply text and the 24 V DC supply of the control circuit at `x`.
-fn supply(g: &mut Pg, x: f32) {
-    for (y, key) in [(24.0, "pot_l1"), (32.0, "pot_l2"), (40.0, "pot_l3"), (48.0, "pot_n"), (56.0, "pot_pe")] {
-        g.sym(key, 20.0, y, 3, "", "", "").w(24.0, y, 400.0, y);
+/// Mains rails, the supply text and the 24 V DC supply of the control circuit at `x`;
+/// without `own` supply the rails come from interruption points of a supply page.
+fn supply(g: &mut Pg, x: f32, own: bool) {
+    for ((y, key), name) in [(24.0, "pot_l1"), (32.0, "pot_l2"), (40.0, "pot_l3"), (48.0, "pot_n"), (56.0, "pot_pe")].into_iter().zip(["L1", "L2", "L3", "N", "PE"]) {
+        if own {
+            g.sym(key, 20.0, y, 3, "", "", "").w(24.0, y, 400.0, y);
+        } else {
+            g.sym("intr", 20.0, y, 1, "", name, "").w(20.0, y, 400.0, y);
+        }
     }
-    g.sym("cb1", x, 64.0, 0, "-F1", "", "").w(x, 24.0, x, 60.0).w(x, 68.0, x, 76.0);
-    g.sym("psu", x, 80.0, 0, "-T1", "", "24 V DC");
-    g.w(x + 8.0, 48.0, x + 8.0, 76.0).w(x + 16.0, 56.0, x + 16.0, 76.0);
-    g.path(&[(x, 96.0), (x, 112.0)]).sym("intr", x, 112.0, 0, "", "+24V", "");
-    g.path(&[(x + 8.0, 96.0), (x + 8.0, 104.0), (x + 24.0, 104.0), (x + 24.0, 112.0)]).sym("intr", x + 24.0, 112.0, 0, "", "0V", "");
-    g.text(x - 40.0, 140.0, &tr_fmt!("Supply {} V / 50 Hz, TN-S", "{VOLTAGE}"), 3.0);
+    if own {
+        g.sym("cb1", x, 64.0, 0, "-F1", "", "").w(x, 24.0, x, 60.0).w(x, 68.0, x, 76.0);
+        g.sym("psu", x, 80.0, 0, "-T1", "", "24 V DC");
+        g.w(x + 8.0, 48.0, x + 8.0, 76.0).w(x + 16.0, 56.0, x + 16.0, 76.0);
+        g.path(&[(x, 96.0), (x, 112.0)]).sym("intr", x, 112.0, 0, "", "+24V", "");
+        g.path(&[(x + 8.0, 96.0), (x + 8.0, 104.0), (x + 24.0, 104.0), (x + 24.0, 112.0)]).sym("intr", x + 24.0, 112.0, 0, "", "0V", "");
+        g.text(x - 40.0, 140.0, &tr_fmt!("Supply {} V / 50 Hz, TN-S", "{VOLTAGE}"), 3.0);
+    }
     g.text(x - 40.0, 148.0, &tr_fmt!("Rated current {} A, motor protection switch {}", "{CURRENT}", "{PROTECTION}"), 2.5);
 }
 
@@ -140,7 +148,8 @@ fn power_wires(g: &mut Pg, x: &[f32], from_y: f32) {
 
 /// Rails of the control circuit.
 fn control_rails(g: &mut Pg) {
-    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").w(20.0, 24.0, 400.0, 24.0);
+    // The cross reference of +24V above its name: the circuits drop from the rail.
+    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
 }
 
@@ -158,7 +167,7 @@ const COMMON: [(&str, &[&str]); 9] = [
 ];
 
 /// Direct on line: -Q1 → -K1 → -X1 → -M1; E-stop, stop, start with self-holding.
-pub(super) fn direct_on_line() -> Project {
+pub(super) fn direct_on_line(own_supply: bool) -> Project {
     let mut prj = project(tr("Motor starter direct on line"));
     prj.template = definition("7.5", vec![
         formula("CONTACTOR", tr_const!("Contactor at least (AC-3)"), "A", "max(9, ceil(CURRENT))".into()),
@@ -167,7 +176,7 @@ pub(super) fn direct_on_line() -> Project {
 
     let page = add_page(&mut prj, "2", &tr_fmt!("Power circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
-    supply(&mut g, 180.0);
+    supply(&mut g, 180.0, own_supply);
     g.sym("mps3", 60.0, 80.0, 0, "-Q1", "", tr("Motor protection"));
     g.w(60.0, 24.0, 60.0, 76.0).w(68.0, 32.0, 68.0, 76.0).w(76.0, 40.0, 76.0, 76.0);
     g.sym("main3", 60.0, 112.0, 0, "-K1", "", "");
@@ -179,7 +188,7 @@ pub(super) fn direct_on_line() -> Project {
     let page = add_page(&mut prj, "3", &tr_fmt!("Control circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
     control_rails(&mut g);
-    g.sym("estop", 40.0, 40.0, 0, "-S0", "", tr("Emergency stop")).w(40.0, 24.0, 40.0, 36.0);
+    g.sym("estop", 40.0, 40.0, 0, "-S0", "", tr("Emergency stop")).tag_at(4.0, -3.0).w(40.0, 24.0, 40.0, 36.0);
     g.sym("ol_nc", 40.0, 60.0, 0, "-Q1", "", "").pins(&["21", "22"]).w(40.0, 44.0, 40.0, 56.0);
     g.sym("pb_nc", 40.0, 80.0, 0, "-S1", "", tr("Stop")).w(40.0, 64.0, 40.0, 76.0);
     g.sym("pb_no", 40.0, 100.0, 0, "-S2", "", tr("Start")).w(40.0, 84.0, 40.0, 96.0);
@@ -192,7 +201,7 @@ pub(super) fn direct_on_line() -> Project {
     reports(&mut prj);
     let mut parts: Vec<(&str, &[&str])> = COMMON.iter().filter(|(t, _)| *t != "-P2").copied().collect();
     parts.push(("-K1", &["{CONTACTOR_PART}"]));
-    devices(&mut prj, &parts);
+    devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
     prj
 }
@@ -220,7 +229,7 @@ fn terminals(g: &mut Pg, x: &[f32], from: f32, y: f32) {
 /// Reversing: -Q1 → -K1 (right) or -K2 (left, L1 and L3 swapped) → -X1 → -M1; each
 /// direction with its start button, self-holding and the NC contact of the other
 /// contactor.
-pub(super) fn reversing() -> Project {
+pub(super) fn reversing(own_supply: bool) -> Project {
     let mut prj = project(tr("Motor starter reversing"));
     prj.template = definition("4", vec![
         formula("CONTACTOR", tr_const!("Contactor at least (AC-3)"), "A", "max(9, ceil(CURRENT))".into()),
@@ -229,7 +238,7 @@ pub(super) fn reversing() -> Project {
 
     let page = add_page(&mut prj, "2", &tr_fmt!("Power circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
-    supply(&mut g, 260.0);
+    supply(&mut g, 260.0, own_supply);
     g.sym("mps3", 60.0, 80.0, 0, "-Q1", "", tr("Motor protection"));
     g.w(60.0, 24.0, 60.0, 76.0).w(68.0, 32.0, 68.0, 76.0).w(76.0, 40.0, 76.0, 76.0);
     g.sym("main3", 60.0, 112.0, 0, "-K1", "", tr("Clockwise"));
@@ -253,7 +262,7 @@ pub(super) fn reversing() -> Project {
     let page = add_page(&mut prj, "3", &tr_fmt!("Control circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
     control_rails(&mut g);
-    g.sym("estop", 40.0, 40.0, 0, "-S0", "", tr("Emergency stop")).w(40.0, 24.0, 40.0, 36.0);
+    g.sym("estop", 40.0, 40.0, 0, "-S0", "", tr("Emergency stop")).tag_at(4.0, -3.0).w(40.0, 24.0, 40.0, 36.0);
     g.sym("ol_nc", 40.0, 60.0, 0, "-Q1", "", "").pins(&["21", "22"]).w(40.0, 44.0, 40.0, 56.0);
     g.sym("pb_nc", 40.0, 80.0, 0, "-S1", "", tr("Stop")).w(40.0, 64.0, 40.0, 76.0);
     g.w(40.0, 84.0, 40.0, 92.0).w(40.0, 92.0, 120.0, 92.0);
@@ -274,14 +283,14 @@ pub(super) fn reversing() -> Project {
     parts.push(("-S3", &["GEN.PB-GN-1NO"]));
     parts.push(("-K1", &["{CONTACTOR_PART}", "GEN.AUX-1NO1NC"]));
     parts.push(("-K2", &["{CONTACTOR_PART}", "GEN.AUX-1NO1NC"]));
-    devices(&mut prj, &parts);
+    devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
     prj
 }
 
 /// Star-delta: -Q0 → -Q1 → mains contactor -K1 to U1 V1 W1, delta contactor -K3 and
 /// star contactor -K2 at W2 U2 V2; the timer -K4 switches from star to delta.
-pub(super) fn star_delta() -> Project {
+pub(super) fn star_delta(own_supply: bool) -> Project {
     let mut prj = project(tr("Motor starter star-delta"));
     prj.template = definition("11", vec![
         formula("PHASE_CURRENT", tr_const!("Current of the mains and delta contactor"), "A", "round(CURRENT / sqrt(3), 1)".into()),
@@ -293,7 +302,7 @@ pub(super) fn star_delta() -> Project {
 
     let page = add_page(&mut prj, "2", &tr_fmt!("Power circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
-    supply(&mut g, 300.0);
+    supply(&mut g, 300.0, own_supply);
     g.sym("disc3", 60.0, 72.0, 0, "-Q0", "", tr("Main switch"));
     g.w(60.0, 24.0, 60.0, 68.0).w(68.0, 32.0, 68.0, 68.0).w(76.0, 40.0, 76.0, 68.0);
     g.sym("mps3", 60.0, 100.0, 0, "-Q1", "", tr("Motor protection"));
@@ -316,6 +325,10 @@ pub(super) fn star_delta() -> Project {
     g.path(&[(156.0, 156.0), (236.0, 156.0), (236.0, 180.0)]);
     g.sym("main3", 220.0, 184.0, 0, "-K2", "", tr("Star"));
     g.path(&[(220.0, 188.0), (220.0, 196.0), (236.0, 196.0)]).w(228.0, 188.0, 228.0, 196.0).w(236.0, 188.0, 236.0, 196.0);
+    // The star point is a bridge below the contactor: no wire number fits on it.
+    for w in g.prj.pages[page].wires.iter_mut().filter(|w| w.a.x >= 220.0 && w.a.y >= 188.0 && w.b.y >= 188.0) {
+        w.hide_labels = true;
+    }
     for (i, x) in [60.0, 68.0, 76.0, 140.0, 148.0, 156.0].into_iter().enumerate() {
         g.sym("term", x, 164.0, 0, "-X1", &(i + 1).to_string(), "");
     }
@@ -335,7 +348,7 @@ pub(super) fn star_delta() -> Project {
     let page = add_page(&mut prj, "3", &tr_fmt!("Control circuit {}", "{MOTOR}"), PageKind::Schematic);
     let mut g = Pg { prj: &mut prj, page };
     control_rails(&mut g);
-    g.sym("estop", 40.0, 36.0, 0, "-S0", "", tr("Emergency stop")).w(40.0, 24.0, 40.0, 32.0);
+    g.sym("estop", 40.0, 36.0, 0, "-S0", "", tr("Emergency stop")).tag_at(4.0, -3.0).w(40.0, 24.0, 40.0, 32.0);
     g.sym("ol_nc", 40.0, 52.0, 0, "-Q1", "", "").pins(&["21", "22"]).w(40.0, 40.0, 40.0, 48.0);
     g.sym("pb_nc", 40.0, 64.0, 0, "-S1", "", tr("Stop")).w(40.0, 56.0, 40.0, 60.0);
     g.sym("pb_no", 40.0, 88.0, 0, "-S2", "", tr("Start")).w(40.0, 68.0, 40.0, 84.0);
@@ -363,7 +376,7 @@ pub(super) fn star_delta() -> Project {
     parts.push(("-K2", &["{STAR_PART}", "GEN.AUX-1NO1NC"]));
     parts.push(("-K3", &["{CONTACTOR_PART}", "GEN.AUX-1NO1NC"]));
     parts.push(("-K4", &["GEN.TMR-24DC-OND-2"]));
-    devices(&mut prj, &parts);
+    devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
     prj
 }

@@ -40,11 +40,12 @@ plan de son article (*Symbole de plan* dans les données de montage de l'article
 ## Éditeur de symboles et bibliothèques
 
 Outre les symboles IEC, il existe des symboles NFPA / JIC
-(30 : bobines, bobines de temporisation, contacts, contacts temporisés et de surcharge,
-contacts principaux, boutons-poussoirs, arrêt d'urgence, sélecteur, interrupteurs à
-pédale, de fin de course, à flotteur, de pression, de température, de débit et de
-proximité, disjoncteurs, sectionneurs, fusibles, voyants, avertisseurs, électrovannes,
-transformateurs de commande, moteurs), des symboles fluidiques (ISO 1219 : pompes,
+(40 : bobines, bobines de temporisation, contacts, contacts à fermeture et à ouverture
+temporisées, contacts de surcharge, contacts principaux, boutons-poussoirs, arrêt
+d'urgence, sélecteur, interrupteurs à pédale, de fin de course, à flotteur, de pression, de
+température, de débit et de proximité en NO et NF, disjoncteurs, sectionneurs, fusibles,
+voyants, avertisseurs, électrovannes, transformateurs de commande, moteurs, résistances en
+zigzag et condensateurs à plaque courbe), des symboles fluidiques (ISO 1219 : pompes,
 compresseur, moteur hydraulique, vérins à simple et double effet, distributeurs 3/2, 4/2
 et 5/2, clapets anti-retour, limiteurs de pression, vannes à boisseau sphérique et
 régulateurs de débit, régulateur de pression, unité de conditionnement, filtre,
@@ -64,10 +65,45 @@ champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fon
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+
+La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
+(commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`
+en tête, chaque borne est dessinée carrée ; avec `nfpa`, les bobines, contacts,
+boutons-poussoirs, interrupteurs, disjoncteurs, fusibles, voyants, vannes, résistances et
+condensateurs prennent leurs dessins NFPA. Les symboles placés restent tels quels et leurs points de connexion ne
+bougent pas. Un symbole que la liste ne dessine pas est dessiné comme le dessine IEC, et
+la vérification *Éléments de normes plus bas dans la liste* le nomme ;
+`pin_library_item --kind symbol` garde un symbole dans une autre norme. GB, GOST et JIS
+dessinent comme IEC ; leurs lettres d'appareil sont les schémas de codes lettres
+GB/T 7159, GOST 2.710 et JIS C 0401. Le centre d'insertion ne propose plus les anciennes
+clés des jeux nationaux et des symboles NFPA ayant un jumeau IEC (`gb_coil_km`,
+`ch_term`, `nfpa_no`) : les pages qui les placent sont dessinées comme avant, et
+`adopt_standard_keys` les réécrit en clés IEC et met leur norme en tête, tant que le
+projet n'utilise qu'un seul jeu et que rien ne serait dessiné autrement.
+
+Les **conventions américaines** sont désactivées dans un nouveau projet, qui est
+métrique. *Fichier › Nouveau › Nouveau projet à partir d'un modèle* propose l'option *US :
+pouces, symboles NFPA et barreaux d'échelle* (commande `adopt_us_conventions`) : les
+longueurs, coordonnées et nouvelles cotes sont en pouces (propriété de projet *Unités
+de mesure*), les symboles NFPA passent avant les autres normes et les pages sans cadre
+propre prennent le cadre *Tabloid échelle (NFPA)* (11 x 17 in). Ses lignes sont des
+barreaux numérotés d'après la page, en descendant l'échelle de gauche puis celle de
+droite : la page 20 a les barreaux 2001 à 2030 et 2031 à 2060, et les renvois et les
+numéros d'appareils par position indiquent le barreau. Dans l'éditeur de cadres,
+*Barreaux d'échelle* fait de tout cadre un tel cadre, avec le premier barreau (0 ou 1)
+et le choix de faire commencer les numéros par la page.
+
 **Modifier le symbole** dans le menu contextuel d'un symbole placé ou, pour le symbole
 sélectionné, sous *Données de base › Symboles* ouvre l'éditeur de
 symboles sur sa définition ; une modification de celui-ci vaut pour chaque placement du
 symbole dans le projet.
+Un symbole intégré se modifie sur une copie : **Copier le symbole dans le projet et le modifier** dans le menu contextuel le copie dans les
+symboles du projet, dessine les symboles sélectionnés avec la copie et l'ouvre dans l'éditeur de symboles
+(`copy_symbol_to_project`) ; ils gardent la définition de fonction du symbole intégré, de sorte que les vérifications, les rapports et
+la simulation les traitent comme avant. Pour tous les placements à la fois, l'éditeur de symboles liste les symboles intégrés
+que les pages utilisent : **Copier dans le projet et modifier les N placements** les dessine tous avec une seule copie, en une
+seule étape d'annulation (`copy_symbol_for_all`) ; les placements sur des pages libérées et sur des pages qu'un autre
+utilisateur détient restent inchangés.
 **Depuis une image…** fait un symbole d'une image (PNG, JPEG) ou d'un dessin SVG, nommé
 d'après le fichier : une image devient une image de 40 mm de large selon ses proportions,
 un dessin SVG ses lignes, formes et textes ; le coin supérieur gauche est le point
@@ -99,9 +135,14 @@ peut être dessiné plus grand ou plus petit : **Échelle** dans ses propriété
 `update_symbol` avec `scale`, 0,1 à 10) met à l'échelle ses graphiques et ses points de
 connexion, tandis que ses textes gardent leur taille, afin que les symboles importés
 s'accordent au dessin ; les fils à ses points de connexion suivent.
-Un symbole placé peut être **remplacé** par un autre symbole de la bibliothèque
-(`update_symbol` avec `symbol` ; dans l'éditeur depuis le volet *Commandes de plugin*) :
-son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
+Un symbole placé peut être **remplacé** par un autre symbole de la bibliothèque :
+**Remplacer le symbole…** dans le menu contextuel des symboles sélectionnés, ou le bouton
+à côté du nom dans leurs propriétés, ouvre un sélecteur avec un aperçu de chaque symbole
+qui convient, ceux de la même catégorie en premier et, sauf désactivation, ceux ayant
+autant de points de connexion ; une recherche avec `*` et `?` le restreint, un double-clic
+ou Entrée remplace, tous les symboles sélectionnés en une seule étape d'annulation
+(`update_symbol` avec `symbol`, `list_symbol_replacements` liste les symboles qui
+conviennent). Son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
 fonction, les désignations de ses points de connexion, les propriétés placées et les
 articles restent, et les fils à ses points de connexion suivent ceux du nouveau symbole
 dans leur ordre. Un symbole de la bibliothèque prend l'échelle de l'ancien, sauf si sa
@@ -111,6 +152,21 @@ nouveau symbole est supprimée. Les potentiels, points d'interruption, jonctions
 graphiques ne sont échangés qu'avec des symboles de leur propre type, car leur
 désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le propre
 symbole de bibliothèque manque ne sont pas échangés.
+**Remplacer tous les N symboles de ce type** dans ce sélecteur remplace tous les
+placements de ce type de symbole dans le projet (un facteur d'échelle est ignoré),
+chacun gardant son échelle, en une seule étape d'annulation (`replace_symbol_for_all`) ; les placements sur les
+pages libérées et sur les pages verrouillées par d'autres utilisateurs restent
+inchangés.
+Sans rien sélectionner sur les pages, le panneau **Remplacer des symboles en masse**
+(ruban **Données de base**, groupe **Symboles**, ou **Affichage › Panneaux**) liste chaque
+symbole placé dans le projet avec le nombre de ses placements (`list_symbol_types`). En
+choisir un liste ses placements par page avec leurs repères et leurs textes de fonction,
+tous cochés : **Aucun**, **Tous**, **Page actuelle seulement** et la case d'une page le
+changent, **Afficher** mène à un placement. Les symboles qui conviennent à tous sont
+proposés comme dans le sélecteur, et **Remplacer N symboles** dessine les placements cochés
+avec celui choisi en une seule étape d'annulation ; les placements sur les pages libérées et
+générées et sur les pages verrouillées par d'autres utilisateurs sont comptés et restent
+inchangés.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,
@@ -119,3 +175,44 @@ pour une propriété et des boutons pour la déplacer ou la supprimer ; **Ajoute
 ajoute une propriété comme nouvelle partie, et **Ajouter** propose textes, fonctions,
 conditions, un **Texte de séparation** (dans un join) et variables. Les erreurs et les étapes
 estimées s'affichent à chaque modification ; un enregistrement est une seule étape d'annulation.
+
+## Contribuer un symbole
+
+Les symboles livrés sont des fichiers de bibliothèque du code source, un fichier JSON par symbole dans le dossier de
+sa norme : `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` ou `general`). À l'exécution, ils sont
+en lecture seule ; un projet en modifie une copie. Un nouveau symbole livré est un tel fichier, son numéro d'article
+et les traductions de son nom ; il ne demande aucune modification du code Rust :
+
+1. Dessiner le symbole dans l'éditeur de symboles d'un projet et l'y vérifier (points de connexion sur la grille,
+   fonction, lettre d'identification).
+2. **Exporter comme symbole livré…** sous ses propriétés : choisir la norme, la clé (par défaut : la clé sans
+   `user:`), la catégorie du centre d'insertion et, pour un appareil, le modèle de fonction (par défaut : celui du
+   symbole intégré qu'il copie), puis **Exporter…**. Le fichier est celui qu'un dossier de projet écrit pour le
+   symbole sous cette clé, sans sa bibliothèque ni sa clé de tri.
+3. Placer le fichier dans le dossier de sa norme. Le fichier d'ordre `symbol.order.json` à côté peut rester tel quel :
+   un symbole qu'il ne nomme pas vient après ceux qu'il nomme.
+4. `cargo run -p openecraft-model --example number_items` donne au symbole son numéro d'article figé, une ligne ajoutée
+   à `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Ajouter le nom du symbole avec ses traductions allemande, française et espagnole à un fichier de catalogue
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) et lancer `cargo run -p openecraft-i18n --example tidy`.
+6. Ouvrir une pull request avec ces changements ; `cargo test` vérifie le fichier (canonique, nommé d'après sa clé,
+   dans le dossier de sa norme), son numéro et son nom.
+
+La ligne de commande fait de même :
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
+```
+
+Une clé qu'un symbole livré a dans d'autres normes donne un autre dessin de celui-ci dans la norme choisie, comme le
+sont les bornes suisses carrées de `ch` : il garde les points de connexion de la clé (les mêmes repères aux mêmes
+endroits), son modèle de fonction et sa classe, afin qu'un projet qui change de norme garde ses liaisons, et il garde
+le numéro d'article de la clé. Sont refusés une clé que la norme choisie dessine déjà, dans `general` une clé qu'une
+autre norme dessine (Général contient les symboles qu'aucune autre norme ne dessine), une ancienne clé d'un jeu
+national ou de NFPA, un symbole avec des problèmes que l'éditeur affiche, la catégorie *Symboles utilisateur* et un
+symbole d'appareil sans modèle de fonction.
+
+Les fichiers sont la seule source des symboles livrés : un symbole livré se modifie dans son fichier, et c'est de là
+que son nom est vérifié par rapport au catalogue et aux polices. Les anciennes clés des jeux nationaux et de NFPA
+(`gb_coil_km`, `ch_term`, `nfpa_no`) sont listées dans `symbol.aliases.json`, à côté du dossier de la norme dont
+elles nomment le dessin.

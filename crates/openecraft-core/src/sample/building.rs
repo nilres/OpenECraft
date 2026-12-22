@@ -127,10 +127,10 @@ pub(super) fn project() -> Project {
         crate::parts::add_to_device(&mut prj, &db, tag, part, *count);
     }
     for (card, start) in [("=CTL+CC1-A2", 0), ("=CTL+CC1-A3", 0), ("=CTL+CC1-A4", 64)] {
-        prj.plc_cards.insert(card.into(), PlcCard { start_byte: start, rack: "0".into(), ..Default::default() });
+        prj.plc_cards.insert(card.into(), PlcCard { start_byte: start, rack_number: "0".into(), ..Default::default() });
     }
     for (card, slot) in [("=CTL+CC2-A11", "1"), ("=CTL+CC2-A12", "2"), ("=CTL+CC2-A13", "3"), ("=CTL+CC2-A14", "4")] {
-        prj.plc_cards.insert(card.into(), PlcCard { rack: "1".into(), slot: slot.into(), description: "EtherCAT -A10".into(), ..Default::default() });
+        prj.plc_cards.insert(card.into(), PlcCard { rack_number: "1".into(), slot: slot.into(), description: "EtherCAT -A10".into(), ..Default::default() });
     }
     // The valve actuator turns the motor valve, the motors drive the pumps.
     for (fluid, electric) in [("=WAT+HR-QM2", "=WAT+HR-MA1"), ("=WAT+TR-GP1", "=WAT+TR-M1"), ("=WAT+TR-GP2", "=WAT+TR-M2"), ("=AIR+TR-GQ1", "=AIR+TR-M1")] {
@@ -148,7 +148,7 @@ pub(super) fn project() -> Project {
 /// The parts a new parts server starts with: the generic catalog and the bundled
 /// manufacturer catalogs.
 fn server_parts() -> PartsDb {
-    PartsDb { parts: crate::parts::bundled::default_parts() }
+    PartsDb::new(crate::parts::bundled::default_parts())
 }
 
 /// Device tags and their parts.
@@ -380,8 +380,8 @@ impl Pg<'_> {
 
     /// Rails +24V at the top and 0V at the bottom of a control page.
     fn dc_rails(&mut self) -> &mut Self {
-        // The texts of +24V above it: the circuits drop from the rail.
-        self.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 400.0, 24.0);
+        // The cross reference of +24V above its name: the circuits drop from the rail.
+        self.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
         self.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0)
     }
 

@@ -156,7 +156,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 connected,
                 location: crate::frame::reference(prj, pi, s.pos),
                 channel_index: None,
-                symbolic: s.values.get("plc.symbolic").cloned().unwrap_or_default(),
+                symbolic: s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default(),
                 direction: Some(input),
             });
         }
@@ -249,6 +249,10 @@ pub(crate) fn single_points(prj: &Project, symbols: &crate::symlib::Symbols, car
 /// that name it) readdresses it. Returns the number of changed addresses.
 pub fn set_card(prj: &mut Project, card: &str, data: PlcCard) -> usize {
     let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
+    let mut data = data;
+    if data.areas == old.areas {
+        data.follow_starts(&old);
+    }
     prj.plc_cards.insert(card.into(), data.clone());
     let rockwell = crate::plc_hw::scheme_of(prj, card) == crate::plc_hw::Scheme::Rockwell;
     let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (rockwell && old.slot != data.slot);
@@ -765,6 +769,16 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
     by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].address.clone(), v)).collect()
 }
 
+/// Symbolic addresses used by more than one point of an address space (E-10-036), compared
+/// without case as PLC tools do.
+pub fn duplicate_symbols(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>)> {
+    let mut by: BTreeMap<(String, String), Vec<Point>> = BTreeMap::new();
+    for p in points(prj, nl).into_iter().filter(|p| !p.symbolic.trim().is_empty()) {
+        by.entry((crate::plc_hw::card_domain(prj, &p.card), p.symbolic.trim().to_lowercase())).or_default().push(p);
+    }
+    by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].symbolic.trim().to_string(), v)).collect()
+}
+
 /// Apply a PLC overview row without changing the other channels of its module.
 pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comment:&str)->Result<bool,String> {
     use openecraft_i18n::tr_fmt;
@@ -782,10 +796,11 @@ pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comme
     if !is_plc(&prj.symbol_table(),s) || prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {
         return Err(tr_fmt!("No connection point {}",point.id));
     }
+    let (id, own) = (s.id, s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default());
     let s=&mut prj.pages[pi].symbols[si];
-    let changed=s.label!=address || s.function_text!=comment || s.values.get("plc.symbolic").map(String::as_str).unwrap_or_default()!=symbolic;
+    let changed=s.label!=address || s.function_text!=comment || own!=symbolic;
     s.label=address.into();s.function_text=comment.into();
-    if symbolic.is_empty() {s.values.remove("plc.symbolic");} else {s.values.insert("plc.symbolic".into(),symbolic.into());}
+    if own != symbolic {prj.put_function_value(id, "plc.symbolic", symbolic);}
     Ok(changed)
 }
 

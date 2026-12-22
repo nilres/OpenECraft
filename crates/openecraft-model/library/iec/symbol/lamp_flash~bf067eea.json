@@ -1,0 +1,89 @@
+{
+  "id": "20382383650a6c2a450bdb2decc7dd46",
+  "name": "Indicator lamp, flashing",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "lamp_flash",
+  "item": {
+    "name": "Indicator lamp, flashing",
+    "key": "lamp_flash",
+    "library": "",
+    "letter": "P",
+    "class": "signal_lamp",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.767767, "y": -1.767767},
+          "b": {"x": 1.767767, "y": 1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.767767, "y": 1.767767},
+          "b": {"x": 1.767767, "y": -1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 3.2, "y": 0.6},
+            {"x": 3.8, "y": 0.6},
+            {"x": 3.8, "y": -0.6},
+            {"x": 4.6, "y": -0.6},
+            {"x": 4.6, "y": 0.6},
+            {"x": 5.2, "y": 0.6}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "X1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "X2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Signal"
+  }
+}

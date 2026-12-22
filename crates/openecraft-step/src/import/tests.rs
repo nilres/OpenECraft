@@ -224,8 +224,8 @@ fn the_import_settings_change_what_a_step_file_gives() {
     let two = assembly_file(CUBOID_MM, &[0.0, 50.0]);
     assert_size(&with(&two, ImportOptions::default()), [60.0, 20.0, 30.0]);
     assert_size(&with(&two, ImportOptions { bodies: Bodies::Largest, ..Default::default() }), [10.0, 20.0, 30.0]);
-    // A file with Y up stands on Z.
-    assert_size(&with(CUBOID_MM, ImportOptions { up: UpAxis::Y, ..Default::default() }), [10.0, 30.0, 20.0]);
+    // A file with Z up is stood upright, its height along Y.
+    assert_size(&with(CUBOID_MM, ImportOptions { up: UpAxis::Z, ..Default::default() }), [10.0, 30.0, 20.0]);
 }
 
 #[test]
@@ -234,7 +234,7 @@ fn the_import_settings_of_the_user_are_read_by_parse_step() {
     let mut levels = Levels::default();
     levels.user.insert(IMPORT_UP_AXIS.to_string(), "x".to_string());
     let mesh = with_levels(levels, || parse_step(CUBOID_MM.as_bytes())).unwrap();
-    assert_size(&mesh, [30.0, 20.0, 10.0]);
+    assert_size(&mesh, [20.0, 10.0, 30.0]);
 }
 
 #[test]

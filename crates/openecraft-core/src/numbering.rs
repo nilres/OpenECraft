@@ -1,14 +1,15 @@
 //! Offline numbering of device tags and pages (in the spirit of EPLAN's "Number
 //! devices" and "Renumber pages"). Device tags are numbered per structure and
 //! identifying letter in schematic order (page, column, top to bottom) after a
-//! format such as `{letter}{n}` (`-K1`), `{letter}{page}{column}` (`-K34`) or the
-//! NFPA style `{page}{column}{letter}` (`-34CR`); the device keeps its structure, and
+//! format such as `letter & n` (`-K1`), `letter & page & column` (`-K34`) or the
+//! NFPA style `page & column & letter` (`-34CR`); the device keeps its structure, and
 //! everything that refers to its tag follows (see [`ops::rename_device`]). Pages are
 //! numbered with a start value and step, optionally restarting per structure and
 //! keeping sub-pages (`3.a`); in every section counting starts again after the
 //! section's number (`2.3.1`), the sections themselves can be numbered 1, 2, 3 …
-//! The device formats are those of the tags given on placement ([`crate::allocation::TagFormat`]):
-//! a field may have a least width (`{page:2}`), and every tag a run gives is marked as given
+//! The device formats are those of the tags given on placement ([`crate::allocation::TagFormat`]),
+//! expressions of the format language (`pad_digits(page, 2)` writes page 9 as `09`; the syntax
+//! `{letter}{n}` of older versions is still read), and every tag a run gives is marked as given
 //! automatically.
 
 use crate::allocation::{TagFormat, DEVICE};
@@ -22,20 +23,20 @@ use std::collections::{BTreeMap, HashSet};
 
 /// Formats offered for device tags: (format, example).
 pub const DEVICE_FORMATS: [(&str, &str); 5] = [
-    ("{letter}{n}", "-K1"),
-    ("{letter}{page}.{n}", "-K3.1"),
-    ("{letter}{page}{column}", "-K34"),
-    ("{page}{column}{letter}", "-34K"),
-    ("{letter}{page:2}.{column}{row}", "-K03.4B"),
+    ("letter & n", "-K1"),
+    ("letter & page & \".\" & n", "-K3.1"),
+    ("letter & page & column", "-K34"),
+    ("page & column & letter", "-34K"),
+    ("letter & pad_digits(page, 2) & \".\" & column & row", "-K03.4B"),
 ];
 
 /// Settings of the device numbering.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeviceNumbering {
-    /// `{letter}`: identifying letter(s), `{n}`: counter, `{page}`: page name,
-    /// `{column}` / `{row}`: where the device's main function stands; `{page:2}`: at least
-    /// two digits ([`TagFormat`]).
+    /// An expression of the format language ([`TagFormat`]): `letter`: identifying letter(s), `n`:
+    /// counter, `page`: page name, `column` / `row`: where the device's main function stands;
+    /// `pad_digits(page, 2)`: at least two digits.
     pub format: String,
     pub start: u32,
     pub step: u32,
@@ -121,7 +122,9 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
         let dt = Dt::parse(&tag);
         let letter = letters_of(&dt.name).unwrap_or_default();
         let frame = crate::frame::of_page(prj, loc.page);
-        let (page, column, row) = (prj.pages[loc.page].name.as_str(), crate::frame::column_of(prj, loc.page, loc.pos), frame.row_of(loc.pos));
+        // The rung of a ladder frame numbered after the page names the page itself.
+        let page = if crate::frame::rungs_name_page(prj, loc.page) { "" } else { prj.pages[loc.page].name.as_str() };
+        let (column, row) = (crate::frame::column_of(prj, loc.page, loc.pos), frame.row_of(loc.pos));
         let filled = format.fill(&letter, page, &column, &row);
         let base = filled.head;
         let make = |dt: &Dt, name: String| Dt { name: format!("-{name}"), ..dt.clone() }.tag();

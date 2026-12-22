@@ -16,8 +16,8 @@
 //!   the line-up and those the wires reach, so a move in another line-up does not run it.
 //!   `rerouted(k)` is its second pass, only run while a duct is overfull anywhere.
 //! - `wiring`: the line-ups joined in the order of the connections ([`virtual_wiring`]).
-//! - `ends`, `field_plan`, `pending`: [`Ends::new`], [`field::plan`] and
-//!   [`revision::pending`]; the last two read nothing else without a field network or
+//! - `ends`, `field_plan`, `pending(revision)`: [`Ends::new`], [`field::plan`] and
+//!   [`revision::pending_since`]; the last two read nothing else without a field network or
 //!   a released revision.
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
 //!   cables running through them ([`PanelQueries::duct_fill`]).
@@ -34,7 +34,7 @@ use crate::model::{Page, Project, SymbolInst};
 use crate::netlist::Connection;
 use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, Wired};
 use crate::production::Ends;
-use crate::revision::{PageChanges, Revision, State};
+use crate::revision::{PageChanges, Revision};
 use openecraft_query::{Db, Durability, Error, Query};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -52,7 +52,8 @@ const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rer
 const WIRING: Query<(), (Vec<RoutedWire>, Vec<OpenWire>)> = Query { name: "wiring", run: wiring };
 const ENDS: Query<(), Ends> = Query { name: "ends", run: ends };
 const FIELD: Query<(), Plan> = Query { name: "field_plan", run: field_plan };
-const PENDING: Query<(), Vec<PageChanges>> = Query { name: "pending", run: pending };
+/// Keyed by the index of the revision.
+const PENDING: Query<u64, Vec<PageChanges>> = Query { name: "pending", run: pending };
 const DUCT_FILL: Query<u64, Vec<DuctFill>> = Query { name: "duct_fill", run: duct_fill };
 const WEIGHT: Query<u64, Weight> = Query { name: "enclosure_weight", run: weight };
 
@@ -203,9 +204,9 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     Ok(field::plan(&prj, if f.is_empty() { &[] } else { &conns }))
 }
 
-fn pending(db: &Db, (): ()) -> Result<Vec<PageChanges>, Error> {
+fn pending(db: &Db, i: u64) -> Result<Vec<PageChanges>, Error> {
     let revisions = db.input::<(), Vec<Revision>>("revisions", &())?;
-    if !revisions.iter().any(|r| r.state == State::Released) {
+    if revisions.get(i as usize).is_none() {
         return Ok(Vec::new());
     }
     let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
@@ -213,7 +214,7 @@ fn pending(db: &Db, (): ()) -> Result<Vec<PageChanges>, Error> {
     for i in 0..count(db, "pages")? {
         prj.pages.push(Page::clone(&**db.input::<u64, Arc<Page>>("page", &(i as u64))?));
     }
-    Ok(crate::revision::pending(&prj))
+    Ok(crate::revision::pending_since(&prj, i as usize))
 }
 
 fn duct_fill(db: &Db, ei: u64) -> Result<Vec<DuctFill>, Error> {
@@ -283,8 +284,8 @@ impl PanelQueries {
                 .collect();
             self.db.set_input("symbols", &(i as u64), symbols, low);
         }
-        // The pages the revision changes are compared on matter with a released revision only.
-        if crate::revision::last_released(prj).is_some() {
+        // The pages the revision changes are compared on matter with a revision to mark them since only.
+        if crate::revision::marked_index(prj).is_some() {
             for (i, p) in prj.pages.iter().enumerate() {
                 if self.pages.get(i).is_some() && known.is_some_and(|c| !c.page_may_differ(p.id)) {
                     continue;
@@ -359,9 +360,14 @@ impl PanelQueries {
 
     /// [`crate::revision::pending`] of the project last synced.
     pub fn changes(&self, prj: &Project) -> Vec<PageChanges> {
-        match self.db.get(&PENDING, ()) {
+        crate::revision::marked_index(prj).map(|i| self.changes_since(prj, i)).unwrap_or_default()
+    }
+
+    /// [`crate::revision::pending_since`] revision `i` of the project last synced.
+    pub fn changes_since(&self, prj: &Project, i: usize) -> Vec<PageChanges> {
+        match self.db.get(&PENDING, i as u64) {
             Ok(c) => (*c).clone(),
-            Err(_) => crate::revision::pending(prj),
+            Err(_) => crate::revision::pending_since(prj, i),
         }
     }
 

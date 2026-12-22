@@ -8,10 +8,11 @@ use openecraft_core::symbols::Anchor;
 #[test]
 fn annotation_bounds_include_render_scale_and_wide_glyphs() {
     let size=1.8;
-    let expected=(778.+722.+667.+667.)*size*1.25/1000.;
+    let em = openecraft_core::text_height::EM;
+    let expected=(778.+722.+667.+667.)*size*em/1000.;
     assert!((annotation_width("GNYE",size)-expected).abs()<0.001);
     assert!(annotation_width("WWWW",size)>annotation_width("IIII",size));
-    assert!(annotation_width("WWWW",size)>4.*size*1.25*0.94);
+    assert!(annotation_width("WWWW",size)>4.*size*em*0.94);
     assert!(annotation_width("GNYE",size)>est_width("GNYE",size)*1.4);
 }
 
@@ -31,10 +32,10 @@ fn rotation_is_counter_clockwise_on_the_page() {
 fn wrapping_keeps_line_breaks_and_long_words() {
     assert_eq!(wrap("a\nb", 3.0, 0.0), ["a", "b"]);
     assert_eq!(wrap("", 3.0, 0.0), [""]);
-    // 0.62 × 3 mm = 1.86 mm per character: 20 mm hold 10 characters.
-    assert_eq!(wrap("one two three four", 3.0, 20.0), ["one two", "three four"]);
-    assert_eq!(wrap("extraordinarily long", 3.0, 20.0), ["extraordinarily", "long"]);
-    assert_eq!(wrap("short\nlonger line here", 3.0, 20.0), ["short", "longer", "line here"]);
+    // 0.69 × 3 mm = 2.07 mm per character: 22 mm hold 10 characters.
+    assert_eq!(wrap("one two three four", 3.0, 22.0), ["one two", "three four"]);
+    assert_eq!(wrap("extraordinarily long", 3.0, 22.0), ["extraordinarily", "long"]);
+    assert_eq!(wrap("short\nlonger line here", 3.0, 22.0), ["short", "longer", "line here"]);
 }
 
 #[test]
@@ -61,20 +62,20 @@ fn lines_follow_the_anchor_and_the_rotation() {
 fn bounds_cover_the_rotated_text() {
     let t = TextItem { pos: p(100.0, 50.0), text: "abcd".into(), size: 3.0, ..Default::default() };
     let b = bounds(&t, &t.text);
-    assert!(close(b.min, p(100.0, 47.9)) && close(b.max, p(107.44, 52.1)), "{b:?}");
+    assert!(close(b.min, p(100.0, 47.9)) && close(b.max, p(108.29, 52.1)), "{b:?}");
     let old = openecraft_core::ops::text_bounds(&t);
     assert!(close(old.min, b.min) && close(old.max, b.max), "the hit area of plain texts did not change");
 
     let up = TextItem { angle: 90.0, ..t.clone() };
     let b = bounds(&up, &up.text);
-    assert!(close(b.min, p(97.9, 42.56)) && close(b.max, p(102.1, 50.0)), "{b:?}");
+    assert!(close(b.min, p(97.9, 41.71)) && close(b.max, p(102.1, 50.0)), "{b:?}");
 
     let centred = TextItem { align: Anchor::Center, ..t.clone() };
     let b = bounds(&centred, &centred.text);
-    assert!(close(b.min, p(96.28, 47.9)) && close(b.max, p(103.72, 52.1)), "{b:?}");
+    assert!(close(b.min, p(95.86, 47.9)) && close(b.max, p(104.14, 52.1)), "{b:?}");
 
     let c = corners(&t, &t.text, 0.25);
-    assert!(close(c[0], p(99.25, 47.15)) && close(c[2], p(108.19, 52.85)), "{c:?}");
+    assert!(close(c[0], p(99.25, 47.15)) && close(c[2], p(109.04, 52.85)), "{c:?}");
 }
 
 #[test]
@@ -110,14 +111,16 @@ fn narrow_lettering_with_a_width_factor() {
 
 #[test]
 fn drawn_width_follows_the_font_of_the_exports() {
-    // Helvetica at 1.25 times the size: "W" 0.944 em, "i" 0.222 em.
-    assert!((drawn_width("W", 10.0, false) - 11.8).abs() < 1e-4);
-    assert!((drawn_width("i", 10.0, false) - 2.775).abs() < 1e-4);
-    assert!((drawn_width("Ä", 10.0, false) - 6.95).abs() < 1e-4);
+    // Helvetica with capitals as high as the size (an em of 1 / 0.718 sizes): "W" 0.944 em,
+    // "i" 0.222 em.
+    let em = 10.0 * openecraft_core::text_height::EM;
+    assert!((drawn_width("W", 10.0, false) - 0.944 * em).abs() < 1e-4);
+    assert!((drawn_width("i", 10.0, false) - 0.222 * em).abs() < 1e-4);
+    assert!((drawn_width("Ä", 10.0, false) - 0.556 * em).abs() < 1e-4);
     let cjk = char::from_u32(0x4E2D).unwrap().to_string();
-    assert!((drawn_width(&cjk, 10.0, false) - 12.5).abs() < 1e-4);
+    assert!((drawn_width(&cjk, 10.0, false) - em).abs() < 1e-4);
     assert_eq!(drawn_width("", 10.0, false), 0.0);
     // Bold texts in Helvetica-Bold: "i" 0.278 em, "t" 0.333 em.
-    assert!((drawn_width("it", 10.0, true) - 7.6375).abs() < 1e-4);
+    assert!((drawn_width("it", 10.0, true) - 0.611 * em).abs() < 1e-4);
     assert!((drawn_width("W", 10.0, true) - drawn_width("W", 10.0, false)).abs() < 1e-4);
 }
