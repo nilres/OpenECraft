@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	电缆定义需要起点和终点
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	常见的遮阳帘：screen、roller_blind、blackout、venetian_25 或 louvres_80
 A connection needs two different connection points	连接需要两个不同的连接点
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
 A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
@@ -197,6 +198,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Connects two ports of stations with a network cable; connections already on these ports are replaced	用网线连接两个站的端口；这些端口上已有的连接将被替换
+Constraints of the panel layout	柜体布局的约束
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	以固定距离多次复制元素及其设备的数据（部件、电缆、端子排、PLC 卡）；设备获得新标识符，端子获得新编号
@@ -1751,7 +1753,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
 {}: {} is too large	{}：{} 过大
-Constraints of the panel layout	柜体布局的约束
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
-{}: the constraint {} ({}) of {} is off by {}	{}：约束 {}（{}），{}：偏差 {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}：约束 {}（{}）指向不存在的元件或点

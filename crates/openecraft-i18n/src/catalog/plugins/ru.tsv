@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Определению кабеля нужны начальная и конечная точки
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Типовые жалюзи: screen, roller_blind, blackout, venetian_25 или louvres_80
 A connection needs two different connection points	Соединению нужны две разные точки подключения
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Зависимость задаёт, как два элемента шкафа расположены друг относительно друга. Элементы можно сдвинуть: сами они за ней не следуют. Решение: верните элементы на место, измените значение зависимости или удалите её.
 A copper bar needs at least one segment	Для медной шины требуется хотя бы один участок
 A mounting plane cannot be parallel to {}	Монтажная плоскость не может быть параллельна {}
 A new formula {} needs its formula	Новой формуле {} нужно выражение
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
+Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом вместе с данными их устройств (изделия, кабели, клеммники, платы ПЛК); устройства получают новые обозначения, клеммы – новые номера
@@ -1772,7 +1774,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
 {}: {} is too large	{}: {} слишком велико
-Constraints of the panel layout	Зависимости компоновки шкафа
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Зависимость задаёт, как два элемента шкафа расположены друг относительно друга. Элементы можно сдвинуть: сами они за ней не следуют. Решение: верните элементы на место, измените значение зависимости или удалите её.
-{}: the constraint {} ({}) of {} is off by {}	{}: зависимость {} ({}) для {} нарушена на {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: зависимость {} ({}) указывает элемент или точку, которых нет

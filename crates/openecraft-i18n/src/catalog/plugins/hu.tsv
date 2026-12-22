@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakori árnyékoló: screen, roller_blind, blackout, venetian_25 vagy louvres_80
 A connection needs two different connection points	Egy összeköttetéshez két különböző csatlakozási pont kell
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	A kényszer megmondja, hogyan helyezkedik el egymáshoz képest a szekrény két eleme. Az elemek elmozdíthatók: magától semmi sem követi őket. Megoldás: tolja vissza az elemeket, módosítsa a kényszer értékét, vagy törölje.
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Két állomásport összekötése hálózati kábellel; az e portokon már meglévő kapcsolatok lecserélődnek
+Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
@@ -1772,7 +1774,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 {}: {} is too large	{}: a(z) {} túl nagy
-Constraints of the panel layout	A szekrényelrendezés kényszerei
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	A kényszer megmondja, hogyan helyezkedik el egymáshoz képest a szekrény két eleme. Az elemek elmozdíthatók: magától semmi sem követi őket. Megoldás: tolja vissza az elemeket, módosítsa a kényszer értékét, vagy törölje.
-{}: the constraint {} ({}) of {} is off by {}	{}: a(z) {} kényszer ({}), {}: az eltérés {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: a(z) {} kényszer ({}) nem létező elemre vagy pontra hivatkozik

@@ -2988,6 +2988,8 @@ yellow	żółty
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
 {}: the busbar {} of earth electrode {} does not exist	{}: szyna {} uziomu {} nie istnieje
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: wiązanie {} ({}) wskazuje element lub punkt, który nie istnieje
+{}: the constraint {} ({}) of {} is off by {}	{}: wiązanie {} ({}) elementów {} odbiega o {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device has its main function at symbol {}; place that function instead	{}: funkcja główna urządzenia jest przy symbolu {}; umieść zamiast tego tę funkcję
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: urządzenie nie ma funkcji głównej do umieszczenia w zabudowie szafy; użyj place_panel_device

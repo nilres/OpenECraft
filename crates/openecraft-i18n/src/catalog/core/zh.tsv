@@ -2833,6 +2833,8 @@ yellow	黄色
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
+{}: the constraint {} ({}) names an item or a point that does not exist	{}：约束 {}（{}）指向不存在的元件或点
+{}: the constraint {} ({}) of {} is off by {}	{}：约束 {}（{}），{}：偏差 {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}：{} 的开孔跨过了门扇之间的连接处，需手工加工
 {}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}：该设备没有可放置到安装板布局中的主功能；请使用 place_panel_device

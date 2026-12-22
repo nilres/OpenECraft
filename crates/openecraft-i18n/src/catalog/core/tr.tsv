@@ -2960,6 +2960,8 @@ yellow	sarı
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
 {}: the busbar {} of earth electrode {} does not exist	{0}: topraklama elektrodu {2} için {1} barası yok
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: {} kısıtı ({}) var olmayan bir öğeyi veya noktayı gösteriyor
+{}: the constraint {} ({}) of {} is off by {}	{}: {} kısıtı ({}), {} için {} sapıyor
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device has its main function at symbol {}; place that function instead	{}: cihazın ana fonksiyonu {} sembolünde; bunun yerine o fonksiyonu yerleştirin
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: cihazın pano yerleşimine yerleştirilecek ana fonksiyonu yok; place_panel_device kullanın

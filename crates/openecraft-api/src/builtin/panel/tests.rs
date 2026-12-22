@@ -305,7 +305,7 @@ fn a_constraint_of_each_kind_reloads_as_it_was_and_is_broken_by_a_move() {
     let (file, _) = archive::read_project(prj.to_json().as_bytes()).unwrap();
     assert_eq!(file.layout, prj.layout);
     // A move is not stopped; the check reports what it breaks.
-    let found = |s: &Session| s.plugins.check(s.project().unwrap(), &Analysis::build(s.project().unwrap())).iter().filter(|i| i.check == "layout_constraints").count();
+    let found = |s: &Session| s.plugins.check(s.project().unwrap(), &openecraft_core::analysis::Analysis::build(s.project().unwrap())).iter().filter(|i| i.check == "layout_constraints").count();
     assert_eq!(found(&s), 0);
     run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": 902, "x": 130 })).unwrap();
     assert_eq!(states(&mut s), ["broken", "broken", "broken", "broken", "satisfied", "satisfied"]);
@@ -460,9 +460,10 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("copy_panel_items", json!({ "enclosure": "+CAB1", "ids": [rail, device], "x": 10, "y": 20, "face": "door" }));
     c.step("mount_panel_item", json!({ "enclosure": "+CAB1", "id": device, "rail": rail, "receiver": "center" }));
     // Constraints.
-    let added = c.step("add_constraint", json!({ "enclosure": "+CAB1", "kind": "distance", "item": rail, "other": device }));
-    c.step("edit_constraint", json!({ "enclosure": "+CAB1", "id": added["id"], "value": 5 }));
-    c.step("delete_constraint", json!({ "enclosure": "+CAB1", "id": added["id"] }));
+    c.step("add_constraint", json!({ "enclosure": "+CAB1", "kind": "distance", "item": rail, "other": device }));
+    let constraint = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().constraints[0].id;
+    c.step("edit_constraint", json!({ "enclosure": "+CAB1", "id": constraint, "value": 5 }));
+    c.step("delete_constraint", json!({ "enclosure": "+CAB1", "id": constraint }));
     // Macros and groups.
     c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 }));
     let ids: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().rev().take(5).map(|i| i.id).collect();
@@ -481,7 +482,6 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("remove_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane" }));
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
-        ("list_constraints", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
         ("enclosure_weight", json!({})),
         ("list_compartments", json!({ "enclosure": "+CAB1" })),
@@ -489,6 +489,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_panel_macros", json!({})),
         ("list_mounting_planes", json!({})),
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
+        ("list_constraints", json!({ "enclosure": "+CAB1" })),
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);

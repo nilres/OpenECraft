@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	En kabeldefinition kræver et start- og et slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	En almindelig solafskærmning: screen, roller_blind, blackout, venetian_25 eller louvres_80
 A connection needs two different connection points	En forbindelse kræver to forskellige tilslutningspunkter
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	En betingelse siger, hvordan to elementer i en tavle ligger i forhold til hinanden. Elementer kan flyttes væk: intet følger med af sig selv. Løsning: flyt elementerne tilbage, ret betingelsens værdi, eller slet den.
 A copper bar needs at least one segment	En kobberskinne skal have mindst ét afsnit
 A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Connector-id (påkrævet, undtagen ved fjernelse)
 Connects two connection points with wires routed around symbols and other wires	Forbinder to tilslutningspunkter med ledninger, der føres uden om symboler og andre ledninger
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Forbinder to porte på stationer med et netværkskabel; eksisterende forbindelser på disse porte erstattes
+Constraints of the panel layout	Betingelser for tavlelayoutet
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierer et bibliotekselement til en anden standard end General, som projektet finder det nu eller fra en anden standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand med dataene for deres enheder (artikler, kabler, klemrækker, PLC-kort); enheder får nye betegnelser, klemmer nye numre
@@ -1772,7 +1774,3 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
 {}: {} is too large	{}: {} er for stort
-Constraints of the panel layout	Betingelser for tavlelayoutet
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	En betingelse siger, hvordan to elementer i en tavle ligger i forhold til hinanden. Elementer kan flyttes væk: intet følger med af sig selv. Løsning: flyt elementerne tilbage, ret betingelsens værdi, eller slet den.
-{}: the constraint {} ({}) of {} is off by {}	{}: betingelsen {} ({}) for {} afviger med {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: betingelsen {} ({}) nævner et element eller et punkt, der ikke findes

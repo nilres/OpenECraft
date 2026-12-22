@@ -2964,6 +2964,8 @@ yellow	amarelo
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: o sistema de barramentos com {} barras une {} condutores ({}): curto-circuito
 {}: the busbar {} of earth electrode {} does not exist	{}: o barramento {} do eletrodo de aterramento {} não existe
 {}: the class {} has the letter code {} in {}	{}: a classe {} tem o código de letras {} em {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: a restrição {} ({}) cita um elemento ou um ponto que não existe
+{}: the constraint {} ({}) of {} is off by {}	{}: a restrição {} ({}) de {} tem um desvio de {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: o recorte para {} ultrapassa a junta entre as folhas da porta e é feito à mão
 {}: the device has its main function at symbol {}; place that function instead	{}: a função principal do dispositivo está no símbolo {}; posicione essa função
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: o dispositivo não tem função principal para posicionar no layout do painel; use place_panel_device

@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Definice kabelu vyžaduje počáteční a koncový bod
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Běžné stínění: screen, roller_blind, blackout, venetian_25 nebo louvres_80
 A connection needs two different connection points	Spojení potřebuje dva různé přípojné body
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Vazba říká, jak vůči sobě leží dva prvky skříně. Prvky lze posunout: nic je samo nenásleduje. Náprava: vraťte prvky zpět, změňte hodnotu vazby nebo ji smažte.
 A copper bar needs at least one segment	Měděná přípojnice potřebuje alespoň jeden úsek
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
+Constraints of the panel layout	Vazby rozložení rozvaděče
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti s daty jejich přístrojů (díly, kabely, svorkovnice, karty PLC); přístroje dostanou nová označení, svorky nová čísla
@@ -1772,7 +1774,3 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
 {}: {} is too large	{}: {} je příliš velké
-Constraints of the panel layout	Vazby rozložení rozvaděče
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Vazba říká, jak vůči sobě leží dva prvky skříně. Prvky lze posunout: nic je samo nenásleduje. Náprava: vraťte prvky zpět, změňte hodnotu vazby nebo ji smažte.
-{}: the constraint {} ({}) of {} is off by {}	{}: vazba {} ({}) prvků {} se odchyluje o {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: vazba {} ({}) uvádí prvek nebo bod, který neexistuje

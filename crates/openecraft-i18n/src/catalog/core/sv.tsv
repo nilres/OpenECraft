@@ -2963,6 +2963,8 @@ yellow	gul
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: villkoret {} ({}) anger ett objekt eller en punkt som inte finns
+{}: the constraint {} ({}) of {} is off by {}	{}: villkoret {} ({}) för {} avviker med {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
 {}: the device has its main function at symbol {}; place that function instead	{}: apparatens huvudfunktion finns vid symbol {}; placera den funktionen i stället
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: apparaten har ingen huvudfunktion att placera i skåplayouten; använd place_panel_device

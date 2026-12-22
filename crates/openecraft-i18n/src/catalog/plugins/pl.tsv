@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Definicja kabla wymaga punktu początkowego i końcowego
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Typowa osłona: screen, roller_blind, blackout, venetian_25 lub louvres_80
 A connection needs two different connection points	Połączenie wymaga dwóch różnych punktów przyłączeniowych
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Wiązanie mówi, jak dwa elementy szafy leżą względem siebie. Elementy można odsunąć: nic nie podąża samo. Rozwiązanie: przesuń elementy z powrotem, zmień wartość wiązania lub usuń je.
 A copper bar needs at least one segment	Szyna miedziana wymaga co najmniej jednego odcinka
 A mounting plane cannot be parallel to {}	Płaszczyzna montażowa nie może być równoległa do {}
 A new formula {} needs its formula	Nowa formuła {} wymaga podania formuły
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Identyfikator konektora (wymagany, chyba że profil jest usuwany)
 Connects two connection points with wires routed around symbols and other wires	Łączy dwa punkty połączeń przewodami prowadzonymi wokół symboli i innych przewodów
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Łączy dwa porty stacji kablem sieciowym; istniejące połączenia na tych portach są zastępowane
+Constraints of the panel layout	Wiązania zabudowy szafy
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopiuje element biblioteki do normy innej niż General, tak jak projekt go teraz rozwiązuje, lub z innej normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopiuje teksty funkcji między schematem jednokreskowym a schematem elektrycznym tam, gdzie jedna strona jest pusta
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopiuje elementy kilka razy w stałej odległości wraz z danymi ich urządzeń (artykuły, kable, listwy zaciskowe, karty PLC); urządzenia otrzymują nowe oznaczenia, zaciski nowe numery
@@ -1775,7 +1777,3 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
 {}: {} is too large	{}: {} jest za duże
-Constraints of the panel layout	Wiązania zabudowy szafy
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Wiązanie mówi, jak dwa elementy szafy leżą względem siebie. Elementy można odsunąć: nic nie podąża samo. Rozwiązanie: przesuń elementy z powrotem, zmień wartość wiązania lub usuń je.
-{}: the constraint {} ({}) of {} is off by {}	{}: wiązanie {} ({}) elementów {} odbiega o {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: wiązanie {} ({}) wskazuje element lub punkt, który nie istnieje

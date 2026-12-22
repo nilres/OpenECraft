@@ -13,6 +13,7 @@ A circle, arc or sector needs its centre and a point on it, or its centre and a 
 A circuit breaker with a residual current release (RCBO); without it as the built-in definition of its symbol has it	Vikavirtasuojattu johdonsuojakatkaisija (RCBO); ilman tätä symbolin sisäänrakennetun määrityksen mukaisesti
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Tavallinen kaihdin: screen, roller_blind, blackout, venetian_25 tai louvres_80
 A connection needs two different connection points	Yhteys tarvitsee kaksi eri liitäntäpistettä
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ehto kertoo, miten kaapin kaksi osaa sijaitsevat toisiinsa nähden. Osia voi siirtää: mikään ei seuraa itsestään. Korjaus: siirrä osat takaisin, muuta ehdon arvoa tai poista ehto.
 A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden osuuden
 A frame has at most 60 path areas per direction	Piirustuskehyksessä voi olla enintään 60 virtatiealuetta suuntaa kohden
 A mounting layout or drilling pattern page needs its enclosure	Asennuskuva- tai porauskaaviosivu tarvitsee kotelonsa
@@ -331,6 +332,7 @@ Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poist
 Connects modules of a PV array as a string: modules in series, strings of this kind in parallel, on an MPP tracker of an inverter or charge controller; without series the modules no string takes yet, without inverter the first device with PV input data	Kytkee aurinkopaneelikentän moduulit paneeliketjuksi: moduulit sarjaan, tämän tyyppiset paneeliketjut rinnan, invertterin tai lataussäätimen MPP-seuraajaan; ilman series-arvoa moduulit joita mikään paneeliketju ei vielä käytä, ilman inverter-arvoa ensimmäinen laite jolla on PV-tulotiedot
 Connects two connection points with wires routed around symbols and other wires	Yhdistää kaksi liitäntäpistettä johdoilla, jotka reititetään symbolien ja muiden johtojen ympäri
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Yhdistää asemien kaksi porttia verkkokaapelilla; näiden porttien olemassa olevat yhteydet korvataan
+Constraints of the panel layout	Kaappiasettelun ehdot
 Content of the file in base64; an SVG drawing also as its text	Tiedoston sisältö base64-muodossa; SVG-piirustus myös tekstinä
 Continues a report page on following pages added and removed with its rows (it becomes a report block that follows the project)	Jatkaa raporttisivua seuraaville sivuille, joita lisätään ja poistetaan rivien mukaan (siitä tulee projektia seuraava raporttilohko)
 Coordinate reference system, e.g. EPSG:25832	Koordinaattijärjestelmä, esim. EPSG:25832
@@ -2719,7 +2721,3 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is too large	{}: {} on liian suuri
-Constraints of the panel layout	Kaappiasettelun ehdot
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ehto kertoo, miten kaapin kaksi osaa sijaitsevat toisiinsa nähden. Osia voi siirtää: mikään ei seuraa itsestään. Korjaus: siirrä osat takaisin, muuta ehdon arvoa tai poista ehto.
-{}: the constraint {} ({}) of {} is off by {}	{}: ehto {} ({}), {}: poikkeama {}
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: ehto {} ({}) viittaa osaan tai pisteeseen, jota ei ole

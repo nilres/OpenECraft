@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	Kablo tanımı bir başlangıç ve bir bitiş noktası gerektirir
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Yaygın bir güneşlik: screen, roller_blind, blackout, venetian_25 veya louvres_80
 A connection needs two different connection points	Bir bağlantı iki farklı bağlantı noktası gerektirir
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Bir kısıt, panodaki iki öğenin birbirine göre nasıl durduğunu söyler. Öğeler kaydırılabilir: hiçbir şey kendiliğinden takip etmez. Çözüm: öğeleri geri taşıyın, kısıtın değerini değiştirin veya kısıtı silin.
 A copper bar needs at least one segment	Bir bakır bara için en az bir segment gerekli
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
@@ -202,6 +203,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
 Connects two ports of stations with a network cable; connections already on these ports are replaced	İstasyonların iki portunu bir ağ kablosuyla bağlar; bu portlardaki mevcut bağlantılar değiştirilir
+Constraints of the panel layout	Pano yerleşiminin kısıtları
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Öğeleri cihazlarının verileriyle (parçalar, kablolar, klemens blokları, PLC kartları) birlikte sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
@@ -1775,7 +1777,3 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 {}: {} is too large	{}: {} çok büyük
-Constraints of the panel layout	Pano yerleşiminin kısıtları
-A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Bir kısıt, panodaki iki öğenin birbirine göre nasıl durduğunu söyler. Öğeler kaydırılabilir: hiçbir şey kendiliğinden takip etmez. Çözüm: öğeleri geri taşıyın, kısıtın değerini değiştirin veya kısıtı silin.
-{}: the constraint {} ({}) of {} is off by {}	{}: {} kısıtı ({}), {} için {} sapıyor
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: {} kısıtı ({}) var olmayan bir öğeyi veya noktayı gösteriyor
