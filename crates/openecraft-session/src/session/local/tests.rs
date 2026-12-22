@@ -948,3 +948,25 @@ fn a_takeover_writes_nothing_while_a_program_holds_the_folder_that_does_not_say_
     second.fold_now();
     assert_eq!(stored_page_name(&manifest), "Meanwhile", "nothing is lost");
 }
+
+#[test]
+fn of_two_guests_of_a_killed_host_one_hosts_and_the_edits_of_both_stay() {
+    let (_dir, manifest) = project_folder("two-guests");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    let mut third = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    first.edit(Origin::Editor, "rename", |p| p.info.name = "Of the host".into());
+    serve_until(&mut [&mut first, &mut second, &mut third], |s| s[1..].iter().all(|s| s.prj.info.name == "Of the host"));
+    kill(first);
+    // Both had an edit on the way when the host died.
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Of the second".into());
+    third.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Of the third".into());
+    let both = |s: &Session| s.prj.pages[0].name == "Of the second" && s.prj.pages[1].name == "Of the third";
+    serve_until(&mut [&mut second, &mut third], |s| s.iter().all(|s| both(s) && !s.follows_host() || both(s) && s.guest.as_ref().is_some_and(|j| j.unconfirmed.is_empty())));
+    assert!(second.is_host() != third.is_host() && second.follows_host() != third.follows_host());
+    let host = if second.is_host() { &mut second } else { &mut third };
+    host.fold_now();
+    assert_eq!(stored_names(&manifest), ["Of the second", "Of the third"]);
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.info.name, "Of the host");
+}
