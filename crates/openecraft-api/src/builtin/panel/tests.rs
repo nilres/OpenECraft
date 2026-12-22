@@ -397,12 +397,12 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
-        ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("enclosure_weight", json!({})),
         ("list_compartments", json!({ "enclosure": "+CAB1" })),
         ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
         ("list_panel_macros", json!({})),
         ("list_mounting_planes", json!({})),
+        ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
