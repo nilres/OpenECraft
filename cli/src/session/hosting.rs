@@ -30,6 +30,8 @@ pub(super) const FOLD_TIMES: (Duration, Duration) = (Duration::from_secs(2), Dur
 /// The wait before a failed fold is tried again, doubled after each failure up to the most.
 const RETRY: Duration = Duration::from_secs(1);
 const RETRY_MAX: Duration = Duration::from_secs(30);
+/// How often a fold is repeated for files another program keeps changing ([`Session::fold_now`]).
+const FOREIGN_TRIES: usize = 3;
 /// How long a host that ends answers the guests of this program at most.
 const LAST_ANSWERS: Duration = Duration::from_secs(10);
 
@@ -195,14 +197,22 @@ impl Session {
         self.warnings.drain(before..).collect()
     }
 
-    /// Folds what the files lack now; the last folded number. Nothing to fold writes nothing.
+    /// Folds what the files lack now; the last folded number. Nothing to fold writes nothing. A
+    /// fold that met files another program changed makes the changes of the run on them again
+    /// ([`Session::read_foreign`]): folded too before the files count as current.
     pub fn fold_now(&mut self) -> Result<u64, String> {
         self.journal_steps();
         let Some(h) = &self.hosting else { return Ok(0) };
         if h.unfolded_since.is_none() {
             return journal::folded_seq(&Native, &h.dir).map_err(|e| openecraft_i18n::io_error(&e));
         }
-        self.fold()
+        for _ in 0..FOREIGN_TRIES {
+            let seq = self.fold()?;
+            if self.hosting.as_ref().is_none_or(|h| h.unfolded_since.is_none()) {
+                return Ok(seq);
+            }
+        }
+        Err(tr("The changes could not be written to the files of the project").to_string())
     }
 
     /// Writes the files of what changed since the last fold with the last folded number of
@@ -386,7 +396,7 @@ impl Session {
         // A line the journal could not take or write reaches the disk with the files at once.
         let unsafe_line = h.urgent || h.journal.flush().is_err();
         if unsafe_line {
-            if let Err(e) = self.fold() {
+            if let Err(e) = self.fold_now() {
                 // Applied all the same, kept in memory until a fold succeeds (`unsaved` says so).
                 self.warnings.push(e);
             }
