@@ -5,6 +5,7 @@ use crate::params::{Args, Param};
 use crate::{Ctx, Effect, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
+use openecraft_core::collab::FunctionRight;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_i18n::tr_const;
@@ -102,7 +103,7 @@ const READ: &[&str] = &[
     "project_statistics", "share_link", "check_panel", "panel_thermal", "cnc_machines", "machining_plan", "copper_bars", "production_status", "calculate_lighting", "estimate_luminaires",
     "plot", "locate", "run_report_definition", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
-    "integration_status", "preplanning", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
+    "integration_status", "preplanning", "refinement_diff", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "fitting_places", "enclosure_weight", "make_macro", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
     "eval_format", "check_format", "query_property", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming", "structure_notation",
@@ -113,6 +114,27 @@ const READ: &[&str] = &[
 /// [`READ`] only read, all others may change what is there.
 pub fn effect(name: &str) -> Effect {
     if name.starts_with("list_") || name.starts_with("get_") || READ.contains(&name) { Effect::Read } else { Effect::Change }
+}
+
+/// The right per function a built-in command, a tool ([`crate::output`], the command line) or a named edit of the editor
+/// needs (roadmap 4.11); the others need only the right to change what they change.
+pub fn right(name: &str) -> Option<FunctionRight> {
+    use FunctionRight::*;
+    Some(match name {
+        "copy_library_item" | "copy_symbol_to_project" | "create_symbol_from_image" | "import_eplan_symbol_definitions" | "import_kicad_symbols" | "make_macro" | "save_panel_macro" | "pin_library_item" | "remove_library_item" | "resolve_library_item" | "sync_library" | "save_property_scheme" | "edit_property_schemes" | "set_import_scheme" | "remove_import_scheme" | "set_export_profile" | "remove_export_profile" => EditLibrary,
+        "pin_library_revision" | "set_library_follow" | "set_library_master" | "copy_symbol_for_all" | "update_macro" | "update_panel_macro" | "rename_property_scheme" | "save_page_template" | "copy_page_template" | "delete_page_template" | "set_revision_index_scheme" => EditLibrary,
+        "set_title_block" | "title_block_from_dxf" | "rename_title_block" | "delete_title_block" | "set_default_title_block" => EditLibrary,
+        "select_part" | "apply_cable_part" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "replace_part" | "replace_device_part" | "remove_device_part" | "assign_part" => EditParts,
+        "generate_meter_cabinet" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
+        "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
+        "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
+        "import_parts" | "import_photometry" => EditParts,
+        "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
+        "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
+        "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "output_reports" | "integration_export" => Export,
+        "save_macro" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
+        _ => return None,
+    })
 }
 
 /// Names of the checks of the built-in plugins.
@@ -314,12 +336,12 @@ pub const TYPED: &[&str] = &[
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "set_library_master", "set_library_follow", "resolve_library_item", "adopt_standard_keys", "adopt_us_conventions",
     "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile", "import_kicad_board", "import_kicad_symbols",
     "add_rack", "mount_in_rack",
-    "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "create_planning_object", "set_planning_level", "save_segment_template", "apply_segment_template",
+    "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "create_planning_object", "set_planning_level", "refinement_diff", "apply_refinement_update", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
     "set_report_block", "generate_report_blocks", "set_report_scheme", "remove_report_block", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
     "use_successor_parts",
     // numbering
-    "list_numbering_schemes", "library_items",
+    "list_numbering_schemes", "library_items", "list_item_numbers", "set_item_number",
     // buildings, panel layout, routing
     "list_buildings", "plot", "locate", "measure", "list_cable_parts", "list_routing", "list_cables",
     "add_building", "set_building", "add_level", "set_level", "set_floor_plan", "calibrate_floor_plan", "detect_floor_plan", "trace_floor_plan", "place_on_level",
@@ -373,7 +395,7 @@ pub const TYPED: &[&str] = &[
     "add_escape_route", "set_escape_route", "delete_escape_route", "calculate_emergency_lighting", "set_glazing", "set_blind", "calculate_daylight", "set_daylight", "calculate_with_daylight",
     "sun_position", "calculate_daylight_at_moment", "set_weather", "calculate_daylight_year",
     // simulation
-    "simulate", "list_simulation_devices", "list_simulation_scenarios", "get_plc_program", "list_simulation_motions",
+    "simulate", "list_simulation_devices", "list_plc_backends", "list_simulation_scenarios", "get_plc_program", "list_simulation_motions",
     "set_simulation_scenario", "delete_simulation_scenario", "set_plc_program", "set_simulation_options", "set_simulation_motion", "delete_simulation_motion",
     // properties
     "list_function_parts", "list_property_definitions", "eval_format", "check_format", "query_property", "get_properties", "list_function_definitions",

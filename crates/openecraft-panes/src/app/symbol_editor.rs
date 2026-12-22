@@ -407,6 +407,7 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
             copy.name = symlib::unique_name(&prj.symbols, &copy.library, &format!("{} (copy)", copy.name));
             copy.key = symlib::new_key(&prj.symbols, &copy.name);
             copy.sort_key.clear();
+            copy.number.clear();
             shown = Some(copy.key.clone());
             prj.symbols.push(copy);
             Ok(())

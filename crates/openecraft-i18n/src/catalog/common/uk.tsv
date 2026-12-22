@@ -88,6 +88,7 @@ Change	Зміна
 Changing the data or the results afterwards takes the signature away.	Подальша зміна даних або результатів знімає підпис.
 Channel	Канал
 Characteristic	Характеристика
+Check	Перевірка
 Check settings	Параметри перевірки
 Check {} failed: {}	Помилка перевірки {}: {}
 Checking the project	Триває перевірка проєкту
@@ -225,6 +226,7 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
 Export failed: {}	Помилка експорту: {}
@@ -269,6 +271,7 @@ Functional safety	Функціональна безпека
 Functions	Функції
 Fuse	Запобіжник
 General	Загальні
+Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
@@ -318,6 +321,7 @@ Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
 Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
+Invalid item number: {}	Неприпустимий номер елемента: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
@@ -395,6 +399,8 @@ Material	Матеріал
 Measured at the origin	Виміряно на вводі
 Median {} %	Медіана {} %
 Medium	Середовище
+Message	Повідомлення
+Messages	Повідомлення
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
 Metre	Метр
 Millimetre	Міліметр
@@ -514,6 +520,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Object	Об’єкт
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
@@ -674,6 +681,7 @@ Reject	Відхилити
 Relative humidity	Відносна вологість
 Relay	Реле
 Relay, time relay, counter	Реле, реле часу, лічильник
+Release	Затвердити
 Released	Затверджено
 Released pages cannot be moved	Затверджені сторінки не можна переміщувати
 Remark	Примітка
@@ -885,6 +893,7 @@ Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
+Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу

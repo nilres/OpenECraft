@@ -88,6 +88,7 @@ Change	Wijziging
 Changing the data or the results afterwards takes the signature away.	Wijzigen van de gegevens of resultaten achteraf trekt de handtekening in.
 Channel	Kanaal
 Characteristic	Karakteristiek
+Check	Controle
 Check settings	Controle-instellingen
 Check {} failed: {}	Controle {} mislukt: {}
 Checking the project	Project wordt gecontroleerd
@@ -225,6 +226,7 @@ Equipotential bonding	Potentiaalvereffening
 Error	Fout
 Errors	Fouten
 Escape route	Vluchtroute
+Export	Exporteren
 Export as CSV…	Exporteren als CSV…
 Export as JSON…	Exporteren als JSON…
 Export failed: {}	Exporteren mislukt: {}
@@ -269,6 +271,7 @@ Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
 General	Algemeen
+Generate	Genereren
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
 Gland plate	Wartelplaat
@@ -318,6 +321,7 @@ Integration	Integratie
 Internal (bottom)	Intern (onder)
 Internal separation	Interne scheiding
 Interruption point	Onderbrekingspunt
+Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
@@ -395,6 +399,8 @@ Material	Materiaal
 Measured at the origin	Gemeten bij de oorsprong
 Median {} %	Mediaan {} %
 Medium	Medium
+Message	Bericht
+Messages	Meldingen
 Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een knooppunt samenkomen, zijn verbonden
 Metre	Meter
 Millimetre	Millimeter
@@ -514,6 +520,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Aantal a
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummert de apparaataanduidingen per structuur en kenletter in schemavolgorde (pagina, kolom, van boven naar beneden)
 OK	OK
+Object	Object
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
@@ -674,6 +681,7 @@ Reject	Afwijzen
 Relative humidity	Relatieve luchtvochtigheid
 Relay	Relais
 Relay, time relay, counter	Relais, tijdrelais, teller
+Release	Vrijgeven
 Released	Vrijgegeven
 Released pages cannot be moved	Vrijgegeven pagina's kunnen niet worden verplaatst
 Remark	Opmerking
@@ -884,6 +892,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
 Unknown macro box	Onbekend macrokader

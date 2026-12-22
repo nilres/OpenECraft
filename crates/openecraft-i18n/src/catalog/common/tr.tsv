@@ -88,6 +88,7 @@ Change	Değişiklik
 Changing the data or the results afterwards takes the signature away.	Verileri veya sonuçları sonradan değiştirmek imzayı kaldırır.
 Channel	Kanal
 Characteristic	Karakteristik
+Check	Kontrol
 Check settings	Kontrol ayarları
 Check {} failed: {}	{} kontrolü başarısız oldu: {}
 Checking the project	Proje kontrol ediliyor
@@ -225,6 +226,7 @@ Equipotential bonding	Eş potansiyel kuşaklama
 Error	Hata
 Errors	Hatalar
 Escape route	Kaçış yolu
+Export	Dışa aktar
 Export as CSV…	CSV olarak dışa aktar…
 Export as JSON…	JSON olarak dışa aktar…
 Export failed: {}	Dışa aktarma başarısız oldu: {}
@@ -269,6 +271,7 @@ Functional safety	Fonksiyonel güvenlik
 Functions	Fonksiyonlar
 Fuse	Sigorta
 General	Genel
+Generate	Oluştur
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Dizilerin gittiği jeneratör bağlantı kutusu (cihaz), oradan her invertere bir DC ana kablo; boş: yok
 Gives up a subproject: its pages are unlocked again	Bir alt projeden vazgeçer: sayfalarının kilidi yeniden açılır
 Gland plate	Rakor plakası
@@ -318,6 +321,7 @@ Integration	Entegrasyon
 Internal (bottom)	Dahili (alt)
 Internal separation	İç ayırma
 Interruption point	Kesinti noktası
+Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
@@ -395,6 +399,8 @@ Material	Malzeme
 Measured at the origin	Besleme noktasında ölçüldü
 Median {} %	Medyan {} %
 Medium	Ortam
+Message	Mesaj
+Messages	Mesajlar
 Metal carriers meeting at a node are connected	Bir düğümde birleşen metal taşıyıcılar birbirine bağlıdır
 Metre	Metre
 Millimetre	Milimetre
@@ -514,6 +520,7 @@ Number of down conductors (0: as many as the class needs for the walls)	İniş i
 Number the sections 1, 2, 3 … on every level first	Önce bölümleri her düzeyde 1, 2, 3 … olarak numaralandır
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Cihaz etiketlerini yapı ve tanıtıcı harf başına şema sırasına göre (sayfa, sütun, yukarıdan aşağıya) numaralandırır
 OK	Tamam
+Object	Nesne
 Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
@@ -674,6 +681,7 @@ Reject	Reddet
 Relative humidity	Bağıl nem
 Relay	Röle
 Relay, time relay, counter	Röle, zaman rölesi, sayaç
+Release	Yayımla
 Released	Yayımlanmış
 Released pages cannot be moved	Yayımlanmış sayfalar taşınamaz
 Remark	Not
@@ -885,6 +893,7 @@ Unknown face: {}	Bilinmeyen yüzey: {}
 Unknown field: {}	Bilinmeyen alan: {}
 Unknown format: {}	Bilinmeyen biçim: {}
 Unknown function definition: {}	Bilinmeyen fonksiyon tanımı: {}
+Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
 Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown language: {}	Bilinmeyen dil: {}
 Unknown macro box	Bilinmeyen makro kutusu

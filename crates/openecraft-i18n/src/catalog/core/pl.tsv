@@ -620,7 +620,9 @@ Earth electrode	Uziom
 Earth rod	Uziom pionowy
 East-west on a flat roof	Wschód-zachód na dachu płaskim
 Edit pages	Edycja stron
+Edit parts	Edycja artykułów
 Edit project data	Edycja danych projektu
+Edit the library	Edycja biblioteki
 Efficiency	Sprawność
 Efficiency class	Klasa sprawności
 Electrical data	Dane elektryczne
@@ -788,6 +790,8 @@ Full page name (=A1+CAB1&EFS/3)	Pełna nazwa strony (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Najbardziej wypełniony odcinek (mm)
 Function and location	Funkcja i miejsce montażu
 Function category	Kategoria funkcji
+Function definition {} has the item number {} of the built-in definition {}	Definicja funkcji {} ma numer elementu {} dostarczonej definicji {}
+Function definitions {} and {} have the same item number {}	Definicje funkcji {} i {} mają ten sam numer elementu {}
 Function of the page	Funkcja strony
 Function text shown	Wyświetlany tekst funkcji
 Function, installation site and location	Funkcja, miejsce instalacji i miejsce montażu
@@ -1018,6 +1022,12 @@ Isolating and switching devices in the right places	Urządzenia odłączające i
 It holds data of a newer version of OpenECraft: open the project again	Zawiera dane nowszej wersji OpenECraft: otwórz projekt ponownie
 Item	Element
 Item ID	Identyfikator pozycji
+Item number {} has {} segments, the numbering scheme of its kind has {}	Numer elementu {} ma {} segmentów, schemat numeracji jego rodzaju ma {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Numer elementu {} definicji funkcji {} nie pasuje do schematu numeracji definicji funkcji
+Item number {} of function definition {} names {} connection points, the definition has {}	Numer elementu {} definicji funkcji {} podaje {} punktów przyłączeniowych, definicja ma {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Numer elementu {} symbolu {} nie pasuje do schematu numeracji symboli
+Item number {} of symbol {} names {} connection points, the symbol has {}	Numer elementu {} symbolu {} podaje {} punktów przyłączeniowych, symbol ma {}
+Item numbers of the project's symbols and function definitions	Numery elementów symboli i definicji funkcji projektu
 Items	Elementy
 Items from standards further down the list	Elementy z norm niżej na liście
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -1297,6 +1307,7 @@ Names section {}, which the files do not have	Wskazuje sekcję {}, której nie m
 Names snapshot {}, which the files do not have	Wskazuje migawkę {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
+Needs the right {}	Wymaga uprawnienia {}
 Net {}	Sieć {}
 Nets	Sieci
 Network (m)	Sieć (m)
@@ -2152,6 +2163,7 @@ Switching frequency	Częstość łączeń
 Switching output	Wyjście łączeniowe
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nie należy do żadnego urządzenia: nie jest umieszczeniem funkcji
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbole jako pojedyncze linie i teksty zamiast bloków z oznaczeniami urządzeń i punktami przyłączeniowymi jako atrybutami
+Symbols {} and {} have the same item number {}	Symbole {} i {} mają ten sam numer elementu {}
 Syntax error in the formula at {}	Błąd składni w formule w miejscu {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
 Tabloid landscape	Tabloid poziomo

@@ -89,6 +89,7 @@ Change	Változás
 Changing the data or the results afterwards takes the signature away.	Az adatok vagy eredmények utólagos módosítása törli az aláírást.
 Channel	Csatorna
 Characteristic	Jelleggörbe
+Check	Ellenőrzés
 Check settings	Ellenőrzési beállítások
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checking the project	A projekt ellenőrzése folyamatban
@@ -227,6 +228,7 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
 Export as JSON…	Exportálás JSON-ként…
 Export failed: {}	Sikertelen exportálás: {}
@@ -271,6 +273,7 @@ Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
 General	Általános
+Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
@@ -320,6 +323,7 @@ Integration	Integráció
 Internal (bottom)	Belső (alul)
 Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
+Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
@@ -397,6 +401,8 @@ Material	Anyag
 Measured at the origin	A betáplálási ponton mérve
 Median {} %	Medián {} %
 Medium	Közeg
+Message	Üzenet
+Messages	Üzenetek
 Metal carriers meeting at a node are connected	Az egy csomópontban találkozó fém kábeltartók össze vannak kötve
 Metre	Méter
 Millimetre	Milliméter
@@ -516,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	A leveze
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Számozza a készülékazonosítókat struktúránként és kódbetűnként, a kapcsolási rajz sorrendjében (oldal, oszlop, fentről lefelé)
 OK	OK
+Object	Objektum
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
@@ -676,6 +683,7 @@ Reject	Elutasítás
 Relative humidity	Relatív páratartalom
 Relay	Relé
 Relay, time relay, counter	Relé, időrelé, számláló
+Release	Kiadás
 Released	Kiadva
 Released pages cannot be moved	A kiadott oldalak nem helyezhetők át
 Remark	Megjegyzés
@@ -888,6 +896,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz

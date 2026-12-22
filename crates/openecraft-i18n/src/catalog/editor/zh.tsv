@@ -417,7 +417,6 @@ Changes the page order; the name stays	更改页顺序；名称不变
 Changes the tag of all functions of this device	更改此设备所有功能的标识符
 Chat with an AI model of your choice that reads the project and changes it with your approval	与您选择的 AI 模型对话，它会读取项目并在您批准后更改项目
 Chats	对话
-Check	检查
 Check ({} errors)	检查（{} 个错误）
 Check again	重新检查
 Check all	全部勾选
@@ -987,7 +986,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	与 ERP
 Explain the selected items and how they are connected.	请解释所选对象以及它们如何连接。
 Explain this message of the project check and how to fix it: {}	请解释项目检查的这条消息以及如何修复：{}
 Explain this message of the project check on page {} and how to fix it: {}	请解释第 {} 页上项目检查的这条消息以及如何修复：{}
-Export	导出
 Export AutomationML…	导出 AutomationML…
 Export CSV	导出 CSV
 Export CSV…	导出 CSV…
@@ -1129,7 +1127,6 @@ Further project settings	其他项目设置
 Gap	间隙
 Gap between devices	设备间距
 Gather windows	集中窗口
-Generate	生成
 Generate all	全部生成
 Generate pages	生成页
 Generate pages from page macros by options and rules	按选项和规则从页宏生成页
@@ -1552,8 +1549,6 @@ Measures against common cause failure (at least 65 points)	防止共因失效的
 Median illuminance outside	室外照度中位数
 Merge a symbol library file	合并符号库文件
 Merged with the parts already known: {}	已与已知部件合并：{}
-Message	消息
-Messages	消息
 Messages ({})	消息 ({})
 Messages of this session	本次会话的消息
 Middle	中间
@@ -1820,7 +1815,6 @@ Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
 Numeric	数值
-Object	对象
 Observer	观察者
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
@@ -2242,7 +2236,6 @@ Region	区域
 Rejected and closed ones too	包括已拒绝和已关闭的
 Relative column width	相对列宽
 Relative to the project folder where the file lies in it or beside it	文件位于项目文件夹内或其旁边时，相对于项目文件夹
-Release	发布
 Release all	全部释放
 Release page	版本页面
 Release route	释放布线

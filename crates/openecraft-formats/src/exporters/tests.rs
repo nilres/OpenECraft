@@ -176,3 +176,24 @@ fn rooms_and_luminaires_are_handed_over_as_ifc() {
     assert_eq!([ifc.matches("=IFCSPACE(").count(), ifc.matches("=IFCFLOWTERMINAL(").count(), ifc.matches("=IFCLIGHTFIXTURETYPE(").count()], [3, 20, 2]);
     assert!(run(serde_json::json!({ "file": "office.ifc" })).contains("FILE_NAME('office.ifc',"));
 }
+
+#[test]
+fn the_wire_machine_exports_write_names_and_markings_in_the_characters_of_a_profile() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let c = an.connections.iter().find(|c| c.harness == "-WH1").unwrap();
+    openecraft_core::model::connection::set_number(&mut prj, &c.wires, "Ölpumpe 1", true);
+    let an = Analysis::build(&prj);
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let accepts = e.accepts.clone().unwrap_or_else(|| panic!("{name} declares no characters"));
+        assert!(!accepts.accepts_name("Ölpumpe 1"), "{name}");
+        let plain = (e.run)(&prj, &an, &Args(&Map::new())).unwrap();
+        assert!(plain.changed.is_empty() && plain.clone().text().unwrap().contains("Ölpumpe 1"), "{name}: without a profile as in the project");
+        let a = args(json!({ openecraft_core::interchange::CHARSET: accepts }));
+        let out = (e.run)(&prj, &an, &Args(&a)).unwrap();
+        assert_eq!(out.changed, [openecraft_core::charset::Changed { from: "Ölpumpe 1".into(), to: "Oelpumpe 1".into() }], "{name}");
+        let text = out.text().unwrap();
+        assert!(text.contains("Oelpumpe 1") && !text.contains("Ölpumpe"), "{name}: {text}");
+    }
+}

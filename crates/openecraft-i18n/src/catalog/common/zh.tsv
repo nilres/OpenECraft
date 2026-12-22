@@ -85,6 +85,7 @@ Change	更改
 Changing the data or the results afterwards takes the signature away.	之后修改数据或结果会撤销签名。
 Channel	通道
 Characteristic	特性
+Check	检查
 Check settings	检查设置
 Check {} failed: {}	检查 {} 失败：{}
 Checking the project	正在检查项目
@@ -220,6 +221,7 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
 Export failed: {}	导出失败：{}
@@ -264,6 +266,7 @@ Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
 General	常规
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
@@ -312,6 +315,7 @@ Insulation test voltage (V)	绝缘测试电压 (V)
 Integration	集成
 Internal (bottom)	内部（下）
 Interruption point	中断点
+Invalid item number: {}	无效的条目编号：{}
 Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
@@ -389,6 +393,8 @@ Material	材料
 Measured at the origin	在电源进线处测量
 Median {} %	中位数 {} %
 Medium	介质
+Message	消息
+Messages	消息
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
 Metre	米
 Millimetre	毫米
@@ -508,6 +514,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	按结构和标识字母以原理图顺序（页、列、从上到下）为设备标识符编号
 OK	OK
+Object	对象
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
@@ -667,6 +674,7 @@ Reject	拒绝
 Relative humidity	相对湿度
 Relay	继电器
 Relay, time relay, counter	继电器、时间继电器、计数器
+Release	发布
 Released	已发布
 Released pages cannot be moved	无法移动已发布页
 Remark	备注
@@ -878,6 +886,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框

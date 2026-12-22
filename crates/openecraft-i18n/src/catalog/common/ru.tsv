@@ -88,6 +88,7 @@ Change	Изменение
 Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
 Channel	Канал
 Characteristic	Характеристика
+Check	Проверка
 Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
 Checking the project	Идёт проверка проекта
@@ -225,6 +226,7 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
 Export failed: {}	Ошибка экспорта: {}
@@ -269,6 +271,7 @@ Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
 General	Общие
+Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
@@ -318,6 +321,7 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
@@ -395,6 +399,8 @@ Material	Материал
 Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
+Message	Сообщение
+Messages	Сообщения
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
 Metre	Метр
 Millimetre	Миллиметр
@@ -514,6 +520,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Числ
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
 OK	OK
+Object	Объект
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
@@ -674,6 +681,7 @@ Reject	Отклонить
 Relative humidity	Относительная влажность
 Relay	Реле
 Relay, time relay, counter	Реле, реле времени, счётчик
+Release	Выпустить
 Released	Выпущено
 Released pages cannot be moved	Выпущенные листы нельзя перемещать
 Remark	Примечание
@@ -885,6 +893,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса

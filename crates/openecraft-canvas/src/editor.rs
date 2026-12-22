@@ -316,7 +316,7 @@ pub type Textures = HashMap<u64, (u64, Option<egui::TextureHandle>)>;
 
 /// How a polyline is stroked.
 #[derive(Debug, PartialEq)]
-enum Runs {
+pub(crate) enum Runs {
     /// A closed outline without sharp turns.
     Loop(Vec<Pos2>),
     /// Open lines, split where the outline turns back.
@@ -327,7 +327,7 @@ enum Runs {
 /// that grows without limit where a line turns back on itself or repeats a point, so
 /// imported drawings got spikes across the page: repeated points are dropped and the
 /// line is split where it turns by more than about 135°.
-fn stroke_runs(mut v: Vec<Pos2>, closed: bool) -> Runs {
+pub(crate) fn stroke_runs(mut v: Vec<Pos2>, closed: bool) -> Runs {
     v.dedup_by(|b, a| a.distance(*b) < 0.01);
     if closed && v.len() > 2 && v[0].distance(v[v.len() - 1]) < 0.01 {
         v.pop();
@@ -555,7 +555,7 @@ fn draw_hints(g: &EguiDraw<'_>, segs: &[(P, P)]) {
     }
 }
 
-fn convex(pts: &[P]) -> bool {
+pub(crate) fn convex(pts: &[P]) -> bool {
     let n = pts.len();
     let mut sign = 0.0f32;
     for i in 0..n {
@@ -572,7 +572,7 @@ fn convex(pts: &[P]) -> bool {
 }
 
 /// Ear clipping of a simple polygon (screen points `v`, page points `pts`).
-fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
+pub(crate) fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
     let mut mesh = egui::Mesh::default();
     for q in v {
         mesh.colored_vertex(*q, color);
@@ -990,7 +990,7 @@ pub enum ReviewInput {
 }
 
 /// Cheap fingerprint of an embedded file (changes when it is replaced).
-fn fingerprint(doc: &openecraft_core::document::Document) -> u64 {
+pub(crate) fn fingerprint(doc: &openecraft_core::document::Document) -> u64 {
     use std::hash::{Hash, Hasher};
     let mut h = std::collections::hash_map::DefaultHasher::new();
     doc.data.len().hash(&mut h);

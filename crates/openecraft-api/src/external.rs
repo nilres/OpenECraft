@@ -26,6 +26,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+pub mod gateway;
+
 pub const MANIFEST: &str = "plugin.json";
 
 /// Longest a plugin program may take for one request; then it is stopped.
@@ -91,6 +93,8 @@ struct Description {
     report_steps: Vec<StepDesc>,
     /// Machine translations of the project texts: answered by `translate` with one translation per line.
     translators: Vec<PaneDesc>,
+    /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
+    plc_gateways: Vec<gateway::GatewayDesc>,
 }
 
 /// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
@@ -379,6 +383,9 @@ struct CommandDesc {
     /// project is open.
     #[serde(default = "yes")]
     needs_project: bool,
+    /// The right per function the command needs (roadmap 4.11), e.g. `edit_library`.
+    #[serde(default)]
+    right: Option<String>,
 }
 
 fn yes() -> bool {
@@ -452,11 +459,13 @@ pub struct External {
     transport: Transport,
     /// Whether its entries read drawings unless they say otherwise (`"graphics"` of the manifest).
     graphics: bool,
+    /// Its folder, where its PLC gateways start.
+    dir: PathBuf,
 }
 
 impl External {
     pub fn new(info: Info, transport: Transport) -> External {
-        External { info, transport, graphics: true }
+        External { info, transport, graphics: true, dir: PathBuf::from(".") }
     }
 
     /// The plugin in folder `dir`.
@@ -470,7 +479,7 @@ impl External {
         if m.run.is_empty() {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
-        Ok(External { graphics: m.graphics, ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+        Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
     }
 }
 
@@ -810,6 +819,9 @@ impl Plugin for External {
             if !c.needs_project {
                 reg.without_project();
             }
+            if let Some(right) = &c.right {
+                reg.right(right);
+            }
         }
         for c in desc.checks {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
@@ -979,6 +991,9 @@ impl Plugin for External {
                 let a: Answer = decode(ask(&t, json!({ "method": "translate", "name": name, "lines": lines, "source": source, "target": target }))?)?;
                 Ok(a.translations)
             });
+        }
+        for g in desc.plc_gateways {
+            reg.plc_backend(gateway::backend(&self.dir, g));
         }
         Ok(())
     }
