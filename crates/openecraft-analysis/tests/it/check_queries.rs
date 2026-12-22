@@ -133,6 +133,8 @@ fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pa
     prj.standards.libraries.insert("nfpa".into(), frame("NFPA sheet"));
     prj.standards.libraries.insert("iec".into(), frame(&used));
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    // The symbols keep General alone, so that only the frames are named.
+    prj.standards.kinds.insert("symbol".into(), Vec::new());
     let (check, mut q) = (declared("standards"), CheckQueries::default());
     let direct = (check.run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(direct.len(), 1, "{direct:?}");

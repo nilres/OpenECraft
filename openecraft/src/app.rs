@@ -362,6 +362,10 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
+    /// The master library of the project just opened is to be looked at (roadmap 3.5 PR 2).
+    library_master_due: bool,
+    /// The master libraries read without asking (app settings, not the project).
+    library_masters: library_sync_ui::MasterTrust,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -497,6 +501,7 @@ impl App {
         let mut prj: Option<Project> = None;
         let mut file_name = None;
         let mut parts_db: Option<PartsDb> = None;
+        let mut parts_folders: Option<crate::parts_folders::Folders> = None;
         // A web editor starts with the servers its operator set (config.js).
         let mut server_url: Option<String> = openecraft_ui::io::site_server("partsServer");
         let mut eplan_url: Option<String> = None;
@@ -510,6 +515,7 @@ impl App {
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
         let mut disabled_plugins: Vec<String> = Vec::new();
+        let mut trusted_masters = std::collections::BTreeSet::new();
         let mut plugin_folders: Vec<String> = Vec::new();
         let mut language: Option<String> = None;
         let mut shortcuts = crate::shortcuts::Shortcuts::default();
@@ -524,6 +530,7 @@ impl App {
         let mut insert_center = crate::insert_center::InsertCenter::default();
         let mut plugin_cmds = crate::plugin_commands::PluginCommands::default();
         let mut assistant = crate::assistant::Settings::default();
+        let mut plc = simulation_ui::StoredPlc::default();
         let mut stored = false;
         let mut recovery = None;
         let mut tracked = None;
@@ -543,6 +550,7 @@ impl App {
             file_name = stored::get(storage, "file_name").flatten().filter(|_| !foreign_copy);
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
+            parts_folders = stored::get(storage, crate::parts_folders::KEY);
             let default_parts = openecraft_client::Endpoint::default().url;
             server_url = openecraft_ui::io::site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
             eplan_url = stored::get(storage, "eplan_portal_url");
@@ -554,6 +562,7 @@ impl App {
                 projects_ui.db = db;
             }
             disabled_plugins = stored::get(storage, plugins_ui::STORAGE_KEY).unwrap_or_default();
+            trusted_masters = stored::get(storage, library_sync_ui::TRUSTED_KEY).unwrap_or_default();
             plugin_folders = stored::get(storage, plugins_ui::FOLDERS_KEY).unwrap_or_default();
             if let Some(stored) = stored::get(storage, crate::shortcuts::STORAGE_KEY) {
                 shortcuts = crate::shortcuts::Shortcuts::from_storage(&stored);
@@ -571,6 +580,7 @@ impl App {
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
+            plc = stored::get(storage, simulation_ui::PLC_KEY).unwrap_or_default();
             let default_projects = openecraft_client::ProjectEndpoint::default().url;
             let preset = openecraft_ui::io::site_server("projectServer");
             if let Some(url) = openecraft_ui::io::site_or_stored(preset, stored::get(storage, "project_server_url"), &default_projects) {
@@ -601,7 +611,9 @@ impl App {
         let parts_db = parts_db.unwrap_or_default();
         // In the browser the project goes to a folder on its private file system (none on the desktop).
         let folder = crate::autosave::folder::Folder::start(&cc.egui_ctx);
-        let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db).with_folder(folder);
+        // The parts database in parts folders; the first start of this version moves the stored one there.
+        let parts_folders = crate::parts_folders::PartsFolders::start(&cc.egui_ctx, parts_folders);
+        let mut autosave = crate::autosave::Autosave::start(stored::app_store(), &cc.egui_ctx, &parts_db).with_folder(folder).with_parts_folders(parts_folders);
         let browser = crate::browser_projects::BrowserProjects::start(&cc.egui_ctx);
         autosave.foreign_copy = foreign_copy;
         autosave.refused = refused.filter(|_| foreign_copy);
@@ -784,6 +796,8 @@ impl App {
             library_items: Default::default(),
             library_sync: Default::default(),
             library_polled: 0.0,
+            library_master_due: false,
+            library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: None },
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -833,6 +847,9 @@ impl App {
             dark: cc.egui_ctx.theme() == egui::Theme::Dark,
         };
         app.panel_ui.prefs_3d = app.shell.view_3d;
+        // A PLC outside the simulation is talked to beside the window.
+        (app.simulation.sim.plc, app.simulation.allowed) = (plc.choice, plc.allowed);
+        app.simulation.sim.set_runner(crate::jobs::runner(&cc.egui_ctx));
         crate::style::apply(&cc.egui_ctx);
         app.remote.attach(&cc.egui_ctx);
         // A split project: its files as the last run read them tell what another
@@ -1480,6 +1497,7 @@ impl App {
             self.browser_read_only = read_only;
         }
         self.session.replace_in(fs, prj, file_name, tracked);
+        self.library_master_due = !own && !read_only;
         if read_only {
             // Before any edit: its step would be written to the folder the other tab holds.
             self.session.detach_store();
@@ -2049,6 +2067,21 @@ impl App {
     }
 }
 
+impl App {
+    /// The rights on the project in `session` (roadmap 4.11) given to the commands and the direct edits alike: the
+    /// project server limits the main project only.
+    pub(crate) fn follow_rights(&mut self) {
+        let rights = if self.current == crate::projects::MAIN { self.remote.project_rights() } else { Default::default() };
+        if *self.plugins.rights() != rights {
+            self.plugins.set_rights(rights.clone());
+        }
+        // A project opened in between has a session of its own.
+        if self.session.rights != rights {
+            self.session.rights = rights;
+        }
+    }
+}
+
 impl eframe::App for App {
     /// Tab picks the next routing of the connection symbol tool while no widget has
     /// the keyboard focus, instead of moving the focus to the first widget.
@@ -2072,6 +2105,7 @@ impl eframe::App for App {
             self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
+        self.follow_rights();
         self.end_symbol_trial();
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
@@ -2079,6 +2113,7 @@ impl eframe::App for App {
         self.follow_title_bar(&ctx);
         self.follow_monitors(&ctx);
         crate::style::set_dark(self.dark);
+        openecraft_canvas::env::set_dark_sheets(!self.shell.white_sheets);
         self.apply_scale(&ctx);
         self.panel_ui.wall_opacity = self.shell.wall_opacity;
         self.panel_ui.double_click_other = self.shell.double_click_other;
@@ -2133,6 +2168,10 @@ impl eframe::App for App {
             }
             None => {}
         }
+        self.parts_ui.in_folder = self.autosave.parts_folders().is_some_and(|f| f.in_folder());
+        if let Some(why) = self.autosave.take_parts_trouble() {
+            self.notify_failure(&ctx, tr("The parts database could not be kept in its parts folder."), why);
+        }
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
         if self.reading.is_none() {
@@ -2168,6 +2207,8 @@ impl eframe::App for App {
         self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
         self.connections_pane.update(&mut self.session, &self.plugins);
         self.cables_pane.update(&mut self.session, &self.plugins);
+        self.check_ui.update(&mut self.session, &self.plugins);
+        self.review_ui.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);
@@ -2245,12 +2286,20 @@ impl eframe::App for App {
             if !keep {
                 storage.set_string("project_packed", String::new());
             }
-            storage.set_string("parts_db", String::new());
+            // The value of an earlier version stays beside the parts folder (plan 3.10, decision 10).
+            if self.autosave.parts_in_store() {
+                storage.set_string("parts_db", String::new());
+            }
         } else {
             if !keep {
                 storage.set_string("project_packed", crate::autosave::packed(&self.session.prj, crate::autosave::in_folder(&self.session)));
             }
-            storage.set_string("parts_db", self.parts_db.to_json());
+            if self.autosave.parts_in_store() {
+                storage.set_string("parts_db", self.parts_db.to_json());
+            }
+        }
+        if let Some(folders) = self.autosave.parts_folders().and_then(|f| f.kept().cloned()) {
+            stored::set(storage, crate::parts_folders::KEY, &folders);
         }
         if !keep {
             storage.set_string("project", String::new());
@@ -2273,6 +2322,7 @@ impl eframe::App for App {
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
         stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());
+        stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
         stored::set(storage, crate::shortcuts::STORAGE_KEY, &self.editor.shortcuts.to_storage());
         stored::set(storage, crate::gestures::STORAGE_KEY, &self.editor.gestures.to_storage());
@@ -2282,6 +2332,7 @@ impl eframe::App for App {
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
+        stored::set(storage, simulation_ui::PLC_KEY, &simulation_ui::StoredPlc { choice: self.simulation.sim.plc.clone(), allowed: self.simulation.allowed.clone() });
         stored::set(storage, crate::recent::KEY, &self.recent);
         stored::set(storage, RECENT_KEY, &crate::recent::plain_paths(&self.recent));
         stored::set(storage, crate::recent::TEMPLATES_KEY, &self.templates_ui.recent);

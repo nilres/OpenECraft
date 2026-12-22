@@ -323,6 +323,12 @@ pub const MIN_TEXT_HEIGHT_DEFAULT: f32 = 1.8;
 pub const MIN_TEXT_HEIGHT_FLOOR_DEFAULT: f32 = 1.0;
 const TEXT_LIMIT_RANGE: (f32, f32) = (0.0, 20.0);
 
+/// The highest level of detail of a planning object (roadmap 2.28): the check `preplanning`
+/// reports one above it; none: [`MAX_PLANNING_LEVEL_DEFAULT`].
+pub const MAX_PLANNING_LEVEL: &str = "project.max_planning_level";
+pub const MAX_PLANNING_LEVEL_DEFAULT: usize = 3;
+const MAX_PLANNING_LEVEL_RANGE: (i64, i64) = (0, 99);
+
 /// The undo steps and the entries of the list of recent projects a setting may ask for.
 const UNDO_STEPS_RANGE: (i64, i64) = (1, 10_000);
 const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
@@ -498,6 +504,7 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     match key {
         UNDO_STEPS => Some(UNDO_STEPS_RANGE),
         RECENT_PROJECTS => Some(RECENT_PROJECTS_RANGE),
+        MAX_PLANNING_LEVEL => Some(MAX_PLANNING_LEVEL_RANGE),
         HANDLE_SIZE => Some(HANDLE_SIZE_RANGE),
         KEY_POINT_RADIUS => Some(KEY_POINT_RADIUS_RANGE),
         KEY_POINT_TIME => Some(KEY_POINT_TIME_RANGE),
@@ -586,6 +593,11 @@ pub fn text_clearance(prj: &Project) -> f32 {
 fn text_limit(prj: &Project, key: &str, default: f32) -> f32 {
     let (least, most) = TEXT_LIMIT_RANGE;
     resolve(prj, key).0.trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(default, |n| n.clamp(least, most))
+}
+
+/// The highest level of detail of a planning object ([`MAX_PLANNING_LEVEL`]).
+pub fn max_planning_level(prj: &Project) -> usize {
+    count(&resolve(prj, MAX_PLANNING_LEVEL).0, MAX_PLANNING_LEVEL_DEFAULT, MAX_PLANNING_LEVEL_RANGE)
 }
 
 /// The undo steps kept for the project ([`UNDO_STEPS`]), at least one.

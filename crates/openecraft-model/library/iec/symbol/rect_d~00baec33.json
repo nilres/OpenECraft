@@ -1,0 +1,113 @@
+{
+  "id": "ed11cd2c13ec94d13c601324f29c800b",
+  "name": "Bridge rectifier, form D",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "rect_d",
+  "item": {
+    "name": "Bridge rectifier, form D",
+    "key": "rect_d",
+    "library": "",
+    "letter": "T",
+    "class": "rectifier",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -6},
+            {"x": 6, "y": 0},
+            {"x": 0, "y": 6},
+            {"x": -6, "y": 0}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0.7, "y": 0},
+            {"x": -0.7, "y": 0.8},
+            {"x": -0.7, "y": -0.8}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.7, "y": 0.8},
+          "b": {"x": 0.7, "y": -0.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.5, "y": 0},
+          "b": {"x": 2.5, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 6},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -8, "y": 0},
+          "b": {"x": -6, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "~1"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "~2"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "+"
+      },
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "-"
+      }
+    ],
+    "bridges": [],
+    "category": "power",
+    "function_kind": "PowerSupply"
+  }
+}

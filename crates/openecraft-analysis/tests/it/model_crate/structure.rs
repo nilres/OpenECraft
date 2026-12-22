@@ -389,7 +389,7 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
         pg.function = function.into();
         prj.pages.push(pg);
     }
-    let err = find_page(&prj, "1").unwrap_err();
+    let err = find_page(&prj, "1").unwrap_err().to_string();
     assert!(err.contains("=A1/1") && err.contains("=A2/1"), "{err}");
     assert_eq!(find_page(&prj, "=A2/1").unwrap(), Some(1));
     assert_eq!(find_page(&prj, " 2 ").unwrap(), Some(2), "a name only one page has");
@@ -399,7 +399,7 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
     assert_eq!(find_page(&prj, "1").unwrap(), Some(0));
     // A full name several pages have (two projects without structure merged) is refused.
     prj.pages[1].function.clear();
-    let err = find_page(&prj, "1").unwrap_err();
+    let err = find_page(&prj, "1").unwrap_err().to_string();
     assert!(err.contains("rename"), "{err}");
 }
 
@@ -459,6 +459,16 @@ fn a_device_can_have_a_type_of_its_own() {
     assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%CON-230V"), "the sign is added");
     assert_eq!(get(&prj, &dev, "device.part_type"), "%3RT2015");
     set(&mut prj, &dev, TYPE_DESIGNATION, "").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015"));
+}
+
+#[test]
+fn a_device_with_a_part_variant_takes_the_type_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "SIE.3RT2015".into(), type_number: "3RT2015".into(), ..Default::default() });
+    prj.parts.push(Part { number: "SIE.3RT2015-V".into(), variant_of: "SIE.3RT2015".into(), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "SIE.3RT2015-V".into(), ..Default::default() });
     assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015"));
 }
 

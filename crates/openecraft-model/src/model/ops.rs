@@ -153,13 +153,16 @@ impl Clip {
 
     /// Resolve a portable definition before consulting the destination project.
     pub fn symbol(&self, project: &Project, key: &str) -> Option<crate::symbols::SymbolRef> {
-        self.symbol_cache.table(&self.symbol_defs).get(key).or_else(|| project.symbol(key))
+        if !key.starts_with(crate::symlib::PREFIX) {
+            return project.symbol(key);
+        }
+        self.symbol_cache.table(&self.symbol_defs, &project.standards).get(key).or_else(|| project.symbol(key))
     }
 
     /// Full visible extent for previews; insertion still uses the clip's anchor.
     pub fn drawing_bounds(&self) -> R {
         let mut bounds = self.bounds();
-        let symbols = self.symbol_cache.table(&self.symbol_defs);
+        let symbols = self.symbol_cache.table(&self.symbol_defs, &Default::default());
         for instance in &self.symbols {
             if let Some(definition) = symbols.get(&instance.sym) {
                 let b = definition.bounds;
@@ -188,7 +191,7 @@ impl Clip {
             }
         }
         let cable_tags:BTreeSet<_>=self.symbols.iter().map(|s|s.tag.as_str())
-            .chain(self.symbols.iter().filter_map(|s|s.values.get("function.cable").map(String::as_str)))
+            .chain(self.symbols.iter().map(|s|s.values.cable()))
             .chain(self.wires.iter().map(|w|w.cable.as_str()))
             .chain(self.conn_defs.iter().map(|x|x.cable.as_str()))
             .chain(self.cable_defs.iter().map(|x|x.cable.as_str())).filter(|t|!t.is_empty()).collect();
@@ -199,18 +202,15 @@ impl Clip {
         }
         for number in self.devices.values().flat_map(|d|d.parts.iter().map(|p|p.number.as_str()))
             .chain(self.cables.iter().map(|c|c.part.as_str())).filter(|n|!n.is_empty()) {
-            if !self.parts.iter().any(|p| p.number == number) {
-                if let Some(part) = project.parts.iter().find(|p| p.number == number) {
-                    self.parts.push(part.clone());
-                }
-            }
+            // A variant comes with its bases, or it would lose what it takes from them (roadmap 2.22).
+            openecraft_parts::variant::push_with_bases(&mut self.parts, number, &|n| project.parts.iter().find(|p| p.number == n).cloned());
         }
         // The rows of the copied objects travel as text in their values (a pasted object has
         // new ids); the text is read like a row and becomes one again when it is changed.
         if !project.property_rows.is_empty() {
             for s in &mut self.symbols {
                 for (key, text) in crate::properties::row_texts(project, s.id) {
-                    s.values.entry(key).or_insert(text);
+                    s.values.insert_missing(key, text);
                 }
             }
             for (tag, device) in &mut self.devices {
@@ -273,19 +273,14 @@ impl Clip {
         let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
         self.strips.extend(strips);
         self.plugs.extend(plugs);
+        // The clip names stations and bus systems: their IDs mean nothing in the project it is pasted into.
         for (tag, card) in cards {
-            if let Some(station) = project.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
+            if let Some(station) = project.plc.station_by_id(card.station) {
                 if !self.plc_stations.iter().any(|s| s.name == station.name) {
-                    // The clip names the bus system: its ID means nothing in the project it is pasted into.
-                    let mut station = station.clone();
-                    if station.bus != 0 {
-                        station.network_name = project.plc.bus_name(station.bus).to_string();
-                        station.bus = 0;
-                    }
-                    self.plc_stations.push(station);
+                    self.plc_stations.push(project.plc.named(station));
                 }
             }
-            self.plc_cards.entry(tag).or_insert(card);
+            self.plc_cards.entry(tag).or_insert_with(|| project.plc.card_named(&card));
         }
     }
 

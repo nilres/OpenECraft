@@ -450,7 +450,7 @@ fn item_checks(prj: &Project, e: &Enclosure, c: &Checked, it: &PanelItem, class:
     let b = item_box(e, it);
     let seen = c.boxes(it.tag.trim());
     let hit = seen.iter().any(|x| overlap(x, &b));
-    let modelled = it.kind == ItemKind::Device && prj.parts.iter().any(|p| p.number == it.part && p.model_3d.is_some());
+    let modelled = it.kind == ItemKind::Device && crate::parts::part_in(&prj.parts, &it.part).is_some_and(|p| p.model_3d.is_some());
     if hit && !rule.is_some_and(|r| r.ignore) && (!modelled || surfaces_intersect(&c.surface(it.tag.trim()), &item_surface(e, it, &prj.parts))) {
         push(CheckKind::Collision, Severity::Warning, vec![c.bar.id, it.id], tr_fmt!("{}: copper bar {} collides with {}", e.name, c.bar.name, name));
         return;
@@ -463,7 +463,7 @@ fn item_checks(prj: &Project, e: &Enclosure, c: &Checked, it: &PanelItem, class:
     if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) || c.joined(it.tag.trim()) {
         return;
     }
-    let clear: Clearances = part_by_number(prj, &it.part).map(clearances).unwrap_or_default();
+    let clear: Clearances = part_by_number(prj, &it.part).map(|p| clearances(&p)).unwrap_or_default();
     if ventilation_zones(e, it, &clear).iter().any(|z| seen.iter().any(|x| overlap(x, z))) {
         push(CheckKind::Ventilation, Severity::Warning, vec![it.id, c.bar.id], tr_fmt!("{}: {} is inside the ventilation clearance of {}", e.name, c.bar.name, name));
     }

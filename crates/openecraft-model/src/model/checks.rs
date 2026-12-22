@@ -33,6 +33,39 @@ impl Level {
     }
 }
 
+/// The type of check of a kind of message (F15.2): when its messages are looked for.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CheckType {
+    /// Not looked for: folded into the level [`Level::Off`] on load ([`CheckScheme::fold_none`]).
+    None,
+    /// After every edit, in the background.
+    Online,
+    /// An edit that makes such a message is refused.
+    Prevent,
+    /// Only by the run of its module (panel layout, harness, fluid).
+    Module,
+    /// On a check run (the type of a kind without one); a type of a newer build is taken as this one.
+    #[default]
+    #[serde(other)]
+    Offline,
+}
+
+impl CheckType {
+    pub const ALL: [CheckType; 5] = [CheckType::None, CheckType::Offline, CheckType::Online, CheckType::Prevent, CheckType::Module];
+
+    /// The word of the type in the command `set_message_type`.
+    pub fn key(self) -> &'static str {
+        match self {
+            CheckType::None => "none",
+            CheckType::Offline => "offline",
+            CheckType::Online => "online",
+            CheckType::Prevent => "prevent",
+            CheckType::Module => "module",
+        }
+    }
+}
+
 /// A finding accepted as checked, the state record of its key (roadmap 2.34): hidden from
 /// the open messages as long as the check finds it with the same key (same check, objects
 /// and discriminator, by default the arguments of the message).
@@ -128,9 +161,40 @@ pub struct CheckScheme {
     /// Message code (`Issue::code`) → level it is shown with.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, Level>,
+    /// Message code or check name → type of check (F15.2); missing: [`CheckType::Offline`]. Builds without it run
+    /// every kind offline.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub types: BTreeMap<String, CheckType>,
+    /// The trades whose checks run (F15.2, `Check::trade`: `electrical`, `fluid`, …); empty: every trade. A check
+    /// of no trade runs under every scheme.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub trades: Vec<String>,
 }
 
 impl CheckScheme {
+    /// The type of check of the messages of code `code` (`check.hash`): that of the kind, else that of its check.
+    pub fn check_type(&self, code: &str) -> CheckType {
+        self.types.get(code).or_else(|| self.types.get(code.split('.').next().unwrap_or_default())).copied().unwrap_or_default()
+    }
+
+    /// Some kind of message of `check`, or the check itself, is set to prevent errors.
+    pub fn prevents(&self, check: &str) -> bool {
+        self.types.iter().any(|(key, t)| *t == CheckType::Prevent && key.split('.').next() == Some(check))
+    }
+
+    /// The kinds set to [`CheckType::None`] become the level [`Level::Off`], so that one field says "not shown".
+    pub fn fold_none(&mut self) {
+        let none: Vec<String> = self.types.iter().filter(|(_, t)| **t == CheckType::None).map(|(k, _)| k.clone()).collect();
+        for key in none {
+            self.types.remove(&key);
+            if key.contains('.') {
+                self.levels.insert(key, Level::Off);
+            } else {
+                self.change(&key, |e| e.severity = Some(Level::Off));
+            }
+        }
+    }
+
     /// The check runs under this scheme.
     pub fn enabled(&self, check: &str) -> bool {
         self.checks.get(check).map_or(on_by_default(check), |e| e.enabled)
@@ -293,6 +357,11 @@ impl CheckSettings {
         !self.disabled.iter().any(|d| d == check) && self.active().map_or(on_by_default(check), |s| s.enabled(check))
     }
 
+    /// The checks of `trade` run under the scheme the project uses ([`CheckScheme::trades`]); a check of no trade always does.
+    pub fn keeps_trade(&self, trade: &str) -> bool {
+        trade.is_empty() || self.active().is_none_or(|s| s.trades.is_empty() || s.trades.iter().any(|t| t == trade))
+    }
+
     /// The level messages of code `code` are shown with, none: their own.
     pub fn level(&self, code: &str) -> Option<Level> {
         let check = || self.active().and_then(|s| s.checks.get(code.split('.').next().unwrap_or_default())).and_then(|e| e.severity);
@@ -334,6 +403,23 @@ impl CheckSettings {
             Some(l) => levels.insert(code.to_string(), l),
             None => levels.remove(code),
         };
+    }
+
+    /// The type of check of the messages of code `code` in the scheme the project uses.
+    pub fn check_type(&self, code: &str) -> CheckType {
+        self.active().map(|s| s.check_type(code)).unwrap_or_default()
+    }
+
+    /// Changes the type of check of a kind of message or a check in the scheme the project uses; none and
+    /// [`CheckType::Offline`] take the change back, [`CheckType::None`] becomes the level [`Level::Off`].
+    pub fn set_check_type(&mut self, code: &str, t: Option<CheckType>) {
+        self.upgrade();
+        let scheme = self.active_mut();
+        match t {
+            None | Some(CheckType::Offline) => scheme.types.remove(code),
+            Some(t) => scheme.types.insert(code.to_string(), t),
+        };
+        scheme.fold_none();
     }
 
     /// Switches off exactly the checks `names` in the scheme the project uses.

@@ -125,8 +125,8 @@ fn set_title(set: &str) -> String {
     }
 }
 
-/// The symbols the search finds: first a node per user library (its symbols have no item
-/// number yet), then the built-in symbols as the tree of their numbers (trade, area, category),
+/// The symbols the search finds: first a node per user library (its symbols with the item
+/// numbers they keep, found by them too), then the built-in symbols as the tree of their numbers (trade, area, category),
 /// below a node per symbol set when more than one set has symbols to show. A search finds a
 /// symbol by its texts, the titles of the nodes it lies in (trade, area, category, symbol set),
 /// the title of its symbol category (with the standard it names) and its number (`1.10.20`).
@@ -137,14 +137,18 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     let searching = !center.query.trim().is_empty();
     let mut out = Vec::new();
     let user = listed_user_symbols(prj, db);
+    // The item numbers the project's symbols keep.
+    let numbers: std::collections::HashMap<&str, ItemNumber> = prj.symbols.iter().filter(|u| !u.number.is_empty()).filter_map(|u| Some((u.key.as_str(), openecraft_core::item_numbers::parse_stored("symbol", &u.number).ok()?))).collect();
     let mut libraries: Vec<&str> = user.iter().map(|d| d.library).collect();
     libraries.dedup();
     for lib in libraries {
         let title = format!("{}: {lib}", Category::User.title());
         let items: Vec<(Option<ItemNumber>, Entry)> = user
             .iter()
-            .filter(|d| d.library == lib && (!searching || center.matches(&[d.name, tr(d.name), d.letter, &title])))
-            .map(|d| (None, Entry::Symbol(d.key.to_string())))
+            .filter(|d| d.library == lib)
+            .map(|d| (d, numbers.get(d.key).cloned()))
+            .filter(|(d, number)| !searching || center.matches_entry(&[d.name, tr(d.name), d.letter, &title], number.as_ref()))
+            .map(|(d, number)| (number, Entry::Symbol(d.key.to_string())))
             .collect();
         if !items.is_empty() {
             let initially_open = items.len() <= item_schemes::LARGE_NODE;
@@ -155,7 +159,7 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     out
 }
 
-/// The built-in symbols the search finds, as the tree of their numbers of [`symbol_tree`], each followed by the
+/// The built-in symbols the search finds but the aliases, as the tree of their numbers of [`symbol_tree`], each followed by the
 /// symbols of `copies` that are copies of it ([`UserSymbol::based_on`](openecraft_core::symlib::UserSymbol::based_on)):
 /// the symbol editor offers the built-in ones to copy in the same places as the Insert center.
 pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::symlib::UserSymbol]) -> Vec<CatalogNode> {
@@ -170,7 +174,9 @@ pub fn builtin_symbol_tree(center: &InsertCenter, copies: &[openecraft_core::sym
     for u in copies.iter().filter(|u| !u.based_on.is_empty()) {
         based.entry(u.based_on.as_str()).or_default().push(u);
     }
-    for d in symbols::library() {
+    // The old keys of the national sets and of NFPA are not offered: a project draws the keys of
+    // IEC as its standards for symbols do (roadmap 3.32).
+    for d in symbols::library().iter().filter(|d| symbols::alias(d.key).is_none()) {
         let own = based.get(d.key).map_or(&[][..], Vec::as_slice);
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
         let set = symbol_set(d.category);
@@ -405,7 +411,7 @@ pub fn listed_user_symbols(prj: &Project, db: &PartsDb) -> Vec<SymbolRef> {
     let represented: std::collections::HashSet<&str> = prj
         .parts
         .iter()
-        .chain(&db.parts)
+        .chain(db.summaries())
         .filter(|p| p.eplan_variants.iter().any(|v| !v["symbol"]["plc_channel"].is_null()))
         .flat_map(|p| &p.eplan_variants)
         .filter_map(|v| v["symbol"]["key"].as_str())

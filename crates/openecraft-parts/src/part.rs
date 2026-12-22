@@ -2,7 +2,7 @@
 //! data and the parts database container.
 
 use crate::portal::{Attachment, Lifecycle};
-use crate::{natural_cmp, AccessoryMount, ConnectionPoint, Mesh3d, Model2d, MountingData, Shared};
+use crate::{AccessoryMount, ConnectionPoint, Mesh3d, Model2d, MountingData, Shared};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -527,6 +527,15 @@ pub struct Part {
     /// Part number of the part replacing this one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub successor: String,
+    /// The part this one is a variant of (roadmap 2.22). With an ID ([`Part::variant`]) this part is
+    /// whole; without one it takes every field left at its default from the base
+    /// ([`crate::variant`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub variant_of: String,
+    /// The ID of the variant among those of its base, whose part file keeps it (`2` of
+    /// `SIE.3RT2015-V2`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub variant: String,
     /// Files stored on the parts server (datasheets, images, models, macros).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub attachments: Vec<Attachment>,
@@ -639,6 +648,8 @@ impl Default for Part {
             catalog: String::new(),
             lifecycle: Lifecycle::Active,
             successor: String::new(),
+            variant_of: String::new(),
+            variant: String::new(),
             attachments: Vec::new(),
             revision: 0,
             modified: 0,
@@ -649,6 +660,17 @@ impl Default for Part {
 }
 
 impl Part {
+    /// Whether the part takes the fields it leaves at their default from a base
+    /// ([`crate::variant::resolve`]); a variant with an ID is whole.
+    pub fn inherits(&self) -> bool {
+        !self.variant_of.is_empty() && self.variant.is_empty()
+    }
+
+    /// Whether the part is a whole variant, which the part file of its base keeps.
+    pub fn is_variant(&self) -> bool {
+        !self.variant_of.is_empty() && !self.variant.is_empty()
+    }
+
     /// Source values take precedence. The supplied Beckhoff XML uses zero even
     /// for housings with a documented off-center clip. Drawings 0000000304,
     /// 0000000305 and 0000004049 place the rail axis 63.8 mm below the top.
@@ -831,79 +853,6 @@ impl PartRef {
 /// The names of the fields of [`Part::text_fields`], in their order: the search index of the
 /// parts names them in its header, so that an index of other fields is built anew.
 pub const TEXT_FIELDS: [&str; 8] = ["number", "type_number", "order_number", "manufacturer", "description", "group", "subgroup", "catalog"];
-
-/// The global parts database.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct PartsDb {
-    pub parts: Vec<Part>,
-}
-
-impl Default for PartsDb {
-    fn default() -> Self {
-        PartsDb { parts: crate::default_catalog() }
-    }
-}
-
-impl PartsDb {
-    /// The database as the applications store it between sessions.
-    pub fn to_json(&self) -> String {
-        serde_json::to_string(self).unwrap_or_default()
-    }
-
-    /// The database of [`PartsDb::to_json`]; none for something else.
-    pub fn from_json(text: &str) -> Option<PartsDb> {
-        serde_json::from_str(text).ok()
-    }
-
-    pub fn get(&self, number: &str) -> Option<&Part> {
-        self.parts.iter().find(|p| p.number == number)
-    }
-
-    /// Inserts or replaces a part (by part number).
-    pub fn upsert(&mut self, part: Part) {
-        upsert(&mut self.parts, part);
-    }
-
-    /// Back to the example catalog a fresh database starts with: every imported or
-    /// edited part is dropped. Returns how many parts the database held before.
-    pub fn reset(&mut self) -> usize {
-        let before = self.parts.len();
-        self.parts = crate::default_catalog();
-        before
-    }
-
-    /// Removes every part whose number is in `numbers`. Returns how many were removed.
-    pub fn remove_parts(&mut self, numbers: &std::collections::BTreeSet<String>) -> usize {
-        let before = self.parts.len();
-        self.parts.retain(|p| !numbers.contains(&p.number));
-        before - self.parts.len()
-    }
-
-    pub fn sort(&mut self) {
-        self.parts.sort_by(|a, b| natural_cmp(&a.number, &b.number));
-    }
-
-    /// Adds / replaces parts (e.g. downloaded from a parts server). Returns (added, updated).
-    pub fn merge(&mut self, parts: Vec<Part>) -> (usize, usize) {
-        let (mut added, mut updated) = (0, 0);
-        for part in parts {
-            match self.parts.iter_mut().find(|p| p.number == part.number) {
-                Some(existing) if *existing != part => {
-                    *existing = part;
-                    updated += 1;
-                }
-                Some(_) => {}
-                None => {
-                    self.parts.push(part);
-                    added += 1;
-                }
-            }
-        }
-        self.sort();
-        (added, updated)
-    }
-}
 
 pub fn upsert(list: &mut Vec<Part>, part: Part) {
     match list.iter_mut().find(|p| p.number == part.number) {

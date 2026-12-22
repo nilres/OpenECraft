@@ -13,6 +13,7 @@ use crate::charset::{Changed, Charset};
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
+use crate::simulation::plc::{PlcError, PlcLink, PlcProgram, PlcSetup};
 use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
@@ -51,6 +52,9 @@ pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Syn
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
+/// Translates lines of the project texts from the source language into a target language ([`Translator`]):
+/// one answer per line, `None` for a line it cannot translate.
+pub type TranslateFn = dyn Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -158,6 +162,10 @@ pub struct Command {
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,
+    /// The right per function the command needs besides the right to change what it changes (roadmap 4.11): the
+    /// name of an `openecraft_core::collab::FunctionRight` (`edit_library`, `edit_parts`, `generate`, `release`,
+    /// `export`); `None`: none.
+    pub right: Option<String>,
 }
 
 /// Adds its issues to the project check.
@@ -177,6 +185,12 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// What its messages mean and how to fix them (roadmap 6.10), shown beside each message.
+    pub explanation: Option<Text>,
+    /// The trade of the check (F15.2): `electrical`, `fluid`, `installation`, `process`, …; empty: every trade. A
+    /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
+    /// does not run it.
+    pub trade: String,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -312,6 +326,8 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -326,6 +342,8 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -337,6 +355,23 @@ impl Check {
             d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
         }
         self
+    }
+
+    /// Gives the check the explanation of its messages ([`Check::explanation`]).
+    pub fn explained(mut self, text: impl Into<Text>) -> Check {
+        self.explanation = Some(text.into());
+        self
+    }
+
+    /// Gives the check its trade ([`Check::trade`]).
+    pub fn of_trade(mut self, trade: &str) -> Check {
+        self.trade = trade.into();
+        self
+    }
+
+    /// The check runs on `prj`: switched on in its check scheme, and of a trade the scheme keeps.
+    pub fn runs(&self, prj: &Project) -> bool {
+        prj.check_settings.is_enabled(&self.name) && prj.check_settings.keeps_trade(&self.trade)
     }
 
     /// Marks the check as local.
@@ -556,6 +591,8 @@ impl Subscription {
 /// A step of the log behind an event: a transaction done, undone or redone.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EventStep {
+    /// Its number in the log, rising with every step (a cleared log starts again).
+    pub seq: u64,
     pub kind: crate::engine::Kind,
     pub origin: crate::engine::Origin,
     /// The command that made it; empty for a direct edit.
@@ -618,6 +655,29 @@ pub struct PluginPane {
     pub run: Arc<PaneFn>,
 }
 
+/// A machine translation of the project texts (roadmap 4.13): the lines without a translation go to it only on an
+/// explicit command (`machine_translate`, the Languages pane), and what it answers is filled as machine-made
+/// (`crate::translation::fill`). A service it calls keeps its address and key in the settings of its plugin.
+#[derive(Clone)]
+pub struct Translator {
+    pub name: String,
+    pub title: Text,
+    /// What it translates with, in the lists of translators.
+    pub help: Text,
+    pub run: Arc<TranslateFn>,
+}
+
+impl Translator {
+    /// The translations of `lines` from `source` into `target` by line; lines without one are left out.
+    pub fn translate(&self, lines: &[String], source: &str, target: &str) -> Result<BTreeMap<String, String>, String> {
+        let answers = (self.run)(lines, source, target)?;
+        if answers.len() != lines.len() {
+            return Err(openecraft_i18n::tr_fmt!("The translator {} gave {} answers for {} lines", self.name, answers.len(), lines.len()));
+        }
+        Ok(lines.iter().zip(answers).filter_map(|(l, t)| Some((l.clone(), t.filter(|t| !t.trim().is_empty())?))).collect())
+    }
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -626,6 +686,41 @@ pub struct RibbonButton {
     pub title: Text,
     /// The group the button is in; empty: the group named after the plugin.
     pub group: Text,
+}
+
+/// Makes the program of a PLC that runs in the simulation; none: the outputs are what is
+/// forced; an error stops the PLC with it.
+pub type PlcProgramFn = dyn Fn(&PlcSetup, &Args) -> Result<Option<Box<dyn PlcProgram>>, PlcError> + Send + Sync;
+/// Links a PLC outside the simulation; may wait (a process, the network), so it is called
+/// beside the window.
+pub type PlcLinkFn = dyn Fn(&PlcSetup, &Args) -> Result<Box<dyn PlcLink>, PlcError> + Send + Sync;
+
+/// What a PLC backend runs.
+#[derive(Clone)]
+pub enum PlcKind {
+    /// A program the simulation runs itself (the Structured Text interpreter).
+    Program(Arc<PlcProgramFn>),
+    /// A PLC outside the simulation (a PLC gateway).
+    Link(Arc<PlcLinkFn>),
+}
+
+/// A PLC the simulation can run with ([`Registry::plc_backend`]): the built-in program
+/// or a PLC gateway of a plugin.
+#[derive(Clone)]
+pub struct PlcBackend {
+    pub name: String,
+    pub title: Text,
+    /// Its settings (an AMS Net ID, an address): of the computer, not of the project.
+    pub params: Vec<Param>,
+    pub kind: PlcKind,
+    /// The program a link starts, with its folder: the user allows it before it first runs.
+    pub starts: Option<String>,
+}
+
+impl PlcBackend {
+    pub fn is_link(&self) -> bool {
+        matches!(self.kind, PlcKind::Link(_))
+    }
 }
 
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
@@ -652,6 +747,8 @@ pub struct Registry {
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// The PLCs the simulation can run with.
+    pub plc_backends: Vec<PlcBackend>,
     /// Buttons in the ribbon that start commands of the plugin.
     pub ribbon: Vec<RibbonButton>,
     pub panes: Vec<PluginPane>,
@@ -659,11 +756,13 @@ pub struct Registry {
     /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
     pub symbols: Vec<crate::model::symlib::UserSymbol>,
     pub events: Vec<EventHandler>,
+    /// Machine translations of the project texts.
+    pub translators: Vec<Translator>,
 }
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None });
         self
     }
 
@@ -681,6 +780,7 @@ impl Registry {
             run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
             ctx: Some(run),
             needs_project: true,
+            right: None,
         });
         self
     }
@@ -694,6 +794,15 @@ impl Registry {
         self
     }
 
+    /// Says which right per function the command added last needs (roadmap 4.11); a name that is no right is refused
+    /// when the plugin is added.
+    pub fn right(&mut self, right: &str) -> &mut Self {
+        if let Some(c) = self.commands.last_mut() {
+            c.right = Some(right.into());
+        }
+        self
+    }
+
     /// Says what the command added last does.
     pub fn effect(&mut self, effect: Effect) -> &mut Self {
         if let Some(c) = self.commands.last_mut() {
@@ -703,7 +812,15 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new() });
+        self
+    }
+
+    /// Gives the check added last the explanation of its messages ([`Check::explanation`]).
+    pub fn explain(&mut self, text: impl Into<Text>) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.explanation = Some(text.into());
+        }
         self
     }
 
@@ -713,6 +830,14 @@ impl Registry {
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
             c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+        }
+        self
+    }
+
+    /// Gives the check added last its trade ([`Check::trade`]; every trade when not said).
+    pub fn check_trade(&mut self, trade: &str) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.trade = trade.into();
         }
         self
     }
@@ -876,6 +1001,12 @@ impl Registry {
         self
     }
 
+    /// A PLC the simulation can run with: a program of its own, or a PLC outside it.
+    pub fn plc_backend(&mut self, backend: PlcBackend) -> &mut Self {
+        self.plc_backends.push(backend);
+        self
+    }
+
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
         self.on_change_of(name, Subscription::default(), run)
@@ -920,6 +1051,18 @@ impl Registry {
         self
     }
 
+    /// A machine translation of the project texts ([`Translator`]).
+    pub fn translator(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        help: impl Into<Text>,
+        run: impl Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.translators.push(Translator { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -934,7 +1077,9 @@ impl Registry {
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s)
+        let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
+        let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b)
     }
 }
 

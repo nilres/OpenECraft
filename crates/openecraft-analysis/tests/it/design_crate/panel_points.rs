@@ -32,7 +32,7 @@ fn individually_placed_terminals_use_their_own_parts_and_never_expand_the_strip(
     let whole=item(&prj,"-X1");
     let terminals=openecraft_core::strips::terminals(&prj,"-X1");
     let source=prj.pages[terminals[0].page].symbols[terminals[0].sym].clone();
-    let mut part=openecraft_core::panel::part_by_number(&prj,&whole.part).unwrap().clone();
+    let mut part=openecraft_core::panel::part_by_number(&prj,&whole.part).unwrap().into_owned();
     part.number="INDIVIDUAL".into();part.width=8.;part.height=50.;part.depth=30.;
     part.connection_points=vec![ConnectionPoint {pin:"1".into(),pos:[4.,7.,20.],exit:Exit::Up, ..Default::default()}];
     prj.parts.push(part);
@@ -57,7 +57,7 @@ fn individually_placed_terminals_use_their_own_parts_and_never_expand_the_strip(
 
 #[test]
 fn unnumbered_single_parts_generate_points_in_their_explicit_footprint() {
-    let mut prj=demo_project();let mut part=openecraft_core::panel::part_by_number(&prj,&item(&prj,"-X1").part).unwrap().clone();
+    let mut prj=demo_project();let mut part=openecraft_core::panel::part_by_number(&prj,&item(&prj,"-X1").part).unwrap().into_owned();
     part.number="UNSIZED".into();part.width=0.;part.height=0.;part.depth=0.;part.connection_points.clear();prj.parts.push(part);
     let it=PanelItem {id:10000,tag:"-X1".into(),part:"UNSIZED".into(),single_part:true,x:100.,y:200.,w:8.,h:50.,d:30.,..Default::default()};
     let points=device_points(&prj,&it);assert_eq!(points.len(),2);
@@ -75,7 +75,7 @@ fn single_part_device_views_resolve_by_selected_article_and_reject_ambiguity() {
     let mut second=first.clone();second.id=prj.new_id();second.x+=100.;
     prj.layout.enclosures[ei].items.extend([first,second.clone()]);
     assert!(openecraft_core::panel::locate_symbol(&prj,&symbol).is_none());
-    let mut part=openecraft_core::panel::part_by_number(&prj,&base.part).unwrap().clone();part.number="SECOND.PART".into();prj.parts.push(part);
+    let mut part=openecraft_core::panel::part_by_number(&prj,&base.part).unwrap().into_owned();part.number="SECOND.PART".into();prj.parts.push(part);
     prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"SECOND.PART".into(),count:1, total:false, ..Default::default() });
     prj.layout.enclosures[ei].items.last_mut().unwrap().part="SECOND.PART".into();
     symbol.values.insert("function.part_number".into(),"SECOND.PART".into());
@@ -228,6 +228,23 @@ fn terminals_use_the_points_of_their_own_part() {
 
 
 #[test]
+fn a_terminal_variant_uses_the_points_of_its_base() {
+    let mut prj = demo_project();
+    let points = vec![
+        ConnectionPoint { pin: "1".into(), pos: [2.6, 4.0, 30.0], exit: Exit::Up, ..Default::default() },
+        ConnectionPoint { pin: "2".into(), pos: [2.6, 44.0, 30.0], exit: Exit::Down, ..Default::default() },
+    ];
+    prj.parts.push(Part { number: "T.PE-BASE".into(), connection_points: points, ..Default::default() });
+    let pe = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-PE-2.5").unwrap();
+    pe.variant_of = "T.PE-BASE".into();
+    pe.connection_points.clear();
+    let it = item(&prj, "-X1");
+    let points = device_points(&prj, &it);
+    assert!(points.iter().filter(|p| p.terminal == "PE").all(|p| p.exact), "PE terminal: points of the base of its part");
+    assert!(points.iter().any(|p| p.terminal == "PE"));
+}
+
+#[test]
 fn the_points_of_repeated_parts_are_told_apart_by_their_number() {
     // A measured feeder strip: a current transformer behind each of its three poles,
     // their connection points numbered in the schematic (1S1 ... 3S2).
@@ -258,4 +275,42 @@ fn a_strip_placed_whole_twice_resolves_to_its_first_placement() {
     let mut second=whole.clone();second.id=prj.new_id();second.x+=200.;
     prj.layout.enclosures[ei].items.push(second);
     assert_eq!(openecraft_core::panel::locate_symbol(&prj,&source).unwrap().1.id,whole.id);
+}
+
+#[test]
+fn a_strip_with_an_accessory_first_in_its_parts_keeps_its_points_per_terminal() {
+    let mut prj = demo_project();
+    let it = item(&prj, "-X1");
+    let before = device_points(&prj, &it);
+    assert!(before.iter().all(|p| !p.terminal.is_empty()));
+    let size = openecraft_core::panel::device_size(&prj, "-X1").unwrap();
+    // An end bracket without functions listed before the terminals.
+    prj.parts.push(Part { number: "T.BRACKET".into(), width: 9.5, height: 54.6, depth: 26.0, ..Default::default() });
+    let parts = &mut prj.devices.get_mut("-X1").unwrap().parts;
+    parts.insert(0, openecraft_core::parts::PartRef { number: "T.BRACKET".into(), count: 2, total: false, ..Default::default() });
+    let now = openecraft_core::panel::device_size(&prj, "-X1").unwrap();
+    assert_eq!((now.part.as_str(), now.h), (size.part.as_str(), size.h));
+    assert!(openecraft_core::panel::assembly(&prj, "-X1").is_none());
+    assert_eq!(device_points(&prj, &it), before);
+}
+
+#[test]
+fn a_terminal_on_an_upper_level_with_its_own_designation_lands_on_its_block() {
+    let mut prj = demo_project();
+    let terminals = openecraft_core::strips::terminals(&prj, "-X1");
+    let (lower, upper) = (terminals[0].clone(), terminals[1].clone());
+    assert_ne!(lower.label, upper.label);
+    let part = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap();
+    part.tech_data.push_str("\nLevels: 2");
+    openecraft_core::strips::set_level(&mut prj, "-X1", &upper, 2).unwrap();
+    let block = openecraft_core::strips::strip_layout(&prj, "-X1").into_iter().find(|e| e.designations().contains(&upper.label.as_str())).unwrap();
+    assert_eq!(block.designations(), vec![lower.label.as_str(), upper.label.as_str()]);
+    let it = item(&prj, "-X1");
+    let points = device_points(&prj, &it);
+    let symbol = |t: &openecraft_core::strips::Terminal| prj.pages[t.page].symbols[t.sym].clone();
+    for side in 0..2 {
+        let below = point_of(&prj, &points, &symbol(&lower), side).expect("point of the lower level").pos;
+        let above = point_of(&prj, &points, &symbol(&upper), side).expect("point of the upper level").pos;
+        assert_eq!(above, below);
+    }
 }

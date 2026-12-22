@@ -42,6 +42,20 @@ fn subproject_carries_the_data_of_its_pages() {
 }
 
 #[test]
+fn a_subproject_takes_the_bases_of_its_variant_parts() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["2".into()], "").unwrap();
+    let tags = tags_of(&prj.pages.iter().filter(|p| ids.contains(&p.id)).cloned().collect::<Vec<_>>());
+    let number = tags.iter().filter_map(|t| prj.devices.get(t)).flat_map(|d| &d.parts).next().expect("a part on page 2").number.clone();
+    prj.parts.push(Part { number: "T.BASE".into(), manufacturer: "Base maker".into(), ..Default::default() });
+    let part = prj.parts.iter_mut().find(|p| p.number == number).unwrap();
+    part.variant_of = "T.BASE".into();
+    part.manufacturer.clear();
+    let sub = extract(&mut prj, "Power", "", &ids, "").unwrap();
+    assert_eq!(crate::parts::find_part(&sub, None, &number).unwrap().manufacturer, "Base maker");
+}
+
+#[test]
 fn edited_subproject_replaces_its_pages() {
     let mut prj = demo_project();
     let before = page_names(&prj);
