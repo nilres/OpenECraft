@@ -385,9 +385,10 @@ pub fn git_branch(fs: &dyn FileSystem, dir: &Path) -> Option<String> {
 /// `project_dir` already, in the run's segment of today (`session` of [`run_session`]):
 /// numbered after the journal and that segment. A run keeps no journal, so with no line of
 /// the journal waiting to be folded the number is recorded as folded (`journal/seq.json`),
-/// and a later writer goes on after it. Returns how many lines were added.
+/// and a later writer goes on after it. The lines name `author` as who made them. Returns
+/// how many lines were added.
 /// shortcut: an editor that has the folder open counts on its own (plan 3.26 PR 5)
-pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, txns: &[Txn], now_ms: u64) -> io::Result<usize> {
+pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, author: &str, txns: &[Txn], now_ms: u64) -> io::Result<usize> {
     if txns.is_empty() {
         return Ok(0);
     }
@@ -397,7 +398,7 @@ pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session:
     let rel = segment_path(&client.to_string(), &today[..10], session);
     let before = fs.read(&project_dir.join(&rel)).map_or(0, |b| crate::engine::journal::max_seq(&b));
     let start = last.max(before);
-    let lines: Vec<Line> = txns.iter().enumerate().map(|(i, txn)| Line::at(start + 1 + i as u64, client, session, txn, now_ms)).collect();
+    let lines: Vec<Line> = txns.iter().enumerate().map(|(i, txn)| Line::at(start + 1 + i as u64, client, session, txn, now_ms).by(author)).collect();
     let added = keep(fs, project_dir, &lines)?;
     if folded == last {
         journal::write_seq(fs, project_dir, start + txns.len() as u64)?;
@@ -412,6 +413,7 @@ pub struct Query {
     pub object: Option<u64>,
     pub client: Option<String>,
     pub session: Option<String>,
+    pub author: Option<String>,
     pub front_end: Option<Origin>,
     pub command: Option<String>,
     /// From this time on (UTC, `2026-12-03` or `2026-12-03T14:05`).
@@ -427,6 +429,7 @@ impl Query {
         let is = |want: &Option<String>, have: &str| want.as_deref().is_none_or(|w| w == have);
         is(&self.client, &line.client)
             && is(&self.session, &line.session)
+            && is(&self.author, &line.author)
             && is(&self.command, &line.command)
             && self.front_end.is_none_or(|f| f == line.front_end)
             && self.since.as_deref().is_none_or(|s| line.time.as_str() >= s)
@@ -473,7 +476,7 @@ pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::
         .map(|l| {
             serde_json::json!({
                 "seq": l.seq, "client": l.client, "session": l.session, "time": l.time,
-                "front_end": l.front_end, "command": l.command, "ops": l.ops.iter().map(op_json).collect::<Vec<_>>(),
+                "front_end": l.front_end, "author": l.author, "command": l.command, "ops": l.ops.iter().map(op_json).collect::<Vec<_>>(),
             })
         })
         .collect();

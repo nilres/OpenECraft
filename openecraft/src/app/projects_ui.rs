@@ -416,6 +416,9 @@ impl App {
     }
 
     fn extract_subproject(&mut self, ctx: &egui::Context) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let st = &self.projects_ui;
         let pages: Vec<u64> = self.session.prj.pages.iter().filter(|p| st.sub_pages.contains(&p.id)).map(|p| p.id).collect();
         let date = fs::today();

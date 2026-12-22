@@ -1429,3 +1429,40 @@ async fn a_copy_lies_beside_its_original() {
     assert_eq!(list.len(), 2);
     assert!(list.iter().all(|p| p.folder == "Templates"), "{list:?}");
 }
+
+/// Roadmap 4.11: the checks of the front ends only inform. A client that skips them is refused here: a viewer saves and
+/// locks nothing, and a change of a page without the right to edit pages is left out.
+#[tokio::test]
+async fn a_client_that_skips_the_checks_is_still_refused() {
+    let app = app(Some(TOKEN));
+    let t = sign_in(&app, &[("vic", Some(ProjectRole::Viewer), &[]), ("dora", None, &["data"])]).await;
+    let (vic, dora) = (&t[0], &t[1]);
+    let req = CreateRequest { name: "Plant 1".into(), user: "admin".into(), project: two_pages() };
+    assert_eq!(with(&app, "POST", "/api/v1/projects", TOKEN, &req).await.0, StatusCode::CREATED);
+    let mut policy: Settings<ProjectRight> = serde_json::from_str(&with(&app, "GET", "/api/v1/access", TOKEN, &()).await.1).unwrap();
+    policy.policy.roles.push(openecraft_parts::access::Role { name: "data".into(), description: String::new(), rights: [ProjectRight::View, ProjectRight::EditProject].into() });
+    policy.policy.grants.push(Grant::new(Subject::Group("data".into()), "data", "Plant 1"));
+    let (s, text) = with(&app, "PUT", "/api/v1/access", TOKEN, &policy.policy).await;
+    assert!(s.is_success(), "{text}");
+
+    for (who, viewer) in [(vic, true), (dora, false)] {
+        let (_, text) = with(&app, "POST", "/api/v1/projects/Plant%201/open", who, &OpenRequest::default()).await;
+        let opened: Opened = serde_json::from_str(&text).unwrap();
+        let page = Target::Page(opened.snapshot.project.pages[0].id);
+        let lock = LockRequest { session: opened.session.clone(), targets: vec![page] };
+        assert_eq!(with(&app, "POST", "/api/v1/projects/Plant%201/lock", who, &lock).await.0, StatusCode::FORBIDDEN);
+        let mut project = opened.snapshot.project.clone();
+        project.pages[0].description = "changed".into();
+        project.info.description = "changed".into();
+        let save = SaveRequest { session: opened.session.clone(), project, base_revision: opened.snapshot.revision, ..Default::default() };
+        let (s, text) = with(&app, "PUT", "/api/v1/projects/Plant%201", who, &save).await;
+        if viewer {
+            assert_eq!(s, StatusCode::FORBIDDEN, "{text}");
+            continue;
+        }
+        let saved: Snapshot = serde_json::from_str(&text).unwrap();
+        assert_eq!(saved.ignored, [page]);
+        let kept = opened.snapshot.project.pages[0].description.as_str();
+        assert_eq!((saved.project.pages[0].description.as_str(), saved.project.info.description.as_str()), (kept, "changed"));
+    }
+}

@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid form: {}	Neplatný formulář: {}
-Invalid item number: {}	Neplatné číslo položky: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
@@ -1053,6 +1052,7 @@ Plugin id '{}' is not snake_case	ID pluginu '{}' není snake_case
 Plugin {} is loaded twice	Plugin {} je načten dvakrát
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} vyžaduje novější OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: příkaz {} nepotřebuje projekt, ale může ho změnit; bez projektu může běžet jen příkaz s účinkem read
+Plugin {}: command {} needs the right {}, which does not exist	Plugin {}: příkaz {} vyžaduje právo {}, které neexistuje
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je neplatný nebo již použitý
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
@@ -1401,7 +1401,6 @@ Terminal designation to put it before; without it: at the end	Označení svorky,
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Označení svorky, nebo klíč svorky na patře nastaveném na symbolu (3@2)
 Terminal designations in strip order, separated by commas	Označení svorek v pořadí svorkovnice, oddělená čárkami
 Terminal order, levels, jumpers, spare terminals and accessories	Pořadí svorek, patra, propojky, rezervní svorky a příslušenství
-Text height in mm	Výška textu v mm
 Text height in mm (0: fitted to the page)	Výška textu v mm (0: přizpůsobená stránce)
 Text height in mm (default 3.5)	Výška textu v mm (výchozí 3.5)
 Text in id, name or order number	Text v ID, názvu nebo objednacím čísle
@@ -1430,7 +1429,7 @@ The counters this computer kept for the project, by client number	Čítače, kte
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1562,7 +1561,6 @@ Unknown insulation: {}	Neznámá izolace: {}
 Unknown jump style: {}	Neznámý styl přeskoku: {}
 Unknown jumper kind: {}	Neznámý druh propojky: {}
 Unknown jumping wire: {}	Neznámý přeskakující vodič: {}
-Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (one of {})	Neznámý druh položky knihovny: {} (jeden z {})
 Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}

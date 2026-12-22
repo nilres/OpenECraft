@@ -43,8 +43,17 @@ impl App {
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
+    /// The right the user lacks for a command on the open project (roadmap 4.11), as text.
+    pub(super) fn cmd_refusal(&self, cmd: Cmd) -> Option<String> {
+        let layout = matches!(self.active_doc, Pane::LayoutView | Pane::LightingView);
+        missing_right(cmd, layout, self.plugins.rights()).map(openecraft_core::collab::needs)
+    }
+
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
+        if self.cmd_refusal(cmd).is_some() {
+            return false;
+        }
         let has_sel = !self.editor.selection.is_empty();
         let pages = self.session.prj.pages.len();
         let page = self.session.page;
@@ -92,6 +101,7 @@ impl App {
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
+            Cmd::CheckLibraryFiles => !self.view_only() && self.session.saves_per_operation() && !self.session.on_own_file_system(),
             Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -152,6 +162,11 @@ impl App {
             Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
             // The keys reach the page of the main window, as for Enter coordinates.
             Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => {
+                let view = self.panel_ui.view;
+                ((view == crate::panel_ui::View::Front && !self.panel_ui.in_room) || (view == crate::panel_ui::View::Plan && self.panel_ui.in_room)) && !self.closed
+            }
+            Cmd::TextMode => pages > 0 && self.active_doc.is_page() && !self.closed,
             _ => true,
         }
     }
@@ -219,6 +234,8 @@ impl App {
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
             Cmd::KeyboardCursor => self.editor.key_cursor.active(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => self.panel_ui.text_mode(),
+            Cmd::TextMode => self.editor.text_mode,
             Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
@@ -461,6 +478,9 @@ impl App {
             Cmd::ImportSymbols => self.io.open(ctx, Purpose::Symbols),
             Cmd::ImportPageTemplates => self.io.open(ctx, Purpose::PageTemplates),
             Cmd::PrintAll | Cmd::PrintPage => {
+                if !self.may_export(ctx) {
+                    return;
+                }
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
                 let (prj, an) = (&self.session.prj, &self.session.analysis);
@@ -479,6 +499,7 @@ impl App {
             Cmd::Settings => self.settings.open(),
             Cmd::PartsFolders => self.settings.open_at(settings_ui::Node::PartsFolders),
             Cmd::SyncLibrary => self.start_library_sync(ctx, false),
+            Cmd::CheckLibraryFiles => self.check_library_files(ctx),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
             Cmd::VersionHistory => self.help_version(None),
@@ -676,6 +697,15 @@ impl App {
             }
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
             Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
+            Cmd::TextMode if self.active_doc == Pane::LayoutView => {
+                let on = !self.panel_ui.text_mode();
+                if !self.panel_ui.set_text_mode(&self.session.prj, on) {
+                    self.notify(ctx, tr("Text mode works in the front view of an enclosure and in the floor plan of a room"));
+                }
+            }
+            Cmd::TextMode => {
+                self.editor.set_text_mode(!self.editor.text_mode);
+            }
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
@@ -1407,6 +1437,14 @@ impl App {
         }
     }
 
+    /// The tooltip of a command greyed out for a missing right: which one.
+    pub(super) fn refusal_tip(&self, r: egui::Response, cmd: Cmd) -> egui::Response {
+        match self.cmd_refusal(cmd) {
+            Some(why) => r.on_disabled_hover_text(why),
+            None => r,
+        }
+    }
+
     /// A button that runs a command (with its shortcut and tooltip).
     pub(super) fn cmd_button(&mut self, ui: &mut egui::Ui, cmd: Cmd) {
         let def = commands::def(cmd);
@@ -1419,6 +1457,7 @@ impl App {
         };
         let tip = self.cmd_tip(cmd);
         let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
+        let r = self.refusal_tip(r, cmd);
         if r.clicked() {
             let ctx = ui.ctx().clone();
             self.run(&ctx, cmd);
@@ -1543,7 +1582,13 @@ impl App {
                 }
                 // Plain keys only act on the page (and never while typing).
                 let plain = keys.iter().all(crate::shortcuts::Shortcut::page_only);
-                if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active) {
+                // Alt+arrow moves the texts of text mode in small steps.
+                if (self.editor.text_mode || self.panel_ui.text_mode()) && matches!(d.cmd, Cmd::ViewBack | Cmd::ViewForward) {
+                    continue;
+                }
+                // Text mode also in the front view of the panel layout.
+                let layout_text = d.cmd == Cmd::TextMode && self.active_doc == Pane::LayoutView;
+                if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active && !layout_text) {
                     continue;
                 }
                 // The keys a text field edits with stay with it (Alt+Left, Ctrl+Delete).

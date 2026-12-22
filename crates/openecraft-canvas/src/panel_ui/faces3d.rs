@@ -126,9 +126,9 @@ impl Space {
         let background = if ui.visuals().dark_mode { Color32::from_rgb(24, 26, 30) } else { Color32::from_rgb(214, 218, 224) };
         painter.rect_filled(rect, 0.0, background);
         if gpu && !self.gpu.failed() {
-            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity: 1.0, hide_front: false, background, tints: Vec::new() }));
+            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity: 1.0, hide_front: false, background, tints: Vec::new(), highlight: Default::default() }));
         } else {
-            paint(painter, &project(scene, &[], &camera, rect, 1.0, false));
+            paint(painter, &project(scene, &[], &Default::default(), &camera, rect, 1.0, false));
         }
         openecraft_ui::view_cube::axes(painter, rect.left_bottom() + vec2(34.0, -34.0), yaw, pitch, 20.0);
         seen
