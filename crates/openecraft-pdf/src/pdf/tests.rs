@@ -801,3 +801,26 @@ fn comments_on_a_scaled_page_are_read_at_their_place_in_the_drawing() {
     }
     assert_eq!(prj.review.live_comments().filter(|c| c.text == "Once").count(), 1);
 }
+
+#[test]
+fn links_beyond_the_sheet_do_not_reach_the_margin() {
+    let mut prj = openecraft_core::sample::example("star_delta_starter").unwrap();
+    // An A3 drawing in an A4 frame: a part of it, links and all, lies beyond the sheet.
+    let page = 1;
+    prj.pages[page].frame = "A4 landscape".into();
+    prj.pages[page].texts.push(openecraft_core::model::TextItem { id: 99_999, pos: p(350.0, 100.0), text: "https://example.com".into(), size: 5.0, ..Default::default() });
+    let rects = |pdf: &str| -> Vec<Vec<f32>> {
+        let list = pdf.lines().filter(|l| l.starts_with("<< /Type /Page ")).nth(page).unwrap();
+        let refs = &list[list.find("/Annots [").unwrap() + 9..];
+        let objects: Vec<&str> = refs[..refs.find(']').unwrap()].split(" 0 R").map(str::trim).filter(|n| !n.is_empty()).collect();
+        objects.iter().map(|n| numbers(&pdf[pdf.find(&format!("\n{n} 0 obj\n")).unwrap()..], "/Rect")).collect()
+    };
+    let (full, small) = (export(&prj, Options::default()), export(&prj, on(Paper::Legal, 10.0)));
+    let sheet = (297.0 * K, 210.0 * K);
+    assert!(rects(&full).iter().any(|r| r[0] > sheet.0), "a link beyond the sheet");
+    let fit = numbers(page_objects(&small)[page], FIT_KEY);
+    let (left, bottom, right, top) = (fit[1], fit[2], fit[1] + sheet.0 * fit[0], fit[2] + sheet.1 * fit[0]);
+    let kept = rects(&small);
+    assert!(!kept.is_empty() && kept.len() < rects(&full).len());
+    assert!(kept.iter().all(|r| r[0] >= left - 0.02 && r[1] >= bottom - 0.02 && r[2] <= right + 0.02 && r[3] <= top + 0.02), "{kept:?}");
+}

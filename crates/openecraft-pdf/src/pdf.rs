@@ -1076,6 +1076,15 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
     // per page: page, content, bookmark; then the link annotations.
     let n = pages.len();
     let page_obj = |i: usize| 6 + 3 * i;
+    // A link of page `k` on its sheet; scaled, it is cut at the drawing as the drawing itself is.
+    let link_area = |k: usize, r: &[f32; 4]| {
+        if paper.is_none() {
+            return Some(*r);
+        }
+        let (w, h) = (sizes[k].0 * K, sizes[k].1 * K);
+        let cut = [r[0].max(0.0), r[1].max(0.0), r[2].min(w), r[3].min(h)];
+        (cut[0] < cut[2] && cut[1] < cut[3]).then(|| fits[k].rect(cut))
+    };
     let mut next = 6 + 3 * n;
     // Bytes above 127 after the header mark the file as binary (PDF/A).
     let header = if pdfa { "%PDF-1.7\n%\u{e2}\u{e3}\u{cf}\u{d3}\n" } else if layers { "%PDF-1.5\n" } else { "%PDF-1.4\n" };
@@ -1135,6 +1144,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
         });
         for (rect, target, at) in &d.links {
             let Some(target) = place(*target).filter(|t| *t != k) else { continue };
+            let Some(rect) = link_area(k, rect) else { continue };
             // A point of the page in the upper left corner of the window, some room around it.
             let view = match at {
                 Some(at) => {
@@ -1143,7 +1153,6 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
                 }
                 None => "/Fit".to_string(),
             };
-            let rect = fit.rect(*rect);
             let body = format!(
                 "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /Dest [{} 0 R {view}] >>",
                 rect[0], rect[1], rect[2], rect[3], page_obj(target)
@@ -1153,7 +1162,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             next += 1;
         }
         for (rect, url) in &d.urls {
-            let rect = fit.rect(*rect);
+            let Some(rect) = link_area(k, rect) else { continue };
             let body = format!(
                 "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /A << /S /URI /URI ({}) >> >>",
                 rect[0],

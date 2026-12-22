@@ -528,12 +528,16 @@ pub fn read(pdf: &[u8]) -> Result<Vec<Annotation>, String> {
                 }
                 _ => continue,
             };
+            // A number too large for the project file, which could not be opened again.
+            if !rect.iter().all(|v| v.is_finite()) {
+                continue;
+            }
             let line = match a.get("L").map(|l| doc.resolve(l)) {
                 Some(Obj::Array(l)) if l.len() == 4 => {
                     let v: Vec<f64> = l.iter().map(|x| x.num().unwrap_or(0.0)).collect();
                     let (x1, y1) = mm(v[0], v[1]);
                     let (x2, y2) = mm(v[2], v[3]);
-                    Some([x1, y1, x2, y2])
+                    Some([x1, y1, x2, y2]).filter(|l| l.iter().all(|v| v.is_finite()))
                 }
                 _ => None,
             };
