@@ -6,7 +6,9 @@ use openecraft_core::store::{layout, ProjectFolder};
 fn folder(tag: &str) -> Session {
     let dir = std::env::temp_dir().join(format!("openecraft-branches-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
+    let mut plant = demo_project();
+    plant.info.id = Project::new_with_id().info.id;
+    ProjectFolder::create(&dir.join("plant"), &plant).unwrap();
     let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
     let mut s = Session::new(Project::default(), None);
     let loaded = ProjectFolder::open(&manifest).unwrap().load().unwrap();
