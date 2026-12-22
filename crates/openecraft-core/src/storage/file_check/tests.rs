@@ -546,3 +546,46 @@ fn texts_of_digits_are_no_malformed_ids_where_the_kind_has_text_ids() {
     let files = split(&prj).unwrap();
     assert_eq!(run(&files), vec![]);
 }
+
+#[test]
+fn values_the_schema_of_their_kind_does_not_allow_are_named_at_their_line() {
+    let page = json!({
+        "$defs": { "id": { "type": "number", "minimum": 1 } },
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "kind": { "enum": ["Schematic", "Cover"] },
+            "date": { "type": "string", "pattern": "^[0-9]{4}$" },
+            "items": { "type": "array", "items": { "anyOf": [{ "type": "number" }, { "type": "object", "properties": { "x": { "type": "number" } }, "additionalProperties": false }] } },
+        },
+        "patternProperties": { "^n[0-9]$": { "type": "boolean" } },
+    });
+    let schemas: BTreeMap<String, Value> = [("page".to_string(), page)].into();
+    let text = "{\n  \"id\": 0,\n  \"kind\": \"Other\",\n  \"date\": \"20x4\",\n  \"items\": [1, { \"x\": \"a\" }, { \"y\": 2 }, \"t\"],\n  \"n1\": 3\n}\n";
+    let mut files = Files::new();
+    files.insert("pages/7.json".into(), text.as_bytes().to_vec());
+    // A file without a kind and one that does not parse are not matched.
+    files.insert("data/notes.txt".into(), b"x".to_vec());
+    files.insert("pages/8.json".into(), b"{".to_vec());
+    let found = schema_findings(&files, &schemas);
+    let lines: Vec<(usize, &str)> = found.iter().map(|f| (f.line, f.message.as_str())).collect();
+    assert!(found.iter().all(|f| f.file == "pages/7.json" && f.problem == Problem::Schema), "{found:?}");
+    for (line, part) in [(1, "lacks the key \"name\""), (2, "\"/id\" is less than 1"), (3, "\"/kind\" is none of the values"), (4, "\"/date\" does not match"), (5, "\"/items/1/x\" is string"), (5, "has the key \"y\""), (5, "\"/items/3\" is string"), (6, "\"/n1\" is integer")] {
+        assert!(lines.iter().any(|(l, m)| *l == line && m.contains(part)), "{part} at {line}: {lines:?}");
+    }
+    assert_eq!(found.len(), 8, "{lines:?}");
+
+    // Every file of the demo, as a split project, matches the schemas learnt from it.
+    let prj = demo_project();
+    let demo: Files = split(&prj).unwrap();
+    let learnt = crate::storage::schema::values(demo.iter().map(|(n, c)| (n.as_str(), c.as_slice())), &prj).unwrap();
+    assert_eq!(schema_findings(&demo, &learnt), vec![]);
+    // A text where the demo's pages hold a number.
+    let mut broken = demo.clone();
+    let name = first_page(&broken);
+    let mut v = read(&broken, &name);
+    v["id"] = json!("x");
+    write(&mut broken, &name, &v);
+    assert!(schema_findings(&broken, &learnt).iter().any(|f| f.file == name && f.message.contains("\"/id\"")), "{:?}", schema_findings(&broken, &learnt));
+}

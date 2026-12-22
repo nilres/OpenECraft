@@ -557,3 +557,35 @@ fn file_schemas_of_a_project_has_its_own_properties_and_editor_settings() {
     assert!(rows["$defs"]["values"]["properties"].get(&id).is_none());
     assert!(run(&mut s, "file_schemas", json!({})).is_err());
 }
+
+#[test]
+fn every_file_of_the_demo_and_the_examples_matches_the_schema_of_its_kind() {
+    let kinds = schema::values(sample_files().unwrap().iter().map(|(name, content)| (name.as_str(), content.as_slice())), &Project::default()).unwrap();
+    let projects = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        // As a split project and as a project folder, whose library items are files of their own.
+        let split = storage::split(&prj).unwrap();
+        let mut folder = split.clone();
+        library::extract(&mut folder).unwrap();
+        for files in [split, folder] {
+            assert_eq!(file_check::schema_findings(&files, &kinds), vec![], "{}", prj.info.name);
+        }
+    }
+}
+
+#[test]
+fn check_files_names_a_value_the_schema_of_its_kind_does_not_allow() {
+    let dir = demo_folder("files-check-schema");
+    let path = dir.to_str().unwrap();
+    let mut s = session();
+    let page = dir.join("pages").join("3.json");
+    let original = std::fs::read(&page).unwrap();
+    let mut v: Value = serde_json::from_slice(&original).unwrap();
+    v["name"] = json!(["not", "a", "name"]);
+    std::fs::write(&page, storage::canonical(&v).unwrap()).unwrap();
+    let line = String::from_utf8(std::fs::read(&page).unwrap()).unwrap().lines().position(|l| l.contains("\"name\"")).unwrap() + 1;
+    let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+    assert!(findings(&err).iter().any(|f| f["file"] == "pages/3.json" && f["line"] == json!(line) && f["problem"] == "schema" && f["message"].as_str().unwrap().contains("\"/name\"")), "{err}");
+    std::fs::write(&page, original).unwrap();
+    run(&mut s, "check_files", json!({ "path": path })).unwrap();
+}

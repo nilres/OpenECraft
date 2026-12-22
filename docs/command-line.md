@@ -415,8 +415,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   file (`duplicate_id`), references to sections, enclosures, panel items, building levels,
   structure identifier rows, pages and records the files do not have
   (`missing_object`), IDs of a client number without its file in `data/clients/`
-  (`client_without_file`) and records in another file than the one their key or ID
-  names (`wrong_file`). It fails if there are any, with the findings as JSON on the last
+  (`client_without_file`), records in another file than the one their key or ID
+  names (`wrong_file`) and values the schema of their kind of file does not allow, with
+  their place in the file as a JSON pointer (`schema`, the schemas of `file_schemas` with
+  the project's own property definitions). It fails if there are any, with the findings as JSON on the last
   line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
   project of this version; a manifest or an index that does not parse is named before
   its version is read. The parts and symbols of a project folder's library are only
@@ -429,8 +431,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   in the form of their source (`data/import_sources/`, `source_data`), nor where a kind
   of object has IDs that are texts (checks, rules). A finding has no column: in a file
   written on one line all findings are at line 1, and the same finding twice on a line
-  is named once. Checking the files against their schemas and a pre-commit
-  hook come later. `file_schemas` writes a JSON Schema (draft 2020-12) for each kind of
+  is named once. A pre-commit hook comes later. `file_schemas` writes a JSON Schema (draft 2020-12) for each kind of
   file into a folder (`--path`), `<kind>.schema.json`: the frame of the file (the one key
   of a map file, the ID keys of a group file, the envelope of a library item) around the
   record, learnt from the demo and every example project; an editor checks and completes a

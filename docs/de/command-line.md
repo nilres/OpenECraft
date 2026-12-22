@@ -461,8 +461,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   geschriebener Datensatzschlüssel (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
   Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
   (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
-  (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
-  Schlüssel oder ihre ID nennt (`wrong_file`). Es schlägt fehl, wenn es welche gibt,
+  (`client_without_file`), Datensätze in einer anderen Datei als der, die ihr
+  Schlüssel oder ihre ID nennt (`wrong_file`), und Werte, die das Schema ihrer Dateiart
+  nicht erlaubt, mit ihrer Stelle in der Datei als JSON Pointer (`schema`, die Schemas von
+  `file_schemas` mit den eigenen Eigenschaftsdefinitionen des Projekts). Es schlägt fehl, wenn es welche gibt,
   mit den Befunden als JSON in der letzten Zeile (`file`, `line`, `problem`,
   `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
   Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
@@ -476,8 +478,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
   `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
   Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
-  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
-  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später. `file_schemas` schreibt
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Ein Pre-Commit-Hook folgt später. `file_schemas` schreibt
   ein JSON Schema (Entwurf 2020-12) für jede Art von Datei in einen Ordner (`--path`),
   `<kind>.schema.json`: den Rahmen der Datei (der eine Schlüssel einer Map-Datei, die
   ID-Schlüssel einer Gruppendatei, die Hülle eines Bibliothekselements) um den Datensatz,

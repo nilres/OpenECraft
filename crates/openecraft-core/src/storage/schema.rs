@@ -111,6 +111,11 @@ pub fn files_of(prj: &Project) -> Result<Vec<(String, Vec<u8>)>, String> {
 /// [`files_of`] gives them; files without a kind are skipped), with the property definitions of
 /// `defs` (built-in and its own), as the text of its file.
 pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &Project) -> Result<BTreeMap<String, String>, String> {
+    values(files, defs)?.into_iter().map(|(kind, schema)| Ok((kind, serde_json::to_string_pretty(&schema).map_err(|e| e.to_string())? + "\n"))).collect()
+}
+
+/// The schemas of [`schemas`] as values, as `file_check::schema_findings` matches files against them.
+pub fn values<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &Project) -> Result<BTreeMap<String, Value>, String> {
     let mut shapes: BTreeMap<String, Shape> = kinds().into_iter().map(|kind| (kind, Shape::default())).collect();
     for (name, content) in files {
         let Some(kind) = kind_of(name) else { continue };
@@ -124,7 +129,7 @@ pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &
             (Frame::Envelope(_), _) => shape.add(value.get("item").unwrap_or(&Value::Null)),
         }
     }
-    shapes.into_iter().map(|(kind, shape)| Ok((kind.clone(), serde_json::to_string_pretty(&schema(&kind, shape, defs)).map_err(|e| e.to_string())? + "\n"))).collect()
+    Ok(shapes.into_iter().map(|(kind, shape)| (kind.clone(), schema(&kind, shape, defs))).collect())
 }
 
 /// How a file of a kind holds its record.

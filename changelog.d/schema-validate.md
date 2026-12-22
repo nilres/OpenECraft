@@ -1,0 +1,1 @@
+- **Files checked against their schemas:** `check_files` matches every file of a project folder or split project against the JSON Schema of its kind and names a value of the wrong type, a missing or unknown key or a value outside its choices with its file, line and place in the file (`schema`). The validation scripts of the agent skill set check this too.
