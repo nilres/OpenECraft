@@ -96,3 +96,25 @@ fn a_core_the_cable_lacks_gets_no_row() {
     sync(&mut prj);
     assert_eq!(prj.cables[0].core_rows.iter().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["1"]);
 }
+
+/// Plan 2.29, PR 3: the cable and core of a connection are those of the row that carries it, a wire's when no row does.
+#[test]
+fn the_connections_read_the_core_of_the_row_that_carries_them() {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    sync(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let drawn = crate::netlist::connections_of(&prj, &nl, &open, |_| true);
+    let free = drawn.iter().find(|c| c.core.is_empty()).unwrap().key;
+    prj.cables[0].core_row_mut("3", || 99).unwrap().connection = Some(free);
+    let cores = |prj: &Project| -> Vec<(String, String)> {
+        let mut v: Vec<_> = crate::netlist::connections(prj, &nl, &open).into_iter().map(|c| (c.cable, c.core)).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(cores(&prj), [("-W1".to_string(), "1".to_string()), ("-W1".into(), "3".into())]);
+    // A row of a designation the cable lacks is not read.
+    prj.cables[0].cores = "1 2".into();
+    assert_eq!(cores(&prj), [(String::new(), String::new()), ("-W1".into(), "1".into())]);
+}

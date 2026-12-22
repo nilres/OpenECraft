@@ -564,6 +564,20 @@ fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
     }
 }
 
+/// Plan 2.29, PR 3: on every sample the connections read from the core rows are those read from the wires.
+#[test]
+fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
+    let mut carried = 0;
+    for (key, mut prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        openecraft_core::line::sync(&mut prj);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let wires = openecraft_core::netlist::connections_of(&prj, &nl, &open, |_| true);
+        assert_eq!(openecraft_core::netlist::connections(&prj, &nl, &open), wires, "{key}");
+        carried += openecraft_core::model::line::carried(&prj.cables).len();
+    }
+    assert!(carried > 0);
+}
+
 #[test]
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();

@@ -153,5 +153,21 @@ impl Cable {
     }
 }
 
+/// The cable tag and core name of each connection a core row carries (plan 2.29, PR 3): what
+/// the cores of the connections are read from. Rows of designations the cable lacks are left
+/// out; of a connection carried by two cores (a finding of `cable_cores`) the first counts.
+pub fn carried(cables: &[Cable]) -> std::collections::HashMap<ConnectionKey, (&str, &str)> {
+    let mut out = std::collections::HashMap::new();
+    for c in cables {
+        let names = c.core_list();
+        for r in c.core_rows.iter().filter(|r| names.contains(&r.name)) {
+            if let Some(key) = r.connection {
+                out.entry(key).or_insert((c.tag.as_str(), r.name.as_str()));
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests;
