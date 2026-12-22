@@ -375,3 +375,24 @@ fn a_planning_object_from_a_segment_definition_gets_its_values_and_nested_childr
     assert_eq!(segment(&prj, plain).unwrap().definition, "segment");
     assert_eq!(definitions(&prj).len(), 4 + PlanningKind::ALL.len());
 }
+
+#[test]
+fn a_part_cleared_in_the_planning_leaves_no_blank_part_reference() {
+    let (mut prj, seg) = refined();
+    let data = prj.devices.get_mut("=A9-M60").unwrap();
+    data.parts = vec![crate::model::PartRef { number: "PLAN.M60".into(), ..Default::default() }];
+    data.part.clear();
+    segment_mut(&mut prj, seg).unwrap().devices[0].part.clear();
+    assert_eq!(apply_refinement_update(&mut prj, seg, 0), Ok((1, 0)));
+    assert!(prj.devices.get("=A9-M60").unwrap().parts.is_empty(), "no part reference without a number");
+    assert!(refinement_diff(&prj, seg, 0).is_empty());
+}
+
+#[test]
+fn a_template_with_an_object_of_a_definition_needs_the_newest_format() {
+    let mut prj = demo_project();
+    assert!(!prj.preplanning.holds_newest());
+    let d = PlannedDevice { definition: "segment.3".into(), ..device("-M1", 1.0) };
+    prj.preplanning.templates.push(SegmentTemplate { name: "Pumps".into(), devices: vec![d], ..Default::default() });
+    assert!(prj.preplanning.holds_newest(), "0.1.7 would drop the key of the definition");
+}

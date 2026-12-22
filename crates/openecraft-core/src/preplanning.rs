@@ -371,6 +371,14 @@ fn set_device_value(prj: &mut Project, tag: &str, property: &str, value: &str) {
     let data = prj.devices.entry(tag.to_string()).or_default();
     match property {
         "description" => data.description = value.to_string(),
+        // A part cleared in the planning leaves no part reference without a number.
+        _ if value.is_empty() => {
+            if data.parts.is_empty() {
+                data.part.clear();
+            } else {
+                data.parts.remove(0);
+            }
+        }
         _ => match data.parts.first_mut() {
             Some(p) => p.number = value.to_string(),
             None if data.part.is_empty() => data.parts.push(crate::model::PartRef { number: value.to_string(), ..Default::default() }),

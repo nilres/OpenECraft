@@ -36,11 +36,13 @@ impl Preplanning {
         self.segments.iter().any(|s| s.level != 0 || !s.sort_key.is_empty() || s.devices.iter().any(planned))
     }
 
-    /// Whether it holds segment definitions, an object made from one or a `refines` link with its
+    /// Whether it holds segment definitions, an object made from one (also in a template) or a `refines` link with its
     /// transfer, macro or hashes: the builds of 2026.12.20 (0.1.7) would drop them on a save.
     pub fn holds_newest(&self) -> bool {
         let planned = |d: &PlannedDevice| !d.definition.is_empty() || d.transfer != 0 || !d.macro_key.is_empty() || !d.hash.is_empty();
-        !self.definitions.is_empty() || self.segments.iter().any(|s| !s.definition.is_empty() || s.devices.iter().any(planned))
+        !self.definitions.is_empty()
+            || self.templates.iter().any(|t| t.devices.iter().any(planned))
+            || self.segments.iter().any(|s| !s.definition.is_empty() || s.devices.iter().any(planned))
     }
 }
 
