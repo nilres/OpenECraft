@@ -778,11 +778,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   before the journal segment goes; a history that cannot be written keeps the journal segment. The first line of a
   segment is its header: the segments of the same client it follows, those with lines no other segment follows
   (one, several after a merge of branches), each with the length of its whole lines then and their BLAKE3 hash, so
-  a segment may grow after another followed it and the segments form a graph, as commits do. `history::check`
+  a segment may grow after another followed it and the segments form a graph, as commits do. `journal_history::check`
   names a followed segment that is missing or changed (also by converted line ends), a header or a line that
-  cannot be read; `history::ordered` rebuilds the order of the lines of all clients (a segment after the lines it
+  cannot be read; `journal_history::ordered` rebuilds the order of the lines of all clients (a segment after the lines it
   saw of those it follows, others by their numbers). A run of the command line keeps the steps it wrote in one
-  segment per client, day and branch of git (`cli-<branch>`, `history::run_session`, the branch read from
+  segment per client, day and branch of git (`cli-<branch>`, `journal_history::run_session`, the branch read from
   `.git/HEAD`), numbered after the journal and that segment, and records the number as folded when no journal
   line waits. Limits: the newest segment of a branch is covered by the chain only once a later one follows it; a
   new segment reads the headers of all segments of its client; library revisions are no entries of their own yet,

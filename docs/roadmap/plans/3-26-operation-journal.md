@@ -161,13 +161,13 @@ The header (the first line) names each followed segment with the length of its w
 hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
 segment of the day, a session's segment that a second program's segment followed), and its later lines count as
 concurrent with the follower. A new segment follows the segments of its client with lines no other segment
-follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+follows. The order is rebuilt from that graph and the numbers (`journal_history::ordered`): one writer numbers all
 clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
 it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
 has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
 from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
 the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
-are left to 3.15 (`history::check` and `history::read` are there for it).
+are left to 3.15 (`journal_history::check` and `journal_history::read` are there for it).
 
 ### Other front ends
 
