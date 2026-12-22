@@ -278,6 +278,8 @@ ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les 
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Outre le point d'interruption à flèche ouverte, la bibliothèque en a un compact (*Point d'interruption, compact*, `intr_compact`) : une tige courte avec une petite flèche pleine et son nom à côté de la pointe, pour les schémas de distribution denses. Il se comporte en tout comme l'autre : la direction, les chaînes et les renvois viennent de sa fonction, non de son dessin, et remplacer l'un par l'autre les conserve.
+
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
 renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant
 (flèche à gauche ou vers le haut) qu'aux points sortants de la page précédente : un `+24V`

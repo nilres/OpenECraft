@@ -276,6 +276,8 @@ los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un 
 conmutado en ambas. Comandos:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Además del punto de interrupción con flecha abierta, la biblioteca tiene uno compacto (*Punto de interrupción, compacto*, `intr_compact`): un vástago corto con una pequeña flecha rellena y su nombre junto a la punta, para esquemas de distribución densos. Se comporta en todo como el otro: la dirección, las cadenas y las referencias cruzadas vienen de su función, no de su dibujo, y sustituir uno por otro las conserva.
+
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
 un punto entrante (flecha a la izquierda o hacia arriba) solo a los puntos salientes de

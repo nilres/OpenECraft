@@ -244,6 +244,8 @@ if there are any) and the cross references of the contacts below it in their col
 changeover contact in both. Commands:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Besides the interruption point with its open arrow the library has a compact one (*Interruption point, compact*, `intr_compact`): a short stem with a small filled arrow and its name beside the tip, for dense distribution drawings. It behaves as the other in every way: direction, chains and cross references come from its function, not from its drawing, and replacing one by the other keeps them.
+
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow
 left or up) only to the outgoing points of the previous such page, so that a `+24V`

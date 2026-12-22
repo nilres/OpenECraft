@@ -3198,3 +3198,25 @@ fn a_symbol_copied_into_the_project_keeps_what_its_functions_are() {
     // The simulation still switches -K1 with the copy.
     assert_eq!(issues(&after), issues(&prj));
 }
+
+/// Issue #745: the compact interruption point is an interruption point like the classic one: they
+/// pair by name across pages, and replacing one by the other keeps the pair.
+#[test]
+fn the_compact_interruption_point_pairs_with_the_classic_one() {
+    let mut s = crate::builtin::testing::new_session();
+    let prj = s.project_mut().unwrap();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "", openecraft_core::model::PageKind::Schematic));
+    let def = openecraft_core::symbols::library().iter().find(|d| d.key == "intr_compact").unwrap();
+    assert_eq!((def.func, def.name), (openecraft_core::symbols::Func::Interruption, "Interruption point, compact"));
+    // Outgoing with its arrow down, incoming with its arrow up.
+    let place = |s: &mut crate::builtin::testing::Session, page: &str, symbol: &str, rotation: i32| {
+        run(s, "place_symbol", json!({ "page": page, "symbol": symbol, "label": "L1", "x": 40, "y": 40, "rotation": rotation })).unwrap()["id"].as_u64().unwrap()
+    };
+    let out = place(&mut s, "1", "intr_compact", 0);
+    let inc = place(&mut s, "2", "intr", 180);
+    let refs = |s: &mut crate::builtin::testing::Session, id: u64| run(s, "list_cross_references", json!({ "id": id })).unwrap()[0]["references"].as_array().unwrap().iter().map(|r| r["id"].as_u64()).collect::<Vec<_>>();
+    assert_eq!((refs(&mut s, out), refs(&mut s, inc)), (vec![Some(inc)], vec![Some(out)]));
+    run(&mut s, "update_symbol", json!({ "page": "2", "id": inc, "symbol": "intr_compact" })).unwrap();
+    assert_eq!(refs(&mut s, out), vec![Some(inc)]);
+}
