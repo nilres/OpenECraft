@@ -153,6 +153,8 @@ fn the_ids_of_the_project_and_of_its_branches_never_meet() {
         for id in &ids {
             assert_eq!(main.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id == *id).count(), usize::from(*id != lost), "client {client}: {id}");
         }
+        // What the other program has not saved is in no file of the project: its ids are not known here.
+        ids.remove(&lost);
         let next = main.new_id();
         let mut head = branches.open("c").unwrap().branch.head(&main).unwrap();
         assert!(!ids.contains(&next) && next != head.new_id());
