@@ -19,6 +19,11 @@ fn all(conflicts: &[Conflict], side: Side) -> BTreeMap<String, Side> {
     conflicts.iter().map(|c| (c.file.clone(), side)).collect()
 }
 
+/// The first symbol of page 1 that has a tag.
+fn tagged(p: &Project) -> usize {
+    p.pages[1].symbols.iter().position(|s| !s.tag.is_empty()).unwrap()
+}
+
 /// A page with a symbol and a drawn shape, whose devices are on no other page.
 fn drawn_page(p: &Project) -> usize {
     let tags = |i: usize| p.pages[i].symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect::<BTreeSet<_>>();
@@ -125,17 +130,18 @@ fn the_ids_of_the_project_and_of_its_branches_never_meet() {
         let mut other = main.clone();
         branches.create("a", &mut main).unwrap();
         branches.create("c", &mut other).unwrap();
-        let mut ids = BTreeSet::from([add(&mut main, 0, "+X-K901"), add(&mut other, 0, "+X-K902")]);
+        let lost = add(&mut other, 0, "-K902");
+        let mut ids = BTreeSet::from([add(&mut main, 0, "-K901"), lost]);
         for (n, name) in ["a", "c"].into_iter().enumerate() {
             let mut stored = branches.open(name).unwrap();
             let mut head = stored.branch.head(&main).unwrap();
             assert_eq!(head.client, client);
-            ids.insert(add(&mut head, 0, &format!("+X-K91{n}")));
+            ids.insert(add(&mut head, 0, &format!("-K91{n}")));
             stored.write(&head).unwrap();
             // Again after it was read back.
             let mut stored = branches.open(name).unwrap();
             let mut head = stored.branch.head(&main).unwrap();
-            ids.insert(add(&mut head, 1, &format!("+X-K92{n}")));
+            ids.insert(add(&mut head, 1, &format!("-K92{n}")));
             stored.write(&head).unwrap();
         }
         assert_eq!(ids.len(), 6, "client {client}: {ids:?}");
@@ -145,7 +151,7 @@ fn the_ids_of_the_project_and_of_its_branches_never_meet() {
             assert_eq!(main.client, client, "the merged project goes on as the working copy it was");
         }
         for id in &ids {
-            assert_eq!(main.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id == *id).count(), usize::from(*id != *ids.iter().nth(1).unwrap()), "client {client}: {id}");
+            assert_eq!(main.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id == *id).count(), usize::from(*id != lost), "client {client}: {id}");
         }
         let next = main.new_id();
         let mut head = branches.open("c").unwrap().branch.head(&main).unwrap();
@@ -168,16 +174,17 @@ fn a_device_of_the_same_name_on_both_sides_refuses_the_merge() {
 #[test]
 fn a_device_renamed_on_one_side_and_edited_on_the_other_is_both() {
     let (mut main, b) = branched(|p| {
-        let tag = p.pages[1].symbols[0].tag.clone();
-        crate::ops::rename_device(p, &tag, "+X-K950");
+        let tag = p.pages[1].symbols[tagged(p)].tag.clone();
+        crate::ops::rename_device(p, &tag, "-K950");
         p.sync_device_ids();
     });
-    let id = main.pages[1].symbols[0].id;
-    main.pages[1].symbols[0].pos.x += 10.0;
-    let x = main.pages[1].symbols[0].pos.x;
+    let at = tagged(&main);
+    let id = main.pages[1].symbols[at].id;
+    main.pages[1].symbols[at].pos.x += 10.0;
+    let x = main.pages[1].symbols[at].pos.x;
     let merged = b.merge(&main, &BTreeMap::new()).unwrap();
     let s = merged.pages[1].symbols.iter().find(|s| s.id == id).unwrap();
-    assert_eq!((s.tag.as_str(), s.pos.x), ("+X-K950", x));
+    assert_eq!((s.tag.as_str(), s.pos.x), ("-K950", x));
 }
 
 #[test]
