@@ -1,0 +1,96 @@
+{
+  "id": "ef6d883b2e6eba23809efd92208083e9",
+  "name": "Cam profile switch NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "camprof_no",
+  "item": {
+    "name": "Cam profile switch NO",
+    "key": "camprof_no",
+    "library": "",
+    "letter": "B",
+    "class": "sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 1.5,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -7.2, "y": -1.5000001},
+            {"x": -7.176148, "y": -1.6811733},
+            {"x": -7.106218, "y": -1.85},
+            {"x": -6.9949746, "y": -1.9949747},
+            {"x": -6.85, "y": -2.1062179},
+            {"x": -6.6811733, "y": -2.1761482},
+            {"x": -6.5, "y": -2.2},
+            {"x": -6.3188267, "y": -2.176148},
+            {"x": -6.15, "y": -2.1062179},
+            {"x": -6.0050254, "y": -1.9949749},
+            {"x": -5.893782, "y": -1.8500001},
+            {"x": -5.823852, "y": -1.6811734},
+            {"x": -5.8, "y": -1.4999999}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Sensor"
+  }
+}

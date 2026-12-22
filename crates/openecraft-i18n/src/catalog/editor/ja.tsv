@@ -295,7 +295,6 @@ At the origin	原点に
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	受電点: Ik3 max {} kA、Ik1 min {} kA
 At the top level	最上位
 Attach an enclosure here	ここに筐体を連結
-Author	作成者
 Auto-connect	自動接続
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	自動接続はその分岐に向き合う空き接続点を見つけられませんでした：不足している接続線をここまで描くか、空き接続点と一直線上に置いてください
 Auto-connect selection	選択範囲を自動接続
@@ -420,7 +419,6 @@ Changes the page order; the name stays	ページの順序を変更します。�
 Changes the tag of all functions of this device	このデバイスのすべての機能のタグを変更します
 Chat with an AI model of your choice that reads the project and changes it with your approval	プロジェクトを読み取り、承認を得て変更する、選択した AI モデルとチャット
 Chats	チャット
-Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
 Check again	再チェック
 Check all	すべて選択
@@ -459,6 +457,7 @@ Choose file…	ファイルを選択…
 Choose image…	画像を選択…
 Choose pages	ページを選択
 Choose the building.	建物を選択してください。
+Choose the symbol to draw instead	代わりに描くシンボルを選択してください
 Chooses the pages whose structure starts with this	構造がこれで始まるページを選択します
 Circle	円
 Circuits of a generic manifold	汎用ヘッダーの回路数
@@ -600,7 +599,6 @@ Connectors	コネクター
 Connects free connection points of the selected symbols with facing ones	選択したシンボルの空き接続ポイントを、向かい合う接続ポイントと接続します
 Connects to the project server and shows its projects, without the project of the last session	プロジェクトサーバーに接続してプロジェクトを表示します。前回のセッションのプロジェクトは開きません
 Consecutive addresses from the start byte, in schematic order	開始バイトからの連続アドレス (回路図の順序)
-Contact image	接点イメージ
 Contact image of coils and overload relays	コイルと熱動形過負荷継電器の接点イメージ
 Contact image placed by hand	手動で配置した接点イメージ
 Contacts with connection points	接続ポイント付きの接点
@@ -766,7 +764,6 @@ Deselect	選択解除
 Designation side	名称の側
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
 Destination: each end shows the connection point at the other end	接続先表示: 各端部に反対側の接続ポイントを表示
-Device box	機器ボックス
 Device description (GSDML, ESI)	デバイス記述 (GSDML、ESI)
 Device descriptions	デバイス記述
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET (GSDML) および EtherCAT (ESI) デバイスのデバイス記述
@@ -990,7 +987,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、P
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
 Explain this message of the project check on page {} and how to fix it: {}	ページ {} のプロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
-Export	エクスポート
 Export AutomationML…	AutomationML をエクスポート…
 Export CSV	CSV をエクスポート
 Export CSV…	CSV をエクスポート…
@@ -1133,7 +1129,6 @@ Further project settings	その他のプロジェクト設定
 Gap	間隔
 Gap between devices	デバイス間の間隔
 Gather windows	ウィンドウを集める
-Generate	生成
 Generate all	すべて生成
 Generate pages	ページを生成
 Generate pages from page macros by options and rules	オプションとルールに基づいてページマクロからページを生成
@@ -1398,7 +1393,6 @@ Keys and gestures	キーとジェスチャー
 Keys of the 3D view	3D ビューのキー
 Keywords: {}	キーワード: {}
 LM Studio (on this computer)	LM Studio (このコンピューター上)
-Label	ラベル
 Label (grey)	ラベル (グレー)
 Label field	ラベルフィールド
 Labeling scheme	ラベリングスキーム
@@ -1498,7 +1492,6 @@ Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
 Looking for updates…	更新を確認しています…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
-Loop	ループ
 Lower edge	下端
 Lowered	下げた
 Lowest fault current	最小故障電流
@@ -1557,8 +1550,6 @@ Measures against common cause failure (at least 65 points)	共通原因故障に
 Median illuminance outside	屋外の中央値照度
 Merge a symbol library file	シンボルライブラリファイルをマージ
 Merged with the parts already known: {}	既知の部品と統合: {}
-Message	メッセージ
-Messages	メッセージ
 Messages ({})	メッセージ ({})
 Messages of this session	このセッションのメッセージ
 Middle	中央
@@ -1826,7 +1817,6 @@ Number wires	電線に番号を付ける
 Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
 Numeric	数値
-Object	オブジェクト
 Observer	観測者
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
@@ -1921,7 +1911,7 @@ Opens	開き方
 Opens its properties (in the 3D view: turns the view to it)	プロパティを開く（3Dビューでは：ビューをそこへ向ける）
 Opens the downloaded disk image: drag OpenECraft into Applications	ダウンロードしたディスクイメージを開きます：OpenECraft を「アプリケーション」にドラッグしてください
 Opens the page of the release	リリースのページを開きます
-Opens the pages for printing in the browser with its print dialog	ブラウザーの印刷ダイアログでページを印刷用に開きます
+Opens the print dialog of the system with the pages; in the browser, the browser's	印刷ダイアログでページを印刷用に開きます
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます
 Open…	開く…
 Operate	操作
@@ -1946,7 +1936,6 @@ Outer walls	外壁
 Outgoing point	出力点
 Outlets	コンセント
 Outlets, switches, heating	コンセント、スイッチ、暖房
-Outline	輪郭
 Outlines	輪郭
 Output bytes	出力バイト
 Output failed: {}	出力に失敗しました: {}
@@ -2156,7 +2145,6 @@ Print all pages…	すべてのページを印刷…
 Print current page…	現在のページを印刷…
 Printed	印刷済み
 Printing and export	印刷とエクスポート
-Printing failed: {}	印刷に失敗しました: {}
 Priority	優先度
 Production	製造
 Production wire list and bill of materials	製造用電線リストと部品表
@@ -2250,7 +2238,6 @@ Region	領域
 Rejected and closed ones too	却下済みとクローズ済みも表示
 Relative column width	相対列幅
 Relative to the project folder where the file lies in it or beside it	ファイルがプロジェクトフォルダー内または隣にある場合は、プロジェクトフォルダーからの相対パス
-Release	リリース
 Release all	すべて解除
 Release page	リリースページ
 Release route	ルートの固定を解除
@@ -3642,6 +3629,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} / {} 本の電線
 {} of {} wires assigned to cores of {}	{} / {} 本の電線を {} の心線に割り当てました
 {} of {} wires numbered	{} / {} 本の電線に番号を付けました
+{} on generated pages were left as they are	生成されるページ上の {} 個は変更されませんでした
 {} on released pages were left as they are	リリース済みページ上の {} 個は変更されませんでした
 {} on {}	{} ({})
 {} options switched	{} 個のオプションを切り替えました

@@ -1,0 +1,120 @@
+{
+  "id": "1319498e5af476473917cf3ed25f3ad9",
+  "name": "Heating element three-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "heater3",
+  "item": {
+    "name": "Heating element three-phase",
+    "key": "heater3",
+    "library": "",
+    "letter": "E",
+    "class": "heater",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 35, "y": 0},
+            {"x": 35, "y": 10},
+            {"x": -3, "y": 10}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 3, "y": 10},
+          "b": {"x": 9, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 11, "y": 10},
+          "b": {"x": 17, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 19, "y": 10},
+          "b": {"x": 25, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 32, "y": -4},
+          "b": {"x": 32, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "L2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "L3"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 32, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Heater"
+  }
+}

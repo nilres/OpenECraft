@@ -136,7 +136,7 @@ pub fn device_loss(prj: &Project, tag: &str) -> Option<f32> {
     let data = prj.devices.get(tag)?;
     let mut sum = None;
     for r in &data.parts {
-        if let Some(l) = part_by_number(prj, &r.number).and_then(climate::power_loss) {
+        if let Some(l) = part_by_number(prj, &r.number).and_then(|p| climate::power_loss(&p)) {
             *sum.get_or_insert(0.0) += l * r.quantity() as f32;
         }
     }
@@ -244,7 +244,7 @@ pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<D
         .map(|i| {
             let y = i.y + i.h / 2.0;
             let temperature = [0.2, 0.5, 0.8].into_iter().map(|f| map.air(p(i.x + i.w * f, y), i.id)).fold(f32::NEG_INFINITY, f32::max);
-            let limit = part_by_number(prj, &i.part).and_then(temperature_limit).or(default);
+            let limit = part_by_number(prj, &i.part).and_then(|p| temperature_limit(&p)).or(default);
             DeviceTemperature { id: i.id, tag: i.tag.clone(), temperature, limit, loss: device_loss(prj, &i.tag) }
         })
         .collect()

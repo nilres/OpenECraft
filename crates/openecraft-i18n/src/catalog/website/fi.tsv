@@ -1,103 +1,281 @@
 # English<TAB>Suomi – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+-K1 picks up and closes its contact 13/14, which lies in parallel to the start button.	-K1 vetää ja sulkee koskettimensa 13/14, joka on rinnan käynnistyspainikkeen kanssa.
+10 and 20 times the rated current	10- ja 20-kertaisen nimellisvirran välillä
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 kieltä, vaihdettavissa kesken työn: valikot, luodut raportit ja tarkistusten ilmoitukset vaihtuvat heti.
 2009, one letter	2009, yksi kirjain
 2009, two letters	2009, kaksi kirjainta
+2019	2019
+3 and 5 times the rated current	3- ja 5-kertaisen nimellisvirran välillä
+300/300 V, 300/500 V, 450/750 V	300/300 V, 300/500 V, 450/750 V
 3D models	3D-mallit
+5 and 10 times the rated current	5- ja 10-kertaisen nimellisvirran välillä
+5/2 directional valves, solenoid operated, spring return	5/2-suuntaventtiilit, sähkömagneettisesti ohjattavat, jousipalautteiset
+A DWG or DXF drawing as a PDF anyone can open and print.	DWG- tai DXF-piirustus PDF-tiedostona, jonka kuka tahansa voi avata ja tulostaa.
+A DXF or DWG drawing as an SVG picture for websites and documents.	DXF- tai DWG-piirustus SVG-kuvana verkkosivuille ja dokumentteihin.
+A board designed in KiCad comes in as a device: OpenECraft reads its netlist and gives the device the connectors of the board as connection points.	KiCadissa suunniteltu piirilevy tuodaan laitteena: OpenECraft lukee sen kytkentäluettelon ja antaa laitteelle piirilevyn liittimet liitäntäpisteiksi.
+A circuit of OpenECraft goes to KiCad as a netlist, for a board made from it.	OpenECraftin piiri viedään KiCadiin kytkentäluettelona piirilevyn suunnittelua varten.
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Napsautus tilassa sijoittaa ne lähimmälle seinälle asennuskorkeuteensa tai kattoon, piirrettyinä IEC 60617-11:n mukaisilla asennuskaavioiden symboleilla.
 A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Kirjaintunnuksessa on enintään kolme kirjainta: pääluokka, alaluokka ja sen alla oleva luokka, kuten B, BG ja BGB asentokytkimelle. Tunnus voi käyttää tasoa, joka on riittävän tarkka.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Komentorivi, MCP-palvelin tekoälyagenteille ja millä tahansa kielellä tehdyt laajennukset lisäävät tarkistuksia, raportteja, vientejä ja komentoja.
 A community project for many years	Yhteisöprojekti jo vuosien ajan
+A connection point follows after a colon: -Q1:13 is terminal 13 of -Q1.	Liitäntäpiste tulee kaksoispisteen jälkeen: -Q1:13 on laitteen -Q1 liitin 13.
+A contactor has a rated current for each category: its AC-3 current is lower than its AC-1 current, and for a motor the AC-3 current counts.	Kontaktorilla on nimellisvirta jokaiselle käyttöluokalle: sen AC-3-virta on pienempi kuin AC-1-virta, ja moottorille ratkaisee AC-3-virta.
+A contactor or a contact is rated for the kind of load it switches. IEC 60947 names these kinds as utilisation categories: AC for alternating, DC for direct current, and a number for the load.	Kontaktori tai kosketin mitoitetaan sen kytkemän kuormatyypin mukaan. IEC 60947 nimeää nämä tyypit käyttöluokiksi: AC vaihtovirralle, DC tasavirralle ja numero kuormalle.
+A contactor that switches a motor is -Q, not -K as in schematics after the older IEC 61346-2 and DIN 40719: -K is left for relays that process signals.	Moottoria kytkevä kontaktori on -Q, ei -K kuten vanhempien IEC 61346-2- ja DIN 40719 -standardien mukaisissa piirikaavioissa: -K on varattu signaaleja käsitteleville releille.
+A direct on line (DOL) motor starter explained: motor protection switch, contactor and PLC control, with the power and the control circuit as a schematic.	Moottorin suorakäynnistys (DOL) selitettynä: moottorinsuojakatkaisija, kontaktori ja PLC-ohjaus sekä pää- ja ohjausvirtapiiri piirikaaviona.
+A drawing in the other of the two CAD formats.	Piirustus kahdesta CAD-muodosta toisessa.
+A ferrule is crimped with a tool for its cross-section, and its length follows the depth of the terminal.	Pääteholkki puristetaan sen poikkipinta-alalle tarkoitetulla työkalulla, ja sen pituus valitaan riviliittimen syvyyden mukaan.
+A fine-stranded wire gets a ferrule at its end before it goes into a terminal. The colour of the insulating collar shows the cross-section it is made for.	Hienosäikeisen johtimen päähän laitetaan pääteholkki ennen sen kytkemistä riviliittimeen. Eristekauluksen väri kertoo, mille poikkipinta-alalle holkki on tarkoitettu.
+A free alternative to SOLIDWORKS Electrical – OpenECraft	Ilmainen vaihtoehto SOLIDWORKS Electricalille – OpenECraft
 A free, open source alternative to AutoCAD Electrical	Ilmainen avoimen lähdekoodin vaihtoehto AutoCAD Electricalille
 A free, open source alternative to EPLAN Electric P8	Ilmainen avoimen lähdekoodin vaihtoehto EPLAN Electric P8:lle
+A free, open source alternative to ProfiCAD	Ilmainen avoimen lähdekoodin vaihtoehto ProfiCADille
+A free, open source alternative to ProfiCAD – OpenECraft	Ilmainen avoimen lähdekoodin vaihtoehto ProfiCADille – OpenECraft
 A free, open source alternative to SEE Electrical	Ilmainen avoimen lähdekoodin vaihtoehto SEE Electricalille
+A free, open source alternative to SOLIDWORKS Electrical	Ilmainen avoimen lähdekoodin vaihtoehto SOLIDWORKS Electricalille
 A free, open source alternative to WSCAD	Ilmainen avoimen lähdekoodin vaihtoehto WSCADille
+A frequency converter starts a motor softly and sets its speed. In the example it feeds a pump behind a three-pole circuit breaker, and a PLC gives it the run command.	Taajuusmuuttaja käynnistää moottorin pehmeästi ja säätää sen pyörimisnopeuden. Esimerkissä se syöttää pumppua kolminapaisen johdonsuojakatkaisijan takaa, ja PLC antaa sille käyntiluvan.
+A harmonised cable carries its type in its name: H07V-K is a single-core wire with PVC insulation and a fine-stranded conductor for 450/750 V. The code of HD 361 reads from left to right.	Harmonisoitu kaapeli kertoo tyyppinsä nimessään: H07V-K on PVC-eristeinen hienosäikeinen yksijohdin 450/750 V:lle. HD 361 -tunnus luetaan vasemmalta oikealle.
 A link that opens this example at this place. Your changes are not part of it.	Linkki, joka avaa tämän esimerkin tästä kohdasta. Tekemäsi muutokset eivät sisälly siihen.
 A look inside	Kurkistus sisään
+A miniature circuit breaker has two releases: a thermal one for overload and a magnetic one that trips at once on a short circuit. The letter of its curve says at which multiple of the rated current the magnetic release trips.	Johdonsuojakatkaisijassa on kaksi laukaisinta: lämpölaukaisin ylikuormitukselle ja magneettinen laukaisin, joka laukeaa välittömästi oikosulussa. Laukaisukäyrän kirjain kertoo, millä nimellisvirran monikerralla magneettinen laukaisin toimii.
 A minute with OpenECraft: from the schematic to the panel in 3D	Minuutti OpenECraftin parissa: piirikaaviosta kaappiin 3D:nä
+A motor protection switch and a contactor start a pump motor, switched by a PLC.	Moottorinsuojakatkaisija ja kontaktori käynnistävät pumppumoottorin PLC:n ohjaamina.
+A motor protection switch is -F when it protects and -Q when it is mainly used for switching.	Moottorinsuojakatkaisija on -F silloin, kun se suojaa, ja -Q silloin, kun sitä käytetään pääasiassa kytkemiseen.
+A motor started direct on line draws several times its rated current for a few seconds. For larger motors a star-delta starter, a soft starter or a frequency converter keeps the current down.	Suorakäynnistetty moottori ottaa muutaman sekunnin ajan moninkertaisen virran nimellisvirtaansa nähden. Suuremmilla moottoreilla tähti-kolmiokäynnistin, pehmokäynnistin tai taajuusmuuttaja pitää käynnistysvirran kurissa.
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	Osatietokanta asennustietoineen ja 3D-malleineen, tuonti EDZ-, BMEcat- ja STEP-muodoista, jaettuna osapalvelimen kautta.
 A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Projekti valitsee kirjaintunnuksensa: IEC 81346-2 vuodelta 2009 yhdellä tai kahdella kirjaimella, vuodelta 2019 tai vanhempi DIN 40719-2. Tarkistus ilmoittaa tunnukset, jotka eivät sovi, ja laitteet voidaan nimetä uudelleen kerralla.
+A pump motor behind a frequency converter, with its run command and its signals on a PLC.	Pumppumoottori taajuusmuuttajan perässä, käyntilupa ja tilatiedot kytkettyinä PLC:hen.
+A push button starts a relay, and the relay keeps itself on through one of its own contacts until Stop is pressed. It is the start and stop circuit of nearly every machine.	Painike kytkee releen päälle, ja rele pitää itsensä vetäneenä oman koskettimensa kautta, kunnes Stop-painiketta painetaan. Se on lähes jokaisen koneen käynnistys- ja pysäytyspiiri.
+A quote is not closed	Lainausmerkkiä ei ole suljettu
 A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	Viitetunnus nimeää laitoksen yhden kohteen niin, että kaikki tarkoittavat samaa: =A1+CAB1-K1 on laite K1, joka palvelee toimintoa A1 ja sijaitsee kaapissa CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	Piirustuksen skannaus tai PDF sijoitetaan kerroksen alle ja skaalataan mittaamalla yksi mitta. Etsi tilat tunnistaa seinät, ovet ja ikkunat, Luo tilat tekee niistä tiloja.
+A schematic in KiCad leads to a board: its symbols have pins that become pads, and its output is copper, drill and assembly data.	Piirikaavio KiCadissa johtaa piirilevyyn: sen symboleilla on nastat, joista tulee juotospintoja, ja lopputuloksena syntyvät kupari-, poraus- ja ladontatiedot.
+A schematic in OpenECraft leads to a cabinet: its devices have tags after IEC 81346, contacts cross-referenced to their coils, terminals, wires with colours and cross-sections, and its output is the terminal diagram, the wire list, the bill of materials and the panel layout.	Piirikaavio OpenECraftissa johtaa keskuskaappiin: sen laitteilla on IEC 81346 -laitetunnukset, keloihin ristiviitatut koskettimet, riviliittimet sekä johtimet väreineen ja poikkipinta-aloineen, ja lopputuloksena syntyvät riviliitinkaavio, johdinluettelo, osaluettelo ja kaappiasennus.
 A schematic page of the demo project, drawn by OpenECraft	Esimerkkiprojektin piirikaaviosivu OpenECraftin piirtämänä
+A sensor is -B and a push button -S: who operates the device decides, not its contact.	Anturi on -B ja painike -S: ratkaisevaa on se, kuka laitetta käyttää, ei sen kosketin.
+A signal lamp is -P, not -H, and a lamp that lights a room is -E.	Merkkivalo on -P, ei -H, ja tilaa valaiseva valaisin on -E.
+A single-core wire with PVC insulation is taken as 1 + 1.6 × √A millimetres across, A being its cross-section in mm²: about 3 mm for 1.5 mm².	PVC-eristeisen yksijohtimen halkaisijaksi lasketaan 1 + 1,6 × sqrt(A) millimetriä, missä A on sen poikkipinta-ala (mm²): noin 3 mm poikkipinta-alalle 1,5 mm².
+A three-phase motor starts in star, with a third of the current of a direct start, and is switched to delta once it has run up. Three contactors and a timer do it.	Kolmivaihemoottori käynnistyy tähtikytkennässä kolmasosalla suorakäynnistyksen virrasta ja kytketään kolmioon käynnistyttyään. Tämän hoitavat kolme kontaktoria ja aikarele.
+A tour of the editor and tutorials that draw the example projects step by step, on the YouTube channel of the project.	Editorin esittely ja opastusvideot, joissa esimerkkiprojektit piirretään vaihe vaiheelta, projektin YouTube-kanavalla.
+A tour of the editor and tutorials that draw the example projects step by step: every click is shown and explained.	Editorin esittely ja opastusvideot, joissa esimerkkiprojektit piirretään vaihe vaiheelta: jokainen napsautus näytetään ja selitetään.
+A transformer gives its impedance from its rated power and its short-circuit voltage, with the correction factor of the standard; the network before it is taken as infinitely strong.	Muuntajan impedanssi lasketaan sen nimellistehosta ja oikosulkujännitteestä standardin korjauskertoimella; sitä edeltävä verkko oletetaan äärettömän jäykäksi.
 A tutorial from the first page	Opetusohjelma ensimmäisestä sivusta alkaen
 A view the project defines for itself	Projektin itse määrittelemä näkymä
+AC-1, AC-3, AC-15, DC-13 and the other categories of IEC 60947 for contactors and contacts.	AC-1, AC-3, AC-15, DC-13 ja muut IEC 60947 -standardin käyttöluokat kontaktoreille ja koskettimille.
+AWG to mm²	AWG muunnettuna mm²:ksi
+AWG to mm²: wire gauge conversion table – OpenECraft	AWG mm²:ksi: johdinkokojen muunnostaulukko – OpenECraft
+Abbreviation	Lyhenne
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Noin 330 IEC 60617 -symbolia, NFPA-, GB-, GOST- ja JIS-sarjat, fluiditekniikka, P&ID ja asennuspiirustukset sekä editori omille symboleille.
+Above 4/0 sizes are given in kcmil: 250 kcmil are 127 mm².	Yli 4/0:n koot ilmoitetaan yksikössä kcmil: 250 kcmil vastaa 127 mm².
+Access to hazardous parts	Pääsy vaarallisiin osiin
+Add the lamps for machine on and machine off, each through a contact of -K1.	Lisää merkkivalot koneen päällä- ja pois-tilalle, kumpikin -K1:n koskettimen kautta.
+Add the motor cable and insert the cable diagram.	Lisää moottorikaapeli ja liitä projektiin kaapelikaavio.
+After IEC 60909-0 for a radial low-voltage network: the voltage factor is 1.1 for the highest and 0.95 for the lowest current.	IEC 60909-0:n mukaan säteittäiselle pienjänniteverkolle: jännitekerroin on 1,1 suurimmalle ja 0,95 pienimmälle virralle.
+After a power failure the relay stays off when the voltage returns: the machine does not start again by itself.	Sähkökatkon jälkeen rele pysyy pois päältä jännitteen palatessa: kone ei käynnisty uudelleen itsekseen.
+After the sign of the product come the letter of the class and a number: -Q1 is the first switching device of its plant and location.	Tuoteaspektin merkin jälkeen tulevat luokan kirjaintunnus ja numero: -Q1 on laitoksensa ja sijaintinsa ensimmäinen kytkinlaite.
 All documents in the repository	Kaikki dokumentit repositoriossa
 All of it is in the current release and described in the documentation.	Kaikki tämä sisältyy nykyiseen versioon ja on kuvattu dokumentaatiossa.
+All videos	Kaikki videot
+All {} symbols as one KiCad symbol library, their connection points on the 100 mil grid of KiCad: add it in Preferences › Manage Symbol Libraries. Every symbol page has its symbol alone as well.	Kaikki {} symbolia yhtenä KiCad-symbolikirjastona, liitäntäpisteet KiCadin 100 mil -ruudukossa: lisää se kohdassa Asetukset › Hallitse symbolikirjastoja. Jokaisella symbolisivulla on myös oma symboli erikseen.
+Ambient temperature (°C)	Ympäristön lämpötila (°C)
+American Wire Gauge in millimetres: diameter and cross-section of AWG 26 to 4/0 and the next larger metric cross-section, for parts and wires from North America.	American Wire Gauge millimetreinä: AWG 26 – 4/0 -kokojen halkaisija, poikkipinta-ala ja seuraava suurempi metrinen poikkipinta-ala Pohjois-Amerikasta tuleville osille ja johtimille.
+American wire gauges with their diameter, cross-section and the next larger metric size.	Amerikkalaiset AWG-johdinkoot halkaisijoineen, poikkipinta-aloineen ja seuraavine suurempine metrisine kokoineen.
+An X in place of a digit means that this protection is not stated: IPX4 says nothing about solid objects.	X numeron paikalla tarkoittaa, ettei kyseistä suojausta ole ilmoitettu: IPX4 ei kerro mitään kiinteistä kappaleista.
+An electro-pneumatic press explained: pneumatic circuit with 5/2 valves and cylinders, and the electrical control of its solenoid coils and position switches.	Sähköpneumaattinen puristin selitettynä: pneumatiikkapiiri 5/2-suuntaventtiileineen ja sylintereineen sekä magneettikelojen ja asentokytkinten sähköinen ohjaus.
+Another ambient temperature, XLPE insulation, aluminium and circuits bunched together correct it, the bunching after IEC 60364-5-52, table B.52.17.	Toinen ympäristön lämpötila, PEX-eriste, alumiini ja ryhmitetyt virtapiirit korjaavat arvoa, ryhmittely IEC 60364-5-52 taulukon B.52.17 mukaisesti.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Vastauksia OpenECraftista: onko se ilmainen, missä se toimii, lukeeko se EPLAN- ja DWG-tietoja, toimiiko se ilman verkkoyhteyttä ja onko se valmis todellisiin projekteihin?
 Arrangement drawing of equipment	Laitteiden sijoituspiirustus
+As AC-3, for motors of high efficiency classes with a higher starting current	Kuten AC-3, korkeamman hyötysuhdeluokan moottoreille, joilla on suurempi käynnistysvirta
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Kysy, esittele projektejasi ja keskustele muiden käyttäjien ja kehittäjien kanssa projektin Discord-palvelimella.
 Aspects and their signs	Aspektit ja niiden merkit
+Assemblies, touch panels, control units	Kokoonpanot, kosketusnäytöt, ohjausyksiköt
 At a glance	Yhdellä silmäyksellä
+At the bottom position -BG2 opens and -MB2 drops out: the spring returns the valve and the pressing cylinder retracts.	Ala-asennossa -BG2 avautuu ja -MB2 päästää: jousi palauttaa venttiilin ja puristussylinteri palautuu sisään.
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical lisää AutoCADiin sähköisten ohjausten suunnittelun. OpenECraft on oma ohjelmansa samaan työhön: laitelähtöiset piirikaaviot, raportit ja kaappi 3D:nä, ilmaiseksi ja kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD ja DWG ovat Autodesk, Inc:n tavaramerkkejä. OpenECraft ei ole sidoksissa Autodeskiin.
+Auxiliary relays, timers, PLC modules, safety relays	Apureleet, aikareleet, PLC-moduulit, turvareleet
+Back of the hand	Kämmenselkä
 Basic rules: aspects, levels, designation of relations	Perussäännöt: aspektit, tasot, suhteiden merkintä
 Before you switch	Ennen kuin vaihdat
+Below the lower value the magnetic release does not trip; above the upper value it trips within 0.1 s. In between it may do either.	Alarajan alapuolella magneettinen laukaisin ei laukea; ylärajan yläpuolella se laukeaa 0,1 s kuluessa. Välialueella kumpi tahansa on mahdollista.
+Between converter and motor a shielded motor cable is usual against interference, its shield connected over a large area at both ends.	Taajuusmuuttajan ja moottorin välillä käytetään häiriöiden estämiseksi yleensä suojattua moottorikaapelia, jonka suojavaippa maadoitetaan laaja-alaisesti molemmista päistä.
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Osaluettelo sekä riviliitin-, kaapeli- ja pistoliitinkaaviot ajan tasalla pysyvinä sivuina, itse piirretyt lomakkeet ja projektin tarkistus, joka seuraa jokaista muutosta.
+Black	Musta
+Blue	Sininen
+Both are free and open source, but made for different work. KiCad designs printed circuit boards. OpenECraft documents control cabinets, machines and buildings: devices with tags, terminal strips, cables, reports and the panel in 3D. Many projects need both, and the two exchange their data.	Molemmat ovat ilmaisia ja avointa lähdekoodia, mutta tehty eri työhön. KiCad suunnittelee piirilevyjä. OpenECraft dokumentoi keskuskaappeja, koneita ja rakennuksia: laitteet laitetunnuksineen, riviliitinrimat, kaapelit, raportit ja keskus 3D:nä. Moni projekti tarvitsee molempia, ja ohjelmat vaihtavat tietoja keskenään.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Molemmat ovat ilmaisia ja avointa lähdekoodia. QElectroTech on pitkään käytössä ollut ohjelma sähköpiirikaavioiden piirtämiseen. OpenECraft on nuorempi ja laitelähtöinen: piirikaavio on malli, joka kirjoittaa raportit, tarkistaa itsensä ja jatkuu kaappiasennukseen.
+Breaking capacity needed at the supply point	Syöttöpisteessä vaadittava katkaisukyky
+Brown	Ruskea
 Browse the symbols	Selaa symboleja
 Building installation	Rakennusten sähköasennus
+Building sites, outdoors, moving machine parts	Rakennustyömaat, ulkokäyttö, liikkuvat koneenosat
 Built for scripts and AI agents	Tehty skripteille ja tekoälyagenteille
+Cable designations	Kaapelityyppimerkinnät
+Cable designations such as H07V-K and H05VV-F decoded – OpenECraft	Kaapelimerkinnät kuten H07V-K ja H05VV-F selitettynä – OpenECraft
 Cable diagrams	Kaapelikaaviot
+Cable duct and conduit fill calculator	Johdotuskourun ja asennusputken täyttöastelaskuri
+Cable duct and conduit fill calculator – OpenECraft	Johdotuskourun ja asennusputken täyttöastelaskuri – OpenECraft
 Cable length and voltage drop	Kaapelipituus ja jännitteenalenema
+Cable size calculator	Kaapelin mitoitustyökalu
+Cable size calculator: cross-section for a current – OpenECraft	Kaapelin mitoitustyökalu: poikkipinta-ala virran mukaan – OpenECraft
+Cables of a maker, such as control cables with numbered cores, often carry a trade name instead of a designation; their data sheet gives the same facts.	Valmistajan omat kaapelit, kuten numeroiduilla johtimilla varustetut ohjauskaapelit, käyttävät tyyppimerkinnän sijaan usein kauppanimeä; samat tiedot löytyvät niiden tietolehdestä.
+Cables, wires, busbars, hoses	Kaapelit, johtimet, virtakiskot, letkut
+Calculate the fill level	Laske täyttöaste
+Calculate the short-circuit current	Laske oikosulkuvirta
 Calculate the voltage drop	Laske jännitteenalenema
 Can OpenECraft open EPLAN projects?	Voiko OpenECraft avata EPLAN-projekteja?
 Can scripts and AI agents work with OpenECraft?	Voivatko skriptit ja tekoälyagentit työskennellä OpenECraftin kanssa?
+Capacitors, buffer modules, memories	Kondensaattorit, puskurimoduulit, muistit
 Categories	Luokat
+Change the circuit so that a second Stop button and a second Start button work as well.	Muuta piiriä niin, että myös toinen Stop-painike ja toinen Start-painike toimivat.
 Chat on Discord	Keskustele Discordissa
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Valitse Lisää raporttisivuna, niin kaavio tulee projektiin. Sivut päivittyvät, kun piirikaavio muuttuu.
 Choose a file first	Valitse ensin tiedosto
+Choose the drawing or drop it on this page. It is read in your browser and shown here.	Valitse piirustus tai pudota se tälle sivulle. Se luetaan selaimessasi ja näytetään tässä.
+Circuit breaker and power supply 24 V DC	Johdonsuojakatkaisija ja teholähde 24 V DC
+Circuit breaker trip curves B, C and D explained – OpenECraft	Johdonsuojakatkaisijan laukaisukäyrät B, C ja D selitettynä – OpenECraft
+Circuit breaker, 3-pole	Johdonsuojakatkaisija, 3-napainen
+Circuit breakers for industrial use after IEC 60947-2 have further curves, such as K and Z, whose values their makers give.	Teollisuuskäyttöön tarkoitetuilla IEC 60947-2 -katkaisijoilla on muitakin käyriä, kuten K ja Z, joiden arvot valmistajat ilmoittavat.
 Circuit diagram	Piirikaavio
 Circuits as a single-line diagram	Piirit yksinapaisena kaaviona
+Circuits bunched together	Ryhmitetyt virtapiirit
+Circuits explained	Piirit selitettynä
+Circuits that stay live when the supply disconnecting device is off	Virtapiirit, jotka jäävät jännitteisiksi syötön erottimen ollessa auki
+Clamp, press	Kiinnitys, puristus
+Clamping, pressing	Kiinnitys, puristus
 Classes of objects and their letter codes	Objektiluokat ja niiden kirjaintunnukset
+Clean air at the set pressure	Puhdas paineilma asetetulla paineella
 Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Napsauta painiketta tai kytkintä sivulla tai luettelossa. Skenaario toistaa vaiheensa ja kertoo, tekikö piiri sen, mitä odotetaan.
 Click to explore the panel	Tutki kaappia napsauttamalla
 Click to work in the editor	Työskentele editorissa napsauttamalla
 Climate of the enclosure	Kotelon ilmasto
 Coil	Kela
 Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.	Kelat ja koskettimet muodostavat yhden laitteen, jolla on ajan tasalla pysyvät ristiviittaukset ja kosketinkuvat, rakennetunnukset IEC 81346:n mukaan, makrot muunnelmineen.
+Colour code of DIN 46228-4	DIN 46228-4 -värikoodi
 Coming from EPLAN or AutoCAD Electrical	Siirtyminen EPLANista tai AutoCAD Electricalista
 Command line and MCP	Komentorivi ja MCP
 Commercial, proprietary	Kaupallinen, suljettu
+Common control circuits explained step by step: self-holding, star-delta and direct on line starters, frequency converter and electro-pneumatics, each to open live.	Yleiset ohjauspiirit vaihe vaiheelta selitettynä: pitopiiri, tähti-kolmio- ja suorakäynnistin, taajuusmuuttaja ja sähköpneumatiikka, jokainen avattavissa live-demossa.
 Common devices in the four ways of writing	Yleiset laitteet neljällä kirjoitustavalla
 Community	Yhteisö
 Comparison	Vertailu
+Compressed air of 6 bar passes the service unit -AZ1 to the 5/2 valves -QM1 and -QM2 on the valve terminal -KH1.	6 barin paineilma kulkee huoltoyksikön -AZ1 kautta venttiilisaarekkeen -KH1 5/2-suuntaventtiileille -QM1 ja -QM2.
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Käsitteet: laitteet tunnuksineen, rakennetunnukset IEC 81346:n mukaan, ristiviittaukset, makrot ja luodut raporttisivut, kuten muissakin laitekeskeisissä työkaluissa.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Johtimien mitoitus, oikosulku ja selektiivisyys, kuormituslaskenta, EMC ja turvatoiminnot ISO 13849-1:n mukaan.
+Conductors of cables and installations (IEC 60445)	Kaapelien ja sähköasennusten johtimet (IEC 60445)
+Conduit (inner diameter)	Asennusputki (sisähalkaisija)
+Connect the push buttons through the terminal strip -X1 and insert the terminal diagram.	Kytke painikkeet riviliitinriman -X1 kautta ja lisää riviliitinkaavio.
+Connecting objects	Kohteiden yhdistäminen
 Connection and terminal diagrams	Kytkentä- ja riviliitinkaaviot
+Connections in the documentation	Yhteydet dokumentaatiossa
+Connects the devices in the door	Yhdistää ovessa olevat laitteet
 Construction works and building services (RDS-CW)	Rakennuskohteet ja talotekniikka (RDS-CW)
+Contactor with auxiliary contacts, 24 V DC coil	Kontaktori apukoskettimilla, 24 V DC -kela
+Contactors and motor starters (IEC 60947-4-1)	Kontaktorit ja moottorikäynnistimet (IEC 60947-4-1)
+Contactors, circuit breakers, disconnectors, soft starters, valves	Kontaktorit, katkaisijat, erottimet, pehmokäynnistimet, venttiilit
+Continuous immersion in water, under conditions the manufacturer states	Jatkuva upotus veteen valmistajan määrittelemissä olosuhteissa
+Control cabinets and motors outdoors	Keskuskaapit ja moottorit ulkona
+Control cabinets in production halls	Keskuskaapit tuotantohalleissa
+Control circuit	Ohjausvirtapiiri
+Control circuit devices (IEC 60947-5-1)	Ohjausvirtapiirin kytkinlaitteet (IEC 60947-5-1)
+Control circuit of a star-delta starter with the timer -K4 and the interlocks	Tähti-kolmiokäynnistimen ohjausvirtapiiri aikareleellä -K4 ja lukituksilla
+Control circuit of the pump with the inputs and outputs of the PLC	Pumpun ohjausvirtapiiri PLC:n tuloilla ja lähdöillä
+Control circuit with circuit breaker -F1, push button -S1, selector switch -S2 and the lamps -P1 and -P2	Ohjausvirtapiiri, jossa on johdonsuojakatkaisija -F1, painike -S1, valintakytkin -S2 ja merkkivalot -P1 ja -P2
+Control circuits explained, with their schematics	Ohjauspiirit selitettynä piirikaavioineen
+Control circuits, AC	Ohjausvirtapiirit, vaihtovirta (AC)
+Control circuits, DC	Ohjausvirtapiirit, tasavirta (DC)
+Control wiring of small cross-sections in cabinets	Pienten poikkipinta-alojen ohjausjohdotus keskuskaapeissa
+Conversion table	Muunnostaulukko
+Convert AWG to mm²	Muunna AWG mm²:ksi
+Convert DWG and DXF	Muunna DWG ja DXF
+Convert DWG to DXF and DXF to DWG	Muunna DWG DXF:ksi ja DXF DWG:ksi
+Convert DWG to DXF and DXF to DWG online – OpenECraft	Muunna DWG DXF:ksi ja DXF DWG:ksi verkossa – OpenECraft
+Convert DWG to DXF or DXF to DWG in your browser: free, without a CAD program and without an upload. The file never leaves your computer.	Muunna DWG DXF:ksi tai DXF DWG:ksi selaimessa: ilmaiseksi, ilman CAD-ohjelmaa ja ilman tiedoston lähettämistä palvelimelle. Tiedosto ei koskaan poistu tietokoneeltasi.
+Convert DWG to PDF	Muunna DWG PDF:ksi
+Convert DWG to PDF online, free – OpenECraft	Muunna DWG PDF:ksi verkossa ilmaiseksi – OpenECraft
+Convert DXF to SVG	Muunna DXF SVG:ksi
+Convert DXF to SVG online, free – OpenECraft	Muunna DXF SVG:ksi verkossa ilmaiseksi – OpenECraft
+Convert a DWG or DXF drawing to PDF in your browser: free, without a CAD program and without an upload. The file never leaves your computer.	Muunna DWG- tai DXF-piirustus PDF:ksi selaimessa: ilmaiseksi, ilman CAD-ohjelmaa ja ilman tiedoston lähettämistä palvelimelle. Tiedosto ei koskaan poistu tietokoneeltasi.
+Convert a DXF or DWG drawing to SVG in your browser: free, without a CAD program and without an upload. The file never leaves your computer.	Muunna DXF- tai DWG-piirustus SVG:ksi selaimessa: ilmaiseksi, ilman CAD-ohjelmaa ja ilman tiedoston lähettämistä palvelimelle. Tiedosto ei koskaan poistu tietokoneeltasi.
+Converting a manual operation into a signal	Käsikäyttöisen toiminnon muuntaminen signaaliksi
+Converting a physical quantity into a signal	Fysikaalisen suureen muuntaminen signaaliksi
+Converting energy or a signal while keeping its kind	Energian tai signaalin muuntaminen sen lajin pysyessä samana
 Copy link	Kopioi linkki
 Copy this link:	Kopioi tämä linkki:
+Correction factor of the installation conditions	Asennusolosuhteiden korjauskerroin
 Cost and license	Hinta ja lisenssi
 Cost of use	Käytön kustannukset
 Create a bill of materials	Luo osaluettelo
 Create a terminal diagram	Luo riviliitinkaavio
 Create a terminal diagram from a schematic with OpenECraft, the free electrical CAE: place terminals, order the strip and insert the diagram as a page.	Luo riviliitinkaavio piirikaaviosta OpenECraftilla, ilmaisella sähkö-CAE:lla: sijoita riviliittimet, järjestä rima ja lisää kaavio sivuna.
 Create the bill of materials of a control cabinet with OpenECraft: assign parts to the devices and the list sums them, with terminals, cables and panel material.	Luo ohjauskaapin osaluettelo OpenECraftilla: määritä laitteille osat, ja luettelo laskee ne yhteen riviliittimien, kaapelien ja kaappimateriaalin kanssa.
+Cross section inside	Sisäpoikkipinta-ala
+Cross section of the wires and cables	Johtimien ja kaapelien poikkipinta-ala
 Cross-section (mm²)	Poikkipinta-ala (mm²)
+Current the protective device has to trip at	Virta, jolla suojalaitteen on lauettava
+Current-carrying capacity	Kuormitettavuus
+Curve	Käyrä
+Curves B, C and D	Käyrät B, C ja D
+Customers and countries have rules of their own: NFPA 79 in North America, for example, uses red for AC and blue for DC control circuits too, but white for the grounded conductor.	Asiakkailla ja mailla on omia sääntöjään: esimerkiksi Pohjois-Amerikan NFPA 79 käyttää punaista vaihtovirta- ja sinistä tasavirtaohjauspiireissä, mutta valkoista maadoitetulle johtimelle.
 Customers and mechanical designers often ask for drawings in their CAD format. OpenECraft writes its pages as DXF or DWG, and reads such drawings as well.	Asiakkaat ja mekaniikkasuunnittelijat pyytävät usein piirustuksia omassa CAD-muodossaan. OpenECraft kirjoittaa sivunsa DXF- tai DWG-muotoon ja myös lukee tällaisia piirustuksia.
+DIN 40719-2	DIN 40719-2
 DXF and DWG export	DXF- ja DWG-vienti
 DXF and DWG viewer	DXF- ja DWG-katseluohjelma
 DXF and DWG viewer and converter	DXF- ja DWG-katseluohjelma ja -muunnin
 DXF and DWG viewer and converter online – OpenECraft	DXF- ja DWG-katselu ja -muunnin verkossa – OpenECraft
+Data	Tiedot
 Data exchange	Tiedonsiirto
 Data exchange in the documentation	Tiedonsiirto dokumentaatiossa
+Decode a designation	Tulkitse tyyppimerkintä
+Delta: feeds W2, U2 and V2	Kolmio: syöttää liittimiä W2, U2 ja V2
+Depth inside (mm)	Sisäsyvyys (mm)
 Device-oriented electrical engineering; panel layout in 3D, fluid power and more as further products of the EPLAN platform	Laitekeskeinen sähkösuunnittelu; kaappiasennus 3D:nä, fluiditekniikka ja muuta EPLAN-alustan muina tuotteina
 Device-oriented schematics	Laitekeskeiset piirikaaviot
+Devices and machines in dry rooms	Laitteet ja koneet kuivissa tiloissa
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Laitteet todellisessa koossa kiskoilla ja levyillä, virtuaalinen johdotus kourujen täyttöasteineen, poraustiedot, kotelon ilmasto, tilat ja rakennukset.
+Devices on the rail inside a control cabinet	Laitteet asennuskiskolla keskuskaapin sisällä
+Digit	Numero
+Direct on line starter	Suorakäynnistin
+Direct on line starter with PLC: schematic explained – OpenECraft	Suorakäynnistin ja PLC: piirikaavio selitettynä – OpenECraft
+Discharge lamps; incandescent lamps	Purkauslamput; hehkulamput
+Disconnects the supply	Erottaa syötön
 Distribution boards	Jakokeskukset
 Document kinds of IEC 61355	IEC 61355:n dokumenttilajit
+Documentation – OpenECraft	Dokumentaatio – OpenECraft
 Does OpenECraft work offline?	Toimiiko OpenECraft ilman verkkoyhteyttä?
+Double-acting cylinders	Kaksitoimiset sylinterit
+Download as DXF	Lataa DXF-muodossa
+Download as SVG	Lataa SVG-muodossa
+Download for KiCad	Lataa KiCadiin
+Download the KiCad library	Lataa KiCad-kirjasto
 Download the PDF	Lataa PDF
 Download the latest release	Lataa uusin versio
 Drag to turn, pinch with two fingers to zoom.	Käännä vetämällä, zoomaa nipistämällä kahdella sormella.
 Drag to turn, scroll to zoom.	Käännä vetämällä, zoomaa vierittämällä.
+Draw Stop -S1, Start -S2 and the coil of -K1 between the rails, then the holding contact 13/14 of -K1 in parallel to Start.	Piirrä Stop -S1, Start -S2 ja releen -K1 kela potentiaalikiskojen väliin, ja sitten -K1:n pitokosketin 13/14 rinnan Start-painikkeen kanssa.
+Draw along	Piirrä mukana
+Draw the control circuit with the timer -K4 on its own page and check the cross references of the contactors.	Piirrä ohjausvirtapiiri aikareleellä -K4 omalle sivulleen ja tarkista kontaktorien ristiviittaukset.
+Draw the control on a page of its own: the emergency stop, the coils of the valves and the position switches.	Piirrä ohjaus omalle sivulleen: hätäpysäytys, venttiilien kelat ja asentokytkimet.
+Draw the pneumatic circuit with the service unit, the two 5/2 valves, the flow control valves and the two cylinders.	Piirrä pneumatiikkapiiri huoltoyksikköineen, kahden 5/2-suuntaventtiilin, kuristusvastaventtiilien ja kahden sylinterin kanssa.
+Draw the power circuit: main switch, motor protection switch, the contactors -K1, -K2 and -K3 and the motor with its six winding ends.	Piirrä päävirtapiiri: pääkytkin, moottorinsuojakatkaisija, kontaktorit -K1, -K2 ja -K3 sekä moottori kuusine kääminpäineen.
 Draw the schematic and give the potentials their wire colour and cross-section in Connections › Potentials.	Piirrä piirikaavio ja anna potentiaaleille johdon väri ja poikkipinta-ala kohdassa Yhteydet › Potentiaalit.
 Drawing (DXF or DWG)	Piirustus (DXF tai DWG)
+Drawing and data	Piirustus ja tiedot
+Drawing electrical and electronic schematics with a collection of symbols	Sähkö- ja elektroniikkapiirikaavioiden piirtäminen symbolikokoelman avulla
 Drawing electrical schematics with a collection of symbols	Sähköpiirikaavioiden piirtäminen symbolikokoelman avulla
 Drawing elements	Piirustuselementit
 Drawings: DXF and DWG files are imported as graphics on a schematic page, and every page can be exported as DXF or DWG.	Piirustukset: DXF- ja DWG-tiedostot tuodaan grafiikkana piirikaaviosivulle, ja jokaisen sivun voi viedä DXF- tai DWG-muodossa.
+Drawn by the SVG export of OpenECraft from the example project.	Piirretty OpenECraftin SVG-viennillä esimerkkiprojektista.
 Drawn by the SVG export of OpenECraft, as the project comes.	Piirretty OpenECraftin SVG-viennillä, sellaisena kuin projekti toimitetaan.
+Drops falling vertically	Pystysuoraan tippuva vesi
+Drops falling vertically with the enclosure tilted up to 15°	Pystysuoraan tippuva vesi kotelon ollessa kallistettuna enintään 15°
+Dust altogether (dust-tight)	Pöly täysin (pölytiivis)
+Dust in harmful amounts (dust-protected)	Haitallinen määrä pölyä (pölysuojattu)
+Dust-protected, splashing water	Pölysuojattu, roiskevesi
+Dust-protected, water jets	Pölysuojattu, vesisuihku
+Dust-tight, temporary immersion	Pölytiivis, hetkellinen upotus
+Dust-tight, water jets	Pölytiivis, vesisuihku
 EDZ and parts file viewer	EDZ- ja osatiedostojen katseluohjelma
 EDZ archives as manufacturers offer them for download, with the data of their parts.	EDZ-arkistot sellaisina kuin valmistajat tarjoavat niitä ladattaviksi, osiensa tietoineen.
 EDZ viewer: open EDZ and parts files online – OpenECraft	EDZ-katselu: avaa EDZ- ja osatiedostoja verkossa – OpenECraft
@@ -110,22 +288,35 @@ Each example builds on the one before: from push buttons and lamps through a sel
 Edition	Painos
 Electrical CAD for schematics, cabinet layouts and building installation	Sähkö-CAD piirikaavioihin, kaappiasennuksiin ja rakennusten sähköasennuksiin
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	Sähkö-CAD, jossa on osa-alueet ohjauskaapeille, rakennusautomaatiolle ja sähköasennuksille
+Electrical circuits explained with their schematics – OpenECraft	Sähköpiirit selitettynä piirikaavioineen – OpenECraft
+Electrical control of the press with emergency stop, solenoid coils and position switches	Puristimen sähköinen ohjaus hätäpysäytyksellä, magneettikeloilla ja asentokytkimillä
 Electrical controls design as a toolset of AutoCAD	Ohjausjärjestelmien sähkösuunnittelu AutoCADin työkalusarjana
+Electrical schematics joined to the 3D design of SOLIDWORKS, for cabinets and harnesses	Sähköpiirikaaviot yhdistettynä SOLIDWORKSin 3D-suunnitteluun keskuskaapeille ja johtosarjoille
 Electrical symbols for schematics	Sähkösymbolit piirikaavioihin
 Electrical symbols for schematics – OpenECraft	Sähkösymbolit piirikaavioihin – OpenECraft
 Electricians	Sähköasentajat
+Electro-pneumatic control	Sähköpneumaattinen ohjaus
+Electro-pneumatic control: circuit explained – OpenECraft	Sähköpneumaattinen ohjaus: piiri selitettynä – OpenECraft
+Electromagnetic loads at alternating current: coils of contactors and relays, solenoid valves	Sähkömagneettiset kuormat vaihtovirralla: kontaktorien ja releiden kelat, magneettiventtiilit
+Electromagnetic loads at direct current: coils of contactors and relays, solenoid valves	Sähkömagneettiset kuormat tasavirralla: kontaktorien ja releiden kelat, magneettiventtiilit
 Enclosure climate with a heat map of the mounting plate	Kotelon ilmasto ja asennuslevyn lämpökartta
+Enclosures, mounting plates, cable trays, insulators	Kotelot, asennuslevyt, kaapelihyllyt, eristimet
+End of the cable	Kaapelin pää
 Engineering calculations	Tekniset laskelmat
+Enter at least one wire or cable	Syötä vähintään yksi johdin tai kaapeli
 Error 404	Virhe 404
 Established for many years	Vakiintunut jo monen vuoden ajan
 Established for many years, widely used by AutoCAD users	Vakiintunut jo vuosia, laajalti käytössä AutoCAD-käyttäjien keskuudessa
 Established for many years, widely used in control panel engineering	Vakiintunut jo vuosia, laajalti käytössä ohjauskaappien suunnittelussa
 Every circuit starts at a protective device of the distribution board, the spare ones marked, and runs through its cable from item to item.	Jokainen piiri alkaa jakokeskuksen suojalaitteesta, vapaat suojalaitteet on merkitty, ja kulkee kaapelinsa mukana kohteesta toiseen.
+Every device has a tag after IEC 81346-2: -F for protection, -S for a manual operation, -P for an indication.	Jokaisella laitteella on IEC 81346-2 -standardin mukainen laitetunnus: -F suojaukselle, -S käsikäytölle, -P ilmaisulle.
+Every example is a PDF as well, to print as a sheet or to hand out as the solution.	Jokainen esimerkki on saatavilla myös PDF:nä, jonka voi tulostaa tehtäväarkiksi tai jakaa ratkaisuna.
 Every function is a command of the command line and of the MCP server, so scripts and AI agents can do what you can.	Jokainen toiminto on komentorivin ja MCP-palvelimen komento, joten skriptit ja tekoälyagentit voivat tehdä saman kuin sinä.
 Every operation on a project is a command: on the command line, for AI agents through the MCP server, and for plugins. Try some on the project above.	Jokainen projektiin kohdistuva toiminto on komento: komentorivillä, tekoälyagenteille MCP-palvelimen kautta ja laajennuksille. Kokeile muutamaa yllä olevaan projektiin.
 Every step is a command as well, so a plan can also be drawn by a script or an AI agent.	Jokainen vaihe on myös komento, joten kaavion voi piirtää myös skripti tai tekoälyagentti.
 Every symbol of the libraries with its drawing: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plans.	Kirjastojen jokainen symboli piirroksineen: IEC 60617, NFPA, GB, GOST, JIS, fluiditekniikka, PI-kaaviot ja asennuspiirustukset.
 Every table is generated from the project and stays current: change the schematic above and the lists below follow. Plugins add their own.	Jokainen taulukko luodaan projektista ja pysyy ajan tasalla: muuta yllä olevaa piirikaaviota, niin alla olevat luettelot seuraavat. Laajennukset lisäävät omansa.
+Every three gauges the cross-section doubles, every six the diameter: AWG 10 has about twice the copper of AWG 13.	Poikkipinta-ala kaksinkertaistuu joka kolmannella koolla ja halkaisija joka kuudennella: AWG 10:ssä on noin kaksinkertainen määrä kuparia AWG 13:een verrattuna.
 Every wire with its colour, cross-section, routed length and end treatment, in order for the workshop.	Jokainen johto: väri, poikkipinta-ala, reititetty pituus ja päiden käsittely, verstaan työjärjestyksessä.
 Everything an electrical project needs	Kaikki, mitä sähköprojekti tarvitsee
 Example electrical projects with schematics – OpenECraft	Sähköalan esimerkkiprojekteja piirikaavioineen – OpenECraft
@@ -134,6 +325,13 @@ Example projects of OpenECraft, the free electrical CAE: motor starters, PLC, co
 Example projects to open, read and change	Esimerkkiprojekteja avattavaksi, luettavaksi ja muutettavaksi
 Example projects, simplest first	Esimerkkiprojektit, yksinkertaisimmat ensin
 Examples	Esimerkit
+Exercise 1: Push button and lamp	Harjoitus 1: Painike ja merkkivalo
+Exercise 2: Self-holding circuit	Harjoitus 2: Pitopiiri
+Exercise 3: Star-delta starter	Harjoitus 3: Tähti-kolmiokäynnistin
+Exercise 4: Electro-pneumatic press	Harjoitus 4: Sähköpneumaattinen puristin
+Exercises for the classroom	Harjoituksia opetukseen
+Exercises in drawing electrical schematics – OpenECraft	Harjoituksia sähköpiirikaavioiden piirtämiseen – OpenECraft
+Exercises in drawing schematics	Harjoituksia piirikaavioiden piirtämiseen
 Export a schematic to DXF or DWG	Vie piirikaavio DXF- tai DWG-muotoon
 Export electrical schematics as DXF or DWG with OpenECraft, the free electrical CAE, and bring drawings of other CAD programs into a project.	Vie sähköpiirikaaviot DXF- tai DWG-muotoon OpenECraftilla, ilmaisella sähkö-CAE:lla, ja tuo muiden CAD-ohjelmien piirustukset projektiin.
 Export the production wire list with File › Export, or wire from a tablet with the Wiring workspace.	Vie tuotannon johtoluettelo valitsemalla Tiedosto › Vienti tai johdota tabletilta Johdotus-työtilassa.
@@ -142,19 +340,36 @@ Export the table as CSV or Excel, or choose Insert as report page to make it par
 FAQ	UKK
 Features	Ominaisuudet
 Feedback while drawing	Palautetta piirtäessä
+Ferrule colour code after DIN 46228-4 – OpenECraft	Pääteholkkien värikoodi DIN 46228-4:n mukaan – OpenECraft
+Ferrule colours	Pääteholkkien värit
+Filters, separators	Suodattimet, erottimet
 Final circuits	Ryhmäjohdot
 Find rooms works on walls drawn filled or hatched at right angles; on other drawings the rooms are drawn by hand. Cable lengths are estimates for planning, and a qualified electrician verifies the results against the regulations that apply.	Etsi tilat toimii seinillä, jotka on piirretty täytettyinä tai viivoitettuina suorassa kulmassa; muissa piirustuksissa tilat piirretään käsin. Kaapelipituudet ovat suunnittelua varten tehtyjä arvioita, ja pätevä sähköasentaja tarkistaa tulokset voimassa olevien määräysten mukaan.
+Finger	Sormi
+First digit: solid objects and dust	Ensimmäinen numero: kiinteät kappaleet ja pöly
+Fixed wiring in conduits and distribution boards	Kiinteä johdotus asennusputkissa ja jakokeskuksissa
+Flexible cable, rubber with polychloroprene sheath, 450/750 V	Taipuisa kumikaapeli polykloropreenivaipalla, 450/750 V
+Flexible cord, PVC insulation and sheath, 300/500 V	Taipuisa liitäntäjohto, PVC-eriste ja -vaippa, 300/500 V
+Float switch	Uimurikytkin
 Floor plans on paper	Pohjapiirrokset paperilla
 Fluid power and harnesses	Fluiditekniikka ja johtosarjat
+Fluid power in the documentation	Fluiditekniikka dokumentaatiossa
 Fluid power linked to the electrical schematic	Sähköpiirikaavioon linkitetty fluiditekniikka
 Focus	Painopiste
 For a team, the parts server, the project server and the web editor run in your own network from Docker images, so the shop keeps its data.	Tiimille osapalvelin, projektipalvelin ja verkkoeditori toimivat omassa verkossasi Docker-levykuvista, joten yritys pitää tietonsa itsellään.
+For automatic disconnection the fault loop has to let at least the upper value flow: 5 times the rated current for B, 10 times for C, 20 times for D. A long cable can make that impossible for C and D.	Automaattista poiskytkentää varten vikasilmukan on päästettävä läpi vähintään ylärajan virta: 5-kertainen nimellisvirta B-käyrällä, 10-kertainen C-käyrällä ja 20-kertainen D-käyrällä. Pitkä kaapeli voi tehdä tämän mahdottomaksi C- ja D-käyrillä.
+For conduits the regulations of many countries set lower limits, often 40 % for three wires and more.	Asennusputkille monien maiden määräykset asettavat alemmat rajat, usein 40 % kolmelle tai useammalle johtimelle.
 For electricians	Sähköasentajille
 For panel builders	Keskusvalmistajille
 For schools and training	Oppilaitoksille ja koulutukseen
+For the classroom	Opetukseen
 For the whole class	Koko luokalle
 For your team	Tiimillesi
+Four exercises from a lamp circuit to a star-delta starter, simplest first. Each has a sheet to draw, questions on how the circuit works and its solution, which opens in the browser without installing anything.	Neljä harjoitusta merkkivalopiiristä tähti-kolmiokäynnistimeen, yksinkertaisimmasta alkaen. Jokaisessa on piirrettävä tehtäväarkki, kysymyksiä piirin toiminnasta sekä ratkaisu, joka avautuu selaimessa ilman asennuksia.
+Free cable size calculator: the smallest cross-section that carries the current and keeps the voltage drop, with temperature, bunching, copper or aluminium.	Ilmainen kaapelin mitoitustyökalu: pienin poikkipinta-ala, joka kestää virran ja pitää jännitteenaleneman rajoissa, huomioiden lämpötilan, ryhmittelyn sekä kuparin tai alumiinin.
 Free electrical CAD for schools and training – OpenECraft	Ilmainen sähkö-CAD oppilaitoksille ja koulutukseen – OpenECraft
+Free exercises for schools and training: draw control circuits from a lamp to a star-delta starter, answer questions on them and check the solution in the browser.	Ilmaisia harjoituksia kouluille ja koulutukseen: piirrä ohjauspiirejä merkkivalosta tähti-kolmiokäynnistimeen, vastaa kysymyksiin ja tarkista ratkaisu selaimessa.
+Free fill calculator for wiring ducts and conduits: wires by cross-section and cables by diameter against the room inside, with your own fill limit.	Ilmainen täyttöastelaskuri johdotuskouruille ja asennusputkille: johtimet poikkipinta-alan ja kaapelit halkaisijan mukaan sisätilaa vasten, omalla täyttöraja-arvollasi.
 Free for every student	Ilmainen jokaiselle opiskelijalle
 Free for every student and in the browser, with a tutorial and example projects from the simplest circuit up.	Ilmainen jokaiselle opiskelijalle ja selaimessa, mukana opetusohjelma ja esimerkkiprojekteja yksinkertaisimmasta piiristä alkaen.
 Free of charge	Maksuton
@@ -165,30 +380,50 @@ Free open source alternative to AutoCAD Electrical – OpenECraft	Ilmainen ja av
 Free open source alternative to EPLAN Electric P8 – OpenECraft	Ilmainen ja avoin vaihtoehto EPLAN Electric P8:lle – OpenECraft
 Free open source alternative to SEE Electrical – OpenECraft	Ilmainen ja avoin vaihtoehto SEE Electricalille – OpenECraft
 Free open source alternative to WSCAD – OpenECraft	Ilmainen ja avoin vaihtoehto WSCADille – OpenECraft
+Free short-circuit current calculator: the current at a transformer or supply point and at the end of a cable, with its peak and the lowest fault current.	Ilmainen oikosulkuvirtalaskuri: virta muuntajalla tai syöttöpisteessä sekä kaapelin päässä, mukaan lukien sysäysvirta ja pienin vikavirta.
 Free software for building installation: floor plans under the levels, outlets, switches and lights, final circuits with cable lengths and voltage drop.	Ilmainen ohjelmisto rakennusten sähköasennuksiin: pohjapiirrokset kerrosten alla, pistorasiat, kytkimet ja valaisimet, ryhmäjohdot kaapelipituuksineen ja jännitteenalenemineen.
 Free to use, free to change. Pick what fits you.	Vapaasti käytettävissä, vapaasti muokattavissa. Valitse itsellesi sopiva.
 Free tools that run in your browser	Ilmaisia työkaluja, jotka toimivat selaimessasi
 Free tools that run in your browser with the code of OpenECraft: voltage drop calculator, DXF and DWG viewer and converter, EDZ and parts file viewer.	Ilmaisia työkaluja, jotka toimivat selaimessa OpenECraftin koodilla: jännitteenaleneman laskin, DXF- ja DWG-katseluohjelma ja -muunnin, EDZ- ja osatiedostojen katseluohjelma.
 Free voltage drop calculator: current, length, cross-section, copper or aluminium, single or three-phase. It shows the smallest cross-section within your limit.	Ilmainen jännitteenaleneman laskin: virta, pituus, poikkipinta-ala, kupari tai alumiini, yksi- tai kolmivaiheinen. Se näyttää pienimmän poikkipinta-alan, joka pysyy raja-arvossasi.
 Free, open source software for control panel builders: schematics, panel layout in 3D, wire lists with ferrules, a wiring assistant on the tablet and NC data.	Ilmainen avoimen lähdekoodin ohjelmisto keskusvalmistajille: piirikaaviot, kaappiasennus 3D:nä, johtoluettelot pääteholkkeineen, johdotusavustaja tabletilla ja NC-tiedot.
+Frequency converter, 0.75 kW	Taajuusmuuttaja, 0,75 kW
 From source	Lähdekoodista
 From the documentation on this site and from the issue tracker of the project, where problems and wishes are reported.	Tämän sivuston dokumentaatiosta ja projektin issue-seurannasta, jossa ongelmat ja toiveet ilmoitetaan.
 From the first schematic page to the panel in 3D.	Ensimmäisestä piirikaaviosivusta kaappiin 3D:nä.
 From the floor plan to the distribution board	Pohjapiirroksesta jakokeskukseen
 From the schematic through the panel layout in 3D to the wiring in the workshop, with production data for the machines.	Piirikaaviosta 3D-kaappiasennuksen kautta johdotukseen verstaalla, tuotantotiedot koneille mukaan lukien.
 From the schematic to the wired control cabinet	Piirikaaviosta johdotettuun ohjauskaappiin
+Fuses, miniature circuit breakers, motor protection switches, surge arresters	Sulakkeet, johdonsuojakatkaisijat, moottorinsuojakatkaisijat, ylijännitesuojat
 General facts, no prices: the makers of the other products describe them in detail on their websites.	Yleisiä tietoja, ei hintoja: muiden tuotteiden valmistajat kuvaavat ne tarkemmin verkkosivuillaan.
 Generate a wire list	Luo johtoluettelo
 Generate a wire list for the workshop with OpenECraft: every wire with colour, cross-section, routed length and end treatment, from schematic and panel layout.	Luo johtoluettelo verstaalle OpenECraftilla: jokaisen johdon väri, poikkipinta-ala, reititetty pituus ja päiden käsittely piirikaaviosta ja kaappiasennuksesta.
+Generators, power supply units, batteries, fans, pumps	Generaattorit, teholähteet, akut, puhaltimet, pumput
 Get OpenECraft	Hanki OpenECraft
 Get it	Hanki
+Give each device a part and insert the bill of materials as a page.	Määritä jokaiselle laitteelle osa ja lisää osaluettelo sivuksi.
 Give the devices of the schematic their parts and the bill of materials is there: one list of everything to order, kept current by the project.	Anna piirikaavion laitteille osat, ja osaluettelo on valmis: yksi luettelo kaikesta tilattavasta, ja projekti pitää sen ajan tasalla.
 Graphical terminal diagram	Graafinen riviliitinkaavio
+Green-and-yellow	Keltavihreä
+Green-and-yellow for the protective conductor is a requirement. The other colours are the recommendation of the standard for wires marked by colour.	Keltavihreä on pakollinen suojajohtimelle. Muut värit ovat standardin suosituksia värillä merkityille johtimille.
+Grey	Harmaa
 Guides	Oppaat
+Guiding or transporting energy, signals or material from one place to another	Energian, signaalien tai aineen johtaminen tai kuljettaminen paikasta toiseen
+Harmonised type; A is a recognised national type	Harmonisoitu tyyppi; A on hyväksytty kansallinen tyyppi
 Heat loss after IEC/TR 60890 from the power loss of the devices, with filter fans, heat exchangers or cooling units, and a heat map of the mounting plate.	Lämpötase IEC/TR 60890:n mukaan laitteiden häviötehosta, suodatintuulettimilla, lämmönvaihtimilla tai jäähdytyslaitteilla, sekä asennuslevyn lämpökartta.
 Help comes from the documentation and from the issue tracker of the project.	Apua saa dokumentaatiosta ja projektin vikaseurannasta.
+Holds itself through 13/14	Pitää itsensä koskettimen 13/14 kautta
 House connection boxes, distribution cabinets with component modules, metering with current transformers and PV feeders, in 3D with their busbars.	Liittymiskaapit, jakokeskuskaapit komponenttimoduuleineen, mittaus virtamuuntajilla ja aurinkosähkölähdöt, 3D:nä kokoojakiskoineen.
+How OpenECraft works	Näin OpenECraft toimii
+How a device tag is put together	Miten laitetunnus muodostetaan
+How a pump motor is wired to a frequency converter: circuit breaker, converter, terminals and motor, with its run command and its fault signal on a PLC.	Miten pumppumoottori kytketään taajuusmuuttajaan: johdonsuojakatkaisija, taajuusmuuttaja, riviliittimet ja moottori sekä käyntilupa ja vikatieto PLC:llä.
+How a self-holding (latching) circuit works: a relay holds itself through its own contact after Start until Stop. Schematic, devices and a live demo to try.	Näin pitopiiri toimii: rele pitää itsensä vetäneenä oman koskettimensa kautta käynnistyksen jälkeen pysäytykseen saakka. Piirikaavio, laitteet ja kokeiltava live-demo.
+How full a wiring duct or a conduit gets with your wires and cables.	Kuinka täyteen johdotuskouru tai asennusputki tulee johtimillasi ja kaapeleillasi.
+How full a wiring duct or a conduit gets: the cross sections of the wires with their insulation and of the cables against the room inside. OpenECraft counts the ducts of a panel the same way.	Kuinka täyteen johdotuskouru tai asennusputki tulee: eristettyjen johtimien ja kaapelien poikkipinta-alat suhteessa sisätilaan. OpenECraft laskee keskuksen kourut samalla tavalla.
+How high the short-circuit current is at the supply and what is left of it at the end of a cable: the highest current for the breaking capacity, the lowest for the tripping of the protective device.	Kuinka suuri oikosulkuvirta on syötössä ja mitä siitä jää jäljelle kaapelin päässä: suurin virta katkaisukyvyn mitoitukseen ja pienin suojalaitteen laukaisua varten.
 How it is calculated	Näin lasketaan
+How it works	Toimintaperiaate
+How many cores does the motor cable need? Seven: the six winding ends U1 V1 W1 and U2 V2 W2, and the protective conductor.	Montako johdinta moottorikaapeli tarvitsee? Seitsemän: kuusi kääminpäätä U1, V1, W1 ja U2, V2, W2 sekä suojajohdin.
 How many volts a cable loses on its way, and which cross-section keeps the limit. The calculation is the one OpenECraft uses for the final circuits of an installation.	Kuinka monta volttia kaapeli menettää matkalla ja mikä poikkipinta-ala pysyy raja-arvossa. Laskenta on sama, jota OpenECraft käyttää asennuksen ryhmäjohdoille.
 How to create a bill of materials	Näin luot osaluettelon
 How to create a bill of materials from a schematic – OpenECraft	Osaluettelon luominen piirikaaviosta – OpenECraft
@@ -203,17 +438,43 @@ How to get common documents out of a schematic	Näin saat tavalliset dokumentit 
 How-to	Ohjeet
 IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid power, ISO 10628 for P&ID and IEC 60617-11 for installation plans. Structure identifiers follow IEC 81346.	IEC 60617 piirikaavioille sekä NFPA-, GB-, GOST- ja JIS-sarjat, ISO 1219 fluiditekniikalle, ISO 10628 PI-kaavioille ja IEC 60617-11 asennuspiirustuksille. Rakennetunnukset noudattavat standardia IEC 81346.
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	IEC 60617 -symbolit, rakennetunnukset IEC 81346:n mukaan ja raportit kuten teollisuudessa, joten opittu siirtyy muihin työkaluihin.
+IEC 81346-2 letter codes	IEC 81346-2 -kirjaintunnukset
+IEC 81346-2 letter codes for device tags – OpenECraft	IEC 81346-2 -kirjaintunnukset laitetunnuksille – OpenECraft
+IP ratings	IP-kotelointiluokat
+IP ratings explained: the IP code of IEC 60529 – OpenECraft	IP-kotelointiluokat selitettynä: IEC 60529 -IP-koodi – OpenECraft
+IP69K is a rating of ISO 20653 for road vehicles; IEC 60529 has the digit 9 since 2013.	IP69K on tieliikenneajoneuvojen ISO 20653 -luokitus; IEC 60529 on sisältänyt numeron 9 vuodesta 2013.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Tuo osia kohtaan Laitteet › Osien hallinta CSV-, BMEcat-, EPLAN-osa-XML- tai EDZ-tiedostoista tai käytä esimerkkiluetteloa.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	Vaihda kohdassa Perustiedot › Lomakkeet riviliitinkaavio graafiseen muotoonsa tai valitse sen sarakkeet.
 In OpenECraft	OpenECraftissa
+In OpenECraft a cable is a device with its type, its cores and their colours or numbers; the cable diagram and the cable overview are written from it.	OpenECraftissa kaapeli on laite, jolla on tyyppi, johtimet sekä niiden värit tai numerot; kaapelikaavio ja kaapeliyhteenveto muodostetaan siitä.
+In OpenECraft a potential carries the colour and the cross-section of its wires, so the wire list, the labels and the panel in 3D show them without drawing them twice.	OpenECraftissa potentiaali sisältää johtimiensa värin ja poikkipinta-alan, joten johdinluettelo, merkinnät ja 3D-keskus näyttävät ne ilman uudelleenpiirtämistä.
 In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	OpenECraftissa projekti valitsee yhden näistä skeemoista rakennetunnusten hallinnassa: uudet laitteet saavat sen kirjaimet, tarkistus ilmoittaa sopimattomat tunnukset ja yksi napsautus nimeää ne uudelleen. Laajennukset lisäävät yrityksen omia skeemoja.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	OpenECraftissa tuodusta piirustuksesta tulee piirikaaviosivun grafiikka, ja projektin jokainen sivu viedään DXF- tai DWG-muotoon.
+In OpenECraft every symbol brings its letter along, and a new device is numbered when it is placed; the structure identifiers of a page are put before the tag.	OpenECraftissa jokainen symboli tuo mukanaan kirjaintunnuksensa, ja uusi laite numeroidaan sijoitettaessa; sivun rakennetunnukset lisätään laitetunnuksen eteen.
+In OpenECraft the IP rating of an enclosure is part of the data of its part, beside its size and its mounting plate.	OpenECraftissa kotelon IP-luokitus kuuluu sen osan tietoihin mittojen ja asennuslevyn rinnalle.
+In OpenECraft the PLC assignment lists every channel with its address and function text, and the single-line diagram of the example shows both pumps at a glance.	OpenECraftissa PLC-osoiteluettelo listaa jokaisen kanavan osoitteineen ja toimintoteksteineen, ja esimerkin yksiviivakaavio näyttää molemmat pumput yhdellä silmäyksellä.
+In OpenECraft the coil and the contacts of -K1 are one device: the contact image below the coil shows where each contact is used, and the cross references follow when a contact moves. The terminal diagram, the connection list and the bill of materials are written from the same schematic.	OpenECraftissa releen -K1 kela ja koskettimet ovat yksi laite: kelan alla oleva kosketinkuva näyttää, missä kukin kosketin on käytössä, ja ristiviittaukset päivittyvät kosketinta siirrettäessä. Riviliitinkaavio, kytkentäluettelo ja osaluettelo luodaan samasta piirikaaviosta.
+In OpenECraft the converter is one device with its power terminals, its inputs and its relay output, each placed where the schematic needs it and cross-referenced to the others.	OpenECraftissa taajuusmuuttaja on yksi laite päävirtaliittimineen, tuloineen ja relelähtöineen; kukin osa sijoitetaan piirikaavioon tarpeen mukaan ja ristiviitataan toisiinsa.
+In OpenECraft the electro-fluid cross reference lists which coil switches which valve and which switch reports which cylinder; the hose list and the fluid netlist are written from the pneumatic page.	OpenECraftissa sähkö-fluidi-ristiviittaus listaa, mikä kela ohjaa mitäkin venttiiliä ja mikä kytkin ilmaisee minkäkin sylinterin; letkuluettelo ja fluidikytkentäluettelo muodostetaan pneumatiikkasivusta.
+In OpenECraft the power and the control circuit are pages of their own; each contactor is one device on both, its contacts cross-referenced to its coil. The motor cable with its cores, the terminal diagram and the cable reports are written from the schematic.	OpenECraftissa pää- ja ohjausvirtapiiri ovat omilla sivuillaan; kukin kontaktori on yksi laite molemmilla sivuilla ja sen koskettimet ristiviitataan kelaan. Moottorikaapeli johtimineen, riviliitinkaavio ja kaapeliraportit syntyvät suoraan piirikaaviosta.
+In OpenECraft the symbol is placed from the Insert center and wired on the page; with a part it becomes a device of the reports and the checks.	OpenECraftissa symboli sijoitetaan Lisäyskeskuksesta ja johdotetaan sivulle; osan liittämisen myötä siitä tulee raporttien ja tarkistusten laite.
+In OpenECraft the symbols come from the Insert center and get their tags by themselves; the wires on the rails take the colour of their potential, and every device has a part for the bill of materials.	OpenECraftissa symbolit otetaan Lisäyskeskuksesta ja ne saavat laitetunnuksensa automaattisesti; kiskojen johtimet saavat potentiaalinsa värin, ja jokaisella laitteella on osa osaluetteloa varten.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	OpenECraftissa riviliitinkaavio on raportti: se kirjoitetaan piirikaavion riviliittimistä ja se seuraa jokaista muutosta. Piirrät piirin, et luetteloa.
+In OpenECraft the wire list gives the end treatment of every wire, so the workshop knows which ferrule goes where.	OpenECraftissa johdinluettelo ilmoittaa jokaisen johtimen päätekäsittelyn, jotta keskusverstas tietää, mikä pääteholkki kuuluu mihinkin.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	Projektitiedostossa omalla tietokoneellasi. Mitään ei lähetetä verkkoon. Tiimi voi käyttää projektipalvelinta omassa verkossaan työskennelläkseen yhteisten projektien parissa.
+In a project, OpenECraft calculates these currents for every protective device of the schematic and checks breaking capacity, disconnection time, the withstand of the cables and selectivity.	Projektissa OpenECraft laskee nämä virrat jokaiselle piirikaavion suojalaitteelle ja tarkistaa katkaisukyvyn, poiskytkentäajan, kaapelien oikosulkukestoisuuden ja selektiivisyyden.
 In a project, OpenECraft measures the cable lengths along the installation zones of the rooms and checks every final circuit this way, feeder cables included.	Projektissa OpenECraft mittaa kaapelien pituudet huoneiden asennusvyöhykkeitä pitkin ja tarkistaa näin jokaisen ryhmäjohdon, syöttökaapelit mukaan lukien.
+In a project, OpenECraft sizes the wires behind every protective device this way and reports conductors that are too thin in the project check.	Projektissa OpenECraft mitoittaa jokaisen suojalaitteen takana olevat johtimet tällä tavoin ja ilmoittaa liian ohuet johtimet projektin tarkistuksessa.
+In delta the motor gets the full voltage of the supply: on a 400 V supply its rating plate has to say 400/690 V.	Kolmiokytkennässä moottori saa täyden verkkojännitteen: 400 V:n verkossa sen arvokilvessä on oltava merkintä 400/690 V.
 In the Panel layout workspace, place the devices on rails and the wiring ducts between them. The wires are routed through the ducts.	Sijoita Kaappiasennus-työtilassa laitteet kiskoille ja johtokourut niiden väliin. Johdot reititetään kourujen kautta.
 In the browser	Selaimessa
+In the panel layout of OpenECraft the wires are routed through the ducts of the mounting plate, and every duct shows its fill level at its fullest stretch.	OpenECraftin kaappiasennuksessa johtimet reititetään asennuslevyn johdotuskourujen kautta, ja jokainen kouru näyttää täyttöasteensa täysimmässä kohdassaan.
 In the student's language	Opiskelijan omalla kielellä
+Inching and plugging, as in AC-4, wear the contacts much faster than AC-3; contactors are then chosen larger.	Sykäysajo ja vastavirtajarrutus, kuten luokassa AC-4, kuluttavat koskettimia huomattavasti nopeammin kuin AC-3; tällöin kontaktorit valitaan suuremmiksi.
+Indicator lamps	Merkkivalot
+Indicator lamps, 24 V	Merkkivalot, 24 V
+Inner diameter	Sisähalkaisija
+Insert the electro-fluid cross reference and see which coil switches which valve.	Lisää sähkö-fluidi-ristiviittaus ja katso, mikä kela ohjaa mitäkin venttiiliä.
 Installation guide	Asennusopas
 Installation plans on the architect's floor plan	Asennuskaaviot arkkitehdin pohjapiirroksessa
 Installation plans on the floor plan of the building, final circuits with cable lengths and voltage drop, the distribution board in 3D.	Asennuskaaviot rakennuksen pohjapiirroksessa, ryhmäjohdot kaapelipituuksineen ja jännitteenalenemineen, jakokeskus 3D:nä.
@@ -228,44 +489,92 @@ It is a young project: the first release was in November 2026. Plan one real pro
 It is free for everyone: no licenses to count, no accounts, and the source code is public.	Se on ilmainen kaikille: ei laskettavia lisenssejä, ei käyttäjätilejä, ja lähdekoodi on julkinen.
 It runs on Windows, Linux and macOS and in the browser, built from the same code.	Se toimii Windowsissa, Linuxissa ja macOS:ssä sekä selaimessa, samasta koodista rakennettuna.
 Its symbol libraries and editing tools grow with every release, but users of the established tools will still miss functions they are used to.	Sen symbolikirjastot ja muokkaustyökalut kasvavat jokaisen version myötä, mutta vakiintuneiden työkalujen käyttäjät kaipaavat yhä toimintoja, joihin he ovat tottuneet.
+Keeping objects in a defined position	Kohteiden pitäminen määrätyssä asennossa
+KiCad designs circuit boards, OpenECraft control cabinets and installations. How the two free programs differ and how boards and netlists pass between them.	KiCad suunnittelee piirilevyjä, OpenECraft keskuskaappeja ja sähköasennuksia. Näin kaksi ilmaista ohjelmaa eroavat toisistaan ja vaihtavat piirilevyjä sekä kytkentäluetteloita.
+KiCad for control cabinets? OpenECraft beside KiCad	KiCad keskuskaapeille? OpenECraft KiCadin rinnalla
+KiCad is the name of an independent open source project. OpenECraft is not affiliated with it.	KiCad on itsenäisen avoimen lähdekoodin projektin nimi. OpenECraft ei ole sidoksissa siihen.
+Known short-circuit current	Tunnettu oikosulkuvirta
 Lamp	Merkkivalo
+Lamp circuits	Merkkivalopiirit
+Lamp test	Lampputesti
+Lamp test, light	Lampputesti, valo
+Lamps for lighting, heaters, cabinet heaters	Valaisimet, lämmittimet, kaappilämmittimet
+Leads to the motor in the field	Kulkee kentällä olevalle moottorille
 Learn electrical planning on real software, for free	Opi sähkösuunnittelua oikealla ohjelmistolla, ilmaiseksi
+Length of the cable (m)	Kaapelin pituus (m)
 Length, one way (m)	Pituus, yhteen suuntaan (m)
 Lengths along the installation zones after DIN 18015-3 and the voltage drop from the supply are worked out, checked against the rule sets and written into the cable list.	Pituudet DIN 18015-3:n mukaisia asennusvyöhykkeitä pitkin ja jännitteenalenema syötöstä lasketaan, tarkistetaan sääntöjoukkoja vasten ja kirjataan kaapeliluetteloon.
+Letter	Kirjain
 License	Lisenssi
 Licenses	Lisenssit
+Light blue	Vaaleansininen
+Light on and off	Valo päälle ja pois
 Limit	Raja-arvo
+Line 1, AC	Vaihejohdin 1, vaihtovirta (AC)
+Line 2, AC	Vaihejohdin 2, vaihtovirta (AC)
+Line 3, AC	Vaihejohdin 3, vaihtovirta (AC)
 Lines, polylines, circles, arcs, ellipses, splines, texts and blocks of DXF and DWG drawings.	DXF- ja DWG-piirustusten viivat, murtoviivat, ympyrät, kaaret, ellipsit, splinit, tekstit ja blokit.
 Link copied	Linkki kopioitu
 Live demo	Live-demo
 Loading the tool. It is the code of the editor, about 10 MB, loaded once.	Työkalua ladataan. Se on editorin koodi, noin 10 MB, ja se ladataan kerran.
+Loads that are not or only slightly inductive, at direct current	Resistiiviset tai vain lievästi induktiiviset tasavirtakuormat
+Loads that are not or only slightly inductive, such as resistance furnaces and heaters	Resistiiviset tai vain lievästi induktiiviset kuormat, kuten vastusuunit ja lämmittimet
 Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two formats.	Katso DXF- tai DWG-piirustusta ja tallenna se SVG- tai PDF-muodossa tai toisessa näistä kahdesta muodosta.
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Etsitkö ilmaista vaihtoehtoa EPLAN Electric P8:lle tai AutoCAD Electricalille tai jotain enemmän kuin piirikaavioiden piirtämistä? Näin OpenECraft vertautuu: mitä se tekee, mistä muut tunnetaan ja missä OpenECraft on vielä nuori.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Etsitkö avoimen lähdekoodin vaihtoehtoa EPLANille tai AutoCAD Electricalille? Miten OpenECraft vertautuu lisenssin, alustojen ja ominaisuuksien osalta ja missä se on vielä nuori.
+Lowest fault current (line to PE)	Pienin vikavirta (vaihe–PE)
+Machine on, machine off	Kone päällä, kone pois
 Made for your work	Tehty sinun työhösi
+Main switch, 3-pole	Pääkytkin, 3-napainen
+Mains: feeds U1, V1 and W1	Verkko: syöttää liittimiä U1, V1 ja W1
 Manufacturing and processing systems (RDS-MS)	Valmistus- ja prosessijärjestelmät (RDS-MS)
 Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Monet CAE-ohjelmat lisäävät kaksi standardiin perustuvaa merkkiä: == toiminnalliselle kohdistukselle toimintojen yläpuolella ja ++ asennuspaikalle sijaintien yläpuolella.
 Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Monet kaksikirjaimiset tunnukset pysyvät ennallaan. Osa siirtyy: painike on -SF vuoden 2009 painoksessa ja -SJ vuoden 2019 painoksessa, jarru -QL ja -RL.
 Maturity	Kypsyys
+Meaning	Merkitys
 Menu	Valikko
+Mixers, crushers, assembly machines	Sekoittimet, murskaimet, kokoonpanokoneet
+More circuits	Lisää piirejä
+More documentation	Lisää dokumentaatiota
 More examples	Lisää esimerkkejä
 More guides	Lisää oppaita
+More properties of the category {}	Lisää luokan {} ominaisuuksia
 More symbols	Lisää symboleja
+More symbols of the category {}	Lisää luokan {} symboleja
+More tables	Lisää taulukoita
 More to explore	Lisää tutkittavaa
 More tools	Lisää työkaluja
+Motor with frequency converter	Moottori taajuusmuuttajalla
+Motor with frequency converter: wiring explained – OpenECraft	Moottori taajuusmuuttajalla: johdotus selitettynä – OpenECraft
+Motors, actuators, solenoids	Moottorit, toimilaitteet, solenoidit
+Motors, transformers, power supplies and other loads with an inrush current	Moottorit, muuntajat, teholähteet ja muut kuormat, joilla on kytkentävirtapiikki
 Multi-level terminals, plugs and PLC cards with tag tables for TIA Portal, Studio 5000, TwinCAT, CODESYS and more.	Monikerrosliittimet, pistoliittimet ja PLC-kortit muuttujataulukoineen TIA Portalille, Studio 5000:lle, TwinCATille, CODESYSille ja muille.
+National types have their own codes: the German installation cable NYM-J 3×1.5 after DIN VDE 0250 is sheathed, with PVC, and -J says it has a green-yellow core.	Kansallisilla tyypeillä on omat merkintänsä: saksalainen DIN VDE 0250 -asennuskaapeli NYM-J 3×1,5 on PVC-vaippainen, ja -J ilmaisee keltavihreän suojajohtimen.
+Negative, DC	Negatiivinen, tasavirta (DC)
+Neutral conductor	Nollajohdin
+Neutral conductor, where it is marked by colour alone	Nollajohdin, kun se merkitään pelkästään värillä
 New: first release in November 2026	Uutta: ensimmäinen versio marraskuussa 2026
 News	Uutiset
+Next larger metric size (mm²)	Seuraava suurempi metrinen koko (mm²)
+No cross-section of the table fits: the current or the length is too high for one conductor.	Mikään taulukon poikkipinta-ala ei riitä: virta tai pituus on liian suuri yhdelle johtimelle.
 No messages. The project passes the check.	Ei ilmoituksia. Projekti läpäisee tarkistuksen.
+No protection	Ei suojausta
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	Ei kuvakaappauksia: tämä on OpenECraftin sivueditori. Valitse ja siirrä symboleja, piirrä johtoja, lisää kosketin ja katso, kuinka ristiviittaukset, tarkistukset ja raportit seuraavat.
 No. There is one OpenECraft, and everything this site describes is in it.	Ei. On vain yksi OpenECraft, ja kaikki, mitä tämä sivusto kuvaa, sisältyy siihen.
 Not imported	Ei tuotu
 Not public	Ei julkinen
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	Ei vielä. EPLAN Electric P8:n ja AutoCAD Electricalin projekteja ei voi tuoda. EDZ-tiedostojen ja EPLAN-osa-XML:n osat tuodaan tietoineen, symboleineen ja 3D-malleineen, ja DXF- ja DWG-piirustukset grafiikkana.
+Number of cores and cross-section in mm²; G with a green-yellow core, X without	Johtimien lukumäärä ja poikkipinta-ala (mm²); G keltavihreällä johtimella, X ilman
+Number of indices	Indeksien määrä
+Number of wires	Johtimien määrä
 Number the connections with Connections › Wire numbering.	Numeroi yhteydet valitsemalla Yhteydet › Johtojen numerointi.
+Objects of 1 mm and more, splashing water	Vähintään 1 mm:n kappaleet, roiskevesi
 On Windows, Linux and macOS as a desktop program, and in the browser as a web editor with nothing to install. All of them are built from the same code.	Windowsissa, Linuxissa ja macOS:ssä työpöytäohjelmana ja selaimessa verkkoeditorina ilman asennusta. Kaikki on rakennettu samasta koodista.
+On a fault the PLC lights the lamp -P1 through its output Q0.1.	Vikatilanteessa PLC sytyttää merkkivalon -P1 lähdön Q0.1 kautta.
 On a touch screen one finger works like the left mouse button; two fingers move and zoom the view.	Kosketusnäytöllä yksi sormi toimii kuin hiiren vasen painike; kaksi sormea siirtää ja zoomaa näkymää.
+On overload the breaker does not trip within an hour at 1.13 times its rated current, and trips within an hour at 1.45 times, for rated currents up to 63 A.	Ylikuormituksessa katkaisija ei laukea tunnin aikana 1,13-kertaisella nimellisvirralla ja laukeaa tunnin kuluessa 1,45-kertaisella virralla enintään 63 A:n nimellisvirroille.
 On the desktop	Työpöydällä
+Once the part is clamped, the position switch -BG1 closes. Now the push button -S3 energizes the coil -MB2 and the pressing cylinder -MM2 extends.	Kun kappale on kiinnitetty, asentokytkin -BG1 sulkeutuu. Tällöin painike -S3 kytkee jännitteen kelalle -MB2 ja puristussylinteri -MM2 työntyy ulos.
 One product at a time	Yksi tuote kerrallaan
 One program and one project file for the schematic, the reports, the panel layout in 3D and the workshop.	Yksi ohjelma ja yksi projektitiedosto piirikaaviolle, raporteille, kaappiasennukselle 3D:nä ja verstaalle.
 One project file holds the schematics, the parts, the panel and the documents. Every function is also a command, so scripts and AI agents can do what you can.	Yksi projektitiedosto sisältää piirikaaviot, osat, kaapin ja asiakirjat. Jokainen toiminto on myös komento, joten skriptit ja tekoälyagentit voivat tehdä saman kuin sinä.
@@ -278,6 +587,7 @@ Open Project data › Reports and pick Wire list (panel routing).	Avaa Projektit
 Open a DXF or DWG drawing without a CAD program and save it as SVG, PDF or the other of the two formats. The file is read in your browser and is not uploaded.	Avaa DXF- tai DWG-piirustus ilman CAD-ohjelmaa ja tallenna se SVG- tai PDF-muodossa tai toisessa näistä kahdesta muodosta. Tiedosto luetaan selaimessasi, eikä sitä lähetetä minnekään.
 Open and extensible	Avoin ja laajennettava
 Open in the live demo	Avaa live-demossa
+Open it in the live demo	Avaa live-demossa
 Open source electrical CAE	Avoimen lähdekoodin sähkö-CAE
 Open source under the MIT and Apache-2.0 licenses.	Avointa lähdekoodia MIT- ja Apache-2.0-lisensseillä.
 Open source under the MIT and Apache-2.0 licenses: no licenses to count, no accounts, no expiry. Install it on every school computer or use it in the browser.	Avointa lähdekoodia MIT- ja Apache-2.0-lisensseillä: ei laskettavia lisenssejä, ei tilejä, ei vanhenemista. Asenna se jokaiselle koulun tietokoneelle tai käytä sitä selaimessa.
@@ -285,6 +595,8 @@ Open source: GNU GPL	Avoin lähdekoodi: GNU GPL
 Open source: MIT or Apache-2.0	Avoin lähdekoodi: MIT tai Apache-2.0
 Open the DXF and DWG viewer	Avaa DXF- ja DWG-katseluohjelma
 Open the parts file viewer	Avaa osatiedostojen katseluohjelma
+Open the reference	Avaa hakuteos
+Open the solution	Avaa ratkaisu
 Open the web editor	Avaa verkkoeditori
 OpenECraft FAQ: free electrical CAE, platforms, EPLAN data	OpenECraft-UKK: ilmainen sähkö-CAE, alustat, EPLAN-tiedot
 OpenECraft and QElectroTech: open source electrical CAD compared	OpenECraft ja QElectroTech: avoimen lähdekoodin sähkö-CAD vertailussa
@@ -293,7 +605,10 @@ OpenECraft as a free, open source alternative to EPLAN Electric P8: what it does
 OpenECraft as a free, open source alternative to SEE Electrical: schematics, reports, panel layout in 3D and installation plans, on any operating system.	OpenECraft ilmaisena avoimen lähdekoodin vaihtoehtona SEE Electricalille: piirikaaviot, raportit, kaappiasennus 3D:nä ja asennuspiirustukset, kaikilla käyttöjärjestelmillä.
 OpenECraft as a free, open source alternative to WSCAD: schematics, control cabinets and building installation in one program, on any operating system.	OpenECraft ilmaisena avoimen lähdekoodin vaihtoehtona WSCADille: piirikaaviot, ohjauskaapit ja rakennusten sähköasennukset yhdessä ohjelmassa, kaikilla käyttöjärjestelmillä.
 OpenECraft beside EPLAN Electric P8, AutoCAD Electrical and QElectroTech: what each is known for, and where OpenECraft is still young.	OpenECraft rinnakkain EPLAN Electric P8:n, AutoCAD Electricalin ja QElectroTechin kanssa: mistä kukin tunnetaan ja missä OpenECraft on vielä nuori.
+OpenECraft beside KiCad	OpenECraft KiCadin rinnalla
+OpenECraft beside ProfiCAD: license, platforms, schematics, reports and the panel in 3D, what comes across and where the young open source program still lacks.	OpenECraft ProfiCADin rinnalla: lisenssi, alustat, piirikaaviot, raportit ja keskus 3D:nä, mitä voidaan tuoda ja missä nuorella avoimen lähdekoodin ohjelmalla on vielä puutteita.
 OpenECraft beside QElectroTech	OpenECraft QElectroTechin rinnalla
+OpenECraft beside SOLIDWORKS Electrical: license, platforms, schematics and the panel in 3D, what comes across and where the young open source program still lacks.	OpenECraft SOLIDWORKS Electricalin rinnalla: lisenssi, alustat, piirikaaviot ja keskus 3D:nä, mitä voidaan tuoda ja missä nuorella avoimen lähdekoodin ohjelmalla on vielä puutteita.
 OpenECraft beside the tools you know	OpenECraft tuntemiesi työkalujen rinnalla
 OpenECraft carries a control cabinet from the device-oriented schematic through the panel layout in 3D into the workshop: mounting, wiring and the documentation for the customer, from one project file.	OpenECraft vie ohjauskaapin laitekeskeisestä piirikaaviosta 3D-kaappiasennuksen kautta verstaalle: asennus, johdotus ja dokumentaatio asiakkaalle, kaikki yhdestä projektitiedostosta.
 OpenECraft costs nothing, needs no license server and runs in the browser, so every student works with the same program at school and at home. The project check points out mistakes while they draw.	OpenECraft ei maksa mitään, ei tarvitse lisenssipalvelinta ja toimii selaimessa, joten jokainen opiskelija työskentelee samalla ohjelmalla koulussa ja kotona. Projektin tarkistus osoittaa virheet jo piirtäessä.
@@ -303,18 +618,26 @@ OpenECraft for panel builders	OpenECraft keskusvalmistajille
 OpenECraft for panel builders and control cabinet shops	OpenECraft keskusvalmistajille ja ohjauskaappiverstaille
 OpenECraft for schools	OpenECraft oppilaitoksille
 OpenECraft imports the same files into its parts database, with the symbols and the 3D models of EDZ archives, and assigns the parts to the devices of the schematic.	OpenECraft tuo samat tiedostot osatietokantaansa EDZ-arkistojen symboleineen ja 3D-malleineen ja määrittää osat piirikaavion laitteille.
+OpenECraft is an open source electrical CAE editor: schematics, reports, panel layout in 3D, a command line and an MCP server. Try it live in the browser.	OpenECraft on avoimen lähdekoodin sähkö-CAE-editori: piirikaaviot, raportit, kaappiasennus 3D:nä, komentorivi ja MCP-palvelin. Kokeile livenä selaimessa.
 OpenECraft is not affiliated with, endorsed by or sponsored by any of them. The names are used only to compare, and what this page says about the other products is general public information as of November 2026.	OpenECraft ei ole sidoksissa mihinkään niistä, eikä mikään niistä tue tai sponsoroi sitä. Nimiä käytetään vain vertailuun, ja mitä tämä sivu kertoo muista tuotteista, on yleistä julkista tietoa marraskuun 2026 tilanteen mukaan.
 OpenECraft is open source under the MIT license or the Apache License 2.0, at your choice. It contains fonts and libraries of others under their own licenses.	OpenECraft on avointa lähdekoodia MIT-lisenssillä tai Apache License 2.0 -lisenssillä valintasi mukaan. Se sisältää muiden fontteja ja kirjastoja niiden omilla lisensseillä.
 OpenECraft is young. Plan one real cabinet with it beside the tool you use today, and see what it does well and what you miss.	OpenECraft on nuori. Suunnittele sillä yksi todellinen ohjauskaappi nykyisen työkalusi rinnalla ja katso, missä se on hyvä ja mitä jäät kaipaamaan.
+OpenECraft knows the devices of control cabinets: contactors, motor protection switches, PLC cards, terminals and cables, each with its part and its mounting data.	OpenECraft tuntee keskuskaappien laitteet: kontaktorit, moottorinsuojakatkaisijat, PLC-kortit, riviliittimet ja kaapelit, jokaisen osineen ja asennustietoineen.
 OpenECraft plans electrical systems: device-oriented schematics, live reports, panel layout with routed wiring and the documentation for the customer. One code base for Windows, Linux, macOS and the browser.	OpenECraft suunnittelee sähköjärjestelmät: laitekeskeiset piirikaaviot, ajan tasalla pysyvät raportit, kaappiasennus reititettyine johdotuksineen ja dokumentaatio asiakkaalle. Yksi koodikanta Windowsille, Linuxille, macOS:lle ja selaimelle.
 OpenECraft plans the electrical installation of a building: the floor plan as a scan or PDF under each level, socket outlets, switches and lights in the rooms, final circuits from the distribution board, and the board itself in 3D.	OpenECraft suunnittelee rakennuksen sähköasennuksen: pohjapiirros skannauksena tai PDF:nä jokaisen kerroksen alla, pistorasiat, kytkimet ja valaisimet tiloissa, ryhmäjohdot jakokeskuksesta ja itse jakokeskus 3D:nä.
 OpenECraft vs. EPLAN, AutoCAD Electrical and QElectroTech	OpenECraft vs. EPLAN, AutoCAD Electrical ja QElectroTech
 OpenECraft – open source electrical CAE	OpenECraft – avoimen lähdekoodin sähkö-CAE
+Operator panels, sensors and field enclosures	Käyttöpaneelit, anturit ja kenttäkotelot
+Orange	Oranssi
+Outer diameter of a cable (mm)	Kaapelin ulkohalkaisija (mm)
 Outlets, switches and lights on the floor plan of a level, final circuits from the distribution board with cable lengths and voltage drop.	Pistorasiat, kytkimet ja valaisimet kerroksen pohjapiirroksessa, ryhmäjohdot jakokeskuksesta kaapelipituuksineen ja jännitteenalenemineen.
 Outlets, switches, lights	Pistorasiat, kytkimet, valaisimet
 PDF, DXF, DWG and SVG for the pages, the panel as glTF, STEP, IGES, IFC and JT, wire lists, marking data, PLC symbol tables and more. The exports of the live demo on this site run in your browser.	PDF, DXF, DWG ja SVG sivuille, kaappi glTF-, STEP-, IGES-, IFC- ja JT-muodossa, johtoluettelot, merkintätiedot, PLC-symbolitaulukot ja paljon muuta. Tämän sivuston live-demon viennit toimivat selaimessasi.
 PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for ERP, PDM and PLM systems.	PDF, DXF, DWG ja SVG; kaappi muodoissa glTF, STEP, IGES, IFC ja JT; liitännät ERP-, PDM- ja PLM-järjestelmiin.
 PLC and automation	PLC ja automaatio
+PLC cards with digital inputs and outputs	PLC-kortit digitaalituloineen ja -lähtöineen
+PVC, rubber, polychloroprene; none for a single-core wire	PVC, kumi, polykloropreeni; yksijohtimessa ei vaippaa
+PVC, rubber, silicone rubber, ethylene propylene rubber	PVC, kumi, silikonikumi, eteenipropeenikumi
 Page not found	Sivua ei löytynyt
 Page not found – OpenECraft	Sivua ei löytynyt – OpenECraft
 Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Sivut ja rakennelaatikot kantavat aspekteja, laitteet ottavat ne käyttöön, ja tunnukset näyttävät vain sen, mikä poikkeaa niiden sivusta.
@@ -322,6 +645,7 @@ Pages carry a document kind with codes of the project, and the navigator groups 
 Paid license	Maksullinen lisenssi
 Panel builders	Keskusvalmistajat
 Panel layout in 3D	Kaappiasennus 3D:nä
+Part clamped, bottom position, top position	Kappale kiinnitetty, ala-asento, yläasento
 Parts and data portal	Osat ja dataportaali
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Osat tuodaan CSV-, BMEcat-, EPLAN-osa-XML- ja EDZ-tiedostoista, STEP-mallit kaappia varten mukana.
 Parts file (EDZ, XML, CSV, JSON)	Osatiedosto (EDZ, XML, CSV, JSON)
@@ -329,35 +653,97 @@ Parts in the documentation	Osat dokumentaatiossa
 Parts list	Osaluettelo
 Parts server, project server and the web editor as Docker images for your own network.	Osapalvelin, projektipalvelin ja verkkoeditori Docker-levykuvina omaan verkkoosi.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Osat: EPLAN Data Portalin EDZ-tiedostot ja EPLAN XML -osatiedostot tuodaan tietoineen; EDZ-tiedostojen 2D-ikkunamakroista tulee symboleja ja niiden 3D-makroista osan 3D-malli.
+Peak current	Sysäysoikosulkuvirta
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Valitse DXF tai DWG. Piirustuksessa ovat sivut kehyksineen, symboleineen, johtoineen ja teksteineen.
 Place terminals from the Terminals library of the Insert center and wire them. Terminals with the same tag, for example -X1, form one strip.	Sijoita riviliittimiä Lisäyskeskuksen Riviliittimet-kirjastosta ja johdota ne. Riviliittimet, joilla on sama tunnus, esimerkiksi -X1, muodostavat yhden riman.
+Place the circuit breaker -F1, the push button -S1 with the lamp -P1 and the selector switch -S2 with the lamp -P2, and wire them.	Sijoita johdonsuojakatkaisija -F1, painike -S1 merkkivaloineen -P1 sekä valintakytkin -S2 merkkivaloineen -P2 ja johdota ne.
 Planning	Suunnittelu
 Platforms	Alustat
 Platforms and data	Alustat ja tiedot
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Sähköihin linkitetyt pneumaattiset ja hydrauliset piirit, johtosarjat KBL-vienteineen ja kokoonpanolaudat.
+Pneumatic circuit	Pneumatiikkapiiri
+Pneumatic circuit with service unit, two 5/2 valves, flow control valves and two cylinders	Pneumatiikkapiiri huoltoyksiköllä, kahdella 5/2-suuntaventtiilillä, kuristusvastaventtiileillä ja kahdella sylinterillä
+Positive, DC	Positiivinen, tasavirta (DC)
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potentiaalit väreineen ja poikkipintoineen, kaapelit johtimineen, johtojen, laitteiden ja sivujen automaattinen numerointi.
+Power circuit	Päävirtapiiri
+Power circuit of a pump motor fed by the frequency converter -T1	Taajuusmuuttajan -T1 syöttämän pumppumoottorin päävirtapiiri
+Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -Q2	Suorakäynnistetyn pumpun päävirtapiiri moottorinsuojakatkaisijalla -Q1 ja kontaktorilla -Q2
+Power circuit of a star-delta starter with the contactors -K1, -K2 and -K3 and the motor -M1	Tähti-kolmiokäynnistimen päävirtapiiri kontaktoreilla -K1, -K2 ja -K3 sekä moottorilla -M1
+Power circuits, AC and DC	Päävirtapiirit, vaihto- ja tasavirta (AC ja DC)
 Power supply systems (RDS-PS)	Sähkönsyöttöjärjestelmät (RDS-PS)
+Powerful water jets from any direction	Voimakas vesisuihku mistä tahansa suunnasta
+Presenting information	Tiedon esittäminen
+Press DXF or DWG beside Save as: a DWG drawing is saved as DXF, a DXF drawing as DWG.	Paina DXF tai DWG kohdan Tallenna muodossa vieressä: DWG-piirustus tallennetaan DXF-muodossa ja DXF-piirustus DWG-muodossa.
+Press PDF beside Save as. The PDF has the drawing on one page, with its lines and texts as vectors.	Paina PDF kohdan Tallenna muodossa vieressä. PDF sisältää piirustuksen yhdellä sivulla viivoineen ja teksteineen vektoreina.
+Press SVG beside Save as. The SVG has the lines and texts of the drawing as vectors, sharp at any size.	Paina SVG kohdan Tallenna muodossa vieressä. SVG sisältää piirustuksen viivat ja tekstit vektoreina, terävinä missä tahansa koossa.
+Pressing Start -S2 closes the circuit from +24V through the closed Stop button -S1 to the coil of -K1.	Käynnistyspainikkeen Start -S2 painaminen sulkee virtapiirin +24V:stä suljetun Stop-painikkeen -S1 kautta releen -K1 kelalle.
+Pressing Stop -S1 opens the circuit, -K1 drops out and opens 13/14: the circuit stays off until Start is pressed again.	Pysäytyspainikkeen Stop -S1 painaminen avaa virtapiirin, -K1 päästää ja avaa koskettimen 13/14: piiri pysyy pois päältä, kunnes Start-painiketta painetaan uudelleen.
+Pressing the push button -S1 closes its normally open contact: the lamp -P1 lights as long as the button is held.	Painikkeen -S1 painaminen sulkee sen sulkeutuvan koskettimen: merkkivalo -P1 palaa niin kauan kuin painiketta pidetään painettuna.
+Printed circuit boards: schematic capture, board layout and manufacturing files	Piirilevyt: kytkentäkaavioiden piirtäminen, piirilevysuunnittelu ja valmistustiedostot
+Processing material or products	Materiaalin tai tuotteiden käsittely
+Processing signals or information	Signaalien tai tiedon käsittely
+Producing a new kind of material or product	Uudenlaisen materiaalin tai tuotteen tuottaminen
 Production data	Tuotantotiedot
+ProfiCAD is a program for drawing electrical and electronic schematics on Windows. OpenECraft draws schematics too, but as a model of devices that writes the reports, checks itself and carries on into the panel layout, free and on any operating system. It is young, and this page says where.	ProfiCAD on Windows-ohjelma sähkö- ja elektroniikkapiirikaavioiden piirtämiseen. Myös OpenECraft piirtää piirikaavioita, mutta laitemallina, joka luo raportit, tarkistaa itsensä ja jatkaa kaappiasennukseen – ilmaiseksi ja kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
+ProfiCAD is a trademark of its owner. OpenECraft is not affiliated with it.	ProfiCAD on omistajansa tavaramerkki. OpenECraft ei ole sidoksissa siihen.
 Project check	Projektin tarkistus
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Muiden sähkö-CAD-ohjelmien projekteja ei voi vielä tuoda; projekti piirretään OpenECraftissa uudelleen.
 Projects: projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported yet; a project is drawn anew in OpenECraft.	Projektit: EPLAN Electric P8:n ja AutoCAD Electricalin projekteja ei voi vielä tuoda; projekti piirretään OpenECraftissa uudelleen.
+Properties of projects, devices and parts	Projektien, laitteiden ja osien ominaisuudet
+Property ID	Ominaisuustunnus
+Property catalog	Ominaisuusluettelo
+Property catalog – OpenECraft	Ominaisuusluettelo – OpenECraft
+Protected against	Suojattu
+Protecting directly against dangerous or unwanted conditions	Suora suojaus vaarallisia tai ei-toivottuja tiloja vastaan
+Protection against running dry	Kuivakäyntisuoja
+Protective conductor	Suojajohdin
+Protective conductor, and nothing else	Suojajohdin, ei mikään muu
+Protects the control circuit	Suojaa ohjausvirtapiiriä
+Protects the motor against short circuit and overload	Suojaa moottoria oikosululta ja ylikuormitukselta
+Protects the supply line	Suojaa syöttöjohtoa
+Providing mechanical energy for driving	Mekaanisen energian tuottaminen käyttöön
+Providing radiant or thermal energy	Säteily- tai lämpöenergian tuottaminen
 Public	Julkinen
+Purpose of the object	Kohteen tarkoitus
 Push button	Painike
+Push button and lamp	Painike ja merkkivalo
+Push button and lamp: a first control circuit – OpenECraft	Painike ja merkkivalo: ensimmäinen ohjausvirtapiiri – OpenECraft
+Push button, normally closed	Painike, avautuva kosketin
+Push button, normally open	Painike, sulkeutuva kosketin
+Push buttons, selector switches, emergency stop devices	Painikkeet, valintakytkimet, hätäpysäytyslaitteet
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech on itsenäisen avoimen lähdekoodin projektin nimi. OpenECraft ei ole sidoksissa siihen.
+Questions and answers	Kysymykset ja vastaukset
 Questions and answers about OpenECraft	Kysymyksiä ja vastauksia OpenECraftista
+Rated power of the transformer (kVA)	Muuntajan nimellisteho (kVA)
+Rating	Kotelointiluokka
+Ratings you meet often	Yleisimmät kotelointiluokat
+Read	Lue
 Read about the designations	Lue tunnuksista
 Read the answers	Lue vastaukset
 Read the documentation	Lue dokumentaatio
 Read the guides	Lue oppaat
 Read the news	Lue uutiset
+Red	Punainen
+Reference	Hakuteos
 Reference designations	Viitetunnukset
 Reference designations after IEC 81346	Viitetunnukset IEC 81346:n mukaan
 Reference designations after IEC 81346 – OpenECraft	Viitetunnukset IEC 81346:n mukaan – OpenECraft
+Reference tables for electrical documentation: IEC 81346-2 letter codes, wire colours, IP ratings, trip curves, utilisation categories, cable codes and AWG.	Viitetaulukot sähködokumentaatioon: IEC 81346-2 -kirjaintunnukset, johdinvärit, IP-kotelointiluokat, laukaisukäyrät, käyttöluokat, kaapelimerkinnät ja AWG.
+Reference tables for electrical documentation: the letter codes of IEC 81346-2, the wire colours of IEC 60204-1 and the IP ratings of IEC 60529.	Viitetaulukot sähködokumentaatioon: IEC 81346-2 -kirjaintunnukset, IEC 60204-1 -johdinvärit ja IEC 60529 -IP-kotelointiluokat.
+Reference tables for electrical engineering – OpenECraft	Sähkötekniikan viitetaulukot – OpenECraft
 Report a problem	Ilmoita ongelmasta
 Reports and checks	Raportit ja tarkistukset
 Reports that write themselves	Raportit, jotka kirjoittavat itsensä
+Resistive loads and electronic inputs isolated by optocouplers	Resistiiviset kuormat ja optoerottimilla erotetut elektroniikkatulot
+Resistors, diodes, chokes, check valves	Vastukset, diodit, kuristimet, vastaventtiilit
+Restricting or stabilising a flow or a motion	Virtauksen tai liikkeen rajoittaminen tai vakauttaminen
+Room side by side	Rinnakkain käytettävissä
+Round wires never fill a duct whole. OpenECraft warns at 70 % by default, and many shops plan new panels with less to leave room for changes.	Pyöreät johtimet eivät koskaan täytä kourua kokonaan. OpenECraft varoittaa oletuksena 70 %:n kohdalla, ja monet verstaat suunnittelevat uudet keskukset pienemmälle täytölle jättääkseen tilaa muutoksille.
 SEE Electrical is a trademark of IGE+XAO. OpenECraft is not affiliated with IGE+XAO.	SEE Electrical on IGE+XAO:n tavaramerkki. OpenECraft ei ole sidoksissa IGE+XAO:hon.
 SEE Electrical is an established electrical CAD for schematics, cabinets and installations. OpenECraft does this work in one free program for any operating system and the browser. It is young, and this page says where.	SEE Electrical on vakiintunut sähkö-CAD piirikaavioihin, kaappeihin ja asennuksiin. OpenECraft tekee tämän työn yhdessä ilmaisessa ohjelmassa, joka toimii kaikilla käyttöjärjestelmillä ja selaimessa. Se on nuori, ja tämä sivu kertoo, missä kohdin.
+SOLIDWORKS Electrical joins electrical schematics to the 3D design of SOLIDWORKS. OpenECraft does schematics, reports and the panel in 3D in one program of its own, free and on any operating system. It is young, and this page says where.	SOLIDWORKS Electrical yhdistää sähköpiirikaaviot SOLIDWORKSin 3D-suunnitteluun. OpenECraft hoitaa piirikaaviot, raportit ja keskuksen 3D:nä yhdessä omassa ohjelmassaan ilmaiseksi ja kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
+SOLIDWORKS is a trademark of Dassault Systèmes SolidWorks Corporation. OpenECraft is not affiliated with Dassault Systèmes.	SOLIDWORKS on Dassault Systemes SolidWorks Corporationin tavaramerkki. OpenECraft ei ole sidoksissa Dassault Systemesiin.
+Safe against fingers, no protection against water	Sormisuojattu, ei suojausta vedeltä
 Save as	Tallenna muodossa
 Scale on the page	Mittakaava sivulla
 Schematic pages as DXF or DWG drawings for customers and other CAD programs.	Piirikaaviosivut DXF- tai DWG-piirustuksina asiakkaille ja muille CAD-ohjelmille.
@@ -372,178 +758,424 @@ Screenshot of the wiring assistant in the 3D view	Kuvakaappaus johdotusavustajas
 Screenshot of two bayed enclosures in the 3D panel layout	Kuvakaappaus kahdesta rinnakkain asennetusta kotelosta 3D-kaappiasennuksessa
 Search commands	Hae komentoja
 Search reports	Hae raportteja
+Second digit: water	Toinen numero: vesi
+See OpenECraft at work	Katso OpenECraft tositoimissa
 See for yourself	Katso itse
 See it in the live demo	Katso live-demossa
+See the IP ratings	Katso IP-kotelointiluokat
+See the categories	Katso käyttöluokat
+See the circuit	Katso piiri
 See the comparison	Katso vertailu
 See the example	Katso esimerkki
 See the examples	Katso esimerkit
+See the ferrule colours	Katso pääteholkkien värit
+See the letter codes	Katso kirjaintunnukset
 See the parts of an EDZ, EPLAN XML, BMEcat or CSV file as a table and save them as CSV or JSON.	Katso EDZ-, EPLAN-XML-, BMEcat- tai CSV-tiedoston osat taulukkona ja tallenna ne CSV- tai JSON-muodossa.
+See the properties	Katso ominaisuudet
+See the trip curves	Katso laukaisukäyrät
+See the whole example	Katso koko esimerkki
+See the wire colours	Katso johdinvärit
 See what a parts file holds without the program it was made for: part numbers, manufacturers, descriptions and sizes as a table, to save as CSV or JSON. The file is read in your browser and is not uploaded.	Katso, mitä osatiedosto sisältää, ilman ohjelmaa, jota varten se on tehty: osanumerot, valmistajat, kuvaukset ja mitat taulukkona, tallennettavissa CSV- tai JSON-muodossa. Tiedosto luetaan selaimessasi, eikä sitä lähetetä minnekään.
 Select a device and add its parts in the Parts tab of the Properties pane. The device selection offers the parts that provide its function.	Valitse laite ja lisää sen osat Ominaisuudet-paneelin Osat-välilehdellä. Laitevalinta tarjoaa osat, jotka toteuttavat sen toiminnon.
+Selector switch and push button	Valintakytkin ja painike
+Selector switch, two positions	Valintakytkin, kaksi asentoa
+Self-holding circuit	Pitopiiri
+Self-holding circuit with start and stop – OpenECraft	Pitopiiri käynnistyksellä ja pysäytyksellä – OpenECraft
+Self-holding circuit with stop button -S1, start button -S2 and relay -K1	Pitopiiri pysäytyspainikkeella -S1, käynnistyspainikkeella -S2 ja releellä -K1
+Sensors and connectors at the machine	Anturit ja liittimet koneella
+Sensors, proximity switches, limit switches, measuring transducers	Anturit, rajakytkimet, lähestymiskytkimet, mittausmuuntimet
+Service unit with filter regulator	Huoltoyksikkö suodatin-paineensäätimellä
 Shared projects with page locks and roles, released pages, approval workflow, comments and redlining.	Jaetut projektit sivulukituksineen ja rooleineen, julkaistut sivut, hyväksyntäprosessi, kommentit ja korjausmerkinnät.
+Sheath	Vaippa
 Sheet {} of the example: {}	Esimerkin lehti {}: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Lyhyitä oppaita OpenECraftin yleisiin tehtäviin: riviliitinkaavio, johtoluettelo, osaluettelo ja DXF- tai DWG-vienti, jokaisessa kokeiltava live-demo.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Lyhyitä oppaita dokumentteihin, joita ohjauskaappi tarvitsee. Jokainen avaa live-demon kuvaamansa vaiheen kohdalta, joten voit kokeilla ennen kuin asennat mitään.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Lyhyitä oppaita: riviliitinkaavio, johtoluettelo, osaluettelo, DXF- ja DWG-vienti.
+Short-circuit current at the supply point (kA)	Oikosulkuvirta syöttöpisteessä (kA)
+Short-circuit current calculator	Oikosulkuvirtalaskuri
+Short-circuit current calculator (IEC 60909) – OpenECraft	Oikosulkuvirtalaskuri (IEC 60909) – OpenECraft
+Short-circuit voltage uk (%)	Oikosulkujännite uk (%)
+Shunt-wound and series-wound DC motors: starting, plugging and inching	Sivu- ja sarjaviritteiset tasavirtamoottorit: käynnistys, vastavirtajarrutus ja sykäysajo
 Sign	Merkki
+Signal lamps, meters, horns, displays	Merkkivalot, mittarit, äänimerkinantimet, näytöt
 Simulate	Simuloi
 Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simulointi käyttää piiriä: paina painikkeita ja katso, miten releet, merkkivalot, moottori ja PLC reagoivat.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	OpenECraftin yksittäisiä toimintoja omalle arvollesi tai tiedostollesi. Ne toimivat selaimessasi editorin koodilla: mitään ei lähetetä verkkoon, eikä mikään vaadi käyttäjätiliä.
+Single-core wire, PVC, fine-stranded, 300/500 V	Yksijohdin, PVC, hienosäikeinen, 300/500 V
+Single-core wire, PVC, fine-stranded, 450/750 V	Yksijohdin, PVC, hienosäikeinen, 450/750 V
+Single-core wire, PVC, solid, 450/750 V	Yksijohdin, PVC, yksilankainen, 450/750 V
+Single-line diagram of two pumps, one direct on line and one with frequency converter	Kahden pumpun yksiviivakaavio, toinen suorakäynnistyksellä ja toinen taajuusmuuttajalla
 Single-phase or DC	Yksivaiheinen tai DC
+Size a cable	Mitoita kaapeli
 Size of the drawing	Piirustuksen koko
+Slip-ring motors: starting and switching off	Liukurengasmoottorit: käynnistys ja pysäytys
+Small electromagnetic loads, up to 72 VA	Pienet sähkömagneettiset kuormat, enintään 72 VA
+Smallest cross-section for the current	Pienin poikkipinta-ala virralle
 Smallest cross-section within the limit	Pienin poikkipinta-ala raja-arvon sisällä
+Socket outlets and lighting in buildings, long cables	Pistorasiat ja valaistus rakennuksissa, pitkät kaapelit
+Sockets and switches in damp rooms and outdoors	Pistorasiat ja kytkimet kosteissa tiloissa ja ulkona
+Solenoid coils, 24 V DC	Magneettikelat, 24 V DC
+Solid objects of 1 mm and more	Vähintään 1 mm:n kiinteät kappaleet
+Solid objects of 12.5 mm and more	Vähintään 12,5 mm:n kiinteät kappaleet
+Solid objects of 2.5 mm and more	Vähintään 2,5 mm:n kiinteät kappaleet
+Solid objects of 50 mm and more	Vähintään 50 mm:n kiinteät kappaleet
+Solid, stranded, fine-stranded for fixed installation, fine-stranded flexible, extra fine-stranded	Yksilankainen, monilankainen, hienosäikeinen kiinteään asennukseen, hienosäikeinen taipuisa, erittäin hienosäikeinen
+Some makers and countries use another colour code, the French one for example. The cross-section printed on the package and the crimping tool decide, not the colour alone.	Jotkut valmistajat ja maat käyttävät toista värikoodia, esimerkiksi ranskalaista. Pakkaukseen painettu poikkipinta-ala ja puristustyökalu ratkaisevat, ei pelkkä väri.
 Source code	Lähdekoodi
 Speaks 20 languages	Puhuu 20 kieltä
+Splashing water from any direction	Roiskevesi mistä tahansa suunnasta
+Spraying water at up to 60° from the vertical	Suihkuava vesi enintään 60° kulmassa pystysuorasta
+Squirrel-cage motors: starting, and switching off while running	Oikosulkumoottorit: käynnistys ja pysäytys käynnin aikana
+Squirrel-cage motors: starting, plugging and inching	Oikosulkumoottorit: käynnistys, vastavirtajarrutus ja sykäysajo
 Standards from the start	Standardit alusta alkaen
+Star and delta lock each other out: the normally closed contact 61/62 of -K3 lies before the coil of -K2 and that of -K2 before the coil of -K3. Both on together would short-circuit the supply.	Tähti ja kolmio lukitsevat toisensa pois: kontaktorin -K3 avautuva kosketin 61/62 on -K2:n kelan edessä ja -K2:n avautuva kosketin -K3:n kelan edessä. Molempien yhtäaikainen vetäminen aiheuttaisi syötön oikosulun.
+Star-delta starter	Tähti-kolmiokäynnistin
+Star-delta starter: wiring diagram explained – OpenECraft	Tähti-kolmiokäynnistin: piirikaavio selitettynä – OpenECraft
+Star: joins W2, U2 and V2	Tähti: yhdistää liittimet W2, U2 ja V2
+Start -S2 energizes the mains contactor -K1, which holds itself through 13/14, and the timer -K4.	Start -S2 kytkee jännitteen pääkontaktorille -K1, joka pitää itsensä koskettimen 13/14 kautta, sekä aikareleelle -K4.
+Start a new project and draw the potential rails +24V at the top and 0V at the bottom.	Aloita uusi projekti ja piirrä potentiaalikiskot +24V ylös ja 0V alas.
+Start and stop with a relay that holds itself through its own contact.	Käynnistys ja pysäytys releellä, joka pitää itsensä oman koskettimensa kautta.
 Start page	Aloitussivu
 Start with an example	Aloita esimerkillä
+Starting a flow of energy or material, generating signals	Energia- tai ainevirtauksen käynnistäminen, signaalien tuottaminen
+Starts the pump and sets its speed	Käynnistää pumpun ja säätää sen pyörimisnopeuden
 Step by step	Vaihe vaiheelta
+Stop -S1 or the overload contact 21/22 of the motor protection switch -Q1 switches everything off.	Stop -S1 tai moottorinsuojakatkaisijan -Q1 ylikuormituskosketin 21/22 katkaisee kaiken.
+Stop is a normally closed contact, so a broken wire to it stops the machine as well.	Stop on avautuva kosketin, joten myös sen johtimen katkeaminen pysäyttää koneen.
+Storing energy, information or material	Energian, tiedon tai aineen varastointi
+Supply point	Syöttöpiste
+Switch -QM1 and -QM2	Ohjaavat venttiilejä -QM1 ja -QM2
 Switch the language while you work: menus, generated reports and check messages follow at once. Try it, this page and the demos switch too.	Vaihda kieltä kesken työn: valikot, luodut raportit ja tarkistusten ilmoitukset vaihtuvat heti. Kokeile, myös tämä sivu ja demot vaihtuvat.
+Switches the motor	Kytkee moottorin
+Switching a coil at direct current is hard on a contact, as the arc does not go out by itself: a contact that switches coils is rated in AC-15 or DC-13.	Kelan kytkeminen tasavirralla rasittaa kosketinta voimakkaasti, koska valokaari ei sammu itsekseen: keloja kytkevä kosketin mitoitetaan käyttöluokkaan AC-15 tai DC-13.
+Switching or varying a flow of energy, signals or material under control	Energia-, signaali- tai ainevirtauksen hallittu kytkeminen tai säätäminen
 Symbol libraries	Symbolikirjastot
 Symbol library	Symbolikirjasto
+Symbols pass both ways as a KiCad symbol library, on the grid of KiCad.	Symbolit siirtyvät molempiin suuntiin KiCad-symbolikirjastona KiCadin ruudukossa.
+Tables to look up while you draw	Taulukot tarkistettavaksi piirtämisen aikana
+Tables to look up: the letter codes of IEC 81346-2, the wire colours of IEC 60204-1 and the IP ratings of IEC 60529.	Taulukot tarkistettavaksi: IEC 81346-2 -kirjaintunnukset, IEC 60204-1 -johdinvärit ja IEC 60529 -IP-kotelointiluokat.
+Takes the voltage from the coils	Katkaisee jännitteen keloilta
 Tap to explore the panel	Tutki kaappia napauttamalla
 Tap to work in the editor	Työskentele editorissa napauttamalla
+Task	Tehtävä
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Opeta sähkösuunnittelua ilmaisella avoimen lähdekoodin CAE-ohjelmistolla, joka toimii selaimessa: opetusohjelma, esimerkkiprojekteja ensimmäisestä piiristä alkaen ja 20 kieltä.
 Teams and revisions	Tiimit ja revisiot
 Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Mallit aloittavat koneen, tuotantolinjan, sähkönsyöttöjärjestelmän tai rakennuksen rakenteen.
+Temporary immersion in water	Hetkellinen upotus veteen
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Riviliittimet, joilla on sama tunnus, muodostavat riman; riviliitinkaavio luettelee jokaisen riviliittimen molempine puolineen.
 Terminals, plugs and PLC in the documentation	Riviliittimet, pistoliittimet ja PLC dokumentaatiossa
 Terminals, plugs, PLC	Riviliittimet, pistoliittimet, PLC
+Terminals, terminal strips, plugs, sockets	Riviliittimet, riviliitinrimat, pistotulpat, pistorasiat
 The Connection list shows the connections of a schematic that has no panel layout yet.	Yhteysluettelo näyttää sellaisen piirikaavion yhteydet, jolla ei vielä ole kaappiasennusta.
+The IP code of IEC 60529 as tables: what the first digit says about solid objects and dust and the second about water, with ratings such as IP54 and IP65.	IEC 60529 -IP-koodi taulukkoina: mitä ensimmäinen numero kertoo kiinteistä kappaleista ja pölystä ja toinen vedestä, mukana luokat kuten IP54 ja IP65.
+The IP code of IEC 60529 says how well an enclosure keeps solid objects, dust and water out. The first digit stands for solid objects, the second for water.	IEC 60529 -IP-koodi kertoo, kuinka hyvin kotelo estää kiinteiden kappaleiden, pölyn ja veden pääsyn sisään. Ensimmäinen numero koskee kiinteitä kappaleita ja toinen vettä.
+The PLC output Q0.0 switches the coil of the contactor -Q2, which connects the motor to L1, L2 and L3 through the terminals -X1.	PLC-lähtö Q0.0 ohjaa kontaktorin -Q2 kelaa, joka kytkee moottorin vaiheisiin L1, L2 ja L3 riviliittimien -X1 kautta.
+The PLC output Q0.2 gives the run command to the digital input DI1 of the converter.	PLC-lähtö Q0.2 antaa käyntiluvan taajuusmuuttajan digitaalituloon DI1.
+The STEP model of a board that KiCad writes is the 3D model of its part in the panel layout.	KiCadin tallentama piirilevyn STEP-malli toimii sen osan 3D-mallina kaappiasennuksessa.
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Rimat / pistoliittimet -navigaattori näyttää jokaisen riman kiskon järjestyksessä; napsautus näyttää sijoitetun riviliittimen piirikaaviossa.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Osaluettelo laskee yhteen laitteiden, riviliittimien, kaapelien, johtosarjojen, kaappiasennusmateriaalin, pääteholkkien ja merkintämateriaalin osat.
+The cable adds its resistance, at 20 °C for the highest current and at operating temperature for the lowest, and a reactance of 0.08 mΩ per metre.	Kaapeli lisää oman resistanssinsa – 20 °C:ssa suurimmalle virralle ja käyttölämpötilassa pienimmälle – sekä 0,08 mΩ/m reaktanssin.
 The calculations in the documentation	Laskelmat dokumentaatiossa
+The check of the project shows mistakes as they are made: an open wire, a missing part, a device tag used twice.	Projektin tarkistus näyttää virheet heti niiden syntyessä: avoin johdin, puuttuva osa, kahteen kertaan käytetty laitetunnus.
+The circuit breaker -F1 protects both circuits against short circuit.	Johdonsuojakatkaisija -F1 suojaa molempia virtapiirejä oikosululta.
+The circuit explained	Piiri selitettynä
+The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.	Piiri on opetusesimerkki. Todellinen kone vaatii riskinarvioinnin ja sovellettavien standardien, kuten IEC 60204-1:n, mukaiset suojatoimenpiteet.
+The circuits every electrician and panel builder meets, each with its schematic, how it works step by step and its devices. Every schematic is a project you can open in the live demo and change.	Piirit, joihin jokainen sähköasentaja ja keskusasentaja törmää, jokainen piirikaavioineen, vaiheittaisine toimintaselostuksineen ja laitteineen. Jokainen piirikaavio on projekti, jonka voit avata live-demossa ja muokata.
 The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Luokat on nimetty kohteen luontaisen toiminnon mukaan, eli sen mukaan, mitä se luonnostaan tekee, eikä sen käytön mukaan yhdessä laitoksessa.
+The colours of insulated wire end ferrules after DIN 46228-4 by cross-section, from 0.5 to 50 mm², and what to watch for when the colour code of a maker differs.	Eristettyjen pääteholkkien värit DIN 46228-4:n mukaan poikkipinta-aloittain 0,5–50 mm² sekä huomioitavat asiat valmistajan värikoodin poiketessa.
+The colours of the DC conductors are those of the edition of 2017; older installations and many control cabinets use other colours for them.	Tasavirtajohtimien värit ovat vuoden 2017 painoksen mukaisia; vanhemmissa asennuksissa ja monissa keskuskaapeissa niissä käytetään muita värejä.
+The colours of the wires in a control cabinet after IEC 60204-1 and of the conductors after IEC 60445.	Keskuskaapin johdinvärit IEC 60204-1:n mukaan ja johtimien värit IEC 60445:n mukaan.
+The colours of wire end ferrules after DIN 46228-4, by cross-section.	Pääteholkkien värit DIN 46228-4:n mukaan poikkipinta-aloittain.
+The contact 13/14 of -Q2 reports to the input I0.1 that the pump runs; the float switch -BL1 at I0.2 keeps it from running dry.	Kontaktorin -Q2 kosketin 13/14 ilmoittaa tuloon I0.1 pumpun käyvän; uimurikytkin -BL1 tulossa I0.2 estää kuivakäynnin.
+The converter -T1 feeds the motor +FLD-M1 through the terminals -X1. It protects the motor against overload itself, so there is no motor protection switch.	Taajuusmuuttaja -T1 syöttää moottoria +FLD-M1 riviliittimien -X1 kautta. Se suojaa moottoria ylikuormitukselta itse, joten erillistä moottorinsuojakatkaisijaa ei tarvita.
+The converter keeps the starting current near the rated current and lets the pump run at the speed the process needs.	Taajuusmuuttaja pitää käynnistysvirran lähellä nimellisvirtaa ja antaa pumpun käydä prosessin tarvitsemalla nopeudella.
+The current-carrying capacity is the one of IEC 60204-1, table 6, for installation method B2: copper conductors with PVC insulation in a duct or conduit at 40 °C, from 0.75 to 120 mm².	Kuormitettavuus perustuu IEC 60204-1 -standardin taulukkoon 6 asennustavalle B2: PVC-eristeiset kuparijohtimet johdotuskourussa tai asennusputkessa 40 °C:ssa, 0,75–120 mm².
+The curves B, C and D of IEC 60898-1: when the magnetic release trips and what each is used for.	IEC 60898-1:n käyrät B, C ja D: milloin magneettinen laukaisin toimii ja mihin kutakin käytetään.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Demoa ei voitu käynnistää tässä selaimessa. Se tarvitsee WebGL:n ja WebAssemblyn.
 The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Laite itse on tuoteaspektin viimeinen taso: sen IEC 81346-2:n mukainen kirjaintunnus kertoo, mihin se on tarkoitettu, ja numero erottaa sen muista.
+The devices carry structure identifiers after IEC 81346: =P1+CAB1-Q2 is the contactor of pump 1 in cabinet 1, +FLD-M1 the motor in the field.	Laitteissa on IEC 81346:n mukaiset rakennetunnukset: =P1+CAB1-Q2 on pumpun 1 kontaktori kaapissa 1, +FLD-M1 kentällä oleva moottori.
+The diameter is that of a solid wire: 0.127 mm × 92^((36 - n) / 39) for gauge n. A stranded wire of the same gauge has about the same cross-section of copper and is a little thicker.	Halkaisija on yksilankaisen johtimen halkaisija: 0,127 mm × 92^((36 - n) / 39) koolle n. Saman koon monilankaisessa johtimessa on suunnilleen sama kuparin poikkipinta-ala, ja se on hieman paksumpi.
+The digits for water up to 6 include the lower ones. The digits 7, 8 and 9 do not include the water jets of 5 and 6: an enclosure that meets both is marked with both, as in IP65/IP67.	Vesisuojauksen numerot 6:een saakka sisältävät alemmat luokat. Numerot 7, 8 ja 9 eivät sisällä luokkien 5 ja 6 vesisuihkusuojausta: molemmat vaatimukset täyttävä kotelo merkitään molemmilla, kuten IP65/IP67.
+The documentation of OpenECraft, the open source electrical CAE: tutorial, installation, schematics, panel layout, reports, command line, MCP server and plugins.	Avoimen lähdekoodin sähkö-CAE-ohjelman OpenECraftin dokumentaatio: opetusohjelma, asennus, piirikaaviot, kaappiasennus, raportit, komentorivi, MCP-palvelin ja laajennukset.
+The drawing is in millimetres, as on a schematic page. The symbols of OpenECraft are free to use, also in commercial documents.	Piirustus on millimetreinä, kuten piirikaaviosivulla. OpenECraftin symbolit ovat vapaasti käytettävissä myös kaupallisissa dokumenteissa.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Piirustus sijoitetaan sivulle samalla tavalla kuin OpenECraft tuo sen projektiin: arkkia suurempi piirustus skaalataan sopivaksi.
 The edition of 2019	Vuoden 2019 painos
+The edition of 2019 arranges some classes anew. Many companies stay with the letters of 2009, and what counts in a project is that everyone uses the same.	Vuoden 2019 painos järjestää osan luokista uudelleen. Monet yritykset pysyvät vuoden 2009 kirjaimissa, ja projektissa tärkeintä on, että kaikki käyttävät samoja tunnuksia.
+The emergency stop -S1 takes the 24 V from both coils.	Hätäpysäytys -S1 katkaisee 24 V:n jännitteen molemmilta keloilta.
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Esimerkkiprojekteihin kuuluvat kuljetin PLC:llä ja ohjauskaapilla, pumppaamo rakennetunnuksin, kaksi rinnakkain asennettua lattiakaappia kokoojakiskoineen ja ilmastointeineen sekä teollisuuslaitoksen pienjännitepääkeskus. Avaa ne live-demossa tai verkkoeditorissa.
+The example projects of the videos come with OpenECraft, and the tutorial describes the same steps to read.	Videoiden esimerkkiprojektit toimitetaan OpenECraftin mukana, ja opetusohjelma kuvaa samat vaiheet tekstimuodossa.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Esimerkkiprojektit, niiden lehdet kuvina, PDF ja linkki, joka avaa ne live-demossa.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Esimerkkeihin kuuluvat rakennuksen talotekniikka vesihuoltoineen ja aurinkosähkövarastoineen, virtamuuntajamittaus aurinkovoimalla ja verkkosuojalla sekä toimistorakennus katolla, portailla ja asennuksilla.
 The exports run in your browser as well. Nothing is uploaded.	Myös viennit toimivat selaimessasi. Mitään ei lähetetä palvelimelle.
+The file is written on your computer. Nothing is uploaded, and there is no limit on the number of files.	Tiedosto kirjoitetaan omalle tietokoneellesi. Mitään ei lähetetä palvelimelle, eikä tiedostojen määrää ole rajoitettu.
+The fill level is the sum of the circles of all wires and cables divided by the room inside: width times depth of a duct, the circle of a conduit.	Täyttöaste on kaikkien johtimien ja kaapelien ympyräpinta-alojen summa jaettuna sisätilalla: kourun leveys kertaa syvyys tai asennusputken poikkileikkausala.
+The first control circuit to learn: a push button and a selector switch light two lamps between +24V and 0V, behind a circuit breaker. Schematic and live demo.	Ensimmäinen opittava ohjausvirtapiiri: painike ja valintakytkin sytyttävät kaksi merkkivaloa +24V:n ja 0V:n välissä johdonsuojakatkaisijan takana. Piirikaavio ja live-demo.
+The first control circuit: a push button and a selector switch light two lamps between +24V and 0V.	Ensimmäinen ohjausvirtapiiri: painike ja valintakytkin sytyttävät kaksi merkkivaloa +24V:n ja 0V:n välissä.
 The first examples are a lamp circuit, a self-holding relay and a star-delta motor starter; later ones add a PLC, electro-pneumatics, structure identifiers, revisions, control cabinets, rooms and buildings.	Ensimmäiset esimerkit ovat merkkivalopiiri, itsepitävä rele ja tähti-kolmiokäynnistin; myöhemmät lisäävät PLC:n, sähköpneumatiikan, rakennetunnukset, revisiot, ohjauskaapit, tilat ja rakennukset.
 The first {} of {} parts	Ensimmäiset {} yhteensä {} osasta
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Koko editori verkkosovelluksena. Ei asennusta, projektisi pysyvät omalla tietokoneellasi.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Kohteista tulee laitteita tunnuksineen tiloissaan, ja luotu yksinapainen sivu näyttää jokaisen piirin suojalaitteineen ja kaapeleineen.
+The lamps show the state: -P1 through the normally open contact 53/54 while -K1 is on, -P2 through the normally closed contact 61/62 while it is off.	Merkkivalot näyttävät tilan: -P1 sulkeutuvan koskettimen 53/54 kautta kun -K1 vetää, ja -P2 avautuvan koskettimen 61/62 kautta kun se ei vedä.
+The larger of the two cross-sections is the one to take. The short-circuit withstand and the protective device can ask for more.	Valitaan suurempi kahdesta poikkipinta-alasta. Oikosulkukestoisuus ja suojalaite voivat edellyttää suurempaa poikkipinta-alaa.
 The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Kirjain N tarkoittaa peittäviä objekteja, ja tiloilla, kuten huoneilla, on oma luokituksensa.
+The letter codes of IEC 81346-2 for reference designations: what the letters A to X stand for, with examples such as -K1, -Q1 and -F1 for each of them.	IEC 81346-2 -kirjaintunnukset viitetunnuksille: mitä kirjaimet A–X tarkoittavat, esimerkkeineen kuten -K1, -Q1 ja -F1 jokaiselle.
+The letter of a device tag such as -K1 or -Q1 says what the device is for, not how it is built. This table lists the classes of IEC 81346-2 in the edition of 2009, which most schematics follow.	Laitetunnuksen, kuten -K1 tai -Q1, kirjain kertoo laitteen tehtävän, ei sen rakennetta. Tämä taulukko listaa IEC 81346-2:n vuoden 2009 painoksen luokat, joita useimmat piirikaaviot noudattavat.
+The letters D, J, L, N, Y and Z are reserved and I and O are not used, as they look like digits.	Kirjaimet D, J, L, N, Y ja Z on varattu, eikä kirjaimia I ja O käytetä, koska ne muistuttavat numeroita.
+The letters and what they stand for	Kirjaimet ja niiden merkitykset
+The letters of the device tags, from A to X, with what they stand for and examples.	Laitetunnusten kirjaimet A:sta X:ään merkityksineen ja esimerkkeineen.
+The library for KiCad	Kirjasto KiCadille
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Raja-arvon asetat itse: 3 % on tavallinen valaistukselle ja 5 % muille kuormille, ja maasi määräykset ratkaisevat.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Linkit lähdekoodiin, latauksiin ja dokumentaatioon vievät muille sivustoille, joilla on omat tietosuojailmoituksensa.
+The list and the pictures come from this site: its server asks YouTube for them four times a day. Your browser reaches YouTube only when you follow a link to a video.	Luettelo ja kuvat tulevat tältä sivustolta: sen palvelin hakee ne YouTubesta neljä kertaa päivässä. Selaimesi ottaa yhteyden YouTubeen vasta, kun avaat videolinkin.
+The live demo is loading…	Live-demoa ladataan…
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Live-demo suorittaa editorin omaa koodia selaimessasi; verkkoeditori on koko ohjelma, eikä mitään tarvitse asentaa.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Live-demot, konsoli ja viennit toimivat selaimessasi. Täällä muokkaamaasi projektia ei lähetetä minnekään.
+The lowest fault current is the one between a line and the protective conductor of the same cross-section, in a TN system.	Pienin vikavirta syntyy vaihejohtimen ja saman poikkipinta-alan suojajohtimen välillä TN-järjestelmässä.
+The motor needs all six ends of its windings, U1 V1 W1 and U2 V2 W2: here the cable -W1 with seven cores runs from the terminals -X1:1 to 6 and PE.	Moottori tarvitsee kaikki kuusi kääminpäätään, U1, V1, W1 ja U2, V2, W2: tässä seitsenjohtiminen kaapeli -W1 kulkee riviliittimiltä -X1:1–6 ja PE.
+The motor protection switch -Q1 protects the motor against short circuit and overload. Its contact 13/14 tells the PLC input I0.0 that the pump is ready.	Moottorinsuojakatkaisija -Q1 suojaa moottoria oikosululta ja ylikuormitukselta. Sen kosketin 13/14 ilmoittaa PLC-tuloon I0.0, että pumppu on valmis.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Nimeä käytetään vain vertailuun, ja se, mitä tämä sivu kertoo toisesta tuotteesta, on yleistä julkista tietoa marraskuulta 2026.
+The next larger metric size has at least the same cross-section. Whether it carries the current is a question of the sizing of the cable, not of this table.	Seuraava suurempi metrinen koko on poikkipinta-alaltaan vähintään yhtä suuri. Sen kuormitettavuus määräytyy kaapelin mitoituksessa, ei tässä taulukossa.
+The one-way flow control valves -RN1 to -RN4 throttle the exhaust air and so set the speed of the cylinders.	Kuristusvastaventtiilit -RN1–-RN4 kuristavat poistoilmaa ja säätävät siten sylinterien nopeuden.
 The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Sivu kertoo standardien yleisen sisällön omin sanoin. Se ei korvaa standardeja, jotka yksin ovat sitovia.
 The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Projektin sivuilla on merkin & jälkeen dokumenttilaji: tekninen alue (E sähkötekniikalle) ja dokumentin luokka. Sivun koko nimi, =A1+CAB1&EFS/3, kertoo, mitä sivu käsittelee ja millainen piirustus se on.
 The panel in 3D	Kaappi 3D:nä
+The panel in 3D needs no mechanical CAD program: enclosures, rails, ducts and devices are placed in OpenECraft, and the wiring is routed there.	3D-keskus ei vaadi mekaniikka-CAD-ohjelmaa: kotelot, asennuskiskot, johdotuskourut ja laitteet sijoitetaan OpenECraftissa, ja johdotus reititetään siellä.
+The panel layout goes to mechanical CAD as STEP, JT or Parasolid XT, and STEP models of parts come in.	Kaappiasennus viedään mekaniikka-CADiin STEP-, JT- tai Parasolid XT -muodossa, ja osien STEP-mallit tuodaan sisään.
+The panel layout in the documentation	Kaappiasennus dokumentaatiossa
 The parts of all devices, terminals, cables and the panel, summed into one list.	Kaikkien laitteiden, riviliittimien, kaapelien ja kaapin osat yhdeksi luetteloksi laskettuina.
+The parts of the name	Merkinnän osat
 The parts of the series	Sarjan osat
+The peak current follows from the ratio of resistance and reactance at the place of the fault.	Sysäysoikosulkuvirta määräytyy vikapaikan resistanssin ja reaktanssin suhteesta.
+The pressure switch -BP2 lights -P1 while there is air; -BG3 lights -P2 while the press is open.	Painekytkin -BP2 sytyttää merkkivalon -P1 paineilman ollessa päällä; -BG3 sytyttää -P2:n puristimen ollessa auki.
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Projektin tarkistus seuraa jokaista muutosta ja vie kunkin ilmoituksen kohtaan, joten opiskelijat näkevät virheensä heti.
+The properties of projects, devices and parts: key, data type, unit and object class of each, with a page for every property.	Projektien, laitteiden ja osien ominaisuudet: kunkin avain, tietotyyppi, yksikkö ja objektiluokka, oma sivu jokaiselle ominaisuudelle.
+The properties of projects, pages, devices, terminals, cables and parts of OpenECraft, the free open source electrical CAE: key, data type and unit of each.	Ilmaisen avoimen lähdekoodin sähkö-CAE-ohjelman OpenECraftin projektien, sivujen, laitteiden, riviliittimien, kaapelien ja osien ominaisuudet: kunkin avain, tietotyyppi ja yksikkö.
+The property {} of {} in the property catalog of OpenECraft: its key, data type and unit, and where its value comes from.	Ominaisuus {} kohteelle {} OpenECraftin ominaisuusluettelossa: sen avain, tietotyyppi ja yksikkö sekä mistä sen arvo tulee.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Kaapelin reaktanssiksi oletetaan 0,08 mΩ metriä kohti. Sillä on merkitystä suurilla poikkipinta-aloilla ja pienellä tehokertoimella.
+The relay output of the converter reports ready through 11/14 to the input I0.3 and a fault through 11/12 to I0.5.	Taajuusmuuttajan relelähtö ilmoittaa valmiustilan koskettimen 11/14 kautta tuloon I0.3 ja vian koskettimen 11/12 kautta tuloon I0.5.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Resistiivisyys on käytössä olevan johtimen arvo, 1,25 kertaa sen arvo 20 °C:ssa (IEC 60364-5-52): 0,0225 Ω·mm²/m kuparille ja 0,036 Ω·mm²/m alumiinille.
 The result supports the planning. A qualified person has to verify it against the standards and regulations that apply.	Tulos tukee suunnittelua. Pätevän henkilön on tarkistettava se sovellettavien standardien ja määräysten mukaan.
 The routed wires as a checklist for the workshop, with the current wire in 3D, its colour, length and ferrule: a tablet with the web editor becomes a wiring station.	Reititetyt johdot verstaan tarkistuslistana, nykyinen johto 3D:nä, sen väri, pituus ja pääteholkki: tabletista verkkoeditorin kanssa tulee johdotuspiste.
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Sama vienti on komentorivin ja MCP-palvelimen komento, joten skripti voi kirjoittaa jokaisen projektin piirustukset.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Sama projekti verstaalla nähtynä: kotelo, kiskot, johtokourut ja laitteet todellisessa koossa, johdot reititettyinä kourujen kautta. Vaihda esimerkin koteloiden, tilojen ja tontin välillä.
+The schematic	Piirikaavio
 The schematic editor with ribbon and page navigator	Piirikaavioeditori valintanauhoineen ja sivunavigaattoreineen
+The schematic in the documentation	Piirikaavio dokumentaatiossa
+The schematic is drawn between two potential rails, +24V at the top and 0V at the bottom; each circuit runs from top to bottom.	Piirikaavio piirretään kahden potentiaalikiskon, ylhäällä +24V ja alhaalla 0V, väliin; kukin virtapiiri kulkee ylhäältä alas.
+The schematics come from the example projects of OpenECraft and are drawn by its SVG export.	Piirikaaviot ovat peräisin OpenECraftin esimerkkiprojekteista, ja ne on piirretty sen SVG-viennillä.
+The selector switch -S2 energizes the coil -MB1: the valve -QM1 switches and the clamping cylinder -MM1 extends.	Valintakytkin -S2 kytkee jännitteen kelalle -MB1: venttiili -QM1 vaihtaa asentoa ja kiinnityssylinteri -MM1 työntyy ulos.
+The selector switch -S2 stays where it is turned: the lamp -P2 lights until it is turned back.	Valintakytkin -S2 jää asentoon, johon se käännetään: merkkivalo -P2 palaa, kunnes kytkin käännetään takaisin.
 The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Sarja korvasi IEC 61346:n ja Saksassa DIN 40719-2:n. Vanhemmissa piirikaavioissa näkyvät yhä sen kirjaimet, kuten -H1 merkkivalolle ja -V1 diodille.
+The sheet to draw	Piirrettävä tehtäväarkki
+The short-circuit current at a transformer or supply point and at the end of a cable.	Oikosulkuvirta muuntajalla tai syöttöpisteessä sekä kaapelin päässä.
+The sign before the tag names the aspect: = for the function, + for the location and - for the product, as in =A1+S1-K1.	Tunnuksen edessä oleva merkki ilmoittaa aspektin: = toiminnolle, + sijainnille ja - tuotteelle, kuten =A1+S1-K1.
+The simplest way to start a three-phase motor: a motor protection switch and a contactor connect it straight to the supply. Here a PLC switches the contactor of a pump.	Yksinkertaisin tapa käynnistää kolmivaihemoottori: moottorinsuojakatkaisija ja kontaktori kytkevät sen suoraan verkkoon. Tässä PLC ohjaa pumpun kontaktoria.
+The smallest cross-section that carries a current where it is installed and keeps the voltage drop.	Pienin poikkipinta-ala, joka kestää virran asennuspaikassa ja pitää jännitteenaleneman rajoissa.
+The star contactor -K2 picks up through the timed normally closed contact 25/26 of -K4. It joins W2, U2 and V2 to the star point, and the motor runs up in star.	Tähtikontaktori -K2 vetää aikareleen -K4 hidastetun avautuvan koskettimen 25/26 kautta. Se yhdistää liittimet W2, U2 ja V2 tähtipisteeksi, ja moottori käynnistyy tähtikytkennässä.
+The star-delta starter explained: power and control circuit with mains, star and delta contactors, timer and interlocks, as a schematic to open and change.	Tähti-kolmiokäynnistin selitettynä: pää- ja ohjausvirtapiiri pää-, tähti- ja kolmiokontaktoreineen, aikareleineen ja lukituksineen avattavana ja muokattavana piirikaaviona.
 The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Rakennetunnusten hallinta määrittää tunnukset kuvauksineen ja näyttää niiden tasot puuna, kuten navigaattori tekee sivuille ja laitteille.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	OpenECraftin, ilmaisen avoimen lähdekoodin sähkö-CAE:n, symbolikirjasto: IEC 60617-, NFPA-, GB-, GOST- ja JIS-symbolit sekä fluiditekniikan, PI-kaavioiden ja asennuspiirustusten symbolit.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Symbolikirjasto, esimerkkiprojektit, työkalut omille tiedostoillesi, oppaat, dokumentaatio ja uutiset.
+The symbol {} of the category {} from the symbol library of OpenECraft: its drawing, free to download as SVG, DXF and for KiCad, and its data.	Symboli {} luokasta {} OpenECraftin symbolikirjastossa: sen piirustus, ilmaiseksi ladattavissa SVG- ja DXF-muodossa sekä KiCadiin, ja sen tiedot.
+The table gives the general content of the standard in our own words. It does not replace the standard, which alone is binding.	Taulukko esittää standardin yleisen sisällön omin sanoin. Se ei korvaa itse standardia, joka yksin on sitova.
+The table gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Taulukko esittää standardien yleisen sisällön omin sanoin. Se ei korvaa itse standardeja, jotka yksin ovat sitovia.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Taulukko näyttää enintään 500 osan päätiedot; CSV- ja JSON-tiedostoissa ovat kaikki osat kaikkine tietoineen.
+The tables give the general content of the standards in our own words. They do not replace the standards, which alone are binding.	Taulukot esittävät standardien yleisen sisällön omin sanoin. Ne eivät korvaa itse standardeja, jotka yksin ovat sitovia.
+The three-pole circuit breaker -F1 protects the supply line of the converter.	Kolminapainen johdonsuojakatkaisija -F1 suojaa taajuusmuuttajan syöttöjohtoa.
 The tool could not start in this browser. It needs WebAssembly.	Työkalu ei käynnistynyt tässä selaimessa. Se tarvitsee WebAssemblyn.
+The torque in star is a third of that in delta too, so the motor has to run up without full load.	Myös vääntömomentti tähtikytkennässä on kolmasosa kolmiokytkennän momentista, joten moottorin on käynnistyttävä ilman täyttä kuormaa.
+The trip curves B, C and D of miniature circuit breakers after IEC 60898-1: at what current they trip at once, what they are used for and what it means for the loop.	Johdonsuojakatkaisijoiden laukaisukäyrät B, C ja D IEC 60898-1:n mukaan: millä virralla ne laukeavat välittömästi, mihin niitä käytetään ja mitä ne merkitsevät vikasilmukalle.
+The tutorial from the first schematic page to the bill of materials, the installation guide, every feature in detail, and the command line, the MCP server and the plugins for those who automate.	Opetusohjelma ensimmäisestä piirikaaviosivusta osaluetteloon, asennusopas, jokainen ominaisuus yksityiskohtaisesti sekä komentorivi, MCP-palvelin ja laajennukset automatisoijille.
 The tutorial walks from the first schematic page to the bill of materials: pages, symbols, wires, parts, terminals, PLC, the project check, reports and the panel layout.	Opetusohjelma etenee ensimmäisestä piirikaaviosivusta osaluetteloon: sivut, symbolit, johdot, osat, riviliittimet, PLC, projektin tarkistus, raportit ja kaappiasennus.
 The tutorial walks through a whole project, from the first page to the panel layout.	Opetusohjelma käy läpi kokonaisen projektin ensimmäisestä sivusta kaappiasennukseen.
 The tutorial, the installation guide and every feature in detail.	Opetusohjelma, asennusopas ja jokainen ominaisuus yksityiskohtaisesti.
+The two digits of the IP code of IEC 60529: protection against solid objects and against water.	IEC 60529 -IP-koodin kaksi numeroa: suojaus kiinteitä kappaleita ja vettä vastaan.
+The utilisation categories of contactors and control switches after IEC 60947: AC-1, AC-3, AC-4, AC-15, DC-13 and the others, with what each one switches.	Kontaktorien ja ohjauskytkinten käyttöluokat IEC 60947:n mukaan: AC-1, AC-3, AC-4, AC-15, DC-13 ja muut sekä mitä kukin kytkee.
+The value of a property is kept with its object. Without a value the property takes the default of the function definition or the data of the part, where it has one.	Ominaisuuden arvo tallennetaan kohteeseen. Ilman arvoa ominaisuus saa toimintomääritelmän oletusarvon tai osan tiedon, jos sellainen on.
+The values are calculated from the definition of the gauge and rounded.	Arvot on laskettu AWG-koon määritelmästä ja pyöristetty.
+The videos are on the YouTube channel of the project.	Videot ovat projektin YouTube-kanavalla.
+The voltage drop is calculated as in the voltage drop calculator, with the conductor at operating temperature.	Jännitteenalenema lasketaan samoin kuin jännitteenalenemalaskurissa johtimen ollessa käyttölämpötilassa.
 The voltage drop of a cable from current, length and cross-section, with the smallest cross-section that keeps your limit.	Kaapelin jännitteenalenema virrasta, pituudesta ja poikkipinta-alasta sekä pienin poikkipinta-ala, joka pysyy raja-arvossasi.
 The web editor and a project server for shared projects run in the school's own network from Docker images.	Verkkoeditori ja projektipalvelin jaetuille projekteille toimivat koulun omassa verkossa Docker-levykuvista.
+The web editor runs in any current browser, also on school computers where nothing may be installed. Projects stay on the computer unless they are saved elsewhere.	Verkkoeditori toimii missä tahansa nykyisessä selaimessa, myös koulujen tietokoneilla, joille ei saa asentaa mitään. Projektit pysyvät tietokoneella, ellei niitä tallenneta muualle.
 The whole editor does much more with the same code: try it in the live demo or open the web editor.	Koko editori tekee samalla koodilla paljon enemmän: kokeile sitä live-demossa tai avaa verkkoeditori.
 The wire list comes from two things you have already drawn: the connections of the schematic and the places of the devices in the panel. OpenECraft routes the wires through the ducts and measures them.	Johtoluettelo syntyy kahdesta asiasta, jotka olet jo piirtänyt: piirikaavion yhteyksistä ja laitteiden paikoista kaapissa. OpenECraft reitittää johdot kourujen kautta ja mittaa ne.
+The wires of a DC control circuit are blue after IEC 60204-1.	Tasavirtaohjauspiirin johtimet ovat IEC 60204-1:n mukaan sinisiä.
 The wiring assistant shows the next wire in 3D	Johdotusavustaja näyttää seuraavan johdon 3D:nä
 The workshop in the documentation	Verstas dokumentaatiossa
+The {} properties that come with OpenECraft, by the objects they belong to: the key, data type and unit of each, as they appear in the editor, the reports and the command line.	OpenECraftin mukana tulevat {} ominaisuutta kohteittain ryhmiteltynä: kunkin avain, tietotyyppi ja yksikkö sellaisina kuin ne näkyvät editorissa, raporteissa ja komentorivillä.
 The {} symbols that come with OpenECraft: IEC 60617 for schematics, NFPA, GB, GOST and JIS sets, fluid power after ISO 1219, P&ID and installation plans. Pick a category to see every symbol.	OpenECraftin mukana tulevat {} symbolia: IEC 60617 piirikaavioille, NFPA-, GB-, GOST- ja JIS-sarjat, fluiditekniikka standardin ISO 1219 mukaan, PI-kaaviot ja asennuspiirustukset. Valitse luokka nähdäksesi jokaisen symbolin.
 There is no page at this address. It may have moved, or the address has a typing error. These pages lead on.	Tässä osoitteessa ei ole sivua. Se on ehkä siirretty, tai osoitteessa on kirjoitusvirhe. Nämä sivut vievät eteenpäin.
 These are the commands of the command line and the MCP server, run on the project of the demo above.	Nämä ovat komentorivin ja MCP-palvelimen komennot, jotka suoritetaan yllä olevan demon projektiin.
 Third-party licenses	Kolmansien osapuolten lisenssit
+This document in the repository	Tämä dokumentti repositoriossa
 This page is drawn right now by the editor's own code, running in your browser.	Tämän sivun piirtää juuri nyt editorin oma koodi, joka toimii selaimessasi.
+Three contactors and a timer start a motor in star and switch it to delta.	Kolme kontaktoria ja aikarele käynnistävät moottorin tähtikytkennässä ja vaihtavat sen kolmioon.
 Three-phase	Kolmivaiheinen
+Three-phase motor, 0.75 kW	Kolmivaihemoottori, 0,75 kW
+Three-phase motor, 1.5 kW	Kolmivaihemoottori, 1,5 kW
+Time in star	Tähtivaiheen aika
+Timer, on-delay	Aikarele, vetohidastettu
 Tip: delete a wire and see the check react. Undo brings it back.	Vinkki: poista johto ja katso tarkistuksen reaktio. Kumoa palauttaa sen.
 To bring a drawing in, import a DXF or DWG file: it becomes the graphics of a new schematic page.	Piirustuksen tuomiseksi tuo DXF- tai DWG-tiedosto: siitä tulee uuden piirikaaviosivun grafiikka.
 To show an example faster the next time, your browser keeps the wiring it calculated for it in its cache. Nothing else is stored; clearing the site data of the browser removes it.	Jotta esimerkki näkyisi seuraavalla kerralla nopeammin, selain säilyttää sille laskemansa johdotuksen välimuistissaan. Mitään muuta ei tallenneta; sivuston tietojen tyhjentäminen selaimessa poistaa sen.
+Tool	Työkalu
 Trademarks	Tavaramerkit
+Transformers and motors with a high inrush current	Muuntajat ja moottorit, joilla on suuri kytkentävirtapiikki
+Transformers, frequency converters, rectifiers, amplifiers	Muuntajat, taajuusmuuttajat, tasasuuntaajat, vahvistimet
+Transformers; capacitor banks	Muuntajat; kondensaattoriparistot
+Trip curves of circuit breakers	Johdonsuojakatkaisijoiden laukaisukäyrät
+Trips at once between	Laukeaa välittömästi välillä
 Try it: the schematic editor, live	Kokeile: piirikaavioeditori, livenä
 Try the exports in the live demo	Kokeile vientejä live-demossa
 Try the live demo	Kokeile live-demoa
 Try these	Kokeile näitä
+Turn a DWG drawing into DXF for programs that read no DWG, or a DXF drawing into DWG. The drawing is converted in your browser and is not uploaded.	Muunna DWG-piirustus DXF:ksi ohjelmia varten, jotka eivät lue DWG:tä, tai DXF-piirustus DWG:ksi. Piirustus muunnetaan selaimessasi eikä sitä lähetetä palvelimelle.
+Turn a DWG or DXF drawing into a PDF that anyone can open and print, without a CAD program. The drawing is converted in your browser and is not uploaded.	Muunna DWG- tai DXF-piirustus PDF:ksi, jonka kuka tahansa voi avata ja tulostaa ilman CAD-ohjelmaa. Piirustus muunnetaan selaimessasi eikä sitä lähetetä palvelimelle.
+Turn a DXF or DWG drawing into an SVG picture for websites, documents and vector graphics programs. The drawing is converted in your browser and is not uploaded.	Muunna DXF- tai DWG-piirustus SVG-kuvaksi verkkosivuille, dokumentteihin ja vektorigrafiikkaohjelmiin. Piirustus muunnetaan selaimessasi eikä sitä lähetetä palvelimelle.
+Twin ferrules take two wires of the same cross-section into one terminal; they have a larger collar of the same colour.	Kaksoispääteholkkeihin mahtuu kaksi saman poikkipinta-alan johdinta yhteen riviliittimeen; niissä on suurempi samanvärinen kaulus.
 Two bayed enclosures with rails, ducts and busbars	Kaksi rinnakkain asennettua koteloa kiskoineen, johtokouruineen ja kokoojakiskoineen
+Two circuits between the potentials +24V and 0V: a push button lights a lamp while it is pressed, a selector switch keeps another one on. A good first page to read and to draw.	Kaksi virtapiiriä potentiaalien +24V ja 0V välissä: painike sytyttää merkkivalon painalluksen ajaksi, valintakytkin pitää toisen päällä. Hyvä ensimmäinen sivu luettavaksi ja piirrettäväksi.
+Two cylinders clamp and press a part, switched by solenoid valves and position switches.	Kaksi sylinteriä kiinnittää ja puristaa kappaleen magneettiventtiilien ja asentokytkinten ohjaamana.
+Two cylinders clamp and press a part. The pneumatic circuit and the electrical control are pages of their own but share their devices: a solenoid coil belongs to its valve, a position switch to its cylinder.	Kaksi sylinteriä kiinnittää ja puristaa kappaleen. Pneumatiikkapiiri ja sähköinen ohjaus ovat omilla sivuillaan, mutta jakavat samat laitteet: magneettikela kuuluu venttiililleen ja asentokytkin sylinterilleen.
 Two free, open source programs for electrical schematics: what QElectroTech is known for and what OpenECraft adds with reports, panel layout in 3D and checks.	Kaksi ilmaista avoimen lähdekoodin ohjelmaa sähköpiirikaavioihin: mistä QElectroTech tunnetaan ja mitä OpenECraft lisää raporteilla, kaappiasennuksella 3D:nä ja tarkistuksilla.
+Two or more purposes, none of them the main one	Kaksi tai useampia tarkoituksia, joista mikään ei ole pääasiallinen
+Type a command, for example list_pages	Kirjoita komento, esimerkiksi list_pages
 Type a command, or help	Kirjoita komento tai help
 Type help for the commands, or pick one on the right.	Kirjoita help nähdäksesi komennot tai valitse jokin oikealta.
+Types you meet often	Yleisimmät tyypit
+Typical use	Tyypillinen käyttö
+Unit group	Yksikköryhmä
+Unknown enclosure: {}	Tuntematon kotelo: {}
+Unknown example: {}	Tuntematon esimerkki: {}
+Unknown export: {}	Tuntematon vienti: {}
+Unknown tool: {}	Tuntematon työkalu: {}
 Use the tools	Käytä työkaluja
+Used for	Käyttötarkoitus
 Uses	Käyttökohteet
+Utilisation categories	Käyttöluokat
+Utilisation categories AC-1, AC-3, AC-15, DC-13 – OpenECraft	Käyttöluokat AC-1, AC-3, AC-15, DC-13 – OpenECraft
+Videos	Videot
+Videos of OpenECraft, the free open source electrical CAE: a tour of the editor and tutorials that draw the example projects step by step.	Videoita ilmaisesta avoimen lähdekoodin sähkö-CAE-ohjelmasta OpenECraft: editorin esittely ja opastusvideoita, joissa esimerkkiprojektit piirretään vaihe vaiheelta.
+Videos: tour and tutorials of OpenECraft	Videot: OpenECraftin esittely ja opastusvideot
+Voltage between the lines (V)	Pääjännite vaiheiden välillä (V)
 Voltage drop calculator	Jännitteenaleneman laskin
 Voltage drop calculator for cables – OpenECraft	Kaapelien jännitteenaleneman laskin – OpenECraft
 Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your browser, nothing is uploaded.	Jännitteenaleneman laskin, DXF- ja DWG-katseluohjelma, EDZ- ja osatiedostojen katseluohjelma: selaimessasi, mitään ei lähetetä verkkoon.
 Voltage drop in percent	Jännitteenalenema prosentteina
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD on WSCAD GmbH:n tavaramerkki. OpenECraft ei ole sidoksissa WSCADiin.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD on vakiintunut sähkö-CAD ohjauskaappeihin, rakennusautomaatioon ja asennuksiin. OpenECraft kattaa piirikaaviot, kaapin 3D:nä ja asennuspiirustukset yhdessä ilmaisessa ohjelmassa, joka toimii kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
+Watch on YouTube	Katso YouTubessa
+Watch the videos	Katso videot
+Water jets from any direction	Vesisuihku mistä tahansa suunnasta
+Water jets of high pressure and high temperature	Korkeapaineinen ja korkealämpötilainen vesisuihku
 What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Mitä =A1+CAB1-K1 kertoo: aspektit toiminto, tuote, sijainti ja tyyppi, niiden tasot ja IEC 81346:n osat.
+What H07V-K, H05VV-F and H07RN-F say: voltage, insulation, sheath, conductor and cores.	Mitä H07V-K, H05VV-F ja H07RN-F tarkoittavat: jännite, eriste, vaippa, johdinrakenne ja johtimet.
 What OpenECraft does today	Mitä OpenECraft tekee nyt
+What a letter in a device tag stands for, which colour a wire in a control cabinet gets and what the digits of an IP rating say: short tables, in your language.	Mitä laitetunnuksen kirjain tarkoittaa, minkä värinen johdin keskuskaappiin valitaan ja mitä IP-kotelointiluokan numerot kertovat: lyhyet taulukot omalla kielelläsi.
 What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Mitä viitetunnus kuten =A1+CAB1-K1 kertoo: sen näkökulmat ja tasot, IEC 81346:n osat ja IEC 61355:n dokumenttilajit.
+What changed against older schematics	Mikä muuttui vanhempiin piirikaavioihin verrattuna
+What colour do the wires of the 24 V circuit take? Blue, the colour of DC control circuits after IEC 60204-1.	Minkä värisiä ovat 24 V:n piirin johtimet? Sinisiä, mikä on IEC 60204-1:n mukainen tasavirtaohjauspiirien väri.
 What comes across	Mitä voi tuoda mukana
 What comes across, and what does not yet.	Mitä voi siirtää ja mitä ei vielä.
+What happens when the wire to the Stop button breaks? The circuit opens as if Stop were pressed: the machine stops, which is why Stop is a normally closed contact.	Mitä tapahtuu, kun Stop-painikkeelle menevä johdin katkeaa? Piiri avautuu kuin Stop-painiketta painettaisiin: kone pysähtyy, minkä vuoksi Stop on avautuva kosketin.
 What is new in every release, with a feed for your feed reader.	Mitä uutta kussakin versiossa on, sekä syöte syötteenlukijaasi varten.
 What it answers	Mihin se vastaa
 What it does not read, such as hatches and pictures, is listed below the drawing.	Se, mitä se ei lue, kuten viivoitukset ja kuvat, luetellaan piirustuksen alla.
+What it is	Merkitys
 What it reads	Mitä se lukee
+What makes the press go back up? At the bottom position -BG2 opens, -MB2 drops out and the spring returns the valve.	Mikä saa puristimen nousemaan takaisin ylös? Ala-asennossa -BG2 avautuu, -MB2 päästää ja jousi palauttaa venttiilin.
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Mitä ihmiset kysyvät ennen kuin kokeilevat: hinta, alustat, muiden työkalujen tiedot ja kuinka pitkällä projekti on.
 What the object is for: =PUMP1, =A1	Mihin kohde on tarkoitettu: =PUMP1, =A1
 What the object is: -K1, or -U1-K1 inside the assembly U1	Mikä kohde on: -K1 tai -U1-K1 kokoonpanon U1 sisällä
+What the type designation of a harmonised cable says, such as H07V-K, H05VV-F and H07RN-F: rated voltage, insulation, sheath, conductor and cores, as a table.	Mitä harmonisoidun kaapelin tyyppimerkintä, kuten H07V-K, H05VV-F ja H07RN-F, kertoo: nimellisjännite, eriste, vaippa, johdinrakenne ja johtimet taulukkona.
 What your shop gets	Mitä yrityksesi saa
+When Start is released, the current flows on through 13/14: the relay holds itself.	Kun Start-painike vapautetaan, virta jatkaa kulkuaan koskettimen 13/14 kautta: rele pitää itsensä.
+When the time of -K4 has run, 25/26 opens and -K2 drops out; 17/18 closes and the delta contactor -K3 connects W2, U2 and V2 to L1, L2 and L3.	Kun aikareleen -K4 aika on kulunut umpeen, 25/26 avautuu ja -K2 päästää; 17/18 sulkeutuu ja kolmiokontaktori -K3 kytkee liittimet W2, U2 ja V2 vaiheisiin L1, L2 ja L3.
+When you design a printed circuit board.	Kun suunnittelet piirilevyä.
+When you document a control cabinet, a machine or an installation: devices, terminals, cables, reports and the panel in 3D. A board of KiCad can be one of its devices.	Kun dokumentoit keskuskaappia, konetta tai sähköasennusta: laitteet, riviliittimet, kaapelit, raportit ja keskus 3D:nä. KiCad-piirilevy voi olla yksi sen laitteista.
+When you draw schematics on Windows and a drawing program with a large collection of symbols is what you need.	Kun piirrät piirikaavioita Windowsilla ja tarvitset piirto-ohjelman, jossa on laaja symbolikokoelma.
 When you want a free, long-standing open source program for drawing electrical schematics.	Kun haluat ilmaisen, pitkään olemassa olleen avoimen lähdekoodin ohjelman sähköpiirikaavioiden piirtämiseen.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Kun haluat piirikaaviot, raportit, kaappiasennuksen 3D:nä ja verstaan yhteen ilmaiseen ohjelmaan, millä tahansa käyttöjärjestelmällä tai selaimessa ja avoimena skripteille ja tekoälyagenteille, ja nuori projekti sopii sinulle.
 When your customers ask for its project files, your company has standardised on it, or you need the support and the part data of its vendor.	Kun asiakkaasi pyytävät sen projektitiedostoja, yrityksesi on vakioinut sen käytön tai tarvitset sen toimittajan tukea ja osatietoja.
 When your customers ask for their project files, your company has standardised on one of them, or you need the support and the part data of a large vendor.	Kun asiakkaasi vaativat projektitiedostoja näiden työkalujen muodossa, yrityksesi on standardoinut jonkin niistä tai tarvitset suuren toimittajan tukea ja osatietoja.
+When your mechanical design is done in SOLIDWORKS and the electrical design has to live in the same models.	Kun mekaniikkasuunnittelu tehdään SOLIDWORKSilla ja sähkösuunnittelun täytyy elää samoissa malleissa.
 Where OpenECraft is still young	Missä OpenECraft on vielä nuori
+Where a neutral conductor is marked blue, blue is not used for other wires that could be mistaken for it.	Kun nollajohdin merkitään siniseksi, sinistä ei käytetä muissa johtimissa, jotka voitaisiin sekoittaa siihen.
 Where are my projects stored?	Mihin projektini tallennetaan?
 Where do I get help?	Mistä saan apua?
+Where do the second buttons go? A second Stop in series with the first, a second Start in parallel to the first.	Minne toiset painikkeet kytketään? Toinen Stop sarjaan ensimmäisen kanssa, toinen Start rinnan ensimmäisen kanssa.
+Where each one is at home	Missä kumpikin on kotonaan
 Where the object is: +CAB1, +L01.R101	Missä kohde on: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Olipa työsi ohjauskaappien rakentamista, rakennusten suunnittelua tai opettamista: katso, mitä OpenECraft tekee puolestasi ja miten se vertautuu tuntemiisi työkaluihin.
+Which colour a wire of a machine's control cabinet gets after IEC 60204-1, and which colours IEC 60445 gives the conductors of cables and installations.	Minkä värin koneen keskuskaapin johdin saa IEC 60204-1:n mukaan ja mitkä värit IEC 60445 määrää kaapelien ja asennusten johtimille.
+Which contacts keep star and delta from being on together? The normally closed contact 61/62 of -K3 before the coil of -K2, and that of -K2 before the coil of -K3.	Mitkä koskettimet estävät tähden ja kolmion yhtäaikaisen kytkeytymisen? Kontaktorin -K3 avautuva kosketin 61/62 ennen -K2:n kelaa ja -K2:n avautuva kosketin ennen -K3:n kelaa.
+Which cross-section a conductor needs: it has to carry the current where it is installed and keep the voltage drop on its length. The calculation is the electrical sizing of OpenECraft.	Minkä poikkipinta-alan johdin tarvitsee: sen on kestettävä virta asennuspaikassaan ja pidettävä jännitteenalenema rajoissa pituudellaan. Laskenta on OpenECraftin sähköinen mitoitus.
+Which device lets the press go down only with the part clamped? The position switch -BG1 in the circuit of the coil -MB2.	Mikä laite sallii puristimen laskeutumisen vasta kappaleen ollessa kiinnitettynä? Asentokytkin -BG1 kelan -MB2 virtapiirissä.
 Which formats can it export?	Mihin muotoihin se voi viedä?
 Which one fits?	Mikä sopii sinulle?
 Which operating systems does OpenECraft run on?	Missä käyttöjärjestelmissä OpenECraft toimii?
 Which standards do the symbols follow?	Mitä standardeja symbolit noudattavat?
 Which type the object is, new in the edition of 2022: %3RT2015	Minkä tyyppinen kohde on, uutta vuoden 2022 painoksessa: %3RT2015
+White	Valkoinen
+Why does the machine not start again after a power failure? -K1 drops out with the voltage and opens its holding contact; only Start closes the circuit again.	Miksi kone ei käynnisty uudelleen sähkökatkon jälkeen? -K1 päästää jännitteen kadotessa ja avaa pitokoskettimensa; vasta Start-painike sulkee piirin uudelleen.
+Why is the push button called -S1 and the lamp -P1? The letter says what a device does after IEC 81346-2: S for a manual operation, P for an indication.	Miksi painikkeen tunnus on -S1 ja merkkivalon -P1? Kirjain kertoo laitteen tehtävän IEC 81346-2:n mukaan: S käsikäytölle ja P ilmaisulle.
 Why it suits a classroom	Miksi se sopii luokkahuoneeseen
 Why people look at OpenECraft	Miksi OpenECraftiin tutustutaan
+Width inside or inner diameter (mm)	Sisäleveys tai sisähalkaisija (mm)
 Width × height × depth (mm)	Leveys × korkeus × syvyys (mm)
 Windows, Linux and macOS	Windows, Linux ja macOS
 Windows, Linux, macOS and the web browser	Windows, Linux, macOS ja verkkoselain
+Wire colours in control cabinets	Johdinvärit keskuskaapeissa
+Wire colours in control cabinets (IEC 60204-1) – OpenECraft	Johdinvärit keskuskaapeissa (IEC 60204-1) – OpenECraft
+Wire colours in control cabinets after IEC 60204-1 and the colours of conductors after IEC 60445: black, red, blue, orange and green-and-yellow.	Johdinvärit keskuskaapeissa IEC 60204-1:n mukaan ja johtimien värit IEC 60445:n mukaan: musta, punainen, sininen, oranssi ja keltavihreä.
 Wire list	Johtoluettelo
 Wire lists with routed lengths, stripping lengths and ferrules after DIN 46228-4, wires sorted for wire processing machines, drilling patterns and NC data of the mounting plates.	Johtoluettelot reititettyine pituuksineen, kuorintapituuksineen ja DIN 46228-4:n mukaisine pääteholkkeineen, johdot lajiteltuina johdinkäsittelykoneille, porauskuviot ja asennuslevyjen NC-tiedot.
+Wires and cables	Johtimet ja kaapelit
+Wires and devices from North America give their size in AWG, the American Wire Gauge. The table gives the diameter and the cross-section of each gauge and the next larger metric cross-section.	Pohjois-Amerikasta tulevat johtimet ja laitteet ilmoittavat kokonsa AWG-järjestelmässä (American Wire Gauge). Taulukko kertoo kunkin koon halkaisijan, poikkipinta-alan sekä seuraavan suuremman metrisen poikkipinta-alan.
+Wires inside the control cabinet (IEC 60204-1)	Johtimet keskuskaapin sisällä (IEC 60204-1)
 Wires, cables, potentials	Johdot, kaapelit, potentiaalit
 Wiring and harnesses	Johdotus ja johtosarjat
 Wiring and mounting assistants	Johdotus- ja asennusavustajat
+Wiring duct (width × depth)	Johdotuskouru (leveys × syvyys)
+Wiring inside control cabinets	Johdotus keskuskaapeissa
 Written in Rust. Clone the repository and run it.	Kirjoitettu Rustilla. Kloonaa tietovarasto ja suorita se.
+XLPE or EPR (90 °C)	PEX tai EPR (90 °C)
+Yellow	Keltainen
 Yes. Every operation on a project is a command of the command line and of the MCP server for AI agents, and plugins in any language add checks, reports, exports and commands.	Kyllä. Jokainen projektiin kohdistuva toimenpide on komentorivin ja tekoälyagenteille tarkoitetun MCP-palvelimen komento, ja millä tahansa kielellä kirjoitetut laajennukset lisäävät tarkistuksia, raportteja, vientejä ja komentoja.
 Yes. OpenECraft is open source under the MIT and Apache-2.0 licenses: no price, no licenses to count, no account and no expiry, also for commercial work.	Kyllä. OpenECraft on avointa lähdekoodia MIT- ja Apache-2.0-lisensseillä: ei hintaa, ei laskettavia lisenssejä, ei käyttäjätiliä eikä vanhenemista, myös kaupallisessa työssä.
 Yes. The desktop program needs no internet connection. The web editor runs in your browser once it is loaded, and your projects stay on your computer.	Kyllä. Työpöytäohjelma ei tarvitse internetyhteyttä. Verkkoeditori toimii selaimessasi, kun se on ladattu, ja projektisi pysyvät tietokoneellasi.
+YouTube channel	YouTube-kanava
 commands for scripts and AI agents	komentoa skripteille ja tekoälyagenteille
 contributors	osallistujaa
+current too high	virta liian suuri
 example projects	esimerkkiprojektia
+fits	sopii
 in preparation	valmisteilla
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k on 2 yksivaiheisessa tai tasavirtapiirissä, jossa virta kulkee sinne ja takaisin, ja 1,732 eli kolmen neliöjuuri kolmivaihepiirissä, jossa jännite on vaiheiden välinen.
 languages	kieltä
+none in the table	ei löydy taulukosta
 none up to 240 mm²	ei mikään 240 mm²:iin asti
 over the limit	yli raja-arvon
 stars on GitHub	tähteä GitHubissa
+voltage drop too high	jännitteenalenema liian suuri
 within the limit	raja-arvon sisällä
 {} % is over the limit of {} %.	{} % ylittää raja-arvon {} %.
 {} % is within the limit of {} %.	{} % on raja-arvon {} % sisällä.
+{} ({}) – property | OpenECraft	{} ({}) – ominaisuus | OpenECraft
+{} ({}): property of {} in OpenECraft, the free open source electrical CAE. Data type: {}.	{} ({}): kohteen {} ominaisuus ilmaisessa avoimen lähdekoodin sähkö-CAE-ohjelmassa OpenECraft. Tietotyyppi: {}.
+{} at the supply point, {} at the end of the cable.	{} syöttöpisteessä, {} kaapelin päässä.
+{} carries {} A and keeps the voltage drop within {} %.	{} kestää virran {} A ja pitää jännitteenaleneman enintään {} %:ssa.
 {} commands. Type help and a name for its parameters, for example: help rename_device	{} komentoa. Kirjoita help ja nimi nähdäksesi sen parametrit, esimerkiksi: help rename_device
 {} electrical symbols of the category {}, drawn by OpenECraft, the free open source electrical CAE: {}	{} sähkösymbolia luokasta {}, piirtänyt OpenECraft, ilmainen avoimen lähdekoodin sähkö-CAE: {}
 {} pages	{} sivua
 {} projects that come with OpenECraft, from a lamp circuit to a whole building. Each has its sheets, its PDF and a link that opens it in the live demo.	{} OpenECraftin mukana tulevaa projektia lamppupiiristä kokonaiseen rakennukseen. Jokaisella on lehtensä, PDF ja linkki, joka avaa sen live-demossa.
 {} symbols of the category {} with their drawings, identifying letters and connection points. They come with OpenECraft, free to use in your schematics.	{} symbolia luokasta {} piirroksineen, tunnuskirjaimineen ja liitäntäpisteineen. Ne tulevat OpenECraftin mukana ja ovat vapaasti käytettävissä piirikaavioissasi.
+{} – OpenECraft documentation	{} – OpenECraft-dokumentaatio
+{} – electrical symbol, SVG, DXF and KiCad | OpenECraft	{} – sähkösymboli, SVG, DXF ja KiCad | OpenECraft
 {} – example project | OpenECraft	{} – esimerkkiprojekti | OpenECraft
 {} – schematic symbols | OpenECraft	{} – piirikaaviosymbolit | OpenECraft
 {}: a number above 0 is needed	{}: tarvitaan lukua, joka on suurempi kuin 0
+{}: a number from 0 is needed	{}: tarvitaan luku 0:sta alkaen
+{}: electrical symbol of the category {} with its drawing, identifying letter and connection points. Free to download as SVG, DXF and for KiCad.	{}: luokan {} sähkösymboli piirustuksineen, kirjaintunnuksineen ja liitäntäpisteineen. Ladattavissa ilmaiseksi SVG- ja DXF-muodossa sekä KiCadiin.
+{}: {} From the documentation of OpenECraft, the free open source electrical CAE.	{}: {} Ilmaisen avoimen lähdekoodin sähkö-CAE-ohjelman OpenECraftin dokumentaatiosta.

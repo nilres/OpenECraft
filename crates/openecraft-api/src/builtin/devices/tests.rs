@@ -540,7 +540,7 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     // The accessory brings the template of the third contact.
     run(&mut s, "add_accessory", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap();
     let prj = s.project().unwrap();
-    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.as_str()), Some("T.K1"));
+    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.clone()).as_deref(), Some("T.K1"));
     let pairing = parts::pair_templates(prj, None, "-K1");
     assert!(pairing.unpaired.is_empty());
     assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
@@ -561,6 +561,95 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert_eq!(numbers, vec!["T.K1", "T.AUX"]);
     assert!(run(&mut s, "replace_part", json!({ "tag": "-K1", "old": "T.K2", "part": "T.K1" })).is_err());
     assert!(run(&mut s, "replace_part", json!({ "tag": "-K9", "old": "T.K1", "part": "T.K2" })).is_err());
+}
+
+/// Roadmap 2.22, done-when, on the rows of the part references: a device refers to a main part
+/// with a required accessory and an assembly, and their function templates fill its functions.
+/// A function keeps its template; an open one is placed with `place_open_template`.
+#[test]
+fn a_main_part_with_its_required_accessory_and_assembly_fills_the_functions_by_their_templates() {
+    use parts::{Component, FnKind, FunctionTemplate, Part, PartRole};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let main = Part {
+        number: "T.K1".into(),
+        functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")],
+        accessories: vec!["T.AUX".into()],
+        required_accessories: vec!["T.AUX".into()],
+        components: vec![Component { number: "T.BODY".into(), quantity: 1.0 }],
+        ..Default::default()
+    };
+    let aux = Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into()], functions: vec![FunctionTemplate::new(FnKind::No, "53 54")], ..Default::default() };
+    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0 }], ..Default::default() };
+    prj.parts.extend([main, aux, body, Part { number: "T.SCREW".into(), ..Default::default() }]);
+    let sym = |id: u64, sym: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: openecraft_core::geom::p(x, 50.0), ..Default::default() };
+    let id: Vec<u64> = (0..3).map(|_| prj.new_id()).collect();
+    prj.pages[0].symbols.extend([sym(id[0], "coil", 10.0), sym(id[1], "no", 30.0), sym(id[2], "no", 50.0)]);
+    let page = prj.pages[0].name.clone();
+
+    let r = run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap();
+    assert_eq!(r["accessories"], json!(["T.AUX"]));
+    let prj = s.project().unwrap();
+    let rows = &prj.devices["-K1"].parts;
+    let roles: Vec<(&str, PartRole)> = rows.iter().map(|r| (r.number.as_str(), r.role)).collect();
+    assert_eq!(roles, [("T.K1", PartRole::Main), ("T.AUX", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    // The templates of the main part and of its accessory fill the functions, which keep them.
+    let pins = |prj: &Project, id: u64| prj.pages[0].symbols.iter().find(|x| x.id == id).map(|x| (x.pins.join(" "), x.template)).unwrap();
+    assert_eq!([pins(prj, id[0]), pins(prj, id[1]), pins(prj, id[2])], [("A1 A2".into(), 1), ("13 14".into(), 2), ("53 54".into(), 4)]);
+    // The assembly goes into the bill of parts with its components.
+    let bill: Vec<(String, f32, usize)> = openecraft_core::bill::bill_of_parts(prj, &Index::build(prj), openecraft_core::bill::Scope::Project).into_iter().map(|r| (r.part, r.quantity, r.within.len())).collect();
+    assert_eq!(bill, [("T.K1".into(), 1.0, 0), ("T.BODY".into(), 1.0, 1), ("T.SCREW".into(), 2.0, 2), ("T.AUX".into(), 1.0, 0)]);
+
+    // The accessory's contact moved before the main part's keeps its template, though it has no designations now.
+    let prj = s.project_mut().unwrap();
+    for x in prj.pages[0].symbols.iter_mut().filter(|x| x.id == id[2]) {
+        (x.pos.x, x.pins) = (20.0, Vec::new());
+    }
+    let pairing = parts::pair_templates(prj, None, "-K1");
+    assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[2]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
+    assert_eq!(run(&mut s, "unpaired_functions", json!({ "tag": "-K1" })).unwrap(), json!([]));
+    assert_eq!(run(&mut s, "open_templates", json!({ "tag": "-K1" })).unwrap(), json!([{ "template": 3, "kind": "Nc", "pins": "21 22" }]));
+
+    // The open NC template is placed as a function of its own that keeps it.
+    let r = run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 70.0, "y": 50.0 })).unwrap();
+    assert_eq!((r["template"].clone(), r["open"].clone(), r["tag"].clone()), (json!(3), json!([]), json!("-K1")));
+    let prj = s.project().unwrap();
+    let placed = prj.pages[0].symbols.iter().find(|x| Some(x.id) == r["id"].as_u64()).unwrap();
+    assert_eq!((placed.pins.join(" "), placed.template), ("21 22".to_string(), 3));
+    assert!(parts::pair_templates(prj, None, "-K1").open.is_empty());
+    assert!(prj.file_format() >= openecraft_core::model::DATED_FORMAT);
+    assert!(run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 90.0, "y": 50.0 })).is_err(), "no template is open any more");
+}
+
+/// Roadmap 2.22: the queries of the open templates only read (no step, no start of a revision,
+/// offered in the assistant's ask mode); the three commands are typed.
+#[test]
+fn the_template_queries_only_read_and_the_template_commands_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for n in ["open_templates", "unpaired_functions", "place_open_template"] {
+        assert!(crate::builtin::TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
+    }
+    for n in ["open_templates", "unpaired_functions"] {
+        assert_eq!(crate::builtin::effect(n), crate::Effect::Read, "{n}");
+    }
+    assert_eq!(crate::builtin::effect("place_open_template"), crate::Effect::Change);
+}
+
+/// Roadmap 2.22: on a page with a location a short tag names another device (`+MP-K1`), which
+/// would keep a template of the parts of `-K1`; the open template is not placed there.
+#[test]
+fn an_open_template_is_not_placed_as_a_function_of_another_device() {
+    use parts::{FnKind, FunctionTemplate, Part, PartRef};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(Part { number: "T.K1".into(), functions: vec![FunctionTemplate::new(FnKind::Nc, "21 22")], ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
+    let page = prj.pages[0].name.clone();
+    run(&mut s, "set_page", json!({ "page": page, "location": "MP" })).unwrap();
+    let before = s.project().unwrap().to_json();
+    assert!(run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 70.0, "y": 50.0 })).is_err());
+    assert_eq!(s.project().unwrap().to_json(), before);
 }
 
 /// Roadmap 2.22, decision 9: required accessories come with a selected part unless the project

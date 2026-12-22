@@ -37,6 +37,27 @@ fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
 }
 
 #[test]
+fn values_at_levels_no_longer_allowed_are_reported_with_the_fix_that_removes_them() {
+    use openecraft_core::properties::{define, set_project_default, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let d = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set_project_default(&mut prj, "user.zone", "P").unwrap();
+    let check = builtin().into_iter().find(|c| c.name == "values_at_disallowed_levels").expect("registered");
+    assert_eq!(check.trade, "", "a check of the property definitions runs under a scheme of any trade");
+    let run = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap();
+    assert!(run(&prj).is_empty(), "the project level is allowed");
+    define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d }).unwrap();
+    let issues = run(&prj);
+    assert_eq!(issues.len(), 1);
+    assert_eq!((issues[0].severity, issues[0].message()), (Severity::Warning, "user.zone keeps values for the project that its definition no longer allows (1 in all)".to_string()));
+    let fix = issues[0].fix.as_ref().expect("a quick fix");
+    assert_eq!((fix.command.as_str(), &fix.args), ("remove_disallowed_values", &serde_json::json!({})));
+    openecraft_core::properties::remove_disallowed_values(&mut prj);
+    assert!(run(&prj).is_empty());
+}
+
+#[test]
 fn the_expensive_formats_check_fires_above_its_limit_only() {
     use openecraft_core::block_format::EXPENSIVE_STEPS;
     use openecraft_core::properties::{define, FormatDef, Group, ObjectClass, PropDef};
@@ -197,7 +218,7 @@ fn wires_a_clamp_does_not_take_are_reported() {
         .unwrap();
     let s = prj.pages[end.page].symbols[end.sym].clone();
     let pin = s.pins[end.pin].clone();
-    let mut part = openecraft_core::parts::device_parts(&prj, None, &s.tag)[0].clone();
+    let mut part = openecraft_core::parts::device_parts(&prj, None, &s.tag)[0].clone().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: pin.clone(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
@@ -274,7 +295,7 @@ fn the_levels_of_one_block_are_no_designation_used_twice() {
 #[test]
 fn the_clamps_of_two_levels_are_apart() {
     let mut prj = stacked_terminals();
-    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().clone();
+    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: "1".into(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
@@ -585,6 +606,26 @@ fn projects() -> Vec<(String, Project)> {
     all
 }
 
+/// Plan 2.29, PR 2: synced, every sample holds core rows equal to the cores of its wires, and they are no finding.
+#[test]
+fn the_core_rows_of_the_samples_equal_the_cores_of_their_wires() {
+    for (key, mut prj) in projects().into_iter().filter(|(key, _)| key != "demo with what no example has") {
+        // The samples changed after they were built had no edit to sync their rows.
+        openecraft_core::line::sync(&mut prj);
+        let an = Analysis::build(&prj);
+        let mut wires: BTreeMap<(String, String), BTreeSet<connection::ConnectionKey>> = BTreeMap::new();
+        for c in an.connections.iter().filter(|c| prj.cable(&c.cable).is_some_and(|cable| cable.core_list().contains(&c.core))) {
+            wires.entry((c.cable.clone(), c.core.clone())).or_default().insert(c.key);
+        }
+        let rows: BTreeMap<(String, String), connection::ConnectionKey> = prj.cables.iter().flat_map(|c| c.core_rows.iter().filter_map(move |r| r.connection.map(|k| ((c.tag.clone(), r.name.clone()), k)))).collect();
+        assert_eq!(rows.keys().collect::<Vec<_>>(), wires.keys().collect::<Vec<_>>(), "{key}");
+        for (core, k) in &rows {
+            assert!(wires[core].contains(k), "{key}: {core:?}");
+        }
+        assert_eq!(check_cable_cores(&prj, &an.connections), [], "{key}");
+    }
+}
+
 #[test]
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
@@ -705,8 +746,9 @@ fn the_plc_hardware_check_follows_a_plc_card_placed_on_a_page() {
     // With a station, a PLC card on a page that is assigned to none is reported: the pages are read.
     let check = builtin().into_iter().find(|c| c.name == "plc_hardware").unwrap();
     let mut prj = demo_project();
-    prj.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), ..Default::default() });
-    prj.plc_cards.values_mut().for_each(|c| c.station = "ZZ-PLC".into());
+    let id = prj.new_id();
+    prj.plc.stations.push(openecraft_core::model::plc_hw::Station { id, name: "ZZ-PLC".into(), ..Default::default() });
+    prj.plc_cards.values_mut().for_each(|c| c.station = id);
     let mut cache = openecraft_core::analysis::QueryDb::default();
     let first = ask(&mut cache, &check, &prj);
     let ran = cache.checks_mut().recomputed();
@@ -1102,7 +1144,7 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
         let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
         let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
         assert_eq!(stored, keys, "{name}");
-        assert!(former.is_empty() || prj.file_format() == openecraft_core::model::NEWEST_FORMAT, "{name}");
+        assert!(former.is_empty() || prj.file_format() >= openecraft_core::model::DATED_FORMAT, "{name}");
         let again = run_builtin(&prj, &an);
         assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
         assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
@@ -1114,6 +1156,8 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
 fn cable_cores_report_stale_rows_keys_and_shields_and_a_connection_carried_twice() {
     let mut prj = demo_project();
     prj.normalize();
+    // Without the rows the demo takes from its wires: the rows below are all there are.
+    prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     let connections = openecraft_core::netlist::connections(&prj, &nl, &open);
     let key = connections[0].key;
@@ -1249,4 +1293,67 @@ fn the_connection_checks_are_kept_by_an_edit_of_what_they_do_not_read() {
         assert_eq!(ask(&mut cache, &check, &prj), first, "{name}");
         assert_eq!(cache.checks_mut().recomputed(), ran, "{name}: nothing it reads changed");
     }
+}
+
+/// Roadmap 2.22: a variant contains the components of its base.
+#[test]
+fn an_assembly_that_contains_itself_through_the_base_of_a_variant_is_reported() {
+    use openecraft_core::parts::{Component, Part};
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.C", "ZZ.A"), Part { number: "ZZ.B".into(), variant_of: "ZZ.C".into(), ..Default::default() }]);
+    assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
+}
+
+/// Roadmap 2.22 PR 5: every part on the way of a variant that is its own base is reported.
+#[test]
+fn a_variant_that_is_its_own_base_is_reported() {
+    use openecraft_core::parts::Part;
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "variant_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    assert!(report(&prj).is_empty(), "{:?}", report(&prj));
+    let part = |number: &str, of: &str| Part { number: number.into(), variant_of: of.into(), ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
+    assert_eq!(report(&prj), ["Part ZZ.A is a variant of itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B is a variant of itself: ZZ.B > ZZ.A > ZZ.B"]);
+}
+
+/// Plan 4.7, PR 3: path areas that overlap, lie outside the border or have no size are reported, on the first page
+/// that uses the frame; the built-in frames and the examples have none.
+#[test]
+fn path_areas_of_a_plot_frame_that_overlap_lie_outside_or_have_no_size_are_reported() {
+    let check = builtin().into_iter().find(|c| c.name == "plot_frame_areas").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
+    for (key, prj) in projects() {
+        assert!(run(&prj).is_empty(), "{key}");
+    }
+    let mut prj = demo_project();
+    let mut frame = openecraft_core::frame::of_page(&prj, 1);
+    frame.name = "Free".into();
+    // The even grid written as areas is no finding.
+    frame.column_areas = (0..frame.column_count()).map(|i| { let (x, w) = frame.column_span(i); [x, w] }).collect();
+    frame.row_areas = (0..frame.row_count()).map(|i| { let (y, h) = frame.row_span(i); [y, h] }).collect();
+    openecraft_core::frame::set(&mut prj, frame.clone()).unwrap();
+    prj.pages[1].frame = "Free".into();
+    assert!(run(&prj).is_empty(), "{:?}", run(&prj));
+    let b = frame.border();
+    frame.column_areas[1][0] -= 5.0;
+    frame.column_areas[2][1] = 0.0;
+    frame.row_areas[0][0] = b.min.y - 10.0;
+    openecraft_core::frame::set(&mut prj, frame).unwrap();
+    let issues = run(&prj);
+    let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
+    assert_eq!(messages, ["Plot frame Free: columns 1 and 2 overlap", "Plot frame Free: column 3 has no width", "Plot frame Free: row A lies outside the border"], "{messages:?}");
+    assert!(issues.iter().all(|i| (i.severity, i.target) == (Severity::Warning, Some((1, 0)))), "{issues:?}");
+}
+
+#[test]
+fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
+    let checks = builtin();
+    let trade = |name: &str| checks.iter().find(|c| c.name == name).expect("registered").trade.as_str();
+    assert_eq!((trade("devices"), trade("fluid_and_process"), trade("installation"), trade("duct_fill"), trade("page_numbers")), ("electrical", "fluid", "installation", "mechanical", ""));
+    assert_eq!(trade("plot_frame_areas"), "", "plot frames are shared by all trades");
+    assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
 }

@@ -5,7 +5,7 @@ use crate::session::{FollowUp, Session};
 use egui::{Key, KeyboardShortcut, Modifiers, RichText};
 use openecraft_parts::{date_from_unix, to_csv, PartFilter};
 use openecraft_parts::portal::{AttachmentKind, Role};
-use openecraft_ui::client::{Reply, ServerClient};
+use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::io::{short_name, FileIo, FileKind, Loaded};
 use openecraft_ui::logos::Logos;
 use openecraft_ui::style;
@@ -22,6 +22,8 @@ pub enum Purpose {
     Attachment,
     /// Logo of a catalog.
     Logo,
+    /// ZIP archive of a parts folder, imported into a catalog.
+    CatalogZip,
 }
 
 impl FileKind for Purpose {
@@ -30,6 +32,7 @@ impl FileKind for Purpose {
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
             Purpose::Model(kind) => kind.filter(),
             Purpose::Logo => (tr("Images (PNG, JPEG, GIF, WebP, SVG)"), &["png", "jpg", "jpeg", "gif", "webp", "svg"]),
+            Purpose::CatalogZip => (tr("Parts folder (ZIP)"), &["zip"]),
             Purpose::Attachment => (
                 tr("Part files (documents, images, models, macros)"),
                 &["pdf", "png", "jpg", "jpeg", "gif", "webp", "svg", "dxf", "dwg", "step", "stp", "igs", "iges", "x_t", "x_b", "stl", "obj", "jt", "ifc", "sc", "json", "xml", "txt", "csv", "zip"],
@@ -69,6 +72,8 @@ pub struct ManagerApp {
     model_target: Option<String>,
     /// Catalog a logo was chosen for.
     logo_target: Option<String>,
+    /// Catalog a ZIP archive of a parts folder was chosen for.
+    zip_target: Option<String>,
     logos: Logos,
     /// Show the logos of the catalogs in the list (stored).
     show_logos: bool,
@@ -113,6 +118,7 @@ impl ManagerApp {
             confirm: None,
             model_target: None,
             logo_target: None,
+            zip_target: None,
             logos: Logos::default(),
             show_logos: cc.storage.and_then(|s| eframe::get_value::<bool>(s, LOGOS_KEY)).unwrap_or(true),
             view: View::Parts,
@@ -145,6 +151,13 @@ impl ManagerApp {
                     // Another server, or the same again: its logos may differ.
                     self.logos.clear();
                     self.client.catalogs(ctx);
+                }
+                Reply::File(name, FileUse::Save, Ok(data)) => {
+                    match self.io.save_bytes_as(name, ("ZIP", "zip"), data) {
+                        Ok(Some(path)) => self.client.status = tr_fmt!("Saved {}", short_name(&path)),
+                        Ok(None) => {}
+                        Err(e) => self.client.status = tr_fmt!("Export failed: {}", e),
+                    }
                 }
                 Reply::SignedIn(Ok(_)) | Reply::SignedOut | Reply::AccessSignedIn(Ok(())) => {
                     self.password.clear();
@@ -189,6 +202,10 @@ impl ManagerApp {
             Purpose::Logo => match self.logo_target.take() {
                 Some(_) if loaded.bytes.len() > MAX_LOGO => self.client.status = tr_fmt!("{}: a logo has at most 512 kB", short_name(&loaded.name)),
                 Some(id) => self.client.set_catalog_logo(ctx, &id, short_name(&loaded.name), loaded.bytes),
+                None => self.client.status = tr_fmt!("{}: the catalog is no longer open", short_name(&loaded.name)),
+            },
+            Purpose::CatalogZip => match self.zip_target.take() {
+                Some(id) => self.client.import_catalog(ctx, &id, loaded.bytes),
                 None => self.client.status = tr_fmt!("{}: the catalog is no longer open", short_name(&loaded.name)),
             },
             Purpose::Model(kind) => {
@@ -242,7 +259,7 @@ impl ManagerApp {
             ui.label(RichText::new(tr("OpenECraft parts manager")).strong());
             ui.separator();
             ui.label(tr("Server"));
-            let url = ui.add(egui::TextEdit::singleline(&mut self.client.url).desired_width(220.0));
+            let url = ui.add(openecraft_ui::ui_kit::text_field(ui, &mut self.client.url, 220.0));
             ui.label(tr("Access token"));
             let token = ui.add(
                 egui::TextEdit::singleline(&mut self.client.token).password(true).desired_width(210.0).hint_text(tr("needed for changes")),
@@ -268,7 +285,7 @@ impl ManagerApp {
                             }
                         }
                         None if info.writable => {
-                            ui.add(egui::TextEdit::singleline(&mut self.user_name).desired_width(120.0).hint_text(tr("User name")));
+                            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut self.user_name, 120.0).hint_text(tr("User name")));
                             let pw = ui.add(egui::TextEdit::singleline(&mut self.password).password(true).desired_width(120.0).hint_text(tr("Password")));
                             let enter = pw.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
                             openecraft_ui::portal::remember_sign_in(ui, &mut self.client);
@@ -541,12 +558,12 @@ impl ManagerApp {
             if d.original.is_some() {
                 ui.monospace(&d.catalog.id);
             } else {
-                ui.add(egui::TextEdit::singleline(&mut d.catalog.id).desired_width(240.0).hint_text(tr("from the name")).font(egui::TextStyle::Monospace));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.catalog.id, 240.0).hint_text(tr("from the name")).font(egui::TextStyle::Monospace));
             }
             ui.end_row();
             for (label, value) in [(tr("Name"), &mut d.catalog.name), (tr("Manufacturer"), &mut d.catalog.manufacturer), (tr("Version"), &mut d.catalog.version)] {
                 ui.label(label);
-                ui.add(egui::TextEdit::singleline(value).desired_width(320.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, value, 320.0));
                 ui.end_row();
             }
             ui.label(tr("Description"));
@@ -602,11 +619,21 @@ impl ManagerApp {
                 if d.catalog.parts > 0 {
                     button.on_disabled_hover_text(tr("Only catalogs without parts can be deleted"));
                 } else if button.clicked() {
-                    self.confirm = Some(Confirm::DeleteCatalog(id));
+                    self.confirm = Some(Confirm::DeleteCatalog(id.clone()));
                 }
                 if ui.button(tr("Show parts")).clicked() {
                     self.filter.text = d.catalog.id.clone();
                     self.view = View::Parts;
+                }
+                let connected = self.client.info.is_some() && !busy;
+                let export = ui.add_enabled(connected, egui::Button::new(tr("Export as ZIP…")));
+                if export.on_hover_text(tr("Saves the catalog as a parts folder: catalog.json, a file per part, pictures, 3D models and files")).clicked() {
+                    self.client.export_catalog(&ctx, &id, FileUse::Save);
+                }
+                let import = ui.add_enabled(editable, egui::Button::new(tr("Import ZIP…")));
+                if import.on_hover_text(tr("Imports the parts of a parts folder (ZIP) into the catalog; parts that fail the quality check are listed")).clicked() {
+                    self.zip_target = Some(id.clone());
+                    self.io.open(&ctx, Purpose::CatalogZip);
                 }
             }
         });
@@ -645,7 +672,7 @@ impl ManagerApp {
         egui::Grid::new("user").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(tr("User name"));
             if d.new {
-                ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(200.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.name, 200.0));
             } else {
                 ui.strong(&d.name);
             }
@@ -659,7 +686,7 @@ impl ManagerApp {
             ui.end_row();
             if d.update.role == Role::Manufacturer {
                 ui.label(tr("Manufacturer"));
-                ui.add(egui::TextEdit::singleline(&mut d.update.manufacturer).desired_width(200.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.update.manufacturer, 200.0));
                 ui.end_row();
             }
             if d.provider.is_empty() {
@@ -667,7 +694,7 @@ impl ManagerApp {
                 ui.add(egui::TextEdit::singleline(&mut d.update.password).password(true).desired_width(200.0).hint_text(if d.new { "" } else { tr("unchanged if empty") }));
                 ui.end_row();
                 ui.label(tr("Groups"));
-                ui.add(egui::TextEdit::singleline(&mut d.groups).desired_width(200.0).hint_text(tr("separated by commas")))
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.groups, 200.0).hint_text(tr("separated by commas")))
                     .on_hover_text(tr("Grants of the server's access settings can refer to them"));
                 ui.end_row();
             } else {

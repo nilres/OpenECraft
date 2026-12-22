@@ -126,9 +126,10 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
         (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
-    let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();
+    let (ov, nv) = (o.values.to_map(), n.values.to_map());
+    let keys: std::collections::BTreeSet<&String> = ov.keys().chain(nv.keys()).collect();
     for k in keys {
-        let (a, b) = (o.values.get(k).cloned().unwrap_or_default(), n.values.get(k).cloned().unwrap_or_default());
+        let (a, b) = (ov.get(k).cloned().unwrap_or_default(), nv.get(k).cloned().unwrap_or_default());
         if a != b {
             d.push(Detail { field: tr_const!("Property"), old: format!("{k} = {}", shown(&a)), new: format!("{k} = {}", shown(&b)) });
         }
@@ -441,30 +442,73 @@ pub fn open_revision(prj: &Project) -> Option<usize> {
     prj.revisions.iter().rposition(|r| matches!(r.state, State::Draft | State::InReview))
 }
 
-/// Name of the revision being prepared, or the suggested name of the next one:
-/// A → B, Z → AA, 01 → 02. Without any revision it is the one of the project (0 in a
-/// project whose template counts from 0), A when that is blank.
+/// Name of the revision being prepared, or the suggested name of the next one: by the numbering
+/// scheme of the revision index the project chooses (roadmap F19.4), the index after the last
+/// revision's, or after the last one the scheme writes when a typed index does not fit it; without
+/// a scheme A → B, Z → AA, 01 → 02. Without any revision it is the one of the project (0 in a
+/// project whose template counts from 0), A (the first index of the scheme) when that is blank.
 pub fn next_name(prj: &Project) -> String {
     if let Some(i) = open_revision(prj) {
         return prj.revisions[i].name.clone();
     }
-    match prj.revisions.iter().rfind(|r| r.is_revision()) {
-        Some(last) => successor(&last.name),
-        None => first_name(prj),
+    let mut names = prj.revisions.iter().filter(|r| r.is_revision()).map(|r| r.name.as_str());
+    match prj.revision_index_scheme() {
+        Some(scheme) => names.rev().find_map(|name| scheme.after(name)).unwrap_or_else(|| first_name(prj)),
+        None => match names.next_back() {
+            Some(last) => successor(last),
+            None => first_name(prj),
+        },
     }
 }
 
-/// The name of the first revision of a project: the one it is at, A when that is blank.
+/// The name of the first revision of a project: the one it is at, A (the first index of its scheme)
+/// when that is blank or not written by the scheme.
 fn first_name(prj: &Project) -> String {
     let r = prj.info.revision.trim();
-    if r.is_empty() { "A".into() } else { r.to_string() }
+    match prj.revision_index_scheme() {
+        Some(scheme) if r.is_empty() || scheme.number(r).is_none() => scheme.first(),
+        _ if r.is_empty() => "A".into(),
+        _ => r.to_string(),
+    }
+}
+
+/// Whether the typed index `name` of a new revision breaks the sequence of the project's numbering
+/// scheme of the revision index: the index the scheme suggests instead. None without a scheme, while
+/// a revision is open (its index is taken) and for the suggested index. A revision created with it
+/// anyway restarts the count: the next one follows it ([`next_name`]).
+pub fn breaks_sequence(prj: &Project, name: &str) -> Option<String> {
+    prj.revision_index_scheme()?;
+    if open_revision(prj).is_some() {
+        return None;
+    }
+    let expected = next_name(prj);
+    (name.trim() != expected).then_some(expected)
+}
+
+/// Chooses the numbering scheme of the revision index by its name (empty: the built-in counting).
+/// Refuses a name the project does not have and a scheme that cannot number.
+pub fn set_index_scheme(prj: &mut Project, name: &str) -> Result<(), String> {
+    let name = name.trim();
+    if name.is_empty() {
+        return prj.choose_revision_index_scheme("");
+    }
+    let Some(scheme) = prj.revision_marking.index_schemes.iter().find(|s| s.name == name) else {
+        return Err(tr_fmt!("No numbering scheme of the revision index {}", name));
+    };
+    scheme.check()?;
+    let id = prj.library_id(crate::model::revision_index::KIND, name);
+    prj.choose_revision_index_scheme(&id)
 }
 
 /// The name of the revision that takes a change of released pages ([`start_next`]): the open one, otherwise the
 /// next. A project without any revision releases its first one (`A`) first, so the change goes into the one after (`B`).
 pub fn next_for_change(prj: &Project) -> String {
     if !prj.revisions.iter().any(Revision::is_revision) {
-        return successor(&first_name(prj));
+        let first = first_name(prj);
+        return match prj.revision_index_scheme() {
+            Some(scheme) => scheme.after(&first).unwrap_or(first),
+            None => successor(&first),
+        };
     }
     next_name(prj)
 }
@@ -661,6 +705,36 @@ pub fn discard(prj: &mut Project, i: usize) {
     if prj.revisions.get(i).is_some_and(|r| r.state != State::Released) {
         prj.revisions.remove(i);
     }
+}
+
+/// Changes the date, the author and the description of revision or checkpoint `i`; `None` keeps
+/// what it has. The index and the pages it keeps stay as they are.
+pub fn edit(prj: &mut Project, i: usize, date: Option<&str>, author: Option<&str>, description: Option<&str>) -> Result<(), String> {
+    let r = prj.revisions.get_mut(i).ok_or_else(|| tr("No such revision"))?;
+    for (field, value) in [(&mut r.date, date), (&mut r.author, author), (&mut r.description, description)] {
+        if let Some(v) = value {
+            *field = v.trim().to_string();
+        }
+    }
+    Ok(())
+}
+
+/// Deletes revision or checkpoint `i` whatever its state, a released one too: the pages and the
+/// project it kept are gone, and the changes are marked since the released revision before it.
+/// The project's revision becomes the name of the last released revision left (empty: none), and
+/// a choice to mark since it is taken back. The pages stay locked or unlocked as they are.
+pub fn delete(prj: &mut Project, i: usize) -> Result<Revision, String> {
+    if i >= prj.revisions.len() {
+        return Err(tr("No such revision").into());
+    }
+    let r = prj.revisions.remove(i);
+    if r.state == State::Released && prj.info.revision == r.name {
+        prj.info.revision = last_released(prj).map(|l| l.name.clone()).unwrap_or_default();
+    }
+    if prj.revision_marking.since.trim() == r.name && by_name(prj, &r.name).is_none() {
+        prj.revision_marking.since.clear();
+    }
+    Ok(r)
 }
 
 /// Records the decision of `user` on revision `i` in review.
