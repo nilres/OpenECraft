@@ -369,6 +369,9 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     let (tpage, term) = session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (PageRef { index: i, id: pg.id }, s.id))).unwrap();
     one_open(&mut session, Open::TerminalKey { page: tpage, symbol: term, tag: "-X1".into(), key: "7".into() });
     one_open(&mut session, Open::Property { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into(), value: "Show".into() });
+    // The menu of a row sets the value for the whole project: a device without its own shows it.
+    one_open(&mut session, Open::ProjectValue { key: "device.board_overview".into(), value: "Show".into() });
+    assert_eq!(properties::get_origin(&session.prj, &properties::Object::Device("-X1".into()), "device.board_overview"), ("Show".to_string(), properties::Origin::Project));
     let data = session.prj.devices.get("-K1").cloned().unwrap_or_default();
     one_open(&mut session, Open::DeviceData { tag: "-K1".into(), before: Box::new(data.clone()), after: Box::new(DeviceData { description: "Main".into(), ..data }) });
     refused(&mut session, |s| open_edit(s, Open::Freeze { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into() }));
@@ -440,7 +443,6 @@ fn a_function_definition_is_picked_by_the_command_and_is_one_step() {
 fn project_with_a_main_part(db: &PartsDb) -> Project {
     let prj = project(&session());
     let main = db
-        .parts
         .iter()
         .filter(|p| !p.accessory && !p.functions.is_empty())
         .find(|p| {
@@ -458,18 +460,17 @@ fn project_with_a_main_part(db: &PartsDb) -> Project {
 
 #[test]
 fn designations_come_from_the_parts_of_the_device_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let mut session = Session::new(project_with_a_main_part(&db), None);
     one_step(&mut session, "apply_part_designations", |s| properties_step(s, &plugins(), &db, Step::ApplyDesignations { tag: "-K1".into() })).unwrap();
 }
 
 #[test]
 fn an_accessory_that_fits_the_part_is_added_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let prj = project(&session());
     // A part of the database with an accessory that fits it.
     let (main, number) = db
-        .parts
         .iter()
         .filter(|p| !p.accessory)
         .find_map(|p| {
@@ -599,4 +600,23 @@ fn texts_go_to_the_symbol_of_the_page_where_an_id_is_there_twice() {
     Open::FunctionText { page, symbols: vec![id], text: "Twin".into() }.write(&mut prj).unwrap();
     assert_eq!(prj.pages[page.index].symbols[0].function_text, "Twin");
     assert_eq!(prj.pages[at].symbols.iter().find(|s| s.id == id).unwrap().function_text, text);
+}
+
+#[test]
+fn a_chosen_suggestion_sets_the_text_and_takes_its_new_translations_in_one_step() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj.languages.set("Main motor", "de", "Hauptmotor");
+    let mut session = Session::new(prj, None);
+    let (page, id) = symbol_of(&session, "-K1");
+    let chosen = openecraft_core::translation::Suggestion {
+        text: "Main motor".into(),
+        translations: [("de".to_string(), "Motor".to_string()), ("fr".to_string(), "Moteur principal".to_string())].into(),
+        system: true,
+    };
+    one_step(&mut session, "take_translation_suggestion", |s| step(s, Step::Suggestion { text: Open::FunctionText { page, symbols: vec![id], text: "Main motor".into() }, chosen: chosen.clone() })).unwrap();
+    let langs = &session.prj.languages;
+    assert_eq!((langs.lookup("Main motor", "de"), langs.lookup("Main motor", "fr")), (Some("Hauptmotor"), Some("Moteur principal")), "the project's own stays");
+    assert_eq!(SymbolFields::shown(&session.prj, find_symbol(&session, page, id)).function_text, "Main motor");
+    refused(&mut session, |s| step(s, Step::Suggestion { text: Open::FunctionText { page: GONE, symbols: vec![id], text: "x".into() }, chosen }));
 }

@@ -278,7 +278,7 @@ fn next_device_tag(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The parts accessories are looked up in: the generic catalog and the manufacturer
 /// catalogs shipped with OpenECraft.
 fn accessory_db() -> PartsDb {
-    PartsDb { parts: parts::bundled::default_parts() }
+    PartsDb::new(parts::bundled::default_parts())
 }
 
 fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -364,7 +364,7 @@ fn list_accessories(prj: &Project, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "tag": tag, "accessories": choices }));
     }
     let number = a.str("part").filter(|n| !n.trim().is_empty()).ok_or_else(|| tr("Give a device tag or a part number").to_string())?;
-    let pool: Vec<parts::Part> = prj.parts.iter().cloned().chain(db.parts.into_iter().filter(|p| !prj.parts.iter().any(|q| q.number == p.number))).collect();
+    let pool: Vec<parts::Part> = prj.parts.iter().cloned().chain(db.into_parts().into_iter().filter(|p| !prj.parts.iter().any(|q| q.number == p.number))).collect();
     let part = pool.iter().find(|p| p.number == number).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let accessories: Vec<Value> = parts::accessory::accessories_of(&pool, part).into_iter().map(brief).collect();
     let fits: Vec<Value> = parts::accessory::mains_of(&pool, part).into_iter().map(|p| json!({ "number": p.number, "description": p.description })).collect();

@@ -22,7 +22,8 @@
 //!   without their parts (`device_tags`): a parts edit leaves it equal.
 //! - `places` and `owner_places(page)`: where the panel layout has the devices of the connection points
 //!   ([`place_of`], the one read of the parts of a device), all of them and those of the nets a page owns.
-//! - `scan_paths`, `assigned`: the drawn routes and the connections assigned to a harness, read by every net.
+//! - `scan_paths`, `assigned`, `joints`: the drawn routes, the connections assigned to a harness and the terminals
+//!   joined without a wire (the jumpers of the strips, [`crate::strips::Joints`]), read by every net.
 //! - `net_owners`: the nets of each page that owns some, the first page a net runs over ([`owner`]).
 //! - `page_conns(page)`: [`net_connections`] of the nets the page owns, by the index of the net; reads the
 //!   places of their connection points only, so that a parts edit computes again the pages owning a net whose
@@ -60,6 +61,7 @@ const PLACES: Query<(), Vec<Vec<Place>>> = Query { name: "places", run: places }
 const OWNER_PLACES: Query<u64, HashMap<(usize, usize), Place>> = Query { name: "owner_places", run: owner_places };
 const PATHS: Query<(), paths::Paths> = Query { name: "scan_paths", run: scan_paths };
 const ASSIGNED: Query<(), HashSet<[String; 2]>> = Query { name: "assigned", run: assigned };
+const JOINTS: Query<(), crate::strips::Joints> = Query { name: "joints", run: joints };
 const OWNERS: Query<(), BTreeMap<u64, Vec<usize>>> = Query { name: "net_owners", run: net_owners };
 const PAGE_CONNS: Query<u64, Vec<(usize, Vec<Connection>)>> = Query { name: "page_conns", run: page_conns };
 const CONNECTIONS: Query<(), Vec<Connection>> = Query { name: "connections", run: connections_query };
@@ -201,6 +203,10 @@ fn assigned(db: &Db, (): ()) -> Result<HashSet<[String; 2]>, Error> {
     Ok(crate::harness::assigned(&*db.input::<(), Project>("rest", &())?))
 }
 
+fn joints(db: &Db, (): ()) -> Result<crate::strips::Joints, Error> {
+    Ok(crate::strips::Joints::new(&*db.get(&CONN_PROJECT, ())?))
+}
+
 /// The page that owns a net: the first page it runs over (0 for a net over none).
 fn owner(net: &Net) -> u64 {
     net.pins.iter().map(|p| p.page).chain(net.wires.iter().map(|w| w.0)).min().unwrap_or(0) as u64
@@ -222,11 +228,11 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     let owners = db.get(&OWNERS, ())?;
     let Some(nets) = owners.get(&owner) else { return Ok(Vec::new()) };
     let (prj, nl, open) = (db.get(&CONN_PROJECT, ())?, db.get(&NETLIST, 1)?, db.get(&NETLIST, 0)?);
-    let (paths, assigned) = (db.get(&PATHS, ())?, db.get(&ASSIGNED, ())?);
+    let (paths, assigned, joints) = (db.get(&PATHS, ())?, db.get(&ASSIGNED, ())?, db.get(&JOINTS, ())?);
     let runs: BTreeSet<usize> = nets.iter().flat_map(|&ni| open.nets[ni].wires.iter().map(|w| w.0)).collect();
     let (tees, points) = (junctions::Tees::of_pages(&prj, &runs), crate::model::connection::Index::new(&prj, runs.iter().copied()));
     let place = |p: PinRef| places[&(p.page, p.sym)];
-    let cx = Ctx { prj: &prj, nl: &nl, open: &open, assigned: &assigned, tees: &tees, paths: &paths, points: &points, place: &place };
+    let cx = Ctx { prj: &prj, nl: &nl, open: &open, assigned: &assigned, tees: &tees, paths: &paths, points: &points, joints: &joints, place: &place };
     let (mut out, mut passed) = (Vec::new(), HashMap::new());
     for &ni in nets {
         let mut conns = Vec::new();
@@ -247,8 +253,8 @@ fn connections_query(db: &Db, (): ()) -> Result<Vec<Connection>, Error> {
     let mut nets: Vec<&(usize, Vec<Connection>)> = held.iter().flat_map(|h| h.iter()).collect();
     nets.sort_unstable_by_key(|(ni, _)| *ni);
     let mut out: Vec<Connection> = nets.into_iter().flat_map(|(_, c)| c.iter().cloned()).collect();
-    let (prj, nl) = (db.get(&CONN_PROJECT, ())?, db.get(&NETLIST, 1)?);
-    out.extend(planned(&prj, &nl, &out));
+    let (prj, nl, joints) = (db.get(&CONN_PROJECT, ())?, db.get(&NETLIST, 1)?, db.get(&JOINTS, ())?);
+    out.extend(planned(&prj, &nl, &joints, &out));
     Ok(out)
 }
 

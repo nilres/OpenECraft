@@ -81,13 +81,24 @@ impl SymbolList {
 }
 
 impl UserSymbol {
-    /// Becomes `new`, its definition read again, and keeps its place in the library it stays in.
+    /// Becomes `new`, its definition read again, and keeps its place in the library it stays in
+    /// and the item number the project gave it when `new` brings none (roadmap 3.7).
     pub fn replace_with(&mut self, mut new: UserSymbol) {
         if new.library == self.library {
             new.sort_key = std::mem::take(&mut self.sort_key);
         }
+        if new.number.is_empty() {
+            new.number = std::mem::take(&mut self.number);
+        }
         *self = new;
     }
+}
+
+/// Whether the shipped symbol file of `key` in the standard `standard` has the ID a project file of
+/// the key gets (roadmap 3.32): in `iec` and `general`, unless the other of the two draws the key.
+pub fn shipped_file_has_project_id(standard: &str, key: &str) -> bool {
+    let plain = |s: &str| s == "general" || s == "iec";
+    plain(standard) && !crate::symbols::standards_of(key).into_iter().any(|other| other != standard && plain(other))
 }
 
 /// The order of two symbols of a library: by sort key, those without one after, by name.
@@ -121,6 +132,9 @@ pub struct UserSymbol {
     /// ones, by name (roadmap 2.15).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
+    /// Item number given in the project (roadmap 3.7, `crate::item_schemes`); empty: none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub number: String,
     /// Identifying letter(s) for new device tags.
     pub letter: String,
     /// Letter-code class of its devices (`crate::letter_codes`); empty: none.
@@ -165,6 +179,16 @@ pub struct UserSymbol {
     pub directed_junction: bool,
     /// Pins that are connected inside the symbol (terminals).
     pub bridges: Vec<(usize, usize)>,
+    /// Category of the Insert center; absent: from `domain` and `single_line` (shipped symbols
+    /// name theirs, roadmap 3.32).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub category: Option<crate::symbols::Category>,
+    /// Kind of function it stands for (parts and function templates).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub function_kind: Option<openecraft_parts::FnKind>,
+    /// A hand-operated switch that stays in its position ([`crate::symbols::latching`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub latching: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

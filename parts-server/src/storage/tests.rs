@@ -17,11 +17,13 @@ fn json_file_store(path: &std::path::Path) -> Store {
     Store::with_backend(Box::new(JsonBackend::open(path).unwrap()), default_catalog()).unwrap()
 }
 
-/// The same store rules on both backends.
+/// The same store rules on both backends, and with the parts in parts folders.
 fn stores() -> Vec<Store> {
+    let folders = catalog_folders::attach(Box::new(SqliteBackend::in_memory().unwrap()), &temp_file("parts")).unwrap();
     vec![
         Store::with_backend(Box::new(JsonBackend::in_memory()), default_catalog()).unwrap(),
         Store::with_backend(Box::new(SqliteBackend::in_memory().unwrap()), default_catalog()).unwrap(),
+        Store::with_backend(folders, default_catalog()).unwrap(),
     ]
 }
 

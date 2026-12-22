@@ -214,6 +214,8 @@ pub enum Open {
     Property { object: properties::Object, key: String, value: String },
     /// The value of a property frozen as a value of its own (it followed a format).
     Freeze { object: properties::Object, key: String },
+    /// The value of a property for the whole project (empty: none).
+    ProjectValue { key: String, value: String },
 }
 
 /// A click of the pane: one named undo step each.
@@ -240,6 +242,9 @@ pub enum Step {
     RenameDevice { symbol: u64, tag: String },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
+    /// A suggestion of the dictionaries chosen under a text field: `text` sets the field, the translations of
+    /// `chosen` the project dictionary has not yet go into it.
+    Suggestion { text: Open, chosen: openecraft_core::translation::Suggestion },
 }
 
 /// What the pane collected while it was drawn.
@@ -400,6 +405,7 @@ impl Open {
             }
             Open::Property { object, key, value } => tables::set_property(prj, &object, &key, &value)?,
             Open::Freeze { object, key } => properties::freeze(prj, &object, &key).map(|_| ())?,
+            Open::ProjectValue { key, value } => properties::set_project_default(prj, &key, &value)?,
         }
         Ok(())
     }
@@ -500,6 +506,12 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         .map(|()| None),
         Step::RenameDevice { symbol, tag } => run_named(session, plugins, "rename_symbol_device", serde_json::json!({ "id": symbol, "new_tag": tag })).map(|_| None),
         Step::FunctionDefinition { symbol, key } => run_named(session, plugins, "assign_function_definition", serde_json::json!({ "id": symbol, "function": key })).map(|_| None),
+        Step::Suggestion { text, chosen } => edit_copy(session, "take_translation_suggestion", |prj| {
+            text.write(prj)?;
+            openecraft_core::translation::take(&mut prj.languages, &chosen);
+            Ok(())
+        })
+        .map(|()| None),
     }
 }
 

@@ -15,6 +15,7 @@ mod check_queries;
 mod climate;
 mod cross_select_probe;
 mod design_crate;
+mod design_spec;
 mod device_boxes;
 mod drilling;
 mod dxf;

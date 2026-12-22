@@ -13,7 +13,15 @@ impl App {
     /// (the welcome page), except those that need none (`Command::needs_project`), which run on
     /// the empty project behind the welcome page.
     pub(super) fn plugin_command_enabled(&self, c: &Command) -> bool {
-        !self.closed || !c.needs_project
+        (!self.closed || !c.needs_project) && self.plugins.missing_right(c).is_none()
+    }
+
+    /// Why a command of a plugin is greyed out.
+    pub(super) fn plugin_command_refusal(&self, c: &Command) -> String {
+        match self.plugins.missing_right(c) {
+            Some(right) if !self.closed => openecraft_core::collab::needs(right),
+            _ => tr("Open or create a project first").to_string(),
+        }
     }
 
     /// Opens the parameter form of a command (runs it at once when it has none).
@@ -37,6 +45,17 @@ impl App {
     }
 
     fn run_plugin_command(&mut self, c: &Command, texts: &[String]) {
+        // A translator may call a service: the Languages pane runs it beside the window, never on its thread.
+        if c.name == openecraft_api::builtin::languages::MACHINE_TRANSLATE {
+            let result = form_args(&c.params, texts).map(|args| {
+                let text = |key: &str| args.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
+                self.languages_ui.asked = Some((text("language"), text("translator")));
+                self.languages_ui.open = true;
+                tr("The machine translation runs beside the window; the Languages pane shows when it is done").to_string()
+            });
+            self.plugins_ui.result = Some(result);
+            return;
+        }
         let result = form_args(&c.params, texts).and_then(|args| {
             let done = self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args)?;
             // The user named this master here: it is read without asking.
@@ -184,7 +203,7 @@ impl App {
                                 }
                                 let enabled = self.plugin_command_enabled(c);
                                 let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
-                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(self.plugin_command_refusal(c)).clicked() {
                                     start = Some(c.clone());
                                 }
                                 ui.add(egui::Label::new(RichText::new(text(&c.help)).weak()).truncate());

@@ -37,6 +37,8 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
                     ui.add(egui::DragValue::new(&mut label.size).speed(0.1).range(0.5..=100.0).clamp_existing_to_range(false));ui.end_row();
                     ui.label(tr("Angle"));
                     ui.add(egui::DragValue::new(&mut label.angle).speed(1.0));ui.end_row();
+                    ui.label(tr("Width"));
+                    ui.add(egui::DragValue::new(&mut label.width).speed(0.2).range(0.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Box width; the text wraps at it (0: as wide as the text)"));ui.end_row();
                 });
             });
         }
@@ -66,16 +68,26 @@ pub fn tag_edit(typed: &str, current: &str, here: &Dt, cancelled: bool) -> TagEd
     if tag == current { TagEdit::Keep } else { TagEdit::Move(tag) }
 }
 
+/// [`tag_edit`] for a text `typed` in the notation `n` of the project. The text as shown
+/// keeps the tag, also where reading it back would give another one (a stored tag that
+/// holds a sign of the notation).
+pub fn typed_tag_edit(n: &openecraft_core::structure::notation::Notation, typed: &str, current: &str, here: &Dt, cancelled: bool) -> TagEdit {
+    if typed.trim() == n.show(&here.relative(current)) {
+        return TagEdit::Keep;
+    }
+    tag_edit(&n.read(typed), current, here, cancelled)
+}
+
 /// The note below the field while typing: an empty tag (error), or the device the
-/// function moves to.
-pub fn tag_note_of(typed: &str, current: &str, here: &Dt, idx: &Index) -> Option<(String, bool)> {
+/// function moves to. `typed` and the note are in the notation `n` of the project.
+pub fn tag_note_of(n: &openecraft_core::structure::notation::Notation, typed: &str, current: &str, here: &Dt, idx: &Index) -> Option<(String, bool)> {
     if typed.trim().is_empty() {
         return Some((tr("Enter a device tag – an empty tag is not applied.").to_string(), true));
     }
-    match tag_edit(typed, current, here, false) {
+    match typed_tag_edit(n, typed, current, here, false) {
         TagEdit::Keep => None,
-        TagEdit::Move(tag) if idx.devices.contains_key(&tag) => Some((tr_fmt!("Moves this function to the existing device {}", tag), false)),
-        TagEdit::Move(tag) => Some((tr_fmt!("Moves this function to the new device {}", tag), false)),
+        TagEdit::Move(tag) if idx.devices.contains_key(&tag) => Some((tr_fmt!("Moves this function to the existing device {}", n.show(&tag)), false)),
+        TagEdit::Move(tag) => Some((tr_fmt!("Moves this function to the new device {}", n.show(&tag)), false)),
     }
 }
 

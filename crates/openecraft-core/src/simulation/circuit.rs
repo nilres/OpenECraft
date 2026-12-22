@@ -559,7 +559,7 @@ impl Builder<'_> {
         for (device, d) in self.c.devices.iter().enumerate() {
             let protection = match d.drive {
                 Drive::Protection => crate::protection::of_device(self.prj, &d.tag),
-                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(p, FnKind::MotorProtection)),
+                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection)),
                 _ => None,
             };
             if let Some(protection) = protection {

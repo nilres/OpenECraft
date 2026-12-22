@@ -47,6 +47,13 @@ pub static TOOLS: &[Tool] = &[
         run: open_project,
     },
     Tool {
+        name: "open_shared_project",
+        help: tr_const!("Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the project on the project server")), DISCARD],
+        needs_project: false,
+        run: open_shared_project,
+    },
+    Tool {
         name: "import_project",
         help: tr_const!("Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path"),
         params: &[
@@ -68,7 +75,7 @@ pub static TOOLS: &[Tool] = &[
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
             optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
-            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -190,6 +197,12 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
+fn open_shared_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    ensure_unsaved_ok(s, a)?;
+    s.open_shared(a.req("name"))?;
+    summary(s)
+}
+
 /// A project folder that looks like a copy made by hand of another one (`copy_of`, the
 /// manifest of the other), added to an answer with what to do about it (`copy_note`);
 /// an answer that is no object gets it on stderr. An MCP server confined to a folder
@@ -289,8 +302,8 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n.trim())).transpose()?;
+    let mut proposal = interchange::propose_with(prj, &incoming, scheme.as_ref())?;
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
@@ -330,6 +343,10 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.flag("upgrade") {
         s.agree_upgrade();
+    }
+    // Another file than its own is a copy that leaves the project.
+    if a.str("path").is_some_and(|p| s.path.as_deref() != Some(std::path::Path::new(p))) {
+        s.plugins.may_export()?;
     }
     let path = s.save(a.str("path"))?;
     let mut out = json!({ "path": path.display().to_string() });
