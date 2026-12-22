@@ -1052,7 +1052,9 @@ device whose only function moves to a free tag is renamed and keeps its id. Join
 device that exists is one undo step, and the checks report what does not fit (two main
 functions, auxiliary functions without main function). `rename_device` and
 `rename_symbol_device` rename the device: every function, part, panel item and cable
-end follows it.
+end follows it. `rename_device` with `merge` joins the device that already has the new tag:
+it keeps its id, main part, description and values, the other device fills what is missing. Two
+main functions are left to the checks. Without `merge` a tag that exists is refused.
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages

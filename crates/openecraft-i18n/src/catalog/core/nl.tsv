@@ -2691,6 +2691,7 @@ yellow	geel
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
 {} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
@@ -2733,6 +2734,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a cable or a harness and cannot be merged with a device	{} is een kabel of kabelboom en kan niet met een apparaat worden samengevoegd
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
 {} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie

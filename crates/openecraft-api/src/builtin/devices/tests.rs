@@ -471,9 +471,67 @@ fn renaming_the_device_takes_every_function_part_and_panel_item_along() {
     assert_eq!((tag_of(&d, main), tag_of(&d, aux)), ("-Q4", "-Q4"));
     assert_eq!(part_numbers(&d, "-Q4"), ["5SY6316"]);
     assert_eq!(panel_tags(&d), ["-Q4"]);
-    // E (roadmap 2.17, not built yet): a rename onto a device that exists is refused.
+    // E: a rename onto a device that exists is refused unless it is asked to merge.
     let e = retag_step(&p, &d, "update_symbol", json!({ "page": page_of(&d, aux), "id": aux, "tag": "-Q2" }));
     assert!(run(&mut with_project(e), "rename_device", json!({ "tag": "-Q4", "new_tag": "-Q2" })).is_err());
+}
+
+/// E of issue #1132: -Q1 joins -Q2 in one undo step and nothing of either is lost (roadmap 2.17).
+#[test]
+fn a_device_renamed_onto_another_joins_it() {
+    use openecraft_core::properties::{get, put, Object};
+    let (p, (mut prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let other = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: other, sym: "cb1".into(), tag: "-Q2".into(), pos: p_at(200.0), ..Default::default() });
+    let q2 = prj.devices.entry("-Q2".into()).or_default();
+    q2.parts.push(parts::PartRef { number: "B".into(), count: 2, ..Default::default() });
+    q2.description = "kept".into();
+    prj.normalize();
+    let (from, into) = (Object::Device("-Q1".into()), Object::Device("-Q2".into()));
+    prj.devices.get_mut("-Q1").unwrap().description = "dropped".into();
+    put(&mut prj, &from, "device.note", "moved");
+    put(&mut prj, &from, "device.power_loss", "7");
+    put(&mut prj, &from, "device.comment", "dropped");
+    put(&mut prj, &into, "device.comment", "kept");
+    prj.normalize();
+    let id = prj.device_id("-Q2");
+    let err = run(&mut with_project(prj.clone()), "rename_device", json!({ "tag": "-Q1", "new_tag": "-Q2" })).unwrap_err();
+    assert!(err.contains("already exists"), "{err}");
+    let e = retag_step(&p, &prj, "rename_device", json!({ "tag": "-Q1", "new_tag": "-Q2", "merge": true }));
+    assert_eq!((e.device_id("-Q2"), e.device_id("-Q1"), e.devices.contains_key("-Q1")), (id, None, false));
+    assert_eq!((tag_of(&e, main), tag_of(&e, aux), tag_of(&e, other)), ("-Q2", "-Q2", "-Q2"));
+    assert_eq!(part_numbers(&e, "-Q2"), ["B", "5SY6316"]);
+    let roles: Vec<_> = e.devices["-Q2"].parts.iter().map(|r| r.role).collect();
+    assert_eq!(roles, [parts::PartRole::Main, parts::PartRole::Further]);
+    assert_eq!(panel_tags(&e), ["-Q2"]);
+    assert_eq!(e.layout.enclosures[0].items[0].device.id(), id, "the panel item is bound to the device that stays");
+    assert_eq!(e.devices["-Q2"].description, "kept");
+    assert_eq!([get(&e, &into, "device.note"), get(&e, &into, "device.power_loss"), get(&e, &into, "device.comment")], ["moved", "7", "kept"]);
+    assert_eq!(Index::build(&e).devices["-Q2"].mains.len(), 2, "two main functions, which the checks report");
+}
+
+#[test]
+fn devices_that_cannot_be_merged_are_refused_and_stay_as_they_are() {
+    let (mut prj, ..) = mcb();
+    prj.cables.push(openecraft_core::model::Cable { id: 900, tag: "-W1".into(), ..Default::default() });
+    for tag in ["-Q1", "-X1"] {
+        prj.strips.insert(tag.into(), openecraft_core::model::StripData { spares: 1, ..Default::default() });
+    }
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: 901, sym: "terminal".into(), tag: "-X1".into(), label: "1".into(), pos: p_at(200.0), ..Default::default() });
+    prj.normalize();
+    for new in ["-W1", "-X1"] {
+        let mut s = with_project(prj.clone());
+        assert!(run(&mut s, "rename_device", json!({ "tag": "-Q1", "new_tag": new, "merge": true })).is_err(), "{new}");
+        assert_eq!(s.project().unwrap().to_json(), prj.to_json(), "{new}");
+    }
+    let mut locked = prj.clone();
+    locked.pages[7].locked = true;
+    locked.strips.remove("-Q1");
+    assert!(run(&mut with_project(locked), "rename_device", json!({ "tag": "-Q1", "new_tag": "-X1", "merge": true })).is_err(), "a released page");
+}
+
+fn p_at(x: f32) -> openecraft_core::geom::P {
+    p(x, 100.0)
 }
 
 #[test]

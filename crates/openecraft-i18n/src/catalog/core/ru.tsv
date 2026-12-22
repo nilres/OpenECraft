@@ -2688,6 +2688,7 @@ yellow	жёлтый
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
 {} busbar systems have no short-circuit withstand data	{} систем сборных шин не имеют данных о стойкости к короткому замыканию
@@ -2730,6 +2731,7 @@ yellow	жёлтый
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
+{} is a cable or a harness and cannot be merged with a device	{} — кабель или жгут, его нельзя объединить с устройством
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a further placement of a function with another device tag	{} — дополнительное размещение функции с другим обозначением устройства
 {} is a further placement of a placement, not of a function	{} — дополнительное размещение размещения, а не функции

@@ -2584,6 +2584,7 @@ yellow	노랑
 {} (routed)	{}(배선 경로)
 {} (set on another wire of this connection)	{}(이 연결의 다른 전선에 설정됨)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 및 {}은(는) 모두 단자대, 플러그 또는 PLC 카드이므로 결합할 수 없습니다
 {} and {} are not selective	{}와(과) {}이(가) 선택 차단되지 않습니다
 {} and {} join more than one connection	{}와 {}은(는) 둘 이상의 연결에 해당합니다
 {} cannot be changed	{}은(는) 변경할 수 없습니다
@@ -2618,6 +2619,7 @@ yellow	노랑
 {} is a built-in property	{}은(는) 기본 제공 속성입니다
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
+{} is a cable or a harness and cannot be merged with a device	{}은(는) 케이블 또는 하네스이므로 장치와 결합할 수 없습니다
 {} is a colour code of IEC 60757	{}은(는) IEC 60757의 색상 코드입니다
 {} is a further placement of a function with another device tag	{}은(는) 다른 장치 태그를 가진 기능의 추가 배치입니다
 {} is a further placement of a placement, not of a function	{}은(는) 기능이 아니라 배치의 추가 배치입니다

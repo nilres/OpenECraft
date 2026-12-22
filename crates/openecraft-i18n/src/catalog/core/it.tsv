@@ -2690,6 +2690,7 @@ yellow	giallo
 {} (routed)	{} (instradato)
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
 {} and {} join more than one connection	{} e {} uniscono più di una connessione
 {} busbar systems have no short-circuit withstand data	{} sistemi di sbarre non hanno dati di tenuta al cortocircuito
@@ -2732,6 +2733,7 @@ yellow	giallo
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
+{} is a cable or a harness and cannot be merged with a device	{} è un cavo o un cablaggio e non può essere unito a un dispositivo
 {} is a colour code of IEC 60757	{} è un codice colore della IEC 60757
 {} is a further placement of a function with another device tag	{} è un ulteriore posizionamento di una funzione con un'altra sigla dispositivo
 {} is a further placement of a placement, not of a function	{} è un ulteriore posizionamento di un posizionamento, non di una funzione

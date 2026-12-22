@@ -302,6 +302,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	機器記号: その部品にまだ追加できるアクセサリ
 Device tags (text)	デバイスタグ (テキスト)
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)
+Device {} already exists; with merge, {} joins it	デバイス {} は既に存在します。merge を使うと {} を結合できます
 Devices with parts that are phased out or discontinued, and their change to the successors	生産終了予定または生産終了の部品を使用しているデバイスと、その後継品への切り替え
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	デバイス、電線、電位、ケーブル、端子台、PLC、盤、流体、電気計算、構造、翻訳
 Diameter in mm	直径 (mm)
@@ -553,6 +554,7 @@ Item numbers	項目番号
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	アイテム {} は盤レイアウトにあります: set_panel_item または place_panel_device で変更してください
 Items drawn selected, which centre_view shows (in the editor: default the selection)	選択状態で描画される要素。centre_view はこれを表示します（エディターでは既定で選択範囲）
 Its name	その名前
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	新しい名前のデバイスが存在する場合は結合します：機能、部品、データはそのデバイスに移ります（既定はオフ）
 Jumper number	ジャンパー番号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー

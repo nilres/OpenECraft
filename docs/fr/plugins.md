@@ -1128,7 +1128,10 @@ dont la seule fonction passe à un repère libre est renommé et garde son ID. R
 appareil existant est une étape d'annulation, et les contrôles signalent ce qui ne
 convient pas (deux fonctions principales, fonctions auxiliaires sans fonction
 principale). `rename_device` et `rename_symbol_device` renomment l'appareil : chaque
-fonction, article, emplacement dans l'implantation et extrémité de câble le suit.
+fonction, article, emplacement dans l'implantation et extrémité de câble le suit. `rename_device` avec
+`merge` le fusionne avec l'appareil qui porte déjà le nouveau repère : celui-ci garde son id, son
+article principal, sa description et ses valeurs, l'autre complète ce qui manque. Deux fonctions
+principales sont signalées par les contrôles. Sans `merge`, un repère existant est refusé.
 
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données

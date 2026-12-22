@@ -2687,6 +2687,7 @@ yellow	sárga
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
 {} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
@@ -2729,6 +2730,7 @@ yellow	sárga
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
+{} is a cable or a harness and cannot be merged with a device	{} kábel vagy kábelköteg, ezért nem vonható össze készülékkel
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a further placement of a function with another device tag	{} egy másik készülékazonosítójú funkció további elhelyezése
 {} is a further placement of a placement, not of a function	{} egy elhelyezés további elhelyezése, nem egy funkcióé

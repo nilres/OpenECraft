@@ -2688,6 +2688,7 @@ yellow	gul
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
@@ -2730,6 +2731,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a cable or a harness and cannot be merged with a device	{} er et kabel eller et ledningsnet og kan ikke lægges sammen med en enhed
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a further placement of a function with another device tag	{} er en yderligere placering af en funktion med en anden enhedsmærkning
 {} is a further placement of a placement, not of a function	{} er en yderligere placering af en placering, ikke af en funktion

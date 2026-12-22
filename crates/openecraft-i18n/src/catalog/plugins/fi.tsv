@@ -478,6 +478,7 @@ Device tag: the accessories that can still be added to its parts	Laitetunnus: li
 Device tags (text)	Laitetunnukset (teksti)
 Device tags of the connectors at the node, separated by commas	Solmussa olevien liittimien laitetunnukset pilkuin erotettuina
 Device tags of the members in slot order, separated by commas or blanks	Jäsenten laitetunnukset paikkajärjestyksessä pilkuilla tai välilyönneillä erotettuina
+Device {} already exists; with merge, {} joins it	Laite {} on jo olemassa; valinnalla merge {} yhdistetään siihen
 Devices with parts that are phased out or discontinued, and their change to the successors	Laitteet, joiden osat ovat poistumassa tai poistuneet valikoimasta, ja niiden vaihto seuraajiin
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Laitteet, johdot, potentiaalit, kaapelit, riviliitinrimat, PLC, kaappi, fluidi, sähkölaskelmat, rakenne ja käännökset
 Diameter in mm	Halkaisija millimetreinä
@@ -877,6 +878,7 @@ Its height above sea level (datum of the coordinate reference system) in m	Sen k
 Its height above the ground level of the plant in mm	Sen korkeus laitoksen maanpinnan tasosta millimetreinä
 Its name	Sen nimi
 Its northing in the coordinate reference system in m	Sen pohjoiskoordinaatti koordinaattijärjestelmässä metreinä
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Yhdistä uuden tunnuksen laitteeseen, jos se on olemassa: toiminnot, osat ja tiedot siirtyvät siihen (oletus: pois)
 Jumper number	Siltanumero
 Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper	Siltanumero komennon get_strip mukaisesti: riviliitin liittyy kyseiseen siltaan, toinen numero aloittaa uuden; 0 irrottaa sen sillastaan
 Junction paths need distinct valid connection point indexes	Haaroituspolut tarvitsevat erilliset kelvolliset liitäntäpisteindeksit

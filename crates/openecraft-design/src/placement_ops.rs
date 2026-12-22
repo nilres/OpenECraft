@@ -239,6 +239,82 @@ pub fn retag(prj: &mut Project, id: u64, new: &str) -> Result<bool, String> {
     Ok(true)
 }
 
+/// Whether `tag` is a terminal strip, a plug or a PLC card with data of its own.
+fn has_strip_data(prj: &Project, tag: &str) -> bool {
+    prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)
+}
+
+/// Why the device `from` cannot join the device `into` ([`merge_device`]); none: it can.
+pub fn merge_problem(prj: &Project, from: &str, into: &str) -> Option<String> {
+    if let Some(tag) = [from, into].into_iter().find(|t| prj.cable(t).is_some() || prj.harnesses.iter().any(|h| h.tag == **t)) {
+        return Some(tr_fmt!("{} is a cable or a harness and cannot be merged with a device", tag));
+    }
+    if has_strip_data(prj, from) && has_strip_data(prj, into) {
+        return Some(tr_fmt!("{} and {} are both a terminal strip, plug or PLC card and cannot be merged", from, into));
+    }
+    let released = ops::rename_released(prj, from);
+    (!released.is_empty()).then(|| released.refuse())
+}
+
+/// Joins the device `from` with the device `into` (roadmap 2.17, step E of issue #1132): its functions, panel items and
+/// every reference go to `into`, which keeps its id. The parts of both stay, the main part of `into` stays the main
+/// part. A description or property value of `into` stays; `from` fills the missing ones. What does not fit, such as two
+/// main functions, is left to the checks. The caller asks [`merge_problem`] first.
+pub fn merge_device(prj: &mut Project, from: &str, into: &str) {
+    if from == into {
+        return;
+    }
+    let (source, target) = (properties::Object::Device(from.into()), properties::Object::Device(into.into()));
+    if let Some(data) = prj.devices.get(from).cloned() {
+        let row = prj.devices.entry(into.to_string()).or_default();
+        row.parts.extend(data.parts);
+        if row.description.is_empty() {
+            row.description = data.description;
+        }
+        if row.extra.is_empty() {
+            row.extra = data.extra;
+        }
+    }
+    for key in properties::own_device_keys(prj, from) {
+        let value = properties::stored(prj, &source, &key).map(|v| v.into_owned());
+        if let Some(value) = value.filter(|_| properties::stored(prj, &target, &key).is_none()) {
+            properties::put(prj, &target, &key, &value);
+        }
+    }
+    if let (Some(old), Some(new)) = (prj.device_id(from), prj.device_id(into)) {
+        // Rows of properties this version does not know.
+        let rows: Vec<_> = prj.property_rows.of_object(old).filter(|(p, i, _)| prj.property_rows.get(new, *p, *i).is_none()).map(|(p, i, v)| (p, i, v.clone())).collect();
+        for (prop, index, value) in rows {
+            if !properties::all_defs(prj).any(|d| d.id == prop) {
+                prj.property_rows.set(new, prop, index, Some(value));
+            }
+        }
+        let keys: Vec<(String, String)> = prj.foreign_keys.iter().filter(|k| k.object == old).map(|k| (k.system.to_string(), k.foreign.to_string())).collect();
+        for (system, foreign) in keys {
+            let free = prj.foreign_keys.foreign(&system, new).is_none();
+            prj.foreign_keys.put(&system, &foreign, free.then_some(new));
+        }
+    }
+    // The row is joined: the rename below only moves the references.
+    prj.devices.remove(from);
+    ops::rename_device(prj, from, into);
+    // A list that named both devices names the one device once.
+    let once = |list: &mut Vec<crate::model::device_ref::DeviceText>| {
+        let mut seen = false;
+        list.retain(|t| t.as_str() != into || !std::mem::replace(&mut seen, true));
+    };
+    prj.pct_loops.iter_mut().for_each(|l| once(&mut l.devices));
+    prj.review.requests.iter_mut().for_each(|r| once(&mut r.devices));
+    for s in prj.electrical.safety.iter_mut().flat_map(|x| &mut x.subsystems) {
+        once(&mut s.devices);
+        once(&mut s.channel2);
+    }
+    if prj.device_own(into, "device.material_owner").is_some_and(|v| v == into) {
+        properties::put(prj, &target, "device.material_owner", "");
+    }
+    prj.settle_part_refs();
+}
+
 fn only_main(tag: &str) -> String {
     tr_fmt!("{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device", tag)
 }

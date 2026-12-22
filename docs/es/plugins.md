@@ -1131,7 +1131,10 @@ a un identificador libre se renombra y conserva su ID. Unirse a un dispositivo e
 es un paso de deshacer, y las comprobaciones indican lo que no encaja (dos funciones
 principales, funciones auxiliares sin función principal). `rename_device` y
 `rename_symbol_device` renombran el dispositivo: cada función, artículo, lugar en el
-montaje y extremo de cable lo sigue.
+montaje y extremo de cable lo sigue. `rename_device` con `merge` lo une al dispositivo que ya
+tiene el nuevo identificador: este conserva su id, artículo principal, descripción y valores, el
+otro completa lo que falta. Las comprobaciones señalan dos funciones principales. Sin `merge` se
+rechaza un identificador existente.
 
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
