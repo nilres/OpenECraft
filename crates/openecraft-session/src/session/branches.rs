@@ -124,7 +124,7 @@ impl Session {
         self.write_branch()?;
         let Some(on) = &self.on_branch else { return Ok(None) };
         let (name, manifest, fs) = (on.branch.branch.name.clone(), on.manifest.clone(), on.fs.clone());
-        let store = ProjectFolderStore::open_in(fs.clone().unwrap_or_else(openecraft_core::fsys::native), &manifest)?;
+        let store = ProjectFolderStore::open_in(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), &manifest)?;
         let project = store.load()?.project;
         self.replace_in(fs, project, Some(manifest.display().to_string()), None);
         Ok(Some(name))
