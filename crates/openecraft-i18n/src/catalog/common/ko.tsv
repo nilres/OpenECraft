@@ -85,6 +85,7 @@ Change	변경
 Changing the data or the results afterwards takes the signature away.	나중에 데이터나 결과를 변경하면 서명이 취소됩니다.
 Channel	채널
 Characteristic	특성
+Check	검사
 Check settings	검사 설정
 Check {} failed: {}	검사 {} 실패: {}
 Checking the project	프로젝트 검사 중
@@ -125,6 +126,7 @@ Connection points	연결 지점
 Connection points: {}	연결 지점: {}
 Connections	연결
 Connector	커넥터
+Contact image	접점 이미지
 Contact voltage UB (V)	접촉 전압 UB (V)
 Contactor	접촉기
 Contacts bounce when they close	접점을 닫을 때 바운스함
@@ -220,6 +222,7 @@ Equipotential bonding	등전위 본딩
 Error	오류
 Errors	오류
 Escape route	피난 경로
+Export	내보내기
 Export as CSV…	CSV로 내보내기…
 Export as JSON…	JSON으로 내보내기…
 Export failed: {}	내보내기 실패: {}
@@ -264,6 +267,7 @@ Functional safety	기능 안전
 Functions	기능
 Fuse	퓨즈
 General	일반
+Generate	생성
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	스트링이 연결되는 접속함 (장치), 거기서 각 인버터로 직류 간선이 갑니다; 비어 있음: 없음
 Gives up a subproject: its pages are unlocked again	하위 프로젝트를 포기합니다. 해당 페이지의 잠금이 다시 해제됩니다
 Gland plate	글랜드 플레이트
@@ -312,6 +316,7 @@ Insulation test voltage (V)	절연 시험 전압 (V)
 Integration	통합
 Internal (bottom)	내부(아래)
 Interruption point	중단점
+Invalid item number: {}	잘못된 항목 번호: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	이 이름들의 소유자와 제휴하지 않았으며 그들의 승인이나 후원을 받지 않았습니다.
 Italic	기울임꼴
@@ -323,6 +328,7 @@ Jumper	점퍼
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
+Label	레이블
 Language	언어
 Languages	언어
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	허용되는 최대 눈부심 등급(UGR), 10~40; 0: 용도의 값
@@ -389,6 +395,8 @@ Material	재질
 Measured at the origin	인입점에서 측정
 Median {} %	중앙값 {} %
 Medium	매체
+Message	메시지
+Messages	메시지
 Metal carriers meeting at a node are connected	노드에서 만나는 금속 케이블 지지대는 서로 연결됨
 Metre	미터
 Millimetre	밀리미터
@@ -508,6 +516,7 @@ Number of down conductors (0: as many as the class needs for the walls)	인하 �
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	구조 및 식별 문자별로 회로도 순서(페이지, 열, 위에서 아래)에 따라 장치 태그에 번호를 매깁니다
 OK	OK
+Object	개체
 Off	끄기
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
@@ -522,6 +531,7 @@ Orientation	방향
 Other	기타
 Other aspect	기타 측면
 Outer diameter	외경
+Outline	외곽선
 Output	출력
 Output file; without it the content is returned	출력 파일. 지정하지 않으면 내용이 반환됩니다
 Output voltage (V)	출력 전압 (V)
@@ -667,6 +677,7 @@ Reject	거부
 Relative humidity	상대 습도
 Relay	릴레이
 Relay, time relay, counter	릴레이, 타이머 릴레이, 카운터
+Release	릴리스
 Released	릴리스됨
 Released pages cannot be moved	릴리스된 페이지는 이동할 수 없습니다
 Remark	비고
@@ -819,6 +830,7 @@ Test instrument	측정기
 Test instruments (IEC 61557)	측정기 (IEC 61557)
 Tested by	시험자
 Text	텍스트
+Text height in mm	텍스트 높이(mm)
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
@@ -878,6 +890,7 @@ Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
 Unknown function definition: {}	알 수 없는 기능 정의: {}
+Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}
 Unknown macro box	알 수 없는 매크로 박스

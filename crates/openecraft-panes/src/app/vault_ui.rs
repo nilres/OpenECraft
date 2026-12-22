@@ -24,8 +24,7 @@ pub fn import_part_model(session: &mut Session, db: &mut PartsDb, number: &str, 
             pe::apply_model(part, kind, name, bytes)
         });
     }
-    let part = db.get_mut(number).ok_or_else(|| tr_fmt!("part {} not found", number))?;
-    pe::apply_model(part, kind, name, bytes)
+    db.change(number, |part| pe::apply_model(part, kind, name, bytes)).ok_or_else(|| tr_fmt!("part {} not found", number))?
 }
 
 /// Example address of a Vault server (not translated).

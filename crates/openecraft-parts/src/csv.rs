@@ -68,7 +68,7 @@ pub fn to_csv(parts: &[Part]) -> String {
         out.push(';');
         out.push_str(key);
     }
-    out.push_str(";Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of");
+    out.push_str(";Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant");
     out.push('\n');
     for p in parts {
         let functions = p
@@ -119,7 +119,7 @@ pub fn to_csv(parts: &[Part]) -> String {
             p.successor.clone(),
         ];
         let typed = crate::MOUNTING_KEYS.iter().map(|k| p.mounting_data.get(k).unwrap_or_default());
-        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone()];
+        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone(), p.variant.clone()];
         out.push_str(&row.into_iter().chain(typed).chain(components).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
@@ -180,7 +180,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
     let components_col = col("Components");
     let accessory_cols = [col("Accessory"), col("Accessory mounting"), col("Fits")];
     let links_col = col("Links");
-    let variant_cols = [col("Required accessories"), col("Variant of")];
+    let variant_cols = [col("Required accessories"), col("Variant of"), col("Variant")];
     let mut parts = Vec::new();
     for r in data {
         let get = |i: usize| idx[i].and_then(|c| r.get(c)).map(|s| s.trim().to_string()).unwrap_or_default();
@@ -257,11 +257,12 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
                 }
             }
             part.fits = numbers_from_text(fits);
-            let [required, base] = variant_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
+            let [required, base, variant] = variant_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
             part.variant_of = base.to_string();
+            part.variant = if base.is_empty() { String::new() } else { variant.to_string() };
             // A required accessory is an accessory too; a variant with no accessories of its own
             // takes them from its base, which has to list them.
-            let inherits = !part.variant_of.is_empty() && part.accessories.is_empty();
+            let inherits = part.inherits() && part.accessories.is_empty();
             for n in numbers_from_text(required) {
                 if !inherits && !part.accessories.contains(&n) {
                     part.accessories.push(n.clone());
