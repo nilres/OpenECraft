@@ -263,7 +263,7 @@ pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
         for s in &pg.symbols {
             let func = prj.symbol(&s.sym).map(|d| s.func(&d));
             if func == Some(Func::Terminal) || matches!(func, Some(Func::Plug(_))) {
-                let t = format!("{}:{}", s.tag, if func == Some(Func::Terminal) { s.terminal_key() } else { s.label.clone() });
+                let t = format!("{}:{}", s.tag, if func == Some(Func::Terminal) { prj.terminal_key(s) } else { s.label.clone() });
                 if q.wants(Kind::Terminal) && q.matches(&t) {
                     out.push(Hit { kind: Kind::Terminal, page: Some(pi), item: s.id, text: t });
                 }

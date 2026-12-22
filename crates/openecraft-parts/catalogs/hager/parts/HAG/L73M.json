@@ -1,0 +1,48 @@
+{
+  "id": "8cc346f25d98f5c4a1c63cc75b87068c",
+  "name": "HAG.L73M",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.L73M",
+  "item": {
+    "number": "HAG.L73M",
+    "type_number": "L73M",
+    "order_number": "L73M",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Fuse switch disconnector D01 / D02 (NEOZED) 3P 63 A, with blown fuse indicator, 400 V AC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "63 A",
+    "power": "",
+    "tech_data": "Fuse size: D01 / D02\nPoles: 3\nModules: 4.5\nFuse indicator: LED",
+    "certificates": "",
+    "datasheet": "",
+    "width": 81,
+    "height": 90,
+    "depth": 70,
+    "weight": 0.5,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 4
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

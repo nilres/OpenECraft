@@ -39,7 +39,7 @@ impl App {
             egui::Grid::new("devnum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Format"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut st.devices.format).desired_width(160.0).font(egui::TextStyle::Monospace));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.devices.format, 280.0).font(egui::TextStyle::Monospace));
                     egui::ComboBox::from_id_salt("devfmt").selected_text("…").width(30.0).show_ui(ui, |ui| {
                         for (f, example) in DEVICE_FORMATS {
                             if ui.button(format!("{f}   {example}")).clicked() {
@@ -56,13 +56,13 @@ impl App {
                 ui.add(egui::DragValue::new(&mut st.devices.step).range(1..=1000).clamp_existing_to_range(false));
                 ui.end_row();
                 ui.label(tr("Identifying letters"));
-                ui.add(egui::TextEdit::singleline(&mut st.letters).desired_width(120.0).hint_text(tr("all, or e.g. K, Q")));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.letters, 120.0).hint_text(tr("all, or e.g. K, Q")));
                 ui.end_row();
             });
             ui.checkbox(&mut st.current_page, tr("Only devices on the current page"));
             ui.checkbox(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags"));
-            ui.label(RichText::new(tr("Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands")).weak());
-            ui.label(RichText::new(tr("A width writes leading zeros: {page:2} gives 09 for page 9.")).weak());
+            ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
+            ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());
             ui.separator();
             if plan.is_empty() {
                 ui.label(tr("All devices are numbered already."));
@@ -154,14 +154,14 @@ impl App {
             ui.add_enabled_ui(t.draft.by_format, |ui| {
                 egui::Grid::new("device_tags").num_columns(3).min_col_width(110.0).spacing([12.0, 6.0]).show(ui, |ui| {
                     ui.label(tr("Format"));
-                    ui.add(egui::TextEdit::singleline(&mut t.draft.format).desired_width(240.0).font(egui::TextStyle::Monospace));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.draft.format, 240.0).font(egui::TextStyle::Monospace));
                     example(ui, &t.draft.format);
                     ui.end_row();
                     let mut remove = None;
                     for (letter, format) in t.draft.letters.iter_mut() {
                         ui.label(tr_fmt!("Format of {}", letter));
                         ui.horizontal(|ui| {
-                            ui.add(egui::TextEdit::singleline(format).desired_width(200.0).font(egui::TextStyle::Monospace));
+                            ui.add(openecraft_ui::ui_kit::text_field(ui, format, 200.0).font(egui::TextStyle::Monospace));
                             if ui.button(tr("Remove")).clicked() {
                                 remove = Some(letter.clone());
                             }
@@ -174,7 +174,7 @@ impl App {
                     }
                     ui.add(egui::TextEdit::singleline(&mut t.letter).desired_width(60.0).hint_text(tr("e.g. Q")));
                     ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut t.letter_format).desired_width(200.0).font(egui::TextStyle::Monospace).hint_text(t.draft.format.clone()));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.letter_format, 200.0).font(egui::TextStyle::Monospace).hint_text(t.draft.format.clone()));
                         let letter = t.letter.trim().to_string();
                         let can = !letter.is_empty() && letter.chars().all(char::is_alphabetic);
                         if ui.add_enabled(can, egui::Button::new(tr("Add letter"))).clicked() {
@@ -186,7 +186,7 @@ impl App {
                     });
                     ui.end_row();
                 });
-                ui.label(RichText::new(tr("Fields: {letter} identifying letter, {n} counter, {page} page, {column} and {row} where the device is placed; a width writes leading zeros ({page:2} gives 09 for page 9). Without {n}, a second device in the same place gets .2.")).weak());
+                ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.")).weak());
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {

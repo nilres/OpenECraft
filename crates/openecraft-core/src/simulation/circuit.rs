@@ -388,10 +388,12 @@ impl Builder<'_> {
         } else if loads > 0 {
             self.loads.push((element, if loads == 3 { Loads::Windings } else { Loads::Single }));
         }
+        // By the symbol or by the function definition (a copy of the symbol in the project).
         let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
-        let timer = match key {
-            "coil_on" | "nfpa_tr_coil" => Some(true),
-            "coil_off" => Some(false),
+        let function = crate::functions::of_symbol(self.prj, s).map_or("", |d| d.key.as_str());
+        let timer = match (key, function) {
+            ("coil_on" | "nfpa_tr_coil", _) | (_, "fn.timer_on") => Some(true),
+            ("coil_off", _) | (_, "fn.timer_off") => Some(false),
             _ => None,
         };
         let contact = matches!(shape.kind, FnKind::No | FnKind::Nc | FnKind::Changeover) && shape.drive == Drive::None;
@@ -557,7 +559,7 @@ impl Builder<'_> {
         for (device, d) in self.c.devices.iter().enumerate() {
             let protection = match d.drive {
                 Drive::Protection => crate::protection::of_device(self.prj, &d.tag),
-                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(p, FnKind::MotorProtection)),
+                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection)),
                 _ => None,
             };
             if let Some(protection) = protection {

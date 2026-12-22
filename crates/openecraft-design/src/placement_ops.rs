@@ -154,12 +154,13 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let d = pos - s.pos;
     let function = prj.function_id(id).unwrap_or(id);
     // Within its page a symbol stays what it is.
-    let ty = if page == from { representation::symbol_type(prj, page, &s.sym) } else { representation::check_place(prj, function, page, &s.sym, id)? };
+    let ty = if page == from { representation::placed_type(prj, page, s) } else { representation::check_place(prj, function, page, &s.sym, id)? };
     if page != from && !s.is_placement() && !ty.main_allowed && main_candidates(prj, &s.tag) == [id] {
         return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", s.tag, prj.pages[page].name));
     }
-    // A multi-line symbol is a placement on an overview page only.
-    if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) {
+    // A multi-line symbol is a placement on an overview page, or a pair cross-reference on a page the evaluation reads.
+    let pair = || drawn(prj, function).is_ok_and(|(at, f, _)| placements::can_be_pair(prj, page, s, at, f));
+    if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) && !pair() {
         return Err(placements::no_placement(&s.tag));
     }
     released(prj, [from, page])?;
@@ -175,6 +176,67 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     }
     prj.pages[page].symbols.extend(symbols);
     Ok(routing::insert_into_wires(prj, page, &sel))
+}
+
+/// Gives the function of the symbol `id` the device tag `new`: the scope of a placed function, where
+/// [`ops::rename_device`] is the scope of the device (roadmap 2.2b, issue #1132). The function leaves its device and joins
+/// the device `new`, made when missing, with what is set on it: its properties, connection points, further placements
+/// and the points of a device box; as the main function of its device also the parts of the device and its panel
+/// item. What it inherited comes from the new device. A device left without functions is deleted; one whose only
+/// function moves to a free tag is renamed, so that it keeps its id and every reference. A symbol of no device
+/// (a cable symbol, one without a tag) only shows the new text. Gives whether anything changed.
+pub fn retag(prj: &mut Project, id: u64, new: &str) -> Result<bool, String> {
+    let function = prj.function_id(id)?;
+    let Ok((page, s, _)) = drawn(prj, function) else {
+        let (page, s) = find_symbol(prj, id).ok_or_else(|| missing(id))?;
+        if s.tag == new {
+            return Ok(false);
+        }
+        let at = prj.pages[page].symbols.iter().position(|s| s.id == id).expect("found");
+        prj.pages[page].symbols[at].set_tag(new);
+        return Ok(true);
+    };
+    let old = s.tag.clone();
+    if old == new {
+        return Ok(false);
+    }
+    let moved = with_points(prj, page, &BTreeSet::from([function]));
+    let shared = placements::every(prj).any(|s| s.tag == old && !moved.contains(&s.id) && s.function != function);
+    if !shared && ops::rename_problem(prj, &old, new).is_none() {
+        ops::rename_device(prj, &old, new);
+        return Ok(true);
+    }
+    // A function whose tag is cleared belongs to no device: nothing goes with it.
+    let main = !new.is_empty() && main_candidates(prj, &old).first() == Some(&function);
+    let items: Vec<(usize, u64)> = match main {
+        true => prj.layout.enclosures.iter().enumerate().flat_map(|(e, enc)| enc.items.iter().map(move |it| (e, it))).filter(|(_, it)| it.tag == old && placements::item_function(prj, it) == Some(function)).map(|(e, it)| (e, it.id)).collect(),
+        false => Vec::new(),
+    };
+    for s in prj.pages[page].symbols.iter_mut().filter(|s| moved.contains(&s.id)) {
+        s.set_tag(new);
+    }
+    for (e, item) in items {
+        if let Some(it) = prj.layout.enclosures[e].items.iter_mut().find(|it| it.id == item) {
+            it.set_tag(new);
+        }
+    }
+    // The parts sit on the main function (EPLAN E-04-045): they go with it.
+    if let Some(parts) = prj.devices.get_mut(&old).filter(|_| main).map(|d| std::mem::take(&mut d.parts)).filter(|p| !p.is_empty()) {
+        prj.devices.entry(new.to_string()).or_default().parts.extend(parts);
+    }
+    // The last function took the device with it; a terminal strip, a plug or a PLC card keeps its data. Its further
+    // placements follow it after this edit (`placements::changes`).
+    let orphan = !placements::every(prj).any(|s| s.tag == old && s.function != function) && !prj.strips.contains_key(&old) && !prj.plugs.contains_key(&old) && !prj.plc_cards.contains_key(&old);
+    if orphan {
+        prj.devices.remove(&old);
+        for enc in &mut prj.layout.enclosures {
+            let ids: Vec<u64> = enc.items.iter().filter(|it| it.kind == crate::model::panel::ItemKind::Device && it.tag == old).map(|it| it.id).collect();
+            if !ids.is_empty() {
+                panel::remove_items(enc, &ids);
+            }
+        }
+    }
+    Ok(true)
 }
 
 fn only_main(tag: &str) -> String {
@@ -248,5 +310,5 @@ pub fn replace_symbol(prj: &mut Project, id: u64, key: &str) -> Result<(), Strin
         }
     }
     released(prj, [page])?;
-    ops::replace_symbol(prj, page, id, key)
+    ops::replace_symbol(prj, page, id, key).map(|_| ())
 }

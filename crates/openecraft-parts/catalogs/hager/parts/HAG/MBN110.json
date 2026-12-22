@@ -1,0 +1,45 @@
+{
+  "id": "f8918b56f26653d7808316b95873e577",
+  "name": "HAG.MBN110",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.MBN110",
+  "item": {
+    "number": "HAG.MBN110",
+    "type_number": "MBN110",
+    "order_number": "MBN110",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Miniature circuit breaker 1P B10, 6 kA, 230/400 V AC, 1 module",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "10 A",
+    "power": "",
+    "tech_data": "Characteristic: B\nBreaking capacity: 6 kA\nPoles: 1\nModules: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 17.5,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.12,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Breaker1",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

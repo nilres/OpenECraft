@@ -1,0 +1,88 @@
+{
+  "id": "c9a00e4c2c24974468d8086328b1ba53",
+  "name": "COSMO.CVS8",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CVS8",
+  "item": {
+    "number": "COSMO.CVS8",
+    "type_number": "CVS8",
+    "order_number": "CVS8",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Stainless steel heating circuit manifold Standard for 8 circuits, with flow indicators, without ball valves",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Heating circuit manifold",
+    "identifier": "WP",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Circuits: 8\nMaterial: stainless steel\nMax. operating pressure: 6 bar\nMax. operating temperature: 60 °C\nDimensions: approximate (50 mm outlet spacing), see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 550,
+    "height": 420,
+    "depth": 90,
+    "weight": 4.2,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "F R",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F1 R1",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F2 R2",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F3 R3",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F4 R4",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F5 R5",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F6 R6",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F7 R7",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F8 R8",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

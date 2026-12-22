@@ -1,0 +1,45 @@
+{
+  "id": "255e392e07f6c8aac122c6a5a3f43970",
+  "name": "ABB.2CSF204101R1400",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "ABB.2CSF204101R1400",
+  "item": {
+    "number": "ABB.2CSF204101R1400",
+    "type_number": "F204 A-40/0.03",
+    "order_number": "2CSF204101R1400",
+    "manufacturer": "ABB",
+    "supplier": "",
+    "description": "Residual current circuit breaker F204 A-40/0.03, 4P 40 A, 30 mA, type A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Residual current device",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "40 A",
+    "power": "",
+    "tech_data": "Rated residual current: 30 mA\nType: A\nPoles: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 88,
+    "depth": 69,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "ResidualCurrent",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

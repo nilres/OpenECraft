@@ -50,7 +50,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      # A release tag skips the time limits of tests (openecraft_base::timing): a slow moment of a
+      # shared runner must not stop a release.
       - run: cargo test --workspace --locked
+        env:
+          OPENECRAFT_SKIP_TIMING_TESTS: ${{ startsWith(github.ref, 'refs/tags/') && '1' || '' }}
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
   # Speed limits (docs/architecture.md, "Benchmarks"): fails when open, edit + analysis refresh,
@@ -123,6 +127,21 @@ jobs:
             target/release/openecraft-project-server
             target/release/THIRD-PARTY-LICENSES.html
 
+  # The agent skill set (skill/, roadmap 3.21): the demo and every example project, written as
+  # a project folder by the command line built above, pass the skill's validation script.
+  skill:
+    needs: build-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs-linux
+          path: programs
+      # Artifacts do not keep the permissions of their files.
+      - run: chmod 755 programs/openecraft-cli
+      - run: bash skill/scripts/validate-examples.sh "$PWD/programs/openecraft-cli"
+
   # Both architectures, joined into universal programs by the job macos-dmg.
   build-macos:
     if: ${{ github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/') }}
@@ -185,6 +204,7 @@ jobs:
           name: openecraft-windows-installer
           path: |
             target/installer/*.exe
+            target/installer/*-portable.zip
             target/installer/*.mcpb
 
   # In Debian 12 as the programs: dpkg-shlibdeps and the AppImage take its libraries.

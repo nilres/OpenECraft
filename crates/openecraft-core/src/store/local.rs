@@ -164,12 +164,17 @@ fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
 struct Envelope {
     v: u32,
     key: String,
+    /// Who made the transaction, for its line in the journal ([`Client::author`]).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    author: String,
     request: Request,
 }
 
 /// A request of a client, waiting for its answer.
 pub struct Incoming {
     pub request: Request,
+    /// The author the client names; empty: that of the host.
+    pub author: String,
     pub reply: Reply,
 }
 
@@ -387,7 +392,7 @@ fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake, publi
             Ok(e) => {
                 let (reply, answered) = mpsc::channel();
                 let state = Arc::new(AtomicU8::new(WAITING));
-                if tx.send(Incoming { request: e.request, reply: Reply { tx: reply, state: Arc::clone(&state) } }).is_err() {
+                if tx.send(Incoming { request: e.request, author: e.author, reply: Reply { tx: reply, state: Arc::clone(&state) } }).is_err() {
                     return;
                 }
                 wake();
@@ -431,6 +436,8 @@ pub enum Join {
 #[derive(Clone)]
 pub struct Client {
     pub host: Announcement,
+    /// Who the lines of the transactions sent name as their author; empty: the author of the host.
+    pub author: String,
 }
 
 impl Client {
@@ -443,7 +450,7 @@ impl Client {
         let file = project_dir.join(SESSION_DIR).join(LOCAL_FILE);
         let host = fs.read(&file).map_err(|e| io_error(&e)).and_then(|bytes| serde_json::from_slice::<Announcement>(&bytes).map_err(|e| e.to_string()));
         match host {
-            Ok(host) => Ok(Join::Joined(Client { host })),
+            Ok(host) => Ok(Join::Joined(Client { host, author: String::new() })),
             Err(e) => Err(tr_fmt!("Another program has the project open, but its session file cannot be read: {}", e)),
         }
     }
@@ -483,7 +490,7 @@ impl Client {
         let no_answer = |e: io::Error| Failed::Unanswered(tr_fmt!("The program that has the project open does not answer ({}): {}", self.host.app, io_error(&e)));
         let mut stream = TcpStream::connect_timeout(&SocketAddr::from((Ipv4Addr::LOCALHOST, self.host.port)), CONNECT_TIMEOUT).map_err(no_answer)?;
         stream.set_read_timeout(Some(CLIENT_TIMEOUT)).map_err(no_answer)?;
-        let mut bytes = serde_json::to_vec(&Envelope { v: VERSION, key: self.host.key.clone(), request }).map_err(|e| Failed::Refused(e.to_string()))?;
+        let mut bytes = serde_json::to_vec(&Envelope { v: VERSION, key: self.host.key.clone(), author: self.author.clone(), request }).map_err(|e| Failed::Refused(e.to_string()))?;
         bytes.push(b'\n');
         stream.write_all(&bytes).and_then(|()| stream.flush()).map_err(no_answer)?;
         let mut line = String::new();

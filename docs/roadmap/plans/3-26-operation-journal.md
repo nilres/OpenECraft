@@ -161,13 +161,13 @@ The header (the first line) names each followed segment with the length of its w
 hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
 segment of the day, a session's segment that a second program's segment followed), and its later lines count as
 concurrent with the follower. A new segment follows the segments of its client with lines no other segment
-follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+follows. The order is rebuilt from that graph and the numbers (`journal_history::ordered`): one writer numbers all
 clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
 it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
 has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
 from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
 the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
-are left to 3.15 (`history::check` and `history::read` are there for it).
+are left to 3.15 (`journal_history::check` and `journal_history::read` are there for it).
 
 ### Other front ends
 
@@ -307,8 +307,10 @@ Amended with PR 5c after a second review: the server lets go of the folder it ho
 that folder is opened again (another project is read first) and hosts it again, or joins the program that took it,
 when an open or a save elsewhere fails, so that it never writes the files beside a host; every step is flushed to
 the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
-edit). Kept as decided: a fold that keeps foreign files drops the run's changes to them, guests' steps included
-(their lines go to the history), as the editor host does; tools name a project folder, not a folder above it.
+edit). Amended with PR 5c after the merge with master: a fold that keeps foreign files makes the run's changes
+since the fold before, guests' steps included, again on the project it reads (`Session::read_foreign`); where both
+changed one value the files keep theirs and the answer counts it (the editor host still drops its changes to such
+a file and says so). Kept as decided: tools name a project folder, not a folder above it.
 Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
 lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
 between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):

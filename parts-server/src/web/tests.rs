@@ -67,3 +67,18 @@ fn the_page_uses_known_texts_only() {
     }
     assert!(missing.is_empty(), "texts of portal.html missing in web.rs TEXTS: {missing:?}");
 }
+
+/// A 4-pole main switch is stored as the 3-pole one (`FnKind::for_points`): the page tells it by
+/// its connection points with the same rule, and shows the title of the 4-pole one.
+#[test]
+fn a_4_pole_main_switch_is_shown_as_4_pole() {
+    use openecraft_parts::{FnKind, FunctionTemplate};
+    let de = web_texts(Lang::De);
+    assert_eq!(de.keys["fn:Disconnector4"], translate("Main switch 4-pole", Lang::De));
+    let four = serde_json::to_value(FunctionTemplate::new(FnKind::Disconnector4, "1 3 5 N 2 4 6 N'")).unwrap();
+    assert_eq!(four["kind"], "Disconnector3", "stored under the 3-pole name");
+    for script in [SCRIPT, ADMIN_SCRIPT] {
+        assert!(!script.contains(r#"key("fn", f.kind)"#), "functions are shown through functionText");
+    }
+    assert!(SCRIPT.contains(r#"f.kind === "Disconnector3" && pins.length === 8"#) && SCRIPT.contains(r#"Number(p) > 9"#) && SCRIPT.contains(r#""Disconnector4""#));
+}

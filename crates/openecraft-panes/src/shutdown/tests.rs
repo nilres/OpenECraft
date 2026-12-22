@@ -36,7 +36,7 @@ fn closing_waits_off_thread_and_restores_the_final_snapshot() {
     }));
     session.prj.test_edit().info.name = "final edits".into();
     let mut parts = PartsDb::default();
-    parts.parts.push(openecraft_parts::Part { number: "final part".into(), ..Default::default() });
+    parts.push(openecraft_parts::Part { number: "final part".into(), ..Default::default() });
     let mut macros = MacroLibrary::default();
     macros.macros.push(openecraft_core::macros::Macro { name: "final macro".into(), ..Default::default() });
     let mut closing = Shutdown::start(&mut autosave, &session, &[], &parts, &macros, &ctx);
@@ -83,7 +83,7 @@ fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
     let started = std::time::Instant::now();
     let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], Box::new(|| false), std::time::Duration::from_millis(50));
     wait(&mut closing);
-    assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the cache");
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(5)), "the close waited for the cache");
     asked.recv_timeout(std::time::Duration::from_secs(5)).expect("the write is asked to stop");
     // A write that ends in time is waited for.
     let (mut autosave, session, _, ctx) = setup("cache-done");
@@ -157,5 +157,5 @@ fn the_close_waits_a_moment_for_the_cache_writes_handed_over_before() {
     let started = std::time::Instant::now();
     let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Vec::new(), Box::new(|| true), std::time::Duration::from_millis(50));
     wait(&mut closing);
-    assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the writer");
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(5)), "the close waited for the writer");
 }

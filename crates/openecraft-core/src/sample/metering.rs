@@ -89,7 +89,7 @@ pub(super) fn project() -> Project {
         page(&mut prj, reports, n, desc, PageKind::Report(kind.into()), "", "");
     }
 
-    let db = PartsDb { parts: crate::parts::bundled::default_parts() };
+    let db = PartsDb::new(crate::parts::bundled::default_parts());
     assign_parts(&mut prj, &db, DEVICES);
     for (tag, part, count) in COUNTED {
         crate::parts::add_to_device(&mut prj, &db, tag, part, *count);
@@ -665,7 +665,7 @@ fn coupling_switch_issue(prj: &Project) -> Option<crate::issue::Issue> {
 fn na_control(prj: &mut Project, section: u64) {
     let i = page(prj, section, "2", "Release, motor operator and fire brigade switch", PageKind::Schematic, "NA", "HV");
     let mut g = Pg { prj, page: i };
-    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 100.0, 24.0);
+    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 100.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 160.0, 236.0);
     g.w(100.0, 24.0, 100.0, 36.0);
     g.sym("term", 100.0, 40.0, 0, "-X30", "1", "");
@@ -682,11 +682,12 @@ fn na_control(prj: &mut Project, section: u64) {
     g.path(&[(100.0, 140.0), (160.0, 140.0), (160.0, 156.0)]);
     g.sym("relay_undervoltage", 160.0, 160.0, 0, "-Q30", "", "Undervoltage release").pins(&["D1", "D2"]);
     g.w(160.0, 164.0, 160.0, 236.0);
-    g.path(&[(96.0, 104.0), (96.0, 112.0), (44.0, 112.0), (44.0, 156.0)]);
-    g.sym("lamp", 44.0, 160.0, 0, "-P32", "", "NA protection tripped");
-    g.w(44.0, 164.0, 44.0, 236.0);
+    g.path(&[(96.0, 104.0), (96.0, 112.0), (48.0, 112.0), (48.0, 156.0)]);
+    g.sym("lamp", 48.0, 160.0, 0, "-P32", "", "NA protection tripped");
+    g.w(48.0, 164.0, 48.0, 236.0);
     // 230 V: after the delay the motor operator closes the open coupling switch.
     link(&mut g, 260.0, 24.0, "NA-L");
+    g.xref_at(4.0, -5.0);
     g.w(260.0, 24.0, 280.0, 24.0).w(280.0, 24.0, 280.0, 56.0);
     g.sym("co", 280.0, 60.0, 2, "-K32", "", "").pins(&["15", "16", "18"]);
     g.path(&[(276.0, 64.0), (276.0, 72.0), (232.0, 72.0), (232.0, 156.0)]);

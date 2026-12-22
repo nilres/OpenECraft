@@ -62,7 +62,24 @@ schéma (planifié, étudié, article différent ; également un contrôle et le
 *Préplanification*), des pages de schéma générées à partir des macros de page des
 appareils non encore étudiés, et l'échange en CSV / Excel (commandes
 `preplanning`, `add_segment`, `plan_device`, … ; outils `import_preplanning`,
-`generate_preplanning_pages`).
+`generate_preplanning_pages`). Un appareil généré, ou celui que nomme la commande
+`refine_planned_device`, est le détail de son appareil planifié : l'appareil planifié
+garde son ID, est lié à l'appareil par ID (aussi après un renommage de l'appareil) et
+lui donne sa description et son article là où l'appareil n'en a pas.
+Les objets de planification sont les tronçons et, dans un tronçon, les fonctions, boucles,
+conteneurs de planification et plans de connexion (`create_planning_object` ; un objet va
+dans un tronçon ou dans l'un de ses conteneurs, jamais dans une fonction). Chacun a un
+niveau de détail (`set_planning_level`, 0 pour le plus grossier) ; la vérification
+`preplanning` signale un niveau au-dessus du réglage `project.max_planning_level` (3 sans
+valeur).
+Un objet de planification peut être créé à partir d'une définition de tronçon
+(`create_planning_object` avec `definition`), un élément de bibliothèque avec le type
+d'objet, des valeurs par défaut et des enfants imbriqués ; les définitions intégrées, une par
+type, ont le type pour clé (`segment`, `function`, …). Après un détaillage,
+`refinement_diff` liste les valeurs de planification (description, article) modifiées depuis le
+transfert ; une valeur modifiée à la main dans l'appareil est un conflit.
+`apply_refinement_update` applique les autres en une étape et conserve les conflits. Un
+appareil disparu est signalé par la vérification `preplanning` et n'est pas regénéré.
 
 ## Ingénierie unifilaire / multifilaire
 

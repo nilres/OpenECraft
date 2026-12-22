@@ -1,0 +1,58 @@
+{
+  "id": "ba99ccad304a8d89ff0903bdc1365189",
+  "name": "DEH.952205",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.952205",
+  "item": {
+    "number": "DEH.952205",
+    "type_number": "DG M TN 275 FM",
+    "order_number": "952205",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNguard M DG M TN 275 FM, TN and TT systems, single-phase, with remote signalling contact",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "275 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 2 (T2)\nNominal discharge current In: 20 kA\nMax. discharge current Imax: 40 kA\nVoltage protection level Up: 1.5 kV\nCircuit: 1+1\nRemote signalling: floating changeover contact",
+    "certificates": "",
+    "datasheet": "",
+    "width": 36,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.24,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "DEH.952010",
+      "DEH.952050"
+    ]
+  }
+}

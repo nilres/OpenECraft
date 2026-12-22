@@ -96,18 +96,18 @@ impl Bodies {
 }
 
 /// The axis of the file's coordinate system that points up; the model is turned so that
-/// it points along Z, the up axis of the 3D views.
+/// it points along Y, the height of a part's model (its front faces +Z).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum UpAxis {
     #[default]
-    Z,
     Y,
+    Z,
     X,
 }
 
 impl UpAxis {
-    pub const ALL: [UpAxis; 3] = [UpAxis::Z, UpAxis::Y, UpAxis::X];
-    pub const KEYS: &'static [&'static str] = &["z", "y", "x"];
+    pub const ALL: [UpAxis; 3] = [UpAxis::Y, UpAxis::Z, UpAxis::X];
+    pub const KEYS: &'static [&'static str] = &["y", "z", "x"];
 
     pub fn key(self) -> &'static str {
         Self::KEYS[self as usize]
@@ -128,7 +128,7 @@ pub struct ImportOptions {
 }
 
 impl ImportOptions {
-    /// The bodies kept and the model turned to stand on Z; moved to the origin as every
+    /// The bodies kept and the model turned to stand upright (+Y); moved to the origin as every
     /// imported model.
     pub fn finish(&self, mesh: Mesh3d) -> Mesh3d {
         let mut mesh = match self.bodies {
@@ -136,11 +136,11 @@ impl ImportOptions {
             Bodies::Largest => largest_body(&mesh),
         };
         match self.up {
-            UpAxis::Z => {}
-            // Y up: a quarter turn about X takes Y to Z.
-            UpAxis::Y => mesh.rotate90(0),
-            // X up: three quarter turns about Y take X to Z.
-            UpAxis::X => (0..3).for_each(|_| mesh.rotate90(1)),
+            UpAxis::Y => {}
+            // Z up: three quarter turns about X take Z to Y and the front, -Y, to +Z.
+            UpAxis::Z => (0..3).for_each(|_| mesh.rotate90(0)),
+            // X up: a quarter turn about Z takes X to Y.
+            UpAxis::X => mesh.rotate90(2),
         }
         mesh.normalize();
         mesh

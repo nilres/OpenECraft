@@ -28,7 +28,20 @@ retiennent leur macro, leur variante, les valeurs des espaces réservés et leur
 *Macros › Boîtes de macro › Mettre à jour les macros modifiées* remplace le contenu des
 boîtes dont la macro a changé dans la bibliothèque, une boîte modifiée sur la page est
 réenregistrée dans la bibliothèque (commande `list_macro_boxes`, outil
-`update_macro_boxes`).
+`update_macro_boxes`). Le bouton à côté d'une boîte modifiée met à jour chaque placement
+de cette seule macro ; la commande `update_macro` (JSON de macro ou de bibliothèque,
+`name`) et `update_macro_boxes` avec `name` font de même en une étape d'annulation et
+répondent avec les pages modifiées (`pages`). Chaque placement conserve ses repères et
+les valeurs de ses espaces réservés.
+
+**Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
+Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
+(*Mettre à jour les macros 3D placées*) donne à chacun de ses ensembles les nouveaux
+éléments de la macro dans la même étape d'annulation : chacun reste à sa place sur sa
+face (même déplacé à la main), ses éléments gardent leurs ID et les appareils placés.
+La commande `update_panel_macro` (`macro`) fait de même et liste les armoires ;
+`save_panel_macro` avec `update` et `sync_library` avec `update_placements` aussi, et
+sans eux ils donnent les placements à mettre à jour (`placements`, `panel_macros`).
 
 **Ligne de commande et MCP** : `save_macro` enregistre des éléments d'une page (`ids`)
 ou la page entière comme macro ou autre variante (`variant`) d'une macro dans un

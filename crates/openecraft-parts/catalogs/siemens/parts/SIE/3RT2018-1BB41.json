@@ -1,0 +1,58 @@
+{
+  "id": "e45439458fb54c18a998eb1ca88891a0",
+  "name": "SIE.3RT2018-1BB41",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.3RT2018-1BB41",
+  "item": {
+    "number": "SIE.3RT2018-1BB41",
+    "type_number": "3RT2018-1BB41",
+    "order_number": "3RT2018-1BB41",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Contactor 3RT2018, AC-3 16 A / 7.5 kW / 400 V, coil 24 V DC, 1 NO, size S00, screw terminals",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Power contactor",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "16 A (AC-3)",
+    "power": "7.5 kW / 400 V",
+    "tech_data": "Size: S00\nConnection: Screw terminals\nAuxiliary contacts: 1 NO",
+    "certificates": "",
+    "datasheet": "",
+    "width": 45,
+    "height": 57.5,
+    "depth": 73,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "MainContacts3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "13 14",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "SIE.3RH2911-1HA11",
+      "SIE.3RH2911-1HA22"
+    ]
+  }
+}

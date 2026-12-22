@@ -1,0 +1,45 @@
+{
+  "id": "7b00ec3fb0feb5600b48d43040d09118",
+  "name": "PXC.3209510",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.3209510",
+  "item": {
+    "number": "PXC.3209510",
+    "type_number": "PT 2,5",
+    "order_number": "3209510",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Feed-through terminal block PT 2,5, push-in, 2.5 mm², grey",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Feed-through terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: Feed-through\nCross-section: 2.5 mm²\nEnd bracket: PXC.3022218",
+    "certificates": "",
+    "datasheet": "",
+    "width": 5.2,
+    "height": 48.6,
+    "depth": 29.3,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

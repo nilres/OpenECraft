@@ -1,0 +1,120 @@
+{
+  "id": "c216c82ceedf29e0868df5ff488fc404",
+  "name": "Service unit (filter, regulator, lubricator)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_frl",
+  "item": {
+    "name": "Service unit (filter, regulator, lubricator)",
+    "key": "fl_frl",
+    "library": "",
+    "letter": "AZ",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8, "y": -3},
+            {"x": 8, "y": -3},
+            {"x": 8, "y": 3},
+            {"x": -8, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -12, "y": 0},
+          "b": {"x": -8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 0},
+          "b": {"x": 12, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -7, "y": 0},
+            {"x": -5, "y": -2},
+            {"x": -3, "y": 0},
+            {"x": -5, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -7, "y": 0},
+          "b": {"x": -3, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": 1.6},
+          "b": {"x": 0.8, "y": -1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1.2, "y": -1.8},
+            {"x": 0.92, "y": -0.25999993},
+            {"x": -0.19999999, "y": -1.0999999}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 3, "y": 0},
+            {"x": 5, "y": -2},
+            {"x": 7, "y": 0},
+            {"x": 5, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 5, "y": 0},
+          "r": 0.5,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -12, "y": 0},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 12, "y": 0},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid"
+  }
+}

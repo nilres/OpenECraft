@@ -1,0 +1,97 @@
+{
+  "id": "fad89aabd19bc0d0b58eb147ab626ec4",
+  "name": "Fuse switch-disconnector (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_fuse_switch",
+  "item": {
+    "name": "Fuse switch-disconnector (single-line)",
+    "key": "sl_fuse_switch",
+    "library": "",
+    "letter": "Q",
+    "class": "disconnector",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.8, "y": -2},
+          "b": {"x": 0.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -0.9339, "y": 1.6385},
+            {"x": -2.3415, "y": -1.4589002},
+            {"x": -1.0660999, "y": -2.0385},
+            {"x": 0.34150004, "y": 1.0589001}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -6.2},
+          "b": {"x": 1, "y": -7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -5.2},
+          "b": {"x": 1, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -4.2},
+          "b": {"x": 1, "y": -5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

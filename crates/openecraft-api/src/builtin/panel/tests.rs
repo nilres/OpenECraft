@@ -39,7 +39,7 @@ fn physical_article_changes_update_primary_assignments_and_keep_literal_spares()
     let old=prj.devices["-M1"].parts[0].number.clone();
     let mut replacement=prj.parts.iter().find(|p|p.number==old).unwrap().clone();replacement.number="REPLACEMENT".into();prj.parts.push(replacement.clone());
     replacement.number="NEXT.PART".into();prj.parts.push(replacement);
-    prj.devices.get_mut("-M1").unwrap().parts.push(openecraft_core::parts::PartRef {number:old.clone(),count:2,total:true});
+    prj.devices.get_mut("-M1").unwrap().parts.push(openecraft_core::parts::PartRef {number:old.clone(),count:2,total:true, ..Default::default()});
     for symbol in prj.pages.iter_mut().flat_map(|p|&mut p.symbols).filter(|s|s.tag=="-M1") {symbol.values.insert("function.part_number".into(),old.clone());}
     prj.layout.enclosures.push(Enclosure {name:"Bound".into(),part:old.clone(),device_tag:"-M1".into(),..Default::default()});
     run(&mut s,"set_enclosure",json!({"enclosure":"Bound","part":"REPLACEMENT"})).unwrap();
@@ -226,6 +226,11 @@ fn a_device_is_fitted_with_a_drilling_pattern_of_its_part() {
     run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.CB", "pattern": "REAR" })).unwrap();
     let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "" })).unwrap();
     assert_eq!(it["pattern"], "");
+    // A variant has the patterns of its base.
+    s.project_mut().unwrap().parts.push(Part { number: "X.VAR".into(), variant_of: "X.CB".into(), ..Default::default() });
+    run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.VAR" })).unwrap();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "REAR" })).unwrap();
+    assert_eq!((it["pattern"].as_str(), &it["patterns"]), (Some("REAR"), &json!(["REAR"])));
 }
 
 #[test]
@@ -337,6 +342,9 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 }));
     let ids: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().rev().take(5).map(|i| i.id).collect();
     c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" }));
+    c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": 300, "y": 60 }));
+    c.step("save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands", "update": true }));
+    c.step("update_panel_macro", json!({ "macro": "Cable entry 5 x M25" }));
     c.step("group_panel_items", json!({ "enclosure": "+CAB1", "ids": ids }));
     // Cable glands.
     c.step("set_auto_glands", json!({ "on": false }));
@@ -489,4 +497,39 @@ fn enclosure_weight_gives_the_figure_of_the_analysis_and_changes_nothing() {
     assert_eq!(s.project().unwrap().to_json(), before, "reading changes nothing");
     let unknown = run(&mut s, "enclosure_weight", json!({ "enclosure": "+NONE" })).unwrap_err();
     assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
+}
+
+#[test]
+fn an_accessory_variant_takes_the_faces_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut s = demo();
+    s.project_mut().unwrap().parts.push(Part { number: "X.HANDLE".into(), variant_of: "GEN.HANDLE-SWING".into(), ..Default::default() });
+    let err = run(&mut s, "place_accessory", json!({ "enclosure": "+CAB1", "part": "X.HANDLE", "face": "roof" })).unwrap_err();
+    assert!(err.contains("cannot be mounted"), "{err}");
+}
+
+#[test]
+fn saving_or_updating_a_panel_macro_updates_its_placements() {
+    let mut s = demo();
+    let r = run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 })).unwrap();
+    let ids: Vec<u64> = r["items"].as_array().unwrap().iter().map(|i| i["id"].as_u64().unwrap()).collect();
+    run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..2], "name": "Two glands" })).unwrap();
+    for x in [300, 400] {
+        run(&mut s, "insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Two glands", "x": x, "y": 60 })).unwrap();
+    }
+    let members = |s: &mut Session| {
+        let e = &s.project().unwrap().layout.enclosures[0];
+        e.groups.iter().filter(|g| g.source == "Two glands").map(|g| e.items.iter().filter(|i| i.group == g.id).count()).collect::<Vec<_>>()
+    };
+    // Saved again with a third gland: offered, then taken.
+    let offered = run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..3], "name": "Two glands" })).unwrap();
+    assert_eq!((offered["placements"].as_u64(), offered["updated"].as_u64()), (Some(2), Some(0)), "{offered}");
+    assert_eq!(members(&mut s), [2, 2]);
+    let taken = run(&mut s, "update_panel_macro", json!({ "macro": "Two glands" })).unwrap();
+    assert_eq!(taken, json!({ "macro": "Two glands", "updated": 2, "enclosures": ["+CAB1"] }));
+    assert_eq!(members(&mut s), [3, 3]);
+    let saved = run(&mut s, "save_panel_macro", json!({ "enclosure": "+CAB1", "ids": &ids[..1], "name": "Two glands", "update": true })).unwrap();
+    assert_eq!(saved["updated"], 2, "{saved}");
+    assert_eq!(members(&mut s), [1, 1]);
+    assert!(run(&mut s, "update_panel_macro", json!({ "macro": "Nothing" })).unwrap_err().contains("Nothing"));
 }

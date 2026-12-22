@@ -525,7 +525,7 @@ fn add_cores(project: &mut Project, tag: &str, n: usize) {
 /// comes from the built-in catalog, if it has it.
 fn add_parts(project: &mut Project, tag: &str, named: &[PartRef]) {
     // Empty: `add_to_device` falls back to the built-in catalog by itself.
-    let db = PartsDb { parts: Vec::new() };
+    let db = PartsDb::new(Vec::new());
     for part in named {
         if !project.devices.get(tag).is_some_and(|d| d.parts.iter().any(|p| p.number == part.number)) {
             parts::add_to_device(project, &db, tag, &part.number, part.count);

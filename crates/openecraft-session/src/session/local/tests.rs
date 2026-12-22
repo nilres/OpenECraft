@@ -75,6 +75,27 @@ fn a_transaction_of_another_program_is_a_step_and_a_line_of_the_hosts_journal() 
     assert_eq!(s.prj.pages[0].name, name);
 }
 
+/// Lines of the host and of a run share the journal and the client number: an undo of the run
+/// takes back the run's step after a reopen too, not the last one of the host.
+#[test]
+fn an_undo_of_another_program_leaves_the_hosts_steps_undoable_after_a_reopen() {
+    let (_dir, manifest) = project_folder("undo-reopened");
+    let mut s = open_folder(&manifest);
+    let (page, name, creator) = (s.prj.pages[0].name.clone(), s.prj.info.name.clone(), s.prj.info.creator.clone());
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "First".into());
+    let txn = rename_page(&s.prj, &page, "From the command line");
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn.clone())) else { panic!("applied") };
+    s.edit(Origin::Editor, "rename", |p| p.info.creator = "Second".into());
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(Txn { command: "undo".into(), ..txn.inverse() })) else { panic!("applied") };
+    drop(s);
+    let mut s = open_folder(&manifest);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.creator.as_str()), (page.as_str(), "Second"));
+    s.undo();
+    assert_eq!((s.prj.info.name.as_str(), s.prj.info.creator.as_str()), ("First", creator.as_str()));
+    s.undo();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.name.as_str()), (page.as_str(), name.as_str()));
+}
+
 #[test]
 fn another_program_reads_the_files_after_the_fold_it_asked_for() {
     let (_dir, manifest) = project_folder("fold");
@@ -817,4 +838,113 @@ fn changes_discarded_after_a_takeover_go_but_those_the_old_host_left_stay() {
     drop(second);
     let s = open_folder(&manifest);
     assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[1].name.as_str()), ("From the old host", name.as_str()));
+}
+
+/// The names of page 0 and page 1 as the files hold them.
+fn stored_names(manifest: &Path) -> [String; 2] {
+    let prj = openecraft_core::store::ProjectFolder::open(manifest).unwrap().load().unwrap().project;
+    [prj.pages[0].name.clone(), prj.pages[1].name.clone()]
+}
+
+#[test]
+fn a_takeover_keeps_the_last_edit_the_host_folded_and_the_guest_never_heard_of() {
+    let (_dir, manifest) = project_folder("unheard");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    // The guest hears nothing any more: the program of the host ends before it answers.
+    let mut joined = second.guest.take().unwrap();
+    joined.guest.end();
+    std::thread::sleep(std::time::Duration::from_millis(1200));
+    joined.waiting.clear();
+    _ = joined.guest.events();
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "The last of the host".into());
+    drop(first);
+    assert_eq!(stored_names(&manifest)[1], "The last of the host");
+    joined.waiting.push(Event::Gone(String::new()));
+    second.guest = Some(joined);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Of the guest".into());
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    second.fold_now();
+    assert_eq!(stored_names(&manifest), ["Of the guest", "The last of the host"], "the new host does not write its older state over the files");
+}
+
+#[test]
+fn a_step_the_host_journaled_before_it_died_without_an_answer_is_one_line_and_one_step() {
+    let (_dir, manifest) = project_folder("unanswered");
+    let name = stored_page_name(&manifest);
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Taken".into());
+    // The host takes the step and journals it; its answer never arrives.
+    let start = std::time::Instant::now();
+    while first.prj.pages[0].name != "Taken" {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30));
+        first.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let mut joined = second.guest.take().unwrap();
+    let step = joined.unconfirmed[0].clone();
+    kill(first);
+    joined.settle();
+    (joined.unconfirmed, joined.own) = (vec![step], 0);
+    joined.mine.clear();
+    joined.held.clear();
+    joined.waiting.push(Event::Gone(String::new()));
+    second.guest = Some(joined);
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    second.fold_now();
+    let lines = |manifest: &Path| journal_sessions(manifest).len();
+    assert_eq!((stored_page_name(&manifest).as_str(), lines(&manifest)), ("Taken", 2), "journaled once");
+    second.undo();
+    assert_eq!(second.prj.pages[0].name, name, "still the step of this session");
+    second.redo();
+    drop(second);
+    // The history rebuilt after a reopen has the step once too.
+    let mut again = open_folder(&manifest);
+    again.undo();
+    assert_eq!(again.prj.pages[0].name, name);
+}
+
+#[test]
+fn a_guest_that_closes_after_its_host_was_killed_keeps_what_the_host_never_took() {
+    let (_dir, manifest) = project_folder("close-orphan");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    kill(first);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Typed after the kill".into());
+    // Another program's host: the guest waits for nothing it answers on this thread.
+    second.guest.as_mut().unwrap().guest.end();
+    second.guest.as_mut().unwrap().guest.set_other_program();
+    drop(second);
+    assert_eq!(stored_page_name(&manifest), "Typed after the kill");
+}
+
+#[test]
+fn a_takeover_writes_nothing_while_a_program_holds_the_folder_that_does_not_say_where_it_listens() {
+    let (_dir, manifest) = project_folder("silent");
+    let dir = manifest.parent().unwrap();
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    drop(first);
+    // Another program took the lock and has not written its session file.
+    let fs = openecraft_core::fsys::native();
+    let lock = fs.try_hold(&dir.join(local::LOCK_FILE)).unwrap().unwrap();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Meanwhile".into());
+    let start = std::time::Instant::now();
+    while start.elapsed() < std::time::Duration::from_millis(1500) {
+        second.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(second.follows_host() && second.journal.is_none() && second.dirty());
+    second.fold_now();
+    assert_ne!(stored_page_name(&manifest), "Meanwhile", "the files are the other program's");
+    drop(lock);
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    second.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Meanwhile", "nothing is lost");
 }

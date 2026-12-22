@@ -15,7 +15,7 @@ use crate::render::lighting_report;
 use crate::analysis::Analysis;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 
-const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
+pub const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
 pub const PAGE_OPT: Param = optional("page", Kind::Str, tr_const!("Page name as shown by list_pages (default: all pages)"));
 pub const PAGES: Param = optional("pages", Kind::Str, tr_const!("Pages: names and ranges, e.g. 1-3, 5 (default: all pages)"));
 pub const OUTPUT: Param = optional("output", Kind::Str, tr_const!("Output mode: colour (default), grey or bw (black and white); the plot style table of the project applies"));
@@ -25,6 +25,8 @@ pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness t
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
 const HANDOVER_ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"));
+pub const REVISION_STYLE: Param = optional("style", Kind::Str, tr_const!("Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)"));
+pub const REVISION_SINCE: Param = optional("since", Kind::Str, tr_const!("Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)"));
 pub const ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1; default: all rooms with luminaires or a required illuminance)"));
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
@@ -32,7 +34,7 @@ fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, Str
     crate::marking::scheme(&prj.marking, name).ok_or_else(|| tr_fmt!("No labeling scheme named {}", name.unwrap_or_default()))
 }
 
-fn page_index(prj: &Project, a: &Args) -> Result<Option<usize>, String> {
+pub fn page_index(prj: &Project, a: &Args) -> Result<Option<usize>, String> {
     let Some(name) = a.str("page") else { return Ok(None) };
     crate::page_select::find_page(prj, name)?.map(Some).ok_or_else(|| tr_fmt!("No page named {}", name))
 }
@@ -43,6 +45,20 @@ pub fn pages(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
         Some(i) => vec![i],
         None => (0..prj.pages.len()).collect(),
     })
+}
+
+/// Runs the drawing export `f` with the revision marking of its arguments `style` and `since` ([`REVISION_STYLE`],
+/// [`REVISION_SINCE`]): on a copy of the project that marks the changes so, with the changes of the copy. Without
+/// them on the project as it is; the project and the screen never change.
+pub fn marked<R>(prj: &Project, an: &Analysis, a: &Args, f: impl FnOnce(&Project, &Analysis) -> Result<R, String>) -> Result<R, String> {
+    let (style, since) = (a.str("style"), a.str("since"));
+    if style.is_none() && since.is_none() {
+        return f(prj, an);
+    }
+    let mut copy = prj.clone();
+    crate::revision::set_marking(&mut copy, style, since)?;
+    let an = an.with_changes(crate::revision::pending(&copy));
+    f(&copy, &an)
 }
 
 pub fn with_layout(prj: &Project) -> Result<(), String> {
@@ -82,12 +98,13 @@ fn plc(charset: Charset, f: fn(&Project, &Netlist, &Charset) -> String) -> impl 
 /// The built-in exports in the order of File › Export.
 pub fn builtin() -> Vec<Exporter> {
     let mut reg = Registry::default();
-    reg.exporter_with("svg", tr_const!("SVG image (one page)"), "svg", false, vec![PAGE, OUTPUT], text(|prj, an, a| {
+    reg.exporter_with("svg", tr_const!("SVG image (one page)"), "svg", false, vec![PAGE, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let i = page_index(prj, a)?.ok_or_else(|| tr("This format needs a page").to_string())?;
-        Ok(crate::svg::page_svg_mode(prj, an, i, output(a)?))
+        marked(prj, an, a, |prj, an| Ok(crate::svg::page_svg_mode(prj, an, i, output(a)?)))
     }))
-    .exporter_with("html", tr_const!("HTML document for printing"), "html", false, vec![PAGES, OUTPUT], text(|prj, an, a| {
-        Ok(crate::svg::print_document_pages(prj, an, &crate::page_select::parse(prj, a.str("pages").unwrap_or_default())?, output(a)?))
+    .exporter_with("html", tr_const!("HTML document for printing"), "html", false, vec![PAGES, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+        let pages = crate::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| Ok(crate::svg::print_document_pages(prj, an, &pages, output(a)?)))
     }))
     .exporter_with("wire_list", tr_const!("Production wire list (CSV)"), "csv", false, vec![], text(|prj, an, _| Ok(wire_list::production_wire_list(prj, an).to_csv_bom())))
     .exporter_with("plc_table", tr_const!("PLC symbol table (CSV)"), "csv", false, vec![], plc(crate::plc::identifier(), crate::plc::symbol_table_in))

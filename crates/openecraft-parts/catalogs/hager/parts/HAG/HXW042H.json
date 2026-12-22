@@ -1,0 +1,50 @@
+{
+  "id": "3160ac90fe837e14d65dabf266fed2d9",
+  "name": "HAG.HXW042H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HXW042H",
+  "item": {
+    "number": "HAG.HXW042H",
+    "type_number": "HXW042H",
+    "order_number": "HXW042H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Motor operator for x630 / P630, 100 - 240 V AC, with automatic reset",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Motor operator",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "100 - 240 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Frame: x630 / P630\nReset: automatic",
+    "certificates": "",
+    "datasheet": "",
+    "width": 185,
+    "height": 275,
+    "depth": 120,
+    "weight": 3,
+    "mounting": "Mounting plate",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Front",
+    "fits": [
+      "HAG.HNW401DR"
+    ]
+  }
+}

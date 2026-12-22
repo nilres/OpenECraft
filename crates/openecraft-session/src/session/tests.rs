@@ -75,6 +75,61 @@ fn an_accepted_message_goes_with_its_object_in_one_undo_step() {
     assert!(s.prj.check_settings.accepted.is_empty());
 }
 
+/// Roadmap 2.21 PR 4 (decision B): deleting the middle terminal of a jumper a – b – c leaves a – c
+/// in the same undo step, and the undo brings back both links.
+#[test]
+fn a_deleted_middle_terminal_leaves_its_neighbours_jumpered_in_one_undo_step() {
+    use openecraft_core::model::JumperLink;
+    use openecraft_core::strips;
+    let mut prj = demo_project();
+    let list = strips::terminals(&prj, "-X1");
+    for t in &list[..3] {
+        strips::set_jumper(&mut prj, "-X1", &t.key, 1);
+    }
+    let (a, b, c) = (list[0].id, list[1].id, list[2].id);
+    let links = prj.strips["-X1"].links.clone();
+    assert_eq!(links.len(), 2);
+    let mut s = Session::new(prj, None);
+    s.prj.test_edit().pages[list[1].page].symbols.retain(|x| x.id != b);
+    s.commit(true);
+    assert_eq!(s.prj.strips["-X1"].links, [JumperLink::new(a, c, Default::default())]);
+    assert_eq!(strips::jumper_numbers(&s.prj, "-X1").len(), 2);
+    s.undo();
+    assert_eq!(s.prj.strips["-X1"].links, links);
+    assert!(s.prj.pages[list[1].page].symbols.iter().any(|x| x.id == b));
+    s.redo();
+    assert_eq!(s.prj.strips["-X1"].links, [JumperLink::new(a, c, Default::default())]);
+}
+
+/// Roadmap 2.34 PR 2: a message accepted by the key its finding had before the check named its object gets the key it
+/// has now once the checks ran, in the undo step before rather than in a step of its own.
+#[test]
+fn a_message_accepted_by_its_former_key_gets_its_new_key_in_the_step_before() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let mut found = openecraft_core::issue!(openecraft_core::issue::Severity::Info, Some((0, id)), "{}: no part assigned", "-K1");
+    found.check = "devices".into();
+    let former = found.finding_key();
+    let now = found.discriminated("").finding_key();
+    assert_ne!(former, now);
+    prj.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: former, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    s.edit(Origin::default(), "rename_project", |p| p.info.name = "Renamed".into());
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.refresh(&plugins, false);
+    assert_eq!(s.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), [now.as_str()]);
+    assert_eq!(s.history.undo_steps(), 1, "in the step of the edit before");
+    s.refresh(&plugins, false);
+    assert!(s.analysis.issues.iter().any(|i| i.finding_key() == now && i.accepted));
+    // The issues are read once, not in every frame.
+    s.refresh(&plugins, false);
+    assert!(s.issues_current() && s.keys_followed.is_some() && s.keys_followed == s.issues_of);
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");
@@ -1161,9 +1216,9 @@ mod queries {
         s.commit(true);
     }
 
-    fn counts(s: &Session) -> (usize, usize, usize, usize) {
+    fn counts(s: &Session) -> (usize, usize, usize) {
         let q = s.queries();
-        (q.recomputed("page_index"), q.recomputed("project_index"), q.recomputed("page_scan"), q.reports_recomputed())
+        (q.recomputed("page_index"), q.recomputed("page_scan"), q.reports_recomputed())
     }
 
     fn same_as_fresh(s: &Session) {
@@ -1230,13 +1285,13 @@ mod queries {
     #[test]
     fn an_edit_computes_only_what_it_touches() {
         let (mut s, plugins) = simple();
-        let (id, (pages, merged, scans, _)) = (s.analysis.id, counts(&s));
+        let (id, (pages, scans, _)) = (s.analysis.id, counts(&s));
         assert!(s.prj.pages.iter().filter(|p| !p.symbols.is_empty()).count() > 0);
         clear_page(&mut s);
         s.refresh(&plugins, false);
-        let (now_pages, now_merged, now_scans, _) = counts(&s);
+        let (now_pages, now_scans, _) = counts(&s);
         assert_ne!(s.analysis.id, id);
-        assert_eq!((now_pages - pages, now_merged - merged), (1, 1));
+        assert_eq!(now_pages - pages, 1, "the index reads the page again and patches its merge");
         assert!(now_scans - scans <= 2, "one page is scanned for each of the two netlists");
         same_as_fresh(&s);
     }
@@ -1256,13 +1311,13 @@ mod queries {
     fn a_language_switch_computes_the_reports_again_and_nothing_else() {
         let (mut s, plugins) = simple();
         s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-        let (pages, merged, scans, tables) = counts(&s);
+        let (pages, scans, tables) = counts(&s);
         assert!(tables > 0);
         let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
         openecraft_i18n::with_lang(other, || {
             s.refresh(&plugins, false);
             s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-            assert_eq!(counts(&s), (pages, merged, scans, tables + 1));
+            assert_eq!(counts(&s), (pages, scans, tables + 1));
         });
     }
 
@@ -2865,7 +2920,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     // Accepting a message that points at a place, and a text added: the places change.
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false, content: String::new() });
         p.pages[0].texts.push(Default::default());
     });
     s.refresh(&plugins, false);
@@ -2904,7 +2959,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     opened(&mut s, &plugins);
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false, content: String::new() });
     });
     s.refresh(&plugins, false);
     assert!(s.issues_current() && s.stale_accepted().is_some_and(|v| v.is_empty()));
@@ -3422,7 +3477,7 @@ fn a_kill_after_an_operation_loses_nothing_on_reopening() {
     assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].name.as_str()), ("Killed", "Killed page"), "replayed from the journal");
     assert!(s.replay_conflicts().is_empty());
     assert_eq!(s.take_notes().len(), 1, "the replay is told");
-    assert!(!s.can_undo(), "the replay is no step to undo");
+    assert!(s.can_undo(), "the steps of the session killed are undone after the takeover");
     // The next fold writes them and drops the replayed segments.
     s.commit(true);
     assert_eq!(stored_name(&manifest), "Killed");
@@ -3433,6 +3488,44 @@ fn a_kill_after_an_operation_loses_nothing_on_reopening() {
     let mut s = open_folder_timed(&manifest);
     assert!(s.take_notes().is_empty());
     assert_eq!(s.prj.info.name, "Killed");
+}
+
+#[test]
+fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
+    let (_dir, manifest) = project_folder("resume");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    rename_page(&mut s, 0, "Renamed");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    assert_eq!(stored_page_name(&manifest, 0), "Renamed");
+    drop(s);
+    let mut s = open_folder_timed(&manifest);
+    assert!(s.can_undo());
+    s.undo();
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+    assert_eq!(s.prj.pages[0].name, before);
+    assert!(!s.can_undo(), "opening the folder is no step");
+}
+
+#[test]
+fn a_takeover_undoes_the_last_step_of_the_session_killed() {
+    let (_dir, manifest) = project_folder("takeover");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    rename_page(&mut s, 0, "First");
+    rename_page(&mut s, 0, "Second");
+    kill(s);
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "Second");
+    s.undo();
+    assert_eq!(s.prj.pages[0].name, "First");
+    s.undo();
+    assert_eq!(s.prj.pages[0].name, before);
+    s.redo();
+    assert_eq!(s.prj.pages[0].name, "First");
 }
 
 #[test]
@@ -4338,6 +4431,27 @@ fn a_journaled_folder_writes_a_line_per_step_on_its_file_system() {
     assert_eq!(s.journal_status().map(|st| st.durable), Some(3));
 }
 
+/// The lines of the journal name the author of the revision lines: the identity set, also
+/// one set while the folder is open.
+#[test]
+fn journal_lines_name_the_identity_of_the_user() {
+    use openecraft_core::settings::{self, Levels};
+    use openecraft_core::store::journal;
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.set_fold_times(FoldTimes::default());
+    let _clock = test_clock(&mut s);
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    let mut levels = Levels::default();
+    settings::set_in(&mut levels.user, settings::IDENTITY, "Ann Smith").unwrap();
+    settings::with_levels(levels, || s.follow_author());
+    s.prj.test_edit().info.name = "Again".into();
+    s.commit(true);
+    let authors: Vec<String> = journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.into_iter().flat_map(|seg| seg.lines).map(|l| l.author).collect();
+    assert_eq!(authors, [default_author(), "Ann Smith".to_string()]);
+}
+
 /// A folder another tab of the browser edits is shown, never written.
 #[test]
 fn a_detached_folder_is_not_written() {
@@ -4482,7 +4596,7 @@ fn the_drawings_an_export_loaded_go_again() {
 /// written before the user agrees; it stays unsaved, and an undo writes it again.
 #[test]
 fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-session-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let manifest = dir.join("plant").join("plant.oecproj");
@@ -4515,7 +4629,7 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     s.agree_raise();
     s.fold_now();
     assert!(!s.dirty());
-    assert_eq!((on_disk(), s.raised_from()), (Some(NEWEST_FORMAT), None));
+    assert_eq!((on_disk(), s.raised_from()), (Some(DATED_FORMAT), None));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -4595,4 +4709,257 @@ fn discarded_changes_of_a_failed_fold_do_not_come_back() {
     drop(s);
     assert_eq!((stored_name(&manifest).as_str(), stored_page_name(&manifest, 0).as_str()), ("Discarded", "Kept"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Roadmap 2.43: a library symbol edited in the session fits its placed symbols at the commit, so a pin removed
+/// and added again gets a new connection point, not the dropped one with its values; undo takes both back.
+#[test]
+fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
+    use openecraft_core::engine::{FieldValue, TypedOp};
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let symbol = |labels: &[&str]| UserSymbol {
+        key: "user:box".into(),
+        name: "Box".into(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        ..Default::default()
+    };
+    let mut prj = Project::default();
+    prj.symbols.push(symbol(&["1", "2", "3"]));
+    let mut placed = SymbolInst { id: 10, sym: "user:box".into(), pins: vec!["1".into(), "2".into(), "3".into()], ..Default::default() };
+    placed.set_point_value(2, "direction", "out").unwrap();
+    prj.pages[0].symbols.push(placed);
+    let mut s = Session::new(prj, None);
+    let edit = |s: &mut Session, labels: &[&str]| {
+        let mut symbols = s.prj.symbols.clone();
+        symbols[0] = symbol(labels);
+        let op = TypedOp::set_field(FieldValue::symbols(s.prj.symbols.clone()), FieldValue::symbols(symbols));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        s.commit(true);
+    };
+    edit(&mut s, &["1", "2"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_max, placed.point_values.len()), (2, 3, 0), "the third point is dropped with its value");
+    edit(&mut s, &["1", "2", "3"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_id(2), placed.point_values.len()), (3, 4, 0), "a new point");
+    s.undo();
+    s.undo();
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
+}
+
+/// Roadmap 4.11: a direct edit of the editor is checked against the rights as a command is, and taken back with its
+/// reason when the right is missing.
+#[test]
+fn a_direct_edit_without_the_right_is_taken_back() {
+    use openecraft_core::collab::{ProjectRight, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: Some([ProjectRight::View, ProjectRight::EditProject].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.project, before, "a page needs edit_pages");
+    assert_eq!(s.refused.len(), 1);
+    assert_eq!(openecraft_core::error_kind::kind_of(&s.refused[0]), openecraft_core::error_kind::ErrorKind::Refused);
+    s.rights = Rights { project: Some([ProjectRight::EditPages].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.pages[0].description, "changed");
+}
+
+/// A check that finds every page whose name ends in 9.
+struct PageNines;
+
+impl openecraft_api::Plugin for PageNines {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "page_nines".into(), name: openecraft_api::Text::Borrowed("Nines"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.check("page_nines", "Nines", |prj, _| {
+            let found = prj.pages.iter().enumerate().filter(|(_, pg)| pg.name.ends_with('9'));
+            Ok(found.map(|(i, pg)| Issue::plain(openecraft_core::issue::Severity::Error, format!("{} ends in 9", pg.name), Some((i, pg.id)))).collect())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
+    use openecraft_core::model::checks::CheckType;
+    let mut plugins = Plugins::default();
+    plugins.add(&PageNines, openecraft_api::Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    prj.check_settings.set_check_type("page_nines", Some(CheckType::Prevent));
+    let mut s = Session::new(prj, None);
+    s.refresh_analysis(&plugins);
+    let before = s.prj.pages[1].clone();
+    s.prj.test_edit().pages[1].name.push('9');
+    assert!(s.commit(true));
+    assert_eq!(s.prj.pages[1], before);
+    let refused = std::mem::take(&mut s.refused);
+    assert!(refused.len() == 1 && refused[0].contains(&format!("page {}9", before.name)), "{refused:?}");
+    assert!(!s.history.can_undo(), "no step was made");
+    s.prj.test_edit().pages[1].name.push('X');
+    assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
+}
+
+/// Roadmap 4.11: locking pages in the Revisions pane and the look of the revision marker, an open gesture committed
+/// without a name, need the right to release.
+#[test]
+fn page_locks_and_the_marker_look_need_the_right_to_release() {
+    use openecraft_core::collab::{ProjectRole, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights::of_role(ProjectRole::Editor);
+    s.prj.test_edit().pages[0].locked = !before.pages[0].locked;
+    s.commit_as(true, "lock_page");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 2));
+    s.rights = Rights::of_role(ProjectRole::Manager);
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((s.prj.revision_marking.marker.size, s.refused.len()), (5.0, 2));
+}
+
+/// Roadmap 4.11: a direct edit named like a command needs the right per function of the command.
+#[test]
+fn a_direct_edit_needs_the_right_per_function_of_its_command() {
+    use openecraft_core::collab::Rights;
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: None, functions: Some(Default::default()) };
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "import_symbols");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "set_project_info");
+    assert_eq!((s.prj.info.name.as_str(), s.refused.len()), ("changed", 1));
+}
+
+/// A language chosen with no edit of the project computes the block values again (review of #1358).
+#[test]
+fn block_values_follow_a_language_change_without_an_edit() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_i18n::{with_lang, Lang};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    set(&mut prj, &k1, "user.code", "a").unwrap();
+    let s = Session::new(prj, None);
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with_lang(Lang::De, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
+/// A block property that shows a setting of this computer follows a change of the setting with no edit of the
+/// project, as the reports do (review of #1371).
+#[test]
+fn block_values_follow_a_setting_of_this_computer_without_an_edit() {
+    use openecraft_core::properties::{define, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let mut prj = Project::default();
+    define(&mut prj, PropDef { key: "user.steps".into(), name: "user.steps".into(), class: ObjectClass::Device, group: Group::User, format: FormatDef { text: "project.undo_steps".into(), ..Default::default() }, ..Default::default() }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    let s = Session::new(prj, None);
+    let with = |steps: &str| with_levels(Levels { user: [(UNDO_STEPS.to_string(), steps.to_string())].into(), ..Default::default() }, || s.values().get(&k1, "user.steps"));
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with("4322"), "4322");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
+/// Block values follow edits, undo and redo of the session, and an edit computes
+/// again only those whose reads changed.
+#[test]
+fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    for tag in ["-K1", "-K2"] {
+        prj.devices.insert(tag.into(), openecraft_core::model::DeviceData::default());
+        set(&mut prj, &Object::Device(tag.into()), "user.code", "a").unwrap();
+    }
+    let (k1, k2) = (Object::Device("-K1".into()), Object::Device("-K2".into()));
+    let mut s = Session::new(prj, None);
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xa".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 2);
+
+    s.edit(openecraft_core::engine::Origin::default(), "set_property", |p| set(p, &Object::Device("-K1".into()), "user.code", "b").unwrap());
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xb".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 3);
+    s.undo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xa");
+    s.redo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xb");
+    assert_eq!(s.block_value(&k2, "user.label"), "Xa");
+    assert_eq!(s.block_values_computed(), 5);
+}
+
+/// Roadmap 2.7 PR 7b: what the front ends read through the session (the properties pane, the tables pane) equals
+/// `properties::get` on the demo and every example with block properties added, after edits, undo, redo and a change
+/// of the language, which computes the block properties again.
+#[test]
+fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_examples() {
+    use openecraft_core::properties::{self, define, keys_of, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::tables::{self, TableKind};
+    let user = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() };
+    let block = |key: &str, class, text: &str| PropDef { format: FormatDef { text: text.into(), ..Default::default() }, ..user(key, class) };
+    let projects = std::iter::once(demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for mut prj in projects {
+        define(&mut prj, user("user.code", ObjectClass::Device)).unwrap();
+        define(&mut prj, user("user.prefix", ObjectClass::Project)).unwrap();
+        define(&mut prj, block("user.label", ObjectClass::Device, "project.user.prefix & \"-\" & user.code")).unwrap();
+        define(&mut prj, block("user.f_label", ObjectClass::Function, "\"F:\" & device.user.code")).unwrap();
+        let mut objects = vec![Object::Project];
+        objects.extend(prj.pages.iter().take(20).map(|p| Object::Page(p.id)));
+        objects.extend(prj.all_tags().into_iter().take(30).map(Object::Device));
+        objects.extend(prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.is_placement()).take(30).map(|s| Object::Function(s.id)));
+        objects.extend(prj.cables.iter().take(10).map(|c| Object::Cable(c.tag.clone())));
+        let Some(first) = prj.all_tags().into_iter().next() else { continue };
+        let first = Object::Device(first);
+        let s = std::cell::RefCell::new(Session::new(prj, None));
+        let same = |what: &str| {
+            let s = s.borrow();
+            let values = s.values();
+            for obj in objects.iter().filter(|o| o.exists(&s.prj)) {
+                for (k, _) in keys_of(&s.prj, obj, false, false) {
+                    assert_eq!(values.get(obj, &k), properties::get(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                    assert_eq!(values.display(obj, &k), properties::display(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                }
+            }
+            let (nl, open) = (&s.analysis.netlist, &s.analysis.open);
+            for kind in [TableKind::Devices, TableKind::Cables] {
+                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
+            }
+        };
+        same("opened");
+        let edit = |key: &str, obj: &Object, value: &str| {
+            let (obj, key, value) = (obj.clone(), key.to_string(), value.to_string());
+            s.borrow_mut().edit(openecraft_core::engine::Origin::default(), "set_property", move |p| set(p, &obj, &key, &value).unwrap());
+        };
+        edit("user.code", &first, "c1");
+        same("device edited");
+        edit("user.prefix", &Object::Project, "P");
+        same("project edited");
+        s.borrow_mut().undo();
+        same("undone");
+        s.borrow_mut().redo();
+        same("redone");
+        let computed = s.borrow().block_values_computed();
+        openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same("in German"));
+        assert!(s.borrow().block_values_computed() > computed, "a change of the language computes the block properties again");
+    }
 }

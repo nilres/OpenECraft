@@ -382,11 +382,23 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     assert!(s.fold_now().is_ok());
     let warnings = s.take_warnings();
     assert!(warnings.iter().any(|w| w.contains("Another program changed files of the project")), "{warnings:?}");
+    assert!(stored(&file).info.description.starts_with("Theirs "), "their change is kept");
+    // The change made here to the same file is made on theirs again, and the next fold writes it.
+    assert_eq!(s.project().unwrap().info.name, "Ours");
+    assert!(s.is_host() && !s.unsaved() && s.fold_due_in().is_some());
+    s.fold_now().unwrap();
     let files = stored(&file);
-    assert!(files.info.description.starts_with("Theirs "), "their change is kept");
-    // The project holds what the files hold: nothing the files lack is taken for written.
-    assert_eq!(s.project().unwrap().info, files.info);
-    assert!(s.is_host() && !s.unsaved());
+    assert_eq!((files.info.name.as_str(), s.project().unwrap().info == files.info), ("Ours", true));
+    assert!(files.info.description.starts_with("Theirs "), "both changes are in the file");
+    assert!(s.take_warnings().is_empty());
+    // Both changed one value: theirs stays, and the user hears of it.
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"name\": \"Ours\"", "\"name\": \"Their name\"", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    rename_in_run(&mut s, "Our name").unwrap();
+    s.fold_now().unwrap();
+    s.fold_now().unwrap();
+    assert_eq!((stored(&file).info.name.as_str(), s.project().unwrap().info.name.as_str()), ("Their name", "Their name"));
+    assert!(s.take_warnings().iter().any(|w| w.contains("1 changes made here were left out")));
     // The next step reaches the files.
     rename_in_run(&mut s, "Ours again").unwrap();
     s.fold_now().unwrap();

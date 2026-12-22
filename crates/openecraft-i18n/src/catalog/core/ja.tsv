@@ -1,6 +1,7 @@
 # English<TAB>日本語 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(任意)
 (missing main function)	(主機能なし)
+(no part)	(部品なし)
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
 10 · Pump room	10 · ポンプ室
@@ -22,6 +23,7 @@
 9 · Electrical room	9 · 電気室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
+A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
@@ -33,9 +35,12 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A level, a sort and an input of a view need a format	ビューのレベル、並べ替え、入力には書式が必要です
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	グレア評価の上限は10～40です。0は用途の値になります
+A list of devices outside the pages shows a tag other than the name of its device	ページ外のデバイス一覧に、そのデバイスの名前と異なるタグが表示されています
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A page named {} already exists	{} という名前のページは既に存在します
+A page needs a name	ページには名前が必要です
 A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	規格に基づく検証ではなく計画の補助です。昼光なしで、照明器具の配光と、その表面や家具が反射する光から求めた部屋の維持照度
@@ -51,6 +56,11 @@ A section number consists of letters and digits and does not start with 0	セク
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
+A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
+A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
+A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
+A text of {} leaves the drawing area	{} のテキストが作図領域の外に出ています
+A text of {} runs into the title block	{} のテキストが表題欄に入っています
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
@@ -60,7 +70,7 @@ A value expected instead of {}	{} ではなく値が必要です
 A variable needs a name	変数には名前が必要です
 A view cannot list this kind of object yet	ビューはこの種類のオブジェクトをまだ一覧表示できません
 A whole number expected instead of {}	{} ではなく整数が必要です
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義またはケーブル定義に、そのケーブルの名前と異なるタグが表示されています
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続またはフィールドケーブルに、そのケーブルの名前と異なるタグが表示されています
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -90,10 +100,6 @@ Alarm limit H	警報限界 H
 Alarm limit HH	警報限界 HH
 Alarm limit L	警報限界 L
 Alarm limit LL	警報限界 LL
-Align bottom	下揃え
-Align left	左揃え
-Align right	右揃え
-Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
 Ammeter	電流計
@@ -169,6 +175,7 @@ Blinds are lowered at {} of the {} windows to the sky	空に面する {1} 枚の
 Bonding conductor {} refers to the unknown bonding point {}	ボンディング導体 {} が不明なボンディング点 {} を参照しています
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
+Bonding {}	等電位ボンディング {}
 Both ends	両端
 Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
@@ -189,6 +196,7 @@ Building (levels and rooms as locations)	建物 (階と部屋を取付場所と�
 Building 1	建物 1
 Bundle	束
 Bundle list	束リスト
+Bundle {}	束 {}
 Bundle Ø {} mm	束径 Ø {} mm
 Buried	地中埋設
 Bus address	バスアドレス
@@ -249,8 +257,6 @@ Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
-Centre horizontally	左右中央揃え
-Centre vertically	上下中央揃え
 Centrifugal pump	遠心ポンプ
 Changed since mounted	取付後に変更
 Changed since wired	配線後に変更
@@ -294,6 +300,7 @@ Circular milling	円弧フライス加工
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
 Classroom	教室
 Clear sky	晴天
+Clearance between the texts on the pages	ページのテキストの間隔
 Clip / snap-on	クリップ / スナップオン
 Clockwise	時計回り
 Cloud	雲マーク
@@ -477,6 +484,7 @@ Description of the page's location (structure management)	ページの取付場�
 Designer	設計者
 Desk	机
 Device connection box	機器接続ボックス
+Device connection box three-phase	三相機器接続ボックス
 Device connection diagram	デバイス接続図
 Device data of {} without symbol or panel item	シンボルまたは盤アイテムのない {} のデバイスデータ
 Device description file	デバイス記述ファイル
@@ -489,6 +497,7 @@ Device list	デバイスリスト
 Device marker	デバイスマーカー
 Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
 Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} に空白や区切り文字 ; | , : は使えません
+Device tag {} must not contain the reserved character {}	機器タグ {} に予約文字 {} を含めることはできません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
 Device {} does not exist	デバイス {} が存在しません
@@ -576,7 +585,9 @@ Earth electrode	接地極
 Earth rod	接地棒
 East-west on a flat roof	陸屋根に東西向き
 Edit pages	ページの編集
+Edit parts	部品の編集
 Edit project data	プロジェクトデータの編集
+Edit the library	ライブラリの編集
 Efficiency	効率
 Efficiency class	効率クラス
 Electrical data	電気データ
@@ -672,6 +683,7 @@ Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
 Field cable routing	フィールドケーブルのルーティング
+Field cable {}	フィールドケーブル {}
 Field cable {} cannot be routed from {} to {}	フィールドケーブル {} を {} から {} へ敷設できません
 Field cable {}: {} is not placed in the plant layout	フィールドケーブル {}: {} はプラントレイアウトに配置されていません
 Field devices	フィールド機器
@@ -966,6 +978,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	ジュール
 Jumpers	ジャンパー
 Junction box	ジャンクションボックス
+Junction box with terminals	端子付きジャンクションボックス
+Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Keep free	空けておく
 Kelvin	ケルビン
 Key switch NC	キースイッチ b接点
@@ -998,6 +1012,7 @@ Latitude is within ±90° and longitude within ±180°	緯度は ±90°、経度
 Lead time (days)	リードタイム (日)
 Leakage current	漏れ電流
 Leakage line	ドレンライン
+Least height of the texts on the pages	ページのテキストの下限の高さ
 Left door leaf	左扉
 Left door leaf (front view)	左扉 (正面図)
 Left side panel	左側板
@@ -1025,6 +1040,7 @@ Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
 List of values	値のリスト
+Lists of devices outside the pages bound to the device of their tag	ページ外のデバイス一覧をタグのデバイスに結び付けました
 Literal braces	波かっこ (リテラル)
 Litre per minute	リットル/分
 Litre per second	リットル/秒
@@ -1079,6 +1095,8 @@ Mains frequency	電源周波数
 Mains voltage	電源電圧
 Maintenance	保守
 Maintenance interval	保守間隔
+Make the drawing on page {} a further placement of the function on page {}	ページ {} の図をページ {} の機能の追加配置にする
+Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
 Manual	マニュアル
@@ -1135,6 +1153,7 @@ Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
 Minimum conductor cross-section	最小導体断面積
+Minimum height of the texts on the pages	ページのテキストの最小の高さ
 Minimum operating temperature	最低動作温度
 Minute	分
 Mirror contacts	ミラー接点
@@ -1225,6 +1244,7 @@ Names panel item {}, which the files do not have	ファイルにない盤内部�
 Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
 Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
 Names {}, which the files do not have	ファイルにない {} を参照しています
+Needs the right {}	権限 {} が必要です
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)
@@ -1235,8 +1255,6 @@ New own item of the visual inspection	目視点検の新しい独自項目
 Nibbling	ニブリング
 No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
 No connection between {} and {}	{} と {} の間に接続がありません
-No connection {}	接続 {} はありません
-No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
@@ -1254,6 +1272,8 @@ No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
+No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
+No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -1741,10 +1761,12 @@ Response time	応答時間
 Results	結果
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	このエクスポートで変更をマークするリビジョンスタイル（名前）。空：組み込みスタイル（既定：プロジェクトの選択）
 Revision table: author of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの作成者（2: その前 …）
 Revision table: date of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの日付（2: その前 …）
 Revision table: description of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの説明（2: その前 …）
 Revision table: index of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの記号（2: その前 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	このエクスポートで変更をマークする基準のリビジョン（名前）。空：最後にリリースされたもの（既定：プロジェクトの選択）
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板
@@ -1783,6 +1805,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux と Relux 用の部屋と
 Rooms and luminaires for DIALux and Relux (STF)	DIALux と Relux 用の部屋と照明器具 (STF)
 Rooms without a level	レベルのない部屋
 Round punch	丸パンチ
+Route {}	配線ルート {}
 Route {} has no control point {}	ルート {} に経由点 {} はありません
 Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません
@@ -1992,6 +2015,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直進：
 Strain relief	ストレインリリーフ
 Stretched	伸縮
 Strip (mm)	被覆剥き (mm)
+Strip element {}	端子台の要素 {}
+Strip elements	端子台の要素
 Strip {} already has {} spare terminals	端子台 {} には既に {} 個の予備端子があります
 Stripping from (mm)	接続元側の被覆剥き長 (mm)
 Stripping to (mm)	接続先側の被覆剥き長 (mm)
@@ -2001,6 +2026,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	構造識別子 {} にページアスペクトの記号 {} が含まれています: これを含むページ識別子はあいまいです
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
+Structure identifier {} must not contain the reserved character {}	構造識別子 {} に予約文字 {} を含めることはできません
 Structure identifiers	構造識別子
 Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
@@ -2088,12 +2114,14 @@ Terminal of the motor circuit	モーター回路の端子
 Terminal parts	端末部品
 Terminal strip data of {} without terminals	端子のない {} の端子台データ
 Terminal strip overview	端子台概要
+Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2439,7 +2467,7 @@ Wire number {} is used for {} different potentials	電線番号 {} が {} 個の
 Wire refers to unknown connection class {}	接続が不明な接続クラス {} を参照しています
 Wire {} – {} changed after it was wired	電線 {} – {} は配線後に変更されました
 Wires at connection points	接続ポイントの電線
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義をタグのケーブルに結び付けました
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	電線、ケーブルシンボル、接続定義、ケーブル定義、バス接続、フィールドケーブルをタグのケーブルに結び付けました
 Wires, cables and tubes	電線、ケーブル、チューブ
 Wiring machine	電線加工機
 Wiring machine job list (CSV)	電線加工機用ジョブリスト (CSV)
@@ -2644,6 +2672,7 @@ yellow	黄
 {} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
 {} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} はプロジェクトのリビジョンに固定されています：先に固定を解除してください（pin_library_revision に unpin）
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています
 {} is planned twice ({} and {})	{} が二重に計画されています ({} と {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
@@ -2682,6 +2711,7 @@ yellow	黄
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
 {} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
+{} takes a number from {} to {}	{} は {} から {} までの数値を取ります
 {} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
@@ -2720,6 +2750,7 @@ yellow	黄
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 操作部 {} は床面から {} mm です (推奨 {} … {} mm)
 {}: air-termination rod {} stands off the roofs	{}：突針 {} は屋根の外にあります
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
+{}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません
 {}: block {} has two terminals on level {}	{}: ブロック {} の段 {} に端子が2つあります
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: 遮断容量 {} kA が短絡電流 {} kA を下回っています
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm の位置の配線ダクトの充填率 {} % (上限 {} %)
@@ -2729,6 +2760,8 @@ yellow	黄
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
+{}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
 {}: core {} is not a core of the cable ({})	{}: 心線 {} はケーブル ({}) の心線ではありません
 {}: core {} of flat cable {} lands on pin {}	{}: 心線 {} (フラットケーブル {}) がピン {} に接続されています
 {}: core {} used for {} connections	{}: 心線 {} が {} 件の接続に使用されています
@@ -2744,6 +2777,7 @@ yellow	黄
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}：接地極 {} には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: earth rod {} stands inside the walls of the building	{}：接地棒 {} は建物の壁の内側にあります
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {1} での故障電流 {2} A では {3} s 以内に遮断されません ({4} A が必要)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 機能定義 {} に接続ポイントに合うペアの指定がないため、電位はそこで止まります
 {}: function texts differ in the single-line diagram and the schematic	{}: 単線結線図と回路図で機能テキストが異なります
 {}: hole of {} is too close to the cutout of {} on the {}	{0}: {3} 上で {1} の穴が {2} の切り欠きに近すぎます
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: {2} 上の {1} の穴は切り欠き禁止領域にあります
@@ -2756,7 +2790,6 @@ yellow	黄
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
 {}: jumper {} includes a PE terminal	{}: ジャンパー {} に PE 端子が含まれています
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: ジャンパー {} には {} 極が必要ですが、最長のジャンパー部品は {} 極です
-{}: jumper {} on terminal {}, which is not placed	{}: ジャンパー {} が配置されていない端子 {} にあります
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: 通過エネルギー {} A²s、ケーブル {} の耐量は {} A²s です
 {}: linked electrical device {} is not in the schematic	{}: リンクされた電気デバイス {} が回路図にありません
 {}: linked fluid device is not in the schematic	{}: リンクされた流体デバイスが回路図にありません
@@ -2811,12 +2844,14 @@ yellow	黄
 {}: symbol {} draws no main function; exchange the symbol first	{}: シンボル {} は主機能を表しません。先にシンボルを交換してください
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
+{}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
 {}: terminal {} has its levels on its symbols; change them there	{}: 端子 {} の段は記号にあります。そこで変更してください
 {}: terminal {} has levels both from the strip and on its symbols	{}: 端子 {} には端子台からの段と記号の段の両方があります
 {}: terminal {} is on level {}, but no terminal block is before it	{}: 端子 {} は {} 段目にありますが、その前に端子ブロックがありません
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません

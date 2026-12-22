@@ -618,9 +618,9 @@ fn junction(top: &[V3; 4], h: f32) -> V3 {
     sub(c, scale(n, h))
 }
 
-/// A part of the project or of the built-in catalog.
-fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+/// A part of the project or of the built-in catalog, a variant resolved (roadmap 2.22).
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// The range of module frame heights a clamp takes (technical data "Module frame
@@ -645,7 +645,7 @@ pub fn part_for(prj: &Project, a: &PvArray, role: Role) -> String {
             return sys.number.clone();
         }
         let fits = |p: &Part| frame_range(p).is_none_or(|(lo, hi)| a.module_height >= lo - 0.5 && a.module_height <= hi + 0.5);
-        let candidates: Vec<&Part> = sys.accessories.iter().filter_map(|n| find_part(prj, n)).filter(|p| p.subgroup == role.subgroup()).collect();
+        let candidates: Vec<std::borrow::Cow<Part>> = sys.accessories.iter().filter_map(|n| find_part(prj, n)).filter(|p| p.subgroup == role.subgroup()).collect();
         if let Some(p) = candidates.iter().find(|p| fits(p)).or(candidates.first()) {
             return p.number.clone();
         }
@@ -664,6 +664,7 @@ pub fn mounting(prj: &Project, a: &PvArray) -> Vec<(Role, f32)> {
     // between the pieces.
     let rails_of = |out: &mut Vec<(Role, f32)>, rails: f32, length: f32| {
         let rail = find_part(prj, &part_for(prj, a, Role::Rail));
+        let rail = rail.as_deref();
         let by_metre = rail.is_none_or(|p| p.quantity_unit == "m" || p.width <= 0.0);
         let piece = rail.filter(|_| !by_metre).map_or(RAIL_PIECE, |p| p.width);
         let pieces = (length / piece).ceil();
@@ -843,14 +844,14 @@ fn overlap(p: &[[f32; 2]], q: &[[f32; 2]]) -> f32 {
 /// The devices of array `a` (named after `place`) that do not exist, and a device that
 /// counts another number of modules.
 fn device_problems(prj: &Project, place: &str, a: &PvArray, out: &mut Vec<Issue>) {
-    if !a.combiner.is_empty() && !prj.devices.contains_key(&a.combiner) {
+    if !a.combiner.is_empty() && !prj.devices.contains_key(a.combiner.as_str()) {
         out.push(crate::issue!(Severity::Warning, None, "{}: the generator junction box {} of PV array {} does not exist", place, a.combiner, a.name));
     }
-    if !a.earthing.is_empty() && !prj.devices.contains_key(&a.earthing) {
+    if !a.earthing.is_empty() && !prj.devices.contains_key(a.earthing.as_str()) {
         out.push(crate::issue!(Severity::Warning, None, "{}: the earthing busbar {} of PV array {} does not exist", place, a.earthing, a.name));
     }
     if !a.device.is_empty() {
-        match prj.devices.get(&a.device) {
+        match prj.devices.get(a.device.as_str()) {
             None => out.push(crate::issue!(Severity::Warning, None, "{}: the device {} of PV array {} does not exist", place, a.device, a.name)),
             Some(d) => {
                 let n: u32 = d.parts.iter().filter(|p| p.number == a.module).map(|p| p.quantity()).sum();

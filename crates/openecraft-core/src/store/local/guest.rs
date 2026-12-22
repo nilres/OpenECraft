@@ -122,11 +122,22 @@ impl Guest {
         Ok(Guest { jobs: Some(jobs), events, stop, sender: Some(sender), in_process })
     }
 
+    /// Counts the host as one of another program (tests, which run both in one).
+    #[doc(hidden)]
+    pub fn set_other_program(&mut self) {
+        self.in_process = None;
+    }
+
     /// Sends the transaction `id` to the host after those sent before.
     pub fn send(&self, id: u64, txn: Txn) {
         if let Some(jobs) = &self.jobs {
             _ = jobs.send((id, txn, self.in_process.as_deref().map(Awaited::new)));
         }
+    }
+
+    /// Whether the host is a session of this program: it answers what was sent before it closes.
+    pub fn is_in_process(&self) -> bool {
+        self.in_process.is_some()
     }
 
     /// What the host answered and published since the last call, in order.
@@ -136,10 +147,16 @@ impl Guest {
 }
 
 impl Drop for Guest {
+    fn drop(&mut self) {
+        self.end();
+    }
+}
+
+impl Guest {
     /// Sends what waits, then ends; the follower ends after its wait for the host. A host
     /// of this program may answer on this very thread: the sender then goes on alone, and
     /// the host takes what waits when it answers next, at the latest before it closes.
-    fn drop(&mut self) {
+    pub fn end(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
         drop(self.jobs.take());
         if let Some(sender) = self.sender.take().filter(|_| self.in_process.is_none()) {
