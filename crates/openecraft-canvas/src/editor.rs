@@ -2913,7 +2913,7 @@ impl Editor {
     /// Asks to draw `function` once more at `sn` (Place in another representation): on an
     /// overview page with its own symbol, elsewhere with `def`. The application runs the
     /// command `place_function`, which says why when it refuses; the tool returns to Select.
-    fn place_placement(&mut self, prj: &Project, page_i: usize, function: u64, def: &SymbolDef, sn: P, out: &mut CanvasOutput) {
+    fn place_placement(&mut self, prj: &Project, page_i: usize, function: u64, def: &openecraft_core::symbols::SymbolDef, sn: P, out: &mut CanvasOutput) {
         let overview = prj.pages[page_i].kind == PageKind::Overview;
         let own = prj.function_id(function).ok().and_then(|id| openecraft_core::properties::find_symbol(prj, id)).map(|(_, s)| s.sym.clone());
         let key = match own {
