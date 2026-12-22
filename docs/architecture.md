@@ -686,7 +686,15 @@ the retained scene are to be compared with a tolerance (at most 0.5 % of the pix
 cargo's target folder (`CARGO_TARGET_DIR` when set). The sweep over every scale, theme and page of the demo and the
 examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightly in release in `bench.yml`
 (`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
-as an artifact when it fails.
+as an artifact when it fails. The retained scene (`crates/openecraft-canvas/src/scene2d.rs`, not used by the editor
+yet) records a page through `Draw` into chunks, one per item (`Draw::item`, `Draw::begin_symbol`) and one per run of
+the page between them, each with the hash of its calls and its geometry in page millimetres; recording the page again
+tessellates only the chunks whose hash changed. Reference drawings tell the size of each item (`Draw::detail`), which
+the scene drops under half a pixel as `Draw::view` does for the painter. `Scene::expand` is the twin of the vertex
+shader: it places the vertices at a view as egui places the painter's (widths, feathering, miters, dashes, pixel
+snapping of vertical and horizontal lines), which the scene's tests compare vertex by vertex and the picture tests
+pixel by pixel (`the_scene_draws_every_page_as_the_painter` in the nightly sweep); texts and pictures still go to the
+painter.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
     cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages
