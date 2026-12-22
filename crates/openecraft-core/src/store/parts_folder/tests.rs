@@ -461,3 +461,26 @@ fn an_id_twice_in_a_file_is_an_error() {
     assert!(checks(&fs, dir).contains(&("parts/ACME/K1.json".into(), "variant")));
     assert_eq!(read(&fs, dir).len(), 4);
 }
+
+#[test]
+fn a_file_of_a_base_that_does_not_read_is_neither_removed_nor_written_over() {
+    let conflicted = |good: &str| format!("<<<<<<< ours\n{good}=======\n{good}>>>>>>> theirs\n");
+    // A base without variants in its file, a merge left its markers in it: a change of its variant leaves it.
+    let (fs, dir) = folder(&family()[..1]);
+    let path = dir.join("parts/ACME/K1.json");
+    let bad = conflicted(&String::from_utf8(fs.read(&path).unwrap()).unwrap());
+    fs.write(&path, bad.as_bytes()).unwrap();
+    let v2 = family().remove(1);
+    update(&fs, dir, std::slice::from_ref(&v2), std::slice::from_ref(&v2), &[], &none).unwrap();
+    assert_eq!(fs.read(&path).unwrap(), bad.as_bytes());
+    assert!(fs.exists(&dir.join("parts/ACME/K1.jpg")) && fs.exists(&dir.join("parts/ACME/K1.mesh.json")) && fs.exists(&dir.join("parts/ACME/K1-V2.json")));
+    // A file with variants and the markers of a merge is written over by no change.
+    let all = family();
+    let (fs, dir) = folder(&all);
+    let bad = conflicted(&String::from_utf8(fs.read(&path).unwrap()).unwrap());
+    fs.write(&path, bad.as_bytes()).unwrap();
+    for changed in [&all[..1], &all[1..2]] {
+        assert!(update(&fs, dir, changed, changed, &[], &none).is_err());
+        assert_eq!(fs.read(&path).unwrap(), bad.as_bytes());
+    }
+}

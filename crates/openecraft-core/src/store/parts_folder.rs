@@ -434,6 +434,8 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
     let mut now: Vec<Part> = Vec::new();
     let mut held_numbers: BTreeSet<String> = BTreeSet::new();
     let mut numbers: BTreeSet<String> = touched.clone();
+    // The bases whose file does not read: what it holds is not known, so it stays.
+    let mut unread: BTreeSet<&str> = BTreeSet::new();
     for base in &touched {
         let rel = format!("{PARTS}/{}.json", part_file::stem(base));
         let Ok(bytes) = fs.read(&dir.join(&rel)) else { continue };
@@ -443,7 +445,10 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
                 file
             }
             Err(e) if keeps(&bytes) => return Err(tr_fmt!("{} is not written: it holds variants or a newer format that cannot be read ({})", rel, e)),
-            Err(_) => continue,
+            Err(_) => {
+                unread.insert(base.as_str());
+                continue;
+            }
         };
         let own = file.part.number.as_str();
         // The file of a part without variants that is written or removed: nothing of it stays.
@@ -474,6 +479,9 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
     let mut obsolete = Vec::new();
     let mut moved = false;
     for number in &numbers {
+        if unread.contains(number.as_str()) && !by_number.contains_key(number.as_str()) && !gone.contains(number.as_str()) {
+            continue;
+        }
         let stem = format!("{PARTS}/{}", part_file::stem(number));
         for (rel, picture) in [(format!("{stem}.json"), false), (format!("{stem}{PICTURE}"), true), (format!("{stem}{MODEL}"), true)] {
             // A file of its own beside the entry of a variant nobody changed (a merge) is not known to be old.
@@ -498,7 +506,8 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
 }
 
 /// Whether the part file `bytes`, which does not read, holds variants or is of a newer format: it
-/// is never written over.
+/// is never written over. A file that is no JSON (a merge left its markers in it) and names variants
+/// is kept too.
 fn keeps(bytes: &[u8]) -> bool {
     #[derive(Default, Deserialize)]
     #[serde(default)]
@@ -506,7 +515,10 @@ fn keeps(bytes: &[u8]) -> bool {
         format: u32,
         variants: Vec<Value>,
     }
-    serde_json::from_slice::<Head>(bytes).is_ok_and(|head| head.format >= variant::FILE_FORMAT || !head.variants.is_empty())
+    match serde_json::from_slice::<Head>(bytes) {
+        Ok(head) => head.format >= variant::FILE_FORMAT || !head.variants.is_empty(),
+        Err(_) => bytes.windows(10).any(|w| w == b"\"variants\""),
+    }
 }
 
 /// Whether the file `path` holds `content`, its line ends `\r\n` taken as `\n`.
