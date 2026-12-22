@@ -810,9 +810,38 @@ fn setup_git_registers_the_merge_driver() {
     let before = std::fs::read(dir.join(".git/config")).unwrap();
     assert!(run(&mut s, "setup_git", call.clone()).unwrap().get("replaced").is_none());
     assert_eq!(std::fs::read(dir.join(".git/config")).unwrap(), before);
+    // A folder that is not there: what git says, not "run git init".
+    let e = run(&mut s, "setup_git", json!({ "path": dir.join("missing").to_str().unwrap() })).unwrap_err();
+    assert!(e.contains("rev-parse"), "{e}");
     // Inside `.git` is no work tree.
     assert!(run(&mut s, "setup_git", json!({ "path": dir.join(".git").to_str().unwrap() })).is_err());
-    // An agent does not choose the program git runs.
+    // An agent does not choose the program git runs, and has no current folder.
     s.origin = openecraft_core::engine::Origin::Mcp;
     assert!(run(&mut s, "setup_git", call).is_err());
+    assert!(run(&mut s, "setup_git", json!({})).is_err());
+    // Confined to a folder in the repository, it writes no settings of the repository around it.
+    let inside = dir.join("plant");
+    std::fs::create_dir_all(&inside).unwrap();
+    let call = json!({ "path": inside.to_str().unwrap() });
+    s.mcp_root = Some(inside.clone());
+    let e = run(&mut s, "setup_git", call.clone()).unwrap_err();
+    assert!(e.contains("OPENECRAFT_MCP_ROOT"), "{e}");
+    assert_eq!(std::fs::read(dir.join(".git/config")).unwrap(), before);
+    s.mcp_root = Some(dir.clone());
+    run(&mut s, "setup_git", call).unwrap();
+    assert_ne!(std::fs::read(dir.join(".git/config")).unwrap(), before, "this program is the driver now");
+}
+
+#[test]
+fn an_appimage_registers_itself_and_not_its_mount() {
+    let root = std::env::temp_dir();
+    let (image, mounted) = (root.join("OpenECraft.AppImage"), root.join(".mount_Open"));
+    let exe = mounted.join("usr/bin/openecraft-cli");
+    let own = image.display().to_string();
+    assert_eq!(driver_program(&exe, Some(&image), Some(&mounted)), (own, "cli "));
+    // The variables of another AppImage that started the shell do not count.
+    let installed = root.join("openecraft-cli");
+    assert_eq!(driver_program(&installed, Some(&image), Some(&mounted)), (installed.display().to_string(), ""));
+    assert_eq!(driver_program(&exe, None, None).1, "");
+    assert!(git_settings("/x/O.AppImage", "cli ")[1].1.starts_with("'/x/O.AppImage' cli merge_project_file --base %O"));
 }

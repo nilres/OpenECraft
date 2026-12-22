@@ -13,6 +13,8 @@ fn git(dir: &Path, args: &[&str]) -> (bool, String) {
     for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"] {
         git.env_remove(name);
     }
+    // What it says is not translated.
+    git.env("LC_ALL", "C");
     let out = git.arg("-C").arg(dir).args(args).output().expect("git runs");
     (out.status.success(), format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
 }
@@ -57,7 +59,8 @@ fn git_branches_merge_through_the_driver_that_setup_git_registers() {
     for (key, value) in [("user.name", "Test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.hooksPath", "no-hooks"), ("core.autocrlf", "false")] {
         done(&dir, &["config", key, value]);
     }
-    let set = Command::new(env!("CARGO_BIN_EXE_openecraft-cli")).args(["setup_git", "--path"]).arg(&dir).output().unwrap();
+    // Called in the project folder, as the documentation says.
+    let set = Command::new(env!("CARGO_BIN_EXE_openecraft-cli")).arg("setup_git").current_dir(&dir).output().unwrap();
     assert!(set.status.success(), "{}", String::from_utf8_lossy(&set.stderr));
     done(&dir, &["checkout", "-q", "-b", "start"]);
     done(&dir, &["add", "-A"]);
