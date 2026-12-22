@@ -488,6 +488,7 @@ Click in a room to place {}	Kliknij w pomieszczeniu, aby umieścić {}
 Click in the panel layout: a single item of an assembly	Kliknięcie w zabudowie szafy: pojedynczy element zespołu
 Click into the page to place the image	Kliknij na stronie, aby umieścić obraz
 Click into the page to place {}	Kliknij na stronie, aby umieścić {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kliknij na stronie, aby narysować funkcję jeszcze raz, np. na stronie jednokreskowej lub przeglądowej · {} obróć · {} odbij · Esc lub prawy przycisk anuluje
 Click on a roof of building {}	Kliknij dach budynku {}
 Click on a wall	Kliknij ścianę
 Click on a wire to place the connection definition point	Kliknij przewód, aby umieścić punkt definicji połączenia
@@ -914,6 +915,7 @@ Drawing as new page	Rysunek jako nowa strona
 Drawn as a connection dot; the routing stays	Rysowany jako punkt połączenia; prowadzenie pozostaje
 Drawn form	Formularz rysowany
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Rysuje wybrane umieszczenia symbolu w całym projekcie innym symbolem w jednym kroku cofania, bez zaznaczania ich na stronach
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Rysuje funkcję zaznaczonego symbolu jeszcze raz, np. na stronie jednokreskowej lub przeglądowej: nowy symbol pokazuje jej dane
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Rysuje zaznaczone symbole, teksty, obrazy i kształty nad innymi tego samego rodzaju
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Rysuje zaznaczone symbole, teksty, obrazy i kształty pod innymi tego samego rodzaju
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Rysuje listwę z zaciskami i mostkami, kable z ich żyłami lub szyny miedziane dla warsztatu zamiast tabeli; kolumny formularza nie są używane
@@ -2116,6 +2118,7 @@ Place an enclosure, device or machine location at this node	Umieść obudowę, u
 Place connection definition point	Umieść punkt definicji połączenia
 Place connection points	Umieść punkty przyłączeniowe
 Place functions of this device	Umieść funkcje tego urządzenia
+Place in another representation	Umieść w innej reprezentacji
 Place in schematic	Umieść na schemacie
 Place in the building	Miejsce w budynku
 Place in the plant	Miejsce w instalacji
@@ -3037,6 +3040,7 @@ The name {} is used twice: rename one of them	Nazwa {} jest użyta dwa razy: zmi
 The names of its pages follow	Nazwy jej stron zmieniają się wraz z nią
 The names of the pages follow	Nazwy stron zmieniają się wraz z tym
 The new features of every version of OpenECraft, one page per version	Nowe funkcje każdej wersji OpenECraft, jedna strona na wersję
+The new symbol cuts {} wires	Przewody przecięte przez nowy symbol: {}
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Następne kliknięcie lub wpisany punkt staje się punktem bazowym tej strony: pasek stanu pokazuje współrzędne względem niego, a wpisane x y zaczynają się od niego; !x y wpisuje punkt strony
 The object has changed in the meantime	Obiekt został w międzyczasie zmieniony
 The open project already has your version	Otwarty projekt ma już Twoją wersję
