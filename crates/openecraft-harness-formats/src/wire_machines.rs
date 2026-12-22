@@ -16,8 +16,9 @@
 //! The characters each machine takes in wire names and markings are declared by
 //! [`komax_charset`], [`schleuniger_charset`] and [`rittal_charset`] (printable ASCII, the CSV
 //! formats without their separator and quote; not confirmed by the vendors either). An export
-//! profile with other characters writes the harness, the wire number, the name and the marking of
-//! each wire in those ([`komax_in`]); without one they are written as the project has them.
+//! profile with other characters writes the harness, the wire number, both ends, the name and the
+//! marking of each wire in those ([`komax_in`]); without one they are written as the project has
+//! them.
 
 use crate::analysis::Analysis;
 use crate::harness_export::processing_rows_with_ids;
@@ -78,7 +79,7 @@ pub fn rittal_charset() -> Charset {
 }
 
 /// The rows with the unique name of each last: its harness and number in the list ("-WH1-3").
-/// With `charset` the harness, wire number, marking and name are written in its characters (an
+/// With `charset` the harness, wire number, ends, marking and name are written in its characters (an
 /// empty result as its replacement), and those typed in the project that changed are listed.
 fn named(rows: Vec<Vec<String>>, charset: Option<&Charset>) -> (Vec<Vec<String>>, Vec<Changed>) {
     let mut changed: Vec<Changed> = Vec::new();
@@ -98,7 +99,7 @@ fn named(rows: Vec<Vec<String>>, charset: Option<&Charset>) -> (Vec<Vec<String>>
         .enumerate()
         .map(|(i, mut r)| {
             let name = if r[HARNESS].is_empty() { (i + 1).to_string() } else { format!("{}-{}", r[HARNESS], i + 1) };
-            for f in [HARNESS, WIRE, MARKING] {
+            for f in [HARNESS, WIRE, FROM, TO, MARKING] {
                 r[f] = map(&r[f], true);
             }
             r.push(map(&name, false));

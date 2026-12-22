@@ -87,17 +87,19 @@ fn the_formats_have_one_entry_per_wire_of_the_project() {
 
 #[test]
 fn a_profile_charset_replaces_what_the_machine_does_not_take_in_every_format() {
-    let charset = Charset { extra: "-_".into(), ..Charset::iec_identifier() };
+    let charset = Charset { extra: "-_:".into(), ..Charset::iec_identifier() };
     let (rows, changed) = named(raw(), Some(&charset));
-    assert_eq!(changed, [Changed { from: "W;\"2\"".into(), to: "W_2".into() }]);
+    let change = |from: &str, to: &str| Changed { from: from.into(), to: to.into() };
+    assert_eq!(changed, [change("W;\"2\"", "W_2"), change("-X1:<2>", "-X1:_2")]);
     let komax = komax_rows(&rows);
     assert!(komax.lines().nth(2).unwrap().ends_with(";S1;W_2;id-2"), "{komax}");
     assert_eq!(komax.lines().nth(2).unwrap().split(';').nth(1), Some("-WH1-2"));
     let rittal = rittal_rows(&rows);
-    assert_eq!(rittal.lines().nth(2), Some("2;W_2;BK;0.75;100;-K1:A1;E0508;-X1:<2>;E0506;W_2;id-2"));
+    assert_eq!(rittal.lines().nth(2), Some("2;W_2;BK;0.75;100;-K1:A1;E0508;-X1:_2;E0506;W_2;id-2"));
     let xml = schleuniger_rows(&rows);
     assert!(xml.contains("Marking=\"W_2\" WireId=\"id-2\""), "{xml}");
-    assert!(!xml.contains("&quot;"), "{xml}");
+    assert!(xml.contains("To=\"-X1:_2\""), "{xml}");
+    assert!(!xml.contains("&quot;") && !xml.contains("&lt;"), "{xml}");
     // Without a profile the texts stay as the project has them.
     assert!(named(raw(), None).1.is_empty());
 }
@@ -136,4 +138,19 @@ fn a_renumbered_wire_keeps_its_id() {
     // A project without an ID writes none.
     prj.info.id.clear();
     assert!(processing_rows_with_ids(&prj, &Analysis::build(&prj), None).unwrap().iter().all(|r| r[ID].is_empty()));
+}
+
+#[test]
+fn renaming_the_cable_of_a_core_keeps_its_id() {
+    let mut prj = demo_project();
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    prj.cables.push(crate::model::Cable { id: 987_654, tag: "-W77".into(), ..Default::default() });
+    let mut w = crate::harness::HarnessWire { cable: "-W77".into(), core: "1".into(), key: crate::netlist::ConnectionKey::new((1, 0), (2, 0)), ..Default::default() };
+    let id = crate::harness_export::wire_id(&prj, &w);
+    assert!(!id.is_empty());
+    prj.cables.last_mut().unwrap().tag = "-W78".into();
+    w.cable = "-W78".into();
+    assert_eq!(crate::harness_export::wire_id(&prj, &w), id, "renamed cable");
+    w.core = "2".into();
+    assert_ne!(crate::harness_export::wire_id(&prj, &w), id, "another core");
 }

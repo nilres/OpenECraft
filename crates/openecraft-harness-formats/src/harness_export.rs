@@ -194,14 +194,19 @@ pub fn processing_rows(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
 }
 
 /// The stable ID of a wire in exchange files: the GUID ([`Project::guid`]) of an id derived from
-/// its connection, that is its two connection points and its cable core, so that renumbering the
-/// wire or renaming its devices keeps it. A connection has no ObjectId of its own: its key is read
-/// from the drawing. Empty in a project without an ID, whose GUIDs would be alike in every project.
+/// its connection, that is its two connection points and its cable core (the cable by its ObjectId),
+/// so that renumbering the wire or renaming its devices and cables keeps it. A connection has no
+/// ObjectId of its own: its key is read from the drawing. Empty in a project without an ID, whose
+/// GUIDs would be alike in every project.
 pub fn wire_id(prj: &Project, w: &HarnessWire) -> String {
     if prj.info.id.is_empty() {
         return String::new();
     }
-    let text = format!("{}/{}/{}", w.key, w.cable, w.core);
+    let cable = match prj.cable(&w.cable) {
+        Some(c) if !w.cable.is_empty() && c.id != 0 => format!("#{}", c.id),
+        _ => w.cable.clone(),
+    };
+    let text = format!("{}/{}/{}", w.key, cable, w.core);
     prj.guid(text.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)))
 }
 
