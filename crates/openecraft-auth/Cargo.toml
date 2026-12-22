@@ -8,7 +8,6 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 openecraft-parts = { path = "../openecraft-parts" }
 argon2 = "0.6"
-password-hash = { version = "0.6", features = ["getrandom"] }
 sha2 = "0.10"
 getrandom = "0.4"
 serde = { version = "1", features = ["derive"] }
