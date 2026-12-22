@@ -1801,7 +1801,10 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
+PLC card {}: its rack was deleted	SPS-Karte {}: ihr Baugruppenträger wurde gelöscht	Carte API {} : son châssis a été supprimé	Tarjeta PLC {}: su bastidor se ha eliminado
 PLC card {}: its station was deleted	SPS-Karte {}: ihre Station wurde gelöscht	Carte automate {} : sa station a été supprimée	Tarjeta PLC {}: su estación se eliminó
+PLC card {}: rack {} of station {} does not exist	SPS-Karte {}: Baugruppenträger {} der Station {} existiert nicht	Carte API {} : le châssis {} de la station {} n'existe pas	Tarjeta PLC {}: el bastidor {} de la estación {} no existe
+PLC card {}: slot {} is beyond the {} slots of rack {} of {}	SPS-Karte {}: Steckplatz {} liegt über den {} Steckplätzen von Baugruppenträger {} von {}	Carte API {} : l'emplacement {} dépasse les {} emplacements du châssis {} de {}	Tarjeta PLC {}: la ranura {} supera las {} ranuras del bastidor {} de {}
 PLC card {}: station {} does not exist	SPS-Karte {}: Station {} existiert nicht	Carte automate {} : la station {} n'existe pas	Tarjeta PLC {}: la estación {} no existe
 PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal PLC
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC

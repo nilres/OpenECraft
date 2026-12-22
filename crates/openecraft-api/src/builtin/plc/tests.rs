@@ -181,3 +181,36 @@ fn automationml_is_imported_as_a_typed_step_that_undoes() {
     assert_eq!((hw["imported"]["stations"].as_u64(), hw["stations"][0]["modules"].as_array().map(Vec::len)), (Some(1), Some(2)));
     assert!(run(&mut s, "import_automationml", json!({ "text": "<x/>" })).is_err());
 }
+
+/// Roadmap 2.30 PR 3, done when: a rack with cards, channels and addresses is stored and reloaded,
+/// and an address conflict of two of its cards is reported.
+#[test]
+fn a_rack_with_cards_is_stored_and_an_address_conflict_of_its_cards_is_reported() {
+    let mut s = demo();
+    run(&mut s, "configure_plc_hardware", json!({})).unwrap();
+    let hw = run(&mut s, "set_rack", json!({ "station": "PLC1", "number": "0", "slots": 8, "part": "6ES7 390" })).unwrap();
+    assert_eq!(hw["stations"][0]["racks"], json!([{ "number": "0", "slots": 8, "part": "6ES7 390" }]), "the configuration made rack 0, which is changed");
+    for card in ["-A1", "-A2"] {
+        run(&mut s, "set_plc_card", json!({ "card": card, "rack": 0, "device": "GEN.PLC-DIO16", "start_byte": 4, "output_byte": 4 })).unwrap();
+    }
+    let prj = s.project().unwrap();
+    let rack = prj.plc.station("PLC1").unwrap().racks[0].id;
+    assert!(rack != 0 && prj.plc_cards.values().all(|c| c.rack == rack));
+    let hw = run(&mut s, "get_plc_hardware", json!({})).unwrap();
+    assert_eq!(hw["stations"][0]["modules"][0]["rack"], 0);
+    assert!(hw["problems"].as_array().unwrap().iter().any(|p| p == "Address ranges of -A1 and -A2 overlap"), "{}", hw["problems"]);
+    // Saved and reloaded.
+    let text = serde_json::to_string(s.project().unwrap()).unwrap();
+    let mut again = with_project(serde_json::from_str(&text).unwrap());
+    assert_eq!(run(&mut again, "get_plc_hardware", json!({})).unwrap(), hw);
+    // A slot beyond the rack's, a rack the station lacks after it was removed.
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "slot": 8 })).unwrap();
+    assert!(hw["problems"].as_array().unwrap().iter().any(|p| p == "PLC card -A2: slot 8 is beyond the 8 slots of rack 0 of PLC1"), "{}", hw["problems"]);
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "rack": 1 })).unwrap();
+    assert_eq!(hw["stations"][0]["racks"][1]["number"], "1", "a rack number the station lacks makes the rack");
+    let hw = run(&mut s, "remove_rack", json!({ "station": "PLC1", "number": "0" })).unwrap();
+    assert_eq!(s.project().unwrap().plc_cards["-A1"].rack, 0, "its card stays on the station without rack");
+    assert_eq!(hw["stations"][0]["racks"].as_array().unwrap().len(), 1);
+    assert!(run(&mut s, "remove_rack", json!({ "station": "PLC1", "number": "0" })).unwrap_err().contains("No rack 0 in station PLC1"));
+    assert!(run(&mut s, "set_rack", json!({ "station": "NONE", "number": "0" })).is_err());
+}

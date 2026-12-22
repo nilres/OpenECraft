@@ -522,8 +522,12 @@ impl App {
             }
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
-            T::Timing => self.simulation_timing_pane(ui),
-            T::PlcProgram => self.simulation_plc_pane(ui),
+            T::Timing => super::simulation_ui::simulation_timing_pane(&mut self.simulation, ui),
+            T::PlcProgram => {
+                if super::simulation_ui::simulation_plc_pane(&self.session, &self.plugins, &mut self.simulation, ui) {
+                    self.simulation_apply_program(ui.ctx());
+                }
+            }
             T::Lighting => {
                 if let Some(e) = super::lighting_ui::lighting_data_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
                     self.notify_error(ui.ctx(), e);

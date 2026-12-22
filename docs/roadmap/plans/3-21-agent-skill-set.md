@@ -60,6 +60,11 @@ names a missing command (first half of the roadmap's done-when).
   (the editor and the web build without it), with hand-written schemas for the types with their own serde
   (`ObjectId`, `PropValue`, the canonical points), or a walker of sample values. Recommended: `schemars`, since a
   derive stays in step with the type.
+- **Taken:** the walker of sample values. The records are learnt from the files of the demo and every example,
+  written as a split project and as a project folder: the keys and types each place held, an object keyed by
+  other than field names (tags, IDs, texts) as one schema of its values, every number a `number` (the files
+  write a whole float as an integer). `schemars` would have needed a new dependency and derives on the model
+  types of every lane; a key the samples never write is allowed, not described (PR 3 adds the properties).
 - Tool `file_schemas --path <dir>` writes `<kind>.schema.json`; the schemas are committed in `skill/schemas/`, and a
   test fails when they differ from the generated ones (as `tidy` does for the catalog).
 
