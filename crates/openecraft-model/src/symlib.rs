@@ -343,10 +343,13 @@ pub fn front_views() -> FrontViews {
     Box::new(move |part| cache.front_view(part))
 }
 
+/// The user symbols of one state of a project, their definitions by key and what was made from them.
+type Table = (crate::model::symlib::SymbolList, Defs, Arc<Made>);
+
 /// The user symbols of one project by key, rebuilt when the list changes. A
 /// [`Project`] carries one; clones of a project share it until their symbols differ.
 #[derive(Clone, Default)]
-pub struct SymbolCache(Arc<Mutex<Option<(crate::model::symlib::SymbolList, Defs, Arc<Made>)>>>, front_view::FrontCache, Arc<Mutex<Option<Arc<SymbolStandards>>>>);
+pub struct SymbolCache(Arc<Mutex<Option<Table>>>, front_view::FrontCache, Arc<Mutex<Option<Arc<SymbolStandards>>>>);
 
 /// Most scaled symbols kept: dragging a factor looks up a new one in every frame.
 pub const MAX_SCALED: usize = 64;
