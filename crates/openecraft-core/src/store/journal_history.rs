@@ -18,15 +18,17 @@
 //!
 //! [`query`] answers the tool `project_history` (roadmap 3.15): the lines in that order,
 //! filtered by object, client, session, front end, command and time, with what [`check`] finds.
+//! [`past`] gives undo after a reopen the steps of earlier sessions (roadmap 3.15, D-R4).
 //! shortcut: a new segment reads the headers of all segments of its client; a record of the
 //! heads in `journal/` when that is seen to cost (plan 3.26 PR 6)
 
 use super::journal;
 use crate::engine::journal::{Line, LineOp};
-use crate::engine::{Origin, Txn, TypedOp};
+use crate::engine::resume::ELSEWHERE;
+use crate::engine::{ClientId, Op, Origin, Past, Txn, TypedOp, Who};
 use crate::fsys::FileSystem;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 use std::path::{Path, PathBuf};
 
@@ -404,6 +406,52 @@ pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session:
         journal::write_seq(fs, project_dir, start + txns.len() as u64)?;
     }
     Ok(added)
+}
+
+/// The steps of the history and the journal of `project_dir` as undo reads them after a reopen
+/// or a takeover ([`crate::engine::Engine::resume`]), oldest first: the lines of the history in
+/// their order ([`ordered`]), then the lines of the journal it lacks, but those of a program that
+/// has the folder open now (they are not in the files). `own` is the client number of the
+/// session, `me` its id in the engine.
+/// shortcut: reads every line, linear in the history; the index of the open cache (3.27) when long histories are seen
+pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> Vec<Past> {
+    let segments = read(fs, project_dir);
+    let kept = ordered(&segments);
+    let seen: HashSet<(&str, &str, u64)> = kept.iter().map(|l| (l.client.as_str(), l.session.as_str(), l.seq)).collect();
+    let journal = journal::segments(fs, project_dir).unwrap_or_default();
+    let mut waiting: Vec<&Line> = journal
+        .segments
+        .iter()
+        .filter(|s| !journal::is_live(fs, project_dir, &s.name))
+        .flat_map(|s| &s.lines)
+        .filter(|l| !seen.contains(&(l.client.as_str(), l.session.as_str(), l.seq)))
+        .collect();
+    waiting.sort_by_key(|l| l.seq);
+    let own = own.to_string();
+    kept.into_iter().chain(waiting).map(|l| past_of(l, &own, me)).collect()
+}
+
+/// A line as a step: an undo or redo by its command, a change of typed ops, or a barrier (fields
+/// set whole, a project replaced: no values to take back).
+fn past_of(line: &Line, own: &str, me: ClientId) -> Past {
+    let by = match line.client.parse::<u64>() {
+        _ if line.client == own => me,
+        Ok(n) if n == me.0 => ClientId(n + ELSEWHERE),
+        Ok(n) => ClientId(n),
+        Err(_) => ClientId(u64::MAX),
+    };
+    let who = Who { author: line.author.clone(), time: line.time.clone() };
+    match line.command.as_str() {
+        "undo" => Past::Undo(by, line.ops.len()),
+        "redo" => Past::Redo(by, line.ops.len(), who),
+        command => {
+            let ops: Option<Vec<Op>> = line.ops.iter().map(|op| if let LineOp::Typed(t) = op { Some(Op::Typed(t.clone())) } else { None }).collect();
+            match ops {
+                Some(ops) => Past::Do(Txn::new(by, line.front_end, command, 0, ops), who),
+                None => Past::Barrier,
+            }
+        }
+    }
 }
 
 /// A query of the history ([`query`]): a line is answered when every filter set holds.

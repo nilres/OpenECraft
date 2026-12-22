@@ -257,3 +257,43 @@ fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
     fs.write(&first, changed.as_bytes()).unwrap();
     assert_eq!(query(&fs, dir(), &Query::default())["broken"], serde_json::json!([{ "kind": "changed", "segment": "12/2026-12-03-a1b2.jsonl", "by": "12/2026-12-03-e5f6.jsonl" }]));
 }
+
+#[test]
+fn the_past_of_undo_is_the_history_then_the_journal_it_lacks() {
+    let fs = MemoryFs::default();
+    let undo = Line { command: "undo".into(), ..line(4, 12, "e5f6", 3) };
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 14, "c3d4", 1).by("Bob"), line(3, 12, "e5f6", 2)]).unwrap();
+    // The journal still holds the last two lines of the session; the history has the first of them.
+    let journal = dir().join(journal::DIR);
+    fs.create_dir_all(&journal).unwrap();
+    let text = line(3, 12, "e5f6", 2).to_json() + &undo.to_json();
+    fs.write_atomic(&journal.join(journal::segment_name(12, "2026-12-03", "e5f6", 0)), text.as_bytes()).unwrap();
+    let me = ClientId(0);
+    let past = past(&fs, dir(), 12, me);
+    let who = |author: &str, ms: u64| Who { author: author.into(), time: crate::engine::journal::utc_time(1_796_256_000_000 + ms) };
+    let step = |client, name: &str| Txn { client, ..txn(name) };
+    assert_eq!(past, [Past::Do(step(me, "P1"), who("", 0)), Past::Do(step(ClientId(14), "P2"), who("Bob", 1)), Past::Do(step(me, "P3"), who("", 2)), Past::Undo(me, 1)]);
+}
+
+#[test]
+fn another_client_with_the_number_of_the_own_id_stays_another() {
+    let fs = MemoryFs::default();
+    keep(&fs, dir(), &[line(1, 0, "a1b2", 0)]).unwrap();
+    let Some(Past::Do(txn, _)) = past(&fs, dir(), 12, ClientId(0)).pop() else { panic!("a step") };
+    assert_eq!(txn.client, ClientId(ELSEWHERE));
+}
+
+#[test]
+fn an_undo_after_reopening_is_refused_over_a_later_write_of_another_client() {
+    use crate::engine::Engine;
+    let fs = MemoryFs::default();
+    let rename = |name: &str, before: &str| Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, vec![Op::Typed(TypedOp::SetProp { object: 7, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(name.into()) })]);
+    let lines = [Line::at(1, 12, "a1b2", &rename("Mine", ""), 1_796_256_000_000), Line::at(2, 14, "c3d4", &rename("Theirs", "Mine"), 1_796_256_300_000).by("Bob")];
+    keep(&fs, dir(), &lines).unwrap();
+    let mut e = Engine::new(crate::model::Project::default());
+    e.resume(ClientId(0), past(&fs, dir(), 12, ClientId(0)));
+    assert_eq!(e.undo_steps(ClientId(0)), 1);
+    let conflicts = e.undo_conflicts(ClientId(0));
+    let notice = crate::engine::writes::notice(&conflicts, e.project());
+    assert!(notice.contains("Bob (2026-12-03 00:05 UTC)"), "{notice}");
+}
