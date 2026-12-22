@@ -33,7 +33,7 @@ fn load(dir: &Path) -> Project {
 /// Changes the project of the folder on the new git branch `name` of `from`.
 fn change(dir: &Path, from: &str, name: &str, edit: impl FnOnce(&mut Project)) {
     done(dir, &["checkout", "-q", "-b", name, from]);
-    let mut folder = ProjectFolder::open(&manifest(dir)).unwrap();
+    let folder = ProjectFolder::open(&manifest(dir)).unwrap();
     let mut prj = folder.load().unwrap().project;
     edit(&mut prj);
     folder.save(&prj).unwrap();
