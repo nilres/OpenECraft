@@ -612,3 +612,113 @@ fn the_kept_symbols_of_a_device_begin_with_the_chosen_main_function() {
     prj.pages[0].symbols.retain(|s| s.id != 400);
     assert_eq!(properties::get(&prj, &Object::Device("-K1".into()), "device.main_position"), plain[0], "the place of the chosen one");
 }
+
+/// Issue #1132 and #1053: a tag edit at a placed function moves that function with what is set on it; the checks report what
+/// does not fit and the bill of materials follows the main function, not the old tag.
+#[test]
+fn a_retagged_function_takes_its_data_along_and_the_checks_report_misfits() {
+    use openecraft_core::{cross_select, panel, parts, placement_ops};
+    let mut prj = Project::new_default();
+    for i in 0..8 {
+        ops::add_page(&mut prj, PageKind::Schematic, i);
+    }
+    let enclosure = panel::new_enclosure(&mut prj, "", "+CAB1");
+    prj.layout.enclosures.push(enclosure);
+    prj.pages[4].symbols.push(symbol(FUNCTION, "cb3", "-Q1"));
+    let mut aux = symbol(PLACEMENT, "no", "-Q1");
+    aux.pins = vec!["13".into(), "14".into()];
+    prj.pages[7].symbols.push(aux);
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false, ..Default::default() });
+    panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), panel::Face::Plate).unwrap();
+    prj.normalize();
+    let without_main = |prj: &Project, tag: &str| checked_analysis(prj).issues.iter().any(|i| i.message() == format!("{tag}: auxiliary function(s) without main function"));
+    let bom = |prj: &Project| cross_select::bom(prj, &checked_analysis(prj)).into_iter().filter(|l| l.part == "5SY6316").map(|l| l.devices).collect::<Vec<_>>();
+    assert_eq!(bom(&prj), [["-Q1"]]);
+    // A: the contact alone goes to a new -Q2.
+    let mut a = prj.clone();
+    assert!(placement_ops::retag(&mut a, PLACEMENT, "-Q2").unwrap());
+    a.sync_device_ids();
+    assert!(without_main(&a, "-Q2") && !without_main(&a, "-Q1"));
+    assert_eq!(bom(&a), [["-Q1"]]);
+    // C: the main function goes to -Q3 with its part and panel item.
+    let mut c = prj.clone();
+    assert!(placement_ops::retag(&mut c, FUNCTION, "-Q3").unwrap());
+    c.sync_device_ids();
+    assert!(without_main(&c, "-Q1"));
+    assert_eq!(bom(&c), [["-Q3"]]);
+    assert!(panel::locate(&c, "-Q3").is_some() && panel::locate(&c, "-Q1").is_none());
+    // Joining a device that has a main function: the check reports it twice.
+    let mut joined = c.clone();
+    placement_ops::retag(&mut joined, PLACEMENT, "-Q3").unwrap();
+    let mut both = joined.clone();
+    both.pages[7].symbols.push(symbol(300, "cb3", "-Q3"));
+    both.sync_device_ids();
+    assert!(checked_analysis(&both).issues.iter().any(|i| i.message() == "-Q3: main function placed 2 times"));
+}
+
+/// Issue #1132: the last function of a device, drawn once more, moved to a device that exists leaves no device behind once
+/// its placement has followed it.
+#[test]
+fn the_last_function_moved_to_another_device_takes_its_placement_and_leaves_no_device() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[0].symbols.push(symbol(300, "cb3", "-Q2"));
+    prj.pages[0].symbols[1].pos = p(200.0, 100.0);
+    prj.devices.entry("-Q1".into()).or_default().description = "Feeder".into();
+    let before = prj.clone();
+    assert!(openecraft_core::placement_ops::retag(&mut prj, FUNCTION, "-Q2").unwrap());
+    follow(&mut prj, &before);
+    let tags: Vec<&str> = prj.pages.iter().flat_map(|pg| &pg.symbols).map(|s| s.tag.as_str()).collect();
+    assert_eq!(tags, ["-Q2", "-Q2", "-Q2"]);
+    assert!(!prj.devices.contains_key("-Q1"), "the old device is deleted");
+    assert!(prj.unplaced_tags().all(|t| t != "-Q1"));
+}
+
+/// The coil -K1 with its contacts 13/14 (wired) and 23/24 on page 1, and 13/14 drawn once more on page 2: coil, wired
+/// contact, other contact, second drawing.
+fn pair_project() -> (Project, [u64; 4]) {
+    let mut prj = Project { pages: vec![Page::new(1, "1", "Control", PageKind::Schematic), Page::new(2, "2", "Panel door", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let contact = |id: u64, pins: [&str; 2], at: openecraft_core::geom::P| SymbolInst { pos: at, pins: pins.map(String::from).to_vec(), ..symbol(id, "no", "-K1") };
+    prj.pages[0].symbols.push(symbol(10, "coil", "-K1"));
+    let wired = contact(11, ["13", "14"], p(160.0, 100.0));
+    let def = openecraft_core::symbols::builtin("no").unwrap();
+    for i in 0..2 {
+        let end = def.pin_world(i, wired.pos, wired.rot, wired.mirror);
+        prj.pages[0].wires.push(Wire { id: 20 + i as u64, a: end, b: p(end.x + 20.0, end.y), ..Default::default() });
+    }
+    prj.pages[0].symbols.push(wired);
+    prj.pages[0].symbols.push(contact(12, ["23", "24"], p(220.0, 100.0)));
+    prj.pages[1].symbols.push(contact(13, ["13", "14"], p(100.0, 100.0)));
+    (prj, [10, 11, 12, 13])
+}
+
+fn refs(prj: &Project, id: u64) -> Vec<u64> {
+    let idx = Index::build(prj);
+    let (page, s) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.id == id).map(|s| (i, s))).unwrap();
+    let def = prj.symbol(&s.sym).unwrap();
+    openecraft_core::references::of_symbol(prj, &idx, page, &def, s).iter().map(|r| r.sym_id).collect()
+}
+
+#[test]
+fn a_contact_drawn_again_in_multi_line_becomes_its_pair_cross_reference() {
+    let (mut prj, [coil, wired, other, second]) = pair_project();
+    assert_eq!(placements::wired_points(&prj, 0, &prj.pages[0].symbols[1]), ["13", "14"]);
+    // The wired drawing cannot be the pair cross-reference: its wires would end at nothing.
+    let refused = placements::link(&mut prj.clone(), wired, second).unwrap_err();
+    assert!(refused.contains("13, 14") && refused.contains("wired"), "{refused}");
+    // Another function, or other connection points: no pair cross-reference.
+    assert!(placements::link(&mut prj.clone(), second, other).is_err());
+    assert_eq!(refs(&prj, coil), [wired, second, other], "before: three contacts");
+    placements::link(&mut prj, second, wired).unwrap();
+    let s = &prj.pages[1].symbols[0];
+    assert_eq!(openecraft_core::representation::placed_type(&prj, 1, s).key, "pair_cross_reference");
+    // EPLAN: the wired contact and its pair cross-reference point to each other, the coil to the other contact only.
+    assert_eq!(refs(&prj, wired), [second]);
+    assert_eq!(refs(&prj, second), [wired]);
+    assert_eq!(refs(&prj, coil), [other]);
+    // It is no function of its own: neither a contact of the device nor wired.
+    let idx = Index::build(&prj);
+    assert_eq!(idx.devices["-K1"].auxs.iter().map(|l| l.sym_id).collect::<Vec<_>>(), [wired, other]);
+    // Back to a function of its own.
+    placements::link(&mut prj, second, 0).unwrap();
+    assert_eq!(refs(&prj, coil), [wired, second, other]);
+}

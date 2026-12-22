@@ -307,8 +307,10 @@ pub struct Hopped {
 pub const HOPS: &[&str] = &["part", "device", "device_functions", "connection_points", "target", "device_parts", "function", "page", "project"];
 
 /// The properties a connection point has: its designation, its number (the position of its
-/// pin) and its kind (`PE`, `N` or `L` by its designation, empty for any other).
-pub const PIN_PROPERTIES: &[&str] = &["name", "number", "kind"];
+/// pin), its kind (`PE`, `N` or `L` by its designation, empty for any other), its stable id
+/// ([`SymbolInst::point_id`](crate::model::SymbolInst::point_id)) and its logic attributes
+/// ([`crate::points::ATTRIBUTES`]).
+pub const PIN_PROPERTIES: &[&str] = &["name", "number", "kind", "id"];
 
 /// What a part reference has besides the properties of its part: the quantity entered at it.
 pub const REFERENCE_PROPERTIES: &[&str] = &["quantity"];
@@ -316,7 +318,7 @@ pub const REFERENCE_PROPERTIES: &[&str] = &["quantity"];
 /// Whether `name` is read at the elements of the set `hop` themselves, where no definition of the schema stands for it.
 pub fn is_element_property(hop: &str, name: &str) -> bool {
     match hop {
-        "connection_points" => PIN_PROPERTIES.contains(&name),
+        "connection_points" => PIN_PROPERTIES.contains(&name) || crate::points::kind(name).is_some(),
         "device_parts" => REFERENCE_PROPERTIES.contains(&name),
         _ => false,
     }
@@ -484,6 +486,7 @@ pub fn pin_value(prj: &Project, symbol: u64, pin: usize, name: &str) -> Option<P
     match name {
         "name" => Some(PropValue::Text(designation)),
         "number" => Some(PropValue::Int(pin as i64 + 1)),
+        "id" => Some(PropValue::Int(i64::from(s.point_id(pin)))),
         "kind" => {
             let d = designation.trim().to_uppercase();
             let phase = d.strip_prefix('L').is_some_and(|rest| rest.chars().all(|c| c.is_ascii_digit() || c == '+' || c == '-'));
@@ -494,7 +497,14 @@ pub fn pin_value(prj: &Project, symbol: u64, pin: usize, name: &str) -> Option<P
                 _ => String::new(),
             }))
         }
-        _ => None,
+        _ => {
+            let text = s.point_value(&def, pin, name)?;
+            Some(match crate::points::kind(name) {
+                Some(crate::points::Kind::Count) => text.parse().map_or(PropValue::None, PropValue::Int),
+                Some(crate::points::Kind::Flag) => PropValue::Bool(text == "true"),
+                _ => PropValue::Text(text),
+            })
+        }
     }
 }
 
@@ -523,6 +533,9 @@ pub fn reference(prj: &Project, obj: &Object) -> String {
         Object::Cable(tag) => format!("cable:{tag}"),
         Object::Part(number) => format!("part:{number}"),
         Object::Connection(key) => format!("connection:{key}"),
+        Object::Wire(id) => format!("wire:{id}"),
+        Object::Issue(key) => format!("issue:{key}"),
+        Object::Comment(id) => format!("comment:{id}"),
         Object::Derived(kind, i) => format!("{}:{i}", kind.key()),
     }
 }

@@ -31,6 +31,9 @@ pub(in crate::app) enum Step {
     OpenDefaultLayers(DefaultLayers),
     /// An object replaced by a click, under the name of the click.
     Replace { page: usize, name: &'static str, before: Object, after: Object },
+    /// An object replaced by a suggestion of the dictionaries chosen under its text, the translations of `chosen` the
+    /// project dictionary has not yet going into it in the same step.
+    Suggestion { page: usize, before: Object, after: Object, chosen: openecraft_core::translation::Suggestion },
     /// A new layer with the next free name.
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
@@ -50,7 +53,7 @@ pub(in crate::app) enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
-    /// The placement scheme (name) placed again at the symbol with the id.
+    /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
     SaveScheme(u64, String),
@@ -66,6 +69,8 @@ pub(in crate::app) enum Step {
     RenameDevice(String, String),
     /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
     RegionValue { page: usize, id: u64, key: String, value: String },
+    /// The own value of a property of the symbol of that id (key, value; empty removes it).
+    SymbolValue(u64, String, String),
 }
 
 /// What a step gives back.
@@ -166,22 +171,11 @@ fn assignment(prj: &Project, page: usize, id: u64) -> Done {
 /// The interruption points at the rows of the page made incoming or outgoing in a chain, or with an empty `direction`
 /// taken from their arrows again, as one undo step.
 fn set_interruption_direction(session: &mut Session, page: usize, rows: &[(usize, u64)], direction: &str) -> Result<(), String> {
-    session.edit_typed(engine::Origin::Editor, "set_interruption_direction", |prj| {
-        symbol_ids(prj, page, rows)?;
-        let mut ops = Vec::new();
-        for &(i, _) in rows {
-            let before = prj.pages[page].symbols[i].clone();
-            let mut after = before.clone();
-            if direction.is_empty() {
-                after.values.remove(references::DIRECTION_PROPERTY);
-            } else {
-                after.values.insert(references::DIRECTION_PROPERTY.into(), direction.into());
-            }
-            if !same(&before, &after) {
-                ops.push(replace(prj, page, Object::Symbol(Box::new(before)), Object::Symbol(Box::new(after)))?);
-            }
+    edit_copy(session, "set_interruption_direction", |prj| {
+        for id in symbol_ids(prj, page, rows)? {
+            openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), references::DIRECTION_PROPERTY, direction);
         }
-        Ok(ops)
+        Ok(())
     })
 }
 
@@ -224,6 +218,17 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
         }
         Step::Replace { page, name, before, after } => {
             session.edit_typed(engine::Origin::Editor, name, |prj| Ok(vec![replace(prj, page, before, after)?]))?;
+            Ok(Done::Nothing)
+        }
+        Step::Suggestion { page, before, after, chosen } => {
+            session.edit_typed(engine::Origin::Editor, "take_translation_suggestion", |prj| {
+                let mut ops = vec![replace(prj, page, before, after)?];
+                let mut taken = prj.languages.clone();
+                if openecraft_core::translation::take(&mut taken, &chosen) > 0 {
+                    ops.push(TypedOp::set_field(FieldValue::languages(prj.languages.clone()), FieldValue::languages(taken)));
+                }
+                Ok(ops)
+            })?;
             Ok(Done::Nothing)
         }
         Step::AddLayer => {
@@ -340,11 +345,20 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             Ok(Done::Nothing)
         }
         Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),
+        Step::SymbolValue(id, key, value) => {
+            edit_copy(session, "set_property_value", |prj| {
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), &key, &value);
+                Ok(())
+            })?;
+            Ok(Done::Nothing)
+        }
     }
 }
 
 fn region_value(session: &mut Session, plugins: &Plugins, page: usize, id: u64, key: String, value: String) -> Result<Done, String> {
     check(&session.prj, page, id, |pg| pg.regions.as_slice(), |r| r.id)?;
+    // A quantity typed as a bare number is in the unit of its property; the command reads SI (#1211).
+    let value = openecraft_core::properties::valid_key(&session.prj, &key).map_or(value.clone(), |d| d.entry_text(&value, &d.unit));
     let args = json!({ "page": page_name(&session.prj, page)?, "id": id, "values": { (key): value } });
     run_named(session, plugins, "update_region", args)?;
     Ok(Done::Nothing)

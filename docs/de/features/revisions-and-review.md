@@ -1,6 +1,6 @@
 # Revisionen, Kommentierung und Änderungsmanagement
 
-Revisionen mit gesperrten Seiten und markierten Änderungen, der Genehmigungsablauf, Baselines mit Vergleichen und Zusammenführen, Kommentare und Redlining sowie Änderungsanträge.
+Revisionen mit gesperrten Seiten und markierten Änderungen, der Genehmigungsablauf, Zwischenstände mit Vergleichen und Zusammenführen, Kommentare und Redlining sowie Änderungsanträge.
 
 ## Revisionen
 
@@ -12,6 +12,34 @@ Kabeldefinitionen, T-Stücke, Regionen, Seiten und ihre Eigenschaften) werden au
 mit einem Revisionsdreieck markiert und in der *Revisionsübersicht* ausgewertet;
 geänderte Elemente nennen die geänderten Eigenschaften mit altem und neuem Wert
 (`Device tag: -K1 › -K2; Position`).
+
+Der Befehl `revision_changes` (Kommandozeile, MCP, die Registerkarte Plugins) listet die
+Änderungen seit einer beliebigen, über ihren Namen gewählten Revision oder einem Zwischenstand
+auf, nicht nur seit der letzten freigegebenen Revision: die geänderten Elemente jeder Seite und,
+für eine Revision, die das ganze Projekt hält (freigegeben von dieser oder einer späteren
+Version), und einen Zwischenstand die geänderten Geräte, Klemmleisten, Stecker, Kabel, Artikel
+und Einstellungen, verglichen mit diesem Projekt.
+
+Der Bereich *Revisionen* wählt, wie die Änderungen markiert werden: *Revisionsstil* wählt einen
+der Revisionsstile des Projekts (*Eingebauter Stil*: nur das Revisionsdreieck) und
+*Markierungen seit* die Revision, seit der die Änderungen markiert werden, aus der Liste der
+Revisionen (vorgegeben: *Letzte freigegebene Revision*). Die Seiten am Bildschirm, die
+Revisionsübersicht und jeder Export folgen der Wahl; der Befehl `set_revision_marking` setzt
+beides auf der Kommandozeile und in MCP. Ein Export kann die Änderungen anders markieren, ohne das
+Projekt zu ändern: Die Exporte PDF, SVG, HTML, DXF und DWG nehmen einen eigenen *Revisionsstil* und
+eigene *Markierungen seit* (Parameter `style` und `since`; vorgegeben *Wie im Projekt*).
+
+*Revisionsmarken* im selben Bereich legen das Aussehen des Dreiecks mit dem Revisionsindex fest:
+*Anzeigen* blendet es überall aus (auch wo der Revisionsstil eines setzt), *Eigene Farbe* gibt ihm
+eine eigene Farbe statt der der Markierungen des Stils und *Größe* seine Höhe (3,8 mm, wenn nicht
+geändert, 1,5 bis 20 mm); die Seiten, die Übersicht und die Exporte folgen, und
+`set_revision_marking` nimmt dasselbe als `marker`, `marker_color` und `marker_size`. Jede Zeile der
+Revisionsliste hat *Datum, Autor und Beschreibung bearbeiten*, das diese auch bei einer
+freigegebenen Revision korrigiert (ihr Index und die aufbewahrten Seiten bleiben), und *Revision
+löschen*, das nach einer Rückfrage einen Entwurf wie eine freigegebene Revision entfernt: die
+Seiten, die eine freigegebene aufbewahrt hat, gehen verloren, die Revision des Projekts geht auf
+die letzte verbliebene freigegebene zurück und die Änderungen werden seit ihr markiert. Die Befehle
+sind `edit_revision` und `delete_revision`.
 
 Eine Änderung, die freigegebene Seiten ändern würde (Umbenennen eines Geräts oder Kabels, einer
 Kennung der Struktur, eine Tabellenzelle, ein Symbol auf einer Seite, die Buchstabencodes), wird
@@ -34,22 +62,28 @@ Genehmigung freigegeben. Seiten, die nach dem Einreichen in irgendeiner Weise ge
 wurden, blockieren die Freigabe, bis die Revision erneut eingereicht wird (frühere
 Genehmigungen werden ungültig).
 
-## Baselines und Vergleichen / Zusammenführen
+## Zwischenstände und Vergleichen / Zusammenführen
 
-Eine Baseline speichert das gesamte Projekt (Seiten, Betriebsmittel,
-Artikel, Kabel, Schaltschrankaufbau, Einstellungen); die Freigabe einer Revision
-speichert automatisch eine. *Projektdaten › Vergleichen und Baselines…* vergleicht das Projekt mit einer Baseline, den Seiten einer
-Revision oder einer anderen Projektdatei: hinzugefügte / entfernte / geänderte Seiten
+Eine freigegebene Revision hält das gesamte Projekt, wie es bei ihrer Freigabe war (Seiten,
+Betriebsmittel, Artikel, Kabel, Schaltschrankaufbau, Einstellungen). Ein Zwischenstand hält es
+ebenso, ohne etwas freizugeben: Er steht bei den Revisionen, sperrt aber keine Seiten und
+bekommt keinen Revisionsindex. *Projektdaten › Vergleichen und Zwischenstände…* legt
+Zwischenstände an und löscht sie und vergleicht das Projekt mit einer Revision, einem
+Zwischenstand oder einer anderen Projektdatei: hinzugefügte / entfernte / geänderte Seiten
 (mit den geänderten Elementen), Betriebsmittel, Artikel, Potenziale, Kabel, Kabelbäume,
-Gehäuse, Klemmenleisten, Stecker, SPS-Karten und Abschnitte der Einstellungen.
-Ausgewählte Unterschiede werden übernommen.
+Gehäuse, Klemmenleisten, Stecker, SPS-Karten und Abschnitte der Einstellungen. Ausgewählte
+Unterschiede werden übernommen. Ein Projekt einer früheren Version wird beim Öffnen
+umgewandelt: Die Baseline, die eine Freigabe gespeichert hat, wird zum Projekt ihrer Revision,
+eine von Hand gespeicherte Baseline zu einem Zwischenstand. In der Kommandozeile und in MCP legt
+der Befehl `checkpoint` einen Zwischenstand an und entfernt ihn mit `discard`.
 
 Die Befehle `compare_projects` und `verify_incoming` (Kommandozeile, MCP, die Registerkarte
-Plugins) listen die Änderungen Objekt für Objekt nach der ID jedes Objekts: hinzugefügt,
+Plugins; der Parameter `revision` nennt eine Revision oder einen Zwischenstand, `baseline` ist
+sein früherer Name) listen die Änderungen Objekt für Objekt nach der ID jedes Objekts: hinzugefügt,
 entfernt, geändert und verschoben, mit jeder geänderten Eigenschaft und ihrem alten und
 neuen Wert; ein umbenanntes Betriebsmittel ist geändert, nicht entfernt und hinzugefügt.
-`verify_incoming` prüft ein eingehendes Projekt gegen eine Referenz (eine Baseline oder
-ein anderes Projekt), ohne eines der beiden zu ändern: seine Änderungen, die Datenprüfung,
+`verify_incoming` prüft ein eingehendes Projekt gegen eine Referenz (eine Revision, einen
+Zwischenstand oder ein anderes Projekt), ohne eines der beiden zu ändern: seine Änderungen, die Datenprüfung,
 die Prüfbefunde, die die Referenz nicht hat, und die verletzten Planungsregeln.
 
 ## Kommentierung: Kommentare und Redlining

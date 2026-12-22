@@ -161,13 +161,13 @@ The header (the first line) names each followed segment with the length of its w
 hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
 segment of the day, a session's segment that a second program's segment followed), and its later lines count as
 concurrent with the follower. A new segment follows the segments of its client with lines no other segment
-follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+follows. The order is rebuilt from that graph and the numbers (`journal_history::ordered`): one writer numbers all
 clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
 it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
 has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
 from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
 the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
-are left to 3.15 (`history::check` and `history::read` are there for it).
+are left to 3.15 (`journal_history::check` and `journal_history::read` are there for it).
 
 ### Other front ends
 
@@ -307,8 +307,56 @@ Amended with PR 5c after a second review: the server lets go of the folder it ho
 that folder is opened again (another project is read first) and hosts it again, or joins the program that took it,
 when an open or a save elsewhere fails, so that it never writes the files beside a host; every step is flushed to
 the journal before the tool answers, also without a guest (once per tool call; the editor still does not wait per
-edit). Kept as decided: a fold that keeps foreign files drops the run's changes to them, guests' steps included
-(their lines go to the history), as the editor host does; tools name a project folder, not a folder above it.
+edit). Amended with PR 5c after the merge with master: a fold that keeps foreign files makes the run's changes
+since the fold before, guests' steps included, again on the project it reads (`Session::read_foreign`); where both
+changed one value the files keep theirs and the answer counts it (the editor host still drops its changes to such
+a file and says so). Kept as decided: tools name a project folder, not a folder above it.
+Amended with PR 5c, **staged saves** (left for later by PR 5b): a fold or commit of a folder written under the
+lease of a share (`ProjectFolderStore::stage_under`, `Session::host_under_lease`; `lease::Held` shares the lease
+between the saves and the heartbeat) is staged in the fence `.save/<n>/` of its session (`fold::apply_staged`):
+the files go there as `w<i>`, the save journal is written there and renamed to `.save/fold.json` (with the session
+and the BLAKE3 hash of every file), the files are renamed into place from the fence, a file to remove is moved into
+the fence and removed there, and the journal moves back into the fence at the end, so every rename needs the fence.
+A host whose fence a new host moved to `.save/stale/` changes no file more and fails with `LeaseError::Lost`; a
+commit starts only while the last renewal is younger than half the lease, and the folds of the session renew it
+first when the heartbeat is due. A step a crash stopped is finished by its host at its next commit, or by the new
+host from `.save/stale/<n>/` with the files that hold the journal's hashes (`fold::recover_as`); a program without
+the lease leaves a step whose fence is still there to its host. **Decided: staging only under the lease.** The ADR
+names the lock of the operating system as the guard on a local disk and the lease as the only one on a share, and
+staging needs the session number of a lease (there is none under `.lock`) and costs a rename more per removed file
+and a journal moved twice; on a local disk the steps stay beside their places as in PR 2. Tests (in memory): a step
+staged and renamed into place, a host stalled in a save whose fence a takeover moved aside changes no file
+afterwards, a crash between two renames repaired by the host and by a new host, a staged file without its hash left
+out, a host whose renewal is older than half the lease starts no save, a commit after a takeover refused, the
+session's folds staged, renewed and refused after a takeover. Still left for later: claiming the lease when a
+folder lies on a share and the heartbeat of a host that does not edit (with the guests on a share, 5.11); a whole
+save (`ProjectFolder::save`) is checked against the lease but not staged.
+Amended after the review of PR 5c: a program that only reads (`fold::recover`, run by every load, peek and page
+read: a guest, a tool, a host that lost the lease) never finishes a staged step, also when its fence was moved
+aside; only a writer does (`fold::recover_as`), which names the files whose staged bytes lost their hash, and a
+commit counts them with the files another program changed (`Saved::foreign`) instead of leaving a half repaired step
+unreported. The daily backup, the `.gitignore` and `.gitattributes` and the manifest (a raised layout, a change of
+format) of a commit under a lease are files of its staged step, no longer written beside it after a check. A host
+removes the session files and the fences of the hosts before it after its first commit (`Held::clean_once`), never
+while a save journal waits and never a fence of its number or above, and nothing once it lost the lease. A takeover
+moves a fence that a stalled host still holds a file open in again after a growing wait. **Decided: the folders a
+staged step needs are still made before it**, outside the fence: making them through the fence needs a folder
+creation that never makes the fence again, which the file system interface lacks, and a host that lost the lease
+meanwhile leaves at most an empty folder (its renames find no source). Tests: a reader leaves a step of a fence
+moved aside, damaged staged files named, a commit under a lease writes only in the fence, the hosts before cleaned
+after the first commit, a lost host cleans nothing, a fence held open moved after the wait.
+Amended after the second review of PR 5c: the repair of a staged step needs the fence of the host that repairs, as
+a step of its own does: a file to remove and the journal are moved into its fence and removed there (a staged file
+renamed into place is gone from where a later host would look), so a host that lost the lease in the middle of a
+repair removes no file and no journal of the host after it. The takeover finishes the step the host before left
+(`lease::claim`) before the new host or anyone reads the files, so that its open replays the old host's journal
+over the files of the whole step and readers never keep seeing half of it; a file whose staged bytes lost their
+hash there is counted by the first save (`Held::take_damaged`). A commit that finishes a step of its own host sees
+the files the step put in place as they are now, so that its record of hashes names them. The journal of a staged
+step is `.save/staged.json`: a program before staged saves finishes `.save/fold.json` as a step beside its places
+and would remove the files of a staged step and its journal. Tests: a host stalled in a repair removes nothing of
+the next host, a staged journal never at `.save/fold.json`, a takeover finishes the step before the open, a commit
+that finishes its own step records its files.
 Amended with the dialog per property (after PR 5c, left for later by PR 3, 5b and 5c): a conflict keeps the op of the
 line beside the op that takes its value (`Conflict::line`), so `Conflict::values` gives the files' value and the
 journal's of the property (the values at the JSON paths that differ), also where no op can take it; the rows

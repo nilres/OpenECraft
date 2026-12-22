@@ -58,12 +58,11 @@ fn snapshots_are_shared_and_serialized_as_pages() {
 }
 
 #[test]
-fn releasing_without_workflow_stores_a_baseline() {
+fn releasing_without_workflow_keeps_the_project() {
     let mut prj = demo_project();
     create(&mut prj, "A", "2026-10-23", "anna", "", false);
     assert_eq!(status(&prj, 0), Status::Released);
-    assert_eq!(prj.baselines.len(), 1);
-    assert!(prj.baselines[0].name.contains('A'));
+    assert!(!prj.revisions[0].project.is_default());
     assert!(open_revision(&prj).is_none());
     // Files of older versions: revisions without state are released.
     let old: Revision = serde_json::from_str(r#"{"name": "X"}"#).unwrap();
@@ -111,7 +110,7 @@ fn approval_workflow() {
     assert_eq!(status(&prj, i), Status::Released);
     assert_eq!(prj.info.revision, "B");
     assert!(prj.pages.iter().all(|p| p.locked));
-    assert_eq!(prj.baselines.len(), 2);
+    assert!(prj.revisions.iter().all(|r| !r.project.is_default()));
     assert!(pending(&prj).is_empty());
     assert_eq!(next_name(&prj), "C");
 }
@@ -274,7 +273,7 @@ fn pages_locked_without_a_release_are_released_as_a_revision_first() {
     let id = prj.pages[0].id;
     assert_eq!(start_next(&mut prj, &[id], "2026-11-01", "T. Tester").unwrap(), "B");
     assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", State::Released), ("B", State::Draft)]);
-    assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("A", 1));
+    assert_eq!((prj.info.revision.as_str(), prj.revisions[0].project.is_default(), prj.revisions[1].project.is_default()), ("A", false, true));
     assert!(prj.revisions[0].pages.0.iter().all(|p| p.locked));
 }
 
@@ -408,7 +407,7 @@ fn regions_added_moved_and_removed_are_listed_one_by_one() {
 }
 
 /// Regression (plan 2.20 PR 4): the wire numbers of an older file move onto points in the
-/// pages of its revisions and baselines too, with the same IDs: nothing shows as changed,
+/// pages of its revisions and their projects too, with the same IDs: nothing shows as changed,
 /// and a revision in review still releases.
 #[test]
 fn wire_numbers_of_an_older_file_move_in_its_revisions_too() {
@@ -431,12 +430,12 @@ fn wire_numbers_of_an_older_file_move_in_its_revisions_too() {
     };
     number(&mut old["pages"]);
     old["revisions"].as_array_mut().unwrap().iter_mut().for_each(|r| number(&mut r["pages"]));
-    old["baselines"].as_array_mut().unwrap().iter_mut().for_each(|b| number(&mut b["project"]["pages"]));
+    number(&mut old["revisions"][0]["project"]["pages"]);
     assert_eq!(numbered, 4);
     let mut prj = Project::from_json(&old.to_string()).unwrap();
     assert_eq!(prj.pages[0].conn_defs.len(), 2);
     assert_eq!(prj.revisions[0].pages.0[0].conn_defs, prj.pages[0].conn_defs);
-    assert_eq!(prj.baselines[0].project.0.pages[0].conn_defs, prj.pages[0].conn_defs);
+    assert_eq!(prj.revisions[0].project.0.pages[0].conn_defs, prj.pages[0].conn_defs);
     assert!(pending(&prj).is_empty(), "{:?}", pending(&prj));
     release(&mut prj, 1, false).unwrap();
     // A number changed since is a change of its wire, which is the jump target.
@@ -498,4 +497,162 @@ fn the_binding_of_a_definition_point_is_no_change() {
     assert_ne!(prj.pages[i].conn_defs.last().unwrap().line, 0);
     assert!(compare(&old, &prj.pages).is_empty());
     release(&mut prj, 1, false).unwrap();
+}
+
+#[test]
+fn changes_since_an_older_revision_include_those_since_the_last() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    prj.pages[1].symbols[0].function_text = "since A".into();
+    create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    prj.pages[2].texts.push(crate::model::TextItem { id: 99_999, text: "since B".into(), ..Default::default() });
+    assert_eq!(by_name(&prj, "A"), Some(0));
+    assert_eq!(pending(&prj), pending_since(&prj, 1));
+    let since_b: Vec<(u64, u64)> = pending_since(&prj, 1).iter().flat_map(|pc| pc.changes.iter().map(|c| (pc.page_id, c.id))).collect();
+    let since_a: Vec<(u64, u64)> = pending_since(&prj, 0).iter().flat_map(|pc| pc.changes.iter().map(|c| (pc.page_id, c.id))).collect();
+    assert!(since_b.iter().all(|c| since_a.contains(c)), "{since_b:?} in {since_a:?}");
+    assert!(since_a.len() > since_b.len());
+    assert!(overview_since(&prj, 0).len() > overview(&prj).len());
+    assert!(pending_since(&prj, 9).is_empty());
+}
+
+#[test]
+fn a_release_keeps_the_whole_project() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    assert!(prj.baselines.is_empty());
+    let r = &prj.revisions[0];
+    assert_eq!(*crate::properties::pages_with_rows(&r.project.0), *r.pages.0);
+    assert!(r.project.0.revisions.is_empty() && r.project.0.info.revision == "A");
+}
+
+#[test]
+fn a_checkpoint_takes_no_index_and_locks_nothing() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    add_checkpoint(&mut prj, "Before rework", "2026-12-19", "ann", "").unwrap();
+    assert_eq!(status(&prj, 1), Status::Checkpoint);
+    assert!(prj.pages.iter().all(|p| !p.locked));
+    assert_eq!((next_name(&prj), open_revision(&prj), last_released_index(&prj)), ("B".to_string(), None, Some(0)));
+    assert!(add_checkpoint(&mut prj, "A", "", "", "").is_err() && add_checkpoint(&mut prj, " ", "", "", "").is_err());
+    // Changes since a checkpoint are listed like those since a revision; it can be discarded.
+    prj.pages[0].description = "changed".into();
+    assert!(!pending_since(&prj, 1).is_empty());
+    assert_eq!(crate::compare::kept_project(&prj, 1).unwrap().pages[0].description, prj.revisions[0].project.0.pages[0].description);
+    create(&mut prj, "B", "2026-12-20", "ann", "second", false);
+    assert_eq!((next_name(&prj), last_released_index(&prj)), ("C".to_string(), Some(2)));
+    discard(&mut prj, 1);
+    assert_eq!(prj.revisions.iter().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["A", "B"]);
+    // Without a revision a checkpoint leaves the first index to the first revision.
+    let mut fresh = demo_project();
+    add_checkpoint(&mut fresh, "Start", "", "", "").unwrap();
+    assert_eq!((next_name(&fresh), next_for_change(&fresh)), (first_name(&fresh), successor(&first_name(&fresh))));
+}
+
+#[test]
+fn the_changes_are_marked_since_the_chosen_revision_or_the_last_released_one() {
+    let mut prj = crate::sample::demo_project();
+    assert_eq!(marked_index(&prj), None);
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    assert_eq!(marked_index(&prj), Some(1));
+    prj.revision_marking.since = "A".into();
+    assert_eq!(marked_index(&prj), Some(0));
+    // A name no revision has: the last released one.
+    prj.revision_marking.since = "Q".into();
+    assert_eq!(marked_index(&prj), Some(1));
+}
+
+/// The demo with the numbering scheme of the revision index `elements`, named `AKS`, chosen.
+fn with_index_scheme(elements: Vec<crate::model::revision_index::Element>) -> Project {
+    use crate::model::revision_index::IndexScheme;
+    let mut prj = demo_project();
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements, ..IndexScheme::default() });
+    prj.sync_library_ids(&was);
+    set_index_scheme(&mut prj, "AKS").unwrap();
+    prj
+}
+
+fn aks() -> Project {
+    use crate::model::revision_index::Element;
+    with_index_scheme(vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }])
+}
+
+#[test]
+fn a_scheme_with_the_characters_a_k_s_suggests_a_k_s_aa_ak() {
+    let mut prj = aks();
+    let mut names = Vec::new();
+    for _ in 0..5 {
+        let name = next_name(&prj);
+        assert_eq!(breaks_sequence(&prj, &name), None, "the suggestion fits");
+        create(&mut prj, &name, "2026-12-20", "ann", "", false);
+        names.push(name);
+    }
+    assert_eq!(names, ["A", "K", "S", "AA", "AK"]);
+    // Without the scheme the project counts as before.
+    set_index_scheme(&mut prj, "").unwrap();
+    assert_eq!(next_name(&prj), "AL");
+    assert!(set_index_scheme(&mut prj, "Other").is_err());
+}
+
+#[test]
+fn a_typed_index_that_breaks_the_sequence_warns_once_and_restarts_the_counter() {
+    let mut prj = aks();
+    create(&mut prj, "A", "2026-12-20", "ann", "", false);
+    // S instead of K: a warning that names the expected index; once created, the count goes on from S.
+    assert_eq!(breaks_sequence(&prj, " S ").as_deref(), Some("K"));
+    create(&mut prj, "S", "2026-12-20", "ann", "", false);
+    assert_eq!(next_name(&prj), "AA");
+    assert_eq!(breaks_sequence(&prj, "AA"), None, "no second warning: the sequence goes on from S");
+    // An index the scheme does not write: the count goes on from the last one it does.
+    assert_eq!(breaks_sequence(&prj, "X1").as_deref(), Some("AA"));
+    create(&mut prj, "X1", "2026-12-20", "ann", "", false);
+    assert_eq!(next_name(&prj), "AA");
+    // A checkpoint takes no index.
+    add_checkpoint(&mut prj, "Before rework", "2026-12-21", "ann", "").unwrap();
+    assert_eq!(next_name(&prj), "AA");
+    // No warning without a scheme.
+    set_index_scheme(&mut prj, "").unwrap();
+    assert_eq!(breaks_sequence(&prj, "Q"), None);
+}
+
+#[test]
+fn the_first_index_and_the_one_for_a_change_follow_the_scheme() {
+    use crate::model::revision_index::Element;
+    let numbers = || with_index_scheme(vec![Element::Separator { text: "R".into() }, Element::Counter { characters: String::new(), width: 2, filler: String::new() }]);
+    let mut prj = numbers();
+    assert_eq!((next_name(&prj), next_for_change(&prj)), ("R01".to_string(), "R02".to_string()));
+    // The revision the project is at, when the scheme writes it.
+    prj.info.revision = "R00".into();
+    assert_eq!((next_name(&prj), next_for_change(&prj)), ("R00".to_string(), "R01".to_string()));
+    prj.info.revision = "B".into();
+    assert_eq!(next_name(&prj), "R01", "not written by the scheme");
+    // A scheme that cannot number is not chosen.
+    let mut broken = numbers();
+    broken.revision_marking.index_schemes[0].elements.pop();
+    assert!(set_index_scheme(&mut broken, "AKS").is_err());
+}
+
+/// #1362: a revision, released or not, can be corrected and deleted; deleting the released one
+/// gives the project the revision before it.
+#[test]
+fn revisions_are_edited_and_deleted_released_ones_too() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-10-20", "NS", "first release", false);
+    create(&mut prj, "B", "2026-11-02", "NS", "second", false);
+    prj.revision_marking.since = "B".into();
+    edit(&mut prj, 1, Some(" 2026-11-03 "), None, Some("Second release")).unwrap();
+    let b = &prj.revisions[1];
+    assert_eq!((b.date.as_str(), b.author.as_str(), b.description.as_str()), ("2026-11-03", "NS", "Second release"));
+    assert!(edit(&mut prj, 5, None, None, None).is_err());
+    assert_eq!(prj.info.revision, "B");
+    let deleted = delete(&mut prj, 1).unwrap();
+    assert_eq!(deleted.name, "B");
+    assert_eq!(prj.info.revision, "A", "the project is at the revision before again");
+    assert!(prj.revision_marking.since.is_empty(), "marks since a deleted revision are since the last released one");
+    assert_eq!(marked_index(&prj), Some(0));
+    delete(&mut prj, 0).unwrap();
+    assert!(prj.revisions.is_empty() && prj.info.revision.is_empty());
+    assert!(delete(&mut prj, 0).is_err());
 }

@@ -1,0 +1,149 @@
+{
+  "id": "c6bcc43f6dc9d654548ac2a8fd0f5c31",
+  "name": "Linear motor 3-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "motor3_linear",
+  "item": {
+    "name": "Linear motor 3-phase",
+    "key": "motor3_linear",
+    "library": "",
+    "letter": "M",
+    "class": "linear_motor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 3.757359, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 0},
+          "b": {"x": 12.242641, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 8},
+          "r": 6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 6.8},
+          "text": "M",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 10.4},
+          "text": "3~",
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1, "y": 15},
+          "b": {"x": 15, "y": 15},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 16, "y": 15},
+            {"x": 15, "y": 15.45},
+            {"x": 15, "y": 14.55}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": 15},
+            {"x": 1, "y": 14.55},
+            {"x": 1, "y": 15.45}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 8},
+          "b": {"x": 14, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "PE"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "U"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "V"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "W"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Motor3"
+  }
+}

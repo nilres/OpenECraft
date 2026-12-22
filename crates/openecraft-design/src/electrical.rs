@@ -6,7 +6,7 @@
 
 use crate::model::*;
 use crate::netlist::Netlist;
-use crate::parts::residual_release;
+use crate::functions::residual_release;
 use crate::potentials::PotentialKind;
 use crate::protection::Protection;
 use crate::sizing::{conductor_partner, fed_at_even, is_protective, on_line_side, passes_current, protected_nets, through_partner};
@@ -42,7 +42,7 @@ pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
         out.insert(n, phase.clone());
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if !passes_current(prj, s) && !is_protective(&s.sym) && conductor_partner(prj, s, p.pin).is_none() {
+            if !passes_current(prj, s) && !is_protective(prj, s) && conductor_partner(prj, s, p.pin).is_none() {
                 continue;
             }
             if let Some(&m) = through_partner(prj, s, p.pin).and_then(|j| nl.pin_net.get(&(s.id, j))) {
@@ -106,9 +106,8 @@ pub struct Feed {
 /// the property, `Rated residual current` of the tech data or a value in mA in the
 /// description of its parts.
 pub fn stated_residual_current(prj: &Project, tag: &str) -> Option<f32> {
-    let stored = crate::properties::stored(prj, &crate::properties::Object::Device(tag.into()), "device.residual_current");
-    if let Some(v) = stored.and_then(|v| v.replace(',', ".").trim().trim_end_matches("mA").trim().parse::<f32>().ok()) {
-        return Some(v);
+    if let Some(v) = crate::properties::number_in_unit(prj, &crate::properties::Object::Device(tag.into()), "device.residual_current") {
+        return Some(v as f32);
     }
     crate::sizing::device_parts(prj, tag).iter().find_map(|p| {
         let text = p.tech_value("Rated residual current").map(String::from).unwrap_or_else(|| p.description.clone());
@@ -132,7 +131,7 @@ fn gather(prj: &Project, nl: &Netlist) -> Vec<Feed> {
     let mut out: Vec<Feed> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
-            if !is_protective(&s.sym) || s.tag.is_empty() {
+            if !is_protective(prj, s) || s.tag.is_empty() {
                 continue;
             }
             let line: BTreeSet<usize> =
@@ -179,7 +178,7 @@ fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed]) {
         .iter()
         .filter(|p| prj.analysed(p))
         .flat_map(|p| p.symbols.iter())
-        .filter(|s| residual_release(&s.sym) && !s.tag.is_empty())
+        .filter(|s| residual_release(prj, s) && !s.tag.is_empty())
         .map(|s| s.tag.clone())
         .collect();
     tags.dedup();

@@ -51,7 +51,7 @@ pub struct Plan {
 
 /// What [`compress`] would remove, without changing the project.
 pub fn plan(prj: &Project, opts: &Opts) -> Plan {
-    // The pages of the revisions as a project of their own: what they use stays. Baselines hold a whole project of their own.
+    // The pages of the revisions as a project of their own: what they use stays. The projects the revisions keep are their own.
     let shown = Project { pages: prj.revisions.iter().flat_map(|r| r.pages.0.iter().cloned()).collect(), ..Default::default() };
     let mut p = Plan::default();
     if opts.parts {
@@ -134,6 +134,7 @@ pub fn compress(prj: &mut Project, opts: &Opts) -> Plan {
         prj.structures.remove_code(kind.key, id);
     }
     prj.languages.dictionary.retain(|line, _| !p.remove.translations.contains(line));
+    prj.languages.machine.retain(|line, _| !p.remove.translations.contains(line));
     for name in &p.remove.schemes {
         props::remove_scheme(prj, name);
     }

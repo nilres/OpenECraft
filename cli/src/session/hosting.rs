@@ -15,7 +15,8 @@
 //! would only make the next program wait for it ([`Session::hosts`]).
 
 use super::{join_host, step_txn, with_origin, Session};
-use openecraft_core::engine::{Op, Txn};
+use openecraft_core::engine::journal::Line;
+use openecraft_core::engine::{self, replay as replay_line, ClientId, Op, Txn};
 use openecraft_core::fsys::{self, Native};
 use openecraft_core::store::journal::{self, Journal};
 use openecraft_core::store::{fold, layout, local, replay, ProjectFolderStore, ProjectStore};
@@ -72,7 +73,8 @@ impl Session {
         }
         let Some(manifest) = self.path.clone().filter(|p| layout::is_manifest(p) && p.is_file()) else { return };
         let (Some(dir), Some(prj)) = (folder_of(&manifest), &self.project) else { return };
-        let Ok(journal) = Journal::open(fsys::native(), &dir, prj.client) else { return };
+        let Ok(mut journal) = Journal::open(fsys::native(), &dir, prj.client) else { return };
+        journal.set_author(&self.writer.author);
         let wake = self.wake.clone().unwrap_or_else(|| Arc::new(|| {}));
         match local::Host::start(fsys::native(), &dir, journal.client(), journal.session(), journal.seq(), "mcp", wake) {
             Ok(Some(host)) => {
@@ -216,6 +218,7 @@ impl Session {
         // Below the lines of another program that has the folder open: they are not in these files.
         let floor = journal::live_floor(&Native, &dir, Some((client, &session)));
         let seq = floor.map_or(h.journal.seq(), |first| h.journal.seq().min(first - 1));
+        let before = self.saved.clone();
         let done = self.write_folded(seq);
         let Some(h) = &mut self.hosting else { return done.map(|_| seq) };
         match done {
@@ -232,7 +235,7 @@ impl Session {
                 self.historied = self.last_step();
                 self.forget_parts_index();
                 if foreign > 0 {
-                    self.read_foreign(foreign);
+                    self.read_foreign(foreign, before);
                 }
                 Ok(seq)
             }
@@ -247,15 +250,18 @@ impl Session {
     }
 
     /// Files another program changed meanwhile (a hand edit, `fmt`, a checkout of git) were
-    /// kept by the fold, without the changes of this run to them: the project is read again
-    /// from the files, as a save does, so that it holds what they hold and the next fold
-    /// does not write over them; the guests read the files again too.
-    fn read_foreign(&mut self, foreign: usize) {
+    /// kept by the fold, without the changes made here to them: the project is read again
+    /// from the files, and what was changed here since `before` (the project of the last fold) is
+    /// made again on it as one step, which the next fold writes; where both changed one value the
+    /// files keep theirs. The guests read the files again too.
+    fn read_foreign(&mut self, foreign: usize, before: Option<Project>) {
         let Some(path) = self.path.clone() else { return };
         let loaded = match ProjectFolderStore::open(&path).and_then(|store| store.load()) {
             Ok(loaded) => loaded,
             Err(e) => return self.warnings.push(e),
         };
+        let mine = before.zip(self.project.as_ref()).map(|(before, now)| engine::diff(&before, now)).unwrap_or_default();
+        let mine = Txn::new(ClientId(0), self.origin, "foreign_files", 0, mine.into_iter().map(Op::Typed).collect());
         // The folder stays hosted: the project is replaced under it.
         let hosting = self.hosting.take();
         self.replace_tracked(loaded.project, Some(path), None);
@@ -267,7 +273,19 @@ impl Session {
             h.journaled = last;
             h.host.reset(h.journal.seq());
         }
-        self.warnings.push(tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and the project was read again with them; the changes made here to those files are not in them", foreign));
+        let mut report = replay_line::Report::default();
+        if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
+            let mut next = prj.clone();
+            replay_line::replay(&mut next, &Line::at(0, 0, "", &mine, 0), &mut report);
+            if report.changed() && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
+                *prj = next;
+            }
+        }
+        self.journal_steps();
+        self.warnings.push(tr_fmt!("Another program changed files of the project meanwhile ({}): the project was read again with them and the changes made here were made on it again", foreign));
+        if !report.conflicts.is_empty() {
+            self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", report.conflicts.len()));
+        }
     }
 
     /// Writes what the project has and the files lack, with `seq` as the last folded number;
@@ -315,7 +333,7 @@ impl Session {
     pub fn serve_clients(&mut self) -> bool {
         let Some(h) = &self.hosting else { return false };
         let mut changed = false;
-        for local::Incoming { request, reply } in h.host.poll() {
+        for local::Incoming { request, author, reply } in h.host.poll() {
             if !reply.take() {
                 continue;
             }
@@ -324,7 +342,7 @@ impl Session {
                     Ok(seq) => local::Answer::Folded { seq },
                     Err(why) => local::Answer::Refused(why),
                 },
-                local::Request::Apply(txn) => self.apply_for_client(txn),
+                local::Request::Apply(txn) => self.apply_for_client(txn, &author),
                 // Answered by the listener.
                 local::Request::Since { .. } => local::Answer::Refused(String::new()),
             };
@@ -335,8 +353,9 @@ impl Session {
     }
 
     /// Applies a transaction of another program as one step of the history, refused whole
-    /// when an op does not fit (a value this run changed meanwhile) or changes something protected.
-    fn apply_for_client(&mut self, txn: Txn) -> local::Answer {
+    /// when an op does not fit (a value this run changed meanwhile) or changes something protected; its
+    /// line names `author`.
+    fn apply_for_client(&mut self, txn: Txn, author: &str) -> local::Answer {
         let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return local::Answer::Refused(super::no_project()) };
         let mut next = h.committed().clone();
@@ -355,7 +374,13 @@ impl Session {
         }
         *prj = next;
         self.forget_parts_index();
+        if let Some(h) = self.hosting.as_mut().filter(|_| !author.is_empty()) {
+            h.journal.set_author(author);
+        }
         self.journal_steps();
+        if let Some(h) = &mut self.hosting {
+            h.journal.set_author(&self.writer.author);
+        }
         let Some(h) = &mut self.hosting else { return local::Answer::Applied { seq: 0 } };
         let seq = h.journal.seq();
         // A line the journal could not take or write reaches the disk with the files at once.

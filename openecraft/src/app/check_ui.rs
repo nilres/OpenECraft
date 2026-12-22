@@ -1,11 +1,9 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::natural_cmp;
-use openecraft_core::structure;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_api::params::text;
 use openecraft_core::checks;
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::issue::Severity;
 use openecraft_core::model::checks::Level;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::check_ui::*;
@@ -39,6 +37,9 @@ impl App {
         let (page_idx, selection_ids) = (self.session.page, self.editor.selection.clone());
         let can_scoped = self.session.can_check_scoped();
         let outdated = self.session.issues_outdated();
+        let (scheme_names, in_use) = schemes(&self.session.prj.check_settings);
+        let commands = commands_on(&self.plugins);
+        let mut use_scheme = None;
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             let st = &mut self.check_ui;
             ui.horizontal_wrapped(|ui| {
@@ -77,6 +78,22 @@ impl App {
                         scoped = Some(run(openecraft_api::RunScope::Project));
                     }
                 });
+                ui.add_enabled_ui(commands, |ui| {
+                    let shown = if in_use.is_empty() { tr("No check scheme").to_string() } else { in_use.clone() };
+                    egui::ComboBox::from_id_salt("check_scheme").selected_text(shown).show_ui(ui, |ui| {
+                        if ui.selectable_label(in_use.is_empty(), tr("No check scheme")).clicked() && !in_use.is_empty() {
+                            use_scheme = Some(String::new());
+                        }
+                        for name in &scheme_names {
+                            if ui.selectable_label(*name == in_use, name.as_str()).clicked() && *name != in_use {
+                                use_scheme = Some(name.clone());
+                            }
+                        }
+                    });
+                })
+                .response
+                .on_hover_text(tr("The check scheme the project uses: which checks run, the level and the category of their messages"))
+                .on_disabled_hover_text(plugin_off());
                 settings = icons::button(ui, Icon::Settings, tr("Check settings: checks, message levels, accepted messages")).clicked();
                 export = ui.add_enabled_ui(!outdated, |ui| icons::button(ui, Icon::Download, tr("Export the messages as CSV"))).inner.on_disabled_hover_text(tr("The messages are those of an earlier state: check the project again before exporting them")).clicked();
             });
@@ -92,53 +109,26 @@ impl App {
         if settings {
             self.check_ui.show_settings = true;
         }
+        if let Some(name) = use_scheme {
+            self.check_edit(ui.ctx(), Step::UseScheme(name));
+        }
         if export {
             let csv = checks::issues_csv(&self.session.prj, &issues);
             self.export(ui.ctx(), "check.csv".into(), ("CSV", "csv"), csv);
         }
-        let st = &self.check_ui;
+        let mut reason = std::mem::take(&mut self.check_ui.reason);
         let page = self.session.page;
-        let filter = st.filter.to_lowercase();
-        let titles: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+        let sort = self.check_ui.sort;
+        if !self.check_ui.is_current(&self.session) {
+            // The messages follow in the next frame (`CheckUi::update`).
+            ui.ctx().request_repaint();
+        }
+        let groups = self.check_ui.shown(page);
         let prj = &self.session.prj;
-        // Row: issue, page name, object (tag of the symbol), check title.
-        let mut rows: Vec<(&Issue, String, String, String)> = issues
-            .iter()
-            .filter(|i| match i.severity {
-                Severity::Error => st.errors,
-                Severity::Warning => st.warnings,
-                Severity::Info => st.notes,
-            })
-            .filter(|i| st.accepted || !i.accepted)
-            .filter(|i| !st.current_page || i.target.is_some_and(|t| t.0 == page))
-            .map(|i| {
-                let (pg, obj) = match i.target {
-                    Some((p, id)) => {
-                        let name = prj.pages.get(p).map(structure::page_full_name).unwrap_or_default();
-                        let obj = prj.pages.get(p).and_then(|pg| pg.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone()).unwrap_or_default();
-                        (name, obj)
-                    }
-                    None => (String::new(), String::new()),
-                };
-                // The title of the check that found it; its internal code is shown on hover.
-                let check = titles.iter().find(|t| t.0 == i.check).map_or(i.check.clone(), |t| t.1.clone());
-                let check = if check.is_empty() { i.code() } else { check };
-                (i, pg, obj, check)
-            })
-            .filter(|(i, pg, obj, check)| filter.is_empty() || [i.message().to_lowercase(), i.code(), pg.to_lowercase(), obj.to_lowercase(), check.to_lowercase()].iter().any(|t| t.contains(&filter)))
-            .collect();
-        let sort = st.sort;
-        rows.sort_by(|a, b| {
-            let o = match sort.0 {
-                1 | 5 => a.3.cmp(&b.3).then_with(|| a.0.code().cmp(&b.0.code())),
-                2 => a.0.message().cmp(&b.0.message()),
-                3 => natural_cmp(&a.1, &b.1),
-                4 => natural_cmp(&a.2, &b.2),
-                _ => (a.0.severity as u8).cmp(&(b.0.severity as u8)),
-            };
-            if sort.1 { o.reverse() } else { o }
-        });
         let on = commands_on(&self.plugins);
+        let explanations: std::collections::HashMap<&str, &str> = self.plugins.checks().filter_map(|c| Some((c.name.as_str(), text(c.explanation.as_ref()?)))).collect();
+        let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| self.plugins.command(c).is_some()).collect();
+        let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
         let mut action = None;
         let mut sort_by = None;
         egui::ScrollArea::both().id_salt("messages").auto_shrink([false, false]).show(ui, |ui| {
@@ -150,73 +140,104 @@ impl App {
                     }
                 }
                 ui.end_row();
-                for (issue, pg, obj, check) in &rows {
-                    let (icon, color) = match issue.severity {
-                        Severity::Error => (Icon::Error, colors.error),
-                        Severity::Warning => (Icon::Warning, colors.warning),
-                        Severity::Info => (Icon::Info, ui.visuals().weak_text_color()),
-                    };
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 16.0), egui::Sense::hover());
-                    icons::paint(ui.painter(), rect, if issue.accepted { Icon::Check } else { icon }, color);
-                    ui.label(check.as_str()).on_hover_text(tr_fmt!("Code: {}", issue.code()));
-                    let msg = if issue.accepted { RichText::new(issue.message()).weak() } else { RichText::new(issue.message()) };
-                    let r = ui.add(egui::Label::new(msg).sense(egui::Sense::click()));
-                    ui.label(pg);
-                    ui.monospace(obj);
-                    ui.end_row();
-                    // The full text too: the column may be narrower than the message.
-                    let layout = issue.target.is_none() && issue.check == "panel_layout";
-                    let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
-                    let r = r.on_hover_text(format!("{}\n\n{}", issue.message(), how));
-                    if r.clicked() {
-                        if let Some((pg, id)) = issue.target {
-                            action = Some(Action::Jump(pg, id));
-                        } else if layout {
-                            action = Some(Action::ShowLayout);
-                        }
+                for (category, rows) in &groups {
+                    if headings {
+                        ui.label(String::new());
+                        let title = if category.is_empty() { tr("No category").to_string() } else { category.to_string() };
+                        ui.label(RichText::new(tr_fmt!("{} ({})", title, rows.len())).strong());
+                        ui.end_row();
                     }
-                    r.context_menu(|ui| {
-                        if issue.target.is_some() && ui.button(tr("Show")).clicked() {
+                    for m in rows {
+                        let (issue, pg, obj, check) = (&m.issue, &m.page, &m.object, &m.check);
+                        let (icon, color) = match issue.severity {
+                            Severity::Error => (Icon::Error, colors.error),
+                            Severity::Warning => (Icon::Warning, colors.warning),
+                            Severity::Info => (Icon::Info, ui.visuals().weak_text_color()),
+                        };
+                        let (rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 16.0), egui::Sense::hover());
+                        icons::paint(ui.painter(), rect, if issue.accepted { Icon::Check } else { icon }, color);
+                        ui.label(check.as_str()).on_hover_text(tr_fmt!("Code: {}", issue.code()));
+                        let msg = if issue.accepted { RichText::new(issue.message()).weak() } else { RichText::new(issue.message()) };
+                        let r = ui.add(egui::Label::new(msg).sense(egui::Sense::click()));
+                        ui.label(pg);
+                        ui.monospace(obj);
+                        ui.end_row();
+                        // The full text too: the column may be narrower than the message.
+                        let layout = issue.target.is_none() && issue.check == "panel_layout";
+                        let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
+                        let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
+                        let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
+                        let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
+                        if r.clicked() {
                             if let Some((pg, id)) = issue.target {
                                 action = Some(Action::Jump(pg, id));
+                            } else if layout {
+                                action = Some(Action::ShowLayout);
                             }
-                            ui.close();
                         }
-                        let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
-                        if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {
-                            action = Some(Action::Accept((*issue).clone(), !issue.accepted));
-                            ui.close();
-                        }
-                        ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Level of this kind of message"), |ui| {
-                            for l in [Level::Error, Level::Warning, Level::Info, Level::Off] {
-                                if ui.button(level_title(l)).clicked() {
-                                    action = Some(Action::Edit(Step::Level(issue.code(), Some(l))));
+                        r.context_menu(|ui| {
+                            if issue.target.is_some() && ui.button(tr("Show")).clicked() {
+                                if let Some((pg, id)) = issue.target {
+                                    action = Some(Action::Jump(pg, id));
+                                }
+                                ui.close();
+                            }
+                            if let Some(fix) = issue.fix.as_ref().filter(|_| !issue.accepted) {
+                                let known = fixes.contains(fix.command.as_str());
+                                let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
+                                if fix_btn.clicked() {
+                                    action = Some(Action::Edit(Step::Fix(fix.command.clone(), fix.args.clone())));
                                     ui.close();
                                 }
                             }
-                            if ui.button(tr("As defined by the check")).clicked() {
-                                action = Some(Action::Edit(Step::Level(issue.code(), None)));
+                            let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
+                            if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {
+                                action = Some(Action::Accept((*issue).clone(), !issue.accepted, String::new()));
                                 ui.close();
                             }
-                        }))
-                        .response
-                        .on_disabled_hover_text(plugin_off());
-                        if !issue.check.is_empty() && ui.add_enabled(on, egui::Button::new(tr_fmt!("Switch off the check \"{}\"", check))).on_disabled_hover_text(plugin_off()).clicked() {
-                            action = Some(Action::Edit(Step::Check(issue.check.clone(), false)));
-                            ui.close();
-                        }
-                        ui.separator();
-                        if icons::text_button(ui, Icon::Assistant, tr("Ask the AI assistant")).clicked() {
-                            action = Some(Action::Ask((*issue).clone()));
-                            ui.close();
-                        }
-                    });
+                            if !issue.accepted {
+                                ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Accept with a reason"), |ui| {
+                                    ui.add(egui::TextEdit::singleline(&mut reason).hint_text(tr("Why the message is accepted")).desired_width(240.0));
+                                    if ui.add_enabled(!reason.trim().is_empty(), egui::Button::new(tr("Accept as checked"))).clicked() {
+                                        action = Some(Action::Accept((*issue).clone(), true, reason.trim().to_string()));
+                                        ui.close();
+                                    }
+                                }))
+                                .response
+                                .on_disabled_hover_text(plugin_off());
+                            }
+                            ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Level of this kind of message"), |ui| {
+                                for l in [Level::Error, Level::Warning, Level::Info, Level::Off] {
+                                    if ui.button(level_title(l)).clicked() {
+                                        action = Some(Action::Edit(Step::Level(issue.code(), Some(l))));
+                                        ui.close();
+                                    }
+                                }
+                                if ui.button(tr("As defined by the check")).clicked() {
+                                    action = Some(Action::Edit(Step::Level(issue.code(), None)));
+                                    ui.close();
+                                }
+                            }))
+                            .response
+                            .on_disabled_hover_text(plugin_off());
+                            if !issue.check.is_empty() && ui.add_enabled(on, egui::Button::new(tr_fmt!("Switch off the check \"{}\"", check))).on_disabled_hover_text(plugin_off()).clicked() {
+                                action = Some(Action::Edit(Step::Check(issue.check.clone(), false)));
+                                ui.close();
+                            }
+                            ui.separator();
+                            if icons::text_button(ui, Icon::Assistant, tr("Ask the AI assistant")).clicked() {
+                                action = Some(Action::Ask((*issue).clone()));
+                                ui.close();
+                            }
+                        });
+                    }
                 }
             });
-            if rows.is_empty() {
+            if groups.is_empty() {
                 ui.label(tr("✔ No problems found."));
             }
         });
+        self.check_ui.reason = std::mem::take(&mut reason);
         if let Some(c) = sort_by {
             let st = &mut self.check_ui;
             st.sort = if st.sort.0 == c { (c, !st.sort.1) } else { (c, false) };
@@ -225,9 +246,10 @@ impl App {
             Some(Action::Jump(pg, id)) => self.goto(pg, id),
             Some(Action::ShowLayout) => self.show_pane(crate::dock::Pane::LayoutView),
             Some(Action::Edit(step)) => self.check_edit(ui.ctx(), step),
-            Some(Action::Accept(issue, on)) => {
-                let step = Step::Accept { issue, on, user: self.user_name(), date: self.today() };
+            Some(Action::Accept(issue, on, note)) => {
+                let step = Step::Accept { issue, on, note, user: self.user_name(), date: self.today() };
                 self.check_edit(ui.ctx(), step);
+                self.check_ui.reason.clear();
             }
             Some(Action::Ask(issue)) => self.ask_about_issue(&issue),
             None => {}
@@ -242,7 +264,7 @@ impl App {
 
     pub(super) fn check_settings_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+        let checks: Vec<(String, String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string(), c.explanation.as_ref().map_or_else(|| c.name.clone(), |t| format!("{}\n\n{}", c.name, text(t))))).collect();
         // Unknown while the issues shown are not those of the project as it is.
         let (known, stale) = self.session.stale_accepted().map_or((false, Vec::new()), |s| (true, s));
         let (mut export, mut import) = (false, false);
@@ -263,9 +285,9 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr("Checks")).strong()).default_open(true).show(ui, |ui| {
                     egui::ScrollArea::vertical().id_salt("checks").max_height(240.0).show(ui, |ui| {
-                        for (name, title) in &checks {
+                        for (name, title, hover) in &checks {
                             let mut on = !disabled.contains(name);
-                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(name).on_disabled_hover_text(plugin_off()).changed() {
+                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(hover).on_disabled_hover_text(plugin_off()).changed() {
                                 step = Some(Step::Check(name.clone(), on));
                             }
                         }
@@ -294,6 +316,11 @@ impl App {
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr_fmt!("Accepted messages ({})", s.accepted.len())).strong()).show(ui, |ui| {
+                    let mut reopen = s.reopen_changed;
+                    let hint = tr("Off: a message stays accepted while its check finds it about the same objects, also after a rename");
+                    if ui.add_enabled(commands, egui::Checkbox::new(&mut reopen, tr("Show accepted messages again when their text changes"))).on_hover_text(hint).on_disabled_hover_text(plugin_off()).changed() {
+                        step = Some(Step::ReopenChanged(reopen));
+                    }
                     let mut remove = None;
                     egui::ScrollArea::vertical().id_salt("accepted").max_height(220.0).show(ui, |ui| {
                         for (i, a) in s.accepted.iter_mut().enumerate() {

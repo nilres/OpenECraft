@@ -138,6 +138,7 @@ pub enum Cmd {
     Increment,
     GridUnits,
     KeyboardCursor,
+    TextMode,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -270,12 +271,17 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     EditSymbol,
+    ReplaceSymbol,
+    BulkReplaceSymbols,
+    CopySymbolToProject,
     Forms,
     LibraryItems,
     SyncLibrary,
+    CheckLibraryFiles,
     ReportBlocks,
     ReportDesigner,
     PartsManagement,
+    PartsFolders,
     DataPortal,
     ProjectServer,
     Vault,
@@ -437,6 +443,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::ExportWorkspaces,
     Cmd::ProjectManagement,
     Cmd::PartsManagement,
+    Cmd::PartsFolders,
     Cmd::DataPortal,
     Cmd::ProjectServer,
     Cmd::Vault,
@@ -471,6 +478,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
         cmd,
         Cmd::Cut
             | Cmd::Paste
+            | Cmd::ReplaceSymbol
+            | Cmd::CopySymbolToProject
             | Cmd::Delete
             | Cmd::Rotate
             | Cmd::Mirror
@@ -487,6 +496,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::PathFunctionText
             | Cmd::WireTool
             | Cmd::TextTool
+            | Cmd::TextMode
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
@@ -619,7 +629,7 @@ pub static ALL: &[Def] = &[
     d(C::SaveAsSplit, "save_as_split", tr_const!("Save as split project…"), I::SaveAs)
         .tip(tr_const!("A folder with one small file per page, device and part instead of one project file, for version control such as git")),
     d(C::SaveAsProjectTemplate, "save_as_project_template", tr_const!("Save as project template…"), I::Template)
-        .tip(tr_const!("Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
+        .tip(tr_const!("Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
     d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
@@ -649,7 +659,7 @@ pub static ALL: &[Def] = &[
     d(C::ImportMacros, "import_macros", tr_const!("Import macros…"), I::Macro),
     d(C::ImportSymbols, "import_symbols", tr_const!("Import symbol library…"), I::Symbol),
     d(C::ImportPageTemplates, "import_page_templates", tr_const!("Import page templates…"), I::Template),
-    d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the pages for printing in the browser with its print dialog")),
+    d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the print dialog of the system with the pages; in the browser, the browser's")),
     d(C::PrintPage, "print_page", tr_const!("Print current page…"), I::Print),
     d(C::ProjectProperties, "project_properties", tr_const!("Project properties…"), I::Info),
     d(C::ProjectMaintenance, "project_maintenance", tr_const!("Project maintenance…"), I::Settings)
@@ -783,6 +793,10 @@ pub static ALL: &[Def] = &[
         .toggle()
         .keys("F9")
         .tip(tr_const!("A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it")),
+    d(C::TextMode, "text_mode", tr_const!("Text mode"), I::Text)
+        .toggle()
+        .keys("Shift+T")
+        .tip(tr_const!("Switches text mode on or off: every text of the selected symbol or wire, and then of the one clicked, is shown with a frame, empty ones too; drag a text to move it, turn it by its handle, make its box narrower or wider by its side grips and format it in the bar below it. Text mode stays on until Esc or this command ends it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),
@@ -951,9 +965,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::FieldWiring)
         .tip(tr_const!("Plant layout, route network, field cable planning, equipotential bonding and cable accessories")),
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
-    d(C::Compare, "compare", tr_const!("Compare and baselines"), I::Compare)
+    d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
-        .tip(tr_const!("Compare with a baseline, a revision or another project file and take differences over")),
+        .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
     d(C::Preplanning, "preplanning", tr_const!("Pre-planning"), I::Preplanning)
         .tool(ToolPane::Preplanning)
@@ -988,15 +1002,26 @@ pub static ALL: &[Def] = &[
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::EditSymbol, "edit_symbol", tr_const!("Edit symbol"), I::SymbolEditor)
         .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
+    d(C::ReplaceSymbol, "replace_symbol", tr_const!("Replace symbol…"), I::ReplaceSymbol)
+        .tip(tr_const!("Draws the selected symbols with another symbol: their data stay and their wires follow the connection points")),
+    d(C::BulkReplaceSymbols, "bulk_replace_symbols", tr_const!("Bulk replace symbols"), I::ReplaceSymbol)
+        .tool(ToolPane::BulkReplace)
+        .tip(tr_const!("Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages")),
+    d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
+        .tip(tr_const!("Copies the built-in symbol of the selection into the symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
         .tool(ToolPane::LibraryItems)
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
-        .tip(tr_const!("Synchronizes the library items of the project from another project folder by their hashes and histories: newer items are taken, older ones kept (desktop only)")),
+        .tip(tr_const!("Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)")),
+    d(C::CheckLibraryFiles, "check_library_files", tr_const!("Check library files"), I::Check)
+        .tip(tr_const!("Reads every library file of the project folder and applies those another program changed, added or removed as one undo step; the editor also looks every 2 seconds, this check finds every change (desktop only)")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
+    d(C::PartsFolders, "parts_folders", tr_const!("Parts folders…"), I::Database)
+        .tip(tr_const!("The parts folders the parts database is kept in: switch, add a folder, start a new database")),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)
         .tip(tr_const!("Search the parts server by catalog, product group and technical data, add parts and check the database for updates")),

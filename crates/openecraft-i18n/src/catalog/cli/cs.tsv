@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Zkopíruje projekty do složky, celý projekt nebo jeho část (scope); bez files se zkopíruje otevřený projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Vytvoří nový projekt (volitelně ukázkový projekt) a uloží jej, je-li zadána cesta
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Vytvoří nebo změní katalog na serveru artiklů (ID, název, výrobce, verze, popis)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
 Creates or changes a user of the parts server (administrators only)	Vytvoří nebo změní uživatele serveru artiklů (pouze správci)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Vytvoří nebo nahradí artikl na serveru artiklů (stejný JSON jako parts_get; chybějící pole jsou prázdná)
-Creates or replaces a report scheme	Vytvoří nebo nahradí schéma výkazu
 DWG file	Soubor DWG
 DXF file	Soubor DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro nebo Other (výchozí: podle názvu souboru)
@@ -104,12 +102,9 @@ Folder id (default root)	ID složky (výchozí root)
 Folder the copies go into	Složka, do které jdou kopie
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funkce (=) vytvořených stránek
 Further parameters of the export as name=value, separated by commas	Další parametry exportu jako název=hodnota, oddělené čárkami
 GSDML or ESI file	Soubor GSDML nebo ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Vygeneruje stránku schématu pro každý plánovaný přístroj, který má makro stránky a ještě není ve schématu
-Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
 Git revision of the other side (default: the upstream branch of the current one)	Revize gitu druhé strany (výchozí: upstream větev té aktuální)
 Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho so
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce ze souboru EULUMDAT (.ldt) nebo IES (.ies); výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Přiřadí pozemku meteorologický rok ze souboru počasí (EPW) pro denní světlo místností za rok (calculate_daylight_year); vrátí denní světlo pozemku jako set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Předá pracovní prostor ze souboru pracovních prostorů editoru tohoto počítače, který jej otevře při příštím spuštění a ponechá jako uložený pracovní prostor
 History entries kept per part (default: the setting of the server)	Počet záznamů historie na artikl (výchozí: nastavení serveru)
 Id of a file (file_id of vault_browse) that gets a new version	ID souboru (file_id z vault_browse), který dostane novou verzi
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentáře, které kontrolor vytvořil v exportu PDF projektu (poznámky, textová pole, zvýraznění, tvary, odpovědi), do vrstvy komentářů; dříve importované komentáře se přeskočí
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Vloží makro ze souboru knihovny maker: makro okna na stránku jako rámeček makra, makro stránky jako novou stránku za ní
 Inserts an edited subproject: its pages replace the pages taken out	Vloží upravený podprojekt: jeho stránky nahradí vyčleněné stránky
-Invalid form: {}	Neplatný formulář: {}
 Keep the file checked out after the check-in	Ponechat soubor po vrácení se změnami rezervovaný
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Druh serveru: OpenECraft (server artiklů) nebo Eplan (EPLAN Data Portal: pouze vyhledávání a čtení, token je osobní přístupový token účtu EPLAN)
 LDT or IES file	Soubor LDT nebo IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Načtené pluginy (vestavěné a ze složek pluginů z --plugins / OPENECRAFT_PLUGINS) s jejich příkazy, kontrolami, výkazy a exporty; povolí nebo zakáže jeden pro tuto relaci
 Local file to put into the vault	Místní soubor k uložení do trezoru Vault
 Local groups of the user, separated by commas	Místní skupiny uživatele, oddělené čárkami
-Location (+) of the generated pages	Umístění (+) vytvořených stránek
 Macro library file (JSON, exported by the editor)	Soubor knihovny maker (JSON, exportovaný editorem)
 Macro library file (JSON; created if missing)	Soubor knihovny maker (JSON; vytvoří se, pokud chybí)
 Macro {} is a page macro	Makro {} je makro stránky
@@ -171,19 +163,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Název importéru (výchozí: vybrán podle přípony)
 Name of the knowledge vault (default Vault)	Název trezoru (výchozí Vault)
 Name of the pane	Název panelu
+Name of the project on the project server	Název projektu na projektovém serveru
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Název systému, který se má zvolit; none = písmena symbolů, bez kontroly
 Name of the template (default: its template name, otherwise the project name)	Název šablony (výchozí: její název šablony, jinak název projektu)
 Name of the workspace	Název pracovního prostoru
 Names of the workspaces, separated by commas (default: all)	Názvy pracovních prostorů oddělené čárkami (výchozí: všechny)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nové účty čekají na schválení správcem (true), nebo se přihlásí hned (false)
 New file name (save as)	Nový název souboru (uložit jako)
-New pages for every value of the group column (default true)	Nové stránky pro každou hodnotu sloupce seskupení (výchozí true)
-New part number	Nové číslo artiklu
-New report block {} needs a kind	Nový blok výkazů {} vyžaduje druh výkazu (kind)
 No grant of {} found	Nenalezeno žádné přidělení pro {}
 No importer named {} (importers: {})	Žádný importér s názvem {} (importéry: {})
 No importer reads {} (importers: {})	Žádný importér nečte {} (importéry: {})
 No profile named {}	Žádný profil s názvem {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Není zvolen projektový server: zadejte jej pomocí --project-server nebo OPENECRAFT_PROJECT_SERVER
 No role {} defined	Není definována žádná role {}
 No simulation is running: simulation_step starts one	Žádná simulace neběží: simulation_step ji spustí
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žádná složka šablon: zadejte --templates <složka> nebo nastavte OPENECRAFT_TEMPLATES
@@ -197,7 +188,6 @@ Number of hits to skip	Počet výsledků, které se mají přeskočit
 Only show the changes, write nothing	Pouze zobrazit změny, nic nezapisovat
 Only the pages of this report block; default all report pages	Jen stránky tohoto bloku výkazů; výchozí všechny stránky výkazů
 Only the projects that match these search terms	Pouze projekty odpovídající těmto hledaným výrazům
-Only this block	Jen tento blok
 Only this device	Pouze tento přístroj
 Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
 Only those whose file changed since it was read (default: false)	Pouze ty, jejichž soubor se změnil od načtení (výchozí: false)
@@ -206,6 +196,7 @@ Open it with upgrade and save it, or convert it with convert_project	Otevřete j
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Otevře projektový soubor nebo archiv (ve starším formátu souboru se uloží jen s upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otevře projektový soubor nebo archiv z trezoru Vault; vault_upload bez cíle vrátí jeho novou verzi se změnami
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Otevře projekt z projektového serveru (--project-server, OPENECRAFT_PROJECT_SERVER) s právy, která k němu server dává; změny se neposílají zpět, save_project s cestou zapíše kopii
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otevře soubor projektu jiného programu, např. Elektroplanung (.epr), jako nový projekt; nemá soubor, dokud save_project nedostane cestu
 Order: Number, Manufacturer, Description, Price or Modified	Pořadí: Number, Manufacturer, Description, Price nebo Modified
 Output file	Výstupní soubor
@@ -263,9 +254,6 @@ Replace the project parts by their newer server versions	Nahradit artikly projek
 Replacement text	Náhradní text
 Replaces the content of the macro boxes whose macro changed in a macro library file	Nahradí obsah rámečků maker, jejichž makro se změnilo v souboru knihovny maker
 Replaces the pages generated before by the page macros of the rules whose condition holds	Nahradí dříve vytvořené stránky makry stránek z pravidel, jejichž podmínka je splněna
-Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
-Report the scheme belongs to	Výkaz, ke kterému schéma patří
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
 Return all part data instead of a summary	Vrátit všechna data artiklu místo souhrnu
 Revision of the change; returns the part as it was	Revize změny; vrátí artikl v tomto stavu
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Práva oddělená čárkami: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +305,19 @@ Text to search for	Hledaný text
 The catalog needs a name	Katalog potřebuje název
 The open project has unsaved changes: save it first or pass discard	Otevřený projekt obsahuje neuložené změny: nejprve jej uložte nebo zadejte discard
 The part number must not be empty	Číslo artiklu nesmí být prázdné
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Díly jsou určeny pro sdílené díly OpenECraft: každý potřebuje svou licenci
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
+The project server has no project {} for this user	Projektový server nemá pro tohoto uživatele projekt {}
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozitář je mělký, takže odeslané objekty nelze rozpoznat: nejprve stáhněte jeho historii (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabulka, kterou panel pluginu zobrazuje z otevřeného projektu (panely: plugins)
 The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 This computer keeps no record of its working copies	Tento počítač nevede záznam svých pracovních kopií
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tento projekt pochází z doby, kdy velikosti textů ještě nebyly výšky velkých písmen (ISO 3098): jeho texty se tisknou asi o 11 % větší. upgrade_text_heights --mode scale zachová jejich tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Zkrátí historii všech artiklů na serveru artiklů, odstraní již nepoužívané soubory a zkomprimuje databázi (jen správci)
 Unknown command: {}. Run openecraft-cli help for a list.	Neznámý příkaz: {}. Seznam zobrazí openecraft-cli help.
 Unknown example {}: see list_examples	Neznámý příklad {}: viz list_examples
@@ -334,6 +325,7 @@ Unknown format {}: give oec, oecp or oecz	Neznámý formát {}: zadejte oec, oec
 Unknown letter code scheme: {}	Neznámý systém písmenných kódů: {}
 Unknown pane: {}	Neznámý panel: {}
 Unknown plugin: {}	Neznámý plugin: {}
+Unknown role: {}	Neznámá role: {}
 Unknown structure template: {}	Neznámá šablona struktury: {}
 Unknown template {}: give a built-in one ({}) or a project file	Neznámá šablona {}: zadejte vestavěnou ({}) nebo projektový soubor
 Unknown {}: {} (possible: {})	Neznámá hodnota pro {}: {} (možné: {})
@@ -376,6 +368,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user nebo group
 user, workstation or company	user, workstation nebo company
 wire {} on page {}	vodič {} na stránce {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} je sdílený projekt: příkazový řádek neposílá změny na projektový server, nic nebylo změněno. Změňte jej v editoru
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} je ve starším formátu souboru {} a nezapisuje se: nejprve jej převeďte pomocí convert_project na formát {} (originál zůstane zachován vedle)

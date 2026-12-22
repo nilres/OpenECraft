@@ -439,3 +439,22 @@ fn values_that_are_no_finite_number_become_no_coordinates() {
     let page = format!("{:?}", prj.pages[0]);
     assert!(!page.contains("NaN") && !page.contains("inf"), "{page}");
 }
+
+#[test]
+fn a_text_keeps_the_height_of_its_capitals_through_export_and_import() {
+    let text = dxf("", "", "0 TEXT\n10 0\n20 40\n40 3.5\n1 HEIGHT");
+    let (prj, r) = import(&text, false);
+    assert!((prj.pages[r.page].texts[0].size - 3.5).abs() < 1e-4, "the height of a CAD text is that of its capitals");
+    // Exported: the height of the capitals.
+    let mut prj = Project::default();
+    prj.pages[0].kind = PageKind::Graphic;
+    prj.pages[0].texts.push(TextItem { id: 9, pos: P { x: 50.0, y: 50.0 }, text: "HEIGHT".into(), size: 2.5, ..Default::default() });
+    let height = |prj: &Project| {
+        let out = crate::dxf::pages_dxf_with(prj, &crate::analysis::Analysis::build(prj), &[0], true);
+        let at = out.find("HEIGHT").unwrap();
+        let before = &out[..at];
+        let h = before.rfind("\n40\n").unwrap();
+        before[h + 4..].lines().next().unwrap().trim().parse::<f32>().unwrap()
+    };
+    assert!((height(&prj) - 2.5).abs() < 1e-3, "{}", height(&prj));
+}

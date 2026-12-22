@@ -25,7 +25,7 @@ fn building_services_route_from_room_to_room() {
     // The residual current device carries its signal contact beside it on the rail;
     // its NC contact switches the trip lamp.
     let f10 = "=ESS+ACD-F10";
-    assert_eq!(openecraft_core::parts::attached_to(&prj, None, f10, "HAG.CZ001").map(|p| p.number.as_str()), Some("HAG.CDA440D"));
+    assert_eq!(openecraft_core::parts::attached_to(&prj, None, f10, "HAG.CZ001").map(|p| p.number.clone()).as_deref(), Some("HAG.CDA440D"));
     let (ei, it) = openecraft_core::panel::locate(&prj, f10).expect("-F10 placed");
     assert_eq!((l.enclosures[ei].name.as_str(), it.w), ("+ACD", 79.0));
     assert!(openecraft_core::panel::device_points(&prj, it).iter().any(|p| p.pin == "21" && p.pos[0] < it.x + 9.0));

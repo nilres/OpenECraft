@@ -34,10 +34,12 @@ pub fn part_diameter(p: &Part) -> Option<f32> {
 
 /// The part of the project or the built-in catalog of `subgroup` of `material` nearest to
 /// `diameter` (`0`: one without a diameter, a flat strip); one of another material
-/// where there is none of it.
+/// where there is none of it. A variant counts with the fields of its base (roadmap 2.22).
 pub fn pick_part(prj: &Project, subgroup: &str, material: Material, diameter: f32) -> Option<String> {
+    let find = |n: &str| crate::parts::stored_part(prj, None, n);
+    let all: Vec<std::borrow::Cow<Part>> = prj.parts.iter().chain(crate::parts::catalog()).map(|p| crate::parts::variant::resolve(p, &find)).collect();
     let mut seen: Vec<&Part> = Vec::new();
-    for p in prj.parts.iter().chain(crate::parts::catalog()) {
+    for p in all.iter().map(|p| &**p) {
         if p.subgroup == subgroup && !seen.iter().any(|q| q.number == p.number) {
             seen.push(p);
         }
@@ -252,7 +254,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     for (bi, b) in prj.layout.buildings.iter().enumerate() {
         let rect = walls(prj, &poses, bi);
         for e in &b.electrodes {
-            if !e.busbar.is_empty() && !prj.devices.contains_key(&e.busbar) {
+            if !e.busbar.is_empty() && !prj.devices.contains_key(e.busbar.as_str()) {
                 out.push(crate::issue!(Severity::Warning, None, "{}: the busbar {} of earth electrode {} does not exist", b.name, e.busbar, e.name));
             }
             match (e.kind, rect) {

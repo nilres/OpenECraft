@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copiază proiecte într-un dosar, întregul proiect sau o parte din el (scope); fără files se copiază proiectul deschis
 Creates a new project (optionally the demo project) and saves it if a path is given	Creează un proiect nou (opțional proiectul demonstrativ) și îl salvează dacă se indică o cale
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Creează sau modifică un catalog pe serverul de articole (ID, nume, producător, versiune, descriere)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Creează sau modifică un bloc de raport (pagini de raport generate împreună, de ex. o schemă de borne pentru fiecare șir)
 Creates or changes a user of the parts server (administrators only)	Creează sau modifică un utilizator al serverului de articole (numai administratori)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Creează sau înlocuiește un articol pe serverul de articole (același JSON ca parts_get; câmpurile lipsă sunt goale)
-Creates or replaces a report scheme	Creează sau înlocuiește o schemă de raport
 DWG file	Fișier DWG
 DXF file	Fișier DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro sau Other (implicit: după numele fișierului)
@@ -104,12 +102,9 @@ Folder id (default root)	ID folder (implicit root)
 Folder the copies go into	Dosarul în care ajung copiile
 Folder with project files	Folder cu fișiere de proiect
 Folder with project files (instead of a database; default: the current folder)	Folder cu fișiere de proiect (în locul unei baze de date; implicit: folderul curent)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funcția (=) paginilor generate
 Further parameters of the export as name=value, separated by commas	Alți parametri ai exportului ca nume=valoare, separați prin virgule
 GSDML or ESI file	Fișier GSDML sau ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generează o pagină de schemă pentru fiecare dispozitiv planificat care are un macro de pagină și nu este încă în schemă
-Generates the pages of the report blocks again (replacing the pages they generated before)	Generează din nou paginile blocurilor de raport (înlocuind paginile generate anterior de acestea)
 Git revision of the other side (default: the upstream branch of the current one)	Revizia git a celeilalte părți (implicit: ramura upstream a celei curente)
 Give a device tag	Indicați un identificator de dispozitiv
 Give either template or path	Indicați fie template, fie path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Indicați proiectul (path) sau fiș
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Atribuie unui articol al proiectului distribuția luminoasă a producătorului său dintr-un fișier EULUMDAT (.ldt) sau IES (.ies); calculul iluminatului o folosește pentru fiecare corp de iluminat cu acest articol
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Acordă unui utilizator sau grup un rol pentru un producător (domeniu) al serverului de articole, cu deny îi retrage drepturile, cu revoke elimină atribuiri (numai administratori)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Atribuie terenului anul meteorologic al unui fișier meteo (EPW) pentru lumina naturală a încăperilor pe parcursul unui an (calculate_daylight_year); furnizează lumina naturală a terenului ca set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Predă un spațiu de lucru dintr-un fișier de spații de lucru editorului de pe acest calculator, care îl deschide la următoarea pornire și îl păstrează ca spațiu de lucru salvat
 History entries kept per part (default: the setting of the server)	Intrări de istoric păstrate pentru fiecare articol (implicit: setarea serverului)
 Id of a file (file_id of vault_browse) that gets a new version	ID-ul unui fișier (file_id din vault_browse) care primește o versiune nouă
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importă comentariile făcute de un examinator într-un export PDF al proiectului (note, casete de text, evidențieri, forme, răspunsuri) în stratul de examinare; comentariile importate anterior sunt omise
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Inserează un macro dintr-un fișier de bibliotecă de macro-uri: un macro de fereastră pe o pagină ca casetă macro, un macro de pagină ca pagină nouă după aceasta
 Inserts an edited subproject: its pages replace the pages taken out	Inserează un subproiect editat: paginile sale înlocuiesc paginile extrase
-Invalid form: {}	Formular nevalid: {}
 Keep the file checked out after the check-in	Păstrarea fișierului în check-out după check-in
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Tipul serverului: OpenECraft (server de articole) sau Eplan (EPLAN Data Portal: numai căutare și citire, tokenul este tokenul de acces personal al contului EPLAN)
 LDT or IES file	Fișier LDT sau IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Pluginuri încărcate (integrate și din folderele de pluginuri din --plugins / OPENECRAFT_PLUGINS) cu comenzile, verificările, rapoartele și exporturile lor; activează sau dezactivează unul pentru această sesiune
 Local file to put into the vault	Fișierul local de plasat în vault
 Local groups of the user, separated by commas	Grupurile locale ale utilizatorului, separate prin virgule
-Location (+) of the generated pages	Locul de montare (+) al paginilor generate
 Macro library file (JSON, exported by the editor)	Fișier de bibliotecă de macro-uri (JSON, exportat de editor)
 Macro library file (JSON; created if missing)	Fișier de bibliotecă de macro-uri (JSON; creat dacă lipsește)
 Macro {} is a page macro	Macro-ul {} este un macro de pagină
@@ -171,19 +163,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Numele importatorului (implicit: ales după extensie)
 Name of the knowledge vault (default Vault)	Numele seifului de cunoștințe (implicit Vault)
 Name of the pane	Numele panoului
+Name of the project on the project server	Numele proiectului pe serverul de proiecte
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Numele schemei de ales; none = literele simbolurilor, fără verificare
 Name of the template (default: its template name, otherwise the project name)	Numele șablonului (implicit: numele său de șablon, altfel numele proiectului)
 Name of the workspace	Numele spațiului de lucru
 Names of the workspaces, separated by commas (default: all)	Numele spațiilor de lucru, separate prin virgule (implicit: toate)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Conturile noi așteaptă aprobarea unui administrator (true) sau se conectează imediat (false)
 New file name (save as)	Nume de fișier nou (salvare ca)
-New pages for every value of the group column (default true)	Pagini noi pentru fiecare valoare a coloanei de grupare (implicit true)
-New part number	Număr de articol nou
-New report block {} needs a kind	Blocul de raport nou {} necesită un tip (kind)
 No grant of {} found	Nu s-a găsit nicio atribuire pentru {}
 No importer named {} (importers: {})	Niciun importator numit {} (importatoare: {})
 No importer reads {} (importers: {})	Niciun importator nu citește {} (importatoare: {})
 No profile named {}	Niciun profil cu numele {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Niciun server de proiecte ales: indicați-l cu --project-server sau OPENECRAFT_PROJECT_SERVER
 No role {} defined	Nu este definit niciun rol {}
 No simulation is running: simulation_step starts one	Nu rulează nicio simulare: simulation_step pornește una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciun folder de șabloane: indicați --templates <folder> sau setați OPENECRAFT_TEMPLATES
@@ -197,7 +188,6 @@ Number of hits to skip	Număr de rezultate de omis
 Only show the changes, write nothing	Numai afișează modificările, nu scrie nimic
 Only the pages of this report block; default all report pages	Doar paginile acestui bloc de raport; implicit toate paginile de raport
 Only the projects that match these search terms	Numai proiectele care corespund acestor termeni de căutare
-Only this block	Doar acest bloc
 Only this device	Doar acest dispozitiv
 Only this further variant (default: the whole macro)	Doar această variantă suplimentară (implicit: întregul macro)
 Only those whose file changed since it was read (default: false)	Doar cele al căror fișier s-a modificat de la citire (implicit: false)
@@ -206,6 +196,7 @@ Open it with upgrade and save it, or convert it with convert_project	Deschideți
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Deschide șablonul însuși pentru a-l modifica: substituenții, parametrii și condițiile de pagină rămân (save_project_template îl salvează)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Deschide un fișier de proiect sau o arhivă (unul într-un format de fișier mai vechi se salvează doar cu upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Deschide un fișier de proiect sau o arhivă din vault; vault_upload fără țintă înregistrează (check-in) o versiune nouă a acestuia
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Deschide un proiect de pe serverul de proiecte (--project-server, OPENECRAFT_PROJECT_SERVER) cu drepturile acordate de server; modificările nu sunt trimise înapoi, save_project cu o cale scrie o copie
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Deschide fișierul de proiect al altui program, de ex. Elektroplanung (.epr), ca proiect nou; nu are fișier până când save_project primește o cale
 Order: Number, Manufacturer, Description, Price or Modified	Ordine: Number, Manufacturer, Description, Price sau Modified
 Output file	Fișier de ieșire
@@ -263,9 +254,6 @@ Replace the project parts by their newer server versions	Înlocuirea articolelor
 Replacement text	Text de înlocuire
 Replaces the content of the macro boxes whose macro changed in a macro library file	Înlocuiește conținutul casetelor macro al căror macro s-a modificat într-un fișier de bibliotecă de macro-uri
 Replaces the pages generated before by the page macros of the rules whose condition holds	Înlocuiește paginile generate anterior cu macro-urile de pagină ale regulilor a căror condiție este îndeplinită
-Report scheme; empty: the form of the report	Schemă de raport; gol: formularul raportului
-Report the scheme belongs to	Raportul căruia îi aparține schema
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, de ex. terminal_diagram, terminal_lineup, cable_connections (obligatoriu pentru un bloc nou)
 Return all part data instead of a summary	Returnează toate datele articolului în locul unui rezumat
 Revision of the change; returns the part as it was	Revizia modificării; returnează articolul așa cum era atunci
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Drepturi separate prin virgule: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +305,19 @@ Text to search for	Text de căutat
 The catalog needs a name	Catalogul necesită un nume
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Articolele sunt destinate articolelor comune ale OpenECraft: fiecare are nevoie de licența sa
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
+The project server has no project {} for this user	Serverul de proiecte nu are niciun proiect {} pentru acest utilizator
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depozitul este superficial, deci obiectele trimise nu pot fi deosebite: preluați mai întâi istoricul (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabelul pe care un panou al unui plugin îl arată despre proiectul deschis (panourile: plugins)
 The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 This computer keeps no record of its working copies	Acest calculator nu ține evidența copiilor sale de lucru
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Acest proiect este de dinainte ca dimensiunile textelor să fie înălțimi ale majusculelor (ISO 3098): textele sale se tipăresc cu aproximativ 11 % mai mari. upgrade_text_heights --mode scale păstrează înălțimea lor tipărită, scale_round o rotunjește la 0,1 mm, keep lasă numerele
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Scurtează istoricul tuturor articolelor de pe serverul de articole, elimină fișierele care nu mai sunt folosite și compactează baza de date (doar administratori)
 Unknown command: {}. Run openecraft-cli help for a list.	Comandă necunoscută: {}. Rulați openecraft-cli help pentru o listă.
 Unknown example {}: see list_examples	Exemplu necunoscut {}: vezi list_examples
@@ -334,6 +325,7 @@ Unknown format {}: give oec, oecp or oecz	Format necunoscut {}: indicați oec, o
 Unknown letter code scheme: {}	Schemă de coduri de litere necunoscută: {}
 Unknown pane: {}	Panou necunoscut: {}
 Unknown plugin: {}	Plugin necunoscut: {}
+Unknown role: {}	Rol necunoscut: {}
 Unknown structure template: {}	Șablon de structură necunoscut: {}
 Unknown template {}: give a built-in one ({}) or a project file	Șablon necunoscut {}: indicați unul integrat ({}) sau un fișier de proiect
 Unknown {}: {} (possible: {})	{} necunoscut: {} (posibil: {})
@@ -376,6 +368,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user sau group
 user, workstation or company	user, workstation sau company
 wire {} on page {}	conductorul {} pe pagina {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} este un proiect partajat: linia de comandă nu trimite modificări la serverul de proiecte, nimic nu a fost modificat. Modificați-l în editor
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} are formatul de fișier mai vechi {} și nu este scris: convertiți-l mai întâi la formatul {} cu convert_project (originalul se păstrează alături)

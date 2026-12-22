@@ -15,7 +15,7 @@ use serde_json::Value as Json;
 use crate::model::Project;
 
 use super::journal::{Line, LineOp};
-use super::object::{find, id_count, list_len, Object, Place, TypedOp, Value};
+use super::object::{find, id_count, key_id, list_len, Object, Place, PropRef, TypedOp, Value};
 use super::op::{on_page, Op};
 
 /// A change of a line that the project holds otherwise: what it addresses, the property and
@@ -40,14 +40,16 @@ impl Conflict {
     /// line's, none where there is none (an object deleted or not there, a device row taken away).
     /// Several properties of an object give an object of their paths and values.
     pub fn values(&self, p: &Project) -> (Option<Json>, Option<Json>) {
-        let (now, line) = sides(p, &self.line);
+        let op = in_names_of(p, &self.line).unwrap_or_else(|_| self.line.clone());
+        let (now, line) = sides(p, &op);
         (at_paths(now, &self.property), at_paths(line, &self.property))
     }
 
     /// Puts the line's value over `p` as it is now (other conflicts of the object taken
     /// before): the op built over `p` and applied.
     pub fn take(&self, p: &mut Project) -> Retaken {
-        match replay_op(p, &self.line) {
+        let Ok(op) = in_names_of(p, &self.line) else { return Retaken::Not };
+        match replay_op(p, &op) {
             Outcome::Applied(op) | Outcome::Merged(op) => Retaken::Put(op),
             Outcome::Already => Retaken::Already,
             Outcome::Conflict(_, _, Some(op)) if op.apply(p).is_ok() => Retaken::Put(op),
@@ -146,7 +148,12 @@ impl Report {
         let mut scratch = p.clone();
         let mut settled: Vec<Conflict> = Vec::new();
         for c in self.conflicts.drain(..) {
-            match replay_op(&mut scratch, &c.line) {
+            // The device a line names by its id may have been renamed by a later line.
+            let Ok(op) = in_names_of(&scratch, &c.line) else {
+                settled.push(c);
+                continue;
+            };
+            match replay_op(&mut scratch, &op) {
                 Outcome::Applied(op) | Outcome::Merged(op) => {
                     _ = op.inverse().apply(&mut scratch);
                     settled.push(Conflict { ours: Some(op), ..c });
@@ -195,7 +202,15 @@ fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) 
             }
             LineOp::ReplaceProject => continue,
         };
-        match replay_op(p, op) {
+        // A device named by its id (line version 2) is named by its tag now, after the ops before it.
+        let named = match named(p, op) {
+            Ok(named) => named,
+            Err(id) => {
+                report.conflicts.push(Conflict { seq: line.seq, target: format!("device:{}", crate::model::structure_refs::missing_row_text(id)), property: "id".into(), ours: None, line: op.clone() });
+                continue;
+            }
+        };
+        match replay_op(p, named.as_ref().unwrap_or(op)) {
             Outcome::Applied(op) => {
                 report.applied += 1;
                 done.push(Op::Typed(op));
@@ -239,6 +254,60 @@ fn fitting(p: &mut Project, op: TypedOp) -> Option<TypedOp> {
     op.apply(p).ok()?;
     _ = op.inverse().apply(p);
     Some(op)
+}
+
+/// `op` with the devices it names by id ([`key_id`]) named by the tags `p` has for them; none when
+/// it names none so; the id when `p` has no device with it or the op gives it as the text of
+/// another property than the tag of a symbol. A device op of version 2 follows the id it carries to
+/// the tag the device has now (renamed since); without that id in `p` it keeps its tag, unless
+/// another device holds the tag now (the id then).
+fn named(p: &Project, op: &TypedOp) -> Result<Option<TypedOp>, u64> {
+    let tag = |key: &str| key_id(key).map(|id| p.names.tag_of(id).map(str::to_string).ok_or(id)).transpose();
+    let follow = |key: &str, id: u64| match p.names.tag_of(id) {
+        Some(now) => Ok((now != key).then(|| now.to_string())),
+        None if p.names.get(key).is_some_and(|other| *other != id) => Err(id),
+        None => Ok(None),
+    };
+    let text = |v: &Value| match v {
+        Value::Text(key) => tag(key),
+        _ => Ok(None),
+    };
+    Ok(match op {
+        TypedOp::Device { tag: key, id, before, after } => match id {
+            Some(id) => follow(key, *id)?,
+            None => tag(key)?,
+        }
+        .map(|tag| TypedOp::Device { tag, id: *id, before: before.clone(), after: after.clone() }),
+        TypedOp::DeviceId { tag: key, before, after } => match (key_id(key), before.or(*after)) {
+            (None, Some(id)) => p.names.tag_of(id).filter(|now| now != key).map(str::to_string),
+            _ => tag(key)?,
+        }
+        .map(|tag| TypedOp::DeviceId { tag, before: *before, after: *after }),
+        TypedOp::SetProp { object, page, prop: PropRef::SymbolTag, before, after } => match (text(before)?, text(after)?) {
+            (None, None) => None,
+            (b, a) => Some(TypedOp::SetProp {
+                object: *object,
+                page: *page,
+                prop: PropRef::SymbolTag,
+                before: b.map_or_else(|| before.clone(), Value::Text),
+                after: a.map_or_else(|| after.clone(), Value::Text),
+            }),
+        },
+        // Only the tag of a symbol names a device: an id in the text of another property has no tag to stand for.
+        TypedOp::SetProp { before, after, .. } => match [before, after].into_iter().find_map(|v| match v {
+            Value::Text(key) => key_id(key),
+            _ => None,
+        }) {
+            Some(id) => return Err(id),
+            None => None,
+        },
+        _ => None,
+    })
+}
+
+/// `op` as [`named`] names its devices in `p`; the id of a device `p` does not have.
+fn in_names_of(p: &Project, op: &TypedOp) -> Result<TypedOp, u64> {
+    named(p, op).map(|named| named.unwrap_or_else(|| op.clone()))
 }
 
 /// Applies `op`; an op that does not apply (a place that is gone, an id held twice) is a conflict without an op.
@@ -335,7 +404,7 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
                 None => Outcome::Conflict(target, "place".into(), None),
             }
         }
-        TypedOp::Device { tag, before, after } => {
+        TypedOp::Device { tag, id, before, after } => {
             let target = format!("device:{tag}");
             let now = p.devices.get(tag).cloned().map(Box::new);
             if now == *after {
@@ -344,7 +413,7 @@ fn replay_op(p: &mut Project, op: &TypedOp) -> Outcome {
             if now == *before {
                 return put(p, op, &target);
             }
-            let device = |after| TypedOp::Device { tag: tag.clone(), before: now.clone(), after };
+            let device = |after| TypedOp::Device { tag: tag.clone(), id: *id, before: now.clone(), after };
             match (before, after, &now) {
                 (Some(b), Some(a), Some(n)) => match merge(&**b, &**a, &**n) {
                     Ok(merged) if merged == **n => Outcome::Already,

@@ -38,6 +38,9 @@ pub struct Structures {
     /// `.` ([`crate::sections::page_separator`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page_separator: Option<String>,
+    /// Prefixes and level separators that differ from the default
+    /// (`crate::structure::notation`); tags are stored in the default.
+    pub notation: crate::structure::notation::Notation,
 }
 
 /// One identifier of an aspect (`A1.P2`) with the hidden id every level of it has: the
@@ -87,6 +90,20 @@ pub struct Stored {
     page_numbers: PageNumbers,
     #[serde(skip_serializing_if = "Option::is_none")]
     page_separator: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    notation: Vec<NotationRow>,
+}
+
+/// The notation of an aspect in the file: its reserved id, prefix and separator (empty =
+/// the default).
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(default)]
+struct NotationRow {
+    aspect: AspectRef,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    prefix: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    separator: String,
 }
 
 /// A level of an identifier in the file: its own text, the row of the level above (0 =
@@ -386,11 +403,20 @@ impl From<Stored> for Structures {
             // Back in the order of the aspects, as the structure management keeps them.
             segments.sort_by_key(|e| e.aspect);
         }
-        let mut read = Structures { aspects, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator };
+        let mut read = Structures { aspects, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, notation: Default::default() };
+        for r in s.notation {
+            if let Some(a) = r.aspect.aspect() {
+                read.notation.set(a, Some(&r.prefix), Some(&r.separator));
+            }
+        }
         // The file is not in the order of the texts: the structure management is.
         read.sort();
         read
     }
+}
+
+fn notation_rows(n: &crate::structure::notation::Notation) -> Vec<NotationRow> {
+    n.aspects.iter().map(|a| NotationRow { aspect: AspectRef::Id(a.aspect.reserved_id()), prefix: a.prefix.clone(), separator: a.separator.clone() }).collect()
 }
 
 impl From<Structures> for Stored {
@@ -404,6 +430,7 @@ impl From<Structures> for Stored {
             page_tree: s.page_tree,
             page_numbers: s.page_numbers,
             page_separator: s.page_separator,
+            notation: notation_rows(&s.notation),
             ..Stored::default()
         }
     }
@@ -433,6 +460,7 @@ impl Structures {
             page_numbers: self.page_numbers,
             // Changing it renames pages (`crate::sections::set_page_separator`): no template sets it.
             page_separator: None,
+            notation: notation_rows(&self.notation),
             segments: Vec::new(),
         }
     }
@@ -441,6 +469,7 @@ impl Structures {
     /// or the other aspect, letter codes)? Then it is written in the newer file format.
     pub fn uses_newer_data(&self) -> bool {
         self.letters.is_some()
+            || !self.notation.is_empty()
             || self.aspects.iter().chain(self.segments.iter().map(|e| &e.aspect)).any(|a| more_key(*a).is_some())
             || self.work_areas.iter().any(|w| !w.filter.assignment.is_empty() || !w.filter.other.is_empty())
     }

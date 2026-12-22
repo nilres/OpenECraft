@@ -1,7 +1,6 @@
 # English<TAB>日本語 – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(すべて)
 (no entries)	(エントリなし)
-(no part)	(部品なし)
 (no structure)	(構造なし)
 (none)	(なし)
 (optional)	(省略可能)
@@ -30,6 +29,10 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+Align bottom	下揃え
+Align left	左揃え
+Align right	右揃え
+Align top	上揃え
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -41,6 +44,7 @@ Area	領域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
+Author	作成者
 Automatic	自動
 Automation	自動化
 Aux	補助
@@ -79,13 +83,16 @@ Catalog id	カタログ ID
 Category	カテゴリ
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centimetre	センチメートル
+Centre horizontally	左右中央揃え
 Centre point	中心
+Centre vertically	上下中央揃え
 Centred	中央
 Certificates	証明書
 Change	変更
 Changing the data or the results afterwards takes the signature away.	後からデータや結果を変更するとサインは取り消されます。
 Channel	チャンネル
 Characteristic	特性
+Check	チェック
 Check settings	チェックの設定
 Check {} failed: {}	チェック {} が失敗しました: {}
 Checking the project	プロジェクトをチェック中
@@ -123,8 +130,10 @@ Connection class {} already exists	接続クラス {} は既に存在します
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
+Connection points: {}	接続ポイント: {}
 Connections	接続
 Connector	コネクター
+Contact image	接点イメージ
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
 Contacts bounce when they close	接点は閉じるときにバウンスする
@@ -173,7 +182,7 @@ Description (page macros: default the page description)	説明 (ページマク�
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
-Device connection box three-phase	三相機器接続ボックス
+Device box	機器ボックス
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
@@ -220,6 +229,7 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
 Export failed: {}	エクスポートに失敗しました: {}
@@ -229,13 +239,16 @@ Face	面
 Failed	失敗
 Fastening	固定方法
 Favorites	お気に入り
+Field cables	フィールドケーブル
 Field wiring	フィールド配線
 File	ファイル
 Files	ファイル
 Fill level	充填率
 Filter	フィルター
 Filter circuits…	回路を絞り込む…
+Filter connections…	接続をフィルター…
 Filter devices…	デバイスをフィルター…
+Filter projects…	プロジェクトをフィルター…
 First fault current Id (A)	一線地絡電流 Id (A)
 Fit	全体表示
 Fits	適合先
@@ -261,6 +274,7 @@ Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ
 General	全般
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
 Gland plate	グランドプレート
@@ -309,6 +323,8 @@ Insulation test voltage (V)	絶縁試験電圧 (V)
 Integration	統合
 Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
+Invalid item number: {}	無効な項目番号: {}
+Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
@@ -316,11 +332,10 @@ Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
 Jumper	ジャンパー
-Junction box with terminals	端子付きジャンクションボックス
-Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
+Label	ラベル
 Language	言語
 Languages	言語
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
@@ -330,7 +345,7 @@ Last changed	最終変更
 Last changed by	最終変更者
 Layer	レイヤー
 Layers	レイヤー
-Leave out stored baselines and wiring marks	保存されたベースラインと配線マークを除外
+Leave out checkpoints, release projects and wiring marks	チェックポイント、リリースのプロジェクト、配線マークを除外
 Left	左
 Left side	左側
 Legal and privacy	法的情報とプライバシー
@@ -363,6 +378,7 @@ Location (+)	取付場所 (+)
 Locked	ロック
 Locked by {}	{} がロック中
 Logo	ロゴ
+Loop	ループ
 Loop impedance Zs (Ω)	ループインピーダンス Zs (Ω)
 Luminaires	照明器具
 Luminaires without a light distribution and without a luminous flux stay dark: {}	配光も光束もない照明器具は消灯のままです: {}
@@ -386,6 +402,8 @@ Material	材質
 Measured at the origin	引込口で測定
 Median {} %	中央値 {} %
 Medium	媒体
+Message	メッセージ
+Messages	メッセージ
 Metal carriers meeting at a node are connected	ノードで接する金属製支持材は接続されているとみなす
 Metre	メートル
 Millimetre	ミリメートル
@@ -410,17 +428,16 @@ NC contact	b接点
 NO contact	a接点
 Name	名前
 Name (default: the name of the file)	名前（既定：ファイル名）
-Name of the block	ブロックの名前
 Name of the copy	コピーの名前
 Name of the plot, e.g. the cadastral parcel	敷地の名前（例：地番）
 Name of the point, e.g. a survey point	点の名前（例：測量点）
-Name of the scheme	スキームの名前
 Name of the template	テンプレートの名前
 Net	ネット
 Never	表示しない
 New group	新しいグループ
 New installation	新設
 New name	新しい名前
+New part number	新しい部品番号
 Next	次へ
 Next inspection	次回の点検
 Next page	次のページ
@@ -430,6 +447,8 @@ No cable {}	ケーブル {} はありません
 No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
+No connection {}	接続 {} はありません
+No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません
@@ -452,10 +471,12 @@ No parts found	部品が見つかりません
 No planned device {}	計画済みデバイス {} がありません
 No plug {}	プラグ {} はありません
 No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
+No projects found	プロジェクトが見つかりません
 No protection {}	保護 {} がありません
 No protective measure of its own	独自の保護方式なし
 No report block named {}	{} という名前のレポートブロックはありません
 No report block {}	レポートブロック {} はありません
+No revision {}	リビジョン {} はありません
 No room named {}	{} という名前の部屋はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
 No rule {}	ルール {} はありません
@@ -502,6 +523,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	デバイスタグを構造と識別文字ごとに回路図の順序 (ページ、列、上から下) で番号付けします
 OK	OK
+Object	オブジェクト
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
@@ -516,6 +538,7 @@ Orientation	向き
 Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
+Outline	輪郭
 Output	出力
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
@@ -604,6 +627,7 @@ Press	プレス
 Previous page	前のページ
 Price	価格
 Price unit	価格単位
+Printing failed: {}	印刷に失敗しました: {}
 Privacy	プライバシー
 Problem	問題
 Problems	問題
@@ -660,6 +684,7 @@ Reject	却下
 Relative humidity	相対湿度
 Relay	リレー
 Relay, time relay, counter	リレー、タイマーリレー、カウンター
+Release	リリース
 Released	リリース済み
 Released pages cannot be moved	リリース済みのページは移動できません
 Remark	備考
@@ -682,6 +707,7 @@ Required	必要
 Required illuminance	必要照度
 Required uniformity	必要均斉度
 Reserve	予備
+Reset filter	フィルターをリセット
 Resistor	抵抗器
 Resolution	分解能
 Responsible for the content	コンテンツ担当者
@@ -721,6 +747,7 @@ Search parts	部品を検索
 Searching…	検索しています…
 Section	セクション
 Segment	区間
+Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト
@@ -786,6 +813,7 @@ Supply system	電源系統
 Swing frame	スイングフレーム
 Symbol	シンボル
 Symbol key	シンボルキー
+Symbol: {}	シンボル: {}
 Symbolic address	シンボリックアドレス
 Symbols	シンボル
 System	システム
@@ -809,6 +837,7 @@ Test instrument	測定器
 Test instruments (IEC 61557)	測定器 (IEC 61557)
 Tested by	試験者
 Text	テキスト
+Text height in mm	テキストの高さ (mm)
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
@@ -833,7 +862,6 @@ The reference drawing {} has no linked file	参照図面 {} にリンクされ�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません
 The required values are not reached	求められた値に達していません
 The required values are reached	求められた値に達しています
-The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
@@ -869,6 +897,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス
@@ -877,7 +906,6 @@ Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
-Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report step: {}	不明なレポートステップ: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
@@ -886,7 +914,9 @@ Unknown segment: {}	不明な区間: {}
 Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
+Unknown view: {}	不明なビュー: {}
 Update	更新
+Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途
 User	ユーザー
@@ -909,6 +939,7 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
+Why the message is accepted	メッセージを承認する理由
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
 Wire	電線
@@ -966,6 +997,7 @@ yes	はい
 {} must not be negative	{} に負の値は指定できません
 {} on page {}	ページ {1} 上の {0}
 {} parts	{} 個の部品
+{} projects	{} 件のプロジェクト
 {} symbols	{} 個のシンボル
 {} users	ユーザー {} 人
 {} wires	{} 本の電線

@@ -350,6 +350,40 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+#[test]
+fn a_project_folder_still_read_for_one_window_is_not_opened_in_a_second_one() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-reading-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let load = |purpose| Loaded { purpose, name: manifest.display().to_string(), bytes: std::fs::read(&manifest).unwrap(), folder: None, handle: None };
+    let (mut app, ctx) = app();
+    let other = second(&mut app, "Second");
+    app.bring_to_front(MAIN);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // The folder is taken while it is read: no second window starts to read it, and Save as refuses it.
+    let windows = app.projects.ids().len();
+    app.file_loaded(&ctx, load(Purpose::ProjectInWindow));
+    assert_eq!(app.projects.ids().len(), windows);
+    assert!(app.messages.last().unwrap().text.contains("is being opened in another window already"));
+    app.bring_to_front(other);
+    app.messages.clear();
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.messages.last().unwrap().text.contains("is being opened in another window already"));
+    assert!(app.write_project_as(manifest.display().to_string()).is_err());
+    // The window the read is for may open it again.
+    app.bring_to_front(MAIN);
+    assert!(!app.folder_being_read_for_another(&manifest.display().to_string(), Some(MAIN)));
+    // A read that fails lets the folder go.
+    std::fs::remove_file(&manifest).unwrap();
+    app.finish_reading(&ctx);
+    assert!(!app.folder_being_read_for_another(&manifest.display().to_string(), Some(other)));
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 /// The report designer has a draft for each project, which goes with it.
 #[test]
 fn a_draft_of_the_report_designer_does_not_come_into_another_project() {
@@ -377,4 +411,35 @@ fn a_main_folder_another_tab_edits_leaves_the_project_of_another_window_editable
     assert!(app.copy_refused(MAIN, None).is_some(), "the main project still takes nothing");
     app.activate(MAIN);
     assert!(app.view_only());
+}
+
+/// Roadmap 4.11: the project server limits the main project, also after its session was replaced, and no other window.
+#[test]
+fn the_rights_of_a_shared_project_are_those_of_its_window_only() {
+    use openecraft_core::collab::{FunctionRight, ProjectRight, Rights};
+    let (mut app, ctx) = app();
+    let n = second(&mut app, "Second");
+    app.activate(MAIN);
+    shared(&mut app, "http://127.0.0.1:1".into());
+    app.remote.rights = vec![ProjectRight::View];
+    app.follow_rights();
+    assert!(!app.session.rights.may(ProjectRight::EditPages) && app.plugins.may_export().is_ok());
+    assert!(!app.cmd_enabled(Cmd::NewPage) && app.cmd_enabled(Cmd::PrintAll));
+    assert_eq!(app.cmd_refusal(Cmd::NewPage).as_deref(), Some("Needs the right Edit project data"));
+    app.session.rights = Rights::default();
+    app.follow_rights();
+    assert!(!app.session.rights.may(ProjectRight::EditPages), "a session of its own gets the rights too");
+    app.activate(n);
+    assert!(app.session.rights == Rights::default() && *app.plugins.rights() == Rights::default());
+    assert!(app.cmd_enabled(Cmd::NewPage));
+    app.with_main(|app| assert!(!app.plugins.rights().may(ProjectRight::EditPages)));
+    assert!(app.plugins.rights().may(ProjectRight::EditPages));
+    // Without the right to export nothing leaves the project: no job is started, no content made.
+    app.plugins.set_rights(Rights { project: None, functions: Some([FunctionRight::Generate].into()) });
+    let pdf = app.plugins.exporter("pdf").cloned().unwrap();
+    assert!(app.exporter_output(&pdf, None, Default::default()).is_err());
+    let jobs = app.jobs.len();
+    app.run_exporter_with(&ctx, &pdf, None, Default::default());
+    assert_eq!(app.jobs.len(), jobs);
+    assert!(!app.cmd_enabled(Cmd::PrintAll) && !app.cmd_enabled(Cmd::SaveAs));
 }

@@ -1,0 +1,53 @@
+{
+  "id": "9ab281a2aed6978c13c48f2ab91ec0c7",
+  "name": "HAG.ECR380D",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.ECR380D",
+  "item": {
+    "number": "HAG.ECR380D",
+    "type_number": "ECR380D",
+    "order_number": "ECR380D",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Energy meter 3-phase, direct up to 80 A, Modbus, MID, 4 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Energy meter",
+    "identifier": "P",
+    "price": 189,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "3 x 230/400 V AC",
+    "current": "80 A",
+    "power": "",
+    "tech_data": "Accuracy class: B (MID)\nInterface: Modbus RTU\nModules: 4\nPower loss: 2 W",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 65,
+    "weight": 0.35,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 2
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "A B GND",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}
