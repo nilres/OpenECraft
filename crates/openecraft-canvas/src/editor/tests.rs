@@ -3626,7 +3626,32 @@ fn a_click_asks_for_the_armed_function_in_another_representation() {
     assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
     assert_eq!(ed.place_function, Some(100), "and keeps the arm");
     ed.cancel();
-    assert_eq!(ed.place_function, None, "Esc cancels it");
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None), "undo ends the tool with it: the Place tool alone would place a new device");
+}
+
+/// The function is placed on another page than its own: turning to it or clicking into a second page keeps it.
+#[test]
+fn the_armed_function_goes_along_to_another_page() {
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Overview)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let mut ed = Editor::default();
+    ed.set_tool(Tool::Place("sl_cb"));
+    ed.place_function = Some(100);
+    ed.leave_page();
+    ed.show_item(&prj, 1, 0);
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Place("sl_cb"), Some(100)), "the page is turned");
+    let mut second = ed.for_second_page();
+    ed.hand_over(&mut second);
+    assert_eq!((second.tool.clone(), second.place_function), (Tool::Place("sl_cb"), Some(100)), "a second page is clicked");
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None));
+    // Snapped and previewed as what is placed there.
+    assert_eq!((second.placed_key(&prj, 0, "sl_cb"), second.placed_key(&prj, 1, "sl_cb")), ("sl_cb", "cb3"));
+    assert_eq!(second.armed_function(&prj).map(|s| s.tag.as_str()), Some("-Q1"));
+    second.set_tool(Tool::Wire);
+    assert_eq!((second.place_function, second.placed_key(&prj, 1, "sl_cb")), (None, "sl_cb"), "another tool ends it");
 }
 
 /// A text stands on the screen on the baseline the exports draw it on, straight and turned.

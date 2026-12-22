@@ -96,7 +96,7 @@ impl App {
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
-            Cmd::PlaceInAnotherRepresentation => !self.view_only() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
+            Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
@@ -343,7 +343,11 @@ impl App {
     /// `place_function`, so that its refusals and its plugin apply as on the command line.
     pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
         let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
-        let args = json!({ "id": req.function, "page": page, "symbol": req.symbol, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror });
+        if let Some(user) = self.function_held_by(&req) {
+            return self.notify_error(ctx, tr_fmt!("Locked by {} on the project server – read only", user));
+        }
+        // Where the pointer snapped, also off the grid of 4 mm.
+        let args = json!({ "id": req.function, "page": page, "symbol": req.symbol, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
         match command_step(&mut self.session, &self.plugins, "place_function", args) {
             Ok(v) => {
                 if let Some(id) = v["id"].as_u64() {
@@ -353,8 +357,22 @@ impl App {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
             }
-            Err(e) => self.notify(ctx, e),
+            Err(e) => self.notify_error(ctx, e),
         }
+    }
+
+    /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
+    /// only in single-line passes to its multi-line symbol, which changes its other symbols too.
+    fn function_held_by(&self, req: &crate::editor::PlaceFunction) -> Option<String> {
+        use openecraft_core::symbols::Func;
+        let prj = &self.session.prj;
+        let function = prj.function_id(req.function).ok()?;
+        let overview = |sym: &str| prj.symbol(sym).is_some_and(|d| d.func == Func::Overview);
+        let (_, s) = openecraft_core::properties::find_symbol(prj, function)?;
+        if !overview(&s.sym) || overview(&req.symbol) || prj.pages[req.page].kind == PageKind::Overview {
+            return None;
+        }
+        (0..prj.pages.len()).filter(|i| prj.pages[*i].symbols.iter().any(|s| s.id == function || s.function == function)).find_map(|i| self.page_holder(i))
     }
 
     /// The one selected symbol of a function and the symbol that draws it once more:

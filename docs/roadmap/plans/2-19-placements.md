@@ -126,7 +126,7 @@ In two PRs:
   one test per pair of views. Where a function has no further placements, the views select what they did before.
 - **5b:** "Place in another representation" in the context menu and the ribbon. Built: the Place tool is armed with
   the single-line or multi-line counterpart of the selected symbol (its own symbol on an overview page) and a click
-  runs `placement_ops::place`. The panel layout keeps its own tool (*Place device*, decision 4).
+  on any page runs the command `place_function`. The panel layout keeps its own tool (*Place device*, decision 4).
 
 ## Order and parallelism
 

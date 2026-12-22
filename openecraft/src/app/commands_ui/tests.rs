@@ -863,6 +863,44 @@ fn place_in_another_representation_runs_place_function_as_one_step() {
     let before = snapshot(&app);
     app.place_function(&ctx, req(120.0));
     assert_eq!(snapshot(&app), before, "a second single-line symbol is refused and changes nothing");
+    assert!(errors(&app).iter().any(|e| e.contains("-Q1")), "and says why");
+}
+
+#[test]
+fn place_in_another_representation_places_where_the_pointer_snapped() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let (mut app, ctx) = app_with(prj);
+    let at = openecraft_core::geom::p(61.0, 62.0);
+    app.place_function(&ctx, crate::editor::PlaceFunction { function: 100, page: 1, symbol: "sl_cb".into(), at, rot: 0, mirror: false });
+    assert_eq!(app.session.prj.pages[1].symbols.first().map(|s| s.pos), Some(at), "a page with a grid of 1 mm");
+}
+
+/// The multi-line symbol takes the function over from the single-line one: its page changes too.
+#[test]
+fn place_in_another_representation_leaves_a_function_on_a_page_another_user_holds() {
+    use openecraft_core::collab::{Lock, Opened, Shared, Target};
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "sl_cb".into(), pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let (mut app, ctx) = app_with(prj);
+    app.remote.shared = Some(Shared::open("plant", Opened::default()).0);
+    app.remote.shared.as_mut().unwrap().locks.push(Lock { target: Target::Page(1), user: "ben".into(), session: "s2".into() });
+    let req = || crate::editor::PlaceFunction { function: 100, page: 1, symbol: "cb3".into(), at: openecraft_core::geom::p(60.0, 60.0), rot: 0, mirror: false };
+    let before = snapshot(&app);
+    app.place_function(&ctx, req());
+    assert_eq!(snapshot(&app), before);
+    assert!(errors(&app).iter().any(|e| e.contains("ben")), "{:?}", errors(&app));
+    app.remote.shared.as_mut().unwrap().locks.clear();
+    app.place_function(&ctx, req());
+    assert_eq!(app.session.prj.pages[1].symbols.first().map(|s| s.function), Some(0), "the new symbol holds the function");
 }
 
 /// The page clicked is meant, also when pages of other structures have its name.
