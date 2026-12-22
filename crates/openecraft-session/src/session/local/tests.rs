@@ -909,6 +909,48 @@ fn a_step_the_host_journaled_before_it_died_without_an_answer_is_one_line_and_on
 }
 
 #[test]
+fn a_guest_that_closes_while_a_silent_program_holds_the_folder_leaves_its_steps_for_the_next_open() {
+    let (_dir, manifest) = project_folder("close-silent");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    drop(first);
+    let fs = openecraft_core::fsys::native();
+    let lock = fs.try_hold(&manifest.parent().unwrap().join(local::LOCK_FILE)).unwrap().unwrap();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Left behind".into());
+    second.guest.as_mut().unwrap().guest.set_other_program();
+    drop(second);
+    assert_ne!(stored_page_name(&manifest), "Left behind", "the files are the other program's");
+    drop(lock);
+    let mut next = open_folder(&manifest);
+    assert_eq!(next.prj.pages[0].name, "Left behind");
+    next.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Left behind");
+}
+
+/// Retags a symbol and gives its device a description, as one step.
+fn retag(p: &mut Project) {
+    let symbol = p.pages.iter_mut().flat_map(|pg| &mut pg.symbols).find(|s| s.tag.starts_with("-K")).unwrap();
+    symbol.tag = "-K901".into();
+    p.devices.entry("-K901".into()).or_default().description = "Taken".into();
+}
+
+#[test]
+fn a_step_on_a_device_the_host_journaled_reads_as_the_step_sent() {
+    let before = demo_project();
+    let mut after = before.clone();
+    retag(&mut after);
+    after.normalize();
+    let ops: Vec<Op> = engine::diff(&before, &after).into_iter().map(Op::Typed).collect();
+    assert!(!ops.is_empty());
+    let txn = Txn::new(ClientId(1), Origin::Editor, "retag", 5, ops);
+    let read = |txn: &Txn| serde_json::from_str::<Line>(&Line::at(7, 1, "a1b2", txn, 9).to_json()).unwrap();
+    assert!(is_line_of(&read(&txn), &txn));
+    let other = Txn { ops: txn.ops[1..].to_vec(), ..txn.clone() };
+    assert!(!is_line_of(&read(&other), &txn));
+}
+
+#[test]
 fn a_guest_that_closes_after_its_host_was_killed_keeps_what_the_host_never_took() {
     let (_dir, manifest) = project_folder("close-orphan");
     let mut first = open_folder(&manifest);

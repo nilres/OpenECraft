@@ -382,11 +382,7 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     assert!(s.fold_now().is_ok());
     let warnings = s.take_warnings();
     assert!(warnings.iter().any(|w| w.contains("Another program changed files of the project")), "{warnings:?}");
-    assert!(stored(&file).info.description.starts_with("Theirs "), "their change is kept");
-    // The change made here to the same file is made on theirs again, and the next fold writes it.
-    assert_eq!(s.project().unwrap().info.name, "Ours");
-    assert!(s.is_host() && !s.unsaved() && s.fold_due_in().is_some());
-    s.fold_now().unwrap();
+    assert!(s.is_host() && !s.unsaved() && s.fold_due_in().is_none());
     let files = stored(&file);
     assert_eq!((files.info.name.as_str(), s.project().unwrap().info == files.info), ("Ours", true));
     assert!(files.info.description.starts_with("Theirs "), "both changes are in the file");
@@ -396,9 +392,15 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     std::fs::write(&index, &theirs).unwrap();
     rename_in_run(&mut s, "Our name").unwrap();
     s.fold_now().unwrap();
-    s.fold_now().unwrap();
     assert_eq!((stored(&file).info.name.as_str(), s.project().unwrap().info.name.as_str()), ("Their name", "Their name"));
     assert!(s.take_warnings().iter().any(|w| w.contains("1 changes made here were left out")));
+    // The server ends right after such a change: both are in the file it leaves.
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"Theirs ", "\"description\": \"Last of theirs ", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    rename_in_run(&mut s, "Last of ours").unwrap();
+    s.close_folder();
+    let info = stored(&file).info;
+    assert_eq!((info.name.as_str(), info.description.starts_with("Last of theirs ")), ("Last of ours", true));
     // The next step reaches the files.
     rename_in_run(&mut s, "Ours again").unwrap();
     s.fold_now().unwrap();
