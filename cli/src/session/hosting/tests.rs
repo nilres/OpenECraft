@@ -369,6 +369,43 @@ fn the_pre_commit_fold_reaches_an_mcp_server_waiting_for_its_agent() {
 }
 
 #[test]
+fn a_change_to_a_file_another_program_left_unreadable_waits_in_the_journal() {
+    let dir = temp_dir("hosting-unreadable");
+    let file = demo_folder(&dir);
+    let index = dir.join("plant").join("project.json");
+    let whole = std::fs::read_to_string(&index).unwrap();
+    let mut s = mcp_on(&file);
+    s.fold_now().unwrap();
+    // A merge of git left its marks in the index, then the host is killed.
+    let broken = format!("<<<<<<< ours\n{whole}");
+    std::fs::write(&index, &broken).unwrap();
+    rename_in_run(&mut s, "Ours").unwrap();
+    assert!(s.fold_now().is_err() && s.fold_due_in().is_some(), "the files lack the change");
+    assert_eq!(std::fs::read_to_string(&index).unwrap(), broken, "their file is kept");
+    s.kill_host();
+    std::fs::write(&index, &whole).unwrap();
+    let mut next = mcp_on(&file);
+    assert_eq!(next.project().unwrap().info.name, "Ours", "replayed from the journal");
+    next.fold_now().unwrap();
+    assert_eq!(stored(&file).info.name, "Ours");
+    // A page that cannot be read, repaired while the server runs.
+    let id = next.project().unwrap().pages[0].id;
+    let page = dir.join("plant").join("pages").join(format!("{id}.json"));
+    let whole = std::fs::read(&page).unwrap();
+    std::fs::write(&page, b"{ half").unwrap();
+    next.edit("rename_page", |p| p.pages[0].name = "Kept".into()).unwrap();
+    next.commit();
+    _ = next.fold_now();
+    assert_eq!(std::fs::read(&page).unwrap(), b"{ half", "their file is kept");
+    next.kill_host();
+    std::fs::write(&page, &whole).unwrap();
+    let mut last = mcp_on(&file);
+    assert_eq!(last.project().unwrap().pages[0].name, "Kept");
+    last.fold_now().unwrap();
+    assert_eq!(stored(&file).pages[0].name, "Kept");
+}
+
+#[test]
 fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     let dir = temp_dir("hosting-foreign");
     let file = demo_folder(&dir);

@@ -233,7 +233,16 @@ impl Session {
         let done = self.write_folded(seq);
         let Some(h) = &mut self.hosting else { return done.map(|_| seq) };
         match done {
-            Ok(foreign) => {
+            // The folded number stayed and no line goes: a kill, or files that cannot be read, lose nothing.
+            Ok(foreign) if foreign > 0 => match self.read_foreign(foreign, before.as_ref()) {
+                Ok(()) => Ok(seq),
+                Err(e) => {
+                    self.saved = before;
+                    self.retry_fold();
+                    Err(e)
+                }
+            },
+            Ok(_) => {
                 h.unfolded_since = None;
                 h.retry = None;
                 h.urgent = false;
@@ -245,44 +254,49 @@ impl Session {
                 // The folded lines are the history of the folder: the run keeps none of its own for them.
                 self.historied = self.last_step();
                 self.forget_parts_index();
-                if foreign > 0 {
-                    self.read_foreign(foreign, before);
-                }
                 Ok(seq)
             }
             Err(e) => {
-                let failed = h.retry.map_or(0, |(_, n)| n);
-                let wait = RETRY.saturating_mul(1 << failed.min(5)).min(RETRY_MAX);
-                h.retry = Some((Instant::now() + wait, failed + 1));
-                self.hold_fold();
+                self.retry_fold();
                 Err(e)
             }
         }
+    }
+
+    /// The next try of a fold that failed waits longer every time.
+    fn retry_fold(&mut self) {
+        if let Some(h) = &mut self.hosting {
+            let failed = h.retry.map_or(0, |(_, n)| n);
+            let wait = RETRY.saturating_mul(1 << failed.min(5)).min(RETRY_MAX);
+            h.retry = Some((Instant::now() + wait, failed + 1));
+        }
+        self.hold_fold();
     }
 
     /// Files another program changed meanwhile (a hand edit, `fmt`, a checkout of git) were
     /// kept by the fold, without the changes made here to them: the project is read again
     /// from the files, and what was changed here since `before` (the project of the last fold) is
     /// made again on it as one step, which the next fold writes; where both changed one value the
-    /// files keep theirs. The guests read the files again too.
-    fn read_foreign(&mut self, foreign: usize, before: Option<Project>) {
-        let Some(path) = self.path.clone() else { return };
-        let loaded = match ProjectFolderStore::open(&path).and_then(|store| store.load()) {
-            Ok(loaded) => loaded,
-            Err(e) => return self.warnings.push(e),
-        };
-        let mine = before.zip(self.project.as_ref()).map(|(before, now)| engine::diff(&before, now)).unwrap_or_default();
+    /// files keep theirs. The guests read the files again too. Files that cannot be read change
+    /// nothing here and are an error: the fold is tried again.
+    fn read_foreign(&mut self, foreign: usize, before: Option<&Project>) -> Result<(), String> {
+        let path = self.path.clone().ok_or_else(super::no_project)?;
+        let loaded = ProjectFolderStore::open(&path)?.load()?;
+        let mine = before.zip(self.project.as_ref()).map(|(before, now)| engine::diff(before, now)).unwrap_or_default();
         let mine = Txn::new(ClientId(0), self.origin, "foreign_files", 0, mine.into_iter().map(Op::Typed).collect());
         // The folder stays hosted: the project is replaced under it.
-        let hosting = self.hosting.take();
+        let (hosting, replayed) = (self.hosting.take(), self.replayed.take());
+        // The lines in the journal are the history of the steps so far.
+        self.historied = self.last_step();
         self.replace_tracked(loaded.project, Some(path), None);
         self.changed = loaded.changed;
-        self.hosting = hosting;
+        (self.hosting, self.replayed) = (hosting, replayed);
         let last = self.last_step();
         if let Some(h) = &mut self.hosting {
             // The project read is no step of the journal: the files hold it.
             h.journaled = last;
             h.host.reset(h.journal.seq());
+            (h.retry, h.urgent) = (None, false);
         }
         let mut report = replay_line::Report::default();
         if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
@@ -297,6 +311,7 @@ impl Session {
         if !report.conflicts.is_empty() {
             self.warnings.push(tr_fmt!("{} changes made here were left out: the other program changed the same values", report.conflicts.len()));
         }
+        Ok(())
     }
 
     /// Writes what the project has and the files lack, with `seq` as the last folded number;

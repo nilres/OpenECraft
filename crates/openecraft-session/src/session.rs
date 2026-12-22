@@ -1614,7 +1614,8 @@ impl Session {
                 self.unconfirmed = Some((self.history.state(), fs.barrier()));
                 self.poll_disk();
                 self.write_open_cache(&store);
-                if let (Some(journal), Some(seq), Some(dir)) = (&self.journal, seq, manifest.parent()) {
+                // Files kept as another program's lack changes: their lines stay until a fold that keeps none.
+                if let (Some(journal), Some(seq), Some(dir), 0) = (&self.journal, seq, manifest.parent(), saved.foreign) {
                     journal::drop_folded(&*fs, dir, journal.client(), journal.session(), seq);
                     replay::drop_replayed(&*fs, dir, &std::mem::take(&mut self.replayed), seq);
                 }
