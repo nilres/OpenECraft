@@ -34,6 +34,7 @@ mod accessory_drop;
 mod cross;
 pub(crate) mod faces3d;
 mod gpu3d;
+mod instancing;
 mod grips_ui;
 mod menu_write;
 mod nav3d;

@@ -1120,9 +1120,19 @@ fn black_is_black_on_paper_and_the_line_colour_on_a_dark_canvas() {
     let black = Ink::Color([20, 20, 20]);
     let light = Palette::new(false);
     assert_eq!(light.ink(black), Color32::from_rgb(20, 20, 20), "a black wire is not drawn blue");
-    let dark = Palette::new(true);
+    let dark = Palette::with_sheet(true, true);
     assert_eq!(dark.ink(black), dark.line, "visible on a dark canvas");
     assert_eq!(dark.ink(Ink::Color([200, 0, 0])), Color32::from_rgb(200, 0, 0), "other colours stay");
+}
+
+#[test]
+fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
+    let white = Palette::with_sheet(true, false);
+    assert_eq!((white.paper, white.line, white.dark), (Color32::WHITE, Color32::BLACK, false), "a white sheet as in the light theme");
+    assert_eq!(white.canvas, Palette::with_sheet(true, true).canvas, "the canvas around it stays dark");
+    assert_eq!(white.ink(Ink::Color([20, 20, 20])), Color32::from_rgb(20, 20, 20), "black stays black on white paper");
+    assert_eq!(Palette::with_sheet(false, false).canvas, Palette::new(false).canvas, "the light theme is unchanged");
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
 }
 
 #[test]

@@ -403,7 +403,6 @@ At the supply point: Ik3 max {} kA, Ik1 min {} kA	Syöttöpisteessä: Ik3 max {}
 At the top level	Ylimmällä tasolla
 Attach an enclosure here	Liitä kotelo tähän
 Attribute block	Ominaisuuslohko
-Author	Tekijä
 Auto-connect	Automaattiyhdistys
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automaattiyhdistys ei löytänyt vapaata liitäntäpistettä sen haarojen vastapäätä: piirrä puuttuvat johtimet siihen tai sijoita se samalle linjalle vapaiden liitäntäpisteiden kanssa
 Auto-connect selection	Yhdistä valinta automaattisesti
@@ -1043,7 +1042,6 @@ Deselect	Poista valinta
 Designation side	Merkinnän puoli
 Designations separated by blanks; empty: those of the symbol	Tunnukset välilyönnein erotettuina; tyhjä: symbolin tunnukset
 Destination: each end shows the connection point at the other end	Kohde: kumpikin pää näyttää toisen pään liitäntäpisteen
-Device box	Laitelaatikko
 Device box: draw a box of any size as a device (power supply, measuring instrument, control module)	Laitelaatikko: piirrä minkä tahansa kokoinen laatikko laitteeksi (teholähde, mittalaite, ohjausyksikkö)
 Device connection point: placed on a device box it is a connection of its device, numbered on	Laitteen liitäntäpiste: laitelaatikkoon sijoitettuna se on laitteen liitäntä, numeroituna eteenpäin
 Device description (GSDML, ESI)	Laitekuvaus (GSDML, ESI)
@@ -2507,7 +2505,7 @@ Opens a project in a window of its own beside the open ones; the panes follow th
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
 Opens the downloaded disk image: drag OpenECraft into Applications	Avaa ladatun levykuvan: vedä OpenECraft Apit-kansioon
 Opens the page of the release	Avaa julkaisun sivun
-Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
+Opens the print dialog of the system with the pages; in the browser, the browser's	Avaa järjestelmän tulostusikkunan sivuineen; selaimessa selaimen tulostusikkunan
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
 Open…	Avaa…
 Operate	Käytä
@@ -2797,7 +2795,6 @@ Print all pages…	Tulosta kaikki sivut…
 Print current page…	Tulosta nykyinen sivu…
 Printed	Tulostetaan
 Printing and export	Tulostus ja vienti
-Printing failed: {}	Tulostus epäonnistui: {}
 Priority	Prioriteetti
 Product designation levels	Tuotetunnuksen tasot
 Production	Tuotanto

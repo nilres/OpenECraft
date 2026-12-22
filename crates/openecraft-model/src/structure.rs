@@ -260,6 +260,16 @@ pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, true)
 }
 
+/// [`check_identifier`] that also refuses the characters of the project's notation
+/// ([`notation::Notation::reserved_in`]).
+pub fn check_identifier_in(n: &notation::Notation, aspect: Aspect, s: &str) -> Result<String, String> {
+    let id = check_identifier(aspect, s)?;
+    match n.reserved_in(&id) {
+        Some(c) => Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c)),
+        None => Ok(id),
+    }
+}
+
 /// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
 /// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
 pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
@@ -1447,6 +1457,8 @@ pub fn problems(prj: &Project) -> Vec<String> {
             }
         }
     }
+    let notation = &prj.structures.notation;
+    let reserved_in = |s: &str| reserved_in(s).or_else(|| notation.reserved_in(s));
     for u in usage.iter().filter(|u| !crate::model::structure_refs::is_missing_row(&u.id)) {
         if let Some(c) = reserved_in(&u.id) {
             out.push(tr_fmt!("Structure identifier {} must not contain the reserved character {}", u.aspect.format(&u.id), c));

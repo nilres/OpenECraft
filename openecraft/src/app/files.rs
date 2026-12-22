@@ -414,7 +414,7 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(tr("Name of the copy"));
-                ui.add(egui::TextEdit::singleline(&mut c.name).desired_width(260.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.name, 260.0));
             });
             let problem = c.problem();
             if let Some(p) = &problem {

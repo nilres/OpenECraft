@@ -4,6 +4,7 @@
 //! an archive and runs the quality gate over it (`parts_folder::check`).
 
 use crate::auth::sha256_hex;
+use crate::storage::catalog_folders::safe_name;
 use crate::storage::StoredFile;
 use openecraft_core::fsys::{FileSystem, MemoryFs};
 use openecraft_core::storage::part_file;
@@ -45,12 +46,10 @@ pub fn pack(catalog: &Catalog, mut parts: Vec<Part>, file: &dyn Fn(&str) -> Opti
     parts_zip::pack(&fs, dir, date)
 }
 
-/// `name` as the name of a file in the folder of a part: no folders, no characters a file
-/// system refuses, and not one of `taken` (in lower case).
+/// `name` as the name of a file in the folder of a part ([`safe_name`]), and not one of `taken`
+/// (in lower case).
 fn file_name(name: &str, taken: &BTreeSet<String>) -> String {
-    let plain: String = name.chars().map(|c| if c.is_control() || "/\\:*?\"<>|".contains(c) { '_' } else { c }).collect();
-    let plain = plain.trim().trim_start_matches('.').to_string();
-    let plain = if plain.is_empty() { "file".to_string() } else { plain };
+    let plain = safe_name(name);
     let (stem, ext) = match plain.rfind('.') {
         Some(i) if i > 0 => (&plain[..i], &plain[i..]),
         _ => (plain.as_str(), ""),

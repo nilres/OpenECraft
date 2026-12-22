@@ -17,7 +17,7 @@ longitud de la regleta en el armario, puntos de conexión por borne); **accesori
 automáticos** a partir de los datos técnicos de los artículos de borne
 (`End bracket: …`, `End plate: …`, `Jumper: …` con artículos de puente `Poles: n`; un artículo de soporte final en la
 lista de artículos de la regleta, grupo de productos `End bracket`, sustituye al de los
-datos técnicos): un
+datos técnicos, esté donde esté en la lista): un
 soporte final en ambos extremos, una tapa final después del último borne de cada
 artículo, puentes enchufables de la longitud más corta que encaje (cortados si son más
 largos, con los dientes partidos en los bornes intermedios) – en la lista de
@@ -27,7 +27,7 @@ tiene un interruptor para los accesorios automáticos.
 **Bornes de varios niveles**: un borne en el nivel 2 o superior se asienta en el bloque
 del borne anterior (un artículo por bloque, dato técnico `Levels: 2`); el diagrama de
 bornes lista cada nivel, la disposición del carril y la lista de materiales cuentan
-bloques, y la comprobación notifica más niveles de los que tiene el artículo. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
+bloques, y la comprobación notifica más niveles de los que tiene el artículo. En la disposición del armario, un borne de un nivel superior se cablea a los puntos de conexión de su bloque, también con una designación propia. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
 el id del símbolo que da `get_strip`; un número de borne como `3@2` en la tabla de
 bornes, las propiedades, la ventana de regletas de bornes, `set_properties` o la
 etiqueta de `place_symbol` / `update_symbol`; el campo *Nivel de borne* de las

@@ -43,7 +43,10 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   les articles et les catalogues sont gardés comme partout ailleurs, un dossier
   d'articles par catalogue (`<dossier>/abb/`, `<dossier>/_/` pour les articles sans
   catalogue) avec son `catalog.json` et un fichier JSON par article sous `parts/`, son
-  image et son modèle 3D à côté. Le serveur ne fait que les indexer : la recherche, les
+  image et son modèle 3D à côté, ses fichiers joints dans `files/<préfixe>/<reste>/` (la
+  base les garde aussi et les sert par leur identifiant : un fichier modifié ou supprimé
+  dans le dossier ne perd rien ; un fichier qu'un autre programme y dépose est joint quand
+  son fichier d'article est relu). Le serveur ne fait que les indexer : la recherche, les
   listes et le tableau de bord répondent depuis un index dans
   `.cache/parts-server-index.json` de chaque dossier, reconstruit à partir des fichiers
   d'articles s'il est supprimé. La base garde les utilisateurs, l'historique, les
