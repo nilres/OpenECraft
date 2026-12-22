@@ -494,7 +494,16 @@ pub fn read(pdf: &[u8]) -> Result<Vec<Annotation>, String> {
             Some(Obj::Array(a)) if a.len() == 4 => (a[3].num().unwrap_or(0.0) - a[1].num().unwrap_or(0.0)) as f32,
             _ => 842.0,
         };
-        let mm = |x: f64, y: f64| (x as f32 / K, (height - y as f32) / K);
+        // A page scaled to a paper: from the sheet back to the drawing.
+        let fit = match page.get(crate::pdf::FIT_KEY).map(|f| doc.resolve(f)) {
+            Some(Obj::Array(a)) if a.len() == 4 => {
+                let v: Vec<f32> = a.iter().filter_map(|n| Some(doc.resolve(n).num()? as f32)).collect();
+                <[f32; 4]>::try_from(v).ok().filter(|f| f[0] > 0.0)
+            }
+            _ => None,
+        };
+        let [scale, left, bottom, height] = fit.unwrap_or([1.0, 0.0, 0.0, height]);
+        let mm = |x: f64, y: f64| ((x as f32 - left) / scale / K, (height - (y as f32 - bottom) / scale) / K);
         let annots: Vec<(u32, &Obj)> = match page.get("Annots").map(|a| doc.resolve(a)) {
             Some(Obj::Array(a)) => a
                 .iter()

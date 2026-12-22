@@ -1,0 +1,1 @@
+- **PDF on another paper:** the PDF export scales every page to a paper format with a margin (options `paper` and `margin`, e.g. an A3 project on A4), turned as the page is and in the middle; links follow, and comments made on such a PDF are imported at their place in the drawing.

@@ -66,6 +66,7 @@ A link joins building entries of two different rooms	Eine Verbindung verbindet G
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
 A list of devices outside the pages shows a tag other than the name of its device	Eine Liste von Betriebsmitteln außerhalb der Seiten zeigt ein Kennzeichen, das nicht der Name ihres Betriebsmittels ist	Une liste d'appareils hors des pages affiche un repère autre que le nom de son appareil	Una lista de aparatos fuera de las páginas muestra una designación distinta del nombre de su aparato
 A luminaire turns in steps of 90°	Eine Leuchte dreht sich in Schritten von 90°	Un luminaire tourne par pas de 90°	Una luminaria gira en pasos de 90°
+A margin of {} mm leaves no room on {}	Ein Rand von {} mm lässt auf {} keinen Platz	Une marge de {} mm ne laisse pas de place sur {}	Un margen de {} mm no deja espacio en {}
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
@@ -1428,6 +1429,7 @@ Manual switch NO, latching	Handschalter Schließer, rastend	Commutateur manuel N
 Manual work	Handarbeit	Travail manuel	Trabajo manual
 Manufacturer's table	Herstellertabelle	Tableau du fabricant	Tabla del fabricante
 Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	Ligne de fabrication (postes comme niveaux)	Línea de fabricación (estaciones como niveles)
+Margin around the page in mm, with paper (default: 10)	Rand um die Seite in mm, mit paper (Standard: 10)	Marge autour de la page en mm, avec paper (par défaut : 10)	Margen alrededor de la página en mm, con paper (por defecto: 10)
 Marker {}	Beschriftung {}	Repère {}	Marcador {}
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
@@ -1908,6 +1910,7 @@ Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoir
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
+Paper format every page is scaled to (default: the format of its plot frame)	Papierformat, auf das jede Seite skaliert wird (Standard: das Format ihres Plotrahmens)	Format de papier auquel chaque page est mise à l'échelle (par défaut : le format de son cadre)	Formato de papel al que se escala cada página (por defecto: el formato de su marco)
 Paper format of the plot frame	Papierformat des Plotrahmens	Format de papier du cadre	Formato de papel del marco
 Paper format, orientation and size of the plot frame	Papierformat, Ausrichtung und Größe des Plotrahmens	Format de papier, orientation et taille du cadre	Formato de papel, orientación y tamaño del marco
 Paper size	Papierformat	Format de papier	Tamaño de papel
@@ -2808,6 +2811,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Die Leuchte kann 0 bis {} mm
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0 und höchstens bei 1	Le facteur de maintenance est supérieur à 0 et au plus égal à 1	El factor de mantenimiento es mayor que 0 y como máximo 1
 The masters (stencils) of the Visio file expand to too many shapes	Die Master (Schablonen) der Visio-Datei ergeben zu viele Formen	Les modèles (gabarits) du fichier Visio produisent trop de formes	Los patrones (plantillas) del archivo de Visio generan demasiadas formas
+The margin needs a paper format	Der Rand braucht ein Papierformat	La marge demande un format de papier	El margen necesita un formato de papel
 The median illuminance outside is 0 or above	Der Median der Beleuchtungsstärke im Freien liegt bei 0 oder darüber	La médiane de l'éclairement extérieur est de 0 ou plus	La mediana de la iluminancia exterior es 0 o superior
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
 The meter cabinet has no field for control devices ({})	Der Zählerschrank hat kein Feld für Steuergeräte ({})	L'armoire de comptage n'a pas de champ pour les appareils de commande ({})	El armario de contadores no tiene campo para aparatos de control ({})
@@ -2834,6 +2838,7 @@ The page {} belongs in {}	Die Seite {} gehört in {}	La page {} va dans {}	La p�
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
 The pairs the current passes through name connection point {}, which the definition does not have	Die Paare, durch die der Strom fließt, nennen den Anschlusspunkt {}, den die Definition nicht hat	Les paires que le courant traverse nomment le point de connexion {}, que la définition n'a pas	Los pares que atraviesa la corriente nombran el punto de conexión {}, que la definición no tiene
+The paper needs a format with a fixed size	Das Papier braucht ein Format mit fester Größe	Le papier demande un format de taille fixe	El papel necesita un formato de tamaño fijo
 The parent of a planning object must be a segment or a container	Das übergeordnete Objekt eines Planungsobjekts muss ein Abschnitt oder ein Container sein	Le parent d'un objet de planification doit être un tronçon ou un conteneur	El padre de un objeto de planificación debe ser un tramo o un contenedor
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
@@ -3078,6 +3083,7 @@ Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} 
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
+Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown parameter: {} (known: {})	Unbekannter Parameter: {} (bekannt: {})	Paramètre inconnu : {} (connus : {})	Parámetro desconocido: {} (conocidos: {})
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
