@@ -53,10 +53,10 @@ pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbo
 pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("Without symbols: also read the project's definitions again, replacing them"));
 
 mod texts;
-use texts::{format_text, list_text_fields, move_text, reset_text};
+use texts::{copy_text_settings, format_text, list_text_fields, move_text, reset_text};
 
 const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol or wire the text belongs to"));
-const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, label:<n>, core or cable"));
+const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core or cable"));
 
 pub struct Drawing;
 
@@ -263,6 +263,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the symbols every one of the given symbols of a page can be exchanged for with update_symbol, with their connection points"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
         run: |c, a| list_symbol_replacements(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_symbol_types",
+        help: tr_const!("Lists the symbols placed in the project with the number of their placements, those on released and generated pages apart: what replace_symbol_for_all can replace"),
+        params: &[optional("query", Kind::Str, tr_const!("Text in the key or name"))],
+        run: |c, a| list_symbol_types(c.project(), a),
     },
     CtxSpec {
         name: "copy_symbol_to_project",
@@ -844,6 +850,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Takes a text of a symbol or wire back to its automatic place and settings"),
         params: &[PAGE, TEXT_OWNER, TEXT_FIELD],
         run: |c, a| on_its_page!(c, a, reset_text),
+    },
+    CtxSpec {
+        name: "copy_text_settings",
+        help: tr_const!("Gives symbols of the same kind the places and settings of all texts of one symbol, as Apply to selection in text mode does"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Id of the symbol whose texts are the example")), param("ids", Kind::Ids, tr_const!("Ids of the symbols that take its settings"))],
+        run: |c, a| on_its_page!(c, a, copy_text_settings),
     },
     CtxSpec {
         name: "preview_cable_definition",
@@ -1476,6 +1488,28 @@ fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
     let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
         .into_iter()
         .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn list_symbol_types(prj: &Project, a: &Args) -> Result<Value, String> {
+    let query = a.str("query").unwrap_or_default().to_lowercase();
+    let list: Vec<Value> = ops::symbol_types(prj, &BTreeSet::new())
+        .into_iter()
+        .filter_map(|(key, found)| prj.symbol(&key).map(|d| (key, d, found)))
+        .filter(|(key, d, _)| query.is_empty() || key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
+        .map(|(key, d, found)| {
+            json!({
+                "key": key,
+                "name": d.name,
+                "category": snake(d.category),
+                "pins": d.pins.len(),
+                "placements": found.total(),
+                "editable": found.placed.len(),
+                "on_released_pages": found.released,
+                "on_generated_pages": found.generated,
+            })
+        })
         .collect();
     Ok(Value::Array(list))
 }
