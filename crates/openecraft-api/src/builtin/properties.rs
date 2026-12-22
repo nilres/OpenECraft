@@ -190,6 +190,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| set_project_defaults(prj, a)),
     },
     CtxSpec {
+        name: "remove_disallowed_values",
+        help: tr_const!("Removes the property values kept at levels their definitions no longer allow, in one undo step (the check values_at_disallowed_levels lists them)"),
+        params: &[],
+        run: |c, _| c.edit(remove_disallowed_values),
+    },
+    CtxSpec {
         name: "list_function_definitions",
         help: tr_const!("Lists the function definitions with category, function template kind, letter, default symbol and usage"),
         params: &[optional("filter", Kind::Str, tr_const!("Part of the key or name"))],
@@ -310,6 +316,7 @@ fn def_json(d: &PropDef) -> Value {
         "key": d.key,
         "name": d.title(),
         "id": d.id.0,
+        "id_text": d.id.to_string(),
         "class": d.class.key(),
         "kinds": d.kinds.iter().map(|k| k.key()).collect::<Vec<_>>(),
         "unit_group": d.unit_group,
@@ -362,7 +369,7 @@ fn kinds_of(text: &str) -> Result<Vec<ObjectClass>, String> {
 fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key").trim();
     if let Some(id) = a.int("id") {
-        let found = u32::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
+        let found = u64::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId::from_number(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
         match found {
             None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", id))),
             Some(k) if k != key => return Err(tr_fmt!("Property {} has the key {}: rename it with rename_property", id, k)),
@@ -500,9 +507,9 @@ fn check_format(prj: &Project, a: &Args) -> Result<Value, String> {
 fn rename_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let which = a.req("property").trim();
     let schema = Schema::of(prj);
-    let def = match which.parse::<u32>() {
-        Ok(id) => schema.by_id(PropId(id)),
-        Err(_) => schema.by_name(which),
+    let def = match PropId::parse(which) {
+        Some(id) => schema.by_id(id),
+        None => schema.by_name(which),
     };
     let id = def.map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", which)))?;
     let moved = schema::rename(prj, id, a.req("key").trim())?;
@@ -611,6 +618,12 @@ fn reset_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "object": obj.title(prj), "values": reset }))
 }
 
+fn remove_disallowed_values(prj: &mut Project) -> Result<Value, String> {
+    let found: Vec<Value> = properties::disallowed_values(prj).into_iter().map(|(key, level, n)| json!({ "key": key, "level": level.key(), "count": n })).collect();
+    let removed = properties::remove_disallowed_values(prj);
+    Ok(json!({ "removed": removed, "values": found }))
+}
+
 fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let mut frozen = Map::new();
@@ -685,6 +698,7 @@ fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
         "letter": d.letter,
         "symbol": d.symbol,
         "pins": d.pins,
+        "number": if d.builtin { functions::number(&d.key) } else { Some(d.number.as_str()).filter(|n| !n.is_empty()) },
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
@@ -712,6 +726,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
     let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
+    // A copy under another key does not take the item number of its base: two would have it.
+    if base.key != key {
+        d.number.clear();
+    }
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }

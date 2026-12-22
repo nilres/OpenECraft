@@ -346,3 +346,130 @@ fn run_view_lists_the_numbering_units_and_the_cables() {
     let cables = run("run_view", Some(&mut prj), json!({ "view": "cables" }), &mut NoFiles).unwrap();
     assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
 }
+
+#[test]
+fn run_view_lists_the_messages_of_the_check_and_the_comments() {
+    let mut prj = demo_project();
+    let checked = run("check", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let issues = checked["issues"].as_array().unwrap().len();
+    assert!(issues > 0);
+    let mut rows = Vec::new();
+    assert_eq!(walk(&mut prj, "messages", json!([]), &mut rows), issues as u64);
+    assert!(rows.iter().all(|r| r["object"].as_str().unwrap().starts_with("issue:") && r["cells"].as_array().unwrap().len() == 4), "{rows:?}");
+    let page = prj.pages[0].id;
+    let id = openecraft_core::review::add_comment(&mut prj, page, openecraft_core::geom::p(1.0, 1.0), "ann", "2026-12-21", "Check the fuse");
+    let comments = run("run_view", Some(&mut prj), json!({ "view": "comments" }), &mut NoFiles).unwrap();
+    assert_eq!(comments["rows"][0]["object"].as_str(), Some(format!("comment:{id}").as_str()), "{comments}");
+    assert_eq!(comments["rows"][0]["cells"][4].as_str(), Some("Check the fuse"));
+}
+
+fn add_texts(page: &str, n: usize) -> Vec<Value> {
+    (0..n).map(|i| json!({ "command": "add_text", "args": { "page": page, "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") } })).collect()
+}
+
+fn schematic_page(prj: &Project) -> String {
+    prj.pages.iter().find(|p| p.kind == PageKind::Schematic).unwrap().name.clone()
+}
+
+#[test]
+fn a_dry_batch_lists_the_ops_the_real_batch_records() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let page = schematic_page(&prj);
+    let mut steps = add_texts(&page, 2);
+    steps.push(json!({ "command": "set_page", "args": { "page": page, "description": "Dry run" } }));
+    let batch = plugins.batch(&steps).unwrap();
+    let out = preview_batch(&plugins, &prj, &batch, openecraft_core::engine::Origin::Mcp, false).unwrap();
+    let (mut real, mut history) = (prj.clone(), openecraft_core::history::History::new(&prj));
+    plugins.run_batch(&batch, &mut history, &mut real, openecraft_core::engine::Origin::Mcp, false, false).unwrap();
+    let recorded = &history.next_undo().unwrap().ops;
+    assert!(!recorded.is_empty());
+    assert_eq!(out["ops"], ops_json(recorded), "{out}");
+    assert_eq!((out["op_count"].clone(), out["ops_limited"].clone(), out["changes_limited"].clone()), (json!(recorded.len()), json!(false), json!(false)));
+}
+
+/// One command that adds 10,000 texts: a batch of 10,000 `add_text` steps takes minutes in a test build.
+struct Many;
+
+impl crate::Plugin for Many {
+    fn info(&self) -> crate::Info {
+        crate::Info { id: "many".into(), name: crate::Text::Borrowed("Many"), version: "1".into(), description: crate::Text::Borrowed("") }
+    }
+    fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+        reg.command("add_many_texts", "Adds 10,000 texts", vec![], |prj, _| {
+            let at = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).ok_or("no schematic")?;
+            for i in 0..10_000 {
+                let id = prj.new_id();
+                let pos = openecraft_core::geom::p(20.0 + (i % 90) as f32 * 4.0, 20.0 + (i / 90) as f32 * 2.0);
+                prj.pages[at].texts.push(openecraft_core::model::TextItem { id, pos, text: format!("T{i}"), size: 3.5, ..Default::default() });
+            }
+            Ok(Value::Null)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_dry_batch_of_ten_thousand_changes_answers_with_counts_only() {
+    let mut plugins = Plugins::default();
+    plugins.add(&Many, crate::Origin::BuiltIn).unwrap();
+    let prj = demo_project();
+    let batch = plugins.batch(&[json!({ "command": "add_many_texts" })]).unwrap();
+    let out = preview_batch(&plugins, &prj, &batch, openecraft_core::engine::Origin::Mcp, false).unwrap();
+    assert_eq!((out["changes"]["added"].clone(), out["changes_limited"].clone()), (json!(10_000), json!(true)), "{}", out["changes"]);
+    assert_eq!(out["changes"]["changes"], json!([]));
+    let ops = out["op_count"].as_u64().unwrap();
+    assert!(ops > 0);
+    let listed = out["ops"].as_array().unwrap().len() as u64;
+    assert_eq!((listed, out["ops_limited"].clone()), if ops > PREVIEW_LIMIT as u64 { (0, json!(true)) } else { (ops, json!(false)) });
+}
+
+/// Each message of a check gives its explanation (roadmap 6.10), and the list of checks gives it too.
+#[test]
+fn check_messages_give_the_explanation_of_their_check() {
+    struct Explained;
+    impl crate::Plugin for Explained {
+        fn info(&self) -> crate::Info {
+            crate::Info { id: "explained".into(), name: crate::Text::Borrowed("Explained"), version: "1".into(), description: crate::Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+            reg.check("always", "Always", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "x", None)])).explain("Why and how to fix it.");
+            reg.check("unexplained", "Unexplained", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "y", None)]));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Explained, crate::Origin::BuiltIn).unwrap();
+    let found = check_run_json(&p, &demo_project(), &CheckRun::default());
+    let explanation = |check: &str| found["issues"].as_array().unwrap().iter().find(|i| i["check"] == check).unwrap()["explanation"].clone();
+    assert_eq!((explanation("always"), explanation("unexplained")), (json!("Why and how to fix it."), Value::Null));
+    let mut prj = demo_project();
+    let list = run("list_checks", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let pages = list.as_array().unwrap().iter().find(|c| c["name"] == "page_numbers").unwrap().clone();
+    assert!(pages["explanation"].as_str().is_some_and(|t| t.contains("same name")), "{pages}");
+}
+
+/// Roadmap 4.11: every tool that puts something of the project outside asks for the right to export.
+#[test]
+fn what_leaves_the_project_needs_the_right_to_export() {
+    use openecraft_core::collab::Rights;
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut call = |plugins: &Plugins, name: &str, a: Value| {
+        let mut files = Memory::default();
+        let result = super::run(find(name).unwrap(), plugins, Some(&mut prj), &Args(&args(a)), &mut files);
+        (result, files.0.len())
+    };
+    let page = demo_project().pages[0].name.clone();
+    let outside = [("export", json!({ "format": "pdf" })), ("export", json!({ "format": "pdf", "path": "a.pdf" })), ("report", json!({ "kind": "device_list", "path": "a.csv" })), ("preview", json!({ "page": page }))];
+    for (name, a) in &outside {
+        assert!(call(&plugins, name, a.clone()).0.is_ok(), "{name} {a}");
+    }
+    plugins.set_rights(Rights { project: None, functions: Some(Default::default()) });
+    for (name, a) in outside {
+        let (result, written) = call(&plugins, name, a);
+        assert_eq!((crate::kind_of(&result.unwrap_err()), written), (crate::ErrorKind::Refused, 0), "{name}");
+    }
+    assert!(call(&plugins, "report", json!({ "kind": "device_list" })).0.is_ok(), "reading a report is no export");
+    assert!(export_content(&plugins, None, &demo_project(), &Args(&args(json!({ "format": "pdf" }))), None).is_err());
+}

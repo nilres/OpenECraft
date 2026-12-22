@@ -1,0 +1,56 @@
+{
+  "id": "0c35afe97718ff6eb79a919356e7c613",
+  "name": "Potential L2",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "pot_l2",
+  "item": {
+    "name": "Potential L2",
+    "key": "pot_l2",
+    "library": "",
+    "letter": "",
+    "func": "Potential",
+    "domain": "Electrical",
+    "default_label": "L2",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": 0},
+            {"x": 1.2, "y": 0},
+            {"x": 0, "y": 2}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": -1.6},
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "potentials"
+  }
+}

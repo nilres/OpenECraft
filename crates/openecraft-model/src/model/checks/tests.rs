@@ -110,3 +110,18 @@ fn a_check_off_by_default_runs_where_its_scheme_switches_it_on() {
     s.set_enabled(check, false);
     assert!(!s.is_enabled(check) && s.active().unwrap().checks.is_empty());
 }
+
+#[test]
+fn types_of_check_go_by_kind_then_check_and_none_folds_into_off() {
+    let json = r#"{"name": "s", "types": {"wires": "prevent", "wires.3f9a1c": "online", "devices.1": "none", "cables": "none", "pdf": "of_a_newer_build"}}"#;
+    let mut scheme: CheckScheme = serde_json::from_str(json).unwrap();
+    assert_eq!(scheme.check_type("wires.3f9a1c"), CheckType::Online);
+    assert_eq!(scheme.check_type("wires.000001"), CheckType::Prevent);
+    assert_eq!(scheme.check_type("pdf"), CheckType::Offline, "a type of a newer build runs offline");
+    assert_eq!(scheme.check_type("other.1"), CheckType::Offline);
+    assert!(scheme.prevents("wires") && !scheme.prevents("wire"));
+    scheme.fold_none();
+    assert!(!scheme.types.values().any(|t| *t == CheckType::None));
+    assert_eq!(scheme.level("devices.1"), Some(Level::Off));
+    assert_eq!(scheme.level("cables.2"), Some(Level::Off));
+}

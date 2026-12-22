@@ -368,8 +368,7 @@ fn the_plc_hardware_of_another_project_is_compared_and_taken_by_the_names_of_its
     let mut from = Project::default();
     from.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
     from.plc.stations.push(Station { name: "CPU".into(), bus: 7, ..Default::default() });
-    let mut to = Project::default();
-    to.next_id = 20;
+    let mut to = Project { next_id: 20, ..Default::default() };
     to.plc.networks.push(BusSystem { id: 30, name: "PN1".into(), ..Default::default() });
     to.plc.stations.push(Station { name: "CPU".into(), bus: 30, ..Default::default() });
     assert!(Section::PlcHardware.same(&from, &to), "only the IDs differ");
@@ -382,4 +381,31 @@ fn the_plc_hardware_of_another_project_is_compared_and_taken_by_the_names_of_its
     let pn2 = to.plc.bus_id("PN2");
     assert!(![0, 7, 8, 30].contains(&pn2), "a new one gets an ID of `to`: {pn2}");
     assert_eq!((to.plc.station("CPU").unwrap().bus, to.plc.station("ET").unwrap().bus), (30, pn2));
+}
+
+#[test]
+fn stations_and_cards_of_another_project_are_compared_and_taken_by_the_names_of_the_stations() {
+    use crate::model::plc_hw::Station;
+    use crate::model::PlcCard;
+    let mut from = Project::default();
+    from.plc.stations.push(Station { id: 3, name: "CPU".into(), ..Default::default() });
+    from.plc.stations.push(Station { id: 4, name: "ET".into(), controller: 3, ..Default::default() });
+    from.plc_cards.insert("-A1".into(), PlcCard { station: 4, ..Default::default() });
+    let mut to = Project { next_id: 20, ..Default::default() };
+    to.plc.stations.push(Station { id: 40, name: "ET".into(), controller: 41, ..Default::default() });
+    to.plc.stations.push(Station { id: 41, name: "CPU".into(), ..Default::default() });
+    to.plc_cards.insert("-A1".into(), PlcCard { station: 40, ..Default::default() });
+    to.plc_cards.insert("-A2".into(), PlcCard { station: 41, ..Default::default() });
+    assert!(!diff(&to, &from).iter().any(|d| d.item == Item::PlcCard("-A1".into())), "only the IDs differ");
+    // The order of the stations differs: the hardware is taken, and keeps the IDs of `to`.
+    assert!(!Section::PlcHardware.same(&from, &to));
+    Section::PlcHardware.take(&mut to, &from);
+    assert!(Section::PlcHardware.same(&from, &to));
+    assert_eq!((to.plc.station_id("CPU"), to.plc.station_id("ET")), (41, 40));
+    assert_eq!(to.plc.station("ET").unwrap().controller, 41);
+    assert_eq!((to.plc_cards["-A1"].station, to.plc_cards["-A2"].station), (40, 41), "the cards stay on their stations");
+    // A card taken from `from` is on the station of its name in `to`.
+    from.plc_cards.insert("-A3".into(), PlcCard { station: 3, ..Default::default() });
+    take_all(&mut to, &from, &[Item::PlcCard("-A3".into())]);
+    assert_eq!(to.plc_cards["-A3"].station, 41);
 }

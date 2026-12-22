@@ -295,7 +295,8 @@ pub fn maker_model(prj: &crate::model::Project, e: &Enclosure) -> Option<Vec<(Op
     if e.is_room() || e.is_assembly() || is_catalog_body(&e.part) {
         return None;
     }
-    let mesh = super::part_by_number(prj, &e.part)?.model_3d.as_ref()?;
+    let part = super::part_by_number(prj, &e.part)?;
+    let mesh = part.model_3d.as_ref()?;
     let shift = model_shift(mesh, [e.width, e.height, e.depth])?;
     let (w, h, d) = (e.width, e.height, e.depth);
     let wall = e.wall() + 3.0;
@@ -337,7 +338,8 @@ pub fn unused_model_size(prj: &crate::model::Project, e: &Enclosure) -> Option<V
     if e.is_room() || e.is_assembly() || is_catalog_body(&e.part) {
         return None;
     }
-    let mesh = super::part_by_number(prj, &e.part)?.model_3d.as_ref()?;
+    let part = super::part_by_number(prj, &e.part)?;
+    let mesh = part.model_3d.as_ref()?;
     model_shift(mesh, [e.width, e.height, e.depth]).is_none().then(|| mesh.size())
 }
 

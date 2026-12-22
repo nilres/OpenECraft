@@ -10,8 +10,16 @@ manufacturer data. Parts are shared between installations through the
 A global **parts database** shared by all projects (product top group / group /
 subgroup tree, filter), with general, commercial (price, price unit, packaging, quantity
 unit), technical, mounting (dimensions, weight) data, accessories and a **function
-template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is stored
-in the app storage (desktop) / local storage (browser).
+template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is kept
+in a **parts folder**: a file for each part, its picture and 3D model beside it (the
+folder `parts/default/` of the app's data on the desktop, a folder of the private file
+system in the browser). *Settings › Parts database* lists the parts folders: one is
+active, another (a git checkout, a share) can be added and switched to. *Reset parts
+database…* starts a new empty folder and keeps the one before. The first start of a
+version with parts folders moves the database an earlier version kept there. A parts
+folder opens from its search index (`.cache/parts-index.json`, rebuilt from the part
+files when it is missing): a part file is read when the part is shown, edited or
+used, so a large database opens quickly.
 
 - **Accessories** that only work with other parts (auxiliary and signal contacts,
   contact blocks, tab *Accessories*): a part lists its accessories, an accessory can
@@ -37,8 +45,11 @@ in the app storage (desktop) / local storage (browser).
   the setting `project.skip_required_accessories` is on, and the check
   `required_accessories` reports a device that lacks it. Command line / MCP:
   `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
-  `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` (part
+  numbers separated by `,`, by ` | ` when one has a comma); BMEcat
+  references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
+  `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory
+  list gives its parts, required when it is inserted complete).
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
@@ -54,7 +65,27 @@ in the app storage (desktop) / local storage (browser).
   them under the assembly (nested assemblies resolved at any depth, priced as included).
   It takes the parts of the devices from the bill of parts, one row per part reference
   with its device by id and the components of an assembly below it; the check
-  `assembly_cycle` reports a part that contains itself through its assemblies.
+  `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
+  and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
+  (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
+- **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
+  `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
+  holds all its variants, each with its ID, its part number and only the fields that differ;
+  a field a variant has empty or at zero where its base has a value is one of them. In the
+  tree, the search and on the parts server every variant is a whole part under its own
+  number. When the base changes, the fields that were the same in the variant follow it.
+  A variant whose base is in another parts folder, or is deleted, is a whole part file of
+  its own. A part that names a base without a variant ID (older files, a CSV file without the
+  column `Variant`) takes the fields it leaves empty from its base; in the parts database it
+  becomes a whole variant when it is opened, and the next change of it puts it into the file
+  of the base. The check `variant_cycle` reports such a part that is a variant of itself.
+  CSV columns `Variant of` and `Variant`. In EPLAN XML and
+  EDZ files each variant of a part (`<variant>`) becomes a whole part of its own, not a
+  part variant: variant 1 (or the first, when none is 1) keeps the part number, a further
+  one without a part number of its own is numbered `<part number>-V<P_ARTICLE_VARIANT>`
+  (`-V2`, `-V3`, …), and one with its own `P_ARTICLE_PARTNR` keeps that.
+  The EPLAN XML export writes every part as a `<part>` of its own, a part variant whole,
+  with its accessory positions, so that imported parts read back as they were.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -139,7 +170,10 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the next template of their kind and its designations. It lists the templates left
   open (spare functions to place) and the functions no template provides. A part's
   accessories and the parts of an assembly come into the project with it. Functions whose
-  own designations it replaces are listed with the designations they had.
+  own designations it replaces are listed with the designations they had. A function keeps
+  the template it was paired with; `open_templates`, `unpaired_functions` and
+  `place_open_template` list the open templates and the functions without one and place a
+  function from an open template.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 

@@ -27,7 +27,7 @@ crates/openecraft-design/src/electrofluid.rs 2
 crates/openecraft-design/src/installation.rs 3
 crates/openecraft-design/src/macros.rs 3
 crates/openecraft-design/src/netlist.rs 1
-crates/openecraft-design/src/ops.rs 21
+crates/openecraft-design/src/ops.rs 20
 crates/openecraft-design/src/plc.rs 7
 crates/openecraft-design/src/plc/channels.rs 6
 crates/openecraft-design/src/potentials.rs 1
@@ -38,12 +38,12 @@ crates/openecraft-model/src/engine/object.rs 2
 crates/openecraft-model/src/functions.rs 5
 crates/openecraft-model/src/identity.rs 1
 crates/openecraft-model/src/model/ops.rs 2
-crates/openecraft-model/src/model/plc_hw/bindings.rs 5
+crates/openecraft-model/src/model/plc_hw/bindings.rs 4
 crates/openecraft-model/src/parts.rs 3
 crates/openecraft-model/src/placements.rs 21
-crates/openecraft-model/src/properties.rs 16
+crates/openecraft-model/src/properties.rs 17
 crates/openecraft-model/src/schema.rs 2
-crates/openecraft-model/src/structure/tag_fields.rs 2
+crates/openecraft-model/src/structure/tag_fields.rs 1
 crates/openecraft-model/src/symlib.rs 1
 crates/openecraft-model/src/symlib/ema.rs 3
 crates/openecraft-model/src/text.rs 2

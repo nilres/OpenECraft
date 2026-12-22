@@ -177,10 +177,28 @@ Public descriptions only; the exact content of each is **not confirmed**.
   example `=`, `location`, `document`); `crates/openecraft-core/src/page_tree.rs` builds the tree and sorts pages from
   it, the command `set_page_tree` in `crates/openecraft-api/src/builtin/structure.rs` sets it, and PDF bookmarks follow
   it (`pdf.rs`).
-- **Symbol sets.** `crates/openecraft-model/src/symbols.rs` holds IEC, NFPA, GB / GOST / JIS / CH, fluid power, P&ID and
-  single-line sets as built-in libraries. The ordered list of standards and its resolving, described above, is built
-  for plot frames, 3D macros, page templates and the plot style table (`crates/openecraft-model/src/model/standards.rs`);
-  the symbol sets are not yet items of standards.
+- **Notation of structure identifiers.** `Structures::notation` (`crates/openecraft-model/src/structure/notation.rs`)
+  holds the prefixes and level separators that differ from EPLAN's defaults, and `notation::check` refuses one that
+  breaks the rules above; the commands `structure_notation` and `set_structure_notation` read and set it. Tags stay
+  stored in the default notation: `Notation::show` writes them in the project's notation where pages draw them (tag
+  lines, the tag fields of symbols, cross references, cable labels, installation plans, panel layouts, so SVG, PDF
+  and DXF too), in the navigator and in the properties, whose device field reads a typed tag back with
+  `Notation::read`. The characters of the notation are reserved where an identifier or a tag is typed
+  (`check_identifier_in`, `ops::check_tag_in`) and listed by the check `structure` where stored ones hold them.
+  Commands, reports and files keep the default notation.
+- **Symbol sets.** The shipped symbols are library files of their standards in `crates/openecraft-model/library/`
+  (roadmap 3.32): `iec` (IEC 60617, single-line included), `nfpa` (the NFPA drawings, 19 of them under the key of
+  their IEC twin with the same connection points), `ch` (the square terminals under the IEC keys `term`, `term_pe`,
+  `term_n`, `term_4`) and `general` (black boxes, fluid power, P&ID). The ordered list of standards and its resolving,
+  described above, is built for plot frames, 3D macros, page templates and the plot style table
+  (`crates/openecraft-model/src/model/standards.rs`) and for symbols: a placed key resolves through the project's
+  list for symbols, the pinned standard first, and without a drawing in the list as without a list (`iec`, `nfpa`,
+  `ch`, `general`), so a list of `nfpa` alone still finds every IEC symbol and the check `standards` names it. The
+  standards other than General that draw symbols are those shipped with the program; a project's standard holds no
+  symbols of its own yet. GB, GOST and JIS draw like IEC; their device letters are the letter-code schemes
+  `gb_7159`, `gost_2_710` and `jis_c_0401`. The old keys (`gb_coil_km`, `ch_term`, `nfpa_no`) stay readable as
+  aliases that draw as if pinned to their standard; the command `adopt_standard_keys` rewrites them for a project of
+  one set.
 - **Rules.** `crates/openecraft-design/src/rules.rs` has the rule set `iec60204-1`; the user documentation also names
   IEC 61439-1 and UL 508A / NFPA 79 rule sets (`docs/features/calculations.md`; not verified in code).
 

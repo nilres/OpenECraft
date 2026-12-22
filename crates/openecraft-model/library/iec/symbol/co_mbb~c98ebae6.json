@@ -1,0 +1,97 @@
+{
+  "id": "1dd932cc037585ceb77c73709e4b07c5",
+  "name": "Changeover contact, make before break",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co_mbb",
+  "item": {
+    "name": "Changeover contact, make before break",
+    "key": "co_mbb",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Changeover"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 2.391622, "y": -0.8182306},
+            {"x": 2.1247041, "y": -0.89814067},
+            {"x": 1.8834096, "y": -1.037452},
+            {"x": 1.6807466, "y": -1.2286549},
+            {"x": 1.5276408, "y": -1.4614408},
+            {"x": 1.4323461, "y": -1.7232608},
+            {"x": 1.3999999, "y": -2},
+            {"x": 1.432346, "y": -2.2767391},
+            {"x": 1.5276406, "y": -2.5385587},
+            {"x": 1.6807466, "y": -2.7713451},
+            {"x": 1.8834095, "y": -2.9625478},
+            {"x": 2.1247044, "y": -3.1018596},
+            {"x": 2.391622, "y": -3.1817694}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "Changeover"
+  }
+}

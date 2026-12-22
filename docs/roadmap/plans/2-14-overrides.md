@@ -40,20 +40,25 @@ Most of the item was built with 2.6, 2.7 and 2.37; the done-when is already met 
 
 ## Pull requests
 
-1. **The walk honours the levels** (this PR). `provide` skips the own, function definition and project levels the
+1. **The walk honours the levels**. `provide` skips the own, function definition and project levels the
    definition does not allow; `block_override` and `inherited` use it. The value stays in the file and applies again
    when the level is allowed again (narrowing a definition loses nothing). `get_properties` adds `inherited` and
    `levels`. Done when: narrowing a definition to `object` makes a project value stop applying, narrowing it to
    `project` an object's own value, a function default likewise, and allowing every level brings both back, tested
    through the model and the registry.
-2. **Project level in the properties panel.** A row's menu sets the value for the whole project or clears the project
+2. **Project level in the properties panel**. The menu of a row's name sets the value for the whole project or clears the project
    value (`set_project_default` in `Ctx::edit`, one undo step), offered only where the definition allows the
    project level; the tooltip of an overridden value names the level it overrides. Done when: a value set for the
    project from the panel shows on every object without an own value and undoes in one step, tested in the pane.
-3. **Values at levels no longer allowed.** A check `values_at_disallowed_levels` lists them per property and level,
+3. **Values at levels no longer allowed** (this PR). A check `values_at_disallowed_levels` lists them per property and level,
    with a command `remove_disallowed_values` that removes them in one step. Done when: narrowing a definition with
    values at a removed level reports them, and the command removes them in one undoable step, tested.
 
 ## Status
 
-- PR 1: built.
+- PR 1: built (#1222).
+- PR 2: built. `GridEdit::Project` runs `set_project_default` as the step `set_project_value` (the Properties
+  pane) or as an open edit (the properties panel); `inherited_origin` gives the level an own value overrides.
+- PR 3: built. `properties::disallowed_values` lists the values per property and level (region values count at
+  the object level); the check's quick fix and the command `remove_disallowed_values` run
+  `remove_disallowed_values` in `Ctx::edit`, one undo step.

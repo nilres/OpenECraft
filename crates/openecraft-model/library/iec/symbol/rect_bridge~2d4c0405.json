@@ -1,0 +1,160 @@
+{
+  "id": "3b6a65ccc5dfe1c9954ecd07f52ac826",
+  "name": "Bridge rectifier",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "rect_bridge",
+  "item": {
+    "name": "Bridge rectifier",
+    "key": "rect_bridge",
+    "library": "",
+    "letter": "T",
+    "class": "rectifier",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -6},
+            {"x": 6, "y": 0},
+            {"x": 0, "y": 6},
+            {"x": -6, "y": 0}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 3.4949749, "y": -2.5050251},
+            {"x": 1.9393396, "y": -2.9292893},
+            {"x": 3.0707107, "y": -4.0606604}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.9292893, "y": -1.9393396},
+          "b": {"x": 4.0606604, "y": -3.0707107},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 3.4949749, "y": 2.5050251},
+            {"x": 3.0707107, "y": 4.0606604},
+            {"x": 1.9393396, "y": 2.9292893}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4.0606604, "y": 3.0707107},
+          "b": {"x": 2.9292893, "y": 1.9393396},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.5050251, "y": -3.4949749},
+            {"x": -2.9292893, "y": -1.9393396},
+            {"x": -4.0606604, "y": -3.0707107}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.9393396, "y": -2.9292893},
+          "b": {"x": -3.0707107, "y": -4.0606604},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.5050251, "y": 3.4949749},
+            {"x": -4.0606604, "y": 3.0707107},
+            {"x": -2.9292893, "y": 1.9393396}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.0707107, "y": 4.0606604},
+          "b": {"x": -1.9393396, "y": 2.9292893},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 6},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -8, "y": 0},
+          "b": {"x": -6, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "~1"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "~2"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "+"
+      },
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "-"
+      }
+    ],
+    "bridges": [],
+    "category": "power",
+    "function_kind": "PowerSupply"
+  }
+}

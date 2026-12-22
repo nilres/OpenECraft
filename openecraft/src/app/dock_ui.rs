@@ -439,9 +439,19 @@ impl App {
                     self.goto(page, id);
                 }
             }
-            T::Integration => self.integration_pane(ui),
+            T::Integration => {
+                let ctx = ui.ctx().clone();
+                let out = super::integration_ui::integration_pane(&mut self.session, &self.plugins, &mut self.integration_ui, ui);
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                for a in out.actions {
+                    self.integration_action(&ctx, a);
+                }
+            }
             T::Languages => {
-                let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, ui);
+                let translators: Vec<_> = self.plugins.translators().cloned().collect();
+                let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, &translators, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(csv) = out.csv {
                     self.export(&ctx, "dictionary.csv".into(), ("CSV", "csv"), csv);
@@ -496,7 +506,13 @@ impl App {
             T::Parts => self.parts_pane(ui),
             T::DataPortal => self.portal_pane(ui),
             T::ProjectServer => self.remote_pane(ui),
-            T::Vault => self.vault_pane(ui),
+            T::Vault => {
+                let ctx = ui.ctx().clone();
+                let offers = if self.vault.signed_in { self.vault_offers() } else { Vec::new() };
+                for a in super::vault_ui::vault_pane(&mut self.vault, &mut self.vault_ui, &self.session.prj, &self.parts_db, &offers, ui) {
+                    self.vault_action(&ctx, a);
+                }
+            }
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::PluginPanes => {
@@ -506,8 +522,12 @@ impl App {
             }
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
-            T::Timing => self.simulation_timing_pane(ui),
-            T::PlcProgram => self.simulation_plc_pane(ui),
+            T::Timing => super::simulation_ui::simulation_timing_pane(&mut self.simulation, ui),
+            T::PlcProgram => {
+                if super::simulation_ui::simulation_plc_pane(&self.session, &self.plugins, &mut self.simulation, ui) {
+                    self.simulation_apply_program(ui.ctx());
+                }
+            }
             T::Lighting => {
                 if let Some(e) = super::lighting_ui::lighting_data_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
                     self.notify_error(ui.ctx(), e);
@@ -792,6 +812,10 @@ impl App {
                 self.cmd_button(ui, *c);
             }
             if self.selected_tag().is_some() || !symbol.is_empty() {
+                ui.separator();
+            }
+            if editable && self.cmd_enabled(Cmd::TextMode) {
+                self.cmd_button(ui, Cmd::TextMode);
                 ui.separator();
             }
             if self.cmd_enabled(Cmd::ExchangeConnectionEnds) {

@@ -207,7 +207,7 @@ impl Transport for FakeServer {
                         parts.retain(|x| x.number != p.number);
                         parts.push(p);
                     }
-                    json(&ImportResult { imported, revision: 2 })
+                    json(&ImportResult { imported, revision: 2, ..Default::default() })
                 }
                 Err(e) => error(400, &e),
             },

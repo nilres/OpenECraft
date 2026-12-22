@@ -214,6 +214,7 @@ impl Structures {
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
             && self.page_separator == other.page_separator
+            && self.notation == other.notation
             && defined(self, other) == defined(other, self)
     }
 

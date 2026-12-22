@@ -11,7 +11,7 @@ use openecraft_core::symbols::Func;
 fn terminal_layout_uses_each_functions_explicitly_selected_part() {
     let mut prj=openecraft_core::sample::demo_project();
     let terms=terminals(&prj,"-X1");let term=&terms[0];
-    let mut part=terminal_part(&prj,"-X1",false).unwrap().clone();
+    let mut part=terminal_part(&prj,"-X1",false).unwrap().into_owned();
     part.number="CUSTOM.TERMINAL".into();part.width=12.;prj.parts.push(part);
     prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"CUSTOM.TERMINAL".into(),count:1, total:false, ..Default::default() });
     prj.pages[term.page].symbols[term.sym].values.insert("function.part_number".into(),"CUSTOM.TERMINAL".into());
@@ -65,6 +65,24 @@ fn jumpers_join_potentials() {
     let open = Netlist::build(&prj, false);
     let id = |l: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-X1" && s.label == l).unwrap().id;
     assert_ne!(open.pin_net[&(id("1"), 0)], open.pin_net[&(id("2"), 0)]);
+}
+
+#[test]
+fn a_terminal_variant_takes_the_functions_and_width_of_its_base() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut base = terminal_part(&prj, "-X1", false).unwrap().into_owned();
+    base.number = "TB.BASE".into();
+    base.width = 7.5;
+    let variant = openecraft_core::parts::Part { number: "TB.VARIANT".into(), variant_of: "TB.BASE".into(), description: "Blue".into(), ..Default::default() };
+    prj.parts.extend([base, variant]);
+    for r in &mut prj.devices.get_mut("-X1").unwrap().parts {
+        if r.number == "GEN.TB-2.5" {
+            r.number = "TB.VARIANT".into();
+        }
+    }
+    assert_eq!(terminal_part(&prj, "-X1", false).unwrap().number, "TB.VARIANT");
+    let own: Vec<f32> = strip_layout(&prj, "-X1").iter().filter(|e| e.part == "TB.VARIANT").map(|e| e.width).collect();
+    assert!(!own.is_empty() && own.iter().all(|w| *w == 7.5), "{own:?}");
 }
 
 #[test]
@@ -1088,7 +1106,7 @@ fn a_terminal_strip_weighs_each_terminal_and_its_end_pieces() {
     // One kg more on a part of the strip: the strip weighs that much more as often as it uses the part.
     let heavier = |prj: &Project, number: &str| {
         let mut p = prj.clone();
-        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().clone();
+        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().into_owned();
         part.weight += 1.0;
         p.parts.retain(|x| x.number != number);
         p.parts.push(part);
@@ -1137,7 +1155,7 @@ fn an_old_files_strip_and_plug_keep_their_order_after_opening_and_after_saving()
     let opened = Project::from_json(&old).unwrap();
     assert_eq!((labels(&opened), pins(&opened)), (["3", "1", "2", "PE"].map(String::from).to_vec(), ["2", "3", "1"].map(String::from).to_vec()));
     assert!(opened.strips.values().all(|d| d.order.is_empty()) && opened.plugs.values().all(|d| d.order.is_empty()));
-    assert_eq!(opened.file_format(), NEWEST_FORMAT);
+    assert_eq!(opened.file_format(), DATED_FORMAT);
     let saved = opened.to_json();
     assert!(!saved.contains("\"order\"") && saved.contains("\"sort_key\""));
     let reloaded = Project::from_json(&saved).unwrap();
@@ -1378,4 +1396,130 @@ fn a_jumper_of_a_terminal_parked_in_an_option_is_kept_and_is_no_loose_end() {
     assert!(link_problems(&prj, "-X1").is_empty(), "{:?}", link_problems(&prj, "-X1"));
     openecraft_core::options::set_active(&mut prj, "A", true).unwrap();
     assert_eq!(numbers(&prj), [("2".to_string(), 1), ("3".to_string(), 1)]);
+}
+
+/// Terminals -X1:1 … 3 and the devices -K1 and -K2 in a row (1, K1, 2, K2, 3), their upper connection
+/// points on one line, so that the wires are chained from left to right.
+fn on_one_line() -> Project {
+    let mut prj = Project::default();
+    let mut points = Vec::new();
+    for (i, (sym, tag, label)) in [("term", "-X1", "1"), ("coil", "-K1", ""), ("term", "-X1", "2"), ("coil", "-K2", ""), ("term", "-X1", "3")].into_iter().enumerate() {
+        let (pos, def) = (openecraft_core::geom::p(40.0 + 20.0 * i as f32, 60.0), prj.symbol(sym).expect("symbol"));
+        points.push(def.pin_world(0, pos, 0, false));
+        prj.pages[0].symbols.push(SymbolInst { id: 1 + i as u64, sym: sym.into(), tag: tag.into(), label: label.into(), pos, ..Default::default() });
+    }
+    for (i, w) in points.windows(2).enumerate() {
+        prj.pages[0].wires.push(Wire { id: 100 + i as u64, a: w[0], b: w[1], ..Default::default() });
+    }
+    prj
+}
+
+/// The connections of `prj`: from, to, what joins them.
+fn joined(prj: &Project) -> Vec<(String, String, &'static str)> {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let mut v: Vec<_> = openecraft_core::netlist::connections(prj, &nl, &open)
+        .iter()
+        .map(|c| {
+            let mut ends = [pin_designation(prj, c.a), pin_designation(prj, c.b)].map(|e| e.trim_end_matches(":A1").to_string());
+            ends.sort();
+            let [a, b] = ends;
+            (a, b, c.joint)
+        })
+        .collect();
+    v.sort();
+    v
+}
+
+fn links(v: &[(&str, &str, &'static str)]) -> Vec<(String, String, &'static str)> {
+    v.iter().map(|(a, b, j)| (a.to_string(), b.to_string(), *j)).collect()
+}
+
+#[test]
+fn a_chain_takes_no_second_wire_to_jumpered_terminals() {
+    let mut prj = on_one_line();
+    let all = [("-K1", "-X1:1", ""), ("-K1", "-X1:2", ""), ("-K2", "-X1:2", ""), ("-K2", "-X1:3", "")];
+    assert_eq!(joined(&prj), links(&all), "without a jumper every device is wired to the next");
+    jumper(&mut prj, 1, &["1", "2", "3"]);
+    assert_eq!(joined(&prj), links(&[("-K1", "-X1:1", ""), ("-K2", "-X1:2", "")]), "one wire to each device");
+    // A wire jumper is a wire: nothing is saved.
+    set_jumper_kind(&mut prj, "-X1", 1, JumperKind::Wire).unwrap();
+    assert_eq!(joined(&prj), links(&all));
+}
+
+#[test]
+fn a_line_between_jumpered_terminals_is_the_jumper() {
+    let mut prj = on_one_line();
+    // Without the devices the line runs from terminal to terminal.
+    prj.pages[0].symbols.retain(|s| s.sym == "term");
+    prj.pages[0].wires.iter_mut().for_each(|w| w.cross_section = "1.5 mm²".into());
+    assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", ""), ("-X1:2", "-X1:3", "")]));
+    jumper(&mut prj, 1, &["1", "2"]);
+    assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", "plug_in"), ("-X1:2", "-X1:3", "")]), "terminal 3 is not on the jumper");
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let drawn = an.connections.iter().find(|c| c.joint == "plug_in").expect("the jumper");
+    assert_eq!((drawn.cross_section.as_str(), drawn.color.as_str()), ("", ""), "a jumper has no conductor");
+    let open: Vec<_> = an.open_wires.iter().map(|w| w.to.as_str()).collect();
+    assert_eq!(open.len(), 1, "only the wire to terminal 3 is wired in the cabinet: {open:?}");
+    // A core of a cable stays a core, whatever else joins its ends.
+    prj.pages[0].wires.iter_mut().for_each(|w| w.set_cable("-W1"));
+    assert!(joined(&prj).iter().all(|c| c.2.is_empty()));
+}
+
+#[test]
+fn a_wire_between_two_terminals_of_a_strip_placed_whole_is_wired() {
+    // Two terminals of -X1 of the demo (the strip placed whole) joined by a line, nothing
+    // else on their page.
+    let mut prj = demo_project();
+    let list = terminals(&prj, "-X1");
+    let page = list[0].page;
+    prj.pages[page].symbols.retain(|s| s.tag == "-X1");
+    prj.pages[page].wires.clear();
+    let list = terminals(&prj, "-X1");
+    let (a, b) = (list[0].clone(), list[1].clone());
+    assert_eq!((a.page, b.page), (page, page));
+    let pin = |prj: &Project, t: &Terminal| {
+        let s = &prj.pages[t.page].symbols[t.sym];
+        prj.symbol(&s.sym).expect("symbol").pin_world(0, s.pos, s.rot, s.mirror)
+    };
+    let (pa, pb) = (pin(&prj, &a), pin(&prj, &b));
+    let id = prj.new_id();
+    prj.pages[a.page].wires.push(Wire { id, a: pa, b: pb, ..Default::default() });
+    let ends = (format!("-X1:{}", a.label), format!("-X1:{}", b.label));
+    let link = |prj: &Project| {
+        let an = openecraft_core::analysis::Analysis::build(prj);
+        an.wiring.iter().find(|w| (w.from.as_str(), w.to.as_str()) == (ends.0.as_str(), ends.1.as_str()) || (w.from.as_str(), w.to.as_str()) == (ends.1.as_str(), ends.0.as_str())).map(|w| (w.links_one_device(), w.length > 0.0))
+    };
+    // A wire jumper is a wire: in the wiring with its length, as a link of the strip (not laid
+    // through the ducts).
+    let free = jumper_numbers(&prj, "-X1").values().copied().max().unwrap_or(0) + 1;
+    set_jumper(&mut prj, "-X1", &a.key, free);
+    set_jumper(&mut prj, "-X1", &b.key, free);
+    let n = jumper_numbers(&prj, "-X1")[&a.key];
+    assert_eq!(jumper_numbers(&prj, "-X1")[&b.key], n);
+    set_jumper_kind(&mut prj, "-X1", n, JumperKind::Wire).unwrap();
+    assert_eq!(link(&prj), Some((true, true)));
+    // A plug-in jumper takes no wire.
+    set_jumper_kind(&mut prj, "-X1", n, JumperKind::PlugIn).unwrap();
+    assert_eq!(link(&prj), None);
+}
+
+#[test]
+fn saddle_jumpers_busbars_and_the_pe_rail_take_no_wire() {
+    let terminals = || {
+        let mut prj = on_one_line();
+        prj.pages[0].symbols.retain(|s| s.sym == "term");
+        prj
+    };
+    let mut prj = terminals();
+    jumper(&mut prj, 1, &["1", "2"]);
+    for (kind, code) in [(JumperKind::Saddle, "saddle"), (JumperKind::Busbar, "busbar")] {
+        set_jumper_kind(&mut prj, "-X1", 1, kind).unwrap();
+        assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", code), ("-X1:2", "-X1:3", "")]), "{code}");
+    }
+    // PE terminals are wired unless their strip contacts the mounting rail.
+    let mut prj = terminals();
+    prj.pages[0].symbols.iter_mut().for_each(|s| s.sym = "term_pe".into());
+    assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", ""), ("-X1:2", "-X1:3", "")]));
+    prj.strips.entry("-X1".into()).or_default().pe_rail = true;
+    assert_eq!(joined(&prj), links(&[("-X1:1", "-X1:2", "rail"), ("-X1:2", "-X1:3", "rail")]));
 }

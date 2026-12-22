@@ -28,7 +28,7 @@ impl RailFill {
 
 /// Module width of a placed device: that of its part, else its width.
 pub fn device_modules(prj: &Project, it: &PanelItem) -> f32 {
-    part_by_number(prj, &it.part).and_then(cabinet::modules).unwrap_or(((it.w / cabinet::MODULE) * 2.0).round() / 2.0)
+    part_by_number(prj, &it.part).and_then(|p| cabinet::modules(&p)).unwrap_or(((it.w / cabinet::MODULE) * 2.0).round() / 2.0)
 }
 
 /// True if device `it` stands on horizontal rail `rail`.
@@ -41,7 +41,7 @@ fn on(rail: &PanelItem, it: &PanelItem) -> bool {
 pub fn fill(prj: &Project, e: &Enclosure) -> Vec<RailFill> {
     let mut out = Vec::new();
     for rail in e.items.iter().filter(|r| r.kind == ItemKind::Rail && r.face == Face::Plate && r.horizontal()) {
-        let panel = e.item(rail.mounted_on).and_then(|p| part_by_number(prj, &p.part)).and_then(cabinet::panel);
+        let panel = e.item(rail.mounted_on).and_then(|p| part_by_number(prj, &p.part)).and_then(|p| cabinet::panel(&p));
         let per_row = panel.as_ref().filter(|d| d.module_spaces > 0 && d.device_rows > 0).map(|d| (d.module_spaces / d.device_rows) as f32);
         let modules = per_row.unwrap_or((rail.w / cabinet::MODULE).floor());
         let used = e.items.iter().filter(|it| on(rail, it)).map(|it| device_modules(prj, it)).sum();

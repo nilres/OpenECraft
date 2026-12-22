@@ -1,12 +1,14 @@
 //! Project template commands: the name, parameters and formulas of the open project
-//! as a template, with the conditions of its pages (`set_page --condition`).
+//! as a template, with the conditions of its pages (`set_page --condition`), and the
+//! project generated from a design specification with the motor starter templates.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates, TemplateFormula, TemplateParameter};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::design_spec::{self, DesignSpec};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
@@ -72,6 +74,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[NAME],
         run: remove_template_parameter,
     },
+    CtxSpec {
+        name: "generate_from_specification",
+        help: tr_const!("Replaces the open project with the project a design specification yields: cover sheet, supply page, the pages of each load under its own function (motors sized from their power and reporting to a PLC input card, socket outlet and lighting circuits, valves switched by a PLC output card) and report pages"),
+        params: &[
+            optional(
+                "specification",
+                Kind::Object,
+                tr_const!("Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]"),
+            ),
+            optional("sheet", Kind::Str, tr_const!("The design specification as a sheet (CSV, ; separated): rows name, description, company, date, then a header row tag;description;kind;starter;power_kw and one load per row")),
+        ],
+        run: |c, a| c.edit(|prj| generate_from_specification(prj, a)),
+    },
 ];
 
 fn template_json(prj: &Project) -> Value {
@@ -89,6 +104,26 @@ fn template_json(prj: &Project) -> Value {
 
 fn get_template(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(template_json(prj))
+}
+
+pub fn generate_from_specification(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let spec = match (a.value("specification"), a.str("sheet")) {
+        (Some(v), None) => serde_json::from_value(v.clone()).map_err(|e| tr_fmt!("Not a valid design specification: {}", e))?,
+        (None, Some(sheet)) => DesignSpec::from_rows(&openecraft_core::xlsx::rows_of_csv(sheet))?,
+        _ => return Err(tr("Give the design specification either as JSON or as a sheet").into()),
+    };
+    // The step that replaces the project cannot name objects whose ids repeat: they are repaired first.
+    let mut seen = std::collections::HashSet::new();
+    if !prj.object_ids().into_iter().all(|id| seen.insert(id)) {
+        return Err(tr("Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)").into());
+    }
+    let generated = design_spec::build(&spec)?;
+    let copy = prj.working_copy();
+    *prj = generated;
+    crate::sign_new_project(prj);
+    // A new project in the place of a working copy creates its objects as it did.
+    prj.go_on_as(&copy);
+    Ok(json!({ "name": prj.info.name, "pages": prj.pages.iter().map(|p| json!({ "page": p.name, "description": p.description })).collect::<Vec<_>>(), "devices": prj.devices.len() }))
 }
 
 /// The changed template, refused with its first mistake.
