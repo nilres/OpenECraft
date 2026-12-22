@@ -47,3 +47,77 @@ fn selected_takes_the_first_symbol_of_the_page() {
     assert_eq!(selected(&prj, 0, &sel(&[8, 7])).as_deref(), Some("user:test"));
     assert_eq!(selected(&prj, 0, &sel(&[7, 8])).as_deref(), Some("user:test"));
 }
+
+#[test]
+fn usage_counts_count_every_symbol_at_any_scale() {
+    let mut prj = placed("user:a", 1, "user:a");
+    let scaled = format!("user:a{SCALE_MARK}2");
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: scaled, ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 3, sym: "heater".into(), ..Default::default() });
+    let counts = usage_counts(&prj);
+    assert_eq!(counts.get("user:a"), Some(&2));
+    assert_eq!(counts.get("heater"), Some(&1));
+    assert_eq!(counts.get("user:a").copied(), Some(usage(&prj, "user:a")));
+}
+
+#[test]
+fn copies_of_a_symbol_get_names_of_their_own() {
+    let def = crate::symbols::builtin("heater").unwrap();
+    let mut symbols = Vec::new();
+    for _ in 0..3 {
+        let copy = from_def(def, &symbols);
+        symbols.push(copy);
+    }
+    let names: Vec<&str> = symbols.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2", "Heating element (copy) 3"]);
+    assert_eq!(unique_name(&symbols, "User", " Lamp "), "Lamp");
+    assert_eq!(unique_name(&symbols, "Plant", "Heating element (copy)"), "Heating element (copy)", "another library");
+}
+
+#[test]
+fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
+    let line = |a: (f32, f32), b: (f32, f32)| Prim::Line { a: p(a.0, a.1), b: p(b.0, b.1), dashed: false };
+    let u = UserSymbol {
+        prims: vec![line((0.0, 0.0), (2.0, 0.0)), line((4.0, 0.0), (9.0, 0.0))],
+        pins: vec![UserPin { pos: p(1.0, 1.0), ..Default::default() }, UserPin { pos: p(20.0, 20.0), ..Default::default() }],
+        ..Default::default()
+    };
+    let w = R::from_points(p(-1.0, -1.0), p(3.0, 2.0));
+    assert_eq!(within(&u, w, false), vec![Hit::Pin(0), Hit::Prim(0)]);
+    assert_eq!(within(&u, w, true), vec![Hit::Pin(0), Hit::Prim(0)]);
+    let w = R::from_points(p(3.0, -1.0), p(5.0, 1.0));
+    assert_eq!(within(&u, w, false), vec![]);
+    assert_eq!(within(&u, w, true), vec![Hit::Prim(1)]);
+}
+
+#[test]
+fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false };
+    let at = |u: &UserSymbol, i: usize| hit_bounds(u, Hit::Prim(i)).expect("square");
+    let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
+
+    let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
+    align(&mut u, &group, Align::Top);
+    assert_eq!([at(&u, 0).min.y, at(&u, 1).min.y, at(&u, 2).min.y], [0.0; 3]);
+
+    let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
+    distribute(&mut u, &group, false);
+    assert_eq!(at(&u, 0).min.x, 0.0);
+    assert_eq!(at(&u, 1).min.x, 10.0, "gap of (22 - 6) / 2 = 8 between the squares");
+    assert_eq!(at(&u, 2).min.x, 20.0, "the outermost square stays");
+    assert_eq!(at(&u, 1).min.y, 9.0, "distribute moves along x only");
+}
+
+#[test]
+fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false };
+    let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
+    let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
+    align(&mut u, &group, Align::HCentre);
+    let xs: Vec<f32> = (0..3).map(|i| hit_bounds(&u, Hit::Prim(i)).map_or(f32::NAN, |b| b.min.x)).collect();
+    assert_eq!(xs, vec![0.0; 3], "first square's middle is 1: the others move so that their middles are 1");
+    assert_eq!(hit_bounds(&u, Hit::Prim(1)).map(|b| b.min.y), Some(9.0), "centre horizontally moves along x only");
+    align(&mut u, &group, Align::VCentre);
+    assert_eq!(hit_bounds(&u, Hit::Prim(1)).map(|b| b.min.y), Some(0.0), "middle y of the first square is 1");
+    assert_eq!(hit_bounds(&u, Hit::Prim(0)).map(|b| b.min.x), Some(0.0), "the reference does not move");
+}

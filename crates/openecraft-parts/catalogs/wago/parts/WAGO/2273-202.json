@@ -1,0 +1,45 @@
+{
+  "id": "4093d8f2aeb4b8c55df31cbd9c857b85",
+  "name": "WAGO.2273-202",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WAGO.2273-202",
+  "item": {
+    "number": "WAGO.2273-202",
+    "type_number": "2273-202",
+    "order_number": "2273-202",
+    "manufacturer": "WAGO",
+    "supplier": "",
+    "description": "Splicing connector 2273-202 with push-in actuation, 2 conductors, 0.5 - 2.5 mm² solid, 24 A, 450 V",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Splicing connector",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "450 V",
+    "current": "24 A",
+    "power": "",
+    "tech_data": "Conductors: 2\nCross-section: 0.5 - 2.5 mm² solid\nActuation: push-in\nRated current: 24 A",
+    "certificates": "",
+    "datasheet": "",
+    "width": 6.6,
+    "height": 15.3,
+    "depth": 10.1,
+    "weight": 0.002,
+    "mounting": "Junction box",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

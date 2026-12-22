@@ -110,8 +110,8 @@ impl Project {
         for prefix in prefixes {
             add_dt(&mut needed, &Dt::parse(prefix));
         }
-        for d in self.devices.values() {
-            let Some(v) = d.values.get(FURTHER_DESIGNATIONS) else { continue };
+        for tag in self.devices.keys() {
+            let Some(v) = self.device_own(tag, FURTHER_DESIGNATIONS) else { continue };
             for line in v.lines().map(str::trim).filter(|l| is_designation(l)) {
                 add_dt(&mut needed, &Dt::parse(line));
             }
@@ -214,6 +214,7 @@ impl Structures {
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
             && self.page_separator == other.page_separator
+            && self.notation == other.notation
             && defined(self, other) == defined(other, self)
     }
 

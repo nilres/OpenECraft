@@ -165,7 +165,37 @@ functions. No step changes a stored value's meaning without an upgrade step in `
   `docs/architecture.md` crate/module table.
 - Tests: export/import round trip, macro carrying a definition respects the setting.
 
-### Later (not 2.6, depends on 3.1/3.2)
+### Later: the rest of 2.6 ([#1211](https://github.com/nilres/OpenECraft/issues/1211))
+
+**Decisions (by the owner, 2026-12-19):**
+
+- The rest starts now on the current store (`ProjectStore` exists); it does not wait for 3.2.
+- Built-in values are converted to SI units in the same upgrade step that moves them into rows; display units stay
+  as they are.
+- Built-in names stay as they are (`device.rated_voltage`, no `core.` prefix).
+- File format: no separate scheme. The change raises the unreleased format by the rules of
+  [#1158](https://github.com/nilres/OpenECraft/pull/1158) (it shares the unreleased format with the other pending
+  raises), and the folder layout where files change shape. Older builds refuse such a file; they never open it and
+  drop values.
+- Rows of the roadmap that only need the registry count 2.6 as done.
+- Property values in the plugin API, the command line and MCP are SI: `get_property` / `get_properties` answer
+  "5500" for 5.5 kW and name the unit where the answer has room for it; setting a value takes an SI number, and a
+  number with a unit ("5.5 kW") too. `API_VERSION` 2 is unreleased, so it stays 2; `docs/plugins.md` lists the
+  change among those from 1 to 2.
+- Built-in properties the model reads where it has no project stay model data in a2 and become typed fields of
+  `Page` and `SymbolInst` in a3, written under `values` as before
+  ([#1235](https://github.com/nilres/OpenECraft/pull/1235)): the wiring flags of a page
+  (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`), `function.cable`,
+  `function.connection_scope`, `function.unused_pins` and the values the views of a PLC channel share
+  (`function.plc_address`, `_symbol`, `_comment`, `_data_type`). The netlist, routing and identity code reads
+  them in inner loops without the `Project` (about 40 call sites). Fields of the model, computed values,
+  settings, part data and block formats are no values of an object and stay where they are.
+
+Steps, one pull request each: (a1) built-in values move from the `values` maps into rows, converted to SI;
+(a2) every reader of the maps moves to the property functions and the other stored built-in values move into rows;
+(a3) `Values` and the text shim go; (b) `PropId` becomes an ObjectId; (c) the split files write the properties of an
+object as one JSON object keyed by property ID. The text below is the plan as it stood before.
+
 Properties written as a JSON object per object, keyed by property ID, one object per line of the split files (item
 3.25, [ADR 0015](../../adr/0015-json-project-store.md)); the `PropRows` sorted vec is the in-memory form, so the change
 is storage only. Move built-in text values from `values` maps to rows by an

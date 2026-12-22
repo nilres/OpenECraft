@@ -66,7 +66,7 @@ fn pneumatics_in_line_up() -> Project {
     use openecraft_core::panel::{bay_right_of, new_enclosure, place_device_on, Face};
     let mut prj = pneumatics();
     openecraft_core::parts::ensure_in_project(&mut prj, &openecraft_core::parts::PartsDb::default(), "GEN.VLV-52-24DC");
-    let part = openecraft_core::parts::PartRef { number: "GEN.VLV-52-24DC".into(), count: 1, total:false };
+    let part = openecraft_core::parts::PartRef { number: "GEN.VLV-52-24DC".into(), count: 1, total:false, ..Default::default() };
     prj.devices.insert("-QM1".into(), DeviceData { parts: vec![part], ..Default::default() });
     prj.fluid.groups.push(openecraft_core::electrofluid::DeviceGroup { tag: "-KH1".into(), members: vec!["-QM1".into()], ..Default::default() });
     prj.fluid.links.insert("-QM1".into(), vec!["-MB1".into()]);

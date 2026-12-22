@@ -65,7 +65,7 @@ pub static TOOLS: &[Tool] = &[
             optional("files", Kind::Str, tr_const!("Project files, separated by ';'")),
             optional("folder", Kind::Str, tr_const!("All project files of a folder")),
             optional("on_error", Kind::Str, tr_const!("What a failed project does to the run: stop (default; the projects after it are skipped) or continue")),
-            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped")),
+            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped and listed for each object")),
             super::project::UPGRADE,
             optional("output", Kind::Str, tr_const!("Folder for the log of each project (<project file>.log)")),
         ],
@@ -339,9 +339,9 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
         crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
-        // The steps name their files as they would alone.
-        if let Some(root) = &s.mcp_root {
-            crate::mcp::confine_call(root, name, &mut args)?;
+        // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
+        if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
+            crate::mcp::confine_call(root, None, name, &mut args)?;
         }
         out.push((name.to_string(), args));
     }
@@ -430,9 +430,13 @@ fn run_files(folder: &Path) -> Result<Vec<(PathBuf, PathBuf)>, String> {
 fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool) -> Value {
     let (mut answers, mut log) = (Vec::new(), vec![format!("open {}", file.display())]);
     let project = file.file_stem().unwrap_or_default().to_string_lossy().to_string();
-    let mut step = Value::Null;
+    let (mut step, mut opened) = (Value::Null, None);
     let mut ran = || -> Result<(), String> {
         run.open_as(&file.display().to_string(), if upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+        // A dry run tells what the steps would change.
+        if run.dry_run {
+            opened = Some(run.project()?.clone());
+        }
         for (i, (name, step_args)) in steps.iter().enumerate() {
             step = json!(i);
             let entry = super::lookup(run, name).ok_or_else(|| tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))?;
@@ -443,7 +447,7 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
             }
             // The files named after the project stay in the folder of the MCP server too.
             if let Some(root) = run.mcp_root.clone() {
-                crate::mcp::confine_call(&root, name, &mut args)?;
+                crate::mcp::confine_call(&root, run.project().ok(), name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));
@@ -457,6 +461,9 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
     };
     let outcome = ran();
     let mut out = json!({ "file": file.display().to_string(), "ok": outcome.is_ok(), "results": answers });
+    if let (Ok(()), Some(before), Ok(after)) = (&outcome, &opened, run.project()) {
+        out["changes"] = openecraft_api::output::changes_json(before, after);
+    }
     if let Err(e) = outcome {
         let code = openecraft_api::kind_of(&e).code();
         let at = match &step {
@@ -659,14 +666,29 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     }
 }
 
-/// The settings `setup_git` gives the repository: the merge driver run as `program`, and long paths.
-pub(crate) fn git_settings(program: &str) -> [(&'static str, String); 3] {
-    let program = program.replace('\\', "/");
+/// The settings `setup_git` gives the repository: the merge driver run as `program`, and long paths. git hands the
+/// driver to a shell, so the program is quoted for it.
+fn git_settings(program: &str) -> [(&'static str, String); 3] {
+    let program = if cfg!(windows) { program.replace('\\', "/") } else { program.to_string() };
+    // git replaces %-placeholders in the whole line, also in the path of the program.
+    let program = program.replace('%', "%%").replace('\'', r"'\''");
     [
         ("merge.openecraft.name", "OpenECraft split project".to_string()),
-        ("merge.openecraft.driver", format!("\"{program}\" merge_project_file --base %O --ours %A --theirs %B --name %P")),
+        ("merge.openecraft.driver", format!("'{program}' merge_project_file --base %O --ours %A --theirs %B --name %P")),
         ("core.longpaths", "true".to_string()),
     ]
+}
+
+/// Runs git for the repository `dir` lies in, also when the environment names another one (a call from a git hook):
+/// whether it succeeded, and its output.
+fn repository_git(dir: &Path, args: &[&str]) -> Result<(bool, String), String> {
+    let mut git = std::process::Command::new("git");
+    for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG"] {
+        git.env_remove(name);
+    }
+    let out = git.arg("-C").arg(dir).args(args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    let text = if out.status.success() { out.stdout } else { out.stderr };
+    Ok((out.status.success(), String::from_utf8_lossy(&text).trim().to_string()))
 }
 
 fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -674,19 +696,39 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
         Some(p) => PathBuf::from(p),
         None => s.folder().ok_or_else(|| tr("Name the folder: no project folder is open"))?,
     };
-    if git(&dir, &["rev-parse", "--is-inside-work-tree"], None).is_err() {
+    // git runs the program at every merge: only the user names another one than this.
+    if a.str("program").is_some() && s.origin == openecraft_core::engine::Origin::Mcp {
+        return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr("Only the command line names another program for git to run").to_string()));
+    }
+    if repository_git(&dir, &["rev-parse", "--is-inside-work-tree"])? != (true, "true".into()) {
         return Err(tr_fmt!("{} is not in a git work tree: run git init first", dir.display()));
     }
     let program = match a.str("program") {
         Some(p) => p.to_string(),
-        None => std::env::current_exe().map_err(|e| e.to_string())?.display().to_string(),
+        None => openecraft_core::fsys::display_path(&std::env::current_exe().map_err(|e| e.to_string())?),
     };
-    let mut set = Map::new();
+    let (mut set, mut replaced) = (Map::new(), Map::new());
     for (key, value) in git_settings(&program) {
-        git(&dir, &["config", "--local", key, &value], None)?;
+        match repository_git(&dir, &["config", "--local", "--get", key])? {
+            (true, old) if old == value => {}
+            (known, old) => {
+                let (done, message) = repository_git(&dir, &["config", "--local", "--replace-all", key, &value])?;
+                if !done {
+                    return Err(tr_fmt!("git {} failed: {}", format!("config {key}"), message));
+                }
+                if known {
+                    replaced.insert(key.to_string(), old.into());
+                }
+            }
+        }
         set.insert(key.to_string(), value.into());
     }
-    Ok(json!({ "folder": dir.display().to_string(), "set": set }))
+    let mut out = json!({ "folder": dir.display().to_string(), "set": set });
+    // What the user had set before, to put it back by hand.
+    if !replaced.is_empty() {
+        out["replaced"] = replaced.into();
+    }
+    Ok(out)
 }
 
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {

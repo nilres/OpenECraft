@@ -10,8 +10,16 @@ manufacturer data. Parts are shared between installations through the
 A global **parts database** shared by all projects (product top group / group /
 subgroup tree, filter), with general, commercial (price, price unit, packaging, quantity
 unit), technical, mounting (dimensions, weight) data, accessories and a **function
-template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is stored
-in the app storage (desktop) / local storage (browser).
+template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is kept
+in a **parts folder**: a file for each part, its picture and 3D model beside it (the
+folder `parts/default/` of the app's data on the desktop, a folder of the private file
+system in the browser). *Settings › Parts database* lists the parts folders: one is
+active, another (a git checkout, a share) can be added and switched to. *Reset parts
+database…* starts a new empty folder and keeps the one before. The first start of a
+version with parts folders moves the database an earlier version kept there. A parts
+folder opens from its search index (`.cache/parts-index.json`, rebuilt from the part
+files when it is missing): a part file is read when the part is shown, edited or
+used, so a large database opens quickly.
 
 - **Accessories** that only work with other parts (auxiliary and signal contacts,
   contact blocks, tab *Accessories*): a part lists its accessories, an accessory can
@@ -32,10 +40,16 @@ in the app storage (desktop) / local storage (browser).
   its parts (*Add accessory*) and shows the part each one sits on; its functions add to
   the device's contacts; the check `accessories` reports an accessory on a device
   without a part it fits; the panel layout and the 3D view draw it at its place with
-  its own terminals, and the device gets wider or deeper. Command line / MCP:
-  `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
-  `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+  its own terminals, and the device gets wider or deeper. An accessory the part does
+  not work without is marked *Required*: selecting the part for a device adds it, unless
+  the setting `project.skip_required_accessories` is on, and the check
+  `required_accessories` reports a device that lacks it. Command line / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` (part
+  numbers separated by `,`, by ` | ` when one has a comma); BMEcat
+  references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
+  `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory
+  list gives its parts, required when it is inserted complete).
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
@@ -48,7 +62,30 @@ in the app storage (desktop) / local storage (browser).
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
-  them under the assembly (nested assemblies resolved, priced as included).
+  them under the assembly (nested assemblies resolved at any depth, priced as included).
+  It takes the parts of the devices from the bill of parts, one row per part reference
+  with its device by id and the components of an assembly below it; the check
+  `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
+  and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
+  (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
+- **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
+  `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
+  holds all its variants, each with its ID, its part number and only the fields that differ;
+  a field a variant has empty or at zero where its base has a value is one of them. In the
+  tree, the search and on the parts server every variant is a whole part under its own
+  number. When the base changes, the fields that were the same in the variant follow it.
+  A variant whose base is in another parts folder, or is deleted, is a whole part file of
+  its own. A part that names a base without a variant ID (older files, a CSV file without the
+  column `Variant`) takes the fields it leaves empty from its base; in the parts database it
+  becomes a whole variant when it is opened, and the next change of it puts it into the file
+  of the base. The check `variant_cycle` reports such a part that is a variant of itself.
+  CSV columns `Variant of` and `Variant`. In EPLAN XML and
+  EDZ files each variant of a part (`<variant>`) becomes a whole part of its own, not a
+  part variant: variant 1 (or the first, when none is 1) keeps the part number, a further
+  one without a part number of its own is numbered `<part number>-V<P_ARTICLE_VARIANT>`
+  (`-V2`, `-V3`, …), and one with its own `P_ARTICLE_PARTNR` keeps that.
+  The EPLAN XML export writes every part as a `<part>` of its own, a part variant whole,
+  with its accessory positions, so that imported parts read back as they were.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -118,6 +155,12 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block).
+- **Replacing a part:** *Part selection…* in the context menu of a device replaces its
+  main part, *Replace part…* beside a part in the Parts tab of the properties that part;
+  a list in the dialog switches between replacing a part and adding one. The new part
+  keeps the place, the quantity and the functions bound to the old one; the connection
+  point designations stay (*Apply designations* takes those of the new part). On the
+  command line / MCP: `replace_part`.
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
@@ -127,7 +170,28 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the next template of their kind and its designations. It lists the templates left
   open (spare functions to place) and the functions no template provides. A part's
   accessories and the parts of an assembly come into the project with it. Functions whose
-  own designations it replaces are listed with the designations they had.
+  own designations it replaces are listed with the designations they had. A function keeps
+  the template it was paired with; `open_templates`, `unpaired_functions` and
+  `place_open_template` list the open templates and the functions without one and place a
+  function from an open template.
+- **Devices with channels (KNX actuators and the like):** a function template can name the
+  channel it stands for (its description, `Channel A`); a function placed from it, by
+  `place_open_template` or by *Apply designations*, takes that name as its function text, and
+  the list of unplaced functions shows it. So one actuator is one device: its overview with the
+  bus connection on one page, each channel on the page of its circuit with a cross reference to
+  the overview and back, one line in the bill of materials. The generic parts `GEN.KNX-…`
+  (power supplies, line coupler, IP router and interface, USB interface, switch actuators with
+  4 to 24 channels, dimmers, blind, heating and RGBW actuators, binary inputs) and the KNX
+  devices of the bundled catalogs (ABB, Gira, Hager, Jung, MDT, Schneider Electric, Siemens,
+  Theben) carry such templates.
+- **KNX bus:** a device is a KNX device when one of its parts has `Bus: KNX` in its technical
+  data (or its fieldbus is KNX). Its individual address is the device property *Bus address*
+  (`1.1.5`; a power supply gets its line, `1.1`). The check `knx` reports addresses that are
+  none or given twice, lines without a KNX power supply, lines whose devices draw more bus
+  current than their supplies give (`Bus current: 10 mA` in the technical data, 10 mA where it
+  is missing) and lines of more than 64 devices; the report *KNX devices* lists them by line.
+  On the command line / MCP: `list_knx_devices`, and `number_knx_addresses` numbers a line in
+  schematic order.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 

@@ -179,7 +179,7 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
     }
     for aspect in Aspect::ALL {
         if let Some(v) = a.str(aspect.key()) {
-            *r.assigns.get_mut(aspect) = structure::check_identifier(aspect, v)?;
+            *r.assigns.get_mut(aspect) = structure::check_identifier_in(&prj.structures.notation, aspect, v)?;
         }
     }
     if let Some(values) = a.value("values").and_then(Value::as_object) {
@@ -199,7 +199,7 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
             if !d.inherit_from_region {
                 return Err(tr_fmt!("Property {} is not inherited from regions", key));
             }
-            let checked = d.check(&text)?;
+            let checked = properties::to_map(d, &d.check(&text)?);
             // A locked property takes no new value; one sent as it is stays (roadmap 2.36).
             if d.locked() && !checked.is_empty() && r.values.get(key) != Some(&checked) {
                 return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));

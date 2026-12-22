@@ -1,6 +1,7 @@
 use super::*;
 // uses of the module
 use crate::session::Session;
+use openecraft_core::model::revision_style::MarkerLook;
 use openecraft_core::model::Project;
 use openecraft_core::revision::{self, Status};
 use openecraft_i18n::tr_fmt;
@@ -191,4 +192,68 @@ fn the_style_and_the_revision_the_changes_are_marked_since_are_chosen_in_one_ste
     assert_eq!(revision::marked_index(&session.prj), Some(0));
     assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style(String::new())), None);
     assert_eq!(session.prj.revision_style().name, "");
+}
+
+#[test]
+fn the_numbering_scheme_is_chosen_in_one_step_and_a_typed_index_off_its_sequence_is_warned_about_once() {
+    use openecraft_core::model::revision_index::{Element, IndexScheme};
+    let mut prj = openecraft_core::sample::demo_project();
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }], ..Default::default() });
+    prj.sync_library_ids(&was);
+    revision::create(&mut prj, "A", "2026-12-20", "ann", "", false);
+    let mut session = Session::new(prj, None);
+    let mut st = RevisionsUi { name: "typed".into(), ..Default::default() };
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::IndexScheme("AKS".into())), None);
+    assert_eq!(session.prj.revision_index_scheme().unwrap().name, "AKS");
+    assert!(st.name.is_empty(), "the form takes the index the scheme suggests");
+    assert_eq!(revision::next_name(&session.prj), "K");
+    // S instead of K: warned the first time, created the second.
+    st.name = "S".into();
+    assert!(!confirm_index(&session.prj, &mut st));
+    assert_eq!(st.warned, "S");
+    assert!(confirm_index(&session.prj, &mut st));
+    st.name = "K".into();
+    assert!(confirm_index(&session.prj, &mut st), "the suggestion needs no warning");
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::IndexScheme(String::new())), None);
+    assert!(session.prj.revision_index_scheme().is_none());
+    st.name = "S".into();
+    assert!(confirm_index(&session.prj, &mut st), "no warning without a scheme");
+}
+
+/// #1362: a released revision is corrected and deleted in the pane, each as one undo step.
+#[test]
+fn a_released_revision_is_edited_and_deleted_in_one_step_each() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut st = RevisionsUi::default();
+    for name in ["A", "B"] {
+        st.name = name.into();
+        one_step(&mut session, &mut st, "tester", Step::Create);
+    }
+    let edit = RevisionEdit { index: 1, date: "2026-12-21".into(), author: "Ann".into(), description: "Corrected".into() };
+    st.editing = Some(edit.clone());
+    let notice = one_step(&mut session, &mut st, "tester", Step::Edit(edit));
+    assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} changed", "B"))));
+    assert!(st.editing.is_none());
+    let b = &session.prj.revisions[1];
+    assert_eq!((b.date.as_str(), b.author.as_str(), b.description.as_str()), ("2026-12-21", "Ann", "Corrected"));
+    st.deleting = Some(1);
+    let notice = one_step(&mut session, &mut st, "tester", Step::Delete(1));
+    assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} deleted", "B"))));
+    assert_eq!(session.prj.revisions.len(), 1);
+    assert_eq!(session.prj.info.revision, "A");
+    assert!(st.deleting.is_none());
+}
+
+/// #1362: the look of the revision markers is one undo step once the gesture ends.
+#[test]
+fn the_marker_look_is_one_undo_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let before = project(&session);
+    open_marker_look(&mut session, MarkerLook { size: 5.0, ..MarkerLook::default() });
+    open_marker_look(&mut session, MarkerLook { size: 6.0, color: Some([0, 0, 255]), ..MarkerLook::default() });
+    session.commit(true);
+    assert_eq!(session.prj.revision_marking.marker, MarkerLook { size: 6.0, color: Some([0, 0, 255]), ..MarkerLook::default() });
+    session.undo();
+    assert_eq!(project(&session), before);
 }

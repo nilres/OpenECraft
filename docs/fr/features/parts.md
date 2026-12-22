@@ -13,7 +13,16 @@ groupe principal / groupe / sous-groupe de produits, filtre), avec des données 
 commerciales (prix, unité de prix, conditionnement, unité de quantité), techniques, de
 montage (dimensions, poids), des accessoires et un **modèle de fonction** par article
 (par exemple bobine A1/A2, contacts principaux, 13/14 NO). La base de données est
-enregistrée dans le stockage de l'application (bureau) / le stockage local (navigateur).
+conservée dans un **dossier d'articles** : un fichier par article, son image et son
+modèle 3D à côté (le dossier `parts/default/` des données de l'application sur le bureau,
+un dossier du système de fichiers privé dans le navigateur). *Paramètres › Base
+d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un
+partage) peut être ajouté et activé. *Réinitialiser la base d'articles…* commence un
+nouveau dossier vide et garde le précédent. Le premier démarrage d'une version avec
+dossiers d'articles y déplace la base qu'une version antérieure conservait. Un dossier
+d'articles s'ouvre depuis son index de recherche (`.cache/parts-index.json`, reconstruit
+à partir des fichiers d'articles s'il manque) : un fichier d'article est lu quand
+l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre vite.
 
 - **Accessoires** qui ne fonctionnent qu'avec d'autres articles (contacts auxiliaires et
   de signalisation, blocs de contacts, onglet *Accessoires*) : un article liste ses
@@ -40,11 +49,17 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   aux contacts de l'appareil ; la vérification `accessories` signale un accessoire sur un
   appareil sans article auquel il convient ; l'implantation d'armoire et la vue 3D le
   dessinent à sa place avec ses propres bornes, et l'appareil devient plus large ou plus
-  profond. Ligne de commande / MCP :
-  `list_accessories`, `add_accessory` ; serveur d'articles :
+  profond. Un accessoire sans lequel l'article ne fonctionne pas est marqué *Requis* :
+  choisir l'article pour un appareil l'ajoute, sauf si le réglage
+  `project.skip_required_accessories` est activé, et la vérification
+  `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
+  `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
-  colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
-  `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
+  colonnes CSV `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  (numéros d'article séparés par `,`, par ` | ` quand l'un contient une virgule) ;
+  références BMEcat des types `accessories` et `base_product` ; XML EPLAN et EDZ
+  `P_ARTICLE_ISACCESSORY` et `<accessoryposition>` (`necessary` : obligatoire ; une liste
+  d'accessoires donne ses articles, obligatoires quand elle est insérée complète).
 - **Liens** vers les pages et fichiers du fabricant (onglet *Liens*) : la fiche
   technique et une liste de liens, chacun avec son type (page produit, fiche technique,
   manuel, certificat, dessin, modèle 3D, données EPLAN (EDZ), description d'appareil
@@ -58,7 +73,35 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et écrits comme liens.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
-  liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).
+  liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
+  comme inclus). Elle prend les articles des appareils dans le relevé des articles, une
+  ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
+  d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
+  lui-même par ses ensembles. Les fichiers XML EPLAN et EDZ donnent les composants à partir
+  de `<assemblyposition>` et `<moduleposition>` (`count`) ; l'export XML EPLAN les écrit
+  comme `<assemblyposition>`.
+- **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
+  *Portail de données*, `variant_of` dans les données de l'article, avec l'*ID de variante*
+  `variant`). Le fichier de l'article de base contient toutes ses variantes, chacune avec son
+  ID, son numéro d'article et seulement les champs qui diffèrent ; en fait partie un champ
+  qu'une variante a vide ou à zéro là où son article de base a une valeur. Dans
+  l'arborescence, la recherche et sur le serveur d'articles, chaque variante est un article
+  entier sous son propre numéro. Quand l'article de base change, les champs qui étaient les
+  mêmes dans la variante le suivent. Une variante dont l'article de base est dans un autre
+  dossier d'articles, ou supprimé, a un fichier d'article entier à elle. Un article qui nomme
+  un article de base sans ID de variante (anciens fichiers, un fichier CSV sans la colonne
+  `Variant`) prend de son article de base les champs qu'il laisse vides ; dans la base de
+  données d'articles, il devient une variante entière à l'ouverture, et sa prochaine
+  modification le met dans le fichier de l'article de base. La vérification `variant_cycle`
+  signale un tel article qui est une variante de lui-même. Colonnes CSV `Variant of` et
+  `Variant`. Dans les fichiers XML EPLAN et EDZ, chaque variante d'un article
+  (`<variant>`) devient un article entier à part, pas une variante d'article : la variante 1
+  (ou la première, si aucune n'est 1) garde le numéro d'article, une autre sans numéro propre
+  est numérotée `<numéro d'article>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …), une avec son
+  propre `P_ARTICLE_PARTNR` garde celui-ci.
+  L'export XML EPLAN écrit chaque article comme un `<part>` à part, une variante d'article
+  complète, avec ses positions d'accessoires, de sorte que les articles importés se relisent
+  tels qu'ils étaient.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -138,6 +181,13 @@ pièce.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire).
+- **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
+  remplace son article principal, *Remplacer l'article…* à côté d'un article dans
+  l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue
+  passe du remplacement à l'ajout. Le nouvel article garde la place, la quantité et les
+  fonctions liées à l'ancien ; les désignations des points de connexion restent
+  (« Appliquer les désignations » prend celles du nouvel article). En ligne de commande /
+  MCP : `replace_part`.
 - Les modèles de fonction pilotent les **contacts de réserve** dans l'image de contacts,
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
@@ -149,7 +199,29 @@ pièce.
   liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
   qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
   ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
-  désignations propres sont listées avec les désignations qu'elles avaient.
+  désignations propres sont listées avec les désignations qu'elles avaient. Une fonction garde
+  le modèle auquel elle a été associée ; `open_templates`, `unpaired_functions` et
+  `place_open_template` listent les modèles libres et les fonctions sans modèle et placent une
+  fonction à partir d'un modèle libre.
+- **Appareils à canaux (actionneurs KNX et similaires) :** un modèle de fonction peut nommer le
+  canal qu'il représente (sa description, `Channel A`) ; une fonction placée à partir de lui, par
+  `place_open_template` ou par *Appliquer les désignations*, reçoit ce nom comme texte de fonction, et
+  la liste des fonctions non placées l'affiche. Ainsi un actionneur est un seul appareil : sa vue
+  d'ensemble avec le raccordement au bus sur une page, chaque canal sur la page de son circuit
+  avec un renvoi vers la vue d'ensemble et retour, une ligne dans la nomenclature. Les articles
+  génériques `GEN.KNX-…` (alimentations, coupleur de ligne, routeur et interface IP, interface
+  USB, actionneurs de commutation de 4 à 24 canaux, variateurs, actionneurs de stores, de
+  chauffage et RGBW, entrées binaires) et les appareils KNX des catalogues fournis (ABB, Gira,
+  Hager, Jung, MDT, Schneider Electric, Siemens, Theben) portent de tels modèles.
+- **Bus KNX :** un appareil est un appareil KNX quand un de ses articles a `Bus: KNX` dans ses
+  données techniques (ou que son bus de terrain est KNX). Son adresse physique est la propriété
+  d'appareil *Adresse bus* (`1.1.5` ; une alimentation reçoit sa ligne, `1.1`). Le contrôle
+  `knx` signale les adresses qui n'en sont pas ou sont attribuées deux fois, les lignes sans
+  alimentation KNX, les lignes dont les appareils consomment plus de courant de bus que leurs
+  alimentations n'en fournissent (`Bus current: 10 mA` dans les données techniques, 10 mA quand
+  il manque) et les lignes de plus de 64 appareils ; l'évaluation *Appareils KNX* les liste par
+  ligne. En ligne de commande / MCP : `list_knx_devices`, et `number_knx_addresses` numérote une
+  ligne dans l'ordre du schéma.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 

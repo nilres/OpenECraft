@@ -1,0 +1,80 @@
+{
+  "id": "c91f788738be5040a299482ed3c09cf3",
+  "name": "VIC.SHU050150050",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "VIC.SHU050150050",
+  "item": {
+    "number": "VIC.SHU050150050",
+    "type_number": "SmartShunt 500A/50mV",
+    "order_number": "SHU050150050",
+    "manufacturer": "Victron Energy",
+    "supplier": "",
+    "description": "Battery monitor SmartShunt 500 A / 50 mV with Bluetooth",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Battery monitor",
+    "identifier": "P",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "6.5 - 70 V DC",
+    "current": "500 A",
+    "power": "",
+    "tech_data": "Shunt: 500 A / 50 mV\nCommunication: VE.Direct, Bluetooth",
+    "certificates": "",
+    "datasheet": "",
+    "width": 120,
+    "height": 46,
+    "depth": 54,
+    "weight": 0.25,
+    "mounting": "Wall mounting",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "BAT- LOAD-",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "Vbat+ Aux VE.Direct",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "BAT-",
+        "pos": [12, 23, 48.6],
+        "exit": "Left"
+      },
+      {
+        "pin": "LOAD-",
+        "pos": [108, 23, 48.6],
+        "exit": "Right"
+      },
+      {
+        "pin": "Vbat+",
+        "pos": [44, 2.3, 35.1],
+        "exit": "Up"
+      },
+      {
+        "pin": "Aux",
+        "pos": [60, 2.3, 35.1],
+        "exit": "Up"
+      },
+      {
+        "pin": "VE.Direct",
+        "pos": [76, 2.3, 35.1],
+        "exit": "Up"
+      }
+    ]
+  }
+}

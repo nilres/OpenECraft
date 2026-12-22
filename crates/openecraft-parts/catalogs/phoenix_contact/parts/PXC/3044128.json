@@ -1,0 +1,45 @@
+{
+  "id": "ff9a109e05dc2b4a9a0eea44a6907391",
+  "name": "PXC.3044128",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.3044128",
+  "item": {
+    "number": "PXC.3044128",
+    "type_number": "UT 4-PE",
+    "order_number": "3044128",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Protective conductor terminal block UT 4-PE, screw, 4 mm², green-yellow",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "PE terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: PE\nCross-section: 4 mm²\nEnd bracket: PXC.3022218",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

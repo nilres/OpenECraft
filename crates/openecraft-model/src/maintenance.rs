@@ -134,6 +134,7 @@ pub fn compress(prj: &mut Project, opts: &Opts) -> Plan {
         prj.structures.remove_code(kind.key, id);
     }
     prj.languages.dictionary.retain(|line, _| !p.remove.translations.contains(line));
+    prj.languages.machine.retain(|line, _| !p.remove.translations.contains(line));
     for name in &p.remove.schemes {
         props::remove_scheme(prj, name);
     }

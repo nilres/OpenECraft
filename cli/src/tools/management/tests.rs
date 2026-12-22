@@ -285,10 +285,13 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
         let file = dir.join(format!("old{from}.oec"));
         std::fs::write(&file, old.to_string()).unwrap();
         let c = run(&mut s, "convert_project", json!({ "path": file.display().to_string() })).unwrap();
-        assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(from as u64), Some(u64::from(openecraft_core::model::FORMAT))));
+        // A fixture with part references goes to the newest format, which keeps their ids (roadmap 2.22).
+        let to = Project::from_json(text).unwrap().file_format();
+        assert_eq!((c["from"].as_u64(), &c["to"]), (Some(from as u64), &to.shown()));
         assert!(!c["steps"].as_array().unwrap().is_empty(), "format {from}");
         let written: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
-        assert_eq!(written["format"], openecraft_core::model::FORMAT);
+        // The file holds the number (`20261220`), the answer the shown form.
+        assert_eq!(written["format"], to.number());
         assert_eq!(written["x_future"], old["x_future"], "format {from}");
         assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
     }
@@ -795,12 +798,21 @@ fn setup_git_registers_the_merge_driver() {
         eprintln!("skipped: no git on this computer ({e})");
         return;
     }
-    let out = run(&mut s, "setup_git", json!({ "path": dir.to_str().unwrap(), "program": "C:\\Tools\\openecraft-cli.exe" })).unwrap();
+    let call = json!({ "path": dir.to_str().unwrap(), "program": "/opt/Jo's %tools/openecraft-cli" });
+    git(&dir, &["config", "--local", "core.longpaths", "false"], None).unwrap();
+    let out = run(&mut s, "setup_git", call.clone()).unwrap();
     let get = |key: &str| String::from_utf8_lossy(&git(&dir, &["config", "--local", "--get", key], None).unwrap()).trim().to_string();
-    assert_eq!(get("merge.openecraft.driver"), "\"C:/Tools/openecraft-cli.exe\" merge_project_file --base %O --ours %A --theirs %B --name %P", "{out}");
+    assert_eq!(get("merge.openecraft.driver"), r"'/opt/Jo'\''s %%tools/openecraft-cli' merge_project_file --base %O --ours %A --theirs %B --name %P", "{out}");
     assert_eq!(get("merge.openecraft.name"), "OpenECraft split project");
     assert_eq!(get("core.longpaths"), "true");
+    assert_eq!(out["replaced"], json!({ "core.longpaths": "false" }), "what the user had set is named");
     // Running it again changes nothing.
-    run(&mut s, "setup_git", json!({ "path": dir.to_str().unwrap(), "program": "C:\\Tools\\openecraft-cli.exe" })).unwrap();
-    assert_eq!(get("core.longpaths"), "true");
+    let before = std::fs::read(dir.join(".git/config")).unwrap();
+    assert!(run(&mut s, "setup_git", call.clone()).unwrap().get("replaced").is_none());
+    assert_eq!(std::fs::read(dir.join(".git/config")).unwrap(), before);
+    // Inside `.git` is no work tree.
+    assert!(run(&mut s, "setup_git", json!({ "path": dir.join(".git").to_str().unwrap() })).is_err());
+    // An agent does not choose the program git runs.
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    assert!(run(&mut s, "setup_git", call).is_err());
 }

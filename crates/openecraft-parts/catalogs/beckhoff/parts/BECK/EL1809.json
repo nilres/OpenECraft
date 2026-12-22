@@ -1,0 +1,202 @@
+{
+  "id": "5e2e6baaf6352badc8f576e0d60a8cd9",
+  "name": "BECK.EL1809",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EL1809",
+  "item": {
+    "number": "BECK.EL1809",
+    "type_number": "EL1809",
+    "order_number": "EL1809",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "EtherCAT terminal digital input 16 x 24 V DC, 3 ms",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Digital input module",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: EtherCAT\nChannels: 16",
+    "certificates": "",
+    "datasheet": "",
+    "width": 12,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PlcInput",
+        "pins": "DI1",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI2",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI3",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI4",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI5",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI6",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI7",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI8",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI9",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI10",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI11",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI12",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI13",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI14",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI15",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI16",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "DI1",
+        "pos": [3.6, 30, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI2",
+        "pos": [8.4, 30, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI3",
+        "pos": [3.6, 36.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI4",
+        "pos": [8.4, 36.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI5",
+        "pos": [3.6, 43.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI6",
+        "pos": [8.4, 43.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI7",
+        "pos": [3.6, 49.8, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI8",
+        "pos": [8.4, 49.8, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI9",
+        "pos": [3.6, 56.4, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI10",
+        "pos": [8.4, 56.4, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI11",
+        "pos": [3.6, 63, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI12",
+        "pos": [8.4, 63, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI13",
+        "pos": [3.6, 69.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI14",
+        "pos": [8.4, 69.6, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI15",
+        "pos": [3.6, 76.2, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI16",
+        "pos": [8.4, 76.2, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

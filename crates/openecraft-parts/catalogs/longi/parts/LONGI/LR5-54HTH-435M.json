@@ -1,0 +1,45 @@
+{
+  "id": "53f576f1318d58a390598dc87c6f8e7d",
+  "name": "LONGI.LR5-54HTH-435M",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LONGI.LR5-54HTH-435M",
+  "item": {
+    "number": "LONGI.LR5-54HTH-435M",
+    "type_number": "LR5-54HTH-435M",
+    "order_number": "LR5-54HTH-435M",
+    "manufacturer": "LONGi",
+    "supplier": "",
+    "description": "PV module Hi-MO X6 Explorer 435 Wp, monocrystalline HPBC, 108 half-cut cells, black frame, 1722 x 1134 x 30 mm",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "PV module",
+    "identifier": "G",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "39.33 V (Voc)",
+    "current": "14.22 A (Isc)",
+    "power": "435 Wp",
+    "tech_data": "Maximum power: 435 Wp\nOpen-circuit voltage: 39.33 V\nShort-circuit current: 14.22 A\nVoltage at maximum power: 33.04 V\nCurrent at maximum power: 13.17 A\nEfficiency: 22.3 %\nCells: 108 HPBC half-cut, monocrystalline\nDimensions: 1722 x 1134 x 30 mm\nMax. system voltage: 1500 V DC\nMax. series fuse rating: 25 A\nTemperature coefficient of Pmax: -0.29 %/K\nTemperature coefficient of Voc: -0.23 %/K\nTemperature coefficient of Isc: +0.05 %/K\nFront load: 5400 Pa\nRear load: 2400 Pa\nFrame: anodized aluminium, black\nDatasheet: LR5-54HTH 420~440M 20230926V19DG",
+    "certificates": "",
+    "datasheet": "",
+    "width": 1134,
+    "height": 1722,
+    "depth": 30,
+    "weight": 20.8,
+    "mounting": "Roof",
+    "functions": [
+      {
+        "kind": "PvGenerator",
+        "pins": "+ -",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}
