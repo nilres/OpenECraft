@@ -2,7 +2,8 @@
 
 Part of roadmap item [6.1](../phase-6-beyond.md#6-1), issue #847. Cited code is `master` at `f550550bc`.
 
-State: being built (2026-12-21), steps 1 to 7 in one pull request. The answers to the open questions of #847 are
+State: built (2026-12-22), steps 1 to 7 in one pull request; the TwinCAT gateway of steps 6 and 7 is still to be run
+against TwinCAT by hand. The answers to the open questions of #847 are
 decisions [D-PLC1 to D-PLC5](../decisions.md#d-plc).
 
 ## Goal and done-when
