@@ -2271,7 +2271,7 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
 
 /// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
 /// The part of the project with this number, found in the parts kept ([`keep_device_symbols`]).
-pub(crate) fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
     match kept_symbols(prj, |k| k.parts.get(number).copied()) {
         Some(i) => i.map(|i| &prj.parts[i]),
         None => crate::parts::lookup(prj, None, number),
