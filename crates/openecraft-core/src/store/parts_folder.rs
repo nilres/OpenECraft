@@ -7,7 +7,7 @@
 //! of its files and those of the parts in them ([`check_parts`]).
 //!
 //! The variants of a part are in the part file of the part, each with only the fields that differ
-//! ([`PartFile`]). [`read`] gives each as a whole part under its own number, [`write`], [`sync`] and
+//! ([`PartRecord`]). [`read`] gives each as a whole part under its own number, [`write`], [`sync`] and
 //! [`update`] put it back into the file of its base. The files beside a variant have the names those
 //! of a part of its number have; it takes the ones of its base that it has none for. A variant whose
 //! base is not in the folder has a file of its own.
@@ -20,7 +20,7 @@ use crate::storage::{canonical, library, part_file, split};
 use openecraft_parts::portal::{Attachment, AttachmentKind};
 use openecraft_parts::quality::{check_parts, Finding};
 use openecraft_i18n::{tr_const, tr_fmt};
-use openecraft_parts::variant::{self, PartFile};
+use openecraft_parts::variant::{self, PartRecord};
 use openecraft_parts::{base64, natural_cmp, Mesh3d, Part, Shared};
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -116,7 +116,7 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
                 continue;
             }
         };
-        let Ok(mut file) = PartFile::read(&bytes) else {
+        let Ok(mut file) = PartRecord::read(&bytes) else {
             scan.findings.push(error(&rel, "read", "", tr_const!("the file holds no part"), Vec::new()));
             continue;
         };
@@ -164,7 +164,7 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
             if beside.remove(&model).is_some() {
                 match fs.read(&dir.join(&model)).map_err(|e| e.to_string()) {
                     // A part whose file name is that of a model (`ACME.K1.mesh` beside `ACME.K1`).
-                    Ok(bytes) if PartFile::read(&bytes).is_ok() => {
+                    Ok(bytes) if PartRecord::read(&bytes).is_ok() => {
                         scan.findings.push(error(&model, "clash", number, tr_const!("the file holds a part but has the name of the 3D model of the part beside it"), Vec::new()));
                     }
                     Ok(bytes) => match serde_json::from_slice::<Mesh3d>(&bytes) {
@@ -251,7 +251,7 @@ pub fn read_part(fs: &dyn FileSystem, dir: &Path, rel: &str, number: &str, licen
 /// variants only the one of this number.
 fn read_file(fs: &dyn FileSystem, dir: &Path, rel: &str, licence: &str, only: Option<&str>) -> Vec<(Part, Option<Map<String, Value>>)> {
     let Some(stem) = rel.strip_suffix(".json").filter(|_| !rel.ends_with(MODEL) && rel.starts_with(&format!("{PARTS}/"))) else { return Vec::new() };
-    let Some(mut file) = fs.read(&dir.join(rel)).ok().and_then(|bytes| PartFile::read(&bytes).ok()) else { return Vec::new() };
+    let Some(mut file) = fs.read(&dir.join(rel)).ok().and_then(|bytes| PartRecord::read(&bytes).ok()) else { return Vec::new() };
     let entries: Vec<Map<String, Value>> = std::mem::take(&mut file.entries);
     let variants: Vec<(Part, Map<String, Value>)> = entries
         .into_iter()
@@ -280,7 +280,7 @@ fn read_file(fs: &dyn FileSystem, dir: &Path, rel: &str, licence: &str, only: Op
 /// (`parts/<prefix>/<rest>`).
 fn find_beside(fs: &dyn FileSystem, dir: &Path, stem: &str) -> Found {
     let picture = fs.read(&dir.join(format!("{stem}{PICTURE}"))).ok().map(|bytes| base64::encode(&bytes));
-    let model = fs.read(&dir.join(format!("{stem}{MODEL}"))).ok().filter(|bytes| PartFile::read(bytes).is_err()).and_then(|bytes| serde_json::from_slice::<Mesh3d>(&bytes).ok()).map(Shared::new);
+    let model = fs.read(&dir.join(format!("{stem}{MODEL}"))).ok().filter(|bytes| PartRecord::read(bytes).is_err()).and_then(|bytes| serde_json::from_slice::<Mesh3d>(&bytes).ok()).map(Shared::new);
     let folder = format!("{FILES}/{}/", &stem[PARTS.len() + 1..]);
     let mut listed: Vec<(String, u64)> = walk_listed(fs, &dir.join(&folder)).into_iter().map(|(path, stat)| (rel_path(dir, &path), stat.len)).collect();
     listed.sort();
@@ -396,7 +396,7 @@ pub fn sync(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<Synced, S
         }
     }
     // A picture or model no part wants any more, and a file that holds a part not in `parts`.
-    let ours = |rel: &str, path: &Path| rel.ends_with(PICTURE) || rel.ends_with(MODEL) || (rel.ends_with(".json") && fs.read(path).is_ok_and(|bytes| PartFile::read(&bytes).is_ok()));
+    let ours = |rel: &str, path: &Path| rel.ends_with(PICTURE) || rel.ends_with(MODEL) || (rel.ends_with(".json") && fs.read(path).is_ok_and(|bytes| PartRecord::read(&bytes).is_ok()));
     for (path, _) in walk_listed(fs, &dir.join(PARTS)) {
         let rel = rel_path(dir, &path);
         if !wanted.contains_key(&rel) && ours(&rel, &path) {
@@ -437,7 +437,7 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
     for base in &touched {
         let rel = format!("{PARTS}/{}.json", part_file::stem(base));
         let Ok(bytes) = fs.read(&dir.join(&rel)) else { continue };
-        let file = match PartFile::read(&bytes).and_then(|file| file.variants().map(|variants| (file, variants))) {
+        let file = match PartRecord::read(&bytes).and_then(|file| file.variants().map(|variants| (file, variants))) {
             Ok((file, variants)) => {
                 numbers.extend(variants.into_iter().map(|p| p.number));
                 file
@@ -599,7 +599,7 @@ fn files_of(fs: &dyn FileSystem, dir: &Path, parts: &[Part], strict: bool) -> Re
         let Some(content) = files.get(&rel) else { return Err(tr_fmt!("the part '{}' cannot be written", base)) };
         let mut written = with_variants(content, entries)?;
         // What does not come back from the file as it is stays out of it.
-        let back = PartFile::read(&written)?;
+        let back = PartRecord::read(&written)?;
         let (kept, lost): (Vec<Entry>, Vec<Entry>) = std::mem::take(entries).into_iter().zip(&back.entries).map(|(entry, map)| (back.expand(map).is_ok_and(|p| p == entry.part), entry)).fold(Default::default(), |(mut kept, mut lost), (same, entry)| {
             if same { &mut kept } else { &mut lost }.push(entry);
             (kept, lost)
@@ -656,7 +656,7 @@ fn library_files(parts: &[Part]) -> Result<crate::storage::Files, String> {
     library::extract(&mut split_files)?;
     let from = library::part_dir();
     for (rel, content) in split_files {
-        if rel.starts_with(from.as_str()) && rel.ends_with(".json") && PartFile::read(&content).is_ok() {
+        if rel.starts_with(from.as_str()) && rel.ends_with(".json") && PartRecord::read(&content).is_ok() {
             out.insert(format!("{PARTS}/{}", &rel[from.len()..]), content);
         }
     }

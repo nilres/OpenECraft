@@ -340,7 +340,7 @@ fn the_variants_of_a_part_are_in_its_file_with_only_what_differs() {
 fn a_change_of_the_base_reaches_the_variants_that_do_not_name_the_field() {
     let (fs, dir) = folder(&family());
     let k1 = Part { price: 20.0, voltage: "48 V".into(), description: "New".into(), ..family().remove(0) };
-    let all = [&[k1.clone()], &family()[1..]].concat();
+    let all = [std::slice::from_ref(&k1), &family()[1..]].concat();
     update(&fs, dir, &all, &[k1], &[], &none).unwrap();
     let back = read(&fs, dir);
     let get = |n: &str| back.iter().find(|p| p.number == n).unwrap();

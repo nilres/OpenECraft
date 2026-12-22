@@ -89,7 +89,7 @@ fn a_part_file_gives_its_variants_whole() {
         assert!(read_parts(&file(bad)).is_none());
     }
     let newer = String::from_utf8(bytes).unwrap().replace("\"format\":2", "\"format\":3");
-    assert!(PartFile::read(newer.as_bytes()).is_err());
+    assert!(PartRecord::read(newer.as_bytes()).is_err());
 }
 
 #[test]

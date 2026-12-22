@@ -200,7 +200,7 @@ impl PartsUi {
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
         let (source, number) = self.model_target.take().ok_or("no part selected for the model")?;
         let assigned = match source {
-            Source::Database => db.edit(&number, |part| pe::assign_model(part, name, model)),
+            Source::Database => db.change(&number, |part| pe::assign_model(part, name, model)),
             Source::Project => prj.parts.iter_mut().find(|p| p.number == number).map(|part| pe::assign_model(part, name, model)),
         };
         assigned.ok_or(tr_fmt!("part {} not found", number))

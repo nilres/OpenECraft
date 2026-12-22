@@ -586,7 +586,9 @@ fn variants_are_kept_in_the_file_of_their_base_and_follow_it() {
     assert!(file.is_file() && !dir.join("acme/parts/ACME/K1-V48.json").exists() && !dir.join("acme/parts/ZZ").exists());
     let flags = |store: &Store| {
         let mut flags = HashMap::new();
-        store.backend.each_brief(&mut |p, models| drop(flags.insert(p.number, models & HAS_3D))).unwrap();
+        store.backend.each_brief(&mut |p, models| {
+            flags.insert(p.number, models & HAS_3D);
+        }).unwrap();
         (flags["ACME.K1"], flags["ACME.K1-V48"], flags["ZZ.OWN"])
     };
     assert_eq!(flags(&store), (HAS_3D, HAS_3D, 0));

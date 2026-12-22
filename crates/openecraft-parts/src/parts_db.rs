@@ -233,7 +233,7 @@ impl PartsDb {
 
     /// Changes the part `number` by `f`; its variants follow it ([`PartsDb::follow`]). None when it is
     /// not in the database.
-    pub fn edit<R>(&mut self, number: &str, f: impl FnOnce(&mut Part) -> R) -> Option<R> {
+    pub fn change<R>(&mut self, number: &str, f: impl FnOnce(&mut Part) -> R) -> Option<R> {
         let old = self.has_variants(number).then(|| self.get(number).cloned()).flatten();
         let part = self.get_mut(number)?;
         let out = f(part);

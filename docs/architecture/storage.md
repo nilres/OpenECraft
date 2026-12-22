@@ -644,7 +644,7 @@ the `item`, in an envelope of format 2 (a file without variants stays in format 
 
 An entry names its ID, its part number and the fields that differ. A field it names is the variant's own, also when
 it is empty or zero; `null` sets the default of the field; a field it does not name is the base's. `revision`,
-`modified` and `portal_id` are never taken from the base. `openecraft_parts::variant::PartFile` is the one place that
+`modified` and `portal_id` are never taken from the base. `openecraft_parts::variant::PartRecord` is the one place that
 reads such a file: it gives every variant as a whole part with `variant_of` (the base) and `variant` (the ID), so the
 index, the search, the tree, the server, the zip import and the bundled catalogs know no second rule. The files
 beside a variant are named by its own number; without one of its own it has the picture, the model and the files of

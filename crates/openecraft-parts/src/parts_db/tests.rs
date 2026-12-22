@@ -92,6 +92,6 @@ fn the_variants_of_a_replaced_part_follow_it_unless_they_came_with_it() {
     assert_eq!(db.get("V1").unwrap().description, "newer");
     // Two parts of one number while a number is typed: whose variants they are is not known.
     db.push(part("B", "other"));
-    db.edit("B", |p| p.number = "A".into());
+    db.change("B", |p| p.number = "A".into());
     assert!(db.iter().filter(|p| p.is_variant()).all(|p| p.variant_of == "A"));
 }

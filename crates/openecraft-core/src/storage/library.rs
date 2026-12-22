@@ -221,7 +221,7 @@ pub fn part_dir() -> String {
 }
 
 /// The parts the library file of a part holds (`content`), its variants after it, each whole
-/// ([`openecraft_parts::variant::PartFile`]); none when it holds none.
+/// ([`openecraft_parts::variant::PartRecord`]); none when it holds none.
 pub fn read_parts(content: &[u8]) -> Option<Vec<openecraft_parts::Part>> {
     openecraft_parts::variant::read_parts(content)
 }

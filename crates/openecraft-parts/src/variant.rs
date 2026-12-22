@@ -1,6 +1,6 @@
 //! Part variants (roadmap 2.22, plan `docs/roadmap/plans/2-22-part-references.md`, decision 8).
 //!
-//! The variants of a part are in its part file ([`PartFile`]): each entry of the list `variants`
+//! The variants of a part are in its part file ([`PartRecord`]): each entry of the list `variants`
 //! holds its ID, its part number and only the fields that differ. A field an entry names is the
 //! variant's own, also when it is empty or zero (`null`: the default of the field); one it does not
 //! name is the base's. In memory every variant is a whole part under its own number, with
@@ -28,18 +28,18 @@ pub const BESIDE: &[&str] = &["picture", "model_3d"];
 
 /// A part file as it is written: the part and its variants by their entries.
 #[derive(Clone, Debug, Default)]
-pub struct PartFile {
+pub struct PartRecord {
     pub part: Part,
     pub entries: Vec<Map<String, Value>>,
-    /// The fields of the part as the file holds them, for [`PartFile::expand`]; empty without variants.
+    /// The fields of the part as the file holds them, for [`PartRecord::expand`]; empty without variants.
     item: Map<String, Value>,
 }
 
-impl PartFile {
+impl PartRecord {
     /// The part file `bytes`: the library file of a part as a project folder writes it (an envelope
     /// of `kind` `part` with the part as its `item`), with the list `variants` beside the item when
     /// the part has some.
-    pub fn read(bytes: &[u8]) -> Result<PartFile, String> {
+    pub fn read(bytes: &[u8]) -> Result<PartRecord, String> {
         #[derive(Deserialize)]
         struct File {
             #[serde(default)]
@@ -61,7 +61,7 @@ impl PartFile {
             return Err(format!("format {}", file.format));
         }
         let item = if file.variants.is_empty() { Map::new() } else { serde_json::from_slice::<Item>(bytes).map_err(|e| e.to_string())?.item };
-        Ok(PartFile { part: file.item, entries: file.variants, item })
+        Ok(PartRecord { part: file.item, entries: file.variants, item })
     }
 
     /// The variants of the part, each whole.
@@ -91,9 +91,9 @@ impl PartFile {
     }
 }
 
-/// The parts of a part file, its variants whole after it ([`PartFile`]); none when it holds none.
+/// The parts of a part file, its variants whole after it ([`PartRecord`]); none when it holds none.
 pub fn read_parts(bytes: &[u8]) -> Option<Vec<Part>> {
-    let file = PartFile::read(bytes).ok()?;
+    let file = PartRecord::read(bytes).ok()?;
     let mut parts = vec![Part::default()];
     parts.extend(file.variants().ok()?);
     parts[0] = file.part;

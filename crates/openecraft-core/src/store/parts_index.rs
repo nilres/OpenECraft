@@ -1,7 +1,7 @@
 //! The search index of the parts of a project folder or a parts folder (roadmap 3.10):
 //! `.cache/parts-index.json`, the number, the searched text (`Part::text_fields`, in lower case)
 //! and a summary ([`Summary`]) of every part of a library file, a variant beside its base
-//! ([`PartFile`]), with the file's stamp (`storage::stamps`). A parts folder opens from it and reads a part file when the part is used.
+//! ([`PartRecord`]), with the file's stamp (`storage::stamps`). A parts folder opens from it and reads a part file when the part is used.
 //!
 //! - The index is a cache, never the project: it is rebuilt from the part files when it is
 //!   missing, damaged or of another format, version or list of searched fields; a file whose
@@ -24,7 +24,7 @@ use crate::fsys::FileSystem;
 use crate::storage::{library, part_file};
 use crate::storage::stamps::{self, Listed, Stamp};
 use openecraft_parts::api::{PartQuery, SearchResult};
-use openecraft_parts::variant::PartFile;
+use openecraft_parts::variant::PartRecord;
 use openecraft_parts::{FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
@@ -445,7 +445,7 @@ pub fn open_index_gone<E: Indexed>(fs: &dyn FileSystem, dir: &Path, part_dir: &s
                 index.insert(file.name.clone(), kept(entries, Some(&stamp)));
             }
             None => {
-                let Ok(read) = PartFile::read(&content) else { continue };
+                let Ok(read) = PartRecord::read(&content) else { continue };
                 let Ok(variants) = read.variants() else { continue };
                 let entries = std::iter::once(&read.part).chain(&variants).enumerate().map(|(i, part)| {
                     let own = stem(&file.name, part_dir, (i > 0).then_some(part.number.as_str()));

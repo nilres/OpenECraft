@@ -388,7 +388,7 @@ fn a_variant_edited_or_following_its_base_is_kept_in_the_file_of_the_base() {
     let mut db = migrate(&fs, &dir, &PartsDb::new(vec![base, variant])).unwrap();
     let write = |db: &PartsDb, base: &PartsDb| Write { fs: fs.clone(), dir: dir.clone(), base: base.clone(), told: Told::default() }.run(db).unwrap();
     let saved = db.clone();
-    db.edit("ACME.K1", |p| {
+    db.change("ACME.K1", |p| {
         p.price = 9.0;
         p.weight = 3.0;
     });
@@ -405,7 +405,7 @@ fn a_variant_edited_or_following_its_base_is_kept_in_the_file_of_the_base() {
     assert!(!fs.exists(&dir.join("parts/OTHER")) || fs.list(&dir.join("parts/OTHER")).unwrap().is_empty());
     // The base gets another number: its variants go with it.
     let saved = db.clone();
-    db.edit("ACME.K1", |p| p.number = "ACME.K2".into());
+    db.change("ACME.K1", |p| p.number = "ACME.K2".into());
     write(&db, &saved);
     let back = open(&fs, &dir);
     assert_eq!(back.get("OTHER.10").map(|p| (p.variant_of.as_str(), p.price)), Some(("ACME.K2", 9.0)));
