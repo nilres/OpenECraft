@@ -302,7 +302,7 @@ pub fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<
                         ui.selectable_value(&mut g.kind, k, k.title());
                     }
                 });
-                ui.add(egui::TextEdit::singleline(&mut g.description).desired_width(160.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut g.description, 160.0));
                 ui.add(egui::DragValue::new(&mut g.slots).range(0..=128).clamp_existing_to_range(false)).on_hover_text(tr("0 = not limited"));
                 tags_edit(ui, ("gmembers", i), &mut g.members, "-QM1 -QM2", 200.0);
                 ui.add(egui::TextEdit::singleline(&mut g.part).desired_width(100.0));
@@ -399,7 +399,7 @@ pub fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
                     Some(i) => {
                         let d = &mut defined[i];
                         ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(60.0));
-                        ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(200.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, 200.0));
                         ui.add(egui::TextEdit::singleline(&mut d.range).desired_width(100.0));
                         tags_edit(ui, ("ldevices", i), &mut d.devices, "-KF101", 120.0);
                     }

@@ -23,6 +23,20 @@ impl App {
         }
         self.library_polled = now;
         let Some(seen) = self.session.poll_library() else { return };
+        self.tell_library_files(ctx, seen);
+    }
+
+    /// Check library files: every library file of the project folder read and hashed, those
+    /// another program changed applied as one undo step (roadmap 3.5 PR 3).
+    pub(super) fn check_library_files(&mut self, ctx: &egui::Context) {
+        match self.session.check_library(openecraft_core::engine::Origin::Editor) {
+            Some(seen) if seen.is_empty() => self.notify_ok(ctx, tr("No library file was changed by another program")),
+            Some(seen) => self.tell_library_files(ctx, seen),
+            None => self.notify_warning(ctx, tr("The library files cannot be checked now: the project is not in a project folder, or an edit is open")),
+        }
+    }
+
+    fn tell_library_files(&mut self, ctx: &egui::Context, seen: openecraft_session::session::LibraryFiles) {
         if !seen.applied.is_empty() {
             self.session.refresh_analysis(&self.plugins);
             self.notify_ok(ctx, tr_fmt!("Library files changed by another program were applied ({}): {}", seen.applied.len(), seen.applied.join(", ")));
@@ -40,7 +54,7 @@ impl App {
         self.library_masters.asking = None;
         let Some(master) = self.library_masters.may_read(self.session.prj.standards.master(openecraft_core::model::standards::GENERAL)) else { return };
         // shortcut: read on the editor's thread, a master on a slow share holds the frame; a job when that hurts.
-        match SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&master)) {
+        match self.read_library_master(ctx, &master) {
             Ok(dialog) if dialog.has_newer() => {
                 self.notify_ok(ctx, tr("The master library has newer library items: check them before you synchronize"));
                 self.library_sync = LibrarySyncUi { dialog: Some(dialog), error: None };
@@ -59,14 +73,31 @@ impl App {
         if master.is_none() && named.is_some() {
             return;
         }
+        let from_master = master.is_some();
         let Some(folder) = master.or_else(openecraft_ui::io::pick_folder) else { return };
-        match SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&folder)) {
+        let read = if from_master { self.read_library_master(ctx, &folder) } else { SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&folder)) };
+        match read {
             Ok(dialog) => {
                 self.library_sync.dialog = Some(dialog);
                 self.library_sync.error = None;
             }
             Err(e) => self.notify_error(ctx, e),
         }
+    }
+
+    /// The plan of a sync from the master library `master`; when the project follows it
+    /// (`set_library_follow`, roadmap 3.8) its newer items are taken first, as one undo step.
+    fn read_library_master(&mut self, ctx: &egui::Context, master: &str) -> Result<SyncDialog, String> {
+        let fs = openecraft_core::fsys::native();
+        if !self.session.prj.standards.follows(openecraft_core::model::standards::GENERAL) {
+            return SyncDialog::read(fs, &mut self.session, std::path::Path::new(master));
+        }
+        let (n, dialog) = follow(fs, &mut self.session, std::path::Path::new(master))?;
+        if n > 0 {
+            self.session.refresh_analysis(&self.plugins);
+            self.notify_ok(ctx, tr_fmt!("{} library items taken from the master library the project follows", n));
+        }
+        Ok(dialog)
     }
 
     /// The question for a master library this user has not trusted yet: Check trusts the

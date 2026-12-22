@@ -7,7 +7,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::fsys::FileSystem;
 use openecraft_core::storage::library;
-use openecraft_core::store::{self, history::LibraryHistory, library_sync};
+use openecraft_core::store::{self, history::LibraryHistory, library_sync, library_watch};
 use std::path::Path;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -104,8 +104,21 @@ pub const SYNC: FolderTool = FolderTool {
         optional("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from; default: the master library of the project (set_library_master)")),
         optional("dry_run", Kind::Bool, tr_const!("Only list what the sync would take and keep; nothing is changed")),
         optional("take", Kind::Str, tr_const!("Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists)")),
+        optional("update_placements", Kind::Bool, tr_const!("Also update the placements of the 3D macros the sync changes (the answer lists them as panel_macros)")),
     ],
 };
+
+/// The library files of the project folder read back on request (3.5 PR 3).
+pub const FILES: FolderTool = FolderTool {
+    name: "apply_library_files",
+    help: tr_const!("Reads the library files of the project folder that another program changed, added or removed (a text editor, a copy, a pull) back into the project as one undo step library_files; every file is read and compared by its hash. The answer lists the items applied as <kind>:<key> and a message for every file not applied (no library item of its folder, or one the project cannot read), which stays in the folder as it is"),
+    params: &[],
+};
+
+/// The answer of [`FILES`]: the items applied and the files refused.
+pub fn files_answer(looked: &library_watch::LibraryFiles) -> Value {
+    json!({ "applied": looked.applied, "invalid": looked.invalid })
+}
 
 /// The answer of [`HISTORY`] for the project `prj` and the history of its folder (none: not in one).
 pub fn history(prj: &Project, folder: Option<&LibraryHistory>, a: &Args) -> Result<Value, String> {
@@ -119,7 +132,27 @@ pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, a: &Args)
     let take: Vec<String> = a.str("take").unwrap_or_default().split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
     let master = prj.standards.master(openecraft_core::model::standards::GENERAL);
     let source = a.str("source").map(str::trim).filter(|s| !s.is_empty()).or(master).ok_or_else(|| tr("Name the folder to synchronize from: the project has no master library (set_library_master)").to_string())?;
-    library_sync::sync(fs, prj, folder, Path::new(source), a.flag("dry_run"), &take)
+    let mut outcome = library_sync::sync(fs, prj, folder, Path::new(source), a.flag("dry_run"), &take)?;
+    if let Some((next, _)) = &mut outcome.taken {
+        outcome.answer["panel_macros"] = panel_macro_placements(prj, next, a.flag("update_placements"));
+    }
+    Ok(outcome)
+}
+
+/// The 3D macros changed from `before` to `next` that have placements, with their number;
+/// with `update`, their placements in `next` are updated and their enclosures listed
+/// (3.9 PR 2). The take of a sync offers this; it is one undo step with the take.
+pub fn panel_macro_placements(before: &Project, next: &mut Project, update: bool) -> Value {
+    let changed = openecraft_core::panel::changed_with_placements(before, next);
+    let list: Vec<Value> = changed
+        .iter()
+        .map(|m| {
+            let placements = openecraft_core::panel::placements(next, &m.name);
+            let done = if update { openecraft_core::panel::update_placements(next, m) } else { Default::default() };
+            json!({ "macro": m.name, "placements": placements, "updated": done.groups, "enclosures": done.enclosures })
+        })
+        .collect();
+    json!(list)
 }
 
 #[cfg(test)]

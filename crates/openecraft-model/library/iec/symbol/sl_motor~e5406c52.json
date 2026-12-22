@@ -1,0 +1,83 @@
+{
+  "id": "12d6dedbfa50dcd13e14ebf36e64f918",
+  "name": "Motor (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_motor",
+  "item": {
+    "name": "Motor (single-line)",
+    "key": "sl_motor",
+    "library": "",
+    "letter": "M",
+    "class": "motor",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 3},
+          "r": 5,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 1.8},
+          "text": "M",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 5},
+          "text": "3~",
+          "size": 2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -6.2},
+          "b": {"x": 1, "y": -7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -5.2},
+          "b": {"x": 1, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -4.2},
+          "b": {"x": 1, "y": -5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

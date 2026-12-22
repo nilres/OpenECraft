@@ -1,0 +1,81 @@
+{
+  "id": "0b6d627c382ece96abc744331cb11149",
+  "name": "Motor operator of a circuit breaker",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "coil_motor_operator",
+  "item": {
+    "name": "Motor operator of a circuit breaker",
+    "key": "coil_motor_operator",
+    "library": "",
+    "letter": "Q",
+    "class": "circuit_breaker",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 1.6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 0},
+          "text": "M",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

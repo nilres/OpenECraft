@@ -81,12 +81,52 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_revision_marking",
-        help: tr_const!("Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting"),
+        help: tr_const!("Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style), the revision they are marked since (empty: the last released one) and the look of the revision marker, the triangle with the revision name (shown, colour, size). Without parameters it only reports the setting"),
         params: &[
             optional("style", Kind::Str, tr_const!("Name of the revision style; empty: the built-in style")),
             optional("since", Kind::Str, tr_const!("Name of the revision the changes are marked since; empty: the last released one")),
+            optional("marker", Kind::Bool, tr_const!("Whether the revision markers are drawn at all (false hides them, also where the style puts them)")),
+            optional("marker_color", Kind::Str, tr_const!("Colour of the revision markers as #rrggbb; empty: that of the style's marks")),
+            optional("marker_size", Kind::Num, tr_const!("Height of the revision markers in mm (1.5 to 20); 0: the default of 3.8 mm")),
         ],
         run: set_revision_marking,
+    },
+    CtxSpec {
+        name: "edit_revision",
+        help: tr_const!("Corrects the date, the author or the description of a revision or checkpoint, released ones too; its index and the pages it keeps stay"),
+        params: &[
+            param("revision", Kind::Str, tr_const!("Name of the revision")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+            optional("author", Kind::Str, tr_const!("Author")),
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: edit_revision,
+    },
+    CtxSpec {
+        name: "delete_revision",
+        help: tr_const!("Deletes a revision or checkpoint whatever its state, a released one too: the pages it kept are lost, the project's revision becomes the last released one left and the changes are marked since it. The pages stay locked as they are"),
+        params: &[param("revision", Kind::Str, tr_const!("Name of the revision"))],
+        run: delete_revision,
+    },
+    CtxSpec {
+        name: "revision_index",
+        help: tr_const!("Reports how the revision index is numbered: the numbering scheme the project uses (empty: the built-in counting, A, B, ... Z, AA), its schemes, the index of the next revision and a preview of the scheme. Chooses the scheme by its name, and checks a typed index: an index that breaks the sequence gets the index expected instead; a revision created with it anyway continues the count from it"),
+        params: &[
+            optional("scheme", Kind::Str, tr_const!("Name of the numbering scheme to use; empty: the built-in counting")),
+            optional("index", Kind::Str, tr_const!("A typed index to check against the sequence")),
+            optional("count", Kind::Int, tr_const!("Number of indexes in the preview (default 5)")),
+        ],
+        run: revision_index,
+    },
+    CtxSpec {
+        name: "set_revision_index_scheme",
+        help: tr_const!("Adds or replaces a numbering scheme of the revision index, a library item: separators (fixed text) and one counter, numeric or counting through the characters given (with A, K and S: A, K, S, AA, AK), with a minimum width and a filler; with remove it removes the scheme of the name"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("elements", Kind::List, tr_const!("The elements in their order: objects of the kind separator with a text, or of the kind counter with its characters (empty: numeric), width and filler")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: set_revision_index_scheme,
     },
     CtxSpec {
         name: "checkpoint",
@@ -279,17 +319,135 @@ fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     use openecraft_core::revision;
+    use openecraft_core::model::revision_style::MarkerLook;
     let report = |prj: &Project| {
         let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
-        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles })
+        let look = &prj.revision_marking.marker;
+        let marker = json!({ "shown": !look.hidden, "color": look.color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")), "size": (f64::from(look.height()) * 100.0).round() / 100.0 });
+        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles, "marker": marker })
     };
     let (style, since) = (a.str("style").map(str::trim), a.str("since").map(str::trim));
-    if style.is_none() && since.is_none() {
+    let color = match a.str("marker_color").map(str::trim) {
+        Some("") => Some(None),
+        Some(c) => Some(Some(crate::builtin::common::hex_color(c)?)),
+        None => None,
+    };
+    let size = a.num("marker_size");
+    if size.is_some_and(|s| s != 0.0 && !MarkerLook::SIZES.contains(&s)) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The size of the revision marker is 1.5 to 20 mm, or 0 for the default").to_string()));
+    }
+    if style.is_none() && since.is_none() && a.value("marker").is_none() && color.is_none() && size.is_none() {
         return Ok(report(ctx.project()));
     }
     ctx.beside_pages().edit(|prj| {
         revision::set_marking(prj, style, since).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+        let look = &mut prj.revision_marking.marker;
+        if let Some(shown) = a.value("marker").and_then(Value::as_bool) {
+            look.hidden = !shown;
+        }
+        if let Some(color) = color {
+            look.color = color;
+        }
+        if let Some(size) = size {
+            look.size = size;
+        }
         Ok(report(prj))
+    })
+}
+
+/// The revision named `name` of the project, as `edit_revision` and `delete_revision` look it up.
+fn revision_named(prj: &Project, name: &str) -> Result<usize, String> {
+    openecraft_core::revision::by_name(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name.trim())))
+}
+
+fn revision_json(r: &openecraft_core::model::revision::Revision) -> Value {
+    json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description, "state": format!("{:?}", r.state).to_lowercase() })
+}
+
+fn edit_revision(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = revision_named(ctx.project(), a.req("revision"))?;
+    ctx.beside_pages().edit(|prj| {
+        openecraft_core::revision::edit(prj, i, a.str("date"), a.str("author"), a.str("description"))?;
+        Ok(revision_json(&prj.revisions[i]))
+    })
+}
+
+fn delete_revision(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = revision_named(ctx.project(), a.req("revision"))?;
+    ctx.beside_pages().edit(|prj| {
+        let deleted = openecraft_core::revision::delete(prj, i)?;
+        Ok(json!({ "deleted": revision_json(&deleted), "revision": prj.info.revision }))
+    })
+}
+
+/// The numbering of the revision index as `revision_index` and `set_revision_index_scheme` report it.
+fn index_report(prj: &Project, count: usize) -> Value {
+    use openecraft_core::revision;
+    let schemes: Vec<&str> = prj.revision_marking.index_schemes.iter().map(|s| s.name.as_str()).collect();
+    let scheme = prj.revision_index_scheme();
+    json!({
+        "scheme": scheme.map(|s| s.name.as_str()).unwrap_or_default(),
+        "schemes": schemes,
+        "next": revision::next_name(prj),
+        "preview": scheme.map(|s| s.preview(count)).unwrap_or_default(),
+    })
+}
+
+fn revision_index(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let count = a.int("count").map_or(5, |n| n.clamp(0, 100) as usize);
+    let checked = |prj: &Project, mut out: Value| {
+        if let Some(index) = a.str("index") {
+            let expected = revision::breaks_sequence(prj, index);
+            out["index"] = json!({ "index": index.trim(), "fits": expected.is_none(), "expected": expected });
+        }
+        out
+    };
+    match a.str("scheme") {
+        None => Ok(checked(ctx.project(), index_report(ctx.project(), count))),
+        Some(name) => ctx.beside_pages().edit(|prj| {
+            revision::set_index_scheme(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Ok(checked(prj, index_report(prj, count)))
+        }),
+    }
+}
+
+fn set_revision_index_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision_index::{Element, IndexScheme};
+    let name = a.req("name").trim().to_string();
+    if name.is_empty() {
+        return Err(tr("A numbering scheme of the revision index needs a name").to_string());
+    }
+    let remove = a.flag("remove");
+    let scheme = if remove {
+        None
+    } else {
+        let elements: Vec<Element> = serde_json::from_value(a.value("elements").cloned().unwrap_or_else(|| json!([]))).map_err(|e| tr_fmt!("Elements of the scheme: {}", e))?;
+        let scheme = IndexScheme { name: name.clone(), elements, ..IndexScheme::default() };
+        scheme.check()?;
+        Some(scheme)
+    };
+    ctx.beside_pages().edit(|prj| {
+        let id = prj.library_id(openecraft_core::model::revision_index::KIND, &name);
+        let marking = &mut prj.revision_marking;
+        let at = marking.index_schemes.iter().position(|s| s.name == name);
+        let schemes = &mut marking.index_schemes;
+        match (scheme, at) {
+            (None, None) => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No numbering scheme of the revision index {}", name))),
+            (None, Some(i)) => {
+                schemes.remove(i);
+                // The project no longer uses the scheme it removed: it counts as before.
+                if marking.index_scheme == id {
+                    marking.index_scheme.clear();
+                }
+            }
+            (Some(mut scheme), Some(i)) => {
+                scheme.extra = std::mem::take(&mut schemes[i].extra);
+                schemes[i] = scheme;
+            }
+            (Some(scheme), None) => schemes.push(scheme),
+        }
+        Ok(index_report(prj, 5))
     })
 }
 
@@ -486,7 +644,7 @@ fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn remove_resolved_state(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     let prj = ctx.project();
-    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().map(|c| c.name).filter(|n| openecraft_core::checks::is_enabled(prj, n)).collect();
+    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().filter(|c| c.runs(prj)).map(|c| c.name).collect();
     let ids = maintenance::resolved_state(prj, &openecraft_analysis::checked_analysis(prj).issues, &ran);
     if !ids.is_empty() {
         ctx.beside_pages().edit(|prj| Ok(maintenance::remove_resolved_state(prj, &ids)))?;

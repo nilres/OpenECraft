@@ -1,0 +1,97 @@
+{
+  "id": "1f8faba3d8d0020be3dc7ec39c7a82f9",
+  "name": "Overload relay (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_ol",
+  "item": {
+    "name": "Overload relay (single-line)",
+    "key": "sl_ol",
+    "library": "",
+    "letter": "F",
+    "class": "overload_relay",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2, "y": -3},
+            {"x": 2, "y": -3},
+            {"x": 2, "y": 3},
+            {"x": -2, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -3},
+            {"x": 0, "y": -1},
+            {"x": 1.2, "y": -1},
+            {"x": 1.2, "y": 1},
+            {"x": 0, "y": 1},
+            {"x": 0, "y": 3}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -6.2},
+          "b": {"x": 1, "y": -7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -5.2},
+          "b": {"x": 1, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -4.2},
+          "b": {"x": 1, "y": -5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

@@ -199,6 +199,16 @@ fn auxiliary_functions_of_the_device_definition_come_first_in_its_order() {
 }
 
 #[test]
+fn a_variant_defines_the_auxiliary_functions_of_its_base() {
+    use openecraft_parts::{FnKind, FunctionTemplate};
+    let mut prj = contactor(&[("no", &["13", "14"], 60.), ("nc", &["21", "22"], 80.), ("no", &["53", "54"], 100.), ("no", &["43", "44"], 120.)]);
+    prj.parts.push(crate::model::Part { number: "K".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::Nc, "21 22"), FunctionTemplate::new(FnKind::No, "53 54"), FunctionTemplate::new(FnKind::No, "13 14")], ..Default::default() });
+    prj.parts.push(crate::model::Part { number: "K.24V".into(), variant_of: "K".into(), voltage: "24 V".into(), ..Default::default() });
+    prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![crate::model::PartRef { number: "K.24V".into(), ..Default::default() }], ..Default::default() });
+    assert_eq!(aux_ids(&prj), [11, 12, 10, 13]);
+}
+
+#[test]
 fn equal_designations_keep_the_schematic_order() {
     let prj = contactor(&[("no", &["13", "14"], 120.), ("no", &["13", "14"], 60.), ("no", &[], 140.), ("no", &[], 100.)]);
     assert_eq!(aux_ids(&prj), [11, 10, 13, 12]);

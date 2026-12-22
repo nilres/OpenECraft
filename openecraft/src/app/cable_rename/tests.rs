@@ -176,7 +176,7 @@ fn remote(prj: &Project) -> Remote {
 fn selection_resolves_definitions_wires_and_cable_symbols_but_not_ambiguous_selections() {
     let mut prj = project();
     for id in [20, 30] { assert_eq!(selected(&prj, 0, &BTreeSet::from([id])), Some(10)); }
-    prj.pages[0].symbols.push(SymbolInst { id: 40, values: std::collections::BTreeMap::from([("function.cable".into(), "=A+CC-W1".into())]), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 40, values: std::collections::BTreeMap::from([("function.cable".into(), "=A+CC-W1".into())]).into(), ..Default::default() });
     assert_eq!(selected(&prj, 0, &BTreeSet::from([40])), Some(10));
     for ids in [BTreeSet::new(), BTreeSet::from([20, 30]), BTreeSet::from([999])] { assert_eq!(selected(&prj, 0, &ids), None); }
     prj.cables.clear();

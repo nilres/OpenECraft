@@ -18,7 +18,7 @@
 //! - `device_reads`: what [`connections`] reads of the device table, the parts of each device
 //!   (the part a placed symbol selects, which places it in the panel layout); an edit of a device
 //!   that leaves them equal (its description, its values) stops there.
-//! - `connections`: [`connections`] over both netlists, those pages, `device_reads` and the rest of the project.
+//! - `connections`: [`connections`] over both netlists, those pages, `device_reads` and the rest of the project (the jumpers of the strips among it).
 //!
 //! [`Netlist::build`] (every page scanned, nothing kept) stays beside it as the oracle of
 //! the equality tests and the answer when a query is cancelled.

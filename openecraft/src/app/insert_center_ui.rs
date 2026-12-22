@@ -36,7 +36,7 @@ impl App {
                     let ctx = ui.ctx().clone();
                     if ui.button(tr("Export favorites…")).clicked() {
                         let json = self.insert_center.favorites_json();
-                        self.export(&ctx, "favorites.json".into(), (tr("Favorites (JSON)"), "json"), json);
+                        self.save_bytes(&ctx, "favorites.json".into(), (tr("Favorites (JSON)"), "json"), json.as_bytes());
                         ui.close();
                     }
                     if ui.button(tr("Import favorites…")).clicked() {
@@ -94,7 +94,7 @@ impl App {
             // Devices: parts with function templates (the first function is placed).
             let mut devices: Vec<Entry> = Vec::new();
             let mut found = 0;
-            for p in self.session.prj.parts.iter().chain(self.parts_db.parts.iter()) {
+            for p in self.session.prj.parts.iter().chain(self.parts_db.summaries().iter()) {
                 if p.functions.is_empty() && !p.has_eplan_representations() {
                     continue;
                 }

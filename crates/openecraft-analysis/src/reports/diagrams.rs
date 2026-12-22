@@ -88,9 +88,9 @@ pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, 
 /// Legend of the panel layout: the devices of every enclosure numbered top to bottom,
 /// left to right, with description, part and position.
 pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
-    let find = |number: &str| prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == number);
+    let find = |number: &str| openecraft_core::parts::find_part(prj, None, number);
     let listed = || prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.kind == ItemKind::Device || i.kind.is_profile()).filter_map(|i| find(&i.part));
-    let part_cols: Vec<_> = super::PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(p).trim().is_empty())).collect();
+    let part_cols: Vec<_> = super::PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(&p).trim().is_empty())).collect();
     let mut cols = vec![(tr_const!("Enclosure"), 0.7), (tr_const!("Pos"), 0.4), (tr_const!("Device tag"), 0.9), (tr_const!("Description"), 2.0), (tr_const!("Part number"), 1.4)];
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
@@ -105,6 +105,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
         profiles.sort_by(|a, b| a.kind.layer().cmp(&b.kind.layer()).then(order(a, b)));
         for (n, it) in devices.into_iter().chain(profiles).enumerate() {
             let part = find(&it.part);
+            let part = part.as_deref();
             let part_text = || part.map(|p| p.description.clone()).filter(|d| !d.is_empty());
             let (description, target, size, length) = if it.kind == ItemKind::Device {
                 let data = prj.devices.get(&it.tag);

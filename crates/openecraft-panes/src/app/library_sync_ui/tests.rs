@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::fsys::{Entry, FileSystem, Stat};
 use openecraft_core::model::symlib::UserSymbol;
 use openecraft_core::sample::demo_project;
 use openecraft_core::storage::library;
@@ -215,4 +216,119 @@ fn only_a_master_this_user_trusted_is_read_when_a_project_opens() {
     assert_eq!(trust.may_read(Some(foreign)).as_deref(), Some(foreign), "a checked master is read");
     assert_eq!(trust.may_read(Some(r"\\foreign-host\share")), None, "only the exact folder trusted");
     assert_eq!(trust.asking.as_deref(), Some(r"\\foreign-host\share"));
+}
+
+#[test]
+fn following_the_master_takes_its_newer_items_as_one_step_and_keeps_the_rest() {
+    let (original, copy, dir) = pair("follow");
+    // The master (the copy): x newer, y new; z changed in the project later; w pinned.
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X master");
+    rename(&mut c, "user:z", "Z master");
+    rename(&mut c, "user:w", "W master");
+    super::super::edit_copy(&mut c, "add_symbol", |p| {
+        p.symbols.push(UserSymbol { key: "user:y".into(), name: "Y".into(), ..Default::default() });
+        Ok(())
+    })
+    .unwrap();
+    c.fold_now();
+    drop(c);
+    let mut o = open(&original, || 2_000_000);
+    // The project takes z from the master, then changes it: its copy is newer.
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
+    for r in ["symbol:user:x", "symbol:user:y", "symbol:user:w"] {
+        d.choose(r, false);
+    }
+    assert_eq!(d.apply(&mut o), Ok(1));
+    rename(&mut o, "user:z", "Z project");
+    let w = library::items(&o.prj).unwrap().items.into_iter().find(|i| i.key == "user:w").unwrap();
+    super::super::edit_copy(&mut o, "pin_library_revision", |p| {
+        p.standards.revision_pins.entry("symbol".into()).or_default().insert(w.id.clone());
+        Ok(())
+    })
+    .unwrap();
+    let before = o.prj.clone();
+
+    let (n, left) = follow(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
+    assert_eq!(n, 1, "only x");
+    assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z"), name(&o.prj, "user:w"), name(&o.prj, "user:y")), (Some("X master".into()), Some("Z project".into()), Some("user:w".into()), None));
+    // What is left is offered: the new item, the newer project copy and the pinned one.
+    let cases: BTreeMap<&str, Case> = left.rows().map(|r| (r.key.as_str(), r.case)).collect();
+    assert_eq!(cases, BTreeMap::from([("user:w", Case::Pinned), ("user:y", Case::New), ("user:z", Case::OlderInSource)]));
+    assert!(!left.has_newer());
+    // A second follow takes nothing; one undo takes the follow back.
+    assert_eq!(follow(openecraft_core::fsys::native(), &mut o, &copy).unwrap().0, 0);
+    o.undo();
+    assert_eq!(o.prj.symbols, before.symbols);
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// The native file system, counting the reads of each file below a folder named `copy` (the
+/// master of these tests).
+#[derive(Debug)]
+struct MasterReads {
+    inner: Fs,
+    reads: std::sync::Mutex<BTreeMap<PathBuf, usize>>,
+}
+
+impl FileSystem for MasterReads {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        if path.components().any(|c| c.as_os_str() == "copy") {
+            *self.reads.lock().unwrap().entry(path.to_path_buf()).or_default() += 1;
+        }
+        self.inner.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.inner.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.inner.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.inner.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<Entry>> {
+        self.inner.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.inner.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.inner.canonicalize(path)
+    }
+}
+
+#[test]
+fn following_reads_the_master_once() {
+    let (original, copy, dir) = pair("follow-once");
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X master");
+    rename(&mut c, "user:z", "Z master");
+    c.fold_now();
+    drop(c);
+    let mut o = open(&original, || 2_000_000);
+    let fs = std::sync::Arc::new(MasterReads { inner: openecraft_core::fsys::native(), reads: Default::default() });
+    let (n, left) = follow(fs.clone(), &mut o, &copy).unwrap();
+    assert_eq!(n, 2);
+    assert!(!left.has_newer());
+    assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z")), (Some("X master".into()), Some("Z master".into())));
+    // The plan of what is left is made again from the master as it was read.
+    let reads = fs.reads.lock().unwrap().clone();
+    assert!(!reads.is_empty(), "the master is read");
+    assert!(reads.values().all(|n| *n == 1), "every file of the master read once: {reads:?}");
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
 }

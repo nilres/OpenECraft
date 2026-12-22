@@ -20,7 +20,8 @@ pub fn part_number<'a>(prj: &'a Project, s: &SymbolInst, source: PictureSource) 
 /// The product picture of the part `source` of the symbol `s`; none if it has no part
 /// or the part no picture.
 pub fn of(prj: &Project, s: &SymbolInst, source: PictureSource) -> Option<Document> {
-    let part = crate::parts::lookup(prj, None, part_number(prj, s, source)?)?;
+    let number = part_number(prj, s, source)?;
+    let part = crate::parts::lookup(prj, None, number).map(|p| crate::parts::variant::resolve(p, &|n| crate::parts::stored_part(prj, None, n)))?;
     if part.picture.is_empty() {
         return None;
     }

@@ -34,7 +34,7 @@ fn catalog_cable_geometry_is_applied_through_the_shared_registry() {
     s.project_mut().unwrap().parts.push(openecraft_core::parts::Part {number:"RELAY".into(),group:"Relays".into(),..Default::default()});
     let old=s.project().unwrap().cable("-W1").unwrap().part.clone();
     s.project_mut().unwrap().pages[0].symbols.push(openecraft_core::model::SymbolInst {id:999_999,sym:"coil".into(),tag:"-W1".into(),
-        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]),..Default::default()});
+        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]).into(),..Default::default()});
     let result=run(&mut s,"apply_cable_part",json!({"cable":"-W1","part":"DECLARED"})).unwrap();
     assert_eq!((result["part"].as_str(),result["cores"].as_str()),(Some("DECLARED"),Some("BN BU")));
     assert!((result["diameter_mm"].as_f64().unwrap()-6.3).abs()<0.00001);
@@ -269,4 +269,19 @@ fn renamed_cores_keep_their_connection() {
     run(&mut s, "set_cable", json!({ "cable": "-W1", "cores": renamed.join(" ") })).unwrap();
     let c = s.project().unwrap().cable("-W1").unwrap();
     assert_eq!(c.core_row("2").and_then(|r| r.connection).map(|k| k.to_string()), Some(k1));
+}
+
+/// Plan 2.29, PR 2: a core taken off a wire leaves the core row of the cable in the same step, and undo puts it back.
+#[test]
+fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
+    let (plugins, mut prj) = crate::builtin::step_testing::setup();
+    prj.normalize();
+    let cable = prj.cable("-W1").unwrap();
+    let carried: Vec<String> = cable.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone()).collect();
+    assert!(carried.len() > 1, "{carried:?}");
+    let (page, w) = prj.pages.iter().find_map(|pg| pg.wires.iter().find(|w| w.cable == "-W1" && w.core == carried[0]).map(|w| (pg.name.clone(), w.id))).unwrap();
+    let after = crate::builtin::step_testing::step(&plugins, &prj, "update_wire", json!({ "page": page, "id": w, "cable": "", "core": "" }), false, &[]);
+    let row = |p: &Project, core: &str| p.cable("-W1").unwrap().core_row(core).and_then(|r| r.connection);
+    assert_eq!(row(&after, &carried[0]), None);
+    assert_eq!(row(&after, &carried[1]), row(&prj, &carried[1]));
 }
