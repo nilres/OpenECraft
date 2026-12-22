@@ -218,6 +218,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
             MIRROR,
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to 4 mm")),
             optional("enclosure", Kind::Str, super::panel::ENCLOSURE),
             optional("face", Kind::Str, super::panel::FACE),
         ],
@@ -1377,7 +1378,7 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => placed_id(prj, a)?,
     };
     if a.str("enclosure").is_some() {
-        if let Some(name) = ["page", "symbol", "rotation", "mirror"].into_iter().find(|name| given(name)) {
+        if let Some(name) = ["page", "symbol", "rotation", "mirror", "exact"].into_iter().find(|name| given(name)) {
             return Err(tr_fmt!("Parameter {} does not go with {}", name, "enclosure"));
         }
         let (enclosure, face) = super::panel::device_place(prj, a)?;
@@ -1399,7 +1400,8 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
-    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let pos = if a.flag("exact") { on_paper(prj, page, x, y)? } else { on_page(prj, page, x, y)? };
     let placed = placement_ops::place(prj, id, page, def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
     let mut out = placement_json(prj, placed.id)?;
     if placed.wires_cut > 0 {
