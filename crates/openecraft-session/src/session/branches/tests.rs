@@ -128,10 +128,11 @@ fn the_project_is_read_again_when_a_branch_is_left() {
     s.create_branch("b").unwrap();
     s.enter_branch("b").unwrap();
     let manifest = s.branches_manifest().unwrap();
-    let mut other = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let program = ProjectFolder::open(&manifest).unwrap();
+    let mut other = program.load().unwrap().project;
     assert_eq!(other.pages[0].description, "Before", "the folder has what was shown");
     other.pages[0].description = "Another program".into();
-    ProjectFolder::save_to(&manifest, &other, None).unwrap();
+    program.save(&other).unwrap();
     s.leave_branch().unwrap();
     assert_eq!(s.prj.pages[0].description, "Another program");
     assert!(!s.dirty() && s.saves_per_operation());
