@@ -99,6 +99,7 @@ Changing the data or the results afterwards takes the signature away.	Werden Dat
 Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
 Charging points	Ladepunkte	Points de charge	Puntos de carga
+Check	Prüfung	Contrôle	Revisión
 Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comprobación
 Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
@@ -348,6 +349,7 @@ Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
 Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
+Invalid item number: {}	Ungültige Elementnummer: {}	Numéro d'élément non valide : {}	Número de elemento no válido: {}
 Invalid segment name: {}	Ungültiger Segmentname: {}	Nom de segment non valide : {}	Nombre de segmento no válido: {}
 Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
@@ -433,6 +435,8 @@ Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repèr
 Measured at the origin	Am Speisepunkt gemessen	Mesuré à l'origine	Medido en el origen
 Median {} %	Median {} %	Médiane {} %	Mediana {} %
 Medium	Medium	Fluide	Medio
+Message	Meldung	Message	Mensaje
+Messages	Meldungen	Messages	Mensajes
 Metal carriers meeting at a node are connected	Metallische Kabelträger, die sich an einem Knoten treffen, sind verbunden	Les supports métalliques qui se rejoignent à un nœud sont reliés	Los soportes metálicos que se unen en un nodo están conectados
 Method	Verfahren	Méthode	Método
 Metre	Meter	Mètre	Metro
@@ -573,6 +577,7 @@ Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'e
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummeriert die Betriebsmittelkennzeichen je Struktur und Kennbuchstabe in Schaltplanreihenfolge (Seite, Spalte, von oben nach unten)	Numérote les repères d'appareils par structure et lettre repère dans l'ordre du schéma (page, colonne, de haut en bas)	Numera las identificaciones de dispositivos por estructura y letra de código en el orden del esquema (página, columna, de arriba abajo)
 OK	OK	OK	OK
+Object	Objekt	Objet	Objeto
 Off	Aus	Désactivé	Desactivado
 On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
@@ -963,6 +968,7 @@ Unknown face: {}	Unbekannte Fläche: {}	Face inconnue : {}	Cara desconocida: {}
 Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
+Unknown kind of library item: {}	Unbekannte Art von Bibliothekselement: {}	Type d'élément de bibliothèque inconnu : {}	Tipo de elemento de biblioteca desconocido: {}
 Unknown kind of library item: {} (kinds: {})	Unbekannte Art von Bibliothekselement: {} (Arten: {})	Type d’élément de bibliothèque inconnu : {} (types : {})	Tipo de elemento de biblioteca desconocido: {} (tipos: {})
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida

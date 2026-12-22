@@ -88,6 +88,7 @@ Change	Ändring
 Changing the data or the results afterwards takes the signature away.	Ändras data eller resultat i efterhand tas signaturen bort.
 Channel	Kanal
 Characteristic	Karakteristik
+Check	Kontroll
 Check settings	Kontrollinställningar
 Check {} failed: {}	Kontrollen {} misslyckades: {}
 Checking the project	Projektet kontrolleras
@@ -318,6 +319,7 @@ Integration	Integration
 Internal (bottom)	Intern (nedan)
 Internal separation	Inre uppdelning
 Interruption point	Avbrottspunkt
+Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det är inte anslutet till, godkänt av eller sponsrat av ägarna till dessa namn.
 Italic	Kursiv
@@ -395,6 +397,8 @@ Material	Material
 Measured at the origin	Uppmätt vid matningspunkten
 Median {} %	Median {} %
 Medium	Medium
+Message	Meddelande
+Messages	Meddelanden
 Metal carriers meeting at a node are connected	Metalliska kabelbärare som möts vid en nod är förbundna
 Metre	Meter
 Millimetre	Millimeter
@@ -514,6 +518,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Antal ne
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numrerar apparatbeteckningarna per struktur och kodbokstav i schemaordning (sida, kolumn, uppifrån och ned)
 OK	OK
+Object	Objekt
 Off	Av
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
@@ -885,6 +890,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta

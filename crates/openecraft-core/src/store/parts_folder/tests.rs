@@ -16,14 +16,14 @@ fn folder(parts: &[Part]) -> (MemoryFs, &'static Path) {
 }
 
 fn checks(fs: &MemoryFs, dir: &Path) -> Vec<(String, &'static str)> {
-    check(fs, dir).into_iter().map(|f| (f.file, f.finding.check)).collect()
+    check(fs, dir, true).into_iter().map(|f| (f.file, f.finding.check)).collect()
 }
 
 #[test]
 fn a_folder_written_as_a_project_writes_its_parts_passes() {
     let (fs, dir) = folder(&[part("ACME.K1"), part("ACME.k2"), part("CON")]);
     assert_eq!(fs.read(&dir.join("parts/ACME/K1.json")).ok().and_then(|b| library::read_parts(&b)).map(|mut p| p.remove(0).number), Some("ACME.K1".into()));
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
 }
 
 #[test]
@@ -53,13 +53,13 @@ fn a_file_with_the_line_ends_of_windows_is_written_as_a_project_writes_it() {
     let text = String::from_utf8(fs.read(&path).unwrap()).unwrap();
     assert!(text.contains('\n') && !text.contains('\r'));
     fs.write(&path, text.replace('\n', "\r\n").as_bytes()).unwrap();
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
 }
 
 #[test]
 fn the_findings_of_the_parts_name_their_files() {
     let (fs, dir) = folder(&[part("ACME.K1"), Part { licence: String::new(), ..part("ACME.K2") }]);
-    let found = check(&fs, dir);
+    let found = check(&fs, dir, true);
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!((found[0].file.as_str(), found[0].number.as_str(), found[0].finding.check, found[0].finding.severity), ("parts/ACME/K2.json", "ACME.K2", "part", Severity::Error));
 }
@@ -81,7 +81,7 @@ fn the_picture_and_the_model_go_beside_the_part_file_and_come_back_on_read() {
     let read = read(&fs, dir);
     assert_eq!(read.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1", "ACME.K2"]);
     assert_eq!(read[0], with_files());
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
 }
 
 #[test]
@@ -91,7 +91,7 @@ fn other_files_of_a_part_are_attachments_by_their_folder() {
     fs.write(&dir.join("files/ACME/K1/sheet.pdf"), b"%PDF-").unwrap();
     let k1 = read(&fs, dir).remove(0);
     assert_eq!(k1.attachments, vec![Attachment { id: "files/ACME/K1/sheet.pdf".into(), name: "sheet.pdf".into(), kind: AttachmentKind::Datasheet, size: 5 }]);
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
     // Written again, the part file does not name the file of the folder.
     write(&fs, dir, &[k1]).unwrap();
     assert!(library::read_parts(&fs.read(&dir.join("parts/ACME/K1.json")).unwrap()).unwrap().remove(0).attachments.is_empty());
@@ -135,7 +135,7 @@ fn parts_that_would_take_one_file_are_refused_and_reported() {
 fn the_parts_take_the_licence_of_the_catalog_and_a_catalog_that_does_not_read_is_named() {
     let (fs, dir) = folder(&[Part { licence: String::new(), ..part("ACME.K1") }]);
     fs.write(&dir.join(CATALOG), br#"{ "catalog": { "id": "acme", "licence": "Datasheets of ACME" } }"#).unwrap();
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
     fs.write(&dir.join(CATALOG), b"{ \"catalog\": ").unwrap();
     assert_eq!(checks(&fs, dir), vec![(CATALOG.to_string(), "read"), ("parts/ACME/K1.json".into(), "part")]);
 }
@@ -178,7 +178,7 @@ fn the_bundled_catalogs_are_parts_folders_that_pass() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-parts/catalogs");
     for id in openecraft_parts::bundled::ids() {
         let dir = root.join(id);
-        let found = check(&crate::fsys::Native, &dir);
+        let found = check(&crate::fsys::Native, &dir, true);
         assert!(found.is_empty(), "{id}: {found:?}");
         // `bundled::load` and `build.rs` take the part files only: a picture, model or other file
         // beside a bundled part would be lost until they read them too.
@@ -311,7 +311,7 @@ fn by_number(mut parts: Vec<Part>) -> Vec<Part> {
 fn the_variants_of_a_part_are_in_its_file_with_only_what_differs() {
     let (fs, dir) = folder(&family());
     assert_eq!(by_number(read(&fs, dir)), by_number(family()));
-    assert_eq!(check(&fs, dir).into_iter().filter(|f| f.finding.check != "part").collect::<Vec<_>>(), Vec::new());
+    assert_eq!(check(&fs, dir, true).into_iter().filter(|f| f.finding.check != "part").collect::<Vec<_>>(), Vec::new());
     let file = raw(&fs, dir, "parts/ACME/K1.json");
     assert_eq!(file["format"], 2);
     let variants = file["variants"].as_array().unwrap();
@@ -401,7 +401,7 @@ fn the_files_in_the_folder_of_a_part_are_those_of_its_variants_too() {
     }
     let mut all = read(&fs, dir);
     assert!(all.iter().all(|p| p.attachments.len() == 2), "{all:?}");
-    assert_eq!(check(&fs, dir), Vec::new());
+    assert_eq!(check(&fs, dir, true), Vec::new());
     // One that has only some of them gets those into its own folder.
     all[1].attachments.retain(|a| a.name == "sheet.pdf");
     update(&fs, dir, &all, &all[1..2], &[], &none).unwrap();

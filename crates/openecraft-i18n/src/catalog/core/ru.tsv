@@ -780,6 +780,8 @@ Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
+Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
 Function of the page	Функциональное назначение листа
 Function text shown	Отображаемый текст функции
 Function, installation site and location	Функциональное назначение, объект установки и место установки
@@ -1007,6 +1009,12 @@ Isolating and switching devices in the right places	Устройства отк�
 It holds data of a newer version of OpenECraft: open the project again	Он содержит данные более новой версии OpenECraft: откройте проект снова
 Item	Элемент
 Item ID	ID позиции
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер элемента {} имеет {} сегментов, схема нумерации его вида имеет {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер элемента {} определения функции {} не соответствует схеме нумерации определений функций
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер элемента {} определения функции {} указывает {} точек подключения, у определения их {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер элемента {} символа {} не соответствует схеме нумерации символов
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
+Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items	Элементы
 Items from standards further down the list	Элементы из стандартов ниже по списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -2135,6 +2143,7 @@ Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
+Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
 Tabloid landscape	Tabloid альбомная

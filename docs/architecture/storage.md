@@ -608,7 +608,8 @@ the one of `catalog.json`. `check` is the quality gate over a folder: a file tha
 (`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
 a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
 refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
-parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
+parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). A missing licence is an error only for
+the shared parts of OpenECraft (its argument `shared`: the bundled catalogs and what is offered to them). The command line runs it as
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
 `build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
 whose content differs (`\r\n` of a checkout counts as `\n`), through a temporary file, and removes the part files,
@@ -624,7 +625,9 @@ save compares only the parts read since the last one (`PartsDb::changes_since`) 
 parts server keeps its parts and catalogs in parts folders too, one per catalog below `--parts`
 (`parts-server/src/storage/catalog_folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
 database the rest (users, history, files). The attached files of a part are written beside it as well; the database
-keeps them too and serves them by their id.
+keeps them too and serves them by their id. The server looks for changes other programs make to these folders at an
+interval (`parts-server/src/storage/outside.rs`): a listing compared with the times and sizes it saw last, then the
+changed parts read and stored like any change.
 
 **Variants in the part file (built, 2.22).** The variants of a part are in its part file: a list `variants` beside
 the `item`, in an envelope of format 2 (a file without variants stays in format 1, byte for byte):

@@ -86,6 +86,7 @@ Change	変更
 Changing the data or the results afterwards takes the signature away.	後からデータや結果を変更するとサインは取り消されます。
 Channel	チャンネル
 Characteristic	特性
+Check	チェック
 Check settings	チェックの設定
 Check {} failed: {}	チェック {} が失敗しました: {}
 Checking the project	プロジェクトをチェック中
@@ -313,6 +314,7 @@ Insulation test voltage (V)	絶縁試験電圧 (V)
 Integration	統合
 Internal (bottom)	内部 (下)
 Interruption point	中断ポイント
+Invalid item number: {}	無効な項目番号: {}
 Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
@@ -390,6 +392,8 @@ Material	材質
 Measured at the origin	引込口で測定
 Median {} %	中央値 {} %
 Medium	媒体
+Message	メッセージ
+Messages	メッセージ
 Metal carriers meeting at a node are connected	ノードで接する金属製支持材は接続されているとみなす
 Metre	メートル
 Millimetre	ミリメートル
@@ -509,6 +513,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	デバイスタグを構造と識別文字ごとに回路図の順序 (ページ、列、上から下) で番号付けします
 OK	OK
+Object	オブジェクト
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
@@ -879,6 +884,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス

@@ -16,7 +16,7 @@ pub struct Options {
     pub plugins: Option<String>,
     /// Folder of the project templates of the user.
     pub templates: Option<String>,
-    /// The author of the revision lines of library items (`--author`).
+    /// The author of the revision lines of library items and of the history lines (`--author`).
     pub author: Option<String>,
     /// All parameters as one JSON object (`--json '{…}'`).
     pub json: Option<String>,

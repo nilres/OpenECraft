@@ -11,7 +11,7 @@ use super::nav3d;
 use crate::commands::Cmd;
 use crate::gestures::{MouseAction, Role};
 use super::routing_ui::{ControlDrag, RouteMenu, RouteRef, PICK};
-use super::scene3d::{Scene3d, SceneFace, EQUIPMENT, FACE_RUN, ON_TOP};
+use super::scene3d::{Highlight, Scene3d, SceneFace, EQUIPMENT, FACE_RUN, ON_TOP};
 use super::{PanelUi, RoofTarget, Tool, DOOR_ANGLES, OUTER_WALLS};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
@@ -51,6 +51,12 @@ impl PanelUi {
         let shown = self.shown_3d(prj, ei);
         let scene = self.scene_3d(ctx, prj, an, ei, &shown);
         pick_face(&scene, &Camera { eye, right, up, fwd, f: rect.height() * 1.3 }, rect, ptr).and_then(|t| t.0)
+    }
+
+    /// The wires, cables and tubes of the 3D scene are being laid out on their thread: it is
+    /// built again when that is done. The 3D view benchmark waits for it.
+    pub fn laying_out_3d(&self) -> bool {
+        self.layouts.progress().is_some()
     }
 
     /// The bytes of the vertices the graphics card gets for the 3D scene shown last: with
@@ -247,16 +253,17 @@ impl PanelUi {
         let hover = resp.hover_pos().filter(|_| placing.is_some());
         // The tool that places a mounting plane needs the face under the pointer too.
         let planning = matches!(self.tool, Tool::Plane(_));
-        let tints = self.tints_3d(&scene, ei);
+        let highlight = self.highlight_3d(an, &shown);
+        let tints = self.tints_3d(&scene, ei, &highlight);
         let prims = if self.gpu_3d && !self.gpu.failed() {
-            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone() }));
+            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone(), highlight: highlight.clone() }));
             // The faces under the pointer are only needed to focus on one, for the part
             // shown where it would go, for the tool that places a mounting plane and for the
             // sheets of the mounting planes clicked (a click picks through the tree of the boxes).
             let sheets = picking && !prj.layout.enclosures[ei].planes.is_empty();
-            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &tints, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &tints, &highlight, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
-            let prims = project(&scene, &tints, &camera, rect, opacity, hide_front);
+            let prims = project(&scene, &tints, &highlight, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
             prims
         };
@@ -988,8 +995,9 @@ pub(super) fn overlapping_pairs(rects: &[Option<Rect>]) -> Vec<(usize, usize)> {
 /// The scene projected for the camera, in painting order: layer by layer, far to near,
 /// the equipment object by object in the order of their boxes (walls and plate are
 /// always behind the equipment when looking through the open door). The faces of the
-/// `tints` that have a colour ([`PanelUi::tints_3d`]) are drawn in it.
-pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
+/// `tints` that have a colour ([`PanelUi::tints_3d`]) are drawn in it, the wires, cables,
+/// tubes and earthing lines as `h` highlights them.
+pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], h: &Highlight, camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
     let eye = camera.eye;
     let project_view = |q: V3| camera.project(rect.center(), q);
     // Equipment outside the view is neither ordered nor projected; the order of those in
@@ -1061,7 +1069,7 @@ pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camer
         let k = key(layer, face.obj().map(|o| (o, 1)), depth / n as f32);
         push(&mut prims, k, Prim::Face { pts, z: zs, n: face.n, color, item: face.item(), outline: face.outline, pv: face.pv() });
     }
-    for l in &scene.lines {
+    for l in scene.lines.iter().chain(&scene.top_lines(h)) {
         if let (Some(pa), Some(pb)) = (project_view(l.a), project_view(l.b)) {
             let z = (pa.1 + pb.1) / 2.0;
             let width = line_px(l.diameter, z, l.least, camera.f);
@@ -1075,10 +1083,11 @@ pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camer
     let mut near = Vec::new();
     for (stamp, w) in (1u32..).zip(&scene.wires) {
         let l = &w.line;
+        let Some((color, stripe, least)) = scene.look(l, h) else { continue };
         let (Some(pa), Some(pb)) = (project_view(l.a), project_view(l.b)) else { continue };
         let piece = ([0, 1, 2].map(|k| l.a[k].min(l.b[k])), [0, 1, 2].map(|k| l.a[k].max(l.b[k])));
         let z = (pa.1 + pb.1) / 2.0;
-        let width = line_px(l.diameter, z, l.least, camera.f);
+        let width = line_px(l.diameter, z, least, camera.f);
         let on_screen = Rect::from_two_pos(pa.0, pb.0).expand(width);
         grid.candidates(on_screen, &mut seen, stamp, &mut near);
         let hiders = near
@@ -1091,9 +1100,9 @@ pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camer
             Some((i, false)) => Some((i, 0)),
             None => order.last().map(|&i| (i, 3)),
         };
-        push(&mut prims, key(EQUIPMENT, obj, z), Prim::Line { a: pa.0, b: pb.0, color: l.color, width });
+        push(&mut prims, key(EQUIPMENT, obj, z), Prim::Line { a: pa.0, b: pb.0, color, width });
         // A two-colour wire (green-yellow) with its second colour along the middle.
-        if let Some(stripe) = l.stripe {
+        if let Some(stripe) = stripe {
             push(&mut prims, key(EQUIPMENT, obj, z), Prim::Line { a: pa.0, b: pb.0, color: stripe, width: width * 0.45 });
         }
     }

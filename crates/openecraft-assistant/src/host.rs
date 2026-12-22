@@ -15,6 +15,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::{self, Synced};
+use openecraft_core::store::library_watch::LibraryFiles;
 use serde_json::{json, Map, Value};
 use std::path::PathBuf;
 
@@ -421,6 +422,12 @@ pub trait Workspace {
     /// (`Writer::note_sync`) before the take is made: the save of the take records them.
     fn note_sync(&mut self, _notes: Vec<Synced>) {}
 
+    /// Reads the library files of the project folder another program changed, added or removed
+    /// back into the project as one undo step (`apply_library_files`, roadmap 3.5 PR 3).
+    fn library_files(&mut self) -> Result<LibraryFiles, String> {
+        Err(coded(ErrorKind::Refused, "apply_library_files is not supported by this workspace".to_string()))
+    }
+
     /// Takes back the last step of the undo history: `undo` with whether there was one.
     fn undo(&mut self) -> Result<Value, String> {
         Err(NO_HISTORY.into())
@@ -743,16 +750,16 @@ file is saved the first time by the user (File > Save as)",
 );
 
 /// Tools of the editor on the project folder, offered when the open project is in one.
-const FOLDER_TOOLS: [&FolderTool; 3] = [&library_tools::HISTORY, &library_tools::SYNC, &history_tools::QUERY];
+const FOLDER_TOOLS: [&FolderTool; 4] = [&library_tools::HISTORY, &library_tools::SYNC, &library_tools::FILES, &history_tools::QUERY];
 
 /// The tools offered by the assistant of the editor.
 pub fn editor_offer() -> Offer {
-    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name, history_tools::QUERY.name].map(String::from).to_vec())
+    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name, library_tools::FILES.name, history_tools::QUERY.name].map(String::from).to_vec())
 }
 
 /// A tool on the project folder as a host offers it.
 fn folder_info(t: &FolderTool) -> ToolInfo {
-    let effect = if t.name == library_tools::SYNC.name { Effect::Change } else { Effect::Read };
+    let effect = if t.name == library_tools::SYNC.name || t.name == library_tools::FILES.name { Effect::Change } else { Effect::Read };
     ToolInfo { name: t.name.to_string(), help: t.help.to_string(), params: t.params.to_vec(), effect, open_world: false }
 }
 
@@ -895,7 +902,7 @@ pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -
         return Some(Effect::Read);
     }
     // It writes the file of the project: allowed by the user as a change is.
-    if name == SAVE_PROJECT.0 {
+    if name == SAVE_PROJECT.0 || name == library_tools::FILES.name {
         return Some(Effect::Change);
     }
     if name == library_tools::SYNC.name {
@@ -953,6 +960,11 @@ impl Host for EditorHost<'_> {
             }
             if tool.name == library_tools::HISTORY.name {
                 return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
+            }
+            if tool.name == library_tools::FILES.name {
+                let looked = work.library_files()?;
+                self.project.changed |= !looked.applied.is_empty();
+                return Ok(library_tools::files_answer(&looked));
             }
             let outcome = library_tools::sync(&*fs, work.project(), Some(&dir), &a)?;
             if let Some((next, notes)) = outcome.taken {

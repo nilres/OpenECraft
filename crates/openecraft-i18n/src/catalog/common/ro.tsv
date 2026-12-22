@@ -88,6 +88,7 @@ Change	Modificare
 Changing the data or the results afterwards takes the signature away.	Modificarea ulterioară a datelor sau rezultatelor anulează semnătura.
 Channel	Canal
 Characteristic	Caracteristică
+Check	Verificare
 Check settings	Setări de verificare
 Check {} failed: {}	Verificarea {} a eșuat: {}
 Checking the project	Se verifică proiectul
@@ -318,6 +319,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid item number: {}	Număr de element nevalid: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
@@ -395,6 +397,8 @@ Material	Material
 Measured at the origin	Măsurat la origine
 Median {} %	Mediană {} %
 Medium	Mediu
+Message	Mesaj
+Messages	Mesaje
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
 Metre	Metru
 Millimetre	Milimetru
@@ -514,6 +518,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Numărul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numerotează identificatorii de dispozitiv pe structură și literă de identificare, în ordinea schemei (pagină, coloană, de sus în jos)
 OK	OK
+Object	Obiect
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
@@ -885,6 +890,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută

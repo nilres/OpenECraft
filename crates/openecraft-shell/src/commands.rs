@@ -274,6 +274,7 @@ pub enum Cmd {
     Forms,
     LibraryItems,
     SyncLibrary,
+    CheckLibraryFiles,
     ReportBlocks,
     ReportDesigner,
     PartsManagement,
@@ -1001,6 +1002,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
         .tip(tr_const!("Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)")),
+    d(C::CheckLibraryFiles, "check_library_files", tr_const!("Check library files"), I::Check)
+        .tip(tr_const!("Reads every library file of the project folder and applies those another program changed, added or removed as one undo step; the editor also looks every 2 seconds, this check finds every change (desktop only)")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),

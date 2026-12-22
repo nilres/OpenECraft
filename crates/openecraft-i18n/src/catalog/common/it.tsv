@@ -88,6 +88,7 @@ Change	Modifica
 Changing the data or the results afterwards takes the signature away.	Modificare in seguito i dati o i risultati toglie la firma.
 Channel	Canale
 Characteristic	Caratteristica
+Check	Verifica
 Check settings	Impostazioni della verifica
 Check {} failed: {}	Verifica {} non riuscita: {}
 Checking the project	Verifica del progetto in corso
@@ -318,6 +319,7 @@ Integration	Integrazione
 Internal (bottom)	Interno (sotto)
 Internal separation	Segregazione interna
 Interruption point	Punto di interruzione
+Invalid item number: {}	Numero di elemento non valido: {}
 Invalid segment name: {}	Nome del segmento non valido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
@@ -395,6 +397,8 @@ Material	Materiale
 Measured at the origin	Misurato all'origine
 Median {} %	Mediana {} %
 Medium	Fluido
+Message	Messaggio
+Messages	Messaggi
 Metal carriers meeting at a node are connected	I supporti portacavi metallici che si incontrano in un nodo sono collegati
 Metre	Metro
 Millimetre	Millimetro
@@ -514,6 +518,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Numero d
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numera le sigle dispositivo per struttura e lettera identificativa nell'ordine dello schema (pagina, colonna, dall'alto verso il basso)
 OK	OK
+Object	Oggetto
 Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
@@ -885,6 +890,7 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
 Unknown macro box	Riquadro macro sconosciuto

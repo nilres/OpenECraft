@@ -80,6 +80,13 @@ impl Workspace for Tools<'_> {
         self.0.writer.note_sync(notes);
     }
 
+    fn library_files(&mut self) -> Result<openecraft_core::store::library_watch::LibraryFiles, String> {
+        if self.1 {
+            return Err("The user is editing the project in the editor right now: try apply_library_files again once the edit is done".into());
+        }
+        self.0.check_library(openecraft_core::engine::Origin::Mcp).ok_or_else(|| "The project is not in a project folder on this computer, or an edit is open: its library files cannot be read back now".to_string())
+    }
+
     fn undo(&mut self) -> Result<Value, String> {
         self.settle()?;
         let next = self.0.history.next_undo().map(|t| (t.origin, t.command.clone()));

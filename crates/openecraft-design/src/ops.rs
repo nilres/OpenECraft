@@ -794,6 +794,7 @@ fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Op
     }
     copy.name = crate::symlib::unique_name(&prj.symbols, &copy.library, &copy.name);
     copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
+    copy.number.clear();
     let new = copy.key.clone();
     prj.symbols.push(copy);
     for (page, id) in placed {

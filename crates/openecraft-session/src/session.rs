@@ -1012,6 +1012,9 @@ impl Session {
         self.journal = None;
         let open = if self.fs.is_some() { Journal::open_inline } else { Journal::open };
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| open(self.file_system(), dir, self.prj.client).ok());
+        if let Some(j) = &mut self.journal {
+            j.set_author(&self.writer.author);
+        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -1957,10 +1960,13 @@ impl Session {
         self.history.follow_limit();
     }
 
-    /// The next revision lines name the identity set now ([`default_author`]): after the
-    /// settings of this computer changed.
+    /// The next revision lines and journal lines name the identity set now ([`default_author`]):
+    /// after the settings of this computer changed.
     pub fn follow_author(&mut self) {
         self.writer.author = default_author();
+        if let Some(j) = &mut self.journal {
+            j.set_author(&self.writer.author);
+        }
     }
 
     /// Takes the edit still open back: the project as last committed.
@@ -2006,13 +2012,15 @@ impl Session {
     /// chose: the groups it shows and the rows they index. Its rows are kept and brought up to date
     /// here, not when the project changes: a view no pane shows costs nothing. The index is built
     /// first if a committed change has not reached it ([`Session::refresh`]); a view of the analysis
-    /// (the numbering units) reads the analysis of the moment and is built again once per analysis.
+    /// (the numbering units) reads the analysis of the moment and is built again once per analysis;
+    /// a view of the messages when they changed.
     pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
         self.refresh_index(false);
         let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
-        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
     }

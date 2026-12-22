@@ -297,21 +297,22 @@ fn find_beside(fs: &dyn FileSystem, dir: &Path, stem: &str) -> Found {
 /// file instead of beside it (`beside`), a part in a file named as a 3D model (`clash`), an entry
 /// of a variant that does not read or repeats an ID (`variant`), a file
 /// that belongs to no part (`stray`), and the
-/// findings of [`check_parts`] over the parts as [`read`] gives them.
-pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
+/// findings of [`check_parts`] over the parts as [`read`] gives them (`shared`: they are parts of
+/// the shared catalogs of OpenECraft, which state their licence).
+pub fn check(fs: &dyn FileSystem, dir: &Path, shared: bool) -> Vec<FileFinding> {
     let scan = scan(fs, dir);
     let mut out = scan.findings;
-    out.extend(check_parts(&scan.parts).into_iter().map(|(i, finding)| FileFinding { file: scan.files[i].clone(), number: scan.parts[i].number.clone(), finding }));
+    out.extend(check_parts(&scan.parts, shared).into_iter().map(|(i, finding)| FileFinding { file: scan.files[i].clone(), number: scan.parts[i].number.clone(), finding }));
     out
 }
 
 /// [`check`] for parts that are in no folder yet (an import, a suggestion on the parts server):
-/// the parts written into a parts folder in memory whose `catalog.json` has the licence
-/// `licence`, and that folder checked, each finding with the index of its part. A part [`write`]
+/// the parts written into a parts folder in memory and that folder checked for the errors of
+/// its files ([`CHECKS`]), each finding with the index of its part. A part [`write`]
 /// refuses is a finding of its own: a picture that is no base64 (`read`), a file that would
 /// have the name of a 3D model (`clash`). Fails only when the parts cannot be written together
 /// (two parts of the same file).
-pub fn check_unwritten(parts: &[Part], licence: &str) -> Result<Vec<(usize, FileFinding)>, String> {
+pub fn check_unwritten(parts: &[Part]) -> Result<Vec<(usize, FileFinding)>, String> {
     let mut out = Vec::new();
     let mut kept = Vec::new();
     for (i, part) in parts.iter().enumerate() {
@@ -328,14 +329,10 @@ pub fn check_unwritten(parts: &[Part], licence: &str) -> Result<Vec<(usize, File
     let fs = crate::fsys::MemoryFs::new();
     let dir = Path::new("/parts");
     fs.create_dir_all(&dir.join(PARTS)).map_err(|e| e.to_string())?;
-    if !licence.is_empty() {
-        let head = serde_json::json!({ "catalog": { "licence": licence } });
-        fs.write(&dir.join(CATALOG), head.to_string().as_bytes()).map_err(|e| e.to_string())?;
-    }
     let mine: Vec<Part> = kept.iter().map(|&i| Part { attachments: parts[i].attachments.iter().filter(|a| !in_folder(a)).cloned().collect(), ..parts[i].clone() }).collect();
     write(&fs, dir, &mine)?;
     let by_number: BTreeMap<&str, usize> = kept.iter().map(|&i| (parts[i].number.as_str(), i)).collect();
-    for finding in check(&fs, dir) {
+    for finding in scan(&fs, dir).findings {
         if let Some(&i) = by_number.get(finding.number.as_str()) {
             out.push((i, finding));
         }

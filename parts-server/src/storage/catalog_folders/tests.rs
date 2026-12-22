@@ -282,7 +282,7 @@ fn a_new_server_installs_the_bundled_catalogs_as_parts_folders() {
     for b in &bundles {
         let folder = dir.join(folder_of(&b.catalog.id));
         assert!(folder.join(CATALOG).is_file(), "{}", b.catalog.id);
-        let gate = parts_folder::check(FS, &folder);
+        let gate = parts_folder::check(FS, &folder, true);
         assert!(gate.iter().all(|f| !f.finding.check.eq("file_name") && !f.finding.check.eq("canonical") && !f.finding.check.eq("stray")), "{}: {gate:?}", b.catalog.id);
         assert_eq!(parts_folder::read(FS, &folder).len(), b.parts.len(), "{}", b.catalog.id);
     }
@@ -369,7 +369,7 @@ fn attached_files_are_kept_beside_their_part() {
     assert!(!beside(&dir, "acme", "ACME.k2", "manual.pdf").exists());
     assert_eq!(std::fs::read(beside(&dir, "_", "ACME.k2", "manual.pdf")).unwrap(), b"%PDF-2");
     for folder in ["acme", "_"] {
-        let gate = parts_folder::check(FS, &dir.join(folder));
+        let gate = parts_folder::check(FS, &dir.join(folder), false);
         assert!(gate.iter().all(|f| f.finding.check != "stray" && f.finding.check != "beside"), "{folder}: {gate:?}");
     }
     // Deleted and removed: no files left.
