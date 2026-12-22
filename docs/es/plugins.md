@@ -236,7 +236,8 @@ comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.s
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) son lo que muestran el panel
 Mensajes y la lista del panel Comentarios. Un proyecto guarda vistas
-propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
+propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
+renombrar una propiedad reescribe sus formatos que la leen.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
 `list_views` las lista y `run_view` muestra un grupo de una vista: los grupos que contiene,

@@ -312,7 +312,7 @@ pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
 pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
     let number = &prj.devices.get(tag)?.parts.first()?.number;
     // A variant takes the type number of its base (roadmap 2.22).
-    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let find = |n: &str| crate::properties::find_part(prj, n);
     let part = find(number).map(|p| openecraft_parts::variant::resolve(p, &find));
     let ty = part.as_ref().map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
     (!ty.trim().is_empty()).then(|| format!("%{}", ty.trim()))
