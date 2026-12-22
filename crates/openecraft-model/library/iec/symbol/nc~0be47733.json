@@ -1,0 +1,65 @@
+{
+  "id": "afae3555924bcfc8e5258a72e642284a",
+  "name": "NC contact",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "nc",
+  "item": {
+    "name": "NC contact",
+    "key": "nc",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Nc"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "21"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "22"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "Nc"
+  }
+}

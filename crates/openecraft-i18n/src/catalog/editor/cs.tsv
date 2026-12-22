@@ -1,6 +1,6 @@
+# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál {}
   (built-in)	  (vestavěné)
-# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(jako místnost)
 (choose a part)	(vyberte artikl)
 (choose)	(vyberte)
@@ -162,6 +162,7 @@ Add task area	Přidat oblast zrakového úkolu
 Add the facing cutout in {}	Přidat protilehlý výřez v {}
 Add the missing ones	Přidat chybějící
 Add to device	Přidat k přístroji
+Add to the device's parts	Přidat k artiklům přístroje
 Add to the pre-planning	Převzít do předběžného návrhu
 Add user	Přidat uživatele
 Add view	Přidat pohled
@@ -300,7 +301,6 @@ At the origin	V počátku
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	V místě napájení: Ik3 max {} kA, Ik1 min {} kA
 At the top level	Na nejvyšší úrovni
 Attach an enclosure here	Připojit sem skříň
-Author	Autor
 Auto-connect	Automatické propojení
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatické propojení nenašlo žádný volný připojovací bod naproti jeho ramenům: nakreslete k němu chybějící vodiče, nebo ho umístěte do řady s volnými připojovacími body
 Auto-connect selection	Automaticky propojit výběr
@@ -428,7 +428,6 @@ Changes the page order; the name stays	Změní pořadí stránek; název zůstan
 Changes the tag of all functions of this device	Změní označení všech funkcí tohoto přístroje
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat s modelem AI podle vašeho výběru, který čte projekt a mění ho s vaším souhlasem
 Chats	Chaty
-Check	Kontrola
 Check ({} errors)	Kontrola (chyby: {})
 Check again	Zkontrolovat znovu
 Check all	Zaškrtnout vše
@@ -467,6 +466,7 @@ Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
 Choose pages	Vybrat stránky
 Choose the building.	Vyberte budovu.
+Choose the symbol to draw instead	Vyberte symbol, který se nakreslí místo něj
 Chooses the pages whose structure starts with this	Vybere stránky, jejichž struktura tímto začíná
 Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
@@ -611,7 +611,6 @@ Connectors	Konektory
 Connects free connection points of the selected symbols with facing ones	Propojí volné přípojné body vybraných symbolů s protilehlými
 Connects to the project server and shows its projects, without the project of the last session	Připojí se k serveru projektů a zobrazí jeho projekty, bez projektu z poslední relace
 Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí adresy od počátečního bajtu, v pořadí ve schématu
-Contact image	Zrcadlo kontaktů
 Contact image of coils and overload relays	Zrcadlo kontaktů cívek a tepelných relé
 Contact image placed by hand	Zrcadlo kontaktů umístěno ručně
 Contacts with connection points	Kontakty s přípojnými body
@@ -783,7 +782,6 @@ Deselect	Zrušit výběr
 Designation side	Strana označení
 Designations separated by blanks; empty: those of the symbol	Označení oddělená mezerami; prázdné: označení symbolu
 Destination: each end shows the connection point at the other end	Cíl: každý konec ukazuje přípojný bod na druhém konci
-Device box	Box zařízení
 Device description (GSDML, ESI)	Popis zařízení (GSDML, ESI)
 Device descriptions	Popisy zařízení
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Popisy zařízení PROFINET (GSDML) a EtherCAT (ESI)
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Výměn
 Explain the selected items and how they are connected.	Vysvětli vybrané prvky a jak jsou propojeny.
 Explain this message of the project check and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu a jak ji odstranit: {}
 Explain this message of the project check on page {} and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu na stránce {} a jak ji odstranit: {}
-Export	Export
 Export AutomationML…	Exportovat AutomationML…
 Export CSV	Exportovat CSV
 Export CSV…	Exportovat CSV…
@@ -1065,7 +1062,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CS
 Fill	Vyplnit
 Filled	Vyplněné
 Filled arrow	Vyplněná šipka
-Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
 Find a command	Najít příkaz
@@ -1159,7 +1155,6 @@ Further project settings	Další nastavení projektu
 Gap	Mezera
 Gap between devices	Mezera mezi přístroji
 Gather windows	Shromáždit okna
-Generate	Vytvořit
 Generate all	Vytvořit vše
 Generate pages	Generovat stránky
 Generate pages from page macros by options and rules	Vytvořit stránky z maker stránek podle voleb a pravidel
@@ -1432,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	Deska KiCad i
 KiCad import failed: {}	Import KiCad se nezdařil: {}
 KiCad netlist	Seznam sítí KiCad
 LM Studio (on this computer)	LM Studio (na tomto počítači)
-Label	Popisek
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
 Labeling scheme	Schéma popisování
@@ -1536,7 +1530,6 @@ Logo on the cover page	Logo na titulním listu
 Longer values are drawn smaller (0 = no limit)	Delší hodnoty se kreslí menší (0 = bez omezení)
 Looking for updates…	Hledání aktualizací…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Hledá novou verzi OpenECraft na GitHubu; Nastavení › Aktualizace určuje, zda se nainstaluje na pozadí
-Loop	Smyčka
 Lower edge	Spodní hrana
 Lowered	Spuštěno
 Lowest fault current	Nejnižší poruchový proud
@@ -1595,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Opatření proti poru
 Median illuminance outside	Medián venkovní osvětlenosti
 Merge a symbol library file	Sloučit soubor knihovny symbolů
 Merged with the parts already known: {}	Sloučeno s již známými díly: {}
-Message	Zpráva
-Messages	Zprávy
 Messages ({})	Zprávy ({})
 Messages of this session	Zprávy této relace
 Middle	Uprostřed
@@ -1870,7 +1861,6 @@ Number within the section if the target is in the same section	Číslo v oddílu
 Numbering	Číslování
 Numbers removed from {} wires	Čísla odebrána z {} vodičů
 Numeric	Číselný
-Object	Objekt
 Observer	Pozorovatel
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
@@ -1967,7 +1957,7 @@ Opens	Otevírání
 Opens its properties (in the 3D view: turns the view to it)	Otevře jeho vlastnosti (ve 3D zobrazení: natočí pohled k němu)
 Opens the downloaded disk image: drag OpenECraft into Applications	Otevře stažený obraz disku: přetáhněte OpenECraft do složky Aplikace
 Opens the page of the release	Otevře stránku vydání
-Opens the pages for printing in the browser with its print dialog	Otevře stránky k tisku v prohlížeči s jeho dialogem tisku
+Opens the print dialog of the system with the pages; in the browser, the browser's	Otevře dialog tisku systému se stránkami; v prohlížeči dialog prohlížeče
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otevře soubor projektu jiného programu, například Elektroplanung (.epr), jako nový projekt
 Open…	Otevřít…
 Operate	Ovládat
@@ -1992,7 +1982,6 @@ Outer walls	Vnější stěny
 Outgoing point	Odchozí bod
 Outlets	Zásuvky
 Outlets, switches, heating	Zásuvky, spínače, topení
-Outline	Obrys
 Outlines	Obrysy
 Output bytes	Výstupní bajty
 Output failed: {}	Vydání se nezdařilo: {}
@@ -2104,6 +2093,7 @@ Picture of	Obrázek z
 Pie of a circle: centre, start point and end point	Kruhová výseč: střed, počáteční bod a koncový bod
 Pin to the top of the list	Připnout na začátek seznamu
 Pin-out	Zapojení pinů
+Pinned at the project's revision	Připnuto k revizi projektu
 Pipe run	Potrubní trasa
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Potrubní trasa na stěně, stropu nebo podlaze místnosti, podél které se vedou hadice, trubky a potrubí: klikněte na rohy, poklikáním nebo Enter ukončíte
 Pipe run {} mm – double-click or Enter to finish	Potrubní trasa {} mm – poklikáním nebo Enter ukončíte
@@ -2206,7 +2196,6 @@ Print all pages…	Tisknout všechny stránky…
 Print current page…	Tisknout aktuální stránku…
 Printed	Tisknuto
 Printing and export	Tisk a export
-Printing failed: {}	Tisk selhal: {}
 Priority	Priorita
 Production	Výroba
 Production wire list and bill of materials	Výrobní seznam vodičů a kusovník
@@ -2307,7 +2296,6 @@ Region	Oblast
 Rejected and closed ones too	I zamítnuté a uzavřené
 Relative column width	Relativní šířka sloupce
 Relative to the project folder where the file lies in it or beside it	Relativní ke složce projektu, pokud soubor leží v ní nebo vedle ní
-Release	Uvolnit
 Release all	Uvolnit vše
 Release page	Stránka vydání
 Release route	Uvolnit trasu
@@ -2373,8 +2361,10 @@ Reopen last project	Znovu otevřít poslední projekt
 Repair {} findings	Opravit nálezy ({})
 Replace	Nahradit
 Replace all	Nahradit vše
+Replace part…	Nahradit artikl…
 Replace text	Nahradit text
 Replace with	Nahradit čím
+Replace {}	Nahradit {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Nahrazeno verzí z projektového serveru: {}. Vaše verze zůstává v podokně Projektový server.
 Replaced when the configurator generates again; switch off to keep the page	Při dalším generování se nahradí; vypněte, chcete-li stránku zachovat
 Replaced while you held no lock	Nahrazeno, když jste nedrželi zámek
@@ -2601,6 +2591,7 @@ Select a file to import it	Vyberte soubor, který chcete importovat
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vyberte definici funkce. Projektové definice (tučně) lze měnit a ukládají se do knihoven vlastností.
 Select a macro.	Vyberte makro.
 Select a part. Double click adds it to the device.	Vyberte artikl. Poklikáním jej přidáte k přístroji.
+Select a part. Double click puts it in place of {}.	Vyberte artikl. Poklikáním jej dáte na místo {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vyberte schéma umístění. Schéma umísťuje vlastnosti vedle symbolů; symboly, které ho používají, se při jeho změně aktualizují.
 Select a project in the list	Vyberte projekt v seznamu
 Select a report block.	Vyberte blok výkazů.
@@ -3089,6 +3080,7 @@ The project has no reference drawings	Projekt nemá žádné referenční výkre
 The project has no rooms	Projekt nemá žádné místnosti
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
+The project keeps its revision of this item: unpin it to take the source's	Projekt si ponechává svou revizi této položky: odepněte ji, chcete-li převzít revizi zdroje
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projekt z poslední relace se nepodařilo načíst ze souborového systému prohlížeče. Zůstává tam a zobrazí se znovu při příštím spuštění, které jej dokáže načíst; co do té doby nakreslíte, si stáhněte.
 The project of the last session is now kept in the browser's file system.	Projekt z poslední relace je nyní uložen v souborovém systému prohlížeče.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
@@ -3738,6 +3730,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} z {} vodičů
 {} of {} wires assigned to cores of {}	{} z {} vodičů přiřazeno k žílám {}
 {} of {} wires numbered	Očíslováno {} z {} vodičů
+{} on generated pages were left as they are	{} na vytvořených stránkách zůstalo beze změny
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} options switched	Přepnuto {} voleb

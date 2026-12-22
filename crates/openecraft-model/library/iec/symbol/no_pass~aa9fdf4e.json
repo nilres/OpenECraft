@@ -1,0 +1,76 @@
+{
+  "id": "5bff5a534f2d7e13e0d039958aad19f1",
+  "name": "Passing NO contact, on actuation",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "no_pass",
+  "item": {
+    "name": "Passing NO contact, on actuation",
+    "key": "no_pass",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "No"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.2, "y": -2.6},
+          "b": {"x": 1.2, "y": -0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1.2, "y": -0.2},
+            {"x": 0.7950001, "y": -1.1},
+            {"x": 1.605, "y": -1.1}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "No"
+  }
+}

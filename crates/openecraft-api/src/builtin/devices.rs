@@ -72,6 +72,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run:set_device_part_quantity,
     },
     CtxSpec {
+        name: "remove_device_part",
+        help: tr_const!("Removes a part reference of a device by its id, with the accessories that accompany it"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag")), param("id", Kind::Int, tr_const!("Id of the part reference (list_devices)"))],
+        run: remove_device_part,
+    },
+    CtxSpec {
+        name: "replace_device_part",
+        help: tr_const!("Gives a part reference of a device another part; the reference keeps its id, quantity and accessories"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("id", Kind::Int, tr_const!("Id of the part reference (list_devices)")),
+            param("part", Kind::Str, tr_const!("Part number")),
+        ],
+        run: replace_device_part,
+    },
+    CtxSpec {
         name: "rename_device",
         help: tr_const!("Renames a device with all its functions"),
         params: &[
@@ -113,6 +129,46 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("part", Kind::Str, tr_const!("Part number")),
         ],
         run: select_part,
+    },
+    CtxSpec {
+        name: "add_accessories",
+        help: tr_const!("Adds the required accessories the parts of a device lack, each as an accessory of the part that requires it"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: add_accessories,
+    },
+    CtxSpec {
+        name: "open_templates",
+        help: tr_const!("Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| open_templates(c.project(), a),
+    },
+    CtxSpec {
+        name: "unpaired_functions",
+        help: tr_const!("Lists the placed functions of a device that no function template of its parts provides"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| unpaired_functions(c.project(), a),
+    },
+    CtxSpec {
+        name: "place_open_template",
+        help: tr_const!("Places a function of a device from a function template no placed function fills yet, with the template's connection point designations; the function keeps the template"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("template", Kind::Int, tr_const!("Number of the template as open_templates lists it (default: the first open one)")),
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| c.edit(|p| place_open_template(p, a)),
+    },
+    CtxSpec {
+        name: "replace_part",
+        help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("old", Kind::Str, tr_const!("Part number assigned now")),
+            param("part", Kind::Str, tr_const!("New part number")),
+        ],
+        run: replace_part,
     },
     CtxSpec {
         name: "renumber_devices",
@@ -222,7 +278,7 @@ fn next_device_tag(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The parts accessories are looked up in: the generic catalog and the manufacturer
 /// catalogs shipped with OpenECraft.
 fn accessory_db() -> PartsDb {
-    PartsDb { parts: parts::bundled::default_parts() }
+    PartsDb::new(parts::bundled::default_parts())
 }
 
 fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -236,8 +292,10 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let data=prj.devices.entry(tag.into()).or_default();
     let index=if let Some(index)=data.parts.iter().position(|p|p.number==number && p.total==total) {
         data.parts[index].count=data.parts[index].count.checked_add(count).ok_or_else(||tr("Part quantity exceeds the supported range").to_string())?;index
-    } else {data.parts.push(parts::PartRef {number:number.into(),count,total});data.parts.len()-1};
-    Ok(json!({"tag":tag,"index":index+1,"part":data.parts[index]}))
+    } else {data.parts.push(parts::PartRef {number:number.into(),count,total, ..Default::default()});data.parts.len()-1};
+    // The new row gets its id and role now, so that the answer names them.
+    prj.settle_part_refs();
+    Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
     })
 }
 
@@ -255,6 +313,43 @@ fn set_device_part_quantity(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The row `id` of the parts of device `tag`, by its position.
+fn part_row(prj: &Project, tag: &str, id: u64) -> Result<usize, String> {
+    let data = prj.devices.get(tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)))?;
+    data.parts.iter().position(|r| r.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part reference {} on device {}", id, tag)))
+}
+
+fn remove_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("tag");
+        let id = int_in(a, "id", 1, i64::MAX)?.unwrap_or_default() as u64;
+        part_row(prj, tag, id)?;
+        let removed = openecraft_core::model::part_refs::remove(&mut prj.devices.get_mut(tag).expect("checked").parts, id);
+        Ok(json!({ "tag": tag, "removed": removed }))
+    })
+}
+
+fn replace_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, number) = (a.req("tag"), a.req("part").trim());
+        let id = int_in(a, "id", 1, i64::MAX)?.unwrap_or_default() as u64;
+        let at = part_row(prj, tag, id)?;
+        let db = accessory_db();
+        let accessory = parts::find_part(prj, Some(&db), number).map(|p| p.accessory).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+        let row = &prj.devices[tag].parts[at];
+        if accessory != (row.role == parts::PartRole::Accessory) {
+            return Err(tr_fmt!("{} cannot take the place of {}: one is an accessory, the other is not", number, row.number));
+        }
+        let total = row.total;
+        // The same replacement as `replace_part`: bound functions follow, a row of the part there already takes the quantity.
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        parts::replace_row(prj, &db, tag, id, number, required)?;
+        let rows = &prj.devices[tag].parts;
+        let row = rows.iter().find(|r| r.id == id).or_else(|| rows.iter().find(|r| r.number == number && r.total == total));
+        Ok(json!({ "tag": tag, "part": row }))
+    })
+}
+
 fn brief(p: &parts::Part) -> Value {
     json!({ "number": p.number, "description": p.description, "mount": p.accessory_mount.key() })
 }
@@ -269,7 +364,7 @@ fn list_accessories(prj: &Project, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "tag": tag, "accessories": choices }));
     }
     let number = a.str("part").filter(|n| !n.trim().is_empty()).ok_or_else(|| tr("Give a device tag or a part number").to_string())?;
-    let pool: Vec<parts::Part> = prj.parts.iter().cloned().chain(db.parts.into_iter().filter(|p| !prj.parts.iter().any(|q| q.number == p.number))).collect();
+    let pool: Vec<parts::Part> = prj.parts.iter().cloned().chain(db.into_parts().into_iter().filter(|p| !prj.parts.iter().any(|q| q.number == p.number))).collect();
     let part = pool.iter().find(|p| p.number == number).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let accessories: Vec<Value> = parts::accessory::accessories_of(&pool, part).into_iter().map(brief).collect();
     let fits: Vec<Value> = parts::accessory::mains_of(&pool, part).into_iter().map(|p| json!({ "number": p.number, "description": p.description })).collect();
@@ -286,6 +381,15 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn add_accessories(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let tag = a.req("tag").trim();
+    check_tag(prj, tag)?;
+    let added = parts::add_required_accessories(prj, &accessory_db(), tag, None);
+    Ok(json!({ "tag": tag, "added": added }))
+    })
+}
+
 fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let (tag, number) = (a.req("tag").trim(), a.req("part").trim());
@@ -294,7 +398,11 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if parts::find_part(prj, Some(&db), number).is_none() {
         return Err(unknown_part(Some(prj), number, None));
     }
-    let parts::Selection { pairing, replaced } = parts::select_part(prj, &db, tag, number)?;
+    let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+    let had: Vec<u64> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.id).collect()).unwrap_or_default();
+    let parts::Selection { pairing, replaced } = parts::select_part(prj, &db, tag, number, required)?;
+    // The required accessories the selection added (roadmap 2.22).
+    let accessories: Vec<&str> = prj.devices[tag].parts.iter().filter(|r| r.role == parts::PartRole::Accessory && !had.contains(&r.id)).map(|r| r.number.as_str()).collect();
     // The channels of a PLC card share the card's id: they carry their channel index.
     let function = |f: &parts::PlacedFn| {
         let mut v = json!({ "id": f.id });
@@ -311,7 +419,88 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let unpaired: Vec<Value> = pairing.unpaired.iter().map(function).collect();
     // Designations the function had of its own and the template replaced.
     let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
-    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced }))
+    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced, "accessories": accessories }))
+    })
+}
+
+/// A device with functions or with parts (roadmap 2.22: templates can be open before a function is placed).
+fn check_device(prj: &Project, tag: &str) -> Result<(), String> {
+    if prj.devices.contains_key(tag) { Ok(()) } else { check_tag(prj, tag) }
+}
+
+fn open_json(open: &[(u32, parts::FunctionTemplate)]) -> Value {
+    let template = |n: &u32, t: &parts::FunctionTemplate| {
+        let mut v = json!({ "template": n, "kind": t.kind, "pins": t.pins });
+        // The channel the template stands for ("Channel A"): the function text of a function placed from it.
+        if !t.description.trim().is_empty() {
+            v["description"] = json!(t.description.trim());
+        }
+        v
+    };
+    Value::Array(open.iter().map(|(n, t)| template(n, t)).collect())
+}
+
+fn open_templates(prj: &Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    Ok(open_json(&parts::open_templates(prj, Some(&accessory_db()), tag)))
+}
+
+fn unpaired_functions(prj: &Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let function = |f: &parts::PlacedFn| match f.channel {
+        Some(c) => json!({ "id": f.id, "channel": c }),
+        None => json!({ "id": f.id }),
+    };
+    Ok(Value::Array(parts::unpaired_functions(prj, Some(&accessory_db()), tag).iter().map(function).collect()))
+}
+
+fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let db = accessory_db();
+    let open = parts::open_templates(prj, Some(&db), tag);
+    let (n, t) = match a.int("template") {
+        Some(n) => open.iter().find(|(i, _)| i64::from(*i) == n).ok_or_else(|| tr_fmt!("Template {} of {} is not open", n, tag))?,
+        None => open.first().ok_or_else(|| tr_fmt!("{} has no open function template", tag))?,
+    };
+    let (n, pins, channel) = (*n, t.pin_list(), t.description.trim().to_string());
+    // Terminals, plug pins and PLC points have their own numbering (strips, plugs, PLC cards).
+    if matches!(t.kind, parts::FnKind::Terminal | parts::FnKind::PlugPin | parts::FnKind::PlcInput | parts::FnKind::PlcOutput | parts::FnKind::PlcAnalogInput | parts::FnKind::PlcAnalogOutput) {
+        return Err(tr_fmt!("{} functions are placed with their strip, plug or card", tr(t.kind.title())));
+    }
+    let symbol = openecraft_core::unplaced::symbol_with_pins(t.kind, pins.len()).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), pins.len()))?;
+    let mut args = serde_json::Map::new();
+    for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(","))), ("function_text", json!(channel))] {
+        args.insert(k.into(), v);
+    }
+    let mut out = super::drawing::place_symbol(prj, &Args(&args))?;
+    // A short tag takes the structure of the page: there it may name another device.
+    if let Some(placed) = out["tag"].as_str().filter(|t| *t != tag) {
+        return Err(tr_fmt!("{} would be {} on page {}: place the function on a page of its structure", tag, placed, a.req("page")));
+    }
+    let id = out["id"].as_u64().ok_or("placed symbol without id")?;
+    if let Some(s) = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id) {
+        s.template = n;
+    }
+    out["template"] = json!(n);
+    out["open"] = open_json(&parts::open_templates(prj, Some(&db), tag));
+    Ok(out)
+}
+
+fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let (tag, old, number) = (a.req("tag").trim(), a.req("old").trim(), a.req("part").trim());
+    check_tag(prj, tag)?;
+    let db = accessory_db();
+    if parts::find_part(prj, Some(&db), number).is_none() {
+        return Err(unknown_part(Some(prj), number, None));
+    }
+    let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+    parts::replace_part(prj, &db, tag, old, number, required)?;
+    let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
+    Ok(json!({ "tag": tag, "old": old, "part": number, "parts": assigned }))
     })
 }
 
@@ -394,21 +583,23 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
 fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     let idx = Index::build(prj);
     let refs = |locs: &[openecraft_core::index::Loc]| locs.iter().map(|l| l.reference(prj)).collect::<Vec<_>>();
-    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(d)).map(|(tag,_)|tag));
+    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag,_)|tag));
     tags.extend(openecraft_core::panel::material_tags(prj));tags.sort();tags.dedup();
     tags.sort_by(|a,b|openecraft_core::model::natural_cmp(a,b));
     let empty=openecraft_core::index::DeviceEntry::default();
     let list = tags.into_iter().map(|tag| {
         let e = idx.devices.get(tag).unwrap_or(&empty);
         let data = prj.devices.get(tag);
-        let on = |n: &str| prj.parts.iter().any(|p| p.number == n && p.accessory).then(|| parts::attached_to(prj, None, tag, n).map(|m| m.number.clone()));
         let parts: Vec<Value> = data
             .map(|d| {
                 d.parts
                     .iter()
-                    .map(|r| match on(&r.number) {
-                        Some(main) => json!({ "number": r.number, "count": r.count, "total":r.total, "accessory_of": main }),
-                        None => json!({ "number": r.number, "count": r.count, "total":r.total }),
+                    .map(|r| {
+                        let mut v = json!({ "id": r.id, "number": r.number, "count": r.count, "total": r.total, "role": r.role.name() });
+                        if let Some(main) = d.parts.iter().find(|m| r.role == parts::PartRole::Accessory && m.id == r.accessory_of) {
+                            v["accessory_of"] = main.number.clone().into();
+                        }
+                        v
                     })
                     .collect()
             })
@@ -416,7 +607,7 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
         json!({
             "tag": tag,
             "description": data.map(|d| d.description.as_str()).unwrap_or_default(),
-            "owner_device":data.and_then(|d|d.values.get("device.material_owner")).map(String::as_str).unwrap_or(""),
+            "owner_device":prj.device_own(tag,"device.material_owner").map(|v|v.into_owned()).unwrap_or_default(),
             "bom_excluded":parts::excluded_from_bom(prj,tag),
             "parts": parts,
             "main": refs(&e.mains),

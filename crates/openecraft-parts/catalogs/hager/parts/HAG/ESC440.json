@@ -1,0 +1,50 @@
+{
+  "id": "7839d484366cfb93850b1c87a94fddcb",
+  "name": "HAG.ESC440",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.ESC440",
+  "item": {
+    "number": "HAG.ESC440",
+    "type_number": "ESC440",
+    "order_number": "ESC440",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Installation contactor 40 A, 4 NO, coil 230 V AC, 3 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Power contactor",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "40 A (AC-1)",
+    "power": "",
+    "tech_data": "Modules: 3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 52.5,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.36,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "MainContacts4",
+        "pins": "1 3 5 7 2 4 6 8",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

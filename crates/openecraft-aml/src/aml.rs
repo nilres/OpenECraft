@@ -99,13 +99,14 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         w.open("InternalElement", &[("ID", &guid(&st.name)), ("Name", &st.name)]);
         attribute(&mut w, "StationKind", "xs:string", st.kind.key());
         attribute(&mut w, "AddressScheme", "xs:string", st.scheme.key());
-        if !st.controller.is_empty() {
-            attribute(&mut w, "Controller", "xs:string", &st.controller);
+        let controller = hw.controller_name(st);
+        if !controller.is_empty() {
+            attribute(&mut w, "Controller", "xs:string", controller);
         }
         if !st.comment.is_empty() {
             attribute(&mut w, "Comment", "xs:string", &st.comment);
         }
-        let modules = plc_hw::modules(prj, &st.name);
+        let modules = plc_hw::modules(prj, st.id);
         let mut racks: BTreeSet<u32> = modules.iter().map(|m| m.rack).collect();
         racks.insert(0);
         for rack in racks {
@@ -113,7 +114,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
             w.open("InternalElement", &[("ID", &guid(&format!("{}/{rack_name}", st.name))), ("Name", &rack_name)]);
             attribute(&mut w, "PositionNumber", "xs:int", &rack.to_string());
             if rack == 0 {
-                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.clone() };
+                let head = if st.tag.is_empty() { desc.as_ref().map(|d| d.title()).unwrap_or_else(|| st.name.clone()) } else { st.tag.to_string() };
                 w.open("InternalElement", &[("ID", &guid(&format!("{}/head", st.name))), ("Name", &head)]);
                 attribute(&mut w, "PositionNumber", "xs:int", &plc_hw::head_slot(st).to_string());
                 if let Some(t) = type_identifier(desc.as_ref()) {
@@ -122,7 +123,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
                 if !st.tag.is_empty() {
                     attribute(&mut w, "DeviceTag", "xs:string", &st.tag);
                 }
-                let bus = hw.network(&st.network).map(|n| n.kind).or(desc.as_ref().and_then(|d| d.bus())).unwrap_or_default();
+                let bus = hw.bus(st.bus).map(|n| n.kind).or(desc.as_ref().and_then(|d| d.bus())).unwrap_or_default();
                 w.open("InternalElement", &[("ID", &iface_id(st)), ("Name", &format!("{} interface", bus.title()))]);
                 if !st.address.is_empty() {
                     attribute(&mut w, "NetworkAddress", "xs:string", &st.address);
@@ -192,13 +193,13 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         }
         w.empty("ExternalInterface", &[("ID", &guid(&format!("subnet/{}/node", net.name))), ("Name", "Node"), ("RefBaseClassPath", &format!("{INTERFACES}/LogicalEndPoint"))]);
         let subnet_node = format!("{}:Node", guid(&format!("subnet/{}", net.name)));
-        for st in hw.stations.iter().filter(|s| s.network == net.name) {
+        for st in hw.stations.iter().filter(|s| s.bus == net.id) {
             let a = format!("{}:Node", iface_id(st));
             w.empty("InternalLink", &[("Name", &format!("{} - {}", st.name, net.name)), ("RefPartnerSideA", &a), ("RefPartnerSideB", &subnet_node)]);
         }
-        for (i, c) in hw.connections.iter().filter(|c| c.network == net.name).enumerate() {
-            let side = |p: &PortRef| hw.station(&p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
-            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.clone() };
+        for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
+            let side = |p: &PortRef| hw.station_by_id(p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
+            let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.to_string() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
         }
         role(&mut w, "Subnet");
@@ -366,7 +367,7 @@ impl Parsed {
                 self.modules.push(ParsedModule { id: item.attr("ID").unwrap_or("").to_string(), tag, station: st.name.clone(), rack: rack.unwrap_or(0), slot: pos.unwrap_or(0), order: order_number(item), ranges });
             } else if let Some(order) = order_number(item).filter(|_| !self.heads.contains_key(&st.name)) {
                 if let Some(t) = value(item, "DeviceTag") {
-                    st.tag = t;
+                    st.tag.set(t);
                 }
                 self.heads.insert(st.name.clone(), (Some(order), Vec::new()));
                 let mut own = Vec::new();
@@ -394,7 +395,7 @@ impl Parsed {
                         name: name.clone(),
                         kind: value(item, "StationKind").and_then(|k| StationKind::parse(&k)).unwrap_or_default(),
                         scheme: value(item, "AddressScheme").and_then(|k| Scheme::parse(&k)).unwrap_or_default(),
-                        controller: value(item, "Controller").unwrap_or_default(),
+                        controller_name: value(item, "Controller").unwrap_or_default(),
                         comment: value(item, "Comment").unwrap_or_default(),
                         ..Default::default()
                     };
@@ -428,7 +429,7 @@ impl Parsed {
                         self.ends.insert(format!("{id}:{}", i.attr("Name").unwrap_or("")), End::Subnet(name.clone()));
                     }
                     self.ends.insert(id.to_string(), End::Subnet(name.clone()));
-                    self.networks.push(BusSystem { name, kind, subnet: value(item, "SubnetAddress").unwrap_or_default() });
+                    self.networks.push(BusSystem { name, kind, subnet: value(item, "SubnetAddress").unwrap_or_default(), ..Default::default() });
                 }
                 _ => self.walk(item),
             }
@@ -479,12 +480,12 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         match (p.resolve(a), p.resolve(b)) {
             (Some(End::Node(st)), Some(End::Subnet(net))) | (Some(End::Subnet(net)), Some(End::Node(st))) => {
                 if let Some(s) = stations.iter_mut().find(|s| s.name == st) {
-                    s.network = net;
+                    s.network_name = net;
                 }
             }
             (Some(End::Port(sa, pa)), Some(End::Port(sb, pb))) => {
                 let cable = if name.starts_with("Link") { String::new() } else { name.clone() };
-                connections.push((PortRef::new(&sa, &pa), PortRef::new(&sb, &pb), cable));
+                connections.push((PortRef::named(&sa, &pa), PortRef::named(&sb, &pb), cable));
             }
             _ => {}
         }
@@ -492,7 +493,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
     for st in &mut stations {
         let (order, ports) = p.heads.get(&st.name).cloned().unwrap_or_default();
         let Some(order) = order else { continue };
-        let bus = p.networks.iter().find(|n| n.name == st.network).map(|n| n.kind).unwrap_or_default();
+        let bus = p.networks.iter().find(|n| n.name == st.network_name).map(|n| n.kind).unwrap_or_default();
         let (d, new) = description_for(prj, &order, || DeviceDescription {
             id: order.clone(),
             name: order.clone(),
@@ -511,21 +512,34 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         }
         st.device = d.id;
     }
+    // A station of the project keeps its ID, a new one gets one.
     for st in stations {
         match prj.plc.stations.iter_mut().find(|s| s.name == st.name) {
-            Some(s) => *s = st,
-            None => prj.plc.stations.push(st),
+            // The file has no rack rows: the station keeps its own.
+            Some(s) => *s = Station { id: s.id, racks: std::mem::take(&mut s.racks), ..st },
+            None => {
+                let id = prj.new_id();
+                prj.plc.stations.push(Station { id, ..st });
+            }
         }
     }
+    // A bus system of the project keeps its ID, a new one gets one; the stations take them by name.
     for net in p.networks.clone() {
-        prj.plc.connections.retain(|c| c.network != net.name);
+        let id = prj.plc.bus_id(&net.name);
+        prj.plc.connections.retain(|c| id == 0 || c.bus != id);
         match prj.plc.networks.iter_mut().find(|n| n.name == net.name) {
-            Some(n) => *n = net,
-            None => prj.plc.networks.push(net),
+            Some(n) => *n = BusSystem { id, ..net },
+            None => {
+                let id = prj.new_id();
+                prj.plc.networks.push(BusSystem { id, ..net });
+            }
         }
     }
+    prj.plc.resolve_own_names();
+    let ids = prj.plc.station_ids();
     for (a, b, cable) in connections {
-        if plc_hw::connect(prj, a, b, &cable).is_ok() {
+        let by_id = |p: PortRef| PortRef::new(ids.get(&p.station_name).copied().unwrap_or(0), &p.port);
+        if plc_hw::connect(prj, by_id(a), by_id(b), &cable).is_ok() {
             res.connections += 1;
         }
     }
@@ -584,9 +598,13 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             d
         });
         let from_parts = plc_hw::description_of(prj, tag).map(|d| d.order_number);
+        let station = prj.plc.station_id(station);
         let c = prj.plc_cards.entry(tag.clone()).or_default();
-        c.station = station.clone();
-        c.rack = rack.to_string();
+        let old = c.clone();
+        c.station = station;
+        c.station_name.clear();
+        c.rack = 0;
+        c.rack_number = rack.to_string();
         c.slot = slot.to_string();
         match (ri, ro) {
             (Some(i), Some(o)) => {
@@ -599,6 +617,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
             (None, None) => {}
         }
+        // Stored address areas move with the start bytes the file gives.
+        c.follow_starts(&old);
         if let Some(d) = device {
             if from_parts.as_deref() != Some(d.order_number.as_str()) {
                 c.device = d.id;
@@ -606,6 +626,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         }
     }
     prj.plc.add_descriptions(new_desc);
+    prj.settle_racks();
     for m in &p.modules {
         res.addresses += crate::plc::readdress(prj, &m.tag);
     }
@@ -634,18 +655,20 @@ pub fn propose(prj: &Project, text: &str) -> Result<Proposal, String> {
     let mut after = prj.clone();
     let res = import(&mut after, text)?;
     let mut out = Proposal { system: SYSTEM.to_string(), whole: true, ..Default::default() };
+    // The rows name stations and bus systems: their hidden IDs mean nothing to the reader.
     for st in &after.plc.stations {
-        let old = prj.plc.stations.iter().find(|s| s.name == st.name);
-        out.rows.push(row(Kind::PlcStation, &st.name, "", old.map(json), json(st)));
+        let old = prj.plc.stations.iter().find(|s| s.name == st.name).map(|s| json(&prj.plc.named(s)));
+        out.rows.push(row(Kind::PlcStation, &st.name, "", old, json(&after.plc.named(st))));
     }
+    let unnumbered = |n: &BusSystem| json(&BusSystem { id: 0, ..n.clone() });
     for net in &after.plc.networks {
         let old = prj.plc.networks.iter().find(|n| n.name == net.name);
-        out.rows.push(row(Kind::PlcNetwork, &net.name, "", old.map(json), json(net)));
+        out.rows.push(row(Kind::PlcNetwork, &net.name, "", old.map(unnumbered), unnumbered(net)));
     }
     for (tag, card) in after.plc_cards.iter() {
-        let old = prj.plc_cards.get(tag.as_str());
+        let old = prj.plc_cards.get(tag.as_str()).map(|c| json(&prj.plc.card_named(c)));
         let foreign = after.device_id(tag).and_then(|id| after.foreign_keys.foreign(SYSTEM, id)).unwrap_or("").to_string();
-        let mut r = row(Kind::PlcModule, tag, &foreign, old.map(json), json(card));
+        let mut r = row(Kind::PlcModule, tag, &foreign, old, json(&after.plc.card_named(card)));
         r.object = prj.device_id(tag);
         // Recorded unless the project has this key on this card already.
         r.records_key = !foreign.is_empty() && (r.object.is_none() || prj.foreign_keys.object(SYSTEM, &foreign) != r.object);

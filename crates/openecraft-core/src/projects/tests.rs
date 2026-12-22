@@ -88,6 +88,23 @@ fn batch_sets_removes_replaces_and_renames() {
     assert!(bad(|b| b.replace.push(("name".into(), String::new(), "x".into()))));
 }
 
+/// A rename moves the value of the project's own, not one it inherits (#1211, a2).
+#[test]
+fn a_rename_moves_only_the_own_value_of_a_property() {
+    let mut prj = project("Line 1", "ACME GmbH");
+    properties::set(&mut prj, &Object::Project, "project.plant_number", "").unwrap();
+    properties::set_project_default(&mut prj, "project.plant_number", "P-7").unwrap();
+    assert_eq!(get(&prj, "project.plant_number"), "P-7");
+    let mut b = Batch::default();
+    b.rename.push(("project.plant_number".into(), "plant_code".into()));
+    assert!(b.apply(&mut prj).unwrap().is_empty());
+    assert!(!prj.info.properties.contains_key("plant_code"));
+    properties::set(&mut prj, &Object::Project, "project.plant_number", "P-9").unwrap();
+    b.apply(&mut prj).unwrap();
+    assert_eq!(prj.info.properties.get("plant_code").map(String::as_str), Some("P-9"));
+    assert!(properties::stored(&prj, &Object::Project, "project.plant_number").is_none());
+}
+
 #[test]
 fn batch_rewrites_files_only_when_something_changes() {
     let prj = project("A", "ACME");

@@ -40,7 +40,8 @@ fn breaker_symbol(prj: &Project, tag: &str) -> Option<&'static str> {
     use openecraft_parts::FnKind;
     let numbers: Vec<&str> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.number.as_str()).collect()).unwrap_or_default();
     let generic = openecraft_parts::default_catalog();
-    let parts: Vec<&openecraft_parts::Part> = numbers.into_iter().filter_map(|n| prj.parts.iter().chain(generic.iter()).find(|p| p.number == n)).collect();
+    let find = |n: &str| prj.parts.iter().chain(generic.iter()).find(|p| p.number == n);
+    let parts: Vec<_> = numbers.into_iter().filter_map(|n| find(n).map(|p| openecraft_parts::variant::resolve(p, &find))).collect();
     parts.iter().flat_map(|p| p.functions.iter()).find_map(|f| match f.kind {
         FnKind::Breaker1 => Some("cb1"),
         FnKind::Breaker2 => Some("cb2"),

@@ -11,8 +11,17 @@ Eine globale **Artikeldatenbank**, die sich alle Projekte teilen (Baum aus
 Produkthauptgruppe / Gruppe / Untergruppe, Filter), mit allgemeinen, kaufmännischen
 (Preis, Preiseinheit, Verpackungseinheit, Mengeneinheit), technischen und Montagedaten
 (Abmessungen, Gewicht), Zubehör und einer **Funktionsvorlage** je Artikel (z. B. Spule
-A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank wird
-im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
+A1/A2, Hauptkontakte, 13/14 Schließer). Die Datenbank liegt
+in einem **Artikelordner**: eine Datei je Artikel, sein Bild und 3D-Modell daneben (der
+Ordner `parts/default/` der App-Daten auf dem Desktop, ein Ordner des privaten
+Dateisystems im Browser). *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
+aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
+den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
+die eine frühere Version hielt, dorthin. Ein Artikelordner öffnet sich aus seinem
+Suchindex (`.cache/parts-index.json`, aus den Artikeldateien neu gebaut, wenn er fehlt):
+eine Artikeldatei wird gelesen, wenn der Artikel gezeigt, bearbeitet oder verwendet
+wird, so öffnet sich auch eine große Datenbank schnell.
 
 - **Zubehör**, das nur mit anderen Artikeln funktioniert (Hilfs- und Meldekontakte,
   Kontaktblöcke, Registerkarte *Zubehör*): Ein Artikel listet sein Zubehör, ein Zubehör
@@ -37,10 +46,17 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   sitzt; seine Funktionen kommen zu den Kontakten des Betriebsmittels hinzu; die Prüfung
   `accessories` meldet ein Zubehör an einem Betriebsmittel ohne einen Artikel, zu dem es
   passt; der Schaltschrankaufbau und die 3D-Ansicht zeichnen es an seinem Platz mit
-  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Befehlszeile / MCP:
-  `list_accessories`, `add_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
-  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
-  `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
+  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Zubehör, ohne das der
+  Artikel nicht arbeitet, ist als *Gefordert* markiert: Die Auswahl des Artikels für ein
+  Betriebsmittel fügt es hinzu, außer die Einstellung `project.skip_required_accessories`
+  ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
+  Befehlszeile / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
+  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  (Artikelnummern durch `,` getrennt, durch ` | `, wenn eine ein Komma enthält);
+  BMEcat-Referenzen der Arten `accessories` und `base_product`; EPLAN-XML und EDZ
+  `P_ARTICLE_ISACCESSORY` und `<accessoryposition>` (`necessary`: erforderlich; eine
+  Zubehörliste gibt ihre Artikel, erforderlich, wenn sie komplett eingefügt wird).
 - **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
   eine Liste von Links, jeder mit seiner Art (Produktseite, Datenblatt, Handbuch,
   Zertifikat, Zeichnung, 3D-Modell, EPLAN-Daten (EDZ), Gerätebeschreibung (GSD, ESI),
@@ -53,7 +69,35 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
-  sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).
+  sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis
+  enthalten). Sie nimmt die Artikel der Betriebsmittel aus der Artikelaufstellung, eine Zeile
+  je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
+  einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
+  Baugruppen selbst enthält. EPLAN-XML- und EDZ-Dateien liefern die Komponenten aus
+  `<assemblyposition>` und `<moduleposition>` (`count`); der EPLAN-XML-Export schreibt sie
+  als `<assemblyposition>`.
+- **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
+  Registerkarte *Data Portal*, `variant_of` in den Artikeldaten, mit der *Varianten-ID*
+  `variant`). Die Datei des Basisartikels enthält alle seine Varianten, jede mit ihrer ID,
+  ihrer Artikelnummer und nur den Feldern, die abweichen; dazu gehört auch ein Feld, das eine
+  Variante leer oder auf null hat, wo der Basisartikel einen Wert hat. Im Baum, in der Suche
+  und auf dem Artikelserver ist jede Variante ein ganzer Artikel unter ihrer eigenen Nummer.
+  Ändert sich der Basisartikel, folgen ihm die Felder, die in der Variante gleich waren.
+  Eine Variante, deren Basisartikel in einem anderen Artikelordner liegt oder gelöscht ist,
+  hat eine ganze Artikeldatei für sich. Ein Artikel, der einen Basisartikel ohne
+  Varianten-ID nennt (ältere Dateien, eine CSV-Datei ohne die Spalte `Variant`), übernimmt
+  die Felder, die er leer lässt, von seinem Basisartikel; in der Artikeldatenbank wird er
+  beim Öffnen eine ganze Variante, und seine nächste Änderung bringt ihn in die Datei des
+  Basisartikels. Die Prüfung `variant_cycle` meldet einen solchen Artikel, der eine Variante
+  seiner selbst ist. CSV-Spalten `Variant of` und `Variant`. In EPLAN-XML- und EDZ-Dateien
+  wird jede Variante eines Artikels
+  (`<variant>`) ein ganzer Artikel für sich, keine Artikelvariante: Variante 1 (oder die
+  erste, wenn keine 1 ist) behält die Artikelnummer, eine weitere ohne eigene Artikelnummer
+  wird `<Artikelnummer>-V<P_ARTICLE_VARIANT>` nummeriert (`-V2`, `-V3`, …), eine mit eigener
+  `P_ARTICLE_PARTNR` behält diese.
+  Der EPLAN-XML-Export schreibt jeden Artikel als eigenen `<part>`, eine Artikelvariante
+  vollständig, mit seinen Zubehörpositionen, sodass importierte Artikel so zurückgelesen
+  werden, wie sie waren.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -133,6 +177,12 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).
+- **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
+  seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
+  Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
+  Hinzufügen. Der neue Artikel behält den Platz, die Menge und die an den alten
+  gebundenen Funktionen; die Anschlussbezeichnungen bleiben („Bezeichnungen übernehmen“
+  nimmt die des neuen Artikels). Auf der Kommandozeile / MCP: `replace_part`.
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
@@ -143,7 +193,28 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   offenen Vorlagen (Reservefunktionen zum Platzieren) und die Funktionen, die keine
   Vorlage bereitstellt. Zubehör eines Artikels und die Artikel einer Baugruppe kommen
   mit ihm ins Projekt. Funktionen, deren eigene Bezeichnungen es ersetzt, listet es mit
-  den Bezeichnungen, die sie hatten.
+  den Bezeichnungen, die sie hatten. Eine Funktion behält die Vorlage, mit der sie gepaart
+  wurde; `open_templates`, `unpaired_functions` und `place_open_template` listen die offenen
+  Vorlagen und die Funktionen ohne eine und platzieren eine Funktion aus einer offenen Vorlage.
+- **Geräte mit Kanälen (KNX-Aktoren und ähnliche):** Eine Funktionsvorlage kann den Kanal nennen,
+  für den sie steht (ihre Beschreibung, `Channel A`); eine aus ihr platzierte Funktion, mit
+  `place_open_template` oder mit *Bezeichnungen übernehmen*, erhält diesen Namen als
+  Funktionstext, und die Liste der nicht platzierten Funktionen zeigt ihn. So ist ein Aktor ein
+  Gerät: seine Übersicht mit dem Busanschluss auf einer Seite, jeder Kanal auf der Seite seines
+  Stromkreises mit einem Querverweis zur Übersicht und zurück, eine Zeile in der Stückliste. Die
+  generischen Artikel `GEN.KNX-…` (Spannungsversorgungen, Linienkoppler, IP-Router und
+  -Schnittstelle, USB-Schnittstelle, Schaltaktoren mit 4 bis 24 Kanälen, Dimmer, Jalousie-,
+  Heizungs- und RGBW-Aktoren, Binäreingänge) und die KNX-Geräte der mitgelieferten Kataloge (ABB,
+  Gira, Hager, Jung, MDT, Schneider Electric, Siemens, Theben) tragen solche Vorlagen.
+- **KNX-Bus:** Ein Gerät ist ein KNX-Gerät, wenn einer seiner Artikel `Bus: KNX` in seinen
+  technischen Daten hat (oder sein Feldbus KNX ist). Seine physikalische Adresse ist die
+  Geräteeigenschaft *Busadresse* (`1.1.5`; eine Spannungsversorgung erhält ihre Linie, `1.1`). Die
+  Prüfung `knx` meldet Adressen, die keine sind oder doppelt vergeben, Linien ohne
+  KNX-Spannungsversorgung, Linien, deren Geräte mehr Busstrom ziehen, als ihre Versorgungen
+  liefern (`Bus current: 10 mA` in den technischen Daten, 10 mA, wo er fehlt), und Linien mit
+  mehr als 64 Geräten; die Auswertung *KNX-Geräte* listet sie nach Linie. Auf der Kommandozeile /
+  MCP: `list_knx_devices`, und `number_knx_addresses` nummeriert eine Linie in
+  Schaltplanreihenfolge.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 
