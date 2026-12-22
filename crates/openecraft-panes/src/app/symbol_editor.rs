@@ -740,7 +740,7 @@ pub fn input_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymbol
         egui::Grid::new("symbol_inputs_preview").num_columns(2).show(ui, |ui| {
             for input in &u.inputs {
                 ui.label(&input.name);
-                let id = egui::Id::new(("symbol_preview", &u.key, &input.name));
+                let id = egui::Id::unique(("symbol_preview", &u.key, &input.name));
                 match super::symbol_inputs_ui::value_field(ui, id, input, se.preview.get(&input.name).map(String::as_str)) {
                     Some(Some(value)) => _ = se.preview.insert(input.name.clone(), value),
                     Some(None) => _ = se.preview.remove(&input.name),
