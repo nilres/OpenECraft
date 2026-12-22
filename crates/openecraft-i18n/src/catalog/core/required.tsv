@@ -2267,6 +2267,8 @@ Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
+Rule check {}	Regelprüfung {}	Contrôle de règle {}	Comprobación de regla {}
+Rule checks	Regelprüfungen	Contrôles de règles	Comprobaciones de reglas
 Rule set verification	Prüfung gegen Regelwerke	Vérification des règles	Verificación de reglas
 Rule {}: no macro {}	Regel {}: kein Makro {}	Règle {} : aucune macro {}	Regla {}: no hay macro {}
 Rule {}: {}	Regel {}: {}	Règle {} : {}	Regla {}: {}
@@ -2289,6 +2291,7 @@ Safety integrity level (SIL)	Sicherheits-Integritätslevel (SIL)	Niveau d'intég
 Safety relay	Sicherheitsrelais	Relais de sécurité	Relé de seguridad
 Safety relays need their performance level (ISO 13849-1, 6.3)	Sicherheitsrelais brauchen ihren Performance Level (ISO 13849-1, 6.3)	Les relais de sécurité ont besoin de leur niveau de performance (ISO 13849-1, 6.3)	Los relés de seguridad necesitan su nivel de prestaciones (ISO 13849-1, 6.3)
 Safety relevant	Sicherheitsrelevant	Relatif à la sécurité	Relevante para la seguridad
+Safety row {}	Sicherheitszeile {}	Ligne de sécurité {}	Fila de seguridad {}
 Safety-related parts of control systems: reliability data of the safety devices	Sicherheitsbezogene Teile von Steuerungen: Zuverlässigkeitsdaten der Sicherheitsgeräte	Parties des systèmes de commande relatives à la sécurité : données de fiabilité des appareils de sécurité	Partes de los sistemas de mando relativas a la seguridad: datos de fiabilidad de los dispositivos de seguridad
 Sales area	Verkaufsfläche	Surface de vente	Zona de ventas
 Salinity meter	Salzgehaltmesser	Salinomètre	Salinómetro

@@ -1867,6 +1867,8 @@ Routing list (3D)	Lista di instradamento (3D)
 Row {} not found	Riga {} non trovata
 Row {}: no job	Riga {}: nessuna commessa
 Row {}: unknown status {}	Riga {}: stato sconosciuto {}
+Rule check {}	Controllo della regola {}
+Rule checks	Controlli delle regole
 Rule set verification	Verifica rispetto ai set di regole
 Rule {}: no macro {}	Regola {}: nessuna macro {}
 Rule {}: {}	Regola {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Livello di integrità della sicurezza (SIL)
 Safety relay	Relè di sicurezza
 Safety relays need their performance level (ISO 13849-1, 6.3)	I relè di sicurezza richiedono il loro Performance Level (ISO 13849-1, 6.3)
 Safety relevant	Rilevante per la sicurezza
+Safety row {}	Riga di sicurezza {}
 Safety-related parts of control systems: reliability data of the safety devices	Parti dei sistemi di comando legate alla sicurezza: dati di affidabilità dei dispositivi di sicurezza
 Sales area	Area di vendita
 Salinity meter	Salinometro

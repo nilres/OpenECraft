@@ -1865,6 +1865,8 @@ Routing list (3D)	Nyomvonallista (3D)
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
+Rule check {}	{}. szabályellenőrzés
+Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
 Rule {}: no macro {}	{}. szabály: nincs {} makró
 Rule {}: {}	{}. szabály: {}
@@ -1887,6 +1889,7 @@ Safety integrity level (SIL)	Biztonsági integritási szint (SIL)
 Safety relay	Biztonsági relé
 Safety relays need their performance level (ISO 13849-1, 6.3)	A biztonsági reléknél meg kell adni a teljesítményszintet (PL) (ISO 13849-1, 6.3)
 Safety relevant	Biztonsági szempontból releváns
+Safety row {}	{}. biztonsági sor
 Safety-related parts of control systems: reliability data of the safety devices	Vezérlések biztonsági vonatkozású részei: a biztonsági készülékek megbízhatósági adatai
 Sales area	Értékesítési tér
 Salinity meter	Sótartalommérő

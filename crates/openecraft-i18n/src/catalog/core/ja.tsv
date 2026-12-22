@@ -1812,6 +1812,8 @@ Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
+Rule check {}	ルールチェック {}
+Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
 Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: {}	ルール {}: {}
@@ -1834,6 +1836,7 @@ Safety integrity level (SIL)	安全度水準 (SIL)
 Safety relay	安全リレー
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全リレーにはパフォーマンスレベルが必要です (ISO 13849-1、6.3)
 Safety relevant	安全関連
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	制御システムの安全関連部: 安全機器の信頼性データ
 Sales area	売り場
 Salinity meter	塩分計

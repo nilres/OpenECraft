@@ -1867,6 +1867,8 @@ Routing list (3D)	Listă de pozare (3D)
 Row {} not found	Rândul {} nu a fost găsit
 Row {}: no job	Rândul {}: nicio comandă de lucru
 Row {}: unknown status {}	Rândul {}: stare necunoscută {}
+Rule check {}	Verificarea regulii {}
+Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
 Rule {}: no macro {}	Regula {}: niciun macro {}
 Rule {}: {}	Regula {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Nivel de integritate a siguranței (SIL)
 Safety relay	Releu de siguranță
 Safety relays need their performance level (ISO 13849-1, 6.3)	Releele de securitate necesită nivelul lor de performanță (ISO 13849-1, 6.3)
 Safety relevant	Relevant pentru siguranță
+Safety row {}	Rând de siguranță {}
 Safety-related parts of control systems: reliability data of the safety devices	Părți ale sistemelor de comandă legate de securitate: date de fiabilitate ale dispozitivelor de securitate
 Sales area	Zonă de vânzare
 Salinity meter	Salinometru

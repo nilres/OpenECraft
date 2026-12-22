@@ -1867,6 +1867,8 @@ Routing list (3D)	Føringsliste (3D)
 Row {} not found	Rækken {} blev ikke fundet
 Row {}: no job	Række {}: ingen ordre
 Row {}: unknown status {}	Række {}: ukendt status {}
+Rule check {}	Regelkontrol {}
+Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
 Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: {}	Regel {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Sikkerhedsintegritetsniveau (SIL)
 Safety relay	Sikkerhedsrelæ
 Safety relays need their performance level (ISO 13849-1, 6.3)	Sikkerhedsrelæer kræver deres Performance Level (ISO 13849-1, 6.3)
 Safety relevant	Sikkerhedsrelevant
+Safety row {}	Sikkerhedsrække {}
 Safety-related parts of control systems: reliability data of the safety devices	Sikkerhedsrelaterede dele af styresystemer: pålidelighedsdata for sikkerhedsenhederne
 Sales area	Salgsareal
 Salinity meter	Saltholdighedsmåler

@@ -1865,6 +1865,8 @@ Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
+Rule check {}	Перевірка правила {}
+Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
 Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
@@ -1887,6 +1889,7 @@ Safety integrity level (SIL)	Рівень повноти безпеки (SIL)
 Safety relay	Реле безпеки
 Safety relays need their performance level (ISO 13849-1, 6.3)	Реле безпеки потребують свого рівня ефективності PL (ISO 13849-1, 6.3)
 Safety relevant	Важливо для безпеки
+Safety row {}	Рядок безпеки {}
 Safety-related parts of control systems: reliability data of the safety devices	Пов’язані з безпекою частини систем керування: дані надійності пристроїв безпеки
 Sales area	Торговий зал
 Salinity meter	Солемір

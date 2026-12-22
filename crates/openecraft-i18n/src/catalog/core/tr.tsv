@@ -1865,6 +1865,8 @@ Routing list (3D)	Yönlendirme listesi (3D)
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
+Rule check {}	Kural denetimi {}
+Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
 Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: {}	Kural {}: {}
@@ -1887,6 +1889,7 @@ Safety integrity level (SIL)	Güvenlik bütünlük seviyesi (SIL)
 Safety relay	Güvenlik rölesi
 Safety relays need their performance level (ISO 13849-1, 6.3)	Güvenlik rölelerinin performans seviyesi belirtilmelidir (ISO 13849-1, 6.3)
 Safety relevant	Güvenlikle ilgili
+Safety row {}	Güvenlik satırı {}
 Safety-related parts of control systems: reliability data of the safety devices	Kumanda sistemlerinin güvenlikle ilgili parçaları: güvenlik cihazlarının güvenilirlik verileri
 Sales area	Satış alanı
 Salinity meter	Tuzluluk ölçer

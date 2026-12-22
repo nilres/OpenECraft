@@ -1867,6 +1867,8 @@ Routing list (3D)	Lista de roteamento (3D)
 Row {} not found	Linha {} não encontrada
 Row {}: no job	Linha {}: nenhuma ordem
 Row {}: unknown status {}	Linha {}: status desconhecido {}
+Rule check {}	Verificação de regra {}
+Rule checks	Verificações de regras
 Rule set verification	Verificação de conjuntos de regras
 Rule {}: no macro {}	Regra {}: nenhuma macro {}
 Rule {}: {}	Regra {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Nível de integridade de segurança (SIL)
 Safety relay	Relé de segurança
 Safety relays need their performance level (ISO 13849-1, 6.3)	Os relés de segurança precisam de seu nível de desempenho (ISO 13849-1, 6.3)
 Safety relevant	Relevante para a segurança
+Safety row {}	Linha de segurança {}
 Safety-related parts of control systems: reliability data of the safety devices	Partes de sistemas de comando relacionadas à segurança: dados de confiabilidade dos dispositivos de segurança
 Sales area	Área de vendas
 Salinity meter	Salinômetro

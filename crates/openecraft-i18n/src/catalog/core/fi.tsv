@@ -2212,6 +2212,8 @@ Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
 Rows of the device tables are not kept under the ids of their device names	Laitetaulukoiden rivejä ei säilytetä niiden laitenimien ID:iden alla
 Rows of the device tables moved under the ids of their device names	Laitetaulukoiden rivit siirretty niiden laitenimien ID:iden alle
+Rule check {}	Sääntötarkastus {}
+Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
 Rule {}: no macro {}	Sääntö {}: ei makroa {}
 Rule {}: {}	Sääntö {}: {}
@@ -2234,6 +2236,7 @@ Safety integrity level (SIL)	Turvallisuuden eheystaso (SIL)
 Safety relay	Turvarele
 Safety relays need their performance level (ISO 13849-1, 6.3)	Turvareleet tarvitsevat suorituskykytasonsa (ISO 13849-1, 6.3)
 Safety relevant	Turvallisuuden kannalta merkittävä
+Safety row {}	Turvallisuusrivi {}
 Safety-related parts of control systems: reliability data of the safety devices	Ohjausjärjestelmien turvallisuuteen liittyvät osat: turvalaitteiden luotettavuustiedot
 Sales area	Myymälä
 Salinity meter	Suolapitoisuusmittari

@@ -1867,6 +1867,8 @@ Routing list (3D)	Dragningslista (3D)
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Rule check {}	Regelkontroll {}
+Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
 Rule {}: no macro {}	Regel {}: inget makro {}
 Rule {}: {}	Regel {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Säkerhetsintegritetsnivå (SIL)
 Safety relay	Säkerhetsrelä
 Safety relays need their performance level (ISO 13849-1, 6.3)	Säkerhetsreläer behöver sin prestandanivå (ISO 13849-1, 6.3)
 Safety relevant	Säkerhetsrelevant
+Safety row {}	Säkerhetsrad {}
 Safety-related parts of control systems: reliability data of the safety devices	Säkerhetsrelaterade delar av styrsystem: tillförlitlighetsdata för säkerhetsapparaterna
 Sales area	Försäljningsyta
 Salinity meter	Salthaltsmätare

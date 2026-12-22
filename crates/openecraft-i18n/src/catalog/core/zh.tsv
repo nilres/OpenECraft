@@ -1787,6 +1787,8 @@ Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Rule check {}	规则检查 {}
+Rule checks	规则检查
 Rule set verification	规则集验证
 Rule {}: no macro {}	规则 {}：没有宏 {}
 Rule {}: {}	规则 {}：{}
@@ -1809,6 +1811,7 @@ Safety integrity level (SIL)	安全完整性等级 (SIL)
 Safety relay	安全继电器
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全继电器需要其性能等级 (ISO 13849-1, 6.3)
 Safety relevant	安全相关
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	控制系统的安全相关部件：安全设备的可靠性数据
 Sales area	销售区
 Salinity meter	盐度计

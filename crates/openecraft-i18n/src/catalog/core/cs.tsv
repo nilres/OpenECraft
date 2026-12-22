@@ -1867,6 +1867,8 @@ Routing list (3D)	Seznam vedení (3D)
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}
+Rule check {}	Kontrola pravidla {}
+Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
 Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: {}	Pravidlo {}: {}
@@ -1889,6 +1891,7 @@ Safety integrity level (SIL)	Úroveň integrity bezpečnosti (SIL)
 Safety relay	Bezpečnostní relé
 Safety relays need their performance level (ISO 13849-1, 6.3)	Bezpečnostní relé potřebují svou úroveň vlastností PL (ISO 13849-1, 6.3)
 Safety relevant	Relevantní pro bezpečnost
+Safety row {}	Bezpečnostní řádek {}
 Safety-related parts of control systems: reliability data of the safety devices	Bezpečnostní části řídicích systémů: údaje o spolehlivosti bezpečnostních přístrojů
 Sales area	Prodejní plocha
 Salinity meter	Měřič salinity

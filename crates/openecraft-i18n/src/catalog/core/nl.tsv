@@ -1868,6 +1868,8 @@ Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Rule check {}	Regelcontrole {}
+Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
 Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
@@ -1890,6 +1892,7 @@ Safety integrity level (SIL)	Safety integrity level (SIL)
 Safety relay	Veiligheidsrelais
 Safety relays need their performance level (ISO 13849-1, 6.3)	Veiligheidsrelais hebben hun performance level nodig (ISO 13849-1, 6.3)
 Safety relevant	Veiligheidsrelevant
+Safety row {}	Veiligheidsrij {}
 Safety-related parts of control systems: reliability data of the safety devices	Veiligheidsgerelateerde delen van besturingssystemen: betrouwbaarheidsgegevens van de veiligheidsapparaten
 Sales area	Verkoopruimte
 Salinity meter	Zoutgehaltemeter

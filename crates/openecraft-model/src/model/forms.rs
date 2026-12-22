@@ -570,6 +570,10 @@ pub enum ReportRoot {
     TerminalStrip,
     /// The elements of the terminal strips on the rail, as the terminal line-up lists them.
     StripElement,
+    /// The subsystems of the safety functions, each function closing with a row of its own, as the safety functions list them.
+    Safety,
+    /// The rules of the active rule sets with what they checked and what violates them, as the verification lists them.
+    RuleCheck,
     /// The wires, cables and tubes routed in 3D, as the routing list lists them.
     Route,
     /// The bundles of the 3D routing, as the bundle list lists them.
@@ -591,7 +595,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement, ReportRoot::Safety, ReportRoot::RuleCheck];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -614,6 +618,8 @@ impl ReportRoot {
             ReportRoot::CableCore => tr("Cores"),
             ReportRoot::TerminalStrip => tr("Terminal strips"),
             ReportRoot::StripElement => tr("Strip elements"),
+            ReportRoot::Safety => tr("Safety functions"),
+            ReportRoot::RuleCheck => tr("Rule checks"),
             ReportRoot::Route => tr("Wires, cables and tubes"),
             ReportRoot::Bundle => tr("Bundles"),
             ReportRoot::FieldCable => tr("Field cables"),
@@ -640,6 +646,8 @@ impl ReportRoot {
             | ReportRoot::Bonding
             | ReportRoot::TerminalStrip
             | ReportRoot::StripElement
+            | ReportRoot::Safety
+            | ReportRoot::RuleCheck
             | ReportRoot::WireUnit
             | ReportRoot::Unknown(_) => return None,
         })
@@ -666,6 +674,8 @@ impl ReportRoot {
             ReportRoot::CableCore => Some(DerivedKind::CableCore),
             ReportRoot::TerminalStrip => Some(DerivedKind::TerminalStrip),
             ReportRoot::StripElement => Some(DerivedKind::StripElement),
+            ReportRoot::Safety => Some(DerivedKind::Safety),
+            ReportRoot::RuleCheck => Some(DerivedKind::RuleCheck),
             ReportRoot::Route => Some(DerivedKind::Route),
             ReportRoot::Bundle => Some(DerivedKind::Bundle),
             ReportRoot::FieldCable => Some(DerivedKind::FieldCable),
