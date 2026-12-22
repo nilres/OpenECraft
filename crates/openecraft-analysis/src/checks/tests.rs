@@ -418,7 +418,7 @@ fn with_a_clamp_for_thick_wires(prj: &mut Project) {
             (device && !openecraft_core::parts::device_parts(prj, None, &s.tag).is_empty()).then(|| (s.tag.clone(), pin.clone()))
         })
         .expect("a device end with a part");
-    let mut part = openecraft_core::parts::device_parts(prj, None, &tag)[0].clone();
+    let mut part = openecraft_core::parts::device_parts(prj, None, &tag)[0].clone().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin, min_cross_section: 100.0, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
