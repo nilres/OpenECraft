@@ -346,7 +346,7 @@ Der Editor, die Kommandozeile und MCP prüfen jede Änderung gegen die Rechte de
 die Routen des Servers: Eine Änderung einer Seite braucht *Seiten bearbeiten*, eine Änderung der Projektdaten
 *Projektdaten bearbeiten*. Fünf Rechte je Funktion schützen die Befehle ihres Bereichs: *Bibliothek bearbeiten*
 (`edit_library`: Symbole, Makros, Schemata, Schriftfelder), *Artikel bearbeiten* (`edit_parts`), *Erzeugen*
-(`generate`: Berichtsdefinitionen, erzeugte Seiten), *Freigeben* (`release`: Schutz, Revisionsmarkierung) und
+(`generate`: Berichtsdefinitionen, erzeugte Seiten), *Freigeben* (`release`: Schutz, Revisionsmarkierung, Seitensperren, Genehmigungsablauf) und
 *Export* (`export`). Betrachter und Prüfer haben *Export*, Bearbeiter alle außer *Freigeben*, Projektleiter und
 Administratoren alle. Eine abgelehnte Änderung lässt das Projekt, wie es war, und nennt das fehlende Recht (Fehlerart
 `refused`). Ein aus einer Datei geöffnetes Projekt behält jedes Recht; die Kommandozeile und MCP nehmen mit

@@ -674,6 +674,23 @@ fn a_change_needs_the_right_of_what_it_changes() {
     assert_eq!(crate::error_kind::kind_of(&refusal(FunctionRight::Export.title())), crate::error_kind::ErrorKind::Refused);
 }
 
+/// Roadmap 4.11: the revision marking and the approval workflow need the right to release by what changed, also when
+/// no command names them (the marker look and the workflow are open gestures of the editor).
+#[test]
+fn the_marking_and_the_workflow_need_the_right_to_release() {
+    let (editor, manager) = (Rights::of_role(ProjectRole::Editor), Rights::of_role(ProjectRole::Manager));
+    let before = project();
+    let mut marker = before.clone();
+    marker.revision_marking.marker.size = 5.0;
+    let mut workflow = before.clone();
+    workflow.workflow.approvers.push("Kim".into());
+    for after in [&marker, &workflow] {
+        let e = editor.refused(&before, after).expect("needs the right to release");
+        assert_eq!(crate::error_kind::kind_of(&e), crate::error_kind::ErrorKind::Refused);
+        assert!(manager.refused(&before, after).is_none());
+    }
+}
+
 /// Roadmap 4.11: the rights per function follow from what the server grants, not from the role of the user, which may
 /// belong to other projects; two limits together allow what both allow.
 #[test]

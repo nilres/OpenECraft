@@ -4734,6 +4734,26 @@ fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
     assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
 }
 
+/// Roadmap 4.11: locking pages in the Revisions pane and the look of the revision marker, an open gesture committed
+/// without a name, need the right to release.
+#[test]
+fn page_locks_and_the_marker_look_need_the_right_to_release() {
+    use openecraft_core::collab::{ProjectRole, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights::of_role(ProjectRole::Editor);
+    s.prj.test_edit().pages[0].locked = !before.pages[0].locked;
+    s.commit_as(true, "lock_page");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 2));
+    s.rights = Rights::of_role(ProjectRole::Manager);
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((s.prj.revision_marking.marker.size, s.refused.len()), (5.0, 2));
+}
+
 /// Roadmap 4.11: a direct edit named like a command needs the right per function of the command.
 #[test]
 fn a_direct_edit_needs_the_right_per_function_of_its_command() {

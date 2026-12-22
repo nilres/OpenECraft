@@ -345,7 +345,7 @@ projet ouvert, pas seulement les routes du serveur : une modification d'une page
 modification des données du projet *Modifier les données du projet*. Cinq droits par fonction protègent les commandes
 de leur domaine : *Modifier la bibliothèque* (`edit_library` : symboles, macros, schémas, cartouches), *Modifier les
 articles* (`edit_parts`), *Générer* (`generate` : définitions de rapports, pages générées), *Diffuser* (`release` :
-protection, marquage des révisions) et *Export* (`export`). Les lecteurs et les réviseurs ont *Export*, les éditeurs
+protection, marquage des révisions, verrouillage des pages, circuit d'approbation) et *Export* (`export`). Les lecteurs et les réviseurs ont *Export*, les éditeurs
 tous sauf *Diffuser*, les chefs de projet et les administrateurs tous. Une modification refusée laisse le projet tel
 qu'il était et nomme le droit manquant (type d'erreur `refused`). Un projet ouvert depuis un fichier garde tous les
 droits ; la ligne de commande et MCP prennent les droits d'un rôle avec `--as-role viewer` (il n'ajoute jamais de

@@ -737,14 +737,21 @@ impl Rights {
 
     /// Why the change from `before` to `after` is not allowed: a page needs [`ProjectRight::EditPages`], everything
     /// else [`ProjectRight::EditProject`]; review records and inspection results need one of them or
-    /// [`ProjectRight::Review`], as on the project server. A revision started, released, renamed or removed needs
-    /// [`FunctionRight::Release`], whatever did it; a checkpoint is none. Coded as [`ErrorKind::Refused`].
+    /// [`ProjectRight::Review`], as on the project server. A revision started, released, renamed or removed, the
+    /// revision marking (style, since, marker), the approval workflow and the protection need
+    /// [`FunctionRight::Release`], whatever did it (an open gesture too); a checkpoint is none. Coded as
+    /// [`ErrorKind::Refused`].
     pub fn refused(&self, before: &Project, after: &Project) -> Option<String> {
         use crate::model::revision::State;
         fn revisions(p: &Project) -> impl Iterator<Item = (&str, bool)> {
             p.revisions.iter().filter(|r| r.state != State::Checkpoint).map(|r| (r.name.as_str(), r.state == State::Released))
         }
-        if !self.may_function(FunctionRight::Release) && !revisions(before).eq(revisions(after)) {
+        let marking = |a: &Project, b: &Project| {
+            let (a, b) = (&a.revision_marking, &b.revision_marking);
+            a.style != b.style || a.since != b.since || a.marker != b.marker
+        };
+        let released = || !revisions(before).eq(revisions(after)) || marking(before, after) || before.workflow != after.workflow || before.protection != after.protection;
+        if !self.may_function(FunctionRight::Release) && released() {
             return Some(refusal(FunctionRight::Release.title()));
         }
         self.project.as_ref()?;

@@ -314,7 +314,7 @@ The editor, the command line and MCP check every change against the rights of th
 the server's routes: a change of a page needs *Edit pages*, a change of the project data *Edit project data*. Five
 rights per function guard the commands of their area: *Edit the library* (`edit_library`: symbols, macros, schemes,
 title blocks), *Edit parts* (`edit_parts`), *Generate* (`generate`: report definitions, generated pages), *Release*
-(`release`: protection, revision marking) and *Export* (`export`). Viewers and reviewers have *Export*, editors all but
+(`release`: protection, revision marking, page locks, approval workflow) and *Export* (`export`). Viewers and reviewers have *Export*, editors all but
 *Release*, project managers and administrators all. A refused change leaves the project as it was and says which right
 is missing (error kind `refused`). A project opened from a file keeps every right; the command line and MCP take the
 rights of a role with `--as-role viewer` (it never adds rights).

@@ -126,7 +126,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "set_title_block" | "title_block_from_dxf" | "rename_title_block" | "delete_title_block" | "set_default_title_block" => EditLibrary,
         "select_part" | "apply_cable_part" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "replace_part" | "replace_device_part" | "remove_device_part" | "assign_part" => EditParts,
         "generate_meter_cabinet" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
-        "set_revision_marking" | "edit_revision" | "delete_revision" | openecraft_core::model::protection::SET_PROTECTION => Release,
+        "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
         "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
         "import_parts" | "import_photometry" => EditParts,
         "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,

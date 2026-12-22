@@ -345,7 +345,7 @@ El editor, la línea de comandos y MCP comprueban cada cambio frente a los derec
 abierto, no solo las rutas del servidor: un cambio de una página necesita *Editar páginas*, un cambio de los datos del
 proyecto *Editar datos del proyecto*. Cinco derechos por función protegen los comandos de su área: *Editar la
 biblioteca* (`edit_library`: símbolos, macros, esquemas, cajetines), *Editar artículos* (`edit_parts`), *Generar*
-(`generate`: definiciones de informes, páginas generadas), *Liberar* (`release`: protección, marcado de revisiones) y
+(`generate`: definiciones de informes, páginas generadas), *Liberar* (`release`: protección, marcado de revisiones, bloqueo de páginas, flujo de aprobación) y
 *Exportación* (`export`). Los lectores y los revisores tienen *Exportación*, los editores todos salvo *Liberar*, los
 jefes de proyecto y los administradores todos. Un cambio rechazado deja el proyecto como estaba y nombra el derecho
 que falta (tipo de error `refused`). Un proyecto abierto desde un archivo conserva todos los derechos; la línea de
