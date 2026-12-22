@@ -1375,6 +1375,7 @@ Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
 Not redone: {} changed {} since the undo	Niet opnieuw uitgevoerd: {} heeft {} sinds het ongedaan maken gewijzigd
+Not undone: the project no longer holds what this step left	Niet ongedaan gemaakt: het project bevat niet meer wat deze stap achterliet
 Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten

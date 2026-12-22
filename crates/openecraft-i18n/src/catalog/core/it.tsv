@@ -1374,6 +1374,7 @@ Not in the single-line diagram	Non nello schema unifilare
 Not of the form the reader takes: {}	Non ha la forma che il lettore accetta: {}
 Not reached	Non raggiunto
 Not redone: {} changed {} since the undo	Non ripristinato: {} ha modificato {} dopo l'annullamento
+Not undone: the project no longer holds what this step left	Non annullato: il progetto non contiene più ciò che questo passo ha lasciato
 Not undone: {} changed {} since this step	Non annullato: {} ha modificato {} dopo questo passo
 Nothing required	Nulla di richiesto
 Number of NC contacts	Numero di contatti NC

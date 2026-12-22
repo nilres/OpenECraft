@@ -1695,6 +1695,7 @@ Not in the single-line diagram	Nicht im Übersichtsschaltplan	Absent du schéma 
 Not of the form the reader takes: {}	Nicht in der Form, die der Leser annimmt: {}	Pas de la forme que le lecteur accepte : {}	No tiene la forma que acepta el lector: {}
 Not reached	Nicht erreicht	Non atteint	No alcanzado
 Not redone: {} changed {} since the undo	Nicht wiederhergestellt: {} hat seit dem Rückgängigmachen {} geändert	Non rétabli : {} a modifié {} depuis l’annulation	No rehecho: {} cambió {} desde que se deshizo
+Not undone: the project no longer holds what this step left	Nicht rückgängig gemacht: das Projekt enthält nicht mehr, was dieser Schritt hinterlassen hat	Non annulé : le projet ne contient plus ce que cette étape a laissé	No deshecho: el proyecto ya no contiene lo que dejó este paso
 Not undone: {} changed {} since this step	Nicht rückgängig gemacht: {} hat seit diesem Schritt {} geändert	Non annulé : {} a modifié {} depuis cette étape	No deshecho: {} cambió {} desde este paso
 Nothing required	Nichts gefordert	Rien de requis	Nada requerido
 Nothing to show in this model view	Diese Modellansicht zeigt nichts	Rien à afficher dans cette vue du modèle	Esta vista del modelo no muestra nada
