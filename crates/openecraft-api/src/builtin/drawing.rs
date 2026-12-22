@@ -1547,7 +1547,7 @@ fn define_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
             Some(serde_json::from_value(items).map_err(|e| e.to_string())?)
         }
     };
-    let change = symbol_inputs::Definition { inputs, pins: conditions("pins")?, graphics: conditions("graphics")? };
+    let change = symbol_inputs::Definition { inputs, rename: None, pins: conditions("pins")?, graphics: conditions("graphics")? };
     symbol_inputs::define_symbol_inputs(prj, key, &change)?;
     let u = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown user symbol: {}", key)))?;
     let pins: Vec<Value> = u.pins.iter().enumerate().map(|(i, x)| json!({ "index": i, "pin": x.label, "when": x.when })).collect();

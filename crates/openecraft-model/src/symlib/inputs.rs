@@ -232,30 +232,36 @@ pub fn is_conditional(u: &UserSymbol) -> bool {
     u.pins.iter().any(|pin| !pin.when.is_empty()) || u.prims.iter().any(|prim| matches!(prim, Prim::When { .. }))
 }
 
+/// Which connection points and which graphics of `u` are there with `values`.
+pub fn shown(u: &UserSymbol, values: &Values) -> (Vec<bool>, Vec<bool>) {
+    // Elements often share a condition: each is decided once.
+    let mut decided: BTreeMap<&str, bool> = BTreeMap::new();
+    let mut holds = |when| *decided.entry(when).or_insert_with(|| holds(&u.inputs, when, values).unwrap_or(true));
+    let pins = u.pins.iter().map(|pin| pin.when.is_empty() || holds(&pin.when)).collect();
+    let prims = u.prims.iter().map(|mut prim| {
+        let mut there = true;
+        while let Prim::When { when, draw } = prim {
+            there &= holds(when);
+            prim = draw;
+        }
+        there
+    });
+    let prims = prims.collect();
+    (pins, prims)
+}
+
 /// The symbol `u` draws with `values`: the elements whose condition holds, without conditions,
 /// and the connection points it has, as their places in `u`.
 pub fn resolve<'a>(u: &'a UserSymbol, values: &Values) -> (Cow<'a, UserSymbol>, Vec<usize>) {
     if !is_conditional(u) {
         return (Cow::Borrowed(u), (0..u.pins.len()).collect());
     }
-    // Elements often share a condition: each is decided once.
-    let mut decided: BTreeMap<&str, bool> = BTreeMap::new();
-    let mut shows = |when: &'a str| when.is_empty() || *decided.entry(when).or_insert_with(|| holds(&u.inputs, when, values).unwrap_or(true));
-    let pins: Vec<usize> = (0..u.pins.len()).filter(|&i| shows(&u.pins[i].when)).collect();
+    let (pins, prims) = shown(u, values);
+    let pins: Vec<usize> = (0..u.pins.len()).filter(|&i| pins[i]).collect();
     let mut places = vec![None; u.pins.len()];
     pins.iter().enumerate().for_each(|(new, &old)| places[old] = Some(new));
     let at = |old: usize| places.get(old).copied().flatten();
-    let mut prims = Vec::new();
-    for mut prim in &u.prims {
-        let mut shown = true;
-        while let Prim::When { when, draw } = prim {
-            shown &= shows(when);
-            prim = draw;
-        }
-        if shown {
-            prims.extend(moved_fields(prim, &at));
-        }
-    }
+    let prims = u.prims.iter().zip(prims).filter(|(_, there)| *there).filter_map(|(prim, _)| moved_fields(prim.plain(), &at)).collect();
     let keyed = |i: &usize| at(*i);
     let out = UserSymbol {
         key: u.key.clone(),

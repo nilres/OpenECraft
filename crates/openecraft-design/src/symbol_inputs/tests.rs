@@ -131,6 +131,20 @@ fn a_changed_definition_reaches_every_placement() {
 }
 
 #[test]
+fn a_renamed_input_keeps_its_conditions_and_values() {
+    let mut prj = project();
+    set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
+    define_symbol_inputs(&mut prj, "user:socket", &Definition { rename: Some(("usb".into(), "charger".into())), ..Default::default() }).unwrap();
+    let u = &prj.symbols[0];
+    assert_eq!((u.inputs[1].name.as_str(), u.pins[2].when.as_str(), condition(&u.prims[1]).as_str()), ("charger", "not charger", "charger"));
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:socket?charger=true");
+    assert_eq!(prj.pages[0].symbols[0].pins, ["L", "D", "N", "PE"]);
+    for name in ["outlets", "Two words", ""] {
+        assert!(define_symbol_inputs(&mut prj, "user:socket", &Definition { rename: Some(("charger".into(), name.into())), ..Default::default() }).is_err(), "{name}");
+    }
+}
+
+#[test]
 fn a_scaled_and_turned_symbol_keeps_its_wires() {
     let mut prj = project();
     prj.pages[0].wires.clear();

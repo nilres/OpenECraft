@@ -4992,3 +4992,14 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+No value	Kein Wert	Aucune valeur	Sin valor
+Back to the default	Zurück zum Vorgabewert	Revenir à la valeur par défaut	Volver al valor predeterminado
+Inputs ({})	Eingaben ({})	Entrées ({})	Entradas ({})
+Parameters of the symbol, such as the number of outlets; elements can be there on a condition over them	Parameter des Symbols, etwa die Anzahl der Steckplätze; Elemente können unter einer Bedingung darüber da sein	Paramètres du symbole, par exemple le nombre de prises ; des éléments peuvent être présents selon une condition sur ceux-ci	Parámetros del símbolo, por ejemplo el número de tomas; los elementos pueden estar presentes según una condición sobre ellos
+Delete input	Eingabe löschen	Supprimer l'entrée	Eliminar entrada
+Any	Beliebig	Toutes	Cualquiera
+Add input	Eingabe hinzufügen	Ajouter une entrée	Añadir entrada
+The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always	Das Element ist da, solange dies für die Eingaben des Symbols gilt, z. B. usb oder outlets >= 2; leer: immer	L'élément est présent tant que ceci est vrai pour les entrées du symbole, p. ex. usb ou outlets >= 2 ; vide : toujours	El elemento está presente mientras esto se cumple para las entradas del símbolo, p. ej. usb u outlets >= 2; vacío: siempre
+Always there	Immer da	Toujours présent	Siempre presente
+Different conditions	Verschiedene Bedingungen	Conditions différentes	Condiciones diferentes
+The canvas shows the symbol with these values; what is not there is faint and can still be selected	Die Zeichenfläche zeigt das Symbol mit diesen Werten; was nicht da ist, ist blass und lässt sich weiter auswählen	La zone de dessin montre le symbole avec ces valeurs ; ce qui n'est pas présent est pâle et reste sélectionnable	El lienzo muestra el símbolo con estos valores; lo que no está presente aparece tenue y se puede seleccionar

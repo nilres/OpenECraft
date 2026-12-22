@@ -5,6 +5,7 @@
 
 use crate::geom::P;
 use crate::issue;
+use openecraft_base::format_lang;
 use crate::issue::{Issue, Severity};
 use crate::model::{Project, SymbolInst};
 use crate::netlist::{pin_designation, Netlist, PinRef};
@@ -57,6 +58,8 @@ pub fn set_symbol_inputs(prj: &mut Project, page: usize, id: u64, set: &BTreeMap
 #[derive(Clone, Debug, Default)]
 pub struct Definition {
     pub inputs: Option<Vec<SymbolInput>>,
+    /// The input of the first name gets the second, also in the conditions and for the placed symbols.
+    pub rename: Option<(String, String)>,
     /// Conditions of connection points by their place in the symbol; empty: always there.
     pub pins: BTreeMap<usize, String>,
     /// Conditions of graphics by their place in the symbol; empty: always there.
@@ -72,6 +75,18 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
     if let Some(inputs) = &change.inputs {
         new.inputs.clone_from(inputs);
     }
+    if let Some((from, to)) = &change.rename {
+        new.inputs.iter_mut().find(|i| i.name == *from).ok_or_else(|| tr_fmt!("{} is no input of the symbol", from))?.name.clone_from(to);
+        for pin in &mut new.pins {
+            pin.when = format_lang::renamed(&pin.when, from, to);
+        }
+        for mut prim in &mut new.prims {
+            while let Prim::When { when, draw } = prim {
+                *when = format_lang::renamed(when, from, to);
+                prim = draw;
+            }
+        }
+    }
     for (&i, when) in &change.pins {
         new.pins.get_mut(i).ok_or_else(|| tr_fmt!("Connection point index {} is out of range", i))?.when = when.trim().to_string();
     }
@@ -86,7 +101,18 @@ pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -
     if let Some(problem) = inputs::problems(&new).into_iter().find(|p| !had.contains(p)) {
         return Err(problem);
     }
-    let placed = prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().filter(|s| s.library_key() == key).map(move |s| (page, s.id, s.sym.clone()))).collect();
+    // Placed symbols keep the values of the inputs there are.
+    let kept = |sym: &str| {
+        let mut values = inputs::values_of(sym);
+        if let Some((from, to)) = &change.rename {
+            if let Some(value) = values.remove(from) {
+                values.insert(to.clone(), value);
+            }
+        }
+        values.retain(|name, _| new.inputs.iter().any(|i| i.name == *name));
+        inputs::with_values(sym, &values)
+    };
+    let placed = prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().filter(|s| s.library_key() == key).map(move |s| (page, s.id, &s.sym))).map(|(page, id, sym)| (page, id, kept(sym))).collect();
     redraw(prj, placed, &old, new)
 }
 
