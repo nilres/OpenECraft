@@ -472,17 +472,20 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
         }
     }
     let mut obsolete = Vec::new();
+    let mut moved = false;
     for number in &numbers {
         let stem = format!("{PARTS}/{}", part_file::stem(number));
         for (rel, picture) in [(format!("{stem}.json"), false), (format!("{stem}{PICTURE}"), true), (format!("{stem}{MODEL}"), true)] {
             // A file of its own beside the entry of a variant nobody changed (a merge) is not known to be old.
             let other = !picture && !touched.contains(number);
             if !planned.files.contains_key(&rel) && !other && !(picture && synced.skipped.contains(number)) && fs.is_file(&dir.join(&rel)) {
+                moved |= synced.homes.contains_key(number);
                 obsolete.push(rel);
             }
         }
     }
-    if !obsolete.is_empty() {
+    // A part that goes into another file is removed from its old one once that file reads back as written.
+    if moved {
         if let Some((rel, _)) = planned.files.iter().find(|(rel, content)| !same(fs, &dir.join(rel), content)) {
             return Err(tr_fmt!("{} did not come back as it was written: nothing was removed", rel));
         }

@@ -3085,6 +3085,7 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
 Yes / no	Kyllä / ei
 Zener diode	Zener-diodi
+a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
 above	ylhäällä
 accepted	hyväksytty
 added	lisätty
@@ -3204,15 +3205,18 @@ the file belongs to no part (a part file of the same name, or the folder of its 
 the file cannot be read: {}	tiedostoa ei voi lukea: {}
 the file holds a part but has the name of the 3D model of the part beside it	tiedosto sisältää osan, mutta sen nimi on vieressä olevan osan 3D-mallin nimi
 the file holds no part	tiedosto ei sisällä osaa
+the file holds the variant ID {} twice	tiedostossa on varianttitunnus {} kahdesti
 the file is no 3D model: {}	tiedosto ei ole 3D-malli: {}
 the file is not written as a project writes it (one property per line)	tiedostoa ei ole kirjoitettu projektin käyttämässä muodossa (yksi ominaisuus riviä kohden)
 the file of the part '{}' is {}	osan '{}' tiedosto on {}
 the file of the part '{}' would have the name of a 3D model ({})	osan '{}' tiedostolla olisi 3D-mallin nimi ({})
 the file {} of the part '{}' is not in its folder {} of the parts folder	osan '{1}' tiedosto {0} ei ole omassa kansiossaan {2} osakansiossa
+the part '{}' cannot be written	osaa '{}' ei voi kirjoittaa
 the part file names a file of the folder: the files of a part are found by its folder	osatiedosto mainitsee kansion tiedoston: osan tiedostot löytyvät sen kansion perusteella
 the parts '{}' and '{}' would have the same file {}	osilla '{}' ja '{}' olisi sama tiedosto {}
 the picture of the part '{}' is no base64	osan '{}' kuva ei ole base64-muodossa
 the picture or the 3D model is in the part file: it belongs in a file beside it	kuva tai 3D-malli on osatiedoston sisällä: sen kuuluu olla erillisessä tiedostossa sen vieressä
+the variant {} of the file cannot be read: {}	tiedoston varianttia {} ei voi lukea: {}
 through cable passages into the neighbouring enclosure	kaapelin läpivientiaukkojen kautta viereiseen koteloon
 turquoise	turkoosi
 unlimited	rajoittamaton
@@ -3259,6 +3263,7 @@ yellow	keltainen
 {} device, cable and harness names saved as rows	{} laite-, kaapeli- ja johtosarjanimeä tallennettu riveinä
 {} devices or cables have the tag of a device or cable in another structure and were left without a tag	{} laitteella tai kaapelilla on toisessa rakenteessa olevan laitteen tai kaapelin tunnus, ja ne jäivät ilman tunnusta
 {} devices were linked to their parts	{} laitetta linkitettiin osiinsa
+{} did not come back as it was written: nothing was removed	{} ei palautunut sellaisena kuin se kirjoitettiin: mitään ei poistettu
 {} differences taken over	{} eroa otettu käyttöön
 {} does not fit {}: choose a part of its kind	{} ei sovi kohteeseen {}: valitse sen lajia vastaava osa
 {} does not lead to a set of objects	{} ei johda kohdejoukkoon
@@ -3370,6 +3375,7 @@ yellow	keltainen
 {} is not on the same level as {}	{} ei ole samalla tasolla kuin {}
 {} is not part of a date pattern	{} ei kuulu päivämäärämalliin
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
+{} is not written: it holds variants or a newer format that cannot be read ({})	tiedostoa {} ei kirjoiteta: siinä on variantteja tai uudempi muoto, jota ei voi lukea ({})
 {} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} on kiinnitetty projektin revisioon: irrota se ensin (pin_library_revision ja unpin)
 {} is placed at the missing node {}	{} on sijoitettu puuttuvaan solmuun {}
@@ -3765,9 +3771,3 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
-the variant {} of the file cannot be read: {}	tiedoston varianttia {} ei voi lukea: {}
-the file holds the variant ID {} twice	tiedostossa on varianttitunnus {} kahdesti
-{} is not written: it holds variants or a newer format that cannot be read ({})	tiedostoa {} ei kirjoiteta: siinä on variantteja tai uudempi muoto, jota ei voi lukea ({})
-{} did not come back as it was written: nothing was removed	{} ei palautunut sellaisena kuin se kirjoitettiin: mitään ei poistettu
-the part '{}' cannot be written	osaa '{}' ei voi kirjoittaa

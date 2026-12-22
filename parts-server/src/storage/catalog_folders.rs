@@ -717,7 +717,8 @@ fn copy_into(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
                     return Err(format!("parts {other} and {} take the same file {folder}/{rel}", p.number));
                 }
                 let base = p.is_variant().then(|| format!("{PARTS}/{}.json", part_file::stem(&p.variant_of)));
-                match base.iter().chain([&rel]).find_map(|rel| parts_folder::read_part(FS, &path, rel, &p.number, "")) {
+                let back = base.iter().chain([&rel]).find_map(|rel| parts_folder::read_part(FS, &path, rel, &p.number, ""));
+                match back {
                     Some(back) if back == *p => {}
                     Some(_) => return Err(format!("part {} reads back different from its file {folder}/{rel}", p.number)),
                     None => return Err(format!("part {} cannot be read back from {folder}/{rel}", p.number)),

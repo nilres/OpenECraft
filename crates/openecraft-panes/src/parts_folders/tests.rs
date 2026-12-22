@@ -299,7 +299,7 @@ fn a_save_reads_and_writes_only_the_parts_that_changed() {
     db.get_mut("ACME.K07").unwrap().description = "Changed".into();
     db.retain(|p| p.number != "ACME.K08");
     parts.writer(&db).unwrap().run(&db).unwrap();
-    assert_eq!(memory.reads() - reads, 2, "the part file of K07, read for the edit and to compare on writing");
+    assert_eq!(memory.reads() - reads, 4, "the part files of K07 and K08, read for the edit, for the variants they may hold and to compare on writing");
     assert!(!fs.exists(&dir.join("parts/ACME/K08.json")));
     let written: Vec<&str> = db.numbers().filter(|n| stamp(&n[5..]) != before[*n]).collect();
     assert_eq!(written, ["ACME.K07"]);
