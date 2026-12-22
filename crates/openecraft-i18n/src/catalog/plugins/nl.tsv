@@ -471,6 +471,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor op die pagina vangt (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, de rastergrootte van de gebruiker geldt
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Grijppunt van het apparaat: start (linker- of bovenrand), center (standaard) of end (rechter- of onderrand)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Draagt de programma's van een behuizing als opdracht over aan de productie: manifest en programma's van alle vlakken en koperrails
 Has a divider between power and signal cables	Heeft een scheidingsschot tussen vermogens- en signaalkabels
 Height above the floor in metres	Hoogte boven de vloer in meter
@@ -655,6 +656,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Toont de bibliotheekitems van het project met soort, sleutel, ID en inhoudshash; de hash verandert bij elke wijziging van het item, ook bij een nieuwe naam als het item zijn naam bevat
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Toont de regels van de projectteksten zonder vertaling, per doeltaal, met de plaatsen waar ze staan
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Toont de montagepunten van de rails van een kast en de grijppunten van de apparaten met hun plaats op het vlak, en het paar waarmee elk apparaat is gemonteerd
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Toont de nummeringsschema's van de bibliotheekitems: soort, segmenten en de niveaus van de boom
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the page types: the built-in ones and those of the project, with their flags	Toont de paginatypes: de ingebouwde en die van het project, met hun kenmerken
@@ -750,7 +752,9 @@ Motions of the simulation	Bewegingen van de simulatie
 Mounting height above the floor in mm (default: that of the part)	Montagehoogte boven de vloer in mm (standaard: die van het artikel)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevlak: de naam of het nummer in de kast (1 is het eerste)
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Montagepunt van de rail: line (overal, standaard), start (linker- of bovenuiteinde), center of end (rechter- of onderuiteinde)
 Mounting size must contain a positive width and height	De montagegrootte moet een positieve breedte en hoogte bevatten
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Monteert een apparaat op een rail met een puntenpaar: het grijppunt komt op het montagepunt van de rail (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Verplaatst een kolom van een markeringsschema vóór een andere kolom; de geëxporteerde markering volgt deze volgorde
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Verplaatst een steunpunt van de route van een draad, kabel of buis; de routering meldt een fout waar de route er niet doorheen kan
 Moves a core of a cable before another core; wires keep their cores	Verplaatst een ader van een kabel vóór een andere ader; draden behouden hun aders
@@ -1017,6 +1021,7 @@ Pin designation	Aanduiding van de pin
 Pin designation to put it before; without it: at the end	Aanduiding van de pin waarvóór hij komt; zonder: aan het einde
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Zet een bibliotheekelement vast op de revisie van het project: een bibliotheeksynchronisatie toont het als vastgezet en vervangt of verwijdert het niet, ook als de bron nieuwer is, totdat het wordt losgemaakt
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Zet een bibliotheekitem vast aan een norm van de lijst van zijn soort, zodat de sleutel daaruit wordt opgelost, wat er ook voor staat
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Plaats van het grijppunt op de lijn in mm vanaf het begin van de rail; standaard de plaats het dichtst bij het apparaat
 Placed by hand: X offset of its first contact from the insertion point in mm	Handmatig geplaatst: X-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Handmatig geplaatst: Y-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Waarden van tijdelijke aanduidingen KEY=waarde; KEY2=waarde (mag {OPTION} gebruiken)
@@ -1112,6 +1117,7 @@ Quantity per end (default 1)	Aantal per einde (standaard 1)
 R/X ratio of the supply impedance	R/X-verhouding van de netimpedantie
 Rack number	Racknummer
 Rail id (action rail)	Rail-id (actie rail)
+Rail id; the nearest rail on the face of the device by default	ID van de rail; standaard de dichtstbijzijnde rail op het vlak van het apparaat
 Rapid traverse, mm/min	IJlgang, mm/min
 Rated current of the supply in A (0: not limited)	Nominale stroom van de voeding in A (0: onbeperkt)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Nominaal vermogen van de voedende transformator in kVA (0: geen, de kortsluitstromen zijn opgegeven)

@@ -47,7 +47,7 @@ pub fn mounted_items(e:&Enclosure,ids:&[u64])->Vec<u64> {
 pub fn remove_items(e:&mut Enclosure,ids:&[u64])->usize {
     let old=e.items.len();e.items.retain(|i|!ids.contains(&i.id));
     for item in &mut e.items {
-        if ids.contains(&item.mounted_on) {item.mounted_on=0;item.mounting_explicit=true;item.seated_on_rail=false;}
+        if ids.contains(&item.mounted_on) {item.mounted_on=0;item.mounting_explicit=true;item.seated_on_rail=false;item.pair=Default::default();}
     }
     old-e.items.len()
 }
@@ -65,6 +65,11 @@ pub fn carry_mounts(e:&mut Enclosure,before:&[PanelItem],explicit:&[u64]) {
         for child in e.items.iter_mut().filter(|i|parents.get(&i.id)==Some(&id) && !explicit.contains(&i.id)) {
             child.x+=delta[0];child.y+=delta[1];child.z+=delta[2];queue.push_back(child.id);
         }
+    }
+    // An item moved along its rail leaves its mounting point.
+    for id in &explicit {
+        let Some(at)=e.items.iter().position(|i|i.id==*id && !i.pair.is_empty()) else {continue;};
+        let mut item=e.items[at].clone();super::pairs::drop_broken(e,&mut item);e.items[at]=item;
     }
     super::capture_anchors(e,&seen.into_iter().collect::<Vec<_>>());
 }

@@ -726,6 +726,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori kohdistaa sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, käyttäjän ruudukon koko on voimassa
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Laitteen tartuntapiste: start (vasen tai yläreuna), center (oletus) tai end (oikea tai alareuna)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Luovuttaa kotelon ohjelmat tuotantoon työnä: kaikkien sen pintojen ja kuparikiskojen manifesti ja ohjelmat
 Harness data for machines and tools, 3D topology, protections, fixings and end treatment	Johtosarjatiedot koneille ja työkaluille, 3D-topologia, suojaukset, kiinnitykset ja päätekäsittelyt
 Harness interface for machines and tools: connectors with end treatment, wires with lengths and cut lengths, 3D topology, protections, fixings and parts (JSON format openecraft.harness)	Johtosarjarajapinta koneille ja työkaluille: liittimet päätekäsittelyineen, johtimet pituuksineen ja katkaisupituuksineen, 3D-topologia, suojaukset, kiinnitykset ja osat (JSON-muoto openecraft.harness)
@@ -853,7 +854,6 @@ Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid form: {}	Virheellinen lomake: {}
 Invalid frame artwork: {}	Virheellinen piirustuskehyksen grafiikka: {}
 Invalid local wire route query	Virheellinen paikallisen johdinreitin kysely
-Invalid mounting parent	Virheellinen ylempi asennuskohde
 Invalid path area: {}	Virheellinen virtatiealue: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
 Invalid report definition: {}	Virheellinen raporttimääritys: {}
@@ -1032,6 +1032,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the line types of the project: the built-in ones and those of its line-type table	Luettelee projektin viivatyypit: sisäänrakennetut ja viivatyyppitaulukon viivatyypit
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Luettelee projektin tekstien rivit, joilla ei ole käännöstä, kullekin kohdekielelle käyttöpaikkoineen
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Luettelee kaappien asennustasot pintoineen, levyineen ja välitappeineen
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Luettelee kotelon kiskojen asennuspisteet ja laitteiden tartuntapisteet paikkoineen pinnalla sekä parin, jolla kukin laite on asennettu
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Luettelee kirjaston nimikkeiden numerointikaaviot: laji, segmentit ja puun tasot
 Lists the page sections in tree order; the page names start with the section number	Luettelee sivuosioita puujärjestyksessä; sivujen nimet alkavat osion numerolla
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
@@ -1173,10 +1174,12 @@ Mounting origin must contain finite x, y and z coordinates	Asennuksen origon on 
 Mounting parent item id; 0 detaches without moving the item	Ylemmän asennuskohteen ID; 0 irrottaa kohteen siirtämättä sitä
 Mounting plane: its name or its number in the cabinet (1 is the first)	Asennustaso: sen nimi tai numero kaapissa (1 on ensimmäinen)
 Mounting plate size as width and height; empty object restores the centred plate	Asennuslevyn koko leveytenä ja korkeutena; tyhjä objekti palauttaa keskitetyn levyn
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Kiskon asennuspiste: line (mikä tahansa kohta, oletus), start (vasen tai yläpää), center tai end (oikea tai alapää)
 Mounting rail runs vertically	Asennuskisko kulkee pystysuunnassa
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
 Mounting system: part number of its rail or mounting base, whose accessories are the hooks, clamps and ballast (empty: generic)	Asennusjärjestelmä: sen kiskon tai asennusjalan osanumero, jonka tarvikkeita ovat koukut, kiinnikkeet ja painot (tyhjä: yleinen)
 Mounting-face origin as x, y and z; empty object restores the default	Asennuspinnan origo x-, y- ja z-arvoina; tyhjä objekti palauttaa oletuksen
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Asentaa laitteen kiskoon pisteparilla: sen tartuntapiste tulee kiskon asennuspisteen kohdalle (list_mounting_points)
 Mounts a device or a 19-inch part on the rails of a rack, at a rack unit (counted from the bottom) or in the highest free units	Asentaa laitteen tai 19 tuuman osan räkin kiskoille annettuun korkeusyksikköön (alhaalta laskettuna) tai ylimpiin vapaisiin yksiköihin
 Mounts a device or a part on a wall, the ceiling or the floor of a room: on a rail there, directly on the wall when its part is made for wall mounting, on the floor when it stands on it	Asentaa laitteen tai osan huoneen seinälle, kattoon tai lattialle: siellä olevalle kiskolle, suoraan seinälle jos osa on tarkoitettu seinäasennukseen tai lattialle jos se seisoo sillä
 Moves a PV array, changes its modules, their number and orientation, its mounting or mounting system, renames or removes it	Siirtää aurinkopaneelikenttää, muuttaa sen moduuleja, niiden määrää ja suuntausta, kiinnitystä tai asennusjärjestelmää, nimeää sen uudelleen tai poistaa sen
@@ -1600,6 +1603,7 @@ Pin designation to put it before; without it: at the end	Sen nastan nimitys, jon
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Kiinnittää kirjastokohteen projektin revisioon: kirjaston synkronointi luettelee sen kiinnitettynä eikä korvaa tai poista sitä, vaikka lähde olisi uudempi, ennen kuin se irrotetaan
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Kiinnittää kirjaston kohteen lajinsa listan standardiin, jotta sen avain löytyy sieltä riippumatta siitä, mitä edellä on
 Pitch of the slopes in degrees	Katon kaltevuus asteina
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Tartuntapisteen paikka viivalla millimetreinä kiskon alusta; oletuksena laitetta lähin paikka
 Placed but not drawn	Sijoitettu, mutta ei piirretty
 Placed by hand: X offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen X-siirtymä lisäyspisteestä mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen Y-siirtymä lisäyspisteestä mm
@@ -1735,6 +1739,7 @@ R/X ratio of the supply impedance	Syöttöimpedanssin R/X-suhde
 Rack (location, e.g. +RACK1)	Räkki (sijainti, esim. +RACK1)
 Rack number	Telineen numero
 Rail id (action rail)	Kiskon tunniste (toiminto rail)
+Rail id; the nearest rail on the face of the device by default	Kiskon tunniste; oletuksena lähin kisko laitteen pinnalla
 Rapid traverse, mm/min	Pikaliike, mm/min
 Rated conditional short-circuit current Icc in kA	Ehdollinen nimellisoikosulkuvirta Icc (kA)
 Rated current of the assembly InA in A (0: not declared)	Keskusyhdistelmän nimellisvirta InA ampeereina (0: ei ilmoitettu)

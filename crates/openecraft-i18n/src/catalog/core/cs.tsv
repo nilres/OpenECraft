@@ -1403,7 +1403,9 @@ One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, pote
 One-way flow control valve	Jednosměrný škrticí ventil
 Only a luminaire on the ceiling hangs below it	Pouze svítidlo na stropě může viset pod ním
 Only a luminaire on the ceiling is moved on the floor plan	Pouze svítidlo na stropě se přesouvá v půdorysu
+Only a place on the line of the rail takes an offset	Odsazení má pouze místo na přímce lišty
 Only another enclosure can be bayed there	Připojit se tam dá jen jiná skříň
+Only devices are mounted on a rail	Na lištu se montují pouze přístroje
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
 Only symbols of the symbol library can be scaled	Měnit měřítko lze jen u symbolů z knihovny symbolů
 Only {}	Jen {}
@@ -2262,6 +2264,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Svítidlo může viset 0 až
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The maintenance factor is above 0 and at most 1	Udržovací činitel je nad 0 a nanejvýš 1
 The median illuminance outside is 0 or above	Medián venkovní osvětlenosti je 0 nebo vyšší
+The middle of the device would not be on the rail	Střed přístroje by neležel na liště
 The middle of the furniture has to lie in the floor plan of {}	Střed nábytku musí ležet v půdorysu místnosti {}
 The middle of the task area has to lie in the floor plan of {}	Střed oblasti zrakového úkolu musí ležet v půdorysu místnosti {}
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
@@ -2334,6 +2337,7 @@ The workbook has no sheet	Sešit nemá žádný list
 The working plane has to lie between the floor and the ceiling at {} mm	Pracovní rovina musí ležet mezi podlahou a stropem ve výšce {} mm
 The year of weather does not hold the 8760 hours of a year	Meteorologický rok neobsahuje 8760 hodin roku
 There is no element at place {}	Na pozici {} není žádný prvek
+There is no mounting rail on the face of the device	Na ploše přístroje není žádná montážní lišta
 Thermal overload relay	Tepelné nadproudové relé
 Thermal overload relay 1-pole	Tepelné nadproudové relé 1pólové
 Thermal overload relay 2-pole	Tepelné nadproudové relé 2pólové
@@ -2455,10 +2459,12 @@ Unknown cable {}	Neznámý kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Neznámý rozsah kopie {}: zadejte full, without_reports, header nebo interactive
 Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
+Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown job {}	Neznámá zakázka {}
 Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
+Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}

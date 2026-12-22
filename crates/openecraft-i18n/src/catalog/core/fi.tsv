@@ -1682,7 +1682,9 @@ One schematic page, the potentials of IEC 60204-1	Yksi piirikaaviosivu, IEC 6020
 One-way flow control valve	Yksisuuntainen virtauksensäätöventtiili
 Only a luminaire on the ceiling hangs below it	Vain katon valaisin riippuu sen alla
 Only a luminaire on the ceiling is moved on the floor plan	Vain katon valaisinta siirretään pohjapiirroksessa
+Only a place on the line of the rail takes an offset	Vain paikalla kiskon viivalla on etäisyys
 Only another enclosure can be bayed there	Siihen voidaan liittää vain toinen kotelo
+Only devices are mounted on a rail	Kiskoon asennetaan vain laitteita
 Only revisions that are not released can be submitted	Vain vapauttamattomia revisioita voi lähettää
 Only symbols of the symbol library can be scaled	Vain symbolikirjaston symboleja voi skaalata
 Only the command {} changes what is protected	Vain komento {} muuttaa suojattua sisältöä
@@ -2708,6 +2710,7 @@ The maintenance factor is above 0 and at most 1	Huoltokerroin on yli 0 ja enint�
 The median illuminance outside is 0 or above	Ulkoinen mediaanivalaistusvoimakkuus on 0 tai suurempi
 The meter cabinet has no connection point zone (APZ) ({})	Mittarikeskuksessa ei ole liitäntäpistealuetta (APZ) ({})
 The meter cabinet has no field for control devices ({})	Mittarikeskuksessa ei ole kenttää ohjauslaitteille ({})
+The middle of the device would not be on the rail	Laitteen keskikohta ei olisi kiskolla
 The middle of the furniture has to lie in the floor plan of {}	Kalusteen keskikohdan on oltava tilan {} pohjapiirroksessa
 The middle of the task area has to lie in the floor plan of {}	Tehtäväalueen keskikohdan on oltava tilan {} pohjapiirroksessa
 The name of a replacement table must not be empty or start or end with a blank	Korvaustaulukon nimi ei saa olla tyhjä eikä alkaa tai päättyä välilyöntiin
@@ -2815,6 +2818,7 @@ The year of weather does not hold the 8760 hours of a year	Säävuodessa ei ole 
 There is no device box at this point: give the device tag	Tässä pisteessä ei ole laitelaatikkoa: anna laitetunnus
 There is no element at place {}	Kohdassa {} ei ole elementtiä
 There is no free place for another connection point on the outline of this box	Tämän laatikon kehällä ei ole vapaata tilaa uudelle liitäntäpisteelle
+There is no mounting rail on the face of the device	Laitteen pinnalla ei ole asennuskiskoa
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen
 Thermal overload relay 2-pole	Terminen ylikuormarele, 2-napainen
@@ -2950,10 +2954,12 @@ Unknown field {} in the format	Tuntematon kenttä {} muotoilussa
 Unknown flag {} of a regular expression (use i, m, s or x)	Tuntematon säännöllisen lausekkeen valitsin {} (käytä i, m, s tai x)
 Unknown function {}	Tuntematon funktio {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
+Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown job {}	Tuntematon työ {}
 Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
+Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw

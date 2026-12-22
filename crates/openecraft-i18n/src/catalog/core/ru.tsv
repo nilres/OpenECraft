@@ -1403,7 +1403,9 @@ One schematic page, the potentials of IEC 60204-1	Один лист схемы, 
 One-way flow control valve	Дроссель с обратным клапаном
 Only a luminaire on the ceiling hangs below it	Ниже потолка подвешивается только светильник на потолке
 Only a luminaire on the ceiling is moved on the floor plan	По плану этажа перемещается только светильник на потолке
+Only a place on the line of the rail takes an offset	Смещение задаётся только для места на линии рейки
 Only another enclosure can be bayed there	Туда можно пристроить только другой шкаф
+Only devices are mounted on a rail	На рейку монтируются только устройства
 Only revisions that are not released can be submitted	Отправить можно только невыпущенные ревизии
 Only symbols of the symbol library can be scaled	Масштабировать можно только символы из библиотеки символов
 Only {}	Только {}
@@ -2261,6 +2263,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Светильник мож�
 The macro box has no items left	В рамке макроса не осталось элементов
 The maintenance factor is above 0 and at most 1	Коэффициент эксплуатации больше 0 и не более 1
 The median illuminance outside is 0 or above	Медианная освещённость снаружи равна 0 или больше
+The middle of the device would not be on the rail	Середина устройства оказалась бы вне рейки
 The middle of the furniture has to lie in the floor plan of {}	Середина мебели должна лежать в плане {}
 The middle of the task area has to lie in the floor plan of {}	Середина рабочей зоны должна лежать в плане {}
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
@@ -2333,6 +2336,7 @@ The workbook has no sheet	В книге нет листа
 The working plane has to lie between the floor and the ceiling at {} mm	Рабочая плоскость должна лежать между полом и потолком на {} mm
 The year of weather does not hold the 8760 hours of a year	Год погоды не содержит 8760 часов года
 There is no element at place {}	На позиции {} нет элемента
+There is no mounting rail on the face of the device	На поверхности устройства нет монтажной рейки
 Thermal overload relay	Тепловое реле перегрузки
 Thermal overload relay 1-pole	Тепловое реле перегрузки 1-полюсное
 Thermal overload relay 2-pole	Тепловое реле перегрузки 2-полюсное
@@ -2454,10 +2458,12 @@ Unknown cable {}	Неизвестный кабель {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Неизвестный объём копирования {}: укажите full, without_reports, header или interactive
 Unknown function {}	Неизвестная функция {}
 Unknown function {} in the formula	Неизвестная функция {} в формуле
+Unknown handle: {}	Неизвестная точка захвата: {}
 Unknown job {}	Неизвестное задание {}
 Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown macro	Неизвестный макрос
+Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
 Unknown representation type: {}	Неизвестный тип представления: {}

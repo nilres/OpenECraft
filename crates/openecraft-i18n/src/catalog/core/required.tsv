@@ -1742,7 +1742,9 @@ One schematic page, the potentials of IEC 60204-1	Eine Schaltplanseite, die Pote
 One-way flow control valve	Drosselrückschlagventil	Réducteur de débit unidirectionnel	Válvula reguladora de caudal unidireccional
 Only a luminaire on the ceiling hangs below it	Nur eine Leuchte an der Decke kann abgehängt werden	Seul un luminaire au plafond peut être suspendu	Solo una luminaria en el techo puede suspenderse
 Only a luminaire on the ceiling is moved on the floor plan	Nur eine Leuchte an der Decke wird im Grundriss verschoben	Seul un luminaire au plafond se déplace sur le plan	Solo una luminaria en el techo se mueve en la planta
+Only a place on the line of the rail takes an offset	Nur eine Stelle auf der Linie der Schiene nimmt einen Abstand an	Seule une position sur la ligne du rail accepte un décalage	Solo un lugar en la línea del carril admite un desplazamiento
 Only another enclosure can be bayed there	Dort kann nur ein anderes Gehäuse angereiht werden	Seule une autre enveloppe peut y être juxtaposée	Solo se puede alinear allí otra envolvente
+Only devices are mounted on a rail	Nur Betriebsmittel werden auf einer Schiene montiert	Seuls les appareils se montent sur un rail	Solo los dispositivos se montan en un carril
 Only revisions that are not released can be submitted	Nur nicht freigegebene Revisionen können eingereicht werden	Seules les révisions non diffusées peuvent être soumises	Solo se pueden enviar revisiones no liberadas
 Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothek können skaliert werden	Seuls les symboles de la bibliothèque de symboles peuvent être mis à l'échelle	Solo se pueden escalar los símbolos de la biblioteca de símbolos
 Only the command {} changes what is protected	Nur der Befehl {} ändert, was geschützt ist	Seule la commande {} modifie ce qui est protégé	Solo el comando {} cambia lo que está protegido
@@ -2810,6 +2812,7 @@ The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0
 The median illuminance outside is 0 or above	Der Median der Beleuchtungsstärke im Freien liegt bei 0 oder darüber	La médiane de l'éclairement extérieur est de 0 ou plus	La mediana de la iluminancia exterior es 0 o superior
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
 The meter cabinet has no field for control devices ({})	Der Zählerschrank hat kein Feld für Steuergeräte ({})	L'armoire de comptage n'a pas de champ pour les appareils de commande ({})	El armario de contadores no tiene campo para aparatos de control ({})
+The middle of the device would not be on the rail	Die Mitte des Betriebsmittels läge nicht auf der Schiene	Le milieu de l'appareil ne serait pas sur le rail	El centro del dispositivo no quedaría sobre el carril
 The middle of the furniture has to lie in the floor plan of {}	Die Mitte des Möbelstücks muss im Grundriss von {} liegen	Le centre du meuble doit se trouver dans le plan de {}	El centro del mueble debe estar en la planta de {}
 The middle of the task area has to lie in the floor plan of {}	Die Mitte des Bereichs der Sehaufgabe muss im Grundriss von {} liegen	Le centre de la zone de travail doit se trouver dans le plan de {}	El centro del área de tarea debe estar en la planta de {}
 The name of a replacement table must not be empty or start or end with a blank	Der Name einer Ersetzungstabelle darf nicht leer sein und nicht mit einem Leerzeichen beginnen oder enden	Le nom d'une table de remplacement ne doit pas être vide ni commencer ou finir par un espace	El nombre de una tabla de sustitución no debe estar vacío ni empezar o terminar con un espacio
@@ -2930,6 +2933,7 @@ There is a page template {} already	Es gibt bereits eine Seitenvorlage {}	Il exi
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja
+There is no mounting rail on the face of the device	Auf der Fläche des Betriebsmittels gibt es keine Tragschiene	Il n'y a pas de rail de montage sur la face de l'appareil	No hay ningún carril de montaje en la cara del dispositivo
 Thermal overload relay	Thermisches Überlastrelais	Relais thermique	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Thermisches Überlastrelais 1-polig	Relais thermique 1 pôle	Relé térmico de sobrecarga 1 polo
 Thermal overload relay 2-pole	Thermisches Überlastrelais 2-polig	Relais thermique 2 pôles	Relé térmico de sobrecarga 2 polos
@@ -3069,10 +3073,12 @@ Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} da
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
+Unknown handle: {}	Unbekannter Anfasspunkt: {}	Point d'accroche inconnu : {}	Punto de agarre desconocido: {}
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
 Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
+Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu : {}	Punto de montaje desconocido: {}
 Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw

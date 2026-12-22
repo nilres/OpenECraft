@@ -1404,7 +1404,9 @@ One schematic page, the potentials of IEC 60204-1	Uma página de esquema elétri
 One-way flow control valve	Válvula reguladora de fluxo unidirecional
 Only a luminaire on the ceiling hangs below it	Somente uma luminária no teto fica suspensa abaixo dele
 Only a luminaire on the ceiling is moved on the floor plan	Somente uma luminária no teto é movida na planta baixa
+Only a place on the line of the rail takes an offset	Somente uma posição na linha do trilho aceita um deslocamento
 Only another enclosure can be bayed there	Só outro gabinete pode ser acoplado ali
+Only devices are mounted on a rail	Somente dispositivos são montados em um trilho
 Only revisions that are not released can be submitted	Somente revisões não liberadas podem ser enviadas
 Only symbols of the symbol library can be scaled	Somente símbolos da biblioteca de símbolos podem ser dimensionados
 Only {}	Somente {}
@@ -2263,6 +2265,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A luminária pode ficar susp
 The macro box has no items left	A caixa de macro não tem mais itens
 The maintenance factor is above 0 and at most 1	O fator de manutenção é maior que 0 e no máximo 1
 The median illuminance outside is 0 or above	A iluminância externa mediana é 0 ou maior
+The middle of the device would not be on the rail	O meio do dispositivo não ficaria sobre o trilho
 The middle of the furniture has to lie in the floor plan of {}	O centro da mobília precisa ficar na planta baixa de {}
 The middle of the task area has to lie in the floor plan of {}	O centro da área de tarefa precisa ficar na planta baixa de {}
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
@@ -2335,6 +2338,7 @@ The workbook has no sheet	A pasta de trabalho não tem planilha
 The working plane has to lie between the floor and the ceiling at {} mm	O plano de trabalho precisa ficar entre o piso e o teto, a {} mm
 The year of weather does not hold the 8760 hours of a year	O ano de clima não contém as 8760 horas de um ano
 There is no element at place {}	Não há elemento na posição {}
+There is no mounting rail on the face of the device	Não há trilho de montagem na face do dispositivo
 Thermal overload relay	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Relé de sobrecarga térmico unipolar
 Thermal overload relay 2-pole	Relé de sobrecarga térmico bipolar
@@ -2456,10 +2460,12 @@ Unknown cable {}	Cabo desconhecido {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Escopo de cópia {} desconhecido: informe full, without_reports, header ou interactive
 Unknown function {}	Função desconhecida {}
 Unknown function {} in the formula	Função desconhecida {} na fórmula
+Unknown handle: {}	Ponto de fixação desconhecido: {}
 Unknown job {}	Ordem desconhecida {}
 Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
+Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
 Unknown representation type: {}	Tipo de representação desconhecido: {}

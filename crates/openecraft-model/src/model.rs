@@ -151,7 +151,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
 /// dropped on a save too), an item number of a symbol or function definition of its own
 /// (dropped on a save as well, roadmap 3.7), segment definitions or the hashes of a `refines` link
-/// ([`preplanning::Preplanning::holds_newest`]) or a PLC station is written in it; every other stays in
+/// ([`preplanning::Preplanning::holds_newest`]), a panel item mounted by a pair of points
+/// ([`panel::PanelItem::pair`], dropped on a save too) or a PLC station is written in it; every other stays in
 /// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
@@ -4229,7 +4230,7 @@ impl Project {
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
     /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
-    /// PLC card with address areas, a check scheme with trades or an item number of a symbol or function definition,
+    /// PLC card with address areas, a panel item mounted by a pair of points, a check scheme with trades or an item number of a symbol or function definition,
     /// also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
@@ -4243,7 +4244,10 @@ impl Project {
         let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
-        profile_checks || stations || trades || areas || numbers || planning || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        // 0.1.7 drops the mounting pair of a panel item on a save (roadmap 2.26).
+        let macros = self.standards.libraries.values().flat_map(|l| &l.macros).chain(&self.layout.macros).flat_map(|m| &m.items);
+        let pairs = self.layout.enclosures.iter().flat_map(|e| &e.items).chain(macros).any(|i| !i.pair.is_empty());
+        profile_checks || stations || trades || areas || numbers || planning || pairs || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

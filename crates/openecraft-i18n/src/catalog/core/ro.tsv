@@ -1403,7 +1403,9 @@ One schematic page, the potentials of IEC 60204-1	O pagină de schemă, potenți
 One-way flow control valve	Supapă de reglare a debitului unidirecțională
 Only a luminaire on the ceiling hangs below it	Doar un corp de iluminat de pe tavan poate fi suspendat sub el
 Only a luminaire on the ceiling is moved on the floor plan	Doar un corp de iluminat de pe tavan este mutat pe plan
+Only a place on the line of the rail takes an offset	Numai un loc de pe linia șinei acceptă o distanță
 Only another enclosure can be bayed there	Acolo se poate alătura doar o altă carcasă
+Only devices are mounted on a rail	Numai aparatele se montează pe o șină
 Only revisions that are not released can be submitted	Pot fi trimise doar reviziile care nu sunt aprobate
 Only symbols of the symbol library can be scaled	Doar simbolurile din biblioteca de simboluri pot fi scalate
 Only {}	Doar {}
@@ -2262,6 +2264,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Corpul de iluminat poate fi 
 The macro box has no items left	Caseta macro nu mai are elemente
 The maintenance factor is above 0 and at most 1	Factorul de mentenanță este peste 0 și cel mult 1
 The median illuminance outside is 0 or above	Mediana iluminării exterioare este 0 sau mai mare
+The middle of the device would not be on the rail	Mijlocul aparatului nu ar fi pe șină
 The middle of the furniture has to lie in the floor plan of {}	Mijlocul mobilierului trebuie să se afle în planul lui {}
 The middle of the task area has to lie in the floor plan of {}	Mijlocul zonei de lucru trebuie să se afle în planul lui {}
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
@@ -2334,6 +2337,7 @@ The workbook has no sheet	Registrul de lucru nu are nicio foaie
 The working plane has to lie between the floor and the ceiling at {} mm	Planul util trebuie să se afle între podea și tavan, la {} mm
 The year of weather does not hold the 8760 hours of a year	Anul meteorologic nu conține cele 8760 de ore ale unui an
 There is no element at place {}	Nu există niciun element la poziția {}
+There is no mounting rail on the face of the device	Nu există nicio șină de montaj pe fața aparatului
 Thermal overload relay	Releu termic de suprasarcină
 Thermal overload relay 1-pole	Releu termic de suprasarcină monopolar
 Thermal overload relay 2-pole	Releu termic de suprasarcină bipolar
@@ -2455,10 +2459,12 @@ Unknown cable {}	Cablu necunoscut {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Domeniu de copiere necunoscut {}: indicați full, without_reports, header sau interactive
 Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
+Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown job {}	Comandă de lucru necunoscută {}
 Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
+Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
 Unknown representation type: {}	Tip de reprezentare necunoscut: {}

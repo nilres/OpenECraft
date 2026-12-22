@@ -40,6 +40,7 @@ pub mod floorplan;
 pub mod lightning;
 pub mod modules;
 pub mod order;
+pub mod pairs;
 pub mod planes;
 pub mod plot;
 pub mod points;
@@ -1211,6 +1212,11 @@ pub fn place_accessory(prj: &mut Project, enc: usize, part: &str, face: Face, at
 /// Devices whose centre lies on a horizontal rail are centred on it and mounted on
 /// top of it; otherwise they sit directly on the plate (or a wall of a room).
 pub fn snap_to_rail(e: &Enclosure, item: &mut PanelItem) {
+    seat_or_free(e, item);
+    pairs::drop_broken(e, item);
+}
+
+fn seat_or_free(e: &Enclosure, item: &mut PanelItem) {
     item.seated_on_rail = false;
     if let Some(rail)=e.item(item.mounted_on).filter(|i|i.kind==ItemKind::Rail) {item.mounted_on=rail.mounted_on;}
     if rack::snap_into_rack(e, item) {
