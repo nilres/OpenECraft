@@ -898,7 +898,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
   stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
   new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
-  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
+  and the folded number stays with it, so the lines do not count as folded. The same holds for a fold that
+  keeps a file another program changed: its lines stay until a fold that keeps none. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
   is tried again after 1 s, doubled up to 30 s, and at once after the next commit. The times are no settings of the

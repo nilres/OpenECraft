@@ -1378,7 +1378,8 @@ impl ProjectFolder {
     }
 
     /// [`ProjectFolder::commit_with`] of a fold of the operation journal: with `seq`, the last
-    /// folded sequence number goes into `journal/seq.json` in the same step, after the files.
+    /// folded sequence number goes into `journal/seq.json` in the same step, after the files; not
+    /// while a file of another program was kept ([`Saved::foreign`]), which lacks the changes.
     /// After an error with [`fold::Stopped::journaled`] the next commit or save finishes the
     /// step first: its changes count from the project of this one. The revision line follows
     /// the step: one that did not begin gives none, one to be finished keeps its line pending.
@@ -1497,7 +1498,8 @@ impl ProjectFolder {
         // both out instead of failing the step.
         let journal_dir = fs.create_dir_all(&dir.join(super::journal::DIR)).is_ok();
         let record = self.record_change(&seen).filter(|_| journal_dir);
-        let seq = seq.filter(|_| journal_dir);
+        // Without the changes to a file kept as another program's the lines are not folded: they stay to be replayed.
+        let seq = seq.filter(|_| journal_dir && saved.foreign == 0);
         if let Some((_, json)) = &record {
             staged.writes.push((integrity::HASHES.to_string(), json.clone().into_bytes()));
         }
