@@ -16,6 +16,12 @@ use openecraft_core::panel::{self, Align, AlignTo, Anchor, Enclosure, Face, Fast
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
+mod constraints;
+
+const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), or start, center or end of a device's rail clip or of a rail");
+const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
+const CONSTRAINT: &str = tr_const!("Constraint id (list_constraints)");
+
 pub struct Panel;
 
 impl Plugin for Panel {
@@ -345,6 +351,46 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("offset", Kind::Num, tr_const!("Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default")),
         ],
         run: mount_panel_item,
+    },
+    CtxSpec {
+        name: "list_constraints",
+        help: tr_const!("Lists the constraints between the items of an enclosure with what is measured now and whether they hold"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| constraints::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "add_constraint",
+        help: tr_const!("Adds a constraint between points of two items of an enclosure; it is checked, no item moves"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("kind", Kind::Str, tr_const!("coincide, align (same place on the axis), distance, offset (along the axis), angle or fix (stays where it is; one item)")),
+            param("item", Kind::Int, tr_const!("Item id")),
+            optional("point", Kind::Str, POINT),
+            optional("other", Kind::Int, tr_const!("Id of the second item")),
+            optional("other_point", Kind::Str, POINT),
+            optional("value", Kind::Num, tr_const!("mm, or degrees of an angle; what is measured now by default")),
+            optional("axis", Kind::Str, AXIS),
+            optional("driving", Kind::Bool, tr_const!("It is to hold (default); otherwise it only measures")),
+        ],
+        run: constraints::add,
+    },
+    CtxSpec {
+        name: "edit_constraint",
+        help: tr_const!("Changes the value, the axis or the use of a constraint"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("id", Kind::Int, CONSTRAINT),
+            optional("value", Kind::Num, tr_const!("mm, or degrees of an angle")),
+            optional("axis", Kind::Str, AXIS),
+            optional("driving", Kind::Bool, tr_const!("It is to hold; otherwise it only measures")),
+        ],
+        run: constraints::edit,
+    },
+    CtxSpec {
+        name: "delete_constraint",
+        help: tr_const!("Deletes a constraint; the items stay as they are"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("id", Kind::Int, CONSTRAINT)],
+        run: constraints::delete,
     },
     CtxSpec {
         name: "arrange_panel_items",
@@ -1092,7 +1138,10 @@ fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.id));
         let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
         let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        if let Some((oe,oid))=old {prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);}
+        if let Some((oe,oid))=old {
+            prj.layout.enclosures[oe].items.retain(|i|i.id!=oid);
+            if oe==ei {panel::constraints::replace_item(&mut prj.layout.enclosures[ei],oid,id);}
+        }
         let it=prj.layout.enclosures[ei].item(id).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
         Ok(item_json(prj,it))
     })

@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 {}: {} is too large	{}: a(z) {} túl nagy
+Constraints of the panel layout	A szekrényelrendezés kényszerei
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	A kényszer megmondja, hogyan helyezkedik el egymáshoz képest a szekrény két eleme. Az elemek elmozdíthatók: magától semmi sem követi őket. Megoldás: tolja vissza az elemeket, módosítsa a kényszer értékét, vagy törölje.
+{}: the constraint {} ({}) of {} is off by {}	{}: a(z) {} kényszer ({}), {}: az eltérés {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: a(z) {} kényszer ({}) nem létező elemre vagy pontra hivatkozik

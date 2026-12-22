@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
 {}: {} is too large	{}: {} är för stort
+Constraints of the panel layout	Villkor för skåplayouten
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ett villkor säger hur två objekt i ett skåp ligger i förhållande till varandra. Objekt kan flyttas bort: inget följer med av sig självt. Åtgärd: flytta tillbaka objekten, ändra villkorets värde eller ta bort det.
+{}: the constraint {} ({}) of {} is off by {}	{}: villkoret {} ({}) för {} avviker med {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: villkoret {} ({}) anger ett objekt eller en punkt som inte finns

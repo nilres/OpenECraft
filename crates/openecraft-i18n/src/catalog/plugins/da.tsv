@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
 {}: {} is too large	{}: {} er for stort
+Constraints of the panel layout	Betingelser for tavlelayoutet
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	En betingelse siger, hvordan to elementer i en tavle ligger i forhold til hinanden. Elementer kan flyttes væk: intet følger med af sig selv. Løsning: flyt elementerne tilbage, ret betingelsens værdi, eller slet den.
+{}: the constraint {} ({}) of {} is off by {}	{}: betingelsen {} ({}) for {} afviger med {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: betingelsen {} ({}) nævner et element eller et punkt, der ikke findes

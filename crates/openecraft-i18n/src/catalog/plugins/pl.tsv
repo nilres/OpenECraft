@@ -1775,3 +1775,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
 {}: {} is too large	{}: {} jest za duże
+Constraints of the panel layout	Wiązania zabudowy szafy
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Wiązanie mówi, jak dwa elementy szafy leżą względem siebie. Elementy można odsunąć: nic nie podąża samo. Rozwiązanie: przesuń elementy z powrotem, zmień wartość wiązania lub usuń je.
+{}: the constraint {} ({}) of {} is off by {}	{}: wiązanie {} ({}) elementów {} odbiega o {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: wiązanie {} ({}) wskazuje element lub punkt, który nie istnieje

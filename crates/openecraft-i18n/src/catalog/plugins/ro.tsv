@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
 {}: {} is too large	{}: {} este prea mare
+Constraints of the panel layout	Constrângerile dispunerii dulapului
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	O constrângere spune cum stau două elemente ale unui dulap unul față de altul. Elementele pot fi mutate: nimic nu le urmează singur. Remediu: mutați elementele la loc, schimbați valoarea constrângerii sau ștergeți-o.
+{}: the constraint {} ({}) of {} is off by {}	{}: constrângerea {} ({}) pentru {} este depășită cu {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: constrângerea {} ({}) numește un element sau un punct care nu există

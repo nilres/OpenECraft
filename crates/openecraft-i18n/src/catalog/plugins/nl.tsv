@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
 {}: {} is too large	{}: {} is te groot
+Constraints of the panel layout	Voorwaarden van de kastindeling
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Een voorwaarde zegt hoe twee elementen van een kast ten opzichte van elkaar liggen. Elementen kunnen ervan weg worden geschoven: niets volgt vanzelf. Oplossing: schuif de elementen terug, wijzig de waarde van de voorwaarde of verwijder haar.
+{}: the constraint {} ({}) of {} is off by {}	{}: de voorwaarde {} ({}) van {} wijkt {} af
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: de voorwaarde {} ({}) noemt een element of een punt dat niet bestaat

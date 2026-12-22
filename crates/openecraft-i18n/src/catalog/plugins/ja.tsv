@@ -1751,3 +1751,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
 {}: {} is too large	{}: {} は大きすぎます
+Constraints of the panel layout	盤レイアウトの拘束
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	拘束は、盤内の 2 つの要素の位置関係を示します。要素は移動でき、自動では追従しません。対処: 要素を元に戻すか、拘束の値を変更するか、拘束を削除します。
+{}: the constraint {} ({}) of {} is off by {}	{}: 拘束 {} ({})、{}: ずれ {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: 拘束 {} ({}) は存在しない要素または点を指しています

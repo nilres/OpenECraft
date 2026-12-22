@@ -1751,3 +1751,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
 {}: {} is too large	{}：{} 过大
+Constraints of the panel layout	柜体布局的约束
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
+{}: the constraint {} ({}) of {} is off by {}	{}：约束 {}（{}），{}：偏差 {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}：约束 {}（{}）指向不存在的元件或点

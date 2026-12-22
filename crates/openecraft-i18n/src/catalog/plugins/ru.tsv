@@ -1772,3 +1772,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
 {}: {} is too large	{}: {} слишком велико
+Constraints of the panel layout	Зависимости компоновки шкафа
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Зависимость задаёт, как два элемента шкафа расположены друг относительно друга. Элементы можно сдвинуть: сами они за ней не следуют. Решение: верните элементы на место, измените значение зависимости или удалите её.
+{}: the constraint {} ({}) of {} is off by {}	{}: зависимость {} ({}) для {} нарушена на {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: зависимость {} ({}) указывает элемент или точку, которых нет

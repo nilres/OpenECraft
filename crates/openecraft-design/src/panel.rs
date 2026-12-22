@@ -40,6 +40,7 @@ pub mod floorplan;
 pub mod lightning;
 pub mod modules;
 pub mod order;
+pub mod constraints;
 pub mod pairs;
 pub mod planes;
 pub mod plot;

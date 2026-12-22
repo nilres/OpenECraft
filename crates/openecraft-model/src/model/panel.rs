@@ -934,6 +934,10 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Relations between points of the items that the user states (see
+    /// `crate::panel::constraints`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub constraints: Vec<Constraint>,
     /// Ratings of the assembly (IEC 61439): set on the left enclosure of a line-up,
     /// they hold for the whole line-up (see `crate::assembly`).
     #[serde(skip_serializing_if = "AssemblyRatings::is_default")]
@@ -1511,6 +1515,98 @@ pub enum Face {
     Plane(u64, u8),
 }
 
+/// A relation between points of panel items of one enclosure (ADR 0011): stored and checked,
+/// no item follows it. Whether it holds is computed (`crate::panel::constraints::evaluate`),
+/// never stored; one whose item is gone stays until it is deleted.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Constraint {
+    pub id: u64,
+    pub kind: ConstraintKind,
+    /// The points it relates: two, one for `fix`.
+    pub refs: Vec<ConstraintRef>,
+    /// `distance`, `offset`: mm; `angle`: degrees.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub value: f32,
+    /// The direction in the enclosure it is measured in; `distance` without one: the
+    /// straight line.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub axis: Option<Axis>,
+    /// `fix`: the place in the enclosure (x to the right, y down, z towards the door), mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 3]>,
+    /// It is to hold; otherwise it only measures and is not checked.
+    pub driving: bool,
+}
+
+impl Default for Constraint {
+    fn default() -> Self {
+        Constraint { id: 0, kind: ConstraintKind::Coincide, refs: Vec::new(), value: 0.0, axis: None, at: None, driving: true }
+    }
+}
+
+/// A point of a panel item by its key (`crate::panel::constraints::point`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConstraintRef {
+    pub item: u64,
+    pub point: String,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConstraintKind {
+    /// The points lie on each other.
+    #[default]
+    Coincide,
+    /// The points have the same coordinate on the axis.
+    Align,
+    /// The points are `value` mm apart.
+    Distance,
+    /// The second point lies `value` mm further along the axis than the first.
+    Offset,
+    /// The second item is turned by `value` degrees against the first on their face.
+    Angle,
+    /// The point stays where it is.
+    Fix,
+}
+
+impl ConstraintKind {
+    pub const ALL: [ConstraintKind; 6] = [Self::Coincide, Self::Align, Self::Distance, Self::Offset, Self::Angle, Self::Fix];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Coincide => "coincide",
+            Self::Align => "align",
+            Self::Distance => "distance",
+            Self::Offset => "offset",
+            Self::Angle => "angle",
+            Self::Fix => "fix",
+        }
+    }
+}
+
+/// A direction of an enclosure: x to the right, y down, z towards the door.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Axis {
+    X,
+    Y,
+    Z,
+}
+
+impl Axis {
+    pub const ALL: [Axis; 3] = [Axis::X, Axis::Y, Axis::Z];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Axis::X => "x",
+            Axis::Y => "y",
+            Axis::Z => "z",
+        }
+    }
+}
+
 /// A mounting plane inside a cabinet beside its own faces: a sheet parallel to one of
 /// them that carries devices, rails and cable ducts on both of its sides, e.g. a plate
 /// on stand-offs in front of the mounting plate, a partition between two walls or a
@@ -1804,6 +1900,7 @@ impl Default for Enclosure {
             plan_texts: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            constraints: Vec::new(),
             ratings: Default::default(),
             separation: None,
         }

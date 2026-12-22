@@ -252,6 +252,18 @@ fn references_of_the_panel_layout_are_checked() {
 }
 
 #[test]
+fn a_constraint_may_outlive_its_item_but_names_it_by_a_number() {
+    let mut files = demo();
+    let mut layout = read(&files, LAYOUT_FILE);
+    layout["enclosures"][0]["constraints"] = json!([{ "id": 9103, "kind": "fix", "refs": [{ "item": 9104, "point": "origin" }], "at": [0.0, 0.0, 0.0], "driving": true }]);
+    write(&mut files, LAYOUT_FILE, &layout);
+    assert_eq!(of(&run(&files), Problem::MissingObject), Vec::<String>::new());
+    layout["enclosures"][0]["constraints"][0]["refs"][0]["item"] = json!("9104");
+    write(&mut files, LAYOUT_FILE, &layout);
+    assert_eq!(of(&run(&files), Problem::MalformedId).len(), 1);
+}
+
+#[test]
 fn ids_of_a_client_without_its_file_are_named() {
     let mut files = demo();
     let path = file_with(&files, "data/cables/0.");
