@@ -18,6 +18,8 @@ fn mock_gateway() {
 
 fn serve() {
     let mut out = std::io::stdout().lock();
+    // The test harness has written the name of the test without a line end.
+    let _ = writeln!(out);
     let mut say = |v: Json| {
         let _ = writeln!(out, "{v}").and_then(|_| out.flush());
     };
@@ -146,4 +148,14 @@ fn the_conveyor_plays_its_scenarios_against_a_gateway_like_with_its_program_insi
     assert_eq!(v["scenarios"][2]["plc"]["missing"], json!(["GVL_IO.Spare"]));
     let v = run(&mut s, "simulate", json!({ "plc": "mock_gateway", "plc_args": { "behave": "error" }, "scenario": "Part ejected" })).unwrap();
     assert_eq!((&v["passed"], &v["plc"]["error"]["message"]), (&json!(false), &json!("ADS error 1861: timeout")));
+}
+
+#[test]
+fn a_gateway_that_runs_only_on_its_own_clock_is_refused_in_step() {
+    let mut s = with_project(sample::demo_project());
+    with_gateway(&mut s);
+    let e = run(&mut s, "simulate", json!({ "plc": "mock_gateway", "plc_args": { "behave": "free" }, "scenario": "Part ejected" })).unwrap_err();
+    assert!(e.contains("cannot run in lockstep"), "{e}");
+    let v = run(&mut s, "simulate", json!({ "plc": "mock_gateway", "plc_args": { "behave": "free" }, "plc_mode": "free", "steps": "press -S3; wait 0.1" })).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
 }
