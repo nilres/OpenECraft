@@ -84,7 +84,7 @@ fn a_wired_connection_point_does_not_disappear() {
     // Wired through to the other socket, the message names both ends and the number.
     let l = at(&prj, 1, 0);
     prj.pages[0].wires[3].b = l;
-    prj.pages[0].wires[3].number = "17".into();
+    crate::conndef::set_number(&mut prj, &[(0, 20)], "17", true);
     let before2 = prj.clone();
     let named = set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", None)])).unwrap_err();
     assert!(named.contains("-X1:D") && named.contains("-X2:L") && named.contains("17"), "{named}");
