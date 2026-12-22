@@ -180,6 +180,8 @@ impl Section {
                 let enclosures = std::mem::take(&mut to.layout.enclosures);
                 to.layout = layout_settings(from);
                 to.layout.enclosures = enclosures;
+                // Its lists name devices by the tags: the ids of `from` name others here.
+                to.bind_devices_of("layout");
             }
             Section::PlcHardware => {
                 // The IDs belong to `to`: a bus system or station it has keeps its ID, a new one gets its own (`from` may be another project).
@@ -203,14 +205,22 @@ impl Section {
                 to.plc = hw;
                 // Racks come without IDs, the cards name them by number.
                 to.settle_racks();
+                // The cables of the bus connections by their tags too.
+                to.bind_devices_of("plc");
             }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
             Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),
             Section::Configuration => to.configuration = from.configuration.clone(),
             Section::Marking => to.marking = from.marking.clone(),
-            Section::Fluid => to.fluid = from.fluid.clone(),
-            Section::Process => to.pct_loops = from.pct_loops.clone(),
+            Section::Fluid => {
+                to.fluid = from.fluid.clone();
+                to.bind_devices_of("fluid");
+            }
+            Section::Process => {
+                to.pct_loops = from.pct_loops.clone();
+                to.bind_devices_of("pct_loops");
+            }
             Section::Languages => to.languages = from.languages.clone(),
             Section::Structures => {
                 // The ids belong to `to`: an identifier it has keeps its id, a new one gets its own (`from` may be another project),
@@ -447,12 +457,19 @@ struct Links {
     strips: Vec<String>,
     /// The cables taken (ids), whose cores name the symbols by their ids in the other project.
     cables: Vec<u64>,
+    /// Whether a page was taken: its symbols, wires, connection and cable definitions name devices and cables
+    /// by the ids of the other project.
+    pages: bool,
 }
 
 impl Links {
     /// Points the placements to their functions once all pages are taken; one whose function did not
     /// come along keeps its data as a function of its own.
     fn finish(self, to: &mut Project, from: &Project) {
+        // The devices and cables of the pages taken by their tags, once for all of them.
+        if self.pages {
+            to.bind_devices_of("pages");
+        }
         for tag in &self.strips {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
                 data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
@@ -557,6 +574,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                         keep.extend(page_ids(&to.pages[i]));
                     }
                     renumber_page(to, &mut page, &mut keep, links);
+                    links.pages = true;
                     match at {
                         Some(i) => to.pages[i] = page,
                         None => {
@@ -606,8 +624,15 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             to.move_values_to_rows();
             links.cables.push(*id);
         }
-        Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
-        Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),
+        // Their devices by the tags: the ids of `from` name others here.
+        Item::Harness(id) => {
+            take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id);
+            to.bind_devices_of("harnesses");
+        }
+        Item::Enclosure(id) => {
+            take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id);
+            to.bind_devices_of("layout");
+        }
         Item::Strip(k) => {
             take_mapped(&mut to.strips, &from.strips, k);
             links.strips.push(k.clone());
