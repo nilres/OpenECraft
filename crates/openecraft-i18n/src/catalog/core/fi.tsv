@@ -58,10 +58,10 @@ A level is at least {} mm high	Kerros on vähintään {} mm korkea
 A level of the view does not group this kind of object	Näkymän taso ei ryhmittele tällaisia kohteita
 A level, a sort and an input of a view need a format	Näkymän taso, lajittelu ja syöte tarvitsevat muotoilun
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häikäisyluvun raja on 10–40; 0 ottaa käyttötarkoituksen arvon
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Instrumentointipiiri, turvatoiminto, muutospyyntö tai tarkastustietue näyttää muun tunnuksen kuin laitteensa nimen
 A line type needs a name	Viivatyypillä on oltava nimi
 A link joins building entries of two different rooms	Yhteys yhdistää kahden eri tilan läpiviennit
 A link joins two building entries	Yhteys yhdistää kaksi rakennuksen läpivientiä
+A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Instrumentointipiiri, turvatoiminto, muutospyyntö tai tarkastustietue näyttää muun tunnuksen kuin laitteensa nimen
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -634,6 +634,7 @@ Designer	Suunnittelija
 Desk	Työpöytä
 Developed length (mm)	Oikaistu pituus (mm)
 Device connection box	Laitteen liitäntärasia
+Device connection box three-phase	Laitteen liitäntärasia kolmivaiheinen
 Device connection diagram	Laitteen liitäntäkaavio
 Device connection outlet	Laiteliitäntärasia
 Device data of {} without symbol or panel item	Laitteen {} laitetiedot ilman symbolia tai asennusosaa
@@ -1215,6 +1216,8 @@ Jumper kind	Siltatyyppi
 Jumpers	Sillat
 Junction	Liitospiste
 Junction box	Jakorasia
+Junction box with terminals	Jakorasia liittimillä
+Junction box with terminals three-phase	Jakorasia liittimillä kolmivaiheinen
 Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
 Kelvin	Kelvin
@@ -1302,9 +1305,9 @@ Location designation	Sijaintitunnus
 Location of the page	Sivun sijainti
 Longest RCD trip time at 5 × IΔn (ms)	Vikavirtasuojan pisin laukaisuaika 5 × IΔn:llä (ms)
 Longest RCD trip time at IΔn (ms)	Vikavirtasuojan pisin laukaisuaika IΔn:llä (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	Instrumentointipiirit, turvatoiminnot, muutospyynnöt ja tarkastustietueet sidottu tunnuksensa laitteeseen
 Longest trip time of selective RCDs at 5 × IΔn (ms)	Selektiivisten vikavirtasuojien pisin laukaisuaika virralla 5 × IΔn (ms)
 Longest trip time of selective RCDs at IΔn (ms)	Selektiivisten vikavirtasuojien pisin laukaisuaika virralla IΔn (ms)
+Loops, safety functions, change requests and inspection records bound to the device of their tag	Instrumentointipiirit, turvatoiminnot, muutospyynnöt ja tarkastustietueet sidottu tunnuksensa laitteeseen
 Louvre blind, 80 mm slats	Lamellikaihdin, 80 mm lamellit
 Low voltage main distribution	Pienjännitepääkeskus
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Pienjännitekojeistot: mitoituskuormituskerroin, lämpeneminen, dokumentaatio
@@ -1435,6 +1438,7 @@ Motion detector	Liiketunnistin
 Motion {} of the simulation: no device {} in the circuit	Simulaation liike {}: virtapiirissä ei ole laitetta {}
 Motion {} of the simulation: nothing moves it	Simulaation liike {}: mikään ei liikuta sitä
 Motor (NFPA)	Moottori (NFPA)
+Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor (single-line)	Moottori (yksiviivakaavio)
 Motor 1-phase	Moottori 1-vaiheinen
 Motor 1-phase with auxiliary winding	Moottori, 1-vaiheinen, apukäämillä
@@ -2176,6 +2180,7 @@ Room 001	Tila 001
 Room 002	Tila 002
 Room 101	Tila 101
 Room floor	Huoneen lattia
+Room thermostat	Huonetermostaatti
 Room {} asks for a daylight factor of {} % and has no window to the sky	Tila {} vaatii päivänvalokertoimen {} % eikä siinä ole ikkunaa taivaalle
 Room {} asks for a daylight factor of {} %: half of its working plane reaches {} %	Tila {} vaatii päivänvalokertoimen {} %: puolet sen työtasosta saavuttaa {} %
 Room {} has a use for the lighting calculation but no luminaires	Tilalla {} on käyttötarkoitus valaistuslaskentaa varten mutta ei valaisimia

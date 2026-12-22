@@ -801,8 +801,8 @@ pub fn cable_end_tags(prj: &Project, c: &Cable, cores: &[&Connection]) -> Option
     }
     let bus = || {
         let link = crate::plc_hw::cable_links(prj, &c.tag).into_iter().next()?;
-        let tag = |s: &str| prj.plc.station(s).map(|s| s.tag.clone()).filter(|t| !t.is_empty());
-        Some((tag(&link.a.station)?, tag(&link.b.station)?))
+        let tag = |s: u64| prj.plc.station_by_id(s).map(|s| s.tag.clone()).filter(|t| !t.is_empty());
+        Some((tag(link.a.station)?, tag(link.b.station)?))
     };
     cable_ends(prj, &c.core_list(), cores).or_else(bus)
 }

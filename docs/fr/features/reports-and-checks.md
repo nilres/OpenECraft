@@ -276,9 +276,11 @@ synchronisation de bibliothèque l'associe par cet ID. Par type de message ou v�
 vérification : `offline` (lors d'une vérification, par défaut), `online`, `module`, `none` (le niveau
 désactivé) ou `prevent` : une modification qui produit un nouveau message d'un type réglé sur
 empêcher est refusée, avec la page, l'appareil et la position (code d'erreur `conflict`) ; les
-messages déjà présents ne bloquent aucune autre modification. Commandes :
+messages déjà présents ne bloquent aucune autre modification. Un schéma peut ne garder que les vérifications de
+certains corps de métier (`electrical`, `fluid`, `process`, `installation`, `mechanical`) : celles des autres ne s'exécutent
+pas sous lui, celles sans corps de métier toujours. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
-`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
 

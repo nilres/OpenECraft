@@ -513,6 +513,7 @@ Description of the page's location (structure management)	Beskrivelse af sidens 
 Designer	Konstruktør
 Desk	Skrivebord
 Device connection box	Apparattilslutningsdåse
+Device connection box three-phase	Apparattilslutningsdåse trefaset
 Device connection diagram	Enhedstilslutningsdiagram
 Device data of {} without symbol or panel item	Enhedsdata for {} uden symbol eller layoutelement
 Device description file	Enhedsbeskrivelsesfil
@@ -1014,6 +1015,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
 Junction box	Samledåse
+Junction box with terminals	Samledåse med klemmer
+Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
 Kelvin	Kelvin

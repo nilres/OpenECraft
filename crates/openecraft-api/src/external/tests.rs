@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local" }, { "name": "global_one" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local", "trade": "fluid" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -134,6 +134,8 @@ fn external_plugins_answer_json_requests() {
 
     let scope = |name: &str| p.checks().find(|c| c.name == name).unwrap().scope;
     assert_eq!((scope("titled"), scope("global_one")), (crate::Scope::Local, crate::Scope::Global));
+    let trade = |name: &str| p.checks().find(|c| c.name == name).unwrap().trade.clone();
+    assert_eq!((trade("titled"), trade("global_one")), ("fluid".to_string(), String::new()), "a check without a trade is of every trade");
     let titles = p.report("titles").unwrap();
     assert_eq!(titles.keywords, ["ISO 7200"]);
     assert!(titles.matches("Titles", "iso 7200"));
