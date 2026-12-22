@@ -51,7 +51,10 @@ fn set(values: &[(&str, Option<&str>)]) -> BTreeMap<String, Option<String>> {
 fn a_connection_point_appears_and_disappears_with_its_value() {
     let mut prj = project();
     prj.pages[0].symbols[0].pins = ["1", "2", "3"].map(String::from).into();
+    let bold = crate::model::TextSettings { bold: Some(true), ..Default::default() };
+    prj.pages[0].symbols[0].user_defined.texts = [("PIN_2".to_string(), bold.clone()), ("TAG".to_string(), bold)].into();
     set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].user_defined.texts.keys().collect::<Vec<_>>(), ["PIN_3", "TAG"], "so do the settings of their texts");
     let s = &prj.pages[0].symbols[0];
     assert_eq!((s.sym.as_str(), &s.pins[..]), ("user:socket?usb=true", &["1", "D", "2", "3"].map(String::from)[..]), "the designations stay with their points");
     assert_eq!((0..4).map(|i| s.point_id(i)).collect::<Vec<_>>(), [1, 4, 2, 3], "so do their numbers");

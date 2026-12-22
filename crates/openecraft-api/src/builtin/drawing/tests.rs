@@ -3134,6 +3134,27 @@ fn list_symbol_replacements_names_the_symbols_all_of_them_take() {
 }
 
 #[test]
+fn list_symbol_types_counts_the_placements_of_every_symbol_of_the_project() {
+    use crate::builtin::step_testing::{attempt, read};
+    let (plugins, _) = setup();
+    let mut prj = two_coils();
+    let mut released = Page::new(prj.new_id(), "2", "", PageKind::Schematic);
+    released.locked = true;
+    released.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(60.0, 100.0), tag: "-K2".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    released.symbols.push(SymbolInst { id: prj.new_id(), sym: openecraft_core::symbols::DEVICE_BOX.into(), pos: p(120.0, 100.0), tag: "-K3".into(), ..Default::default() });
+    prj.pages.push(released);
+    // The hand-made pages as a transaction leaves them: with the rows of their devices.
+    let (_, prj, _) = attempt(&plugins, &prj, "list_symbol_types", json!({}));
+    let list = read(&plugins, &prj, "list_symbol_types", json!({})).unwrap();
+    let keys: Vec<&str> = list.as_array().unwrap().iter().filter_map(|r| r["key"].as_str()).collect();
+    assert_eq!(keys, ["coil", "pot_24"], "device boxes are not exchanged");
+    let coil = &list[0];
+    assert_eq!((coil["placements"].as_u64(), coil["editable"].as_u64(), coil["on_released_pages"].as_u64(), coil["pins"].as_u64()), (Some(3), Some(2), Some(1), Some(2)));
+    let found = read(&plugins, &prj, "list_symbol_types", json!({"query": "POT"})).unwrap();
+    assert_eq!(found.as_array().unwrap().len(), 1);
+}
+
+#[test]
 fn copy_symbol_to_project_draws_the_symbols_with_a_copy_of_their_symbol() {
     use crate::builtin::step_testing::{refused, step};
     let (p, _) = setup();

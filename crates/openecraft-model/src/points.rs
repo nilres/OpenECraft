@@ -120,6 +120,17 @@ impl SymbolInst {
         }
         let ends = std::mem::take(&mut self.pin_ends);
         self.pin_ends = ends.into_iter().filter_map(|(i, e)| Some((map.iter().position(|m| *m == Some(i))?, e))).collect();
+        // The settings of the texts of the points on the graphics (`PIN_2`, `PIN_2#2`) go with them.
+        if self.user_defined.texts.keys().any(|name| name.starts_with("PIN_")) {
+            let texts = std::mem::take(&mut self.user_defined.texts);
+            let moved = |name: String| {
+                let Some(rest) = name.strip_prefix("PIN_") else { return Some(name) };
+                let (number, more) = rest.split_at(rest.find('#').unwrap_or(rest.len()));
+                let old = number.parse::<usize>().ok()?.checked_sub(1)?;
+                Some(format!("PIN_{}{more}", map.iter().position(|m| *m == Some(old))? + 1))
+            };
+            self.user_defined.texts = texts.into_iter().filter_map(|(name, set)| Some((moved(name)?, set))).collect();
+        }
         if self.is_placement() {
             return Vec::new();
         }
