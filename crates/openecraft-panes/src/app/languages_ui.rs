@@ -363,7 +363,7 @@ pub fn suggestion_popup(field: &egui::Response, prj: &crate::session::Prj, text:
     // A line typed in full whose translations the project has all already offers nothing.
     let found: Vec<translation::Suggestion> = found
         .iter()
-        .filter(|s| s.text != typed || s.translations.keys().any(|l| prj.languages.lookup(&s.text, l).is_none()))
+        .filter(|&s| s.text != typed || s.translations.keys().any(|l| prj.languages.lookup(&s.text, l).is_none()))
         .cloned()
         .collect();
     if found.is_empty() {

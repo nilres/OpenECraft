@@ -16,8 +16,22 @@ impl App {
         if self.simulation.wanted && self.session.opening().is_none() {
             self.simulation_start();
         }
+        if let Some(answer) = self.simulation.asking.as_ref().and_then(|ask| plc_ask_window(ask, ctx)) {
+            let ask = self.simulation.asking.take().expect("asked");
+            if answer {
+                self.simulation.allowed.push(ask.key);
+                match ask.then {
+                    PlcThen::Start => self.simulation_start(),
+                    PlcThen::Play(name) => self.simulation_play(&name),
+                }
+            }
+        }
         if !self.simulation.sim.running() {
             return;
+        }
+        // A scenario played with a PLC outside ends beside the window, also while paused.
+        if self.simulation.sim.poll() {
+            ctx.request_repaint();
         }
         if self.simulation.sim.follow(&self.session.prj, &self.session.analysis, &self.plugins) {
             self.notify(ctx, tr("The project changed: the simulation starts at rest again"));
@@ -43,6 +57,11 @@ impl App {
         self.simulation.started = true;
         self.simulation.wanted = self.session.opening().is_some();
         if self.simulation.wanted {
+            return;
+        }
+        // A PLC gateway starts a program: the user allows it once.
+        if let Some(ask) = plc_to_allow(&self.plugins, &self.simulation, PlcThen::Start) {
+            self.simulation.asking = Some(ask);
             return;
         }
         self.simulation.sim.start(&self.session.prj, &self.session.analysis, &self.plugins);
@@ -147,6 +166,7 @@ impl App {
         }
     }
 
+
     /// What an instrument reads at the wire or the symbol under the pointer.
     pub(super) fn simulation_hover(&mut self, resp: &egui::Response, page: usize) {
         if !self.simulation.sim.running() || !resp.hovered() {
@@ -167,23 +187,26 @@ impl App {
     pub(super) fn simulation_export_menu(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         let (prj, an, page) = (&self.session.prj, &self.session.analysis, self.session.page);
-        let Some(run) = self.simulation.sim.run() else {
+        let sim = &self.simulation.sim;
+        let Some(time) = sim.with_run(|r| r.time()) else {
             ui.weak(tr("Run the simulation first"));
             return;
         };
         let mut file = None;
         if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
-            file = Some(("simulation.svg", ("SVG", "svg"), drawings_read(|| snapshot::page_svg(run, prj, an, page))));
+            let svg = sim.with_run(|run| drawings_read(|| snapshot::page_svg(run, prj, an, page)));
+            file = svg.map(|svg| ("simulation.svg", ("SVG", "svg"), svg));
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all))));
+            let pdf = sim.with_run(|run| drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
+            file = pdf.map(|pdf| ("simulation.pdf", ("PDF", "pdf"), pdf));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
-            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&self.simulation.sim.diagram(), run.time()))));
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&sim.diagram(), time))));
         }
         if ui.button(tr("Recorded values (CSV)")).clicked() {
-            file = Some(("simulation.csv", ("CSV", "csv"), Ok(self.simulation.sim.diagram().csv(run.time()))));
+            file = Some(("simulation.csv", ("CSV", "csv"), Ok(sim.diagram().csv(time))));
         }
         if let Some((name, filter, content)) = file {
             match content {
@@ -204,6 +227,10 @@ impl App {
 
     /// The entries of Simulation speed.
     pub(super) fn simulation_speed_menu(&mut self, ui: &mut egui::Ui) {
+        if !self.simulation.sim.speed_free() {
+            ui.weak(tr("A PLC on its own clock runs in real time."));
+            return;
+        }
         for speed in SPEEDS {
             let label = if speed == 1.0 { tr("Real time").to_string() } else { format!("1/{}", (1.0 / speed).round()) };
             if ui.selectable_label(self.simulation.sim.speed() == speed, label).clicked() {
@@ -220,8 +247,8 @@ impl App {
                 for c in [Cmd::SimulationRun, Cmd::SimulationPause, Cmd::SimulationStep, Cmd::SimulationReset] {
                     self.cmd_button(ui, c);
                 }
-                if let Some(run) = self.simulation.sim.run() {
-                    ui.label(tr_fmt!("Time: {} s", format!("{:.2}", run.time())));
+                if let Some(time) = self.simulation.sim.with_run(|r| r.time()) {
+                    ui.label(tr_fmt!("Time: {} s", format!("{:.2}", time)));
                 }
             });
         });
@@ -241,6 +268,12 @@ impl App {
                     if let Err(e) = self.simulation_command("set_simulation_options", &args) {
                         self.notify_error(&ctx, e);
                     }
+                }
+            });
+            ui.add_space(6.0);
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                if plc_card(&self.plugins, &mut self.simulation.sim, ui) && self.simulation.sim.running() {
+                    self.simulation_start();
                 }
             });
             ui.add_space(6.0);
@@ -437,6 +470,9 @@ impl App {
     fn simulation_scenarios(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         ui.label(RichText::new(tr("Scenarios")).strong());
         ui.weak(tr("A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario."));
+        if playing_row(ui, &self.simulation.sim) {
+            self.simulation.sim.cancel_play();
+        }
         let mut chosen = None;
         for (i, s) in self.session.prj.simulation.scenarios.iter().enumerate() {
             ui.horizontal(|ui| {
@@ -494,6 +530,10 @@ impl App {
 
     /// Plays a scenario from rest; its end stays shown on the page.
     fn simulation_play(&mut self, name: &str) {
+        if let Some(ask) = plc_to_allow(&self.plugins, &self.simulation, PlcThen::Play(name.to_string())) {
+            self.simulation.asking = Some(ask);
+            return;
+        }
         self.simulation.sim.play(&self.session.prj, &self.session.analysis, &self.plugins, name);
         self.editor.selection.clear();
         if self.workspace != Workspace::Simulation {
