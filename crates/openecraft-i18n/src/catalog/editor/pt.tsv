@@ -488,6 +488,7 @@ Click in a room to place {}	Clique em uma sala para posicionar {}
 Click in the panel layout: a single item of an assembly	Clique no layout do painel: um único item de um conjunto
 Click into the page to place the image	Clique na página para posicionar a imagem
 Click into the page to place {}	Clique na página para posicionar {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Clique em uma página para desenhar a função mais uma vez, p. ex. em uma página unifilar ou de visão geral · {} girar · {} espelhar · Esc ou clique direito para cancelar
 Click on a roof of building {}	Clique num telhado do edifício {}
 Click on a wall	Clique em uma parede
 Click on a wire to place the connection definition point	Clique em um fio para posicionar o ponto de definição de conexão
@@ -914,6 +915,7 @@ Drawing as new page	Desenho como nova página
 Drawn as a connection dot; the routing stays	Desenhada como ponto de conexão; o encaminhamento permanece
 Drawn form	Formulário desenhado
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Desenha as colocações escolhidas de um símbolo em todo o projeto com outro símbolo em uma única etapa de desfazer, sem selecioná-las nas páginas
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Desenha a função do símbolo selecionado mais uma vez, p. ex. em uma página unifilar ou de visão geral: o novo símbolo mostra os dados dela
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Desenha os símbolos, textos, imagens e formas selecionados sobre os outros do mesmo tipo
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Desenha os símbolos, textos, imagens e formas selecionados sob os outros do mesmo tipo
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Desenha a régua com seus bornes e pontes, os cabos com suas veias, ou as barras de cobre para a oficina, em vez de uma tabela; as colunas do formulário não são usadas
@@ -2115,6 +2117,7 @@ Place an enclosure, device or machine location at this node	Posicionar um gabine
 Place connection definition point	Posicionar ponto de definição de conexão
 Place connection points	Posicionar pontos de conexão
 Place functions of this device	Posicionar funções deste dispositivo
+Place in another representation	Posicionar em outra representação
 Place in schematic	Posicionar no esquema elétrico
 Place in the building	Posição no edifício
 Place in the plant	Posição na instalação
@@ -3036,6 +3039,7 @@ The name {} is used twice: rename one of them	O nome {} é usado duas vezes: ren
 The names of its pages follow	Os nomes de suas páginas acompanham
 The names of the pages follow	Os nomes das páginas acompanham
 The new features of every version of OpenECraft, one page per version	Os novos recursos de cada versão do OpenECraft, uma página por versão
+The new symbol cuts {} wires	O novo símbolo corta {} fios
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	O próximo clique ou ponto digitado torna-se o ponto base desta página: a barra de status mostra as coordenadas relativas a ele e os x y digitados partem dele; !x y digita um ponto da página
 The object has changed in the meantime	O objeto foi alterado entretanto
 The open project already has your version	O projeto aberto já tem a sua versão

@@ -381,6 +381,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
 
+  `openecraft-cli setup_git` (en la carpeta del proyecto, o `--path <folder>`) configura ambos, y `core.longpaths`, por usted.
+
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
   proyecto, ponga lo que sea correcto y haga `git add` del archivo. Las primeras líneas
@@ -739,7 +741,7 @@ fusiona como un solo paso de deshacer con las reglas del controlador de fusión 
 `--take <file>=ours|theirs,…` elige un lado por archivo con conflictos) y `branch_discard` la elimina. Un servidor MCP
 iniciado con `OPENECRAFT_MCP_BRANCH=<name>` mantiene al agente en esa rama, creada si falta: no puede cambiar de rama,
 fusionar ni descartar, así que el usuario revisa y fusiona. Las
-herramientas que escriben archivos de proyecto en el disco (`run_script`, `convert_project`, `fmt` y otras) se le
+herramientas que escriben archivos de proyecto en el disco o configuran git (`run_script`, `convert_project`, `setup_git` y otras) se le
 deniegan. Crear y descartar una rama requiere el derecho de editar el proyecto, y una rama que otro programa cambió no
 se sobrescribe.
 

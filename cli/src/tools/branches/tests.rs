@@ -163,11 +163,23 @@ fn what_branches_and_the_project_add_never_meets() {
     }
 }
 
+/// The folder of the project is meant on a branch too, not the folder the program runs in.
+#[test]
+fn setup_git_on_a_branch_goes_to_the_project_folder() {
+    let (mut s, _) = folder("branch-setup-git");
+    run(&mut s, "branch_create", json!({ "name": "b" })).unwrap();
+    run(&mut s, "branch_switch", json!({ "name": "b" })).unwrap();
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    // The folder is in no repository: the refusal names it.
+    let e = run(&mut s, "setup_git", json!({})).unwrap_err();
+    assert!(e.contains("plant"), "{e}");
+}
+
 #[test]
 fn an_agent_kept_on_a_branch_writes_no_project_past_it() {
     let (mut s, _) = folder("branch-past");
     s.mcp_branch = Some("agent".into());
-    for tool in ["run_script", "convert_project", "copy_project", "fmt"] {
+    for tool in ["run_script", "convert_project", "copy_project", "fmt", "setup_git"] {
         assert!(crate::mcp::keep_on_branch(&mut s, tool).is_err(), "{tool}");
     }
     let manifest = s.path.clone().unwrap().display().to_string();

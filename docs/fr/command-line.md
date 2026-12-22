@@ -388,6 +388,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
 
+  `openecraft-cli setup_git` (dans le dossier de projet, ou `--path <folder>`) règle les deux, ainsi que `core.longpaths`, pour vous.
+
   Lorsque les deux côtés ont modifié la même valeur, le fichier garde la valeur de la
   branche courante, la commande nomme les endroits et git marque le fichier comme étant en
   conflit : ouvrez le projet, réglez ce qui est juste et faites `git add` sur le fichier.
@@ -749,8 +751,8 @@ branche ; local, hors de git), `branch_switch --name <name>` travaille dessus (u
 (`--dry_run` liste les conflits, `--take <file>=ours|theirs,…` choisit un côté par fichier en conflit) et
 `branch_discard` la supprime. Un serveur MCP démarré avec `OPENECRAFT_MCP_BRANCH=<name>` garde l'agent sur cette
 branche, créée si elle manque : il ne peut ni changer de branche, ni fusionner, ni supprimer, de sorte que
-l'utilisateur fait la revue et la fusion. Les outils qui écrivent des fichiers de projet sur le disque (`run_script`,
-`convert_project`, `fmt` et d'autres) lui sont refusés. Créer et supprimer une branche demande le droit de modifier le
+l'utilisateur fait la revue et la fusion. Les outils qui écrivent des fichiers de projet sur le disque ou configurent git (`run_script`,
+`convert_project`, `setup_git` et d'autres) lui sont refusés. Créer et supprimer une branche demande le droit de modifier le
 projet, et une branche qu'un autre programme a modifiée n'est pas écrasée.
 
 ## Codes d'erreur et fichier journal
