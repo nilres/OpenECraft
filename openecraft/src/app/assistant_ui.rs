@@ -869,7 +869,7 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.radio_value(&mut self.assistant.settings.current, p.id.clone(), "");
-                    ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.name, 200.0));
                     ui.weak(tr(p.kind.title()));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -894,7 +894,7 @@ impl App {
                                 ui.selectable_value(&mut p.model, m.clone(), m);
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut p.model).desired_width(150.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.model, 150.0));
                         let loading = self.assistant.models_loading.contains(&p.id);
                         if ui.add_enabled(!loading, egui::Button::new(tr("Load models"))).clicked() {
                             load = Some(p.id.clone());

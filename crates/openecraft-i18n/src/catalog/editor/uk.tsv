@@ -301,7 +301,6 @@ At the origin	У початку координат
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	У точці живлення: Ik3 max {} kA, Ik1 min {} kA
 At the top level	На верхньому рівні
 Attach an enclosure here	Прибудувати тут шафу
-Author	Автор
 Auto-connect	Автопідключення
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автопідключення не знайшло вільних точок підключення навпроти його гілок: проведіть до нього відсутні проводи або поставте його на одній лінії з вільними точками підключення
 Auto-connect selection	Автопідключення виділеного
@@ -784,7 +783,6 @@ Deselect	Скасувати вибір
 Designation side	Сторона позначення
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Destination: each end shows the connection point at the other end	Призначення: кожен кінець показує точку підключення на іншому кінці
-Device box	Блок пристрою
 Device description (GSDML, ESI)	Опис пристрою (GSDML, ESI)
 Device descriptions	Описи пристроїв
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Описи пристроїв PROFINET (GSDML) і EtherCAT (ESI)
@@ -1966,7 +1964,7 @@ Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
 Opens the downloaded disk image: drag OpenECraft into Applications	Відкриває завантажений образ диска: перетягніть OpenECraft у «Програми»
 Opens the page of the release	Відкриває сторінку випуску
-Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
+Opens the print dialog of the system with the pages; in the browser, the browser's	Відкриває системне діалогове вікно друку зі сторінками; у браузері вікно браузера
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
 Open…	Відкрити…
 Operate	Привести в дію
@@ -2206,7 +2204,6 @@ Print all pages…	Друк усіх сторінок…
 Print current page…	Друк поточної сторінки…
 Printed	Друкується
 Printing and export	Друк та експорт
-Printing failed: {}	Помилка друку: {}
 Priority	Пріоритет
 Production	Виробництво
 Production wire list and bill of materials	Виробничий перелік проводів і специфікація

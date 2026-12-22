@@ -163,7 +163,8 @@ fn an_automationml_file_is_shown_first_and_imported_as_one_step() {
     use openecraft_core::plc_hw::{self, Station};
     let mut prj = openecraft_core::sample::demo_project();
     prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), device: "GEN.CPU-PN".into(), ..Default::default() });
-    prj.plc_cards.insert("-A1".into(), PlcCard { station: "CPU".into(), ..Default::default() });
+    prj.plc_cards.insert("-A1".into(), PlcCard { station_name: "CPU".into(), ..Default::default() });
+    prj.upgrade_plc_ids();
     plc_hw::auto_configure(&mut prj, false);
     let aml = openecraft_aml::aml::export(&prj, &openecraft_core::netlist::Netlist::build(&prj, true));
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
