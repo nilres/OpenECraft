@@ -507,7 +507,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
     ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
-    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols", "symlib"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
