@@ -1145,10 +1145,11 @@ fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
     let mut src = Project::default();
     place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
     place(&mut src, 2, "plc_in", "-A1", "I4.1", None);
-    let card = PlcCard { start_byte: 4, rack: "0".into(), slot: "1".into(), station: 5, ..Default::default() };
+    let card = PlcCard { start_byte: 4, rack_number: "0".into(), slot: "1".into(), station: 5, ..Default::default() };
     src.plc_cards.insert("-A1".into(), card.clone());
     src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 5, name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
     src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 6, name: "ST2".into(), ..Default::default() });
+    src.settle_racks();
     let clip = copy_all(&src);
     assert_eq!(clip.plc_stations.len(), 1);
 

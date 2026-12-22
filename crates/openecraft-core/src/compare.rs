@@ -201,6 +201,8 @@ impl Section {
                 to.plc_cards = to.plc.cards_named(&to.plc_cards);
                 hw.resolve_cards(&mut to.plc_cards);
                 to.plc = hw;
+                // Racks come without IDs, the cards name them by number.
+                to.settle_racks();
             }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
@@ -615,6 +617,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             // The station by name: its ID in `from` means nothing in `to`.
             take_mapped(&mut to.plc_cards, &from.plc.cards_named(&from.plc_cards), k);
             to.plc.resolve_cards(&mut to.plc_cards);
+            to.settle_racks();
         }
         Item::Section(s) => s.take(to, from),
     }
