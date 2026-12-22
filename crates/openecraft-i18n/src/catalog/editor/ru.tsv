@@ -301,7 +301,6 @@ At the origin	В начале координат
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	В точке питания: Ik3 max {} kA, Ik1 min {} kA
 At the top level	На верхнем уровне
 Attach an enclosure here	Пристроить здесь шкаф
-Author	Автор
 Auto-connect	Автосоединение
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Автосоединение не нашло свободных точек подключения напротив его ветвей: проведите к нему недостающие провода или поставьте его на одной линии со свободными точками подключения
 Auto-connect selection	Автосоединение выделенного
@@ -784,7 +783,6 @@ Deselect	Снять выбор
 Designation side	Сторона обозначения
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
-Device box	Блок устройства
 Device description (GSDML, ESI)	Описание устройства (GSDML, ESI)
 Device descriptions	Описания устройств
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Описания устройств PROFINET (GSDML) и EtherCAT (ESI)
@@ -1966,7 +1964,7 @@ Opens	Открывание
 Opens its properties (in the 3D view: turns the view to it)	Открывает его свойства (в 3D-виде: поворачивает вид к нему)
 Opens the downloaded disk image: drag OpenECraft into Applications	Открывает загруженный образ диска: перетащите OpenECraft в «Программы»
 Opens the page of the release	Открывает страницу выпуска
-Opens the pages for printing in the browser with its print dialog	Открывает листы для печати в браузере с его диалогом печати
+Opens the print dialog of the system with the pages; in the browser, the browser's	Открывает системный диалог печати с листами; в браузере диалог браузера
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект
 Open…	Открыть…
 Operate	Привести в действие
@@ -2206,7 +2204,6 @@ Print all pages…	Печать всех листов…
 Print current page…	Печать текущего листа…
 Printed	Печатается
 Printing and export	Печать и экспорт
-Printing failed: {}	Сбой печати: {}
 Priority	Приоритет
 Production	Производство
 Production wire list and bill of materials	Производственный список проводов и спецификация

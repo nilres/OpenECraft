@@ -53,6 +53,13 @@ impl PanelUi {
         pick_face(&scene, &Camera { eye, right, up, fwd, f: rect.height() * 1.3 }, rect, ptr).and_then(|t| t.0)
     }
 
+    /// The bytes of the vertices the graphics card gets for the 3D scene shown last: with
+    /// the models drawn as instances of their meshes, and without (a graphics card without
+    /// instances); 0 before one was shown. The 3D view benchmark reports them.
+    pub fn vertex_bytes_3d(&self) -> (usize, usize) {
+        self.scene.as_ref().map_or((0, 0), |s| (super::gpu3d::vertex_bytes(s, true), super::gpu3d::vertex_bytes(s, false)))
+    }
+
     /// Enclosures shown in the 3D view with their poses in view coordinates (x right,
     /// y up, z towards the door): all of them at their places in the room, a room with
     /// the cabinets standing in it, or the current one or its whole line-up from the
@@ -240,15 +247,16 @@ impl PanelUi {
         let hover = resp.hover_pos().filter(|_| placing.is_some());
         // The tool that places a mounting plane needs the face under the pointer too.
         let planning = matches!(self.tool, Tool::Plane(_));
+        let tints = self.tints_3d(&scene, ei);
         let prims = if self.gpu_3d && !self.gpu.failed() {
-            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background }));
+            painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone() }));
             // The faces under the pointer are only needed to focus on one, for the part
             // shown where it would go, for the tool that places a mounting plane and for the
             // sheets of the mounting planes clicked (a click picks through the tree of the boxes).
             let sheets = picking && !prj.layout.enclosures[ei].planes.is_empty();
-            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            if focusing || hover.is_some() || (picking && placing.is_some()) || planning || sheets { project(&scene, &tints, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
-            let prims = project(&scene, &camera, rect, opacity, hide_front);
+            let prims = project(&scene, &tints, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
             prims
         };
@@ -430,7 +438,7 @@ impl PanelUi {
                     // otherwise what is under the pointer is picked.
                     let drawn_here = |ui: &PanelUi| {
                         let (wire, route) = (ui.wire_index(an), ui.selected_route.as_deref());
-                        scene.picks.iter().any(|(a, b, target)| {
+                        scene.picks_near(&camera, rect, ptr, PICK).into_iter().map(|i| &scene.picks[i]).any(|(a, b, target)| {
                             let mine = match target {
                                 RouteRef::Wire(wi) => wire == Some(*wi),
                                 RouteRef::Item(key) => route == Some(key.as_str()),
@@ -657,10 +665,10 @@ impl PanelUi {
         let hit = hit.map(|(item, _)| item);
         let mut candidates: Vec<(usize, f32)> = Vec::new();
         let mut near_route: Option<(&str, f32)> = None;
-        for (a, b, target) in &scene.picks {
+        for (a, b, target) in scene.picks_near(camera, rect, ptr, WIRE_REACH).into_iter().map(|i| &scene.picks[i]) {
             let (Some(pa), Some(pb)) = (project_view(*a), project_view(*b)) else { continue };
             let d = openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y));
-            if d > 6.0 {
+            if d > WIRE_REACH {
                 continue;
             }
             let ab = pb.0 - pa.0;
@@ -687,7 +695,7 @@ impl PanelUi {
             let d = openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y));
             let ab = pb.0 - pa.0;
             let t = if ab.length_sq() > 0.0 { ((ptr - pa.0).dot(ab) / ab.length_sq()).clamp(0.0, 1.0) } else { 0.0 };
-            if d > 6.0 || device_depth.is_some_and(|dz| pa.1 + (pb.1 - pa.1) * t > dz - 1.0) {
+            if d > WIRE_REACH || device_depth.is_some_and(|dz| pa.1 + (pb.1 - pa.1) * t > dz - 1.0) {
                 continue;
             }
             if near_earthing.is_none_or(|(_, n)| d < n) {
@@ -730,6 +738,9 @@ impl PanelUi {
     }
 }
 
+/// How far (points) from a wire, cable, tube or earthing line a click picks it.
+const WIRE_REACH: f32 = 6.0;
+
 /// The branch points of the bundles are drawn closer to the eye than this many focal
 /// lengths: where 50 mm are at least 10 points.
 pub(super) const BRANCH_DEPTH: f32 = 5.0;
@@ -768,7 +779,7 @@ pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2)
         tried.push(g);
         for f in scene.loose_faces[g].iter().map(|&i| &scene.faces[i as usize]) {
             if let Some(t) = ray_face(camera.eye, dir, f).filter(|t| best.is_none_or(|b| *t < b.2)) {
-                best = Some((f.item, f.pv, t));
+                best = Some((f.item(), f.pv(), t));
             }
         }
     }
@@ -976,8 +987,9 @@ pub(super) fn overlapping_pairs(rects: &[Option<Rect>]) -> Vec<(usize, usize)> {
 
 /// The scene projected for the camera, in painting order: layer by layer, far to near,
 /// the equipment object by object in the order of their boxes (walls and plate are
-/// always behind the equipment when looking through the open door).
-pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
+/// always behind the equipment when looking through the open door). The faces of the
+/// `tints` that have a colour ([`PanelUi::tints_3d`]) are drawn in it.
+pub(super) fn project(scene: &Scene3d, tints: &[Option<Color32>], camera: &Camera, rect: Rect, opacity: f32, hide_front: bool) -> Vec<Prim> {
     let eye = camera.eye;
     let project_view = |q: V3| camera.project(rect.center(), q);
     // Equipment outside the view is neither ordered nor projected; the order of those in
@@ -1017,14 +1029,14 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
         prims.push(prim);
     };
     for face in &scene.faces {
-        let layer = match face.side {
+        let layer = match face.side() {
             Some(s) => match scene.sides[s].layer(eye, hide_front) {
                 Some(layer) => layer,
                 None => continue,
             },
             None => face.layer,
         };
-        if dot(face.normal, sub(eye, face.pts[0])) <= 0.0 || face.obj.is_some_and(|o| !in_view[o]) {
+        if dot(face.normal, sub(eye, face.pts[0])) <= 0.0 || face.obj().is_some_and(|o| !in_view[o]) {
             continue; // back face, or outside the view
         }
         let n = face.n as usize;
@@ -1040,10 +1052,14 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
         if !seen {
             continue;
         }
-        let glass = face.side.is_some_and(|s| scene.sides[s].glass);
-        let color = if glass { face.color.gamma_multiply(super::scene3d::GLASS_ALPHA) } else if layer == OUTER_WALLS { face.color.gamma_multiply(opacity) } else { face.color };
-        let k = key(layer, face.obj.map(|o| (o, 1)), depth / n as f32);
-        push(&mut prims, k, Prim::Face { pts, z: zs, n: face.n, color, item: face.item, outline: face.outline, pv: face.pv });
+        let glass = face.side().is_some_and(|s| scene.sides[s].glass);
+        let own = match tints.get(face.tint as usize) {
+            Some(Some(tint)) => super::scene3d::lit(*tint, face.normal),
+            _ => face.color,
+        };
+        let color = if glass { own.gamma_multiply(super::scene3d::GLASS_ALPHA) } else if layer == OUTER_WALLS { own.gamma_multiply(opacity) } else { own };
+        let k = key(layer, face.obj().map(|o| (o, 1)), depth / n as f32);
+        push(&mut prims, k, Prim::Face { pts, z: zs, n: face.n, color, item: face.item(), outline: face.outline, pv: face.pv() });
     }
     for l in &scene.lines {
         if let (Some(pa), Some(pb)) = (project_view(l.a), project_view(l.b)) {
@@ -1180,7 +1196,7 @@ pub(super) fn solid_depth_at(scene: &Scene3d, camera: &Camera, at: Vec2, opacity
     let runs = scene.face_runs.len() == scene.faces.len().div_ceil(FACE_RUN);
     let mut visit = |faces: &[SceneFace]| {
         for face in faces {
-            let layer = match face.side.map(|s| &scene.sides[s]) {
+            let layer = match face.side().map(|s| &scene.sides[s]) {
                 Some(side) if side.glass => continue,
                 Some(side) => match side.layer(eye, hide_front) {
                     Some(layer) => layer,
