@@ -111,3 +111,68 @@ fn pasting_scaling_replacing_and_copying_keep_the_values() {
     assert!(prj.pages[0].wires.iter().any(|w| w.b == at), "the wire follows");
     assert_eq!(openecraft_core::symlib::usage(&prj, s.library_key()), 1);
 }
+
+#[test]
+fn one_socket_outlet_draws_every_combination() {
+    let prj = Project::default();
+    let mut drawings = Vec::new();
+    for outlets in 1..=4 {
+        for (usb, ip44, text) in [(false, false, None), (true, false, Some("USB")), (false, true, Some("IP44")), (true, true, Some("IP44 USB"))] {
+            let key = format!("inst_socket_outlet?ip44={ip44}&outlets={outlets}&usb={usb}");
+            let def = prj.symbol(&key).unwrap();
+            assert_eq!((def.key, def.name, def.pins.len()), (key.as_str(), "Socket outlet, 1 to 4 outlets", 1));
+            assert_eq!(def.prims.iter().filter(|x| matches!(x, Prim::Poly { .. })).count(), outlets, "{key}");
+            let texts: Vec<&str> = def.prims.iter().filter_map(|x| if let Prim::Text { text, .. } = x { Some(text.as_str()) } else { None }).collect();
+            assert_eq!(texts, text.into_iter().collect::<Vec<_>>(), "{key}");
+            drawings.push(format!("{:?}", def.prims));
+        }
+    }
+    let plain = prj.symbol("inst_socket_outlet").unwrap();
+    assert_eq!(format!("{:?}", plain.prims), drawings[0], "the defaults: single without USB and IP44");
+    drawings.sort();
+    drawings.dedup();
+    assert_eq!(drawings.len(), 16);
+    // Each number of outlets is as wide as the fixed symbol of it.
+    for (key, twin) in [("inst_socket_outlet", "inst_socket"), ("inst_socket_outlet?outlets=3", "inst_socket3")] {
+        let (a, b) = (prj.symbol(key).unwrap().bounds, prj.symbol(twin).unwrap().bounds);
+        assert!(a.min.dist(b.min) < 0.01 && a.max.dist(b.max) < 0.01, "{key}");
+    }
+}
+
+#[test]
+fn a_shipped_symbol_with_values_is_still_that_symbol() {
+    use openecraft_core::{functions, symbols, symlib};
+    let mut prj = Project::default();
+    let (key, plain) = ("inst_socket_outlet?outlets=3", "inst_socket_outlet");
+    assert_eq!(symbols::shipped_class(key), Some("plug"));
+    assert_eq!(symbols::builtin(key).unwrap().key, plain);
+    assert_eq!(functions::default_for_symbol(&prj, key).key, functions::default_for_symbol(&prj, plain).key);
+    assert_eq!(prj.symbol_standard(key), prj.symbol_standard(plain));
+    assert_eq!(symlib::library_symbol(&prj, key).unwrap().inputs.len(), 3);
+    assert!(symlib::library_symbol(&prj, "inst_socket").is_none());
+    assert!(prj.symbol("no_such_symbol?outlets=3").is_none());
+    // Values of a symbol without inputs say nothing.
+    assert_eq!(prj.symbol("inst_socket?outlets=3").unwrap().key, "inst_socket");
+    assert_eq!(prj.symbol("inst_socket_outlet?outlets=9").unwrap().pins.len(), 1);
+    // A list of standards finds the same drawing.
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    assert_eq!(prj.symbol(key).unwrap().prims.iter().filter(|x| matches!(x, Prim::Poly { .. })).count(), 3);
+    // A file with such a placement is not for a version that does not know the values.
+    let mut placed = Project::default();
+    placed.pages[0].symbols.push(SymbolInst { id: 1, sym: plain.into(), ..Default::default() });
+    assert!(placed.file_format() < NEWEST_FORMAT);
+    placed.pages[0].symbols[0].sym = key.into();
+    assert_eq!(placed.file_format(), NEWEST_FORMAT);
+}
+
+#[test]
+fn a_copy_of_the_socket_outlet_keeps_its_inputs_and_the_values_placed() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "inst_socket_outlet?outlets=4&usb=true".into(), tag: "-X1".into(), pos: p(60.0, 180.0), pins: vec!["1".into()], ..Default::default() });
+    prj.fix_next_id();
+    let before = format!("{:?}", prj.symbol(&prj.pages[0].symbols[0].sym).unwrap().prims);
+    let copy = ops::copy_symbol_to_project(&mut prj, 0, &[1]).unwrap();
+    assert_eq!((prj.symbols[0].inputs.len(), prj.symbols[0].based_on.as_str()), (3, "inst_socket_outlet"));
+    assert_eq!(prj.pages[0].symbols[0].sym, format!("{copy}?outlets=4&usb=true"));
+    assert_eq!(format!("{:?}", prj.symbol(&prj.pages[0].symbols[0].sym).unwrap().prims), before);
+}

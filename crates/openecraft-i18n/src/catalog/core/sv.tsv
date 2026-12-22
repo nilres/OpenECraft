@@ -3051,3 +3051,4 @@ The input {} is there twice	Ingången {} finns två gånger
 {} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} takes a number	{} tar ett tal
+Socket outlet, 1 to 4 outlets	Uttag, 1 till 4 uttag

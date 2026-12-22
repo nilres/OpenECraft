@@ -385,6 +385,43 @@ impl Made {
     }
 }
 
+/// The shipped symbol of `key`, a key with values, as `standards` draw it. The shipped symbols are
+/// the same for every project: so are these.
+fn shipped_variant(standards: Option<&SymbolStandards>, key: &str) -> Option<SymbolRef> {
+    type Variants = HashMap<String, Vec<(&'static str, Arc<SymbolDef>)>>;
+    static VARIANTS: OnceLock<Mutex<Variants>> = OnceLock::new();
+    let library = library_key(key);
+    if library == key {
+        return None;
+    }
+    let (standard, def, _) = resolve(standards, library)?;
+    let Some(u) = symbols::source(standard, library) else { return Some(SymbolRef::Builtin(def)) };
+    let mut variants = VARIANTS.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((_, d)) = variants.get(key).and_then(|v| v.iter().find(|(s, _)| *s == standard)) {
+        return Some(SymbolRef::User(d.clone()));
+    }
+    let drawn = inputs::resolve(u, &inputs::values_of(key)).0;
+    let drawn = Arc::new(SymbolDef { key: intern(key), name: def.name, letter: def.letter, category: def.category, ..to_def(&drawn) });
+    if variants.len() >= MAX_VARIANTS {
+        variants.clear();
+    }
+    variants.entry(key.to_string()).or_default().push((standard, drawn.clone()));
+    Some(SymbolRef::User(drawn))
+}
+
+/// The symbol a placed key names as its library has it, with its inputs and conditions: a user
+/// symbol of `prj`, or a shipped one with inputs as the project's standards draw it.
+pub fn library_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol> {
+    let key = library_key(key);
+    prj.symbols.iter().find(|u| u.key == key).or_else(|| {
+        if !symbols::has_inputs(symbols::alias(key).map_or(key, |(_, key)| key)) {
+            return None;
+        }
+        let (standard, _, _) = resolve(prj.symbol_table().standards.as_deref(), key)?;
+        symbols::source(standard, key)
+    })
+}
+
 impl SymbolCache {
     /// The 2D front view of a part: its own, else the mounting panel drawing of its
     /// EPLAN macro (or its overview) fitted to the size of the part.
@@ -478,6 +515,7 @@ pub fn resolve(standards: Option<&SymbolStandards>, key: &str) -> Option<(&'stat
     if key.starts_with(PREFIX) {
         return None;
     }
+    let key = library_key(key);
     if let Some(found) = standards.and_then(|s| s.resolve(key)) {
         return Some(found);
     }
@@ -519,11 +557,11 @@ impl Symbols {
         if let Some(d) = self.standards.as_deref().and_then(|s| s.resolve(key)) {
             return Some(SymbolRef::Builtin(d.1));
         }
-        if let Some(d) = symbols::builtin(key) {
+        if let Some(d) = symbols::builtin_plain(key) {
             return Some(SymbolRef::Builtin(d));
         }
         if !key.starts_with(PREFIX) {
-            return None;
+            return shipped_variant(self.standards.as_deref(), key);
         }
         let user = self.user.as_ref()?;
         if let Some(d) = user.get(key) {
@@ -594,6 +632,10 @@ pub fn new_key(existing: &[UserSymbol], name: &str) -> String {
 /// Editable copy of a built-in (or other) symbol.
 pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
     let name = unique_name(existing, "User", &format!("{} (copy)", def.name));
+    if let Some(source) = symbols::source_of(def) {
+        // One with inputs is copied with them, not as its values draw it.
+        return UserSymbol { key: new_key(existing, &name), based_on: source.key.clone(), name, library: "User".into(), letter: def.letter.into(), category: None, function_kind: None, latching: false, ..source.clone() };
+    }
     UserSymbol {
         key: new_key(existing, &name),
         ema_revision: None,

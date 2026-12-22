@@ -3049,3 +3049,4 @@ The input {} is there twice	A(z) {} bemenet kétszer szerepel
 {} is no input of the symbol	{} nem bemenete a szimbólumnak
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nem bemenetnév: kisbetűk, számjegyek és _, nem a formátumnyelv szava
 {} takes a number	{} számot fogad
+Socket outlet, 1 to 4 outlets	Dugaszolóaljzat, 1–4 aljzat

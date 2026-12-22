@@ -1,17 +1,18 @@
 //! Inputs of symbols and the conditions of their elements (roadmap 2.48, ADR 0017).
 //!
-//! A user symbol declares the parameters it reads ([`SymbolInput`]). Its connection points
+//! A symbol declares the parameters it reads ([`SymbolInput`]). Its connection points
 //! ([`UserPin::when`]) and graphics ([`Prim::When`]) can carry a condition over them in the
 //! format language: `usb`, `outlets >= 2`. A placed symbol carries its values in its key, as it
 //! does its scale: `user:socket?outlets=3&usb=true@0.5` ([`with_values`], [`values_of`]).
 //! [`resolve`] gives the plain symbol a combination of values draws, which is what everything
 //! but the symbol editor sees ([`super::Symbols::get`]); a key without values draws with the
-//! defaults.
+//! defaults. The shipped symbols take values as the user symbols of a project do
+//! (`inst_socket_outlet?outlets=3`).
 //!
 //! A condition that cannot be decided (an input without a value, an unknown name, an error)
 //! shows its element, so that a mistake never takes a connection point with its wire away.
 
-use super::{scale_of, scaled_key, UserSymbol, PREFIX};
+use super::{scale_of, scaled_key, UserSymbol};
 use crate::symbols::{BlockRow, FieldKind, Prim};
 use openecraft_base::format_lang::{self, find_unit, Options, Resolve, ResolveError, Step, Value};
 use openecraft_i18n::{tr, tr_fmt};
@@ -35,7 +36,7 @@ pub fn library_key(key: &str) -> &str {
 fn split(key: &str) -> Option<(&str, &str)> {
     let (base, text) = key.split_once(VALUES_MARK)?;
     let pair = |p: &str| p.split_once('=').is_some_and(|(name, _)| valid_name(name));
-    (base.starts_with(PREFIX) && text.split('&').all(pair)).then_some((base, text))
+    (text.split('&').all(pair)).then_some((base, text))
 }
 
 /// The values a placed key carries.
@@ -44,10 +45,10 @@ pub fn values_of(key: &str) -> Values {
     text.split('&').filter_map(|p| p.split_once('=')).map(|(name, value)| (name.to_string(), unescape(value))).collect()
 }
 
-/// `key` with the values `values` in place of its own, at its scale. A built-in symbol takes none.
+/// `key` with the values `values` in place of its own, at its scale.
 pub fn with_values(key: &str, values: &Values) -> String {
     let base = library_key(key);
-    if !base.starts_with(PREFIX) || values.is_empty() {
+    if values.is_empty() {
         return rescaled(base.to_string(), key);
     }
     let text: Vec<String> = values.iter().map(|(name, value)| format!("{name}={}", escape(value))).collect();
@@ -63,7 +64,7 @@ pub fn placed_as(library: &str, key: &str) -> String {
 /// it is when it has values of its own.
 pub fn taken_over(prj: &crate::model::Project, key: &str, from: &str) -> String {
     let (own, had) = (values_of(key), values_of(from));
-    let Some(u) = prj.symbols.iter().find(|u| u.key == library_key(key)).filter(|_| own.is_empty() && !had.is_empty()) else { return key.to_string() };
+    let Some(u) = super::library_symbol(prj, key).filter(|_| own.is_empty() && !had.is_empty()) else { return key.to_string() };
     let values = u.inputs.iter().filter_map(|i| Some((i.name.clone(), i.check(had.get(&i.name)?).ok()?))).collect();
     with_values(key, &values)
 }

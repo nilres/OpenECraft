@@ -3048,3 +3048,4 @@ The input {} is there twice	{} girişi iki kez var
 {} is no input of the symbol	{} sembolün bir girişi değil
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
 {} takes a number	{} bir sayı alır
+Socket outlet, 1 to 4 outlets	Priz, 1 ila 4 çıkışlı

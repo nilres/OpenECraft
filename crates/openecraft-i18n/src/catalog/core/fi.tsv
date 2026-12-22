@@ -3791,3 +3791,4 @@ The input {} is there twice	Syöte {} on kahdesti
 {} is no input of the symbol	{} ei ole symbolin syöte
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} ei ole syötteen nimi: pieniä kirjaimia, numeroita ja _, ei muotoilukielen sana
 {} takes a number	{} ottaa luvun
+Socket outlet, 1 to 4 outlets	Pistorasia, 1–4-osainen

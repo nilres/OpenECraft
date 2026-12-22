@@ -1240,7 +1240,7 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let category = a.str("category").map(|c| c.trim().to_ascii_lowercase());
     let function_texts: std::collections::HashMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
     let defaults: std::collections::HashMap<_, _> = prj.symbols.iter().map(|u| (u.key.as_str(), &u.default_values)).collect();
-    let inputs: std::collections::HashMap<&str, &Vec<openecraft_core::symlib::SymbolInput>> = prj.symbols.iter().filter(|u| !u.inputs.is_empty()).map(|u| (u.key.as_str(), &u.inputs)).collect();
+    let inputs: std::collections::HashMap<&str, &Vec<openecraft_core::symlib::SymbolInput>> = symbols::library().iter().filter(|d| symbols::has_inputs(d.key)).filter_map(|d| openecraft_core::symlib::library_symbol(prj, d.key).map(|u| (d.key, &u.inputs))).chain(prj.symbols.iter().filter(|u| !u.inputs.is_empty()).map(|u| (u.key.as_str(), &u.inputs))).collect();
     let user: Vec<SymbolRef> = prj.symbols.iter().filter_map(|u| prj.symbol(&u.key)).collect();
     // Each shipped key as the project's standards draw it.
     let list = symbols::library()

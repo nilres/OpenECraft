@@ -3050,3 +3050,4 @@ The input {} is there twice	Вход {} указан дважды
 {} is no input of the symbol	{} не является входом символа
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
 {} takes a number	{} принимает число
+Socket outlet, 1 to 4 outlets	Розетка, от 1 до 4 мест

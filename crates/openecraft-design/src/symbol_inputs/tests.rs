@@ -182,3 +182,21 @@ fn the_check_reports_what_is_wrong_with_values_and_conditions() {
     prj.symbols[0].pins[1].when = "colour".into();
     assert_eq!(messages(&prj).len(), 3);
 }
+
+#[test]
+fn a_placed_shipped_socket_outlet_becomes_a_triple_with_usb_and_keeps_tag_and_wire() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "inst_socket_outlet".into(), tag: "-X1".into(), pos: p(60.0, 180.0), pins: vec!["1".into()], ..Default::default() });
+    prj.pages[0].wires.push(crate::model::Wire { id: 2, a: p(60.0, 100.0), b: p(60.0, 176.0), ..Default::default() });
+    prj.fix_next_id();
+    let wires = prj.pages[0].wires.clone();
+    assert_eq!(inputs_of(&prj, "inst_socket_outlet").iter().map(|(i, _)| i.name.as_str()).collect::<Vec<_>>(), ["outlets", "usb", "ip44"]);
+    set_symbol_inputs(&mut prj, 0, 1, &set(&[("outlets", Some("3")), ("usb", Some("true"))])).unwrap();
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.sym.as_str(), s.tag.as_str(), s.pins[0].as_str()), ("inst_socket_outlet?outlets=3&usb=true", "-X1", "1"));
+    assert_eq!(prj.pages[0].wires, wires);
+    assert!(prj.symbols.is_empty() && problems(&prj).is_empty());
+    assert!(set_symbol_inputs(&mut prj, 0, 1, &set(&[("outlets", Some("5"))])).is_err());
+    prj.pages[0].symbols[0].sym = "inst_socket_outlet?outlets=5".into();
+    assert_eq!(problems(&prj).len(), 1);
+}

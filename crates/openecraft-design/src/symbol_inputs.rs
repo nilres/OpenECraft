@@ -11,20 +11,14 @@ use crate::model::{Project, SymbolInst};
 use crate::netlist::{pin_designation, Netlist, PinRef};
 use crate::symbols::Prim;
 use crate::symlib::inputs::{self, Values};
-use crate::symlib::{library_key, scale_of, SymbolInput, UserSymbol, PREFIX};
+use crate::symlib::{library_symbol, scale_of, SymbolInput, UserSymbol, PREFIX};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, HashSet};
-
-/// The library symbol a placed key names.
-fn library<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol> {
-    let key = library_key(key);
-    prj.symbols.iter().find(|u| u.key == key)
-}
 
 /// The inputs of the symbol a placed key names, with the value the key gives each.
 pub fn inputs_of(prj: &Project, key: &str) -> Vec<(SymbolInput, Option<String>)> {
     let mut values = inputs::values_of(key);
-    library(prj, key).map(|u| u.inputs.iter().map(|i| (i.clone(), values.remove(&i.name))).collect()).unwrap_or_default()
+    library_symbol(prj, key).map(|u| u.inputs.iter().map(|i| (i.clone(), values.remove(&i.name))).collect()).unwrap_or_default()
 }
 
 /// Sets values of inputs of the placed symbol `id` of page `page`; `None` goes back to the
@@ -33,7 +27,7 @@ pub fn inputs_of(prj: &Project, key: &str) -> Vec<(SymbolInput, Option<String>)>
 pub fn set_symbol_inputs(prj: &mut Project, page: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<(), String> {
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    let u = library(prj, &s.sym).filter(|u| !u.inputs.is_empty()).ok_or_else(|| tr("The symbol has no inputs").to_string())?;
+    let u = library_symbol(prj, &s.sym).filter(|u| !u.inputs.is_empty()).ok_or_else(|| tr("The symbol has no inputs").to_string())?;
     let mut values = inputs::values_of(&s.sym);
     values.retain(|name, _| u.inputs.iter().any(|i| i.name == *name));
     let given: Values = set.iter().filter_map(|(name, value)| Some((name.clone(), value.clone()?))).collect();
@@ -237,7 +231,9 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         out.extend(inputs::problems(u).into_iter().map(|e| issue!(Severity::Error, None, "Symbol {}: {}", name(u), e)));
     }
     for (page, s) in prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().map(move |s| (page, s))) {
-        let Some(u) = s.sym.starts_with(PREFIX).then(|| symbols.get(s.library_key())).flatten() else { continue };
+        // A shipped symbol without values draws with its defaults: nothing to say.
+        let u = if s.sym.starts_with(PREFIX) { symbols.get(s.library_key()).copied() } else { s.sym.contains('?').then(|| library_symbol(prj, &s.sym)).flatten() };
+        let Some(u) = u else { continue };
         let values = inputs::values_of(&s.sym);
         if u.inputs.is_empty() && values.is_empty() {
             continue;
