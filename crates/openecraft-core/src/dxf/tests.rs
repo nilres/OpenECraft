@@ -182,23 +182,58 @@ fn hidden_attributes_are_on_a_layer_that_is_off() {
 
 #[test]
 fn texts_start_where_their_alignment_puts_them() {
-    let start = |h, v, angle| {
+    // The start of the baseline and the aligned point, from the anchor.
+    let points = |h, v, angle| {
         let st = TextStyle { angle, ..TextStyle::plain(2.0, h, v) };
         let dxf = drawing_dxf(100.0, |d| d.styled_text(P { x: 50.0, y: 40.0 }, "A2", &st, Ink::Text));
         let p = pairs(&dxf);
         let text = p.iter().position(|x| *x == (0, "TEXT")).unwrap();
         let value = |code| p[text..].iter().find(|x| x.0 == code).unwrap().1.parse::<f32>().unwrap();
-        assert_eq!((value(11), value(21)), (50.0, 60.0), "the aligned point stays");
-        (value(10) - 50.0, value(20) - 60.0)
+        assert_eq!(value(73), 0.0, "every text stands on its baseline");
+        ((value(10) - 50.0, value(20) - 60.0), (value(11) - 50.0, value(21) - 60.0))
     };
     let near = |a: (f32, f32), b: (f32, f32)| assert!((a.0 - b.0).abs() < 0.002 && (a.1 - b.1).abs() < 0.002, "{a:?} {b:?}");
     let width = crate::text::drawn_width("A2", 2.0, false);
     let below = |v| 2.0 * crate::render::baseline(v);
-    near(start(Anchor::Left, VAnchor::Middle, 0.0), (0.0, -below(VAnchor::Middle)));
-    near(start(Anchor::Center, VAnchor::Top, 0.0), (-width / 2.0, -below(VAnchor::Top)));
-    near(start(Anchor::Right, VAnchor::Bottom, 0.0), (-width, -below(VAnchor::Bottom)));
+    let (start, aligned) = points(Anchor::Left, VAnchor::Middle, 0.0);
+    near(start, (0.0, -below(VAnchor::Middle)));
+    near(aligned, start);
+    let (start, aligned) = points(Anchor::Center, VAnchor::Top, 0.0);
+    near(start, (-width / 2.0, -below(VAnchor::Top)));
+    near(aligned, (0.0, -below(VAnchor::Top)));
+    let (start, aligned) = points(Anchor::Right, VAnchor::Bottom, 0.0);
+    near(start, (-width, -below(VAnchor::Bottom)));
+    near(aligned, (0.0, -below(VAnchor::Bottom)));
     // Upwards: the text ends at the point, its capitals are to the left of the baseline.
-    near(start(Anchor::Right, VAnchor::Middle, 90.0), (below(VAnchor::Middle), -width));
+    let (start, aligned) = points(Anchor::Right, VAnchor::Middle, 90.0);
+    near(start, (below(VAnchor::Middle), -width));
+    near(aligned, (below(VAnchor::Middle), 0.0));
+}
+
+/// #1023: nanoCAD ignores the vertical alignment of attributes, and drew the designation A2
+/// below the coil of -K1 by its top as if it stood on its baseline, into the coil. Every text
+/// stands on its baseline now, the aligned point on the baseline below the anchor.
+#[test]
+fn every_text_stands_on_its_baseline() {
+    let prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[page], true);
+    let p = pairs(&dxf);
+    let mut a2 = 0;
+    for entity in p.chunk_by(|_, b| b.0 != 0) {
+        let kind = entity[0].1;
+        if !["TEXT", "ATTDEF", "ATTRIB"].contains(&kind) {
+            continue;
+        }
+        let value = |code| entity.iter().find(|x| x.0 == code).map(|x| x.1);
+        assert_eq!(value(if kind == "TEXT" { 73 } else { 74 }), Some("0"), "{entity:?}");
+        if value(50).is_none() {
+            let y = |code| value(code).unwrap().parse::<f32>().unwrap();
+            assert!((y(20) - y(21)).abs() < 0.002, "the aligned point is on the baseline: {entity:?}");
+        }
+        a2 += (kind == "ATTRIB" && value(1) == Some("A2")) as usize;
+    }
+    assert!(a2 > 0, "the designation A2 is an attribute");
 }
 
 #[test]

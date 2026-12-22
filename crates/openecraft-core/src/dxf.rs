@@ -237,7 +237,12 @@ fn text_start(pos: P, text: &str, st: &TextStyle) -> P {
         Anchor::Center => 0.5,
         Anchor::Right => 1.0,
     };
-    pos + crate::text::rotate(P { x: -left, y: st.size * crate::render::baseline(st.v) }, st.angle)
+    baseline_at(pos, st) + crate::text::rotate(P { x: -left, y: 0.0 }, st.angle)
+}
+
+/// The point of the baseline of a text placed at `pos` below (turned: beside) its anchor.
+fn baseline_at(pos: P, st: &TextStyle) -> P {
+    pos + crate::text::rotate(P { x: 0.0, y: st.size * crate::render::baseline(st.v) }, st.angle)
 }
 
 impl DxfDraw {
@@ -343,14 +348,12 @@ impl DxfDraw {
             Anchor::Center => 1,
             Anchor::Right => 2,
         };
-        let v = match st.v {
-            VAnchor::Top => 3,
-            VAnchor::Middle => 2,
-            VAnchor::Bottom => 1,
-        };
-        // Attributes keep the vertical alignment in 74 (73 is their field length).
-        let _ = write!(out, "72\n{h}\n{}\n{v}\n", if attribute.is_some() { 74 } else { 73 });
-        self.pt(11, pos);
+        // Vertically every text stands on its baseline: CAD programs measure top, middle and
+        // bottom by their own fonts, and nanoCAD ignores them on attributes (#1023). The
+        // aligned point is the baseline below the anchor; attributes keep the vertical
+        // alignment in 74 (73 is their field length).
+        let _ = write!(out, "72\n{h}\n{}\n0\n", if attribute.is_some() { 74 } else { 73 });
+        self.pt(11, baseline_at(pos, st));
     }
 
     /// An attribute of the symbol drawn now: its definition and its value.
