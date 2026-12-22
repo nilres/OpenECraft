@@ -469,13 +469,17 @@ fn enclosures_harnesses_and_bus_cables_taken_from_another_project_follow_their_t
     from.layout.enclosures.push(e);
     from.harnesses.push(Harness { id: harness, tag: "-WH9".into(), ends: vec![End { device: "-K1".into(), ..Default::default() }], ..Default::default() });
     from.plc.connections.push(BusConnection { cable: "-WX1".into(), ..Default::default() });
+    // A page of -K1 whose first wire is a core of -WX1.
+    let page = from.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1") && !p.wires.is_empty()).expect("a page of -K1 with wires");
+    from.pages[page].wires[0].set_cable("-WX1");
+    let (page, symbol) = (from.pages[page].id, from.pages[page].symbols.iter().find(|s| s.tag == "-K1").unwrap().id);
     from.bind_devices();
     let (k1, s1) = (to.names["-K1"], to.names["-S1"]);
     let id = |prj: &Project, tag: &str| prj.cables.iter().find(|c| c.tag == tag).unwrap().id;
     let (w1, w2) = (id(&to, "-WX1"), id(&to, "-WX2"));
     assert_eq!(from.layout.enclosures.last().unwrap().device.id(), Some(s1));
     assert_eq!(from.plc.connections.last().unwrap().cable.id(), Some(w2));
-    for item in [Item::Enclosure(enclosure), Item::Harness(harness), Item::Section(Section::PlcHardware)] {
+    for item in [Item::Enclosure(enclosure), Item::Harness(harness), Item::Section(Section::PlcHardware), Item::Page(page)] {
         take(&mut to, &from, &item);
     }
     // What the step of the take-over does at its end: the row of a bound device or cable decides its text.
@@ -486,6 +490,10 @@ fn enclosures_harnesses_and_bus_cables_taken_from_another_project_follow_their_t
     assert_eq!((end.device.as_str(), end.device_ref.id()), ("-K1", Some(k1)));
     let c = &to.plc.connections.last().unwrap().cable;
     assert_eq!((c.as_str(), c.id()), ("-WX1", Some(w1)));
+    let pg = to.pages.iter().find(|p| p.id == page).unwrap();
+    let s = pg.symbols.iter().find(|s| s.id == symbol).unwrap();
+    assert_eq!((s.tag.as_str(), s.device.id()), ("-K1", Some(k1)));
+    assert_eq!((pg.wires[0].cable.as_str(), pg.wires[0].cable_ref.id()), ("-WX1", Some(w1)));
     let (devices, cables, layout, harnesses) = to.refs_agree();
     assert!(devices && cables && layout && harnesses);
 }

@@ -457,12 +457,19 @@ struct Links {
     strips: Vec<String>,
     /// The cables taken (ids), whose cores name the symbols by their ids in the other project.
     cables: Vec<u64>,
+    /// Whether a page was taken: its symbols, wires, connection and cable definitions name devices and cables
+    /// by the ids of the other project.
+    pages: bool,
 }
 
 impl Links {
     /// Points the placements to their functions once all pages are taken; one whose function did not
     /// come along keeps its data as a function of its own.
     fn finish(self, to: &mut Project, from: &Project) {
+        // The devices and cables of the pages taken by their tags, once for all of them.
+        if self.pages {
+            to.bind_devices_of("pages");
+        }
         for tag in &self.strips {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
                 data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
@@ -567,6 +574,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                         keep.extend(page_ids(&to.pages[i]));
                     }
                     renumber_page(to, &mut page, &mut keep, links);
+                    links.pages = true;
                     match at {
                         Some(i) => to.pages[i] = page,
                         None => {
