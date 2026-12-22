@@ -1437,7 +1437,7 @@ async fn a_client_that_skips_the_checks_is_still_refused() {
     let app = app(Some(TOKEN));
     let t = sign_in(&app, &[("vic", Some(ProjectRole::Viewer), &[]), ("dora", None, &["data"])]).await;
     let (vic, dora) = (&t[0], &t[1]);
-    let req = CreateRequest { name: "Plant 1".into(), user: String::new(), project: two_pages() };
+    let req = CreateRequest { name: "Plant 1".into(), user: "admin".into(), project: two_pages() };
     assert_eq!(with(&app, "POST", "/api/v1/projects", TOKEN, &req).await.0, StatusCode::CREATED);
     let mut policy: Settings<ProjectRight> = serde_json::from_str(&with(&app, "GET", "/api/v1/access", TOKEN, &()).await.1).unwrap();
     policy.policy.roles.push(openecraft_parts::access::Role { name: "data".into(), description: String::new(), rights: [ProjectRight::View, ProjectRight::EditProject].into() });
@@ -1462,6 +1462,7 @@ async fn a_client_that_skips_the_checks_is_still_refused() {
         }
         let saved: Snapshot = serde_json::from_str(&text).unwrap();
         assert_eq!(saved.ignored, [page]);
-        assert_eq!((saved.project.pages[0].description.as_str(), saved.project.info.description.as_str()), ("", "changed"));
+        let kept = opened.snapshot.project.pages[0].description.as_str();
+        assert_eq!((saved.project.pages[0].description.as_str(), saved.project.info.description.as_str()), (kept, "changed"));
     }
 }
