@@ -404,14 +404,14 @@ impl Session {
             }
             Found::Host | Found::Alone => {}
         }
-        // Read again as the host: nobody writes them now.
-        let pending = replay::pending(&fs, &dir).ok();
-        // The files as they are: the base of the next fold, which compares the whole project.
+        // Read as the host: nobody writes them now. The load finishes a fold the old host was
+        // ended in. The files as they are: the base of the next fold, which compares the whole project.
         if let Ok(loaded) = ProjectFolderStore::open(&manifest).and_then(|f| f.load()) {
             let mut disk = loaded.project;
             disk.normalize();
             self.stored = Some(disk);
         }
+        let pending = replay::pending(&fs, &dir).ok();
         let mut project = self.stored.clone().unwrap_or_else(|| self.prj.project.clone());
         // The lines the files lack by number: what this session heard, and the journal's own over it.
         let folded = journal::folded_seq(&fs, &dir).unwrap_or(0);
