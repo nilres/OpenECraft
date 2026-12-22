@@ -3044,3 +3044,10 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
+The symbol has no inputs	Symbol nemá vstupy
+Condition {}: {}	Podmínka {}: {}
+The input {} has no value	Vstup {} nemá hodnotu
+The input {} is there twice	Vstup {} existuje dvakrát
+{} is no input of the symbol	{} není vstup symbolu
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} není název vstupu: malá písmena, číslice a _, ne slovo jazyka formátů
+{} takes a number	{} přijímá číslo

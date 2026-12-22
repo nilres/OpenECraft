@@ -166,7 +166,7 @@ fn wire(w: &mut Wire, f: &mut dyn FnMut(&mut f32)) {
 
 fn prims(prims: &mut [Prim], f: &mut dyn FnMut(&mut f32)) {
     for p in prims {
-        match p {
+        match p.plain_mut() {
             Prim::Text { size, .. } | Prim::Field { size, .. } => f(size),
             Prim::PropertyBlock(b) => f(&mut b.size),
             _ => {}

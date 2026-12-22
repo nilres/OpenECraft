@@ -846,7 +846,7 @@ enum Flag {
 }
 
 fn flag_of(prim: &Prim, flag: Flag) -> Option<bool> {
-    match (flag, prim) {
+    match (flag, prim.plain()) {
         (Flag::Dashed, Prim::Line { dashed, .. } | Prim::Path { dashed, .. }) => Some(*dashed),
         (Flag::Filled, Prim::Poly { fill, .. } | Prim::Path { fill, .. } | Prim::Circle { fill, .. }) => Some(*fill),
         _ => None,
@@ -854,7 +854,7 @@ fn flag_of(prim: &Prim, flag: Flag) -> Option<bool> {
 }
 
 fn set_flag(prim: &mut Prim, flag: Flag, on: bool) {
-    match (flag, prim) {
+    match (flag, prim.plain_mut()) {
         (Flag::Dashed, Prim::Line { dashed, .. } | Prim::Path { dashed, .. }) => *dashed = on,
         (Flag::Filled, Prim::Poly { fill, .. } | Prim::Path { fill, .. } | Prim::Circle { fill, .. }) => *fill = on,
         _ => {}
@@ -864,7 +864,7 @@ fn set_flag(prim: &mut Prim, flag: Flag, on: bool) {
 /// The length shared by a selection of lines: `None` unless every element is a line.
 fn shared_length(group: &[Hit], u: &UserSymbol) -> Option<f32> {
     let lengths: Vec<f32> = group.iter().map(|h| match h {
-        Hit::Prim(i) => match u.prims.get(*i) {
+        Hit::Prim(i) => match u.prims.get(*i).map(Prim::plain) {
             Some(Prim::Line { a, b, .. }) => Some(a.dist(*b)),
             _ => None,
         },
@@ -973,7 +973,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
             delete = icons::text_button(ui, Icon::Delete, tr("Delete connection point")).clicked();
         }
         Some(Hit::Prim(i)) if i < u.prims.len() => {
-            let prim = &mut u.prims[i];
+            let prim = u.prims[i].plain_mut();
             let kind = match prim {
                 Prim::Image { .. } => tr("Image"),
                 Prim::PartPicture { .. } => tr("Part picture"),
@@ -982,7 +982,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
                 Prim::Circle { .. } => tr("Circle"),
                 Prim::Text { .. } => tr("Text"),
                 Prim::Field { .. } => tr("Field"),
-                Prim::PropertyBlock(_) => tr("Attribute block"),
+                Prim::PropertyBlock(_) | Prim::When { .. } => tr("Attribute block"),
             };
             ui.label(RichText::new(kind).strong());
             egui::Grid::new("primprops").num_columns(2).show(ui, |ui| {
@@ -1449,7 +1449,7 @@ pub fn symbol_preview(u: &UserSymbol) -> SymbolInst {
         pins: u.pins.iter().map(|pin| pin.label.clone()).collect(), ..Default::default()
     };
     for prim in &u.prims {
-        if let Prim::PropertyBlock(block) = prim {
+        if let Prim::PropertyBlock(block) = prim.plain() {
             for row in &block.rows {
                 if let BlockRow::Property(key) = row {
                     inst.values.insert_missing(key.clone(), format!("{{{key}}}"));
@@ -1811,7 +1811,7 @@ pub fn add_block(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
 
 pub fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
     if !u.pins.iter().any(|pin| pin.pos.same(pos)) {
-        u.pins.push(UserPin { pos, label: symlib::next_pin_label(u), internal: false });
+        u.pins.push(UserPin { pos, label: symlib::next_pin_label(u), internal: false, ..Default::default() });
         se.hit = Some(Hit::Pin(u.pins.len() - 1));
     }
 }

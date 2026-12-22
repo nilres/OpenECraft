@@ -3046,3 +3046,10 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 … {} more rows – see Reports window / CSV export	… nog {} rijen – zie venster Rapporten / CSV-export
+The symbol has no inputs	Het symbool heeft geen invoeren
+Condition {}: {}	Voorwaarde {}: {}
+The input {} has no value	De invoer {} heeft geen waarde
+The input {} is there twice	De invoer {} bestaat twee keer
+{} is no input of the symbol	{} is geen invoer van het symbool
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} is geen naam van een invoer: kleine letters, cijfers en _, geen woord van de opmaaktaal
+{} takes a number	{} neemt een getal

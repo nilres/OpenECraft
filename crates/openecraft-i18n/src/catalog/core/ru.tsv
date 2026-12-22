@@ -3043,3 +3043,10 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
+The symbol has no inputs	У символа нет входов
+Condition {}: {}	Условие {}: {}
+The input {} has no value	У входа {} нет значения
+The input {} is there twice	Вход {} указан дважды
+{} is no input of the symbol	{} не является входом символа
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
+{} takes a number	{} принимает число

@@ -3043,3 +3043,10 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
+The symbol has no inputs	Symbolet har ingen indgange
+Condition {}: {}	Betingelse {}: {}
+The input {} has no value	Indgangen {} har ingen værdi
+The input {} is there twice	Indgangen {} findes to gange
+{} is no input of the symbol	{} er ikke en indgang i symbolet
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} er ikke et navn på en indgang: små bogstaver, cifre og _, ikke et ord i formatsproget
+{} takes a number	{} tager et tal

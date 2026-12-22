@@ -3041,3 +3041,10 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
+The symbol has no inputs	Sembolün girişi yok
+Condition {}: {}	Koşul {}: {}
+The input {} has no value	{} girişinin değeri yok
+The input {} is there twice	{} girişi iki kez var
+{} is no input of the symbol	{} sembolün bir girişi değil
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
+{} takes a number	{} bir sayı alır

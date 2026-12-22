@@ -4688,7 +4688,7 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     let symbol = |labels: &[&str]| UserSymbol {
         key: "user:box".into(),
         name: "Box".into(),
-        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     };
     let mut prj = Project::default();

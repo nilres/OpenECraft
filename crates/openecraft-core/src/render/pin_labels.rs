@@ -137,7 +137,7 @@ impl Obstacles {
                     corners.iter().for_each(|c| r.extend(w(*c)));
                     o.boxes.push(r);
                 }
-                Prim::Field { .. } | Prim::PropertyBlock(_) => {}
+                Prim::Field { .. } | Prim::PropertyBlock(_) | Prim::When { .. } => {}
             }
         }
         let bounds = s.bounds(def);

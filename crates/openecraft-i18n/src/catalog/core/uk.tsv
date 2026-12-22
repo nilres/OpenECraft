@@ -3042,3 +3042,10 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 … {} more rows – see Reports window / CSV export	… ще рядків: {} – див. вікно звітів / експорт CSV
+The symbol has no inputs	Символ не має входів
+Condition {}: {}	Умова {}: {}
+The input {} has no value	Вхід {} не має значення
+The input {} is there twice	Вхід {} вказано двічі
+{} is no input of the symbol	{} не є входом символу
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів
+{} takes a number	{} приймає число

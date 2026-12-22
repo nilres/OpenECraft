@@ -3044,3 +3044,10 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 … {} more rows – see Reports window / CSV export	… {} rader till – se rapportfönstret / CSV-export
+The symbol has no inputs	Symbolen har inga ingångar
+Condition {}: {}	Villkor {}: {}
+The input {} has no value	Ingången {} har inget värde
+The input {} is there twice	Ingången {} finns två gånger
+{} is no input of the symbol	{} är ingen ingång i symbolen
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
+{} takes a number	{} tar ett tal

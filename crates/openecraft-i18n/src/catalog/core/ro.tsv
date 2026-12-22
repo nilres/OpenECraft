@@ -3044,3 +3044,10 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
+The symbol has no inputs	Simbolul nu are intrări
+Condition {}: {}	Condiția {}: {}
+The input {} has no value	Intrarea {} nu are valoare
+The input {} is there twice	Intrarea {} există de două ori
+{} is no input of the symbol	{} nu este o intrare a simbolului
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
+{} takes a number	{} acceptă un număr
