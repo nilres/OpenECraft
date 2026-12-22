@@ -388,6 +388,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
 
+  `openecraft-cli setup_git` (im Projektordner oder `--path <folder>`) setzt beides und `core.longpaths` für Sie.
+
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
@@ -752,7 +754,7 @@ Objekt, `branch_merge --name <name>` führt ihn als ein Rückgängig-Schritt nac
 (`--dry_run` listet die Konflikte, `--take <file>=ours|theirs,…` wählt je Datei mit Konflikten eine Seite) und
 `branch_discard` entfernt ihn. Ein mit `OPENECRAFT_MCP_BRANCH=<name>` gestarteter MCP-Server hält den Agenten auf diesem
 Zweig, der bei Bedarf erzeugt wird: Er kann nicht wechseln, zusammenführen oder verwerfen, sodass der Benutzer prüft
-und zusammenführt. Werkzeuge, die Projektdateien auf der Festplatte schreiben (`run_script`, `convert_project`, `fmt`
+und zusammenführt. Werkzeuge, die Projektdateien auf der Festplatte schreiben oder git einrichten (`run_script`, `convert_project`, `setup_git`
 und andere), werden ihm verweigert. Einen Zweig zu erzeugen oder zu verwerfen braucht das Recht, das Projekt zu
 bearbeiten, und ein Zweig, den ein anderes Programm geändert hat, wird nicht überschrieben.
 

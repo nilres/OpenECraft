@@ -54,8 +54,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
     // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5);
     // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11).
-    // 139 to 144: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12).
-    assert!(all().count() <= 144, "the project commands are plugin commands: {}", all().count());
+    // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12);
+    // 140 to 145: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12).
+    assert!(all().count() <= 145, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

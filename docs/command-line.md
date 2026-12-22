@@ -351,6 +351,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
 
+  `openecraft-cli setup_git` (in the project folder, or `--path <folder>`) sets both, and `core.longpaths`, for you.
+
   Where both sides changed the same value, the file keeps the value of the current
   branch, the command names the places and git marks the file as conflicted: open the
   project, set what is right and `git add` the file. The first lines drawn on one page
@@ -679,7 +681,7 @@ makes one in `branches/<name>/` (the project when it started and the branch's op
 step by the rules of the merge driver (`--dry_run` lists the conflicts, `--take <file>=ours|theirs,…` chooses a side
 per file with conflicts) and `branch_discard` removes it. An MCP server started with `OPENECRAFT_MCP_BRANCH=<name>`
 keeps the agent on that branch, made when missing: it cannot switch, merge or discard, so the user reviews and merges.
-Tools that write project files on disk (`run_script`, `convert_project`, `fmt` and others) are refused for it. Making and
+Tools that write project files on disk or set up git (`run_script`, `convert_project`, `setup_git` and others) are refused for it. Making and
 discarding a branch needs the right to edit the project, and a branch another program changed is not written over.
 
 ## Error codes and the log file
