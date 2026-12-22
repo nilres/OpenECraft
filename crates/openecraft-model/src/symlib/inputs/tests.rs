@@ -78,7 +78,7 @@ fn whatever_names_a_connection_point_follows_it() {
     let mut u = socket();
     u.prims = vec![field(0), field(1), field(2), block];
     u.bridges = vec![(0, 1), (0, 2)];
-    u.fluid_ports = [(1, crate::fluid::PortKind::ALL[0]), (2, crate::fluid::PortKind::ALL[1])].into();
+    u.fluid_ports = [(1, crate::symbols::PortKind::ALL[0]), (2, crate::symbols::PortKind::ALL[1])].into();
     u.pin_directions = [(1, 3), (2, 5)].into();
     u.pin_label_sides = [(1, crate::symbols::LabelSide::Left), (2, crate::symbols::LabelSide::Right)].into();
     u.plc_channels = vec![crate::symbols::PlcChannelDef { pins: vec![0, 1, 2], signal_pin: Some(2), ..Default::default() }, crate::symbols::PlcChannelDef { pins: vec![1], signal_pin: Some(1), ..Default::default() }];
@@ -88,7 +88,7 @@ fn whatever_names_a_connection_point_follows_it() {
     let Some(Prim::PropertyBlock(b)) = d.prims.last() else { panic!() };
     assert_eq!(b.rows, [BlockRow::Field(FieldKind::Pin(0)), BlockRow::Field(FieldKind::Pin(1)), BlockRow::Text("t".into())]);
     assert_eq!(d.bridges, [(0, 1)]);
-    assert_eq!(d.fluid_ports, [(1, crate::fluid::PortKind::ALL[1])].into());
+    assert_eq!(d.fluid_ports, [(1, crate::symbols::PortKind::ALL[1])].into());
     assert_eq!(d.pin_directions, [(1, 5)].into());
     assert_eq!(d.pin_label_sides, [(1, crate::symbols::LabelSide::Right)].into());
     assert_eq!((d.plc_channels[0].pins.clone(), d.plc_channels[0].signal_pin), (vec![0, 1], Some(1)));
