@@ -3254,6 +3254,7 @@ yellow	keltainen
 {} ({}): Cu {} x {} mm, {} pieces, developed length {} mm	{} ({}): Cu {} x {} mm, {} kpl, oikaistu pituus {} mm
 {} A of the commercial unit are above the {} A of direct metering: transformer-rated metering	Liiketilan {} A ylittää suorakytkentäisen mittauksen rajan {} A: virtamuuntajamittaus
 {} A, 30 mA, type {}	{} A, 30 mA, tyyppi {}
+{} Visio geometry rows of an unknown kind were left out	{} tuntemattoman tyyppistä Visio-geometriariviä jätettiin pois
 {} already has a value that wins over its format	Kohteella {} on jo arvo, joka ohittaa sen muotoilun
 {} already has values	Kohteella {} on jo arvoja
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
@@ -3450,6 +3451,7 @@ yellow	keltainen
 {} s	{} s
 {} schematic pages could not be drawn and were left out	{} piirikaaviosivua ei voitu piirtää ja ne jätettiin pois
 {} schematic pages could not be read and were left out	{} piirikaaviosivua ei voitu lukea ja ne jätettiin pois
+{} shapes take their geometry from a master (stencil), which is not read: only their texts were imported	{} muotoa saa geometriansa perusmuodosta (kaavaimesta), jota ei lueta: vain niiden tekstit tuotiin
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Pohjapiirroslehtiä: {}; tiloja: {}, ovia: {}, laitteita: {}
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} socket outlets, switches, lights and heating elements are not in the schematic	{} pistorasiaa, kytkintä, valaisinta ja lämmityselementtiä ei ole piirikaaviossa

@@ -8,10 +8,12 @@ use openecraft_core::ops;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::xml::{self, Element};
 use openecraft_core::zip;
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::HashMap;
 
 const MM_PER_INCH: f64 = 25.4;
+/// The largest number of inches read from a file (25 km); larger or not finite values are left out.
+const MAX_INCHES: f64 = 1.0e6;
 
 /// Options controlling how Visio pages are placed onto OpenECraft schematic sheets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -54,7 +56,7 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     let mut prj = Project::default();
     prj.pages.clear();
     let mut left_out = Vec::new();
-    let mut unsupported_rows = 0usize;
+    let mut skipped = Skipped::default();
 
     let area = frame::project_default(&prj).area();
     let draw_area = (area.min.x + 2.0, area.min.y + 2.0, area.max.x - 2.0, area.max.y - 2.0);
@@ -63,7 +65,7 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     for (idx, vp) in raw_pages.into_iter().enumerate() {
         let mut prims = Vec::new();
         for shape in &vp.elements {
-            collect_shape(shape, Transform::identity(), &mut prims, &mut unsupported_rows);
+            collect_shape(shape, Transform::identity(), &mut prims, &mut skipped);
         }
 
         let at = ops::add_page(&mut prj, PageKind::Schematic, idx);
@@ -206,8 +208,11 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
         }
     }
 
-    if unsupported_rows > 0 {
-        left_out.push(format!("{} unsupported Visio geometry rows were approximated or skipped", unsupported_rows));
+    if skipped.rows > 0 {
+        left_out.push(tr_fmt!("{} Visio geometry rows of an unknown kind were left out", skipped.rows));
+    }
+    if skipped.masters > 0 {
+        left_out.push(tr_fmt!("{} shapes take their geometry from a master (stencil), which is not read: only their texts were imported", skipped.masters));
     }
 
     Ok(Import { project: prj, left_out })
@@ -232,14 +237,7 @@ fn read_vsdx_pages(bytes: &[u8]) -> Result<Vec<RawVisioPage>, String> {
         if let Ok(rels_root) = xml::parse(&String::from_utf8_lossy(rels_bytes)) {
             for rel in rels_root.children("Relationship") {
                 if let (Some(id), Some(target)) = (rel.attr("Id"), rel.attr("Target")) {
-                    let full = if target.starts_with("visio/") {
-                        target.to_string()
-                    } else if let Some(stripped) = target.strip_prefix('/') {
-                        stripped.to_string()
-                    } else {
-                        format!("visio/pages/{target}")
-                    };
-                    rel_targets.insert(id.to_string(), full);
+                    rel_targets.insert(id.to_string(), part_path(target));
                 }
             }
         }
@@ -286,6 +284,27 @@ fn read_vsdx_pages(bytes: &[u8]) -> Result<Vec<RawVisioPage>, String> {
         pages.push(RawVisioPage { name, height_in, elements });
     }
     Ok(pages)
+}
+
+/// The part a relationship of `visio/pages/pages.xml` leads to: its target is relative to
+/// `visio/pages/` unless it starts with `/` (OPC); `.` and `..` are resolved.
+fn part_path(target: &str) -> String {
+    let full = match target.strip_prefix('/') {
+        Some(absolute) => absolute.to_string(),
+        None if target.starts_with("visio/") => target.to_string(),
+        None => format!("visio/pages/{target}"),
+    };
+    let mut parts: Vec<&str> = Vec::new();
+    for seg in full.split(['/', '\\']) {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            s => parts.push(s),
+        }
+    }
+    parts.join("/")
 }
 
 fn read_vdx_pages(bytes: &[u8]) -> Result<Vec<RawVisioPage>, String> {
@@ -346,6 +365,15 @@ impl Transform {
     }
 }
 
+/// What the import leaves out, for the notes of the import.
+#[derive(Default)]
+struct Skipped {
+    /// Geometry rows of an unknown kind.
+    rows: usize,
+    /// Shapes whose geometry comes from a master, which is not read.
+    masters: usize,
+}
+
 enum ParsedPrim {
     Poly {
         pts: Vec<(f64, f64)>,
@@ -377,7 +405,7 @@ enum ParsedPrim {
     },
 }
 
-fn collect_shape(el: &Element, parent_tf: Transform, out: &mut Vec<ParsedPrim>, unsupported: &mut usize) {
+fn collect_shape(el: &Element, parent_tf: Transform, out: &mut Vec<ParsedPrim>, skipped: &mut Skipped) {
     let begin_end = match (
         shape_f64(el, "BeginX"),
         shape_f64(el, "BeginY"),
@@ -492,7 +520,7 @@ fn collect_shape(el: &Element, parent_tf: Transform, out: &mut Vec<ParsedPrim>, 
                     }
                 }
                 _ => {
-                    *unsupported += 1;
+                    skipped.rows += 1;
                 }
             }
         }
@@ -515,6 +543,10 @@ fn collect_shape(el: &Element, parent_tf: Transform, out: &mut Vec<ParsedPrim>, 
                 });
             }
         }
+    }
+
+    if !parsed_any_geom && begin_end.is_none() && el.child("Shapes").is_none() && el.attr("Master").is_some() {
+        skipped.masters += 1;
     }
 
     // 3. Shape text (<Text>...</Text>) — honours TxtPinX/TxtPinY and 1D connector midpoints
@@ -573,7 +605,7 @@ fn collect_shape(el: &Element, parent_tf: Transform, out: &mut Vec<ParsedPrim>, 
     // 4. Recursively descend into child shapes of a Group
     if let Some(children) = el.child("Shapes") {
         for sub in children.children("Shape") {
-            collect_shape(sub, tf, out, unsupported);
+            collect_shape(sub, tf, out, skipped);
         }
     }
 }
@@ -626,7 +658,12 @@ fn cell_str<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
 }
 
 fn cell_f64(el: &Element, name: &str) -> Option<f64> {
-    cell_str(el, name)?.trim().parse::<f64>().ok()
+    number(cell_str(el, name)?)
+}
+
+/// A number of the file: none when it is not finite or larger than [`MAX_INCHES`].
+fn number(s: &str) -> Option<f64> {
+    s.trim().parse::<f64>().ok().filter(|v| v.is_finite() && v.abs() <= MAX_INCHES)
 }
 
 fn vdx_tag_str<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
@@ -642,7 +679,7 @@ fn vdx_tag_str<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
 }
 
 fn vdx_tag_f64(el: &Element, name: &str) -> Option<f64> {
-    vdx_tag_str(el, name)?.parse::<f64>().ok()
+    number(vdx_tag_str(el, name)?)
 }
 
 fn shape_str<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
@@ -650,11 +687,11 @@ fn shape_str<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
 }
 
 fn shape_f64(el: &Element, name: &str) -> Option<f64> {
-    shape_str(el, name)?.trim().parse::<f64>().ok()
+    number(shape_str(el, name)?)
 }
 
 fn row_f64(row: &Element, name: &str) -> Option<f64> {
-    cell_f64(row, name).or_else(|| row.child(name).and_then(|c| c.text.trim().parse::<f64>().ok()))
+    cell_f64(row, name).or_else(|| row.child(name).and_then(|c| number(&c.text)))
 }
 
 fn section_row_str<'a>(el: &'a Element, section: &str, cell: &str) -> Option<&'a str> {
@@ -676,14 +713,14 @@ fn section_row_str<'a>(el: &'a Element, section: &str, cell: &str) -> Option<&'a
 }
 
 fn section_row_f64(el: &Element, section: &str, cell: &str) -> Option<f64> {
-    section_row_str(el, section, cell)?.parse::<f64>().ok()
+    number(section_row_str(el, section, cell)?)
 }
 
 /// Parses hex (`#RRGGBB`), `RGB(r,g,b)` or standard Visio palette indices `0..=23`.
 fn parse_visio_rgb(raw: &str) -> Option<[u8; 3]> {
     let s = raw.trim();
     if let Some(hex) = s.strip_prefix('#') {
-        if hex.len() == 6 {
+        if hex.len() == 6 && hex.is_ascii() {
             let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
             let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
             let b = u8::from_str_radix(&hex[4..6], 16).ok()?;

@@ -128,3 +128,71 @@ fn places_connector_label_at_midpoint_and_honours_txt_pin() {
 fn refuses_garbage_bytes_cleanly() {
     assert!(import(b"not a visio file").is_err());
 }
+
+/// A `.vdx` drawing of one page 10 inches high with these shapes.
+fn vdx_page(shapes: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="utf-8"?>
+<VisioDocument xmlns="http://schemas.microsoft.com/visio/2003/core">
+  <Pages>
+    <Page ID="1" Name="P">
+      <PageSheet><PageProps><PageWidth>10.0</PageWidth><PageHeight>10.0</PageHeight></PageProps></PageSheet>
+      <Shapes>{shapes}</Shapes>
+    </Page>
+  </Pages>
+</VisioDocument>"#
+    )
+}
+
+#[test]
+fn colours_of_characters_with_several_bytes_do_not_panic() {
+    // `#` and six bytes that are no six digits: a, e acute (2 bytes), euro sign (3 bytes).
+    let colour = "#a\u{e9}\u{20ac}";
+    assert_eq!(colour.len(), 7);
+    let shape = format!(r#"<Shape ID="1" Type="Shape"><XForm1D><BeginX>1</BeginX><BeginY>1</BeginY><EndX>3</EndX><EndY>1</EndY></XForm1D><Line><LineColor>{colour}</LineColor></Line></Shape>"#);
+    let imported = import(vdx_page(&shape).as_bytes()).expect("import");
+    let shapes = imported.project.pages[0].graphics().shapes();
+    assert_eq!(shapes.len(), 1);
+    assert_eq!(shapes[0].color, None);
+}
+
+#[test]
+fn numbers_that_are_not_finite_or_too_large_are_left_out() {
+    let shapes = r#"<Shape ID="1" Type="Shape"><XForm1D><BeginX>NaN</BeginX><BeginY>1</BeginY><EndX>3</EndX><EndY>1</EndY></XForm1D></Shape>
+<Shape ID="2" Type="Shape"><XForm><PinX>inf</PinX><PinY>1e400</PinY><Width>1e300</Width><Height>1</Height></XForm><Geom><MoveTo><X>0</X><Y>0</Y></MoveTo><LineTo><X>1e300</X><Y>1</Y></LineTo></Geom><Text>T</Text></Shape>"#;
+    let imported = import(vdx_page(shapes).as_bytes()).expect("import");
+    let page = &imported.project.pages[0];
+    let finite = |q: openecraft_core::geom::P| q.x.is_finite() && q.y.is_finite();
+    for s in page.graphics().shapes() {
+        assert!(finite(s.a) && finite(s.b) && s.pts.iter().all(|&q| finite(q)), "shape {} has a point that is not finite", s.id);
+    }
+    assert_eq!(page.texts.len(), 1);
+    assert!(finite(page.texts[0].pos));
+}
+
+#[test]
+fn follows_relative_page_targets_and_names_the_shapes_of_masters() {
+    let mut z = zip::ZipWriter::new("");
+    z.add(
+        "visio/pages/_rels/pages.xml.rels",
+        br#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.microsoft.com/visio/2010/relationships/page" Target="../pages/sheet.xml"/></Relationships>"#,
+    );
+    z.add(
+        "visio/pages/pages.xml",
+        br#"<?xml version="1.0"?><Pages xmlns="http://schemas.microsoft.com/office/visio/2012/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Page ID="0" Name="Plan"><PageSheet><Cell N="PageHeight" V="8"/></PageSheet><Rel r:id="rId1"/></Page></Pages>"#,
+    );
+    z.add(
+        "visio/pages/sheet.xml",
+        br#"<?xml version="1.0"?><PageContents xmlns="http://schemas.microsoft.com/office/visio/2012/main"><Shapes>
+<Shape ID="1" Master="2"><Cell N="PinX" V="2"/><Cell N="PinY" V="2"/><Text>K1</Text></Shape>
+<Shape ID="2"><Cell N="PinX" V="4"/><Cell N="PinY" V="4"/><Cell N="Width" V="1"/><Cell N="Height" V="1"/><Section N="Geometry" IX="0"><Row T="MoveTo" IX="1"><Cell N="X" V="0"/><Cell N="Y" V="0"/></Row><Row T="LineTo" IX="2"><Cell N="X" V="1"/><Cell N="Y" V="1"/></Row></Section></Shape>
+</Shapes></PageContents>"#,
+    );
+    let imported = import(&z.finish()).expect("import");
+    assert_eq!(imported.project.pages.len(), 1);
+    let page = &imported.project.pages[0];
+    assert_eq!(page.description, "Plan");
+    assert_eq!(page.graphics().shapes().len(), 1);
+    assert!(page.texts.iter().any(|t| t.text == "K1"));
+    assert_eq!(imported.left_out.len(), 1, "the shape of a master is named: {:?}", imported.left_out);
+}
