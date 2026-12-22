@@ -361,7 +361,8 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap_err().contains("no grid operator profiles"));
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap_err().contains("no grid operator profiles"));
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
     assert!(srv.libraries.borrow()["grid_operators"].contains("de-local"));
@@ -369,6 +370,7 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     let got = run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap();
     assert_eq!(got["imported"], json!(["de-local"]));
     assert_eq!(s.project().unwrap().grid.profiles[0].name, "Local grid");
+    assert_eq!(s.project().unwrap().grid.profiles[0].checks[0].message, "APZ");
 }
 
 #[test]
@@ -691,7 +693,8 @@ fn project_changes_of_the_parts_tools_are_one_named_step() {
     refused(&mut s, "parts_company_forms", json!({ "library": "grid_operators" }));
     run(&mut s, "set_title_block", json!({ "name": "Company", "based_on": "Compact" })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "publish": true })).unwrap();
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
 

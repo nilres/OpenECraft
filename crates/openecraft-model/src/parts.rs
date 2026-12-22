@@ -16,82 +16,9 @@ pub fn catalog() -> &'static [Part] {
 }
 
 /// Function kind represented by a library symbol (the symbols of the national sets
-/// as the IEC symbols they are drawn like): the one its shipped file names, else [`kind_by_key`].
+/// as the IEC symbols they are drawn like): the one its shipped file names.
 pub fn kind_of_symbol(key: &str) -> Option<FnKind> {
-    let key = symbols::iec_equivalent(key).unwrap_or(key);
-    symbols::iec_kind(key).or_else(|| kind_by_key(key))
-}
-
-/// The function kinds of the built-in symbols by key, which their shipped files were written
-/// from (roadmap 3.32); the reference of the tests until plan PR 4.
-pub fn kind_by_key(key: &str) -> Option<FnKind> {
-    Some(match key {
-        "coil" | "coil_on" | "coil_off" | "nfpa_coil" | "nfpa_tr_coil" => FnKind::Coil,
-        "valve" | "nfpa_sol" => FnKind::Valve,
-        "no" | "nfpa_no" => FnKind::No,
-        "nc" | "ol_nc" | "nfpa_nc" | "nfpa_ol_nc" => FnKind::Nc,
-        "co" => FnKind::Changeover,
-        "no_on" | "nfpa_notc" => FnKind::NoOnDelay,
-        "nc_on" | "nfpa_ncto" => FnKind::NcOnDelay,
-        "no_off" => FnKind::NoOffDelay,
-        "nc_off" => FnKind::NcOffDelay,
-        "main3" | "nfpa_main3" => FnKind::MainContacts3,
-        "main4" => FnKind::MainContacts4,
-        "main1" => FnKind::MainContact,
-        "pb_no" | "nfpa_pb_no" => FnKind::PushbuttonNo,
-        "pb_nc" | "estop" | "nfpa_pb_nc" => FnKind::PushbuttonNc,
-        "sel" | "key_no" | "nfpa_ss" => FnKind::SwitchNo,
-        "sel_nc" => FnKind::SwitchNc,
-        "disc3" | "nfpa_disc3" => FnKind::Disconnector3,
-        "prox" | "limit" | "pressure_no" | "level_no" | "nfpa_ls_no" => FnKind::Sensor,
-        "limit_nc" | "temp_nc" | "nfpa_ls_nc" => FnKind::SensorNc,
-        "transmitter" => FnKind::Transmitter,
-        "ptc" => FnKind::Thermistor,
-        "fuse" | "nfpa_fuse" | "fuse_sw1" | "fuse_disc1" | "fuse_swdisc1" => FnKind::Fuse,
-        "fuse3" | "fuse_sw3" | "fuse_disc3" | "fuse_swdisc3" => FnKind::Fuse3,
-        "cb1" => FnKind::Breaker1,
-        "cb2" => FnKind::Breaker2,
-        "cb3" | "nfpa_cb3" => FnKind::Breaker3,
-        "cb4" => FnKind::Breaker4,
-        "rcd4" => FnKind::ResidualCurrent,
-        "spd" => FnKind::SurgeProtection,
-        "mps3" => FnKind::MotorProtection,
-        "ol3" | "nfpa_ol" => FnKind::Overload,
-        "motor3" | "nfpa_motor" => FnKind::Motor3,
-        "motor1" => FnKind::Motor1,
-        "motor_dc" => FnKind::MotorDc,
-        "brake" => FnKind::Brake,
-        "vfd" => FnKind::FrequencyConverter,
-        "softstarter" => FnKind::SoftStarter,
-        "heater" | "heater3" => FnKind::Heater,
-        "socket" | "socket3" => FnKind::SocketOutlet,
-        "lamp" | "horn" | "nfpa_lamp" | "luminaire" => FnKind::Signal,
-        "ammeter" | "voltmeter" => FnKind::Meter,
-        "psu" => FnKind::PowerSupply,
-        "trafo" => FnKind::Transformer,
-        "ct" => FnKind::CurrentTransformer,
-        "battery" => FnKind::Battery,
-        "pv" => FnKind::PvGenerator,
-        "hybrid_inverter" | "mppt" | "inverter_charger" => FnKind::PowerSupply,
-        "kwh3" | "kwh3_ct" => FnKind::Meter,
-        "actuator" => FnKind::Actuator,
-        "term" | "term_4" | "term_pe" | "term_n" | "term_disc" | "term_fuse" => FnKind::Terminal,
-        "plug_pair" | "plug_m" | "plug_f" => FnKind::PlugPin,
-        "plc_in" => FnKind::PlcInput,
-        "plc_out" => FnKind::PlcOutput,
-        "plc_ai" => FnKind::PlcAnalogInput,
-        "plc_ao" => FnKind::PlcAnalogOutput,
-        "fl_valve42" | "fl_valve52" => FnKind::DirectionalValve,
-        "fl_cylinder" | "fl_cylinder_sa" => FnKind::Cylinder,
-        "fl_pump" | "fl_compressor" | "pid_pump" => FnKind::Pump,
-        "fl_filter" | "fl_gauge" | "fl_tank" | "fl_source" | "fl_silencer" | "fl_throttle" | "pid_vessel" | "pid_valve"
-        | "pid_control_valve" | "pid_check_valve" | "pid_heat_exchanger" | "pid_motor_valve" | "pid_flow_meter" | "pid_connection" | "pid_heat_pump" | "pid_buffer"
-        | "fl_shutoff" | "fl_regulator" | "fl_receiver" | "fl_dryer" | "fl_lubricator" | "fl_coupling" => FnKind::FluidComponent,
-        "res" | "cap" | "diode" | "led" | "inductor" | "varistor" | "potentiometer" | "cap_pol" | "zener" | "photodiode" | "npn" | "pnp" | "nmos" | "thyristor" | "triac" | "ntc" | "ldr"
-        | "optocoupler" | "bridge_rect" | "inst_switch" | "inst_switch2" | "inst_dimmer" | "inst_push" | "inst_lamp" | "inst_luminaire" | "inst_socket2" | "inst_junction" | "inst_motion"
-        | "inst_board" | "earth_electrode" | "box1" | "box2" | "box4" | "jbox" | "jbox3" | "conn_box" | "conn_box3" => FnKind::Generic,
-        _ => return None,
-    })
+    symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key))
 }
 
 // ---------------------------------------------------------------------- project
