@@ -1020,7 +1020,7 @@ fn discard_changes_takes_them_out_of_the_journal() {
 #[test]
 fn save_as_leaves_the_folder_that_was_not_to_be_raised_as_it_is() {
     use openecraft_core::fsys::Native;
-    use openecraft_core::model::{Project, SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{Project, SymbolInst, FORMAT};
     use openecraft_core::store::{layout, ProjectFolderStore};
     let dir = std::env::temp_dir().join(format!("openecraft-raise-save-as-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
@@ -1035,7 +1035,9 @@ fn save_as_leaves_the_folder_that_was_not_to_be_raised_as_it_is() {
     ProjectFolderStore::create(&copy, &app.session.prj).unwrap();
     app.saved(&ctx, Ok(Some((copy.display().to_string(), 0))));
     let formats = || [&before, &copy].map(|manifest| layout::format_on_disk(&Native, manifest));
-    assert_eq!(formats(), [Some(FORMAT), Some(NEWEST_FORMAT)]);
+    let raised = app.session.prj.file_format();
+    assert!(raised > FORMAT);
+    assert_eq!(formats(), [Some(FORMAT), Some(raised)]);
     // The new folder asks nothing.
     app.session.prj.test_edit().info.name = "Edited".into();
     app.session.commit(true);
