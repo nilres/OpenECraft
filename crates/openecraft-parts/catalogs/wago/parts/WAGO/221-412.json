@@ -1,0 +1,45 @@
+{
+  "id": "8ce076edd9ccecd4b5e5a0898887537e",
+  "name": "WAGO.221-412",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WAGO.221-412",
+  "item": {
+    "number": "WAGO.221-412",
+    "type_number": "221-412",
+    "order_number": "221-412",
+    "manufacturer": "WAGO",
+    "supplier": "",
+    "description": "Splicing connector 221-412 with lever actuation, 2 conductors, 0.14 - 4 mm², 32 A, 450 V, transparent housing",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Splicing connector",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "450 V",
+    "current": "32 A",
+    "power": "",
+    "tech_data": "Conductors: 2\nCross-section: 0.14 - 4 mm²\nActuation: lever\nRated current: 32 A",
+    "certificates": "",
+    "datasheet": "",
+    "width": 13.1,
+    "height": 18.6,
+    "depth": 8.3,
+    "weight": 0.003,
+    "mounting": "Junction box",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

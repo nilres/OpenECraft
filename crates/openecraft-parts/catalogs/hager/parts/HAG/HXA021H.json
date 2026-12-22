@@ -1,0 +1,51 @@
+{
+  "id": "d4ebca4df48dc50f27eb5cdb553fa285",
+  "name": "HAG.HXA021H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HXA021H",
+  "item": {
+    "number": "HAG.HXA021H",
+    "type_number": "HXA021H",
+    "order_number": "HXA021H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Auxiliary switch 1 CO, 250 V AC, for x160 / P160 / x250 / P250 / x630 / P630",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Auxiliary switch",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "250 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Inside",
+    "fits": [
+      "HAG.HNT161GR",
+      "HAG.HNW401DR"
+    ]
+  }
+}

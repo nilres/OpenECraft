@@ -34,6 +34,23 @@ fn list_library_items_gives_kind_key_id_and_hash_through_the_plugins() {
 }
 
 #[test]
+fn a_pin_whose_item_is_gone_is_taken_back_by_its_id() {
+    let mut s = demo_session();
+    let prj = s.project_mut().unwrap();
+    prj.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    // An ID of its own, as a sync from another folder gives it: not the one derived from the key.
+    prj.library_ids.entry("symbol".into()).or_default().insert("user:x".into(), "0192f0a0-0000-7000-8000-000000000001".into());
+    let pinned = run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x" })).unwrap();
+    let id = pinned["revision_pins"]["symbol"][0].as_str().unwrap().to_string();
+    assert_eq!(id, "0192f0a0-0000-7000-8000-000000000001", "{pinned}");
+    // The item goes: no key finds the pin any more, its ID does.
+    s.project_mut().unwrap().symbols.retain(|u| u.key != "user:x");
+    assert!(run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x", "unpin": true })).is_err());
+    run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": id, "unpin": true })).unwrap();
+    assert!(s.project().unwrap().standards.revision_pins.is_empty());
+}
+
+#[test]
 fn list_library_items_only_reads() {
     assert_eq!(crate::builtin::effect("list_library_items"), crate::Effect::Read);
     let mut s = demo_session();

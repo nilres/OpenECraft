@@ -15,6 +15,10 @@
 //! front end leaves the notes on its session's writer ([`history::Writer::note_sync`]) before it
 //! makes the take one undo step. [`sync`] reads both folders and gives the answer of the tool
 //! `sync_library`, the same for the command line and the editor's host.
+//!
+//! An item the project pinned at its revision (`Standards::revision_pins`, roadmap 3.8) is
+//! never replaced or removed by a sync: its row is [`Case::Pinned`] whatever the source holds.
+//! A master library the project follows has its rows [`Row::followed`] taken without asking.
 
 use crate::fsys::FileSystem;
 use crate::model::Project;
@@ -37,6 +41,8 @@ pub struct Side {
     pub times: BTreeMap<(String, String), String>,
     /// The library files by their path in the folder: those of the source are what a take copies.
     pub files: Files,
+    /// The items kept at this side's revision ([`Case::Pinned`]), by kind and ID.
+    pub pinned: BTreeSet<(String, String)>,
 }
 
 impl Side {
@@ -79,6 +85,9 @@ pub enum Case {
     /// In the project, and the source's history ends the item with a tombstone whose previous
     /// hash is in the project item's chain: removed only when chosen.
     RemovedInSource,
+    /// Differs from the source, and the project pinned it at its revision (roadmap 3.8):
+    /// never taken or removed until it is unpinned.
+    Pinned,
 }
 
 impl Case {
@@ -90,6 +99,11 @@ impl Case {
     /// A case the user decides, with a side proposed by the newer date.
     pub fn decided(self) -> bool {
         matches!(self, Case::BothChanged | Case::NoHistory)
+    }
+
+    /// Can be taken (or removed) at all, by default or by a choice.
+    pub fn takeable(self) -> bool {
+        !matches!(self, Case::Same | Case::Pinned)
     }
 }
 
@@ -127,6 +141,13 @@ impl Row {
     /// The name `take` gives the row: `<kind>:<key>`.
     pub fn name(&self) -> String {
         format!("{}:{}", self.kind, self.key)
+    }
+
+    /// Taken without asking when the project follows the source (roadmap 3.8: a master library in
+    /// the follow mode *apply*): only an item newer in the source that is taken by default, never a
+    /// new one, one the user decides, a newer project copy or a pinned item.
+    pub fn followed(&self) -> bool {
+        self.case == Case::SourceNewer && self.by_default
     }
 
     /// The ID the item has in the project after a take: the project's (matched by key), else the source's.
@@ -177,6 +198,9 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
                         _ => Case::BothChanged,
                     }
                 };
+                if row.case != Case::Same && ours.pinned.contains(&(o.kind.clone(), o.id.clone())) {
+                    row.case = Case::Pinned;
+                }
                 if row.case.decided() {
                     let newer = |a: &Option<String>, b: &Option<String>| a.as_deref().and_then(history::parse_time) > b.as_deref().and_then(history::parse_time);
                     row.proposed = Some(if newer(&row.source_changed, &row.project_changed) { "source" } else { "project" });
@@ -197,7 +221,8 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
         let chain = ours.chain(o);
         let tombstone = theirs.removed(&o.kind).find(|(id, last)| (*id == o.id || last.key == o.key) && last.prev.iter().any(|p| chain.contains(p)));
         if let Some((id, last)) = tombstone {
-            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case: Case::RemovedInSource, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None, held_by: None, by_default: false });
+            let case = if ours.pinned.contains(&(o.kind.clone(), o.id.clone())) { Case::Pinned } else { Case::RemovedInSource };
+            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None, held_by: None, by_default: false });
         }
     }
     // A row whose key another item holds is taken by default only when that item's row is.
@@ -225,7 +250,7 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
 /// or for [`Case::RemovedInSource`] removed), and the notes for the save that writes it; none
 /// when nothing is to be taken. An item matched by key keeps the project's ID.
 pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen: impl Fn(&Row) -> bool) -> Result<Option<(Project, Vec<Synced>)>, String> {
-    let rows: Vec<&Row> = plan.rows.iter().filter(|r| r.case != Case::Same && chosen(r)).collect();
+    let rows: Vec<&Row> = plan.rows.iter().filter(|r| r.case.takeable() && chosen(r)).collect();
     if rows.is_empty() {
         return Ok(None);
     }
@@ -308,6 +333,68 @@ fn synced(ours: &Side, theirs: &Side, row: &Row) -> Synced {
     Synced { kind: row.kind.clone(), id, hash, prev, copied }
 }
 
+impl Side {
+    /// The envelope of the item `id` of `kind` in its library file, without what a take does
+    /// not change (`format`, `id`, `kind`, `standard`); none for an item kept in a record.
+    pub fn envelope(&self, kind: &str, id: &str) -> Option<Value> {
+        let (_, content) = self.files.iter().find(|(rel, content)| library::item_of_file(rel, content).is_some_and(|i| i.kind == kind && i.id == id))?;
+        let mut envelope: Value = serde_json::from_slice(content).ok()?;
+        let map = envelope.as_object_mut()?;
+        for field in ["format", "id", "kind", "standard"] {
+            map.remove(field);
+        }
+        Some(envelope)
+    }
+}
+
+/// A field that differs between two items: its path (`item.lines[2].to`), and its value on
+/// each side (none: the side lacks it).
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Field {
+    pub path: String,
+    pub before: Option<Value>,
+    pub after: Option<Value>,
+}
+
+/// The fields of `before` that `after` changes, adds or removes, in the order of their paths:
+/// objects and lists are compared field by field and entry by entry, anything else whole.
+pub fn diff(before: &Value, after: &Value) -> Vec<Field> {
+    fn walk(path: String, a: Option<&Value>, b: Option<&Value>, out: &mut Vec<Field>) {
+        let field = |key: &str| if path.is_empty() { key.to_string() } else { format!("{path}.{key}") };
+        match (a, b) {
+            (Some(Value::Object(a)), Some(Value::Object(b))) => {
+                let keys: BTreeSet<&String> = a.keys().chain(b.keys()).collect();
+                for key in keys {
+                    walk(field(key), a.get(key), b.get(key), out);
+                }
+            }
+            (Some(Value::Array(a)), Some(Value::Array(b))) => {
+                for i in 0..a.len().max(b.len()) {
+                    walk(format!("{path}[{i}]"), a.get(i), b.get(i), out);
+                }
+            }
+            (a, b) if a != b => out.push(Field { path, before: a.cloned(), after: b.cloned() }),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    walk(String::new(), Some(before), Some(after), &mut out);
+    out
+}
+
+/// The fields a take of `row` changes in the project's item ([`diff`]): every field added for a new
+/// item, every field removed for one removed in the source. None when an item's content is not at hand (an
+/// entry its kind keeps in a record).
+pub fn item_diff(ours: &Side, theirs: &Side, row: &Row) -> Option<Vec<Field>> {
+    let side = |side: &Side, id: &Option<String>| match id {
+        Some(id) => side.envelope(&row.kind, id),
+        None => Some(json!({})),
+    };
+    let before = side(ours, &row.project_id)?;
+    let after = if row.case == Case::RemovedInSource { json!({}) } else { side(theirs, &row.source_id)? };
+    Some(diff(&before, &after))
+}
+
 /// The side of the library files below the folder `dir`, with its history.
 pub fn side_of(fs: &dyn FileSystem, dir: &Path) -> Result<Side, String> {
     let mut files = Files::new();
@@ -331,7 +418,7 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path) -> Result<Side, String> {
         }
     }
     let items = library::items_of(&files)?.items;
-    Ok(Side { items, history: history::library(fs, dir), times, files })
+    Ok(Side { items, history: history::library(fs, dir), times, files, pinned: BTreeSet::new() })
 }
 
 /// The folder of a source given as a folder or as a file in it (a manifest).
@@ -353,14 +440,22 @@ pub fn folder_of(fs: &dyn FileSystem, path: &Path) -> Result<std::path::PathBuf,
 pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &Path) -> Result<(std::path::PathBuf, Side, Side), String> {
     let source_dir = folder_of(fs, source)?;
     let theirs = side_of(fs, &source_dir)?;
+    Ok((source_dir, our_side(fs, prj, folder)?, theirs))
+}
+
+/// The project's side of a sync: the items as the project `prj` holds them now, not as its folder
+/// was last written, with the history of the folder `folder` (none: not in one) and its pins. Made
+/// again after a take without reading the source again ([`sides`]).
+pub fn our_side(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>) -> Result<Side, String> {
     let mut ours = match folder {
         Some(dir) => side_of(fs, dir)?,
         None => Side::default(),
     };
-    // The items as the project holds them now, not as its folder was last written.
-    ours.items = library::items(prj)?.items;
-    ours.files.clear();
-    Ok((source_dir, ours, theirs))
+    let files = library::files(prj)?;
+    ours.items = library::items_of(&files)?.items;
+    ours.files = files.into_iter().filter(|(rel, _)| library::is_file(rel)).collect();
+    ours.pinned = prj.standards.revision_pins.iter().flat_map(|(kind, ids)| ids.iter().map(move |id| (kind.clone(), id.clone()))).collect();
+    Ok(ours)
 }
 
 /// What a sync gives the tool: its answer and, unless it was a dry run or nothing is taken,
@@ -378,7 +473,10 @@ pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &
     let (source_dir, ours, theirs) = sides(fs, prj, folder, source)?;
     let plan = plan(&ours, &theirs);
     let named: BTreeSet<&str> = take.iter().map(|t| t.trim()).filter(|t| !t.is_empty()).collect();
-    if let Some(unknown) = named.iter().find(|n| !plan.rows.iter().any(|r| r.name() == **n && r.case != Case::Same)) {
+    if let Some(pinned) = named.iter().find(|n| plan.rows.iter().any(|r| r.name() == **n && r.case == Case::Pinned)) {
+        return Err(tr_fmt!("{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)", pinned));
+    }
+    if let Some(unknown) = named.iter().find(|n| !plan.rows.iter().any(|r| r.name() == **n && r.case.takeable())) {
         return Err(tr_fmt!("{} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)", unknown));
     }
     let chosen = |r: &Row| r.by_default || named.contains(r.name().as_str());
@@ -420,24 +518,47 @@ pub fn sync_json(plan: &SyncPlan, source: &Path, dry_run: bool, chosen: &dyn Fn(
 
 /// The by-name imports of the front ends (3.13 PR 6: company forms, property libraries): the
 /// items of `incoming`, the project `prj` with an imported library merged into a copy of it,
-/// whose hash differs from that of the project's item of the same kind and key and is in that
-/// item's chain in the history of the folder `dir`: older revisions of items the project holds,
-/// which the import leaves out. As kind and key; an item the merge added or changed to a hash the
-/// history does not know is not older.
+/// that the rule of a sync ([`plan`]) finds older than the project's item by the history of the
+/// folder `dir` ([`Case::OlderInSource`]): older revisions of items the project holds, which the
+/// import leaves out. As kind and key; an item the merge added or changed to a hash the history
+/// does not know is not older.
 pub fn older(fs: &dyn FileSystem, dir: &Path, prj: &Project, incoming: &Project) -> Result<BTreeSet<(String, String)>, String> {
     let history = history::library(fs, dir);
     if history.items.is_empty() {
         return Ok(BTreeSet::new());
     }
-    let ours = library::items(prj)?.items;
-    let by_key: BTreeMap<(&str, &str), &Item> = ours.iter().map(|i| ((i.kind.as_str(), i.key.as_str()), i)).collect();
-    let older = library::items(incoming)?
-        .items
-        .into_iter()
-        .filter(|t| by_key.get(&(t.kind.as_str(), t.key.as_str())).is_some_and(|o| o.hash != t.hash && history.chain(&o.kind, &o.id).contains(t.hash.as_str())))
-        .map(|t| (t.kind, t.key))
-        .collect();
-    Ok(older)
+    let ours = Side { items: library::items(prj)?.items, history, ..Side::default() };
+    let theirs = Side { items: library::items(incoming)?.items, ..Side::default() };
+    Ok(plan(&ours, &theirs).rows.into_iter().filter(|r| r.case == Case::OlderInSource).map(|r| (r.kind, r.key)).collect())
+}
+
+/// The items of `kinds` of the company library, the master library of General
+/// (`Standards::master`, a project folder or library folder), read from its library files as an
+/// open reads them; none when the project has no master library. Only the folders of these kinds are
+/// read.
+pub fn company_items(fs: &dyn FileSystem, prj: &Project, kinds: &[&str]) -> Result<Option<Project>, String> {
+    let Some(master) = prj.standards.master(crate::model::standards::GENERAL) else { return Ok(None) };
+    let dir = folder_of(fs, Path::new(master))?;
+    let base = dir.join(library::DIR).join(library::STANDARD);
+    let mut files = Files::new();
+    for kind in kinds {
+        let at = format!("{}/{}", library::DIR, library::STANDARD);
+        for entry in fs.list(&base.join(kind)).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir) {
+            let rel = format!("{at}/{kind}/{}", entry.path.file_name().map(|n| n.to_string_lossy()).unwrap_or_default());
+            if library::is_file(&rel) {
+                files.insert(rel, fs.read(&entry.path).map_err(|e| tr_fmt!("Cannot read {}: {}", entry.path.display(), openecraft_i18n::io_error(&e)))?);
+            }
+        }
+        if let Ok(order) = fs.read(&base.join(format!("{kind}.order.json"))) {
+            files.insert(format!("{at}/{kind}.order.json"), order);
+        }
+    }
+    let kinds: BTreeSet<String> = kinds.iter().map(|k| k.to_string()).collect();
+    library::with_files(&Project::default(), &kinds, |library| {
+        library.extend(files);
+        Ok(())
+    })
+    .map(Some)
 }
 
 #[cfg(test)]

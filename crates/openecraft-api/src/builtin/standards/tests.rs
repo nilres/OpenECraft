@@ -66,7 +66,7 @@ fn the_list_pins_and_items_of_standards_are_commands() {
     // Refused: General anywhere but last, kinds a standard cannot hold yet, unknown kinds,
     // names that are no folder names, the items of General, items that are nowhere.
     assert!(run(&mut s, "set_standards", json!({ "order": "acme, general, nfpa" })).unwrap_err().contains("General"));
-    for kind in ["part", "symbol", "dictionary", "report_scheme", "property"] {
+    for kind in ["part", "dictionary", "report_scheme", "property"] {
         let refused = run(&mut s, "copy_library_item", json!({ "kind": kind, "key": "x", "standard": "iec" })).unwrap_err();
         assert!(refused.contains("plot_frame"), "{kind}: {refused}");
         assert!(run(&mut s, "set_standards", json!({ "order": "iec", "kind": kind })).is_err(), "{kind}");
@@ -112,6 +112,8 @@ fn the_check_lists_used_items_from_standards_further_down() {
     }
     assert!(standards_issues(&s).is_empty());
     run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
+    // The symbols keep General alone, so that only the frames are named.
+    run(&mut s, "set_standards", json!({ "order": "general", "kind": "symbol" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F1", "standard": "nfpa" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "iec" })).unwrap();
     // F2 of IEC comes from further down the list than NFPA, but no page uses it.
@@ -209,4 +211,109 @@ fn deleting_generals_item_drops_its_pin_to_general() {
     run(&mut s, "delete_frame", json!({ "name": "Client" })).unwrap();
     assert!(s.project().unwrap().standards.pins.is_empty());
     assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "iec");
+}
+
+#[test]
+fn generals_master_library_is_set_and_taken_back() {
+    let mut s = demo_session();
+    assert_eq!(run(&mut s, "list_standards", json!({})).unwrap()["masters"], json!({}));
+    let shown = run(&mut s, "set_library_master", json!({ "folder": " //share/company/library " })).unwrap();
+    assert_eq!(shown["masters"], json!({ "general": "//share/company/library" }));
+    assert_eq!(s.project().unwrap().standards.master(GENERAL), Some("//share/company/library"));
+    run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
+    assert!(s.project().unwrap().standards.masters.is_empty());
+}
+
+#[test]
+fn setting_the_master_library_is_a_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    assert!(crate::builtin::TYPED.contains(&"set_library_master") && p.command("set_library_master").unwrap().ctx.is_some());
+    let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
+    assert_eq!(set.standards.master(GENERAL), Some("//share/company/library"));
+    step(&p, &set, "set_library_master", json!({ "folder": "" }), true, &[]);
+}
+
+#[test]
+fn symbols_are_listed_pinned_and_resolved_through_the_standards() {
+    let mut s = demo_session();
+    let shown = run(&mut s, "set_standards", json!({ "order": "nfpa", "kind": "symbol" })).unwrap();
+    assert_eq!(shown["kinds"], json!({ "symbol": ["nfpa", "general"] }));
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "coil" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["in"].clone()), (json!("nfpa"), json!(["iec", "nfpa"])));
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "term" })).unwrap()["standard"], "iec");
+    // An IEC symbol in a project of NFPA is named by the check.
+    let prj = s.project().unwrap();
+    if prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term") {
+        assert!(standards_issues(&s).iter().any(|i| i.message().contains("term")), "{:?}", standards_issues(&s));
+    }
+    // Pinned only to a standard of the list that draws it.
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "iec" })).unwrap_err().contains("iec"));
+    run(&mut s, "set_standards", json!({ "order": "nfpa, iec", "kind": "symbol" })).unwrap();
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "term", "standard": "nfpa" })).is_err());
+    run(&mut s, "pin_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "iec" })).unwrap();
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "symbol", "key": "coil" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["pinned"].clone()), (json!("iec"), json!(true)));
+    // The shipped drawings cannot be copied or removed.
+    assert!(run(&mut s, "copy_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "nfpa" })).is_err());
+    assert!(run(&mut s, "remove_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "nfpa" })).is_err());
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "part", "key": "x", "standard": "iec" })).is_err());
+}
+
+#[test]
+fn adopting_the_keys_of_a_standard_is_a_command() {
+    let (p, _) = crate::builtin::step_testing::setup();
+    assert!(crate::builtin::TYPED.contains(&"adopt_standard_keys") && p.command("adopt_standard_keys").unwrap().ctx.is_some());
+    let mut s = demo_session();
+    run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "ch_term", "x": 380, "y": 240 })).unwrap();
+    let plain = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).any(|x| x.sym == "term");
+    let done = run(&mut s, "adopt_standard_keys", json!({}));
+    if plain {
+        assert!(done.unwrap_err().contains("ch"), "a plain terminal of the demo would turn square");
+    } else {
+        let done = done.unwrap();
+        assert_eq!(done["rewritten"], json!({ "ch_term": 1 }));
+        assert_eq!(done["standards"]["kinds"], json!({ "symbol": ["ch", "general"] }));
+    }
+}
+
+#[test]
+fn the_master_library_is_followed_only_while_it_is_set() {
+    let mut s = demo_session();
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap_err().contains("set_library_master"), "nothing to follow");
+    assert!(run(&mut s, "set_library_follow", json!({ "mode": "always" })).is_err());
+    run(&mut s, "set_library_master", json!({ "folder": "//share/company/library" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL), "offered by default");
+    let shown = run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    assert_eq!(shown["followed"], json!(["general"]));
+    assert!(s.project().unwrap().standards.follows(GENERAL));
+    run(&mut s, "set_library_follow", json!({ "mode": "offer" })).unwrap();
+    assert!(!s.project().unwrap().standards.follows(GENERAL));
+    // Taking the master back takes the follow mode with it.
+    run(&mut s, "set_library_follow", json!({ "mode": "apply" })).unwrap();
+    run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
+    assert!(s.project().unwrap().standards.followed.is_empty());
+}
+
+#[test]
+fn setting_the_follow_mode_is_a_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    assert!(crate::builtin::TYPED.contains(&"set_library_follow") && p.command("set_library_follow").unwrap().ctx.is_some());
+    let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
+    let followed = step(&p, &set, "set_library_follow", json!({ "mode": "apply" }), true, &[]);
+    assert!(followed.standards.follows(GENERAL));
+    step(&p, &followed, "set_library_follow", json!({ "mode": "offer" }), true, &[]);
+}
+
+#[test]
+fn the_us_conventions_are_a_command() {
+    let mut s = demo_session();
+    assert!(!openecraft_core::us::inches(s.project().unwrap()));
+    let shown = run(&mut s, "adopt_us_conventions", json!({})).unwrap();
+    assert_eq!((shown["units"].as_str(), shown["standards"]["order"][0].as_str()), (Some("in"), Some("nfpa")));
+    let prj = s.project().unwrap();
+    assert!(openecraft_core::us::inches(prj));
+    assert_eq!(prj.forms.default_frame, openecraft_core::frame::LADDER);
+    assert!(frame_names(&mut s).iter().any(|n| n == openecraft_core::frame::LADDER), "the ladder frame is a built-in one");
 }

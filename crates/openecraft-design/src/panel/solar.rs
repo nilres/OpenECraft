@@ -618,9 +618,9 @@ fn junction(top: &[V3; 4], h: f32) -> V3 {
     sub(c, scale(n, h))
 }
 
-/// A part of the project or of the built-in catalog.
-fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+/// A part of the project or of the built-in catalog, a variant resolved (roadmap 2.22).
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// The range of module frame heights a clamp takes (technical data "Module frame
@@ -645,7 +645,7 @@ pub fn part_for(prj: &Project, a: &PvArray, role: Role) -> String {
             return sys.number.clone();
         }
         let fits = |p: &Part| frame_range(p).is_none_or(|(lo, hi)| a.module_height >= lo - 0.5 && a.module_height <= hi + 0.5);
-        let candidates: Vec<&Part> = sys.accessories.iter().filter_map(|n| find_part(prj, n)).filter(|p| p.subgroup == role.subgroup()).collect();
+        let candidates: Vec<std::borrow::Cow<Part>> = sys.accessories.iter().filter_map(|n| find_part(prj, n)).filter(|p| p.subgroup == role.subgroup()).collect();
         if let Some(p) = candidates.iter().find(|p| fits(p)).or(candidates.first()) {
             return p.number.clone();
         }
@@ -664,6 +664,7 @@ pub fn mounting(prj: &Project, a: &PvArray) -> Vec<(Role, f32)> {
     // between the pieces.
     let rails_of = |out: &mut Vec<(Role, f32)>, rails: f32, length: f32| {
         let rail = find_part(prj, &part_for(prj, a, Role::Rail));
+        let rail = rail.as_deref();
         let by_metre = rail.is_none_or(|p| p.quantity_unit == "m" || p.width <= 0.0);
         let piece = rail.filter(|_| !by_metre).map_or(RAIL_PIECE, |p| p.width);
         let pieces = (length / piece).ceil();

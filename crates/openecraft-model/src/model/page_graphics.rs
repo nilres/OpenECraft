@@ -16,7 +16,8 @@ use super::document::Document;
 use super::{Dimension, ImageItem, Page, RefDrawing, Shape};
 use serde::{Deserialize, Serialize};
 use std::cell::{Cell, RefCell};
-use std::sync::{Arc, OnceLock, RwLock};
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
 /// The drawn fields of a page, for reading.
 #[derive(Clone, Copy)]
@@ -160,6 +161,34 @@ pub fn layers_of<'a>(layers: impl Iterator<Item = &'a String>) -> Vec<(String, u
         }
     }
     out
+}
+
+/// The counters above the drawn IDs a source read from graphics files another program changed
+/// after the open, by client: shared by the source, the project of its pages on disk and the
+/// clones of that project, so that [`crate::model::Project::new_id`] never gives one of them,
+/// whenever and through whichever clone the page is loaded.
+#[derive(Clone, Debug, Default)]
+pub struct DrawnIds(Arc<Mutex<BTreeMap<u16, u64>>>);
+
+impl DrawnIds {
+    /// Notes the IDs `ids`, in use from now on.
+    pub fn pass(&self, ids: impl IntoIterator<Item = u64>) {
+        let mut floors = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        for id in ids {
+            let floor = floors.entry(crate::objectid::client_of(id)).or_default();
+            *floor = (*floor).max(crate::objectid::counter_of(id) + 1);
+        }
+    }
+
+    /// The counter above every ID of `client` noted.
+    pub fn floor(&self, client: u16) -> u64 {
+        self.0.lock().unwrap_or_else(|e| e.into_inner()).get(&client).copied().unwrap_or(0)
+    }
+
+    /// Whether both are the same.
+    pub fn is(&self, other: &DrawnIds) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
 }
 
 /// Where the graphics of pages on disk come from: the folder a project was read from.
@@ -524,7 +553,7 @@ impl Page {
     }
 
     /// The cell of a page on disk whose drawing is not loaded.
-    fn unloaded(&self) -> Option<&DiskCell> {
+    pub(crate) fn unloaded(&self) -> Option<&DiskCell> {
         self.disk.as_deref().filter(|cell| !cell.is_loaded())
     }
 
@@ -951,10 +980,10 @@ impl RecentPages {
 impl super::Project {
     /// For a project an external plugin answered with, `sent` the project it was sent as:
     /// [`Page::keep_drawing_of`] of every page, those parked by model options and those of
-    /// revisions and baselines too, matched with the page sent by id (pages and parked pages
-    /// across both, in their order where ids repeat; the pages of a revision or baseline with
+    /// revisions and their projects too, matched with the page sent by id (pages and parked pages
+    /// across both, in their order where ids repeat; the pages of a revision or its project with
     /// those of the one sent it is paired with ([`pairs`]), only those, and the pages of a new
-    /// one with the pages sent). Revisions and baselines that
+    /// one with the pages sent). Revisions and projects that
     /// stay as sent share theirs again. Loads nothing. In the engineering form an answered page
     /// with a drawing of its own whose page was sent without one is an error: the name of the page.
     pub fn keep_drawings_of(&mut self, sent: &super::Project, engineering: bool) -> Result<(), String> {
@@ -1030,9 +1059,10 @@ fn keep_in(prj: &mut super::Project, sent: &super::Project, outer: &Pool<'_>, en
         }
     }
     let both = Pool::of(live(sent).chain(outer.0.values().flatten().copied()));
-    let paired = pairs(prj.baselines.iter().map(|b| b.name.as_str()), sent.baselines.iter().map(|b| b.name.as_str()));
-    for (b, was) in prj.baselines.iter_mut().zip(paired) {
-        let was = was.map(|i| &sent.baselines[i]);
+    // The project of a revision (#1178) is matched like a project of its own.
+    let paired = pairs(prj.revisions.iter().map(|r| r.name.as_str()), sent.revisions.iter().map(|r| r.name.as_str()));
+    for (b, was) in prj.revisions.iter_mut().zip(paired).filter(|(r, _)| !r.project.is_default()) {
+        let was = was.map(|i| &sent.revisions[i]);
         let empty;
         let (from, around) = match was {
             Some(w) => (&*w.project.0, &Pool::default()),
@@ -1049,7 +1079,7 @@ fn keep_in(prj: &mut super::Project, sent: &super::Project, outer: &Pool<'_>, en
     Ok(())
 }
 
-/// For every revision or baseline answered, the index of the one sent it stands for: the next
+/// For every revision answered, the index of the one sent it stands for: the next
 /// one sent of its name not yet taken, else (renamed) the next one sent not taken by name; none
 /// for one the plugin added. Names repeat, so a name alone does not say which one it is.
 fn pairs<'a>(answered: impl Iterator<Item = &'a str>, sent: impl Iterator<Item = &'a str>) -> Vec<Option<usize>> {

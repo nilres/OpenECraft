@@ -101,24 +101,32 @@ impl FunctionDef {
     /// The pairs of connection points the current passes through ([`FunctionDef::through`])
     /// on the placed symbol `symbol`: its own, else (a built-in definition, or one stored
     /// before it declared them) those of the built-in definition of the placed symbol.
+    /// Those of a protective device only carry the potential on ([`declares_pairs`](Self::declares_pairs)).
     pub fn through_pairs<'a>(&'a self, symbol: &str) -> impl Iterator<Item = (&'a str, &'a str)> {
-        let text = match &self.through {
-            _ if !passes_through(self.kind) => "",
-            Some(own) => own.as_str(),
-            None => builtin_through(symbol),
-        };
-        through_tokens(text).filter_map(|p| p.split_once(':')).filter(|(a, b)| !a.is_empty() && !b.is_empty())
+        through_tokens(self.through_text(symbol)).filter_map(|p| p.split_once(':')).filter(|(a, b)| !a.is_empty() && !b.is_empty())
     }
 
     /// The pairs that apply to the definition's own symbol and whether they are inherited:
     /// without pairs of its own (a built-in definition, or one stored before it declared
     /// them) it takes those of the built-in definition of the symbol it is placed on.
     pub fn through_effective(&self) -> (&str, bool) {
+        (self.through_text(&self.symbol), self.through.is_none() && self.declares_pairs())
+    }
+
+    fn through_text(&self, symbol: &str) -> &str {
         match &self.through {
-            _ if !passes_through(self.kind) => ("", false),
-            Some(own) => (own, false),
-            None => (builtin_through(&self.symbol), true),
+            _ if !self.declares_pairs() => "",
+            Some(own) => own,
+            None if passes_through(self.kind) => builtin_through(symbol),
+            None => library_poles(symbol).map_or("", |p| p.0.as_str()),
         }
+    }
+
+    /// Whether the pairs of the definition are read: those of a meter or generic function by
+    /// the calculations, the simulation and the potentials ([`passes_through`]), those of a
+    /// function that passes the potential on by the potentials only.
+    pub fn declares_pairs(&self) -> bool {
+        passes_through(self.kind) || passes_potential_by_default(self.kind) || self.passes_potential()
     }
 
     /// The potential continues through the poles of the function ([`FunctionDef::pass_potential`]):
@@ -136,7 +144,7 @@ pub fn passes_potential_by_default(kind: FnKind) -> bool {
     use FnKind as K;
     matches!(
         kind,
-        K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::ResidualCurrent | K::MotorProtection | K::Overload | K::Fuse | K::Fuse3 | K::Disconnector3 | K::MainContacts3 | K::MainContacts4 | K::MainContact | K::CurrentTransformer | K::Meter
+        K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::ResidualCurrent | K::MotorProtection | K::Overload | K::Fuse | K::Fuse3 | K::Disconnector3 | K::Disconnector4 | K::MainContacts3 | K::MainContacts4 | K::MainContact | K::CurrentTransformer | K::Meter
     )
 }
 
@@ -171,7 +179,7 @@ const ROWS: &[Row] = {
         ("fn.selector_nc", tr_const!("Selector switch NC"), C::Switches, K::SwitchNc, "S", &["sel_nc"], "1.20.10.40.2.0"),
         ("fn.key_switch", tr_const!("Key switch NO"), C::Switches, K::SwitchNo, "S", &["key_no"], "1.20.10.30.2.0"),
         ("fn.main_switch", tr_const!("Main switch 3-pole"), C::Switches, K::Disconnector3, "Q", &["disc3", "nfpa_disc3"], "1.20.10.50.6.0"),
-        ("fn.main_switch4", tr_const!("Main switch 4-pole"), C::Switches, K::Disconnector3, "Q", &["isol4", "isol4_lock", "swdisc4", "swdisc4_trip", "swdisc4_turn"], "1.20.10.50.8.0"),
+        ("fn.main_switch4", tr_const!("Main switch 4-pole"), C::Switches, K::Disconnector4, "Q", &["isol4", "isol4_lock", "swdisc4", "swdisc4_trip", "swdisc4_turn"], "1.20.10.50.8.0"),
         ("fn.proximity", tr_const!("Proximity sensor"), C::Sensors, K::Sensor, "B", &["prox"], "1.100.10.10.n.0"),
         ("fn.position", tr_const!("Position switch NO"), C::Sensors, K::Sensor, "B", &["limit", "nfpa_ls_no"], "1.100.10.10.2.0"),
         ("fn.position_nc", tr_const!("Position switch NC"), C::Sensors, K::SensorNc, "B", &["limit_nc", "nfpa_ls_nc"], "1.100.10.20.2.0"),
@@ -275,6 +283,70 @@ const ROWS: &[Row] = {
 /// transformer-rated one only takes the secondary currents of its transformers.
 const THROUGH: &[(&str, &str)] = &[("fn.energy_meter", "1:2 3:4 5:6 N:N'"), ("fn.energy_meter_ct", "")];
 
+/// The pole pairs of the built-in definitions that pass the potential on
+/// ([`passes_potential_by_default`]), by the marks the poles of protective and switching
+/// devices carry: of these each symbol has those that name two of its connection points.
+const POLES: &[(&str, &str)] = &[
+    ("1", "2"),
+    ("3", "4"),
+    ("5", "6"),
+    ("7", "8"),
+    ("N", "N'"),
+    ("L", "L'"),
+    ("L1", "L1'"),
+    ("L2", "L2'"),
+    ("L3", "L3'"),
+    ("L1", "T1"),
+    ("L2", "T2"),
+    ("L3", "T3"),
+    ("1/L1", "2/T1"),
+    ("3/L2", "4/T2"),
+    ("5/L3", "6/T3"),
+];
+
+/// The [`POLES`] of a symbol: as [`FunctionDef::through`] writes them, and the other side of
+/// each connection point.
+type SymbolPoles = (String, Vec<Option<usize>>);
+
+/// The poles of a symbol of the library.
+fn library_poles(symbol: &str) -> Option<&'static SymbolPoles> {
+    static FITTED: OnceLock<std::collections::HashMap<&'static str, SymbolPoles>> = OnceLock::new();
+    let fitted = FITTED.get_or_init(|| {
+        let poles = |d: &symbols::SymbolDef| {
+            let has = |label: &str| d.pins.iter().any(|p| p.label == label);
+            let text = POLES.iter().filter(|p| has(p.0) && has(p.1)).map(|p| format!("{}:{}", p.0, p.1)).collect::<Vec<_>>().join(" ");
+            (text, (0..d.pins.len()).map(|pin| pole_of(&d.pins, |p| p.label, pin)).collect())
+        };
+        symbols::library().iter().map(|d| (d.key, poles(d))).collect()
+    });
+    fitted.get(symbol)
+}
+
+/// The other side of the pole of `pin` by the [`POLES`], for a definition without pairs of its
+/// own: they name the labels of the library symbol, so that other designations given to the
+/// placed symbol do not matter, else the designations of the placed symbol.
+pub fn builtin_pole(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    let by_label = match library_poles(&s.sym) {
+        Some((_, poles)) => poles.get(pin).copied().flatten(),
+        None => prj.symbol(&s.sym).and_then(|def| pole_of(&def.pins, |p| p.label, pin)),
+    };
+    by_label.or_else(|| pole_of(&s.pins, |p| p.as_str(), pin))
+}
+
+fn pole_of<T>(points: &[T], label: impl Fn(&T) -> &str, pin: usize) -> Option<usize> {
+    let own = label(points.get(pin)?).trim();
+    POLES.iter().find_map(|&(a, b)| {
+        let other = if own == a {
+            b
+        } else if own == b {
+            a
+        } else {
+            return None;
+        };
+        points.iter().position(|p| label(p).trim() == other)
+    })
+}
+
 /// The pairs of the built-in definition of a symbol that name two of its connection points
 /// (`wh_meter`: 1:2).
 fn builtin_through(symbol: &str) -> &'static str {
@@ -299,9 +371,10 @@ fn fitted_through(symbol: &str) -> Option<&'static str> {
     fitted.iter().find(|f| f.0 == symbol).map(|f| f.1.as_str())
 }
 
-/// Whether a function of the kind may declare pairs the current passes through: only one
-/// without a model of its own in the calculations and the simulation (meters, generic
-/// functions); switching, protective devices and loads keep theirs.
+/// Whether the calculations and the simulation follow the pairs a function of the kind
+/// declares: only of one without a model of its own there (meters, generic functions);
+/// switching, protective devices and loads keep theirs, the pairs of the first two carry
+/// the potential on ([`FunctionDef::declares_pairs`]).
 pub fn passes_through(kind: FnKind) -> bool {
     matches!(kind, FnKind::Meter | FnKind::Generic)
 }
@@ -357,10 +430,10 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
 }
 
 /// The pairs of a definition in their stored form, refused where they no longer fit `points`
-/// ([`through_points`]); inherited ones (`None`) follow the symbol it is placed on. A kind
-/// that does not pass the current ([`passes_through`]) keeps them as written, unused.
+/// ([`through_points`]); inherited ones (`None`) follow the symbol it is placed on. A definition
+/// whose pairs are not read ([`FunctionDef::declares_pairs`]) keeps them as written, unused.
 pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String>, String> {
-    if !passes_through(d.kind) {
+    if !d.declares_pairs() {
         return Ok(d.through.clone());
     }
     d.through.as_deref().map(|t| check_through(t, points)).transpose()
@@ -399,9 +472,19 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// definition checks them ([`through_points`]); inherited pairs name the labels
 /// of the placed symbol. The placed symbol's own designations do not matter, a pair to a
 /// connection point the placed symbol lacks joins nothing, and pairs of its own that do not
-/// fit the definition ([`fitting_pairs`]) join none.
+/// fit the definition ([`fitting_pairs`]) join none. None for a kind with a model of its own
+/// ([`passes_through`]), such as a circuit breaker: the calculations would follow it twice.
 pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    let d = of_symbol(prj, s).filter(|d| fitting_pairs(prj, d))?;
+    let d = of_symbol(prj, s).filter(|d| passes_through(d.kind))?;
+    pair_partner(prj, s, d, pin)
+}
+
+/// The other connection point of a pair of `d`, the definition of `s`, whatever its kind
+/// ([`declared_partner`] says which names the pairs use).
+pub fn pair_partner(prj: &Project, s: &SymbolInst, d: &FunctionDef, pin: usize) -> Option<usize> {
+    if !fitting_pairs(prj, d) {
+        return None;
+    }
     let mut pairs = d.through_pairs(&s.sym).peekable();
     pairs.peek()?;
     let def = prj.symbol(&s.sym)?;
@@ -434,6 +517,7 @@ pub fn builtin() -> &'static [FunctionDef] {
                 letter: letter.into(),
                 symbol: syms.first().map(|s| s.to_string()).unwrap_or_default(),
                 through: THROUGH.iter().find(|t| t.0 == key).map(|t| t.1.to_string()),
+                residual_release: matches!(key, "fn.rcbo2" | "fn.rcbo4").then_some(true),
                 builtin: true,
                 ..Default::default()
             })
@@ -503,6 +587,48 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
     Some(default_for_symbol(prj, &s.sym))
 }
 
+/// The kind of function of a placed symbol, which says what the device is in calculations,
+/// checks and reports: that of the definition assigned to it (to its function, for a further
+/// placement), else that of its symbol; a generic definition says nothing about it.
+pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
+    let key = &prj.function_of(s).function_def;
+    let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
+    assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
+}
+
+/// Whether a placed symbol has a residual current release by its function definition: a
+/// residual current device or a circuit breaker with one (RCBO, whose kind is that of the
+/// circuit breaker: [`FunctionDef::residual_release`]).
+pub fn residual_release(prj: &Project, s: &SymbolInst) -> bool {
+    match kind_of(prj, s) {
+        Some(FnKind::ResidualCurrent) => true,
+        Some(k) if may_release_residual(k) => {
+            match of_symbol(prj, s).filter(|d| d.kind != FnKind::Generic) {
+                Some(d) => releases_residual(prj, d, &s.sym),
+                None => default_for_symbol(prj, &s.sym).residual_release == Some(true),
+            }
+        }
+        _ => false,
+    }
+}
+
+/// Whether a circuit breaker of the definition has a residual current release (RCBO): as set
+/// on it, else as the built-in definition of its symbol has it (`sym`, the placed one, for a
+/// definition without a symbol).
+pub fn releases_residual(prj: &Project, d: &FunctionDef, sym: &str) -> bool {
+    match d.residual_release {
+        _ if d.builtin => d.residual_release == Some(true),
+        Some(own) => own,
+        None => default_for_symbol(prj, if d.symbol.is_empty() { sym } else { &d.symbol }).residual_release == Some(true),
+    }
+}
+
+/// Whether a definition of the kind can have a residual current release of its own: a circuit
+/// breaker ([`FunctionDef::residual_release`]).
+pub fn may_release_residual(kind: FnKind) -> bool {
+    matches!(kind, FnKind::Breaker1 | FnKind::Breaker2 | FnKind::Breaker3 | FnKind::Breaker4)
+}
+
 /// Definitions a symbol can take: those for the same kind of function (built-in
 /// ones of its symbol family and the project's ones with the same kind or symbol).
 /// A symbol of no known kind (a user symbol, a copy of a built-in one) can take every
@@ -546,6 +672,7 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
+    d.settle_kind(&prj.symbol_table());
     // Pairs that no longer fit stay as written, marked where shown; the command refuses an
     // edit that sets or moves them (`define_function`).
     if let Ok(t) = refit_through(&d, &through_points(prj, &d)) {
@@ -556,13 +683,13 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));
         };
-        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
-            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
-        }
-        // A default kept as it is is no change: locking its property or bounds given later
-        // do not keep the rest of the definition from being changed.
+        // A default kept as it is is no change: locking its property, narrowing its levels or
+        // bounds given later do not keep the rest of the definition from being changed.
         if old.and_then(|o| o.get(k)).is_some_and(|o| o.trim() == d.defaults[k].trim()) {
             continue;
+        }
+        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
+            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
         if !d.defaults[k].trim().is_empty() && pd.locked() {
             return Err(tr_fmt!("{} is locked and cannot be changed", pd.title()));
@@ -587,7 +714,8 @@ pub fn derive(prj: &Project, from: &FunctionDef) -> FunctionDef {
         n += 1;
         key = format!("{base}_{n}");
     }
-    FunctionDef { key, name: from.title(), builtin: false, ..from.clone() }
+    // The item number stays with `from`: two definitions never have the same one.
+    FunctionDef { key, name: from.title(), builtin: false, number: String::new(), ..from.clone() }
 }
 
 /// Removes a project definition; symbols using it go back to their default one.
@@ -618,7 +746,7 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
     let function = prj.editable_function(symbol_id)?;
     let (fp, fi) = prj.function_place(&prj.pages[pi].symbols[si]).and_then(|(page, f)| prj.pages[page].symbols.iter().position(|o| o.id == f.id).map(|i| (page, i))).unwrap_or((pi, si));
     let builtin_own = default_for_symbol(prj, &prj.pages[fp].symbols[fi].sym).key == d.key;
-    let scheme = (!d.scheme.is_empty()).then(|| crate::props::scheme(prj, &d.scheme).cloned()).flatten();
+    let scheme = crate::props::scheme(prj, &d.scheme).map(|s| (s.clone(), crate::props::scheme_id(prj, s)));
     prj.pages[fp].symbols[fi].function_def = if builtin_own { String::new() } else { d.key.clone() };
     let s = &mut prj.pages[pi].symbols[si];
     let pins = d.pin_list();
@@ -628,8 +756,8 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
             s.pins[i] = p;
         }
     }
-    if let Some(scheme) = scheme {
-        crate::props::apply_scheme(&symbols, s, &scheme);
+    if let Some((scheme, id)) = scheme {
+        crate::props::apply_scheme(&symbols, s, &scheme, &id);
     }
     Ok(())
 }

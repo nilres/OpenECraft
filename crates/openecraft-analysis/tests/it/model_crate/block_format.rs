@@ -768,6 +768,18 @@ fn the_functions_and_connection_points_of_a_device() {
     assert_eq!(text(&prj, &motor(), "connection_points[1].number"), "1");
 }
 
+/// Roadmap 2.43: the stable id and the logic attributes of a connection point are read like its name.
+#[test]
+fn the_logic_attributes_of_connection_points() {
+    let mut prj = star_delta();
+    let (page, at) = prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.tag == "-M1").map(|at| (page, at))).unwrap();
+    assert_eq!(text(&prj, &motor(), "count(connection_points[direction = \"out\"])"), "0");
+    prj.pages[page].symbols[at].set_point_value(0, "direction", "out").unwrap();
+    assert_eq!(text(&prj, &motor(), "count(connection_points[direction = \"out\"])"), "1");
+    assert_eq!(text(&prj, &motor(), "connection_points[1].id"), "1");
+    assert_eq!(text(&prj, &motor(), "connection_points[1].type"), "electrical");
+}
+
 #[test]
 fn a_connection_point_reaches_its_targets_through_the_wires() {
     let prj = star_delta();
@@ -786,7 +798,7 @@ fn the_sum_of_the_cross_sections_behind_the_connection_points_of_a_device() {
     let terms = terminals(&prj);
     assert!(terms.len() >= 6, "the terminals of -X1");
     for id in &terms {
-        set(&mut prj, &Object::Function(*id), "terminal.cross_section", "1.5").unwrap();
+        set(&mut prj, &Object::Function(*id), "terminal.cross_section", "1.5 mm2").unwrap();
     }
     let wired = eval(&prj, &motor(), "count(connection_points.target)").value.num().unwrap();
     let sum = eval(&prj, &motor(), "sum(connection_points.target.cross_section)");
@@ -797,7 +809,7 @@ fn the_sum_of_the_cross_sections_behind_the_connection_points_of_a_device() {
     def.unit_group = "area".into();
     def.unit = "mm²".into();
     define(&mut prj, def).unwrap();
-    assert_eq!(properties::display(&prj, &motor(), "user.wired"), format!("{} mm2", wired * 1.5));
+    assert_eq!(properties::display(&prj, &motor(), "user.wired"), format!("{} mm²", wired * 1.5));
     assert_eq!(error(&prj, &motor(), "user.wired"), None);
 }
 
@@ -1023,7 +1035,7 @@ fn pin_symbol(node: &path::Node) -> u64 {
 }
 
 fn reader<'a>(prj: &'a Project, obj: &'a Object) -> Reader<'a> {
-    Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() }
+    Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() }
 }
 
 #[test]

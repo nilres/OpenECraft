@@ -197,6 +197,22 @@ fn a_program_turn_fills_the_chat_and_keeps_its_session() {
 }
 
 #[test]
+fn the_last_error_of_a_chat_is_the_notice_or_the_last_failed_tool() {
+    let mut agent = Agent::new(Mode::Agent);
+    assert_eq!(agent.last_error(), None);
+    agent.ask(None, "Place a breaker".into());
+    agent.program_request(Kind::Codex, "Rules.").unwrap();
+    agent.program_line(r#"{"type":"item.completed","item":{"id":"i1","type":"mcp_tool_call","tool":"list_pages","status":"completed","result":{"content":[{"type":"text","text":"1 page"}]}}}"#);
+    agent.program_line(r#"{"type":"item.completed","item":{"id":"i2","type":"mcp_tool_call","tool":"place_symbol","status":"failed","error":{"message":"MCP tool call requires approval, but approval policy is never"}}}"#);
+    agent.program_line(r#"{"type":"item.completed","item":{"id":"i3","type":"mcp_tool_call","tool":"list_pages","status":"completed","result":{"content":[{"type":"text","text":"1 page"}]}}}"#);
+    agent.program_line(r#"{"type":"turn.completed"}"#);
+    agent.program_end(None);
+    assert_eq!(agent.last_error(), Some("MCP tool call requires approval, but approval policy is never"));
+    agent.fail("The service cannot be reached".into());
+    assert_eq!(agent.last_error(), Some("The service cannot be reached"));
+}
+
+#[test]
 fn allowing_a_batch_allows_its_commands_not_the_next_batch() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
@@ -222,4 +238,27 @@ fn allowing_a_batch_allows_its_commands_not_the_next_batch() {
     assert_eq!((waiting.id.as_str(), waiting.needs.clone()), ("t3", vec!["delete_items".to_string()]));
     // A batch of commands that only read reads.
     assert_eq!(project_effect(&plugins, "batch", &json!({ "steps": [{ "command": "list_pages" }] }).as_object().unwrap().clone()), Some(Effect::Read));
+}
+
+#[test]
+fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let before = prj.clone();
+    let dry = json!({ "steps": [{ "command": "set_page", "args": { "page": page, "description": "Power" } }], "dry_run": true }).as_object().unwrap().clone();
+    assert_eq!(project_effect(&plugins, "batch", &dry), Some(Effect::Read));
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    let out = Host::call(&mut host, "batch", &dry).unwrap();
+    assert!(out["changes"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["new"] == "Power"), "{out}");
+    assert!(prj == before, "a dry run changes nothing");
+}
+
+/// A program runs on the open project without a limit of time or memory: it waits for the user even as a dry run.
+#[test]
+fn a_program_waits_for_the_user_even_as_a_dry_run() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for args in [json!({ "code": "1" }), json!({ "code": "1", "dry_run": true })] {
+        assert_eq!(project_effect(&plugins, "run_code", args.as_object().unwrap()), Some(Effect::Change), "{args}");
+    }
 }

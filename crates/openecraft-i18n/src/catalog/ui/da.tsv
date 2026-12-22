@@ -124,7 +124,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Rapport kopieret
 Report copied. Paste it into the GitHub issue form and submit it there.	Rapport kopieret. Indsæt den i GitHubs issue-formular, og indsend den der.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Når du rapporterer en fejl, åbnes GitHub i din browser med de oplysninger, formularen viser; intet sendes inden da.
 Reports are public. A GitHub account is needed to submit them.	Rapporter er offentlige. Der kræves en GitHub-konto for at indsende dem.
-Reset filter	Nulstil filter
 Restricted areas: {}	Spærrede områder: {}
 Retake screenshot	Tag skærmbilledet igen
 Review your report on GitHub and submit it there.	Gennemse din rapport på GitHub, og indsend den der.
@@ -231,6 +230,7 @@ up to {} mm²	op til {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementer
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementer, fra artiklens EPLAN-makro
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} trekanter
+{} – unreadable faces left out: {}	{} – ulæselige flader udeladt: {}
 {}, {} wires per connection point	{}, {} ledninger pr. tilslutningspunkt
 {}: 2D front view with {} elements assigned to {}	{}: 2D-frontvisning med {} elementer tildelt {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-model med {} trekanter ({} × {} × {} mm) tildelt {}

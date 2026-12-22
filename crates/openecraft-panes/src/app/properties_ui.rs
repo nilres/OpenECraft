@@ -6,7 +6,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::block_format;
+use openecraft_core::block_format::{self, queries::Reader};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::letter_codes;
@@ -168,6 +168,8 @@ pub enum Step {
     Set(Object, String, String),
     /// Turns the value its format computes into the object's own value.
     Freeze(Object, String),
+    /// Sets the value of the key for the whole project (empty: removes it).
+    Project(String, String),
     /// Adds what a property library holds.
     Import(Box<Library>),
 }
@@ -298,6 +300,10 @@ pub fn draft_definition(draft: Draft) -> Result<PropDef, String> {
     let Draft { mut def, choices, bounds } = draft;
     def.choices = choices.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect();
     def.bounds = properties::parse_bounds(&bounds)?;
+    // A default typed as a bare number is in the unit of the definition, as in the value fields (#1211).
+    if def.ty == DataType::Quantity {
+        def.default = def.entry_text(&def.default, &def.unit);
+    }
     if def.kinds == [def.class] {
         def.kinds.clear();
     }
@@ -347,7 +353,7 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
     let class_before = d.class;
     egui::Grid::new("pdb_draft").num_columns(4).show(ui, |ui| {
         ui.label(tr("Key"));
-        ui.add_enabled(!exists, egui::TextEdit::singleline(&mut d.key).desired_width(160.0).font(egui::TextStyle::Monospace));
+        ui.add_enabled(!exists, openecraft_ui::ui_kit::text_field(ui, &mut d.key, 160.0).font(egui::TextStyle::Monospace));
         ui.label(tr("Name"));
         ui.text_edit_singleline(&mut d.name);
         ui.end_row();
@@ -430,7 +436,7 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
             ui.end_row();
         }
         ui.label(tr("Pattern"));
-        ui.add(egui::TextEdit::singleline(&mut d.pattern).desired_width(160.0)).on_hover_text(tr("Regular expression a value has to match"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.pattern, 160.0)).on_hover_text(tr("Regular expression a value has to match"));
         ui.end_row();
         ui.label(tr("Protection"));
         protection_picker(ui, &mut d.protection);
@@ -565,7 +571,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.label(tr("Symbol"));
                 ui.label(prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or(""));
                 ui.end_row();
-                if functions::passes_through(d.kind) {
+                if d.declares_pairs() {
                     ui.label(tr("Current passes through"));
                     through_label(ui, &d);
                     ui.end_row();
@@ -573,6 +579,11 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.label(tr("Potential continues through the poles"));
                 ui.label(if d.passes_potential() { tr("Yes") } else { tr("No") }).on_hover_text(tr("The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1"));
                 ui.end_row();
+                if functions::may_release_residual(d.kind) {
+                    ui.label(tr("Residual current release (RCBO)"));
+                    ui.label(if functions::releases_residual(prj, &d, &d.symbol) { tr("Yes") } else { tr("No") });
+                    ui.end_row();
+                }
             });
             ui.add_space(6.0);
             card_header(ui, tr("Property groups"));
@@ -584,7 +595,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
         });
         return;
     }
-    let schemes: Vec<(String, String)> = props::all_schemes(prj).map(|s| (s.name.clone(), s.title())).collect();
+    let schemes = props::choices(prj);
     let pdefs: Vec<(String, Option<PropDef>)> = d.defaults.keys().map(|k| (k.clone(), properties::valid_key(prj, k).cloned())).collect();
     let classes = [ObjectClass::Device, ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint];
     let symbol_name = prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or("");
@@ -625,9 +636,9 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
             ui.label(tr("Connection points"));
             ui.text_edit_singleline(&mut def.pins).on_hover_text(tr("Designations separated by blanks; empty: those of the symbol"));
             ui.end_row();
-            // Only meters and generic functions pass the current (`functions::passes_through`);
-            // pairs of another kind stay stored, unused, until the kind passes it again.
-            if functions::passes_through(def.kind) {
+            // Pairs of a definition that does not read them (`FunctionDef::declares_pairs`) stay
+            // stored, unused, until its kind does again.
+            if def.declares_pairs() {
                 ui.label(tr("Current passes through"));
                 let points = functions::through_points(prj, &def);
                 ui.horizontal(|ui| through_field(ui, &mut def, &points));
@@ -639,8 +650,16 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 def.pass_potential = Some(passes);
             }
             ui.end_row();
+            if functions::may_release_residual(def.kind) {
+                ui.label(tr("Residual current release (RCBO)"));
+                let mut releases = functions::releases_residual(prj, &def, &def.symbol);
+                if ui.checkbox(&mut releases, "").on_hover_text(tr("The circuit breaker is the residual current device of its own circuit")).changed() {
+                    def.residual_release = Some(releases);
+                }
+                ui.end_row();
+            }
             ui.label(tr("Placement scheme"));
-            let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
+            let shown = props::id_of(prj, &def.scheme).and_then(|id| schemes.iter().find(|s| s.0 == id)).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
             egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {
                 ui.selectable_value(&mut def.scheme, String::new(), tr("(none)"));
                 for (name, title) in &schemes {
@@ -662,12 +681,14 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                     ui.label(pd.as_ref().map(|d| d.title_of(k)).unwrap_or_else(|| k.clone())).on_hover_text(k);
                     if let Some(v) = def.defaults.get_mut(k) {
                         let r = ui.text_edit_singleline(v);
+                        // A quantity is typed and kept in the unit of its property (#1211).
+                        let checked = |d: &PropDef, v: &str| d.check(&d.entry_text(v, &d.unit)).map(|c| properties::to_map(d, &c));
                         if r.lost_focus() {
-                            if let Some(norm) = pd.as_ref().and_then(|d| d.check(v).ok()) {
+                            if let Some(norm) = pd.as_ref().and_then(|d| checked(d, v).ok()) {
                                 *v = norm;
                             }
                         }
-                        if let Some(Err(e)) = pd.as_ref().map(|d| d.check(v)) {
+                        if let Some(Err(e)) = pd.as_ref().map(|d| checked(d, v)) {
                             r.on_hover_text(e);
                         } else if let Some(d) = pd.as_ref().filter(|d| !v.trim().is_empty() && !d.allows(OverrideLevel::Function)) {
                             r.on_hover_text(tr_fmt!("{} cannot be changed for a function definition", d.title()));
@@ -701,10 +722,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
 // ---------------------------------------------------------------------- schemes
 
 pub fn schemes_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
-    let mut users: std::collections::BTreeMap<String, usize> = Default::default();
-    for s in prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.scheme.is_empty()) {
-        *users.entry(s.scheme.clone()).or_default() += 1;
-    }
+    let users = prj.scheme_usage();
     egui::Panel::left("scheme_list_panel").resizable(true).default_size(240.0).size_range(160.0..=420.0).show(ui, |ui| {
         card(ui, |ui| {
             row_from_right(ui, |ui| {
@@ -822,7 +840,8 @@ pub fn anchor_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debu
 
 // ----------------------------------------------------------------------- values
 
-pub fn values_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out) {
+pub fn values_tab(ui: &mut egui::Ui, values: Reader<'_>, st: &mut PropertiesUi, out: &mut Out) {
+    let prj = values.prj;
     let stats = properties::statistics(prj);
     if !stats.is_empty() {
         ui.weak(stats.iter().map(|(c, n)| format!("{}: {n}", c.title())).collect::<Vec<_>>().join("   "));
@@ -868,7 +887,7 @@ pub fn values_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: 
     card(ui, |ui| match obj {
         Some(obj) if obj.exists(prj) => {
             egui::ScrollArea::vertical().id_salt("values_grid").auto_shrink([false, false]).show(ui, |ui| {
-                out.steps.extend(property_grid_edits(ui, prj, &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
+                out.steps.extend(property_grid_edits(ui, values, &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
             });
         }
         _ => {
@@ -885,6 +904,8 @@ pub enum GridEdit {
     Set(String, String),
     /// The value the format of the key computes becomes the value of its own.
     Freeze(String),
+    /// The value of the key for the whole project, as text (empty: none).
+    Project(String, String),
 }
 
 impl GridEdit {
@@ -893,13 +914,15 @@ impl GridEdit {
         match self {
             GridEdit::Set(k, v) => Step::Set(obj.clone(), k, v),
             GridEdit::Freeze(k) => Step::Freeze(obj.clone(), k),
+            GridEdit::Project(k, v) => Step::Project(k, v),
         }
     }
 }
 
-/// All properties of an object, grouped, with editors for the changeable ones; reads the project and gives what the
-/// user asked for.
-pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
+/// All properties of an object, grouped, with editors for the changeable ones; reads the project (block properties
+/// through `values`) and gives what the user asked for.
+pub fn property_grid_edits(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
+    let prj = values.prj;
     let mut edits = Vec::new();
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(110.0));
@@ -926,7 +949,7 @@ pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &
         egui::CollapsingHeader::new(format!("{} ({})", g.title(), rows.len())).id_salt((id_source, g)).open(if !f.is_empty() || st.filled { Some(true) } else { None }).default_open(open).show(ui, |ui| {
             egui::Grid::new((id_source, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
                 for (k, d) in rows {
-                    property_row(ui, prj, obj, st, k, d, &mut edits);
+                    property_row(ui, values, obj, st, k, d, &mut edits);
                     ui.end_row();
                 }
             });
@@ -950,15 +973,19 @@ pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &
 /// Width of the value column of the property grid (egui shrinks grid columns otherwise).
 pub const VALUE_WIDTH: f32 = 200.0;
 
-pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+pub fn property_row(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+    let prj = values.prj;
     let name = d.title_of(k);
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
-    ui.label(&name).on_hover_text(&hover);
+    let title = ui.add(egui::Label::new(&name).sense(egui::Sense::click())).on_hover_text(&hover);
     let origin = properties::origin(prj, obj, k);
-    // A block property whose format gives the value: shown, with why it failed if it did.
-    if d.read_only || d.class == ObjectClass::Part || !d.editable() {
-        let v = properties::display(prj, obj, k);
+    // A block property whose format gives the value: shown, with why it failed if it did. So is
+    // a property its definition allows no value of its own for; one kept from before is marked.
+    let no_own = !d.field && !d.setting && !d.allows(OverrideLevel::Object);
+    if d.read_only || d.class == ObjectClass::Part || !d.editable() || no_own {
+        let v = values.display(obj, k);
         let failure = if d.format.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
+        let kept = properties::unapplied(prj, obj, k);
         ui.horizontal(|ui| {
             ui.set_min_width(VALUE_WIDTH);
             if v.is_empty() {
@@ -969,17 +996,26 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
                     shown.on_hover_text(message);
                 }
             }
+            if let Some(kept) = &kept {
+                ui.label(RichText::new("!").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("A value of its own ({}) is kept but does not apply: the definition allows no value per object", d.format(kept)));
+                if !d.read_only && d.protection.is_none() && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
+                    edits.push(GridEdit::Set(k.to_string(), String::new()));
+                }
+            }
         });
         return;
     }
+    if !d.setting && properties::project_value_allowed(d, k) {
+        project_menu(values, obj, &title, k, d, edits);
+    }
     let own = if d.field {
-        properties::get(prj, obj, k)
+        values.get(obj, k)
     } else if d.setting {
         openecraft_core::settings::project_value(prj, k).unwrap_or_default()
     } else {
         properties::stored(prj, obj, k).unwrap_or_default().to_string()
     };
-    let inherited = if own.is_empty() && !d.field { properties::display(prj, obj, k) } else { String::new() };
+    let inherited = if own.is_empty() && !d.field { values.display(obj, k) } else { String::new() };
     // A block property that may be overridden shows the failure of its format as the hint.
     let failure = if d.format.is_empty() || !own.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
     let mut commit = None;
@@ -1070,7 +1106,12 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
         }
         if origin == Origin::Stored && !d.field {
             if properties::overridden(prj, obj, k) {
-                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("Overridden: inherited value is {}", d.format(&properties::inherited(prj, obj, k).unwrap_or_default())));
+                let (value, level) = properties::inherited_origin(prj, obj, k).unwrap_or((String::new(), Origin::None));
+                let mut text = tr_fmt!("Overridden: inherited value is {}", d.format(&value));
+                if let Some(level) = origin_hint(level) {
+                    text = format!("{text}\n{level}");
+                }
+                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(text);
                 if icons::button(ui, Icon::Undo, tr("Reset to inherited")).clicked() {
                     commit = Some(String::new());
                 }
@@ -1088,6 +1129,21 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
     if let Some(v) = commit {
         edits.push(GridEdit::Set(k.to_string(), v));
     }
+}
+
+/// The menu of a row's name: the value shown set for the whole project, or the project value cleared (roadmap 2.14).
+fn project_menu(values: Reader<'_>, obj: &Object, title: &egui::Response, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+    let prj = values.prj;
+    let value = values.get(obj, k);
+    let project = properties::project_default(prj, k);
+    title.context_menu(|ui| {
+        if ui.add_enabled(!value.is_empty() && properties::from_map(d, project) != value, egui::Button::new(tr("Set this value for the whole project"))).clicked() {
+            edits.push(GridEdit::Project(k.to_string(), value.clone()));
+        }
+        if ui.add_enabled(!project.is_empty(), egui::Button::new(tr("Clear the value for the project"))).clicked() {
+            edits.push(GridEdit::Project(k.to_string(), String::new()));
+        }
+    });
 }
 
 /// Where an inherited value comes from, as the hover text of its field.
@@ -1315,6 +1371,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             }
             properties::freeze(prj, &obj, &key).map(|_| ())
         })?,
+        Step::Project(key, value) => edit_copy(session, "set_project_value", |prj| properties::set_project_default(prj, &key, &value))?,
         Step::Import(library) => {
             // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
             session.fold_committed();
@@ -1343,7 +1400,7 @@ pub fn run_steps(session: &mut Session, plugins: &Plugins, st: &mut PropertiesUi
         notices.extend(open_edit(session, edit).err());
     }
     for step in out.steps {
-        let value = matches!(step, Step::Set(..) | Step::Freeze(..));
+        let value = matches!(step, Step::Set(..) | Step::Freeze(..) | Step::Project(..));
         match properties_step(session, plugins, st, step) {
             Ok(notice) => {
                 if value {

@@ -26,10 +26,12 @@ pub enum ErrorKind {
     NeedsUpgrade,
     /// Stopped before it was done.
     Cancelled,
+    /// The change makes a message of a kind set to prevent errors.
+    Conflict,
 }
 
 impl ErrorKind {
-    pub const ALL: [ErrorKind; 8] = [ErrorKind::Failed, ErrorKind::Locked, ErrorKind::NameConflict, ErrorKind::NotFound, ErrorKind::Refused, ErrorKind::OutOfRange, ErrorKind::NeedsUpgrade, ErrorKind::Cancelled];
+    pub const ALL: [ErrorKind; 9] = [ErrorKind::Failed, ErrorKind::Locked, ErrorKind::NameConflict, ErrorKind::NotFound, ErrorKind::Refused, ErrorKind::OutOfRange, ErrorKind::NeedsUpgrade, ErrorKind::Cancelled, ErrorKind::Conflict];
 
     /// The code of the kind in answers: `failed`, `locked`, `name_conflict`, …
     pub fn code(self) -> &'static str {
@@ -42,6 +44,7 @@ impl ErrorKind {
             ErrorKind::OutOfRange => "out_of_range",
             ErrorKind::NeedsUpgrade => "needs_upgrade",
             ErrorKind::Cancelled => "cancelled",
+            ErrorKind::Conflict => "conflict",
         }
     }
 
@@ -62,6 +65,7 @@ impl ErrorKind {
             ErrorKind::OutOfRange => 14,
             ErrorKind::NeedsUpgrade => 15,
             ErrorKind::Cancelled => 16,
+            ErrorKind::Conflict => 17,
         }
     }
 }

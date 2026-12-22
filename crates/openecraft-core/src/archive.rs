@@ -10,7 +10,7 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, FORMAT, NEWEST_FORMAT};
+use crate::model::{FileFormat, Project, FORMAT, NEWEST_FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -23,8 +23,20 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
 /// (folder layout 11), which version 5 would read without them; 7 those of the page types (folder
 /// layout 12), which version 6 would read without them; 8 those of
-/// the report definitions (folder layout 13), which version 7 would read without them.
-pub const ARCHIVE_VERSION: u32 = 8;
+/// the report definitions (folder layout 13), which version 7 would read without them; 9 those of
+/// the check schemes (folder layout 14), which version 8 would read without them; 10 those of the
+/// view definitions (folder layout 15), which version 9 would read without them; 11 the snapshots
+/// of the revisions and baselines in `revisions/` (folder layout 16), whose records version 10 would
+/// read without their pages and projects; 12 those of the revision styles (folder layout 17), which
+/// version 11 would read without them; 13 the released revisions naming the snapshot of the
+/// whole project at release (folder layout 18), whose pages version 12 would read without their
+/// property rows; 14 the
+/// revisions keeping the whole project, the baselines gone (folder layout 19, #1178), which
+/// version 13 would read without their projects and checkpoints; 15 those of the import schemes and
+/// export profiles (folder layout 20), which version 14 would read without them; 16 the numbering schemes of the
+/// revision index (folder layout 22), which version 15 would read without them; 17 the segment definitions
+/// (folder layout 24), which version 16 would read without them.
+pub const ARCHIVE_VERSION: u32 = 17;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -46,7 +58,7 @@ pub struct ArchiveOptions {
     /// Adds a PDF of all pages, written by this function (`openecraft_pdf::pdf::document_with`;
     /// core draws no PDF itself).
     pub pdf: Option<PdfWriter>,
-    /// Leaves out stored baselines and wiring marks.
+    /// Leaves out the checkpoints, the projects the releases keep and the wiring marks.
     pub compact: bool,
 }
 
@@ -56,7 +68,7 @@ pub struct Manifest {
     pub generator: String,
     /// Version of the archive; archives of version 1 have none (0).
     pub version: u32,
-    pub format: u32,
+    pub format: FileFormat,
     pub name: String,
     pub description: String,
     pub revision: String,
@@ -74,7 +86,7 @@ pub struct Manifest {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Conversion {
     /// Format of the file.
-    pub from: u32,
+    pub from: FileFormat,
     pub steps: Vec<String>,
 }
 
@@ -110,11 +122,11 @@ pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::p
 
 /// Keeps `bytes`, the original of the file `path` of the format `from` as it was read,
 /// beside it ([`backup_path`]), whether or not the file is still there. Returns the backup.
-pub fn keep_bytes(path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+pub fn keep_bytes(path: &std::path::Path, bytes: &[u8], from: FileFormat) -> Result<std::path::PathBuf, String> {
     keep_bytes_in(&crate::fsys::Native, path, bytes, from)
 }
 
-fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], from: FileFormat) -> Result<std::path::PathBuf, String> {
     let backup = backup_path_in(fs, path, from, bytes);
     if !fs.exists(&backup) {
         fs.write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
@@ -123,12 +135,13 @@ fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes
 }
 
 /// Where the original `bytes` of the file `path` of the format `from` are kept:
-/// `<file>.format<N>.bak`, or `<file>.format<N>.<k>.bak` when that holds another file.
-pub fn backup_path(path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+/// `<file>.format<N>.bak`, or `<file>.format<N>.<k>.bak` when that holds another file
+/// (`<file>.format2026.12.18.bak` for a dated format).
+pub fn backup_path(path: &std::path::Path, from: FileFormat, bytes: &[u8]) -> std::path::PathBuf {
     backup_path_in(&crate::fsys::Native, path, from, bytes)
 }
 
-fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from: FileFormat, bytes: &[u8]) -> std::path::PathBuf {
     (0..)
         .map(|k| {
             let mut name = path.as_os_str().to_owned();
@@ -141,11 +154,23 @@ fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from
 }
 
 /// D-R5: a project of a newer format is never opened.
-pub fn refuse_newer(format: u32) -> Result<(), String> {
-    if format <= NEWEST_FORMAT {
+pub fn refuse_newer(format: FileFormat) -> Result<(), String> {
+    refuse_newer_than(format, NEWEST_FORMAT)
+}
+
+/// [`refuse_newer`] for a build whose newest format is `newest`.
+pub(crate) fn refuse_newer_than(format: FileFormat, newest: FileFormat) -> Result<(), String> {
+    if format <= newest {
         return Ok(());
     }
-    Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT)))
+    let version = env!("CARGO_PKG_VERSION");
+    // A dated format names the release that first opens it.
+    let message = if format.is_dated() {
+        tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to the release of {} or a later one to open it.", format, version, newest, format)
+    } else {
+        tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, version, newest)
+    };
+    Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, message))
 }
 
 /// D-R5 for a project file that is written over: one another program rewrote in a
@@ -155,19 +180,24 @@ pub fn refuse_newer_file(bytes: &[u8]) -> Result<(), String> {
 }
 
 /// The top-level `format` of a project file; 0 when it has none (an archive or a file of format 0).
-pub fn file_format(bytes: &[u8]) -> u32 {
+/// A `format` that names no format counts as newer than every one, so that the file is refused.
+pub fn file_format(bytes: &[u8]) -> FileFormat {
     #[derive(Deserialize)]
     struct Head {
         #[serde(default)]
-        format: u32,
+        format: Option<Value>,
     }
-    serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format)
+    let format = serde_json::from_slice::<Head>(bytes).ok().and_then(|head| head.format);
+    format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)))
 }
 
 /// Reads a project file of this or an older format version.
 pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
     let v: Value = serde_json::from_str(text).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
-    let from = v.get("format").and_then(Value::as_u64).unwrap_or(0) as u32;
+    let from = match v.get("format") {
+        Some(f) => crate::model::file_format::of_value(f).ok_or_else(|| tr_fmt!("Not a valid project file: {}", format!("format {f}")))?,
+        None => FileFormat::default(),
+    };
     refuse_newer(from)?;
     let mut steps = Vec::new();
     if from < 1 {
@@ -199,7 +229,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    let mut prj = Project::from_json(text)?;
+    let prj = Project::from_json(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
@@ -210,8 +240,9 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
         }
     }
     if from < 4 {
-        // Format 4 keeps the values of custom and unit properties as property rows.
-        let moved = prj.move_values_to_rows();
+        // Format 4 keeps the values of custom properties as property rows (moved by `normalize`, with
+        // the built-in ones of format 11); a file before it has none.
+        let moved = prj.property_rows.count(|p| !p.is_builtin());
         if moved > 0 {
             steps.push(tr_fmt!("{} custom property values moved to property rows", moved));
         }
@@ -282,7 +313,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
     prj.sync_device_ids();
     prj.format = prj.file_format();
     if opts.compact {
-        prj.baselines.clear();
+        prj.leave_out_kept_states();
         prj.wiring_marks.clear();
     }
     let mut zip = ZipWriter::new(&opts.date);
@@ -336,7 +367,13 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
     let folder = folder_files(&entries)?;
     let (prj, conv) = match get(PROJECT_FILE) {
         Some(text) => convert(&String::from_utf8_lossy(text))?,
-        None if folder.is_some() => storage::join(&folder.map(|f| f.1).unwrap_or_default())?,
+        // The daily backup of a folder: its records name the snapshots it holds (`storage::snapshots`).
+        None if folder.is_some() => {
+            let (mut prj, conv) = storage::join(&folder.map(|f| f.1).unwrap_or_default())?;
+            let read = |name: &str| get(name).cloned();
+            storage::snapshots::fill(&mut prj, &read, &|files| storage::join(files).map(|(kept, _)| kept));
+            (prj, conv)
+        }
         None if get(storage::INDEX).is_some() => storage::join(&entries.into_iter().collect())?,
         None => return Err(tr("The archive contains no project").to_string()),
     };

@@ -123,7 +123,6 @@ Report copied. Keep it to submit on GitHub when you are online.	报告已复制�
 Report copied. Paste it into the GitHub issue form and submit it there.	报告已复制。请将其粘贴到 GitHub 的问题表单中并在那里提交。
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	报告错误时会在您的浏览器中打开 GitHub，并带上表单所显示的详细信息；在此之前不会发送任何内容。
 Reports are public. A GitHub account is needed to submit them.	报告是公开的。提交报告需要 GitHub 帐户。
-Reset filter	重置筛选
 Restricted areas: {}	禁止区域：{}
 Retake screenshot	重新截图
 Review your report on GitHub and submit it there.	请在 GitHub 上检查您的报告并在那里提交。
@@ -230,6 +229,7 @@ up to {} mm²	最多 {} mm²
 {} × {} mm, {} elements	{} × {} mm，{} 个元素
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm，{} 个元素，来自部件的 EPLAN 宏
 {} × {} × {} mm, {} triangles	{} × {} × {} mm，{} 个三角形
+{} – unreadable faces left out: {}	{} – 已省略无法读取的面: {}
 {}, {} wires per connection point	{}，每个连接点 {} 根导线
 {}: 2D front view with {} elements assigned to {}	{0}：包含 {1} 个元素的 2D 正视图已分配给 {2}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}：包含 {1} 个三角形（{2} × {3} × {4} mm）的 3D 模型已分配给 {5}

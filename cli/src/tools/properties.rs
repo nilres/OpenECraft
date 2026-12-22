@@ -25,7 +25,7 @@ pub static TOOLS: &[Tool] = &[
 ];
 
 fn export_library(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let content = s.project()?.property_db.for_export().to_json();
+    let content = openecraft_core::props::library_for_export(s.project()?).to_json();
     match a.str("path") {
         Some(path) => {
             std::fs::write(path, &content).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;

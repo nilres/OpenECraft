@@ -1,0 +1,82 @@
+{
+  "id": "6dcfda42039df5306c0bb94bbe349723",
+  "name": "BECK.EL1004",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EL1004",
+  "item": {
+    "number": "BECK.EL1004",
+    "type_number": "EL1004",
+    "order_number": "EL1004",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "EtherCAT terminal digital input 4 x 24 V DC, 3 ms",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Digital input module",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: EtherCAT\nChannels: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 12,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PlcInput",
+        "pins": "DI1",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI2",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI3",
+        "description": ""
+      },
+      {
+        "kind": "PlcInput",
+        "pins": "DI4",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "DI1",
+        "pos": [3.6, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI2",
+        "pos": [8.4, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI3",
+        "pos": [3.6, 74, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "DI4",
+        "pos": [8.4, 74, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

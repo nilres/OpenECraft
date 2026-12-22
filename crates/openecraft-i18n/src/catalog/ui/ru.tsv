@@ -124,7 +124,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Отчёт ск�
 Report copied. Paste it into the GitHub issue form and submit it there.	Отчёт скопирован. Вставьте его в форму issue на GitHub и отправьте там.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Сообщение об ошибке открывает GitHub в вашем браузере со сведениями, которые показывает форма; до этого ничего не отправляется.
 Reports are public. A GitHub account is needed to submit them.	Отчёты публичны. Для отправки нужна учётная запись GitHub.
-Reset filter	Сбросить фильтр
 Restricted areas: {}	Запретные зоны: {}
 Retake screenshot	Сделать снимок экрана заново
 Review your report on GitHub and submit it there.	Проверьте отчёт на GitHub и отправьте его там.
@@ -231,6 +230,7 @@ up to {} mm²	до {} мм²
 {} × {} mm, {} elements	{} × {} мм, элементов: {}
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} мм, элементов: {}, из макроса EPLAN изделия
 {} × {} × {} mm, {} triangles	{} × {} × {} мм, треугольников: {}
+{} – unreadable faces left out: {}	{} – пропущены нечитаемые грани: {}
 {}, {} wires per connection point	{}, {} проводов на точку подключения
 {}: 2D front view with {} elements assigned to {}	{}: вид спереди 2D с элементами ({}) назначен {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-модель с треугольниками ({}) ({} × {} × {} мм) назначена {}

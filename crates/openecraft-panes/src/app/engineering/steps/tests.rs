@@ -82,8 +82,14 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     let rail = session.prj.strips.get("-X1").is_some_and(|d| d.pe_rail);
     one_step(&mut session, "set_strip", |s| step(s, Step::PeRail { strip: "-X1".into(), on: !rail })).unwrap();
     assert_eq!(session.prj.strips["-X1"].pe_rail, !rail);
-    one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: "-X1".into(), jumper: 3, kind: JumperKind::Saddle })).unwrap();
-    assert_eq!(session.prj.strips["-X1"].jumper_kinds.get(&3), Some(&JumperKind::Saddle));
+    one_step(&mut session, "set_strip", |s| step(s, Step::SameNumber { strip: "-X1".into(), on: true })).unwrap();
+    assert!(session.prj.strips["-X1"].same_number);
+    for key in ["1", "2"] {
+        strips::set_jumper(&mut session.prj.test_edit(), "-X1", key, 3);
+    }
+    session.commit(true);
+    one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: "-X1".into(), jumper: 1, kind: JumperKind::Saddle })).unwrap();
+    assert_eq!(strips::strip_jumpers(&session.prj, "-X1")[0].kind, JumperKind::Saddle);
     let order: Vec<String> = strips::terminals(&session.prj, "-X1").into_iter().map(|t| t.label).collect();
     one_step(&mut session, "move_terminal", |s| step(s, Step::Move { strip: "-X1".into(), terminal: order[0].clone(), before: None })).unwrap();
     let moved: Vec<String> = strips::terminals(&session.prj, "-X1").into_iter().map(|t| t.label).collect();
@@ -98,16 +104,20 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
 }
 
 #[test]
-fn jumpers_are_renumbered_by_their_command() {
+fn jumpers_are_numbered_without_their_command() {
+    // The numbers follow the strip order by themselves: the command changes nothing.
     let mut session = session();
     let keys: Vec<String> = strips::terminals(&session.prj, "-X1").into_iter().map(|t| t.key).take(2).collect();
     for key in &keys {
         strips::set_jumper(&mut session.prj.test_edit(), "-X1", key, 7);
     }
     session.commit(true);
-    let message = one_step(&mut session, "renumber_jumpers", |s| step(s, Step::RenumberJumpers("-X1".into()))).unwrap();
-    assert_eq!(message.as_deref(), Some("-X1: 1 jumper renumbered"));
-    assert!(keys.iter().all(|k| session.prj.strips["-X1"].jumpers.get(k) == Some(&1)));
+    let numbers = strips::jumper_numbers(&session.prj, "-X1");
+    assert!(keys.iter().all(|k| numbers.get(k) == Some(&1)));
+    let before = project(&session);
+    let message = step(&mut session, Step::RenumberJumpers("-X1".into())).unwrap();
+    assert_eq!(message.as_deref(), Some("-X1: 0 jumpers renumbered"));
+    assert_eq!(project(&session), before);
 }
 
 #[test]
@@ -146,7 +156,7 @@ fn spares_jumpers_and_designations_are_open_edits_made_one_step() {
     assert_eq!(session.prj.strips["-X1"].spares, spares + 3);
     let key = terminal(&session, "-X1", "1").key;
     one_open_step(&mut session, (1..=4).map(|j| Open::Jumper { strip: "-X1".into(), key: key.clone(), jumper: j }).collect());
-    assert_eq!(session.prj.strips["-X1"].jumpers.get(&key), Some(&4));
+    assert_eq!(strips::jumper_numbers(&session.prj, "-X1").get(&key), Some(&1));
     let t = terminal(&session, "-X1", "1");
     let typed = ["8", "88"].map(|label| Open::Relabel { strip: "-X1".into(), page: t.page, sym: t.sym, id: t.id, label: label.into() });
     one_open_step(&mut session, typed.to_vec());
@@ -278,8 +288,19 @@ fn a_box_on_a_protected_page_goes_to_the_library_and_the_page_stays() {
 fn outdated_macro_boxes_are_updated_in_one_step() {
     let (mut session, lib, _) = boxed();
     let mut lib = lib;
-    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes)).unwrap();
-    assert_eq!(message.as_deref(), Some("1 macro boxes updated"));
+    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: None, held: Default::default() })).unwrap();
+    assert!(message.as_deref().unwrap().starts_with("1 macro boxes updated\nPages: "), "{message:?}");
+}
+
+/// A box on a page another user of the shared project has locked stays as it is, and the message says so.
+#[test]
+fn macro_boxes_on_pages_held_by_others_are_left_with_a_message() {
+    let (mut session, mut lib, at) = boxed();
+    let before = project(&session);
+    let held = std::collections::BTreeSet::from([at.page_id]);
+    let message = engineering_step(&mut session, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: Some("Box".into()), held }).unwrap();
+    assert_eq!(message.as_deref(), Some("0 macro boxes updated\n1 on pages locked by other users were left as they are"));
+    assert_eq!(project(&session), before);
 }
 
 /// The demo project with its strip `-X1` tagged `-X1 `, as an old file or an import may keep a tag.
@@ -305,8 +326,12 @@ fn a_strip_whose_tag_has_blanks_around_it_takes_the_clicks() {
     one_step(&mut session, "set_strip", |s| step(s, Step::Accessories { strip: strip(), automatic: manual })).unwrap();
     assert_eq!(session.prj.strips["-X1 "].manual_accessories, !manual);
     one_step(&mut session, "set_strip", |s| step(s, Step::PeRail { strip: strip(), on: true })).unwrap();
-    one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: strip(), jumper: 2, kind: JumperKind::Wire })).unwrap();
-    assert_eq!(session.prj.strips["-X1 "].jumper_kinds.get(&2), Some(&JumperKind::Wire));
+    for key in ["1", "2"] {
+        strips::set_jumper(&mut session.prj.test_edit(), "-X1 ", key, 2);
+    }
+    session.commit(true);
+    one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: strip(), jumper: 1, kind: JumperKind::Wire })).unwrap();
+    assert_eq!(strips::strip_jumpers(&session.prj, "-X1 ")[0].kind, JumperKind::Wire);
     let first = strips::terminals(&session.prj, "-X1 ")[0].label.clone();
     one_step(&mut session, "move_terminal", |s| step(s, Step::Move { strip: strip(), terminal: first.clone(), before: None })).unwrap();
     one_step(&mut session, "set_strip", |s| step(s, Step::Sort(strip()))).unwrap();

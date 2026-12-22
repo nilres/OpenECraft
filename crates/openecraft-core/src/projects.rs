@@ -34,7 +34,8 @@ pub struct Entry {
     pub properties: BTreeMap<String, String>,
     pub pages: usize,
     pub devices: usize,
-    pub format: u32,
+    #[serde(with = "crate::model::file_format::shown")]
+    pub format: crate::model::FileFormat,
     pub archive: bool,
     /// Subproject: the name of the main project.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -411,7 +412,12 @@ impl Batch {
             if FIELDS.contains(&from.as_str()) || FIELDS.contains(&to.as_str()) {
                 return Err(tr_fmt!("{} cannot be renamed", if FIELDS.contains(&from.as_str()) { from } else { to }));
             }
-            if let Some(v) = prj.info.properties.get(from).cloned() {
+            // Only a value of its own moves, not one it inherits (a value for the whole project, a setting).
+            let own = match properties::valid_key(prj, from) {
+                Some(_) => properties::stored(prj, &Object::Project, from).map(|v| v.into_owned()),
+                None => prj.info.properties.get(from).cloned(),
+            };
+            if let Some(v) = own.filter(|v| !v.is_empty()) {
                 set(prj, from, "", &mut changes)?;
                 set(prj, to, &v, &mut changes)?;
             }
@@ -430,7 +436,7 @@ impl Batch {
                 return Err(tr("Replace needs the text to find").into());
             }
             let keys: Vec<String> = if k == "*" {
-                FIELDS.iter().map(|f| f.to_string()).chain(prj.info.properties.keys().cloned()).collect()
+                FIELDS.iter().map(|f| f.to_string()).chain(prj.info.properties.keys().cloned()).chain(properties::row_texts(prj, 0).into_iter().map(|(k, _)| k)).collect()
             } else {
                 vec![k.clone()]
             };

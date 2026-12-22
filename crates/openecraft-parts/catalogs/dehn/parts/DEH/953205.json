@@ -1,0 +1,55 @@
+{
+  "id": "5b06abf2baf9d610139420f754f839de",
+  "name": "DEH.953205",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.953205",
+  "item": {
+    "number": "DEH.953205",
+    "type_number": "DR M 2P 255 FM",
+    "order_number": "953205",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNrail M DR M 2P 255 FM, type 3, single-phase, with remote signalling contact",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 3 (T3)\nCircuit: 1+1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 36,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.24,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -87,7 +87,7 @@ pub fn project(w: &Wizard, plan: &Plan, parts: &[Part]) -> Project {
         page(&mut prj, reports, i + 1, desc, PageKind::Report(kind.into()), "");
     }
 
-    let db = PartsDb { parts: parts.to_vec() };
+    let db = PartsDb::new(parts.to_vec());
     devices(&mut prj, &db, plan);
     cabinets(&mut prj, &db, plan);
     let ids: Vec<(u64, String)> = prj.layout.enclosures.iter().map(|e| (e.id, e.name.clone())).collect();
@@ -109,7 +109,7 @@ fn device(prj: &mut Project, db: &PartsDb, tag: String, numbers: &[&str]) {
     for n in &numbers {
         crate::parts::ensure_in_project(prj, db, n);
     }
-    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false }).collect();
+    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false, ..Default::default() }).collect();
     prj.devices.insert(tag, DeviceData { parts, ..Default::default() });
 }
 
@@ -184,7 +184,7 @@ fn supply_pages(prj: &mut Project, section: u64, w: &Wizard, plan: &Plan) {
         for (key, (_, y)) in ["pot_l1", "pot_l2", "pot_l3", "pot_n", "pot_pe"].into_iter().zip(RAILS) {
             g.sym(key, 20.0, y, 3, "", "", "").w(24.0, y, 400.0, y);
         }
-        g.text(30.0, 16.0, &tr_fmt!("From the house connection box, service fuse {} A, {}", w.service_fuse, grid::earthing_code(w.network)), 2.5);
+        g.text(30.0, 20.0, &tr_fmt!("From the house connection box, service fuse {} A, {}", w.service_fuse, grid::earthing_code(w.network)), 2.5);
         if pi == 0 && !plan.surge.is_empty() {
             let poles: &[(&str, f32)] = if w.network == Earthing::TnC { &RAILS[..3] } else { &RAILS[..4] };
             for (k, (name, y)) in poles.iter().enumerate() {
@@ -364,7 +364,7 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
             crate::parts::ensure_in_project(prj, db, number);
             let r = R::from_points(p(k as f32 * cw, 0.0), p((k + 1) as f32 * cw, rows as f32 * ch));
             let Ok(id) = panel::fit::put(prj, db, ei, number, &Place::Slot(r), r.center()) else { continue };
-            let data = db.parts.iter().find(|p| &p.number == number).and_then(cabinet::panel);
+            let data = db.get(number).and_then(cabinet::panel);
             match data {
                 Some(d) if d.role == PanelRole::Meter => {
                     set_class(prj, ei, id, METER_PANEL);

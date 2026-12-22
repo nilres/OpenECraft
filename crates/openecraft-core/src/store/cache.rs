@@ -25,8 +25,10 @@
 //! - Written through the file system layer, a temporary file of its own made anew and a
 //!   rename, never through a link; never by a read-only open. `.cache/` is made only for a
 //!   cache that is written. A build without a build ID writes and reads none ([`build_id`]).
-//! - Not in the cache: the graphics of the pages (their files are read with the sections)
-//!   and the embedded files (read from `documents/`).
+//! - Not in the cache: the graphics of the pages, only what an open that keeps them on disk
+//!   needs of each file ([`Drawn`]: hash, drawn IDs, embedded files named), so that it reads
+//!   none (an open that joins them reads them with the sections), and the embedded files
+//!   (read from `documents/`).
 //! - Files changed since the cache was written (a checkout, a merge, another program) are
 //!   read alone and replace their sections (`layout::ProjectFolder`, plan 3.27 section 3):
 //!   a page file its page, a graphics file the drawing of its page; any other file (the
@@ -52,6 +54,7 @@
 //! shortcut: the rest of the project is one section: a changed record or library file reads all of them (never the pages); a section per file is left for later
 
 use crate::fsys::FileSystem;
+use crate::model::page_graphics::Summary;
 use crate::model::{Project, FORMAT as MODEL_FORMAT};
 use crate::storage::sections::{self, Codec};
 use crate::storage::stamps::{self, Table};
@@ -140,7 +143,7 @@ struct Header {
     build: String,
     layout: u32,
     folder_layout: u32,
-    model_format: u32,
+    model_format: crate::model::FileFormat,
     codec: Codec,
     folder: String,
     parts: Vec<(String, u64)>,
@@ -155,6 +158,38 @@ pub struct Files {
     pub sha256: BTreeMap<String, String>,
     /// The embedded files the sections name (`files/<hash>.<ext>`).
     pub documents: BTreeSet<String>,
+    /// What the graphics files of the pages hold, by page (plan 3.27 PR 11): an open that
+    /// keeps the drawings on disk takes it for a file of the same hash instead of reading it.
+    /// None in a cache of a build before: the files are read.
+    #[serde(default)]
+    pub drawings: BTreeMap<u64, Drawn>,
+}
+
+/// What a page on disk needs of its graphics file without reading it (plan 3.27 / 3.3,
+/// section 6 and PR 11): the file's hash, its [`Summary`] (the drawn IDs, counts and layers)
+/// and the embedded files it names (`files/<hash>.<ext>`), whose presence the open checks.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Drawn {
+    pub hash: String,
+    pub summary: Summary,
+    pub embedded: BTreeSet<String>,
+}
+
+impl Drawn {
+    /// The record of the graphics file `content` of the hash `hash`; a file that cannot be read
+    /// has a [`Summary::unread`].
+    pub fn of(hash: String, content: &[u8]) -> Drawn {
+        let summary = graphics::summary(content).unwrap_or_else(|_| Summary::unread());
+        Drawn { hash, summary, embedded: storage::named_embedded(content) }
+    }
+
+    /// The records of the graphics files `drawn` (by page: hash and content), on all threads.
+    pub fn all_of(drawn: BTreeMap<u64, (String, Vec<u8>)>) -> BTreeMap<u64, Drawn> {
+        let list: Vec<(u64, (String, Vec<u8>))> = drawn.into_iter().collect();
+        let records = crate::parallel::par_map(&list, |(_, (hash, content))| Drawn::of(hash.clone(), content));
+        list.iter().map(|(id, _)| *id).zip(records).collect()
+    }
 }
 
 /// The project of a cache ([`Cached::project`]).
@@ -162,8 +197,8 @@ pub struct Decoded {
     pub project: Project,
     /// The embedded files read (`documents/<name>`).
     pub named: BTreeSet<String>,
-    /// The graphics files not joined, by page: hash and content.
-    pub drawn: BTreeMap<u64, (String, Vec<u8>)>,
+    /// The drawings not joined, by page ([`Drawn`]).
+    pub drawn: BTreeMap<u64, Drawn>,
 }
 
 /// A cache read and checked: its header fits this build, the folder and the user.
@@ -239,9 +274,11 @@ impl Cached {
     /// files it names, read from the folder `dir`: a graphics file must hold the hash of its
     /// stamp. An embedded file that is not there is left out (`sections::decode` fails for
     /// one the project needs). Also gives the embedded files read (`documents/<name>`).
-    /// `on_disk`: the graphics files are checked and given back ([`Decoded`]) instead of joined, for
-    /// pages kept on disk (plan 3.27, section 6). What normalising the project derives is taken
-    /// from its index when the cache has one (`storage::indexes::NORMALISED`).
+    /// `on_disk`: the drawings are given back (by page: [`Drawn`]) instead of joined, for pages
+    /// kept on disk (plan 3.27, section 6); a graphics file the cache knows at the hash of its
+    /// stamp ([`Files::drawings`]) is not read at all (PR 11), only the presence of the embedded
+    /// files it names is checked. What normalising the project derives is taken from its index
+    /// when the cache has one (`storage::indexes::NORMALISED`).
     pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<Decoded, String> {
         let normalised = indexes::find(&self.indexes().collect::<Vec<_>>(), &indexes::NORMALISED);
         self.project_with(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk, normalised)
@@ -266,6 +303,7 @@ impl Cached {
     /// graphics files holding the hashes of the stamps `stamps`, the sections naming the
     /// embedded files `documents`: those of the cache with the files changed since applied
     /// (plan 3.27, section 3). The project is normalised: changed files feed every index.
+    /// `on_disk` as for [`Cached::project`].
     pub fn project_of(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool) -> Result<Decoded, String> {
         self.project_with(fs, dir, sections, stamps, documents, on_disk, None)
     }
@@ -279,8 +317,20 @@ impl Cached {
             .filter_map(|(name, _)| Some((name.to_string(), graphics::path(sections::page_id(name)?))))
             .filter(|(_, file)| stamps.contains_key(file))
             .collect();
+        // The drawings the cache knows as their files are now (pages on disk only).
+        let mut apart: BTreeMap<u64, Drawn> = BTreeMap::new();
+        if on_disk {
+            for (section, file) in &drawn {
+                let Some(id) = sections::page_id(section) else { continue };
+                let known = self.files.drawings.get(&id).filter(|known| !known.summary.unread && stamps.get(file).is_some_and(|stamp| stamp.hash == known.hash));
+                if let Some(known) = known {
+                    apart.insert(id, known.clone());
+                }
+            }
+        }
+        let unknown: Vec<&(String, String)> = drawn.iter().filter(|(section, _)| sections::page_id(section).is_none_or(|id| !apart.contains_key(&id))).collect();
         let read = crate::phases::time("graphics", || {
-            crate::parallel::par_map(&drawn, |(page, file)| -> Result<(String, Vec<u8>), String> {
+            crate::parallel::par_map(&unknown, |(page, file)| -> Result<(String, Vec<u8>), String> {
                 let content = fs.read(&dir.join(file)).map_err(|e| e.to_string())?;
                 if stamps.get(file).is_none_or(|stamp| stamp.hash != stamps::hash(&content)) {
                     return Err(format!("{file} changed"));
@@ -289,8 +339,8 @@ impl Cached {
             })
         });
         let mut drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
-        let mut apart = BTreeMap::new();
         if on_disk {
+            let mut read = BTreeMap::new();
             for (section, content) in std::mem::take(&mut drawn) {
                 let Some(id) = sections::page_id(&section) else { continue };
                 // A field this version does not know is kept by the read of the files only
@@ -299,11 +349,12 @@ impl Cached {
                     return Err(format!("{section}: a drawing with other fields"));
                 }
                 let hash = stamps.get(&graphics::path(id)).map(|stamp| stamp.hash.clone()).unwrap_or_default();
-                apart.insert(id, (hash, content));
+                read.insert(id, (hash, content));
             }
+            apart.extend(Drawn::all_of(read));
             // The embedded files of the drawings are read with them; one gone is a miss, as when
             // the drawings are joined.
-            let gone = apart.values().flat_map(|(_, content)| storage::named_embedded(content)).find(|path| {
+            let gone = apart.values().flat_map(|drawn| &drawn.embedded).find(|path| {
                 let name = path.strip_prefix(storage::EMBEDDED).unwrap_or(path);
                 !storage::is_embedded_name(name) || !fs.is_file(&dir.join(super::layout::DOCUMENTS).join(name))
             });

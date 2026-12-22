@@ -52,6 +52,12 @@ const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, a
 pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
 pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("Without symbols: also read the project's definitions again, replacing them"));
 
+mod texts;
+use texts::{format_text, list_text_fields, move_text, reset_text};
+
+const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol or wire the text belongs to"));
+const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, label:<n>, core or cable"));
+
 pub struct Drawing;
 
 impl Plugin for Drawing {
@@ -133,6 +139,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
         ],
         run: |c, a| c.edit(|p| insert_macro(p, a)),
+    },
+    CtxSpec {
+        name: "update_macro",
+        help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
+        params: &[
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+        ],
+        run: |c, a| c.edit(|p| update_macro(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -226,6 +241,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_placement(p, a)),
     },
     CtxSpec {
+        name: "link_placement",
+        help: tr_const!("Makes a symbol a further placement of a function of its device drawn elsewhere: a single-line or overview symbol, or a drawing in multi-line without wires as its pair cross-reference. With function 0 it becomes a function of its own again"),
+        params: &[PLACEMENT_ID, param("function", Kind::Int, tr_const!("Item id of the function it shows; 0: a function of its own"))],
+        run: |c, a| c.edit(|p| link_placement(p, a)),
+    },
+    CtxSpec {
         name: "set_main_function",
         help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
         params: &[PLACEMENT_ID],
@@ -236,6 +257,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number"),
         params: &[PLACEMENT_ID, param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
         run: |c, a| c.edit(|p| replace_symbol(p, a)),
+    },
+    CtxSpec {
+        name: "list_symbol_replacements",
+        help: tr_const!("Lists the symbols every one of the given symbols of a page can be exchanged for with update_symbol, with their connection points"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| list_symbol_replacements(c.project(), a),
+    },
+    CtxSpec {
+        name: "copy_symbol_to_project",
+        help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
+    },
+    CtxSpec {
+        name: "copy_symbol_for_all",
+        help: tr_const!("Copies a symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them; placements on released pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), optional("name", Kind::Str, tr_const!("Name of the copy"))],
+        run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
+    },
+    CtxSpec {
+        name: "replace_symbol_for_all",
+        help: tr_const!("Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), param("replacement", Kind::Str, tr_const!("Key of the symbol to draw them with, from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol_for_all(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -283,6 +328,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dy", Kind::Num, tr_const!("Shift downwards in mm")),
         ],
         run: |c, a| c.edit(|p| place_pin_label(p, a)),
+    },
+    CtxSpec {
+        name: "list_points",
+        help: tr_const!("Lists the connection points of a symbol's function with their stable ids and logic attributes (designation, description, type, signal and potential type, direction, termination, max_targets, jumper_kinds, potential_transfer, fluid_port_type)"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id"))],
+        run: |c, a| list_points(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_point_property",
+        help: tr_const!("Sets a logic attribute of a connection point of a symbol's function; it keeps it when the symbol is replaced"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id")), POINT, param("attribute", Kind::Str, tr_const!("Attribute name, see list_points")), param("value", Kind::Str, tr_const!("New value"))],
+        run: |c, a| c.edit(|p| set_point_property(p, a, a.req("value"))),
+    },
+    CtxSpec {
+        name: "reset_point_property",
+        help: tr_const!("Drops a logic attribute set on a connection point, so that the default of its symbol applies again"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id")), POINT, param("attribute", Kind::Str, tr_const!("Attribute name, see list_points"))],
+        run: |c, a| c.edit(|p| set_point_property(p, a, "")),
     },
     CtxSpec {
         name: "place_contact_image",
@@ -408,6 +471,71 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pattern_length", Kind::Num, tr_const!("Length of one pattern in mm; 0: the length of the line type")),
         ],
         run: |c, a| on_its_page!(c, a, set_shape_line_type),
+    },
+    CtxSpec {
+        name: "get_shape_segments",
+        help: tr_const!("Lists the segment table of a shape: its points with their coordinates, the straight segments between them with length and angle, and the start and end angle of an arc or a sector"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Id of the shape"))],
+        run: |c, a| {
+            let i = page_index(c.project(), a.req("page"))?;
+            let s = shape_of(&c.project().pages[i], a)?;
+            Ok(segments_json(s))
+        },
+    },
+    CtxSpec {
+        name: "set_shape_point",
+        help: tr_const!("Moves a point of the segment table of a shape: an end of a line or a point of a polyline alone; the centre moves the whole shape, a corner of a rectangle keeps the opposite corner, the arc ends of an arc set its radius and angles"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("point", Kind::Int, tr_const!("Number of the point as get_shape_segments lists it, from 1")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_point),
+    },
+    CtxSpec {
+        name: "set_shape_segment",
+        help: tr_const!("Gives a straight segment of a line, polyline, polygon or spline a length and an angle (only the given values) by moving its end point"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
+            optional("length", Kind::Num, tr_const!("Length in mm on the page")),
+            optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise, 0 pointing right")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_segment),
+    },
+    CtxSpec {
+        name: "set_arc_angles",
+        help: tr_const!("Sets the start and the end angle of an arc or a sector (only the given ones); the centre, the radius and the direction stay"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional("start", Kind::Num, tr_const!("Start angle in degrees, counter-clockwise, 0 pointing right")),
+            optional("end", Kind::Num, tr_const!("End angle in degrees, counter-clockwise, 0 pointing right")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_arc_angles),
+    },
+    CtxSpec {
+        name: "insert_shape_point",
+        help: tr_const!("Splits a segment of a polyline, polygon or spline at its middle with a new point"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
+        ],
+        run: |c, a| on_its_page!(c, a, insert_shape_point),
+    },
+    CtxSpec {
+        name: "remove_shape_point",
+        help: tr_const!("Removes a point of a polyline, polygon or spline; two points of an open one and three of a closed one stay"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("point", Kind::Int, tr_const!("Number of the point as get_shape_segments lists it, from 1")),
+        ],
+        run: |c, a| on_its_page!(c, a, remove_shape_point),
     },
     CtxSpec {
         name: "list_line_types",
@@ -666,6 +794,41 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| align_core_labels(p, a)),
     },
     CtxSpec {
+        name: "list_text_fields",
+        help: tr_const!("Lists the texts of the symbols and wires of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings"),
+        params: &[PAGE, optional("id", Kind::Int, tr_const!("Only the texts of this symbol or wire"))],
+        run: |c, a| list_text_fields(c.project(), a),
+    },
+    CtxSpec {
+        name: "move_text",
+        help: tr_const!("Moves a text of a symbol or wire by an offset in mm, as dragging it in text mode does"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD, optional("dx", Kind::Num, tr_const!("Offset to the right in mm")), optional("dy", Kind::Num, tr_const!("Offset downwards in mm"))],
+        run: |c, a| on_its_page!(c, a, move_text),
+    },
+    CtxSpec {
+        name: "format_text",
+        help: tr_const!("Sets the text height, bold, italic, alignment, angle, layer or box width of a text of a symbol or wire, as far as the text keeps them"),
+        params: &[
+            PAGE,
+            TEXT_OWNER,
+            TEXT_FIELD,
+            optional("size", Kind::Num, tr_const!("Text height in mm, 0.5 to 100")),
+            optional("bold", Kind::Bool, tr_const!("Bold letters")),
+            optional("italic", Kind::Bool, tr_const!("Italic letters")),
+            optional("align", Kind::Str, tr_const!("Alignment: left, center or right")),
+            optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise")),
+            optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer)")),
+            optional("box_width", Kind::Num, tr_const!("Width of the text box in mm, the text wraps at it (0: as wide as the text)")),
+        ],
+        run: |c, a| on_its_page!(c, a, format_text),
+    },
+    CtxSpec {
+        name: "reset_text",
+        help: tr_const!("Takes a text of a symbol or wire back to its automatic place and settings"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD],
+        run: |c, a| on_its_page!(c, a, reset_text),
+    },
+    CtxSpec {
         name: "preview_cable_definition",
         help: tr_const!("Previews crossed wires and free cable cores without changing assignments"),
         params: &[PAGE, param("points", Kind::Points, tr_const!("Start and end point of the line")), optional("cable", Kind::Str, tr_const!("Cable tag, e.g. -W1"))],
@@ -791,6 +954,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_connection_symbols(c.project(), a),
     },
 ];
+
+const POINT: Param = param("point", Kind::Str, tr_const!("Connection point: its designation, or #id for its stable id"));
 
 const ARMS: Param = optional("arms", Kind::Str, tr_const!("The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)"));
 
@@ -987,7 +1152,7 @@ struct PinAt {
 
 /// Position of a connection point `TAG:PIN` / `#ID:PIN` / `POTENTIAL:PIN` on a page, of a
 /// terminal also `TAG:TERMINAL:PIN` as the reports name it.
-fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
+fn pin_position(prj: &Project, symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
     let (dev, pin) = spec.rsplit_once(':').ok_or_else(|| tr_fmt!("{} is not a connection point (TAG:PIN)", spec))?;
     let id = dev.strip_prefix('#').and_then(|n| n.parse::<u64>().ok());
     let mut found: Vec<PinAt> = Vec::new();
@@ -996,7 +1161,7 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
         let hit = match id {
             Some(id) => s.id == id,
             None => {
-                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == s.terminal_key());
+                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == prj.terminal_key(s));
                 s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d)) || terminal(s.func(&d)))
             }
         };
@@ -1019,8 +1184,8 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
 /// The two ends of a wire between connection points: not the same point and not both
 /// ends of a function with two connection points (a coil, contact or lamp would be
 /// short-circuited; bridges between poles of a multi-pole symbol stay possible).
-fn wire_ends(symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
-    let (a, b) = (pin_position(symbols, pg, from)?, pin_position(symbols, pg, to)?);
+fn wire_ends(prj: &Project, symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
+    let (a, b) = (pin_position(prj, symbols, pg, from)?, pin_position(prj, symbols, pg, to)?);
     if a.pos.same(b.pos) {
         return Err(tr("Start and end are the same connection point").to_string());
     }
@@ -1059,9 +1224,10 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let function_texts: std::collections::HashMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
     let defaults: std::collections::HashMap<_, _> = prj.symbols.iter().map(|u| (u.key.as_str(), &u.default_values)).collect();
     let user: Vec<SymbolRef> = prj.symbols.iter().filter_map(|u| prj.symbol(&u.key)).collect();
+    // Each shipped key as the project's standards draw it.
     let list = symbols::library()
         .iter()
-        .map(SymbolRef::Builtin)
+        .filter_map(|d| prj.symbol(d.key))
         .chain(user)
         .filter(|d| query.is_empty() || d.key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
         .filter(|d| category.as_ref().is_none_or(|c| snake(d.category) == *c))
@@ -1100,11 +1266,11 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
 /// it is missing or empty.
 fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
     let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
-    ops::check_tag(tag)?;
+    ops::check_tag_in(&prj.structures.notation, tag)?;
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
-fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
@@ -1115,6 +1281,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // An empty tag means the next free one, as without the parameter.
     let tag = entered_tag(prj, i, pos, a)?;
     let tag = tag.as_deref();
+    ctx.tag_given = tag.is_some();
     if let Some(tag) = tag {
         match def.func {
             Func::Aux(_) | Func::Overview | Func::Connection => {
@@ -1154,7 +1321,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         out["wires_cut"] = json!(cut);
     }
     if let Some(tag) = plc_tag {
-        parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
+        parts::link_unassigned_plc_parts(prj, &parts::PartsDb::new(Vec::new()), Some(&tag));
     }
     Ok(out)
 }
@@ -1186,7 +1353,7 @@ fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
     let (page, s, _) = placement_ops::drawn(prj, id)?;
     let mut out = symbol_json(prj, &prj.symbol_table(), s);
     out["page"] = prj.pages[page].name.as_str().into();
-    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    out["type"] = representation::placed_type(prj, page, s).key.into();
     Ok(out)
 }
 
@@ -1260,6 +1427,14 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
 }
 
+fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let function = a.int("function").unwrap_or_default() as u64;
+    openecraft_core::placements::link(prj, id, function)?;
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    Ok(json!({ "id": id, "function": s.function, "type": representation::placed_type(prj, page, s).key }))
+}
+
 fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let (main, auxiliary) = placement_ops::set_main(prj, id)?;
@@ -1272,6 +1447,37 @@ fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let def = symbol_def(prj, a.req("symbol"))?;
     placement_ops::replace_symbol(prj, id, def.key)?;
     placement_json(prj, id)
+}
+
+fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
+    let i = page_index(prj, a.req("page"))?;
+    let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
+        .into_iter()
+        .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids = a.ids("ids");
+    let key = ops::copy_symbol_to_project(prj, i, &ids)?;
+    Ok(json!({ "symbol": key, "ids": ids }))
+}
+
+fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let done = ops::copy_symbol_for_all(prj, key, a.str("name").unwrap_or_default(), &BTreeSet::new())?;
+    Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
+}
+
+fn replace_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let new = symbol_def(prj, a.req("replacement"))?.key;
+    let done = ops::replace_symbol_for_all(prj, key, new, &BTreeSet::new())?;
+    Ok(json!({ "replaced": done.replaced, "left_on_released_pages": done.released, "left_on_generated_pages": done.generated }))
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
@@ -1346,6 +1552,13 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
 }
 
+fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let name = lib.pick(a.str("name"), "")?.name;
+    let done = macro_boxes::update_macro(prj, &lib, Some(&name));
+    Ok(json!({ "macro": name, "updated": done.updated, "locked": done.locked, "pages": done.pages }))
+}
+
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
@@ -1364,7 +1577,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim().to_string();
     let db = parts::PartsDb::default();
-    let part = parts::lookup(prj, None, &number).or_else(|| parts::catalog().iter().find(|p| p.number == number)).cloned();
+    let part = parts::find_part(prj, None, &number).map(std::borrow::Cow::into_owned);
     let part = part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let i = editable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
@@ -1444,7 +1657,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
     let tag = match a.str("tag") {
         Some(t) => {
-            ops::check_tag(t)?;
+            ops::check_tag_in(&prj.structures.notation, t)?;
             Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
         }
         None => None,
@@ -1456,9 +1669,10 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         true => Some(prj.editable_function(id)?),
         false => None,
     };
-    if let Some(key) = a.str("symbol") {
-        ops::replace_symbol(prj, i, id, key)?;
-    }
+    let dropped = match a.str("symbol") {
+        Some(key) => ops::replace_symbol(prj, i, id, key)?,
+        None => Vec::new(),
+    };
     // A terminal whose key is refused is left as it was; one with a level of its own moves
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -1481,10 +1695,11 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mirror = a.value("mirror").and_then(Value::as_bool).unwrap_or(s.mirror);
     routing::orient(prj, i, id, rot.unwrap_or(s.rot), mirror);
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
-    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    // The function moves to the device of the tag with what is set on it (issue #1132).
     if let Some(tag) = tag {
-        sym.set_tag(tag);
+        placement_ops::retag(prj, id, &tag)?;
     }
+    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     apply_symbol_params(sym, a)?;
     if !placement {
         apply_function_params(sym, a, terminal);
@@ -1505,7 +1720,11 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     }
     let sym = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    Ok(symbol_json(prj, &symbols, sym))
+    let mut answer = symbol_json(prj, &symbols, sym);
+    if let (false, Some(fields)) = (dropped.is_empty(), answer.as_object_mut()) {
+        fields.insert("dropped_points".into(), json!(dropped.iter().map(|(id, designation)| json!({ "id": id, "designation": designation })).collect::<Vec<_>>()));
+    }
+    Ok(answer)
 }
 
 fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1540,6 +1759,57 @@ fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "x": place.as_ref().map(|l| l.pos.x),
         "y": place.as_ref().map(|l| l.pos.y),
     }))
+}
+
+/// The function (page and index) whose connection points symbol `id` of page `page` shows.
+fn point_owner(prj: &Project, page: usize, id: u64) -> Result<(usize, usize), String> {
+    let s = prj.pages[page].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    let function = prj.function_of(s).id;
+    prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|x| x.id == function).map(|i| (page, i))).ok_or_else(|| tr_fmt!("No symbol with id {}", function))
+}
+
+/// The pin of connection point `point` (a designation or `#id`) of symbol `s`.
+fn point_pin(def: &symbols::SymbolDef, s: &SymbolInst, point: &str) -> Result<usize, String> {
+    let by_id = point.strip_prefix('#').and_then(|n| n.parse::<u32>().ok()).and_then(|n| s.pin_of_point(n));
+    (0..def.pins.len())
+        .find(|&pin| s.point_value(def, pin, "designation").as_deref() == Some(point))
+        .or(by_id.filter(|&pin| pin < def.pins.len()))
+        .ok_or_else(|| tr_fmt!("Symbol {} has no connection point {}", s.id, point))
+}
+
+fn list_points(prj: &Project, a: &Args) -> Result<Value, String> {
+    let page = page_index(prj, a.req("page"))?;
+    let (fp, fi) = point_owner(prj, page, a.int("id").unwrap_or_default() as u64)?;
+    let s = &prj.pages[fp].symbols[fi];
+    let def = prj.symbol(&s.sym).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", s.sym)))?;
+    let points: Vec<Value> = (0..def.pins.len())
+        .map(|pin| {
+            let mut point = serde_json::Map::new();
+            point.insert("id".into(), json!(s.point_id(pin)));
+            point.insert("pin".into(), json!(pin + 1));
+            for (name, _) in openecraft_core::points::ATTRIBUTES {
+                point.insert((*name).into(), json!(s.point_value(&def, pin, name).unwrap_or_default()));
+            }
+            let set: Vec<&String> = s.point_values.get(&s.point_id(pin)).into_iter().flat_map(|v| v.keys()).collect();
+            point.insert("set".into(), json!(set));
+            Value::Object(point)
+        })
+        .collect();
+    Ok(json!({ "function": s.id, "points": points }))
+}
+
+/// Sets attribute `attribute` of a connection point to `value`; empty drops the value set there.
+fn set_point_property(prj: &mut Project, a: &Args, value: &str) -> Result<Value, String> {
+    let page = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    prj.editable_function(id)?;
+    let (fp, fi) = point_owner(prj, page, id)?;
+    let def = prj.symbol(&prj.pages[fp].symbols[fi].sym).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", prj.pages[fp].symbols[fi].sym)))?;
+    let s = &mut prj.pages[fp].symbols[fi];
+    let pin = point_pin(&def, s, a.req("point"))?;
+    let attribute = a.req("attribute");
+    s.set_point_value(pin, attribute, value)?;
+    Ok(json!({ "function": s.id, "id": s.point_id(pin), "attribute": attribute, "value": s.point_value(&def, pin, attribute) }))
 }
 
 fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1632,7 +1902,7 @@ fn add_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn connect(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let mut pts = vec![from];
     for [x, y] in raw_points(a, "via") {
         pts.push(on_page(prj, i, x, y)?);
@@ -1954,6 +2224,108 @@ fn set_shape_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     Ok(json!({ "id": s.id, "line_type": graphics::shape_line_type_key(s), "pattern_length": s.pattern_length }))
 }
+fn shape_of<'a>(page: &'a Page, a: &Args) -> Result<&'a Shape, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    page.graphics().shapes().iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))
+}
+
+fn shape_mut<'a>(prj: &'a mut Project, a: &Args) -> Result<&'a mut Shape, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))
+}
+
+/// The number (from 1) of the argument `name` as an index below `n`.
+fn table_index(a: &Args, name: &str, n: usize) -> Result<usize, String> {
+    match a.int(name) {
+        Some(v) if v >= 1 && (v as usize) <= n => Ok(v as usize - 1),
+        v if name == "point" => Err(tr_fmt!("No point {} (1 to {})", v.unwrap_or_default(), n)),
+        v => Err(tr_fmt!("No segment {} (1 to {})", v.unwrap_or_default(), n)),
+    }
+}
+
+fn role_name(r: graphics::segments::Role) -> &'static str {
+    use graphics::segments::Role;
+    match r {
+        Role::Start => "start",
+        Role::End => "end",
+        Role::Corner(_) => "corner",
+        Role::Centre => "center",
+        Role::ArcStart => "arc_start",
+        Role::ArcEnd => "arc_end",
+    }
+}
+
+/// The segment table of a shape (numbers from 1, values rounded to 0.001).
+fn segments_json(s: &Shape) -> Value {
+    use graphics::segments;
+    let r = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
+    let points: Vec<Value> = segments::points(s).into_iter().enumerate().map(|(i, (role, q))| json!({ "point": i + 1, "role": role_name(role), "x": r(q.x), "y": r(q.y) })).collect();
+    let segs: Vec<Value> = segments::segments(s)
+        .into_iter()
+        .enumerate()
+        .map(|(i, g)| json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable }))
+        .collect();
+    let mut out = json!({ "id": s.id, "kind": s.kind.name(), "points": points, "segments": segs });
+    if let Some((start, end)) = segments::arc_angles(s) {
+        out["start_angle"] = json!(r(start));
+        out["end_angle"] = json!(r(end));
+        out["sweep"] = json!(r(s.sweep));
+    }
+    out
+}
+
+fn set_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (x, y) = (num_in(a, "x", -NO_MAX, NO_MAX)?, num_in(a, "y", -NO_MAX, NO_MAX)?);
+    let s = shape_mut(prj, a)?;
+    let i = table_index(a, "point", graphics::segments::points(s).len())?;
+    if !graphics::segments::set_point(s, i, p(x.unwrap_or_default(), y.unwrap_or_default())) {
+        return Err(tr("The point cannot be moved there").to_string());
+    }
+    Ok(segments_json(s))
+}
+
+fn set_shape_segment(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let length = num_in(a, "length", 0.0, NO_MAX)?;
+    let angle = num_in(a, "angle", -NO_MAX, NO_MAX)?;
+    let s = shape_mut(prj, a)?;
+    let segs = graphics::segments::segments(s);
+    let i = table_index(a, "segment", segs.len())?;
+    if !segs[i].editable {
+        return Err(tr("This segment follows its points: move them instead").to_string());
+    }
+    graphics::segments::set_segment(s, i, length, angle);
+    Ok(segments_json(s))
+}
+
+fn set_arc_angles(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (start, end) = (num_in(a, "start", -NO_MAX, NO_MAX)?, num_in(a, "end", -NO_MAX, NO_MAX)?);
+    let s = shape_mut(prj, a)?;
+    if !graphics::segments::set_arc_angles(s, start, end) {
+        return Err(tr("Only arcs and sectors have a start and an end angle").to_string());
+    }
+    Ok(segments_json(s))
+}
+
+fn insert_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let s = shape_mut(prj, a)?;
+    if !matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
+        return Err(tr("Only polylines, polygons and splines take more points").to_string());
+    }
+    let i = table_index(a, "segment", graphics::segments::segments(s).len())?;
+    graphics::segments::insert_point(s, i);
+    Ok(segments_json(s))
+}
+
+fn remove_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let s = shape_mut(prj, a)?;
+    let i = table_index(a, "point", graphics::segments::points(s).len())?;
+    if !graphics::segments::remove_point(s, i) {
+        return Err(tr("Only a point of a polyline, polygon or spline can be removed, and two points of an open one and three of a closed one stay").to_string());
+    }
+    Ok(segments_json(s))
+}
+
 
 /// The kinds of shapes by their names in the commands.
 const SHAPE_KINDS: [(&str, ShapeKind); 9] = [
@@ -2283,7 +2655,7 @@ fn restack(prj: &mut Project, a: &Args, front: bool) -> Result<Value, String> {
 fn route(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let area = openecraft_core::frame::of_page(prj, i).area();
     let path = routing::route(&prj.symbol_table(), &prj.pages[i], area, from, to);
     let ids = push_path(prj, i, &path,wire_policy(a.str("junction_policy").unwrap_or("inherit"))?);

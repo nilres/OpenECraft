@@ -1,0 +1,56 @@
+{
+  "id": "7fb0bbd0c0df93d7b90fe49ffe96628e",
+  "name": "VIC.BAM030712000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "VIC.BAM030712000",
+  "item": {
+    "number": "VIC.BAM030712000",
+    "type_number": "BMV-712 Smart",
+    "order_number": "BAM030712000",
+    "manufacturer": "Victron Energy",
+    "supplier": "",
+    "description": "Battery monitor BMV-712 Smart with 500 A shunt and display, front panel mounting",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Battery monitor",
+    "identifier": "P",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "6.5 - 70 V DC",
+    "current": "500 A",
+    "power": "",
+    "tech_data": "Display: Ø 63 mm, mounting hole Ø 52 mm\nShunt: 500 A / 50 mV\nCommunication: VE.Direct, Bluetooth",
+    "certificates": "",
+    "datasheet": "",
+    "width": 63,
+    "height": 63,
+    "depth": 31,
+    "weight": 0.2,
+    "mounting": "Front panel",
+    "mounting_data": {
+      "door_cutouts": [
+        {
+          "shape": {
+            "round": {
+              "d": 52
+            }
+          }
+        }
+      ]
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "Vbat+ Vbat2+ Shunt",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

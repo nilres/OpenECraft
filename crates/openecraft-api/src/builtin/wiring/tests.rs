@@ -34,7 +34,7 @@ fn wrong_input_is_rejected() {
     let mut s = demo();
     assert!(run(&mut s, "mark_wire", json!({ "from": "-X9:1", "to": "-X9:2", "state": "wired" })).unwrap_err().contains("No routed wire"));
     assert!(run(&mut s, "mark_wire", json!({ "from": "a", "to": "b", "state": "half" })).unwrap_err().contains("Unknown state"));
-    assert!(run(&mut s, "wiring_list", json!({ "order": "colour" })).unwrap_err().contains("Unknown order"));
+    assert!(run(&mut s, "wiring_list", json!({ "order": "colour" })).unwrap_err().contains("must be one of"));
     assert!(run(&mut s, "wiring_list", json!({ "enclosure": "+NOPE" })).unwrap_err().contains("No enclosure"));
     assert_eq!(run(&mut s, "remove_old_wiring_marks", json!({})).unwrap()["removed"], 0);
 }
@@ -233,7 +233,7 @@ fn ferrule_colour_code_is_set() {
     let list = run(&mut s, "wiring_list", json!({})).unwrap();
     let parts: Vec<&str> = list["wires"].as_array().unwrap().iter().flat_map(|w| w["ends"].as_array().unwrap().iter().filter_map(|e| e["part"].as_str())).collect();
     assert!(!parts.is_empty() && parts.iter().all(|p| p.starts_with("GEN.FERF-")), "{parts:?}");
-    assert!(run(&mut s, "set_ferrules", json!({ "color_code": "pink" })).unwrap_err().contains("Unknown colour code"));
+    assert!(run(&mut s, "set_ferrules", json!({ "color_code": "pink" })).unwrap_err().contains("must be one of"));
 }
 
 /// The wiring commands that change the project through typed ops.

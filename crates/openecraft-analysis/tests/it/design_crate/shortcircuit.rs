@@ -293,7 +293,7 @@ fn busbars_withstand_the_short_circuit_currents_at_them() {
     assert!(messages[0].starts_with("+HV1: peak short-circuit current"), "{}", messages[0]);
     // A system rated for a short time only: the energy the fuse lets through counts.
     let mut prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
-    let mut bar = openecraft_core::sizing::part(&prj, "GEN.BB-3X30X10-185").unwrap().clone();
+    let mut bar = openecraft_core::sizing::part(&prj, "GEN.BB-3X30X10-185").unwrap().into_owned();
     bar.tech_data = "Bars: 3\nCentre distance: 185 mm\nRated current: 800 A\nIcw: 5 kA 0.01 s".into();
     prj.parts.retain(|p| p.number != bar.number);
     prj.parts.push(bar);

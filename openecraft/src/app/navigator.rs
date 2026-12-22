@@ -10,6 +10,27 @@ pub(super) fn page_icon(kind: PageKind) -> egui::Atom<'static> {
     }
 }
 
+/// The view of the pages as the pane draws it.
+pub(super) struct PageView {
+    /// What each level of the view groups by.
+    levels: Vec<openecraft_core::forms::LevelKey>,
+    tree: openecraft_view::TreeNode,
+    /// The index of the page of each row.
+    pages: Vec<usize>,
+}
+
+impl PageView {
+    /// The first page of a group, here or below.
+    fn first(&self, g: &openecraft_view::TreeNode) -> Option<usize> {
+        g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().filter_map(|c| self.first(c))).min()
+    }
+
+    /// Whether the page `page` is in a group, here or below.
+    fn holds(&self, g: &openecraft_view::TreeNode, page: usize) -> bool {
+        g.rows.iter().any(|&r| self.pages[r] == page) || g.children.iter().any(|c| self.holds(c, page))
+    }
+}
+
 impl App {
     #[allow(clippy::too_many_lines)]
     /// One navigator tab (a docked pane), with the work area chooser above it.
@@ -34,22 +55,21 @@ impl App {
                         self.icon_cmd(ui, Cmd::RenumberPages);
                     });
                 });
+                let view = self.page_view(area.as_ref());
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     let mut action = PageAction::None;
                     // Rows are dragged to move pages and sections, not in the list by structure.
                     let mut probe = if self.page_tree { page_dnd::Probe::off() } else { page_dnd::Probe::new(ui, &self.session.prj) };
                     page_dnd::Probe::scroll_at_edges(ui);
-                    let shown: Vec<usize> = (0..self.session.prj.pages.len())
-                        .filter(|&i| i == self.session.page || area.as_ref().is_none_or(|w| w.shows_page(&self.session.prj.pages[i])))
-                        .collect();
-                    if self.page_tree {
-                        // The page tree of the structure management, groups in the order
-                        // their first page occurs.
-                        for g in openecraft_view::page_tree(&self.session.prj, &shown) {
-                            action = action.or(self.page_group(ui, &g, &mut probe));
+                    match &view {
+                        Ok(view) => action = self.page_node(ui, view, &view.tree, &mut probe),
+                        Err(e) => {
+                            ui.weak(e.as_str());
                         }
+                    }
+                    if self.page_tree {
+                        // Pages are not dragged in the list by structure.
                     } else if !self.session.prj.sections.is_empty() {
-                        action = self.section_tree(ui, &shown, &mut probe);
                         // While dragging: the row for the top level, after the sections.
                         let strip = probe.dragged.is_some().then(|| {
                             ui.add_space(4.0);
@@ -58,7 +78,6 @@ impl App {
                         });
                         probe.below(strip);
                     } else {
-                        action = self.page_rows(ui, &shown, &mut probe);
                         probe.below(None);
                     }
                     if let Some(a) = self.page_drop(ui, &probe) {
@@ -117,96 +136,20 @@ impl App {
                 });
             }
             LeftTab::Devices => {
-                openecraft_ui::ui_kit::toolbar(ui, |ui| {
-                    openecraft_ui::ui_kit::row_from_right(ui, |ui| {
-                        let by_type = self.devices_by_type;
-                        if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), by_type).clicked() {
-                            self.devices_by_type = !by_type;
-                        }
-                        let w = ui.available_width().max(80.0);
-                        ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter devices…")).desired_width(w));
-                    });
-                });
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                    let mut jump = None;
-                    let f = self.device_filter.to_lowercase();
-                    // Devices as a tree of their structure (=function+location and its levels), or by type.
-                    let matches = |t: &String| t.to_lowercase().contains(&f) || structure::further_designations(&self.session.prj, t).iter().any(|d| d.to_lowercase().contains(&f));
-                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || matches(t)).collect();
-                    let by_type = self.devices_by_type;
-                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups_in(&self.session.prj, tags.iter().copied()) };
-                    let structured = !by_type && groups.iter().any(|g| !g.0.is_empty());
-                    let prj = &self.session.prj;
-                    let placing = self.editor.place_tag.clone();
-                    let selected = self.selected_tag();
-                    let scroll = self.scroll_nav;
-                    let mut menu: Option<(String, drawing_ui::DeviceAction)> = None;
-                    let mut device = |ui: &mut egui::Ui, tag: &String| {
-                        let dev = &idx.devices[tag];
-                        let title = openecraft_view::device_title(tag, structured);
-                        let is_placing = placing.as_deref() == Some(tag.as_str());
-                        let title = if is_placing { format!("{title}  ✏") } else { title };
-                        let is_sel = selected.as_deref() == Some(tag.as_str());
-                        let mut text = RichText::new(title).monospace().strong();
-                        if is_placing {
-                            text = text.color(openecraft_shell::style::tones(ui.visuals()).accent_fg);
-                        }
-                        if is_sel {
-                            text = text.background_color(ui.visuals().selection.bg_fill);
-                        }
-                        // A device with further designations is shown in several groups.
-                        let salt = (tag, ui.scope_id());
-                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(text), salt, |ui| {
-                            for place in openecraft_view::places(prj, dev) {
-                                if ui.link(place.text(tr)).clicked() {
-                                    jump = Some((place.loc.page, place.loc.sym_id));
-                                }
-                            }
-                        });
-                        let further = structure::further_designations(prj, tag);
-                        let response = if further.is_empty() { header.header_response } else { header.header_response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
-                        if is_sel && scroll {
-                            response.scroll_to_me(None);
-                        }
-                        response.context_menu(|ui| {
-                            if let Some(a) = drawing_ui::device_menu(ui, placing.as_deref() == Some(tag.as_str())) {
-                                menu = Some((tag.clone(), a));
-                            }
-                        });
-                    };
-                    if by_type {
-                        for (ty, tags) in &groups {
-                            let title = if ty.is_empty() { tr("(no part)") } else { ty.as_str() };
-                            openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).strong()).default_open(true), ("type", ty), |ui| {
-                                for tag in tags {
-                                    device(ui, tag);
-                                }
-                            });
-                        }
-                    } else if structured {
-                        let tree = openecraft_view::structure_tree(prj, groups);
-                        device_nodes(ui, &tree, &mut device);
-                    } else {
-                        for tag in groups.iter().flat_map(|g| &g.1) {
-                            device(ui, tag);
-                        }
-                    }
-                    if idx.devices.is_empty() {
-                        ui.weak(tr("No devices yet. Pick a symbol in the Insert center and click into the page."));
-                    }
-                    if let Some((tag, a)) = menu {
-                        self.device_action(&tag, a);
-                    }
-                    if let Some((pg, id)) = jump {
-                        self.goto(pg, id);
-                    }
-                });
+                let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav);
+                if let Some((tag, a)) = out.menu {
+                    self.device_action(&tag, a);
+                }
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
             }
             LeftTab::Review => {
                 egui::ScrollArea::vertical().id_salt("review_tab").auto_shrink([false, false]).show(ui, |ui| self.review_tab(ui));
             }
             LeftTab::Connections => self.connections_tab(ui),
-            LeftTab::Cables => self.cables_tab(ui),
+            LeftTab::Cables => self.cables_tab(ui, idx),
             LeftTab::Layers => self.layers_tab(ui),
             LeftTab::Check => self.check_tab(ui),
             LeftTab::Unplaced => self.unplaced_tab(ui),
@@ -239,55 +182,68 @@ impl App {
 }
 
 impl App {
-    /// A group of the page tree with its pages and subgroups.
-    fn page_group(&self, ui: &mut egui::Ui, g: &openecraft_view::Group, probe: &mut page_dnd::Probe) -> PageAction {
-        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::group_title(&self.session.prj, g) };
+    /// The view of the pages the pane shows: by the page tree or by section ([`App::page_tree`]),
+    /// the page open shown whatever the work area.
+    fn page_view(&mut self, area: Option<&structure::WorkArea>) -> Result<PageView, String> {
+        let prj = &self.session.prj;
+        let name = if self.page_tree { "pages_by_structure" } else { "pages" };
+        let def = self.plugins.view_of(prj, name).ok_or_else(|| tr_fmt!("Unknown view: {}", name).to_string())?;
+        let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
+        let current = prj.pages.get(self.session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
+        let params = openecraft_view::ViewParams { area, current, ..Default::default() };
+        let (tree, rows) = self.session.view(&self.plugins, name, &params)?;
+        let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
+        Ok(PageView { levels: def.levels.into_iter().map(|l| l.by).collect(), tree, pages })
+    }
+
+    /// The pages and groups of a node of the view of the pages, the groups that stand among the
+    /// pages (the panel layout) at their place.
+    pub(super) fn page_node(&self, ui: &mut egui::Ui, view: &PageView, node: &openecraft_view::TreeNode, probe: &mut page_dnd::Probe) -> PageAction {
         let mut action = PageAction::None;
-        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(title).default_open(true), ("ptree", g.designation.as_str()), |ui| {
-            action = std::mem::replace(&mut action, PageAction::None).or(self.page_rows(ui, &g.pages, probe));
-            for child in &g.children {
-                action = std::mem::replace(&mut action, PageAction::None).or(self.page_group(ui, child, probe));
+        let mut children = node.children.iter().peekable();
+        for (n, &row) in node.rows.iter().enumerate() {
+            while let Some(c) = children.next_if(|c| c.among == Some(n)) {
+                action = action.or(self.page_group(ui, view, c, probe));
             }
-        });
+            action = action.or(self.page_row(ui, view.pages[row], probe));
+        }
+        for c in children {
+            action = action.or(self.page_group(ui, view, c, probe));
+        }
         action
     }
 
-    /// The rows of the pages `shown`; those of the panel layout under Panel layout, by
-    /// panel.
-    pub(super) fn page_rows(&self, ui: &mut egui::Ui, shown: &[usize], probe: &mut page_dnd::Probe) -> PageAction {
+    /// A group of the view of the pages: a group of the page tree, a section, the panel layout or
+    /// the pages of an enclosure.
+    fn page_group(&self, ui: &mut egui::Ui, view: &PageView, g: &openecraft_view::TreeNode, probe: &mut page_dnd::Probe) -> PageAction {
+        use openecraft_core::forms::LevelKey;
         let prj = &self.session.prj;
-        let here = |pages: &[usize]| self.scroll_nav && pages.contains(&self.session.page);
-        let mut action = PageAction::None;
-        for row in openecraft_view::page_rows(prj, shown) {
-            let panels = match row {
-                openecraft_view::PageRow::Page(i) => {
-                    action = action.or(self.page_row(ui, i, probe));
-                    continue;
-                }
-                openecraft_view::PageRow::Panels(panels) => panels,
-            };
-            let first = prj.pages[panels[0].pages[0]].id;
-            let open = panels.iter().any(|p| here(&p.pages)).then_some(true);
-            let group = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(tr("Panel layout")).default_open(true).open(open), ("panel_pages", first), |ui| {
+        match g.level().and_then(|l| view.levels.get(l)) {
+            Some(LevelKey::Section) => self.section_node(ui, view, g, probe),
+            Some(LevelKey::PanelLayout) => {
+                let here = |g: &openecraft_view::TreeNode| self.scroll_nav && view.holds(g, self.session.page);
+                let first = view.first(g).and_then(|i| prj.pages.get(i)).map_or(0, |p| p.id);
+                let group = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true).open(here(g).then_some(true)), ("panel_pages", first), |ui| {
+                    let mut action = PageAction::None;
+                    for panel in &g.children {
+                        let enclosure: u64 = panel.id().parse().unwrap_or_default();
+                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&panel.title).default_open(true).open(here(panel).then_some(true)), ("panel_pages", first, enclosure), |ui| self.page_node(ui, view, panel, probe));
+                        probe.over(header.header_response.rect);
+                        action = action.or(header.body_returned.unwrap_or(PageAction::None));
+                    }
+                    action
+                });
+                probe.over(group.header_response.rect);
+                group.body_returned.unwrap_or(PageAction::None)
+            }
+            _ => {
                 let mut action = PageAction::None;
-                for panel in &panels {
-                    let title = openecraft_view::panel_title(prj, panel.enclosure);
-                    let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(title).default_open(true).open(here(&panel.pages).then_some(true)), ("panel_pages", first, panel.enclosure), |ui| {
-                        let mut action = PageAction::None;
-                        for &i in &panel.pages {
-                            action = action.or(self.page_row(ui, i, probe));
-                        }
-                        action
-                    });
-                    probe.over(header.header_response.rect);
-                    action = action.or(header.body_returned.unwrap_or(PageAction::None));
-                }
+                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
+                    action = self.page_node(ui, view, g, probe);
+                });
                 action
-            });
-            probe.over(group.header_response.rect);
-            action = action.or(group.body_returned.unwrap_or(PageAction::None));
+            }
         }
-        action
     }
 
     /// One page of the page list; it is dragged to move it between pages or onto a

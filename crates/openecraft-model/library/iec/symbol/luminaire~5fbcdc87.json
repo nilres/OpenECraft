@@ -1,0 +1,100 @@
+{
+  "id": "dc0f42c2ac38bc569996978384bcda9a",
+  "name": "Luminaire",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "luminaire",
+  "item": {
+    "name": "Luminaire",
+    "key": "luminaire",
+    "library": "",
+    "letter": "E",
+    "class": "luminaire",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 5, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 4},
+          "b": {"x": 11, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 4},
+          "r": 3,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5.8786798, "y": 1.8786798},
+          "b": {"x": 10.121321, "y": 6.1213202},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5.8786798, "y": 6.1213202},
+          "b": {"x": 10.121321, "y": 1.8786798},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Signal"
+  }
+}

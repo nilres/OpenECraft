@@ -14,7 +14,7 @@ Back to the [roadmap](README.md). Item numbers are stable: rows of the reference
 | <a id="1-6"></a>1.6 | WASM threads and cancellable jobs in the browser, on the jobs API of 2.5 ([plan](plans/1-6-web-worker-jobs.md)) | 1.3, 2.5 | M | The web editor runs a check in a worker without blocking input, and cancelling it stops it within 100 ms. |
 | <a id="1-7"></a>1.7 | Folded into [5.17](phase-5-co-authoring.md#5-17) (2026-12-03): the project-wide and page locks of the project server are replaced by the object lock table, not split first | 5.17 | – | Closed by the done-when of 5.17. |
 | <a id="1-8"></a>1.8 | Cross-probing between schematic, 3D, bill of materials and PLC (#266) | – | M | Selecting a device in one view selects it in the others, covered by a test per pair of views. |
-| <a id="1-9"></a>1.9 | Native print dialog on the desktop | – | S | File › Print opens the system print dialog on Windows, Linux and macOS and prints the chosen pages. |
+| <a id="1-9"></a>1.9 | Native print dialog on the desktop. State 2026-12-21 ([#1345](https://github.com/nilres/OpenECraft/issues/1345)): Windows prints through `PrintDlgExW` and GDI (the chosen pages drawn as pictures of at most 300 dpi, fitted to the paper), Linux through the print portal with the PDF of the pages, macOS through PDFKit; the web editor and a Linux desktop without the portal keep the browser's dialog | – | S | File › Print opens the system print dialog on Windows, Linux and macOS and prints the chosen pages. |
 | <a id="1-10"></a>1.10 | PLCnext export | – | S | The export is registered as an exporter and its output opens in PLCnext Engineer in a test with a sample project. |
 | <a id="1-11"></a>1.11 | Wire processing machine formats: Komax, Schleuniger, Rittal Wire Terminal | – | M | Each format is an exporter whose output matches a reference file in a test. |
 | <a id="1-12"></a>1.12 | PDF/A and PDF layers | – | M | An exported PDF passes a PDF/A validator and shows layers a viewer can switch. |
@@ -44,7 +44,7 @@ canvas, the views or the speed of the current model and need no migration.
 
 | Item | Built on the current model | Moves in |
 | --- | --- | --- |
-| [1.8](#1-8) cross-probing | Finds the device by tag in each view | [2.19](phase-2-object-model.md#2-19): by ObjectId and placement |
+| [1.8](#1-8) cross-probing | Found the device by tag in each view | Moved in [2.19](phase-2-object-model.md#2-19): by ObjectId and placement |
 | [1.10](#1-10) PLCnext export, [1.11](#1-11) wire machine exports | Exporters over today's rows | [3.22](phase-3-project-file.md#3-22): export profiles and stable IDs |
 | [1.13](#1-13) DXF / DWG blocks as symbols | Symbols and tags as today's text | [3.22](phase-3-project-file.md#3-22) (import mapping, dry run) with [3.4](phase-3-project-file.md#3-4) (symbols as library items) |
 | [1.23](#1-23) layer manager, [1.24](#1-24) plot styles | Layers and plot styles in the project settings | [3.4](phase-3-project-file.md#3-4): library items, sort keys of [2.15](phase-2-object-model.md#2-15) |

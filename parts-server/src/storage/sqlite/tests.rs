@@ -109,7 +109,7 @@ fn many_files_are_checked_quickly() {
     db.commit(Change { revision: 1, parts, ..Default::default() }).unwrap();
     let started = std::time::Instant::now();
     assert!(db.unused_files(&ids).unwrap().is_empty());
-    assert!(started.elapsed() < std::time::Duration::from_secs(10), "{:?}", started.elapsed());
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(10)), "{:?}", started.elapsed());
 }
 
 #[test]

@@ -52,7 +52,7 @@ fn shown(ctx: &egui::Context, session: &Session, st: &mut LibraryItemsUi, now: f
         if st.job.is_none() {
             return st.listing().map_or(0, |l| l.rows.len());
         }
-        assert!(start.elapsed().as_secs() < 30, "the job does not finish");
+        assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(30)), "the job does not finish");
         std::thread::yield_now();
     }
 }

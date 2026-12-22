@@ -14,7 +14,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-xt` | Parasolid XT writer: triangle meshes as faceted solid and sheet bodies (transmit text, schema V13, own implementation) |
 | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (Vault Data API, uploads and check-ins, item lookup) and decoding of their answers, shared by the applications and the command line; wrapper of the EPLAN Data Portal API (`eplan`) |
 | `crates/openecraft-ui` | Shared egui library: part editor and previews, parts server client, data portal browser, file dialogs |
-| `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page: pages by structure, devices and their places, page icons, `ProjectView` |
+| `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page: pages by structure, devices and their places, page icons, `ProjectView`; view definitions evaluated to rows and trees, also for `openecraft-api` |
 | `crates/openecraft-web` | What the web pages of the parts server and the project server share: sign-in, texts and requests (`common.js`), the administration of roles, grants and directories (`access.js`), styles, logo, `WebTexts` |
 | `crates/openecraft-shell` | The shell of the editor as tables: commands, ribbon, panes, workspaces, keys, mouse gestures, state colours (no UI code) |
 | `crates/openecraft-session` | The open project of an application: undo history, analysis with the checks and reports of the plugins, device index, saved state |
@@ -83,10 +83,10 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-model/src/solidcraft.rs` | SolidCraft designs (`.sc`): container, design JSON, meshes and the model cache read (bodies placed by their components), meshes written as a design |
 | `crates/openecraft-parts/src/ifc.rs` | IFC import of part models (small STEP physical file reader) |
 | `crates/openecraft-parts/src/bmecat.rs` | BMEcat catalog import with ETIM / eCl@ss features (small XML reader in `xml.rs`) |
-| `crates/openecraft-parts/src/bundled.rs` | Manufacturer catalogs shipped with OpenECraft (`catalogs/<id>.json`): installed by the parts server, used by the example projects |
+| `crates/openecraft-parts/src/bundled.rs` | Manufacturer catalogs shipped with OpenECraft (parts folders `catalogs/<id>/`, their files included by `build.rs`): installed by the parts server, used by the example projects |
 | `openecraft/src/app/engineering.rs` | Windows for macros, terminal strips and PLC overview |
 | `openecraft/src/app/revisions_ui.rs` | Revisions window with the approval workflow |
-| `openecraft/src/app/compare_ui.rs`, `openecraft/src/app/review_ui.rs`, `openecraft/src/app/requests_ui.rs` | Compare and baselines, review tab and tools, change requests |
+| `openecraft/src/app/compare_ui.rs`, `openecraft/src/app/review_ui.rs`, `openecraft/src/app/requests_ui.rs` | Compare and checkpoints, review tab and tools, change requests |
 | `openecraft/src/app/symbol_editor.rs` / `openecraft/src/app/forms_ui.rs` | Symbol editor and forms (title block / report form) windows |
 | `openecraft/src/app/harness_ui.rs` | Harness window |
 | `openecraft/src/app/languages_ui.rs` | Project languages window: dictionary, export per language |
