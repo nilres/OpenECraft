@@ -478,11 +478,26 @@ impl Draw for DxfDraw {
         }
     }
 
-    fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, _fill: bool) {
+    fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, fill: bool) {
         self.entity("CIRCLE", ink, false);
         self.pt(10, c);
-        let r = r * self.placed().0;
-        let _ = write!(self.target(), "40\n{r:.3}\n");
+        let k = self.placed().0;
+        let _ = write!(self.target(), "40\n{:.3}\n", r * k);
+        if !fill {
+            return;
+        }
+        // A filled circle (the dot of a junction) as a donut over it: a closed polyline of two
+        // half circles through the middle of the radius, as wide as the radius, which every
+        // reader fills; CIRCLE has no fill (#1023).
+        self.entity("POLYLINE", ink, false);
+        let w = r * k;
+        let _ = write!(self.target(), "66\n1\n70\n1\n40\n{w:.3}\n41\n{w:.3}\n10\n0.0\n20\n0.0\n30\n0.0\n");
+        for x in [-r / 2.0, r / 2.0] {
+            self.entity("VERTEX", ink, false);
+            self.pt(10, c + P { x, y: 0.0 });
+            self.target().push_str("42\n1.0\n");
+        }
+        self.entity("SEQEND", ink, false);
     }
 
     fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {

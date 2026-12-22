@@ -260,3 +260,26 @@ fn pages_as_a_drawing_of_autocad_2004() {
     // Sheets have the text style too.
     assert!(sheets(&demo, &an, &pages, true).unwrap().text_styles.get(openecraft_core::dxf::TEXT_STYLE).is_some());
 }
+
+#[test]
+fn junction_dots_stay_filled_in_a_dwg() {
+    use openecraft_core::model::Wire;
+    use openecraft_core::geom::{p, P};
+    let mut prj = Project::default();
+    for (id, b) in [(1, p(60.0, 60.0)), (2, p(140.0, 60.0)), (3, p(100.0, 86.0))] {
+        prj.pages[0].wires.push(Wire { id, a: p(100.0, 60.0), b, ..Default::default() });
+    }
+    let dxf = to_dxf(&pages_dwg(&prj, &[0]).unwrap()).unwrap();
+    // The dot as a polyline with a width, read back as the circle it fills, beside its outline.
+    use openecraft_core::dxf_geometry::{geometry, num, parse, Geo};
+    let ents = parse(&dxf).unwrap().entities;
+    let width = |i: usize| match ents[i][0].1.as_str() {
+        "LWPOLYLINE" => num(&ents[i], 43, 0.0).max(num(&ents[i], 40, 0.0)),
+        "POLYLINE" => num(&ents[i], 40, 0.0).max(ents.get(i + 1).map_or(0.0, |v| num(v, 40, 0.0))),
+        _ => 0.0,
+    };
+    assert!((0..ents.len()).any(|i| width(i) > 0.1), "a polyline with a width");
+    let circles: Vec<(P, f32)> = geometry(&dxf).unwrap().0.into_iter().filter_map(|g| if let Geo::Circle(c, r, _) = g.1 { Some((c, r)) } else { None }).collect();
+    assert_eq!(circles.len(), 2, "{circles:?}");
+    assert!(circles[0].0.same(circles[1].0) && (circles[0].1 - circles[1].1).abs() < 1e-3, "{circles:?}");
+}
