@@ -3,9 +3,11 @@
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
 use openecraft_core::exporters::{marked, output, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
-use openecraft_core::ext::{Export, Exporter, Registry};
+use openecraft_core::charset::{Changed, Charset};
+use openecraft_core::ext::{Export, Exported, Exporter, Registry};
 use openecraft_core::params::{optional, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
+use openecraft_harness_formats::wire_machines;
 use openecraft_i18n::tr_const;
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
@@ -18,6 +20,20 @@ const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference d
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
+
+/// What writes a wire machine list with the names and markings in the characters given.
+type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Option<&str>, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
+
+/// A wire machine list with the names and markings in the characters of the argument `charset`
+/// (an export profile), else as the project has them; and those that changed.
+fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
+    move |prj, an, a| {
+        with_harnesses(prj)?;
+        let charset = a.value(openecraft_core::interchange::CHARSET).map(|_| openecraft_core::interchange::charset_of(a, accepts()));
+        let (text, changed) = f(prj, an, a.str("harness"), charset.as_ref())?;
+        Ok(Exported { content: Export::Text(text), changed })
+    }
+}
 
 /// What draws a sheet of the lighting report.
 type Sheet<'a> = Box<dyn Fn(&mut dyn Draw) + 'a>;
@@ -83,18 +99,12 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         openecraft_harness_formats::harness_export::processing_list(prj, an, a.str("harness"))
     }))
-    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::komax(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::schleuniger(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::rittal(prj, an, a.str("harness"))
-    }))
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
+    .accepts(wire_machines::komax_charset())
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
+    .accepts(wire_machines::schleuniger_charset())
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
+    .accepts(wire_machines::rittal_charset())
     .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
         let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
