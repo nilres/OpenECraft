@@ -243,7 +243,7 @@ fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64,
             let reach = if up.is_some() { 2.0 * sym + 1.8 } else { sym + 1.8 };
             let at = p(c.x + into.x * reach, c.y + into.y * reach);
             let h = if into.x > 0.5 { Anchor::Left } else if into.x < -0.5 { Anchor::Right } else { Anchor::Center };
-            let tag = view.tag_parts.apply(&i.tag);
+            let tag = prj.structures.notation.show(&view.tag_parts.apply(&i.tag));
             d.text(at, &tag, pt_to_mm(view.tag_size), h, VAnchor::Middle, Ink::Text);
         }
         if let Some(page) = k.and_then(|k| circuits[k].page) {

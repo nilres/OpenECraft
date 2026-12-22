@@ -512,6 +512,7 @@ Description of the page's location (structure management)	Az oldal szerelési he
 Designer	Tervező
 Desk	Íróasztal
 Device connection box	Készülékcsatlakozó doboz
+Device connection box three-phase	Háromfázisú készülékcsatlakozó doboz
 Device connection diagram	Készülékbekötési terv
 Device data of {} without symbol or panel item	{} készülékadatai szimbólum vagy elrendezési elem nélkül
 Device description file	Eszközleíró fájl
@@ -1013,6 +1014,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
+Junction box with terminals	Kötődoboz kapcsokkal
+Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
 Kelvin	Kelvin

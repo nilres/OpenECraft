@@ -295,9 +295,11 @@ der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es üb
 `offline` (bei einem Prüflauf, der Standard), `online`, `module`, `none` (die Stufe aus) oder `prevent`:
 eine Bearbeitung, die eine neue Meldung einer auf Verhindern gesetzten Art erzeugt, wird abgelehnt,
 mit Seite, Gerät und Position (Fehlercode `conflict`); schon vorhandene Meldungen blockieren keine
-andere Bearbeitung. Befehle:
+andere Bearbeitung. Ein Schema kann nur die Prüfungen einiger Gewerke behalten
+(`electrical`, `fluid`, `process`, `installation`, `mechanical`): die Prüfungen der anderen laufen darunter nicht, die
+ohne Gewerk immer. Befehle:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
-`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 

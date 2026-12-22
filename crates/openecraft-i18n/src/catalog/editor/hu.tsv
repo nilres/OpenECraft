@@ -302,7 +302,6 @@ At the origin	Az origóban
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	A betáplálási pontban: Ik3 max {} kA, Ik1 min {} kA
 At the top level	A legfelső szinten
 Attach an enclosure here	Szekrény sorolása ide
-Author	Szerző
 Auto-connect	Automatikus összekötés
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Az automatikus összekötés nem talált szabad csatlakozási pontot a karjaival szemben: rajzolja hozzá a hiányzó vezetékeket, vagy helyezze egy vonalba szabad csatlakozási pontokkal
 Auto-connect selection	Kijelölés automatikus összekötése
@@ -786,7 +785,6 @@ Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
-Device box	Eszközdoboz
 Device description (GSDML, ESI)	Eszközleírás (GSDML, ESI)
 Device descriptions	Eszközleírások
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET- (GSDML) és EtherCAT- (ESI) eszközök eszközleírásai
@@ -1972,7 +1970,7 @@ Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
 Opens the downloaded disk image: drag OpenECraft into Applications	Megnyitja a letöltött lemezképet: húzza az OpenECraftot az Alkalmazások mappába
 Opens the page of the release	Megnyitja a kiadás oldalát
-Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
+Opens the print dialog of the system with the pages; in the browser, the browser's	Megnyitja a rendszer nyomtatási párbeszédablakát az oldalakkal; a böngészőben a böngészőét
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
 Operate	Működtetés
@@ -2212,7 +2210,6 @@ Print all pages…	Összes oldal nyomtatása…
 Print current page…	Aktuális oldal nyomtatása…
 Printed	Nyomtatott
 Printing and export	Nyomtatás és exportálás
-Printing failed: {}	A nyomtatás sikertelen: {}
 Priority	Prioritás
 Production	Gyártás
 Production wire list and bill of materials	Gyártási vezetéklista és anyagjegyzék

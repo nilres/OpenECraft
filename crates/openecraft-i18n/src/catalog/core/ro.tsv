@@ -513,6 +513,7 @@ Description of the page's location (structure management)	Descrierea locului de 
 Designer	Proiectant
 Desk	Birou
 Device connection box	Doză de conectare a aparatului
+Device connection box three-phase	Doză de conectare a aparatului trifazată
 Device connection diagram	Schemă de conectare a dispozitivelor
 Device data of {} without symbol or panel item	Date de dispozitiv pentru {} fără simbol sau element de tablou
 Device description file	Fișier de descriere a dispozitivului
@@ -1014,6 +1015,8 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
+Junction box with terminals	Doză de derivație cu cleme
+Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Keep a backup of a project file when it is saved	Păstrează o copie de rezervă a fișierului de proiect la salvare
 Keep free	Păstrare liber
 Kelvin	Kelvin

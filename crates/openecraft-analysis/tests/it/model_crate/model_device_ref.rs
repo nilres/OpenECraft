@@ -1542,6 +1542,8 @@ fn side_tabled() -> Project {
     prj.inspection.sources.push(inspection::SourceResult { device: "-T1".into(), rev: 1, ..Default::default() });
     side_tabled_2(&mut prj);
     prj.sync_device_ids();
+    // The station raises the format the project is written in.
+    prj.format = prj.file_format();
     prj
 }
 
@@ -1550,10 +1552,10 @@ fn side_tabled() -> Project {
 /// and inverter -K1, an earth electrode at -S1, a motion and a scenario of -K1, -M1 and -S1.
 fn side_tabled_2(prj: &mut Project) {
     use openecraft_core::model::{electrofluid, manufacturing, panel, plc_hw, simulation};
-    let [bar, string, pv, electrode, building]: [u64; 5] = std::array::from_fn(|_| prj.new_id());
+    let [bar, string, pv, electrode, building, station]: [u64; 6] = std::array::from_fn(|_| prj.new_id());
     prj.fluid.groups.push(electrofluid::DeviceGroup { tag: "-K1".into(), members: vec!["-S1".into(), "-NOGRP".into()], ..Default::default() });
     prj.fluid.links.insert("-QM1".into(), vec!["-K1".into(), "-M1".into()]);
-    prj.plc.stations.push(plc_hw::Station { name: "ST9".into(), tag: "-S1".into(), ..Default::default() });
+    prj.plc.stations.push(plc_hw::Station { id: station, name: "ST9".into(), tag: "-S1".into(), ..Default::default() });
     let place = manufacturing::BarPlace { start_joint: "-K1".into(), end_joint: "L2".into(), ..Default::default() };
     prj.layout.manufacturing.bars.push(manufacturing::CopperBar { id: bar, name: "L9".into(), place: Some(place), ..Default::default() });
     let string = panel::PvString { id: string, name: "S1".into(), inverter: "-K1".into(), ..Default::default() };

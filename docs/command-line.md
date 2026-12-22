@@ -131,7 +131,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   specification yields: a cover sheet, a supply page with the mains and the 24 V DC,
   the power and control pages of each motor under its own function (`=M1`), drawn by
   the motor starter templates and sized from its power (`direct_on_line`, `star_delta`,
-  `reversing`, up to 15 kW), and the report pages; one step to undo.
+  `reversing`, up to 15 kW), and the report pages; one step to undo. A load's `kind` is
+  `motor` (the default), `outlet` or `lighting` (a 230 V circuit with its circuit
+  breaker, the phases in turn) or `valve` (24 V DC, switched by an output of a PLC card
+  `=PLC-A2`); the motor protection switch of each motor reports to an input of `=PLC-A1`.
+  `--sheet` takes the specification as CSV instead: rows `name`, `description`,
+  `company`, `date`, then the header `tag;description;kind;starter;power_kw` and one
+  load per row; `generate_from_specification_file --path line3.xlsx` reads it from a
+  JSON, CSV or Excel file.
 - **Settings of the user**: `project.identity` is the name written as creator of a new
   project, as author of a new revision and of comments, markups and approvals, and the
   name checked against the approvers, while no name is known from the project server:
@@ -414,13 +421,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   of object has IDs that are texts (checks, rules). A finding has no column: in a file
   written on one line all findings are at line 1, and the same finding twice on a line
   is named once. Checking the files against their schemas and a pre-commit
-  hook come later.
+  hook come later. `file_schemas` writes a JSON Schema (draft 2020-12) for each kind of
+  file into a folder (`--path`), `<kind>.schema.json`: the frame of the file (the one key
+  of a map file, the ID keys of a group file, the envelope of a library item) around the
+  record, learnt from the demo and every example project; an editor checks and completes a
+  file with it. The agent skill set holds them in `skill/schemas/`.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
   ```
 
 - **Ids of new objects.** Every computer that edits a split project or project folder
