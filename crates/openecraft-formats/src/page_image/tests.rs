@@ -72,6 +72,21 @@ fn the_width_has_limits() {
 }
 
 #[test]
+fn a_tall_page_is_refused_before_it_is_drawn() {
+    let (mut prj, _) = setup();
+    let strip = openecraft_core::frame::PlotFrame { name: "Strip".into(), paper: openecraft_core::frame::Paper::Custom, custom: [50.0, 5000.0], ..Default::default() };
+    openecraft_core::frame::set(&mut prj, strip).unwrap();
+    prj.pages[0].frame = "Strip".into();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    // 10000 x 1000000 pixels would be 40 GB.
+    let err = png(&prj, &an, 0, 10_000, OutputMode::Colour).unwrap_err();
+    assert!(err.starts_with("A picture of 10000 x ") && err.contains("150 million"), "{err}");
+    let (pw, ph, _) = decoded(&png(&prj, &an, 0, 100, OutputMode::Colour).unwrap());
+    assert_eq!(pw, 100);
+    assert!(ph.abs_diff(10_000) <= 2, "{ph}");
+}
+
+#[test]
 fn the_archive_has_a_file_per_page_named_after_it() {
     let (mut prj, _) = setup();
     prj.pages.truncate(3);

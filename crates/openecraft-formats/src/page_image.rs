@@ -14,6 +14,9 @@ use std::sync::{Arc, OnceLock};
 /// Pixels a picture can be wide: an A3 page of the widest is drawn in 280 MB.
 pub const WIDTHS: RangeInclusive<i64> = 100..=10_000;
 pub const DEFAULT_WIDTH: i64 = 2_000;
+/// Pixels a picture can have: 600 MB to draw it in; every sheet of the A series fits at the
+/// widest, a tall custom sheet needs a smaller width.
+pub const MAX_PIXELS: u64 = 150_000_000;
 
 /// The fonts of the editor and none of the machine.
 fn fonts() -> Arc<usvg::fontdb::Database> {
@@ -49,17 +52,27 @@ pub fn png(prj: &Project, an: &Analysis, page: usize, width: i64, mode: OutputMo
     let options = usvg::Options { fontdb: fonts, font_family: family, ..Default::default() };
     let tree = usvg::Tree::from_str(&svg::page_svg_mode(prj, an, page, mode), &options).map_err(|e| e.to_string())?;
     let scale = width as f32 / tree.size().width();
-    let (width, height) = (width as u32, ((tree.size().height() * scale).round() as u32).max(1));
+    let height = ((tree.size().height() * scale).round() as u32).max(1);
+    if width as u64 * u64::from(height) > MAX_PIXELS {
+        return Err(tr_fmt!("A picture of {} x {} pixels is too large (at most {} million pixels): choose a smaller width", width, height, MAX_PIXELS / 1_000_000));
+    }
+    let width = width as u32;
     let mut pixmap = tiny_skia::Pixmap::new(width, height).ok_or_else(|| tr("The picture is too large").to_string())?;
     pixmap.fill(tiny_skia::Color::WHITE);
     resvg::render(&tree, tiny_skia::Transform::from_scale(scale, scale), &mut pixmap.as_mut());
-    let rgb: Vec<u8> = pixmap.data().as_chunks::<4>().0.iter().flat_map(|p| [p[0], p[1], p[2]]).collect();
+    // The red, green and blue of each pixel moved to the front, instead of a second buffer.
+    let pixels = width as usize * height as usize;
+    let data = pixmap.data_mut();
+    for i in 0..pixels {
+        data.copy_within(i * 4..i * 4 + 3, i * 3);
+    }
+    let rgb = &data[..pixels * 3];
     let mut out = Vec::new();
     let mut encoder = ::png::Encoder::new(&mut out, width, height);
     encoder.set_color(::png::ColorType::Rgb);
     encoder.set_depth(::png::BitDepth::Eight);
     let mut writer = encoder.write_header().map_err(|e| e.to_string())?;
-    writer.write_image_data(&rgb).map_err(|e| e.to_string())?;
+    writer.write_image_data(rgb).map_err(|e| e.to_string())?;
     writer.finish().map_err(|e| e.to_string())?;
     Ok(out)
 }
