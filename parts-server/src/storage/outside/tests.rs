@@ -109,6 +109,8 @@ fn parts_changed_added_and_removed_are_found_while_the_server_runs() {
     // The search follows.
     assert_eq!((hits(&store, "contactor"), hits(&store, "relay")), (1, 1));
     assert_eq!(look(&store, NOW).unwrap(), 0, "each change once");
+    let listed = list(&dir).unwrap();
+    assert!(lock(&store).outside_groups(&listed).is_empty(), "nothing left to read");
     // A part back in its file is there again.
     put_part(&dir, "acme", &part("ACME.K2"));
     assert_eq!(look(&store, NOW).unwrap(), 1);
@@ -298,6 +300,7 @@ fn outside_benchmark() {
         edit(&dir.join(format!("_/parts/ACME/K{i:06}.json")), "ACME.K", "ACME K");
     }
     time("a look at 200 files", &mut || look(&store, NOW).unwrap());
+    time("the look after it", &mut || look(&store, NOW).unwrap());
     let one = vec![Part { note: "x".into(), catalog: String::new(), ..part("ACME.K000002") }];
     time("one part saved on the server", &mut || lock(&store).put_parts("ann", one.clone()).map(|_| 1).unwrap());
     end(store, &dir);

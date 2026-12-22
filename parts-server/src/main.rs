@@ -236,6 +236,7 @@ async fn main() {
     if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(shutdown).await {
         fail(format!("server error: {e}"));
     }
-    // A look for outside changes that is storing some finishes first; none starts any more.
+    // A look for outside changes that is storing some finishes first; none starts any more. The
+    // store has no Drop that writes: every change is stored when it is made.
     std::mem::forget(store.lock());
 }

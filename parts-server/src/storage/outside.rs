@@ -120,6 +120,9 @@ fn owner(rel: &str) -> Option<(&str, &str)> {
     Some((folder, &file[..end]))
 }
 
+/// Files with their marks, none for one that is gone.
+type Files = Vec<(String, Option<Mark>)>;
+
 /// The changed files of one part.
 #[derive(Clone, Debug)]
 pub struct Group {
@@ -128,7 +131,7 @@ pub struct Group {
     pub stem: String,
     /// The changed files with their marks, none for one that is gone; for a part also its part
     /// file, picture and 3D model when they did not change ([`Group::mark`]).
-    pub files: Vec<(String, Option<Mark>)>,
+    pub files: Files,
 }
 
 impl Group {
@@ -162,7 +165,7 @@ impl Group {
 
 /// The files of `now` that are not as in `seen`, by their part.
 pub fn changed(seen: &Seen, now: &Seen) -> Vec<Group> {
-    let mut groups: BTreeMap<(&str, &str), Vec<(String, Option<Mark>)>> = BTreeMap::new();
+    let mut groups: BTreeMap<(&str, &str), Files> = BTreeMap::new();
     let new = now.iter().filter(|(rel, m)| seen.get(*rel) != Some(*m)).map(|(rel, m)| (rel, Some(*m)));
     let gone = seen.keys().filter(|rel| !now.contains_key(*rel)).map(|rel| (rel, None));
     for (rel, m) in new.chain(gone) {

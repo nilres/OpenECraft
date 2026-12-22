@@ -363,7 +363,11 @@ impl FolderBackend {
     /// history entry of its number is the server's own (written before a stop).
     pub fn refresh(&mut self) -> io::Result<Vec<Outside>> {
         // Listed before the files are read: what changes meanwhile is found by the next look.
-        self.seen = outside::list(&self.dir)?;
+        // One that fails leaves the first look to read every part once.
+        self.seen = outside::list(&self.dir).unwrap_or_else(|e| {
+            log::warn!("the parts folders cannot be listed: {e}");
+            Seen::new()
+        });
         // A file read anew now is one the server wrote since it opened, or another program
         // changed: the hash the server noted tells them apart.
         let (parts, catalogs, _, mut gone) = scan(&self.dir)?;
