@@ -549,6 +549,16 @@ pub enum TypedOp {
 }
 
 impl TypedOp {
+    /// Whether the op names a device by its id where it applies by tag (a journal line of version 2,
+    /// [`device_key`]): only the replay names it by the tag the project has for it.
+    pub fn names_device_by_id(&self) -> bool {
+        match self {
+            TypedOp::Device { tag, .. } | TypedOp::DeviceId { tag, .. } => key_id(tag).is_some(),
+            TypedOp::SetProp { before, after, .. } => [before, after].into_iter().any(|v| matches!(v, Value::Text(key) if key_id(key).is_some())),
+            _ => false,
+        }
+    }
+
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
     pub fn is_whole_objects(&self) -> bool {

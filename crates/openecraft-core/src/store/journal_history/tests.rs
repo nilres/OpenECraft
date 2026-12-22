@@ -326,6 +326,35 @@ fn a_step_of_a_newer_line_format_is_a_barrier() {
     assert!(matches!(past.as_slice(), [Past::Do(..), Past::Barrier]), "{past:?}");
 }
 
+/// A line of the version this build writes carries the id of a device row beside its tag: undone
+/// after a reopen, it takes the row back by its tag. A line that names the device by its id alone
+/// is a barrier, so that no undo writes the id key into the project (roadmap 2.2b PR 5).
+#[test]
+fn a_device_row_of_the_written_version_is_undone_after_a_reopen_and_one_named_by_id_is_a_barrier() {
+    use crate::engine::Engine;
+    let data = |d: &str| Some(Box::new(crate::model::DeviceData { description: d.into(), ..Default::default() }));
+    let mut prj = crate::model::Project::default();
+    prj.names.insert("-K1".into(), 77);
+    prj.devices.insert("-K1".into(), crate::model::DeviceData { description: "Fan".into(), ..Default::default() });
+    prj.adopt_device_ids();
+    let edit = |tag: &str| Txn::new(ClientId(1), Origin::Editor, "edit", 0, vec![Op::Typed(TypedOp::Device { tag: tag.into(), id: Some(77), before: data("Pump"), after: data("Fan") })]);
+    let fs = MemoryFs::default();
+    let written = Line::at(1, 12, "a1b2", &edit("-K1"), 1_796_256_000_000);
+    assert_eq!(written.v, crate::engine::journal::VERSION);
+    keep(&fs, dir(), &[written]).unwrap();
+    let mut e = Engine::new(prj);
+    e.resume(ClientId(0), past(&fs, dir(), 12, ClientId(0)));
+    assert_eq!(e.undo_steps(ClientId(0)), 1);
+    e.undo(ClientId(0), 0).unwrap();
+    assert_eq!(e.project().devices.get("-K1").map(|d| d.description.as_str()), Some("Pump"));
+
+    let fs = MemoryFs::default();
+    let by_id = format!("{}77", crate::model::structure_refs::PENDING_MARK);
+    keep(&fs, dir(), &[Line::at(1, 12, "a1b2", &edit(&by_id), 1_796_256_000_000)]).unwrap();
+    let past = past(&fs, dir(), 12, ClientId(0));
+    assert!(matches!(past.as_slice(), [Past::Barrier]), "{past:?}");
+}
+
 #[test]
 fn another_client_with_the_number_of_the_own_id_stays_another() {
     let fs = MemoryFs::default();
