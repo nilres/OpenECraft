@@ -881,6 +881,24 @@ fn place_in_another_representation_finds_its_page_among_pages_of_one_name() {
 }
 
 #[test]
+fn bulk_replace_symbols_opens_its_pane_without_a_selection() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let mut prj = Project::new_default();
+    let mut page = Page::new(prj.new_id(), "1", "", PageKind::Schematic);
+    page.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: openecraft_core::geom::p(60.0, 100.0), tag: "-K1".into(), ..Default::default() });
+    prj.pages = vec![page];
+    let (mut app, ctx) = app_with(prj);
+    assert!(app.editor.selection.is_empty());
+    assert!(app.cmd_enabled(Cmd::BulkReplaceSymbols));
+    no_step(&mut app, "bulk_replace_symbols", |app| app.run(&ctx, Cmd::BulkReplaceSymbols));
+    assert!(app.pane_shown(Pane::Tool(ToolPane::BulkReplace)));
+    // A project opened afterwards starts with nothing chosen.
+    app.bulk_replace.choose(Some("coil".into()));
+    app.replace_project(Project::new_default(), None);
+    assert_eq!(app.bulk_replace.source, None);
+}
+
+#[test]
 fn copy_symbol_to_project_copies_a_built_in_symbol_and_opens_the_copy() {
     use openecraft_core::model::SymbolInst;
     let mut prj = Project::default();
