@@ -2753,6 +2753,38 @@ pub struct PlcCard {
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
+    /// The address areas of the card (roadmap 2.30 PR 4); empty: derived from the start bytes and
+    /// the description (`plc_hw::modules`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub areas: Vec<plc_hw::AddressArea>,
+}
+
+impl PlcCard {
+    /// First byte of the inputs (`input`) or outputs.
+    pub fn start(&self, input: bool) -> u32 {
+        if input { self.start_byte } else { self.output_byte.unwrap_or(self.start_byte) }
+    }
+
+    /// Moves the stored areas by as many bytes as the start bytes moved from those of `old`.
+    pub fn follow_starts(&mut self, old: &PlcCard) {
+        for input in [true, false] {
+            let delta = i64::from(self.start(input)) - i64::from(old.start(input));
+            for a in self.areas.iter_mut().filter(|a| a.input() == input) {
+                a.start = (i64::from(a.start) + delta).clamp(0, u32::MAX.into()) as u32;
+            }
+        }
+    }
+
+    /// Sets the areas and the start bytes to their first input and output area.
+    pub fn set_areas(&mut self, areas: Vec<plc_hw::AddressArea>) {
+        let first = |input: bool| areas.iter().filter(|a| a.input() == input).map(|a| a.start).min();
+        match (first(true), first(false)) {
+            (Some(i), o) => (self.start_byte, self.output_byte) = (i, o.filter(|o| *o != i)),
+            (None, Some(o)) => (self.start_byte, self.output_byte) = (o, None),
+            (None, None) => {}
+        }
+        self.areas = areas;
+    }
 }
 
 /// When a cross reference shows the structure of the page it points to.
@@ -4186,18 +4218,21 @@ impl Project {
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
     /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
-    /// check scheme with trades or an item number of a symbol or function definition, also in the project kept by a revision or a baseline.
+    /// PLC card with address areas, a check scheme with trades or an item number of a symbol or function definition,
+    /// also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
         // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
         let stations = self.plc.stations.iter().any(|s| s.id != 0);
         // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
         let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
+        // 0.1.7 drops the address areas of a card on a save (roadmap 2.30 PR 4).
+        let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
         // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
         let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
-        profile_checks || stations || trades || numbers || planning || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        profile_checks || stations || trades || areas || numbers || planning || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

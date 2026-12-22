@@ -8,7 +8,7 @@ use crate::model::*;
 use crate::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, HashMap};
-pub use crate::model::plc_hw::{Address, BusConnection, BusSystem, Hardware, PortRef, Rack, Scheme, Station, StationKind};
+pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, BusSystem, Hardware, PortRef, Rack, Scheme, Station, StationKind};
 
 /// Parses `I1.7`, `E1.7`, `%IX1.7`, `Q0.0`, `A0.0`, `%QX0.0`, `Local:3:I.Data.5`.
 pub fn parse_address(addr: &str) -> Option<Address> {
@@ -117,6 +117,8 @@ pub struct Module {
     pub output_start: u32,
     pub input_bytes: u32,
     pub output_bytes: u32,
+    /// The card's stored address areas, or those of its start bytes and sizes (roadmap 2.30 PR 4).
+    pub areas: Vec<AddressArea>,
 }
 
 fn parse_num(s: &str) -> Option<u32> {
@@ -165,17 +167,30 @@ fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     let [inputs, outputs] = point_counts(prj, card);
     // Analog words count where they are readdressed: without digital points beside them.
     let bytes = |desc: Option<u32>, (_, digital, analog): (u32, u32, u32)| desc.filter(|b| *b > 0).unwrap_or(if digital > 0 { digital.div_ceil(8) } else { analog });
+    // Stored areas give the bytes from the start byte to the end of the last area.
+    let stored = |input: bool| {
+        let start = u64::from(data.start(input)) * 8;
+        data.areas.iter().filter(|a| a.input() == input).map(|a| a.bits().end.saturating_sub(start).div_ceil(8) as u32).max()
+    };
+    let input_bytes = stored(true).unwrap_or_else(|| bytes(description.as_ref().map(|d| d.input_bytes), inputs));
+    let output_bytes = stored(false).unwrap_or_else(|| bytes(description.as_ref().map(|d| d.output_bytes), outputs));
+    let areas = if data.areas.is_empty() {
+        [(true, input_bytes), (false, output_bytes)].into_iter().filter(|(_, b)| *b > 0).map(|(input, b)| AddressArea::new(input, data.start(input), b * 8)).collect()
+    } else {
+        data.areas.clone()
+    };
     Module {
         card: card.to_string(),
         rack: parse_num(prj.plc.card_rack(data)).unwrap_or(0),
         slot: parse_num(&data.slot).unwrap_or(0),
-        input_bytes: bytes(description.as_ref().map(|d| d.input_bytes), inputs),
-        output_bytes: bytes(description.as_ref().map(|d| d.output_bytes), outputs),
+        input_bytes,
+        output_bytes,
         inputs_used: inputs.0,
         outputs_used: outputs.0,
         description,
-        input_start: data.start_byte,
-        output_start: data.output_byte.unwrap_or(data.start_byte),
+        input_start: data.start(true),
+        output_start: data.start(false),
+        areas,
     }
 }
 
@@ -519,21 +534,14 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
         for m in modules(prj, st.id) {
             let (ni, no) = next.entry(dom.clone()).or_insert((0, 0));
             let c = prj.plc_cards.get_mut(&m.card).unwrap();
+            let old = c.clone();
             let (ib, ob) = (m.input_bytes, m.output_bytes);
-            match (ib > 0, ob > 0) {
-                (false, true) => {
-                    c.start_byte = *no;
-                    c.output_byte = None;
-                }
-                (true, true) if *ni != *no => {
-                    c.start_byte = *ni;
-                    c.output_byte = Some(*no);
-                }
-                _ => {
-                    c.start_byte = *ni;
-                    c.output_byte = None;
-                }
-            }
+            (c.start_byte, c.output_byte) = match (ib > 0, ob > 0) {
+                (false, true) => (*no, None),
+                (true, true) if *ni != *no => (*ni, Some(*no)),
+                _ => (*ni, None),
+            };
+            c.follow_starts(&old);
             *ni += ib;
             *no += ob;
         }
@@ -583,10 +591,6 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
 }
 
 // ------------------------------------------------------------------ checks
-
-fn ranges_overlap(a: (u32, u32), b: (u32, u32)) -> bool {
-    a.1 > 0 && b.1 > 0 && a.0 < b.0 + b.1 && b.0 < a.0 + a.1
-}
 
 /// Consistency of the hardware configuration.
 pub fn problems(prj: &Project) -> Vec<Issue> {
@@ -638,10 +642,9 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             None => {}
         }
     }
-    // Slots, channels, address ranges.
-    // Address space -> card, (input start, bytes), (output start, bytes)
-    type Ranges = Vec<(String, (u32, u32), (u32, u32))>;
-    let mut ranges: BTreeMap<String, Ranges> = BTreeMap::new();
+    // Slots, channels, address areas.
+    // Address space -> card, its areas
+    let mut ranges: BTreeMap<String, Vec<(String, Vec<AddressArea>)>> = BTreeMap::new();
     for st in &hw.stations {
         let mods = modules(prj, st.id);
         for (i, a) in mods.iter().enumerate() {
@@ -656,7 +659,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
                     v.push(crate::issue!(Severity::Error, None, "{}: {} outputs used, the module has {}", a.card, a.outputs_used, d.outputs));
                 }
             }
-            ranges.entry(domain(prj, st)).or_default().push((a.card.clone(), (a.input_start, a.input_bytes), (a.output_start, a.output_bytes)));
+            ranges.entry(domain(prj, st)).or_default().push((a.card.clone(), a.areas.clone()));
         }
         if let Some(d) = station_description(prj, st).filter(|d| d.slots > 0) {
             if mods.len() as u32 > d.slots {
@@ -667,7 +670,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     for list in ranges.values() {
         for (i, a) in list.iter().enumerate() {
             for b in &list[i + 1..] {
-                if ranges_overlap(a.1, b.1) || ranges_overlap(a.2, b.2) {
+                if a.1.iter().any(|x| b.1.iter().any(|y| x.overlaps(y))) {
                     v.push(crate::issue!(Severity::Error, None, "Address ranges of {} and {} overlap", a.0, b.0));
                 }
             }

@@ -103,6 +103,68 @@ pub struct Rack {
     pub part: String,
 }
 
+/// The process image an address area is in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AreaSpace {
+    #[default]
+    Input,
+    Output,
+}
+
+/// An address area of a PLC card (roadmap 2.30 PR 4): `size` bits from byte `start` of
+/// its process image.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddressArea {
+    pub space: AreaSpace,
+    pub start: u32,
+    pub size: u32,
+}
+
+impl AddressArea {
+    pub fn new(input: bool, start: u32, size: u32) -> Self {
+        AddressArea { space: if input { AreaSpace::Input } else { AreaSpace::Output }, start, size }
+    }
+
+    pub fn input(&self) -> bool {
+        self.space == AreaSpace::Input
+    }
+
+    /// The bits it takes in its process image, from the first.
+    pub fn bits(&self) -> std::ops::Range<u64> {
+        let from = u64::from(self.start) * 8;
+        from..from + u64::from(self.size)
+    }
+
+    /// Whether both take a bit of the same process image.
+    pub fn overlaps(&self, other: &AddressArea) -> bool {
+        let (a, b) = (self.bits(), other.bits());
+        self.space == other.space && a.start < b.end && b.start < a.end
+    }
+
+    /// Areas as `I0:16, Q4:8` (process image, start byte, size in bits, at least one); empty text: none.
+    pub fn parse_list(text: &str) -> Result<Vec<AddressArea>, String> {
+        text.split(',').map(str::trim).filter(|t| !t.is_empty()).map(|t| {
+            let bad = || tr_fmt!("Invalid address area {}", t);
+            let input = match t.chars().next().map(|c| c.to_ascii_uppercase()) {
+                Some('I' | 'E') => true,
+                Some('Q' | 'A' | 'O') => false,
+                _ => return Err(bad()),
+            };
+            let (start, size) = t[1..].split_once(':').ok_or_else(bad)?;
+            let size: u32 = size.trim().parse().ok().filter(|n| *n > 0).ok_or_else(bad)?;
+            Ok(AddressArea::new(input, start.trim().parse().map_err(|_| bad())?, size))
+        }).collect()
+    }
+}
+
+impl std::fmt::Display for AddressArea {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}{}:{}", if self.input() { 'I' } else { 'Q' }, self.start, self.size)
+    }
+}
+
 fn is_zero_u32(n: &u32) -> bool {
     *n == 0
 }
@@ -222,7 +284,7 @@ pub fn word_width(prefix: &str) -> u32 {
 
 pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let start = data.start(input);
     prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default().format(
         input,
         start,
@@ -235,7 +297,7 @@ pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> St
 /// prefix of addresses the card already has (`AIW0`, `AIW2`; `AID0`, `AID4`).
 pub fn card_word_address(prj: &super::Project, card: &str, input: bool, n: u32, prefix: Option<&str>) -> String {
     let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let start = data.start(input);
     let scheme = prj.plc.station_by_id(data.station).map(|s| s.scheme).unwrap_or_default();
     match prefix.filter(|_| scheme != Scheme::Rockwell) {
         Some(prefix) => format!("{prefix}{}", start + n * word_width(prefix)),
@@ -589,3 +651,6 @@ impl Scheme {
         Scheme::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(s.trim()))
     }
 }
+
+#[cfg(test)]
+mod tests;
