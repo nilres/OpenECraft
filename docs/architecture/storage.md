@@ -1222,3 +1222,9 @@ was not run:
   and what the open from the cache keeps of the drawings on disk; not yet broken down.
 - The CI limits of these steps are the time above plus half, times 4 for the four cores of the Linux runners, rounded
   up (`speed.rs`). Not measured yet: a folder on a share (SMB), and Linux.
+- Run again on 2026-12-22 after the merge of master, the median of 3 runs at 1,000 pages on the same computer while four other
+  builds ran: from the cache 1.3 s, one page shown 1.7 s, the open project 49.3 MB from the files and 49.4 MB from the
+  cache (51.9 MB with one page shown); the open and save of the files took 586 s, 831 s and 126 s, the disk shared
+  with the builds, so those three are no measurement. An open from the files writes the cache without the index of
+  normalising since master's merge (only a save writes it): the open from the cache after one normalises again
+  (659 ms of the store's 3.3 s under that load) until a save writes the index.
