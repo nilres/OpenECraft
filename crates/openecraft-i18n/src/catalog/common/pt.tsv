@@ -29,6 +29,10 @@ Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
+Align bottom	Alinhar abaixo
+Align left	Alinhar à esquerda
+Align right	Alinhar à direita
+Align top	Alinhar acima
 Aluminium	Alumínio
 Ambient temperature	Temperatura ambiente
 Angle	Ângulo
@@ -81,7 +85,9 @@ Catalog id	ID do catálogo
 Category	Categoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
 Centimetre	Centímetro
+Centre horizontally	Centralizar horizontalmente
 Centre point	Centro
+Centre vertically	Centralizar verticalmente
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
@@ -130,6 +136,7 @@ Connection points	Pontos de conexão
 Connection points: {}	Pontos de conexão: {}
 Connections	Conexões
 Connector	Conector
+Contact image	Espelho de contatos
 Contact voltage UB (V)	Tensão de contato UB (V)
 Contactor	Contator
 Contacts bounce when they close	Os contatos repicam ao fechar
@@ -333,6 +340,7 @@ Jumper	Ponte
 Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
+Label	Rótulo
 Language	Idioma
 Languages	Idiomas
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
@@ -535,6 +543,7 @@ Orientation	Orientação
 Other	Outro
 Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
+Outline	Contorno
 Output	Saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
@@ -834,6 +843,7 @@ Test instrument	Instrumento de medição
 Test instruments (IEC 61557)	Instrumentos de medição (IEC 61557)
 Tested by	Verificado por
 Text	Texto
+Text height in mm	Altura do texto em mm
 Text to find	Texto a localizar
 Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado

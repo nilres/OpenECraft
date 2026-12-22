@@ -556,6 +556,7 @@ Its name	その名前
 Jumper number	ジャンパー番号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
+Keep the position as given instead of rounding it to 4 mm	位置を 4 mm に丸めず、指定どおりに保持
 Key figures of the project and a list of its device tags	プロジェクトの主要指標とデバイスタグの一覧
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
 Key of a project symbol (list_symbols)	プロジェクトシンボルのキー (list_symbols)
@@ -1385,7 +1386,6 @@ Terminal designation to put it before; without it: at the end	その前に置く
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子の名称、または記号に段がある端子のキー (3@2)
 Terminal designations in strip order, separated by commas	端子台の順序の端子の名称 (カンマ区切り)
 Terminal order, levels, jumpers, spare terminals and accessories	端子の順序、段、ジャンパー、予備端子、付属品
-Text height in mm	テキストの高さ (mm)
 Text height in mm (0: fitted to the page)	文字の高さ（mm）（0: ページに合わせる）
 Text height in mm (default 3.5)	テキストの高さ (mm、既定値 3.5)
 Text in id, name or order number	ID、名前、または注文番号内のテキスト

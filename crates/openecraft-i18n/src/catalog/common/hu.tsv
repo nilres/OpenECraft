@@ -30,6 +30,10 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+Align bottom	Igazítás alulra
+Align left	Igazítás balra
+Align right	Igazítás jobbra
+Align top	Igazítás felülre
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -82,7 +86,9 @@ Catalog id	Katalógusazonosító
 Category	Kategória
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centimetre	Centiméter
+Centre horizontally	Vízszintes középre igazítás
 Centre point	Középpont
+Centre vertically	Függőleges középre igazítás
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -131,6 +137,7 @@ Connection points	Csatlakozási pontok
 Connection points: {}	Csatlakozási pontok: {}
 Connections	Összeköttetések
 Connector	Csatlakozó
+Contact image	Érintkezőtükör
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
 Contacts bounce when they close	Az érintkezők záráskor peregnek
@@ -335,6 +342,7 @@ Jumper	Áthidalás
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
+Label	Felirat
 Language	Nyelv
 Languages	Nyelvek
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
@@ -537,6 +545,7 @@ Orientation	Tájolás
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
+Outline	Körvonal
 Output	Kimenet
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
@@ -837,6 +846,7 @@ Test instrument	Mérőműszer
 Test instruments (IEC 61557)	Mérőműszerek (IEC 61557)
 Tested by	Vizsgálta
 Text	Szöveg
+Text height in mm	Szövegmagasság mm-ben
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva

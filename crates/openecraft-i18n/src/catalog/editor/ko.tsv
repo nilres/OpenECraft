@@ -476,6 +476,7 @@ Click in a room to place {}	방을 클릭하여 {} 배치
 Click in the panel layout: a single item of an assembly	패널 레이아웃에서 클릭: 어셈블리의 단일 항목
 Click into the page to place the image	페이지를 클릭하여 이미지를 배치하세요
 Click into the page to place {}	페이지를 클릭하여 {}을(를) 배치하세요
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	페이지를 클릭하여 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지) · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 취소
 Click on a roof of building {}	건물 {}의 지붕을 클릭하세요
 Click on a wire to place the connection definition point	전선을 클릭하여 연결 정의점 배치
 Click on the 4 mm grid	4mm 그리드를 클릭하세요
@@ -597,7 +598,6 @@ Connectors	커넥터
 Connects free connection points of the selected symbols with facing ones	선택한 심볼의 빈 연결 지점을 마주 보는 연결 지점과 연결합니다
 Connects to the project server and shows its projects, without the project of the last session	프로젝트 서버에 연결하여 프로젝트를 표시합니다. 마지막 세션의 프로젝트는 열지 않습니다
 Consecutive addresses from the start byte, in schematic order	시작 바이트부터 회로도 순서대로 연속된 주소
-Contact image	접점 이미지
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
 Contacts with connection points	연결 지점이 있는 접점
@@ -890,6 +890,7 @@ Drawing area {} x {} mm, column width {} mm	도면 영역 {} x {} mm, 열 너비
 Drawing as new page	도면을 새 페이지로
 Drawn as a connection dot; the routing stays	연결점으로 그려집니다. 경로는 유지됩니다
 Drawn form	그린 양식
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	선택한 심볼의 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지). 새 심볼은 해당 기능의 데이터를 표시합니다
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 위에 그립니다
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 아래에 그립니다
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대, 심선이 있는 케이블 또는 작업장용 동바를 그립니다. 양식의 열은 사용되지 않습니다
@@ -1392,7 +1393,6 @@ Keys and gestures	키와 제스처
 Keys of the 3D view	3D 보기 키
 Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
-Label	레이블
 Label (grey)	레이블(회색)
 Label field	레이블 필드
 Labeling scheme	라벨링 스키마
@@ -1936,7 +1936,6 @@ Outer walls	외벽
 Outgoing point	나가는 점
 Outlets	콘센트
 Outlets, switches, heating	콘센트, 스위치, 난방
-Outline	외곽선
 Outlines	외곽선
 Output bytes	출력 바이트
 Output failed: {}	출력 실패: {}
@@ -2060,6 +2059,7 @@ Place an enclosure, device or machine location at this node	이 노드에 외함
 Place connection definition point	연결 정의점 배치
 Place connection points	연결 지점 배치
 Place functions of this device	이 장치의 기능 배치
+Place in another representation	다른 표현으로 배치
 Place in schematic	회로도에 배치
 Place in the plant	플랜트 내 위치
 Place in the room	공간 내 위치
@@ -2946,6 +2946,7 @@ The name {} is used twice: rename one of them	{} 이름이 두 번 사용되었�
 The names of its pages follow	페이지 이름도 함께 변경됩니다
 The names of the pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
+The new symbol cuts {} wires	새 심볼이 전선 {}개를 자릅니다
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
 The object has changed in the meantime	그 사이에 개체가 변경되었습니다
 The open project already has your version	열린 프로젝트에 이미 내 버전이 있습니다

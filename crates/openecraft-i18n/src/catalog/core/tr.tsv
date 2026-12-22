@@ -38,6 +38,7 @@ A let line is a variable, not an element	Bir let satırı bir değişkendir, ö�
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A level, a sort and an input of a view need a format	Bir görünümün düzeyi, sıralaması ve girişi için biçim gerekir
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kamaşma değerlendirmesinin sınır değeri 10 ile 40 arasındadır; 0 kullanımınkini alır
+A list of devices outside the pages shows a tag other than the name of its device	Sayfaların dışındaki bir cihaz listesi, cihazının adından farklı bir etiket gösteriyor
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
@@ -74,7 +75,7 @@ A value expected instead of {}	{} yerine bir değer bekleniyor
 A variable needs a name	Bir değişkenin bir adı olmalıdır
 A view cannot list this kind of object yet	Bir görünüm bu tür nesneleri henüz listeleyemez
 A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı veya kablo tanımı kablosunun adından farklı bir etiket gösteriyor
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı, kablo tanımı, bus bağlantısı veya saha kablosu kablosunun adından farklı bir etiket gösteriyor
 A0 landscape	A0 yatay
 A1 landscape	A1 yatay
 A2 landscape	A2 yatay
@@ -104,10 +105,6 @@ Alarm limit H	Alarm sınırı H
 Alarm limit HH	Alarm sınırı HH
 Alarm limit L	Alarm sınırı L
 Alarm limit LL	Alarm sınırı LL
-Align bottom	Alta hizala
-Align left	Sola hizala
-Align right	Sağa hizala
-Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
@@ -276,8 +273,6 @@ Capacitor, polarized	Kondansatör, polarize
 Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
-Centre horizontally	Yatay ortala
-Centre vertically	Dikey ortala
 Centrifugal pump	Santrifüj pompa
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Proje klasöründe başka bir program tarafından ve ayrıca açık projede değiştirildi: {}{}. Projeyi başka bir adla kaydedin veya yeniden açıp değişiklikleri tekrarlayın
 Changed since mounted	Montajdan sonra değişti
@@ -1089,6 +1084,7 @@ Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
 List of values	Değer listesi
+Lists of devices outside the pages bound to the device of their tag	Sayfaların dışındaki cihaz listeleri etiketlerinin cihazına bağlandı
 Literal braces	Süslü parantezler (değişmez)
 Litre per minute	Dakikada litre
 Litre per second	Saniyede litre
@@ -2553,7 +2549,7 @@ Wire number {} is used for {} different potentials	Tel numarası {}, {} farklı 
 Wire refers to unknown connection class {}	Bağlantı bilinmeyen {} bağlantı sınıfına başvuruyor
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları ve kablo tanımları etiketlerinin kablosuna bağlandı
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları, kablo tanımları, bus bağlantıları ve saha kabloları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler
 Wiring machine	Kablo işleme makinesi
 Wiring machine job list (CSV)	Kablo işleme makinesi iş listesi (CSV)

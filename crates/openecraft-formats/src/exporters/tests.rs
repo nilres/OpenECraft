@@ -81,7 +81,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..5], ["svg", "html", "pdf", "dxf", "dwg"]);
+    assert_eq!(&names[..7], ["svg", "png", "png_zip", "html", "pdf", "dxf", "dwg"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -196,4 +196,57 @@ fn the_wire_machine_exports_write_names_and_markings_in_the_characters_of_a_prof
         let text = out.text().unwrap();
         assert!(text.contains("Oelpumpe 1") && !text.contains("Ölpumpe"), "{name}: {text}");
     }
+}
+
+#[test]
+fn pages_are_exported_as_pictures() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| match x.content {
+            Export::Binary(b) => b,
+            Export::Text(_) => panic!("{name} is no text"),
+        })
+    };
+    // Width and height stand behind the signature and the head of the first chunk.
+    let width = |png: &[u8]| u32::from_be_bytes(png[16..20].try_into().unwrap());
+    let one = run("png", json!({ "page": "1", "width": 640 })).unwrap();
+    assert!(one.starts_with(b"\x89PNG") && width(&one) == 640);
+    assert!(run("png", json!({})).is_err(), "png needs a page");
+    assert!(run("png", json!({ "page": "1", "width": 5 })).is_err());
+    let files = openecraft_core::zip::read_zip(&run("png_zip", json!({ "pages": "1-2", "width": 640 })).unwrap()).unwrap();
+    assert_eq!(files.len(), 2);
+    assert_eq!(files[0].1, one);
+}
+
+#[test]
+fn pages_are_exported_and_imported_as_visio() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let exp = builtin().into_iter().find(|e| e.name == "vsdx").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&exp.params, &a).unwrap();
+        match (exp.run)(&prj, &an, &Args(&a)).unwrap().content {
+            Export::Binary(b) => b,
+            Export::Text(_) => panic!("vsdx is binary"),
+        }
+    };
+    let grouped = run(json!({ "pages": "1-2" }));
+    let flat = run(json!({ "pages": "1-2", "explode": true }));
+    let page2_of = |zip_bytes: &[u8]| {
+        let files = openecraft_core::zip::read_zip(zip_bytes).unwrap();
+        String::from_utf8(files.into_iter().find(|(n, _)| n == "visio/pages/page2.xml").unwrap().1).unwrap()
+    };
+    assert!(page2_of(&grouped).contains("Type=\"Group\""));
+    assert!(!page2_of(&flat).contains("Type=\"Group\""));
+
+    let imp = crate::importers::builtin().into_iter().find(|i| i.name == "visio").unwrap();
+    assert!(imp.reads("plan.vsdx") && imp.reads("old.VDX") && !imp.reads("plan.dxf"));
+    let imported = (imp.run)(&grouped, &Args(&args(json!({ "fit": true })))).unwrap();
+    assert_eq!(imported.project.pages.len(), 2);
+    assert!(!imported.project.pages[1].graphics().shapes().is_empty());
 }

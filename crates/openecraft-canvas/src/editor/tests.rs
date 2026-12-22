@@ -685,7 +685,8 @@ fn designation_of_poles_on_one_point_is_dragged_together() {
     let def = prj.symbol("user:poles").unwrap();
     let idx = Index::build(&prj);
     // Every pin of the point leads to the one place drawn for it.
-    let label = pin_place(&prj, &idx, 0, &prj.pages[0].symbols[0], 5).unwrap();
+    let head = render::stack_head(&def, &prj.pages[0].symbols[0], 5);
+    let label = render::pin_label_places(&prj, &idx, 0, &def, &prj.pages[0].symbols[0]).into_iter().find(|l| l.pin == head).unwrap();
     assert_eq!((label.pin, label.text.as_str()), (1, "2/4/6"));
     let from = ed.w2s(SCREEN, label.bounds.center());
     let to = ed.w2s(SCREEN, label.bounds.center() + p(3.0, -2.0));
@@ -1471,9 +1472,9 @@ fn cable_core_text_clicks_and_drags_use_the_same_galley_without_covering_a_nearb
             ready(&mut ed, &ctx, &mut prj);
             let idx = Index::build(&prj);
             assert_eq!(ed.hit(&prj, 0, r.center()), Some(7));
-            assert!(matches!(ed.prop_hit(&prj, &idx, 0, r.center()), Some(PropHandle::Wire(7, render::CoreText::Core))));
+            assert!(matches!(ed.prop_hit(&prj, &idx, 0, r.center()), Some(PropHandle(7, FieldKey::Core(render::CoreText::Core)))));
             assert_eq!(ed.hit(&prj, 0, beside), Some(900), "the estimate must not steal the symbol click at {pixels}/{zoom}");
-            assert!(!matches!(ed.prop_hit(&prj, &idx, 0, beside), Some(PropHandle::Wire(..))));
+            assert!(!ed.prop_hit(&prj, &idx, 0, beside).is_some_and(PropHandle::is_wire));
         }
     }
 }
@@ -3141,4 +3142,702 @@ fn cross_references_lead_to_the_same_pages_after_a_pan_with_the_scene() {
     let page = (0..prj.pages.len()).find(|&i| !links(false, &mut prj, i).is_empty()).expect("a page with cross references");
     let painter = links(false, &mut prj, page);
     assert_eq!(links(true, &mut prj, page), painter);
+}
+
+// ------------------------------------------------------------ text fields and text mode
+
+/// A coil -K1 (id 7) at (100, 100) with a placed device description without a value, and a
+/// wire (id 9) far from it with a colour label.
+fn texts_sample() -> Project {
+    use openecraft_core::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    let mut c = coil(7, p(100.0, 100.0), "-K1");
+    openecraft_core::props::add(&prj.symbol_table(), &mut c, "device.description");
+    prj.pages[0].symbols.push(c);
+    let labels = vec![WireLabel { kind: WireLabelKind::Color, offset: p(0.0, -2.0), ..Default::default() }];
+    prj.pages[0].wires.push(Wire { id: 9, a: p(200.0, 60.0), b: p(260.0, 60.0), color: "BU".into(), labels, ..Default::default() });
+    prj.fix_next_id();
+    prj
+}
+
+fn field(ed: &Editor, owner: u64, key: FieldKey) -> TextField {
+    ed.text_fields.iter().find(|f| f.owner == owner && f.key == key).cloned().unwrap_or_else(|| panic!("{key:?} of {owner} not among {:?}", ed.text_fields.iter().map(|f| (f.owner, f.key)).collect::<Vec<_>>()))
+}
+
+fn click_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, q: P, m: Modifiers) {
+    let at = ed.w2s(SCREEN, q);
+    frame_with(ed, ctx, prj, 0, vec![Event::PointerMoved(at)], m);
+    frame_with(ed, ctx, prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: true, modifiers: m }], m);
+    frame_with(ed, ctx, prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: false, modifiers: m }], m);
+    frame_with(ed, ctx, prj, 0, vec![Event::PointerMoved(at + vec2(300.0, 300.0))], m);
+}
+
+#[test]
+fn a_placed_wire_label_is_dragged_like_a_core_text() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let label = ed.wire_labels.iter().find(|l| l.wire == 9).cloned().expect("label drawn");
+    let at = label.bounds().center();
+    assert_eq!(ed.hit(&prj, 0, at), Some(9), "a click on the label selects its wire");
+    let before = prj.pages[0].wires[0].clone();
+    drag(&mut ed, &ctx, &mut prj, 0, at, at + p(6.0, 4.0));
+    let w = &prj.pages[0].wires[0];
+    assert!(w.labels[0].offset.dist(p(6.0, 2.0)) < 0.6, "{:?}", w.labels[0].offset);
+    assert_eq!((w.a, w.b, &w.color), (before.a, before.b, &before.color), "the wire stays");
+    assert_eq!(ed.selection, BTreeSet::from([9]));
+}
+
+#[test]
+fn text_mode_shows_every_field_of_the_selection_also_the_empty_ones() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let desc = field(&ed, 7, FieldKey::Prop(0));
+    assert!(desc.empty && !desc.name.is_empty());
+    field(&ed, 7, FieldKey::Tag);
+    field(&ed, 9, FieldKey::Label(0));
+    // Only the selection: another symbol has no fields shown.
+    prj.pages[0].symbols.push(coil(8, p(150.0, 150.0), "-K2"));
+    ready(&mut ed, &ctx, &mut prj);
+    assert!(ed.text_fields.iter().all(|f| f.owner != 8));
+}
+
+#[test]
+fn text_mode_moves_one_field_on_the_grid_and_several_together() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let tag = field(&ed, 7, FieldKey::Tag);
+    let label = field(&ed, 9, FieldKey::Label(0));
+    click_with(&mut ed, &ctx, &mut prj, tag.bounds.center(), Modifiers::default());
+    assert_eq!(ed.text_active, vec![PropHandle(7, FieldKey::Tag)], "a click gives the field the handle");
+    assert!(ed.text_mode);
+    click_with(&mut ed, &ctx, &mut prj, label.bounds.center(), Modifiers::COMMAND);
+    assert_eq!(ed.text_active.len(), 2, "Ctrl-click adds a field");
+    let tag_from = text_fields::origin(&prj, &Index::build(&prj), 0, 7, FieldKey::Tag, &[]).offset;
+    let at = tag.bounds.center();
+    drag(&mut ed, &ctx, &mut prj, 0, at, at + p(7.0, 3.0));
+    let near = |a: P, b: P| assert!(a.dist(b) < 0.01, "{a:?} {b:?}");
+    // The text taken hold of lands on the grid of the page, wherever it stood before.
+    assert!(tag.baseline.dist(tag.baseline.snap(4.0)) > 0.1, "off the grid before: {:?}", tag.baseline);
+    // Taken hold of, the tag is set down in its place first, left-aligned there.
+    let down = {
+        let mut prj = prj.clone();
+        prj.pages[0].symbols[0].tag_offset = Some(tag_from);
+        let def = prj.symbol("coil").unwrap();
+        openecraft_core::render::tag_block_baseline(&prj, &Index::build(&prj), 0, &def, &prj.pages[0].symbols[0]).0
+    };
+    assert!((down.y - tag.baseline.y).abs() < 0.01 && down.x < tag.baseline.x - 3.0, "{down:?} {:?}", tag.baseline);
+    let to = (down + p(7.0, 3.0)).snap(4.0);
+    near(field(&ed, 7, FieldKey::Tag).baseline, to);
+    let delta = prj.pages[0].symbols[0].tag_offset.unwrap() - tag_from;
+    near(delta, to - down);
+    near(prj.pages[0].wires[0].labels[0].offset, p(0.0, -2.0) + delta);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(100.0, 100.0), "the symbol stays");
+    // Alt: free placement.
+    let at = field(&ed, 9, FieldKey::Label(0)).bounds.center();
+    let from = prj.pages[0].wires[0].labels[0].offset;
+    ed.text_active.clear();
+    ready(&mut ed, &ctx, &mut prj);
+    drag_with(&mut ed, &ctx, &mut prj, 0, at, at + p(5.3, 0.0), Modifiers::ALT);
+    let moved = prj.pages[0].wires[0].labels[0].offset - from;
+    assert!((moved.x - 5.3).abs() < 0.05, "{moved:?}");
+}
+
+/// Texts of different objects, each off the grid by another amount, share the grid of the page.
+#[test]
+fn texts_of_different_objects_dragged_in_text_mode_line_up_on_the_page_grid() {
+    let mut prj = texts_sample();
+    prj.pages[0].symbols[0].tag_offset = Some(p(-13.3, -5.7));
+    let mut other = coil(8, p(140.0, 100.0), "-K2");
+    other.tag_offset = Some(p(-11.1, -4.2));
+    prj.pages[0].symbols.push(other);
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 8]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    for id in [7, 8] {
+        let f = field(&ed, id, FieldKey::Tag);
+        let at = f.bounds.center();
+        let to = p(f.baseline.x, 72.0) + p(1.0, 1.0);
+        drag(&mut ed, &ctx, &mut prj, 0, at, at + (to - f.baseline));
+        ed.text_active.clear();
+    }
+    let (a, b) = (field(&ed, 7, FieldKey::Tag).baseline, field(&ed, 8, FieldKey::Tag).baseline);
+    for q in [a, b] {
+        assert!(q.dist(q.snap(4.0)) < 0.01, "on the grid of 4 mm: {q:?}");
+    }
+    assert!((a.y - b.y).abs() < 0.01, "on one line: {a:?} {b:?}");
+}
+
+/// Texts at an angle share the grid of the page turned by it: separate texts dragged roughly
+/// onto one slanted line stand on one baseline, also after an arrow key along it.
+#[test]
+fn slanted_texts_of_different_objects_line_up_on_the_turned_page_grid() {
+    let mut prj = texts_sample();
+    prj.pages[0].symbols[0].tag_offset = Some(p(-13.3, -5.7));
+    let mut other = coil(8, p(140.0, 100.0), "-K2");
+    other.tag_offset = Some(p(-11.1, -4.2));
+    prj.pages[0].symbols.push(other);
+    for id in [7, 8] {
+        text_fields::set_format(&mut prj, 0, id, FieldKey::Tag, &text_fields::Format { angle: Some(30.0), ..Default::default() });
+    }
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 8]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    // A line of the grid turned by 30°, along and across the text.
+    let along = |t: f32| openecraft_core::text::rotate(p(t, 0.0), 30.0);
+    // Far enough from where the text stands that the press becomes a drag.
+    let start = crate::text_frames::snap_turned(field(&ed, 7, FieldKey::Tag).baseline + p(-12.0, -8.0), 4.0, 30.0);
+    for (id, t, off) in [(7, 0.0, p(0.7, -0.6)), (8, 40.0, p(-0.5, 0.8))] {
+        let f = field(&ed, id, FieldKey::Tag);
+        let at = f.bounds.center();
+        ed.text_active.clear();
+        drag(&mut ed, &ctx, &mut prj, 0, at, at + (start + along(t) + off - f.baseline));
+    }
+    let across = |a: P, b: P| openecraft_core::text::rotate(b - a, -30.0);
+    let ends = |ed: &Editor| (field(ed, 7, FieldKey::Tag).baseline, field(ed, 8, FieldKey::Tag).baseline);
+    let (a, b) = ends(&ed);
+    let d = across(a, b);
+    assert!(d.y.abs() < 0.01 && (d.x - 40.0).abs() < 0.01, "on one slanted baseline: {d:?}");
+    // The arrow key goes one step along the baseline.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowRight)]);
+    ready(&mut ed, &ctx, &mut prj);
+    let step = across(b, ends(&ed).1);
+    assert!(step.dist(p(4.0, 0.0)) < 0.01, "{step:?}");
+}
+
+#[test]
+fn a_frame_in_text_mode_gives_the_fields_inside_a_handle() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let label = field(&ed, 9, FieldKey::Label(0));
+    drag(&mut ed, &ctx, &mut prj, 0, label.bounds.min - p(3.0, 3.0), label.bounds.max + p(3.0, 3.0));
+    assert_eq!(ed.text_active, vec![PropHandle(9, FieldKey::Label(0))]);
+    assert_eq!(prj.pages[0].wires[0].labels[0].offset, p(0.0, -2.0), "nothing moved");
+}
+
+#[test]
+fn only_esc_ends_text_mode_a_click_beside_the_fields_shows_none_a_click_on_another_field_moves_the_handle() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let (tag, label) = (field(&ed, 7, FieldKey::Tag), field(&ed, 9, FieldKey::Label(0)));
+    click_with(&mut ed, &ctx, &mut prj, tag.bounds.center(), Modifiers::default());
+    click_with(&mut ed, &ctx, &mut prj, label.bounds.center(), Modifiers::default());
+    assert!(ed.text_mode);
+    assert_eq!(ed.text_active, vec![PropHandle(9, FieldKey::Label(0))]);
+    click_with(&mut ed, &ctx, &mut prj, p(30.0, 180.0), Modifiers::default());
+    ready(&mut ed, &ctx, &mut prj);
+    assert!(ed.text_mode, "a click on empty space keeps it on");
+    assert!(ed.text_active.is_empty() && ed.selection.is_empty() && ed.text_fields.is_empty(), "and shows no fields");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Escape)]);
+    assert!(!ed.text_mode, "Esc ends it");
+}
+
+#[test]
+fn tab_moves_the_handle_through_the_fields_in_reading_order() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let order: Vec<PropHandle> = ed.text_fields.iter().map(|f| PropHandle(f.owner, f.key)).collect();
+    assert!(order.len() >= 3);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Tab)]);
+    assert_eq!(ed.text_active, vec![order[0]]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Tab)]);
+    assert_eq!(ed.text_active, vec![order[1]]);
+    let back = Event::Key { key: Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::SHIFT };
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![back], Modifiers::SHIFT);
+    assert_eq!(ed.text_active, vec![order[0]]);
+}
+
+#[test]
+fn the_turning_handle_turns_a_field_and_the_side_grip_makes_its_box_narrower() {
+    let mut prj = texts_sample();
+    prj.pages[0].wires[0].color = "BU GNYE BK".into();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    ed.text_active = vec![PropHandle(9, FieldKey::Label(0))];
+    ready(&mut ed, &ctx, &mut prj);
+    let h = ed.field_handles(&prj, 0, SCREEN).expect("handles");
+    let (_, knob, pivot) = h.turn.expect("a wire label turns");
+    // From above the middle to its left: a quarter turn counter-clockwise.
+    let to = ed.w2s(SCREEN, pivot) + vec2(-80.0, 0.0);
+    let path = [knob, knob + (to - knob) * 0.5, to];
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(knob)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(knob, true)]);
+    for q in path {
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(q)]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    let angle = prj.pages[0].wires[0].labels[0].angle;
+    assert!((angle - 90.0).abs() <= 2.0, "{angle}");
+    // Back straight, then the grip at the end of the text makes the box narrower: it wraps.
+    prj.pages[0].wires[0].labels[0].angle = 0.0;
+    ready(&mut ed, &ctx, &mut prj);
+    let h = ed.field_handles(&prj, 0, SCREEN).expect("handles");
+    let (grip, _) = *h.grips.iter().find(|(_, right)| *right).expect("a side grip");
+    let f = field(&ed, 9, FieldKey::Label(0));
+    let to = ed.w2s(SCREEN, f.corners[0] + p(6.0, 0.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(grip)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(grip, true)]);
+    for i in 1..=4 {
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(grip + (to - grip) * (i as f32 / 4.0))]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    let l = &prj.pages[0].wires[0].labels[0];
+    assert_eq!(l.width, 6.0);
+    assert_eq!(l.offset, p(0.0, -2.0), "the start of the text stays");
+    ready(&mut ed, &ctx, &mut prj);
+    let drawn = ed.wire_labels.iter().find(|l| l.wire == 9).unwrap();
+    assert!(drawn.lines.len() > 1, "{:?}", drawn.lines);
+}
+
+#[test]
+fn a_click_into_an_empty_field_types_its_text() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let desc = field(&ed, 7, FieldKey::Prop(0));
+    click_with(&mut ed, &ctx, &mut prj, desc.bounds.center(), Modifiers::default());
+    let tf = ed.text_frame.as_ref().expect("the frame opens");
+    assert_eq!((tf.id, tf.field), (7, Some(FieldKey::Prop(0))));
+    ed.text_frame.as_mut().unwrap().text = "Pump on".into();
+    let mut cow = openecraft_core::engine::CopyOnWrite::direct(&mut prj);
+    assert_eq!(ed.write_text_frame(&mut cow, 0), None);
+    assert_eq!(text_fields::value_of(&prj, 0, 7, FieldKey::Prop(0)), "Pump on");
+}
+
+#[test]
+fn a_dragged_text_shows_a_line_to_what_it_belongs_to_while_it_is_dragged() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let label = field(&ed, 9, FieldKey::Label(0));
+    let (from, to) = (ed.w2s(SCREEN, label.bounds.center()), ed.w2s(SCREEN, label.bounds.center() + p(12.0, -12.0)));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(from, true)]);
+    for i in 1..=4 {
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from + (to - from) * (i as f32 / 4.0))]);
+    }
+    let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+    let lines = ed.drag_anchor_lines(&prj, &idx, &an, 0);
+    assert_eq!(lines.len(), 1);
+    assert_eq!(lines[0].1, p(230.0, 60.0), "to where the label hangs on the wire");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    assert!(ed.drag_anchor_lines(&prj, &idx, &an, 0).is_empty(), "gone when the drag ends");
+}
+
+#[test]
+fn a_wire_label_dropped_beside_another_wire_of_its_connection_goes_over_to_it() {
+    use openecraft_core::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    let label = WireLabel { kind: WireLabelKind::Color, offset: p(0.0, -2.0), ..Default::default() };
+    prj.pages[0].wires.push(Wire { id: 1, a: p(60.0, 40.0), b: p(140.0, 40.0), color: "BU".into(), labels: vec![label], ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 2, a: p(140.0, 40.0), b: p(140.0, 160.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([1]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let f = field(&ed, 1, FieldKey::Label(0));
+    let at = f.bounds.center();
+    // Next to the middle of the vertical wire: the line during the drag leads there.
+    let to = p(144.0, 100.0);
+    let (from, end) = (ed.w2s(SCREEN, at), ed.w2s(SCREEN, to));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(from, true)]);
+    for i in 1..=5 {
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(from + (end - from) * (i as f32 / 5.0))]);
+    }
+    let lines = ed.drag_anchor_lines(&prj, &Index::build(&prj), &Analysis::build(&prj), 0);
+    assert_eq!(lines.iter().map(|l| l.1).collect::<Vec<_>>(), vec![p(140.0, 100.0)]);
+    let dropped = prj.pages[0].wires[0].labels[0].position(&prj.pages[0].wires[0]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(end, false)]);
+    assert!(prj.pages[0].wires[0].labels.is_empty());
+    let l = &prj.pages[0].wires[1].labels[0];
+    assert_eq!(l.along, 0.5);
+    assert!(l.position(&prj.pages[0].wires[1]).dist(dropped) < 1e-4, "the text stays where it was dropped");
+    assert_eq!(ed.text_active, vec![PropHandle(2, FieldKey::Label(0))], "the handle follows it");
+    assert!(ed.text_mode && ed.selection.contains(&2));
+}
+
+#[test]
+fn text_mode_is_switched_on_with_or_without_a_selection_and_shows_the_object_clicked() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    assert!(ed.text_mode && ed.text_fields.is_empty(), "on without a selection, no fields yet");
+    // A click on the coil's graphic, not on one of its texts: its fields are shown.
+    let body = prj.pages[0].symbols[0].bounds(&prj.symbol("coil").unwrap()).center();
+    click_with(&mut ed, &ctx, &mut prj, body, Modifiers::default());
+    ready(&mut ed, &ctx, &mut prj);
+    assert_eq!(ed.selection, BTreeSet::from([7]));
+    assert!(!ed.text_fields.is_empty() && ed.text_fields.iter().all(|f| f.owner == 7), "the fields of the coil alone");
+    ed.set_text_mode(false);
+    ed.selection = BTreeSet::from([9]);
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    assert!(!ed.text_fields.is_empty() && ed.text_fields.iter().all(|f| f.owner == 9), "the fields of the selected wire alone");
+}
+
+#[test]
+fn the_arrow_keys_bring_the_baseline_of_a_field_onto_the_grid_alt_by_a_tenth() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7, 9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    ed.text_active = vec![PropHandle(9, FieldKey::Label(0)), PropHandle(7, FieldKey::Tag)];
+    let b0 = field(&ed, 9, FieldKey::Label(0)).baseline;
+    let tag0 = prj.pages[0].symbols[0].tag_offset;
+    let press = |ed: &mut Editor, prj: &mut Project, k: Key, m: Modifiers| {
+        frame_with(ed, &ctx, prj, 0, vec![Event::Key { key: k, physical_key: None, pressed: true, repeat: false, modifiers: m }], m);
+        frame(ed, &ctx, prj, 0, vec![]);
+    };
+    press(&mut ed, &mut prj, Key::ArrowRight, Modifiers::default());
+    let b1 = field(&ed, 9, FieldKey::Label(0)).baseline;
+    assert!(b1.x > b0.x && (b1.x / 4.0 - (b1.x / 4.0).round()).abs() < 1e-3, "{b0:?} -> {b1:?}");
+    assert!((b1.y - b0.y).abs() < 1e-4);
+    press(&mut ed, &mut prj, Key::ArrowRight, Modifiers::default());
+    assert!((field(&ed, 9, FieldKey::Label(0)).baseline.x - b1.x - 4.0).abs() < 1e-3, "then one grid step");
+    press(&mut ed, &mut prj, Key::ArrowDown, Modifiers::default());
+    let b2 = field(&ed, 9, FieldKey::Label(0)).baseline;
+    assert!(b2.y > b1.y && (b2.y / 4.0 - (b2.y / 4.0).round()).abs() < 1e-3, "{b2:?}");
+    press(&mut ed, &mut prj, Key::ArrowLeft, Modifiers::ALT);
+    let b3 = field(&ed, 9, FieldKey::Label(0)).baseline;
+    assert!((b2.x - b3.x - 0.1).abs() < 1e-3, "{b2:?} -> {b3:?}");
+    assert_ne!(prj.pages[0].symbols[0].tag_offset, tag0, "the other field with a handle moves too");
+    assert_eq!(prj.pages[0].symbols[0].pos, p(100.0, 100.0));
+}
+
+#[test]
+fn ctrl_click_on_another_object_in_text_mode_shows_its_fields_too() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([9]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    assert!(ed.text_fields.iter().all(|f| f.owner == 9));
+    // On the coil's graphic, not on one of its texts.
+    let body = prj.pages[0].symbols[0].bounds(&prj.symbol("coil").unwrap()).center();
+    assert!(ed.text_field_at(body).is_none());
+    click_with(&mut ed, &ctx, &mut prj, body, Modifiers::COMMAND);
+    assert!(ed.text_mode && ed.selection.contains(&7));
+    ready(&mut ed, &ctx, &mut prj);
+    field(&ed, 7, FieldKey::Tag);
+    field(&ed, 9, FieldKey::Label(0));
+}
+
+/// Frames enough for the next click not to count as a double click.
+fn pause(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) {
+    for _ in 0..30 {
+        frame(ed, ctx, prj, 0, vec![]);
+    }
+}
+
+/// Text mode on the coil and the wire of [`texts_sample`] with the tag, the description and the
+/// colour label given a handle by clicks as the user gives them: a click on the first, Ctrl
+/// and a click on the others.
+fn three_by_ctrl_click(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project) -> [PropHandle; 3] {
+    ed.selection = BTreeSet::from([7, 9]);
+    ed.set_text_mode(true);
+    ready(ed, ctx, prj);
+    let hs = [PropHandle(7, FieldKey::Tag), PropHandle(7, FieldKey::Prop(0)), PropHandle(9, FieldKey::Label(0))];
+    // The description is empty: give it a text, so that a click does not open it for typing.
+    openecraft_core::text_fields::set_text(prj, 0, 7, FieldKey::Prop(0), "Pump").unwrap();
+    ready(ed, ctx, prj);
+    for (i, h) in hs.iter().enumerate() {
+        let c = field(ed, h.0, h.1).bounds.center();
+        click_with(ed, ctx, prj, c, if i == 0 { Modifiers::default() } else { Modifiers::COMMAND });
+        pause(ed, ctx, prj);
+    }
+    assert_eq!(ed.text_active, hs.to_vec());
+    hs
+}
+
+#[test]
+fn several_fields_given_a_handle_by_ctrl_click_move_together_when_one_is_clicked_and_dragged() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let hs = three_by_ctrl_click(&mut ed, &ctx, &mut prj);
+    let before: Vec<P> = hs.iter().map(|h| field(&ed, h.0, h.1).bounds.center()).collect();
+    // A click on one of them first (as one grabs it), then the drag: all of them move.
+    let grab = before[1];
+    click_with(&mut ed, &ctx, &mut prj, grab, Modifiers::default());
+    assert_eq!(ed.text_active.len(), 3, "a click on one of several keeps the others");
+    assert_eq!(ed.text_active.last(), Some(&hs[1]));
+    drag(&mut ed, &ctx, &mut prj, 0, grab, grab + p(8.0, 4.0));
+    ready(&mut ed, &ctx, &mut prj);
+    // The baseline of the one taken hold of is on the grid, the others moved by as much.
+    let base = field(&ed, hs[1].0, hs[1].1).baseline;
+    assert!(base.dist(base.snap(4.0)) < 0.01, "{base:?}");
+    let by = field(&ed, hs[1].0, hs[1].1).bounds.center() - before[1];
+    assert!(by.dist(p(8.0, 4.0)) < 3.0, "{by:?}");
+    for (h, b) in hs.iter().zip(&before) {
+        let now = field(&ed, h.0, h.1).bounds.center();
+        assert!((now - *b - by).len() < 0.6, "{h:?}: {b:?} -> {now:?}");
+    }
+}
+
+#[test]
+fn the_turning_handle_and_the_format_bar_act_on_every_field_with_a_handle() {
+    let mut prj = texts_sample();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    let hs = three_by_ctrl_click(&mut ed, &ctx, &mut prj);
+    let h = ed.field_handles(&prj, 0, SCREEN).expect("handles on the field clicked last");
+    assert_eq!(h.handle, hs[2]);
+    let (_, knob, pivot) = h.turn.expect("a turning handle");
+    let baselines = |ed: &Editor| hs.iter().map(|h| field(ed, h.0, h.1).baseline).collect::<Vec<P>>();
+    let before = baselines(&ed);
+    let to = ed.w2s(SCREEN, pivot) + vec2(-80.0, 0.0);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(knob)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(knob, true)]);
+    for q in [knob, knob + (to - knob) * 0.5, to] {
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(q)]);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(to, false)]);
+    for h in hs {
+        let a = text_fields::format_of(&prj, 0, h.0, h.1).angle.unwrap();
+        assert!((a - 90.0).abs() <= 2.0, "{h:?} turned to {a}");
+    }
+    // They turn as a group: each baseline goes round the middle of the frame around them, on the grid.
+    ready(&mut ed, &ctx, &mut prj);
+    for ((h, b), now) in hs.iter().zip(&before).zip(baselines(&ed)) {
+        let to = crate::text_frames::turned(*b, pivot, 90.0);
+        assert!(now.dist(to) < 0.05, "{h:?}: {b:?} -> {now:?}, not {to:?}");
+    }
+    // The format bar sets a value on all of them (each that has the setting).
+    for h in hs {
+        text_fields::set_format(&mut prj, 0, h.0, h.1, &text_fields::Format { size: Some(4.0), ..Default::default() });
+    }
+    let merged = crate::text_frames::merged(hs.iter().map(|h| text_fields::format_of(&prj, 0, h.0, h.1)));
+    assert_eq!((merged.size, merged.anchor.is_some(), merged.layer.is_some()), (Some(4.0), true, true));
+}
+
+/// Place in another representation (2.19 PR 5b): a click asks for the armed function once more, on an overview page with
+/// its own symbol, and changes nothing itself; a drop places what is dropped and keeps the arm.
+#[test]
+fn a_click_asks_for_the_armed_function_in_another_representation() {
+    use openecraft_core::geom::p;
+    let page = |id: u64, kind: PageKind| Page::new(id, &id.to_string(), "", kind);
+    let mut prj = Project { pages: vec![page(1, PageKind::Schematic), page(2, PageKind::Schematic), page(3, PageKind::Overview)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let before = prj.clone();
+    let mut ed = Editor::default();
+    let arm = |ed: &mut Editor| {
+        ed.set_tool(Tool::Place("sl_cb"));
+        ed.place_function = Some(100);
+    };
+    arm(&mut ed);
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, 1, "sl_cb", p(60.0, 60.0), &mut out);
+    let asked = out.place_function.expect("a placement is asked for");
+    assert_eq!((asked.function, asked.page, asked.symbol.as_str(), asked.at), (100, 1, "sl_cb", p(60.0, 60.0)));
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None), "one placement, then Select");
+    assert_eq!(prj, before, "the command makes the change");
+    arm(&mut ed);
+    let mut out = CanvasOutput::default();
+    ed.place_at(&mut prj, 2, "sl_cb", p(60.0, 60.0), &mut out);
+    assert_eq!(out.place_function.map(|a| a.symbol).as_deref(), Some("cb3"), "an overview page draws the function's own symbol");
+    arm(&mut ed);
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let mut out = CanvasOutput::default();
+    ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
+    assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
+    assert_eq!(ed.place_function, Some(100), "and keeps the arm");
+    ed.cancel();
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None), "undo ends the tool with it: the Place tool alone would place a new device");
+}
+
+/// The function is placed on another page than its own: turning to it or clicking into a second page keeps it.
+#[test]
+fn the_armed_function_goes_along_to_another_page() {
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Overview)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let mut ed = Editor::default();
+    ed.set_tool(Tool::Place("sl_cb"));
+    ed.place_function = Some(100);
+    ed.leave_page();
+    ed.show_item(&prj, 1, 0);
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Place("sl_cb"), Some(100)), "the page is turned");
+    let mut second = ed.for_second_page();
+    ed.hand_over(&mut second);
+    assert_eq!((second.tool.clone(), second.place_function), (Tool::Place("sl_cb"), Some(100)), "a second page is clicked");
+    assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None));
+    // Snapped and previewed as what is placed there.
+    assert_eq!((second.placed_key(&prj, 0, "sl_cb"), second.placed_key(&prj, 1, "sl_cb")), ("sl_cb", "cb3"));
+    assert_eq!(second.armed_function(&prj).map(|s| s.tag.as_str()), Some("-Q1"));
+    second.set_tool(Tool::Wire);
+    assert_eq!((second.place_function, second.placed_key(&prj, 1, "sl_cb")), (None, "sl_cb"), "another tool ends it");
+}
+
+/// A text stands on the screen on the baseline the exports draw it on, straight and turned.
+#[test]
+fn a_text_stands_on_the_baseline_of_the_exports() {
+    let ctx = egui::Context::default();
+    openecraft_ui::fonts::install(&ctx, &[]);
+    let input = RawInput { screen_rect: Some(SCREEN), ..Default::default() };
+    let zoom = 20.0;
+    let at = p(10.0, 15.0);
+    for v in [VAnchor::Top, VAnchor::Middle, VAnchor::Bottom] {
+        for angle in [0.0, 30.0] {
+            let style = TextStyle { angle, ..TextStyle::plain(2.5, Anchor::Left, v) };
+            let mut stands = None;
+            // The first frame loads the fonts.
+            for _ in 0..2 {
+                ctx.run_ui(input.clone(), |ui| {
+                    let pal = Palette::new(false);
+                    let painter = ui.painter().clone();
+                    let mut d = EguiDraw { painter: &painter, origin: Pos2::ZERO, zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+                    d.styled_text(at, "HK1", &style, Ink::Line);
+                    let layer = ui.layer_id();
+                    let shapes: Vec<EShape> = ui.ctx().graphics(|g| g.get(layer).map(|l| l.all_entries().map(|c| c.shape.clone()).collect()).unwrap_or_default());
+                    stands = shapes.iter().find_map(|s| {
+                        let EShape::Text(t) = s else { return None };
+                        let row = &t.galley.rows[0];
+                        // The lower edge of the letters as they are drawn.
+                        let foot = row.pos.y + row.visuals.mesh_bounds.max.y;
+                        Some(t.pos + Rot2::from_angle(t.angle) * vec2(0.0, foot))
+                    });
+                })
+                .drop_without_applying_deltas();
+            }
+            let (base, _) = render::readability::baseline_of(at, &style);
+            let (stands, base) = (stands.expect("the text is drawn"), pos2(base.x * zoom, base.y * zoom));
+            // Within the soft edge of the letters: 0.1 mm.
+            assert!(stands.distance(base) <= 2.0, "{v:?} {angle}: {stands:?}, not {base:?}");
+        }
+    }
+}
+
+#[test]
+fn select_all_in_text_mode_moves_every_text_by_the_first_one_of_the_object_selected_first() {
+    let ctrl = Modifiers { ctrl: true, command: true, ..Default::default() };
+    let press = |key: Key, modifiers: Modifiers| Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers };
+    let mut prj = Project::default();
+    for (id, at, offset) in [(7, p(100.0, 100.0), p(-13.3, -9.7)), (8, p(160.0, 120.0), p(-11.1, -7.2))] {
+        prj.pages[0].symbols.push(SymbolInst { tag_offset: Some(offset), ..coil(id, at, &format!("-K{id}")) });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    // The lower one first, which comes last in reading order.
+    let mut ed = Editor { selection: BTreeSet::from([8]), ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let tag = field(&ed, 8, FieldKey::Tag).bounds.center();
+    click_with(&mut ed, &ctx, &mut prj, tag, Modifiers::default());
+    pause(&mut ed, &ctx, &mut prj);
+    click_with(&mut ed, &ctx, &mut prj, p(100.0, 100.0), ctrl);
+    pause(&mut ed, &ctx, &mut prj);
+    assert_eq!(ed.text_owners, BTreeSet::from([7, 8]));
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![press(Key::A, ctrl)], ctrl);
+    ready(&mut ed, &ctx, &mut prj);
+    let shown: BTreeSet<_> = ed.text_fields.iter().filter(|f| !f.empty).map(|f| (f.owner, format!("{:?}", f.key))).collect();
+    assert_eq!(ed.text_active.iter().map(|h| (h.0, format!("{:?}", h.1))).collect::<BTreeSet<_>>(), shown, "every text with a value");
+    let lead = ed.text_lead.expect("a text that leads");
+    let first = ed.text_fields.iter().find(|f| f.owner == 8 && !f.empty).unwrap();
+    assert_eq!(lead, PropHandle(8, first.key), "the first text of the object selected first");
+
+    // Taken hold of at a text of the other object.
+    let places = |ed: &Editor| ed.text_active.iter().map(|h| (*h, field(ed, h.0, h.1).baseline)).collect::<Vec<_>>();
+    let all_moved_with_lead = |ed: &Editor, before: &[(PropHandle, P)]| {
+        let at = field(ed, lead.0, lead.1).baseline;
+        assert!(at.dist(at.snap(4.0)) < 0.01, "{at:?} on the grid");
+        let by = at - before.iter().find(|b| b.0 == lead).unwrap().1;
+        assert!(by.len() > 1.0, "{by:?}");
+        for (h, b) in before {
+            let now = field(ed, h.0, h.1).baseline;
+            assert!((now - *b).dist(by) < 0.05, "{h:?}: {b:?} -> {now:?}, not by {by:?}");
+        }
+    };
+    let before = places(&ed);
+    let grab = field(&ed, 7, FieldKey::Tag).bounds.center();
+    drag(&mut ed, &ctx, &mut prj, 0, grab, grab + p(9.0, -13.0));
+    ready(&mut ed, &ctx, &mut prj);
+    all_moved_with_lead(&ed, &before);
+    // The arrow keys go by the same text.
+    let before = places(&ed);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![press(Key::ArrowRight, Modifiers::default())]);
+    ready(&mut ed, &ctx, &mut prj);
+    all_moved_with_lead(&ed, &before);
+    // A click beside every object ends the group.
+    click_with(&mut ed, &ctx, &mut prj, p(250.0, 200.0), Modifiers::default());
+    ready(&mut ed, &ctx, &mut prj);
+    assert_eq!((ed.text_active.len(), ed.text_lead), (0, None));
+}
+
+#[test]
+fn text_mode_drags_the_number_of_one_terminal_onto_the_grid() {
+    let mut prj = Project::default();
+    for (id, x, label) in [(7, 100.0, "1"), (8, 180.0, "2")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), pos: p(x, 100.0), tag: "-X1".into(), label: label.into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    let number = |ed: &Editor| ed.text_fields.iter().find(|f| matches!(f.key, FieldKey::Symbol(_)) && f.text == "1").cloned().expect("the number of the terminal");
+    let was = number(&ed);
+    let grab = was.bounds.center();
+    drag(&mut ed, &ctx, &mut prj, 0, grab, grab + p(11.0, -9.0));
+    ready(&mut ed, &ctx, &mut prj);
+    let now = number(&ed);
+    assert!(now.baseline.dist(now.baseline.snap(4.0)) < 0.01 && now.baseline.dist(was.baseline) > 5.0, "{:?} -> {:?}", was.baseline, now.baseline);
+    assert!(!prj.pages[0].symbols[0].user_defined.is_empty() && prj.pages[0].symbols[1].user_defined.is_empty());
+}
+
+#[test]
+fn text_mode_applies_the_texts_of_the_object_selected_first_to_the_selection() {
+    let mut prj = Project::default();
+    for (id, x, sym) in [(6, 60.0, "lamp"), (7, 100.0, "term"), (8, 180.0, "term")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(x, 100.0), tag: "-X1".into(), label: format!("{id}"), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([8]), ..Default::default() };
+    ed.set_text_mode(true);
+    ready(&mut ed, &ctx, &mut prj);
+    assert_eq!(ed.text_template(&prj, 0), None, "nothing to apply it to");
+    ed.selection.extend([6, 7]);
+    ed.text_owners.extend([6, 7]);
+    ready(&mut ed, &ctx, &mut prj);
+    // The one selected first, wherever the handle is.
+    ed.text_active = vec![PropHandle(7, FieldKey::Tag)];
+    assert_eq!(ed.text_template(&prj, 0), Some((8, "-X1:8".to_string())));
+    // Selected together: the one whose text has the handle.
+    ed.first_selected = None;
+    assert_eq!(ed.text_template(&prj, 0), Some((7, "-X1:7".to_string())));
 }

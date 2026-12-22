@@ -29,6 +29,10 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
+Align bottom	Alta hizala
+Align left	Sola hizala
+Align right	Sağa hizala
+Align top	Üste hizala
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
 Angle	Açı
@@ -81,7 +85,9 @@ Catalog id	Katalog kimliği
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" düzeylerini ayırır, ör. Motorlar / Yıldız-üçgen
 Centimetre	Santimetre
+Centre horizontally	Yatay ortala
 Centre point	Merkez
+Centre vertically	Dikey ortala
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
@@ -130,6 +136,7 @@ Connection points	Bağlantı noktaları
 Connection points: {}	Bağlantı noktaları: {}
 Connections	Bağlantılar
 Connector	Konnektör
+Contact image	Kontak görüntüsü
 Contact voltage UB (V)	Dokunma gerilimi UB (V)
 Contactor	Kontaktör
 Contacts bounce when they close	Kontaklar kapanırken sıçrar
@@ -333,6 +340,7 @@ Jumper	Köprü
 Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
+Label	Yazı
 Language	Dil
 Languages	Diller
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	İzin verilen en büyük kamaşma değerlendirmesi (UGR), 10 ila 40; 0: kullanımınki
@@ -535,6 +543,7 @@ Orientation	Yön
 Other	Diğer
 Other aspect	Diğer yön
 Outer diameter	Dış çap
+Outline	Dış hat
 Output	Çıkış
 Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
 Output voltage (V)	Çıkış gerilimi (V)
@@ -834,6 +843,7 @@ Test instrument	Ölçü aleti
 Test instruments (IEC 61557)	Ölçü aletleri (IEC 61557)
 Tested by	Test eden
 Text	Metin
+Text height in mm	mm cinsinden metin yüksekliği
 Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı

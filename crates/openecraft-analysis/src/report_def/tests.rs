@@ -923,10 +923,10 @@ fn field_plant() -> Project {
         let id = prj.new_id();
         prj.field.segments.push(Segment { id, name: name.into(), a, b, kind, ..Default::default() });
     }
-    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0 });
-    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0 });
+    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0, ..Default::default() });
+    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0, ..Default::default() });
     let outline = prj.new_id();
-    prj.field.outlines.push(Outline { id: outline, name: "+M1".into(), points: vec![[8.0, -2.0], [12.0, -2.0], [12.0, 2.0], [8.0, 2.0]], conductive: true });
+    prj.field.outlines.push(Outline { id: outline, name: "+M1".into(), points: vec![[8.0, -2.0], [12.0, -2.0], [12.0, 2.0], [8.0, 2.0]], conductive: true, ..Default::default() });
     prj.field.bonds.push(Bond { id: 1, a: "MET".into(), b: "+CAB1".into(), kind: BondKind::Main, cross_section: "16".into(), length: 3.04, part: "H07V-K 16".into() });
     prj
 }
@@ -1239,7 +1239,7 @@ fn typed_values() -> Project {
         let (size, length) = values[i % values.len()];
         (w.cross_section, w.length) = (size.into(), length);
     }
-    let one = |name: &str, range: &str, devices: &[&str]| PctLoop { name: name.into(), range: range.into(), devices: devices.iter().map(|d| d.to_string()).collect(), ..Default::default() };
+    let one = |name: &str, range: &str, devices: &[&str]| PctLoop { name: name.into(), range: range.into(), devices: devices.iter().map(|d| (*d).into()).collect(), ..Default::default() };
     prj.pct_loops.extend([one("1.20", "4.20 mA", &["-B1", "-B10", "-B2"]), one("007", "1000", &["", "-B1"]), one("true", "", &[])]);
     prj
 }

@@ -388,6 +388,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git config merge.openecraft.driver "openecraft-cli merge_project_file --base %O --ours %A --theirs %B --name %P"
   ```
 
+  `openecraft-cli setup_git` (im Projektordner oder `--path <folder>`) setzt beides und `core.longpaths` für Sie.
+
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
@@ -657,7 +659,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Revisionsmarkierungen je Export**: `export --format pdf --options "since=A"`
   markiert die Änderungen seit Revision A nur in dieser Datei, `style=Red` zeichnet sie
   in diesem Revisionsstil des Projekts; ein leerer Wert (`since=`, `style=`) nimmt die
-  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, HTML, DXF
+  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, PNG, HTML, DXF
   und DWG nehmen beide; ohne sie folgt ein Export der Wahl des Projekts
   (`set_revision_marking`), die bleibt, wie sie ist
   ([Revisionen](features/revisions-and-review.md)).
