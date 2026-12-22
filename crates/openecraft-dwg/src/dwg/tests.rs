@@ -233,11 +233,12 @@ fn pages_as_a_drawing_of_autocad_2004() {
     assert_eq!((back.header.insertion_units, back.header.measurement), (4, 1));
     let r12 = DxfReader::from_reader(Cursor::new(openecraft_core::dxf::pages_dxf_with(&demo, &an, &pages, true).into_bytes())).unwrap().read().unwrap();
     assert_eq!(back.model_space_entities().count(), r12.model_space_entities().count());
-    // #1023: the layer of the hidden attributes is off, texts start on their baseline.
+    // #1023: the layer of the hidden attributes is off, texts start on their baseline. A text
+    // aligned left on its baseline has no alignment point in a DWG (it reads back as 0, 0).
     let off = |doc: &CadDocument| doc.layers.iter().filter(|l| l.is_off()).map(|l| l.name.clone()).collect::<Vec<_>>();
     assert_eq!(off(&back), [openecraft_core::dxf::HIDDEN_LAYER]);
     let shifted = |doc: &CadDocument| doc.entities().filter(|e| match e {
-        EntityType::Insert(i) => i.attributes.iter().any(|a| a.insertion_point.distance(&a.alignment_point) > 0.5),
+        EntityType::Insert(i) => i.attributes.iter().any(|a| a.horizontal_alignment != acadrust::entities::HorizontalAlignment::Left && a.insertion_point.distance(&a.alignment_point) > 0.5),
         EntityType::Text(t) => t.alignment_point.is_some_and(|p| t.insertion_point.distance(&p) > 0.5),
         _ => false,
     }).count();
