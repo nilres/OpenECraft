@@ -445,3 +445,47 @@ fn device_lists_taken_from_another_project_follow_their_tags() {
     assert_eq!((l.devices[0].as_str(), l.devices[0].id()), ("-K1", Some(k1)));
     assert!(to.side_refs_agree());
 }
+
+#[test]
+fn enclosures_harnesses_and_bus_cables_taken_from_another_project_follow_their_tags() {
+    use crate::model::{harness::{End, Harness}, plc_hw::BusConnection, Cable};
+    let mut to = demo_project();
+    for tag in ["-WX1", "-WX2"] {
+        let id = to.new_id();
+        to.cables.push(Cable { id, tag: tag.into(), ..Default::default() });
+    }
+    to.sync_device_ids();
+    let mut from = to.clone();
+    // In `from` -K1 has the id of -S1 here, -WX1 that of -WX2, and the other way round.
+    from.names.rename("-K1", "-TMP");
+    from.names.rename("-S1", "-K1");
+    from.names.rename("-TMP", "-S1");
+    for (a, b) in [("-WX1", "-WXT"), ("-WX2", "-WX1"), ("-WXT", "-WX2")] {
+        from.cables.iter_mut().find(|c| c.tag == a).unwrap().tag = b.into();
+    }
+    let (enclosure, harness) = (from.new_id(), from.new_id());
+    let mut e = crate::panel::Enclosure { id: enclosure, ..Default::default() };
+    e.set_device_tag("-K1");
+    from.layout.enclosures.push(e);
+    from.harnesses.push(Harness { id: harness, tag: "-WH9".into(), ends: vec![End { device: "-K1".into(), ..Default::default() }], ..Default::default() });
+    from.plc.connections.push(BusConnection { cable: "-WX1".into(), ..Default::default() });
+    from.bind_devices();
+    let (k1, s1) = (to.names["-K1"], to.names["-S1"]);
+    let id = |prj: &Project, tag: &str| prj.cables.iter().find(|c| c.tag == tag).unwrap().id;
+    let (w1, w2) = (id(&to, "-WX1"), id(&to, "-WX2"));
+    assert_eq!(from.layout.enclosures.last().unwrap().device.id(), Some(s1));
+    assert_eq!(from.plc.connections.last().unwrap().cable.id(), Some(w2));
+    for item in [Item::Enclosure(enclosure), Item::Harness(harness), Item::Section(Section::PlcHardware)] {
+        take(&mut to, &from, &item);
+    }
+    // What the step of the take-over does at its end: the row of a bound device or cable decides its text.
+    to.settle_device_refs();
+    let e = to.layout.enclosures.iter().find(|e| e.id == enclosure).unwrap();
+    assert_eq!((e.device_tag.as_str(), e.device.id()), ("-K1", Some(k1)));
+    let end = &to.harnesses.iter().find(|h| h.id == harness).unwrap().ends[0];
+    assert_eq!((end.device.as_str(), end.device_ref.id()), ("-K1", Some(k1)));
+    let c = &to.plc.connections.last().unwrap().cable;
+    assert_eq!((c.as_str(), c.id()), ("-WX1", Some(w1)));
+    let (devices, cables, layout, harnesses) = to.refs_agree();
+    assert!(devices && cables && layout && harnesses);
+}

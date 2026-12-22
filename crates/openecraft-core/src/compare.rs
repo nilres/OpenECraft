@@ -205,6 +205,8 @@ impl Section {
                 to.plc = hw;
                 // Racks come without IDs, the cards name them by number.
                 to.settle_racks();
+                // The cables of the bus connections by their tags too.
+                to.bind_devices_of("plc");
             }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
@@ -614,8 +616,15 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             to.move_values_to_rows();
             links.cables.push(*id);
         }
-        Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
-        Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),
+        // Their devices by the tags: the ids of `from` name others here.
+        Item::Harness(id) => {
+            take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id);
+            to.bind_devices_of("harnesses");
+        }
+        Item::Enclosure(id) => {
+            take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id);
+            to.bind_devices_of("layout");
+        }
         Item::Strip(k) => {
             take_mapped(&mut to.strips, &from.strips, k);
             links.strips.push(k.clone());
