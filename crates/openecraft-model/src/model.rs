@@ -4210,15 +4210,17 @@ impl Project {
     }
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
-    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID or a
-    /// check scheme with trades, also in the project kept by a revision or a baseline.
+    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
+    /// PLC card with address areas or a check scheme with trades, also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
         // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
         let stations = self.plc.stations.iter().any(|s| s.id != 0);
         // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
         let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
-        profile_checks || stations || trades || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        // 0.1.7 drops the address areas of a card on a save (roadmap 2.30 PR 4).
+        let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
+        profile_checks || stations || trades || areas || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

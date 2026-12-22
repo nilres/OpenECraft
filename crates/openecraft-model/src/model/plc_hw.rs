@@ -143,7 +143,7 @@ impl AddressArea {
         self.space == other.space && a.start < b.end && b.start < a.end
     }
 
-    /// Areas as `I0:16, Q4:8` (process image, start byte, size in bits); empty text: none.
+    /// Areas as `I0:16, Q4:8` (process image, start byte, size in bits, at least one); empty text: none.
     pub fn parse_list(text: &str) -> Result<Vec<AddressArea>, String> {
         text.split(',').map(str::trim).filter(|t| !t.is_empty()).map(|t| {
             let bad = || tr_fmt!("Invalid address area {}", t);
@@ -153,7 +153,8 @@ impl AddressArea {
                 _ => return Err(bad()),
             };
             let (start, size) = t[1..].split_once(':').ok_or_else(bad)?;
-            Ok(AddressArea::new(input, start.trim().parse().map_err(|_| bad())?, size.trim().parse().map_err(|_| bad())?))
+            let size: u32 = size.trim().parse().ok().filter(|n| *n > 0).ok_or_else(bad)?;
+            Ok(AddressArea::new(input, start.trim().parse().map_err(|_| bad())?, size))
         }).collect()
     }
 }

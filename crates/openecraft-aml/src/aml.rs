@@ -600,6 +600,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         let from_parts = plc_hw::description_of(prj, tag).map(|d| d.order_number);
         let station = prj.plc.station_id(station);
         let c = prj.plc_cards.entry(tag.clone()).or_default();
+        let old = c.clone();
         c.station = station;
         c.station_name.clear();
         c.rack = 0;
@@ -616,6 +617,8 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
             (None, None) => {}
         }
+        // Stored address areas move with the start bytes the file gives.
+        c.follow_starts(&old);
         if let Some(d) = device {
             if from_parts.as_deref() != Some(d.order_number.as_str()) {
                 c.device = d.id;
