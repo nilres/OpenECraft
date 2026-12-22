@@ -364,7 +364,8 @@ fn findings(err: &str) -> Vec<Value> {
 
 /// `text` with both sides of a merge conflict of git, as a merge leaves it.
 fn conflicted(text: &[u8]) -> Vec<u8> {
-    [b"}
+    [b"<<<<<<< ours\n".as_slice(), text, b"=======\n", text, b">>>>>>> theirs\n"].concat()
+}
 
 #[test]
 fn check_files_names_missing_pages_and_files_that_do_not_parse_with_their_lines() {
