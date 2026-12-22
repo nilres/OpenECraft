@@ -465,13 +465,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
   Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
   sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. La vérification des fichiers par
-  rapport à leurs schémas et un hook de pré-commit viendront plus tard.
+  rapport à leurs schémas et un hook de pré-commit viendront plus tard. `file_schemas` écrit
+  un schéma JSON (brouillon 2020-12) pour chaque type de fichier dans un dossier (`--path`),
+  `<kind>.schema.json` : le cadre du fichier (la clé unique d'un fichier de table, les clés
+  d'ID d'un fichier de groupe, l'enveloppe d'un élément de bibliothèque) autour de
+  l'enregistrement, appris du projet de démonstration et de chaque projet d'exemple ; un
+  éditeur vérifie et complète un fichier avec lui. L'ensemble de compétences pour agents
+  les contient dans `skill/schemas/`.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
+  openecraft-cli file_schemas --path schemas
   ```
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné

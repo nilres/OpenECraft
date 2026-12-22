@@ -1774,10 +1774,12 @@ pub(crate) fn block_own(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> 
 /// A block property: a value that wins over the format, else the format's value (decision 13
 /// of `docs/roadmap/plans/2-7-format-language.md`); a format that fails shows `#ERR`.
 fn resolve_block(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> (String, Level) {
+    crate::block_format::queries::note(std::slice::from_ref(&crate::block_format::Dep::Own(obj.clone(), key.to_string())));
     if let Some(found) = block_override(prj, obj, d, key) {
         return found;
     }
     let computed = crate::block_format::compute(prj, obj, d, key);
+    crate::block_format::queries::note(&computed.deps);
     (crate::block_format::stored_text(d, &computed.value), Level::Model)
 }
 
