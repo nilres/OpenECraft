@@ -62,6 +62,20 @@ phases 5 and 6. Claimed by lane C in #1244. Cited code is `master` at `063905c57
   its edits need. An MCP session started with `OPENECRAFT_MCP_BRANCH=<name>` (or `--branch`) works on that branch and
   has no merge tool.
 
+## As built (where the pull requests differ from the text below)
+
+- **Ids.** Master gives devices and cables ids that the journal and the merge go by. A branch therefore gives its ids
+  from a block of the counter that the project and the other branches leave free (`ids.json` beside `base.oecz` and
+  `ops.jsonl`); a merge that would use an id twice, or that has two devices of one name made on both sides, is refused.
+- **A side per file**, not per value: `Conflict { file, place }`, `--take <file>=ours|theirs`. A side per value needs
+  the driver to report both values and is a follow-up.
+- **`ops.jsonl`** holds the operations from the base to the branch, not transactions: undo does not go on across a
+  switch. A branch another program changed meanwhile is not written over.
+- **Only project folders** have branches; none are kept in memory for other projects. `--branch` is left out:
+  `OPENECRAFT_MCP_BRANCH` keeps an agent on a branch, without the tools that write project files past it.
+- **`branch_diff`** is called `branch_changes`; the editor has one command, the pane *Project branches*.
+- **`setup_git`** takes another program than the running one only on the command line, not from an agent.
+
 ## Steps (each pull request buildable and tested, in the editor, command line and MCP, in four languages)
 
 **PR 1 (M). Branch model and merge in core.** `openecraft_core::branch`: `Branch { name, base, ops }`, `fork`,
