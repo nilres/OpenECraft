@@ -493,8 +493,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 1 foundations: the modules of `openecraft-base` (see `base_modules`), which cannot
     // refer to core at all; the compiler enforces that
     // 2 symbols
-    ("symbols", &["geom"]),
-    ("symlib", &["geom", "model", "symbols"]),
+    // the shipped symbols are read as the symbol files of a project (`symlib::to_def`, roadmap 3.32)
+    ("symbols", &["geom", "symlib"]),
+    ("symlib", &["geom", "model", "symbols", "text"]),
     // 3 the project file format (data only)
     ("model", &["geom", "graphics", "objectid", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
@@ -503,15 +504,16 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
     ("placements", &["engine", "model", "representation", "symbols"]),
+    ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
     ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
     ("frame", &["geom", "model"]),
-    ("draw", &["geom", "model", "symbols", "text"]),
+    ("draw", &["geom", "model", "symbols", "text", "text_height"]),
     ("dxf_header", &[]),
-    ("text", &["frame", "geom", "model", "symbols"]),
+    ("text", &["frame", "geom", "model", "symbols", "text_height"]),
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
     ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),
@@ -529,22 +531,28 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
-    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
-    ("settings", &["history", "model", "properties", "representation"]),
+    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "text_height", "units"]),
+    ("settings", &["history", "model", "properties", "representation", "text_height"]),
+    ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
-    ("schema", &["block_format", "model", "properties", "units"]),
-    ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
+    ("schema", &["block_format", "model", "points", "properties", "units"]),
+    ("props", &["draw", "frame", "geom", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
-    ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
+    // panel, installation, electrical, inspection, loads, emc: the kind of a placed symbol by its
+    // function definition (`functions::kind_of`, `functions::residual_release`, #1065)
+    ("panel", &["climate", "electrofluid", "functions", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
     ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "settings", "symbols", "symlib"]),
     ("routing3d", &["fluid", "geom", "harness", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
     ("field", &["geom", "issue", "model", "netlist", "panel", "parts", "production", "render", "routing3d", "structure", "svg", "symbols"]),
-    ("strips", &["frame", "model", "netlist", "parts", "symbols", "text"]),
-    ("plugs", &["frame", "model", "netlist", "parts", "symbols", "text"]),
+    // strips, plugs, tables: the potential shown, passed on through poles (`potentials::potential_at`)
+    ("strips", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
+    // the bill of parts: the parts of the devices as the bill of materials counts them (roadmap 2.22)
+    ("bill", &["index", "model", "panel", "parts", "strips", "symbols"]),
+    ("plugs", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
     ("harness", &["analysis", "geom", "model", "netlist", "panel", "plugs", "production", "routing3d", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
@@ -557,19 +565,19 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc"]),
     ("devdesc", &["model", "parts", "xml"]),
     ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
-    ("installation", &["electrical", "frame", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
-    ("grid", &["issue", "model", "panel", "parts"]),
-    ("electrical", &["model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
+    ("installation", &["electrical", "frame", "functions", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
+    ("grid", &["issue", "model", "panel", "parts", "rules"]),
+    ("electrical", &["functions", "model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
     ("protection", &["electrical", "model", "parts", "sizing"]),
     // sizing: the pairs of connection points the function definitions declare the current passes (#644)
     ("sizing", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "rules", "symbols", "units", "wirenum"]),
-    ("inspection", &["electrical", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
+    ("inspection", &["electrical", "functions", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
     ("shortcircuit", &["electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "rules", "sizing"]),
-    ("loads", &["electrical", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
-    ("emc", &["electrical", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
+    ("loads", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
+    ("emc", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
     ("safety", &["issue", "model", "sizing"]),
-    ("rules", &["electrical", "issue", "model", "netlist", "potentials", "production", "routing3d", "sizing", "symbols"]),
+    ("rules", &["electrical", "issue", "model", "netlist", "parts", "potentials", "production", "routing3d", "sizing", "symbols"]),
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),
     ("simulation", &["analysis", "electrical", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "production", "properties", "protection", "render", "sizing", "svg", "symbols", "table", "electrofluid", "fluid", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
@@ -577,12 +585,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cabledef", &["geom", "issue", "model", "ops", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("conndef", &["geom", "issue", "model", "netlist", "wirenum"]),
+    ("line", &["model", "netlist"]),
     ("wiring", &["model", "panel", "production"]),
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     ("parts", &["model", "symbols"]),
-    ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
+    ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
-    ("review", &["geom", "model", "render", "structure", "symbols"]),
+    ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
@@ -591,10 +600,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("transfer", &["forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
+    ("text_fields", &["field", "forms", "geom", "index", "model", "netlist", "panel", "properties", "props", "render", "symbols", "tables", "text_height"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
+    ("cover", &["frame", "geom", "model", "ops", "page_templates", "properties", "symbols", "text"]),
     ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
-    ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
+    ("item_numbers", &["forms", "frame", "functions", "issue", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
@@ -602,50 +613,52 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("checks", &["issue", "model", "options"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "report_queries", "simulation", "table"]),
-    ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "svg", "table", "translation", "xlsx"]),
+    ("report_queries", &["analysis", "ext", "field", "index", "model", "netlist", "parts", "production", "routing3d", "table"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "symlib", "text", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
-    ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text"]),
+    ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text", "text_height"]),
     ("pdf_comments", &["geom", "model", "review"]),
-    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "ttf"]),
+    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "text_height", "ttf"]),
     ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("page_select", &["model", "structure"]),
     ("settings_scheme", &["graphics", "model", "settings"]),
     ("macro_boxes", &["geom", "macros", "model", "ops", "placements", "properties", "routing"]),
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macros", "model", "structure"]),
-    ("dxf", &["analysis", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "model", "ops", "symbols"]),
+    ("dxf", &["analysis", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "model", "ops", "settings", "symbols", "text"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["geom", "model", "symbols"]),
     ("epj", &["cabledef", "frame", "geom", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
+    ("visio", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "structure", "symbols", "xml", "zip"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
-    ("wire_machines", &["analysis", "harness_export", "model", "xml"]),
+    ("wire_machines", &["analysis", "charset", "harness_export", "model", "xml"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
     ("solidcraft", &["zip"]),
-    ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
+    ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "objectid", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
-    ("collab", &["inspection", "model", "placements", "report_blocks", "review"]),
+    ("collab", &["error_kind", "inspection", "model", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases"]),
+    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
+    ("design_spec", &["geom", "model", "ops", "parts", "potentials", "project_templates", "sample", "structure", "symbols", "transfer", "xlsx"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure", "uuid"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "issue", "model", "objectid"]),
-    ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "line", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -671,7 +684,7 @@ fn core_modules_respect_the_layer_rules() {
 /// The rules among the modules of `openecraft-base`, which the compiler does not enforce
 /// (it only keeps them from referring to core): each refers to the modules listed, nothing
 /// else. Modules without an entry refer to none.
-const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("params", &["error_kind"]), ("table", &["params"]), ("wallscan", &["raster"]), ("xlsx", &["xml", "zip"])];
+const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("import_conversion", &["format_lang"]), ("params", &["error_kind"]), ("table", &["params"]), ("tag_format", &["format_lang"]), ("wallscan", &["raster"]), ("xlsx", &["xml", "zip"])];
 
 #[test]
 fn base_modules_respect_their_rules() {
@@ -692,7 +705,8 @@ fn base_modules_respect_their_rules() {
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
-    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_image", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("page_image", &["analysis", "model", "plotstyle", "projects", "structure", "svg", "zip"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
 
@@ -1807,4 +1821,82 @@ fn overviews_are_asked_of_the_placed_symbol() {
         })
         .collect();
     assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
+}
+
+/// Roadmap 2.21 decision 5: the order of a strip or a plug and the blocks of a strip are on its
+/// terminals and pins (`SymbolInst::sort_key`, `level`, `block`). `StripData::order`,
+/// `StripData::levels` and `PlugData::order` of older files and clips are read where they are
+/// upgraded alone: a line that names a strip or plug and reads `.order` or `.levels`, or builds
+/// the row with `order:` or `levels:`.
+#[test]
+fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
+    const UPGRADE: [&str; 5] = [
+        "crates/openecraft-model/src/model.rs",
+        "crates/openecraft-model/src/model/ops.rs",
+        "crates/openecraft-model/src/model/terminal_order.rs",
+        "crates/openecraft-model/src/model/terminal_blocks.rs",
+        "crates/openecraft-design/src/macros.rs",
+    ];
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| reads_strip_order(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "the order of a strip or plug and the blocks of a strip are on its symbols: use `strips::terminals`, `move_before`, `set_order`, `set_level` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
+}
+
+/// Whether a line of code reads the order of a strip or plug row or the levels of a strip row
+/// ([`the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone`]).
+fn reads_strip_order(code: &str) -> bool {
+    let field = |name: &str| code.match_indices(name).any(|(i, _)| !code[i + name.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
+    let names = |rows: &[&str]| rows.iter().any(|t| code.contains(t));
+    (field(".order") && names(&["strips", "plugs", "StripData", "PlugData"]))
+        || (field(".levels") && names(&["strips", "StripData"]))
+        || (code.contains("order:") && names(&["StripData {", "PlugData {"]))
+        || (field("levels") && names(&["StripData {"]))
+}
+
+/// Roadmap 2.21 decision 5, PR 4: the jumpers of a strip are links between its terminals
+/// (`StripData::links`). `StripData::jumpers` and `StripData::jumper_kinds` of older files and clips
+/// are read where they are upgraded alone.
+#[test]
+fn the_jumpers_by_number_are_read_by_the_upgrade_alone() {
+    const UPGRADE: [&str; 3] = ["crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| reads_jumper_numbers(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "the jumpers of a strip are links: use `strips::chains`, `jumper_numbers`, `set_jumper` or `set_jumper_kind`:\n{}", problems.join("\n"));
+}
+
+/// Whether a line of code reads the jumpers by number of a strip row ([`the_jumpers_by_number_are_read_by_the_upgrade_alone`]).
+fn reads_jumper_numbers(code: &str) -> bool {
+    [".jumpers", ".jumper_kinds"].iter().any(|f| code.match_indices(f).any(|(i, _)| !code[i + f.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')))
+}
+
+#[test]
+fn the_jumper_guard_finds_the_fields_alone() {
+    assert!(reads_jumper_numbers("for (k, n) in &data.jumpers {"));
+    assert!(reads_jumper_numbers("data.jumper_kinds.get(&n)"));
+    assert!(!reads_jumper_numbers("let jumpers = strips::strip_jumpers(prj, strip);"));
+    assert!(!reads_jumper_numbers("jumpers.iter().map(|j| j.number)"));
+}
+
+#[test]
+fn the_strip_order_guard_finds_reads_and_rows_only() {
+    assert!(reads_strip_order("let o = &prj.strips[t].order;"));
+    assert!(reads_strip_order("plugs.insert(t, PlugData { order: v });"));
+    assert!(!reads_strip_order("let order: Vec<String> = crate::plugs::designations(prj, plug);"));
+    assert!(!reads_strip_order("prj.strips.get(t).map(|d| d.order_number)"));
+    assert!(reads_strip_order("prj.strips.entry(t).or_default().levels.insert(l, 2);"));
+    assert!(reads_strip_order("strips.insert(t, StripData { levels, ..d });"));
+    assert!(!reads_strip_order("let top = e.levels.iter().max();"));
+    assert!(!reads_strip_order("bld::level_index(b, key).map(|li| b.levels[li].id)"));
 }

@@ -44,7 +44,7 @@ pub(super) enum AfterReading {
 /// the user agrees (D-R5).
 pub(super) struct Raised {
     pub(super) project: u32,
-    pub(super) from: u32,
+    pub(super) from: openecraft_core::model::FileFormat,
     pub(super) keep: Keep,
     pub(super) question: String,
 }
@@ -59,6 +59,10 @@ impl App {
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
+        // Another file than its own is a copy that leaves the project.
+        if save_as && !self.may_export(ctx) {
+            return;
+        }
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
         // The project folder gets what its journal holds at once (Save folds).
@@ -99,7 +103,10 @@ impl App {
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
-            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| Some((path.clone(), foreign))),
+            (Some(path), false) if FileIo::can_save_in_place() => {
+                let path = path.clone();
+                self.write_with_id(&path).map(|foreign| Some((path, foreign)))
+            }
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
@@ -112,7 +119,7 @@ impl App {
 
     /// The file format of the file or folder Save writes to, when it raises that to the newest
     /// format and the user has not agreed yet.
-    fn raised_from(&self) -> Option<u32> {
+    fn raised_from(&self) -> Option<openecraft_core::model::FileFormat> {
         match &self.web_target {
             Some(target) => target.format().filter(|from| !self.session.raise_agreed() && openecraft_core::store::raises(*from, &self.session.prj)),
             None => self.session.raised_from(),
@@ -137,7 +144,7 @@ impl App {
             // Read for the name of the copy only; a folder has no bytes.
             Keep::Backup(name.clone(), std::fs::read(&name).unwrap_or_default())
         };
-        match keep.question_to(&name, from, openecraft_core::model::NEWEST_FORMAT) {
+        match keep.question_to(&name, from, self.session.prj.file_format()) {
             Ok(question) => self.raised.push(Raised { project, from, keep, question }),
             Err(e) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
         }
@@ -315,7 +322,19 @@ impl App {
                 openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
             }
         }
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
+        self.write_with_id(&path).map(|foreign| (path, foreign))
+    }
+
+    /// Writes the project to `path` ([`io::write_project`]) with the project ID it has there:
+    /// saved as another file, a project of its own with a new ID; a project without one gets
+    /// one with its first file. A failed write keeps the ID of before.
+    fn write_with_id(&mut self, path: &str) -> Result<usize, String> {
+        let before = self.session.id_for_save(path);
+        let written = io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer));
+        if written.is_err() {
+            self.session.take_project_id(before);
+        }
+        written
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a
@@ -405,7 +424,7 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(tr("Name of the copy"));
-                ui.add(egui::TextEdit::singleline(&mut c.name).desired_width(260.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.name, 260.0));
             });
             let problem = c.problem();
             if let Some(p) = &problem {
@@ -459,6 +478,9 @@ impl App {
     /// in a folder of its own), without one downloads it. Nothing is written over: not
     /// the open project's own file, nor any other.
     pub(super) fn write_copy(&mut self, ctx: &egui::Context, c: &CopyProject, path: Option<String>) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let copy = match c.copy(&self.session.prj) {
             Ok(copy) => copy,
             Err(e) => return self.notify_error(ctx, e),
@@ -537,14 +559,33 @@ impl App {
             match action {
                 PartsAction::Import => self.io.open(ctx, Purpose::Parts),
                 PartsAction::ImportModel(kind) => self.io.open(ctx, Purpose::Model(kind)),
-                PartsAction::Export { name, filter, content } => self.export(ctx, name, filter, content),
+                PartsAction::Export { name, filter, content } => self.save_bytes(ctx, name, filter, content.as_bytes()),
                 PartsAction::SaveFile { name, data } => {
                     let ext = name.rsplit('.').next().filter(|e| *e != name).unwrap_or("bin").to_string();
-                    self.export_bytes(ctx, name.clone(), (tr("File"), &ext), &data);
+                    self.save_bytes(ctx, name.clone(), (tr("File"), &ext), &data);
                 }
                 PartsAction::ImportMacros(text) => self.import_macros(ctx, &text),
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
                 PartsAction::Message(m) => self.notify(ctx, m),
+                PartsAction::ResetDatabase => self.reset_parts_database(ctx),
+            }
+        }
+    }
+
+    /// Resets the parts database: a new empty parts folder, the one before kept (plan 3.10,
+    /// decision 10); where no parts folder keeps it, the example catalog as before.
+    pub(super) fn reset_parts_database(&mut self, ctx: &egui::Context) {
+        let today = openecraft_ui::io::today();
+        // A write of the autosave still under way goes into the folder before it is left.
+        self.autosave.finish();
+        match self.autosave.parts_folders().filter(|f| f.in_folder()) {
+            Some(folders) => match folders.reset(&self.parts_db, &today) {
+                Ok(dir) => self.notify(ctx, tr_fmt!("New empty parts database in {}; the one before stays in its parts folder", dir.display())),
+                Err(why) => self.notify_failure(ctx, tr("The parts database could not be reset."), why),
+            },
+            None => {
+                let before = self.parts_db.reset();
+                self.notify(ctx, tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, self.parts_db.len()));
             }
         }
     }
@@ -575,6 +616,7 @@ impl App {
     /// The window with the parameters of an export.
     pub(super) fn export_form_window(&mut self, ctx: &egui::Context) {
         let Some((e, lang, mut texts)) = self.export_form.take() else { return };
+        let marking = marking_choices(&self.session.prj);
         let (window, esc) = self.dialogs.window(ctx, text(&e.title).to_string(), "export_parameters", None);
         let mut open = !esc;
         let mut run = false;
@@ -582,6 +624,12 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
                 for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
+                    if let Some((label, choices)) = marking_param(&e, &p.name, &marking) {
+                        ui.label(label).on_hover_text(text(&p.help));
+                        marking_combo(ui, &p.name, choices, t);
+                        ui.end_row();
+                        continue;
+                    }
                     let name = super::ribbon_ui::humanize(&p.name);
                     let name = if p.required { format!("{name} *") } else { name };
                     ui.label(name).on_hover_text(text(&p.help));
@@ -627,11 +675,20 @@ impl App {
     fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
         let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
         let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-        let args = super::plugins_ui::form_args(&params, &shown)?;
+        // A revision marking chosen in the form is given also when empty (the built-in style, the last released revision);
+        // the other texts stay as typed (`=A1` is a designation).
+        let marking = |p: &openecraft_api::params::Param| marks_revisions(e) && matches!(p.name.as_ref(), "style" | "since");
+        let chosen: Vec<(String, String)> = params.iter().zip(&shown).filter(|(p, _)| marking(p)).filter_map(|(p, t)| Some((p.name.to_string(), t.strip_prefix(CHOSEN)?.to_string()))).collect();
+        let shown: Vec<String> = params.iter().zip(shown).map(|(p, t)| if marking(p) { String::new() } else { t }).collect();
+        let mut args = super::plugins_ui::form_args(&params, &shown)?;
+        args.extend(chosen.into_iter().map(|(k, v)| (k, serde_json::Value::String(v))));
         Ok(self.export_args(e, lang, args, false))
     }
 
     fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let (title, extension) = (text(&e.title).to_string(), e.extension.clone());
         let mut snapshot = self.session.snapshot(&self.plugins);
         let (e, lang) = (e.clone(), lang.map(String::from));
@@ -674,6 +731,7 @@ impl App {
     /// File name and content of an export, made at once; exporters that take a page get
     /// the current one.
     pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
+        self.plugins.may_export()?;
         if lang.is_none() {
             self.session.analysis_now(&self.plugins);
         }
@@ -709,7 +767,13 @@ impl App {
                 }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
-                Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
+                Ok(Done::Parts { list, merge, source, found }) => {
+                    self.add_found(ctx, &found);
+                    self.add_parts(ctx, list, merge, source);
+                    if let Some(import) = &mut self.parts_import {
+                        import.found = found;
+                    }
+                }
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
                     let msg = self.buildings_ui.floor.read(&mut self.session, &self.plugins, level, name, sheets);
                     self.notify(ctx, msg);
@@ -766,6 +830,9 @@ impl App {
     /// File › Copy share link: the project in the address of this web editor, or of the
     /// public one where the editor is no web page (`openecraft_core::share`).
     pub(super) fn copy_share_link(&mut self, ctx: &egui::Context) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let editor = openecraft_ui::io::page_address().unwrap_or_else(|| openecraft_core::share::PUBLIC_EDITOR.to_string());
         let prj = &self.session.prj;
         let link = match openecraft_core::model::page_graphics::drawings_read(|| openecraft_core::share::link(&editor, prj)) {
@@ -792,7 +859,26 @@ impl App {
         self
     }
 
+    /// Whether the rights on the open project let something of it out (roadmap 4.11); a refusal is shown.
+    pub(super) fn may_export(&mut self, ctx: &egui::Context) -> bool {
+        match self.plugins.may_export() {
+            Ok(()) => true,
+            Err(e) => {
+                self.notify_error(ctx, e);
+                false
+            }
+        }
+    }
+
+    /// Writes a file made from the open project: every export of the editor ends here, checked against the rights.
     pub(super) fn export_bytes(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: &[u8]) {
+        if self.may_export(ctx) {
+            self.save_bytes(ctx, name, filter, content);
+        }
+    }
+
+    /// Writes a file that is not of the open project: settings of the user, parts, a file of the vault.
+    pub(super) fn save_bytes(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: &[u8]) {
         match self.io.save_bytes_as(&name, filter, content) {
             Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Exported {}", io::short_name(&path))),
             Ok(None) => {}
@@ -824,7 +910,8 @@ impl App {
     /// Files dropped onto a window (`None`: the main window): the first project among
     /// them (a project file or folder, or the file of another program an importer reads)
     /// replaces the project of that window like one of the recent list, after the
-    /// questions about unsaved changes and an older format. Other files are named, and so
+    /// questions about unsaved changes and an older format. Without a project among them, a
+    /// file only an import into the open project reads opens the import preview. Other files are named, and so
     /// is a window of panes of several projects, where no project is meant.
     pub(super) fn open_dropped(&mut self, ctx: &egui::Context, dropped: Vec<egui::DroppedFileHandle>, window: Option<u32>) {
         if dropped.is_empty() {
@@ -836,6 +923,10 @@ impl App {
         }
         let plugins = &self.plugins;
         let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()));
+        if let (None, Some(file)) = (&found, into()) {
+            return self.drop_into_project(ctx, file.clone(), window);
+        }
         let Some((path, file)) = found else {
             let names: Vec<String> = dropped.iter().map(|f| io::short_name(&f.path().display().to_string()).to_string()).collect();
             let browser = !openecraft_ui::io::has_file_system();
@@ -859,6 +950,24 @@ impl App {
         let viewport = window.map_or(egui::ViewportId::ROOT, crate::app::pane_windows_ui::viewport_id);
         ctx.send_viewport_cmd_to(viewport, egui::ViewportCommand::Focus);
         self.request_replace(ctx, Replace::Dropped(project, path.display().to_string(), file));
+    }
+
+    /// A file only an import into the open project reads, dropped onto a window (`None`: the
+    /// main window): read for the import preview of the project of that window.
+    fn drop_into_project(&mut self, ctx: &egui::Context, file: egui::DroppedFileHandle, window: Option<u32>) {
+        let path = file.path().display().to_string();
+        if self.closed {
+            return self.notify_error(ctx, tr_fmt!("{} is imported into the open project: open or start a project first", io::short_name(&path)));
+        }
+        let project = match self.dropped_onto(window) {
+            Ok(project) => project,
+            Err(false) => return,
+            Err(true) => return self.notify_error(ctx, tr("This window shows panes of several projects: drop the file onto the main window or onto the window of a project")),
+        };
+        self.bring_to_front(project);
+        if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::ImportInto) {
+            self.notify_error(ctx, tr_fmt!("Cannot read {}: {}", io::short_name(&path), e));
+        }
     }
 
     /// The project `project` in front, if it is open.
@@ -978,7 +1087,10 @@ impl App {
             Purpose::Symbols | Purpose::Macros if openecraft_edz::is_edz(&loaded.bytes) => {
                 self.import_parts(ctx, &loaded.name, &loaded.bytes);
             }
-            Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") => {
+            Purpose::Symbols if openecraft_core::symlib::ema::definitions::is_definitions_export(&openecraft_edz::decode_text(&loaded.bytes[..loaded.bytes.len().min(4096)])) => {
+                self.import_eplan_definitions(ctx, &loaded);
+            }
+            Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
             }
             Purpose::Macros => self.import_macros(ctx, &loaded.text()),
@@ -1132,14 +1244,38 @@ impl App {
 
     /// A file of another system read for the import preview: the import that reads it is
     /// chosen by its name; the preview shows what it would change before anything is imported.
+    /// More than one import that reads it: the preview offers them, the first is read first.
     fn import_into_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
-        match self.plugins.merger_for(name).cloned() {
-            Some(merger) => self.import_preview.set_file(merger, name, loaded.bytes.clone()),
-            None if name.to_lowercase().ends_with(".aml") && self.plugins.command("import_automationml").is_some() => self.import_preview.set_automationml(name, loaded.bytes.clone()),
-            None => return self.notify_error(ctx, tr_fmt!("No import reads {}", name)),
+        let mergers: Vec<openecraft_api::Merger> = self.plugins.mergers_for(name).into_iter().cloned().collect();
+        if !mergers.is_empty() {
+            self.import_preview.set_file_of(mergers, name, loaded.bytes.clone());
+        } else if self.reads_automationml(name) {
+            self.import_preview.set_automationml(name, loaded.bytes.clone());
+        } else {
+            return self.notify_error(ctx, tr_fmt!("No import reads {}", name));
         }
         self.show_pane(Pane::Tool(ToolPane::ImportPreview));
+    }
+
+    fn reads_automationml(&self, name: &str) -> bool {
+        name.to_lowercase().ends_with(".aml") && self.plugins.command("import_automationml").is_some()
+    }
+
+    /// Whether only an import into the open project reads the file of the name: no project
+    /// importer does and it is no project file.
+    pub(super) fn imports_into(&self, name: &str) -> bool {
+        let name = io::short_name(name);
+        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || self.reads_automationml(name))
+    }
+
+    /// A file only an import into the open project reads, dropped or chosen in File › Open:
+    /// the import preview shows it; without an open project it says that one is needed.
+    fn open_into_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        if self.closed {
+            return self.notify_error(ctx, tr_fmt!("{} is imported into the open project: open or start a project first", io::short_name(&loaded.name)));
+        }
+        self.import_into_loaded(ctx, loaded);
     }
 
     /// The window with the parameters of an import.
@@ -1216,6 +1352,9 @@ impl App {
         }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
+        }
+        if self.imports_into(&loaded.name) {
+            return self.open_into_project(ctx, loaded);
         }
         // A project folder another window has open stays in that window: a second session
         // would follow the first, which answers on the same thread.
@@ -1465,14 +1604,21 @@ impl App {
         let bytes = data.to_vec();
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
+        let master = self.master_data.as_ref().map(|(_, m)| m.clone());
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
+            let mut found = openecraft_edz::master_data::Found::default();
             let source = openecraft_edz::report::Source::read(&path, &bytes);
             // A reader that stops on a file is a failed import its dialog reports.
             let package = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if openecraft_edz::package::is_zip(&bytes) {
                     openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
                 } else {
-                    openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, &mappings)
+                    let mut guard = master.as_ref().and_then(|m| m.lock().ok());
+                    let read = |mappings: &[openecraft_core::symlib::UserSymbol]| openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, mappings);
+                    openecraft_edz::master_data::read_with(&mappings, guard.as_deref_mut(), read).map(|(package, f)| {
+                        found = f;
+                        package
+                    })
                 }
             }))
             .unwrap_or_else(|panic| {
@@ -1480,7 +1626,7 @@ impl App {
                 Err(format!("the reader stopped with an error: {text}"))
             });
             let merge = openecraft_edz::is_edz(&bytes) || openecraft_edz::package::is_zip(&bytes) || parts::is_eplan_xml(&openecraft_edz::decode_text(&bytes));
-            Done::Parts { list: package.map(|package| package.parts), merge, source }
+            Done::Parts { list: package.map(|package| package.parts), merge, source, found }
         }));
     }
 
@@ -1493,7 +1639,7 @@ impl App {
             Ok(list) => {
                 let merged = if merge {
                     let shipped: Vec<parts::Part> = parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
-                    parts::merge::merge_imported(list, self.parts_db.parts.iter().chain(&shipped))
+                    parts::merge::merge_imported(list, self.parts_db.iter().chain(&shipped))
                 } else {
                     parts::merge::Merged { parts: list, ..Default::default() }
                 };
@@ -1544,10 +1690,22 @@ impl App {
     fn import_ema(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let xml = openecraft_edz::decode_text(&loaded.bytes);
         // Read here for the macro library and the warnings; the command reads it again into the project.
-        let variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+        let mut variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
             Ok(variants) => variants,
             Err(e) => return self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
         };
+        // The symbols it only names, from the EPLAN master data.
+        if let Some(found) = self.master_data_for(&variants) {
+            self.add_found(ctx, &found);
+            if !found.definitions.is_empty() {
+                if let Ok(again) = openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+                    variants = again;
+                }
+            }
+            if let Some(error) = found.error {
+                self.notify_error(ctx, tr_fmt!("The EPLAN master data could not be read: {}", error));
+            }
+        }
         let ran = self.command_on("import_ema", tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, "import_ema", serde_json::json!({ "xml": xml })));
         let n = match ran {
             Ok(answer) => answer["added"].as_u64().unwrap_or_default(),
@@ -1563,6 +1721,20 @@ impl App {
         let issues = variants.iter().filter(|v| !v.warnings.is_empty()).count();
         self.symed.open = true;
         self.notify(ctx, tr_fmt!("Added {} symbols. {} variants have unresolved graphics or functions.", n, issues));
+    }
+
+    /// The definitions of the EPLAN symbols the project's parts could not map, from a project
+    /// export or the export of a symbol library (`.esl`).
+    fn import_eplan_definitions(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let args = serde_json::json!({ "xml": openecraft_edz::decode_text(&loaded.bytes) });
+        let name = "import_eplan_symbol_definitions";
+        match self.command_on(name, tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)) {
+            Ok(answer) => {
+                let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+                self.notify(ctx, tr_fmt!("{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.", count("keys"), count("not_found")));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     /// Whether the command `name` runs: refused, naming the `plugin` (its shown name), when that plugin is switched off.
@@ -1632,6 +1804,59 @@ impl App {
             Err(e) => self.notify_error(ctx, tr_fmt!("KiCad import failed: {}", e)),
         }
     }
+}
+
+/// Marks the text of a revision marking chosen in the export form ([`marking_combo`]); without it the export follows the
+/// project.
+const CHOSEN: &str = "=";
+
+/// The revision styles and the revisions of the project, by name, for the export form.
+fn marking_choices(prj: &openecraft_core::model::Project) -> [Vec<String>; 2] {
+    let mut revisions: Vec<String> = Vec::new();
+    for r in prj.revisions.iter().filter(|r| !r.name.is_empty()) {
+        if !revisions.contains(&r.name) {
+            revisions.push(r.name.clone());
+        }
+    }
+    [prj.revision_marking.styles.iter().map(|s| s.name.clone()).filter(|n| !n.is_empty()).collect(), revisions]
+}
+
+/// The label and the choices of the parameter `name` of the export `e` when it is one of its revision marking
+/// (`style`, `since` of `openecraft_core::exporters`).
+fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec<String>; 2]) -> Option<(&'static str, (&'static str, &'a [String]))> {
+    match name {
+        "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
+        "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
+        _ => None,
+    }
+}
+
+/// Whether the export `e` takes a revision marking of its own (`style` and `since`).
+fn marks_revisions(e: &openecraft_api::Exporter) -> bool {
+    e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since")
+}
+
+/// A revision marking of an export: as in the project (empty text), the default (`CHOSEN` alone) or a name.
+fn marking_combo(ui: &mut egui::Ui, id: &str, (default, names): (&str, &[String]), t: &mut String) {
+    let shown = match t.strip_prefix(CHOSEN) {
+        None => tr("As in the project").to_string(),
+        Some("") => default.to_string(),
+        Some(name) => name.to_string(),
+    };
+    egui::ComboBox::from_id_salt(("export_marking", id)).selected_text(shown).width(320.0).show_ui(ui, |ui| {
+        if ui.selectable_label(t.is_empty(), tr("As in the project")).clicked() {
+            t.clear();
+        }
+        if ui.selectable_label(t.as_str() == CHOSEN, default).clicked() {
+            *t = CHOSEN.to_string();
+        }
+        for name in names {
+            let value = format!("{CHOSEN}{name}");
+            if ui.selectable_label(*t == value, name).clicked() {
+                *t = value;
+            }
+        }
+    });
 }
 
 #[cfg(test)]

@@ -178,7 +178,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, page_i: usize, selected: Option<Hit
 }
 
 /// Revision cloud: arcs along the rectangle, bulging outwards.
-fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
+pub(crate) fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
     let corners = [p(r.min.x, r.min.y), p(r.max.x, r.min.y), p(r.max.x, r.max.y), p(r.min.x, r.max.y)];
     let center = r.center();
     for i in 0..4 {
@@ -274,7 +274,7 @@ fn to_exchange(prj: &Project, r: &ChangeRequest) -> ExchangeRequest {
         priority: r.priority,
         status: r.status,
         pages: r.pages.iter().filter_map(|id| page_name(prj, *id)).collect(),
-        devices: r.devices.clone(),
+        devices: r.devices.iter().map(|t| t.to_string()).collect(),
         revision: r.revision.clone(),
     }
 }
@@ -376,7 +376,7 @@ pub fn import_requests(prj: &mut Project, text: &str) -> Result<(usize, usize), 
             priority: e.priority,
             status: e.status,
             pages,
-            devices: e.devices,
+            devices: e.devices.into_iter().map(Into::into).collect(),
             revision: e.revision,
         };
         match existing {
@@ -417,7 +417,7 @@ pub trait MarkupExt {
 impl MarkupExt for Markup {
     fn bounds(&self) -> R {
         if self.kind == MarkupKind::Text {
-            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * 0.62;
+            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * crate::text::LETTER;
             let h = self.text.lines().count().max(1) as f32 * TEXT_SIZE * 1.4;
             return R::from_points(self.a + p(0.0, -TEXT_SIZE * 0.7), self.a + p(w, h - TEXT_SIZE * 0.7));
         }

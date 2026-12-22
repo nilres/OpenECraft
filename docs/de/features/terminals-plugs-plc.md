@@ -4,6 +4,8 @@ Klemmenleisten mit Etagenklemmen und Zubehör, Stecker, SPS-Karten mit dem Austa
 
 Eine neue Klemme kommt mit der nächsten Nummer in die Klemmenleiste der zuletzt platzierten oder ausgewählten Klemme; ohne eine solche beginnt sie mit Nummer 1 eine neue Klemmenleiste mit dem nächsten freien Kennzeichen (`-X2`, wenn es `-X1` gibt), benannt nach dem Format der Betriebsmittelkennzeichen des Projekts.
 
+Mit einer **Suchrichtung** (Links, Rechts, Oben oder Unten) kommt eine neue Klemme stattdessen in die Klemmenleiste der nächsten Klemme in dieser Richtung von ihrem Platz aus, und ein Kontakt oder eine andere Funktion ohne eigenes Kennzeichen übernimmt das Kennzeichen des nächsten Betriebsmittels mit ihrem Kennbuchstaben; liegt dort keines, beginnt sie eine neue Klemmenleiste oder ein neues Betriebsmittel, und solange sie am Mauszeiger hängt, zeigt sie das Kennzeichen, das sie übernimmt, oder `-X?`. Das Projekt legt sie mit der Einstellung *Suchrichtung der Übernahme von Klemmenleiste und Kennzeichen* fest (`set_setting search_direction Left`, auch auf der Ebene der Firma, des Arbeitsplatzes oder des Benutzers), eine Seite überschreibt sie mit der gleichnamigen Eigenschaft (`set_properties` mit `page.search_direction`; leer: wie das Projekt). Ohne Suchrichtung kommen Klemmen und Kontakte wie bisher zur zuletzt platzierten Klemmenleiste oder zum zuletzt platzierten Betriebsmittel.
+
 ## Klemmenleisteneditor
 
 Klemmenreihenfolge (nach oben / nach unten, sortieren; `move_terminal` setzt eine Klemme vor eine andere, und eine neue Klemme kommt nach ihrer Bezeichnung zwischen ihre Nachbarn), Neunummerierung 1 … n,
@@ -15,7 +17,7 @@ technischen Daten `Terminal type: PE`, alle anderen deren Durchgangsklemmen-Arti
 **automatisches Zubehör**
 aus den technischen Daten der Klemmenartikel (`End bracket: …`, `End plate: …`,
 `Jumper: …` mit Brückenartikeln `Poles: n`; ein Endhalter-Artikel in der Artikelliste
-der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten): ein Endhalter an beiden Enden, ein
+der Leiste, Produktgruppe `End bracket`, ersetzt den aus den technischen Daten, wo er in der Liste auch steht): ein Endhalter an beiden Enden, ein
 Abschlussdeckel nach der letzten Klemme jedes Artikels, Steckbrücken der kürzesten
 passenden Länge (gekürzt, wenn länger, Zinken ausgebrochen bei Klemmen dazwischen) – in
 der Stückliste, im Klemmenplan, im Schaltschrankaufbau (2D / 3D) und in der Prüfung;
@@ -24,7 +26,7 @@ einen Schalter für das automatische Zubehör.
 **Etagenklemmen**: Eine Klemme auf Etage 2 oder höher sitzt auf dem Block der
 Klemme davor (ein Artikel je Block, technische Daten `Levels: 2`); der Klemmenplan
 listet jede Etage, der Aufbau auf der Schiene und die Stückliste zählen Blöcke,
-und die Prüfung meldet mehr Etagen, als der Artikel hat. Die Etage lässt sich auch am Klemmensymbol selbst setzen (`set_terminal` mit `id`, der
+und die Prüfung meldet mehr Etagen, als der Artikel hat. Im Aufbau wird eine Klemme auf einer oberen Etage an die Anschlusspunkte ihres Blocks verdrahtet, auch mit einer eigenen Bezeichnung. Die Etage lässt sich auch am Klemmensymbol selbst setzen (`set_terminal` mit `id`, der
 Symbol-Id aus `get_strip`; eine Klemmennummer wie `3@2` in der Tabelle der Klemmen, den
 Eigenschaften, dem Fenster Klemmenleisten, `set_properties` oder der Beschriftung von
 `place_symbol` / `update_symbol`; das Feld *Klemmenetage* der Eigenschaften; oder das
@@ -51,9 +53,10 @@ abgelehnt, und nur Klemmen auf Schaltplanseiten haben Etagen. Die Prüfung melde
 Bezeichnung mit Etagen von beiden Stellen, einen Block mit zwei Klemmen auf einer Etage
 und eine Etage in der Projektdatei, die nicht 1 bis 9 ist (sie gilt wie 0 als keine
 Etage; eine, die keine ganze Zahl bis 255 ist, fällt beim Speichern weg).
-Eine Brücke gehört zum Schlüssel einer Klemme und überbrückt genau die Klemmen ihrer
-Schlüssel, auch auf einer Etage über mehrere Blöcke; sie folgt ihrer Klemme auf eine
-andere Etage, es sei denn, ein anderes Symbol behält den alten Schlüssel. Im Fenster Klemmenleisten und im Feld *Klemmenetage* bekommt eine Klemme, deren
+Eine Brücke ist eine Kette von Verbindungen zwischen Klemmen: sie überbrückt genau die
+Klemmen, die sie verbindet, auch auf einer Etage über mehrere Blöcke, und bleibt an ihnen,
+wenn sie eine andere Bezeichnung, Etage oder Stelle bekommen; das Löschen einer Klemme in
+der Mitte einer Brücke verbindet ihre Nachbarn. Im Fenster Klemmenleisten und im Feld *Klemmenetage* bekommt eine Klemme, deren
 Bezeichnung auch eine andere Klemme des Schaltplans hat, die neue Etage an ihrem eigenen
 Symbol, sodass als `3`, `3`, `3` platzierte Klemmen eine nach der anderen die Etagen
 eines Blocks werden (eine weitere Platzierung einer Klemme ist dieselbe Klemme); eine
@@ -70,7 +73,12 @@ Klemmenleisten (Zubehör lässt sie, wie sie ist). Im Aufbauplan landen die ober
 Blocks (Artikel haben keine Punkte je Etage), und ein Draht zwischen zwei Etagen einer
 Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brückenarten**: Steckbrücken
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
-Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
+Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. **Keine
+Drähte, wo eine Brücke ist**: Klemmen an einer Brücke (außer einer Drahtbrücke), an einer
+Sammelschiene oder auf der Tragschiene sind schon verbunden; eine Linie zwischen zweien
+von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht verdrahtet,
+abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
+Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
@@ -96,8 +104,9 @@ unterbrochene N-Schiene ist eine Sammelschiene je Abschnitt. Eine Sammelschiene 
 jede Klemme, auf der sie liegt: eine, die über eine Klemme hinweggeht, die nicht zu ihr
 gehört, meldet die Prüfung der Leisten; die Stückliste zählt ihre Länge in Metern
 (technische Daten `Busbar` des Klemmenartikels: der Artikel der Schiene, die Breiten der
-Klemmen ihre Länge). *Brücken neu nummerieren 1 … n* im Leistenfenster nummeriert die
-Brücken in der Reihenfolge der Leiste ab 1. **PE über die Tragschiene**
+Klemmen ihre Länge). Brückennummern werden nicht
+gespeichert: die Ketten sind von selbst in der Reihenfolge der Leiste 1 … n nummeriert,
+daher ändert *Brücken neu nummerieren 1 … n* im Leistenfenster (`renumber_jumpers`) nichts. **PE über die Tragschiene**
 (Leistenfenster, `set_strip pe_rail=true`): die PE-Klemmen der Leiste kontaktieren die
 Tragschiene und sind untereinander und mit denen der anderen solchen Leisten desselben
 Verteilers verbunden (der Schrank, in dem sie platziert sind, sonst ihre Kennzeichen ohne
@@ -108,6 +117,15 @@ Klemmstellen sagt (gebraucht wird eine Klemme mit mehr Anschlusspunkten, eine Br
 oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten* hat zwei
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
+
+**Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
+die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der
+Verbindungen erhalten die Leitungen auf beiden Seiten einer Klemme eine Nummer, die der
+ersten von ihnen; eine von Hand gesetzte Nummer einer Seite übernehmen die anderen. Mit
+*Eine Nummer je Leitung (zwischen zwei Anschlüssen)* behält eine Seite, die zu einer
+weiteren Leitung weitergeführt wird, ihre eigenen Nummern. Die Prüfung *Kabel und
+Leitungsnummern* warnt, wenn die Seiten verschiedene Nummern tragen, etwa nachdem die
+Option eingeschaltet und bevor die Verbindungen neu nummeriert wurden.
 
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
@@ -123,7 +141,9 @@ Kennzeichen = Stecker (`-X10`),
 Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
-Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
+Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
+nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
+der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
 Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins
@@ -230,7 +250,11 @@ die auf mehreren Karten verwendet werden, werden gemeldet. Jeder Export schreibt
 Variablennamen in den Zeichen und der Länge, die sein Werkzeug annimmt (`ä` als `ae`, ein
 Leerzeichen als `_`; höchstens 24 Zeichen für STEP 7, 32 für Control Expert, 40 für
 Studio 5000, 128 für TIA Portal), hält sie eindeutig und listet nach dem Export jeden
-symbolischen Namen, den er geändert hat.
+symbolischen Namen, den er geändert hat. Die Liste für TwinCAT 3 wurde mit TwinCAT 3.1.4024
+erprobt: *Hinzufügen › Vorhandenes Element* übernimmt sie unverändert, und da sie
+`qualified_only` ist, nennt das Programm ihre Variablen mit dem Namen der Liste,
+`GVL_IO.Start`. Die Simulation kann mit TwinCAT selbst laufen ([Eine externe
+SPS](simulation.md#eine-externe-sps)).
 
 ## Beschriftung
 

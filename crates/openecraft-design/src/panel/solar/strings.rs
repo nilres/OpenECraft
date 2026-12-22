@@ -63,13 +63,13 @@ fn tech(p: &Part, key: &str) -> Option<f32> {
     p.tech_value(key).and_then(number)
 }
 
-fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// The electrical data of a module part, `None` without its voltages and currents.
 pub fn module_data(prj: &Project, part: &str) -> Option<ModuleData> {
-    let p = find_part(prj, part)?;
+    let p = &*find_part(prj, part)?;
     let voc = tech(p, "Open-circuit voltage")?;
     let vmp = tech(p, "Voltage at maximum power")?;
     let imp = tech(p, "Current at maximum power")?;
@@ -123,7 +123,7 @@ pub fn part_input(p: &Part) -> Option<PvInput> {
 /// The PV input of the device `tag`: of its first part with one.
 pub fn pv_input(prj: &Project, tag: &str) -> Option<PvInput> {
     let d = prj.devices.get(tag)?;
-    d.parts.iter().filter_map(|r| find_part(prj, &r.number)).find_map(part_input)
+    d.parts.iter().filter_map(|r| find_part(prj, &r.number)).find_map(|p| part_input(&p))
 }
 
 /// The devices with a PV input (inverters and charge controllers), by tag.
@@ -215,7 +215,7 @@ pub fn add_string(prj: &mut Project, at: ArrayRef) -> Result<u64, String> {
     let n = a.strings.len() + 1;
     let name = (n..).map(|k| format!("S{k}")).find(|c| !a.strings.iter().any(|s| &s.name == c)).unwrap_or_default();
     let mppt = a.strings.iter().filter(|s| s.inverter == inverter).map(|s| s.mppt + 1).max().unwrap_or(1);
-    a.strings.push(checked_string(PvString { id, name, series: free.max(1), parallel: 1, inverter, mppt }));
+    a.strings.push(checked_string(PvString { id, name, series: free.max(1), parallel: 1, inverter: inverter.into(), mppt }));
     Ok(id)
 }
 
@@ -279,7 +279,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
                 out.push(crate::issue!(Severity::Warning, None, "{}: string {} of PV array {} reaches {} V at maximum power at {} °C, above the MPP range of {} ({} - {} V)", b, s.name, a.name, v(val.vmp_max), v(d.t_min), s.inverter, v(lo), v(hi)));
             }
         }
-        trackers.entry((s.inverter.clone(), s.mppt)).or_default().push((format!("{} {}", a.name, s.name), val));
+        trackers.entry((s.inverter.to_string(), s.mppt)).or_default().push((format!("{} {}", a.name, s.name), val));
     }
     for ((tag, mppt), strings) in &trackers {
         let Some(input) = pv_input(prj, tag) else { continue };

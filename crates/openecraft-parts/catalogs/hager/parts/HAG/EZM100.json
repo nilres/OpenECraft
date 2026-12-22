@@ -1,0 +1,53 @@
+{
+  "id": "ab01a6018e5a64be076c16e4f5cd0868",
+  "name": "HAG.EZM100",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.EZM100",
+  "item": {
+    "number": "HAG.EZM100",
+    "type_number": "EZM100",
+    "order_number": "EZM100",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Multifunction timer relay 12 - 240 V AC/DC, 1 CO, 1 module",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Timer relay",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "12 - 240 V AC/DC",
+    "current": "10 A",
+    "power": "",
+    "tech_data": "Functions: on-delay, off-delay, flashing, pulse\nModules: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 17.5,
+    "height": 90,
+    "depth": 65,
+    "weight": 0.08,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 1
+    },
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "15 16 18",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

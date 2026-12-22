@@ -1,0 +1,42 @@
+{
+  "id": "dec494c53b380f8a8ab65f1f9940d591",
+  "name": "HAG.FR25S2",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.FR25S2",
+  "item": {
+    "number": "HAG.FR25S2",
+    "type_number": "FR25S2",
+    "order_number": "FR25S2",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Floor-standing cabinet univers IP55, protection class II, 1850 x 1300 x 275 mm with 200 mm plinth, 5 fields, 2 doors, for distribution systems",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Mounting",
+    "subgroup": "Enclosure",
+    "identifier": "",
+    "price": 4063.13,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Plinth: 200\nProtection: IP55\nImpact resistance: IK10\nProtection class: II\nFields: 5\nDoor leaves: 525 + 775\nRows: 12\nRated current: 800 A\nRated voltage: 690 V\nMaterial: sheet steel, powder-coated, RAL 7035",
+    "certificates": "",
+    "datasheet": "",
+    "width": 1300,
+    "height": 1850,
+    "depth": 275,
+    "weight": 96,
+    "mounting": "Floor",
+    "functions": [],
+    "accessories": [
+      "HAG.FZ831",
+      "HAG.FZ402"
+    ]
+  }
+}

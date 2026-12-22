@@ -92,6 +92,21 @@ fn check_reports_the_template_and_arguments_of_an_issue() {
 }
 
 #[test]
+fn check_fails_on_the_severity_asked_for() {
+    let mut s = new_session();
+    assert!(run(&mut s, "check", json!({ "fail_on": "warning" })).is_ok());
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1" })).unwrap();
+    let c = run(&mut s, "check", json!({})).unwrap();
+    let (errors, warnings) = (c["errors"].as_u64().unwrap(), c["warnings"].as_u64().unwrap());
+    assert!(errors + warnings > 0, "{c}");
+    let failed = run(&mut s, "check", json!({ "fail_on": "warning" })).unwrap_err();
+    let last: Value = serde_json::from_str(failed.lines().last().unwrap()).unwrap();
+    assert_eq!((last["errors"].as_u64(), last["warnings"].as_u64()), (Some(errors), Some(warnings)));
+    assert_eq!(run(&mut s, "check", json!({ "fail_on": "error" })).is_err(), errors > 0);
+    assert!(run(&mut s, "check", json!({ "fail_on": "info" })).unwrap_err().contains("info"));
+}
+
+#[test]
 fn exporter_parameters_are_passed_as_options() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();

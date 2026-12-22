@@ -8,6 +8,25 @@ Pages, appareils et leur structure, renvois en direct, outils d'édition, naviga
 
 Pages de schéma multifilaires (A3, 10 colonnes / 6 lignes, cartouche),
 page de garde et pages de rapport générées. Navigateur de pages avec réorganisation.
+Un cadre dessiné librement peut définir ses propres zones de chemin (colonnes et lignes de
+largeur quelconque) ; ses textes, les renvois et les numéros de chemin les suivent.
+Dans l'onglet du cadre, **Zones de chemin** › **Définir un par un** change les colonnes
+et lignes régulières en zones dont les bords et tailles se modifient et s'affichent
+sur l'aperçu ; **Régulier** revient à la grille.
+La vérification *Zones de chemin des cadres* (`plot_frame_areas`) avertit des zones qui
+se chevauchent, sont hors de la bordure ou n'ont pas de largeur ni de hauteur.
+
+La page de garde intégrée (titre, description et un cadre avec société, auteur, date,
+révision et nombre de pages) se modifie comme toute page : *Modifier la mise en page de la
+page de garde* dans l'onglet *Modèles de page* du volet *Formulaires et cadres*, affiché tant qu'une page de garde est
+ouverte (commande `edit_cover_layout`), place ses textes et son cadre sur la page comme
+éléments à déplacer, modifier ou supprimer et désactive la mise en page intégrée pour cette
+page (propriété de page *Mise en page de la page de garde*) ; les textes gardent des textes
+spéciaux comme `{company}` comme valeurs et suivent donc toujours le projet. Le bouton de
+copie d'une ligne de l'onglet *Modèles de page* fait de tout modèle de page, intégré aussi, un modèle
+du projet (commande `copy_page_template`) ; une copie de la page de garde reçoit les mêmes
+éléments, ainsi la page de garde propre à une société est mise en page une fois et insérée
+de là.
 
 ## Conception orientée appareil
 
@@ -259,6 +278,8 @@ ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les 
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
 
+Outre le point d'interruption à flèche ouverte, la bibliothèque en a un compact (*Point d'interruption, compact*, `intr_compact`) : une tige courte avec une petite flèche pleine et son nom à côté de la pointe, pour les schémas de distribution denses. Il se comporte en tout comme l'autre : la direction, les chaînes et les renvois viennent de sa fonction, non de son dessin, et remplacer l'un par l'autre les conserve.
+
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
 renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant
 (flèche à gauche ou vers le haut) qu'aux points sortants de la page précédente : un `+24V`
@@ -433,7 +454,9 @@ bornier), alignement à gauche / centré / à droite, un ancrage vertical, retou
 à une largeur fixée, un facteur de largeur des lettres (0,8 : écriture étroite ; dessinée
 ainsi à l'écran et dans les exports SVG, PDF et DXF / DWG), gras / italique / souligné,
 une bordure et un arrière-plan opaque, et un hyperlien
-(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Les **textes spéciaux**
+(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un double-clic sur un texte
+libre le modifie sur la page : Entrée ou un clic à côté garde le texte (une étape
+d'annulation), Maj + Entrée coupe la ligne, Échap le laisse tel qu'il était. Les **textes spéciaux**
 montrent des propriétés du projet et de la page n'importe où sur une page : les
 espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes que dans les
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un
@@ -571,6 +594,19 @@ sinon une. Le côté tourne et se reflète avec chaque symbole placé ; des text
 gênants déplacent toujours une désignation, et un côté choisi sur un symbole placé passe
 en premier. Commande : `set_pin_designation_side`.
 
+Chaque point de connexion d'une fonction placée a un identifiant stable qu'il garde quand
+le symbole est remplacé par un autre, quand son symbole de bibliothèque gagne ou perd des
+points de connexion et quand le projet est enregistré puis rouvert (un symbole de
+bibliothèque garde chaque point sur la broche de sa désignation) ; un point que le nouveau
+symbole n'a pas est supprimé, un remplacement du symbole le signale, et son identifiant
+n'est jamais redonné.
+Un point porte aussi des attributs logiques : sa désignation, une description, son type
+(électrique, fluide ou interne, d'après le symbole), le type de signal et de potentiel, le
+sens (in, out, both, none), le raccordement, le nombre de connexions qu'il accepte, les
+types de pont qu'il accepte, le report de potentiel et le type de raccord fluide. Les
+formats les lisent comme propriétés de `connection_points` (par exemple `id` ou
+`direction`). Commandes : `list_points`, `set_point_property`, `reset_point_property`.
+
 Placé automatiquement, le bloc de repère se trouve à gauche d'un symbole vertical et
 au-dessus d'un symbole horizontal. Là où il heurterait un symbole voisin, il passe de
 l'autre côté, au-dessus ou au-dessous, selon ce qui est le premier dégagé de symboles et
@@ -586,6 +622,65 @@ Les entrées et sorties API écrivent leur repère de carte et leur adresse dans
 à elles ; leur bloc de repère contient leur texte de fonction et se place, se déplace et
 se règle dans *Placement des propriétés* (*Affichage* dans les propriétés) comme celui
 des autres symboles.
+
+## Mode texte
+
+*Édition › Mode texte* (Maj + T) affiche chaque texte des symboles et fils sélectionnés
+dans un cadre en tirets : le bloc de
+repère, les propriétés placées, les désignations des points de connexion, les textes des
+points d'interruption, l'image de contacts, les étiquettes placées des fils (numéro,
+couleur, section, âme, câble) et les textes des âmes. Un champ sans valeur a aussi un cadre
+et affiche son nom en gris au-dessus ; un clic dedans saisit sa valeur sur place, un double-clic le
+fait pour tout champ qui a une valeur propre. Un clic donne une poignée à un champ : faites-le
+glisser sur la grille (Alt : librement), tournez-le par sa poignée de rotation (comme la poignée d'un symbole : pas de 15°, 1° avec Alt), rendez son cadre plus étroit ou plus large par ses poignées
+latérales, et le texte revient à la ligne au cadre. La barre en dessous règle la hauteur du
+texte, gras et italique, l'alignement, l'angle, le calque et la largeur du cadre, pour
+autant que le texte les ait, et *Réinitialiser* le remet à sa place automatique. Ctrl + clic sur un autre symbole ou fil montre aussi ses textes. Ctrl + clic
+ou un cadre donne une poignée à plusieurs champs, qui sont alors déplacés et mis en forme
+ensemble ; les flèches les déplacent pour que la ligne de base de la première ligne tombe
+sur la ligne de grille suivante, Alt + flèche de 0,1 mm ; Tab et Maj + Tab passent la poignée au texte suivant et au précédent dans l'ordre
+de lecture. Pendant le glissement, une ligne fine relie chaque texte à son symbole ou à son
+fil : une étiquette placée d'un fil va au milieu du fil droit de sa connexion le plus proche
+de l'endroit où elle est déposée, aussi sur un autre fil de la même connexion. Un clic sur
+un autre symbole ou fil affiche ses textes à la place, un clic à côté de tous les objets
+aucun. Le mode texte s'active et se désactive : il commence aussi sans sélection et reste
+actif jusqu'à ce qu'Échap ou *Édition › Mode texte* le termine (un autre outil le termine
+aussi). Les places sont enregistrées avec le projet,
+chaque impression et chaque export les montre.
+
+Plusieurs champs avec poignée sont déplacés, tournés (chacun autour de sa propre place, du
+même angle), mis à la même largeur de cadre et réglés ensemble par la barre ; un clic sur
+l'un d'eux garde les autres et y met les poignées. Le bloc de repère a sa propre hauteur de
+texte (les autres lignes en proportion), gras et italique, alignement, angle et largeur de
+cadre, et chaque export le dessine ainsi. *Abandonner* ramène les textes avec
+poignée à leur état au début du mode texte (ou quand leur symbole ou fil l'a rejoint) ;
+*Réinitialiser* les remet à leur place et à leurs réglages automatiques.
+
+Le mode texte agit aussi dans la vue de face de l'implantation de l'armoire (*Édition ›
+Mode texte*, Maj + T, ou *Mode texte* dans le menu contextuel de la sélection) : il encadre
+les étiquettes des éléments sélectionnés, puis de l'élément cliqué (le repère d'un appareil, la section et la longueur
+de coupe d'un rail, d'une goulotte ou d'une barre, la référence d'un accessoire), qui sont
+glissées sur la grille de l'implantation, tournées, dimensionnées, dotées d'une largeur de
+cadre, mises en forme, ramenées et réinitialisées de la même façon ; les pages de
+l'implantation les dessinent ainsi.
+
+Les autres vues dessinées ont le même mode texte, par un bouton *Mode texte* qui leur est
+propre ou Maj + T sur le dessin : l'éditeur de symboles (les textes, champs et blocs
+d'attributs du symbole : place, hauteur, alignement et angle), l'éditeur de cartouches (les
+textes du cartouche, fixes et à champs : place, hauteur, gras, italique, alignement et
+angle) et le plan d'installation du câblage de terrain (les noms des contours et des
+tronçons et les repères des emplacements : place, hauteur, gras, italique et angle, la
+hauteur en mètres de l'installation). Cadres, poignées, pas de rotation, barre, Ctrl + clic,
+cadre autour de plusieurs, Tab, flèches et *Abandonner* agissent comme ci-dessus ; les
+textes d'un symbole et d'un cartouche n'ont pas de place automatique, leur barre n'a donc
+pas de *Réinitialiser*. Les lignes d'un bloc d'attributs tourné continuent de se suivre en
+travers de son texte.
+
+Dans le plan d'une pièce, *Édition › Mode texte* (Maj + T) encadre les numéros et longueurs
+des murs et des cloisons, les noms des armoires qui s'y trouvent et les repères des éléments
+posés au sol : place, hauteur, gras, italique et angle, avec *Abandonner* et
+*Réinitialiser*. Un texte dont la hauteur est fixée la garde en mm de la pièce ; les autres
+restent aussi hauts à l'écran à tout zoom.
 
 ## Rechercher
 
@@ -649,7 +744,7 @@ Nouveau projet à partir d'un modèle* part d'un modèle intégré (projet IEC 6
 machine avec page de garde, table des matières, pages de schéma structurées et pages de
 rapport ; tableau de distribution avec vue d'ensemble unifilaire, rapports de
 climatisation et de court-circuit) ou de n'importe quel fichier de projet ; *Enregistrer
-comme modèle de projet…* écrit le projet courant sans révisions, références, révision,
+comme modèle de projet…* écrit le projet courant sans révisions, points de contrôle, révision,
 marques de câblage ni messages de vérification acceptés.
 Ligne de commande : `new_project --template Machine` (ou un fichier) ; `new_project
 --example <name>` part d'un [projet d'exemple](../../../README.md#example-projects).

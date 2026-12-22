@@ -211,7 +211,7 @@ function userForm(u) {
 function suggestedPart(p) {
   const value = (f, kind) => !p[f] ? "" : kind === "top_group" || kind === "lifecycle" ? esc(key(kind, p[f])) : esc(p[f]);
   return rows(PART_FIELDS.flatMap(([, fields]) => fields.map(([f, label, kind]) => [label, value(f, kind)]))
-    .concat([["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]])) + rows(linkRows(p.links));
+    .concat([["Functions", esc((p.functions || []).map(functionText).join("\n"))]])) + rows(linkRows(p.links));
 }
 
 async function adminSubmissions() {
@@ -474,7 +474,9 @@ function adminImport() {
   let html = '<form id="import" class="box"><h3>' + esc(t("Import parts")) + '</h3><p class="muted">' + esc(t("CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.")) + "</p>";
   html += '<div class="buttons"><input id="import-file" type="file" accept=".csv,.txt,.json,.xml,.bmecat" required><button class="primary">' + esc(t("Import")) + '</button></div><p id="import-msg"></p></form>';
   html += '<p><a href="' + API + '/export.csv">' + esc(t("Export (CSV)")) + "</a></p>";
+  html += '<div id="uploads"></div>';
   adminBody(html);
+  adminUploads();
   document.getElementById("import").onsubmit = async e => {
     e.preventDefault();
     const file = document.getElementById("import-file").files[0];
@@ -489,6 +491,95 @@ function adminImport() {
     } catch (err) { message("import-msg", err.message); }
     button.disabled = false;
   };
+}
+
+// EDZ uploads
+
+/// Upload states as the page names them (`uploads::JobState`).
+const UPLOAD_STATES = { uploading: "Uploading", waiting: "Waiting", running: "Importing", done: "Done", failed: "Failed" };
+let uploadTimer = null;
+function megabytes(n) { return (n / 1048576).toLocaleString(T.lang, { maximumFractionDigits: n < 10485760 ? 1 : 0 }) + " MB"; }
+
+/// EDZ archives of the EPLAN Data Portal sent to the server, which imports them one
+/// after the other (`POST /uploads`), and the list of the uploads with their state,
+/// refreshed while one is not finished.
+async function adminUploads() {
+  const el = document.getElementById("uploads");
+  if (!el) return;
+  let list;
+  try { list = await api("/uploads"); } catch (err) {
+    el.innerHTML = '<div class="box"><h3>' + esc(t("Upload EDZ files")) + '</h3><p class="muted">' + esc(err.status === 503 ? t("This server imports no uploaded files: put openecraft-cli beside it or start it with --importer.") : err.message) + "</p></div>";
+    return;
+  }
+  const gb = Math.floor(list.max_bytes / 1073741824);
+  let html = '<form id="upload" class="box"><h3>' + esc(t("Upload EDZ files")) + '</h3><p class="muted">' + tf("EPLAN Data Portal archives of up to {} GB each. They are imported one after the other in the background; parts that the server has are merged.", gb) +
+    (list.master_data ? " " + esc(t("Symbols the macros only name are taken from the EPLAN master data of the server.")) : "") + "</p>";
+  html += '<div class="buttons"><input id="upload-file" type="file" accept=".edz" multiple required><button class="primary">' + esc(t("Upload")) + "</button></div>";
+  html += '<progress id="upload-progress" max="1" value="0" hidden></progress><p id="upload-msg"></p></form>';
+  html += '<div class="box"><h3>' + esc(t("Uploads")) + "</h3>" + uploadTable(list.jobs) + "</div>";
+  el.innerHTML = html;
+  document.getElementById("upload").onsubmit = async e => {
+    e.preventDefault();
+    const files = [...document.getElementById("upload-file").files];
+    const big = files.find(f => f.size > list.max_bytes);
+    if (big) { message("upload-msg", tp("{} is larger than {} GB", big.name, gb)); return; }
+    const button = e.target.querySelector("button");
+    button.disabled = true;
+    try {
+      for (const file of files) await sendUpload(file);
+      message("upload-msg", t("Uploaded: the import runs on the server"), true);
+    } catch (err) { message("upload-msg", err.message); }
+    button.disabled = false;
+    adminUploads();
+  };
+  clearTimeout(uploadTimer);
+  if (list.jobs.some(j => j.state !== "done" && j.state !== "failed")) uploadTimer = setTimeout(() => { if (document.getElementById("uploads")) adminUploads(); }, 3000);
+}
+
+/// Sends one file with the progress of the upload (fetch tells none).
+function sendUpload(file) {
+  const bar = document.getElementById("upload-progress");
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", API + "/uploads?name=" + encodeURIComponent(file.name));
+    if (session && session.token) x.setRequestHeader("Authorization", "Bearer " + session.token);
+    x.upload.onprogress = e => {
+      if (!bar) return;
+      bar.hidden = false;
+      bar.value = e.lengthComputable ? e.loaded / e.total : 0;
+      message("upload-msg", tp("Uploading {}: {} of {}", file.name, megabytes(e.loaded), megabytes(e.total)), true);
+    };
+    x.onload = () => {
+      if (bar) bar.hidden = true;
+      if (x.status >= 200 && x.status < 300) { resolve(); return; }
+      let msg = x.status + " " + x.statusText;
+      try { msg = JSON.parse(x.responseText).error || msg; } catch (e) {}
+      reject(new Error(msg));
+    };
+    x.onerror = () => { if (bar) bar.hidden = true; reject(new Error(t("The upload broke off"))); };
+    x.send(file);
+  });
+}
+
+function uploadTable(jobs) {
+  if (!jobs.length) return '<p class="muted">' + esc(t("No uploads yet")) + "</p>";
+  const state = j => {
+    const name = esc(t(UPLOAD_STATES[j.state] || j.state));
+    if (j.state === "running" && j.of) return name + " · " + tf("{} of {} parts files", j.done, j.of);
+    if (j.state === "failed") return '<span class="error">' + name + "</span>";
+    return name;
+  };
+  const result = j => {
+    if (j.state === "failed") return '<span class="error">' + esc(j.error) + "</span>";
+    const r = j.result || {};
+    if (j.state !== "done") return "";
+    return tf("{} imported, {} merged", r.imported || 0, r.merged || 0) +
+      ((r.skipped || []).length ? " · " + tf("{} files skipped", r.skipped.length) : "") +
+      ((r.failed || []).length ? ' · <span class="error">' + tf("{} steps failed: {}", r.failed.length, r.failed[0].error) + "</span>" : "") +
+      ((r.not_in_master_data || []).length ? " · " + tf("{} symbols missing in the master data", r.not_in_master_data.length) : "");
+  };
+  return '<table class="list"><thead><tr><th>' + [t("File"), t("User"), t("Size"), t("Started"), t("State"), t("Result")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" +
+    jobs.map(j => "<tr><td>" + esc(j.name) + "</td><td>" + esc(j.user) + "</td><td>" + esc(megabytes(j.bytes)) + "</td><td>" + esc(dateTime(j.started)) + "</td><td>" + state(j) + "</td><td>" + result(j) + "</td></tr>").join("") + "</tbody></table>";
 }
 
 // Export and backup

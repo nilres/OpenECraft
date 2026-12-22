@@ -249,7 +249,7 @@ fn a_failed_folder_commit_leaves_the_store_as_it_was() {
 fn the_original_is_kept_under_a_name_of_its_own() {
     let dir = temp_dir("backup-names");
     let file = dir.join("old.oec");
-    let conv = Conversion { from: 0, steps: Vec::new() };
+    let conv = Conversion { from: 0.into(), steps: Vec::new() };
     std::fs::write(&file, "now").unwrap();
     std::fs::write(dir.join("old.oec.format0.bak"), "another original").unwrap();
     // The bytes as they were read, not as the file is now.
@@ -258,7 +258,7 @@ fn the_original_is_kept_under_a_name_of_its_own() {
     assert_eq!(std::fs::read(&kept).unwrap(), b"read");
     assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), "another original");
     // The same original is kept once; the name the question shows is the one written.
-    assert_eq!(backup_path(&file, 0, b"read").unwrap(), kept);
+    assert_eq!(backup_path(&file, 0.into(), b"read").unwrap(), kept);
     assert_eq!(backup_original(&file, &conv, Some(b"read")).unwrap(), Some(kept));
     // Nothing converted: nothing read or written.
     assert_eq!(backup_original(&dir.join("missing.oec"), &Conversion { from: crate::model::FORMAT, steps: Vec::new() }, None).unwrap(), None);
@@ -484,4 +484,17 @@ fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
     assert_eq!(raised_from(&fsys::Native, &dir.join("missing.oec"), &raised), None);
     assert!(!raises(FORMAT - 1, &raised));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The release that names the newest format after its date upgrades the files of 11 (and of 8
+/// to 10) that need it, as it upgrades every older format.
+#[test]
+fn a_dated_newest_format_upgrades_the_files_of_11() {
+    let (eleven, dated) = (crate::model::FileFormat::counted(11), crate::model::FileFormat::dated(2027, 1, 15));
+    assert!(raises_to(eleven, dated, dated));
+    assert!(raises_to(FORMAT, dated, dated));
+    assert!(!raises_to(eleven, crate::model::REGIONS_FORMAT, dated), "a project without the newest data is written in an older format");
+    assert!(!raises_to(dated, dated, dated));
+    assert!(!raises_to(FORMAT - 1, dated, dated), "asked about when it was opened");
+    assert!(crate::archive::refuse_newer_than(eleven, dated).is_ok());
 }

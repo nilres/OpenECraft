@@ -11,7 +11,7 @@
 //! point zone, room for additional devices, meter wiring, selective main circuit
 //! breakers, main switches, surge arrester, transformer-rated metering above the limit
 //! of direct metering, the network system, a control field and the free module
-//! spaces of the distribution.
+//! spaces of the distribution; then the rule-set checks a profile carries ([`Profile::checks`]).
 
 use crate::issue::{Issue, Severity};
 use crate::model::electrical::Earthing;
@@ -228,8 +228,8 @@ pub struct MeterPlace {
     pub mounting: Option<MeterMounting>,
 }
 
-fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// The panels in the field grids of the project's enclosures.
@@ -237,7 +237,7 @@ pub fn panels(prj: &Project) -> Vec<(&Enclosure, PanelData, String)> {
     let mut out = Vec::new();
     for e in &prj.layout.enclosures {
         for it in &e.items {
-            if let Some(d) = part(prj, &it.part).and_then(cabinet::panel) {
+            if let Some(d) = part(prj, &it.part).and_then(|p| cabinet::panel(&p)) {
                 out.push((e, d, it.part.clone()));
             }
         }
@@ -257,7 +257,7 @@ pub fn meter_places(prj: &Project) -> Vec<MeterPlace> {
 }
 
 /// The parts of the project's devices with their tags.
-fn device_parts(prj: &Project) -> Vec<(&str, &Part)> {
+fn device_parts(prj: &Project) -> Vec<(&str, std::borrow::Cow<'_, Part>)> {
     let mut out = Vec::new();
     for (tag, d) in &prj.devices {
         for r in &d.parts {
@@ -347,7 +347,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     let devices = device_parts(prj);
     let n = places.len();
     if n > 0 {
-        let sls: Vec<(&str, &Part)> = devices.iter().copied().filter(|(_, p)| cabinet::is_selective(p)).collect();
+        let sls: Vec<(&str, &Part)> = devices.iter().map(|(t, p)| (*t, &**p)).filter(|(_, p)| cabinet::is_selective(p)).collect();
         // A transformer-rated metering has no selective main circuit breaker.
         let transformer = devices.iter().filter(|(_, p)| has(p, FnKind::CurrentTransformer)).map(|(t, _)| *t).collect::<std::collections::BTreeSet<_>>().len();
         let direct = n.saturating_sub(transformer);
@@ -361,13 +361,13 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
         let three_point = places.iter().filter(|p| p.mounting == Some(MeterMounting::ThreePoint)).count();
         let need = if rq.main_switch_every_meter == Some(true) { n } else if rq.main_switch_three_point == Some(true) { three_point } else { 0 };
-        let switches = devices.iter().filter(|(_, p)| has(p, FnKind::Disconnector3) && cabinet::current(p) <= 125.0).count();
+        let switches = devices.iter().filter(|(_, p)| (has(p, FnKind::Disconnector3) || has(p, FnKind::Disconnector4)) && cabinet::current(p) <= 125.0).count();
         if switches < need {
             out.push(crate::issue!(Severity::Error, None, "{} meter places need a main switch after the meter, there are {} ({})", need, switches, name));
         }
     }
     if rq.surge_protection == Some(true) && n > 0 {
-        let spds: Vec<&Part> = devices.iter().map(|(_, p)| *p).filter(|p| p.functions.iter().filter(|f| f.kind == FnKind::SurgeProtection).count() >= 3).collect();
+        let spds: Vec<&Part> = devices.iter().map(|(_, p)| &**p).filter(|p| p.functions.iter().filter(|f| f.kind == FnKind::SurgeProtection).count() >= 3).collect();
         if spds.is_empty() {
             out.push(crate::issue!(Severity::Warning, None, "No surge arrester in the main supply ({})", name));
         } else if rq.surge_type1 == Some(true) && !spds.iter().any(|p| p.tech_value("Type").is_some_and(|t| t.contains('1'))) {
@@ -386,6 +386,9 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             out.push(crate::issue!(Severity::Warning, None, "{} % of the module spaces of the distribution are free, {} % are to be kept free", free.round(), prj.grid.reserve));
         }
     }
+    // The checks of the profiles beyond the fixed fields; none of them looks at connections.
+    let sets: Vec<crate::rules::RuleSet> = r.national.iter().chain(&r.operator).filter(|p| !p.checks.is_empty()).map(|p| crate::rules::RuleSet { name: p.name.clone(), checks: p.checks.clone(), ..Default::default() }).collect();
+    out.extend(crate::rules::issues(&crate::rules::verify_sets(prj, &[], &sets)));
     if !r.verified() && !out.is_empty() {
         out.push(crate::issue!(Severity::Info, None, "The rules of {} have not been compared with their documents: check them there", name));
     }

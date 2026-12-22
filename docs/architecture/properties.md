@@ -141,7 +141,7 @@ of a device.
 | `replace(value, table)` | Maps values to other texts, from a global, project or local replacement table (below) |
 | `hide_if(value, condition)` | Hides a value when it is empty, equals or differs from a value; `join` then drops its separator too |
 | `function_text(page_column)` | The path function text of the page column the object stands in |
-| `upper`, `lower`, `title`, `part`, `left`, `right`, `trim`, `pad_left`, `pad_right`, `repeat`, `length` | Case, parts, spacing and length |
+| `upper`, `lower`, `title`, `part`, `left`, `right`, `trim`, `pad_left`, `pad_right`, `pad_digits`, `repeat`, `length` | Case, parts, spacing and length |
 | `starts_with`, `ends_with`, `contains`, `index_of`, `split`, `count_of` | Searching in a text |
 | `format(value, pattern)` | Numbers, dates and units in a chosen form, such as `0.00` or thousands separators |
 | `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split`, `regex_captures` | Regular expressions (below) |
@@ -356,6 +356,8 @@ Arrangements themselves:
 - Connection point designations and descriptions and the contact image have arrangement entries of their own.
 - Several arrangements with the same settings can be edited together.
 - Arrangements are library items: versioned, shared and updated like symbols. Unused ones can be found and removed.
+- A placed object, a variant's default and a function definition name an arrangement by its library ID, so a rename
+  changes nothing else ([plan 2.8](../roadmap/plans/2-8-property-arrangements.md)).
 
 ## Property catalog
 

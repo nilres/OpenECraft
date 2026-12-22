@@ -96,6 +96,11 @@ impl Pending {
         self.lines.iter().map(|l| l.seq).max().unwrap_or(0)
     }
 
+    /// The lines to replay, by number.
+    pub fn lines(&self) -> &[Line] {
+        &self.lines
+    }
+
     /// The numbers of the lines to replay.
     pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
         self.lines.iter().map(|l| l.seq)

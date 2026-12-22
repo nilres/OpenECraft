@@ -4,7 +4,7 @@ use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::model::*;
 use openecraft_core::sample;
-use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, SET_PROJECT_INFO, UNDO};
+use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, RUN_CODE, SET_PROJECT_INFO, UNDO};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -47,6 +47,13 @@ pub static TOOLS: &[Tool] = &[
         run: open_project,
     },
     Tool {
+        name: "open_shared_project",
+        help: tr_const!("Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the project on the project server")), DISCARD],
+        needs_project: false,
+        run: open_shared_project,
+    },
+    Tool {
         name: "import_project",
         help: tr_const!("Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path"),
         params: &[
@@ -68,7 +75,7 @@ pub static TOOLS: &[Tool] = &[
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
             optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
-            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -92,6 +99,7 @@ pub static TOOLS: &[Tool] = &[
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
     Tool { name: BATCH.name, help: BATCH.help, params: BATCH.params, needs_project: true, run: batch },
+    Tool { name: RUN_CODE.name, help: RUN_CODE.help, params: RUN_CODE.params, needs_project: true, run: run_code },
 ];
 
 fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
@@ -172,7 +180,7 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
     let conv = s.open_as(a.req("path"), if a.flag("upgrade") { Upgrade::Agreed } else { Upgrade::Ask })?;
     let mut out = summary(s)?;
-    out["format"] = json!(conv.from);
+    out["format"] = conv.from.shown();
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }
@@ -182,7 +190,17 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     add_changed(s, &mut out)?;
     add_copy(s, &mut out);
+    // Not asked here: the command that takes the sizes over is named.
+    if !openecraft_core::text_sizes::is_iso(s.project()?) {
+        out["text_heights"] = json!(tr("This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers"));
+    }
     Ok(out)
+}
+
+fn open_shared_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    ensure_unsaved_ok(s, a)?;
+    s.open_shared(a.req("name"))?;
+    summary(s)
 }
 
 /// A project folder that looks like a copy made by hand of another one (`copy_of`, the
@@ -284,8 +302,8 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n.trim())).transpose()?;
+    let mut proposal = interchange::propose_with(prj, &incoming, scheme.as_ref())?;
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
@@ -325,6 +343,10 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.flag("upgrade") {
         s.agree_upgrade();
+    }
+    // Another file than its own is a copy that leaves the project.
+    if a.str("path").is_some_and(|p| s.path.as_deref() != Some(std::path::Path::new(p))) {
+        s.plugins.may_export()?;
     }
     let path = s.save(a.str("path"))?;
     let mut out = json!({ "path": path.display().to_string() });
@@ -368,7 +390,14 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    if a.flag("dry_run") {
+        return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
+    }
     s.run_batch(&batch).map(openecraft_api::output::batch_json)
+}
+
+fn run_code(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.run_code(a.req("code"), a.flag("dry_run"))
 }
 
 #[cfg(test)]

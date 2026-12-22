@@ -62,12 +62,12 @@ fn devices_are_numbered_in_schematic_order_per_structure() {
 #[test]
 fn formats_scope_letters_and_released_pages() {
     let mut prj = project();
-    let col_format = DeviceNumbering { format: "{letter}{page}{column}".into(), ..Default::default() };
+    let col_format = DeviceNumbering { format: "letter & page & column".into(), ..Default::default() };
     let plan = plan_devices(&prj, &col_format);
     assert!(plan.contains(&("-K3".into(), "-K12".into())), "{plan:?}");
     assert!(plan.contains(&("-K1".into(), "-K21".into())), "{plan:?}");
 
-    let nfpa = DeviceNumbering { format: "{page}{column}{letter}".into(), ..Default::default() };
+    let nfpa = DeviceNumbering { format: "page & column & letter".into(), ..Default::default() };
     assert!(plan_devices(&prj, &nfpa).contains(&("-K7".into(), "-14K".into())));
 
     let start = DeviceNumbering { start: 10, step: 5, pages: vec![0], ..Default::default() };

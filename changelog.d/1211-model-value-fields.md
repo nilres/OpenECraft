@@ -1,0 +1,1 @@
+- **Faster saving of property values:** property rows are now written straight to the file when a project is saved, which saves time in projects with many property values. Project files stay byte for byte the same.
