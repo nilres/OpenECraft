@@ -136,7 +136,10 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(tr("Device tag"));
-                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.tag, 120.0));
+                    let mut tag = st.tag.to_string();
+                    if ui.add(openecraft_ui::ui_kit::text_field(ui, &mut tag, 120.0)).changed() {
+                        st.tag.set(tag);
+                    }
                     ui.label(tr("Head (CPU / coupler)"));
                     combo(ui, "plchead", &mut st.device, &heads, 200.0);
                     ui.end_row();
@@ -347,7 +350,7 @@ impl App {
                         ui.label(self.session.prj.plc.bus_name(c.bus));
                         ui.label(self.session.prj.plc.port_text(&c.a));
                         ui.label(self.session.prj.plc.port_text(&c.b));
-                        ui.label(&c.cable);
+                        ui.label(c.cable.as_str());
                         match self.session.prj.cable(&c.cable) {
                             Some(cable) => ui.label(&cable.cable_type),
                             None if c.cable.is_empty() => ui.label(""),
