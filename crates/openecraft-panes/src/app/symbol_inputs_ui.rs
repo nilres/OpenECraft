@@ -58,8 +58,7 @@ const KINDS: [(InputKind, &str); 3] = [(InputKind::Bool, tr_const!("Yes / no")),
 pub fn inputs_list(ui: &mut egui::Ui, u: &UserSymbol) -> Option<Definition> {
     let mut change = None;
     let set = |inputs: Vec<SymbolInput>| Some(Definition { inputs: Some(inputs), ..Default::default() });
-    let title = if u.inputs.is_empty() { tr("Inputs").to_string() } else { tr_fmt!("Inputs ({})", u.inputs.len()) };
-    egui::CollapsingHeader::new(title).id_salt("symbol_inputs").default_open(!u.inputs.is_empty()).show(ui, |ui| {
+    egui::CollapsingHeader::new(tr_fmt!("Inputs ({})", u.inputs.len())).id_salt("symbol_inputs").default_open(!u.inputs.is_empty()).show(ui, |ui| {
         ui.weak(tr("Parameters of the symbol, such as the number of outlets; elements can be there on a condition over them"));
         for (i, input) in u.inputs.iter().enumerate() {
             let id = egui::Id::new(("symbol_input", &u.key, i));
