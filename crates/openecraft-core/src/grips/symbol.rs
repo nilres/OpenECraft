@@ -203,7 +203,7 @@ pub fn turn(prim: &mut Prim, t: &Turning, deg: f32) {
             *angle = (a != 0.0).then_some(a);
         }
         Prim::PropertyBlock(b) => b.angle = normal_angle(b.angle + deg),
-        Prim::Circle { .. } => return,
+        Prim::Circle { .. } | Prim::When { .. } => return,
     }
     *prim = n;
 }
