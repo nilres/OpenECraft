@@ -170,6 +170,7 @@ fn schema(kind: &str, shape: Shape, defs: &Project) -> Value {
         if let Some(members) = record.as_object_mut().and_then(|m| m.entry("properties").or_insert_with(|| json!({})).as_object_mut()) {
             let learnt = members.remove("values").and_then(|v| v.get("additionalProperties").cloned()).unwrap_or_else(|| json!({}));
             shared.insert("values".into(), row_values(defs, learnt));
+            shared.insert("value".into(), any_value());
             members.insert("values".into(), json!({ "$ref": "#/$defs/values" }));
         }
     }
@@ -232,29 +233,49 @@ fn row_values(defs: &Project, other: Value) -> Value {
     json!({ "type": "object", "properties": properties, "patternProperties": patterns, "additionalProperties": other })
 }
 
-/// The value of a definition as a row holds it (`prop_rows`): typed by its data type, or as text
-/// (a text that did not fit the type stays text); its key as title, its name and unit as
-/// description.
+/// A value of a row with the one tag `tag` (`prop_rows::encode`).
+fn tagged(tag: &str, value: Value) -> Value {
+    json!({ "type": "object", "required": [tag], "properties": { tag: value }, "additionalProperties": false })
+}
+
+/// Every form a row holds a value in (`prop_rows::encode`): a row keeps the form it was written
+/// in, whatever its definition says now (a text that did not fit the type, a value of the
+/// definition before its type or its choices changed); a number that is not finite is text.
+fn any_value() -> Value {
+    let number = json!({ "type": ["number", "string"] });
+    let quantity = json!({ "type": "object", "required": ["group", "quantity"], "properties": { "group": { "type": "string" }, "quantity": number }, "additionalProperties": false });
+    let text = json!({ "type": "string" });
+    json!({ "anyOf": [
+        tagged("text", text.clone()),
+        tagged("int", json!({ "type": "integer" })),
+        tagged("real", number),
+        tagged("bool", json!({ "type": "boolean" })),
+        tagged("date", text.clone()),
+        tagged("datetime", text),
+        quantity
+    ] })
+}
+
+/// The value of a definition as a row holds it (`prop_rows`): the form of its data type first (a
+/// choice as `enum`, else text), then any form of a row ([`any_value`]); its key as title, its
+/// name and unit as description.
 fn value_schema(d: &PropDef) -> Value {
-    let one = |tag: &str, value: Value| json!({ "type": "object", "required": [tag], "properties": { tag: value }, "additionalProperties": false });
-    let text = one("text", json!({ "type": "string" }));
+    let text = tagged("text", json!({ "type": "string" }));
     let digits = |pattern: &str| json!({ "type": "string", "pattern": pattern });
-    let typed = match d.ty {
-        DataType::Integer => Some(one("int", json!({ "type": "integer" }))),
-        DataType::Real => Some(one("real", json!({ "type": "number" }))),
-        DataType::Bool => Some(one("bool", json!({ "type": "boolean" }))),
-        DataType::Date => Some(one("date", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))),
-        DataType::DateTime => Some(one("datetime", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$"))),
-        DataType::Quantity => d.unit_group().map(|group| {
+    let expected = match d.ty {
+        DataType::Choice if !d.choices.is_empty() => tagged("text", json!({ "enum": d.choices })),
+        DataType::Integer => tagged("int", json!({ "type": "integer" })),
+        DataType::Real => tagged("real", json!({ "type": "number" })),
+        DataType::Bool => tagged("bool", json!({ "type": "boolean" })),
+        DataType::Date => tagged("date", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")),
+        DataType::DateTime => tagged("datetime", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$")),
+        DataType::Quantity => d.unit_group().map_or(text, |group| {
             json!({ "type": "object", "required": ["group", "quantity"], "properties": { "group": { "const": group.key() }, "quantity": { "type": "number" } }, "additionalProperties": false })
         }),
-        _ => None,
+        _ => text,
     };
-    let mut out = match (d.ty, typed) {
-        (DataType::Choice, _) if !d.choices.is_empty() => one("text", json!({ "enum": d.choices })).as_object().cloned().unwrap_or_default(),
-        (_, Some(typed)) => json!({ "anyOf": [typed, text] }).as_object().cloned().unwrap_or_default(),
-        (_, None) => text.as_object().cloned().unwrap_or_default(),
-    };
+    let mut out = Map::new();
+    out.insert("anyOf".into(), json!([expected, { "$ref": "#/$defs/value" }]));
     let name = if d.display_name.is_empty() { &d.name } else { &d.display_name };
     let mut description = match (d.ty, d.unit_group()) {
         (DataType::Quantity, Some(group)) => format!("{name}: {} in {}, shown in {}", group.key(), group.base().symbol, if d.unit.is_empty() { group.base().symbol } else { &d.unit }),

@@ -131,9 +131,9 @@ fn a_property_of_the_project_is_in_the_schema_of_its_values() {
     let load = &values["properties"][id("user.max_load")];
     assert_eq!(load["title"], "user.max_load");
     assert_eq!(load["anyOf"][0]["properties"]["group"], json!({ "const": "power" }));
-    assert_eq!(load["anyOf"][1]["required"], json!(["text"]), "a text that did not fit the type stays text");
+    assert_eq!(load["anyOf"][1], json!({ "$ref": "#/$defs/value" }), "a text that did not fit the type stays allowed");
     assert!(load["description"].as_str().unwrap().contains("in W, shown in kW"), "{load}");
-    assert_eq!(values["properties"][id("user.rating")]["properties"]["text"], json!({ "enum": ["IP54", "IP65"] }));
+    assert_eq!(values["properties"][id("user.rating")]["anyOf"][0]["properties"]["text"], json!({ "enum": ["IP54", "IP65"] }));
     let slot = format!("^{}\\[[0-9]+\\]$", id("user.slot").replace('.', "\\."));
     assert_eq!(values["patternProperties"][&slot]["anyOf"][0]["properties"]["int"], json!({ "type": "integer" }));
     assert!(values["properties"].get(id("user.slot")).is_none(), "a property with indices has a value per index");
@@ -157,4 +157,58 @@ fn the_editor_settings_give_every_kind_its_files() {
     assert_eq!(of("page"), json!(["/pages/*.json", "/pages/*/*.json", "!/pages/**/*.graphics.json"]));
     assert_eq!(of("data.devices"), json!(["/data/devices.json", "/data/devices/**/*.json", "!/data/devices/order.json"]));
     assert_eq!(of("library.part"), json!(["/library/general/part/*.json", "/library/general/part/*/*.json"]));
+}
+
+#[test]
+fn every_value_takes_any_form_a_row_holds() {
+    use crate::model::prop_rows::encode;
+    use crate::model::prop_value::PropValue;
+    // A row keeps the form it was written in: a property made a choice or a number after it had
+    // values still has them as they were, so the schema of each property allows every form.
+    let prj = Project::default();
+    let rows: Value = serde_json::from_str(&schemas([], &prj).unwrap()["data.property_rows"]).unwrap();
+    let any = json!({ "$ref": "#/$defs/value" });
+    let values = &rows["$defs"]["values"];
+    let all: Vec<&Value> = values["properties"].as_object().unwrap().values().chain(values["patternProperties"].as_object().unwrap().values()).collect();
+    assert!(all.iter().any(|d| d["anyOf"][0]["properties"]["text"].get("enum").is_some()), "a built-in choice");
+    for d in all {
+        assert_eq!(d["anyOf"].as_array().unwrap().last(), Some(&any), "{d}");
+    }
+    let forms = rows["$defs"]["value"]["anyOf"].as_array().unwrap();
+    let kind = |v: &Value| match v {
+        Value::String(_) => "string",
+        Value::Bool(_) => "boolean",
+        Value::Number(n) if n.is_i64() || n.is_u64() => "integer",
+        Value::Number(_) => "number",
+        _ => "other",
+    };
+    let takes = |form: &Value, key: &str, v: &Value| {
+        let types: Vec<&str> = match &form["properties"][key]["type"] {
+            Value::Array(list) => list.iter().filter_map(Value::as_str).collect(),
+            one => one.as_str().into_iter().collect(),
+        };
+        types.contains(&kind(v)) || (kind(v) == "integer" && types.contains(&"number"))
+    };
+    let group = crate::schema::Schema::of(&prj).iter().find_map(|d| d.unit_group()).unwrap();
+    let all_forms = [
+        PropValue::Text("x".into()),
+        PropValue::Int(5),
+        PropValue::Real(2.5),
+        PropValue::Real(f64::INFINITY),
+        PropValue::Bool(true),
+        PropValue::Date("2026-12-22".into()),
+        PropValue::DateTime("2026-12-22T10:00".into()),
+        PropValue::Quantity { si: 1.0, group },
+        PropValue::Quantity { si: f64::NAN, group },
+    ];
+    for v in all_forms {
+        let encoded = encode(&v);
+        let fields = encoded.as_object().unwrap();
+        let keys: BTreeSet<&str> = fields.keys().map(String::as_str).collect();
+        let fits = |form: &&Value| {
+            let required: BTreeSet<&str> = form["required"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+            required == keys && fields.iter().all(|(k, v)| takes(form, k, v))
+        };
+        assert!(forms.iter().any(|form| fits(&form)), "{encoded}");
+    }
 }
