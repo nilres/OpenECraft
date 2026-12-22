@@ -202,8 +202,10 @@ fn every_setting_of_a_placed_property_changes_the_svg_and_the_pdf() {
 
 #[test]
 fn every_setting_of_an_arrangement_entry_changes_the_svg_and_the_pdf() {
-    for target in ["pin_labels", "contact_image"] {
-        for (name, value) in ARRANGED.iter().filter(|(n, _)| !(target == "contact_image" && *n == "angle")) {
+    for kind in ArrangedKind::ALL {
+        let target = kind.key();
+        // The contact image is drawn upright whatever the angle.
+        for (name, value) in ARRANGED.iter().filter(|(n, _)| !(kind == ArrangedKind::ContactImage && *n == "angle")) {
             let value: Value = serde_json::from_str(value).unwrap();
             let set = [("arrange_symbol_text", json!({ "id": 50, "target": target, "settings": { *name: value } }))];
             assert_changes(&format!("{target} {name}"), &[], &set);
