@@ -56,11 +56,7 @@ fn round_trip_into_an_empty_configuration() {
     assert!(plc_hw::problems(&copy).is_empty(), "{:?}", plc_hw::problems(&copy).iter().map(|i| i.message()).collect::<Vec<_>>());
 }
 
-#[test]
-fn foreign_files_with_unknown_hardware() {
-    // Layout of a TIA Portal export: rack as system type, ports as device items,
-    // CAEX 2.15 links with `ID:Interface` references.
-    let text = r#"<CAEXFile FileName="x.aml" SchemaVersion="2.15">
+const TIA_EXPORT: &str = r#"<CAEXFile FileName="x.aml" SchemaVersion="2.15">
  <InstanceHierarchy Name="Project">
   <InternalElement ID="d1" Name="PLC_1">
    <InternalElement ID="r1" Name="Rack_0">
@@ -94,6 +90,12 @@ fn foreign_files_with_unknown_hardware() {
   </InternalElement>
  </InstanceHierarchy>
 </CAEXFile>"#;
+
+#[test]
+fn foreign_files_with_unknown_hardware() {
+    // Layout of a TIA Portal export: rack as system type, ports as device items,
+    // CAEX 2.15 links with `ID:Interface` references.
+    let text = TIA_EXPORT;
     let mut prj = Project::default();
     let res = import(&mut prj, text).unwrap();
     assert_eq!((res.stations, res.modules, res.networks), (1, 1, 1));
@@ -106,6 +108,18 @@ fn foreign_files_with_unknown_hardware() {
     assert_eq!((di.kind, di.inputs, di.input_bytes), (ModuleKind::DigitalInput, 32, 4));
     assert_eq!(plc_hw::find_description(&prj, &st.device).unwrap().ports[0].name, "Port_1");
     assert!(import(&mut prj, "<Root/>").is_err());
+}
+
+/// Roadmap 2.30 PR 4: the stored address areas of a card move with the start byte the file gives.
+#[test]
+fn an_import_moves_the_stored_address_areas_with_the_start_bytes() {
+    let mut prj = Project::default();
+    let mut card = PlcCard::default();
+    card.set_areas(vec![plc_hw::AddressArea::new(true, 0, 32)]);
+    prj.plc_cards.insert("DI 32x24VDC HF_1".into(), card);
+    import(&mut prj, TIA_EXPORT).unwrap();
+    let card = &prj.plc_cards["DI 32x24VDC HF_1"];
+    assert_eq!((card.start_byte, card.areas.clone()), (10, vec![plc_hw::AddressArea::new(true, 10, 32)]));
 }
 
 /// The comments of two analog channels of an EPLAN macro card go out to AutomationML and come back.

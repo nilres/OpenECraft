@@ -274,7 +274,7 @@ fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
     }
     // A click on the output on the page sets it by hand and lights the lamp, the
     // next one lets it go.
-    let c = app.simulation.sim.run().unwrap().circuit();
+    let c = app.simulation.sim.with_run(|r| r.circuit().clone()).unwrap();
     let fault = c.points.iter().position(|p| p.name == "Fault").unwrap();
     let (symbol, pin) = (c.points[fault].symbol, c.points[fault].pin);
     let prj = &app.session.prj;
@@ -395,4 +395,97 @@ fn the_timing_and_plc_panes_draw_without_the_app_and_write_nothing() {
     assert_eq!((Project::clone(&session.prj), session.history.rev), (before, rev));
     session.commit(true);
     assert_eq!(session.history.rev, rev);
+}
+
+mod outside {
+    //! A PLC outside the simulation in the editor, played by a plugin of the test whose PLC answers in 2 s.
+
+    use super::*;
+    use openecraft_api::{Info, Origin, PlcBackend, PlcKind, Plugin, Registry, Text};
+    use openecraft_core::simulation::plc::{Mode, PlcError, PlcLink, PlcProgram, PlcSetup, ScanRequest, StProgram};
+    use openecraft_session::simulator::PlcChoice;
+    use std::sync::Arc;
+    use std::time::{Duration, Instant};
+
+    struct Slow(Option<StProgram>);
+
+    impl PlcLink for Slow {
+        fn modes(&self) -> Vec<Mode> {
+            vec![Mode::Lockstep]
+        }
+
+        fn scan(&mut self, request: &ScanRequest) -> Result<Vec<Value>, PlcError> {
+            std::thread::sleep(Duration::from_secs(2));
+            self.0.as_mut().map_or(Ok(Vec::new()), |p| p.scan(&request.inputs, request.time))
+        }
+    }
+
+    /// A plugin with a slow PLC; with `starts` it is a gateway that starts a program.
+    struct Outside(Option<String>);
+
+    impl Plugin for Outside {
+        fn info(&self) -> Info {
+            Info { id: "outside".into(), name: Text::Owned("Outside".into()), version: "1".into(), description: Text::Owned(String::new()) }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            let open = |setup: &PlcSetup, _: &openecraft_api::Args| -> Result<Box<dyn PlcLink>, PlcError> { Ok(Box::new(Slow(StProgram::compile(&setup.points, &setup.program)?))) };
+            reg.plc_backend(PlcBackend { name: "slow_plc".into(), title: Text::Owned("Slow PLC".into()), params: Vec::new(), kind: PlcKind::Link(Arc::new(open)), starts: self.0.clone() });
+            Ok(())
+        }
+    }
+
+    fn conveyor(starts: Option<&str>) -> (App, egui::Context) {
+        let (mut app, ctx) = opened(openecraft_core::sample::demo_project());
+        app.plugins.add(&Outside(starts.map(str::to_string)), Origin::External("outside".into())).unwrap();
+        app.simulation.sim.plc = PlcChoice { backend: "slow_plc".into(), ..Default::default() };
+        (app, ctx)
+    }
+
+    fn fast<T>(what: &str, f: impl FnOnce() -> T) -> T {
+        let start = Instant::now();
+        let t = f();
+        assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_millis(500)), "{what} waited {:?}", start.elapsed());
+        t
+    }
+
+    #[test]
+    fn a_plc_that_answers_slowly_never_holds_up_the_editor() {
+        let (mut app, ctx) = conveyor(None);
+        fast("start", || app.run(&ctx, Cmd::SimulationRun));
+        assert!(app.simulation.sim.running() && app.simulation.asking.is_none());
+        for _ in 0..5 {
+            fast("a frame", || app.simulation_frame(&ctx));
+            fast("a tick", || app.simulation.sim.tick(0.1));
+        }
+        let (page, start) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag.ends_with("-S3")).map(|s| (i, s.pos))).expect("-S3");
+        fast("a click", || app.simulation_click(&ctx, page, start));
+        fast("play", || app.simulation_play("Part ejected"));
+        assert_eq!(app.simulation.sim.playing().map(|p| p.0), Some("Part ejected".to_string()));
+        fast("a frame while it plays", || app.simulation_frame(&ctx));
+        fast("stop", || app.run(&ctx, Cmd::SimulationRun));
+        assert!(!app.simulation.sim.running());
+    }
+
+    #[test]
+    fn a_gateway_program_starts_only_once_the_user_allowed_it() {
+        let (mut app, ctx) = conveyor(Some("python gateway.py (plugins/outside)"));
+        app.run(&ctx, Cmd::SimulationRun);
+        assert!(!app.simulation.sim.running(), "nothing starts before the user says so");
+        let ask = app.simulation.asking.clone().expect("the user is asked");
+        assert_eq!((ask.starts.as_str(), &ask.then), ("python gateway.py (plugins/outside)", &PlcThen::Start));
+        // What Start in the window does.
+        app.simulation.asking = None;
+        app.simulation.allowed.push(ask.key.clone());
+        app.simulation_start();
+        assert!(app.simulation.sim.running());
+        app.run(&ctx, Cmd::SimulationRun);
+        app.run(&ctx, Cmd::SimulationRun);
+        assert!(app.simulation.sim.running() && app.simulation.asking.is_none(), "asked once");
+        // Kept with the computer, not the project.
+        let stored = StoredPlc { choice: app.simulation.sim.plc.clone(), allowed: app.simulation.allowed.clone() };
+        let back: StoredPlc = serde_json::from_str(&serde_json::to_string(&stored).unwrap()).unwrap();
+        assert_eq!((back.choice.backend.as_str(), back.allowed), ("slow_plc", vec![ask.key]));
+        app.run(&ctx, Cmd::SimulationRun);
+    }
 }

@@ -108,8 +108,8 @@ fn ensure_with(prj: &mut Project, db: &PartsDb, number: &str, seen: &mut Vec<Str
     for c in &part.components {
         ensure_with(prj, db, &c.number, seen);
     }
-    // A variant needs its base to be resolved (roadmap 2.22).
-    if !part.variant_of.is_empty() {
+    // A variant that takes fields from its base needs it (roadmap 2.22).
+    if part.inherits() {
         ensure_with(prj, db, &part.variant_of, seen);
     }
 }
@@ -453,7 +453,7 @@ fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> st
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
-            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain((!p.variant_of.is_empty()).then_some(p.variant_of.as_str()));
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain(p.inherits().then_some(p.variant_of.as_str()));
             for m in named {
                 if used.insert(m.to_string()) {
                     todo.push(m);

@@ -21,8 +21,8 @@ history queries answer on CLI and MCP, and an export carries no history.
   segments and unreadable lines; `ordered` rebuilds the order of all clients; `record_run` keeps the runs of the
   command line per client, day and branch. Tests cover a tampered segment and a git merge of two branches without a
   conflict (`journal_history/tests.rs`). Nothing outside tests called `read`, `ordered` or `check`.
-- **Lines** (`engine::journal::Line`): sequence number, client, session, time (UTC), front end, command and the ops.
-  **No author** yet; the revision lines of the library items (`store::history`, 3.13) carry one.
+- **Lines** (`engine::journal::Line`): sequence number, client, session, time (UTC), front end, author (PR 2), command
+  and the ops. Before PR 2 they had **no author**; the revision lines of the library items (`store::history`, 3.13) carry one.
 - **Undo** is the session log (`engine::Log`); the refusal over another client's later write is `engine::writes::Writers`,
   in memory and cleared on `rebase` (#1131).
 - **Archives** (`ProjectFolder::archive_with`, `backup_archive`) always take `history/`; `archive_copy` and
@@ -31,13 +31,13 @@ history queries answer on CLI and MCP, and an export carries no history.
 
 ## PRs
 
-1. **History queries** (this PR). `journal_history::query` answers the ordered lines filtered by object, client,
+1. **History queries** (merged, #1287). `journal_history::query` answers the ordered lines filtered by object, client,
    session, front end, command and time, latest `limit` of them, with `check`'s findings; the tool
    `project_history` (`openecraft_api::builtin::history::QUERY`, a `FolderTool` as `library_history`) on the
    command line, the MCP server and the editor's MCP endpoint; `check` of a project folder warns of a broken chain.
    *Done when:* the query answers by object, client, front end, command and time on the command line and through the
    editor's host with the same answer, and a tampered segment is named by the answer and by `check`, in tests.
-2. **Author on every line.** `Line` gains `author` (left out when empty, so older lines read and older readers skip
+2. **Author on every line** (this PR). `Line` gains `author` (left out when empty, so older lines read and older readers skip
    it), set from the identity of the editor and `--author` of the command line as the library revision lines are;
    `project_history --author`. *Done when:* a change of the editor and of a run names its author in the history, and
    a segment of the version before reads, in tests.
