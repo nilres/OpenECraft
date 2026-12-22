@@ -959,9 +959,12 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   host publishes (`Host::publish`, on the disk before a guest sees them; `Request::Since`, answered by the
   listener with a wait of up to a second) as changes no undo takes back (`History::rebase`); a refused one, or a
   gap (another epoch, a change of whole fields, more than 4,096 behind), reads the files again after a fold.
-  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder, replays the lines
-  the old host left, numbers its lines after every number it saw (`Journal::go_on_after`) and journals what
-  the old host never confirmed; a run of the command line whose host was killed replays those lines too before
+  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder and makes its
+  project of the files, the lines the old host left and what it heard from it (also the last edit the host
+  folded and the guest never heard of), numbers its lines after every number it saw (`Journal::go_on_after`)
+  and journals what the old host never confirmed and has no line of; a guest that closes after its host went does
+  so before it leaves; while a program holds the folder and does not say where it listens, the guest writes
+  nothing and asks again; a run of the command line whose host was killed replays those lines too before
   it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`), not used yet.
   Limits: only the editor hosts (a long-lived MCP server or command line run joins, never hosts); the guests on
