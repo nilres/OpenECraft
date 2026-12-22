@@ -3099,7 +3099,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Väärä määrä arvoja kohteelle {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
-Yes / no	Kyllä / ei
 Zener diode	Zener-diodi
 a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
 above	ylhäällä
