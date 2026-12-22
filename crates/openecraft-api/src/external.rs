@@ -36,7 +36,7 @@ const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
-    if request["method"] == "event" { longest.min(EVENT_TIMEOUT) } else { longest }
+    if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
 
 /// Sends a request to the plugin and returns its answer.
@@ -106,7 +106,107 @@ enum EventDesc {
         kinds: Vec<String>,
         #[serde(default)]
         objects: Vec<String>,
+        /// Seconds: the events are gathered and sent as one `events` request at most once in this time ([`Outbox`]).
+        #[serde(default)]
+        interval: Option<f64>,
     },
+}
+
+/// The fields of an `event` request, and of an event of an `events` request.
+fn event_value(ev: &crate::ProjectEvent) -> Value {
+    let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
+    json!({ "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })
+}
+
+/// Most events an [`Outbox`] keeps; more become one of `everything`, as the log keeps no more steps.
+const MAX_PENDING: usize = openecraft_core::history::MAX_STEPS;
+
+/// The events of a plugin with an `interval`: gathered and sent in order as one `events` request once
+/// the interval has passed since the first of them. A request that fails is sent again with the next
+/// events; its error is the answer of the next event. Sent at once when the plugin is dropped.
+struct Outbox {
+    transport: Transport,
+    interval: Duration,
+    queue: std::sync::Mutex<Queue>,
+    /// Held while a request is sent, so that requests go one after the other.
+    sending: std::sync::Mutex<()>,
+}
+
+#[derive(Default)]
+struct Queue {
+    events: Vec<crate::ProjectEvent>,
+    /// The last step the plugin was sent; `since` of the next request.
+    since: u64,
+    /// The last step of `events`.
+    upto: u64,
+    /// A send is waiting for the interval.
+    waiting: bool,
+    error: Option<String>,
+}
+
+impl Queue {
+    /// More than [`MAX_PENDING`] events become one of `everything`.
+    fn bound(&mut self) {
+        if self.events.len() > MAX_PENDING {
+            let revision = self.events.last().map_or(0, |e| e.revision);
+            self.events = vec![crate::ProjectEvent { revision, everything: true, ..Default::default() }];
+        }
+    }
+}
+
+impl Outbox {
+    fn new(transport: Transport, interval: Duration) -> Arc<Outbox> {
+        Arc::new(Outbox { transport, interval, queue: Default::default(), sending: Default::default() })
+    }
+
+    fn push(self: &Arc<Self>, ev: &crate::ProjectEvent) -> Result<(), String> {
+        let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+        q.upto = ev.steps.iter().map(|s| s.seq).fold(q.upto, u64::max);
+        q.events.push(ev.clone());
+        q.bound();
+        if !q.waiting {
+            q.waiting = true;
+            let (me, wait) = (Arc::downgrade(self), self.interval);
+            std::thread::spawn(move || {
+                std::thread::sleep(wait);
+                if let Some(me) = me.upgrade() {
+                    me.flush();
+                }
+            });
+        }
+        q.error.take().map_or(Ok(()), Err)
+    }
+
+    /// Sends what is gathered.
+    fn flush(&self) {
+        let _sending = self.sending.lock().unwrap_or_else(|e| e.into_inner());
+        let (events, since, upto) = {
+            let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+            q.waiting = false;
+            (std::mem::take(&mut q.events), q.since, q.upto)
+        };
+        if events.is_empty() {
+            return;
+        }
+        let values: Vec<Value> = events.iter().map(event_value).collect();
+        let sent = ask(&self.transport, json!({ "method": "events", "event": "changed", "since": since, "events": values }));
+        let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+        match sent {
+            Ok(_) => q.since = upto,
+            Err(e) => {
+                let newer = std::mem::replace(&mut q.events, events);
+                q.events.extend(newer);
+                q.bound();
+                q.error = Some(e);
+            }
+        }
+    }
+}
+
+impl Drop for Outbox {
+    fn drop(&mut self) {
+        self.flush();
+    }
 }
 
 #[derive(Deserialize)]
@@ -821,9 +921,9 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, of) = match e {
-                EventDesc::Name(e) => (e, crate::Subscription::default()),
-                EventDesc::Of { event, areas, kinds, objects } => (event, crate::Subscription { areas, kinds, objects }),
+            let (e, of, interval) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default(), None),
+                EventDesc::Of { event, areas, kinds, objects, interval } => (event, crate::Subscription { areas, kinds, objects }, interval),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
@@ -835,10 +935,19 @@ impl Plugin for External {
             }
             let t = self.transport.clone();
             // The ids of what changed, not the project: an event comes with every change.
-            reg.on_change_of(e, of, move |_, ev| {
-                let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
-                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })).map(|_| ())
-            });
+            match interval {
+                Some(secs) => {
+                    let outbox = Outbox::new(t, Duration::from_secs_f64(secs.clamp(1.0, 3600.0)));
+                    reg.on_change_of(e, of, move |_, ev| outbox.push(ev));
+                }
+                None => {
+                    reg.on_change_of(e, of, move |_, ev| {
+                        let mut request = event_value(ev);
+                        request["method"] = "event".into();
+                        ask(&t, request).map(|_| ())
+                    });
+                }
+            }
         }
         for s in desc.symbols {
             reg.symbol(s);

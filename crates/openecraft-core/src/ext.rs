@@ -586,6 +586,8 @@ impl Subscription {
 /// A step of the log behind an event: a transaction done, undone or redone.
 #[derive(Clone, Debug, PartialEq)]
 pub struct EventStep {
+    /// Its number in the log, rising with every step (a cleared log starts again).
+    pub seq: u64,
     pub kind: crate::engine::Kind,
     pub origin: crate::engine::Origin,
     /// The command that made it; empty for a direct edit.

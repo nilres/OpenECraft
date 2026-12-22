@@ -1307,7 +1307,7 @@ fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
     assert_eq!(names(&events), ["pages", "all"]);
     let (_, e) = &events[0];
     assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
-    assert_eq!(e.steps, [crate::EventStep { kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into() }]);
+    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into() }]);
     // Nothing changed since: no event.
     assert!(tell(&h, &prj).is_empty());
     // An enclosure: the layout handler, not the page handler.
