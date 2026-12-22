@@ -472,9 +472,12 @@ fn junction_page(style: crate::model::TeeStyle, dot: bool) -> crate::model::Proj
     prj
 }
 
+/// Centre and radius of a circle.
+type Round = (P, f32);
+
 /// The circles and the filled circles (donuts: a closed polyline of two half circles with a
 /// width) of the first page's DXF, as centre and outer radius.
-fn rounds(prj: &crate::model::Project) -> (Vec<(P, f32)>, Vec<(P, f32)>) {
+fn rounds(prj: &crate::model::Project) -> (Vec<Round>, Vec<Round>) {
     use crate::dxf_geometry::{num, point};
     let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
     let ents = crate::dxf_geometry::parse(&dxf).unwrap().entities;

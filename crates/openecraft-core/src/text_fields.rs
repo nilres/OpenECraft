@@ -803,9 +803,10 @@ pub fn page_fields(prj: &Project, page_i: usize, owners: Option<&BTreeSet<u64>>)
     let page = &prj.pages[page_i];
     let all: BTreeSet<u64> = page.symbols.iter().map(|s| s.id).chain(page.wires.iter().map(|w| w.id)).collect();
     let owners = owners.unwrap_or(&all);
-    let an = crate::analysis::Analysis::build(prj);
-    let cores = render::core_labels_with_index(prj, &an.index, page_i);
-    fields(prj, &an.index, (&an.netlist, &an.open), page_i, owners, &cores)
+    let idx = Index::build(prj);
+    let (netlist, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let cores = render::core_labels_with_index(prj, &idx, page_i);
+    fields(prj, &idx, (&netlist, &open), page_i, owners, &cores)
 }
 
 /// Moves field `key` of the symbol or wire `owner` of page `page_i` by `delta` (mm) from where
