@@ -1,6 +1,6 @@
+# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potențial {}
   (built-in)	  (integrat)
-# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(ca încăperea)
 (choose a part)	(alegeți un articol)
 (choose)	(alegeți)
@@ -162,6 +162,7 @@ Add task area	Adăugare zonă de lucru
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
 Add the missing ones	Adaugă-le pe cele lipsă
 Add to device	Adăugare la dispozitiv
+Add to the device's parts	Adăugare la articolele dispozitivului
 Add to the pre-planning	Adăugare la preplanificare
 Add user	Adăugare utilizator
 Add view	Adaugă vedere
@@ -300,7 +301,6 @@ At the origin	În origine
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	La punctul de alimentare: Ik3 max {} kA, Ik1 min {} kA
 At the top level	La nivelul superior
 Attach an enclosure here	Alătură aici o carcasă
-Author	Autor
 Auto-connect	Conectare automată
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Conectarea automată nu a găsit niciun punct de conexiune liber în fața brațelor sale: desenați firele lipsă până la el, sau plasați-l în linie cu puncte de conexiune libere
 Auto-connect selection	Conectare automată selecție
@@ -428,7 +428,6 @@ Changes the page order; the name stays	Schimbă ordinea paginilor; numele rămâ
 Changes the tag of all functions of this device	Modifică identificatorul tuturor funcțiilor acestui dispozitiv
 Chat with an AI model of your choice that reads the project and changes it with your approval	Discutați cu un model IA ales de dvs. care citește proiectul și îl modifică cu aprobarea dvs.
 Chats	Discuții
-Check	Verificare
 Check ({} errors)	Verificare ({} erori)
 Check again	Verifică din nou
 Check all	Bifare totală
@@ -467,6 +466,7 @@ Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
 Choose pages	Alegere pagini
 Choose the building.	Alegeți clădirea.
+Choose the symbol to draw instead	Alegeți simbolul care se desenează în loc
 Chooses the pages whose structure starts with this	Alege paginile a căror structură începe cu aceasta
 Circle	Cerc
 Circuits of a generic manifold	Circuitele unui distribuitor generic
@@ -611,7 +611,6 @@ Connectors	Conectori
 Connects free connection points of the selected symbols with facing ones	Conectează punctele de conexiune libere ale simbolurilor selectate cu cele aflate față în față
 Connects to the project server and shows its projects, without the project of the last session	Se conectează la serverul de proiecte și îi afișează proiectele, fără proiectul ultimei sesiuni
 Consecutive addresses from the start byte, in schematic order	Adrese consecutive de la octetul de start, în ordinea din schemă
-Contact image	Imaginea contactelor
 Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
 Contact image placed by hand	Imaginea contactelor plasată manual
 Contacts with connection points	Contacte cu puncte de conexiune
@@ -783,7 +782,6 @@ Deselect	Deselectare
 Designation side	Latura denumirii
 Designations separated by blanks; empty: those of the symbol	Denumiri separate prin spații; gol: cele ale simbolului
 Destination: each end shows the connection point at the other end	Destinație: fiecare capăt afișează punctul de conexiune de la celălalt capăt
-Device box	Casetă de dispozitiv
 Device description (GSDML, ESI)	Descriere de dispozitiv (GSDML, ESI)
 Device descriptions	Descrieri de dispozitiv
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Descrieri de dispozitiv pentru dispozitive PROFINET (GSDML) și EtherCAT (ESI)
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Schimb 
 Explain the selected items and how they are connected.	Explică elementele selectate și cum sunt conectate.
 Explain this message of the project check and how to fix it: {}	Explică acest mesaj al verificării proiectului și cum se remediază: {}
 Explain this message of the project check on page {} and how to fix it: {}	Explică acest mesaj al verificării proiectului de pe pagina {} și cum se remediază: {}
-Export	Export
 Export AutomationML…	Export AutomationML…
 Export CSV	Export CSV
 Export CSV…	Export CSV…
@@ -1065,7 +1062,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (C
 Fill	Completare
 Filled	Umplut
 Filled arrow	Săgeată plină
-Filter connections…	Filtrare conexiuni…
 Filter…	Filtru…
 Find	Căutare
 Find a command	Căutare comandă
@@ -1159,7 +1155,6 @@ Further project settings	Alte setări ale proiectului
 Gap	Distanță
 Gap between devices	Distanță între dispozitive
 Gather windows	Adună ferestrele
-Generate	Generare
 Generate all	Generare toate
 Generate pages	Generare pagini
 Generate pages from page macros by options and rules	Generare pagini din macro-uri de pagină după opțiuni și reguli
@@ -1432,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	Placă KiCad 
 KiCad import failed: {}	Importul KiCad nu a reușit: {}
 KiCad netlist	Listă de conexiuni KiCad
 LM Studio (on this computer)	LM Studio (pe acest computer)
-Label	Etichetă
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
 Labeling scheme	Schemă de marcare
@@ -1536,7 +1530,6 @@ Logo on the cover page	Sigla pe copertă
 Longer values are drawn smaller (0 = no limit)	Valorile mai lungi se desenează mai mic (0 = fără limită)
 Looking for updates…	Se caută actualizări…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Caută o versiune nouă OpenECraft pe GitHub; Setări › Actualizări decide dacă se instalează în fundal
-Loop	Buclă
 Lower edge	Margine inferioară
 Lowered	Coborâtă
 Lowest fault current	Cel mai mic curent de defect
@@ -1595,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Măsuri împotriva de
 Median illuminance outside	Mediana iluminării exterioare
 Merge a symbol library file	Combinare cu un fișier de bibliotecă de simboluri
 Merged with the parts already known: {}	Combinate cu articolele deja cunoscute: {}
-Message	Mesaj
-Messages	Mesaje
 Messages ({})	Mesaje ({})
 Messages of this session	Mesajele acestei sesiuni
 Middle	Mijloc
@@ -1870,7 +1861,6 @@ Number within the section if the target is in the same section	Număr în secți
 Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
 Numeric	Numeric
-Object	Obiect
 Observer	Observator
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Din diametrul exterior; țevile se curbează cu coturi de un diametru și jumătate
@@ -1967,7 +1957,7 @@ Opens	Deschidere
 Opens its properties (in the 3D view: turns the view to it)	Deschide proprietățile sale (în vederea 3D: rotește vederea spre el)
 Opens the downloaded disk image: drag OpenECraft into Applications	Deschide imaginea de disc descărcată: trageți OpenECraft în Aplicații
 Opens the page of the release	Deschide pagina versiunii
-Opens the pages for printing in the browser with its print dialog	Deschide paginile pentru tipărire în browser, cu dialogul de tipărire al acestuia
+Opens the print dialog of the system with the pages; in the browser, the browser's	Deschide dialogul de tipărire al sistemului cu paginile; în browser, pe cel al browserului
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Deschide fișierul de proiect al altui program, cum ar fi Elektroplanung (.epr), ca proiect nou
 Open…	Deschidere…
 Operate	Acționare
@@ -1992,7 +1982,6 @@ Outer walls	Pereți exteriori
 Outgoing point	Punct de ieșire
 Outlets	Prize
 Outlets, switches, heating	Prize, întrerupătoare, încălzire
-Outline	Contur
 Outlines	Contururi
 Output bytes	Octeți de ieșire
 Output failed: {}	Transmiterea nu a reușit: {}
@@ -2104,6 +2093,7 @@ Picture of	Imaginea din
 Pie of a circle: centre, start point and end point	Sector de cerc: centru, punct de început și punct de sfârșit
 Pin to the top of the list	Fixare în partea de sus a listei
 Pin-out	Configurația pinilor
+Pinned at the project's revision	Fixat la revizia proiectului
 Pipe run	Traseu de conducte
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Traseu de conducte pe un perete, tavan sau pardoseala încăperii, de-a lungul căruia se pozează furtunuri, tuburi și conducte: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Pipe run {} mm – double-click or Enter to finish	Traseu de conducte {} mm – dublu clic sau Enter pentru a termina
@@ -2206,7 +2196,6 @@ Print all pages…	Tipărire toate paginile…
 Print current page…	Tipărire pagina curentă…
 Printed	Tipărit
 Printing and export	Imprimare și export
-Printing failed: {}	Tipărirea nu a reușit: {}
 Priority	Prioritate
 Production	Producție
 Production wire list and bill of materials	Listă de conductoare pentru producție și listă de materiale
@@ -2307,7 +2296,6 @@ Region	Regiune
 Rejected and closed ones too	Și cele respinse și închise
 Relative column width	Lățime relativă a coloanei
 Relative to the project folder where the file lies in it or beside it	Relativ la folderul proiectului când fișierul se află în el sau lângă el
-Release	Aprobare
 Release all	Eliberare toate
 Release page	Pagina versiunii
 Release route	Eliberare traseu
@@ -2373,8 +2361,10 @@ Reopen last project	Redeschide ultimul proiect
 Repair {} findings	Reparare {} constatări
 Replace	Înlocuire
 Replace all	Înlocuire totală
+Replace part…	Înlocuire articol…
 Replace text	Înlocuire text
 Replace with	Înlocuire cu
+Replace {}	Înlocuire {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Înlocuit cu versiunea de pe serverul de proiecte: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Replaced when the configurator generates again; switch off to keep the page	Se înlocuiește când configuratorul generează din nou; dezactivați pentru a păstra pagina
 Replaced while you held no lock	Înlocuit în timp ce nu dețineați nicio blocare
@@ -2601,6 +2591,7 @@ Select a file to import it	Selectați un fișier pentru a-l importa
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selectați o definiție de funcție. Definițiile proiectului (îngroșat) pot fi modificate și sunt păstrate în bibliotecile de proprietăți.
 Select a macro.	Selectați un macro.
 Select a part. Double click adds it to the device.	Selectați un articol. Dublu clic îl adaugă la dispozitiv.
+Select a part. Double click puts it in place of {}.	Selectați un articol. Dublu clic îl pune în locul lui {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selectați o schemă de plasare. O schemă plasează proprietăți lângă simboluri; simbolurile care o folosesc sunt actualizate când se modifică.
 Select a project in the list	Selectați un proiect din listă
 Select a report block.	Selectați un bloc de raport.
@@ -3088,6 +3079,7 @@ The project has no reference drawings	Proiectul nu are desene de referință
 The project has no rooms	Proiectul nu are încăperi
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proiectul este analizat și verificat în fundal; până la final, rezultatele afișate sunt ale unei stări anterioare. După ce pagini, dispozitive sau fire au fost adăugate sau șterse, vederile care au nevoie de analiză rămân goale până când aceasta se termină.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proiectul este verificat într-un worker lângă pagină; până la final, rezultatele afișate sunt ale unei stări anterioare. După adăugarea sau ștergerea de pagini, dispozitive sau fire, mesajele care indică un loc sunt ascunse până când proiectul este verificat din nou.
+The project keeps its revision of this item: unpin it to take the source's	Proiectul își păstrează revizia acestui element: anulați fixarea pentru a prelua revizia sursei
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Proiectul ultimei sesiuni nu a putut fi citit din sistemul de fișiere al browserului. Rămâne acolo și reapare la următoarea pornire care îl poate citi; descărcați ce desenați până atunci.
 The project of the last session is now kept in the browser's file system.	Proiectul ultimei sesiuni este acum păstrat în sistemul de fișiere al browserului.
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
@@ -3737,6 +3729,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} din {} conductoare
 {} of {} wires assigned to cores of {}	{} din {} conductoare atribuite firelor lui {}
 {} of {} wires numbered	{} din {} conductoare numerotate
+{} on generated pages were left as they are	{} de pe pagini generate au fost lăsate neschimbate
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} options switched	{} opțiuni comutate

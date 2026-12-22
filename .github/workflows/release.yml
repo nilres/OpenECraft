@@ -56,6 +56,22 @@ jobs:
           mkdir release-files
           cp artifacts/openecraft-windows-installer/* artifacts/openecraft-linux-packages/* \
             artifacts/openecraft-flatpak/* artifacts/openecraft-snap/* artifacts/openecraft-macos-dmg/* release-files/
+          # The disk image and the AppImage once more under the names launchers of other
+          # projects look for (<name>-<version>-<os>-<arch>.<ext>, ArtCraft Launcher). The
+          # AppImage keeps a single .zsync: its update information finds the file by the
+          # pattern OpenECraft-*-x86_64.AppImage.zsync, which a second one would match too.
+          cp "release-files/OpenECraft-$version-macos.dmg" "release-files/OpenECraft-$version-macos-universal.dmg"
+          for image in release-files/OpenECraft-"$version"-*.AppImage; do
+            case "$image" in *-linux-*) continue ;; esac
+            arch="${image##*-}"
+            cp "$image" "release-files/OpenECraft-$version-linux-${arch%.AppImage}.AppImage"
+          done
+          # The files the editor updates itself from (openecraft_client::update::Package)
+          # and the ones ArtCraft Launcher installs.
+          for file in setup.exe x86_64.AppImage x86_64.AppImage.zsync macos.dmg \
+            windows-x64-portable.zip linux-x86_64.AppImage linux-x86_64.tar.gz macos-universal.dmg; do
+            [ -f "release-files/OpenECraft-$version-$file" ] || { echo "::error::no OpenECraft-$version-$file"; exit 1; }
+          done
           (cd artifacts/openecraft-web && zip -qr "$GITHUB_WORKSPACE/release-files/OpenECraft-$version-web.zip" .)
           (cd artifacts/openecraft-parts-manager-web && zip -qr "$GITHUB_WORKSPACE/release-files/OpenECraft-Parts-Manager-$version-web.zip" .)
           # The entry of the MCP Registry, published by mcp-registry.yml with the release.

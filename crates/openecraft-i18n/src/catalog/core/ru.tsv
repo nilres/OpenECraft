@@ -38,9 +38,12 @@ A let line is a variable, not an element	Строка let — это перем�
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A level, a sort and an input of a view need a format	Уровню, сортировке и полю ввода представления нужен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Предел оценки блескости лежит между 10 и 40; 0 берёт значение назначения
+A list of devices outside the pages shows a tag other than the name of its device	Список устройств вне страниц показывает обозначение, отличное от имени своего устройства
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A page named {} already exists	Лист с именем {} уже существует
+A page needs a name	Странице нужно имя
 A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Вспомогательное средство проектирования, а не проверка по стандарту: поддерживаемая освещённость помещения по светораспределениям его светильников и свету, отражаемому его поверхностями и мебелью, без дневного света
@@ -72,7 +75,7 @@ A value expected instead of {}	Вместо {} ожидается значени
 A variable needs a name	Переменной нужно имя
 A view cannot list this kind of object yet	Представление пока не может показывать объекты этого вида
 A whole number expected instead of {}	Вместо {} ожидается целое число
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения или определение кабеля показывает обозначение, отличное от имени своего кабеля
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения, определение кабеля, шинное соединение или полевой кабель показывает обозначение, отличное от имени своего кабеля
 A0 landscape	A0 альбомная
 A1 landscape	A1 альбомная
 A2 landscape	A2 альбомная
@@ -102,10 +105,6 @@ Alarm limit H	Аварийный предел H
 Alarm limit HH	Аварийный предел HH
 Alarm limit L	Аварийный предел L
 Alarm limit LL	Аварийный предел LL
-Align bottom	Выровнять по нижнему краю
-Align left	Выровнять по левому краю
-Align right	Выровнять по правому краю
-Align top	Выровнять по верхнему краю
 All aspects (with product)	Все аспекты (с изделием)
 All devices of page {} are in the schematic already	Все устройства листа {} уже есть на схеме
 All symbols of the library instead of those the project uses	Все символы библиотеки вместо тех, что используются в проекте
@@ -274,8 +273,6 @@ Capacitor, polarized	Конденсатор, полярный
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
-Centre horizontally	Центрировать по горизонтали
-Centre vertically	Центрировать по вертикали
 Centrifugal pump	Центробежный насос
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Изменено в папке проекта другой программой, а также в открытом проекте: {}{}. Сохраните проект под другим именем или откройте его заново и повторите изменения
 Changed since mounted	Изменено после монтажа
@@ -509,6 +506,7 @@ Description of the page's location (structure management)	Описание ме�
 Designer	Разработчик
 Desk	Стол
 Device connection box	Соединительная коробка для подключения прибора
+Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
 Device connection diagram	Схема подключения устройств
 Device data of {} without symbol or panel item	Данные устройства {} без символа или элемента компоновки
 Device description file	Файл описания устройства
@@ -521,6 +519,7 @@ Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
 Device tag {} must not contain blanks or the separators ; | , :	Обозначение {} не должно содержать пробелы и разделители ; | , :
+Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
@@ -608,7 +607,9 @@ Earth electrode	Заземлитель
 Earth rod	Вертикальный заземлитель
 East-west on a flat roof	Восток-запад на плоской крыше
 Edit pages	Редактирование листов
+Edit parts	Редактирование изделий
 Edit project data	Редактирование данных проекта
+Edit the library	Редактирование библиотеки
 Efficiency	КПД
 Efficiency class	Класс энергоэффективности
 Electrical data	Электрические характеристики
@@ -776,6 +777,8 @@ Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
+Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
 Function of the page	Функциональное назначение листа
 Function text shown	Отображаемый текст функции
 Function, installation site and location	Функциональное назначение, объект установки и место установки
@@ -1003,12 +1006,20 @@ Isolating and switching devices in the right places	Устройства отк�
 It holds data of a newer version of OpenECraft: open the project again	Он содержит данные более новой версии OpenECraft: откройте проект снова
 Item	Элемент
 Item ID	ID позиции
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер элемента {} имеет {} сегментов, схема нумерации его вида имеет {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер элемента {} определения функции {} не соответствует схеме нумерации определений функций
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер элемента {} определения функции {} указывает {} точек подключения, у определения их {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер элемента {} символа {} не соответствует схеме нумерации символов
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
+Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items	Элементы
 Items from standards further down the list	Элементы из стандартов ниже по списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
 Junction box	Распределительная коробка
+Junction box with terminals	Распределительная коробка с клеммами
+Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Keep a backup of a project file when it is saved	Сохранять резервную копию файла проекта при сохранении
 Keep free	Оставить свободным
 Kelvin	Кельвин
@@ -1073,6 +1084,7 @@ Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
 List of values	Список значений
+Lists of devices outside the pages bound to the device of their tag	Списки устройств вне страниц привязаны к устройству своего обозначения
 Literal braces	Фигурные скобки (буквально)
 Litre per minute	Литр в минуту
 Litre per second	Литр в секунду
@@ -1280,6 +1292,7 @@ Names section {}, which the files do not have	Ссылается на разде
 Names snapshot {}, which the files do not have	Ссылается на снимок {}, которого нет в файлах
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
+Needs the right {}	Требуется право {}
 Net {}	Цепь {}
 Nets	Цепи
 Network (m)	Сеть (м)
@@ -1291,8 +1304,6 @@ Nibbling	Высечка
 No blind is \"{}\": {}	Жалюзи не бывает \"{}\": {}
 No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection between {} and {}	Нет соединения между {} и {}
-No connection {}	Нет соединения {}
-No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
@@ -1356,6 +1367,7 @@ Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
 Not redone: {} changed {} since the undo	Не повторено: {} изменил {} после отмены
+Not undone: the project no longer holds what this step left	Не отменено: проект больше не содержит того, что оставил этот шаг
 Not undone: {} changed {} since this step	Не отменено: {} изменил {} после этого шага
 Nothing required	Ничего не требуется
 Number of NC contacts	Число размыкающих контактов
@@ -1398,6 +1410,7 @@ Only {}	Только {}
 Open	Открытые
 Open area	Открытая зона
 Open connection point {} ({})	Неподключённая точка подключения {} ({})
+Open connection points of terminals on a jumper	Неподключённые точки клемм на перемычке
 OpenDocument file	Файл OpenDocument
 Operating hours	Наработка в часах
 Operating range of the coil	Рабочий диапазон катушки
@@ -2075,6 +2088,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Идентификатор структуры {} содержит знак {} аспекта листа: обозначения листов с ним неоднозначны
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Идентификатор структуры {} не должен содержать зарезервированный знак {}
 Structure identifiers	Идентификаторы структуры
 Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2129,6 +2143,7 @@ Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
+Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
 Tabloid landscape	Tabloid альбомная
@@ -2536,7 +2551,7 @@ Wire number {} is used for {} different potentials	Номер провода {} 
 Wire refers to unknown connection class {}	Соединение ссылается на неизвестный класс соединения {}
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wires at connection points	Провода в точках подключения
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Провода, символы кабелей, определения соединений и определения кабелей привязаны к кабелю своего обозначения
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов
 Wiring machine job list (CSV)	Список заданий для автомата обработки проводов (CSV)
@@ -2705,6 +2720,7 @@ yellow	жёлтый
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
+{} has no part {}	У {} нет изделия {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
@@ -2750,6 +2766,7 @@ yellow	жёлтый
 {} is not on the same level as {}	{} находится не на том же уровне, что {}
 {} is not placed in the plant layout	{} не размещён на плане установки
 {} is on page {}, which is released: renaming it would change the page	{} находится на листе {}, который выпущен: переименование изменило бы лист
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закреплён на ревизии проекта: сначала открепите его (pin_library_revision с unpin)
 {} is placed at the missing node {}	{} размещён в отсутствующем узле {}
 {} is planned twice ({} and {})	{} запланировано дважды ({} и {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективен по отношению к {} только до {} A (ток короткого замыкания {} A)

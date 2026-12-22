@@ -34,10 +34,11 @@ data, command `set_plan_symbol`, list `plan_symbols`), or the one of its kind.
 ## Symbol editor and libraries
 
 Besides the IEC symbols there are NFPA / JIC
-symbols (30: coils, timer coils, contacts, timed and overload contacts, main
-contacts, push buttons, emergency stop, selector, foot, limit, float, pressure,
-temperature, flow and proximity switches, breakers, disconnects, fuses, pilot lights,
-horns, solenoids, control transformers, motors), fluid power symbols (ISO 1219: pumps, compressor, hydraulic motor, single and
+symbols (40: coils, timer coils, contacts, timed closing and opening contacts, overload
+contacts, main contacts, push buttons, emergency stop, selector, foot, limit, float,
+pressure, temperature, flow and proximity switches as NO and NC, breakers, disconnects,
+fuses, pilot lights, horns, solenoids, control transformers, motors, resistors with the
+zigzag and capacitors with the curved plate), fluid power symbols (ISO 1219: pumps, compressor, hydraulic motor, single and
 double acting cylinders, 3/2, 4/2 and 5/2 valves, non-return, relief, ball and flow
 control valves, pressure regulator, service unit, filter, accumulator, cooler,
 gauge, tank, silencer), single-line / overview symbols (cross references to the device, not part of
@@ -53,12 +54,40 @@ IEC terminals in strips, numbering and reports. Own symbols are drawn in the sym
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+
+The project's list of standards decides how the shipped symbols are drawn (command
+`set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every
+terminal is drawn square, with `nfpa` the coils, contacts, push buttons, switches,
+breakers, fuses, lamps, valves, resistors and capacitors take their NFPA drawings. The placed symbols stay as
+they are, and their connection points do not move. A symbol the list does not draw is
+drawn as IEC draws it, and the check *Items from standards further down the list* names
+it; `pin_library_item --kind symbol` keeps one symbol in another standard. GB, GOST and
+JIS draw like IEC; their device letters are the letter-code schemes GB/T 7159, GOST 2.710
+and JIS C 0401. The Insert center no longer offers the old keys of the national sets and
+of the NFPA symbols with an IEC twin (`gb_coil_km`, `ch_term`, `nfpa_no`): pages that
+place them draw as before, and `adopt_standard_keys` rewrites them to the IEC keys and
+puts their standard first, as long as the project uses one set only and nothing would be
+drawn otherwise.
+
+**US conventions** are off in a new project, which is metric. *File › New › New project
+from template* has the option *US: inches, NFPA symbols and ladder rungs* (command
+`adopt_us_conventions`): lengths, coordinates and new dimensions are given in inches
+(project property *Units of measurement*), the NFPA symbols come before the other
+standards and the pages without a frame of their own take the frame *Tabloid ladder
+(NFPA)* (11 x 17 in). Its rows are rungs numbered after the page, down the left ladder
+and then the right one: page 20 has the rungs 2001 to 2030 and 2031 to 2060, and cross
+references and device numbers by position name the rung. In the plot frame editor,
+*Ladder rungs* turns any frame into one, with the first rung (0 or 1) and whether the
+numbers start with the page.
+
 **Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
 the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
 A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the
 symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor
 (`copy_symbol_to_project`); they keep the function definition of the built-in symbol, so that checks, reports and
-the simulation treat them as before.
+the simulation treat them as before. For all placements at once, the symbol editor lists the built-in symbols the
+pages use: **Copy into project and edit all N placements** draws every one of them with one copy, one undo step
+(`copy_symbol_for_all`); placements on released pages and on pages another user holds stay as they are.
 **From image…** makes a symbol of a picture (PNG, JPEG) or an SVG drawing, named after
 the file: a picture becomes an image 40 mm wide at its aspect ratio, an SVG drawing its
 lines, shapes and texts; the top left corner is the insertion point, and the connection
@@ -101,6 +130,10 @@ symbol does not have leave their wires open; a function definition that does not
 the new symbol is cleared. Potentials, interruption points, junctions and graphics are
 only exchanged with symbols of their own kind, since their designation names the net;
 device boxes and symbols whose own library symbol is missing are not exchanged.
+**Replace all N symbols of this type** in that picker replaces every placement of
+that symbol type in the project instead (a scale factor is passed over), each
+keeping its scale, in one undo step (`replace_symbol_for_all`); placements on released pages and on pages
+locked by other users stay as they are.
 **Place in another representation** (right-click menu of a selected symbol of a device, or
 the ribbon beside **Replace symbol…**) draws its function once more: the next click on a
 page places the single-line symbol of a multi-line one (or the other way round), on an
@@ -115,3 +148,42 @@ buttons to move or delete it; **Add property** adds a property as a new part, an
 **Add** offers texts, functions, conditions, a **Separator text** (in a join) and
 variables. Errors and the estimated steps show as it changes; one save is one undo
 step.
+
+## Contributing a symbol
+
+The shipped symbols are library files in the source code, one JSON file per symbol in the folder of its standard:
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa`, `ch` or `general`). At run time they are read only; a
+project changes a copy of them. A new shipped symbol is one such file, its item number and the translations of its
+name; it needs no Rust change:
+
+1. Draw the symbol in the symbol editor of a project and check it there (connection points on the grid, function,
+   identifying letter).
+2. **Export as shipped symbol…** under its properties: choose the standard, the key (default: the key without
+   `user:`), the category of the Insert center and, for a device, the function template (default: that of the
+   built-in symbol it copies), then **Export…**. The file is the one a project folder writes for the symbol under that
+   key, without its library and sort key.
+3. Put the file into the folder of its standard. The order file `symbol.order.json` beside it may stay as it is: a
+   symbol it does not list comes after the listed ones.
+4. `cargo run -p openecraft-model --example number_items` gives the symbol its frozen item number, a line appended to
+   `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Add the name of the symbol with its German, French and Spanish translation to a catalog file
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) and run `cargo run -p openecraft-i18n --example tidy`.
+6. Open a pull request with these changes; `cargo test` checks the file (canonical, named by its key, in the folder
+   of its standard), its number and its name.
+
+The command line does the same:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
+```
+
+A key a shipped symbol has in other standards gives another drawing of it in the chosen standard, as the square Swiss
+terminals of `ch` are: it keeps the connection points of the key (the same designations in the same places), its
+function template and its class, so that a project that changes its standard keeps its wires, and it keeps the item
+number of the key. Refused are a key the chosen standard draws already, in `general` a key another standard draws
+(General holds the symbols no other standard draws), an old key of a national set or of NFPA, a symbol with problems
+the editor shows, the category *User symbols* and a device symbol without a function template.
+
+The files are the only source of the shipped symbols: a shipped symbol is changed in its file, and its name is
+checked against the catalog and the fonts from there. The old keys of the national sets and of NFPA (`gb_coil_km`,
+`ch_term`, `nfpa_no`) are listed in `symbol.aliases.json` beside the folder of the standard whose drawing they name.

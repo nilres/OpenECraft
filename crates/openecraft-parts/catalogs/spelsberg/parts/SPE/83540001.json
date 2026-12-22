@@ -1,0 +1,48 @@
+{
+  "id": "22f3df76746c7464d9c439373129bc40",
+  "name": "SPE.83540001",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SPE.83540001",
+  "item": {
+    "number": "SPE.83540001",
+    "type_number": "Abox 350-L",
+    "order_number": "83540001",
+    "manufacturer": "Spelsberg",
+    "supplier": "",
+    "description": "Junction box Abox 350-L, surface-mounted, IP66, 252 x 252 x 120 mm, with self-sealing soft membranes, empty, grey",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Junction box",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 2300 mm\nProtection: IP66\nNominal cross-section: 35 mm²\nInside: 236 x 236 x 99 mm\nCable entries: soft membranes\nMaterial: Polystyrene, grey\nJunction box enclosure: yes",
+    "certificates": "",
+    "datasheet": "",
+    "width": 252,
+    "height": 252,
+    "depth": 120,
+    "weight": 0.65,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

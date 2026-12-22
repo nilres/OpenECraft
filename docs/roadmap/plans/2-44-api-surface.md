@@ -63,6 +63,8 @@ Out of scope: the before-removal check and operation kinds of plugins (2.47), co
 | **5. Stored scripts** | M | Library kind `script` (`scripts/`), parameters and steps, validation, `script.<key>` commands of a project plugin, one batch and undo step, dry run, rights of the caller | A saved script is listed by the command line and MCP and in the ribbon, runs as one undo step, and an invalid one is refused on save naming the step |
 | **6. Script triggers** | S | A script's `on` subscription; the host runs it after a matching commit through PR 4 | The roadmap test: a script in the project reacts to an event and runs the same from the editor, the command line and MCP |
 
+PR 1 is merged (#1176), PR 2 too (#1225). PR 3 puts `interval` on an `events` entry (1 to 3,600 s): a timer thread per plugin sends the gathered events as one `events` request; a failed request keeps them for the next with the same `since`; more than `MAX_STEPS` waiting become one event of `everything`; a dropped plugin sends what it gathered. PR 2 checks the names of `kinds` and `objects` of an external plugin; it has no cap on the object lists: a batch lists all of its ids.
+
 ## Order
 
 1, then 2 and 5 in parallel, then 3 and 4, then 6. PR 1 is small and changes no stored data. PR 5 adds a library kind and a storage layout number; it needs no events. PR 6 needs 4 and 5.

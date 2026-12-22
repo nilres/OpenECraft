@@ -20,7 +20,7 @@ fn the_scene_has_walls_door_plate_and_items() {
     assert!(standing > 20.0, "{standing}");
     // The fronts of the door devices stand out of the door as far as their parts say.
     let front = |name: &str| {
-        e.items.iter().filter(|i| i.face == crate::panel::Face::Door && i.tag == name).filter_map(|i| crate::panel::part_by_number(&prj, &i.part)).filter_map(|p| crate::panel::tech_number(p, "Outside")).fold(0.0, f32::max)
+        e.items.iter().filter(|i| i.face == crate::panel::Face::Door && i.tag == name).filter_map(|i| crate::panel::part_by_number(&prj, &i.part)).filter_map(|p| crate::panel::tech_number(&p, "Outside")).fold(0.0, f32::max)
     };
     for x in solids {
         let m = if x.name == "Accessory" { standing } else { 0.0 } + 0.01;

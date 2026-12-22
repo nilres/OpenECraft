@@ -72,12 +72,12 @@ fn a_function_names_its_parts_with_their_counts() {
 #[test]
 fn a_device_gets_each_part_once_and_the_data_of_a_catalog_part() {
     let known = crate::parts::catalog()[0].number.clone();
-    let named = |number: &str, count| PartRef { number: number.into(), count, total: false };
+    let named = |number: &str, count| PartRef { number: number.into(), count, total: false, ..Default::default() };
     let mut project = Project::default();
     // Two functions of the device name the same part: its count is not added up.
     add_parts(&mut project, "-K1", &[named("ACME.A-1", 2), named(&known, 1)]);
     add_parts(&mut project, "-K1", &[named("ACME.A-1", 3)]);
-    assert_eq!(project.devices["-K1"].parts, [named("ACME.A-1", 2), named(&known, 1)]);
+    assert_eq!(PartRef::materials(&project.devices["-K1"].parts), PartRef::materials(&[named("ACME.A-1", 2), named(&known, 1)]));
     // A part the export names without a record comes from the built-in catalog.
     assert!(project.parts.iter().any(|p| p.number == known));
     assert!(!project.parts.iter().any(|p| p.number == "ACME.A-1"));

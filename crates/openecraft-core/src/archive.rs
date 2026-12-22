@@ -32,8 +32,11 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// whole project at release (folder layout 18), whose pages version 12 would read without their
 /// property rows; 14 the
 /// revisions keeping the whole project, the baselines gone (folder layout 19, #1178), which
-/// version 13 would read without their projects and checkpoints.
-pub const ARCHIVE_VERSION: u32 = 14;
+/// version 13 would read without their projects and checkpoints; 15 those of the import schemes and
+/// export profiles (folder layout 20), which version 14 would read without them; 16 the numbering schemes of the
+/// revision index (folder layout 22), which version 15 would read without them; 17 the segment definitions
+/// (folder layout 24), which version 16 would read without them.
+pub const ARCHIVE_VERSION: u32 = 17;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -226,7 +229,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    let mut prj = Project::from_json(text)?;
+    let prj = Project::from_json(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
@@ -237,8 +240,9 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
         }
     }
     if from < 4 {
-        // Format 4 keeps the values of custom and unit properties as property rows.
-        let moved = prj.move_values_to_rows();
+        // Format 4 keeps the values of custom properties as property rows (moved by `normalize`, with
+        // the built-in ones of format 11); a file before it has none.
+        let moved = prj.property_rows.count(|p| !p.is_builtin());
         if moved > 0 {
             steps.push(tr_fmt!("{} custom property values moved to property rows", moved));
         }

@@ -160,3 +160,13 @@ fn the_luminaires_to_choose_from_are_those_for_the_ceiling_that_shine() {
         assert!(field(&prj, ri, number, None, false).is_ok(), "{number}");
     }
 }
+
+#[test]
+fn a_luminaire_variant_is_chosen_by_what_it_takes_from_its_base() {
+    let (mut prj, ri) = office();
+    prj.parts.push(crate::parts::Part { number: "X.VAR".into(), variant_of: CEILING.into(), ..Default::default() });
+    let list = parts(&prj);
+    let var = list.iter().find(|p| p.0 == "X.VAR").expect("the variant of a ceiling luminaire");
+    assert!(var.1.contains("2000 lm"), "{}", var.1);
+    assert!(field(&prj, ri, "X.VAR", None, false).is_ok());
+}

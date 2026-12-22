@@ -69,8 +69,9 @@ fn macro_boxes_are_updated_from_a_library_file() {
     changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "NEW".into(), size: 3.0, ..Default::default() });
     let lib = dir.join("macros.json");
     std::fs::write(&lib, serde_json::to_string(&MacroLibrary { macros: vec![changed] }).unwrap()).unwrap();
-    let r = run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap() })).unwrap();
-    assert_eq!(r["updated"], 1);
+    assert!(run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "Two" })).is_err());
+    let r = run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "One" })).unwrap();
+    assert_eq!((r["updated"].clone(), r["pages"].clone()), (json!(1), json!([s.project().unwrap().pages[1].name])));
     assert!(s.project().unwrap().pages[1].texts.iter().any(|t| t.text == "NEW"));
 }
 

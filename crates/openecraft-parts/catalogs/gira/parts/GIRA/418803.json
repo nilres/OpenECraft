@@ -1,0 +1,50 @@
+{
+  "id": "ddb2d65f452811a2a2c3a7bb4ce8ee57",
+  "name": "GIRA.418803",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "GIRA.418803",
+  "item": {
+    "number": "GIRA.418803",
+    "type_number": "4188 03",
+    "order_number": "418803",
+    "manufacturer": "Gira",
+    "supplier": "",
+    "description": "SCHUKO socket outlet 16 A 250 V, push-in terminals, System 55, pure white glossy",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Socket outlet",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "250 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Mounting height: 300 mm\nDesign: System 55\nTerminals: push-in 1.5 - 2.5 mm²\nDimensions: with frame 0211 03",
+    "certificates": "",
+    "datasheet": "",
+    "width": 81,
+    "height": 81,
+    "depth": 12,
+    "weight": 0.08,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "SocketOutlet",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "GIRA.021103"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "aea980a49da15956956e9a6fb3192045",
+  "name": "HAG.CZ001",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.CZ001",
+  "item": {
+    "number": "HAG.CZ001",
+    "type_number": "CZ001",
+    "order_number": "CZ001",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Auxiliary contact 1 NO + 1 NC, 6 A 230 V AC, for residual current circuit breakers, side mounting, 1/2 module",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Auxiliary switch",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "6 A",
+    "power": "",
+    "tech_data": "Modules: 0.5",
+    "certificates": "",
+    "datasheet": "",
+    "width": 9,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.04,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "No",
+        "pins": "13 14",
+        "description": ""
+      },
+      {
+        "kind": "Nc",
+        "pins": "21 22",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Left",
+    "fits": [
+      "HAG.CCA216D"
+    ]
+  }
+}
