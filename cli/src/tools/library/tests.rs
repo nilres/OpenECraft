@@ -229,6 +229,7 @@ fn export_symbol_file_writes_the_shipped_file_into_the_folder_of_its_standard() 
 #[test]
 fn project_history_answers_the_operations_of_the_folder_by_object() {
     let (mut s, _) = folder_session("project-history");
+    s.set_author(Some("Ann".into()));
     let page = s.project().unwrap().pages[0].id;
     s.edit("rename_page", |p| p.pages[0].name = "Renamed".into()).unwrap();
     s.write_back().unwrap();
@@ -239,6 +240,10 @@ fn project_history_answers_the_operations_of_the_folder_by_object() {
     let by_page = run(&mut s, "project_history", json!({ "object": page })).unwrap();
     assert!(by_page["matched"].as_u64().unwrap() >= 1, "{by_page}");
     assert_eq!(run(&mut s, "project_history", json!({ "object": 1 })).unwrap()["matched"], 0);
+    // The run names its author (`--author`).
+    let by_ann = run(&mut s, "project_history", json!({ "author": "Ann" })).unwrap();
+    assert!(by_ann["lines"].as_array().unwrap().iter().any(|l| l["command"] == "rename_page" && l["author"] == "Ann"), "{by_ann}");
+    assert_eq!(run(&mut s, "project_history", json!({ "author": "Bob" })).unwrap()["matched"], 0);
 }
 
 #[test]
