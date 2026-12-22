@@ -1067,7 +1067,7 @@ pub fn locate<'a>(prj: &'a Project, tag: &str) -> Option<(usize, &'a PanelItem)>
     let direct = |t: &str| {
         prj.layout.find_device(t).or_else(|| prj.fluid.groups.iter().find(|g| g.members.iter().any(|m| m == t)).and_then(|g| prj.layout.find_device(&g.tag)))
     };
-    direct(tag).or_else(|| crate::electrofluid::fluid_devices_of(prj, tag).into_iter().find_map(|f| direct(f)))
+    direct(tag).or_else(|| crate::electrofluid::fluid_devices_of(prj, tag).into_iter().find_map(direct))
 }
 
 /// Resolve a terminal by its designation, with legacy whole-strip placement as a
@@ -1100,10 +1100,11 @@ pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(u
 /// (e.g. motors in the field) are not listed, nor members of a placed group and coils
 /// on a placed valve.
 pub fn devices_to_place(prj: &Project) -> Vec<DeviceSize> {
-    let groups = prj.fluid.groups.iter().map(|g| &g.tag).filter(|t| !t.is_empty() && !prj.devices.contains_key(*t));
+    let groups = prj.fluid.groups.iter().map(|g| g.tag.as_str()).filter(|t| !t.is_empty() && !prj.devices.contains_key(*t));
     let mut v: Vec<DeviceSize> = prj
         .devices
         .keys()
+        .map(String::as_str)
         .chain(groups)
         .filter(|t| locate(prj, t).is_none())
         .filter(|t| !prj.fluid.groups.iter().any(|g| g.tag == **t && g.members.iter().any(|m| prj.layout.find_device(m).is_some())))

@@ -61,6 +61,7 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häi
 A line type needs a name	Viivatyypillä on oltava nimi
 A link joins building entries of two different rooms	Yhteys yhdistää kahden eri tilan läpiviennit
 A link joins two building entries	Yhteys yhdistää kaksi rakennuksen läpivientiä
+A list of devices outside the pages shows a tag other than the name of its device	Sivujen ulkopuolinen laiteluettelo näyttää muun tunnuksen kuin laitteensa nimen
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -113,7 +114,7 @@ A view cannot list this kind of object yet	Näkymä ei voi vielä luetella täll
 A view of numbering units needs the analysis of the project	Numerointiyksiköiden näkymä edellyttää projektin analysointia
 A whole building in two rooms: the supply cable and the water main come in through building entries to the house connection box and the remote controlled valve; main distribution with busbars, Hager NH fuse switch disconnectors of three sizes and energy meters; cables and the water pipe pass a wall penetration into the technical room with PLC and pump cabinets, tanks and booster pumps, a compressor with air receiver and dryers and oilers at the outlets, a heat pump with buffer tank and hot water circulation, temperature, pressure and level sensors, a PV system with generator junction box, Victron MultiPlus-II and Inverter RS on the wall, Cerbo GX and Pylontech batteries in a 19-inch rack.	Koko rakennus kahdessa tilassa: syöttökaapeli ja päävesijohto tulevat rakennuksen läpivientien kautta liittymiskaappiin ja kauko-ohjattuun venttiiliin; pääkeskus virtakiskoilla, kolmen kokoisilla Hager NH -varokekuormaerottimilla ja energiamittareilla; kaapelit ja vesiputki kulkevat seinäläpiviennin kautta tekniseen tilaan, jossa on PLC- ja pumppukeskuskaapit, säiliöt ja paineenkorotuspumput, kompressori paineilmasäiliöineen sekä kuivaimet ja voitelulaitteet ulosotoissa, lämpöpumppu puskurisäiliöllä ja lämpimän käyttöveden kierrolla, lämpötila-, paine- ja pinta-anturit, aurinkosähköjärjestelmä generaattorikytkentäkoteloineen, Victron MultiPlus-II ja Inverter RS seinällä sekä Cerbo GX ja Pylontech-akut 19 tuuman räkissä.
 A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely tai kaapelimäärittely näyttää muun tunnuksen kuin kaapelinsa nimen
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Johto, kaapelisymboli, yhteysmäärittely, kaapelimäärittely, väyläyhteys tai kenttäkaapeli näyttää muun tunnuksen kuin kaapelinsa nimen
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -147,10 +148,6 @@ Alarm limit H	Hälytysraja H
 Alarm limit HH	Hälytysraja HH
 Alarm limit L	Hälytysraja L
 Alarm limit LL	Hälytysraja LL
-Align bottom	Tasaa alas
-Align left	Tasaa vasemmalle
-Align right	Tasaa oikealle
-Align top	Tasaa ylös
 All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
@@ -371,8 +368,6 @@ Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
 Cellar sockets	Kellarin pistorasiat
-Centre horizontally	Keskitä vaakasuunnassa
-Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
 Change request {}: {}	Muutospyyntö {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Muutettu projektikansiossa toisella ohjelmalla ja myös avoimessa projektissa: {}{}. Tallenna projekti toisella nimellä tai avaa se uudelleen ja toista muutokset
@@ -1301,6 +1296,7 @@ Link {} joins two building entries of the same room	Yhteys {} yhdistää saman t
 Link {}: a building entry it joins no longer exists	Yhteys {}: yhdistettyä rakennuksen läpivientiä ei enää ole
 Liquid level	Pinnankorkeus
 List of values	Arvoluettelo
+Lists of devices outside the pages bound to the device of their tag	Sivujen ulkopuoliset laiteluettelot sidottu tunnuksensa laitteeseen
 Literal braces	Aaltosulkeet (kirjaimellisesti)
 Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa
@@ -3073,7 +3069,7 @@ Wire {}	Johdin {}
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
 Wires at terminal clamps	Johtimet riviliittimien liitäntäkohdissa
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)

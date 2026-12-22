@@ -363,7 +363,7 @@ impl Stations {
             None => 0,
         };
         let controller = self.take(from, to, source.controller, heads, copied).unwrap_or(0);
-        let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
+        let tag = heads.renamed.get(source.tag.as_str()).map_or(source.tag.as_str(), |t| t.as_str()).into();
         let station = Station { controller, tag, bus, racks: from.plc.named(source).racks, ..source.clone() };
         // Alike apart from the ID, which is each project's own, and the racks, which the cards make by number.
         let alike = |x: &&Station| Station { id: x.id, name: x.name.clone(), tag: x.tag.clone(), racks: x.racks.clone(), ..station.clone() } == **x;
@@ -374,8 +374,8 @@ impl Stations {
                 Some(x) => x.id,
                 None => {
                     let new = if same.is_some() { free_station_name(to, name) } else { name.to_string() };
-                    let other_head = !heads.copied.contains(&station.tag) && (to.devices.contains_key(&station.tag) || to.device_id(&station.tag).is_some());
-                    let tag = if other_head { String::new() } else { station.tag.clone() };
+                    let other_head = !heads.copied.contains(station.tag.as_str()) && (to.devices.contains_key(station.tag.as_str()) || to.device_id(&station.tag).is_some());
+                    let tag = if other_head { Default::default() } else { station.tag.clone() };
                     let id = to.new_id();
                     to.plc.stations.push(Station { id, name: new, tag, ..station });
                     id
