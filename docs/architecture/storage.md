@@ -964,7 +964,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   folded and the guest never heard of), numbers its lines after every number it saw (`Journal::go_on_after`)
   and journals what the old host never confirmed and has no line of; a guest that closes after its host went does
   so before it leaves; while a program holds the folder and does not say where it listens, the guest writes
-  nothing and asks again; a run of the command line whose host was killed replays those lines too before
+  no file and asks again, and one that closes then leaves its steps in a journal of its own for the next
+  open; a run of the command line whose host was killed replays those lines too before
   it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`).
   Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,

@@ -7,7 +7,8 @@
 //! - **Import** reads `.vsdx` ZIP packages and `.vdx` Visio XML drawings, converting
 //!   each Visio page (including nested group transforms, geometry paths, ellipses,
 //!   1D connectors, colours, dash styles and texts) into schematic pages of an
-//!   OpenECraft project.
+//!   OpenECraft project. Shapes placed from a master (stencil) take what they do not
+//!   say themselves from it: geometry, size, styles, text and the shapes of a group.
 
 pub mod export;
 pub mod import;
