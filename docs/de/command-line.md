@@ -752,7 +752,9 @@ Objekt, `branch_merge --name <name>` führt ihn als ein Rückgängig-Schritt nac
 (`--dry_run` listet die Konflikte, `--take <file>=ours|theirs,…` wählt je Datei mit Konflikten eine Seite) und
 `branch_discard` entfernt ihn. Ein mit `OPENECRAFT_MCP_BRANCH=<name>` gestarteter MCP-Server hält den Agenten auf diesem
 Zweig, der bei Bedarf erzeugt wird: Er kann nicht wechseln, zusammenführen oder verwerfen, sodass der Benutzer prüft
-und zusammenführt.
+und zusammenführt. Werkzeuge, die Projektdateien auf der Festplatte schreiben (`run_script`, `convert_project`, `fmt`
+und andere), werden ihm verweigert. Einen Zweig zu erzeugen oder zu verwerfen braucht das Recht, das Projekt zu
+bearbeiten, und ein Zweig, den ein anderes Programm geändert hat, wird nicht überschrieben.
 
 ## Fehlercodes und die Protokolldatei
 

@@ -679,6 +679,8 @@ makes one in `branches/<name>/` (the project when it started and the branch's op
 step by the rules of the merge driver (`--dry_run` lists the conflicts, `--take <file>=ours|theirs,…` chooses a side
 per file with conflicts) and `branch_discard` removes it. An MCP server started with `OPENECRAFT_MCP_BRANCH=<name>`
 keeps the agent on that branch, made when missing: it cannot switch, merge or discard, so the user reviews and merges.
+Tools that write project files on disk (`run_script`, `convert_project`, `fmt` and others) are refused for it. Making and
+discarding a branch needs the right to edit the project, and a branch another program changed is not written over.
 
 ## Error codes and the log file
 

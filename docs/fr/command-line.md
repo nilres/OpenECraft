@@ -749,7 +749,9 @@ branche ; local, hors de git), `branch_switch --name <name>` travaille dessus (u
 (`--dry_run` liste les conflits, `--take <file>=ours|theirs,…` choisit un côté par fichier en conflit) et
 `branch_discard` la supprime. Un serveur MCP démarré avec `OPENECRAFT_MCP_BRANCH=<name>` garde l'agent sur cette
 branche, créée si elle manque : il ne peut ni changer de branche, ni fusionner, ni supprimer, de sorte que
-l'utilisateur fait la revue et la fusion.
+l'utilisateur fait la revue et la fusion. Les outils qui écrivent des fichiers de projet sur le disque (`run_script`,
+`convert_project`, `fmt` et d'autres) lui sont refusés. Créer et supprimer une branche demande le droit de modifier le
+projet, et une branche qu'un autre programme a modifiée n'est pas écrasée.
 
 ## Codes d'erreur et fichier journal
 

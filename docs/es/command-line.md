@@ -738,7 +738,10 @@ vuelve al proyecto, `branch_changes` lista lo que la rama cambió, objeto por ob
 fusiona como un solo paso de deshacer con las reglas del controlador de fusión (`--dry_run` lista los conflictos,
 `--take <file>=ours|theirs,…` elige un lado por archivo con conflictos) y `branch_discard` la elimina. Un servidor MCP
 iniciado con `OPENECRAFT_MCP_BRANCH=<name>` mantiene al agente en esa rama, creada si falta: no puede cambiar de rama,
-fusionar ni descartar, así que el usuario revisa y fusiona.
+fusionar ni descartar, así que el usuario revisa y fusiona. Las
+herramientas que escriben archivos de proyecto en el disco (`run_script`, `convert_project`, `fmt` y otras) se le
+deniegan. Crear y descartar una rama requiere el derecho de editar el proyecto, y una rama que otro programa cambió no
+se sobrescribe.
 
 ## Códigos de error y archivo de registro
 
