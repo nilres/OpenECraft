@@ -488,6 +488,7 @@ Click in a room to place {}	Klicka i ett rum för att placera {}
 Click in the panel layout: a single item of an assembly	Klick i skåplayouten: en enskild del av en sammansättning
 Click into the page to place the image	Klicka på sidan för att placera bilden
 Click into the page to place {}	Klicka på sidan för att placera {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klicka på en sida för att rita funktionen en gång till, t.ex. på en enlinje- eller översiktssida · {} rotera · {} spegla · Esc eller högerklick avbryter
 Click on a roof of building {}	Klicka på ett tak på byggnad {}
 Click on a wall	Klicka på en vägg
 Click on a wire to place the connection definition point	Klicka på en ledning för att placera förbindelsedefinitionspunkten
@@ -916,6 +917,7 @@ Drawing as new page	Ritning som ny sida
 Drawn as a connection dot; the routing stays	Ritas som en förbindelsepunkt; dragningen behålls
 Drawn form	Ritat formulär
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Ritar valda placeringar av en symbol i hela projektet med en annan symbol i ett ångra-steg, utan att markera dem på sidorna
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Ritar den valda symbolens funktion en gång till, t.ex. på en enlinje- eller översiktssida: den nya symbolen visar funktionens data
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Ritar de markerade symbolerna, texterna, bilderna och formerna ovanpå de andra av samma slag
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Ritar de markerade symbolerna, texterna, bilderna och formerna under de andra av samma slag
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Ritar plintraden med dess plintar och byglar, kablarna med deras ledare, eller kopparskenorna för verkstaden, i stället för en tabell; formulärets kolumner används inte
@@ -2117,6 +2119,7 @@ Place an enclosure, device or machine location at this node	Placera en kapsling,
 Place connection definition point	Placera förbindelsedefinitionspunkt
 Place connection points	Placera anslutningspunkter
 Place functions of this device	Placera funktioner för den här apparaten
+Place in another representation	Placera i en annan representation
 Place in schematic	Placera i schemat
 Place in the building	Plats i byggnaden
 Place in the plant	Plats i anläggningen
@@ -3038,6 +3041,7 @@ The name {} is used twice: rename one of them	Namnet {} används två gånger: b
 The names of its pages follow	Namnen på dess sidor följer med
 The names of the pages follow	Sidornas namn följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
+The new symbol cuts {} wires	Den nya symbolen bryter {} ledare
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Nästa klick eller inskrivna punkt blir baspunkt för denna sida: statusfältet visar koordinaterna i förhållande till den och inskrivna x y utgår från den; !x y anger en punkt på sidan
 The object has changed in the meantime	Objektet har ändrats under tiden
 The open project already has your version	Det öppna projektet har redan din version

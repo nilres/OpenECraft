@@ -738,6 +738,9 @@ pub struct Editor {
     /// Device tag of the next symbols placed (navigator: place a function); ends with
     /// the Place tool.
     pub place_tag: Option<String>,
+    /// Function (or one of its placements) the next symbol placed draws once more, in
+    /// another representation (roadmap 2.19); the tool returns to Select afterwards.
+    pub place_function: Option<u64>,
     /// Part of the next symbol placed (Insert center): goes to its device.
     pub place_part: Option<String>,
     /// The page is locked by another user of a shared project.
@@ -966,6 +969,7 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_function: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
@@ -985,6 +989,17 @@ impl Default for Editor {
             wire_labels: Vec::new(),
         }
     }
+}
+
+/// A further placement of a function the canvas asks for, rotation in quarter turns.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlaceFunction {
+    pub function: u64,
+    pub page: usize,
+    pub symbol: String,
+    pub at: P,
+    pub rot: u8,
+    pub mirror: bool,
 }
 
 /// What the canvas wants the application to do.
@@ -1012,6 +1027,9 @@ pub struct CanvasOutput {
     pub placed_part: Option<String>,
     /// A part dropped onto the page (parts management, data portal) and where.
     pub dropped_part: Option<(String, P)>,
+    /// A function to draw once more (Place in another representation): the application runs
+    /// the command `place_function`.
+    pub place_function: Option<PlaceFunction>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
 }
@@ -1095,6 +1113,7 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_function = None;
         self.place_part = None;
         self.pts.clear();
         self.coords.picking_base = false;
@@ -1136,6 +1155,11 @@ impl Editor {
                 self.cmd_key(Cmd::Rotate)
             ),
             Tool::DeviceBox => tr("Click two corners of the device box, then place device connection points on its outline · Esc or right click to finish").to_string(),
+            Tool::Place(_) if self.place_function.is_some() => tr_fmt!(
+                "Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel",
+                self.cmd_key(Cmd::Rotate),
+                self.cmd_key(Cmd::Mirror)
+            ),
             Tool::Place(_) => match &self.place_tag {
                 Some(tag) => tr_fmt!("Click to place for device {} · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
@@ -1255,7 +1279,17 @@ impl Editor {
         }
     }
 
+    /// Ends what is being done, and with it Place in another representation: without its function
+    /// the Place tool would place a new device.
     pub fn cancel(&mut self) {
+        self.stop();
+        if self.place_function.is_some() {
+            self.set_tool(Tool::Select);
+        }
+    }
+
+    /// [`Self::cancel`] where the tool goes on, on another page.
+    fn stop(&mut self) {
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
@@ -1266,7 +1300,7 @@ impl Editor {
     /// Another page is shown: the operation in progress, the selection and the keyboard
     /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
-        self.cancel();
+        self.stop();
         self.selection.clear();
         self.key_cursor.hide();
         self.snap_found = None;
@@ -1362,7 +1396,7 @@ impl Editor {
     /// Selects and centres the item `id` of the page `page_i` (0: none, only clears the
     /// selection).
     pub fn show_item(&mut self, prj: &Project, page_i: usize, id: u64) {
-        self.cancel();
+        self.stop();
         self.selection.clear();
         if id == 0 {
             return;
@@ -1411,11 +1445,11 @@ impl Editor {
     /// the settings, the clip and the tool with what it places; this one stops what it
     /// was doing and goes back to selecting. Its view and selection stay.
     pub fn hand_over(&mut self, to: &mut Editor) {
-        // Picking the base point goes along; `cancel` would end it.
+        // Picking the base point goes along; `stop` would end it.
         let picking = std::mem::take(&mut self.coords.picking_base);
         self.key_cursor.hide();
-        self.cancel();
-        to.cancel();
+        self.stop();
+        to.stop();
         to.take_settings(self);
         self.coords.picking_base = picking;
         self.coords.hand_over(&mut to.coords);
@@ -1429,6 +1463,7 @@ impl Editor {
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_tag = self.place_tag.take();
+        to.place_function = self.place_function.take();
         to.place_part = self.place_part.take();
         to.linked.clear();
         if to.tool != Tool::Select {
@@ -1439,7 +1474,7 @@ impl Editor {
     /// Selects the items `ids` of the page `page_i` (cross selection); `centre` moves
     /// the view to the first one, at the zoom it has.
     pub fn select_items(&mut self, prj: &Project, page_i: usize, ids: &[u64], centre: bool) {
-        self.cancel();
+        self.stop();
         self.selection = ids.iter().copied().collect();
         let first = ids.first().and_then(|id| ops::item_bounds(&prj.symbol_table(), prj.pages.get(page_i)?, *id));
         if let Some(b) = first.filter(|_| centre) {
@@ -1823,7 +1858,7 @@ impl Editor {
         // A symbol dragged in snaps by itself, also while a place tool is in use (it is
         // still hovered in the frame of the release).
         let placing = resp.dnd_hover_payload::<PlacePayload>().map(|pl| (pl.symbol, false)).or(match self.tool {
-            Tool::Place(key) => Some((key, true)),
+            Tool::Place(key) => Some((self.placed_key(prj, page_i, key), true)),
             _ => None,
         });
         let drop_hover = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
@@ -2235,15 +2270,17 @@ impl Editor {
         let page = &prj.pages[page_i];
         match self.tool.clone() {
             Tool::Place(key) => {
-                if let Some(def) = prj.symbol(key) {
+                if let Some(def) = prj.symbol(self.placed_key(prj, page_i, key)) {
                     let mut inst = SymbolInst {
                         pos: sn,
                         rot: self.place_rotation(prj, page, &def, sn),
                         mirror: self.place_mirror,
                         ..ops::symbol_preview(prj, &def)
                     };
+                    if let Some(function) = self.armed_function(prj) {
+                        inst.set_tag(function.tag.clone());
                     // The strip or tag it adopts in the search direction, `-X?` for a new one.
-                    if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
+                    } else if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
                         inst.set_tag(tag);
                     }
                     // A tinted box behind it: the symbol stays visible on a page zoomed out.
@@ -2251,7 +2288,10 @@ impl Editor {
                     let r = Rect::from_two_pos(g.w2s(b.min), g.w2s(b.max)).expand(3.0);
                     g.painter.rect_filled(r, 2.0, g.pal.ghost.gamma_multiply(0.18));
                     render::draw_symbol(g, &def, &inst, Ink::Ghost);
-                    self.autoconnect_hints(g, prj, page, inst);
+                    // The command `place_function` draws no wires.
+                    if self.place_function.is_none() {
+                        self.autoconnect_hints(g, prj, page, inst);
+                    }
                 }
             }
             Tool::Wire => {
@@ -2814,6 +2854,8 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        // A drop places what is dropped, never the function armed by Place in another representation.
+        let armed = self.place_function.take();
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -2822,6 +2864,7 @@ impl Editor {
         self.place_mirror = false;
         self.place_at(prj, page_i, pl.symbol, at, out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
+        self.place_function = armed;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
@@ -2831,6 +2874,9 @@ impl Editor {
 
     fn place_at(&mut self, prj: &mut Project, page_i: usize, key: &str, sn: P, out: &mut CanvasOutput) {
         let Some(def) = prj.symbol(key) else { return };
+        if let Some(function) = self.place_function {
+            return self.place_placement(prj, page_i, function, def.key, sn, out);
+        }
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
         ctx.tag_given = self.place_tag.is_some();
@@ -2876,6 +2922,31 @@ impl Editor {
                 self.tool = Tool::Place(next);
             }
         }
+    }
+
+    /// The function Place in another representation draws once more.
+    fn armed_function<'a>(&self, prj: &'a Project) -> Option<&'a SymbolInst> {
+        let id = prj.function_id(self.place_function?).ok()?;
+        openecraft_core::properties::find_symbol(prj, id).map(|(_, s)| s)
+    }
+
+    /// The symbol the Place tool with `key` places on page `page_i`: Place in another
+    /// representation draws the function with its own symbol on an overview page.
+    fn placed_key(&self, prj: &Project, page_i: usize, key: &'static str) -> &'static str {
+        if self.place_function.is_none() || prj.pages[page_i].kind != PageKind::Overview {
+            return key;
+        }
+        self.armed_function(prj).and_then(|s| prj.symbol(&s.sym)).map_or(key, |d| d.key)
+    }
+
+    /// Asks to draw `function` once more at `sn` (Place in another representation). The
+    /// application runs the command `place_function`, which says why when it refuses; the tool
+    /// returns to Select.
+    fn place_placement(&mut self, prj: &Project, page_i: usize, function: u64, key: &'static str, sn: P, out: &mut CanvasOutput) {
+        let key = self.placed_key(prj, page_i, key);
+        let rot = prj.symbol(key).map_or(0, |d| self.place_rotation(prj, &prj.pages[page_i], &d, sn));
+        out.place_function = Some(PlaceFunction { function, page: page_i, symbol: key.to_string(), at: sn, rot, mirror: self.place_mirror });
+        self.set_tool(Tool::Select);
     }
 
     /// Rotation of a symbol placed at `sn`: a device connection point on the outline of a

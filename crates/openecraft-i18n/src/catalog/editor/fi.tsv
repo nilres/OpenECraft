@@ -650,6 +650,7 @@ Click in the panel layout: a single item of an assembly	Napsautus kaappiasennuks
 Click in the rooms of the site plan below: the part goes into the room (a ceiling light where clicked, anything else on the nearest wall) and into the schematic, on the installation page of the protective device with a cable from the device before it	Napsauta alla olevan asemapiirroksen tiloihin: osa sijoittuu tilaan (kattovalaisin napsautuskohtaan, muut lähimmälle seinälle) ja kytkentäkaavioon suojalaitteen asennussivulle kaapelilla edellisestä laitteesta
 Click into the page to place the image	Napsauta sivua sijoittaaksesi kuvan
 Click into the page to place {}	Napsauta sivua sijoittaaksesi kohteen {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Napsauta sivua piirtääksesi toiminnon vielä kerran, esim. yksinapaiselle tai yleiskuvasivulle · {} kierrä · {} peilaa · Esc tai oikea napsautus peruuttaa
 Click on a roof of building {}	Napsauta rakennuksen {} kattoa
 Click on a wall	Napsauta seinää
 Click on a wall or the ceiling of the room	Napsauta tilan seinää tai kattoa
@@ -1202,6 +1203,7 @@ Drawn form	Piirretty lomake
 Drawn with	Piirretty symbolilla
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Piirtää symbolin valitut sijoitukset koko projektissa toisella symbolilla yhdessä kumoamisvaiheessa valitsematta niitä sivuilla
 Draws the 3D view of the panel layout with OpenGL 3 / WebGL 2, much faster for large rooms; off: drawn by the processor	Piirtää keskusasettelun 3D-näkymän OpenGL 3 / WebGL 2 -rajapinnalla, paljon nopeampi suurille tiloille; pois: prosessoripiirto
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Piirtää valitun symbolin toiminnon vielä kerran, esim. yksinapaiselle tai yleiskuvasivulle: uusi symboli näyttää sen tiedot
 Draws the selected symbols with another symbol: their data stay and their wires follow the connection points	Piirtää valitut symbolit toisella symbolilla: niiden tiedot säilyvät ja johtimet seuraavat liitäntäpisteitä
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Piirtää valitut symbolit, tekstit, kuvat ja muodot muiden samanlaisten päälle
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Piirtää valitut symbolit, tekstit, kuvat ja muodot muiden samanlaisten alle
@@ -2690,6 +2692,7 @@ Place an enclosure, device or machine location at this node	Sijoita kotelo, lait
 Place connection definition point	Sijoita yhteyden määrityspiste
 Place connection points	Sijoita liitäntäpisteet
 Place functions of this device	Sijoita tämän laitteen toiminnot
+Place in another representation	Sijoita toisessa esitystavassa
 Place in schematic	Sijoita piirikaavioon
 Place in the building	Paikka rakennuksessa
 Place in the plant	Paikka laitoksessa
@@ -3841,6 +3844,7 @@ The name {} is used twice: rename one of them	Nimi {} on käytössä kahdesti: n
 The names of its pages follow	Sen sivujen nimet muuttuvat mukana
 The names of the pages follow	Sivujen nimet muuttuvat mukana
 The new features of every version of OpenECraft, one page per version	OpenECraftin kunkin version uudet ominaisuudet, yksi sivu versiota kohti
+The new symbol cuts {} wires	Uusi symboli katkaisee {} johdinta
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Seuraava napsautus tai kirjoitettu piste on tämän sivun peruspiste: tilarivi näyttää koordinaatit siitä ja kirjoitetut x y alkavat siitä; !x y antaa sivun pisteen
 The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it	Seuraava symboli sijoitetaan tällä reitityksellä; sijoitetut symbolit säilyttävät omansa · {} seuraava reititys · {} kääntää sitä
 The object has changed in the meantime	Kohde on muuttunut sillä välin

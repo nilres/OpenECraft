@@ -54,9 +54,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
     // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5);
     // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11);
-    // 139: `fold_journal` asks the program that hosts a project folder to fold (roadmap 3.26);
-    // 140 and 141: `replay_conflicts` and `take_replayed` decide the conflicts the session's opening of a project folder replayed.
-    assert!(all().count() <= 141, "the project commands are plugin commands: {}", all().count());
+    // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12);
+    // 140: `fold_journal` asks the program that hosts a project folder to fold (roadmap 3.26);
+    // 141 and 142: `replay_conflicts` and `take_replayed` decide the conflicts the session's opening of a project folder replayed.
+    assert!(all().count() <= 142, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
