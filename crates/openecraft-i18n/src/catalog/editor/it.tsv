@@ -428,7 +428,6 @@ Changes the page order; the name stays	Cambia l'ordine delle pagine; il nome res
 Changes the tag of all functions of this device	Modifica la sigla di tutte le funzioni di questo dispositivo
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chatta con un modello IA a tua scelta che legge il progetto e lo modifica con la tua approvazione
 Chats	Chat
-Check	Verifica
 Check ({} errors)	Verifica ({} errori)
 Check again	Verifica di nuovo
 Check all	Seleziona tutto
@@ -612,7 +611,6 @@ Connectors	Connettori
 Connects free connection points of the selected symbols with facing ones	Collega i punti di connessione liberi dei simboli selezionati con quelli affacciati
 Connects to the project server and shows its projects, without the project of the last session	Si collega al server dei progetti e mostra i suoi progetti, senza il progetto dell'ultima sessione
 Consecutive addresses from the start byte, in schematic order	Indirizzi consecutivi a partire dal byte iniziale, nell'ordine dello schema
-Contact image	Immagine dei contatti
 Contact image of coils and overload relays	Immagine dei contatti di bobine e relè termici
 Contact image placed by hand	Immagine dei contatti posizionata manualmente
 Contacts with connection points	Contatti con punti di connessione
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Scambio
 Explain the selected items and how they are connected.	Spiega gli elementi selezionati e come sono collegati.
 Explain this message of the project check and how to fix it: {}	Spiega questo messaggio della verifica del progetto e come risolverlo: {}
 Explain this message of the project check on page {} and how to fix it: {}	Spiega questo messaggio della verifica del progetto a pagina {} e come risolverlo: {}
-Export	Esportazione
 Export AutomationML…	Esporta AutomationML…
 Export CSV	Esporta CSV
 Export CSV…	Esporta CSV…
@@ -1158,7 +1155,6 @@ Further project settings	Altre impostazioni del progetto
 Gap	Distanza
 Gap between devices	Distanza tra i dispositivi
 Gather windows	Raccogli le finestre
-Generate	Genera
 Generate all	Genera tutto
 Generate pages	Genera pagine
 Generate pages from page macros by options and rules	Genera pagine da macro di pagina in base a opzioni e regole
@@ -1431,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	Scheda KiCad 
 KiCad import failed: {}	Importazione KiCad non riuscita: {}
 KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
-Label	Etichetta
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
 Labeling scheme	Schema di marcatura
@@ -1593,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Misure contro i guast
 Median illuminance outside	Mediana dell'illuminamento esterno
 Merge a symbol library file	Unisci un file di libreria simboli
 Merged with the parts already known: {}	Uniti agli articoli già noti: {}
-Message	Messaggio
-Messages	Messaggi
 Messages ({})	Messaggi ({})
 Messages of this session	Messaggi di questa sessione
 Middle	Al centro
@@ -1868,7 +1861,6 @@ Number within the section if the target is in the same section	Numero nella sezi
 Numbering	Numerazione
 Numbers removed from {} wires	Numeri rimossi da {} conduttori
 Numeric	Numerico
-Object	Oggetto
 Observer	Osservatore
 Of the outer diameter, as laid fixed	Del diametro esterno, in posa fissa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Del diametro esterno; le tubazioni sono curvate con curve di un diametro e mezzo
@@ -1990,7 +1982,6 @@ Outer walls	Pareti esterne
 Outgoing point	Punto uscente
 Outlets	Prese
 Outlets, switches, heating	Prese, interruttori, riscaldamento
-Outline	Contorno
 Outlines	Contorni
 Output bytes	Byte di uscita
 Output failed: {}	Emissione non riuscita: {}
@@ -2305,7 +2296,6 @@ Region	Regione
 Rejected and closed ones too	Anche quelle rifiutate e chiuse
 Relative column width	Larghezza relativa della colonna
 Relative to the project folder where the file lies in it or beside it	Relativo alla cartella del progetto quando il file si trova al suo interno o accanto
-Release	Rilascia
 Release all	Sblocca tutto
 Release page	Pagina della versione
 Release route	Sblocca percorso

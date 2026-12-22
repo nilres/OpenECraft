@@ -104,6 +104,21 @@ fn vendor_tag_formats() {
     assert_eq!(sheets[0].1.len(), n + 1);
 }
 
+/// The global variable list of example 4 as TwinCAT 3.1.4024 took it with *Add › Existing Item*
+/// (#847): its program ran over ADS by these names. A change of the export has to be tried in
+/// TwinCAT again before this file changes.
+#[test]
+fn twincat_export_of_the_conveyor_is_the_one_tried_in_twincat() {
+    let prj = demo_project();
+    let ex = openecraft_core::exporters::builtin().into_iter().find(|e| e.name == "plc_twincat").unwrap();
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let exported = (ex.run)(&prj, &an, &openecraft_core::params::Args(&serde_json::Map::new())).unwrap();
+    assert!(exported.changed.is_empty(), "{:?}", exported.changed);
+    let gvl = String::from_utf8(exported.content.into_bytes()).unwrap();
+    let tried = include_str!("conveyor.TcGVL").replace("\r\n", "\n");
+    assert_eq!(gvl.replace("\r\n", "\n"), tried);
+}
+
 #[test]
 fn large_nets_list_twenty_targets() {
     use openecraft_core::geom::p;

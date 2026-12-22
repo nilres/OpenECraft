@@ -99,12 +99,13 @@ fn runs_of_the_command_line_share_one_segment_per_day_and_branch() {
     assert_eq!(run_session(Some("main")), "cli-main");
     let (a, b) = (run_session(Some("feat/x")), run_session(Some("feat_x")));
     assert!(a.starts_with("cli-feat_x-") && a != b, "{a} {b}");
-    assert_eq!(record_run(&fs, dir(), 12, "cli-main", &[txn("A"), txn("B")], now).unwrap(), 2);
-    assert_eq!(record_run(&fs, dir(), 12, "cli-main", &[txn("C")], now + 60_000).unwrap(), 1);
-    record_run(&fs, dir(), 12, "cli-other", &[txn("D")], now).unwrap();
+    assert_eq!(record_run(&fs, dir(), 12, "cli-main", "Ann", &[txn("A"), txn("B")], now).unwrap(), 2);
+    assert_eq!(record_run(&fs, dir(), 12, "cli-main", "", &[txn("C")], now + 60_000).unwrap(), 1);
+    record_run(&fs, dir(), 12, "cli-other", "", &[txn("D")], now).unwrap();
     let segments = read(&fs, dir());
     assert_eq!(segments.iter().map(Segment::id).collect::<Vec<_>>(), ["12/2026-12-03-cli-main.jsonl", "12/2026-12-03-cli-other.jsonl"]);
     assert_eq!(segments[0].lines.iter().map(|l| l.seq).collect::<Vec<_>>(), [1, 2, 3]);
+    assert_eq!(segments[0].lines.iter().map(|l| l.author.as_str()).collect::<Vec<_>>(), ["Ann", "Ann", ""]);
     // Recorded as folded: a writer of the journal goes on after them.
     assert_eq!(journal::last_seq(&fs, dir()).unwrap(), 4);
     assert_eq!(segments[1].lines[0].seq, 4);
@@ -167,11 +168,11 @@ fn two_branches_merge_their_history_without_a_conflict() {
     let main = git(&root, &["rev-parse", "--abbrev-ref", "HEAD"]).unwrap();
     git(&root, &["checkout", "-q", "-b", "other"]).unwrap();
     keep(&fs, &dir, &[line(2, 12, "one", 1)]).unwrap();
-    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), &[txn("X")], 1_796_256_000_100).unwrap();
+    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), "", &[txn("X")], 1_796_256_000_100).unwrap();
     commit(&root, "other");
     git(&root, &["checkout", "-q", &main]).unwrap();
     keep(&fs, &dir, &[line(2, 12, "two", 2)]).unwrap();
-    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), &[txn("Y")], 1_796_256_000_200).unwrap();
+    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), "", &[txn("Y")], 1_796_256_000_200).unwrap();
     commit(&root, "main");
     git(&root, &["merge", "-q", "--no-edit", "other"]).unwrap();
     assert!(git(&root, &["status", "--porcelain"]).unwrap().is_empty(), "merged without a conflict");
@@ -230,18 +231,20 @@ fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
     let fs = MemoryFs::default();
     let next_day = 86_400_000;
     let device = TypedOp::RenameDevice { id: 42, before: "-K1".into(), after: "-K2".into() };
-    let rename = Line::at(3, 14, "c3d4", &Txn::new(ClientId(14), Origin::Cli, "rename_device", 0, vec![Op::Typed(device)]), 1_796_256_000_000 + next_day);
+    let rename = Line::at(3, 14, "c3d4", &Txn::new(ClientId(14), Origin::Cli, "rename_device", 0, vec![Op::Typed(device)]), 1_796_256_000_000 + next_day).by("Ann");
     keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 12, "a1b2", 1), rename]).unwrap();
     let all = query(&fs, dir(), &Query::default());
     assert_eq!(all["matched"], 3);
     assert_eq!(all["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>(), [1, 2, 3]);
     assert_eq!(all["lines"][0]["ops"][0]["set_prop"]["after"], serde_json::json!({ "text": "P1" }), "{}", all["lines"][0]);
     assert_eq!(all["broken"], serde_json::json!([]));
-    // By object (a page of the property, a device by its ID), client, front end, command and time.
+    // By object (a page of the property, a device by its ID), client, author, front end, command and time.
     let ask = |q: Query| query(&fs, dir(), &q)["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>();
     assert_eq!(ask(Query { object: Some(7), ..Query::default() }), [1, 2]);
     assert_eq!(ask(Query { object: Some(42), ..Query::default() }), [3]);
     assert_eq!(ask(Query { client: Some("12".into()), ..Query::default() }), [1, 2]);
+    assert_eq!(ask(Query { author: Some("Ann".into()), ..Query::default() }), [3]);
+    assert_eq!(all["lines"][2]["author"], "Ann");
     assert_eq!(ask(Query { front_end: Some(Origin::Cli), ..Query::default() }), [3]);
     assert_eq!(ask(Query { command: Some("rename_page".into()), ..Query::default() }), [1, 2]);
     assert_eq!(ask(Query { since: Some("2026-12-04".into()), ..Query::default() }), [3]);
@@ -253,4 +256,78 @@ fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
     let changed = String::from_utf8(fs.read(&first).unwrap()).unwrap().replace("P1", "P9");
     fs.write(&first, changed.as_bytes()).unwrap();
     assert_eq!(query(&fs, dir(), &Query::default())["broken"], serde_json::json!([{ "kind": "changed", "segment": "12/2026-12-03-a1b2.jsonl", "by": "12/2026-12-03-e5f6.jsonl" }]));
+}
+
+#[test]
+fn the_past_of_undo_is_the_history_then_the_journal_it_lacks() {
+    let fs = MemoryFs::default();
+    let undo = Line { command: "undo".into(), ..line(4, 12, "e5f6", 3) };
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 14, "c3d4", 1).by("Bob"), line(3, 12, "e5f6", 2)]).unwrap();
+    // The journal still holds the last two lines of the session; the history has the first of them.
+    let journal = dir().join(journal::DIR);
+    fs.create_dir_all(&journal).unwrap();
+    let text = line(3, 12, "e5f6", 2).to_json() + &undo.to_json();
+    fs.write_atomic(&journal.join(journal::segment_name(12, "2026-12-03", "e5f6", 0)), text.as_bytes()).unwrap();
+    let me = ClientId(0);
+    let past = past(&fs, dir(), 12, me);
+    let who = |author: &str, ms: u64| Who { author: author.into(), time: crate::engine::journal::utc_time(1_796_256_000_000 + ms) };
+    let step = |client, name: &str| Txn { client, ..txn(name) };
+    assert_eq!(past, [Past::Do(step(me, "P1"), who("", 0)), Past::Do(step(ClientId(14), "P2"), who("Bob", 1)), Past::Do(step(me, "P3"), who("", 2)), Past::Undo(me, 1)]);
+}
+
+#[test]
+fn another_client_with_the_number_of_the_own_id_stays_another() {
+    let fs = MemoryFs::default();
+    keep(&fs, dir(), &[line(1, 0, "a1b2", 0)]).unwrap();
+    let Some(Past::Do(txn, _)) = past(&fs, dir(), 12, ClientId(0)).pop() else { panic!("a step") };
+    assert_eq!(txn.client, ClientId(ELSEWHERE));
+}
+
+#[test]
+fn an_undo_after_reopening_is_refused_over_a_later_write_of_another_client() {
+    use crate::engine::Engine;
+    let fs = MemoryFs::default();
+    let rename = |name: &str, before: &str| Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, vec![Op::Typed(TypedOp::SetProp { object: 7, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(name.into()) })]);
+    let lines = [Line::at(1, 12, "a1b2", &rename("Mine", ""), 1_796_256_000_000), Line::at(2, 14, "c3d4", &rename("Theirs", "Mine"), 1_796_256_300_000).by("Bob")];
+    keep(&fs, dir(), &lines).unwrap();
+    let mut e = Engine::new(crate::model::Project::default());
+    e.resume(ClientId(0), past(&fs, dir(), 12, ClientId(0)));
+    assert_eq!(e.undo_steps(ClientId(0)), 1);
+    let conflicts = e.undo_conflicts(ClientId(0));
+    let notice = crate::engine::writes::notice(&conflicts, e.project());
+    assert!(notice.contains("Bob (2026-12-03 00:05 UTC)"), "{notice}");
+}
+
+#[test]
+fn undo_after_a_reopen_reads_the_history_back_to_the_day_with_enough_own_lines() {
+    let fs = MemoryFs::default();
+    let day = 86_400_000;
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 14, "c3d4", 1), line(3, 12, "a1b2", day), line(4, 12, "a1b2", 2 * day), line(5, 14, "c3d4", 2 * day + 1)]).unwrap();
+    let days = |want| {
+        let (segments, cut) = recent(&fs, dir(), "12", want);
+        (segments.iter().map(Segment::id).collect::<Vec<_>>(), cut)
+    };
+    // A day is read whole: the other client's lines of the newest day too.
+    assert_eq!(days(1), (vec!["12/2026-12-05-a1b2.jsonl".to_string(), "14/2026-12-05-c3d4.jsonl".to_string()], true));
+    assert_eq!(days(2).0.len(), 3);
+    let (mut all, cut) = days(9);
+    all.sort();
+    assert!(!cut);
+    assert_eq!(all, read(&fs, dir()).iter().map(Segment::id).collect::<Vec<_>>());
+}
+
+#[test]
+fn the_steps_of_a_session_that_runs_now_are_not_undone_by_another() {
+    let fs = crate::fsys::Native;
+    let dir = std::env::temp_dir().join(format!("openecraft-past-{}-live", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    // Two windows of this computer: one runs on, the other ended.
+    keep(&fs, &dir, &[line(1, 12, "a1b2", 0), line(2, 12, "e5f6", 1)]).unwrap();
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    let held = fs.hold(&dir.join(journal::DIR).join(journal::live_name(12, "a1b2"))).unwrap();
+    let clients = |steps: Vec<Past>| steps.into_iter().filter_map(|p| if let Past::Do(t, _) = p { Some(t.client) } else { None }).collect::<Vec<_>>();
+    assert_eq!(clients(past(&fs, &dir, 12, ClientId(0))), [ClientId(12 + ELSEWHERE), ClientId(0)]);
+    drop(held);
+    assert_eq!(clients(past(&fs, &dir, 12, ClientId(0))), [ClientId(0), ClientId(0)], "it ended");
+    _ = std::fs::remove_dir_all(&dir);
 }

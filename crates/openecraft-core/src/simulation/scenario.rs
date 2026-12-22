@@ -19,8 +19,8 @@
 //! ```
 
 use super::circuit::Circuit;
-use super::plc::Variable;
-use super::run::Run;
+use super::plc::{PlcError, ScanRequest, Variable};
+use super::run::{Advance, Run};
 use super::st::Value;
 use crate::issue::{Issue, Severity};
 use crate::model::simulation::{Expected, Fault, Quantity, Step};
@@ -190,13 +190,25 @@ pub fn play(circuit: Circuit, steps: &[Step]) -> Outcome {
 /// Plays the steps and shows `seen` the circuit at rest, after every change while
 /// time passes and after every step: what a recorder needs.
 pub fn play_with(circuit: Circuit, steps: &[Step], seen: &mut dyn FnMut(&Run)) -> Outcome {
-    let mut run = Run::new(circuit);
+    play_on(Run::new(circuit), steps, &mut |_| Err(PlcError::new(openecraft_i18n::tr("No PLC is linked to the simulation"))), seen)
+}
+
+/// Answers a cycle of a PLC outside the simulation: its outputs for what it reads.
+pub type Scan<'a> = dyn FnMut(&ScanRequest) -> Result<Vec<Value>, PlcError> + 'a;
+
+/// [`play_with`] on a run made beforehand: `scan` answers the cycles of a PLC outside
+/// the simulation ([`Run::linked`]).
+pub fn play_on(mut run: Run, steps: &[Step], scan: &mut Scan, seen: &mut dyn FnMut(&Run)) -> Outcome {
     seen(&run);
     let mut played = Vec::new();
     for step in steps {
         let failure = match step {
             Step::Wait(seconds) => {
-                run.advance_observed(*seconds, seen);
+                let end = run.time() + seconds.max(0.0);
+                while let Advance::Scan(request) = run.advance_until_scan(end, seen) {
+                    let outputs = scan(&request);
+                    run.complete_scan(outputs, seen);
+                }
                 None
             }
             _ => apply(&mut run, step),

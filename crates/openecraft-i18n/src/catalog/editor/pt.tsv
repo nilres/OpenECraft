@@ -428,7 +428,6 @@ Changes the page order; the name stays	Muda a ordem das páginas; o nome permane
 Changes the tag of all functions of this device	Altera o identificador de todas as funções deste dispositivo
 Chat with an AI model of your choice that reads the project and changes it with your approval	Converse com um modelo de IA de sua escolha que lê o projeto e o altera com sua aprovação
 Chats	Chats
-Check	Verificação
 Check ({} errors)	Verificação ({} erros)
 Check again	Verificar novamente
 Check all	Marcar todos
@@ -612,7 +611,6 @@ Connectors	Conectores
 Connects free connection points of the selected symbols with facing ones	Conecta os pontos de conexão livres dos símbolos selecionados aos opostos
 Connects to the project server and shows its projects, without the project of the last session	Conecta ao servidor de projetos e mostra seus projetos, sem o projeto da última sessão
 Consecutive addresses from the start byte, in schematic order	Endereços consecutivos a partir do byte inicial, na ordem do esquema elétrico
-Contact image	Espelho de contatos
 Contact image of coils and overload relays	Espelho de contatos de bobinas e relés térmicos
 Contact image placed by hand	Espelho de contatos posicionado manualmente
 Contacts with connection points	Contatos com pontos de conexão
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Interc�
 Explain the selected items and how they are connected.	Explique os itens selecionados e como estão conectados.
 Explain this message of the project check and how to fix it: {}	Explique esta mensagem da verificação do projeto e como corrigi-la: {}
 Explain this message of the project check on page {} and how to fix it: {}	Explique esta mensagem da verificação do projeto na página {} e como corrigi-la: {}
-Export	Exportação
 Export AutomationML…	Exportar AutomationML…
 Export CSV	Exportar CSV
 Export CSV…	Exportar CSV…
@@ -1158,7 +1155,6 @@ Further project settings	Outras configurações do projeto
 Gap	Espaçamento
 Gap between devices	Espaço entre dispositivos
 Gather windows	Reunir as janelas
-Generate	Gerar
 Generate all	Gerar tudo
 Generate pages	Gerar páginas
 Generate pages from page macros by options and rules	Gerar páginas a partir de macros de página por opções e regras
@@ -1431,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	Placa do KiCa
 KiCad import failed: {}	Falha na importação do KiCad: {}
 KiCad netlist	Netlist do KiCad
 LM Studio (on this computer)	LM Studio (neste computador)
-Label	Rótulo
 Label (grey)	Rótulo (cinza)
 Label field	Campo de rótulo
 Labeling scheme	Esquema de etiquetagem
@@ -1593,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Medidas contra falhas
 Median illuminance outside	Iluminância externa mediana
 Merge a symbol library file	Mesclar um arquivo de biblioteca de símbolos
 Merged with the parts already known: {}	Mesclados com as peças já conhecidas: {}
-Message	Mensagem
-Messages	Mensagens
 Messages ({})	Mensagens ({})
 Messages of this session	Mensagens desta sessão
 Middle	Centro
@@ -1868,7 +1861,6 @@ Number within the section if the target is in the same section	Número na seçã
 Numbering	Numeração
 Numbers removed from {} wires	Números removidos de {} fios
 Numeric	Numérico
-Object	Objeto
 Observer	Observador
 Of the outer diameter, as laid fixed	Do diâmetro exterior, em instalação fixa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Do diâmetro exterior; os tubos rígidos são curvados com curvas de um diâmetro e meio
@@ -1990,7 +1982,6 @@ Outer walls	Paredes externas
 Outgoing point	Ponto de saída
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
-Outline	Contorno
 Outlines	Contornos
 Output bytes	Bytes de saída
 Output failed: {}	Falha na emissão: {}
@@ -2305,7 +2296,6 @@ Region	Região
 Rejected and closed ones too	Também as rejeitadas e fechadas
 Relative column width	Largura relativa da coluna
 Relative to the project folder where the file lies in it or beside it	Relativo à pasta do projeto quando o arquivo está dentro dela ou ao lado
-Release	Liberar
 Release all	Liberar tudo
 Release page	Página da versão
 Release route	Liberar rota

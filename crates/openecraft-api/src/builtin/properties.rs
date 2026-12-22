@@ -698,6 +698,7 @@ fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
         "letter": d.letter,
         "symbol": d.symbol,
         "pins": d.pins,
+        "number": if d.builtin { functions::number(&d.key) } else { Some(d.number.as_str()).filter(|n| !n.is_empty()) },
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
@@ -725,6 +726,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
     let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
+    // A copy under another key does not take the item number of its base: two would have it.
+    if base.key != key {
+        d.number.clear();
+    }
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }

@@ -88,6 +88,7 @@ Change	Alteração
 Changing the data or the results afterwards takes the signature away.	Alterar depois os dados ou os resultados remove a assinatura.
 Channel	Canal
 Characteristic	Característica
+Check	Verificação
 Check settings	Configurações de verificação
 Check {} failed: {}	A verificação {} falhou: {}
 Checking the project	Verificando o projeto
@@ -129,6 +130,7 @@ Connection points	Pontos de conexão
 Connection points: {}	Pontos de conexão: {}
 Connections	Conexões
 Connector	Conector
+Contact image	Espelho de contatos
 Contact voltage UB (V)	Tensão de contato UB (V)
 Contactor	Contator
 Contacts bounce when they close	Os contatos repicam ao fechar
@@ -225,6 +227,7 @@ Equipotential bonding	Equipotencialização
 Error	Erro
 Errors	Erros
 Escape route	Rota de fuga
+Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
 Export failed: {}	Falha na exportação: {}
@@ -269,6 +272,7 @@ Functional safety	Segurança funcional
 Functions	Funções
 Fuse	Fusível
 General	Geral
+Generate	Gerar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Caixa de junção do gerador (dispositivo) para onde vão as strings, daí um cabo principal CC para cada inversor; vazio: nenhuma
 Gives up a subproject: its pages are unlocked again	Descarta um subprojeto: suas páginas são desbloqueadas novamente
 Gland plate	Placa de entrada de cabos
@@ -318,6 +322,7 @@ Integration	Integração
 Internal (bottom)	Interno (embaixo)
 Internal separation	Separação interna
 Interruption point	Ponto de interrupção
+Invalid item number: {}	Número de item inválido: {}
 Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
@@ -329,6 +334,7 @@ Jumper	Ponte
 Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
+Label	Rótulo
 Language	Idioma
 Languages	Idiomas
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
@@ -395,6 +401,8 @@ Material	Material
 Measured at the origin	Medido na origem
 Median {} %	Mediana {} %
 Medium	Meio
+Message	Mensagem
+Messages	Mensagens
 Metal carriers meeting at a node are connected	Os suportes metálicos que se encontram em um nó estão conectados
 Metre	Metro
 Millimetre	Milímetro
@@ -514,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Número 
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numera os identificadores de dispositivo por estrutura e letra de identificação na ordem do esquema elétrico (página, coluna, de cima para baixo)
 OK	OK
+Object	Objeto
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
@@ -528,6 +537,7 @@ Orientation	Orientação
 Other	Outro
 Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
+Outline	Contorno
 Output	Saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
@@ -674,6 +684,7 @@ Reject	Rejeitar
 Relative humidity	Umidade relativa
 Relay	Relé
 Relay, time relay, counter	Relé, relé temporizador, contador
+Release	Liberar
 Released	Liberado
 Released pages cannot be moved	Páginas liberadas não podem ser movidas
 Remark	Observação
@@ -826,6 +837,7 @@ Test instrument	Instrumento de medição
 Test instruments (IEC 61557)	Instrumentos de medição (IEC 61557)
 Tested by	Verificado por
 Text	Texto
+Text height in mm	Altura do texto em mm
 Text to find	Texto a localizar
 Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
@@ -885,6 +897,7 @@ Unknown face: {}	Face desconhecida: {}
 Unknown field: {}	Campo desconhecido: {}
 Unknown format: {}	Formato desconhecido: {}
 Unknown function definition: {}	Definição de função desconhecida: {}
+Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown language: {}	Idioma desconhecido: {}
 Unknown macro box	Caixa de macro desconhecida

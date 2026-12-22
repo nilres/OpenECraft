@@ -75,11 +75,12 @@ pub fn upgrade(prj: &mut Project, how: Upgrade) {
     mark(prj);
 }
 
-/// Calls `f` with every text size `prj` stores: the texts, placed properties, arranged texts and
-/// wire labels of the pages (and of the pages and items parked by model options), the frozen
+/// Calls `f` with every text size `prj` stores: the texts, placed properties, arranged texts,
+/// tag blocks set by hand and wire labels of the pages (and of the pages and items parked by model options), the frozen
 /// report tables, the project's own symbols, title blocks, report forms, plot frames and stamp,
 /// the layers, the content of the page templates, the placement schemes and the plot frames and
-/// page templates of the standards.
+/// page templates of the standards, the labels of panel items, the texts of the floor plans of
+/// rooms and the names of the plant layout set by hand.
 pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     for pg in &mut prj.pages {
         page(pg, f);
@@ -127,6 +128,13 @@ pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
         lib.plot_frame.iter_mut().for_each(|fr| prims(&mut fr.artwork, f));
         lib.page_template.iter_mut().for_each(|t| clip(&mut t.content, f));
     }
+    for e in &mut prj.layout.enclosures {
+        e.items.iter_mut().filter_map(|i| i.label.size.as_mut()).for_each(&mut *f);
+        e.plan_texts.iter_mut().filter_map(|t| t.label.size.as_mut()).for_each(&mut *f);
+    }
+    let fl = &mut prj.field;
+    let texts = fl.outlines.iter_mut().map(|o| &mut o.text).chain(fl.segments.iter_mut().map(|s| &mut s.text)).chain(fl.places.iter_mut().map(|p| &mut p.text));
+    texts.filter(|t| t.size > 0.0).for_each(|t| f(&mut t.size));
 }
 
 fn clip(c: &mut Clip, f: &mut dyn FnMut(&mut f32)) {
@@ -148,6 +156,8 @@ fn page(pg: &mut Page, f: &mut dyn FnMut(&mut f32)) {
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(&mut f32)) {
     s.props.iter_mut().for_each(|p| f(&mut p.size));
     s.pin_text.iter_mut().chain(s.contact_text.iter_mut()).for_each(|t| f(&mut t.size));
+    // 0: the usual height, nothing to scale.
+    s.tag_text.iter_mut().filter(|t| t.size > 0.0).for_each(|t| f(&mut t.size));
 }
 
 fn wire(w: &mut Wire, f: &mut dyn FnMut(&mut f32)) {

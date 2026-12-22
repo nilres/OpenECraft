@@ -275,7 +275,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::file_check` checks the files
-   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files (the `file_schemas` tool, `skill/schemas/`, plan 3.21 PR 2); `storage::stamps` is the one table of file
+   themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::schema` is the JSON Schema of each kind of file, its records learnt from sample files and the values of the property rows from the registry of definitions (the `file_schemas` tool, `skill/schemas/`, the `.cache/schemas/` of a project, plan 3.21 PR 2 and 3); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages and the projects of the revisions of a project folder as lists of
    file hashes in `revisions/` (plan 3.19), a release or a checkpoint whose pages are those of its project as one
@@ -686,7 +686,15 @@ the retained scene are to be compared with a tolerance (at most 0.5 % of the pix
 cargo's target folder (`CARGO_TARGET_DIR` when set). The sweep over every scale, theme and page of the demo and the
 examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightly in release in `bench.yml`
 (`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
-as an artifact when it fails.
+as an artifact when it fails. The retained scene (`crates/openecraft-canvas/src/scene2d.rs`, not used by the editor
+yet) records a page through `Draw` into chunks, one per item (`Draw::item`, `Draw::begin_symbol`) and one per run of
+the page between them, each with the hash of its calls and its geometry in page millimetres; recording the page again
+tessellates only the chunks whose hash changed. Reference drawings tell the size of each item (`Draw::detail`), which
+the scene drops under half a pixel as `Draw::view` does for the painter. `Scene::expand` is the twin of the vertex
+shader: it places the vertices at a view as egui places the painter's (widths, feathering, miters, dashes, pixel
+snapping of vertical and horizontal lines), which the scene's tests compare vertex by vertex and the picture tests
+pixel by pixel (`the_scene_draws_every_page_as_the_painter` in the nightly sweep); texts and pictures still go to the
+painter.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
     cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages
@@ -698,8 +706,9 @@ them in 3D, drawn by the graphics card, in a headless `egui::Context` of 1920 ×
 scene (the first frame), a frame while the camera orbits (95th percentile of 120; the UI pass and tessellation, not the
 graphics card), `PanelUi::item_at_3d`, the pick of the item under the pointer, at 1,000 places of the view (95th
 percentile), and clicks on items with the frame that shows them selected: one in the current enclosure, one in another
-enclosure that switches to it and fits the camera again; both only change the colours of the selection, the scene stays
-(`Scene3d::tints`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
+enclosure that switches to it and fits the camera again, one that meets a wire in front of the item and selects the
+wire; all only change the colours of the selection, the scene stays (`Scene3d::tints`; a wire, cable, tube or earthing
+line selected also takes other widths and comes on top through `scene3d::Highlight` and `Scene3d::ways`). It prints the bytes of the vertices the graphics card gets (`PanelUi::vertex_bytes_3d`), with the
 models of the same shape drawn as instances of one mesh (`panel_ui::instancing`) and without. The scene of such a
 layout holds millions of faces: a face (`SceneFace`) is kept to 96 bytes and a face of the tubes, which only the
 graphics card draws, to 56 (`TubeFace`); a round wire or tube is kept as its way (`RoundTube`) and meshed only for the
