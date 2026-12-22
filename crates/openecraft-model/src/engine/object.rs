@@ -498,8 +498,8 @@ pub enum TypedOp {
     /// Sets the row of a device in the device table of the project (keyed by tag): created
     /// (`before` is `None`), deleted (`after` is `None`) or changed. Ids of devices live in
     /// `Project::names` and are set by [`TypedOp::DeviceId`] and [`TypedOp::RenameDevice`]; `id` is the id
-    /// the tag has when the op applies (none for a device without one yet, as in a line of version 1), which a
-    /// replay follows to the device's tag then (roadmap 2.2b PR 5).
+    /// the tag has when the op applies, or the step gives it for a row it creates (none for a device without
+    /// one, as in a line of version 1), which a replay follows to the device's tag then (roadmap 2.2b PR 5).
     Device {
         #[serde(deserialize_with = "device_key")]
         tag: String,

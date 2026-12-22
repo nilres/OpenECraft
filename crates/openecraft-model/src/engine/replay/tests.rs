@@ -311,3 +311,21 @@ fn a_device_row_of_version_2_never_changes_another_device_of_its_tag() {
     assert_eq!((report.applied, report.conflicts.len()), (0, 1));
     assert_eq!(p.devices.get("-K1").unwrap().description, "Pump");
 }
+
+/// A row created in a step carries the id the step binds to its tag: the create line replayed again
+/// after the device was renamed finds it done, rather than creating a second row under the old tag.
+#[test]
+fn a_created_device_row_replayed_after_a_rename_is_not_created_again() {
+    let base = project();
+    let create = line_between(1, &base, &with_device());
+    assert!(create.to_json().contains(r#""tag":"-K1","id":77"#), "{}", create.to_json());
+    let create: Line = serde_json::from_str(&create.to_json()).unwrap();
+    let mut p = base.clone();
+    let report = replay_all(&mut p, std::slice::from_ref(&create));
+    assert_eq!((report.applied, report.conflicts.len()), (2, 0), "{:?}", report.conflicts);
+    TypedOp::RenameDevice { id: 77, before: "-K1".into(), after: "-K2".into() }.apply(&mut p).unwrap();
+    let again = replay_all(&mut p, std::slice::from_ref(&create));
+    assert_eq!((again.applied, again.already, again.conflicts.len()), (0, 2, 0), "{:?}", again.conflicts);
+    assert!(p.devices.get("-K1").is_none() && p.names.get("-K1").is_none());
+    assert_eq!(p.devices.get("-K2").map(|d| d.description.as_str()), Some("Pump"));
+}
