@@ -1083,7 +1083,6 @@ Designation side	Seite der Bezeichnung	Côté de la désignation	Lado de la desi
 Designations separated by blanks; empty: those of the symbol	Bezeichnungen durch Leerzeichen getrennt; leer: die des Symbols	Désignations séparées par des espaces ; vide : celles du symbole	Designaciones separadas por espacios; vacío: las del símbolo
 Destination: each end shows the connection point at the other end	Ziel: jedes Ende zeigt den Anschluss am anderen Ende	Destination : chaque extrémité indique le point de connexion à l'autre extrémité	Destino: cada extremo muestra el punto de conexión del otro extremo
 Device ID	Betriebsmittel-ID	ID de l'appareil	ID del dispositivo
-Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
 Device box: draw a box of any size as a device (power supply, measuring instrument, control module)	Gerätebox: einen Kasten beliebiger Größe als Betriebsmittel zeichnen (Netzteil, Messgerät, Steuerbaugruppe)	Boîte d'appareil : dessiner une boîte de taille quelconque comme appareil (alimentation, appareil de mesure, module de commande)	Caja de dispositivo: dibuja una caja de cualquier tamaño como dispositivo (fuente de alimentación, instrumento de medida, módulo de control)
 Device connection point: placed on a device box it is a connection of its device, numbered on	Geräteanschlusspunkt: auf eine Gerätebox gesetzt, ist er ein Anschluss ihres Betriebsmittels, weiternummeriert	Point de connexion d'appareil : placé sur une boîte d'appareil, il est une connexion de son appareil, numérotée à la suite	Punto de conexión del dispositivo: colocado en una caja de dispositivo es una conexión de su dispositivo, numerada a continuación
 Device description (GSDML, ESI)	Gerätebeschreibung (GSDML, ESI)	Description d'appareil (GSDML, ESI)	Descripción de dispositivo (GSDML, ESI)
@@ -2895,8 +2894,8 @@ Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
 Project compressed	Projekt komprimiert	Projet compressé	Proyecto comprimido
-Project data {}	Projektdaten {}	Données du projet {}	Datos del proyecto {}
 Project copies: {}	Kopien im Projekt: {}	Copies dans le projet : {}	Copias en el proyecto: {}
+Project data {}	Projektdaten {}	Données du projet {}	Datos del proyecto {}
 Project database	Projektdatenbank	Base de données de projets	Base de datos de proyectos
 Project database, batch changes of project properties, subprojects, options, archives and verification	Projektdatenbank, Sammeländerungen von Projekteigenschaften, Teilprojekte, Optionen, Archive und Prüfung	Base de données de projets, modifications groupées des propriétés de projet, sous-projets, options, archives et vérification	Base de datos de proyectos, cambios en bloque de propiedades de proyecto, subproyectos, opciones, archivos comprimidos y verificación
 Project default: {}	Projektstandard: {}	Par défaut du projet : {}	Predeterminado del proyecto: {}

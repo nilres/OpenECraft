@@ -477,7 +477,6 @@ wire {} on page {}	johto {} sivulla {}
 {} is no script of steps as JSON: {}	{} ei ole JSON-muotoinen vaiheskripti: {}
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} of {} projects failed	{}/{} projektia epäonnistui
-{} on page {}	{} sivulla {}
 {} warning: {} ({})	{} varoitus: {} ({})
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
