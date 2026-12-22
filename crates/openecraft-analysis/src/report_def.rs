@@ -522,7 +522,7 @@ impl DerivedRows {
                     text_value(&p.terminal),
                     text_value(prj.plc.card_station(&card)),
                     text_value(&plc_hw::card_domain(prj, &p.card)),
-                    number_value(&card.rack),
+                    number_value(prj.plc.card_rack(&card)),
                     number_value(&card.slot),
                     byte,
                     bit,

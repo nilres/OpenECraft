@@ -100,6 +100,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_plc_card,
     },
     CtxSpec {
+        name: "set_rack",
+        help: tr_const!("Creates or changes a rack of a PLC station"),
+        params: &[
+            param("station", Kind::Str, STATION),
+            param("number", Kind::Str, tr_const!("Rack number")),
+            optional("slots", Kind::Int, tr_const!("Number of slots (0: no limit)")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+        ],
+        run: set_rack,
+    },
+    CtxSpec {
+        name: "remove_rack",
+        help: tr_const!("Removes a rack of a PLC station; its cards stay on the station without rack"),
+        params: &[param("station", Kind::Str, STATION), param("number", Kind::Str, tr_const!("Rack number"))],
+        run: remove_rack,
+    },
+    CtxSpec {
         name: "set_bus_system",
         help: tr_const!("Creates or changes a bus system (PROFINET, EtherCAT, …)"),
         params: &[
@@ -194,6 +211,7 @@ pub fn hardware_json(prj: &Project) -> Value {
                 "controller": hw.controller_name(st),
                 "comment": st.comment,
                 "ports": plc_hw::ports(prj, st).iter().map(|p| p.name.clone()).collect::<Vec<_>>(),
+                "racks": st.racks.iter().map(|r| json!({ "number": r.number, "slots": r.slots, "part": r.part })).collect::<Vec<_>>(),
                 "modules": modules,
             })
         })
@@ -325,6 +343,7 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         // Those an older file put on a station of this name, which did not exist then, are on it now.
         prj.plc.resolve_own_names();
         prj.plc.resolve_cards(&mut prj.plc_cards);
+        prj.settle_racks();
         let mut v = hardware_json(prj);
         v["addresses_changed"] = converted.into();
         Ok(v)
@@ -365,7 +384,8 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             c.device = v.to_string();
         }
         if let Some(v) = int_in(a, "rack", 0, NO_LIMIT)? {
-            c.rack = v.to_string();
+            c.rack = 0;
+            c.rack_number = v.to_string();
         }
         if let Some(v) = int_in(a, "slot", 0, NO_LIMIT)? {
             c.slot = v.to_string();
@@ -376,12 +396,60 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.int("output_byte") {
             c.output_byte = (v >= 0).then_some(v as u32);
         }
+        // The rack of that number of the card's station, made where it has none.
+        prj.settle_racks();
         let readdress=a.flag("readdress") || a.int("start_byte").is_some() || a.int("output_byte").is_some()
             || a.int("slot").is_some() && plc_hw::scheme_of(prj,&card)==Scheme::Rockwell;
         let n = if readdress {openecraft_core::plc::readdress(prj, &card)} else {0};
         let mut v = hardware_json(prj);
         v["addresses_changed"] = n.into();
         Ok(v)
+    })
+}
+
+/// The index of the station `name` and the rack number of `a`.
+fn rack_of(prj: &Project, a: &Args) -> Result<(usize, String), String> {
+    let name = a.req("station");
+    let i = prj.plc.stations.iter().position(|s| s.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", name)))?;
+    match a.req("number").trim() {
+        "" => Err(tr_fmt!("Missing parameter: {}", "number")),
+        n => Ok((i, n.to_string())),
+    }
+}
+
+fn set_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (i, number) = rack_of(prj, a)?;
+        let slots = int_in(a, "slots", 0, u32::MAX.into())?;
+        if !prj.plc.stations[i].racks.iter().any(|r| r.number == number) {
+            let id = prj.new_id();
+            prj.plc.stations[i].racks.push(plc_hw::Rack { id, number: number.clone(), ..Default::default() });
+        }
+        let r = prj.plc.stations[i].racks.iter_mut().find(|r| r.number == number).unwrap();
+        if let Some(n) = slots {
+            r.slots = n as u32;
+        }
+        if let Some(p) = a.str("part") {
+            r.part = p.to_string();
+        }
+        // Cards that name the rack by number are on it now.
+        prj.settle_racks();
+        Ok(hardware_json(prj))
+    })
+}
+
+fn remove_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (i, number) = rack_of(prj, a)?;
+        let st = &mut prj.plc.stations[i];
+        let Some(id) = st.racks.iter().find(|r| r.number == number).map(|r| r.id) else {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No rack {} in station {}", number, st.name)));
+        };
+        st.racks.retain(|r| r.id != id);
+        for c in prj.plc_cards.values_mut().filter(|c| c.rack == id) {
+            c.rack = 0;
+        }
+        Ok(hardware_json(prj))
     })
 }
 

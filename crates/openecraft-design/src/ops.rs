@@ -1400,6 +1400,10 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         }
         prj.plc_cards.insert(to, card);
     }
+    // The clip names racks by number: the station's rack of that number, made where it lacks one.
+    if !clip.plc_cards.is_empty() {
+        prj.settle_racks();
+    }
 }
 
 /// Pastes the clip so that its top-left corner lands on `at`. Tags move into the

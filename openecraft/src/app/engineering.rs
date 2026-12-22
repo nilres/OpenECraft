@@ -839,6 +839,7 @@ impl App {
         }
         let mut data = self.session.prj.plc_cards.get(&card).cloned().unwrap_or_default();
         let before = data.clone();
+        let station = self.session.prj.plc.station_by_id(data.station).cloned();
         let (mut readdress, mut export, mut import) = (false, false, false);
         let mut edits: Vec<(plc::Point, String, String, String)> = Vec::new();
         let mut jump = None;
@@ -864,7 +865,16 @@ impl App {
                         ui.label(tr("Start byte"));
                         ui.add(egui::DragValue::new(&mut data.start_byte).range(0..=65535).clamp_existing_to_range(false));
                         ui.label(tr("Rack"));
-                        ui.add(egui::TextEdit::singleline(&mut data.rack).desired_width(40.0));
+                        // A card on a station picks one of its racks, one without station keeps a number.
+                        match &station {
+                            Some(st) => {
+                                openecraft_panes::app::plc_ui::rack_combo(ui, "plccardrack", &mut data.rack, st);
+                                if data.rack != before.rack {
+                                    data.rack_number.clear();
+                                }
+                            }
+                            None => _ = ui.add(egui::TextEdit::singleline(&mut data.rack_number).desired_width(40.0)),
+                        }
                         ui.label(tr("Slot"));
                         ui.add(egui::TextEdit::singleline(&mut data.slot).desired_width(40.0));
                         ui.label(tr("Description"));
