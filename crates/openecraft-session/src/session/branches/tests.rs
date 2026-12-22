@@ -1,6 +1,6 @@
 use super::*;
 use openecraft_core::sample::demo_project;
-use openecraft_core::store::ProjectFolder;
+use openecraft_core::store::{layout, ProjectFolder};
 
 /// A session on a demo project folder made for the test `tag`.
 fn folder(tag: &str) -> Session {
@@ -31,7 +31,7 @@ fn a_branch_shows_its_own_project_and_writes_its_steps() {
     assert!(s.create_branch("other").is_err(), "a branch of a branch is not made");
     describe(&mut s, "On the branch");
     assert!(!s.branch_changes("agent").unwrap().is_empty());
-    assert_eq!(s.leave_branch().as_deref(), Some("agent"));
+    assert_eq!(s.leave_branch().unwrap().as_deref(), Some("agent"));
     assert_eq!(s.prj.pages[0].description, main, "the project waited unchanged");
     assert_eq!(s.file_name, file, "and is attached to its folder again");
     // The steps were written: read back from the folder.
@@ -45,7 +45,7 @@ fn merging_a_branch_is_one_undo_step_and_a_conflict_needs_a_side() {
     s.enter_branch("b").unwrap();
     describe(&mut s, "Branch");
     assert!(s.merge_branch("b", &BTreeMap::new()).is_err(), "merging needs the project");
-    s.leave_branch();
+    s.leave_branch().unwrap();
     let before = s.prj.project.clone();
     s.merge_branch("b", &BTreeMap::new()).unwrap();
     assert_eq!(s.prj.pages[0].description, "Branch");
@@ -67,12 +67,11 @@ fn branches_need_a_folder_and_valid_names() {
     s.create_branch("a").unwrap();
     s.enter_branch("a").unwrap();
     assert!(s.discard_branch("a").is_err(), "not the one shown");
-    s.leave_branch();
+    s.leave_branch().unwrap();
     s.discard_branch("a").unwrap();
     assert!(s.branch_names().is_empty());
     let mut file = Session::new(demo_project(), None);
     assert!(file.create_branch("a").is_err(), "a project without a folder has no branches");
-    assert!(valid_name("a-1_b") && !valid_name("") && !valid_name("a b"));
 }
 
 #[test]
@@ -83,5 +82,89 @@ fn a_branch_shown_has_nothing_to_save_and_another_project_leaves_it() {
     describe(&mut s, "Branch");
     assert!(!s.dirty(), "the step is written to the branch");
     s.replace(demo_project(), None, None);
+    assert_eq!(s.branch_name(), None);
+}
+
+/// The operations file of the branch `name`.
+fn ops(s: &Session, name: &str) -> PathBuf {
+    s.branches_manifest().unwrap().with_file_name("branches").join(name).join("ops.jsonl")
+}
+
+#[test]
+fn a_branch_that_cannot_be_written_is_unsaved_and_not_left() {
+    let mut s = folder("foreign");
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    let file = ops(&s, "b");
+    std::fs::write(&file, "\n").unwrap();
+    describe(&mut s, "Mine");
+    s.commit(true);
+    assert_eq!(s.take_notes().len(), 1, "told once");
+    assert!(s.dirty());
+    assert!(s.leave_branch().is_err());
+    assert!(s.enter_branch("nothing").is_err());
+    assert_eq!((s.branch_name(), s.prj.pages[0].description.as_str()), (Some("b"), "Mine"));
+    assert_eq!(std::fs::read(&file).unwrap(), b"\n", "the other program's changes stay");
+}
+
+#[test]
+fn undo_and_commands_on_a_branch_are_written_too() {
+    let mut s = folder("undo");
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    describe(&mut s, "One");
+    describe(&mut s, "Two");
+    s.undo();
+    s.commit(true);
+    assert!(!s.dirty());
+    assert_eq!(s.branches().unwrap().open("b").unwrap().branch.project().unwrap().pages[0].description, "One");
+}
+
+/// What another program wrote into the folder while a branch was shown is there when the branch is left.
+#[test]
+fn the_project_is_read_again_when_a_branch_is_left() {
+    let mut s = folder("reread");
+    describe(&mut s, "Before");
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    let manifest = s.branches_manifest().unwrap();
+    let mut other = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!(other.pages[0].description, "Before", "the folder has what was shown");
+    other.pages[0].description = "Another program".into();
+    ProjectFolder::save_to(&manifest, &other, None).unwrap();
+    s.leave_branch().unwrap();
+    assert_eq!(s.prj.pages[0].description, "Another program");
+    assert!(!s.dirty() && s.saves_per_operation());
+}
+
+/// Objects made on two branches and in the project after opening it again never have the same id.
+#[test]
+fn ids_of_branches_and_the_project_never_meet() {
+    let mut s = folder("ids");
+    for name in ["a", "b"] {
+        s.create_branch(name).unwrap();
+    }
+    let mut ids = Vec::new();
+    for name in ["a", "b", ""] {
+        if name.is_empty() {
+            s.leave_branch().unwrap();
+        } else {
+            s.enter_branch(name).unwrap();
+        }
+        let mut next = s.prj.project.clone();
+        ids.push(next.new_id());
+    }
+    assert!(ids[0] != ids[1] && ids[1] != ids[2] && ids[0] != ids[2], "{ids:?}");
+}
+
+#[test]
+fn a_branch_saved_as_a_project_gets_an_id_of_its_own() {
+    let mut s = folder("save-as");
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    let before = s.id_for_save("elsewhere.oec");
+    assert!(!before.is_empty() && s.prj.info.id != before);
+    s.file_name = Some("elsewhere.oec".into());
+    s.attach_store();
     assert_eq!(s.branch_name(), None);
 }

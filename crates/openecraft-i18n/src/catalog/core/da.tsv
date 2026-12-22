@@ -38,9 +38,12 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A level, a sort and an input of a view need a format	Et niveau, en sortering og et input i en visning skal have et format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En grænse for blændingsvurderingen ligger mellem 10 og 40; 0 bruger den for anvendelsen
+A list of devices outside the pages shows a tag other than the name of its device	En liste over enheder uden for siderne viser en anden betegnelse end navnet på sin enhed
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A page named {} already exists	Der findes allerede en side med navnet {}
+A page needs a name	En side skal have et navn
 A pair the current passes through joins connection point {} to itself	Et par, som strømmen løber igennem, forbinder tilslutningspunktet {} med sig selv
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Et planlægningshjælpemiddel, ikke en dokumentation efter en standard: rummets vedligeholdte belysningsstyrke ud fra lysfordelingerne for dets armaturer og det lys, dets flader og møbler reflekterer, uden dagslys
@@ -72,7 +75,7 @@ A value expected instead of {}	Der forventes en værdi i stedet for {}
 A variable needs a name	En variabel skal have et navn
 A view cannot list this kind of object yet	En visning kan endnu ikke vise denne slags objekter
 A whole number expected instead of {}	Der forventes et heltal i stedet for {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition eller en kabeldefinition viser en anden betegnelse end navnet på sit kabel
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	En ledning, et kabelsymbol, en forbindelsesdefinition, en kabeldefinition, en busforbindelse eller et feltkabel viser en anden betegnelse end navnet på sit kabel
 A0 landscape	A0 liggende
 A1 landscape	A1 liggende
 A2 landscape	A2 liggende
@@ -102,10 +105,6 @@ Alarm limit H	Alarmgrænse H
 Alarm limit HH	Alarmgrænse HH
 Alarm limit L	Alarmgrænse L
 Alarm limit LL	Alarmgrænse LL
-Align bottom	Juster nederst
-Align left	Venstrejuster
-Align right	Højrejuster
-Align top	Juster øverst
 All aspects (with product)	Alle aspekter (med produkt)
 All devices of page {} are in the schematic already	Alle enheder på side {} er allerede i diagrammet
 All symbols of the library instead of those the project uses	Alle bibliotekets symboler i stedet for dem, projektet bruger
@@ -135,6 +134,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
+Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
 Author of the last revision	Forfatter til den seneste revision
@@ -274,8 +274,6 @@ Capacitor, polarized	Kondensator, polariseret
 Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
-Centre horizontally	Centrer vandret
-Centre vertically	Centrer lodret
 Centrifugal pump	Centrifugalpumpe
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Ændret i projektmappen af et andet program og også i det åbne projekt: {}{}. Gem projektet under et andet navn, eller åbn det igen og gentag ændringerne
 Changed since mounted	Ændret siden montering
@@ -509,6 +507,7 @@ Description of the page's location (structure management)	Beskrivelse af sidens 
 Designer	Konstruktør
 Desk	Skrivebord
 Device connection box	Apparattilslutningsdåse
+Device connection box three-phase	Apparattilslutningsdåse trefaset
 Device connection diagram	Enhedstilslutningsdiagram
 Device data of {} without symbol or panel item	Enhedsdata for {} uden symbol eller layoutelement
 Device description file	Enhedsbeskrivelsesfil
@@ -521,6 +520,7 @@ Device list	Enhedsliste
 Device marker	Enhedsskilt
 Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
 Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | , :
+Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} already exists	Enheden {} findes allerede
 Device {} does not exist	Enheden {} findes ikke
@@ -608,7 +608,9 @@ Earth electrode	Jordelektrode
 Earth rod	Jordspyd
 East-west on a flat roof	Øst-vest på fladt tag
 Edit pages	Redigér sider
+Edit parts	Redigér artikler
 Edit project data	Redigér projektdata
+Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
 Electrical data	Elektriske data
@@ -776,6 +778,8 @@ Full page name (=A1+CAB1&EFS/3)	Fuldt sidenavn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fyldeste strækning (mm)
 Function and location	Funktion og placering
 Function category	Funktionskategori
+Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har elementnummer {} fra den medfølgende definition {}
+Function definitions {} and {} have the same item number {}	Funktionsdefinitionerne {} og {} har samme elementnummer {}
 Function of the page	Sidens funktion
 Function text shown	Vist funktionstekst
 Function, installation site and location	Funktion, opstillingssted og placering
@@ -1003,12 +1007,20 @@ Isolating and switching devices in the right places	Adskillelses- og koblingsuds
 It holds data of a newer version of OpenECraft: open the project again	Den indeholder data fra en nyere version af OpenECraft: åbn projektet igen
 Item	Element
 Item ID	Vare-id
+Item number {} has {} segments, the numbering scheme of its kind has {}	Elementnummer {} har {} segmenter, nummereringsskemaet for dets type har {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Elementnummer {} for funktionsdefinition {} passer ikke til funktionsdefinitionernes nummereringsskema
+Item number {} of function definition {} names {} connection points, the definition has {}	Elementnummer {} for funktionsdefinition {} angiver {} tilslutningspunkter, definitionen har {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Elementnummer {} for symbol {} passer ikke til symbolernes nummereringsskema
+Item number {} of symbol {} names {} connection points, the symbol has {}	Elementnummer {} for symbol {} angiver {} tilslutningspunkter, symbolet har {}
+Item numbers of the project's symbols and function definitions	Elementnumre for projektets symboler og funktionsdefinitioner
 Items	Elementer
 Items from standards further down the list	Elementer fra standarder længere nede i listen
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
 Junction box	Samledåse
+Junction box with terminals	Samledåse med klemmer
+Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
 Kelvin	Kelvin
@@ -1073,6 +1085,7 @@ Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
 Lines of the type {} are drawn dashed.	Linjer af typen {} tegnes stiplede.
 List of values	Liste med værdier
+Lists of devices outside the pages bound to the device of their tag	Lister over enheder uden for siderne bundet til enheden for deres betegnelse
 Literal braces	Krøllede parenteser (bogstaveligt)
 Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund
@@ -1280,6 +1293,7 @@ Names section {}, which the files do not have	Nævner afsnittet {}, som filerne 
 Names snapshot {}, which the files do not have	Nævner snapshottet {}, som filerne ikke har
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
+Needs the right {}	Kræver rettigheden {}
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
@@ -1291,8 +1305,6 @@ Nibbling	Nibling
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
-No connection {}	Ingen forbindelse {}
-No core {} on cable {}	Ingen leder {} i kabel {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
 No document embedded - choose a file in the page properties	Intet dokument integreret - vælg en fil i sideegenskaberne
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plads til en kabelforskruning på de flader, kablet kan gå ud gennem: skab plads eller tilføj en kabelindføringsflange
@@ -1398,6 +1410,7 @@ Only {}	Kun {}
 Open	Åben
 Open area	Antipanikområde
 Open connection point {} ({})	Åbent tilslutningspunkt {} ({})
+Open connection points of terminals on a jumper	Åbne tilslutningspunkter på klemmer med lus
 OpenDocument file	OpenDocument-fil
 Operating hours	Driftstimer
 Operating range of the coil	Spolens arbejdsområde
@@ -1535,6 +1548,7 @@ Part differs	Artikel afviger
 Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
+Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
 Partition {}	Skillevæg {}
@@ -2075,6 +2089,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbetegnelsen {} indeholder tegnet {} for et sideaspekt: sidebetegnelser med den er tvetydige
 Structure identifier {} is not defined in the structure management	Strukturbetegnelsen {} er ikke defineret i strukturstyringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Strukturbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Structure identifiers	Strukturbetegnelser
 Structure overview	Strukturoversigt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i udgaven fra 2009: -KF1 relæ, -QA1 kontaktor, -SF1 trykknap
@@ -2129,6 +2144,7 @@ Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
+Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
@@ -2535,7 +2551,7 @@ Wire number {} is used for {} different potentials	Ledningsnummeret {} bruges ti
 Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte forbindelsesklasse {}
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
 Wires at connection points	Ledninger ved tilslutningspunkter
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner og kabeldefinitioner bundet til kablet for deres betegnelse
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
 Wiring machine	Ledningsbearbejdningsmaskine
 Wiring machine job list (CSV)	Ordreliste til ledningsbearbejdningsmaskine (CSV)
@@ -2704,6 +2720,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dør eller vindue {}
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}
+{} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har intet at producere
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} indeholder en flettekonflikt fra git: to arbejdskopier tog det samme klientnummer. Afbryd fletningen (git merge --abort), kør resolve_client_clash i en kopi af en af de to grene, commit og flet igen (en fletning, ikke en rebase: git pull --no-rebase); opsæt flettedriveren; at tage én version ville beholde ID'er brugt to gange
@@ -2749,6 +2766,7 @@ yellow	gul
 {} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
 {} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} er fastgjort til projektets revision: frigør det først (pin_library_revision med unpin)
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}
 {} is planned twice ({} and {})	{} er planlagt to gange ({} og {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} er kun selektiv over for {} op til {} A (kortslutningsstrøm {} A)

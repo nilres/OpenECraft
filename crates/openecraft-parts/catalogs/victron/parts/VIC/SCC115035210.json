@@ -1,0 +1,56 @@
+{
+  "id": "d423e949d492931a3ecdfb4cf877d5c0",
+  "name": "VIC.SCC115035210",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "VIC.SCC115035210",
+  "item": {
+    "number": "VIC.SCC115035210",
+    "type_number": "SmartSolar MPPT 150/35",
+    "order_number": "SCC115035210",
+    "manufacturer": "Victron Energy",
+    "supplier": "",
+    "description": "Solar charge controller SmartSolar MPPT 150/35 with Bluetooth",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Solar charge controller",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "PV 150 V max., battery 12 / 24 / 36 / 48 V",
+    "current": "35 A charge, 40 A PV short-circuit",
+    "power": "2000 W PV at 48 V",
+    "tech_data": "Max. PV input voltage: 150 V\nMPP trackers: 1\nMax. short-circuit current per MPPT: 40 A\nPeak efficiency: 98 %\nProtection: IP43 (electronics IP65)\nCommunication: VE.Direct, Bluetooth",
+    "certificates": "",
+    "datasheet": "",
+    "width": 186,
+    "height": 130,
+    "depth": 70,
+    "weight": 1.25,
+    "mounting": "Wall mounting",
+    "mounting_data": {
+      "clearance_top": 100,
+      "clearance_bottom": 100,
+      "power_loss": 30,
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "PV+ PV- BAT+ BAT-",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "VE.Direct",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

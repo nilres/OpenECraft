@@ -35,7 +35,7 @@ fn cabinets_stand_in_a_line_up() {
 #[test]
 fn connectors_show_their_pin_outs_and_the_ribbon_cable() {
     let (prj, an) = checked("connector_handling");
-    assert_eq!(openecraft_core::plugs::plug_tags(&prj), ["-X11", "-X12", "-X13", "-X14", "-X15", "-X20", "-X21"]);
+    assert_eq!(openecraft_core::plugs::plug_tags(&prj), ["-X2", "-X3", "-X11", "-X12", "-X13", "-X14", "-X15", "-X20", "-X21"]);
     let po = |plug: &str| openecraft_core::pinout::pinout(&prj, plug, &an.netlist, &an.open);
     // M12: the field cable's core colours on the socket side, pins 2 and 3 spare.
     let m12 = po("-X11");
@@ -238,5 +238,66 @@ fn every_accepted_message_of_the_examples_is_still_reported() {
         let (prj, an) = checked(e.key);
         let stale: Vec<&str> = openecraft_core::checks::stale_accepted(&prj, &an.issues).iter().map(|a| a.message.as_str()).collect();
         assert!(stale.is_empty(), "{}: {stale:#?}", e.key);
+    }
+}
+
+/// Roadmap 2.21: the free clamps of a terminal a jumper feeds are no open ends, but the check
+/// `jumpered_open_points` lists them where the check scheme switches it on.
+#[test]
+fn the_free_clamps_of_a_terminal_on_a_jumper_are_listed_only_where_a_scheme_asks() {
+    let open = |an: &Analysis| -> Vec<String> { an.issues.iter().map(|i| i.message()).filter(|m| m.starts_with("Open connection point -X1:")).collect() };
+    let (mut prj, an) = checked("connector_handling");
+    assert!(open(&an).is_empty(), "{:?}", open(&an));
+    prj.check_settings.set_enabled("jumpered_open_points", true);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert_eq!(open(&an), ["Open connection point -X1:2 (/5.4)", "Open connection point -X1:2- (/5.5)"]);
+    assert!(an.issues.iter().filter(|i| i.message().starts_with("Open connection point")).all(|i| i.code().starts_with("jumpered_open_points")));
+}
+
+/// The terminals on a jumper are found by place in one walk of the pages: exactly those whose
+/// keys the jumpers of the example join, the upper levels `1-` and `2-` among them.
+#[test]
+fn the_terminals_on_a_jumper_are_those_of_its_keys() {
+    let prj = openecraft_core::sample::example("connector_handling").unwrap();
+    let mut keys: Vec<(String, String)> = openecraft_core::strips::jumpered_terminals(&prj).into_iter().map(|(pi, si)| &prj.pages[pi].symbols[si]).map(|s| (s.tag.clone(), prj.terminal_key(s))).collect();
+    keys.sort();
+    let mut want: Vec<(String, String)> = openecraft_core::strips::jumper_groups(&prj).into_iter().flat_map(|(strip, keys)| keys.into_iter().map(move |k| (strip.clone(), k))).collect();
+    want.sort();
+    assert_eq!(keys, want);
+    assert_eq!(want.iter().map(|(_, k)| k.as_str()).collect::<Vec<_>>(), ["1", "1-", "2", "2-"]);
+}
+
+/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks, a plug-in and a wire jumper
+/// and a plug coupled to its counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
+#[test]
+fn a_strip_of_three_level_blocks_jumpers_and_a_coupled_plug_are_stored_and_reloaded() {
+    use openecraft_core::strips::{chains, level_problems, link_problems, strip_layout, ElementKind};
+    let (prj, an) = checked("connector_handling");
+    let blocks = |p: &Project| -> Vec<Vec<String>> {
+        strip_layout(p, "-X1").iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_))).map(|e| e.designations().into_iter().map(String::from).collect()).collect()
+    };
+    let coupled = |p: &Project| openecraft_core::model::plugs::coupled(p);
+    let jumpers = |p: &Project| -> Vec<(u32, JumperKind, Vec<String>)> { chains(p, "-X1").into_iter().map(|c| (c.number, c.kind, c.keys)).collect() };
+    assert_eq!(jumpers(&prj), [(1, JumperKind::PlugIn, vec!["1".to_string(), "2".to_string()]), (2, JumperKind::Wire, vec!["1-".to_string(), "2-".to_string()])]);
+    assert!(link_problems(&prj, "-X1").is_empty());
+    // The jumpers carry +24V and 0V to the second block, which has no wire from the rails.
+    let potential = |key: &str| openecraft_core::strips::rows(&prj, "-X1", &an.netlist, &an.open).into_iter().find(|r| r.terminal.as_ref().is_some_and(|t| t.key == key)).map(|r| r.potential);
+    assert_eq!((potential("2").as_deref(), potential("2-").as_deref()), (Some("+24V"), Some("0V")));
+    // The incremental netlist of the editor and the analysis joins them as a whole build does: it
+    // scans a page alone, and keyed `1-` of the block `1` as `1-@3`, which no jumper names.
+    let mut q = openecraft_core::netlist::queries::NetQueries::default();
+    q.sync(&prj);
+    assert!(q.netlists(&prj).0 == openecraft_core::netlist::Netlist::build(&prj, true));
+    assert_eq!(blocks(&prj), [["1", "1+", "1-"], ["2", "2+", "2-"]]);
+    assert_eq!(coupled(&prj), [("-X2".to_string(), "-X3".to_string())]);
+    assert!(level_problems(&prj, "-X1").is_empty(), "{:?}", level_problems(&prj, "-X1"));
+    let found: Vec<String> = an.issues.iter().filter(|i| i.severity <= Severity::Warning).map(|i| i.message()).collect();
+    assert!(found.is_empty(), "{found:#?}");
+    let file = Project::from_json(&prj.to_json()).unwrap();
+    let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+    for (how, again) in [("file", file), ("folder", folder)] {
+        assert!(openecraft_core::storage::other_fields(&prj, &again).is_empty(), "{how}: {:?}", openecraft_core::storage::other_fields(&prj, &again));
+        assert_eq!((blocks(&again), coupled(&again), jumpers(&again)), (blocks(&prj), coupled(&prj), jumpers(&prj)), "{how}");
+        assert_eq!(serde_json::to_string(&again.pages).unwrap(), serde_json::to_string(&prj.pages).unwrap(), "{how}: the pages");
     }
 }

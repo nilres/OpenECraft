@@ -38,9 +38,12 @@ A let line is a variable, not an element	Рядок let — це змінна, �
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A level, a sort and an input of a view need a format	Рівню, сортуванню та полю введення подання потрібен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Межа оцінки засліплення лежить між 10 і 40; 0 бере значення призначення
+A list of devices outside the pages shows a tag other than the name of its device	Список пристроїв поза сторінками показує позначення, відмінне від імені свого пристрою
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A page named {} already exists	Сторінка з назвою {} вже існує
+A page needs a name	Сторінці потрібна назва
 A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
@@ -72,7 +75,7 @@ A value expected instead of {}	Замість {} очікується значе
 A variable needs a name	Змінній потрібне ім'я
 A view cannot list this kind of object yet	Подання ще не може показувати об'єкти цього виду
 A whole number expected instead of {}	Замість {} очікується ціле число
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання або визначення кабелю показує позначення, відмінне від імені свого кабелю
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання, визначення кабелю, шинне з’єднання або польовий кабель показує позначення, відмінне від імені свого кабелю
 A0 landscape	A0 альбомна
 A1 landscape	A1 альбомна
 A2 landscape	A2 альбомна
@@ -102,10 +105,6 @@ Alarm limit H	Межа тривоги H
 Alarm limit HH	Межа тривоги HH
 Alarm limit L	Межа тривоги L
 Alarm limit LL	Межа тривоги LL
-Align bottom	Вирівняти вниз
-Align left	Вирівняти ліворуч
-Align right	Вирівняти праворуч
-Align top	Вирівняти вгору
 All aspects (with product)	Усі аспекти (з виробом)
 All devices of page {} are in the schematic already	Усі пристрої сторінки {} уже є на схемі
 All symbols of the library instead of those the project uses	Усі символи бібліотеки замість тих, що використовуються в проєкті
@@ -274,8 +273,6 @@ Capacitor, polarized	Конденсатор, полярний
 Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
-Centre horizontally	Центрувати по горизонталі
-Centre vertically	Центрувати по вертикалі
 Centrifugal pump	Відцентровий насос
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Змінено в папці проєкту іншою програмою, а також у відкритому проєкті: {}{}. Збережіть проєкт під іншим ім'ям або відкрийте його знову й повторіть зміни
 Changed since mounted	Змінено після встановлення
@@ -509,6 +506,7 @@ Description of the page's location (structure management)	Опис розташ�
 Designer	Конструктор
 Desk	Письмовий стіл
 Device connection box	Приєднувальна коробка приладу
+Device connection box three-phase	Приєднувальна коробка приладу трифазна
 Device connection diagram	Схема підключення пристроїв
 Device data of {} without symbol or panel item	Дані пристрою {} без символу чи елемента компонування
 Device description file	Файл опису пристрою
@@ -521,6 +519,7 @@ Device list	Перелік пристроїв
 Device marker	Табличка пристрою
 Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
 Device tag {} must not contain blanks or the separators ; | , :	Позначення {} не повинно містити пробіли та роздільники ; | , :
+Device tag {} must not contain the reserved character {}	Позначення пристрою {} не повинно містити зарезервований знак {}
 Device tag {} must start with -, =, + or #	Позначення {} має починатися з -, =, + або #
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує
@@ -608,7 +607,9 @@ Earth electrode	Заземлювач
 Earth rod	Вертикальний заземлювач
 East-west on a flat roof	Схід-захід на плоскому даху
 Edit pages	Редагувати сторінки
+Edit parts	Редагувати вироби
 Edit project data	Редагувати дані проєкту
+Edit the library	Редагувати бібліотеку
 Efficiency	ККД
 Efficiency class	Клас енергоефективності
 Electrical data	Електричні дані
@@ -776,6 +777,8 @@ Full page name (=A1+CAB1&EFS/3)	Повна назва сторінки (=A1+CAB1
 Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
+Function definition {} has the item number {} of the built-in definition {}	Визначення функції {} має номер елемента {} постачуваного визначення {}
+Function definitions {} and {} have the same item number {}	Визначення функцій {} і {} мають однаковий номер елемента {}
 Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
 Function, installation site and location	Функція, місце встановлення та розташування
@@ -1003,12 +1006,20 @@ Isolating and switching devices in the right places	Пристрої відкл�
 It holds data of a newer version of OpenECraft: open the project again	Він містить дані новішої версії OpenECraft: відкрийте проєкт знову
 Item	Елемент
 Item ID	Ідентифікатор позиції
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер елемента {} має {} сегментів, схема нумерації його виду має {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер елемента {} визначення функції {} не відповідає схемі нумерації визначень функцій
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер елемента {} визначення функції {} вказує {} точок підключення, у визначення їх {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер елемента {} символу {} не відповідає схемі нумерації символів
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер елемента {} символу {} вказує {} точок підключення, у символу їх {}
+Item numbers of the project's symbols and function definitions	Номери елементів символів і визначень функцій проєкту
 Items	Елементи
 Items from standards further down the list	Елементи зі стандартів нижче у списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Junction box with terminals	Відгалужувальна коробка з клемами
+Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
@@ -1073,6 +1084,7 @@ Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
 Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
 List of values	Список значень
+Lists of devices outside the pages bound to the device of their tag	Списки пристроїв поза сторінками прив'язано до пристрою свого позначення
 Literal braces	Фігурні дужки (буквально)
 Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду
@@ -1280,6 +1292,7 @@ Names section {}, which the files do not have	Посилається на роз
 Names snapshot {}, which the files do not have	Посилається на знімок {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
+Needs the right {}	Потрібне право {}
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -1291,8 +1304,6 @@ Nibbling	Висічка
 No blind is \"{}\": {}	Немає сонцезахисту \"{}\": {}
 No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
 No connection between {} and {}	Немає з'єднання між {} і {}
-No connection {}	Немає з’єднання {}
-No core {} on cable {}	Немає жили {} у кабелі {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
@@ -1398,6 +1409,7 @@ Only {}	Лише {}
 Open	Відкрито
 Open area	Антипанічна зона
 Open connection point {} ({})	Незайнята точка підключення {} ({})
+Open connection points of terminals on a jumper	Незайняті точки клем на перемичці
 OpenDocument file	Файл OpenDocument
 Operating hours	Години роботи
 Operating range of the coil	Робочий діапазон котушки
@@ -2075,6 +2087,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Структурне позначення {} містить знак {} аспекту сторінки: позначення сторінок з ним неоднозначні
 Structure identifier {} is not defined in the structure management	Структурне позначення {} не визначено в керуванні структурою
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Структурне позначення {} не повинно містити пробілів і знаків = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Структурне позначення {} не повинно містити зарезервований знак {}
 Structure identifiers	Структурні позначення
 Structure overview	Огляд структури
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Підкласи редакції 2009 року: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2129,6 +2142,7 @@ Switching frequency	Частота комутацій
 Switching output	Комутаційний вихід
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не належить жодному пристрою: він не є розміщенням функції
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символи як окремі лінії й тексти замість блоків із позначеннями пристроїв і точками підключення як атрибутами
+Symbols {} and {} have the same item number {}	Символи {} і {} мають однаковий номер елемента {}
 Syntax error in the formula at {}	Синтаксична помилка у формулі в місці {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-подібний вузол на сторінці {} не відповідає своїм проводам: потрібен один провід у його напрямку, два впоперек і жодної точки підключення там
 Tabloid landscape	Tabloid альбомна
@@ -2536,7 +2550,7 @@ Wire number {} is used for {} different potentials	Номер проводу {} 
 Wire refers to unknown connection class {}	З’єднання посилається на невідомий клас з’єднання {}
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
 Wires at connection points	Проводи в точках підключення
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань і визначення кабелів прив’язано до кабелю свого позначення
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань, визначення кабелів, шинні з’єднання і польові кабелі прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги
 Wiring machine	Автомат обробки проводів
 Wiring machine job list (CSV)	Список завдань для автомата обробки проводів (CSV)
@@ -2705,6 +2719,7 @@ yellow	жовтий
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
+{} has no part {}	У {} немає виробу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
@@ -2750,6 +2765,7 @@ yellow	жовтий
 {} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
 {} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закріплено на ревізії проєкту: спочатку відкріпіть його (pin_library_revision з unpin)
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}
 {} is planned twice ({} and {})	{} заплановано двічі ({} і {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)

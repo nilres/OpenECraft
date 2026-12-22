@@ -151,8 +151,15 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
   minimales, réserve de charge, déséquilibre de phases, sélectivité totale, blindage,
   protection contre les surtensions) et ajoutent des contrôles
   « chaque élément d'un périmètre (projet, pages, appareils, articles, câbles,
-  liaisons, potentiels) qui remplit ces conditions doit remplir celle-ci » ; rapport
+  liaisons, potentiels, enveloppes) qui remplit ces conditions doit remplir celle-ci » ; rapport
   *Vérification des règles* ; tous les résultats font partie du contrôle du projet.
+  Une enveloppe offre ses dimensions, son article avec ses données techniques, la
+  grille de ses champs (emplacements de compteur, fixations de compteur, emplacements
+  de réserve et de commande, modules, zone du point de raccordement, espace pour
+  appareils supplémentaires, schémas de liaison à la terre) et le gestionnaire de réseau
+  du projet, de sorte que les règles qu'un gestionnaire de réseau ajoute pour les
+  armoires de comptage sont aussi un fichier de jeu de règles (exemple :
+  `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Rapport de vérification
 

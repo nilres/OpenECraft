@@ -1,0 +1,60 @@
+{
+  "id": "5f0958ecae243c7b3357af89100af986",
+  "name": "SIE.3RH2911-1HA22",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.3RH2911-1HA22",
+  "item": {
+    "number": "SIE.3RH2911-1HA22",
+    "type_number": "3RH2911-1HA22",
+    "order_number": "3RH2911-1HA22",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Auxiliary switch block 2 NO + 2 NC, front mounting, for contactors size S00 - S3",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Auxiliary contact block",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "No",
+        "pins": "53 54",
+        "description": ""
+      },
+      {
+        "kind": "Nc",
+        "pins": "61 62",
+        "description": ""
+      },
+      {
+        "kind": "Nc",
+        "pins": "71 72",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "83 84",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

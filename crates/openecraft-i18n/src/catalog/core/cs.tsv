@@ -38,9 +38,12 @@ A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A level, a sort and an input of a view need a format	Úroveň, řazení a vstup pohledu potřebují formát
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Mezní hodnota hodnocení oslnění leží mezi 10 a 40; 0 převezme hodnotu využití
+A list of devices outside the pages shows a tag other than the name of its device	Seznam přístrojů mimo stránky zobrazuje jiné označení než název svého přístroje
 A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A page named {} already exists	Stránka s názvem {} již existuje
+A page needs a name	Stránka musí mít název
 A pair the current passes through joins connection point {} to itself	Pár, kterým prochází proud, spojuje přípojný bod {} se sebou samým
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomůcka pro plánování, nikoli ověření podle normy: udržovaná osvětlenost místnosti z rozložení svítivosti jejích svítidel a ze světla, které odrážejí její plochy a nábytek, bez denního světla
@@ -72,7 +75,7 @@ A value expected instead of {}	Místo {} se očekává hodnota
 A variable needs a name	Proměnná potřebuje název
 A view cannot list this kind of object yet	Pohled zatím neumí vypsat tento druh objektu
 A whole number expected instead of {}	Místo {} se očekává celé číslo
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Vodič, symbol kabelu, definice spojení nebo definice kabelu zobrazuje jiné označení než název svého kabelu
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Vodič, symbol kabelu, definice spojení, definice kabelu, spojení sběrnice nebo polní kabel zobrazuje jiné označení než název svého kabelu
 A0 landscape	A0 na šířku
 A1 landscape	A1 na šířku
 A2 landscape	A2 na šířku
@@ -102,10 +105,6 @@ Alarm limit H	Mez alarmu H
 Alarm limit HH	Mez alarmu HH
 Alarm limit L	Mez alarmu L
 Alarm limit LL	Mez alarmu LL
-Align bottom	Zarovnat dolů
-Align left	Zarovnat doleva
-Align right	Zarovnat doprava
-Align top	Zarovnat nahoru
 All aspects (with product)	Všechny aspekty (s produktem)
 All devices of page {} are in the schematic already	Všechny přístroje stránky {} už jsou ve schématu zapojení
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
@@ -135,6 +134,7 @@ Approvals	Certifikace
 Approved by	Schválil
 Areas filled with a colour of their own are filled in the colour of their line.	Plochy vyplněné vlastní barvou se vyplní barvou své čáry.
 Arms {} and {}	Ramena {} a {}
+Assemblies that contain themselves	Sestavy, které obsahují samy sebe
 Asset number	Inventární číslo
 Assumed	Předpokládáno
 Author of the last revision	Autor poslední revize
@@ -274,8 +274,6 @@ Capacitor, polarized	Kondenzátor, polarizovaný
 Category tree of the part browser	Strom kategorií prohlížeče artiklů
 Ceiling	Strop
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Teploty článků: {} °C (U max), {} °C (U stř.), {} °C (U min)
-Centre horizontally	Zarovnat vodorovně na střed
-Centre vertically	Zarovnat svisle na střed
 Centrifugal pump	Odstředivé čerpadlo
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Změněno ve složce projektu jiným programem a také v otevřeném projektu: {}{}. Uložte projekt pod jiným názvem, nebo jej otevřete znovu a změny zopakujte
 Changed since mounted	Změněno od montáže
@@ -509,6 +507,7 @@ Description of the page's location (structure management)	Popis umístění str�
 Designer	Konstruktér
 Desk	Psací stůl
 Device connection box	Přípojná krabice spotřebiče
+Device connection box three-phase	Přípojná krabice spotřebiče třífázová
 Device connection diagram	Schéma připojení přístroje
 Device data of {} without symbol or panel item	Data přístroje {} bez symbolu nebo prvku rozváděče
 Device description file	Soubor popisu přístroje
@@ -521,6 +520,7 @@ Device list	Seznam přístrojů
 Device marker	Štítek přístroje
 Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
 Device tag {} must not contain blanks or the separators ; | , :	Označení {} nesmí obsahovat mezery ani oddělovače ; | , :
+Device tag {} must not contain the reserved character {}	Označení přístroje {} nesmí obsahovat vyhrazený znak {}
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} already exists	Přístroj {} již existuje
 Device {} does not exist	Přístroj {} neexistuje
@@ -608,7 +608,9 @@ Earth electrode	Zemnič
 Earth rod	Tyčový zemnič
 East-west on a flat roof	Východ-západ na ploché střeše
 Edit pages	Upravovat stránky
+Edit parts	Upravovat artikly
 Edit project data	Upravovat data projektu
+Edit the library	Upravovat knihovnu
 Efficiency	Účinnost
 Efficiency class	Třída účinnosti
 Electrical data	Elektrické údaje
@@ -776,6 +778,8 @@ Full page name (=A1+CAB1&EFS/3)	Úplný název stránky (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
+Function definition {} has the item number {} of the built-in definition {}	Definice funkce {} má číslo položky {} dodávané definice {}
+Function definitions {} and {} have the same item number {}	Definice funkcí {} a {} mají stejné číslo položky {}
 Function of the page	Funkce stránky
 Function text shown	Zobrazený text funkce
 Function, installation site and location	Funkce, místo instalace a umístění
@@ -1003,12 +1007,20 @@ Isolating and switching devices in the right places	Odpojovací a spínací př�
 It holds data of a newer version of OpenECraft: open the project again	Obsahuje data novější verze OpenECraft: otevřete projekt znovu
 Item	Prvek
 Item ID	ID položky
+Item number {} has {} segments, the numbering scheme of its kind has {}	Číslo položky {} má {} segmentů, schéma číslování jeho druhu má {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Číslo položky {} definice funkce {} neodpovídá schématu číslování definic funkcí
+Item number {} of function definition {} names {} connection points, the definition has {}	Číslo položky {} definice funkce {} udává {} připojovacích bodů, definice jich má {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Číslo položky {} symbolu {} neodpovídá schématu číslování symbolů
+Item number {} of symbol {} names {} connection points, the symbol has {}	Číslo položky {} symbolu {} udává {} připojovacích bodů, symbol jich má {}
+Item numbers of the project's symbols and function definitions	Čísla položek symbolů a definic funkcí projektu
 Items	Prvky
 Items from standards further down the list	Položky z norem níže v seznamu
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
 Junction box	Odbočná krabice
+Junction box with terminals	Odbočná krabice se svorkami
+Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
 Kelvin	Kelvin
@@ -1073,6 +1085,7 @@ Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
 List of values	Seznam hodnot
+Lists of devices outside the pages bound to the device of their tag	Seznamy přístrojů mimo stránky svázány s přístrojem svého označení
 Literal braces	Složené závorky (doslovně)
 Litre per minute	Litr za minutu
 Litre per second	Litr za sekundu
@@ -1280,6 +1293,7 @@ Names section {}, which the files do not have	Odkazuje na oddíl {}, který soub
 Names snapshot {}, which the files do not have	Odkazuje na snímek {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
+Needs the right {}	Vyžaduje právo {}
 Net {}	Síť {}
 Nets	Sítě
 Network (m)	Síť (m)
@@ -1291,8 +1305,6 @@ Nibbling	Prostřihování
 No blind is \"{}\": {}	Žádné stínění není \"{}\": {}
 No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
 No connection between {} and {}	Žádné spojení mezi {} a {}
-No connection {}	Žádné spojení {}
-No core {} on cable {}	Žádná žíla {} na kabelu {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Na plochách, kterými může kabel vystupovat, není volné místo pro vývodku: uvolněte místo nebo přidejte přírubu kabelových vstupů
@@ -1398,6 +1410,7 @@ Only {}	Jen {}
 Open	Otevřené
 Open area	Protipanická oblast
 Open connection point {} ({})	Otevřený přípojný bod {} ({})
+Open connection points of terminals on a jumper	Otevřené přípojné body svorek na propojce
 OpenDocument file	Soubor OpenDocument
 Operating hours	Provozní hodiny
 Operating range of the coil	Pracovní rozsah cívky
@@ -1535,6 +1548,7 @@ Part differs	Artikl se liší
 Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
+Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
 Partition {}	Přepážka {}
@@ -2075,6 +2089,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identifikátor struktury {} obsahuje znak {} aspektu stránky: označení stránek s ním jsou nejednoznačná
 Structure identifier {} is not defined in the structure management	Identifikátor struktury {} není definován ve správě struktury
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identifikátor struktury {} nesmí obsahovat vyhrazený znak {}
 Structure identifiers	Identifikátory struktury
 Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko
@@ -2129,6 +2144,7 @@ Switching frequency	Četnost spínání
 Switching output	Spínací výstup
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nepatří k žádnému přístroji: není umístěním funkce
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboly jako jednotlivé čáry a texty místo bloků s označeními zařízení a připojovacími body jako atributy
+Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné číslo položky {}
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
 Tabloid landscape	Tabloid na šířku
@@ -2536,7 +2552,7 @@ Wire number {} is used for {} different potentials	Číslo vodiče {} se použí
 Wire refers to unknown connection class {}	Spoj odkazuje na neznámou třídu spojení {}
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
 Wires at connection points	Vodiče na přípojných bodech
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení a definice kabelů svázány s kabelem svého označení
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení, definice kabelů, spojení sběrnice a polní kabely svázány s kabelem svého označení
 Wires, cables and tubes	Vodiče, kabely a trubky
 Wiring machine	Automat na zpracování vodičů
 Wiring machine job list (CSV)	Seznam zakázek pro automat na zpracování vodičů (CSV)
@@ -2705,6 +2721,7 @@ yellow	žlutá
 {} has no door or window {}	{} nemá dveře ani okno {}
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
+{} has no part {}	{} nemá artikl {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash v kopii jedné ze dvou větví, proveďte commit a slučte znovu (sloučení, ne rebase: git pull --no-rebase); nastavte ovladač sloučení; ponechání jedné verze by zachovalo dvakrát použitá ID
@@ -2750,6 +2767,7 @@ yellow	žlutá
 {} is not on the same level as {}	{} není na stejné úrovni jako {}
 {} is not placed in the plant layout	{} není umístěno v dispozici zařízení
 {} is on page {}, which is released: renaming it would change the page	{} je na stránce {}, která je uvolněná: přejmenování by stránku změnilo
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} je připnuto k revizi projektu: nejprve jej odepněte (pin_library_revision s unpin)
 {} is placed at the missing node {}	{} je umístěno v chybějícím uzlu {}
 {} is planned twice ({} and {})	{} je plánováno dvakrát ({} a {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)

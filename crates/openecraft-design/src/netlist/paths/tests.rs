@@ -194,5 +194,5 @@ fn a_traced_pair_without_wires_keeps_the_properties_of_its_net() {
     assert!(joined.route_traced);
     assert_eq!((joined.color.as_str(),joined.cross_section.as_str(),joined.number.as_str()),("RD","1.5","101"));
     assert_eq!((joined.cable.as_str(),joined.core.as_str()),("",""),"no conductor of its own");
-    assert!(all.iter().any(|c|c.wires==[(0,10)] && c.cable=="-W1"));
+    assert!(all.iter().any(|c|*c.wires==[(0,10)] && c.cable=="-W1"));
 }

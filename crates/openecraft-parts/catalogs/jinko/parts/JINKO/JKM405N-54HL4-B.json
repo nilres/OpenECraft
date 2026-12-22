@@ -1,0 +1,45 @@
+{
+  "id": "6dee12e78fb12bb825962fa607dd5ce7",
+  "name": "JINKO.JKM405N-54HL4-B",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "JINKO.JKM405N-54HL4-B",
+  "item": {
+    "number": "JINKO.JKM405N-54HL4-B",
+    "type_number": "JKM405N-54HL4-B",
+    "order_number": "JKM405N-54HL4-B",
+    "manufacturer": "JinkoSolar",
+    "supplier": "",
+    "description": "PV module Tiger Neo N-type 405 Wp all black, monocrystalline, 108 half-cut cells, 1722 x 1134 x 30 mm",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "PV module",
+    "identifier": "G",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "38.10 V (Voc)",
+    "current": "13.30 A (Isc)",
+    "power": "405 Wp",
+    "tech_data": "Maximum power: 405 Wp\nOpen-circuit voltage: 38.10 V\nShort-circuit current: 13.30 A\nVoltage at maximum power: 31.52 V\nCurrent at maximum power: 12.85 A\nEfficiency: 20.74 %\nCells: 108 N-type TOPCon half-cut, monocrystalline\nDimensions: 1722 x 1134 x 30 mm\nMax. system voltage: 1000 V DC\nMax. series fuse rating: 25 A\nTemperature coefficient of Pmax: -0.30 %/K\nTemperature coefficient of Voc: -0.25 %/K\nTemperature coefficient of Isc: +0.046 %/K\nFront load: 5400 Pa\nRear load: 2400 Pa\nFrame: anodized aluminium, black\nDatasheet: JKM405-420N-54HL4-B-F2-EN (IEC 2016)",
+    "certificates": "",
+    "datasheet": "",
+    "width": 1134,
+    "height": 1722,
+    "depth": 30,
+    "weight": 22,
+    "mounting": "Roof",
+    "functions": [
+      {
+        "kind": "PvGenerator",
+        "pins": "+ -",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

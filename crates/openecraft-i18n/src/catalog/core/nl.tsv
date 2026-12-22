@@ -38,9 +38,12 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A level, a sort and an input of a view need a format	Een niveau, een sortering en een invoer van een weergave hebben een formaat nodig
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een verblindingswaarde-limiet ligt tussen 10 en 40; 0 neemt die van het gebruik
+A list of devices outside the pages shows a tag other than the name of its device	Een lijst met apparaten buiten de pagina's toont een andere code dan de naam van zijn apparaat
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A page named {} already exists	Er bestaat al een pagina met de naam {}
+A page needs a name	Een pagina heeft een naam nodig
 A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Een planningshulp, geen verificatie volgens een norm: de onderhoudsverlichtingssterkte van de ruimte uit de lichtverdelingen van de armaturen en het licht dat hun oppervlakken en hun meubilair weerkaatsen, zonder daglicht
@@ -72,7 +75,7 @@ A value expected instead of {}	In plaats van {} wordt een waarde verwacht
 A variable needs a name	Een variabele heeft een naam nodig
 A view cannot list this kind of object yet	Een weergave kan dit soort objecten nog niet tonen
 A whole number expected instead of {}	In plaats van {} wordt een geheel getal verwacht
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Een draad, kabelsymbool, verbindingsdefinitie of kabeldefinitie toont een andere aanduiding dan de naam van zijn kabel
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Een draad, kabelsymbool, verbindingsdefinitie, kabeldefinitie, busverbinding of veldkabel toont een andere aanduiding dan de naam van zijn kabel
 A0 landscape	A0 liggend
 A1 landscape	A1 liggend
 A2 landscape	A2 liggend
@@ -102,10 +105,6 @@ Alarm limit H	Alarmgrens H
 Alarm limit HH	Alarmgrens HH
 Alarm limit L	Alarmgrens L
 Alarm limit LL	Alarmgrens LL
-Align bottom	Onder uitlijnen
-Align left	Links uitlijnen
-Align right	Rechts uitlijnen
-Align top	Boven uitlijnen
 All aspects (with product)	Alle aspecten (met product)
 All devices of page {} are in the schematic already	Alle apparaten van pagina {} staan al in het schema
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
@@ -135,6 +134,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
+Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
 Author of the last revision	Auteur van de laatste revisie
@@ -274,8 +274,6 @@ Capacitor, polarized	Condensator, gepolariseerd
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
-Centre horizontally	Horizontaal centreren
-Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	In de projectmap door een ander programma en ook in het geopende project gewijzigd: {}{}. Sla het project onder een andere naam op, of open het opnieuw en herhaal de wijzigingen
 Changed since mounted	Gewijzigd sinds montage
@@ -509,6 +507,7 @@ Description of the page's location (structure management)	Beschrijving van de lo
 Designer	Ontwerper
 Desk	Bureau
 Device connection box	Apparaataansluitdoos
+Device connection box three-phase	Apparaataansluitdoos driefasig
 Device connection diagram	Apparaataansluitschema
 Device data of {} without symbol or panel item	Apparaatgegevens van {} zonder symbool of montage-element
 Device description file	Apparaatbeschrijvingsbestand
@@ -521,6 +520,7 @@ Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
 Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , : bevatten
+Device tag {} must not contain the reserved character {}	Apparaataanduiding {} mag het gereserveerde teken {} niet bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
@@ -608,7 +608,9 @@ Earth electrode	Aardelektrode
 Earth rod	Aardpen
 East-west on a flat roof	Oost-west op een plat dak
 Edit pages	Pagina's bewerken
+Edit parts	Artikelen bewerken
 Edit project data	Projectgegevens bewerken
+Edit the library	Bibliotheek bewerken
 Efficiency	Rendement
 Efficiency class	Efficiëntieklasse
 Electrical data	Elektrische gegevens
@@ -776,6 +778,8 @@ Full page name (=A1+CAB1&EFS/3)	Volledige paginanaam (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Volste gedeelte (mm)
 Function and location	Functie en locatie
 Function category	Functiecategorie
+Function definition {} has the item number {} of the built-in definition {}	Functiedefinitie {} heeft het itemnummer {} van de meegeleverde definitie {}
+Function definitions {} and {} have the same item number {}	Functiedefinities {} en {} hebben hetzelfde itemnummer {}
 Function of the page	Functie van de pagina
 Function text shown	Getoonde functietekst
 Function, installation site and location	Functie, installatieplaats en locatie
@@ -1003,12 +1007,20 @@ Isolating and switching devices in the right places	Scheidings- en schakelappara
 It holds data of a newer version of OpenECraft: open the project again	Het bevat gegevens van een nieuwere versie van OpenECraft: open het project opnieuw
 Item	Element
 Item ID	Item-ID
+Item number {} has {} segments, the numbering scheme of its kind has {}	Itemnummer {} heeft {} segmenten, het nummeringsschema van zijn soort heeft er {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Itemnummer {} van functiedefinitie {} past niet in het nummeringsschema van functiedefinities
+Item number {} of function definition {} names {} connection points, the definition has {}	Itemnummer {} van functiedefinitie {} noemt {} aansluitpunten, de definitie heeft er {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Itemnummer {} van symbool {} past niet in het nummeringsschema van symbolen
+Item number {} of symbol {} names {} connection points, the symbol has {}	Itemnummer {} van symbool {} noemt {} aansluitpunten, het symbool heeft er {}
+Item numbers of the project's symbols and function definitions	Itemnummers van de symbolen en functiedefinities van het project
 Items	Elementen
 Items from standards further down the list	Items uit normen verder omlaag in de lijst
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
+Junction box with terminals	Aftakdoos met klemmen
+Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
 Kelvin	Kelvin
@@ -1073,6 +1085,7 @@ Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
 List of values	Lijst met waarden
+Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1279,6 +1292,7 @@ Names section {}, which the files do not have	Noemt sectie {}, die de bestanden 
 Names snapshot {}, which the files do not have	Noemt snapshot {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
+Needs the right {}	Vereist het recht {}
 Net {}	Net {}
 Nets	Netten
 Network (m)	Net (m)
@@ -1290,8 +1304,6 @@ Nibbling	Nibbelen
 No blind is \"{}\": {}	Geen zonwering is \"{}\": {}
 No client number is left for this working copy	Er is geen clientnummer meer vrij voor deze werkkopie
 No connection between {} and {}	Geen verbinding tussen {} en {}
-No connection {}	Geen verbinding {}
-No core {} on cable {}	Geen ader {} op kabel {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
@@ -1357,6 +1369,7 @@ Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
 Not redone: {} changed {} since the undo	Niet opnieuw uitgevoerd: {} heeft {} sinds het ongedaan maken gewijzigd
+Not undone: the project no longer holds what this step left	Niet ongedaan gemaakt: het project bevat niet meer wat deze stap achterliet
 Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten
@@ -1399,6 +1412,7 @@ Only {}	Alleen {}
 Open	Open
 Open area	Open ruimte
 Open connection point {} ({})	Open aansluitpunt {} ({})
+Open connection points of terminals on a jumper	Open aansluitpunten van klemmen aan een brug
 OpenDocument file	OpenDocument-bestand
 Operating hours	Bedrijfsuren
 Operating range of the coil	Werkbereik van de spoel
@@ -1536,6 +1550,7 @@ Part differs	Artikel wijkt af
 Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
+Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
@@ -2076,6 +2091,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Structuuraanduiding {} bevat het teken {} van een pagina-aspect: pagina-aanduidingen ermee zijn dubbelzinnig
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
+Structure identifier {} must not contain the reserved character {}	Structuuraanduiding {} mag het gereserveerde teken {} niet bevatten
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
@@ -2130,6 +2146,7 @@ Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
 Symbol {} belongs to no device: it is no placement of a function	Symbool {} hoort bij geen apparaat: het is geen plaatsing van een functie
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolen als losse lijnen en teksten in plaats van blokken met hun apparaataanduidingen en aansluitpunten als attributen
+Symbols {} and {} have the same item number {}	Symbolen {} en {} hebben hetzelfde itemnummer {}
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
 Tabloid landscape	Tabloid liggend
@@ -2537,7 +2554,7 @@ Wire number {} is used for {} different potentials	Draadnummer {} wordt gebruikt
 Wire refers to unknown connection class {}	Verbinding verwijst naar de onbekende verbindingsklasse {}
 Wire {} – {} changed after it was wired	Draad {} – {} is gewijzigd nadat deze is bedraad
 Wires at connection points	Draden op aansluitpunten
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities en kabeldefinities gekoppeld aan de kabel van hun aanduiding
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities, kabeldefinities, busverbindingen en veldkabels gekoppeld aan de kabel van hun aanduiding
 Wires, cables and tubes	Draden, kabels en slangen
 Wiring machine	Draadbewerkingsmachine
 Wiring machine job list (CSV)	Opdrachtenlijst voor draadbewerkingsmachines (CSV)
@@ -2706,6 +2723,7 @@ yellow	geel
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
+{} has no part {}	{} heeft geen artikel {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's
@@ -2751,6 +2769,7 @@ yellow	geel
 {} is not on the same level as {}	{} staat niet op hetzelfde niveau als {}
 {} is not placed in the plant layout	{} is niet geplaatst in de installatielay-out
 {} is on page {}, which is released: renaming it would change the page	{} staat op pagina {}, die is vrijgegeven: hernoemen zou de pagina wijzigen
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} is vastgezet op de revisie van het project: maak het eerst los (pin_library_revision met unpin)
 {} is placed at the missing node {}	{} is geplaatst bij het ontbrekende knooppunt {}
 {} is planned twice ({} and {})	{} is twee keer gepland ({} en {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)

@@ -11,8 +11,9 @@
 use super::prop_value::{self, PropValue};
 use super::properties::PropId;
 use crate::units::UnitGroup;
+use serde::ser::{SerializeMap, SerializeSeq};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 /// The hidden id of an object (`crate::objectid`); the project itself is 0.
@@ -36,7 +37,7 @@ pub struct PropRows {
 }
 
 fn object_range(object: ObjectId) -> std::ops::RangeInclusive<RowKey> {
-    (object, PropId(0), 0)..=(object, PropId(u32::MAX), u16::MAX)
+    (object, PropId(0), 0)..=(object, PropId(u64::MAX), u16::MAX)
 }
 
 impl PropRows {
@@ -84,8 +85,22 @@ impl PropRows {
         })
     }
 
+    /// The text values of a property, to change in place.
+    pub fn texts_mut(&mut self, prop: PropId) -> impl Iterator<Item = &mut String> {
+        self.rows.iter_mut().filter(move |(k, _)| k.1 == prop).filter_map(|(_, c)| match c {
+            Cell::Value(PropValue::Text(t)) => Some(t),
+            _ => None,
+        })
+    }
+
     pub fn has_object(&self, object: ObjectId) -> bool {
         self.rows.range(object_range(object)).next().is_some()
+    }
+
+    /// Whether a record is kept as it was read (no row this version reads) or has a key for
+    /// which `odd` holds.
+    pub fn any_raw_or(&self, odd: impl Fn(RowKey) -> bool) -> bool {
+        !self.stray.is_empty() || self.rows.iter().any(|(k, cell)| matches!(cell, Cell::Raw(_)) || odd(*k))
     }
 
     /// Whether any row has this property (also one this version cannot read).
@@ -103,9 +118,26 @@ impl PropRows {
         self.rows.keys().map(|k| k.1).collect()
     }
 
-    /// The first property id after those of rows within the id range that starts at `base`.
-    pub fn next_prop_above(&self, base: u32) -> u32 {
-        self.rows.keys().map(|k| k.1 .0).filter(|id| id >> 16 == base >> 16).max().map_or(0, |m| m + 1)
+    /// The rows of the properties `pick` takes.
+    pub fn count(&self, pick: impl Fn(PropId) -> bool) -> usize {
+        self.rows.keys().filter(|k| pick(k.1)).count()
+    }
+
+    /// The number of rows of each property `pick` takes, in one scan.
+    pub fn counts(&self, pick: impl Fn(PropId) -> bool) -> BTreeMap<PropId, usize> {
+        let mut out = BTreeMap::new();
+        self.rows.keys().filter(|k| pick(k.1)).for_each(|k| *out.entry(k.1).or_default() += 1);
+        out
+    }
+
+    /// Whether a row has a property `pick` takes.
+    pub fn any_prop(&self, pick: impl Fn(PropId) -> bool) -> bool {
+        self.rows.keys().any(|k| pick(k.1))
+    }
+
+    /// The first counter of a custom property of `client` after those of rows.
+    pub fn next_prop_of(&self, client: u16) -> u64 {
+        self.rows.keys().map(|k| k.1).filter(|p| !p.is_builtin() && !p.is_none() && p.client() == client).map(|p| p.counter() + 1).max().unwrap_or(0)
     }
 
     /// Rows that no definition explains (`known` says whether the registry has the
@@ -120,6 +152,13 @@ impl PropRows {
         self.stray.clear();
         self.rows.retain(|k, c| !matches!(c, Cell::Raw(_)) && known(k.1));
         before - self.len()
+    }
+
+    /// Removes the rows of the properties `pick` takes. Returns how many.
+    pub fn remove_props(&mut self, pick: impl Fn(PropId) -> bool) -> usize {
+        let before = self.rows.len();
+        self.rows.retain(|k, _| !pick(k.1));
+        before - self.rows.len()
     }
 
     /// Removes the rows of objects `live` does not hold, except those of properties
@@ -163,28 +202,6 @@ impl PropRows {
         self.rows.extend(other.rows);
     }
 
-    fn records(&self) -> Vec<Value> {
-        let mut out: Vec<Value> = self
-            .rows
-            .iter()
-            .map(|(&(object, prop, index), cell)| match cell {
-                Cell::Raw(record) => record.clone(),
-                Cell::Value(v) => {
-                    let mut record = Map::new();
-                    record.insert("object".into(), object.into());
-                    record.insert("prop".into(), prop.0.into());
-                    if index > 0 {
-                        record.insert("index".into(), index.into());
-                    }
-                    record.insert("value".into(), encode(v));
-                    Value::Object(record)
-                }
-            })
-            .collect();
-        out.extend(self.stray.iter().cloned());
-        out
-    }
-
     fn from_records(records: Vec<Value>) -> PropRows {
         let mut rows = PropRows::default();
         for record in records {
@@ -203,12 +220,15 @@ impl PropRows {
 /// Object, property and index of a record.
 pub fn key_of(record: &Value) -> Option<RowKey> {
     let object = record.get("object")?.as_u64()?;
-    let prop = u32::try_from(record.get("prop")?.as_u64()?).ok()?;
+    let prop = match record.get("prop")? {
+        Value::String(text) => PropId::parse(text).filter(|_| text.contains('.'))?,
+        n => PropId::from_legacy(u32::try_from(n.as_u64()?).ok()?),
+    };
     let index = match record.get("index") {
         None => 0,
         Some(i) => u16::try_from(i.as_u64()?).ok()?,
     };
-    Some((object, PropId(prop), index))
+    Some((object, prop, index))
 }
 
 /// The value of a record with exactly the fields this version writes; anything else
@@ -258,9 +278,68 @@ pub fn decode(v: &Value) -> Option<PropValue> {
     }
 }
 
+/// A row as written, its fields in the order of a JSON object (`index` left out for 0).
+struct Record<'a> {
+    key: RowKey,
+    value: &'a PropValue,
+}
+
+impl Serialize for Record<'_> {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        let (object, prop, index) = self.key;
+        let mut m = s.serialize_map(Some(if index > 0 { 4 } else { 3 }))?;
+        if index > 0 {
+            m.serialize_entry("index", &index)?;
+        }
+        m.serialize_entry("object", &object)?;
+        m.serialize_entry("prop", &prop)?;
+        m.serialize_entry("value", &Encoded(self.value))?;
+        m.end()
+    }
+}
+
+/// [`encode`] written straight to a serializer.
+struct Encoded<'a>(&'a PropValue);
+
+fn one<S: Serializer, T: Serialize + ?Sized>(s: S, tag: &str, value: &T) -> Result<S::Ok, S::Error> {
+    let mut m = s.serialize_map(Some(1))?;
+    m.serialize_entry(tag, value)?;
+    m.end()
+}
+
+impl Serialize for Encoded<'_> {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self.0 {
+            PropValue::None => s.serialize_unit(),
+            PropValue::Text(t) => one(s, "text", t),
+            PropValue::Int(n) => one(s, "int", n),
+            PropValue::Real(x) => one(s, "real", &number_value(*x)),
+            PropValue::Bool(b) => one(s, "bool", b),
+            PropValue::Date(t) => one(s, "date", t),
+            PropValue::DateTime(t) => one(s, "datetime", t),
+            PropValue::Quantity { si, group } => {
+                let mut m = s.serialize_map(Some(2))?;
+                m.serialize_entry("group", group.key())?;
+                m.serialize_entry("quantity", &number_value(*si))?;
+                m.end()
+            }
+        }
+    }
+}
+
 impl Serialize for PropRows {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.records().serialize(s)
+        let mut seq = s.serialize_seq(Some(self.len()))?;
+        for (key, cell) in &self.rows {
+            match cell {
+                Cell::Raw(record) => seq.serialize_element(record)?,
+                Cell::Value(value) => seq.serialize_element(&Record { key: *key, value })?,
+            }
+        }
+        for record in &self.stray {
+            seq.serialize_element(record)?;
+        }
+        seq.end()
     }
 }
 

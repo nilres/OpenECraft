@@ -237,6 +237,18 @@ fn a_transaction_without_a_time_gets_the_time_of_the_clock() {
 }
 
 #[test]
+fn lines_name_the_author_set_from_then_on() {
+    let disk = Disk::new();
+    let mut journal = Journal::start(disk.clone(), 1, "s", 0, Timing::default());
+    journal.record(&txn("before")).unwrap();
+    journal.set_author("Ann");
+    journal.record(&txn("after")).unwrap();
+    journal.flush().unwrap();
+    let authors: Vec<String> = list(&*disk.fs, &disk.dir)[0].lines.iter().map(|l| l.author.clone()).collect();
+    assert_eq!(authors, ["", "Ann"]);
+}
+
+#[test]
 fn a_clock_set_back_keeps_the_day_of_the_segment() {
     let disk = Disk::new();
     let mut journal = Journal::inline(disk.clone(), 1, "s", 0);
@@ -255,7 +267,7 @@ fn the_caller_never_waits_for_a_slow_writer() {
     for i in 0..20 {
         journal.record(&txn(&format!("edit {i}"))).unwrap();
     }
-    assert!(started.elapsed() < Duration::from_millis(200), "recording took {:?}", started.elapsed());
+    assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_millis(200)), "recording took {:?}", started.elapsed());
     journal.flush().unwrap();
     assert_eq!(disk.seqs(), (1..=20).collect::<Vec<_>>());
 }
@@ -281,7 +293,7 @@ fn appended_lines_reach_the_disk_within_the_sync_time() {
     journal.record(&txn("one")).unwrap();
     let started = Instant::now();
     while journal.status().synced < 1 {
-        assert!(started.elapsed() < Duration::from_millis(500), "not flushed within the sync time");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_millis(500)), "not flushed within the sync time");
         std::thread::sleep(Duration::from_millis(5));
     }
 }
@@ -323,7 +335,7 @@ fn a_failed_flush_writes_the_lines_again_and_a_retry_clears_it() {
     journal.retry();
     let started = Instant::now();
     while journal.is_read_only() {
-        assert!(started.elapsed() < Duration::from_secs(5), "retry() did not flush");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "retry() did not flush");
         std::thread::sleep(Duration::from_millis(5));
     }
     assert_eq!(journal.status().synced, 1);
@@ -340,7 +352,7 @@ fn a_journal_folder_removed_before_its_flush_gets_the_lines_again() {
     journal.record(&txn("one")).unwrap();
     let started = Instant::now();
     while journal.status().written < 1 {
-        assert!(started.elapsed() < Duration::from_secs(5), "never appended");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "never appended");
         std::thread::sleep(Duration::from_millis(5));
     }
     for file in fs.list(&dir.join(DIR)).unwrap() {
@@ -363,7 +375,7 @@ fn the_writer_tries_failed_lines_again_by_itself() {
     *disk.full.lock().unwrap() = false;
     let started = Instant::now();
     while journal.is_read_only() {
-        assert!(started.elapsed() < Duration::from_secs(5), "never retried");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "never retried");
         std::thread::sleep(Duration::from_millis(5));
     }
     assert_eq!(disk.seqs(), vec![1]);
@@ -624,7 +636,7 @@ fn a_file_held_for_a_moment_is_tried_again_in_the_same_part_without_an_error() {
     journal.record(&txn("two")).unwrap();
     let started = Instant::now();
     while journal.status().written < 2 {
-        assert!(started.elapsed() < Duration::from_secs(5), "not tried again before the retry time");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "not tried again before the retry time");
         assert!(!journal.is_read_only(), "a held file is tried again before its error is shown");
         std::thread::sleep(Duration::from_millis(5));
     }
@@ -687,13 +699,13 @@ fn lines_written_again_after_a_failed_flush_are_flushed_by_the_thread() {
     journal.record(&txn("one")).unwrap();
     let started = Instant::now();
     while journal.status().written < 1 {
-        assert!(started.elapsed() < Duration::from_secs(5), "never appended");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "never appended");
         std::thread::sleep(Duration::from_millis(1));
     }
     // The first try to write the line again, after the flush failed, fails too.
     *disk.busy.lock().unwrap() = 1;
     while *disk.syncs.lock().unwrap() < 2 || journal.status().synced < 1 {
-        assert!(started.elapsed() < Duration::from_secs(5), "the line written again was never flushed");
+        assert!(started.elapsed() < openecraft_base::timing::limit(Duration::from_secs(5)), "the line written again was never flushed");
         std::thread::sleep(Duration::from_millis(5));
     }
     assert!(!journal.is_read_only());
@@ -706,7 +718,7 @@ fn lines_written_again_after_a_failed_flush_are_flushed_by_the_thread() {
 /// that loads the disk reads the same journal.
 #[test]
 fn the_journal_tests_pass_on_the_mirror_of_the_browser() {
-    let tests: [(&str, fn()); 30] = [
+    let tests: [(&str, fn()); 31] = [
         ("lines_go_to_the_segment_of_client_day_and_session", lines_go_to_the_segment_of_client_day_and_session),
         ("the_sequence_goes_on_after_a_reopen", the_sequence_goes_on_after_a_reopen),
         ("the_session_is_named_by_a_random_number", the_session_is_named_by_a_random_number),
@@ -715,6 +727,7 @@ fn the_journal_tests_pass_on_the_mirror_of_the_browser() {
         ("a_replacement_starts_a_new_segment_and_the_numbers_go_on", a_replacement_starts_a_new_segment_and_the_numbers_go_on),
         ("whole_objects_are_journaled_as_field_names", whole_objects_are_journaled_as_field_names),
         ("a_transaction_without_a_time_gets_the_time_of_the_clock", a_transaction_without_a_time_gets_the_time_of_the_clock),
+        ("lines_name_the_author_set_from_then_on", lines_name_the_author_set_from_then_on),
         ("a_clock_set_back_keeps_the_day_of_the_segment", a_clock_set_back_keeps_the_day_of_the_segment),
         ("the_caller_never_waits_for_a_slow_writer", the_caller_never_waits_for_a_slow_writer),
         ("lines_that_arrive_together_are_appended_and_flushed_together", lines_that_arrive_together_are_appended_and_flushed_together),

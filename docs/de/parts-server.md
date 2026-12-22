@@ -25,8 +25,9 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
 
 - Konfigurationsdatei (`--config <file>` oder `OPENECRAFT_PARTS_SERVER_CONFIG`): eine
   TOML-Datei mit den Einstellungen der Kommandozeilenoptionen unter ihren Namen (`bind`,
-  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
-  `registration`, `dashboard`, `history_keep`, `history_max_age_days`; siehe
+  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
+  `parts_check_interval`, `shared_parts`, `registration`, `dashboard`, `history_keep`,
+  `history_max_age_days`; siehe
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Optionen auf der Kommandozeile oder in der Umgebung haben Vorrang; relative Pfade
   beziehen sich auf die Datei; unbekannte Schlüssel beenden den Server mit einem Fehler.
@@ -37,8 +38,48 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `<name>.files/` daneben. Eine `.json`-Datendatei wählt den JSON-Speicher. Neue
   Datenbanken werden mit dem Beispielkatalog und den mitgelieferten Herstellerkatalogen
   gefüllt; `--migrate-from` kopiert eine vorhandene Datenbank in eine neue.
-- Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>.json` (ein `catalog`
-  und seine `parts`, aufgelistet in `openecraft_parts::bundled`, die auch die
+- Artikelordner (`--parts <Ordner>`, standardmäßig `<data>.parts` neben der Datenbank):
+  Artikel und Kataloge liegen wie überall sonst in einem Artikelordner je Katalog
+  (`<Ordner>/abb/`, `<Ordner>/_/` für Artikel ohne Katalog) mit seiner `catalog.json` und
+  einer JSON-Datei je Artikel unter `parts/`, Bild und 3D-Modell daneben, angehängte
+  Dateien in `files/<Präfix>/<Rest>/` (die Datenbank behält sie ebenfalls und liefert sie
+  über ihre ID). Der Server indiziert sie nur: Suche, Listen und Dashboard antworten aus
+  einem Index in `.cache/parts-server-index.json` jedes Ordners, der nach dem Löschen aus
+  den Artikeldateien neu aufgebaut wird. Die Datenbank behält Benutzer, Verlauf,
+  angehängte Dateien, Favoriten, Bibliotheken und Einreichungen. Eine Artikeldatei, die
+  geändert, hinzugefügt oder gelöscht wurde, während der Server stand, wird beim nächsten
+  Start bemerkt (eine gelöschte, solange der Index ihres Ordners erhalten ist), und ein
+  3D-Modell neben einer unveränderten Artikeldatei wird im Dashboard gezählt. Beim ersten
+  Start dieser Version werden die Artikel einer vorhandenen Datenbank in die Ordner
+  kopiert, jeder Artikel zurückgelesen und verglichen; die Datenbank behält ihre Artikel,
+  und eine fehlgeschlagene Kopie lässt den Server auf der Datenbank (das Protokoll nennt
+  den Grund).
+- Änderungen außerhalb des Servers (eine Bearbeitung, ein `git pull`, eine im Ordner
+  abgelegte Datei): Der Server sucht sie bei jedem Start und im Betrieb alle 60 Sekunden
+  (`--parts-check-interval <Sekunden>`, `OPENECRAFT_PARTS_CHECK_INTERVAL`,
+  `parts_check_interval`; `0` sucht nur beim Start). Dabei listet er Zeiten und Größen der
+  Dateien auf und liest nur die geänderten, sobald sie zweieinhalb Sekunden gleich
+  geblieben sind; Anfragen laufen währenddessen weiter. Ein geänderter, hinzugefügter oder
+  gelöschter Artikel erhält einen Verlaufseintrag (*Geändert*, *Erstellt*, *Gelöscht*)
+  ohne Benutzer. Ein Bild, 3D-Modell oder eine andere Datei, die neben einem Artikel
+  abgelegt oder dort ersetzt wurde, ist von da an die aktuelle, die ersetzte bleibt im
+  Verlauf; eine neben ihrem Artikel gelöschte Datei bleibt angehängt, da die Datenbank sie
+  hat. Eine Artikeldatei, die keinen Artikel enthält (abgeschnitten, ein Merge-Konflikt),
+  ändert nichts, bis sie neu geschrieben wird, und von zwei Dateien mit demselben Artikel
+  gilt die erste; das Protokoll nennt beide. Wird ein Artikel auf dem Server gespeichert,
+  bevor die Bearbeitung seiner Datei gefunden ist, bleibt der gespeicherte.
+- Kataloge als ZIP-Archive: `GET /catalogs/{id}/parts.zip` liefert einen Katalog als
+  ZIP-Archiv seines Artikelordners (`catalog.json`, die Artikeldateien, ihre Bilder und
+  3D-Modelle, die angehängten Dateien unter `files/`), `POST /catalogs/{id}/parts.zip`
+  importiert ein solches Archiv (auch eines mit dem Ordner eine Ebene tiefer, wie ein
+  Dateimanager ihn packt) in den Katalog, der aus seiner `catalog.json` angelegt wird,
+  wenn er fehlt. Die Qualitätsprüfung (die Prüfungen von `check_parts`, ein Artikel ohne
+  Lizenz erhält die der `catalog.json`) läuft über das Archiv: ein Artikel mit einem
+  Fehler und eine Datei, die zu keinem Artikel gehört, werden in der Antwort aufgelistet
+  (`failed`), die anderen Artikel importiert. Ein Name, der den Ordner verlässt, wird
+  abgelehnt.
+- Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>/` (ein Artikelordner:
+  `catalog.json` und eine Datei je Artikel unter `parts/`, aufgelistet in `openecraft_parts::bundled`, die auch die
   Beispielprojekte verwenden) sind kuratierte Startsätze echter
   Herstellerartikel: `abb` (Leitungsschutzschalter, FI-Schutzschalter, Schütze,
   Motorschutzschalter), `beckhoff` (EtherCAT-Koppler und -Klemmen), `cosmo`
@@ -64,7 +105,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   DN140B, Panel RC132V, Feuchtraumleuchte WT120C, Wandleuchte WL120V), `spelsberg` (Abzweigdosen
   Abox 025-L bis 350-L, als Gehäuse des Raums platziert), `striebel_john` (Wandschränke ComfortLine A mit 5 bis 9 Reihen
   und 1 bis 5 Feldbreiten mit den Zähler-, Verteiler- und Mediafeldern ihrer Höhe, Türen, Verschlüssen,
-  Flanschen und weiterem Zubehör), `victron` (MultiPlus-II Wechselrichter /
+  Flanschen und weiterem Zubehör), `jung` und `theben` (KNX-Spannungsversorgungen, IP-Router, Schalt-, Dimm-, Jalousie- und Heizungsaktoren und Binäreingänge für die Hutschiene; auch `abb`, `gira`, `hager`, `schneider_electric` und `siemens` enthalten solche KNX-Geräte), `victron` (MultiPlus-II Wechselrichter /
   Ladegerät, Inverter RS Smart Solar, SmartSolar MPPT, Orion-Tr, Cerbo GX, SmartShunt, BMV-712, Lynx
   Distributor; überwiegend Artikel für die direkte Wandmontage), `wago` (Verbindungsklemmen 221 und
   2273 für Abzweigdosen) und `weidmueller` (Klemmen,
@@ -175,11 +216,14 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `export.<name>` in ihrer Tabelle `meta`, die auf der Webseite exportierten Kataloge
   und Zugriffseinstellungen haben ein Objekt `export` und die Benutzer-CSV dieselbe
   erste Zeile. Die Antworten tragen außerdem den Header `X-OpenECraft-Server-Version`.
-- Artikel werden geprüft, bevor sie gespeichert werden: Artikelnummern haben höchstens
-  128 Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische
-  Daten, Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss
-  existieren, und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt
-  enthält.
+- Artikel werden geprüft, bevor sie gespeichert werden: Artikelnummern haben höchstens 128
+  Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische Daten,
+  Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss existieren,
+  und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Die
+  Dateiprüfungen der Qualitätsprüfung laufen bei jedem Import: ein Artikel, dessen Bild
+  kein Base64 ist oder dessen Datei den Namen eines 3D-Modells hätte, wird ausgelassen und
+  in der Antwort aufgelistet (`failed`), die anderen werden importiert. Ein
+  vorgeschlagener Artikel wird bei der Freigabe erneut geprüft, mit den Dateiprüfungen.
 - Jede Änderung ist eine neue Revision; jeder Artikel behält seine Revision, den
   Zeitpunkt der Änderung und die letzten 20 Fassungen (Verlauf; `--history-keep <n>`
   oder `OPENECRAFT_HISTORY_KEEP`, und `--history-max-age-days <Tage>` oder
@@ -211,7 +255,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Leistung und die Zeilen `Name: value` der technischen Daten), sortiert und
   seitenweise, mit Facetten, die die passenden Artikel je Wert zählen (höchstens 150
   Werte je Facette, die häufigsten). Die technischen Daten bieten zusätzlich *Series* (die
-  Produktreihe aus der Typnummer, `3RT2015-1BB41` → `3RT20`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
+  Produktreihe aus der Typnummer, `CL09D400MWJ` → `CL09`, wo der Artikel keine eigene Zeile *Series* hat) sowie *3D model*,
   *2D view*, *Datasheet* und *EPLAN macro* (`yes` für die Artikel, die eines haben);
   Werte ohne Inhalt (`-`, `?`, Dateipfade) entfallen.
 - Webseite: `http://<server>:8090/` – Dashboard, Suche mit Facetten, Artikeldetails mit
@@ -228,23 +272,28 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   technischen, kaufmännischen und Montagedaten, bietet die Kataloge an, denen der
   Benutzer Artikel hinzufügen darf, und ersetzt nie einen vorhandenen Artikel
   (`PUT /parts/{number}` mit `If-None-Match: *` antwortet `409`).
-- Vorschläge auf der Webseite: jeder angemeldete Benutzer schlägt neue Artikel mit
-  *Neuen Artikel vorschlagen* über der Liste vor und verlangt die Entfernung eines
-  Artikels mit *Entfernen anfragen* am Artikel oder im Vorschlagsformular (`#submit`,
-  `#remove=<Nummer>`). Ein neuer Artikel nennt die Lizenz oder Quelle seiner Daten, die
-  beim Artikel bleibt und auf seiner Seite steht, mit der Bestätigung, dass die Daten darunter
-  weitergegeben werden dürfen. Der Server führt seine Prüfungen beim Einreichen und noch einmal
-  vor der Freigabe aus: Beschreibung, Hersteller und Lizenz sind ausgefüllt, Maße, Gewicht und
-  Preis sind plausibel, Spannung, Strom und Leistung nennen ihre Einheit, der Hersteller ist
-  geschrieben wie bei den anderen Artikeln, das Datenblatt ist eine Webadresse. Eine Entfernung braucht den Artikel
-  und einen Grund. Ein Administrator gibt die Vorschläge in *Verwaltung › Vorschläge*,
-  wo alle Daten eines vorgeschlagenen Artikels stehen, frei oder lehnt sie ab: Die Freigabe fügt den Artikel als den Benutzer hinzu, der ihn
-  vorgeschlagen hat (sein Verlauf nennt diesen Benutzer), die Freigabe einer
-  Entfernungsanfrage entfernt den Artikel mit seinen älteren Versionen und Dateien: Der Server
-  behält, wer ihn wann und warum entfernt hat, und beantwortet seinen Verlauf mit `410`. Wie
-  Beiträge von Inhalten geregelt sind, steht in der Entscheidung
-  [0.10 der Roadmap](../roadmap/decisions.md#d-0-10). Der Server speichert, wer einen Artikel
-  vorgeschlagen oder seine Entfernung verlangt hat. (`POST /submissions`,
+- Vorschläge auf der Webseite: jeder angemeldete Benutzer schlägt neue Artikel mit *Neuen
+  Artikel vorschlagen* über der Liste vor und verlangt die Entfernung eines Artikels mit
+  *Entfernen anfragen* am Artikel oder im Vorschlagsformular (`#submit`,
+  `#remove=<Nummer>`). Ein neuer Artikel kann die Lizenz oder Quelle seiner Daten nennen,
+  die beim Artikel bleibt und auf seiner Seite steht. Nur ein Server der gemeinsamen
+  Artikel von OpenECraft (`--shared-parts true`, `OPENECRAFT_SHARED_PARTS`,
+  `shared_parts`; standardmäßig aus) verlangt sie, mit der Bestätigung, dass die Daten
+  darunter weitergegeben werden dürfen, bei Vorschlägen und bei den Artikeln eines
+  ZIP-Archivs; ein Artikel, der keine nennt, hat die Lizenz seines Katalogs. Ein eigener
+  Server braucht keine Lizenzen. Der Server führt seine Prüfungen beim Einreichen und noch
+  einmal vor der Freigabe aus: Beschreibung und Hersteller sind ausgefüllt, Maße, Gewicht
+  und Preis sind plausibel, Spannung, Strom und Leistung nennen ihre Einheit, der
+  Hersteller ist geschrieben wie bei den anderen Artikeln, das Datenblatt ist eine
+  Webadresse. Eine Entfernung braucht den Artikel und einen Grund. Ein Administrator gibt
+  die Vorschläge in *Verwaltung › Vorschläge*, wo alle Daten eines vorgeschlagenen
+  Artikels stehen, frei oder lehnt sie ab: Die Freigabe fügt den Artikel als den Benutzer
+  hinzu, der ihn vorgeschlagen hat (sein Verlauf nennt diesen Benutzer), die Freigabe
+  einer Entfernungsanfrage entfernt den Artikel mit seinen älteren Versionen und Dateien:
+  Der Server behält, wer ihn wann und warum entfernt hat, und beantwortet seinen Verlauf
+  mit `410`. Wie Beiträge von Inhalten geregelt sind, steht in der Entscheidung
+  [0.10 der Roadmap](../roadmap/decisions.md#d-0-10). Der Server speichert, wer einen
+  Artikel vorgeschlagen oder seine Entfernung verlangt hat. (`POST /submissions`,
   `GET /submissions`, `POST /submissions/{id}/approval`, `DELETE /submissions/{id}`.)
 - Verwaltung auf der Webseite (*Verwaltung*, Administratoren und Benutzern gezeigt, die
   Kataloge oder Artikel ändern dürfen; Anmeldung mit einem Benutzer oder, auf einem
@@ -280,6 +329,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   JSON oder BMEcat), `GET /export.csv` (alle Artikel oder die der Abfrage in der Adresse:
   `q`, Gruppen, Hersteller, Katalog, Lebenszyklus, Sortierung), `GET /export.json` (dasselbe als
   JSON-Artikelliste, die `/import` liest), `GET /backup`, `POST /compact`, `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (ein Katalog als ZIP-Archiv seines Artikelordners),
   `GET /bundled`, `POST /bundled/{id}` (einen mitgelieferten Katalog installieren), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (mit ihren offenen Sitzungen und
@@ -490,6 +540,8 @@ fragt, bevor nicht gespeicherte Änderungen verworfen werden und bevor ein Artik
 gelöscht wird. *Dateien und Verlauf* über dem Artikeleditor lädt die Dateien eines
 Artikels hoch, entfernt sie und zeigt seine Änderungen; *Kataloge* pflegt die
 Herstellerkataloge (mit ihren Logos: *Logo wählen…*, *Logo entfernen*, für einen Katalog
-ohne nicht gespeicherte Änderungen) und *Benutzer* (Administratoren) die Konten und
+ohne nicht gespeicherte Änderungen; *Als ZIP exportieren…* speichert einen Katalog als
+ZIP-Archiv seines Artikelordners, *ZIP importieren…* importiert eines und listet die
+Artikel auf, die nicht bestanden) und *Benutzer* (Administratoren) die Konten und
 Rollen. *Logos* neben dem Sprachmenü zeigt die Logos in der Katalogliste an oder blendet
 sie aus (wird gemerkt).

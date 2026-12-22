@@ -1,0 +1,45 @@
+{
+  "id": "d93f3048f6ccb3a76f5af4b63b105f71",
+  "name": "WEI.1469480000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WEI.1469480000",
+  "item": {
+    "number": "WEI.1469480000",
+    "type_number": "PRO ECO 120W 24V 5A",
+    "order_number": "1469480000",
+    "manufacturer": "Weidmüller",
+    "supplier": "",
+    "description": "Power supply PRO ECO 120W 24V 5A, 1-phase input, 24 V DC / 5 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Power supply",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "5 A",
+    "power": "",
+    "tech_data": "",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "L N PE + -",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -4,11 +4,11 @@
 
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
-use openecraft_core::branch::{Branch, Side, BASE_FILE, OPS_FILE};
+use openecraft_core::branch::{Branch, Branches, Conflict, Side};
+use openecraft_core::collab::ProjectRight;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::path::PathBuf;
 
 const NAME: &str = tr_const!("Name of the branch (letters, digits, - and _)");
 
@@ -61,67 +61,69 @@ pub static TOOLS: &[Tool] = &[
     },
 ];
 
-/// The tools an agent kept on a branch does not get.
-pub const LEAVE: [&str; 3] = ["branch_switch", "branch_merge", "branch_discard"];
+/// The tools an agent kept on a branch does not get: those that leave it and those that write the files of projects on
+/// disk past it.
+pub const LEAVE: [&str; 12] = [
+    "branch_switch", "branch_merge", "branch_discard", "run_script", "batch_project_properties", "copy_project", "convert_project", "reorganize_project", "merge_project_file", "resolve_client_clash",
+    "new_project_id", "fmt",
+];
 
-/// `branches/<name>/` of the open project folder, the name checked.
-fn dir(s: &Session, name: &str) -> Result<PathBuf, String> {
-    if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
-        return Err(tr_fmt!("Not a name of a branch: {}", name));
-    }
-    let folder = s.folder().or_else(|| s.branch.as_ref().and_then(|on| on.dir.parent()?.parent().map(PathBuf::from)));
-    Ok(folder.ok_or_else(|| tr("Branches need a project folder").to_string())?.join("branches").join(name))
+/// The branches of the open project folder.
+fn branches(s: &Session) -> Result<Branches, String> {
+    let manifest = s.branch_manifest().ok_or_else(|| tr("Branches need a project folder").to_string())?;
+    Ok(Branches::new(openecraft_core::fsys::native(), manifest.parent().unwrap_or(std::path::Path::new(""))))
+}
+
+fn current(s: &Session) -> Option<String> {
+    s.branch.as_ref().map(|on| on.branch.branch.name.clone())
 }
 
 /// The branch `name` as stored, or the one the tools work on with its latest changes.
 fn read(s: &Session, name: &str) -> Result<Branch, String> {
-    if let Some(on) = s.branch.as_ref().filter(|on| on.branch.name == name) {
-        let mut b = on.branch.clone();
+    if let Some(on) = s.branch.as_ref().filter(|on| on.branch.branch.name == name) {
+        let mut b = on.branch.branch.clone();
         b.record(s.project()?);
         return Ok(b);
     }
-    let d = dir(s, name)?;
-    if !d.join(BASE_FILE).is_file() {
-        return Err(tr_fmt!("There is no branch {}", name));
-    }
-    let files = [BASE_FILE, OPS_FILE].iter().filter_map(|f| Some((f.to_string(), std::fs::read(d.join(f)).ok()?))).collect();
-    Branch::from_files(name, &files)
+    Ok(branches(s)?.open(name)?.branch)
 }
 
 fn on_project(s: &Session) -> Result<(), String> {
-    match &s.branch {
-        Some(on) => Err(tr_fmt!("The tools work on the branch {}; switch back to the project first", on.branch.name)),
+    match current(s) {
+        Some(name) => Err(tr_fmt!("The tools work on the branch {}; switch back to the project first", name)),
         None => Ok(()),
     }
 }
 
+/// The folder of the branches may be written: not in a dry run, nor by who may not edit the project.
+fn may_write(s: &Session) -> Result<(), String> {
+    if s.dry_run {
+        return Err(tr("A dry run writes no project").into());
+    }
+    match s.plugins.rights().may(ProjectRight::EditProject) {
+        true => Ok(()),
+        false => Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, openecraft_core::collab::needs(ProjectRight::EditProject.title()))),
+    }
+}
+
 /// Makes the branch `name` of the open project and writes it.
-pub fn create(s: &mut Session, name: &str) -> Result<PathBuf, String> {
+pub fn create(s: &mut Session, name: &str) -> Result<(), String> {
     on_project(s)?;
-    let d = dir(s, name)?;
-    if d.exists() {
-        return Err(tr_fmt!("The branch {} exists already", name));
-    }
-    let b = Branch::fork(name, s.project()?);
-    std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
-    for (file, bytes) in b.to_files() {
-        std::fs::write(d.join(file), bytes).map_err(|e| e.to_string())?;
-    }
-    Ok(d)
+    may_write(s)?;
+    let branches = branches(s)?;
+    s.make_branch(&branches, name)
 }
 
 /// Works on the branch `name`, made first when `make` and it does not exist.
 pub fn switch(s: &mut Session, name: &str, make: bool) -> Result<(), String> {
-    if s.branch.as_ref().is_some_and(|on| on.branch.name == name) {
+    if current(s).as_deref() == Some(name) {
         return Ok(());
     }
-    s.leave_branch();
-    let d = dir(s, name)?;
-    if make && !d.exists() {
+    let branches = branches(s)?;
+    if make && !branches.exists(name) {
         create(s, name)?;
     }
-    let b = read(s, name)?;
-    s.enter_branch(b, d)
+    s.enter_branch(branches.open(name)?)
 }
 
 fn branch_create(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -131,26 +133,21 @@ fn branch_create(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn branch_list(s: &mut Session, _: &Args) -> Result<Value, String> {
-    let root = dir(s, "x")?.parent().map(PathBuf::from).unwrap_or_default();
-    let mut names: Vec<String> = std::fs::read_dir(&root).into_iter().flatten().flatten().filter(|e| e.path().join(BASE_FILE).is_file()).map(|e| e.file_name().to_string_lossy().into_owned()).collect();
-    names.sort();
-    Ok(json!({ "branches": names, "current": s.branch.as_ref().map(|on| on.branch.name.clone()) }))
+    Ok(json!({ "branches": branches(s)?.names(), "current": current(s) }))
 }
 
 fn branch_switch(s: &mut Session, a: &Args) -> Result<Value, String> {
     match a.str("name").filter(|n| !n.is_empty()) {
         Some(name) => switch(s, name, false)?,
-        None => {
-            s.leave_branch();
-        }
+        None => _ = s.leave_branch()?,
     }
-    Ok(json!({ "current": s.branch.as_ref().map(|on| on.branch.name.clone()) }))
+    Ok(json!({ "current": current(s) }))
 }
 
 fn branch_changes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = match a.str("name") {
         Some(n) => n.to_string(),
-        None => s.branch.as_ref().map(|on| on.branch.name.clone()).ok_or_else(|| tr("Name the branch").to_string())?,
+        None => current(s).ok_or_else(|| tr("Name the branch").to_string())?,
     };
     let changes = read(s, &name)?.changes()?;
     let rows: Vec<Value> = changes.iter().map(|c| json!({ "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.object, "id": c.id, "name": c.name, "page": c.page, "property": c.property, "old": c.old, "new": c.new })).collect();
@@ -175,7 +172,7 @@ fn branch_merge(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = a.str("name").unwrap_or_default();
     let b = read(s, name)?;
     let take = sides(a.str("take").unwrap_or_default())?;
-    let conflicts = |list: &[openecraft_core::branch::Conflict]| list.iter().map(|c| json!({ "file": c.file, "place": c.place })).collect::<Vec<_>>();
+    let conflicts = |list: &[Conflict]| list.iter().map(|c| json!({ "file": c.file, "place": c.place })).collect::<Vec<_>>();
     match b.merge(s.project()?, &take) {
         Ok(_) if a.flag("dry_run") => Ok(json!({ "branch": name, "conflicts": [] })),
         Ok(merged) => {
@@ -185,6 +182,8 @@ fn branch_merge(s: &mut Session, a: &Args) -> Result<Value, String> {
             })?;
             Ok(json!({ "branch": name, "merged": true }))
         }
+        // Without a file it is no conflict but why the two cannot be merged.
+        Err(list) if list.iter().any(|c| c.file.is_empty()) => Err(list.into_iter().map(|c| c.place).collect::<Vec<_>>().join(", ")),
         Err(list) if a.flag("dry_run") => Ok(json!({ "branch": name, "conflicts": conflicts(&list) })),
         Err(list) => {
             let places: Vec<String> = list.iter().map(|c| format!("{}: {}", c.file, c.place)).collect();
@@ -195,14 +194,11 @@ fn branch_merge(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn branch_discard(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = a.str("name").unwrap_or_default();
-    if s.branch.as_ref().is_some_and(|on| on.branch.name == name) {
+    if current(s).as_deref() == Some(name) {
         return Err(tr_fmt!("The tools work on the branch {}; switch back to the project first", name));
     }
-    let d = dir(s, name)?;
-    if !d.join(BASE_FILE).is_file() {
-        return Err(tr_fmt!("There is no branch {}", name));
-    }
-    std::fs::remove_dir_all(&d).map_err(|e| e.to_string())?;
+    may_write(s)?;
+    branches(s)?.discard(name)?;
     Ok(json!({ "discarded": name }))
 }
 

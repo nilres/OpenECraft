@@ -1,0 +1,151 @@
+{
+  "id": "52a50b09aeda8109165ea693a69e813c",
+  "name": "Main contacts 3-pole (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_main3",
+  "item": {
+    "name": "Main contacts 3-pole (NFPA)",
+    "key": "nfpa_main3",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "MainNo"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": -1},
+          "b": {"x": 2.2, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": 1},
+          "b": {"x": 2.2, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5.8, "y": -1},
+          "b": {"x": 10.2, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5.8, "y": 1},
+          "b": {"x": 10.2, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 1},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 13.8, "y": -1},
+          "b": {"x": 18.2, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 13.8, "y": 1},
+          "b": {"x": 18.2, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 1},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.4, "y": 0},
+          "b": {"x": 5.6, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 10.4, "y": 0},
+          "b": {"x": 13.6, "y": 0},
+          "dashed": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "L2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "L3"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "T1"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "T2"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "T3"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa",
+    "function_kind": "MainContacts3"
+  }
+}

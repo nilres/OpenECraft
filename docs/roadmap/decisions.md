@@ -106,6 +106,19 @@ Decided by the maintainer after reviewing a week of contributions against the ro
 | <a id="d-c1"></a>D-C1 | **Foundations first.** A feature beyond EPLAN parity (phase 6), or a new slice of a phase-4 feature, starts only when the foundation items it would store its data in or build on are done: the object model and operations (phase 2), the project file and library items (phase 3), and the domain item it extends (for example rooms from walls, 6.20). Its **Needs** name those items, so the Needs rule ([D-S11](#d-s11)) holds it back. Until then an area gets bug fixes and content, not new features. Applied first to [6.5](phase-6-beyond.md#6-5) (#565). |
 | <a id="d-c2"></a>D-C2 | **Roadmap rows change by decision.** The scope, size and Needs of a roadmap item change only by a maintainer decision recorded here or in the item's plan, not inside the pull request that builds the item. A pull request that needs a larger item proposes the change in an issue first. |
 
+<a id="d-plc"></a>
+## The simulation against an external PLC (2026-12-21)
+
+Decided by the maintainer for [plan 6.1, PLC link](plans/6-1-plc-link.md) (#847), answering the open questions of the issue.
+
+| ID | Decision |
+| --- | --- |
+| <a id="d-plc1"></a>D-PLC1 | **PLC gateways, not a built-in vendor.** The simulation links to an external PLC through a new `Registry` extension point, `plc_backends`. The Structured Text interpreter is its built-in entry; external plugins declare PLC gateways: programs the editor starts once per simulation run and talks to in JSON lines over stdin and stdout. Vendor adapters (TwinCAT over ADS first) live outside the editor's build. They are process plugins, tier 1 of [ADR 0018](../adr/0018-extensions-and-code-mode.md): the WASM plugins of [2.13](phase-2-object-model.md#2-13) have no network. The editor's thread never talks to a gateway. |
+| <a id="d-plc2"></a>D-PLC2 | **Connection settings belong to the machine.** The chosen gateway and its arguments (AmsNetId, endpoint, GVL name) are stored by the editor per machine and given on the command line; the project stores nothing of them. |
+| <a id="d-plc3"></a>D-PLC3 | **No ADS library in the editor.** The editor, the command line and the MCP server get no dependency on a vendor's protocol (no `ads` crate); ADS is in the TwinCAT adapter. |
+| <a id="d-plc4"></a>D-PLC4 | **The project check never uses a gateway.** The check `simulation_scenarios` plays the scenarios with the built-in program, so it gives the same result on every machine and in CI. Playing them against a gateway is `simulate --plc` (command line, MCP) and *Play scenario* in the editor. |
+| <a id="d-plc5"></a>D-PLC5 | **Built now.** The PLC link is built before the Needs of [6.1](phase-6-beyond.md#6-1) (2.4, 3.12) are done, an exception to [D-C1](#d-c1): it stores nothing in the project, reads no query and uses no branch. Its steps go into one pull request, a commit per step. The rest of 6.1 keeps its Needs. |
+
 ## Provisional defaults
 
 Chosen so that work can go on; each waits for the maintainer's confirmation and is changed if he decides otherwise.
@@ -118,7 +131,7 @@ They answer the open questions of the [implementation plans](plans/).
 | <a id="p-3"></a>P-3 | 2.3: operations from external plugins | External plugins keep calling commands; the engine records what they change as operations; the protocol stays compatible |
 | <a id="p-4"></a>P-4 | 2.4: own query engine or `salsa` | A small engine of our own in a generic crate `openecraft-query`: deterministic, cancellable, the same in WASM |
 | <a id="p-5"></a>P-5 | 2.4: old checks and reports that read the whole project | Allowed behind a coarse "reads everything" wrapper until they are converted. Added 2026-12-02: the wrapper gets a ratchet file like `legacy_writes.txt`, added by the 2.4 pull request that introduces it; its counts only fall |
-| <a id="p-6"></a>P-6 | 2.6: units and IDs of built-in properties | Built-in properties get a fixed ID range; stored values keep their current units until a conversion step moves them to SI |
+| <a id="p-6"></a>P-6 | 2.6: units and IDs of built-in properties | Built-in properties get a fixed ID range; stored values keep their current units until a conversion step moves them to SI. That step is the upgrade that moves built-in values into rows (owner, 2026-12-19, [#1211](https://github.com/nilres/OpenECraft/issues/1211)) |
 | <a id="p-7"></a>P-7 | 3.1: order and first schema | Pull requests 1 to 3 may start before 2.1; the first SQLite schema holds JSON rows, typed tables follow as migrations; the `.oecp` split folder stays readable, not written; the project server keeps its storage until phase 5; the browser keeps its autosave until 3.14. Changed by [0.17](#d-0-17): the `.oecp` split folder stays a writable store. Superseded by [0.18](#d-0-18): there is no SQLite schema; the split files are the store |
 
 ## Questions waiting for the maintainer

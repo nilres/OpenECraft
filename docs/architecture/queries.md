@@ -98,6 +98,18 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   before; it flattens the tree into lines of one height (groups, devices, the places of an open device) and draws
   only those on screen, so an idle frame evaluates no row and makes no title. The project server's page groups its
   devices with the same view.
+- **Views of the analysis.** The root `wire_unit` lists the numbering units of the connections (`wirenum::units`),
+  each the object of its first wire (`wire:<id>`) with its number, connection points and net name read without the
+  interpreter (`wire.number`, `wire.points`, `wire.name`). The session builds such a view once per analysis
+  (`Analysis::id`), whatever else changed; the Connections pane draws the shipped view `connections`. The Cables
+  pane draws the view `cables` (root `cable`) and takes the cores of a cable open from the device index
+  (`Index::cable_cores`), not from the pages. The root `issue` lists the messages of the check (`Analysis::issues`),
+  each the object of its finding (`issue:<key>`, `Issue::finding_key`) with the page, object, check title and
+  category read without the interpreter; the session makes it again when the messages, the project or the language
+  changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
+  comments of the review (`comment:<id>`) and is made again after any change. The Messages pane draws the view
+  `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
+  view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 

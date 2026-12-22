@@ -1,1 +1,0 @@
-- **Trees:** the entries of a tree are indented a little less, so that narrow panes show more of their texts.

@@ -1,1 +1,0 @@
-- **Plugin event subscriptions:** a plugin can ask to be told only of changes to the pages, the panel layout or other areas of the project, and every event now lists the steps that made it (done, undone or redone, from the editor, the command line or MCP, and by which command).
