@@ -8,9 +8,14 @@
 //! file may hold, never that it lacks something.
 //! shortcut: the records are learnt from sample files, not derived from the model types (no
 //! `schemars`: no new dependency, no derives in the model crates); a field the samples never
-//! write is not described, PR 3 adds the properties from the schema registry.
+//! write is not described.
+//! The values of the property rows (`data.property_rows`, roadmap 3.21 PR 3) are described by the
+//! registry of definitions (`crate::schema`): a property per definition kept in rows, by its ID,
+//! with the type of its value, its choices and its unit. The rows are keyed by object ID alone,
+//! so the definitions of every object kind share one schema; the title of each names its kind.
 
 use super::{graphics, library, Files, Rule, INDEX, ORDER, PAGES, RULES};
+use crate::model::properties::{DataType, PropDef};
 use crate::model::Project;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -65,6 +70,33 @@ pub fn kind_of(name: &str) -> Option<String> {
     Some(format!("data.{field}"))
 }
 
+/// The patterns of the files of a kind as `json.schemas` of an editor's settings take them
+/// (`fileMatch` of Visual Studio Code: relative to the project folder, `!` excludes), the
+/// counterpart of [`kind_of`].
+pub fn file_match(kind: &str) -> Vec<String> {
+    let lib = format!("/{}/{}", library::DIR, library::STANDARD);
+    let ext = graphics::EXT;
+    match kind {
+        "manifest" => vec!["/*.oecproj".into()],
+        "index" => vec![format!("/{FOLDER_INDEX}"), format!("/{INDEX}")],
+        "page" => vec![format!("/{PAGES}/*.json"), format!("/{PAGES}/*/*.json"), format!("!/{PAGES}/**/*{ext}")],
+        "graphics" => vec![format!("/{PAGES}/*{ext}"), format!("/{PAGES}/*/*{ext}")],
+        "order" => vec![format!("{lib}/*.order.json"), format!("/data/*/{ORDER}.json")],
+        _ => match (kind.strip_prefix("data."), kind.strip_prefix("library.")) {
+            (Some(field), _) => vec![format!("/data/{field}.json"), format!("/data/{field}/**/*.json"), format!("!/data/{field}/{ORDER}.json")],
+            (_, Some(kind)) => vec![format!("{lib}/{kind}/*.json"), format!("{lib}/{kind}/*/*.json")],
+            _ => Vec::new(),
+        },
+    }
+}
+
+/// The `json.schemas` of an editor's settings that give each kind of [`kinds`] its schema in
+/// the folder `dir` (relative to the project folder, `/` separated).
+pub fn editor_settings(dir: &str) -> Value {
+    let schemas: Vec<Value> = kinds().iter().map(|kind| json!({ "fileMatch": file_match(kind), "url": format!("./{dir}/{kind}.schema.json") })).collect();
+    json!({ "json.schemas": schemas })
+}
+
 /// The files the sample project `prj` writes, as a split project and as a project folder (whose
 /// library items are files of their own and no longer in their records): a path may come twice,
 /// with the content of each.
@@ -76,8 +108,9 @@ pub fn files_of(prj: &Project) -> Result<Vec<(String, Vec<u8>)>, String> {
 }
 
 /// The schema of every kind of [`kinds`], learnt from the files `files` (path and content, as
-/// [`files_of`] gives them; files without a kind are skipped), as the text of its file.
-pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>) -> Result<BTreeMap<String, String>, String> {
+/// [`files_of`] gives them; files without a kind are skipped), with the property definitions of
+/// `defs` (built-in and its own), as the text of its file.
+pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>, defs: &Project) -> Result<BTreeMap<String, String>, String> {
     let mut shapes: BTreeMap<String, Shape> = kinds().into_iter().map(|kind| (kind, Shape::default())).collect();
     for (name, content) in files {
         let Some(kind) = kind_of(name) else { continue };
@@ -91,7 +124,7 @@ pub fn schemas<'a>(files: impl IntoIterator<Item = (&'a str, &'a [u8])>) -> Resu
             (Frame::Envelope(_), _) => shape.add(value.get("item").unwrap_or(&Value::Null)),
         }
     }
-    shapes.into_iter().map(|(kind, shape)| Ok((kind.clone(), serde_json::to_string_pretty(&schema(&kind, shape)).map_err(|e| e.to_string())? + "\n"))).collect()
+    shapes.into_iter().map(|(kind, shape)| Ok((kind.clone(), serde_json::to_string_pretty(&schema(&kind, shape, defs)).map_err(|e| e.to_string())? + "\n"))).collect()
 }
 
 /// How a file of a kind holds its record.
@@ -129,8 +162,17 @@ fn frame_of(kind: &str) -> Frame {
 /// The schema of a kind: its frame around the record learnt. A field of files of its own may also
 /// be whole in `data/<field>.json`: `split` writes it so when its records do not split (a key or
 /// an ID twice, a record without an ID), and a map file then holds every key.
-fn schema(kind: &str, shape: Shape) -> Value {
-    let record = shape.schema();
+fn schema(kind: &str, shape: Shape, defs: &Project) -> Value {
+    let mut record = shape.schema();
+    let mut shared = Map::new();
+    if kind == format!("data.{}", super::ROWS) {
+        // The values once in `$defs`: the three forms of a group file share them.
+        if let Some(members) = record.as_object_mut().and_then(|m| m.entry("properties").or_insert_with(|| json!({})).as_object_mut()) {
+            let learnt = members.remove("values").and_then(|v| v.get("additionalProperties").cloned()).unwrap_or_else(|| json!({}));
+            shared.insert("values".into(), row_values(defs, learnt));
+            members.insert("values".into(), json!({ "$ref": "#/$defs/values" }));
+        }
+    }
     let list = json!({ "type": "array", "items": record });
     let mut out = match frame_of(kind) {
         Frame::Whole => match record {
@@ -166,6 +208,67 @@ fn schema(kind: &str, shape: Shape) -> Value {
     };
     out.insert("$schema".into(), DIALECT.into());
     out.insert("title".into(), kind.into());
+    if !shared.is_empty() {
+        out.insert("$defs".into(), Value::Object(shared));
+    }
+    Value::Object(out)
+}
+
+/// The values of an object in its record of the property rows: one property per definition of
+/// `defs` kept in rows (`properties::rows_backed`) by its ID, `<id>[<index>]` for one with
+/// indices; a value of another ID (a definition the registry lacks) as the files held them,
+/// `other`.
+fn row_values(defs: &Project, other: Value) -> Value {
+    let mut properties = Map::new();
+    let mut patterns = Map::new();
+    for d in crate::schema::Schema::of(defs).iter().filter(|d| crate::properties::rows_backed(d)) {
+        let id = d.id.to_string();
+        if d.indices > 0 {
+            patterns.insert(format!("^{}\\[[0-9]+\\]$", id.replace('.', "\\.")), value_schema(d));
+        } else {
+            properties.insert(id, value_schema(d));
+        }
+    }
+    json!({ "type": "object", "properties": properties, "patternProperties": patterns, "additionalProperties": other })
+}
+
+/// The value of a definition as a row holds it (`prop_rows`): typed by its data type, or as text
+/// (a text that did not fit the type stays text); its key as title, its name and unit as
+/// description.
+fn value_schema(d: &PropDef) -> Value {
+    let one = |tag: &str, value: Value| json!({ "type": "object", "required": [tag], "properties": { tag: value }, "additionalProperties": false });
+    let text = one("text", json!({ "type": "string" }));
+    let digits = |pattern: &str| json!({ "type": "string", "pattern": pattern });
+    let typed = match d.ty {
+        DataType::Integer => Some(one("int", json!({ "type": "integer" }))),
+        DataType::Real => Some(one("real", json!({ "type": "number" }))),
+        DataType::Bool => Some(one("bool", json!({ "type": "boolean" }))),
+        DataType::Date => Some(one("date", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))),
+        DataType::DateTime => Some(one("datetime", digits("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$"))),
+        DataType::Quantity => d.unit_group().map(|group| {
+            json!({ "type": "object", "required": ["group", "quantity"], "properties": { "group": { "const": group.key() }, "quantity": { "type": "number" } }, "additionalProperties": false })
+        }),
+        _ => None,
+    };
+    let mut out = match (d.ty, typed) {
+        (DataType::Choice, _) if !d.choices.is_empty() => one("text", json!({ "enum": d.choices })).as_object().cloned().unwrap_or_default(),
+        (_, Some(typed)) => json!({ "anyOf": [typed, text] }).as_object().cloned().unwrap_or_default(),
+        (_, None) => text.as_object().cloned().unwrap_or_default(),
+    };
+    let name = if d.display_name.is_empty() { &d.name } else { &d.display_name };
+    let mut description = match (d.ty, d.unit_group()) {
+        (DataType::Quantity, Some(group)) => format!("{name}: {} in {}, shown in {}", group.key(), group.base().symbol, if d.unit.is_empty() { group.base().symbol } else { &d.unit }),
+        _ if !d.unit.is_empty() => format!("{name} [{}]", d.unit),
+        _ => name.clone(),
+    };
+    if !d.description.is_empty() {
+        description = format!("{description}. {}", d.description);
+    }
+    out.insert("title".into(), d.key.clone().into());
+    out.insert("description".into(), description.into());
+    if d.deprecated {
+        out.insert("deprecated".into(), true.into());
+    }
     Value::Object(out)
 }
 

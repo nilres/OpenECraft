@@ -81,6 +81,14 @@ test.
 **Done when:** a custom property defined in a project appears in the schema of its object kind with its type and
 unit, covered by a test.
 
+- **Taken:** the values the registry describes are those of the property rows (`data/property_rows/`, every stored
+  property: `properties::rows_backed`), keyed by property ID; a row names its object by ID alone, so the
+  definitions of every object kind share the schema of `values` (in `$defs`), each with its key as title, its
+  name and unit as description, its value typed by its data type or as text (a text that did not fit the type
+  stays text), a choice as `enum`, one with indices as `<id>[n]` (`patternProperties`). `skill/schemas/` holds
+  the built-in definitions; `file_schemas --project` adds the project's own. The texts kept in the `values` maps
+  of the objects (fields, settings, the model keys) are not described yet.
+
 ### PR 4: Files validated against their schemas
 
 - `check_files` matches every file against the schema of its kind (problem `schema`, with file and line);

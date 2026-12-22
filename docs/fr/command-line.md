@@ -471,7 +471,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'ID d'un fichier de groupe, l'enveloppe d'un élément de bibliothèque) autour de
   l'enregistrement, appris du projet de démonstration et de chaque projet d'exemple ; un
   éditeur vérifie et complète un fichier avec lui. L'ensemble de compétences pour agents
-  les contient dans `skill/schemas/`.
+  les contient dans `skill/schemas/`. Les valeurs des lignes de propriétés sont décrites
+  par les définitions de propriétés intégrées : chacune par son ID avec sa clé, son type,
+  ses choix et son unité. `--project` au lieu de `--path` écrit les schémas d'un projet,
+  avec aussi ses propres définitions de propriétés, dans son `.cache/schemas/`, et un
+  `.vscode/settings.json` qui donne son schéma à chaque fichier si le dossier n'en a pas.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -479,6 +483,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
+  openecraft-cli file_schemas --project plant
   ```
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné

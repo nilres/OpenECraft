@@ -1567,7 +1567,7 @@ pub const MODEL_KEYS: [&str; 10] = [
 /// Whether the values of a definition are rows ([`rows`]): every stored property. Fields of
 /// the model, computed and read-only values, block formats, settings, part data and
 /// [`MODEL_KEYS`] stay where they are.
-fn rows_backed(d: &PropDef) -> bool {
+pub fn rows_backed(d: &PropDef) -> bool {
     let kept = d.builtin && (d.field || d.read_only || d.setting || d.class == ObjectClass::Part || !d.format.is_empty() || MODEL_KEYS.contains(&d.key.as_str()));
     !kept && !d.id.is_none()
 }

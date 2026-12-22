@@ -425,7 +425,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   file into a folder (`--path`), `<kind>.schema.json`: the frame of the file (the one key
   of a map file, the ID keys of a group file, the envelope of a library item) around the
   record, learnt from the demo and every example project; an editor checks and completes a
-  file with it. The agent skill set holds them in `skill/schemas/`.
+  file with it. The agent skill set holds them in `skill/schemas/`. The values of the
+  property rows are described by the built-in property definitions: each by its ID with its
+  key, type, choices and unit. `--project` instead of `--path` writes the schemas of a
+  project, with its own property definitions too, into its `.cache/schemas/`, and a
+  `.vscode/settings.json` that gives each file its schema if the folder has none.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -433,6 +437,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
+  openecraft-cli file_schemas --project plant
   ```
 
 - **Ids of new objects.** Every computer that edits a split project or project folder

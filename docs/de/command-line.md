@@ -472,7 +472,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `<kind>.schema.json`: den Rahmen der Datei (der eine Schlüssel einer Map-Datei, die
   ID-Schlüssel einer Gruppendatei, die Hülle eines Bibliothekselements) um den Datensatz,
   gelernt aus dem Demo- und jedem Beispielprojekt; ein Editor prüft und ergänzt eine Datei
-  damit. Die Skill-Sammlung für Agenten enthält sie in `skill/schemas/`.
+  damit. Die Skill-Sammlung für Agenten enthält sie in `skill/schemas/`. Die Werte der
+  Eigenschaftszeilen beschreiben die eingebauten Eigenschaftsdefinitionen: jede unter ihrer
+  ID mit Schlüssel, Typ, Auswahlwerten und Einheit. `--project` statt `--path` schreibt die
+  Schemas eines Projekts, auch mit seinen eigenen Eigenschaftsdefinitionen, in sein
+  `.cache/schemas/` und eine `.vscode/settings.json`, die jeder Datei ihr Schema zuordnet,
+  wenn der Ordner keine hat.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -480,6 +485,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
+  openecraft-cli file_schemas --project plant
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
