@@ -2387,6 +2387,7 @@ Socket outlet	Pistorasia
 Socket outlet three-phase	Pistorasia kolmivaiheinen
 Socket outlet with PE	Maadoitettu pistorasia
 Socket outlet with switch	Kytkimellä varustettu pistorasia
+Socket outlet, 1 to 4 outlets	Pistorasia, 1–4-osainen
 Socket outlet, splash-proof	Roiskesuojattu pistorasia (IP44)
 Socket outlets and power	Pistorasiat ja voima
 Socket outlets office	Toimiston pistorasiat
@@ -3791,11 +3792,3 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-The symbol has no inputs	Symbolilla ei ole syötteitä
-Condition {}: {}	Ehto {}: {}
-The input {} has no value	Syötteellä {} ei ole arvoa
-The input {} is there twice	Syöte {} on kahdesti
-{} is no input of the symbol	{} ei ole symbolin syöte
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} ei ole syötteen nimi: pieniä kirjaimia, numeroita ja _, ei muotoilukielen sana
-{} takes a number	{} ottaa luvun
-Socket outlet, 1 to 4 outlets	Pistorasia, 1–4-osainen

@@ -2025,6 +2025,7 @@ Smoke alarm	Detector de fumaça
 Smoke detector	Detector de fumaça
 Socket outlet	Tomada
 Socket outlet three-phase	Tomada trifásica
+Socket outlet, 1 to 4 outlets	Tomada, 1 a 4 tomadas
 Socket outlets and power	Tomadas e força
 Socket side (female)	Lado dos soquetes (fêmea)
 Soft starter	Soft-starter
@@ -3051,11 +3052,3 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 … {} more rows – see Reports window / CSV export	… mais {} linhas – consulte a janela Relatórios / exportação CSV
-The symbol has no inputs	O símbolo não tem entradas
-Condition {}: {}	Condição {}: {}
-The input {} has no value	A entrada {} não tem valor
-The input {} is there twice	A entrada {} existe duas vezes
-{} is no input of the symbol	{} não é uma entrada do símbolo
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} não é um nome de entrada: letras minúsculas, dígitos e _, não uma palavra da linguagem de formato
-{} takes a number	{} aceita um número
-Socket outlet, 1 to 4 outlets	Tomada, 1 a 4 tomadas

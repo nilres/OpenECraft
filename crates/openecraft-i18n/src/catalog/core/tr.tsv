@@ -2022,6 +2022,7 @@ Smoke alarm	Duman dedektörü
 Smoke detector	Duman dedektörü
 Socket outlet	Priz
 Socket outlet three-phase	Üç fazlı priz
+Socket outlet, 1 to 4 outlets	Priz, 1 ila 4 çıkışlı
 Socket outlets and power	Prizler ve güç
 Socket side (female)	Soket tarafı (dişi)
 Soft starter	Yumuşak yolverici
@@ -3047,11 +3048,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
-The symbol has no inputs	Sembolün girişi yok
-Condition {}: {}	Koşul {}: {}
-The input {} has no value	{} girişinin değeri yok
-The input {} is there twice	{} girişi iki kez var
-{} is no input of the symbol	{} sembolün bir girişi değil
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
-{} takes a number	{} bir sayı alır
-Socket outlet, 1 to 4 outlets	Priz, 1 ila 4 çıkışlı

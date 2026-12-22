@@ -2022,6 +2022,7 @@ Smoke alarm	Füstérzékelő
 Smoke detector	Füstérzékelő
 Socket outlet	Csatlakozóaljzat
 Socket outlet three-phase	Háromfázisú csatlakozóaljzat
+Socket outlet, 1 to 4 outlets	Dugaszolóaljzat, 1–4 aljzat
 Socket outlets and power	Dugaszolóaljzatok és erősáram
 Socket side (female)	Hüvely oldal (anya)
 Soft starter	Lágyindító
@@ -3048,11 +3049,3 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 … {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot
-The symbol has no inputs	A szimbólumnak nincsenek bemenetei
-Condition {}: {}	Feltétel {}: {}
-The input {} has no value	A(z) {} bemenetnek nincs értéke
-The input {} is there twice	A(z) {} bemenet kétszer szerepel
-{} is no input of the symbol	{} nem bemenete a szimbólumnak
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nem bemenetnév: kisbetűk, számjegyek és _, nem a formátumnyelv szava
-{} takes a number	{} számot fogad
-Socket outlet, 1 to 4 outlets	Dugaszolóaljzat, 1–4 aljzat
