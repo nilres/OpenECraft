@@ -955,10 +955,13 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
-        // Roadmap 2.22: a variant stores only what differs from its base.
-        ui.label(tr("Variant of")).on_hover_text(tr("The base part: the fields this part leaves empty take its values"));
+        // Roadmap 2.22: the file of the base keeps what differs of a variant.
+        ui.label(tr("Variant of")).on_hover_text(tr("The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base."));
         ui.horizontal(|ui| {
-            ui.add(crate::ui_kit::text_field(ui, &mut part.variant_of, 200.0).font(egui::TextStyle::Monospace));
+            let typed = ui.add(crate::ui_kit::text_field(ui, &mut part.variant_of, 200.0).font(egui::TextStyle::Monospace));
+            if part.variant_of.is_empty() && !typed.has_focus() {
+                part.variant.clear();
+            }
             egui::ComboBox::from_id_salt("variant").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
                 for n in all_numbers.iter().filter(|n| **n != part.number) {
                     if ui.selectable_label(part.variant_of == *n, n).clicked() {
@@ -968,6 +971,15 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
+        if part.is_variant() {
+            ui.label(tr("Variant ID"));
+            // Never empty: without an ID the part would take its empty fields from the base again.
+            let mut id = part.variant.clone();
+            if ui.add(crate::ui_kit::text_field(ui, &mut id, 200.0)).changed() && !id.trim().is_empty() {
+                part.variant = id;
+            }
+            ui.end_row();
+        }
         let c = productgroups::classify(part);
         ui.label(tr("EPLAN numbers"));
         ui.label(tr_fmt!("Top group {}, product group {}, subgroup {}", c.top_group, c.group, c.subgroup))

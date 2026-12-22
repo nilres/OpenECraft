@@ -590,7 +590,9 @@ Earth electrode	接地極
 Earth rod	接地棒
 East-west on a flat roof	陸屋根に東西向き
 Edit pages	ページの編集
+Edit parts	部品の編集
 Edit project data	プロジェクトデータの編集
+Edit the library	ライブラリの編集
 Efficiency	効率
 Efficiency class	効率クラス
 Electrical data	電気データ
@@ -1246,6 +1248,7 @@ Names panel item {}, which the files do not have	ファイルにない盤内部�
 Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
 Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
 Names {}, which the files do not have	ファイルにない {} を参照しています
+Needs the right {}	権限 {} が必要です
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)

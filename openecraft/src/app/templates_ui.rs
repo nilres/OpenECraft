@@ -242,7 +242,7 @@ impl App {
             });
         });
         let t = templates::save_as(&self.session.prj, &s.name, &s.description);
-        if save {
+        if save && self.may_export(ctx) {
             let result = match folder() {
                 Some(dir) => templates::write_to_folder(&dir, &t, true).map(|_| ()),
                 None => {

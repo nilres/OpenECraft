@@ -600,11 +600,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("transfer", &["forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
+    ("text_fields", &["field", "forms", "geom", "index", "model", "netlist", "panel", "properties", "props", "render", "symbols", "tables", "text_height"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
     ("cover", &["frame", "geom", "model", "ops", "page_templates", "properties", "symbols", "text"]),
     ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
-    ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
+    ("item_numbers", &["forms", "frame", "functions", "issue", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
@@ -636,7 +637,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("modelview", &["export3d", "model"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
-    ("wire_machines", &["analysis", "harness_export", "model", "xml"]),
+    ("wire_machines", &["analysis", "charset", "harness_export", "model", "xml"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
@@ -644,9 +645,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("solidcraft", &["zip"]),
     ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "objectid", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
-    ("collab", &["inspection", "model", "placements", "report_blocks", "review"]),
+    ("collab", &["error_kind", "inspection", "model", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases", "properties"]),
+    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
@@ -703,7 +704,8 @@ fn base_modules_respect_their_rules() {
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
-    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_image", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("page_image", &["analysis", "model", "plotstyle", "projects", "structure", "svg", "zip"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
 

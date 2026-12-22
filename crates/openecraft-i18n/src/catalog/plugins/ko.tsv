@@ -537,7 +537,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid form: {}	잘못된 양식: {}
-Invalid item number: {}	잘못된 항목 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
@@ -1040,6 +1039,7 @@ Plugin id '{}' is not snake_case	플러그인 ID '{}'이(가) snake_case가 아�
 Plugin {} is loaded twice	플러그인 {}이(가) 두 번 로드되었습니다
 Plugin {} needs a newer OpenECraft (API {})	플러그인 {}에는 최신 OpenECraft(API {})가 필요합니다
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	플러그인 {}: 명령 {}은(는) 프로젝트가 필요 없지만 변경할 수 있습니다. 프로젝트 없이 실행할 수 있는 것은 효과가 read인 명령뿐입니다
+Plugin {}: command {} needs the right {}, which does not exist	플러그인 {}: 명령 {}에 권한 {}이(가) 필요하지만 존재하지 않습니다
 Plugin {}: the name '{}' is invalid or already taken	플러그인 {}: 이름 '{}'이(가) 잘못되었거나 이미 사용 중입니다
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	플러그인 {}: 리본 버튼 {}이(가) 명령 {}을(를) 시작하지만 플러그인에 그 명령이 없습니다
 Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인 {}: 심볼 키 '{}'은(는) user:로 시작하고 고유해야 합니다
@@ -1385,7 +1385,6 @@ Terminal designation to put it before; without it: at the end	그 앞에 둘 단
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	단자 명칭 또는 기호에 단이 있는 단자의 키 (3@2)
 Terminal designations in strip order, separated by commas	단자대 순서에 따른 단자 명칭(쉼표로 구분)
 Terminal order, levels, jumpers, spare terminals and accessories	단자 순서, 단, 점퍼, 예비 단자 및 부속품
-Text height in mm	텍스트 높이(mm)
 Text height in mm (0: fitted to the page)	텍스트 높이(mm)(0: 페이지에 맞춤)
 Text height in mm (default 3.5)	텍스트 높이(mm, 기본값 3.5)
 Text in id, name or order number	ID, 이름 또는 주문 번호의 텍스트
@@ -1415,6 +1414,9 @@ The cycle time has to be between 1 and 10000 ms	사이클 타임은 1에서 1000
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety 또는 rule_check), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety 또는 rule_check), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 또는 strip_element), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 또는 strip_element), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
 The drawing as DXF text	DXF 텍스트로서의 도면
 The end: from or to	끝: from 또는 to
@@ -1541,7 +1543,6 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
-Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (one of {})	알 수 없는 라이브러리 항목 종류: {} ({} 중 하나)
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}

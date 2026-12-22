@@ -613,7 +613,9 @@ Earth electrode	Jordelektrod
 Earth rod	Jordspett
 East-west on a flat roof	Öst-väst på platt tak
 Edit pages	Redigera sidor
+Edit parts	Redigera artiklar
 Edit project data	Redigera projektdata
+Edit the library	Redigera biblioteket
 Efficiency	Verkningsgrad
 Efficiency class	Verkningsgradsklass
 Electrical data	Elektriska data
@@ -781,6 +783,8 @@ Full page name (=A1+CAB1&EFS/3)	Fullständigt sidnamn (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
+Function definition {} has the item number {} of the built-in definition {}	Funktionsdefinition {} har objektnummer {} från den medföljande definitionen {}
+Function definitions {} and {} have the same item number {}	Funktionsdefinitionerna {} och {} har samma objektnummer {}
 Function of the page	Sidans funktion
 Function text shown	Visad funktionstext
 Function, installation site and location	Funktion, uppställningsplats och placering
@@ -1008,6 +1012,12 @@ Isolating and switching devices in the right places	Frånskiljande och manöverd
 It holds data of a newer version of OpenECraft: open the project again	Den innehåller data från en nyare version av OpenECraft: öppna projektet igen
 Item	Objekt
 Item ID	Artikel-ID
+Item number {} has {} segments, the numbering scheme of its kind has {}	Objektnummer {} har {} segment, numreringsschemat för dess typ har {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Objektnummer {} för funktionsdefinition {} passar inte funktionsdefinitionernas numreringsschema
+Item number {} of function definition {} names {} connection points, the definition has {}	Objektnummer {} för funktionsdefinition {} anger {} anslutningspunkter, definitionen har {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Objektnummer {} för symbol {} passar inte symbolernas numreringsschema
+Item number {} of symbol {} names {} connection points, the symbol has {}	Objektnummer {} för symbol {} anger {} anslutningspunkter, symbolen har {}
+Item numbers of the project's symbols and function definitions	Objektnummer för projektets symboler och funktionsdefinitioner
 Items	Objekt
 Items from standards further down the list	Objekt från standarder längre ner i listan
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -1287,6 +1297,7 @@ Names section {}, which the files do not have	Nämner avsnittet {}, som filerna 
 Names snapshot {}, which the files do not have	Nämner ögonblicksbilden {}, som filerna inte har
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
+Needs the right {}	Kräver rättigheten {}
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
@@ -2140,6 +2151,7 @@ Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enskilda linjer och texter i stället för block med apparatbeteckningar och anslutningspunkter som attribut
+Symbols {} and {} have the same item number {}	Symbolerna {} och {} har samma objektnummer {}
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
 Tabloid landscape	Tabloid liggande

@@ -31,6 +31,18 @@ fn a_line_round_trips_through_json() {
 }
 
 #[test]
+fn the_author_is_written_when_named_and_a_line_without_one_reads() {
+    let line = line_of(1, 12, "a1b2", &txn(vec![device_id()])).by("Ann");
+    let json = line.to_json();
+    assert!(json.contains(r#""front_end":"cli","author":"Ann","command""#), "{json}");
+    assert_eq!(read_segment(json.as_bytes()).unwrap(), vec![line.clone()]);
+    // A line of the version before has no author.
+    let before = json.replace(r#""author":"Ann","#, "");
+    assert_eq!(read_segment(before.as_bytes()).unwrap()[0].author, "");
+    assert_eq!(Line { author: String::new(), ..line }.to_json(), before);
+}
+
+#[test]
 fn times_are_utc_with_milliseconds() {
     assert_eq!(utc_time(0), "1970-01-01T00:00:00.000Z");
     assert_eq!(utc_time(86_399_999), "1970-01-01T23:59:59.999Z");

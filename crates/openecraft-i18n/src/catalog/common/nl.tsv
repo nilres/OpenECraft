@@ -88,6 +88,7 @@ Change	Wijziging
 Changing the data or the results afterwards takes the signature away.	Wijzigen van de gegevens of resultaten achteraf trekt de handtekening in.
 Channel	Kanaal
 Characteristic	Karakteristiek
+Check	Controle
 Check settings	Controle-instellingen
 Check {} failed: {}	Controle {} mislukt: {}
 Checking the project	Project wordt gecontroleerd
@@ -129,6 +130,7 @@ Connection points	Aansluitpunten
 Connection points: {}	Aansluitpunten: {}
 Connections	Verbindingen
 Connector	Connector
+Contact image	Contactspiegel
 Contact voltage UB (V)	Aanraakspanning UB (V)
 Contactor	Magneetschakelaar
 Contacts bounce when they close	Contacten denderen bij het sluiten
@@ -225,6 +227,7 @@ Equipotential bonding	Potentiaalvereffening
 Error	Fout
 Errors	Fouten
 Escape route	Vluchtroute
+Export	Exporteren
 Export as CSV…	Exporteren als CSV…
 Export as JSON…	Exporteren als JSON…
 Export failed: {}	Exporteren mislukt: {}
@@ -269,6 +272,7 @@ Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
 General	Algemeen
+Generate	Genereren
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
 Gland plate	Wartelplaat
@@ -318,6 +322,7 @@ Integration	Integratie
 Internal (bottom)	Intern (onder)
 Internal separation	Interne scheiding
 Interruption point	Onderbrekingspunt
+Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
@@ -329,6 +334,7 @@ Jumper	Brug
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
+Label	Label
 Language	Taal
 Languages	Talen
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
@@ -395,6 +401,8 @@ Material	Materiaal
 Measured at the origin	Gemeten bij de oorsprong
 Median {} %	Mediaan {} %
 Medium	Medium
+Message	Bericht
+Messages	Meldingen
 Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een knooppunt samenkomen, zijn verbonden
 Metre	Meter
 Millimetre	Millimeter
@@ -514,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Aantal a
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummert de apparaataanduidingen per structuur en kenletter in schemavolgorde (pagina, kolom, van boven naar beneden)
 OK	OK
+Object	Object
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
@@ -528,6 +537,7 @@ Orientation	Oriëntatie
 Other	Overig
 Other aspect	Ander aspect
 Outer diameter	Buitendiameter
+Outline	Contour
 Output	Uitgang
 Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Output voltage (V)	Uitgangsspanning (V)
@@ -674,6 +684,7 @@ Reject	Afwijzen
 Relative humidity	Relatieve luchtvochtigheid
 Relay	Relais
 Relay, time relay, counter	Relais, tijdrelais, teller
+Release	Vrijgeven
 Released	Vrijgegeven
 Released pages cannot be moved	Vrijgegeven pagina's kunnen niet worden verplaatst
 Remark	Opmerking
@@ -826,6 +837,7 @@ Test instrument	Meetinstrument
 Test instruments (IEC 61557)	Meetinstrumenten (IEC 61557)
 Tested by	Getest door
 Text	Tekst
+Text height in mm	Teksthoogte in mm
 Text to find	Te zoeken tekst
 Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
@@ -884,6 +896,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
 Unknown macro box	Onbekend macrokader

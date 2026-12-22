@@ -4360,6 +4360,27 @@ fn a_journaled_folder_writes_a_line_per_step_on_its_file_system() {
     assert_eq!(s.journal_status().map(|st| st.durable), Some(3));
 }
 
+/// The lines of the journal name the author of the revision lines: the identity set, also
+/// one set while the folder is open.
+#[test]
+fn journal_lines_name_the_identity_of_the_user() {
+    use openecraft_core::settings::{self, Levels};
+    use openecraft_core::store::journal;
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.set_fold_times(FoldTimes::default());
+    let _clock = test_clock(&mut s);
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    let mut levels = Levels::default();
+    settings::set_in(&mut levels.user, settings::IDENTITY, "Ann Smith").unwrap();
+    settings::with_levels(levels, || s.follow_author());
+    s.prj.test_edit().info.name = "Again".into();
+    s.commit(true);
+    let authors: Vec<String> = journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.into_iter().flat_map(|seg| seg.lines).map(|l| l.author).collect();
+    assert_eq!(authors, [default_author(), "Ann Smith".to_string()]);
+}
+
 /// A folder another tab of the browser edits is shown, never written.
 #[test]
 fn a_detached_folder_is_not_written() {
@@ -4657,6 +4678,25 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
 }
 
+/// Roadmap 4.11: a direct edit of the editor is checked against the rights as a command is, and taken back with its
+/// reason when the right is missing.
+#[test]
+fn a_direct_edit_without_the_right_is_taken_back() {
+    use openecraft_core::collab::{ProjectRight, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: Some([ProjectRight::View, ProjectRight::EditProject].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.project, before, "a page needs edit_pages");
+    assert_eq!(s.refused.len(), 1);
+    assert_eq!(openecraft_core::error_kind::kind_of(&s.refused[0]), openecraft_core::error_kind::ErrorKind::Refused);
+    s.rights = Rights { project: Some([ProjectRight::EditPages].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.pages[0].description, "changed");
+}
+
 /// A check that finds every page whose name ends in 9.
 struct PageNines;
 
@@ -4692,6 +4732,41 @@ fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
     assert!(!s.history.can_undo(), "no step was made");
     s.prj.test_edit().pages[1].name.push('X');
     assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
+}
+
+/// Roadmap 4.11: locking pages in the Revisions pane and the look of the revision marker, an open gesture committed
+/// without a name, need the right to release.
+#[test]
+fn page_locks_and_the_marker_look_need_the_right_to_release() {
+    use openecraft_core::collab::{ProjectRole, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights::of_role(ProjectRole::Editor);
+    s.prj.test_edit().pages[0].locked = !before.pages[0].locked;
+    s.commit_as(true, "lock_page");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 2));
+    s.rights = Rights::of_role(ProjectRole::Manager);
+    s.prj.test_edit().revision_marking.marker.size = 5.0;
+    s.commit(true);
+    assert_eq!((s.prj.revision_marking.marker.size, s.refused.len()), (5.0, 2));
+}
+
+/// Roadmap 4.11: a direct edit named like a command needs the right per function of the command.
+#[test]
+fn a_direct_edit_needs_the_right_per_function_of_its_command() {
+    use openecraft_core::collab::Rights;
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: None, functions: Some(Default::default()) };
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "import_symbols");
+    assert_eq!((&s.prj.project, s.refused.len()), (&before, 1));
+    s.prj.test_edit().info.name = "changed".into();
+    s.commit_as(true, "set_project_info");
+    assert_eq!((s.prj.info.name.as_str(), s.refused.len()), ("changed", 1));
 }
 
 /// A language chosen with no edit of the project computes the block values again (review of #1358).

@@ -418,7 +418,6 @@ Changes the page order; the name stays	페이지 순서를 바꿉니다. 이름�
 Changes the tag of all functions of this device	이 장치의 모든 기능의 태그를 변경합니다
 Chat with an AI model of your choice that reads the project and changes it with your approval	프로젝트를 읽고 승인을 받아 변경하는, 원하는 AI 모델과 채팅
 Chats	채팅
-Check	검사
 Check ({} errors)	검사(오류 {}개)
 Check again	다시 검사
 Check all	모두 선택
@@ -598,7 +597,6 @@ Connectors	커넥터
 Connects free connection points of the selected symbols with facing ones	선택한 심볼의 빈 연결 지점을 마주 보는 연결 지점과 연결합니다
 Connects to the project server and shows its projects, without the project of the last session	프로젝트 서버에 연결하여 프로젝트를 표시합니다. 마지막 세션의 프로젝트는 열지 않습니다
 Consecutive addresses from the start byte, in schematic order	시작 바이트부터 회로도 순서대로 연속된 주소
-Contact image	접점 이미지
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
 Contacts with connection points	연결 지점이 있는 접점
@@ -987,7 +985,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PD
 Explain the selected items and how they are connected.	선택한 항목과 그 연결 방식을 설명해 주십시오.
 Explain this message of the project check and how to fix it: {}	프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
 Explain this message of the project check on page {} and how to fix it: {}	{} 페이지에 있는 프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
-Export	내보내기
 Export AutomationML…	AutomationML 내보내기…
 Export CSV	CSV 내보내기
 Export CSV…	CSV 내보내기…
@@ -1130,7 +1127,6 @@ Further project settings	기타 프로젝트 설정
 Gap	간격
 Gap between devices	장치 간 간격
 Gather windows	창 모으기
-Generate	생성
 Generate all	모두 생성
 Generate pages	페이지 생성
 Generate pages from page macros by options and rules	옵션과 규칙에 따라 페이지 매크로에서 페이지 생성
@@ -1395,7 +1391,6 @@ Keys and gestures	키와 제스처
 Keys of the 3D view	3D 보기 키
 Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
-Label	레이블
 Label (grey)	레이블(회색)
 Label field	레이블 필드
 Labeling scheme	라벨링 스키마
@@ -1553,8 +1548,6 @@ Measures against common cause failure (at least 65 points)	공통 원인 고장�
 Median illuminance outside	바깥 조도의 중앙값
 Merge a symbol library file	심볼 라이브러리 파일 병합
 Merged with the parts already known: {}	이미 알려진 부품과 병합됨: {}
-Message	메시지
-Messages	메시지
 Messages ({})	메시지 ({})
 Messages of this session	이 세션의 메시지
 Middle	가운데
@@ -1822,7 +1815,6 @@ Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
 Numeric	숫자
-Object	개체
 Observer	관찰자
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
@@ -1942,7 +1934,6 @@ Outer walls	외벽
 Outgoing point	나가는 점
 Outlets	콘센트
 Outlets, switches, heating	콘센트, 스위치, 난방
-Outline	외곽선
 Outlines	외곽선
 Output bytes	출력 바이트
 Output failed: {}	출력 실패: {}
@@ -2244,7 +2235,6 @@ Region	영역
 Rejected and closed ones too	거부 및 종료된 항목 포함
 Relative column width	상대 열 너비
 Relative to the project folder where the file lies in it or beside it	파일이 프로젝트 폴더 안이나 그 옆에 있으면 프로젝트 폴더 기준 상대 경로
-Release	릴리스
 Release all	모두 고정 해제
 Release page	릴리스 페이지
 Release route	경로 고정 해제

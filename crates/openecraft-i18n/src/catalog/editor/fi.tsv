@@ -402,7 +402,6 @@ At the origin	Origossa
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Syöttöpisteessä: Ik3 max {} kA, Ik1 min {} kA
 At the top level	Ylimmällä tasolla
 Attach an enclosure here	Liitä kotelo tähän
-Attribute block	Ominaisuuslohko
 Auto-connect	Automaattiyhdistys
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automaattiyhdistys ei löytänyt vapaata liitäntäpistettä sen haarojen vastapäätä: piirrä puuttuvat johtimet siihen tai sijoita se samalle linjalle vapaiden liitäntäpisteiden kanssa
 Auto-connect selection	Yhdistä valinta automaattisesti
@@ -499,7 +498,6 @@ Byte order mark	Tavujärjestysmerkki
 CCF	CCF
 CSV or Excel	CSV tai Excel
 CSV or JSON from another system; known numbers are updated	CSV tai JSON toisesta järjestelmästä; tunnetut numerot päivitetään
-Cabinet	Keskuskaappi
 Cabinet system	Keskuskaappijärjestelmä
 Cabinets	Keskuskaapit
 Cabinets in the room	Kaapit tilassa
@@ -565,7 +563,6 @@ Changes the tag of all functions of this device	Muuttaa tämän laitteen kaikkie
 Chat with an AI model of your choice that reads the project and changes it with your approval	Keskustele valitsemasi tekoälymallin kanssa, joka lukee projektin ja muuttaa sitä hyväksynnälläsi
 ChatGPT subscription (Codex)	ChatGPT-tilaus (Codex)
 Chats	Keskustelut
-Check	Tarkistus
 Check ({} errors)	Tarkistus ({} virhettä)
 Check again	Tarkista uudelleen
 Check all	Valitse kaikki
@@ -826,7 +823,6 @@ Connectors	Liittimet
 Connects free connection points of the selected symbols with facing ones	Yhdistää valittujen symbolien vapaat liitäntäpisteet vastakkaisiin
 Connects to the project server and shows its projects, without the project of the last session	Yhdistää projektipalvelimeen ja näyttää sen projektit ilman viime istunnon projektia
 Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoitteet aloitustavusta alkaen piirikaavion järjestyksessä
-Contact image	Kosketinkuvio
 Contact image below coils	Kosketinkuvio kelojen alla
 Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
@@ -1050,7 +1046,6 @@ Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	PROFINET- (GS
 Device groups	Laiteryhmät
 Device links	Laitelinkit
 Device markers	Laitekilvet
-Device name only	Vain laitenimi
 Device number	Laitenumero
 Device numbering	Laitteiden numerointi
 Device numbering…	Laitteiden numerointi…
@@ -1328,7 +1323,6 @@ Explain this message of the project check on page {} and how to fix it: {}	Selit
 Explicit junctions	Eksplisiittiset haaroitukset
 Exploded view	Räjäytyskuva
 Exploded view on or off	Räjäytyskuva päälle tai pois
-Export	Vienti
 Export AutomationML…	Vie AutomationML…
 Export CSV	Vie CSV
 Export CSV…	Vie CSV…
@@ -1522,7 +1516,6 @@ Gap between docked texts	Telakoitujen tekstien väli
 Gather windows	Kokoa ikkunat
 Gemini subscription (Gemini CLI)	Gemini-tilaus (Gemini CLI)
 General supply meter	Yleissähkön mittari
-Generate	Luo
 Generate all	Luo kaikki
 Generate pages	Luo sivut
 Generate pages from page macros by options and rules	Luo sivuja sivumakroista vaihtoehtojen ja sääntöjen mukaan
@@ -1849,7 +1842,6 @@ KiCad import failed: {}	KiCad-tuonti epäonnistui: {}
 KiCad netlist	KiCad-netlista
 L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything black as printed (the conductor is written at every terminal)	L1 ruskea, L2 musta, L3 harmaa, N sininen, PE keltavihreä; ilman tätä kaikki mustana tulostuksen tavoin (johdin merkitään jokaisen riviliittimen kohdalle)
 LM Studio (on this computer)	LM Studio (tällä tietokoneella)
-Label	Merkintä
 Label (grey)	Merkintä (harmaa)
 Label field	Merkintäkenttä
 Labeling scheme	Merkintäskeema
@@ -2043,8 +2035,6 @@ Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
 Merged with the parts already known: {}	Yhdistetty jo tunnettuihin osiin: {}
-Message	Viesti
-Messages	Viestit
 Messages ({})	Viestit ({})
 Messages of this session	Tämän istunnon viestit
 Meter cabinet wizard	Mittarikeskusavustaja
@@ -2391,7 +2381,6 @@ Number within the section if the target is in the same section	Numero osion sis�
 Numbering	Numerointi
 Numbers removed from {} wires	Numerot poistettu {} johdosta
 Numeric	Luku
-Object	Objekti
 Object snap	Objektitartunta
 Observer	Tarkkailija
 Of it the feeder cables up to the board: {} %	Tästä syöttökaapelit jakokeskukseen asti: {} %
@@ -2537,7 +2526,6 @@ Outer walls	Ulkoseinät
 Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
-Outline	Ääriviiva
 Outlines	Ääriviivat
 Output bytes	Lähtötavut
 Output failed: {}	Tulostus epäonnistui: {}
@@ -2796,7 +2784,6 @@ Print current page…	Tulosta nykyinen sivu…
 Printed	Tulostetaan
 Printing and export	Tulostus ja vienti
 Priority	Prioriteetti
-Product designation levels	Tuotetunnuksen tasot
 Production	Tuotanto
 Production wire list and bill of materials	Tuotannon johtoluettelo ja osaluettelo
 Profile name	Profiilin nimi
@@ -2939,7 +2926,6 @@ Region: draw an outline of any shape whose devices take its structure identifier
 Rejected and closed ones too	Myös hylätyt ja suljetut
 Relative column width	Suhteellinen sarakeleveys
 Relative to the project folder where the file lies in it or beside it	Suhteessa projektikansioon, kun tiedosto on siinä tai sen vieressä
-Release	Vapauta
 Release all	Vapauta kaikki
 Release page	Julkaisun sivu
 Release route	Vapauta reitti
