@@ -5,7 +5,7 @@
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::branch::{Branch, Branches, Conflict, Side};
-use openecraft_core::collab::ProjectRight;
+use openecraft_core::collab::{ProjectRight, Right};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
