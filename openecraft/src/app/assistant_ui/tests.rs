@@ -411,3 +411,60 @@ fn an_agent_works_in_the_page_pane_its_page_opened_in_when_the_page_is_frozen() 
     app.session.page = app.session.prj.pages.len() + 3;
     assert_eq!(app.agent_view().0, app.session.prj.pages.len() - 1);
 }
+
+/// An edit reaches the project folder with its fold, seconds later: the tools on the folder fold it
+/// first, and say so instead of answering from the old history when it cannot be folded.
+#[test]
+fn the_library_tools_read_the_history_with_the_edit_just_made() {
+    use openecraft_core::model::{symlib::UserSymbol, SymbolInst};
+    use openecraft_core::store::{layout, ProjectFolder};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let dir = std::env::temp_dir().join(format!("oec-assistant-unfolded-{}", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &Project::default()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut session = Session::new(Project::default(), None);
+    session.replace(ProjectFolder::open(&manifest).unwrap().load().unwrap().project, Some(manifest.display().to_string()), None);
+    // The time stands still: no fold comes due by itself.
+    session.set_clock(|| 1_796_306_709_120);
+    let item = json!({ "kind": "symbol", "key": "user:x" });
+    let has_revision = |answer: &Value| answer["revisions"].as_array().unwrap().iter().any(|r| r["hash"] == answer["hash"]);
+
+    super::super::edit_copy(&mut session, "add_symbol", |prj| {
+        prj.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+        Ok(())
+    })
+    .unwrap();
+    assert!(session.fold_due_in().is_some(), "the edit waits for its fold");
+    assert_eq!(editor_effect(&plugins, "library_history", &args(item.clone())), Some(Effect::Read));
+    let steps = session.history.undo_steps();
+    let (answer, changed) = call(&mut session, &plugins, "library_history", item.clone());
+    let answer = answer.unwrap();
+    assert!(has_revision(&answer), "{answer}");
+    assert!(!changed && !session.dirty() && session.history.undo_steps() == steps, "a read: no step of its own");
+
+    // The next edits need the newest file format, which the user has not agreed to: the fold is held.
+    super::super::edit_copy(&mut session, "rename_symbol", |prj| {
+        prj.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X 2".into();
+        Ok(())
+    })
+    .unwrap();
+    super::super::edit_copy(&mut session, "place_symbol", |prj| {
+        prj.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+        Ok(())
+    })
+    .unwrap();
+    let source = dir.join("plant").display().to_string();
+    for (name, a) in [("library_history", item.clone()), ("sync_library", json!({ "source": source, "dry_run": true })), ("sync_library", json!({ "source": source }))] {
+        let (result, changed) = call(&mut session, &plugins, name, a);
+        assert!(result.unwrap_err().contains("out of date") && !changed, "{name}");
+    }
+    assert!(session.take_raise(), "the editor asks the user");
+    // Without what needs the format the folder is written again.
+    session.undo();
+    let (answer, _) = call(&mut session, &plugins, "library_history", item);
+    let answer = answer.unwrap();
+    assert!(has_revision(&answer), "{answer}");
+    drop(session);
+    _ = std::fs::remove_dir_all(&dir);
+}

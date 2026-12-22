@@ -782,10 +782,10 @@ impl Circuit {
 
 /// The symbol passes the circuit on to the devices behind it: a switch, push button,
 /// contact, terminal or junction box (all its pins one circuit).
-fn switches_through(s: &SymbolInst) -> bool {
+fn switches_through(prj: &Project, s: &SymbolInst) -> bool {
     use crate::parts::FnKind as F;
     matches!(
-        crate::parts::kind_of_symbol(&s.sym),
+        crate::functions::kind_of(prj, s),
         Some(F::No | F::Nc | F::Changeover | F::PushbuttonNo | F::PushbuttonNc | F::SwitchNo | F::SwitchNc | F::Terminal | F::NoOnDelay | F::NoOffDelay | F::Sensor)
     ) || ["inst_switch", "inst_switch2", "inst_dimmer", "inst_push", "inst_junction", "inst_motion"].contains(&s.sym.as_str())
 }
@@ -813,12 +813,12 @@ fn behind(prj: &Project, nl: &Netlist, c: &electrical::Circuit) -> (Vec<String>,
             }
             let at = found.entry(s.tag.clone()).or_insert((pr.page, pr.sym));
             *at = (*at).min((pr.page, pr.sym));
-            if crate::sizing::is_protective(&s.sym) {
+            if crate::sizing::is_protective(prj, s) {
                 continue;
             }
             let through: Vec<usize> = if crate::sizing::conductor_partner(prj, s, pr.pin).is_some() || crate::sizing::passes_current(prj, s) {
                 crate::sizing::through_partner(prj, s, pr.pin).into_iter().collect()
-            } else if switches_through(s) {
+            } else if switches_through(prj, s) {
                 (0..s.pins.len()).filter(|&j| j != pr.pin).collect()
             } else {
                 Vec::new()
@@ -848,7 +848,7 @@ fn device_kind(prj: &Project, tag: &str) -> Option<(Kind, Option<String>)> {
         .filter(|pg| prj.analysed(pg))
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
-        .filter_map(|s| match (s.sym.as_str(), crate::parts::kind_of_symbol(&s.sym)) {
+        .filter_map(|s| match (s.sym.as_str(), crate::functions::kind_of(prj, s)) {
             ("inst_socket2" | "socket3", _) | (_, Some(F::SocketOutlet)) => Some(Kind::Socket),
             ("jbox" | "jbox3" | "inst_junction", _) => Some(Kind::Junction),
             ("conn_box" | "conn_box3", _) => Some(Kind::Connection),

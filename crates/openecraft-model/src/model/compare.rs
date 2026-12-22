@@ -13,7 +13,14 @@ pub struct Baseline {
     pub date: String,
     pub author: String,
     pub description: String,
+    /// Left out when it is the default project: the record of a baseline in a project folder names
+    /// its snapshot instead.
+    #[serde(skip_serializing_if = "Stored::is_default")]
     pub project: Stored,
+    /// The snapshot of a project folder that holds the project (`revisions/<snapshot>.json`, plan
+    /// 3.19): its record on disk has no project then. Empty until a save of a folder takes it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub snapshot: String,
 }
 
 /// Stored project. Shared, so that undo snapshots stay cheap.
@@ -31,6 +38,13 @@ impl Serialize for Stored {
 impl<'de> Deserialize<'de> for Stored {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Stored, D::Error> {
         super::structure_refs::nested(|| Arc::<Project>::deserialize(d)).map(Stored)
+    }
+}
+
+impl Stored {
+    /// Whether it is the project a record without one reads as.
+    pub fn is_default(&self) -> bool {
+        *self.0 == Project::default()
     }
 }
 

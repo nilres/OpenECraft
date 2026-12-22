@@ -229,6 +229,7 @@ Face	面
 Failed	失敗
 Fastening	固定方法
 Favorites	お気に入り
+Field cables	フィールドケーブル
 Field wiring	フィールド配線
 File	ファイル
 Files	ファイル
@@ -410,11 +411,9 @@ NC contact	b接点
 NO contact	a接点
 Name	名前
 Name (default: the name of the file)	名前（既定：ファイル名）
-Name of the block	ブロックの名前
 Name of the copy	コピーの名前
 Name of the plot, e.g. the cadastral parcel	敷地の名前（例：地番）
 Name of the point, e.g. a survey point	点の名前（例：測量点）
-Name of the scheme	スキームの名前
 Name of the template	テンプレートの名前
 Net	ネット
 Never	表示しない
@@ -833,7 +832,6 @@ The reference drawing {} has no linked file	参照図面 {} にリンクされ�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません
 The required values are not reached	求められた値に達していません
 The required values are reached	求められた値に達しています
-The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
@@ -877,7 +875,6 @@ Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
-Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report step: {}	不明なレポートステップ: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
@@ -886,6 +883,7 @@ Unknown segment: {}	不明な区間: {}
 Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
+Unknown view: {}	不明なビュー: {}
 Update	更新
 Uploading {}…	{} をアップロードしています…
 Use	用途

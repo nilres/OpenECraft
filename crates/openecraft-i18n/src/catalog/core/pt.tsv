@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Corpos mantidos dos modelos 3D im
 Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipotencialização {} faz referência ao ponto de equipotencialização desconhecido {}
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
+Bonding {}	Equipotencialização {}
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
 Brake (electromagnetic)	Freio (eletromagnético)
@@ -200,6 +201,7 @@ Building 1	Edifício 1
 Buildings, levels and shafts	Edifícios, pavimentos e shafts
 Bundle	Feixe
 Bundle list	Lista de feixes
+Bundle {}	Feixe {}
 Bundle Ø {} mm	Feixe Ø {} mm
 Buried	Enterrado
 Bus address	Endereço de barramento
@@ -696,6 +698,7 @@ Ferrule from	Ponteira de
 Ferrule to	Ponteira para
 Ferrule {} mm² {}	Terminal tubular {} mm² {}
 Field cable routing	Roteamento de cabos de campo
+Field cable {}	Cabo de campo {}
 Field cable {} cannot be routed from {} to {}	O cabo de campo {} não pode ser roteado de {} para {}
 Field cable {}: {} is not placed in the plant layout	Cabo de campo {}: {} não está posicionado no layout da planta
 Field devices	Dispositivos de campo
@@ -1262,6 +1265,7 @@ Names building level {}, which the files do not have	Nomeia o pavimento {}, que 
 Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
 Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
 Names section {}, which the files do not have	Nomeia a seção {}, que os arquivos não têm
+Names snapshot {}, which the files do not have	Nomeia o snapshot {}, que os arquivos não têm
 Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Net {}	Rede {}
@@ -1834,6 +1838,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Salas e luminárias para DIALux 
 Rooms and luminaires for DIALux and Relux (STF)	Salas e luminárias para DIALux e Relux (STF)
 Rooms without a level	Salas sem nível
 Round punch	Punção redondo
+Route {}	Rota {}
 Route {} has no control point {}	A rota {} não tem ponto de passagem {}
 Routing list (3D)	Lista de roteamento (3D)
 Row {} not found	Linha {} não encontrada
@@ -2824,6 +2829,7 @@ yellow	amarelo
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: o eletrodo de aterramento {} não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: earth rod {} stands inside the walls of the building	{}: a haste de aterramento {} está dentro das paredes do edifício
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a corrente de falta {} A em {} não secciona em {} s (requer {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: a definição de função {} não declara pares que correspondam aos pontos de conexão, o potencial para ali
 {}: function texts differ in the single-line diagram and the schematic	{}: os textos de função diferem entre o diagrama unifilar e o esquema elétrico
 {}: hole of {} is too close to the cutout of {} on the {}	{}: o furo de {} está muito próximo do recorte de {} em {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: o furo de {} em {} está em uma área restrita para recortes

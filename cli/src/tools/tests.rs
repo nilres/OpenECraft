@@ -42,12 +42,13 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `batch` runs plugin commands as one step of the session's undo history; 122 to 128: the
     // workspace tools read and write the workspace files of the editor, which belong to no
     // project; 129 and 130: `import_system_dictionary` and `system_dictionary` read and write
-    // the system dictionary of this computer, which all projects share; 131: `fold_journal` asks
-    // the editor that hosts a project folder to fold, for the pre-commit hook; 132: `plugin_pane`
-    // reads the panes of the plugins, which are no commands; 133: `library_history` reads the history
-    // segments of a project folder on disk; 134: `sync_library` reads another folder's library
-    // files and history.
-    assert!(all().count() <= 134, "the project commands are plugin commands: {}", all().count());
+    // the system dictionary of this computer, which all projects share; 131: `plugin_pane`
+    // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
+    // segments of a project folder on disk; 133: `sync_library` reads another folder's library
+    // files and history. 130: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
+    // are commands of the plugin `report_blocks`; 131: `fold_journal` asks the editor that
+    // hosts a project folder to fold, for the pre-commit hook.
+    assert!(all().count() <= 131, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

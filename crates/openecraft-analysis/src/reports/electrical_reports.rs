@@ -314,14 +314,15 @@ enum Role {
 }
 
 /// The kind of a device for the board overview: circuit breaker, fuse, RCBO, AFDD …
-fn kind_text(prj: &Project, tag: &str, role: Role, sym: &str) -> String {
+fn kind_text(prj: &Project, role: Role, s: &SymbolInst) -> String {
     use openecraft_core::parts::FnKind as F;
+    let tag = s.tag.as_str();
     let kinds: Vec<F> = openecraft_core::sizing::device_parts(prj, tag).iter().flat_map(|p| p.functions.iter().map(|f| f.kind)).collect();
     let afdd = is_afdd(prj, tag);
     let text = match role {
         Role::Protective if afdd => tr("Arc fault detection device"),
-        Role::Protective if kinds.contains(&F::ResidualCurrent) || openecraft_core::parts::residual_release(sym) => tr("RCBO"),
-        Role::Protective => match openecraft_core::parts::kind_of_symbol(sym) {
+        Role::Protective if kinds.contains(&F::ResidualCurrent) || openecraft_core::functions::residual_release(prj, s) => tr("RCBO"),
+        Role::Protective => match openecraft_core::functions::kind_of(prj, s) {
             Some(F::Fuse | F::Fuse3) => tr("Fuse"),
             Some(F::MotorProtection) => tr("Motor protection switch"),
             _ => tr("Circuit breaker"),
@@ -330,23 +331,22 @@ fn kind_text(prj: &Project, tag: &str, role: Role, sym: &str) -> String {
         Role::Rcd if kinds.iter().any(|k| matches!(k, F::Breaker1 | F::Breaker2 | F::Breaker3 | F::Breaker4)) => tr("RCBO"),
         Role::Rcd => tr("Residual current device"),
         Role::Spd => tr("Surge protective device"),
-        Role::Switch if openecraft_core::parts::kind_of_symbol(sym) == Some(F::Disconnector3) => tr("Main switch"),
+        Role::Switch if matches!(openecraft_core::functions::kind_of(prj, s), Some(F::Disconnector3 | F::Disconnector4)) => tr("Main switch"),
         Role::Switch => tr("Switch"),
         Role::Other => match kinds.first() {
             Some(k) => tr(k.title()),
-            None => prj.symbol(sym).map(|d| tr(d.name)).unwrap_or(""),
+            None => prj.symbol(&s.sym).map(|d| tr(d.name)).unwrap_or(""),
         },
     };
     text.to_string()
 }
 
 /// A device of the board overview.
-struct Item {
+struct Item<'a> {
     page: usize,
     pos: openecraft_core::geom::P,
     tag: String,
-    sym: String,
-    id: u64,
+    symbol: &'a SymbolInst,
     role: Role,
     board: String,
     /// Nets it is fed from and nets it feeds (protected nets of a protective device).
@@ -530,7 +530,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             if s.tag.is_empty() || items.iter().chain(&switches).any(|i| i.tag == s.tag) || listed(prj, &s.tag) == Some(false) {
                 continue;
             }
-            let kind = openecraft_core::parts::kind_of_symbol(&s.sym);
+            let kind = openecraft_core::functions::kind_of(prj, s);
             let feed = feeds.iter().find(|f| f.device == s.tag && f.symbol == s.id);
             let role = if feed.is_some() {
                 Role::Protective
@@ -538,7 +538,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
                 Role::Rcd
             } else if kind == Some(F::SurgeProtection) {
                 Role::Spd
-            } else if matches!(kind, Some(F::Disconnector3 | F::SwitchNo | F::SwitchNc)) && on_mains(s) {
+            } else if matches!(kind, Some(F::Disconnector3 | F::Disconnector4 | F::SwitchNo | F::SwitchNc)) && on_mains(s) {
                 Role::Switch
             } else if listed(prj, &s.tag) == Some(true) || (kind.is_some() && is_afdd(prj, &s.tag)) {
                 Role::Other
@@ -553,7 +553,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             if role == Role::Spd {
                 line.append(&mut load);
             }
-            let item = Item { page: pi, pos: s.pos, tag: s.tag.clone(), sym: s.sym.clone(), id: s.id, role, board: board_name(prj, &s.tag), line, load };
+            let item = Item { page: pi, pos: s.pos, tag: s.tag.clone(), symbol: s, role, board: board_name(prj, &s.tag), line, load };
             if role == Role::Switch && listed(prj, &s.tag) != Some(true) { switches.push(item) } else { items.push(item) }
         }
     }
@@ -609,7 +609,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
             vec![
                 item.board.clone(),
                 tag.clone(),
-                kind_text(prj, tag, item.role, &item.sym),
+                kind_text(prj, item.role, item.symbol),
                 kind,
                 phases_of(tag),
                 protecting,
@@ -618,7 +618,7 @@ pub(super) fn board_overview(prj: &Project, an: &openecraft_core::analysis::Anal
                 cables.join(", "),
                 super::loc_str(prj, item.page, item.pos),
             ],
-            Some((item.page, item.id)),
+            Some((item.page, item.symbol.id)),
             depth,
         );
     }

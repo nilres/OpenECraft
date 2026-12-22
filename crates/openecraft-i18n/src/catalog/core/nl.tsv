@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Behouden lichamen van geïmportee
 Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {} verwijst naar het onbekende aansluitpunt {}
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
+Bonding {}	Potentiaalvereffening {}
 Both ends	Beide uiteinden
 Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
@@ -200,6 +201,7 @@ Building 1	Gebouw 1
 Buildings, levels and shafts	Gebouwen, verdiepingen en schachten
 Bundle	Bundel
 Bundle list	Bundellijst
+Bundle {}	Bundel {}
 Bundle Ø {} mm	Bundel-Ø {} mm
 Buried	Ondergronds
 Bus address	Busadres
@@ -696,6 +698,7 @@ Ferrule from	Adereindhuls van
 Ferrule to	Adereindhuls naar
 Ferrule {} mm² {}	Adereindhuls {} mm² {}
 Field cable routing	Tracering van veldkabels
+Field cable {}	Veldkabel {}
 Field cable {} cannot be routed from {} to {}	Veldkabel {} kan niet worden gelegd van {} naar {}
 Field cable {}: {} is not placed in the plant layout	Veldkabel {}: {} is niet geplaatst in de installatielay-out
 Field devices	Veldapparaten
@@ -1261,6 +1264,7 @@ Names building level {}, which the files do not have	Noemt verdieping {}, die de
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
 Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
+Names snapshot {}, which the files do not have	Noemt snapshot {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Net {}	Net {}
@@ -1835,6 +1839,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Ruimtes en armaturen voor DIALux
 Rooms and luminaires for DIALux and Relux (STF)	Ruimtes en armaturen voor DIALux en Relux (STF)
 Rooms without a level	Ruimtes zonder niveau
 Round punch	Ronde stempel
+Route {}	Route {}
 Route {} has no control point {}	Route {} heeft geen steunpunt {}
 Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
@@ -2825,6 +2830,7 @@ yellow	geel
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: aardelektrode {} heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: earth rod {} stands inside the walls of the building	{}: aardpen {} staat binnen de muren van het gebouw
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: foutstroom {} A bij {} schakelt niet binnen {} s uit (vereist {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: functiedefinitie {} geeft geen paren op die bij de aansluitpunten passen, het potentiaal stopt daar
 {}: function texts differ in the single-line diagram and the schematic	{}: functieteksten verschillen in het eenlijnschema en het schema
 {}: hole of {} is too close to the cutout of {} on the {}	{}: boring van {} ligt te dicht bij de uitsparing van {} op {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: gat van {} op {} ligt in een verboden zone voor uitsparingen

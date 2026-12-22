@@ -565,7 +565,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.label(tr("Symbol"));
                 ui.label(prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or(""));
                 ui.end_row();
-                if functions::passes_through(d.kind) {
+                if d.declares_pairs() {
                     ui.label(tr("Current passes through"));
                     through_label(ui, &d);
                     ui.end_row();
@@ -573,6 +573,11 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.label(tr("Potential continues through the poles"));
                 ui.label(if d.passes_potential() { tr("Yes") } else { tr("No") }).on_hover_text(tr("The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1"));
                 ui.end_row();
+                if functions::may_release_residual(d.kind) {
+                    ui.label(tr("Residual current release (RCBO)"));
+                    ui.label(if functions::releases_residual(prj, &d, &d.symbol) { tr("Yes") } else { tr("No") });
+                    ui.end_row();
+                }
             });
             ui.add_space(6.0);
             card_header(ui, tr("Property groups"));
@@ -625,9 +630,9 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
             ui.label(tr("Connection points"));
             ui.text_edit_singleline(&mut def.pins).on_hover_text(tr("Designations separated by blanks; empty: those of the symbol"));
             ui.end_row();
-            // Only meters and generic functions pass the current (`functions::passes_through`);
-            // pairs of another kind stay stored, unused, until the kind passes it again.
-            if functions::passes_through(def.kind) {
+            // Pairs of a definition that does not read them (`FunctionDef::declares_pairs`) stay
+            // stored, unused, until its kind does again.
+            if def.declares_pairs() {
                 ui.label(tr("Current passes through"));
                 let points = functions::through_points(prj, &def);
                 ui.horizontal(|ui| through_field(ui, &mut def, &points));
@@ -639,6 +644,14 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 def.pass_potential = Some(passes);
             }
             ui.end_row();
+            if functions::may_release_residual(def.kind) {
+                ui.label(tr("Residual current release (RCBO)"));
+                let mut releases = functions::releases_residual(prj, &def, &def.symbol);
+                if ui.checkbox(&mut releases, "").on_hover_text(tr("The circuit breaker is the residual current device of its own circuit")).changed() {
+                    def.residual_release = Some(releases);
+                }
+                ui.end_row();
+            }
             ui.label(tr("Placement scheme"));
             let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
             egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {

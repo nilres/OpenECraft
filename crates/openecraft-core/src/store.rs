@@ -158,6 +158,10 @@ pub struct Changeset {
     /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
     /// of `old`): a folder merges a copy another program changed with them record by record.
     pub bases: Files,
+    /// The files of the snapshots of revisions and baselines a project folder writes beside the
+    /// records that name them (`storage::snapshots`, `revisions/…`): named by their content, never
+    /// changed or removed by a commit.
+    pub snapshots: Files,
 }
 
 impl Changeset {
@@ -226,7 +230,7 @@ impl Changeset {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.pages.is_empty() && self.records.is_empty() && self.removed.is_empty() && self.files.is_empty()
+        self.pages.is_empty() && self.records.is_empty() && self.removed.is_empty() && self.files.is_empty() && self.snapshots.is_empty()
     }
 
     fn file_set(&mut self, path: &str) -> &mut Files {

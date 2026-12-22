@@ -353,8 +353,8 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("copy_pages_from_project", MACHINE), ("import_dxf", MACHINE), ("import_dwg", MACHINE), ("add_reference_drawing", MACHINE),
     ("reload_reference_drawings", MACHINE), ("import_pdf_comments", MACHINE), ("enclosure_systems", MACHINE), ("import_floor_plan", MACHINE),
     ("import_eplan_symbols", MACHINE), ("import_device_descriptions", MACHINE), ("import_aml", MACHINE), ("plugins", MACHINE),
-    ("export_property_library", MACHINE), ("import_property_library", MACHINE), ("set_report_block", MACHINE), ("generate_report_blocks", MACHINE),
-    ("set_report_scheme", MACHINE), ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
+    ("export_property_library", MACHINE), ("import_property_library", MACHINE),
+    ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
     ("title_block_from_file", MACHINE), ("simulation_step", MACHINE), ("get_simulation_state", MACHINE), ("stop_simulation", MACHINE),
     ("letter_schemes", MACHINE), ("list_structure_templates", MACHINE), ("apply_structure_template", MACHINE), ("export_structure_template", MACHINE),
     ("table_import", MACHINE), ("list_project_templates", MACHINE), ("template_values", MACHINE), ("save_project_template", MACHINE),
@@ -386,6 +386,12 @@ pub trait Workspace {
     /// (`library_history`, `sync_library`); none for a project that is not in one.
     fn folder(&self) -> Option<(Fs, PathBuf)> {
         None
+    }
+
+    /// Writes the committed changes the project folder lacks yet into it, before a tool reads its
+    /// history; an error, told to the agent, when the folder still lacks some.
+    fn fold(&mut self) -> Result<(), String> {
+        Ok(())
     }
 
     /// Leaves the notes of a library sync on the writer of the revision lines of the open project
@@ -799,6 +805,7 @@ impl Host for EditorHost<'_> {
             params::check(tool.params, args)?;
             let a = Args(args);
             let work = &mut *self.project.work;
+            work.fold()?;
             if tool.name == library_tools::HISTORY.name {
                 return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
             }
