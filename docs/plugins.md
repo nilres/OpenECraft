@@ -321,7 +321,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). `fix` offers a quick fix: the command `command` of the plugins with its `args`, offered as `title` in the Messages pane and given by the tool `check`. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -1278,3 +1278,47 @@ additions are backwards compatible and `API_VERSION` is unchanged.
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### PLC gateways
+
+A plugin can link the simulation to a PLC outside it: TwinCAT, PLCSIM Advanced, a soft PLC on another computer. It
+lists **PLC gateways** under `plc_gateways` of `describe`: `name`, `title`, `run` (the program, started in the folder of
+the plugin like its `run`) and `params` (its settings, such as an AMS Net ID). The host makes each one a PLC backend
+beside the built-in program (`list_plc_backends`; a Rust plugin adds one with `reg.plc_backend(PlcBackend { … })` and
+`PlcKind::Link`) and starts its program once per simulation run, with the environment variable
+`OPENECRAFT_PLC_GATEWAY` set to the name of the gateway. Program and host then exchange one JSON object per line on its
+stdin and stdout; lines of stdout that are no JSON object are left out, and the end of what it writes to stderr comes
+with the error that stops the run.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Values: `BOOL` as `true` / `false`, `INT` as the raw number (analog 0 to 27648), `REAL` as a number (volts). The
+  names are those of the points; the gateway qualifies them as its PLC needs (`GVL_IO.Start`, like the export
+  `plc_twincat`). An output the answer leaves out keeps its value.
+- `program` is the PLC program of the project in Structured Text, for a gateway that runs it (a soft PLC); one that
+  links a PLC with a program of its own leaves it aside.
+- `mode`: `lockstep` (the default) is one cycle of the PLC per `scan`: the gateway writes the inputs, lets the PLC run
+  one cycle and reads the outputs (TwinCAT with TC1701 External Control, PLCSIM Advanced). `free`: the PLC runs on its
+  own clock, the gateway writes the inputs and reads the outputs, and the simulation follows the clock of the computer
+  at speed 1. `ready.modes` says what the gateway can do; the host refuses a run in a mode it does not list.
+- `ready.missing`: names the PLC does not know; the run starts without them and lists them.
+- The editor talks to the gateway on a thread beside its window, so a PLC that answers slowly or not at all never holds
+  it up; the command line waits for it. `simulate` takes `plc`, `plc_args`, `plc_mode` and `all_scenarios`; the MCP
+  server starts a gateway only when it was started with `--allow-plc <names>`. The project check plays the scenarios
+  with the built-in program. Gateways are not available in the browser. The addition is backwards compatible;
+  `API_VERSION` is unchanged.
