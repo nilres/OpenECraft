@@ -1,0 +1,22 @@
+{
+  "catalog": {
+    "id": "dehn",
+    "name": "DEHN",
+    "manufacturer": "DEHN",
+    "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of DEHN",
+    "description": "Surge protective devices: DEHNguard M (type 2), DEHNventil M (type 1 + 2), DEHNshield (type 1 + 2 + 3), DEHNrail M (type 3), DEHNguard M YPV for PV systems, BLITZDUCTOR XT for data lines, spare modules. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.dehn-international.com/en/downloads",
+        "title": "DEHN downloads"
+      },
+      {
+        "kind": "Edz",
+        "url": "https://www.dehn-international.com/en/eplan-product-macros",
+        "title": "EPLAN product macros"
+      }
+    ]
+  }
+}

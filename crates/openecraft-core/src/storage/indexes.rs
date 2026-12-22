@@ -134,7 +134,7 @@ pub fn kept<'a, 'b>(parts: impl IntoIterator<Item = (&'a str, &'b [u8])>, change
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Normalised {
     pub next_id: u64,
-    pub format: u32,
+    pub format: crate::model::FileFormat,
     pub pages: usize,
     pub device_ids: usize,
 }

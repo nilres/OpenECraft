@@ -124,7 +124,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Segnalazione cop
 Report copied. Paste it into the GitHub issue form and submit it there.	Segnalazione copiata. Incollala nel modulo delle issue di GitHub e inviala lì.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	La segnalazione di un bug apre GitHub nel Suo browser con i dettagli mostrati dal modulo; prima non viene inviato nulla.
 Reports are public. A GitHub account is needed to submit them.	Le segnalazioni sono pubbliche. Per inviarle serve un account GitHub.
-Reset filter	Reimposta filtro
 Restricted areas: {}	Aree interdette: {}
 Retake screenshot	Rifai lo screenshot
 Review your report on GitHub and submit it there.	Controlla la segnalazione su GitHub e inviala lì.
@@ -231,6 +230,7 @@ up to {} mm²	fino a {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementi
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementi, dalla macro EPLAN dell'articolo
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} triangoli
+{} – unreadable faces left out: {}	{} – facce illeggibili omesse: {}
 {}, {} wires per connection point	{}, {} conduttori per punto di connessione
 {}: 2D front view with {} elements assigned to {}	{}: vista frontale 2D con {} elementi assegnata a {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: modello 3D con {} triangoli ({} × {} × {} mm) assegnato a {}

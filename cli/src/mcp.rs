@@ -89,7 +89,7 @@ pub fn root_from_env() -> Option<PathBuf> {
 }
 
 /// Parameters of the tools that name files or folders.
-const PATH_PARAMS: [&str; 13] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces"];
+const PATH_PARAMS: [&str; 14] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces", "master_data"];
 
 /// Parameters of one tool that name a file unless they hold its content (JSON, starting with `{`), where the
 /// same name is no file in other tools (the check scheme of `check`, the report scheme of `report`).
@@ -97,14 +97,14 @@ const TOOL_PATH_PARAMS: [(&str, &str); 2] = [("check", "scheme"), ("run_script",
 
 /// Parameters that name a file or folder in one tool only, where the name means something else in others
 /// (tool, parameter).
-const TOOL_PATHS: [(&str, &str); 1] = [("sync_library", "source")];
+const TOOL_PATHS: [(&str, &str); 2] = [("sync_library", "source"), ("file_schemas", "project")];
 
 /// Parameters of the tools that name several files, separated by `;`.
 const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).
-const NOT_PATHS: [(&str, &str); 5] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
+const NOT_PATHS: [(&str, &str); 6] = [("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
@@ -185,10 +185,21 @@ fn confine(root: &Path, tool: &str, args: &Map<String, Value>) -> Result<(), Str
 }
 
 /// Relative file and folder parameters of a call of `tool` in `root` ([`anchor`]), files outside it refused
-/// ([`confine`]): for the steps of `batch` and `run_script`, which name their files as they would alone.
-pub(crate) fn confine_call(root: &Path, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+/// ([`confine`]): for a call and the steps of `batch` and `run_script`, which name their files as they would alone. The
+/// scheme of `check` that names a check scheme of the open project `prj` is a name, not a file, and stays as it is.
+pub(crate) fn confine_call(root: &Path, prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+    let named = project_scheme(prj, tool, args);
     anchor(root, tool, args);
-    confine(root, tool, args)
+    let confined = confine(root, tool, args);
+    args.extend(named);
+    confined
+}
+
+/// The `scheme` of a call of `check` that names a check scheme of the open project `prj`, taken out of `args`.
+fn project_scheme(prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Option<(String, Value)> {
+    let key = args.get("scheme").and_then(Value::as_str).map(str::trim).filter(|_| tool == "check")?;
+    prj?.check_settings.find(key)?;
+    args.remove_entry("scheme")
 }
 
 /// The offer of the session: restricted when `OPENECRAFT_MCP_TOOLS` named tools.
@@ -232,14 +243,14 @@ impl Cli<'_> {
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
         if let Some(root) = self.0.mcp_root.clone() {
-            anchor(&root, name, &mut args);
-            confine(&root, name, &args)?;
+            let prj = self.0.project().ok();
+            confine_call(&root, prj, name, &mut args)?;
             // The commands of a batch name their files as they would alone.
             if name == openecraft_api::output::BATCH.name {
                 for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
                     let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
                     if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
-                        confine_call(&root, &command, step_args)?;
+                        confine_call(&root, prj, &command, step_args)?;
                     }
                 }
             }

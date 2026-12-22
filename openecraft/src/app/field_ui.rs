@@ -3,7 +3,8 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette};
 use openecraft_core::field::{self, AccessoryKind, BondKind, Field, SegmentKind};
-use openecraft_core::geom::p;
+use openecraft_core::geom::{p, P};
+use openecraft_canvas::text_host::Screen;
 use openecraft_core::grips::polygon;
 use crate::handles::{Handle, Handles, Turn};
 use openecraft_core::model::ReportKind;
@@ -110,11 +111,16 @@ impl App {
                         (CanvasTool::Outline, tr("Outline"), tr("Click the corners of a machine or building, double-click to finish")),
                     ] {
                         let drawing = t != CanvasTool::Select;
-                        if gated(ui, on || !drawing, true, |ui| ui.selectable_label(fu.tool == t, name)).on_hover_text(hint).clicked() {
+                        if gated(ui, on || !drawing, true, |ui| ui.selectable_label(fu.tool == t && fu.texts.is_none(), name)).on_hover_text(hint).clicked() {
                             fu.tool = t;
                             fu.start = None;
                             fu.outline.clear();
+                            fu.texts = None;
                         }
+                    }
+                    if ui.selectable_label(fu.texts.is_some(), tr("Text mode")).on_hover_text(tr("Shows the names of the plant layout to place, turn and format them (Shift+T); Esc ends")).clicked() {
+                        fu.texts = if fu.texts.is_some() { None } else { Some(Default::default()) };
+                        fu.tool = CanvasTool::Select;
                     }
                     egui::ComboBox::from_id_salt("fkind").selected_text(fu.kind.title()).show_ui(ui, |ui| {
                         for k in SegmentKind::ALL {
@@ -253,7 +259,23 @@ impl App {
             _ => None,
         };
         let hover_handle = resp.hover_pos().filter(|_| dragging.is_none() && fu.dragging.is_none()).and_then(|s| handles.hit(s));
-        if resp.drag_started() && fu.tool == CanvasTool::Select && !gesture.touch {
+        if resp.hovered() && ui.input(|i| i.modifiers.shift_only() && i.key_pressed(egui::Key::T)) && !ui.ctx().egui_wants_keyboard_input() {
+            fu.texts = if fu.texts.is_some() { None } else { Some(Default::default()) };
+            fu.tool = CanvasTool::Select;
+        }
+        // Text mode: the names of the plant layout instead of its nodes and outlines.
+        if let Some(t) = &mut fu.texts {
+            let (to_screen, to_world) = (move |q: P| origin + vec2(q.x, q.y) * zoom, move |s: Pos2| p((s.x - origin.x) / zoom, (s.y - origin.y) / zoom));
+            let screen = Screen { to_screen: &to_screen, to_world: &to_world };
+            let mut host = PlantTexts { field, plan: &self.session.analysis.field };
+            t.update(&host);
+            let out = t.input(ui, &resp, rect, &screen, &mut host, resp.hovered() || resp.has_focus());
+            t.draw(ui, &painter, &pal, rect, &screen, &mut host);
+            if out.leave {
+                fu.texts = None;
+            }
+        }
+        if resp.drag_started() && fu.tool == CanvasTool::Select && !gesture.touch && fu.texts.is_none() {
             let press = ui.input(|i| i.pointer.press_origin()).or(pointer);
             let outlines = &self.session.prj.field.outlines;
             let on = |id: u64| outlines.iter().find(|o| o.id == id).map(outline_points);
@@ -282,7 +304,7 @@ impl App {
                 }
             }
         }
-        if resp.dragged() && !gesture.touch {
+        if resp.dragged() && !gesture.touch && fu.texts.is_none() {
             match (fu.dragging, &mut fu.outline_drag, pointer) {
                 (Some(id), _, Some(q)) => {
                     let (x, y) = to_world(q);
@@ -322,12 +344,14 @@ impl App {
             (Some(OutlineDrag { kind: OutlineGesture::Turn(_, t), .. }), Some(s)) => Some((s, t.deg)),
             _ => None,
         };
-        handles.draw(&painter, (hl, pal.paper), dragging.or(hover_handle), turning);
+        if fu.texts.is_none() {
+            handles.draw(&painter, (hl, pal.paper), dragging.or(hover_handle), turning);
+        }
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
         if gestures.double_clicked(crate::gestures::MouseAction::FinishByDoubleClick, &resp, mods) && fu.tool == CanvasTool::Outline && fu.outline.len() >= 3 {
             steps.push(Step::AddOutline(fu.outline.clone()));
-        } else if resp.clicked() {
+        } else if resp.clicked() && fu.texts.is_none() {
             if let Some(q) = pointer {
                 let (x, y) = to_world(q);
                 match fu.tool {
@@ -423,7 +447,7 @@ impl App {
                 egui::ScrollArea::horizontal().id_salt("fplaces_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("fplaces").striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
                         for (i, pl) in f.places.iter_mut().enumerate() {
-                            ui.add(egui::TextEdit::singleline(&mut pl.tag).desired_width(110.0).font(egui::TextStyle::Monospace));
+                            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut pl.tag, 110.0).font(egui::TextStyle::Monospace));
                             node_combo(ui, ("fp", i), &mut pl.node);
                             ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
                             if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
@@ -445,7 +469,7 @@ impl App {
                         if ui.selectable_label(selected, "⬉").on_hover_text(tr("Select")).clicked() {
                             self.field_ui.outline_sel = if selected { None } else { Some(o.id) };
                         }
-                        ui.add(egui::TextEdit::singleline(&mut o.name).desired_width(110.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut o.name, 110.0));
                         ui.checkbox(&mut o.conductive, tr("Conductive frame")).on_hover_text(tr("Must be connected to the equipotential bonding"));
                         ui.weak(tr_fmt!("{} corners", o.points.len()));
                         if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
@@ -680,7 +704,7 @@ impl App {
                                 ui.selectable_value(&mut a.kind, k, k.title());
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut a.part).desired_width(110.0).hint_text(tr("part number")));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut a.part, 110.0).hint_text(tr("part number")));
                         ui.add(egui::DragValue::new(&mut a.count).range(1..=999).clamp_existing_to_range(false));
                         if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                             remove = Some((i, a.id));

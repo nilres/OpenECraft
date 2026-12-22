@@ -213,8 +213,8 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   Zugriffsrechte werden nicht kopiert: Die Kopie wird in einer neuen Sitzung geöffnet
   und ein angemeldeter Benutzer verwaltet sie wie jedes Projekt, das er anlegt.
   Kommentare, Markierungen, Freigaben (mit ihren Unterschriften), Änderungsanträge,
-  veröffentlichte Revisionen und Baselines werden ausgelassen, sofern nicht *Auch
-  Revisionen, Baselines und Prüfvermerke kopieren* angehakt ist; die Freigebenden des
+  veröffentlichte Revisionen und Zwischenstände werden ausgelassen, sofern nicht *Auch
+  Revisionen, Zwischenstände und Prüfvermerke kopieren* angehakt ist; die Freigebenden des
   Freigabeablaufs bleiben wie alle Einstellungen. Der Server hält fest, wer die Kopie
   wann und von welchem Projekt und welcher Revision angelegt hat.
 - *Datei › Einstellungen › Beim Start* legt fest, was der Editor beim Start öffnet: die
@@ -244,6 +244,20 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   anderes Projekt zu wählen oder mit der lokalen Kopie weiterzuarbeiten; nicht
   gespeicherte Änderungen der Kopie werden zuerst gespeichert oder verworfen, nie
   stillschweigend überschrieben.
+- **Ordner**: die Projekte des Servers sind in Ordnern und Unterordnern sortiert, die
+  alle Benutzer und Clients teilen (`folders.json` im Datenverzeichnis). Im Bereich
+  *Projektserver* legt *Neuer Ordner…* einen Ordner auf der obersten Ebene an, und das
+  Menü eines Ordners legt einen darin an (*Neuer Ordner darin…*), benennt ihn um
+  (*Ordner umbenennen…*, was ihn auch mit seinem Inhalt verschiebt) oder löscht ihn
+  (*Ordner löschen*, erst wenn kein Projekt mehr in ihm oder seinen Unterordnern liegt).
+  Ein Projekt wird verschoben, indem man es auf einen Ordner oder auf *Oberste Ebene*
+  zieht, oder mit *Verschieben nach* in seinem Menü; ein Ordner wird ebenso gezogen.
+  Ordner öffnen und schließen sich mit einem Klick, und das Suchfeld durchsucht alle
+  Ordner (auch ihre Namen). Die Startseite und die Webseite zeigen die Ordner ebenfalls.
+  Die Ordner zu ändern braucht das Recht, Projekte auf dem ganzen Server anzulegen, ein
+  Projekt zu verschieben das Recht, seine Projektdaten zu bearbeiten; die Zugriffsrechte
+  der Projekte bleiben, wie sie sind, und eine Kopie liegt neben ihrem Original.
+  Projekte früherer Versionen liegen auf der obersten Ebene.
 - REST-API (`/api/v1`): `GET /info` (Name, Version und die Anzahl der Projekte, die der
   Aufrufer sehen darf; wird auch ohne Token beantwortet), `GET|POST /projects` (`POST`
   braucht das `project`), `GET|PUT|DELETE /projects/{name}`,
@@ -256,6 +270,10 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `revision`, die die Quelle noch haben muss – sonst `412` –, ihre `info` und `records`;
   braucht das Recht, die Quelle anzusehen und den neuen Namen anzulegen, antwortet wie
   das Öffnen eines Projekts),
+  `PUT /projects/{name}/folder` (`folder`: verschiebt das Projekt, leer für die oberste
+  Ebene), `GET|POST /folders`, `POST /folders/rename` (`from`, `to`), `POST
+  /folders/delete` (`path`; `POST /folders` nimmt den `path` des neuen Ordners, Ordner
+  durch `/` getrennt; alle antworten mit den `folders` des Servers, `FolderList`),
   `GET|PUT /projects/{name}/inspection?lang=de` (das Prüfprotokoll wie gespeichert: die
   Daten des Protokolls, die Besichtigung, die Stromkreise mit den Daten des Schaltplans,
   ihren Grenzwerten, Ergebnissen und Bewertungen, und die Bewertung des Protokolls,

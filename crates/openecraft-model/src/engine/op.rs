@@ -88,8 +88,7 @@ macro_rules! project_fields {
             }
 
             /// The value of the same field of `p` now.
-            #[cfg(test)]
-            fn current(&self, p: &Project) -> FieldValue {
+            pub fn current(&self, p: &Project) -> FieldValue {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 
@@ -186,7 +185,7 @@ fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
 }
 
 project_fields!(
-    format: u32,
+    format: crate::model::FileFormat,
     info: ProjectInfo,
     pages: Vec<Page>,
     sections: Vec<Section>,
@@ -242,6 +241,7 @@ project_fields!(
     model_options: options::ModelOptions,
     xref: CrossRefs,
     check_settings: checks::CheckSettings,
+    revision_marking: revision_style::RevisionMarking,
     protection: crate::model::protection::Protections,
     integration: integration::Integration,
     clients: crate::objectid::Clients,

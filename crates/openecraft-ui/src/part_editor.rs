@@ -13,7 +13,8 @@ use openecraft_parts::{
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
-use std::collections::BTreeMap;
+use openecraft_step::Missing;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A part dragged from a part list (parts management, data portal) to be dropped
 /// where it is used, e.g. onto a schematic page.
@@ -61,18 +62,28 @@ impl FileKind for ModelKind {
     }
 }
 
-/// Reads a 3D model by file name extension.
-pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
+/// Reads a 3D model by file name extension, with the import settings of 3D data of the
+/// user (roadmap F27B.9) and what it lacks of the file.
+pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<(Mesh3d, Missing), String> {
+    parse_model_3d_with(file, bytes, &openecraft_step::import_options())
+}
+
+/// Reads a 3D model by file name extension with `options`: STL and OBJ files, which name
+/// no unit, are read in the unit of the options.
+pub fn parse_model_3d_with(file: &str, bytes: &[u8], options: &openecraft_step::ImportOptions) -> Result<(Mesh3d, Missing), String> {
     let lower = file.to_lowercase();
     let ext = lower.rsplit('.').next().unwrap_or_default();
-    match ext {
-        "step" | "stp" => openecraft_step::parse_step(bytes),
-        "igs" | "iges" => openecraft_step::parse_iges(bytes),
-        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid(bytes),
-        "jt" => openecraft_jt::parse_jt(bytes),
-        "sc" => openecraft_step::parse_solidcraft(bytes),
-        _ => parse_mesh(file, bytes),
-    }
+    let mesh = match ext {
+        "step" | "stp" => return openecraft_step::parse_step_reported(bytes, &|_| false, options),
+        "igs" | "iges" => openecraft_step::parse_iges_with(bytes, options),
+        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid_with(bytes, options),
+        "jt" => openecraft_jt::parse_jt(bytes).map(|mesh| options.finish(mesh)),
+        "sc" => openecraft_step::parse_solidcraft_with(bytes, options),
+        "stl" => openecraft_parts::parse_stl_in(bytes, options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
+        "obj" => openecraft_parts::parse_obj_in(&String::from_utf8_lossy(bytes), options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
+        _ => parse_mesh(file, bytes).map(|mesh| options.finish(mesh)),
+    };
+    mesh.map(|mesh| (mesh, Missing::default()))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -238,6 +249,22 @@ pub fn part_tree(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilt
 
 /// [`part_tree`] whose parts can be dragged out of it as [`PartDrag`] (`drag`).
 pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, order: &CategoryOrder, selected: &mut Option<String>, drag: bool) -> Option<String> {
+    part_tree_checked(ui, id, parts, filter, order, selected, drag, None)
+}
+
+/// [`part_tree_with`] with a checkbox before every part, for acting on several parts
+/// at once (bulk delete); the checked part numbers collect in `checked`.
+#[allow(clippy::too_many_arguments)]
+pub fn part_tree_checked(
+    ui: &mut egui::Ui,
+    id: &str,
+    parts: &[&Part],
+    filter: &PartFilter,
+    order: &CategoryOrder,
+    selected: &mut Option<String>,
+    drag: bool,
+    mut checked: Option<&mut BTreeSet<String>>,
+) -> Option<String> {
     let tree = part_groups(parts, filter, order);
     let open = if filter.is_active() { Some(true) } else { None };
     let mut activated = None;
@@ -245,6 +272,12 @@ pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &Par
         for p in list {
             let is_sel = selected.as_deref() == Some(p.number.as_str());
             let r = ui.horizontal(|ui| {
+                if let Some(checked) = checked.as_deref_mut() {
+                    let mut on = checked.contains(&p.number);
+                    if ui.checkbox(&mut on, "").changed() {
+                        if on { checked.insert(p.number.clone()); } else { checked.remove(&p.number); }
+                    }
+                }
                 let r = drag_row(ui, drag, &p.number, |ui| ui.selectable_label(is_sel, &p.number)).on_hover_text(&p.description);
                 if p.wall_mountable() {
                     wall_badge(ui);
@@ -632,14 +665,14 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.end_row();
                 ui.label(tr("Product group"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut part.group).desired_width(200.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut part.group, 200.0));
                     let own: Vec<&'static str> = PRODUCT_GROUPS.iter().map(|(g, _)| *g).collect();
                     group_choice(ui, "grp", &mut part.group, &own, productgroups::GROUPS);
                 });
                 ui.end_row();
                 ui.label(tr("Product subgroup"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut part.subgroup).desired_width(200.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut part.subgroup, 200.0));
                     let own = PRODUCT_GROUPS.iter().find(|(g, _)| *g == part.group).map(|(_, s)| *s).unwrap_or(&[]);
                     group_choice(ui, "sub", &mut part.subgroup, own, productgroups::SUBGROUPS);
                 });
@@ -747,8 +780,8 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                             ui.selectable_value(&mut f.kind, k, tr(k.title()));
                         }
                     });
-                    ui.add(egui::TextEdit::singleline(&mut f.pins).desired_width(140.0).font(egui::TextStyle::Monospace));
-                    ui.add(egui::TextEdit::singleline(&mut f.description).desired_width(160.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
+                    ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -766,18 +799,29 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.weak(tr("Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough."));
             ui.add_space(4.0);
             ui.label(RichText::new(tr("Accessories of this part")).strong());
-            let mut remove = None;
+            let (mut remove, mut toggle) = (None, None);
             for (i, a) in part.accessories.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let known = all_numbers.contains(a);
                     ui.label(RichText::new(a).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
+                    let mut required = part.required_accessories.contains(a);
+                    if ui.checkbox(&mut required, tr("Required")).on_hover_text(tr("The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it")).changed() {
+                        toggle = Some(a.clone());
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
+            if let Some(a) = toggle {
+                match part.required_accessories.iter().position(|r| *r == a) {
+                    Some(i) => drop(part.required_accessories.remove(i)),
+                    None => part.required_accessories.push(a),
+                }
+            }
             if let Some(i) = remove {
-                part.accessories.remove(i);
+                let gone = part.accessories.remove(i);
+                part.required_accessories.retain(|r| *r != gone);
             }
             let mut add = None;
             egui::ComboBox::from_id_salt("acc").selected_text(tr("➕ Add accessory")).width(240.0).show_ui(ui, |ui| {
@@ -901,7 +945,7 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
         ui.end_row();
         ui.label(tr("Successor"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut part.successor).desired_width(200.0).font(egui::TextStyle::Monospace));
+            ui.add(crate::ui_kit::text_field(ui, &mut part.successor, 200.0).font(egui::TextStyle::Monospace));
             egui::ComboBox::from_id_salt("succ").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
                 for n in all_numbers.iter().filter(|n| **n != part.number) {
                     if ui.selectable_label(part.successor == *n, n).clicked() {
@@ -911,6 +955,31 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
+        // Roadmap 2.22: the file of the base keeps what differs of a variant.
+        ui.label(tr("Variant of")).on_hover_text(tr("The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base."));
+        ui.horizontal(|ui| {
+            let typed = ui.add(crate::ui_kit::text_field(ui, &mut part.variant_of, 200.0).font(egui::TextStyle::Monospace));
+            if part.variant_of.is_empty() && !typed.has_focus() {
+                part.variant.clear();
+            }
+            egui::ComboBox::from_id_salt("variant").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
+                for n in all_numbers.iter().filter(|n| **n != part.number) {
+                    if ui.selectable_label(part.variant_of == *n, n).clicked() {
+                        part.variant_of = n.clone();
+                    }
+                }
+            });
+        });
+        ui.end_row();
+        if part.is_variant() {
+            ui.label(tr("Variant ID"));
+            // Never empty: without an ID the part would take its empty fields from the base again.
+            let mut id = part.variant.clone();
+            if ui.add(crate::ui_kit::text_field(ui, &mut id, 200.0)).changed() && !id.trim().is_empty() {
+                part.variant = id;
+            }
+            ui.end_row();
+        }
         let c = productgroups::classify(part);
         ui.label(tr("EPLAN numbers"));
         ui.label(tr_fmt!("Top group {}, product group {}, subgroup {}", c.top_group, c.group, c.subgroup))
@@ -924,6 +993,9 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
     });
     if !part.successor.is_empty() && !all_numbers.contains(&part.successor) {
         ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The successor is not in this parts list"));
+    }
+    if !part.variant_of.is_empty() && !all_numbers.contains(&part.variant_of) {
+        ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The base part is not in this parts list"));
     }
     if !part.attachments.is_empty() {
         ui.add_space(8.0);
@@ -1268,8 +1340,8 @@ pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -
 /// a light distribution.
 pub enum Model {
     Front2d(Model2d),
-    Mesh3d(Mesh3d),
-    MountingPlate(Mesh3d),
+    Mesh3d(Mesh3d, Missing),
+    MountingPlate(Mesh3d, Missing),
     Photometry(Photometry),
 }
 
@@ -1278,9 +1350,23 @@ pub enum Model {
 pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, String> {
     match kind {
         ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
-        ModelKind::Mesh3d => Ok(Model::Mesh3d(parse_model_3d(short_name(name), bytes)?)),
-        ModelKind::MountingPlate => Ok(Model::MountingPlate(parse_model_3d(short_name(name), bytes)?)),
+        ModelKind::Mesh3d => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::Mesh3d(mesh, missing)),
+        ModelKind::MountingPlate => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::MountingPlate(mesh, missing)),
         ModelKind::Photometry => Ok(Model::Photometry(parse_photometry(short_name(name), bytes)?)),
+    }
+}
+
+/// The number of faces a model lacks and the types of their entities, some of them if many.
+fn left_out(missing: &Missing) -> Option<String> {
+    const SHOWN: usize = 5;
+    let mut types: Vec<&str> = missing.types.iter().map(String::as_str).take(SHOWN).collect();
+    if missing.types.len() > SHOWN {
+        types.push("…");
+    }
+    match missing.faces {
+        0 => None,
+        n if types.is_empty() => Some(n.to_string()),
+        n => Some(format!("{n} ({})", types.join(", "))),
     }
 }
 
@@ -1288,13 +1374,17 @@ pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, St
 pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
     let file = short_name(name);
     let number = &part.number;
-    match model {
+    let left_out = match &model {
+        Model::Mesh3d(_, missing) | Model::MountingPlate(_, missing) => left_out(missing),
+        _ => None,
+    };
+    let msg = match model {
         Model::Front2d(m) => {
             let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, m.prims.len(), number);
             part.model_2d = Some(m.into());
             msg
         }
-        Model::Mesh3d(m) => {
+        Model::Mesh3d(m, _) => {
             let s = m.size();
             let msg = tr_fmt!("{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}", file, m.triangles.len(), format!("{:.1}", s[0]), format!("{:.1}", s[1]), format!("{:.1}", s[2]), number);
             // Parts without mounting data take the model size.
@@ -1306,7 +1396,7 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.model_3d = Some(m.into());
             msg
         }
-        Model::MountingPlate(m) => {
+        Model::MountingPlate(m, _) => {
             let (s, number) = (m.size(), part.number.clone());
             match openecraft_parts::set_mounting_plate(part, s) {
                 Some([w, h]) => tr_fmt!("{}: mounting plate of {} × {} mm for {}", file, w, h, number),
@@ -1318,6 +1408,10 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.photometry = Some(p.into());
             msg
         }
+    };
+    match left_out {
+        Some(faces) => tr_fmt!("{} – unreadable faces left out: {}", msg, faces),
+        None => msg,
     }
 }
 
@@ -1370,7 +1464,7 @@ fn paint_model_2d(painter: &egui::Painter, m: &Model2d, map: &dyn Fn([f32; 2]) -
                 });
             }
             Prim2d::Text { pos, text, size } => {
-                let px = size * zoom * 1.25;
+                let px = openecraft_base::text_height::em(*size, openecraft_base::text_height::UBUNTU_LIGHT_CAP) * zoom;
                 if px >= 3.0 {
                     painter.text(map(*pos), egui::Align2::LEFT_CENTER, text, egui::FontId::proportional(px), ink);
                 }
@@ -1694,10 +1788,10 @@ pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
                         ui.selectable_value(&mut l.kind, k, tr(k.title()));
                     }
                 });
-                if ui.add(egui::TextEdit::singleline(&mut l.url).desired_width(280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
+                if ui.add(crate::ui_kit::text_field(ui, &mut l.url, 280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
                     l.kind = LinkKind::guess(&l.url);
                 }
-                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(150.0).hint_text(tr(l.kind.title())));
+                ui.add(crate::ui_kit::text_field(ui, &mut l.title, 150.0).hint_text(tr(l.kind.title())));
                 ui.horizontal(|ui| {
                     if l.is_web() {
                         ui.hyperlink_to("🔗", l.url.trim()).on_hover_text(tr("Open in the browser"));

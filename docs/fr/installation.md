@@ -59,6 +59,11 @@ pas signés et SmartScreen demande une confirmation à la première exécution (
 `installer/icon.py` dessine l'icône de l'application (`assets/icon.png`, `assets/icon.ico`,
 `assets/icon.icns`, `assets/icon.svg`).
 
+Le script range aussi les mêmes programmes, sans setup, dans
+`OpenECraft-<version>-windows-x64-portable.zip` : décompressez-le où vous voulez et
+lancez `openecraft.exe`. Rien n'est enregistré dans Windows et l'éditeur ne s'y met pas
+à jour lui-même ; des lanceurs comme ArtCraft Launcher installent ce fichier.
+
 ## Paquets Linux
 
 `installer/linux/build.sh` construit les paquets pour l'architecture de la machine de

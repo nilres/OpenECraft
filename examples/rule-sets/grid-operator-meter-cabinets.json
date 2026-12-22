@@ -1,0 +1,22 @@
+{
+  "name": "Grid operator: meter cabinets",
+  "description": "An example of the additions a grid operator makes to the national connection rules (TAB) for meter cabinets, as a rule set file. Import it in the editor (Rule sets and verification) or with the command rule_sets (add).",
+  "source": "Example grid operator",
+  "active": true,
+  "checks": [
+    {
+      "scope": "Enclosure",
+      "when": [{ "field": "meter_places", "op": "AtLeast", "value": "1" }],
+      "require": { "field": "mountings", "op": "NotContains", "value": "three_point" },
+      "level": "Error",
+      "message": "The grid operator takes plug-in meters (eHZ) only"
+    },
+    {
+      "scope": "Enclosure",
+      "when": [{ "field": "meter_places", "op": "AtLeast", "value": "1" }],
+      "require": { "field": "reserve_places", "op": "AtLeast", "value": "1" },
+      "level": "Warning",
+      "message": "Meter cabinets keep a reserve meter place"
+    }
+  ]
+}

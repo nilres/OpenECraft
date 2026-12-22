@@ -1,0 +1,48 @@
+{
+  "id": "5d8404f488fa2c7f701a78c12eab13f6",
+  "name": "LDV.4058075110144",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075110144",
+  "item": {
+    "number": "LDV.4058075110144",
+    "type_number": "SF CIRCULAR 250 13 W 4000 K IP44 WT",
+    "order_number": "4058075110144",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED ceiling light SURFACE CIRCULAR 250, 13 W, 960 lm, 4000 K, IP44, round 250 mm, white, surface-mounted on ceilings or walls",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Luminaire",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "13 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 960 lm\nColour temperature: 4000 K\nProtection: IP44 on ceilings, IP20 on walls\nImpact resistance: IK03\nProtection class: I\nDimmable: no\nEAN: 4058075110144",
+    "certificates": "",
+    "datasheet": "",
+    "width": 250,
+    "height": 250,
+    "depth": 91,
+    "weight": 0.292,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

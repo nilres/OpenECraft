@@ -1,0 +1,48 @@
+{
+  "id": "b981d0952965f197134d1d52d33e3e1d",
+  "name": "SPE.80440001",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SPE.80440001",
+  "item": {
+    "number": "SPE.80440001",
+    "type_number": "Abox 040-L",
+    "order_number": "80440001",
+    "manufacturer": "Spelsberg",
+    "supplier": "",
+    "description": "Junction box Abox 040-L, surface-mounted, IP66, 102 x 102 x 57 mm, with self-sealing soft membranes, empty, grey",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Junction box",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 2300 mm\nProtection: IP66\nNominal cross-section: 4 mm²\nInside: 90 x 90 x 45 mm\nCable entries: soft membranes\nMaterial: Polystyrene, grey\nJunction box enclosure: yes",
+    "certificates": "",
+    "datasheet": "",
+    "width": 102,
+    "height": 102,
+    "depth": 57,
+    "weight": 0.09,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

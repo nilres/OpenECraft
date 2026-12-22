@@ -247,7 +247,7 @@ fn layer_settings_change_the_drawing_and_the_exports() {
     // Weight, line type, colour mixed with the paper (50 %: 200 -> 227, 0 -> 127), text style.
     assert!(svg.contains("stroke=\"#e37f7f\" stroke-width=\"0.77\" stroke-linecap=\"round\" stroke-dasharray"), "{svg}");
     assert!(svg.contains("font-weight=\"bold\"") && svg.contains("font-style=\"italic\""));
-    assert!(svg.contains("font-size=\"5.62\""), "text height 4.5 mm");
+    assert!(svg.contains("font-size=\"6.28\""), "capitals 4.5 mm high: Arial at 4.5 / 0.716");
     // Dimensions follow weight and line type too.
     assert!(svg.matches("stroke-width=\"0.77\"").count() >= 3);
     // Items with their own weight and dashes keep them.

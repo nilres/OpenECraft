@@ -1,29 +1,49 @@
-//! Compare window: differences of the project to a baseline, a revision or another
-//! project file; selected differences are taken over. Baselines are created and
-//! deleted here.
+//! Compare window: the changes of the project from a revision, a checkpoint or another
+//! project file, one row per object with its changed properties (`compare::changes`,
+//! objects paired by id, so a renamed device is changed); selected rows are taken over.
+//! The comparison runs as a job beside the window, one kind of object after the other,
+//! and can be stopped. Checkpoints are created and deleted here.
 
 use openecraft_ui::icons::{self, Icon};
 use super::edit_copy;
 use crate::session::Session;
+use openecraft_core::compare::changes::{self as records, Kind, ObjectChange};
 use openecraft_core::compare::{self, Difference, Item};
 use openecraft_core::model::Project;
 use openecraft_core::revision::ChangeKind;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::BTreeSet;
+use openecraft_jobs::{Ctx, Handle, Outcome, Progress, Runner};
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
+
+/// The comparison running beside the window: the differences, with the change records as partial results.
+type Running = Handle<Vec<Difference>, Vec<ObjectChange>>;
 
 #[derive(Default)]
 pub struct CompareUi {
     pub open: bool,
     /// Name and project compared with.
-    pub source: Option<(String, Project)>,
+    pub source: Option<(String, Arc<Project>)>,
+    /// The differences the ticks and the take-over are of.
     pub diffs: Vec<Difference>,
+    /// The changes from the source to the project (`changes(source, project)`: added is only in
+    /// the project); while a comparison runs, those it found so far.
+    pub changes: Vec<ObjectChange>,
     /// History revision the differences were computed for.
     pub diff_rev: u64,
+    /// Where the comparison runs (the editor gives the runner of its threads); none: here, at once.
+    pub runner: Option<Runner>,
+    /// The comparison running and the revision it is of.
+    job: Option<(u64, Running)>,
+    /// The revision whose comparison was stopped or failed, with the error: not started again by itself.
+    stopped: Option<(u64, String)>,
+    /// The rows with the differences their ticks take over, built once per state of `changes` and `diffs`.
+    layout: Option<Vec<(At, Vec<Item>)>>,
     /// The differences ticked, by the element: a tick follows its difference when the differences are found again.
     pub checked: BTreeSet<Item>,
-    pub baseline_name: String,
-    pub baseline_description: String,
+    pub checkpoint_name: String,
+    pub checkpoint_description: String,
 }
 
 impl CompareUi {
@@ -40,9 +60,229 @@ impl CompareUi {
     }
 
     pub fn set_source(&mut self, name: String, prj: Project) {
-        self.source = Some((name, prj));
+        self.source = Some((name, Arc::new(prj)));
         self.diff_rev = 0;
         self.checked.clear();
+        self.diffs.clear();
+        self.changes.clear();
+        self.layout = None;
+        self.stopped = None;
+        if let Some((_, job)) = self.job.take() {
+            job.cancel();
+        }
+    }
+
+    /// Starts the comparison of `current` at history revision `rev` when there is none of it, and takes
+    /// what the running one found; the differences and their revision change only once it is done.
+    pub fn update(&mut self, current: &Project, rev: u64) {
+        let Some((_, other)) = &self.source else { return };
+        let started = self.job.as_ref().is_some_and(|(r, _)| *r == rev);
+        if self.diff_rev != rev && !started && !self.stopped.as_ref().is_some_and(|(r, _)| *r == rev) {
+            if let Some((_, old)) = self.job.take() {
+                old.cancel();
+            }
+            let (current, other) = (Arc::new(current.clone()), other.clone());
+            let runner = self.runner.clone().unwrap_or_else(Runner::inline);
+            self.changes.clear();
+            self.layout = None;
+            self.job = Some((rev, runner.start(tr("Comparing the project"), move |ctx: &Ctx<Vec<ObjectChange>>| compare_job(ctx, &current, &other))));
+        }
+        let Some((r, job)) = &self.job else { return };
+        let r = *r;
+        // The outcome first: the job gave all its partials before it, so none is left behind.
+        let outcome = job.take();
+        let found: Vec<ObjectChange> = job.take_partials().into_iter().flatten().collect();
+        if !found.is_empty() {
+            self.changes.extend(found);
+            self.layout = None;
+        }
+        match outcome {
+            None => {}
+            Some(Outcome::Done(diffs)) => {
+                self.job = None;
+                self.layout = None;
+                self.diffs = diffs;
+                self.diff_rev = r;
+                let items: BTreeSet<&Item> = self.diffs.iter().map(|d| &d.item).collect();
+                self.checked.retain(|i| items.contains(i));
+            }
+            Some(Outcome::Cancelled) => {
+                self.job = None;
+                self.stopped = Some((r, String::new()));
+            }
+            Some(Outcome::Failed(e)) => {
+                self.job = None;
+                self.stopped = Some((r, e));
+            }
+        }
+    }
+
+    /// How far the running comparison is; `None` when none runs.
+    pub fn progress(&self) -> Option<Progress> {
+        self.job.as_ref().map(|(_, job)| job.progress())
+    }
+
+    /// Stops the running comparison; it is not started again until [`CompareUi::compare_again`].
+    pub fn stop(&mut self) {
+        if let Some((r, job)) = self.job.take() {
+            job.cancel();
+            self.stopped = Some((r, String::new()));
+        }
+    }
+
+    /// The comparison was stopped (empty) or failed (the error).
+    pub fn stopped(&self) -> Option<&str> {
+        self.stopped.as_ref().map(|(_, e)| e.as_str())
+    }
+
+    /// Starts a stopped comparison again at the next update.
+    pub fn compare_again(&mut self) {
+        self.stopped = None;
+    }
+
+    /// The rows of the pane: the change records of one object together, each with the differences
+    /// its tick takes over; then the differences no record names (the page order).
+    pub fn rows(&mut self) -> Vec<(Row<'_>, &[Item])> {
+        self.lay_out();
+        shown(self.layout.as_deref().unwrap_or_default(), &self.changes, &self.diffs)
+    }
+
+    /// Builds the rows when the records or the differences changed since.
+    fn lay_out(&mut self) {
+        if self.layout.is_none() {
+            self.layout = Some(layout(&self.changes, &self.diffs, self.source.as_ref().map(|s| &*s.1)));
+        }
+    }
+}
+
+/// Where the records of a row are: a range of the changes, or a difference no record names.
+#[derive(Clone, Debug, PartialEq)]
+enum At {
+    Object(std::ops::Range<usize>),
+    Difference(usize),
+}
+
+/// The rows of `changes` and `diffs` with the differences their ticks take over, as [`CompareUi::rows`];
+/// the source's pages are read once, for the pages the moved objects were on.
+fn layout(changes: &[ObjectChange], diffs: &[Difference], source: Option<&Project>) -> Vec<(At, Vec<Item>)> {
+    let present: BTreeSet<&Item> = diffs.iter().map(|d| &d.item).collect();
+    let moved: BTreeSet<u64> = changes.iter().filter(|c| c.kind == Kind::Moved).filter_map(|c| c.id).collect();
+    let mut from: BTreeMap<u64, Vec<u64>> = BTreeMap::new();
+    if let Some(source) = source.filter(|_| !moved.is_empty()) {
+        for p in &source.pages {
+            for id in openecraft_core::options::item_ids(p) {
+                if moved.contains(&id) {
+                    from.entry(id).or_default().push(p.id);
+                }
+            }
+        }
+    }
+    let mut rows: Vec<(At, Vec<Item>)> = Vec::new();
+    let mut start = 0;
+    for end in 1..=changes.len() {
+        if end == changes.len() || !same_object(&changes[start], &changes[end]) {
+            let mut items: Vec<Item> = changes[start..end].iter().flat_map(|c| items_of(c, diffs, &present, &from)).collect();
+            items.sort();
+            items.dedup();
+            rows.push((At::Object(start..end), items));
+            start = end;
+        }
+    }
+    let named: BTreeSet<&Item> = rows.iter().flat_map(|(_, items)| items).collect();
+    let rest: Vec<(At, Vec<Item>)> = diffs.iter().enumerate().filter(|(_, d)| !named.contains(&d.item)).map(|(i, d)| (At::Difference(i), vec![d.item.clone()])).collect();
+    rows.extend(rest);
+    rows
+}
+
+/// The rows of a layout with their records and differences.
+fn shown<'a>(layout: &'a [(At, Vec<Item>)], changes: &'a [ObjectChange], diffs: &'a [Difference]) -> Vec<(Row<'a>, &'a [Item])> {
+    layout
+        .iter()
+        .map(|(at, items)| {
+            let row = match at {
+                At::Object(r) => Row::Object(changes[r.clone()].iter().collect()),
+                At::Difference(i) => Row::Difference(&diffs[*i]),
+            };
+            (row, items.as_slice())
+        })
+        .collect()
+}
+
+/// A row of the pane.
+#[derive(Debug, PartialEq)]
+pub enum Row<'a> {
+    /// The records of one object, one per changed property.
+    Object(Vec<&'a ObjectChange>),
+    /// A difference no record names.
+    Difference(&'a Difference),
+}
+
+/// The records of one row: those of one object, of a moved one also its changed properties that follow
+/// the move (their tick has to take the page it left over too, or the object would be gone).
+fn same_object(a: &ObjectChange, b: &ObjectChange) -> bool {
+    (a.kind == b.kind || (a.kind, b.kind) == (Kind::Moved, Kind::Changed)) && (a.object, a.id, &a.name, a.page) == (b.object, b.id, &b.name, b.page)
+}
+
+/// The comparison of the job: the change records one kind of object after the other as partial
+/// results, then the differences; it stops between them once cancelled.
+pub fn compare_job(ctx: &Ctx<Vec<ObjectChange>>, current: &Project, other: &Project) -> Vec<Difference> {
+    let n = records::STEPS.len() as f32 + 1.0;
+    for (i, label) in records::STEPS.iter().enumerate() {
+        if ctx.cancelled() {
+            return Vec::new();
+        }
+        ctx.progress(i as f32 / n, tr(label));
+        ctx.partial(records::step(other, current, i));
+    }
+    if ctx.cancelled() {
+        return Vec::new();
+    }
+    ctx.progress((n - 1.0) / n, tr("Differences"));
+    compare::diff(current, other)
+}
+
+/// The differences taking `c` over changes: those of its page for an object on a page (of a moved one
+/// also its pages in the source, `from` by its id, so that taking it over moves it back), those of the
+/// object otherwise, and of a renamed one those of its old name too; only those `present` in `diffs`.
+pub fn items_of(c: &ObjectChange, diffs: &[Difference], present: &BTreeSet<&Item>, from: &BTreeMap<u64, Vec<u64>>) -> Vec<Item> {
+    let renamed = (c.property == "Device tag").then(|| c.old.clone());
+    let by_name = |item: fn(String) -> Item| std::iter::once(c.name.clone()).chain(renamed.clone()).map(item).collect::<Vec<_>>();
+    let mut items = match (c.object, c.page, c.id) {
+        (_, Some(page), _) => vec![Item::Page(page)],
+        ("Page", None, Some(id)) => vec![Item::Page(id)],
+        ("Device", ..) => by_name(Item::Device),
+        ("Terminal strip", ..) => by_name(Item::Strip),
+        ("Plug", ..) => by_name(Item::Plug),
+        ("PLC card", ..) => by_name(Item::PlcCard),
+        ("Part", ..) => vec![Item::Part(c.name.clone())],
+        ("Potential", ..) => vec![Item::Potential(c.name.clone())],
+        ("Connection class", ..) => vec![Item::ConnectionClass(c.name.clone())],
+        ("Cable", _, Some(id)) => vec![Item::Cable(id)],
+        ("Harness", _, Some(id)) => vec![Item::Harness(id)],
+        ("Enclosure", _, Some(id)) => vec![Item::Enclosure(id)],
+        ("Settings", ..) => diffs.iter().filter(|d| matches!(d.item, Item::Section(_)) && d.name == c.name).map(|d| d.item.clone()).collect(),
+        _ => Vec::new(),
+    };
+    if let (Kind::Moved, Some(id)) = (c.kind, c.id) {
+        items.extend(from.get(&id).into_iter().flatten().map(|p| Item::Page(*p)));
+    }
+    items.retain(|i| present.contains(i));
+    items
+}
+
+/// The kind of a change record as the pane names it, with its colour and what taking it over does.
+pub fn record_kind(k: Kind) -> ChangeKind {
+    match k {
+        Kind::Added => ChangeKind::Added,
+        Kind::Removed => ChangeKind::Removed,
+        Kind::Changed | Kind::Moved => ChangeKind::Modified,
+    }
+}
+
+pub fn record_title(k: Kind) -> &'static str {
+    match k {
+        Kind::Moved => tr("moved"),
+        k => record_kind(k).title(),
     }
 }
 
@@ -66,7 +306,7 @@ pub fn take_text(k: ChangeKind) -> &'static str {
 /// What the pane asks of the app after drawing.
 #[derive(Default, Debug, PartialEq)]
 pub struct CompareOut {
-    /// Message about a baseline or a take-over.
+    /// Message about a checkpoint or a take-over.
     pub notice: Option<String>,
     /// Ask for a project file to compare with.
     pub open_file: bool,
@@ -79,25 +319,18 @@ pub struct CompareOut {
 /// A click of the pane: one undo step each.
 #[derive(Debug, PartialEq)]
 pub enum Step {
-    /// A baseline of the name, the date, the author and the description.
-    AddBaseline { name: String, date: String, author: String, description: String },
-    /// Deletes the baseline of the row, the name and the date.
-    DeleteBaseline(usize, String, String),
+    /// A checkpoint of the name, the date, the author and the description.
+    AddCheckpoint { name: String, date: String, author: String, description: String },
+    /// Deletes the checkpoint of the revision index, the name and the date.
+    DeleteCheckpoint(usize, String, String),
     /// Takes the items over from the source; the number is the revision of the history the differences were found at.
     TakeOver(u64, Vec<Item>),
 }
 
-/// Draws the pane; `user` is the author of a new baseline.
+/// Draws the pane; `user` is the author of a new checkpoint.
 #[allow(clippy::too_many_lines)]
 pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &mut egui::Ui) -> CompareOut {
-    if let Some((_, other)) = &st.source {
-        if st.diff_rev != session.history.rev {
-            st.diffs = compare::diff(&session.prj, other);
-            st.diff_rev = session.history.rev;
-            let items: BTreeSet<&Item> = st.diffs.iter().map(|d| &d.item).collect();
-            st.checked.retain(|i| items.contains(i));
-        }
-    }
+    st.update(&session.prj, session.history.rev);
     let mut source = None;
     let mut open_file = false;
     let mut steps = Vec::new();
@@ -110,16 +343,14 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                 let shown = current_name.clone().unwrap_or_else(|| tr("(choose)").to_string());
                 let combo_w = (ui.available_width() - 180.0).clamp(140.0, 260.0);
                 egui::ComboBox::from_id_salt("compare_source").selected_text(shown).width(combo_w).show_ui(ui, |ui| {
-                    for (i, b) in session.prj.baselines.iter().enumerate() {
-                        let label = tr_fmt!("Baseline {}", b.name);
-                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), tr_fmt!("Baseline {} {}", b.name, b.date)).clicked() {
-                            source = Some((label, Some(i), None));
-                        }
-                    }
                     for (i, r) in session.prj.revisions.iter().enumerate() {
-                        let label = tr_fmt!("Pages of revision {}", r.name);
-                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), &label).clicked() {
-                            source = Some((label, None, Some(i)));
+                        let label = match (r.is_revision(), r.project.is_default()) {
+                            (false, _) => tr_fmt!("Checkpoint {}", r.name),
+                            (true, false) => tr_fmt!("Revision {}", r.name),
+                            (true, true) => tr_fmt!("Pages of revision {}", r.name),
+                        };
+                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), format!("{label} {}", r.date)).clicked() {
+                            source = Some((label, i));
                         }
                     }
                 });
@@ -129,96 +360,129 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
-            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Baselines ({})", session.prj.baselines.len())).strong()).id_salt("baselines").show(ui, |ui| {
-                ui.weak(tr("A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one."));
-                egui::ScrollArea::horizontal().id_salt("baseline_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("baseline_list").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
+            let checkpoints: Vec<(usize, &openecraft_core::revision::Revision)> = session.prj.revisions.iter().enumerate().filter(|(_, r)| !r.is_revision()).collect();
+            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Checkpoints ({})", checkpoints.len())).strong()).id_salt("checkpoints").show(ui, |ui| {
+                ui.weak(tr("A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too."));
+                egui::ScrollArea::horizontal().id_salt("checkpoint_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
+                    egui::Grid::new("checkpoint_list").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
                         for h in [tr("Name"), tr("Date"), tr("Author"), tr("Description"), ""] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
-                        for (i, b) in session.prj.baselines.iter().enumerate() {
-                            ui.label(&b.name);
-                            ui.label(&b.date);
-                            ui.label(&b.author);
-                            ui.label(&b.description);
+                        for (i, r) in &checkpoints {
+                            ui.label(&r.name);
+                            ui.label(&r.date);
+                            ui.label(&r.author);
+                            ui.label(&r.description);
                             if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                                steps.push(Step::DeleteBaseline(i, b.name.clone(), b.date.clone()));
+                                steps.push(Step::DeleteCheckpoint(*i, r.name.clone(), r.date.clone()));
                             }
                             ui.end_row();
                         }
                     });
                 });
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut st.baseline_name).hint_text(tr("Name")).desired_width(120.0));
-                    ui.add(egui::TextEdit::singleline(&mut st.baseline_description).hint_text(tr("Description")).desired_width(200.0));
-                    if ui.add_enabled(!st.baseline_name.trim().is_empty(), egui::Button::new(tr("Create baseline"))).clicked() {
-                        let (name, description) = (st.baseline_name.trim().to_string(), st.baseline_description.trim().to_string());
-                        steps.push(Step::AddBaseline { name, date: openecraft_ui::io::today(), author: user.to_string(), description });
+                    ui.add(egui::TextEdit::singleline(&mut st.checkpoint_name).hint_text(tr("Name")).desired_width(120.0));
+                    ui.add(egui::TextEdit::singleline(&mut st.checkpoint_description).hint_text(tr("Description")).desired_width(200.0));
+                    if ui.add_enabled(!st.checkpoint_name.trim().is_empty(), egui::Button::new(tr("Create checkpoint"))).clicked() {
+                        let (name, description) = (st.checkpoint_name.trim().to_string(), st.checkpoint_description.trim().to_string());
+                        steps.push(Step::AddCheckpoint { name, date: openecraft_ui::io::today(), author: user.to_string(), description });
                     }
                 });
             });
         });
         ui.add_space(6.0);
         let Some((name, _)) = &st.source else {
-            ui.weak(tr("Choose a baseline, a revision or a project file to compare the project with."));
+            ui.weak(tr("Choose a revision, a checkpoint or a project file to compare the project with."));
             return;
         };
-        let diffs = &st.diffs;
-        if diffs.is_empty() {
-            ui.label(tr_fmt!("No differences to {}.", name));
-            return;
-        }
-        openecraft_ui::ui_kit::card(ui, |ui| {
+        let name = name.clone();
+        if let Some(p) = st.progress() {
             ui.horizontal_wrapped(|ui| {
-                openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("{} differences to {}", diffs.len(), name));
-                if ui.small_button(tr("All")).clicked() {
-                    st.checked = diffs.iter().map(|d| d.item.clone()).collect();
-                }
-                if ui.small_button(tr("None")).clicked() {
-                    st.checked.clear();
-                }
-                let n = st.checked.len();
-                let take = ui
-                    .add_enabled(n > 0, egui::Button::new(tr_fmt!("Take over selected ({})", n)))
-                    .on_hover_text(tr("Make the selected elements of this project equal to the compared ones"))
-                    .clicked();
-                if take {
-                    let items = diffs.iter().map(|d| d.item.clone()).filter(|i| st.checked.contains(i)).collect();
-                    steps.push(Step::TakeOver(st.diff_rev, items));
+                ui.add(egui::ProgressBar::new(p.fraction).desired_width(160.0).text(p.label));
+                if ui.button(tr("Cancel")).clicked() {
+                    st.stop();
                 }
             });
+        } else if let Some(e) = st.stopped().map(str::to_string) {
+            ui.horizontal_wrapped(|ui| {
+                if e.is_empty() {
+                    ui.label(tr("The comparison was stopped."));
+                } else {
+                    ui.colored_label(crate::style::error(), tr_fmt!("The comparison failed: {}", e));
+                }
+                if ui.button(tr("Compare again")).clicked() {
+                    st.compare_again();
+                }
+            });
+        }
+        let current = st.diff_rev == session.history.rev && st.progress().is_none();
+        st.lay_out();
+        let rows = shown(st.layout.as_deref().unwrap_or_default(), &st.changes, &st.diffs);
+        if rows.is_empty() {
+            if current {
+                ui.label(tr_fmt!("No differences to {}.", name));
+            }
+            return;
+        }
+        let page_at: BTreeMap<u64, usize> = session.prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
+        let mut tick: Option<(Vec<Item>, bool)> = None;
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("{} differences to {}", rows.len(), name));
+                ui.add_enabled_ui(current, |ui| {
+                    if ui.small_button(tr("All")).clicked() {
+                        st.checked = st.diffs.iter().map(|d| d.item.clone()).collect();
+                    }
+                    if ui.small_button(tr("None")).clicked() {
+                        st.checked.clear();
+                    }
+                    let n = st.checked.len();
+                    let take = ui
+                        .add_enabled(n > 0, egui::Button::new(tr_fmt!("Take over selected ({})", n)))
+                        .on_hover_text(tr("Make the selected elements of this project equal to the compared ones"))
+                        .clicked();
+                    if take {
+                        let items = st.diffs.iter().map(|d| d.item.clone()).filter(|i| st.checked.contains(i)).collect();
+                        steps.push(Step::TakeOver(st.diff_rev, items));
+                    }
+                });
+            });
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                for (i, d) in diffs.iter().enumerate() {
-                    ui.horizontal(|ui| {
-                        let mut on = st.checked.contains(&d.item);
-                        if ui.checkbox(&mut on, "").on_hover_text(take_text(d.kind)).changed() {
-                            if on {
-                                st.checked.insert(d.item.clone());
-                            } else {
-                                st.checked.remove(&d.item);
-                            }
+                for (i, (row, items)) in rows.iter().enumerate() {
+                    let (kind, object, name, page, title) = match row {
+                        Row::Object(records) => {
+                            let c = records[0];
+                            (record_kind(c.kind), tr(c.object), c.name.as_str(), c.page.or(c.id.filter(|_| c.object == "Page")), record_title(c.kind))
                         }
-                        ui.label(RichText::new(d.kind.title()).color(kind_color(d.kind)));
-                        ui.label(RichText::new(d.item.kind_title()).weak());
-                        if let Item::Page(id) = d.item {
-                            match session.prj.pages.iter().position(|p| p.id == id) {
-                                Some(pi) => {
-                                    if ui.link(&d.name).clicked() {
-                                        jump = Some(pi);
-                                    }
-                                }
-                                None => {
-                                    ui.label(&d.name);
+                        Row::Difference(d) => (d.kind, d.item.kind_title(), d.name.as_str(), None, d.kind.title()),
+                    };
+                    ui.horizontal(|ui| {
+                        let mut on = !items.is_empty() && items.iter().all(|i| st.checked.contains(i));
+                        let enabled = current && !items.is_empty();
+                        if ui.add_enabled(enabled, egui::Checkbox::without_text(&mut on)).on_hover_text(take_text(kind)).changed() {
+                            tick = Some((items.to_vec(), on));
+                        }
+                        ui.label(RichText::new(title).color(kind_color(kind)));
+                        ui.label(RichText::new(object).weak());
+                        match page.and_then(|id| page_at.get(&id).copied()) {
+                            Some(pi) => {
+                                if ui.link(name).clicked() {
+                                    jump = Some(pi);
                                 }
                             }
-                        } else {
-                            ui.label(&d.name);
+                            None => {
+                                ui.label(name);
+                            }
                         }
                     });
-                    if !d.details.is_empty() {
-                        egui::CollapsingHeader::new(tr_fmt!("{} details", d.details.len())).id_salt(("diff", i)).show(ui, |ui| {
-                            for t in &d.details {
+                    let lines: Vec<String> = match row {
+                        Row::Object(records) => records.iter().filter(|c| !c.property.is_empty()).map(|c| format!("{}: {} -> {}", openecraft_i18n::translation(&c.property, openecraft_i18n::lang()).unwrap_or(&c.property), c.old, c.new)).collect(),
+                        Row::Difference(d) => d.details.clone(),
+                    };
+                    if !lines.is_empty() {
+                        egui::CollapsingHeader::new(tr_fmt!("{} details", lines.len())).id_salt(("diff", i)).show(ui, |ui| {
+                            for t in &lines {
                                 ui.label(t);
                             }
                         });
@@ -226,13 +490,19 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                 }
             });
         });
+        if let Some((items, on)) = tick {
+            for i in items {
+                if on {
+                    st.checked.insert(i);
+                } else {
+                    st.checked.remove(&i);
+                }
+            }
+        }
     });
-    if let Some((name, baseline, rev)) = source {
-        let prj = match (baseline, rev) {
-            (Some(i), _) => session.prj.baselines[i].project.0.as_ref().clone(),
-            (_, Some(i)) => compare::with_revision_pages(&session.prj, &session.prj.revisions[i].pages),
-            _ => return CompareOut::default(),
-        };
+    if let Some((name, i)) = source {
+        // The project the revision keeps, otherwise its pages in the project of now.
+        let prj = compare::at_revision(&session.prj, i).map(|p| (*p).clone()).unwrap_or_default();
         st.set_source(name, prj);
     }
     let mut out = CompareOut { open_file, jump, ..Default::default() };
@@ -245,28 +515,22 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
     out
 }
 
-/// Runs the click `step` as one undo step named like the click did before (`add_baseline`, `delete_baseline`,
-/// `take_over_differences`); gives the message of a baseline created or of a take-over. A step whose row changed
+/// Runs the click `step` as one undo step (`add_checkpoint`, `delete_checkpoint`,
+/// `take_over_differences`); gives the message of a checkpoint created or of a take-over. A step whose row changed
 /// meanwhile is refused with the reason and changes nothing; the pane keeps its fields and ticks then.
 pub fn compare_step(session: &mut Session, st: &mut CompareUi, step: Step) -> Result<Option<String>, String> {
     match step {
-        Step::AddBaseline { name, date, author, description } => {
-            if name.trim().is_empty() {
-                return Err(tr("A baseline needs a name").to_string());
-            }
-            edit_copy(session, "add_baseline", |prj| {
-                compare::add_baseline(prj, &name, &date, &author, &description);
-                Ok(())
-            })?;
-            st.baseline_name.clear();
-            st.baseline_description.clear();
-            Ok(Some(tr_fmt!("Baseline {} created", name)))
+        Step::AddCheckpoint { name, date, author, description } => {
+            edit_copy(session, "add_checkpoint", |prj| openecraft_core::revision::add_checkpoint(prj, &name, &date, &author, &description))?;
+            st.checkpoint_name.clear();
+            st.checkpoint_description.clear();
+            Ok(Some(tr_fmt!("Checkpoint {} created", name.trim())))
         }
-        Step::DeleteBaseline(i, name, date) => edit_copy(session, "delete_baseline", |prj| {
-            if !prj.baselines.get(i).is_some_and(|b| b.name == name && b.date == date) {
-                return Err(tr("The baselines changed meanwhile").to_string());
+        Step::DeleteCheckpoint(i, name, date) => edit_copy(session, "delete_checkpoint", |prj| {
+            if !prj.revisions.get(i).is_some_and(|r| !r.is_revision() && r.name == name && r.date == date) {
+                return Err(tr("The checkpoints changed meanwhile").to_string());
             }
-            prj.baselines.remove(i);
+            openecraft_core::revision::discard(prj, i);
             Ok(())
         })
         .map(|()| None),

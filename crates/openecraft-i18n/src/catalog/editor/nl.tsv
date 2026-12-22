@@ -10,8 +10,6 @@
 (included)	(inbegrepen)
 (no cable highlighted)	(geen kabel gemarkeerd)
 (no category)	(geen categorie)
-(no part)	(geen artikel)
-(none)	(geen)
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
 (set, type to replace)	(ingesteld, typ om te vervangen)
@@ -65,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = nog niet in het schema
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
-A baseline needs a name	Een baseline heeft een naam nodig
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Een baseline slaat het hele project op (pagina's, apparaten, artikelen, instellingen). Bij het vrijgeven van een revisie wordt er een opgeslagen.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Een in KiCad ontworpen printplaat als apparaatbox met een aansluitpunt voor elke pen van de connectoren, op basis van de netlijst
 A box that shades the light and reflects it	Een kast die het licht afschermt en weerkaatst
 A bug report takes along what the import knows about the file; the file itself is not sent.	Een foutmelding neemt mee wat de import over het bestand weet; het bestand zelf wordt niet verzonden.
@@ -74,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Een controlepunt bewaart het hele project (pagina's, apparaten, artikelen, instellingen) zonder een revisie vrij te geven. Bij het vrijgeven van een revisie wordt het ook bewaard.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Een aansluitpunt dat als bron of doel is ingesteld, is dat uiteinde van elk van zijn verbindingen, wat de projectoptie ook zegt
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Een aansluitpunt dat als bron of doel is ingesteld wint; Bron en doel verwisselen op een draad keert één verbinding om.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
@@ -165,6 +162,7 @@ Add task area	Taakgebied toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
 Add the missing ones	Ontbrekende toevoegen
 Add to device	Aan apparaat toevoegen
+Add to the device's parts	Toevoegen aan de artikelen van het apparaat
 Add to the pre-planning	Aan de voorplanning toevoegen
 Add user	Gebruiker toevoegen
 Add view	Aanzicht toevoegen
@@ -203,6 +201,7 @@ Align	Uitlijnen
 Aligned	Uitgelijnd
 Alignment	Uitlijning
 All	Alle
+All bodies	Alle lichamen
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
 All devices are numbered already.	Alle apparaten zijn al genummerd.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle apparaten tussen deze hoogten (11.2.1); 0 … 0 schakelt de controle uit
@@ -224,7 +223,7 @@ Allow	Toestaan
 Allow in this chat	Toestaan in deze chat
 Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
-Also copy revisions, baselines and review records	Ook revisies, baselines en reviewgegevens kopiëren
+Also copy revisions, checkpoints and review records	Ook revisies, controlepunten en reviewgegevens kopiëren
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
@@ -270,6 +269,7 @@ Arrow at the end	Pijl aan het eind
 Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
+As in the project	Zoals in het project
 As set all year	Zoals het hele jaar ingesteld
 As set for the device	Zoals ingesteld voor het apparaat
 As set for the project	Zoals ingesteld voor het project
@@ -301,7 +301,6 @@ At the origin	In de oorsprong
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Op het voedingspunt: Ik3 max {} kA, Ik1 min {} kA
 At the top level	Op het hoogste niveau
 Attach an enclosure here	Hier een behuizing aanbouwen
-Author	Auteur
 Auto-connect	Automatisch verbinden
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatisch verbinden vond geen vrij aansluitpunt tegenover zijn armen: teken de ontbrekende draden ernaartoe, of plaats het in lijn met vrije aansluitpunten
 Auto-connect selection	Selectie automatisch verbinden
@@ -325,10 +324,6 @@ Ballast	Ballast
 Ballast per module	Ballast per module
 Base point: page origin	Basispunt: oorsprong van de pagina
 Base point: {} / {} mm	Basispunt: {} / {} mm
-Baseline {}	Baseline {}
-Baseline {} created	Baseline {} gemaakt
-Baseline {} {}	Baseline {} {}
-Baselines ({})	Baselines ({})
 Basement	Kelder
 Bayed	Gekoppeld
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Gekoppeld aan de naastgelegen behuizing: geen zijwand, in plaats daarvan een koppelset
@@ -371,6 +366,7 @@ Building {} at x {} m, z {} m	Gebouw {} op x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Gebouw {} op x {} m, z {} m, {}° gedraaid
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebouw {} op x {} m, z {} m, {}° gedraaid: het staat buiten de perceelgrens
 Built-in frames cannot be changed; copy one to adapt it.	Ingebouwde kaders kunnen niet worden gewijzigd; kopieer er een om het aan te passen.
+Built-in style	Ingebouwde stijl
 Built-in title blocks are read only – use “Copy as new” to make your own.	Ingebouwde titelblokken zijn alleen-lezen – gebruik ‘Als nieuw kopiëren’ om je eigen titelblok te maken.
 Bundle Ø	Bundel-Ø
 Bus	Bus
@@ -432,7 +428,6 @@ Changes the page order; the name stays	Wijzigt de paginavolgorde; de naam blijft
 Changes the tag of all functions of this device	Wijzigt de aanduiding van alle functies van dit apparaat
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat met een AI-model naar keuze dat het project leest en met uw toestemming wijzigt
 Chats	Chats
-Check	Controle
 Check ({} errors)	Controle ({} fouten)
 Check again	Opnieuw controleren
 Check all	Alles aanvinken
@@ -462,15 +457,16 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
-Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a model of the service	Kies een model van de dienst
+Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
 Choose pages	Pagina's kiezen
 Choose the building.	Kies het gebouw.
+Choose the symbol to draw instead	Kies het symbool dat in plaats daarvan wordt getekend
 Chooses the pages whose structure starts with this	Kiest de pagina's waarvan de structuur hiermee begint
 Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
@@ -550,6 +546,7 @@ Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grof
 Code step	Codestap
 Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
@@ -584,9 +581,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Opmerkingen en markeringen
 Company library	Bedrijfsbibliotheek
 Compare	Vergelijken
-Compare and baselines	Vergelijken en baselines
+Compare and checkpoints	Vergelijken en controlepunten
 Compare with	Vergelijken met
-Compare with a baseline, a revision or another project file and take differences over	Vergelijken met een baseline, een revisie of een ander projectbestand en verschillen overnemen
+Compare with a revision, a checkpoint or another project file and take differences over	Vergelijken met een revisie, een controlepunt of een ander projectbestand en verschillen overnemen
 Compartments: {}	Compartimenten: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Volledige aanduiding: {}\nAspecten die hier ontbreken, worden overgenomen van de pagina (=functie +locatie) of van het structuurkader waarin het symbool ligt.
 Concrete base	Betonvoet
@@ -614,7 +611,6 @@ Connectors	Connectoren
 Connects free connection points of the selected symbols with facing ones	Verbindt vrije aansluitpunten van de geselecteerde symbolen met tegenover elkaar liggende
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
-Contact image	Contactspiegel
 Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
 Contact image placed by hand	Contactspiegel handmatig geplaatst
 Contacts with connection points	Contacten met aansluitpunten
@@ -626,6 +622,7 @@ Control points: {}	Steunpunten: {}
 Cooling estimate (IEC 60890)	Koelingsschatting (IEC 60890)
 Coordinate reference system	Coördinatenreferentiesysteem
 Coordinates	Coördinaten
+Coordinates from the base point of the page	Coördinaten vanaf het basispunt van de pagina
 Coordinates in grid units	Coördinaten in rastereenheden
 Copied project folder	Gekopieerde projectmap
 Copied the project to {}	Project gekopieerd naar {}
@@ -655,6 +652,7 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
 Counted as 0 kg, no part: {}	Geteld als 0 kg, zonder onderdeel: {}
@@ -668,7 +666,6 @@ Create a building with rooms in the layout first.	Maak eerst een gebouw met ruim
 Create an enclosure in the panel layout first.	Maak eerst een behuizing in de kastlay-out.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Maak een behuizing of een ruimte (Montageruimte › Nieuwe behuizing, Nieuwe ruimte) om met de montage-indeling te beginnen.
 Create and open	Aanmaken en openen
-Create baseline	Baseline maken
 Create bus cables	Buskabels maken
 Create draft	Concept maken
 Create revision	Revisie maken
@@ -785,7 +782,6 @@ Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
 Destination: each end shows the connection point at the other end	Bestemming: elk uiteinde toont het aansluitpunt aan het andere uiteinde
-Device box	Apparaatbox
 Device description (GSDML, ESI)	Apparaatbeschrijving (GSDML, ESI)
 Device descriptions	Apparaatbeschrijvingen
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Apparaatbeschrijvingen van PROFINET-apparaten (GSDML) en EtherCAT-apparaten (ESI)
@@ -983,7 +979,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behui
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
 End	Einde
+End angle	Eindhoek
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Eindsteunen en afdekplaten uit de technische gegevens van de klemartikelen (End bracket, End plate)
+End of the arc	Einde van de boog
+End point	Eindpunt
 Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in: andere gebruikers zien deze bij je vergrendelingen.
 Enter coordinates	Coördinaten invoeren
 Enter coordinates…	Coördinaten invoeren…
@@ -1010,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwiss
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
 Explain this message of the project check on page {} and how to fix it: {}	Leg deze melding van de projectcontrole op pagina {} uit en hoe ze te verhelpen is: {}
-Export	Exporteren
 Export AutomationML…	AutomationML exporteren…
 Export CSV	CSV exporteren
 Export CSV…	CSV exporteren…
@@ -1050,7 +1048,6 @@ Favorite	Favoriet
 Favorites (JSON)	Favorieten (JSON)
 Field	Veld
 Field (name, description, company, creator, date, revision) or project property	Veld (name, description, company, creator, date, revision) of projecteigenschap
-Field cables	Veldkabels
 Field length	Veldlengte
 Field of luminaires	Armaturenveld
 Field widths and rows of meter and distribution cabinets	Veldbreedtes en rijen van meter- en verdeelkasten
@@ -1065,7 +1062,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen
 Fill	Vullen
 Filled	Gevuld
 Filled arrow	Gevulde pijl
-Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -1075,6 +1071,7 @@ Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Zoekt de Vault-items van de projectartikelen op itemnummer of de eigenschap Part Number en toont de wijzigingen van item-ID, revisie en levenscyclusstatus ter beoordeling
 Find…	Zoeken…
+Fine	Fijn
 Finish a wire, polyline, polygon or wall	Een draad, polylijn, veelhoek of wand afronden
 Finish or cancel the drawing, then back to selecting	Tekenen afronden of annuleren, daarna terug naar selecteren
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Voltooide wijzigingen van een project dat van de projectserver is geopend, worden daar vanzelf opgeslagen; lopende invoer wordt opgeslagen zodra die is voltooid. Vergrendelingen blijven behouden. Opslaan (Ctrl+S) slaat nog steeds direct op.
@@ -1158,7 +1155,6 @@ Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
 Gather windows	Vensters verzamelen
-Generate	Genereren
 Generate all	Alles genereren
 Generate pages	Pagina's genereren
 Generate pages from page macros by options and rules	Pagina's genereren uit paginamacro's op basis van opties en regels
@@ -1300,6 +1296,7 @@ Import favorites…	Favorieten importeren…
 Import into the parts database	Importeren in de artikeldatabase
 Import library…	Bibliotheek importeren…
 Import macros…	Macro's importeren…
+Import of 3D data	Import van 3D-gegevens
 Import page templates…	Paginasjablonen importeren…
 Import parts (CSV / JSON)…	Artikelen importeren (CSV / JSON)…
 Import parts…	Artikelen importeren…
@@ -1354,6 +1351,7 @@ Insert page	Pagina invoegen
 Insert placeholder…	Tijdelijke aanduiding invoegen…
 Insert with	Invoegen met
 Inserted {}	Ingevoegd {}
+Inserts a point in the middle of the segment	Voegt een punt in het midden van het segment in
 Inside temperature	Binnentemperatuur
 Inside without cooling	Binnen zonder koeling
 Install OpenECraft {}	OpenECraft {} installeren
@@ -1407,6 +1405,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vor
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep the luminaires on the ceiling	De armaturen op het plafond houden
+Keep the values	De waarden behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
@@ -1428,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	KiCad-printpl
 KiCad import failed: {}	KiCad importeren mislukt: {}
 KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
-Label	Label
 Label (grey)	Label (grijs)
 Label field	Labelveld
 Labeling scheme	Markeringsschema
@@ -1437,6 +1435,7 @@ Large dot	Grote punt
 Larger texts and buttons for a touch screen at the workbench	Grotere teksten en knoppen voor een aanraakscherm aan de werkbank
 Largest	Grootste
 Largest mesh	Grootste maas
+Last released revision	Laatst vrijgegeven revisie
 Last save confirmed by the project server: {}	Laatste door de projectserver bevestigde opslag: {}
 Last {} s	Laatste {} s
 Later in the order of the pages	Later in de volgorde van de pagina's
@@ -1482,6 +1481,7 @@ Level {} added to building {}; new rooms go onto it	Verdieping {} toegevoegd aan
 Level {} of building {}	Verdieping {} van gebouw {}
 Levels	Verdiepingen
 Library	Bibliotheek
+Library files changed by another program were applied ({}): {}	Door een ander programma gewijzigde bibliotheekbestanden zijn toegepast ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Verlichtingsberekening: de ruimtes van een niveau met hun armaturen en de berekende verlichtingssterkte als kaart
 Lighting data	Verlichtingsgegevens
 Lighting results	Verlichtingsresultaten
@@ -1530,7 +1530,6 @@ Logo on the cover page	Logo op het voorblad
 Longer values are drawn smaller (0 = no limit)	Langere waarden worden kleiner getekend (0 = geen limiet)
 Looking for updates…	Zoeken naar updates…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft; Instellingen › Updates bepaalt of die op de achtergrond wordt geïnstalleerd
-Loop	Lus
 Lower edge	Onderrand
 Lowered	Neergelaten
 Lowest fault current	Laagste foutstroom
@@ -1571,6 +1570,7 @@ Marker material	Markeringsmateriaal
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
 Marks of wires that no longer exist	Markeringen van draden die niet meer bestaan
+Marks since	Markeringen sinds
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markeert het gebruikte venster als hoofdwerkvenster, waar de pagina's die u opent terechtkomen; is een venster met panelen gemarkeerd, dan zet Pagina in nieuw venster de pagina daar ook
 Markup	Markering
 Markup on this page	Markeringen op deze pagina
@@ -1588,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Maatregelen tegen uit
 Median illuminance outside	Mediaan van de verlichtingssterkte buiten
 Merge a symbol library file	Een symboolbibliotheekbestand samenvoegen
 Merged with the parts already known: {}	Samengevoegd met al bekende artikelen: {}
-Message	Bericht
-Messages	Meldingen
 Messages ({})	Meldingen ({})
 Messages of this session	Meldingen van deze sessie
 Middle	Midden
@@ -1674,6 +1672,8 @@ Name the inspector in the report data first.	Vul eerst de inspecteur in bij de r
 Name, parameters, formulas and page conditions of the project as a template	Naam, parameters, formules en paginavoorwaarden van het project als sjabloon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Naam; gegevenstype; logisch adres; commentaar – voor PLC-programmeertools
 Named copy of this form, for report blocks	Benoemde kopie van dit formulier, voor rapportblokken
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (kenletters), n (teller), page, column en row (waar het apparaat geplaatst wordt), verbonden met &; pad_digits(page, 2) schrijft pagina 9 als 09. Zonder n krijgt een tweede apparaat op dezelfde plek .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (kenletters), n (teller), page, column en row (waar de hoofdfunctie staat), verbonden met &
 Navigators	Navigators
 Neutral exchange file…	Neutraal uitwisselingsbestand…
 New	Nieuw
@@ -1759,6 +1759,7 @@ No cable passage to {}: wires to it are not routed	Geen kabeldoorvoer naar {}: d
 No cables defined.	Geen kabels gedefinieerd.
 No cables yet. Draw a cable definition across wires or add a cable.	Nog geen kabels. Teken een kabeldefinitie over draden of voeg een kabel toe.
 No change requests yet.	Nog geen wijzigingsverzoeken.
+No changes since revision {}.	Geen wijzigingen sinds revisie {}.
 No changes since the last revision.	Geen wijzigingen sinds de laatste revisie.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
@@ -1811,6 +1812,7 @@ No single-line symbols and no power devices in the schematic.	Geen eenlijnige sy
 No stations: add one or use the automatic configuration.	Geen stations: voeg er een toe of gebruik de automatische configuratie.
 No string yet: the modules are not connected.	Nog geen string: de modules zijn niet aangesloten.
 No subprojects were taken out of this project.	Uit dit project zijn geen deelprojecten afgesplitst.
+No symbol found	Geen symbool gevonden
 No terminal strips: place terminals in a schematic first.	Geen klemmenstroken: plaats eerst klemmen in een schema.
 No user symbols yet. Create one or copy a built-in symbol.	Nog geen gebruikerssymbolen. Maak er een of kopieer een ingebouwd symbool.
 No voltage: no source reaches this wire	Geen spanning: geen bron bereikt deze draad
@@ -1820,6 +1822,7 @@ None – editing a page or the project data locks it.	Geen – als je een pagina
 None: it stays dark	Geen: het blijft donker
 None: no daylight comes into the room	Geen: er komt geen daglicht in de ruimte
 None: the room is calculated empty	Geen: de ruimte wordt leeg berekend
+Normal	Normaal
 Not a page template file: {}	Geen paginasjabloonbestand: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Geen punt: typ x y, @dx dy, @lengte<hoek of !x y
 Not a symbol library: {}	Geen symboolbibliotheek: {}
@@ -1858,7 +1861,6 @@ Number within the section if the target is in the same section	Nummer binnen de 
 Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
-Object	Object
 Observer	Waarnemer
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
@@ -1889,6 +1891,7 @@ Only messages of the current page	Alleen meldingen van de huidige pagina
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
+Only the largest body	Alleen het grootste lichaam
 Only when filled	Alleen indien ingevuld
 Only while the messages are of an earlier state and the project as it is now is analysed	Alleen zolang de meldingen van een eerdere staat zijn en het project zoals het nu is geanalyseerd is
 Open a specific project	Een bepaald project openen
@@ -1954,7 +1957,7 @@ Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
 Opens the downloaded disk image: drag OpenECraft into Applications	Opent de gedownloade schijfkopie: sleep OpenECraft naar Apps
 Opens the page of the release	Opent de pagina van de versie
-Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
+Opens the print dialog of the system with the pages; in the browser, the browser's	Opent het afdrukdialoogvenster van het systeem met de pagina's; in de browser dat van de browser
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
 Open…	Openen…
 Operate	Bedienen
@@ -1979,7 +1982,6 @@ Outer walls	Buitenwanden
 Outgoing point	Uitgaand punt
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
-Outline	Contour
 Outlines	Contouren
 Output bytes	Uitgangsbytes
 Output failed: {}	Uitvoer mislukt: {}
@@ -2091,6 +2093,7 @@ Picture of	Afbeelding van
 Pie of a circle: centre, start point and end point	Cirkelsector: middelpunt, beginpunt en eindpunt
 Pin to the top of the list	Bovenaan de lijst vastmaken
 Pin-out	Pinbezetting
+Pinned at the project's revision	Vastgezet op de revisie van het project
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
 Pipe run {} mm – double-click or Enter to finish	Leidingtracé {} mm – dubbelklik of druk op Enter om te voltooien
@@ -2123,7 +2126,6 @@ Placed: not connected to the mains, so not into the schematic	Geplaatst: niet op
 Placeholders	Tijdelijke aanduidingen
 Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders worden ingevuld, bijv. een link met {project} en {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Tijdelijke aanduidingen: {letter} kenletter, {n} teller, {page} pagina, {column} / {row} positie van de hoofdfunctie
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Plaatsingsschema's
@@ -2149,6 +2151,8 @@ Plugin commands	Pluginopdrachten
 Plugin panes	Pluginpanelen
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins voegen opdrachten, controles, rapporten en exports toe. Externe plugins worden geladen uit de mappen in de omgevingsvariabele {} (één submap met een plugin.json per plugin).
 Plus and minus leads from the modules to the inverter	Plus- en minkabel van de modules naar de omvormer
+Point	Punt
+Point {}	Punt {}
 Points	Punten
 Points of the centre line	Punten van de hartlijn
 Polygon	Veelhoek
@@ -2192,7 +2196,6 @@ Print all pages…	Alle pagina's afdrukken…
 Print current page…	Huidige pagina afdrukken…
 Printed	Afgedrukt
 Printing and export	Afdrukken en exporteren
-Printing failed: {}	Afdrukken mislukt: {}
 Priority	Prioriteit
 Production	Productie
 Production wire list and bill of materials	Productiedraadlijst en stuklijst
@@ -2247,6 +2250,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Zet de pagina terug in het hoofdvenster
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Zet het kleinste regelmatige veld van dit armatuur dat de vereiste verlichtingssterkte haalt op het plafond van de ruimte
+Quick fix: one undo step	Snelle correctie: één ongedaan-maakstap
 Quick guide	Snelgids
 Quit	Afsluiten
 R/X of the supply	R/X van de voeding
@@ -2292,7 +2296,6 @@ Region	Gebied
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
 Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat
-Release	Vrijgeven
 Release all	Alles vrijgeven
 Release page	Pagina van de versie
 Release route	Route vrijgeven
@@ -2302,7 +2305,7 @@ Released on {}	Uitgebracht op {}
 Released page – read only	Vrijgegeven pagina – alleen-lezen
 Released pages in it keep their names	Vrijgegeven pagina's erin behouden hun naam
 Released pages keep their name.	Vrijgegeven pagina's behouden hun naam.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Vrijgegeven revisies, baselines, opmerkingen, markeringen, goedkeuringen en wijzigingsverzoeken van het origineel. Zonder deze begint de kopie als een nieuw project.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Vrijgegeven revisies, controlepunten, opmerkingen, markeringen, goedkeuringen en wijzigingsverzoeken van het origineel. Zonder deze begint de kopie als een nieuw project.
 Releases all locks; the project stays open as a local copy	Geeft alle vergrendelingen vrij; het project blijft geopend als lokale kopie
 Releasing…	Vrijgeven…
 Reload from…	Opnieuw laden uit…
@@ -2338,6 +2341,7 @@ Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
+Removes the point	Verwijdert het punt
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -2357,8 +2361,10 @@ Reopen last project	Laatste project opnieuw openen
 Repair {} findings	{} bevindingen herstellen
 Replace	Vervangen
 Replace all	Alles vervangen
+Replace part…	Artikel vervangen…
 Replace text	Tekst vervangen
 Replace with	Vervangen door
+Replace {}	{} vervangen
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Vervangen door de versie op de projectserver: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Replaced when the configurator generates again; switch off to keep the page	Wordt vervangen wanneer de configurator opnieuw genereert; schakel uit om de pagina te behouden
 Replaced while you held no lock	Vervangen terwijl je geen vergrendeling had
@@ -2409,6 +2415,7 @@ Review	Review
 Review ({})	Review ({})
 Revision marks	Revisiemarkeringen
 Revision overview	Revisieoverzicht
+Revision style	Revisiestijl
 Revision {} approved by {}	Revisie {} goedgekeurd door {}
 Revision {} created	Revisie {} gemaakt
 Revision {} rejected by {}	Revisie {} afgewezen door {}
@@ -2530,7 +2537,7 @@ Saves the layers with their settings as a settings scheme for other projects	Sla
 Saves the pages in the simulated state, the timing diagram or the recorded values	Slaat de pagina's in de gesimuleerde toestand, het tijddiagram of de geregistreerde waarden op
 Saves the placed properties as a placement scheme of the project	Slaat de geplaatste eigenschappen op als plaatsingsschema van het project
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Slaat het project zonder revisies, basisversies, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Slaat het project zonder revisies, baselines, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten, in de sjablonenmap naast de meegeleverde
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Slaat het project zonder revisies, controlepunten, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten, in de sjablonenmap naast de meegeleverde
 Saves the project's own properties, function definitions and schemes for other projects	Slaat de eigen eigenschappen, functiedefinities en schema's van het project op voor andere projecten
 Saves the workspace, the arrangement of the panels and the open windows	Slaat de werkruimte, de indeling van de deelvensters en de geopende vensters op
 Saves your version of the whole project as a project file	Slaat jouw versie van het hele project op als projectbestand
@@ -2539,6 +2546,8 @@ Saving the project access…	Projecttoegang opslaan…
 Saving the properties of {}…	Eigenschappen van {} opslaan…
 Saving to the project server…	Opslaan op de projectserver…
 Scale 1 :	Schaal 1 :
+Scale and round to 0.1 mm	Schalen en afronden op 0,1 mm
+Scale to keep the printed height	Schalen om de afgedrukte hoogte te behouden
 Schematic crosshair	Kruisdraad van het schema
 Scheme	Schema
 Scheme name	Naam van het schema
@@ -2571,6 +2580,7 @@ Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengew
 Sector	Sector
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
+Segment table	Segmenttabel
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
@@ -2581,6 +2591,7 @@ Select a file to import it	Selecteer een bestand om het te importeren
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecteer een functiedefinitie. Projectdefinities (vet) kunnen worden gewijzigd en worden in eigenschappenbibliotheken opgeslagen.
 Select a macro.	Selecteer een macro.
 Select a part. Double click adds it to the device.	Selecteer een artikel. Dubbelklikken voegt het toe aan het apparaat.
+Select a part. Double click puts it in place of {}.	Selecteer een artikel. Dubbelklikken zet het in de plaats van {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecteer een plaatsingsschema. Een schema plaatst eigenschappen naast symbolen; symbolen die het gebruiken, worden bijgewerkt wanneer het wijzigt.
 Select a project in the list	Selecteer een project in de lijst
 Select a report block.	Selecteer een rapportblok.
@@ -2776,9 +2787,12 @@ Standoff height	Afstandshoogte
 Star a command in Plugin commands to pin it here	Markeer een opdracht met de ster in Pluginopdrachten om hem hier vast te zetten
 Star: the first point refers to all, the others to it	Ster: het eerste punt verwijst naar alle, de andere naar dit punt
 Start again when the page structure changes	Opnieuw beginnen wanneer de paginastructuur verandert
+Start angle	Beginhoek
 Start at	Beginnen bij
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Begin van een verplaatsing: Verbindingen behouden omgekeerd
+Start of the arc	Begin van de boog
+Start point	Beginpunt
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Start de simulatie van het project in rust, nogmaals beëindigt deze; zolang de simulatie loopt, kunnen de pagina's niet worden bewerkt
 Station	Station
 Stations and racks	Stations en racks
@@ -2843,7 +2857,7 @@ Switches the options with a condition by the configurator options	Schakelt de op
 Switches to this workspace with its panes at their default places	Schakelt naar deze werkruimte met de deelvensters op hun standaardplaats
 Switches, push buttons and room thermostats	Schakelaars, drukknoppen en ruimtethermostaten
 Symbol editor	Symbooleditor
-Symbol library (JSON, EMA, EDZ, KiCad)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Symbooltabel importeren mislukt: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbolen en draden op deze pagina worden getekend maar niet geëvalueerd (geen apparaten, verbindingen of rapporten).
 Symbols placed next get this device tag (contacts are numbered on)	Symbolen die hierna worden geplaatst, krijgen deze apparaataanduiding (contacten worden doorgenummerd)
@@ -2916,13 +2930,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows) of alleen voor deze sessie; nooit in de instellingen of het project.
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
-The baselines changed meanwhile	De baselines zijn intussen gewijzigd
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
+The checkpoints changed meanwhile	De controlepunten zijn intussen gewijzigd
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
 The column holds device tags	De kolom bevat apparaataanduidingen
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	De opdrachten van alle plugins per plugin, met zoeken; de ster zet een opdracht vast op het tabblad Plugins
@@ -3042,6 +3056,7 @@ The plugin Properties is switched off	De plugin Eigenschappen is uitgeschakeld
 The plugin of integration is switched off	De plugin van de integratie is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of properties is switched off	De plugin van de eigenschappen is uitgeschakeld
+The plugin of the quick fix is switched off	De plug-in van de snelle correctie is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The plugin of this command is switched off	De plugin van deze opdracht is uitgeschakeld
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
@@ -3065,6 +3080,7 @@ The project has no reference drawings	Het project heeft geen referentietekeninge
 The project has no rooms	Het project heeft geen ruimtes
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Het project wordt op de achtergrond geanalyseerd en gecontroleerd; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, blijven de weergaven die de analyse nodig hebben leeg tot die klaar is.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Het project wordt gecontroleerd in een worker naast de pagina; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, zijn meldingen die naar een plaats wijzen verborgen tot het project opnieuw is gecontroleerd.
+The project keeps its revision of this item: unpin it to take the source's	Het project houdt zijn revisie van dit element: maak het los om die van de bron over te nemen
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Het project van de laatste sessie kon niet uit het bestandssysteem van de browser worden gelezen. Het blijft daar en verschijnt weer bij de volgende start die het kan lezen; download wat u tot dan tekent.
 The project of the last session is now kept in the browser's file system.	Het project van de laatste sessie wordt nu bewaard in het bestandssysteem van de browser.
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
@@ -3157,6 +3173,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Deze pagina in de gesimuleerde toestand (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Deze projectmap lijkt een kopie van {}. Een nieuwe project-ID geven?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dit project is gemaakt voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden nu ongeveer 11 % groter afgedrukt. Wat gebeurt er met de tekstgrootten?
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
 This value is set by hand	Deze waarde is handmatig ingesteld
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dit venster toont deelvensters van meerdere projecten: zet het project neer op het hoofdvenster of op het venster van een project
@@ -3238,7 +3255,6 @@ Upgrade	Converteren
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} converteren van bestandsformaat {} naar {}? Opslaan overschrijft het origineel: er wordt geen back-up bewaard.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} converteren van bestandsformaat {} naar {}? Het origineel wordt bewaard als {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	{} converteren van bestandsformaat {} naar {}? Het origineel blijft ongewijzigd.
-Upload	Uploaden
 Upload database ({})	Database uploaden ({})
 Upload selected part	Geselecteerd artikel uploaden
 Upload the current project as a new shared project:	Het huidige project uploaden als nieuw gedeeld project:
@@ -3407,7 +3423,9 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Schrijft de opgeslagen werkruimten naar een bestand voor een andere computer
 Writing the cache of the project folder	Cache van de projectmap wordt geschreven
 Writing…	Schrijven…
+X axis	X-as
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-as
 YYYY-MM-DD	JJJJ-MM-DD
 Year	Jaar
 Year of weather of {} read	Weerjaar van {} gelezen
@@ -3419,6 +3437,7 @@ Your unsaved changes of it are taken back	Je niet-opgeslagen wijzigingen daaraan
 Your version of {}	Jouw versie van {}
 Your version taken over: {}. Save to store it on the project server.	Jouw versie overgenomen: {}. Sla op om hem op de projectserver te bewaren.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Jouw versies van wijzigingen die door de versie op de projectserver zijn vervangen. Ze blijven hier tot je ze verwijdert.
+Z axis	Z-as
 Zoom	Zoom
 Zoom in in the 3D view (held)	Inzoomen in de 3D-weergave (ingedrukt houden)
 Zoom out in the 3D view (held)	Uitzoomen in de 3D-weergave (ingedrukt houden)
@@ -3504,6 +3523,7 @@ not translated into {}	niet vertaald in {}
 only here: taking over removes it	alleen hier: overnemen verwijdert het
 only there: taking over adds it	alleen daar: overnemen voegt het toe
 own class	eigen klasse
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) schrijft pagina 9 als 09, pad(n, 3) de teller met drie cijfers.
 part number	artikelnummer
 part {} not found	artikel {} niet gevonden
 per designation (&EFS/1 and &EMA/1)	per aanduiding (&EFS/1 en &EMA/1)
@@ -3710,6 +3730,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} van {} draden
 {} of {} wires assigned to cores of {}	{} van {} draden toegewezen aan aders van {}
 {} of {} wires numbered	{} van {} draden genummerd
+{} on generated pages were left as they are	{} op gegenereerde pagina's zijn ongewijzigd gelaten
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld

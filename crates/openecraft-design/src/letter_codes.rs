@@ -16,64 +16,66 @@ use crate::structure::{letters_of, Dt};
 use crate::symbols::{Category, ContactKind, Func, SymbolDef};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, Mutex, OnceLock};
 
 pub use crate::model::structure::LetterScheme;
 
-/// An object class: key, title, its codes in the four built-in schemes (IEC 81346-2:2009
-/// one letter, two letters, IEC 81346-2:2019, DIN 40719-2); further accepted codes after `|`.
-type Row = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str);
+/// An object class: key, title, its codes in the seven built-in schemes (IEC 81346-2:2009
+/// one letter, two letters, IEC 81346-2:2019, DIN 40719-2, GB/T 7159, GOST 2.710, JIS C 0401);
+/// further accepted codes after `|`.
+type Row = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str);
 
 pub static CLASSES: &[Row] = &[
-    ("relay", tr_const!("Relay, time relay, counter"), "K", "KF", "KF", "K"),
-    ("contactor", tr_const!("Contactor"), "Q", "QA", "QA", "K"),
-    ("circuit_breaker", tr_const!("Circuit breaker"), "Q|F", "QA|FC", "QA|FC", "Q|F"),
-    ("miniature_circuit_breaker", tr_const!("Miniature circuit breaker"), "F|Q", "FC|QA", "FC|QA", "F|Q"),
-    ("motor_protection", tr_const!("Motor protection switch"), "Q|F", "QA|FC", "QA|FC", "Q|F"),
-    ("overload_relay", tr_const!("Overload relay"), "F", "FC", "FC", "F"),
-    ("fuse", tr_const!("Fuse"), "F", "FC", "FC", "F"),
-    ("residual_current_device", tr_const!("Residual current device"), "F", "FB", "FB", "F"),
-    ("surge_protection", tr_const!("Surge protective device"), "F|R", "FA|RA", "FA|RA", "F|R"),
-    ("disconnector", tr_const!("Disconnector, main switch"), "Q", "QB", "QB", "Q"),
-    ("soft_starter", tr_const!("Soft starter"), "Q|T", "QA|TA", "QA|TA", "Q|U|A"),
-    ("semiconductor_switch", tr_const!("Thyristor, triac, transistor"), "Q|K", "QA|KF", "QA|KF", "V"),
-    ("diode", tr_const!("Diode"), "R|F", "RA|FA", "RA|FA", "V"),
-    ("optocoupler", tr_const!("Optocoupler"), "K|T", "KF|TF", "KF|TF", "V|U"),
-    ("manual_switch", tr_const!("Push button, switch"), "S", "SF", "SJ|SF|SG|SH|SK", "S"),
-    ("position_switch", tr_const!("Position switch, proximity sensor"), "B", "BG", "BG", "S|B"),
-    ("temperature_sensor", tr_const!("Temperature sensor"), "B", "BT", "BT", "B|S"),
-    ("pressure_sensor", tr_const!("Pressure sensor"), "B", "BP", "BP", "B|S"),
-    ("level_sensor", tr_const!("Level sensor"), "B", "BL", "BL", "B|S"),
-    ("flow_sensor", tr_const!("Flow sensor"), "B", "BF", "BF", "B|S"),
-    ("sensor", tr_const!("Sensor, measuring transducer"), "B", "B", "B", "B"),
-    ("smoke_detector", tr_const!("Smoke detector"), "B", "BF|BQ|BR", "BQ|BR", "B"),
-    ("signal_lamp", tr_const!("Signal lamp"), "P", "PF", "PF", "H"),
-    ("acoustic_signal", tr_const!("Horn, buzzer, bell"), "P", "PJ", "PJ", "H"),
-    ("meter", tr_const!("Meter"), "P", "PG", "PG", "P"),
-    ("motor", tr_const!("Motor"), "M", "MA", "MA", "M"),
-    ("linear_motor", tr_const!("Linear motor"), "M", "MA", "MB", "M"),
-    ("fan", tr_const!("Fan"), "G|M", "GQ|MA", "GQ|MA", "M"),
-    ("solenoid", tr_const!("Solenoid"), "M", "MB", "MB", "Y"),
-    ("brake", tr_const!("Brake"), "Q|R", "QL|RL", "RL|QL", "Y"),
-    ("clutch", tr_const!("Clutch"), "Q", "Q", "XP|Q", "Y"),
-    ("valve", tr_const!("Valve, solenoid valve"), "Q", "QM", "QM", "Y"),
-    ("transformer", tr_const!("Transformer"), "T", "TA", "TA", "T"),
-    ("current_transformer", tr_const!("Current transformer"), "T|B", "TA|BE", "BC|TA", "T"),
-    ("power_supply", tr_const!("Power supply unit"), "T|G", "TB|TA", "TC|TB", "G|T"),
-    ("converter", tr_const!("Inverter, DC/DC converter, charge controller"), "T", "TB|TA", "TB|TA", "U|T"),
-    ("frequency_converter", tr_const!("Frequency converter"), "T", "TA|TB", "TA|TB", "U|T"),
-    ("rectifier", tr_const!("Rectifier"), "T", "TB", "TB", "V|T"),
-    ("battery", tr_const!("Battery"), "G|C", "GB|CC", "GB|CC", "G"),
-    ("pv_generator", tr_const!("PV generator"), "G", "GC", "GC", "G"),
-    ("capacitor", tr_const!("Capacitor"), "C", "CA", "CA", "C"),
-    ("inductor", tr_const!("Inductor, choke"), "R|C", "RA|CB", "RA|CB", "L"),
-    ("resistor", tr_const!("Resistor"), "R", "RA", "RA", "R"),
-    ("heater", tr_const!("Heater"), "E", "EB", "EB", "E"),
-    ("luminaire", tr_const!("Luminaire"), "E", "EA", "EA", "E"),
-    ("terminal", tr_const!("Terminal strip"), "X", "XD", "XD", "X"),
-    ("plug", tr_const!("Plug, socket outlet"), "X", "XD", "XD", "X"),
-    ("signal_outlet", tr_const!("Data or antenna outlet"), "X", "XF|XG", "XG|XF", "X"),
-    ("plc", tr_const!("PLC"), "K|A", "KF|A", "KE|KF|A", "A|K"),
-    ("cable", tr_const!("Cable"), "W", "WD|WG", "WD|WG", "W"),
+    ("relay", tr_const!("Relay, time relay, counter"), "K", "KF", "KF", "K", "KA|KT", "K|KT", "R|TLR"),
+    ("contactor", tr_const!("Contactor"), "Q", "QA", "QA", "K", "KM", "KM", "MC"),
+    ("circuit_breaker", tr_const!("Circuit breaker"), "Q|F", "QA|FC", "QA|FC", "Q|F", "QF", "QF", "MCCB|CB"),
+    ("miniature_circuit_breaker", tr_const!("Miniature circuit breaker"), "F|Q", "FC|QA", "FC|QA", "F|Q", "QF", "QF", "MCCB|CB"),
+    ("motor_protection", tr_const!("Motor protection switch"), "Q|F", "QA|FC", "QA|FC", "Q|F", "QF|QM", "QF", "MCCB|THR"),
+    ("overload_relay", tr_const!("Overload relay"), "F", "FC", "FC", "F", "FR", "KK", "THR"),
+    ("fuse", tr_const!("Fuse"), "F", "FC", "FC", "F", "FU", "FU", "F"),
+    ("residual_current_device", tr_const!("Residual current device"), "F", "FB", "FB", "F", "QF|QR", "QF", "ELCB"),
+    ("surge_protection", tr_const!("Surge protective device"), "F|R", "FA|RA", "FA|RA", "F|R", "F|FV", "FV|F", "SPD|LA"),
+    ("disconnector", tr_const!("Disconnector, main switch"), "Q", "QB", "QB", "Q", "QS", "QS", "DS"),
+    ("soft_starter", tr_const!("Soft starter"), "Q|T", "QA|TA", "QA|TA", "Q|U|A", "U|QS", "U", "SST|U"),
+    ("semiconductor_switch", tr_const!("Thyristor, triac, transistor"), "Q|K", "QA|KF", "QA|KF", "V", "VT|VS", "VT|VS", "TR|THY"),
+    ("diode", tr_const!("Diode"), "R|F", "RA|FA", "RA|FA", "V", "VD", "VD", "D"),
+    ("optocoupler", tr_const!("Optocoupler"), "K|T", "KF|TF", "KF|TF", "V|U", "U|VO", "U", "PC"),
+    ("manual_switch", tr_const!("Push button, switch"), "S", "SF", "SJ|SF|SG|SH|SK", "S", "SB|SA", "SB|SA", "PBS|COS|S"),
+    ("position_switch", tr_const!("Position switch, proximity sensor"), "B", "BG", "BG", "S|B", "SQ", "SQ", "LS|PRS"),
+    ("temperature_sensor", tr_const!("Temperature sensor"), "B", "BT", "BT", "B|S", "BT|ST", "BK|SK", "THS|TS"),
+    ("pressure_sensor", tr_const!("Pressure sensor"), "B", "BP", "BP", "B|S", "BP|SP", "BP|SP", "PRS|PS"),
+    ("level_sensor", tr_const!("Level sensor"), "B", "BL", "BL", "B|S", "BL|SL", "BL|SL", "FLTS|LS"),
+    ("flow_sensor", tr_const!("Flow sensor"), "B", "BF", "BF", "B|S", "BF|SF", "BF|SF", "FLS"),
+    ("sensor", tr_const!("Sensor, measuring transducer"), "B", "B", "B", "B", "B", "B", "SE|B"),
+    ("smoke_detector", tr_const!("Smoke detector"), "B", "BF|BQ|BR", "BQ|BR", "B", "B", "B", "SD|B"),
+    ("signal_lamp", tr_const!("Signal lamp"), "P", "PF", "PF", "H", "HL", "HL", "PL"),
+    ("acoustic_signal", tr_const!("Horn, buzzer, bell"), "P", "PJ", "PJ", "H", "HA", "HA", "BZ|BL"),
+    ("meter", tr_const!("Meter"), "P", "PG", "PG", "P", "P", "P", "AM|VM|M"),
+    ("motor", tr_const!("Motor"), "M", "MA", "MA", "M", "M", "M", "M|IM"),
+    ("linear_motor", tr_const!("Linear motor"), "M", "MA", "MB", "M", "M", "M", "M"),
+    ("fan", tr_const!("Fan"), "G|M", "GQ|MA", "GQ|MA", "M", "M", "M", "M|F"),
+    ("solenoid", tr_const!("Solenoid"), "M", "MB", "MB", "Y", "YA", "YA", "SOL"),
+    ("brake", tr_const!("Brake"), "Q|R", "QL|RL", "RL|QL", "Y", "YB", "YB", "BR|MB"),
+    ("clutch", tr_const!("Clutch"), "Q", "Q", "XP|Q", "Y", "YC", "YC", "CL"),
+    ("valve", tr_const!("Valve, solenoid valve"), "Q", "QM", "QM", "Y", "YV", "YA", "SV"),
+    ("transformer", tr_const!("Transformer"), "T", "TA", "TA", "T", "TC|T", "T", "T|TR"),
+    ("current_transformer", tr_const!("Current transformer"), "T|B", "TA|BE", "BC|TA", "T", "TA", "TA", "CT"),
+    ("power_supply", tr_const!("Power supply unit"), "T|G", "TB|TA", "TC|TB", "G|T", "G|U", "G|U", "PSU|G"),
+    ("converter", tr_const!("Inverter, DC/DC converter, charge controller"), "T", "TB|TA", "TB|TA", "U|T", "U", "U", "INV|U"),
+    ("frequency_converter", tr_const!("Frequency converter"), "T", "TA|TB", "TA|TB", "U|T", "U", "U", "INV"),
+    ("rectifier", tr_const!("Rectifier"), "T", "TB", "TB", "V|T", "U", "U", "REC"),
+    ("battery", tr_const!("Battery"), "G|C", "GB|CC", "GB|CC", "G", "GB", "GB", "BAT"),
+    ("pv_generator", tr_const!("PV generator"), "G", "GC", "GC", "G", "G", "G", "PV|G"),
+    ("capacitor", tr_const!("Capacitor"), "C", "CA", "CA", "C", "C", "C", "C"),
+    ("inductor", tr_const!("Inductor, choke"), "R|C", "RA|CB", "RA|CB", "L", "L", "L", "L"),
+    ("resistor", tr_const!("Resistor"), "R", "RA", "RA", "R", "R", "R", "R"),
+    ("heater", tr_const!("Heater"), "E", "EB", "EB", "E", "EH", "EK", "H"),
+    ("luminaire", tr_const!("Luminaire"), "E", "EA", "EA", "E", "EL", "EL", "LT|L"),
+    ("terminal", tr_const!("Terminal strip"), "X", "XD", "XD", "X", "XT", "XT", "TB"),
+    ("plug", tr_const!("Plug, socket outlet"), "X", "XD", "XD", "X", "XS|XP", "XS|XP", "CN"),
+    ("signal_outlet", tr_const!("Data or antenna outlet"), "X", "XF|XG", "XG|XF", "X", "XS", "XS", "J|CN"),
+    ("plc", tr_const!("PLC"), "K|A", "KF|A", "KE|KF|A", "A|K", "A", "A", "PLC"),
+    ("cable", tr_const!("Cable"), "W", "WD|WG", "WD|WG", "W", "W", "W", "W"),
 ];
 
 /// The built-in schemes: name, title, description, column of [`CLASSES`], one letter.
@@ -106,71 +108,27 @@ pub static BUILTIN: &[(&str, &str, &str, usize, bool)] = &[
         3,
         true,
     ),
-];
-
-/// The symbols of each class (built-in symbol keys).
-pub static SYMBOLS: &[(&str, &[&str])] = &[
-    ("relay", &["coil", "coil_on", "coil_off", "coil_on_off", "coil_clock", "counter_preset", "counter_pulse", "counter_reset", "nfpa_coil", "nfpa_tr_coil", "relay_grid_protection", "temp_controller"]),
-    ("contactor", &["sl_contactor"]),
-    ("circuit_breaker", &["cb3", "cb4", "nfpa_cb1", "nfpa_cb3", "sl_cb", "coil_motor_operator"]),
-    ("miniature_circuit_breaker", &["cb1", "cb2", "rcbo1n", "rcbo2", "rcbo3n", "rcbo4"]),
-    ("motor_protection", &["mps3", "sl_mps"]),
-    ("overload_relay", &["ol3", "sl_ol", "nfpa_ol"]),
-    ("fuse", &["fuse", "fuse2", "fuse3", "nfpa_fuse", "sl_fuse"]),
-    ("residual_current_device", &["rcd4"]),
-    ("surge_protection", &["spd", "varistor"]),
-    ("disconnector", &["disc3", "nfpa_disc3", "sl_disc", "sl_fuse_switch"]),
-    ("soft_starter", &["softstarter"]),
-    ("semiconductor_switch", &["thyristor", "triac", "nmos", "npn", "pnp"]),
-    ("diode", &["diode", "zener"]),
-    ("optocoupler", &["optocoupler"]),
     (
-        "manual_switch",
-        &[
-            "pb_no", "pb_nc", "estop", "key_no", "sel", "sel_nc", "co_man", "co_inter", "nfpa_pb_no", "nfpa_pb_nc", "nfpa_estop", "nfpa_ss", "nfpa_foot_no", "inst_switch", "inst_switch2",
-            "inst_switch_inter", "inst_switch_series", "inst_switch_blind", "inst_dimmer", "inst_push",
-        ],
+        "gb_7159",
+        tr_const!("GB/T 7159 (China)"),
+        tr_const!("Device letters of the Chinese standard, as the GB symbols carry them: -KA1 relay, -KM1 contactor, -QF1 circuit breaker, -SB1 push button"),
+        4,
+        false,
     ),
-    ("position_switch", &["limit", "limit_nc", "prox", "nfpa_ls_no", "nfpa_ls_nc", "nfpa_prox_no", "photo_tx", "inst_contact", "inst_motion"]),
-    ("temperature_sensor", &["temp_nc", "ptc", "nfpa_ts_no"]),
-    ("pressure_sensor", &["pressure_no", "nfpa_ps_no"]),
-    ("level_sensor", &["level_no", "nfpa_fs_no"]),
-    ("flow_sensor", &["nfpa_flow_no"]),
-    ("sensor", &["transmitter", "photodiode"]),
-    ("smoke_detector", &["inst_smoke"]),
-    ("signal_lamp", &["lamp", "lamp_flash", "lamp_trafo", "led", "nfpa_lamp", "beacon"]),
-    ("acoustic_signal", &["horn", "buzzer", "siren", "nfpa_horn", "inst_bell"]),
-    ("meter", &["ammeter", "voltmeter", "galvanometer", "wattmeter_rec", "watt_var_rec", "kwh3", "kwh3_ct", "sl_meter"]),
     (
-        "motor",
-        &["motor1", "motor1_2", "motor1_aux", "motor1_series", "motor3", "motor3_6", "motor3_series", "motor3_slip", "motor_dc", "motor_dc_shunt", "motor_ec", "nfpa_motor", "sl_motor", "actuator"],
+        "gost_2_710",
+        tr_const!("GOST 2.710 (Russia and the CIS)"),
+        tr_const!("Device letters of the ESKD, as the GOST symbols carry them: -K1 relay, -KM1 contactor, -KK1 thermal relay, -SB1 push button"),
+        5,
+        false,
     ),
-    ("linear_motor", &["motor3_linear"]),
-    ("fan", &["fan1", "fan3", "fan3_6", "inst_fan"]),
-    ("solenoid", &["solenoid", "nfpa_sol"]),
-    ("brake", &["brake"]),
-    ("clutch", &["clutch"]),
-    ("valve", &["valve"]),
-    ("transformer", &["trafo", "trafo1_ct", "trafo1_screen", "trafo1_taps", "trafo1_var", "trafo3_bank", "trafo_3w", "nfpa_xfmr", "sl_trafo"]),
-    ("current_transformer", &["ct"]),
-    ("power_supply", &["psu"]),
-    ("converter", &["psu_bidir", "psu_dcac", "psu_dcdc", "inverter_charger", "hybrid_inverter", "mppt", "sl_inverter"]),
-    ("frequency_converter", &["vfd"]),
-    ("rectifier", &["rect_b", "rect_bridge", "rect_c", "rect_d", "bridge_rect"]),
-    ("battery", &["battery", "sl_battery"]),
-    ("pv_generator", &["pv", "sl_pv"]),
-    ("capacitor", &["cap", "cap_pol"]),
-    ("inductor", &["inductor"]),
-    ("resistor", &["res", "potentiometer", "ldr", "ntc"]),
-    ("heater", &["heater", "heater3", "inst_heater"]),
-    ("luminaire", &["luminaire", "inst_lamp", "inst_downlight", "inst_emergency", "inst_spot", "inst_wall_light", "inst_luminaire"]),
-    ("terminal", &["term", "term_disc", "term_fuse", "term_n", "term_pe", "inst_junction", "inst_connection"]),
     (
-        "plug",
-        &["plug_f", "plug_m", "plug_pair", "socket", "socket3", "inst_socket", "inst_socket2", "inst_socket3", "inst_socket_cee", "inst_socket_ip44", "inst_socket_switched"],
+        "jis_c_0401",
+        tr_const!("JIS C 0401 (Japan)"),
+        tr_const!("Device letters of the Japanese standard, as the JIS symbols carry them: -R1 relay, -MC1 contactor, -MCCB1 circuit breaker, -PBS1 push button"),
+        6,
+        false,
     ),
-    ("signal_outlet", &["inst_data", "inst_aerial"]),
-    ("plc", &["plc_ai", "plc_ao", "plc_in", "plc_out", "plcbox_di8", "plcbox_do8"]),
 ];
 
 /// The classes of parts by their product subgroup or group (the names of the parts
@@ -305,7 +263,7 @@ pub fn builtin() -> Vec<LetterScheme> {
 }
 
 fn builtin_scheme(name: &str, title: &str, description: &str, column: usize, one_letter: bool) -> LetterScheme {
-    let codes = CLASSES.iter().map(|r| (r.0.to_string(), [r.2, r.3, r.4, r.5][column].to_string())).collect();
+    let codes = CLASSES.iter().map(|r| (r.0.to_string(), [r.2, r.3, r.4, r.5, r.6, r.7, r.8][column].to_string())).collect();
     LetterScheme { name: name.into(), title: title.into(), description: description.into(), codes, classes: BTreeMap::new(), one_letter }
 }
 
@@ -402,23 +360,54 @@ pub struct CodeRow {
     pub code: Option<String>,
 }
 
+/// The letters of the symbols `defs` by their class, separated by `|`.
+fn letters_of_classes<'a>(defs: impl Iterator<Item = &'a SymbolDef>) -> BTreeMap<&'static str, String> {
+    let mut letters: BTreeMap<&'static str, Vec<&'static str>> = BTreeMap::new();
+    for d in defs {
+        if let Some(class) = class_of_symbol(d) {
+            let v = letters.entry(class).or_default();
+            if !v.contains(&d.letter) {
+                v.push(d.letter);
+            }
+        }
+    }
+    letters.into_iter().map(|(class, v)| (class, v.join("|"))).collect()
+}
+
+/// The letters of the classes as the project's standards draw them: without a list of standards
+/// those of the first drawings, read once; with one, those of the drawings the list gives, kept
+/// while the list and its pins stay the same (the Structure pane asks every frame), for a few
+/// lists at once (projects in several windows). They read the shipped symbols only, which do
+/// not change while the program runs, so the list is all they depend on.
+pub fn letters_of_standards(prj: &Project) -> Arc<BTreeMap<&'static str, String>> {
+    static PLAIN: OnceLock<Arc<BTreeMap<&'static str, String>>> = OnceLock::new();
+    type Listed = (Vec<String>, BTreeMap<String, String>, Arc<BTreeMap<&'static str, String>>);
+    static LISTED: Mutex<Vec<Listed>> = Mutex::new(Vec::new());
+    const KEPT: usize = 8;
+    let table = prj.symbol_table();
+    let Some(standards) = table.standards.as_deref() else {
+        return PLAIN.get_or_init(|| Arc::new(letters_of_classes(crate::symbols::library().iter()))).clone();
+    };
+    let find = |cache: &[Listed]| cache.iter().find(|(list, pins, _)| *list == standards.list && *pins == standards.pins).map(|(_, _, letters)| letters.clone());
+    if let Some(letters) = find(&LISTED.lock().unwrap_or_else(|e| e.into_inner())) {
+        return letters;
+    }
+    let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| table.get(d.key)).collect();
+    let letters = Arc::new(letters_of_classes(drawn.iter().map(|d| &**d)));
+    let mut cache = LISTED.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(letters) = find(&cache) {
+        return letters;
+    }
+    if cache.len() == KEPT {
+        cache.remove(0);
+    }
+    cache.push((standards.list.clone(), standards.pins.clone(), letters.clone()));
+    letters
+}
+
 /// The classes of the project with the letters of their symbols and their codes.
 pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
-    static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
-    let letters = LETTERS.get_or_init(|| {
-        SYMBOLS
-            .iter()
-            .map(|(class, keys)| {
-                let mut v: Vec<&str> = Vec::new();
-                for d in keys.iter().filter_map(|k| crate::symbols::builtin(k)) {
-                    if !v.contains(&d.letter) {
-                        v.push(d.letter);
-                    }
-                }
-                (*class, v.join("|"))
-            })
-            .collect()
-    });
+    let letters = letters_of_standards(prj);
     let s = scheme(prj);
     classes(prj)
         .into_iter()
@@ -445,17 +434,19 @@ fn national(def: &SymbolDef) -> bool {
     matches!(def.category, Category::Gb | Category::Gost | Category::Jis)
 }
 
-/// The class of a symbol: by its key (the Swiss terminals by the IEC terminals they are
-/// drawn like), otherwise by its function kind; None for symbols of no class (contacts,
-/// graphics, fluid and process components, user symbols).
+/// The class of a symbol: the one its shipped file names (the Swiss terminals that of the IEC
+/// terminals they are drawn like), else that of its function kind ([`class_of_kind`]); None for
+/// symbols of no class (contacts, graphics, fluid and process components, user symbols).
 pub fn class_of_symbol(def: &SymbolDef) -> Option<&'static str> {
     if national(def) || !def.library.is_empty() {
         return None;
     }
     let key = crate::symbols::iec_equivalent(def.key).unwrap_or(def.key);
-    if let Some((class, _)) = SYMBOLS.iter().find(|(_, keys)| keys.contains(&key)) {
-        return Some(class);
-    }
+    crate::symbols::shipped_class(key).or_else(|| class_of_kind(def))
+}
+
+/// The class of a shipped symbol whose file names none, by its function kind and its letter.
+fn class_of_kind(def: &SymbolDef) -> Option<&'static str> {
     let letter = def.letter;
     Some(match crate::parts::kind_of_symbol(def.key)? {
         FnKind::PushbuttonNo | FnKind::PushbuttonNc | FnKind::SwitchNo | FnKind::SwitchNc if letter.starts_with('S') => "manual_switch",
@@ -468,7 +459,7 @@ pub fn class_of_symbol(def: &SymbolDef) -> Option<&'static str> {
         FnKind::SurgeProtection => "surge_protection",
         FnKind::MotorProtection => "motor_protection",
         FnKind::Overload => "overload_relay",
-        FnKind::Disconnector3 => "disconnector",
+        FnKind::Disconnector3 | FnKind::Disconnector4 => "disconnector",
         FnKind::Motor3 | FnKind::Motor1 | FnKind::MotorDc => "motor",
         FnKind::FrequencyConverter => "frequency_converter",
         FnKind::SoftStarter => "soft_starter",
@@ -538,8 +529,8 @@ pub struct Classified {
 }
 
 /// The class set for a device, if any.
-pub fn device_class<'a>(prj: &'a Project, tag: &str) -> Option<&'a str> {
-    prj.devices.get(tag)?.values.get(DEVICE_CLASS).map(|c| c.trim()).filter(|c| !c.is_empty())
+pub fn device_class(prj: &Project, tag: &str) -> Option<String> {
+    prj.device_own(tag, DEVICE_CLASS).map(|c| c.trim().to_string()).filter(|c| !c.is_empty())
 }
 
 /// The classes of the devices of the project, by tag: the class set for the device,
@@ -594,7 +585,7 @@ fn classify(prj: &Project, only: Option<&str>) -> BTreeMap<String, Classified> {
         if let Some(class) = device_class(prj, tag) {
             out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Device });
         } else if !out.contains_key(tag) {
-            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::lookup(prj, None, &r.number).and_then(class_of_part)) {
+            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::project_part(prj, &r.number).and_then(|p| class_of_part(&p))) {
                 out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Part });
             }
         }

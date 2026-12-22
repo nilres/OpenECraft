@@ -1,0 +1,72 @@
+{
+  "id": "40da071700f6ada044e6d764e31fc80d",
+  "name": "PXC.2904600",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.2904600",
+  "item": {
+    "number": "PXC.2904600",
+    "type_number": "QUINT4-PS/1AC/24DC/5",
+    "order_number": "2904600",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Power supply QUINT4-PS/1AC/24DC/5, 1-phase input, 24 V DC / 5 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Power supply",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "5 A",
+    "power": "",
+    "tech_data": "Input: 100 - 240 V AC",
+    "certificates": "",
+    "datasheet": "",
+    "width": 32,
+    "height": 130,
+    "depth": 125,
+    "weight": 0.9,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "L N PE + -",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "L",
+        "pos": [7.5, 117, 122.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "N",
+        "pos": [16, 117, 122.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "PE",
+        "pos": [24.5, 117, 122.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "+",
+        "pos": [9.6, 13, 122.5],
+        "exit": "Up"
+      },
+      {
+        "pin": "-",
+        "pos": [22.4, 13, 122.5],
+        "exit": "Up"
+      }
+    ]
+  }
+}

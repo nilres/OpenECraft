@@ -17,6 +17,11 @@ breakers, fuses, residual current devices, motor protection switches, overload r
 main switches and main contacts by default, a meter through the pairs the current passes
 through), so the wire after a circuit breaker is still L1; values set by hand there are
 the branch's own and are not reported as differences.
+The function definition says which connection points are a pole (*Current passes through*):
+the built-in ones pair `1:2 3:4 5:6 7:8 N:N'`, `L1:T1`, `1/L1:2/T1` and the like of their
+symbol, whatever designations the placed symbol has; a definition of the project for a
+symbol with other names declares its own pairs. The check reports a protective device whose
+definition has no pair that fits.
 The wire properties show
 the automatic value and where it comes from; the wire lists, panel wiring, duct fill,
 ferrules, harnesses and marking use it. The check reports GNYE outside protective
@@ -266,7 +271,7 @@ terminal are separate connections). Automatic numbering: sequential, page/column
 (`3.4.1`) or by potential name (`L1`, `+24V`), with prefix and start value; manually
 set numbers are kept. Shown on the schematic, in the connection list and the panel
 wire list; checks for conflicting and duplicate numbers. A project with connection numbers
-is written in file format 11, which version 0.1.6 and older refuse to open.
+is written in file format 2026.12.20, which version 0.1.6 and older refuse to open.
 
 For pre-cut wires the project can number every wire instead (*One number per wire*
 in the wire numbering, `set_wire_numbering --per wire`): a connection is split into
@@ -281,9 +286,9 @@ for that wire alone.
 
 **Numbering** (in the spirit of EPLAN's offline numbering): *Devices › Device
 numbering…* renumbers device tags per structure and identifying letter in schematic
-order (page, column, top to bottom) after a format: `{letter}{n}` (`-K1`),
-`{letter}{page}.{n}` (`-K3.1`), `{letter}{page}{column}` (`-K34`) or NFPA style
-`{page}{column}{letter}` (`-34K`), with start value, step, letters and scope, and a
+order (page, column, top to bottom) after a format: `letter & n` (`-K1`),
+`letter & page & "." & n` (`-K3.1`), `letter & page & column` (`-K34`) or NFPA style
+`page & column & letter` (`-34K`), with start value, step, letters and scope, and a
 preview of the new tags; everything that refers to a tag follows (parts, strips,
 plugs, PLC data, panel layout, harnesses); tags of devices that are not placed
 (device list, panel layout) are not given to others. *Home › Renumber pages…* numbers pages
@@ -300,11 +305,13 @@ value of the rest), counter digits and step, and potential kinds that get no num
 **Tags of new devices**: *Devices › Device tags…* sets how a device gets its tag when
 it is placed. By default it gets its identifying letters and the next number of its
 structure (`-K1`, `-K2`). With *Tag new devices by format* the tag follows a format
-that may name where the device is placed: `{letter}{page:2}.{column}{row}` gives
-`-Q09.2B` to a breaker on page 9 in column 2, row B (`{page:2}` writes at least two
-digits; `{column}` is the column the strip shows, continued over the project or the
-structure when the plot frame numbers its columns so). A format can be set per identifying letter, a second device in the same
-place gets `.2`, and with `{n}` the counter counts per place. Contacts and other
+that may name where the device is placed: `letter & pad_digits(page, 2) & "." & column & row` gives
+`-Q09.2B` to a breaker on page 9 in column 2, row B (`pad_digits(page, 2)` writes at least two
+digits; `column` is the column the strip shows, continued over the project or the
+structure when the plot frame numbers its columns so). A format is an expression of the format language
+joining the names `letter`, `page`, `column`, `row` and the counter `n` (alone or as `pad(n, 3)`) with `&`;
+formats of older versions (`{letter}{n}`) are converted when they are read. A format can be set per identifying letter, a second device in the same
+place gets `.2`, and with `n` the counter counts per place. Contacts and other
 functions of a device keep its tag; moving a device never changes it, *Device
 numbering…* starts from the same format and brings the tags in line with their places
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*

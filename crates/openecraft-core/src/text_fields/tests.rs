@@ -1,0 +1,264 @@
+use super::*;
+use crate::analysis::Analysis;
+use crate::model::wiring::WireLabel;
+
+/// A coil `-K1` (id 7) with a placed description that has no value, and a wire (id 9) with a
+/// colour label and a core label without a core.
+fn sample() -> Project {
+    let mut prj = Project::default();
+    let mut coil = SymbolInst { id: 7, sym: "coil".into(), pos: p(100.0, 100.0), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() };
+    crate::props::add(&prj.symbol_table(), &mut coil, "device.description");
+    prj.pages[0].symbols.push(coil);
+    let labels = vec![WireLabel { kind: WireLabelKind::Color, ..Default::default() }, WireLabel { kind: WireLabelKind::Core, along: 0.25, ..Default::default() }];
+    prj.pages[0].wires.push(Wire { id: 9, a: p(40.0, 60.0), b: p(90.0, 60.0), color: "BU".into(), labels, ..Default::default() });
+    prj.fix_next_id();
+    prj
+}
+
+fn all(prj: &Project, owners: &[u64]) -> Vec<TextField> {
+    let an = Analysis::build(prj);
+    fields(prj, &an.index, (&an.netlist, &an.open), 0, &owners.iter().copied().collect(), &[])
+}
+
+#[test]
+fn the_fields_of_a_symbol_and_a_wire_include_the_empty_ones_with_their_names() {
+    let prj = sample();
+    let f = all(&prj, &[7, 9]);
+    let keys: Vec<(u64, FieldKey)> = f.iter().map(|f| (f.owner, f.key)).collect();
+    for want in [(7, FieldKey::Tag), (7, FieldKey::Prop(0)), (7, FieldKey::Pin(0)), (7, FieldKey::Pin(1)), (9, FieldKey::Label(0)), (9, FieldKey::Label(1))] {
+        assert!(keys.contains(&want), "{want:?} in {keys:?}");
+    }
+    let desc = f.iter().find(|f| f.key == FieldKey::Prop(0)).unwrap();
+    assert!(desc.empty && !desc.name.is_empty() && desc.bounds.width() > 0.0, "{desc:?}");
+    let core = f.iter().find(|f| f.key == FieldKey::Label(1)).unwrap();
+    assert!(core.empty);
+    assert_eq!(f.iter().find(|f| f.key == FieldKey::Label(0)).unwrap().text, "BU");
+    assert!(all(&prj, &[7]).iter().all(|f| f.owner == 7), "only the fields of the objects asked for");
+}
+
+#[test]
+fn fields_come_in_reading_order() {
+    let f = all(&sample(), &[7, 9]);
+    for w in f.windows(2) {
+        let row = |f: &TextField| (f.bounds.min.y / 2.0).floor();
+        assert!(row(&w[0]) < row(&w[1]) || (row(&w[0]) == row(&w[1]) && w[0].bounds.min.x <= w[1].bounds.min.x), "{:?} before {:?}", w[0].key, w[1].key);
+    }
+}
+
+#[test]
+fn a_wire_label_and_a_tag_are_moved_from_their_origin() {
+    let mut prj = sample();
+    let idx = Index::build(&prj);
+    let o = origin(&prj, &idx, 0, 9, FieldKey::Label(0), &[]);
+    place(&mut prj, &idx, 0, 9, FieldKey::Label(0), o, p(4.0, -2.0));
+    assert_eq!(prj.pages[0].wires[0].labels[0].offset, WireLabel::default().offset + p(4.0, -2.0));
+    let o = origin(&prj, &idx, 0, 7, FieldKey::Tag, &[]);
+    place(&mut prj, &idx, 0, 7, FieldKey::Tag, o, p(-10.0, 0.0));
+    assert_eq!(prj.pages[0].symbols[0].tag_offset, Some(o.offset + p(-10.0, 0.0)));
+    assert!(reset(&mut prj, 0, 7, FieldKey::Tag));
+    assert_eq!(prj.pages[0].symbols[0].tag_offset, None);
+    assert!(reset(&mut prj, 0, 9, FieldKey::Label(0)));
+    assert_eq!(prj.pages[0].wires[0].labels[0].offset, WireLabel::default().offset);
+    assert!(!reset(&mut prj, 0, 9, FieldKey::Label(0)), "nothing left to reset");
+}
+
+#[test]
+fn a_field_is_turned_sized_and_given_a_width_where_its_form_keeps_it() {
+    let mut prj = sample();
+    let f = Format { angle: Some(450.0), size: Some(3.0), bold: Some(true), width: Some(8.0), ..Format::default() };
+    assert!(set_format(&mut prj, 0, 9, FieldKey::Label(0), &f));
+    let l = &prj.pages[0].wires[0].labels[0];
+    assert_eq!((l.angle, l.size, l.text.bold, l.width), (90.0, 3.0, true, 8.0));
+    assert!(set_format(&mut prj, 0, 7, FieldKey::Prop(0), &f));
+    let pp = &prj.pages[0].symbols[0].props[0];
+    assert_eq!((pp.format.angle, pp.size, pp.text.bold, pp.fit.width), (90.0, 3.0, true, 8.0));
+    // The designations of a symbol share one arrangement entry: turned together.
+    assert!(set_format(&mut prj, 0, 7, FieldKey::Pin(1), &Format { angle: Some(90.0), ..Format::default() }));
+    assert_eq!(prj.pages[0].symbols[0].pin_text.as_ref().map(|a| a.angle), Some(90.0));
+    assert_eq!(format_of(&prj, 0, 7, FieldKey::Pin(0)).angle, Some(90.0));
+    // The tag block too, with its alignment.
+    let tag = Format { anchor: Some(Anchor::Center), ..f.clone() };
+    assert!(set_format(&mut prj, 0, 7, FieldKey::Tag, &tag));
+    let t = prj.pages[0].symbols[0].tag_text.clone().unwrap();
+    assert_eq!((t.angle, t.size, t.text.bold, t.width, t.anchor), (90.0, 3.0, true, 8.0, Some(Anchor::Center)));
+    assert_eq!(format_of(&prj, 0, 7, FieldKey::Tag).angle, Some(90.0));
+    assert!(reset(&mut prj, 0, 7, FieldKey::Tag));
+    assert!(prj.pages[0].symbols[0].tag_text.is_none());
+}
+
+#[test]
+fn a_tag_block_set_by_hand_is_drawn_turned_sized_aligned_and_wrapped_an_untouched_one_is_not_written() {
+    let mut prj = sample();
+    assert!(!serde_json::to_string(&prj.pages[0].symbols[0]).unwrap().contains("tag_text"));
+    let corners = |prj: &Project| all(prj, &[7]).into_iter().find(|f| f.key == FieldKey::Tag).unwrap().corners;
+    let before = corners(&prj);
+    set_format(&mut prj, 0, 7, FieldKey::Tag, &Format { size: Some(5.0), ..Format::default() });
+    let big = corners(&prj);
+    assert!(big[0].dist(big[3]) > before[0].dist(before[3]) * 1.5, "{before:?} {big:?}");
+    set_format(&mut prj, 0, 7, FieldKey::Tag, &Format { angle: Some(90.0), ..Format::default() });
+    let turned = corners(&prj);
+    assert!((turned[1].x - turned[0].x).abs() < 1e-3, "the top edge stands upright: {turned:?}");
+    assert!(serde_json::to_string(&prj.pages[0].symbols[0]).unwrap().contains("tag_text"));
+}
+
+#[test]
+fn discard_takes_fields_back_to_how_they_were_when_text_mode_began_reset_to_the_automatic_place() {
+    let mut prj = sample();
+    let snap = Snapshot::take(&prj, 0, &BTreeSet::from([7]));
+    assert!(!snap.changed(&prj, 0, 7, FieldKey::Tag));
+    // Moved, turned and formatted.
+    let idx = Index::build(&prj);
+    place(&mut prj, &idx, 0, 7, FieldKey::Tag, Origin::default(), p(5.0, 5.0));
+    set_format(&mut prj, 0, 7, FieldKey::Tag, &Format { angle: Some(30.0), bold: Some(true), ..Format::default() });
+    set_format(&mut prj, 0, 7, FieldKey::Prop(0), &Format { size: Some(4.0), ..Format::default() });
+    assert!(snap.changed(&prj, 0, 7, FieldKey::Tag) && snap.changed(&prj, 0, 7, FieldKey::Prop(0)));
+    assert!(snap.discard(&mut prj, 0, 7, FieldKey::Tag));
+    assert!(prj.pages[0].symbols[0].tag_offset.is_none() && prj.pages[0].symbols[0].tag_text.is_none());
+    assert!(snap.changed(&prj, 0, 7, FieldKey::Prop(0)), "only the field asked for");
+    assert!(snap.discard(&mut prj, 0, 7, FieldKey::Prop(0)));
+    assert!(!snap.discard(&mut prj, 0, 7, FieldKey::Prop(0)), "nothing left to discard");
+
+    // An object added later is kept as it was then: Discard goes back there, Reset further.
+    let mut snap = snap;
+    let label = |prj: &Project| prj.pages[0].wires[0].labels[0].clone();
+    let idx = Index::build(&prj);
+    place(&mut prj, &idx, 0, 9, FieldKey::Label(0), Origin { offset: p(0.0, -3.0), side: None }, p(10.0, 0.0));
+    let added = label(&prj);
+    snap.add(&prj, 0, &BTreeSet::from([7, 9]));
+    set_format(&mut prj, 0, 9, FieldKey::Label(0), &Format { angle: Some(90.0), ..Format::default() });
+    assert!(snap.discard(&mut prj, 0, 9, FieldKey::Label(0)));
+    assert_eq!(label(&prj), added);
+    assert!(reset(&mut prj, 0, 9, FieldKey::Label(0)));
+    assert_ne!(label(&prj), added);
+}
+
+#[test]
+fn text_typed_into_an_empty_field_goes_to_its_value() {
+    let mut prj = sample();
+    assert!(takes_text(&prj, 0, 9, FieldKey::Label(1)));
+    set_text(&mut prj, 0, 9, FieldKey::Label(1), "BN").unwrap();
+    assert_eq!(prj.pages[0].wires[0].core, "BN");
+    assert!(takes_text(&prj, 0, 7, FieldKey::Prop(0)));
+    set_text(&mut prj, 0, 7, FieldKey::Prop(0), "Pump on").unwrap();
+    assert_eq!(value_of(&prj, 0, 7, FieldKey::Prop(0)), "Pump on");
+    let f = all(&prj, &[7]);
+    assert!(f.iter().any(|f| f.key == FieldKey::Prop(0) && !f.empty && f.text == "Pump on"), "{f:?}");
+    assert!(!takes_text(&prj, 0, 7, FieldKey::Tag));
+    assert!(set_text(&mut prj, 0, 7, FieldKey::Tag, "x").is_err());
+}
+
+#[test]
+fn a_wire_label_dropped_near_another_wire_of_its_connection_moves_to_it_and_stays_where_it_was_dropped() {
+    let mut prj = Project::default();
+    let label = WireLabel { kind: WireLabelKind::Color, ..Default::default() };
+    // One connection of three wires around two corners, and a wire of another connection that
+    // starts at a junction.
+    prj.pages[0].wires.push(Wire { id: 1, a: p(20.0, 20.0), b: p(60.0, 20.0), color: "BU".into(), labels: vec![label], ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 2, a: p(60.0, 20.0), b: p(60.0, 80.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 3, a: p(60.0, 80.0), b: p(100.0, 80.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 4, a: p(100.0, 80.0), b: p(100.0, 120.0), ..Default::default() });
+    prj.pages[0].junctions.push(Junction::new(JunctionKind::Tee, p(100.0, 80.0)));
+    prj.fix_next_id();
+    assert_eq!(connection_wires(&prj, 0, 1), vec![1, 2, 3], "the junction ends the connection");
+    // The label dragged next to the vertical wire.
+    prj.pages[0].wires[0].labels[0].offset = p(42.0, 30.0);
+    let at = prj.pages[0].wires[0].labels[0].position(&prj.pages[0].wires[0]);
+    assert_eq!(label_segment(&prj, 0, 1, at), Some((2, p(60.0, 50.0))));
+    assert_eq!(reattach_label(&mut prj, 0, 1, 0), Some((2, 0)));
+    assert!(prj.pages[0].wires[0].labels.is_empty());
+    let moved = &prj.pages[0].wires[1].labels[0];
+    assert_eq!((moved.along, moved.kind), (0.5, WireLabelKind::Color));
+    assert_eq!(moved.position(&prj.pages[0].wires[1]), at, "the text stays where it was dropped");
+    // Near its own wire again: it stays on it, at its middle.
+    assert_eq!(reattach_label(&mut prj, 0, 2, 0), Some((2, 0)));
+    // A bent wire is left out.
+    prj.pages[0].wires[2].bend = Some([p(0.0, 10.0), p(0.0, 10.0)]);
+    assert_eq!(label_segment(&prj, 0, 2, p(80.0, 82.0)).map(|s| s.0), Some(2));
+}
+
+/// `q` lies in the quadrilateral `c` (either way round), `tol` mm outside counting as in.
+fn in_frame(c: &[P; 4], q: P, tol: f32) -> bool {
+    (0..4).all(|i| {
+        let (a, b) = (c[i], c[(i + 1) % 4]);
+        let len = a.dist(b).max(1e-6);
+        let side = ((b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x)) / len;
+        // Corners are clockwise on the page (y down) as they read: inside is to the right.
+        side >= -tol
+    }) || (0..4).all(|i| {
+        let (a, b) = (c[i], c[(i + 1) % 4]);
+        let len = a.dist(b).max(1e-6);
+        ((b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x)) / len <= tol
+    })
+}
+
+/// The drawn texts of `owners` (as the renderer measures them) that no frame of their owner
+/// encloses.
+fn unframed(prj: &Project, owners: &[u64]) -> Vec<String> {
+    let an = Analysis::build(prj);
+    let drawn = render::readability::drawn(prj, &an.index, &an.netlist, &an.open, 0);
+    let frames = all(prj, owners);
+    drawn
+        .texts
+        .iter()
+        .filter(|t| owners.contains(&t.owner) && !t.graphic)
+        .filter(|t| !frames.iter().filter(|f| f.owner == t.owner).any(|f| t.corners().iter().all(|q| in_frame(&f.corners, *q, 0.05))))
+        .map(|t| format!("{:?} at {:?} turned {}: {:?}", t.text, t.at, t.angle, t.corners()))
+        .collect()
+}
+
+#[test]
+fn every_frame_encloses_its_drawn_text_upright_and_turned() {
+    let mut prj = sample();
+    set_text(&mut prj, 0, 7, FieldKey::Prop(0), "Main pump drive").unwrap();
+    prj.pages[0].symbols[0].function_text = "Pump on".into();
+    for angle in [0.0, 90.0] {
+        let keys: Vec<(u64, FieldKey)> = all(&prj, &[7, 9]).iter().map(|f| (f.owner, f.key)).collect();
+        for (owner, key) in keys {
+            set_format(&mut prj, 0, owner, key, &Format { angle: Some(angle), ..Format::default() });
+        }
+        let missing = unframed(&prj, &[7, 9]);
+        assert!(missing.is_empty(), "at {angle}°: {missing:#?}");
+        // A box narrower than a word and italic letters: still enclosed.
+        let narrow = Format { width: Some(4.0), italic: Some(true), ..Format::default() };
+        set_format(&mut prj, 0, 7, FieldKey::Tag, &narrow);
+        set_format(&mut prj, 0, 7, FieldKey::Prop(0), &narrow);
+        let missing = unframed(&prj, &[7, 9]);
+        assert!(missing.is_empty(), "narrow at {angle}°: {missing:#?}");
+        for key in [FieldKey::Tag, FieldKey::Prop(0)] {
+            set_format(&mut prj, 0, 7, key, &Format { width: Some(0.0), italic: Some(false), ..Format::default() });
+        }
+    }
+}
+
+#[test]
+fn every_field_of_a_symbol_or_wire_has_a_name_for_the_command_line() {
+    let prj = sample();
+    let f = page_fields(&prj, 0, None);
+    assert!(f.iter().any(|f| f.owner == 7) && f.iter().any(|f| f.owner == 9), "every object of the page");
+    for f in &f {
+        assert_eq!(FieldKey::parse(&f.key.id()), Some(f.key), "{:?}", f.key);
+    }
+    for k in [FieldKey::Intr(IntrText::Label), FieldKey::Intr(IntrText::Xref), FieldKey::ContactImage, FieldKey::OnlyPin, FieldKey::Core(CoreText::Core), FieldKey::Core(CoreText::Cable)] {
+        assert_eq!(FieldKey::parse(&k.id()), Some(k));
+    }
+    assert_eq!(FieldKey::parse(" prop: 2 "), Some(FieldKey::Prop(2)));
+    for bad in ["", "prop", "tag:1", "pin:x", "label:-1", "item_label", "element"] {
+        assert_eq!(FieldKey::parse(bad), None, "{bad}");
+    }
+}
+
+#[test]
+fn move_by_moves_a_field_from_where_it_is_now() {
+    let mut prj = sample();
+    let from = origin(&prj, &Index::build(&prj), 0, 7, FieldKey::Tag, &[]);
+    move_by(&mut prj, 0, 7, FieldKey::Tag, p(8.0, -4.0));
+    assert_eq!(prj.pages[0].symbols[0].tag_offset, Some(from.offset + p(8.0, -4.0)));
+    // Then from its place set by hand.
+    let before = page_fields(&prj, 0, None).into_iter().find(|f| f.owner == 7 && f.key == FieldKey::Tag).unwrap();
+    move_by(&mut prj, 0, 7, FieldKey::Tag, p(4.0, 0.0));
+    let after = page_fields(&prj, 0, None).into_iter().find(|f| f.owner == 7 && f.key == FieldKey::Tag).unwrap();
+    let d = after.bounds.min - before.bounds.min;
+    assert!((d.x - 4.0).abs() < 1e-3 && d.y.abs() < 1e-3, "{d:?}");
+    move_by(&mut prj, 0, 9, FieldKey::Label(0), p(0.0, 4.0));
+    assert_eq!(prj.pages[0].wires[0].labels[0].offset, WireLabel::default().offset + p(0.0, 4.0));
+}

@@ -259,9 +259,9 @@ fn a_page_shows_some_groups_and_columns() {
 #[test]
 fn the_terminal_diagram_page_chooses_form_targets_and_columns() {
     let mut prj = demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("2".into(), 1);
+    for t in ["1", "2"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, 1);
+    }
     let pi = report_page(&mut prj, ReportKind::TerminalDiagram);
     let an = openecraft_analysis::checked_analysis(&prj);
     let view = &mut prj.pages[pi].report.get_or_insert_with(Default::default).view;

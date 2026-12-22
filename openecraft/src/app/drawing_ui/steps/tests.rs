@@ -344,7 +344,7 @@ fn the_texts_of_interruption_points_are_placed_by_the_command_of_the_plugin() {
 #[test]
 fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
     let (mut session, page, rows) = interruption_points();
-    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
+    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj, &s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
     assert!(directions(&session).iter().all(Option::is_none));
     one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), "Incoming".into())));
     assert!(directions(&session).iter().all(|d| *d == Some(false)));
@@ -387,7 +387,7 @@ fn placement_schemes_are_one_step_each() {
     // A name no one gave: the command refuses an empty one.
     refused(&mut session, Step::SaveScheme(id, String::new()));
     one_step(&mut session, "save_property_scheme", |s| run(s, Step::SaveScheme(id, "Mine".into())));
-    assert_eq!(session.prj.pages[page].symbols[row].scheme, "Mine");
+    assert_eq!(session.prj.pages[page].symbols[row].scheme, session.prj.library_id(props::KIND, "Mine"));
     refused(&mut session, Step::ApplyScheme(id, "Not a scheme".into()));
     // Placed again at another symbol it gives that one the properties.
     let other = session.prj.pages[page].symbols.iter().find(|s| s.id != id && s.props.is_empty()).expect("a symbol without placed properties").id;
@@ -533,4 +533,21 @@ fn a_region_value_is_one_step_of_update_region_and_checked_by_it() {
     // An empty value removes it.
     one_step(&mut session, "update_region", |s| run(s, Step::RegionValue { page, id, key: "user.zone".into(), value: String::new() }));
     assert_eq!(value(&session), None);
+}
+
+#[test]
+fn a_suggestion_chosen_for_a_free_text_sets_it_and_takes_its_translations_in_one_step() {
+    let mut session = session();
+    let page = session.page;
+    edit(&mut session, |prj| {
+        prj.languages.targets = vec!["de".into()];
+        prj.pages[page].texts.push(TextItem { id: 777_002, text: "Ma".into(), ..Default::default() });
+    });
+    let before = session.prj.pages[page].texts.iter().find(|t| t.id == 777_002).unwrap().clone();
+    let after = TextItem { text: "Main switch".into(), ..before.clone() };
+    let chosen = openecraft_core::translation::Suggestion { text: "Main switch".into(), translations: [("de".to_string(), "Hauptschalter".to_string())].into(), system: true };
+    one_step(&mut session, "take_translation_suggestion", |s| run(s, Step::Suggestion { page, before: Object::Text(Box::new(before.clone())), after: Object::Text(Box::new(after.clone())), chosen: chosen.clone() }));
+    assert_eq!(session.prj.languages.lookup("Main switch", "de"), Some("Hauptschalter"));
+    assert_eq!(session.prj.pages[page].texts.iter().find(|t| t.id == 777_002).unwrap().text, "Main switch");
+    refused(&mut session, Step::Suggestion { page, before: Object::Text(Box::new(before)), after: Object::Text(Box::new(after)), chosen });
 }
