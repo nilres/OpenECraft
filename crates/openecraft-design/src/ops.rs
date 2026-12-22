@@ -1285,7 +1285,7 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
         let new_tag=if existing.contains(&tag) {
             let dt=crate::structure::Dt::parse(&tag);
             let letter=crate::structure::letters_of(&dt.name).unwrap_or_else(||"W".into());
-            prj.next_tag_reserved(&dt.structure(),&letter,reserved)
+            prj.allocate_tag_reserved(&dt.structure(),&letter,reserved)
         } else {tag.clone()};
         reserved.insert(new_tag.clone());rename.insert(tag,new_tag.clone());
         cable_tags.insert(cable.tag.clone(),new_tag.clone());
@@ -1380,10 +1380,10 @@ struct Relabeled {
 }
 
 /// Next free tag with the letters of `tag` (`-X10` → `-X11`), reserved for the paste.
-fn new_tag(prj: &Project, tag: &str, letter: &str, reserved: &mut BTreeSet<String>) -> String {
+fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<String>) -> String {
     let dt = crate::structure::Dt::parse(tag);
     let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
-    let n = prj.next_tag_reserved(&dt.structure(), &letter, reserved);
+    let n = prj.allocate_tag_reserved(&dt.structure(), &letter, reserved);
     reserved.insert(n.clone());
     n
 }
@@ -1571,7 +1571,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                         // The copy keeps the letters of its tag (`-Q1` → `-Q2`).
                         let dt = crate::structure::Dt::parse(&s.tag);
                         let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| def.letter.to_string());
-                        let n = prj.next_tag_reserved(&dt.structure(), &letter,&reserved);reserved.insert(n.clone());
+                        let n = prj.allocate_tag_reserved(&dt.structure(), &letter,&reserved);reserved.insert(n.clone());
                         // Reserve the tag by temporarily recording it.
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
@@ -1748,7 +1748,7 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     for (from, dt, letter) in moves {
         let mut to = dt.tag();
         if crate::structure::device_tags(prj).contains(&to) {
-            to = prj.next_tag(&dt.structure(), &letter);
+            to = prj.allocate_tag(&dt.structure(), &letter);
         }
         rename_device(prj, &from, &to);
     }

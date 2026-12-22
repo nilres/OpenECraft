@@ -483,6 +483,28 @@ fn paste_renames_existing_devices() {
     let ids = paste(&mut prj, 0, &clip, p(80.0, 40.0));
     let new = prj.pages[0].symbols.iter().find(|s| ids.contains(&s.id)).unwrap();
     assert_eq!(new.tag, "-K2");
+    // The new tag is marked as given automatically.
+    assert_eq!(prj.numbering.given.last().map(|g| g.value.as_str()), Some("-K2"));
+}
+
+/// A number given by a paste is used up: with reuse never it is not given again after its device is deleted (#1476).
+#[test]
+fn a_pasted_number_is_not_given_again() {
+    let mut prj = Project::default();
+    let coil = prj.symbol("coil").unwrap();
+    let s = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, p(40.0, 40.0), 0, false);
+    let id = s.id;
+    prj.pages[0].symbols.push(s);
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), ..Default::default() });
+    let clip = Clip { cables: prj.cables.clone(), ..copy(&prj.pages[0], &BTreeSet::from([id])) };
+    prj.cables[0].cable_type = "other".into();
+    let ids = paste(&mut prj, 0, &clip, p(80.0, 40.0));
+    let given: BTreeSet<&str> = prj.numbering.given.iter().map(|g| g.value.as_str()).collect();
+    assert!(given.contains("-K2") && given.contains("-W2"), "{given:?}");
+    prj.pages[0].symbols.retain(|s| !ids.contains(&s.id));
+    prj.cables.truncate(1);
+    prj.device_tags.reuse = openecraft_core::allocation::Reuse::Never;
+    assert_eq!((prj.next_tag("", "K"), prj.next_tag("", "W")), ("-K3".to_string(), "-W3".to_string()));
 }
 
 #[test]

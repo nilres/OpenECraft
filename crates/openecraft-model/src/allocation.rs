@@ -68,9 +68,9 @@ impl Project {
         }
     }
 
-    /// Gives the tag of `plan` and marks it as given automatically.
-    fn allocate_by(&mut self, plan: TagPlan) -> String {
-        let (tag, counter) = self.next_of(plan, &BTreeSet::new());
+    /// Gives the tag of `plan` with the names of `reserved` taken too and marks it as given automatically.
+    fn allocate_by(&mut self, plan: TagPlan, reserved: &BTreeSet<String>) -> String {
+        let (tag, counter) = self.next_of(plan, reserved);
         match counter {
             Some((c, n)) => self.numbering.record(DEVICE, &c.scope(), &tag, Some(n + c.step.max(1))),
             None => self.numbering.record(DEVICE, &tag, &tag, None),
@@ -88,7 +88,7 @@ impl Project {
     /// given automatically.
     pub fn allocate_device_tag(&mut self, at: Option<(usize, P)>, structure: &str, letter: &str) -> String {
         let plan = self.tag_plan(self.device_tags.format_of(letter), at, structure, letter);
-        self.allocate_by(plan)
+        self.allocate_by(plan, &BTreeSet::new())
     }
 
     /// Next free tag of `letter` in `structure` without a place, e.g. `=A1-K3` (counted per structure, as `=A1-K1` and
@@ -105,8 +105,13 @@ impl Project {
 
     /// Gives the tag [`Project::next_tag`] previews, marked as given automatically.
     pub fn allocate_tag(&mut self, structure: &str, letter: &str) -> String {
+        self.allocate_tag_reserved(structure, letter, &BTreeSet::new())
+    }
+
+    /// Gives the tag [`Project::next_tag_reserved`] previews, marked as given automatically.
+    pub fn allocate_tag_reserved(&mut self, structure: &str, letter: &str, reserved: &BTreeSet<String>) -> String {
         let plan = self.tag_plan(PLAIN, None, structure, letter);
-        self.allocate_by(plan)
+        self.allocate_by(plan, reserved)
     }
 }
 
