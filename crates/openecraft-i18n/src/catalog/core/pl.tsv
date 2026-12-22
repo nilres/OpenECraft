@@ -353,6 +353,7 @@ Compressed air	Sprężone powietrze
 Compressed air supply	Zasilanie sprężonym powietrzem
 Compressor	Sprężarka
 Condition '{}' needs OPTION=value	Warunek '{}' wymaga OPTION=wartość
+Condition {}: {}	Warunek {}: {}
 Conductor class	Klasa żyły
 Conductors selected for current-carrying capacity and voltage drop	Przewody dobrane pod względem obciążalności i spadku napięcia
 Conduit	Rura instalacyjna
@@ -2262,6 +2263,8 @@ The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
+The input {} has no value	Wejście {} nie ma wartości
+The input {} is there twice	Wejście {} występuje dwa razy
 The inputs of a view need names of their own	Pola widoku wymagają własnych nazw
 The item is no frame in an opening of a side wall	Element nie jest ramką w otworze ściany bocznej
 The key {} is no ID of the form client.counter	Klucz {} nie jest ID w postaci client.counter
@@ -2341,6 +2344,7 @@ The separator of join stays its first argument	Separator funkcji join pozostaje 
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
 The subproject needs a name	Podprojekt wymaga nazwy
 The symbol has no connection points.	Symbol nie ma punktów połączeń.
+The symbol has no inputs	Symbol nie ma wejść
 The symbol has no name.	Symbol nie ma nazwy.
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
@@ -2768,7 +2772,9 @@ yellow	żółty
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
+{} is no input of the symbol	{} nie jest wejściem symbolu
 {} is no luminaire for the ceiling	{} nie jest oprawą sufitową
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nie jest nazwą wejścia: małe litery, cyfry i _, nie słowo języka formatów
 {} is no valid library item of the kind {}: it was not applied	{} nie jest prawidłowym elementem biblioteki rodzaju {}: nie został zastosowany
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
@@ -2825,6 +2831,7 @@ yellow	żółty
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
 {} takes a colour written #rrggbb, not {}	{} przyjmuje kolor zapisany jako #rrggbb, a nie {}
+{} takes a number	{} przyjmuje liczbę
 {} takes a number from {} to {}	{} przyjmuje liczbę od {} do {}
 {} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
@@ -3071,10 +3078,3 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 … {} more rows – see Reports window / CSV export	… kolejne wiersze: {} – zobacz okno Raporty / eksport CSV
-The symbol has no inputs	Symbol nie ma wejść
-Condition {}: {}	Warunek {}: {}
-The input {} has no value	Wejście {} nie ma wartości
-The input {} is there twice	Wejście {} występuje dwa razy
-{} is no input of the symbol	{} nie jest wejściem symbolu
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nie jest nazwą wejścia: małe litery, cyfry i _, nie słowo języka formatów
-{} takes a number	{} przyjmuje liczbę

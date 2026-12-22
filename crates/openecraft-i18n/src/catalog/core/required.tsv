@@ -477,6 +477,7 @@ Compressed air	Druckluft	Air comprimé	Aire comprimido
 Compressed air supply	Druckluftversorgung	Alimentation en air comprimé	Suministro de aire comprimido
 Compressor	Kompressor / Verdichter	Compresseur / Compresseur	Compresor / condensador
 Condition '{}' needs OPTION=value	Bedingung '{}' braucht OPTION=Wert	La condition '{}' requiert OPTION=valeur	La condición '{}' necesita OPCIÓN=valor
+Condition {}: {}	Bedingung {}: {}	Condition {} : {}	Condición {}: {}
 Conductor class	Leiterklasse	Classe d'âme	Clase de conductor
 Conductor kind	Leiterart	Type de conducteur	Tipo de conductor
 Conductors selected for current-carrying capacity and voltage drop	Leiter nach Strombelastbarkeit und Spannungsfall ausgewählt	Conducteurs choisis selon le courant admissible et la chute de tension	Conductores elegidos según la intensidad admisible y la caída de tensión
@@ -2783,6 +2784,8 @@ The illuminance outside is above 0	Die Beleuchtungsstärke im Freien liegt über
 The image is too large ({} × {} pixels)	Das Bild ist zu groß ({} × {} Pixel)	L'image est trop grande ({} × {} pixels)	La imagen es demasiado grande ({} × {} píxeles)
 The index of the project names no file layout: it was not written by OpenECraft	Der Index des Projekts nennt kein Dateilayout: er wurde nicht von OpenECraft geschrieben	L'index du projet n'indique aucune structure de fichiers : il n'a pas été écrit par OpenECraft	El índice del proyecto no indica ninguna estructura de archivos: no fue escrito por OpenECraft
 The inner wall leaves the room	Die Innenwand verlässt den Raum	Le mur intérieur sort de la salle	La pared interior sale de la sala
+The input {} has no value	Die Eingabe {} hat keinen Wert	L'entrée {} n'a pas de valeur	La entrada {} no tiene valor
+The input {} is there twice	Die Eingabe {} ist doppelt vorhanden	L'entrée {} existe deux fois	La entrada {} existe dos veces
 The inputs of a view need names of their own	Die Eingaben einer Ansicht brauchen eigene Namen	Les entrées d'une vue ont besoin de noms distincts	Las entradas de una vista necesitan nombres propios
 The installation page of {} is full	Die Installationsseite von {} ist voll	La page d'installation de {} est pleine	La página de instalación de {} está llena
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
@@ -2908,6 +2911,7 @@ The supply of {} A needs transformer-rated metering above {} A ({})	Die Einspeis
 The surge arrester of the main supply is not of type 1 ({})	Der Überspannungsableiter der Hauptstromversorgung ist nicht vom Typ 1 ({})	Le parafoudre de l'alimentation principale n'est pas de type 1 ({})	El descargador de sobretensiones de la alimentación principal no es de tipo 1 ({})
 The symbol definitions of the export could not be read, so devices are not drawn: {}	Die Symboldefinitionen des Exports konnten nicht gelesen werden, daher werden Geräte nicht gezeichnet: {}	Les définitions de symboles de l'export n'ont pas pu être lues, les appareils ne sont donc pas dessinés : {}	No se pudieron leer las definiciones de símbolos de la exportación, por lo que no se dibujan los aparatos: {}
 The symbol has no connection points.	Das Symbol hat keine Anschlusspunkte.	Le symbole n'a aucun point de connexion.	El símbolo no tiene puntos de conexión.
+The symbol has no inputs	Das Symbol hat keine Eingaben	Le symbole n'a pas d'entrées	El símbolo no tiene entradas
 The symbol has no name.	Das Symbol hat keinen Namen.	Le symbole n'a pas de nom.	El símbolo no tiene nombre.
 The symbol is gone	Das Symbol ist nicht mehr da	Le symbole n'existe plus	El símbolo ya no existe
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
@@ -3482,10 +3486,12 @@ yellow	gelb	jaune	amarillo
 {} is no ID: an ID is a whole number of a client and a counter	{} ist keine ID: Eine ID ist eine ganze Zahl aus Client und Zähler	{} n'est pas un ID : un ID est un nombre entier formé d'un client et d'un compteur	{} no es un ID: un ID es un número entero formado por un cliente y un contador
 {} is no cabinet: only cabinets have a form of internal separation	{} ist kein Schaltschrank: Nur Schaltschränke haben eine Form der inneren Unterteilung	{} n’est pas une armoire : seules les armoires ont une forme de séparation interne	{} no es un armario: solo los armarios tienen una forma de separación interna
 {} is no cabinet: only cabinets have mounting planes	{} ist kein Schaltschrank: Nur Schaltschränke haben Montageebenen	{} n'est pas une armoire : seules les armoires ont des plans de montage	{} no es un armario: solo los armarios tienen planos de montaje
+{} is no input of the symbol	{} ist keine Eingabe des Symbols	{} n'est pas une entrée du symbole	{} no es una entrada del símbolo
 {} is no key of a shipped symbol: lowercase letters, digits and _	{} ist kein Schlüssel eines mitgelieferten Symbols: Kleinbuchstaben, Ziffern und _	{} n'est pas une clé de symbole livré : lettres minuscules, chiffres et _	{} no es una clave de símbolo incluido: letras minúsculas, dígitos y _
 {} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)	{} ist kein Bibliothekselement des Abgleichs, das übernommen werden kann (Namen sind <kind>:<key>, wie der Probelauf sie auflistet)	{} n'est pas un élément de bibliothèque de la synchronisation pouvant être repris (les noms sont <kind>:<key>, tels que l'essai à blanc les liste)	{} no es un elemento de biblioteca de la sincronización que se pueda tomar (los nombres son <kind>:<key>, como los lista la prueba)
 {} is no luminaire for the ceiling	{} ist keine Deckenleuchte	{} n'est pas un luminaire de plafond	{} no es una luminaria de techo
 {} is no name of a standard: lowercase letters, digits and _	{} ist kein Name einer Norm: Kleinbuchstaben, Ziffern und _	{} n'est pas un nom de norme : lettres minuscules, chiffres et _	{} no es un nombre de norma: letras minúsculas, dígitos y _
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} ist kein Name einer Eingabe: Kleinbuchstaben, Ziffern und _, kein Wort der Formatsprache	{} n'est pas un nom d'entrée : lettres minuscules, chiffres et _, pas un mot du langage de format	{} no es un nombre de entrada: letras minúsculas, cifras y _, no una palabra del lenguaje de formato
 {} is no protective device of a final circuit in the schematic	{} ist kein Schutzorgan eines Endstromkreises im Schaltplan	{} n'est pas un appareil de protection d'un circuit terminal du schéma	{} no es un dispositivo de protección de un circuito final del esquema
 {} is no socket outlet, switch, light or heating element	{} ist weder Steckdose noch Schalter, Leuchte oder Heizelement	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor
 {} is no socket outlet, switch, light or heating element of circuit {}	{} ist keine Steckdose, kein Schalter, keine Leuchte und kein Heizelement des Stromkreises {}	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant du circuit {}	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor del circuito {}
@@ -3591,6 +3597,7 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
 {} takes a colour written #rrggbb, not {}	{} nimmt eine Farbe in der Form #rrggbb, nicht {}	{} prend une couleur écrite #rrggbb, pas {}	{} admite un color escrito #rrggbb, no {}
+{} takes a number	{} nimmt eine Zahl	{} attend un nombre	{} admite un número
 {} takes a number from {} to {}	{} nimmt eine Zahl von {} bis {}	{} prend un nombre de {} à {}	{} admite un número de {} a {}
 {} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes a whole number of 0 or more	{} nimmt eine ganze Zahl ab 0	{} prend un nombre entier de 0 ou plus	{} admite un número entero de 0 o más
@@ -3923,10 +3930,3 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-The symbol has no inputs	Das Symbol hat keine Eingaben	Le symbole n'a pas d'entrées	El símbolo no tiene entradas
-Condition {}: {}	Bedingung {}: {}	Condition {} : {}	Condición {}: {}
-The input {} has no value	Die Eingabe {} hat keinen Wert	L'entrée {} n'a pas de valeur	La entrada {} no tiene valor
-The input {} is there twice	Die Eingabe {} ist doppelt vorhanden	L'entrée {} existe deux fois	La entrada {} existe dos veces
-{} is no input of the symbol	{} ist keine Eingabe des Symbols	{} n'est pas une entrée du symbole	{} no es una entrada del símbolo
-{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} ist kein Name einer Eingabe: Kleinbuchstaben, Ziffern und _, kein Wort der Formatsprache	{} n'est pas un nom d'entrée : lettres minuscules, chiffres et _, pas un mot du langage de format	{} no es un nombre de entrada: letras minúsculas, cifras y _, no una palabra del lenguaje de formato
-{} takes a number	{} nimmt eine Zahl	{} attend un nombre	{} admite un número
