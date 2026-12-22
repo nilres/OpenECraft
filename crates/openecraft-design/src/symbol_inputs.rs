@@ -233,7 +233,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut out = Vec::new();
     let symbols: BTreeMap<&str, &UserSymbol> = prj.symbols.iter().map(|u| (u.key.as_str(), u)).collect();
     let name = |u: &UserSymbol| if u.name.is_empty() { u.key.clone() } else { u.name.clone() };
-    for u in &prj.symbols {
+    for u in prj.symbols.iter() {
         out.extend(inputs::problems(u).into_iter().map(|e| issue!(Severity::Error, None, "Symbol {}: {}", name(u), e)));
     }
     for (page, s) in prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().map(move |s| (page, s))) {

@@ -189,7 +189,7 @@ pub fn condition_problem(inputs: &[SymbolInput], when: &str) -> Option<String> {
 }
 
 /// Problems of the inputs and conditions of `u` ([`super::problems`]).
-pub(super) fn problems(u: &UserSymbol) -> Vec<String> {
+pub fn problems(u: &UserSymbol) -> Vec<String> {
     let mut out = Vec::new();
     for (i, input) in u.inputs.iter().enumerate() {
         if !valid_name(&input.name) {
