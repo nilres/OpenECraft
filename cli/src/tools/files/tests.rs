@@ -523,7 +523,6 @@ fn check_files_leaves_a_stopped_save_of_a_split_project_as_it_is_and_names_it() 
 }
 
 #[test]
-<<<<<<< HEAD
 fn fold_journal_refuses_a_commit_while_changes_of_the_journal_wait() {
     use openecraft_core::engine::{journal::Line, ClientId, Origin, Txn};
     use openecraft_core::store::journal;
