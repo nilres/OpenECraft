@@ -88,6 +88,7 @@ Change	Zmiana
 Changing the data or the results afterwards takes the signature away.	Późniejsza zmiana danych lub wyników usuwa podpis.
 Channel	Kanał
 Characteristic	Charakterystyka
+Check	Kontrola
 Check settings	Ustawienia kontroli
 Check {} failed: {}	Kontrola {} nie powiodła się: {}
 Checking the project	Sprawdzanie projektu
@@ -322,6 +323,7 @@ Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
 Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
+Invalid item number: {}	Nieprawidłowy numer elementu: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
@@ -399,6 +401,8 @@ Material	Materiał
 Measured at the origin	Zmierzone w złączu
 Median {} %	Mediana {} %
 Medium	Medium
+Message	Komunikat
+Messages	Komunikaty
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
 Metre	Metr
 Millimetre	Milimetr
@@ -518,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Liczba p
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeruje oznaczenia urządzeń według struktury i litery kodu w kolejności schematu (strona, kolumna, od góry do dołu)
 OK	OK
+Object	Obiekt
 Off	Wył.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
@@ -889,6 +894,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra

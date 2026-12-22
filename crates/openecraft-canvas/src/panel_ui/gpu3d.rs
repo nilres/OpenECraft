@@ -10,7 +10,7 @@
 //! and doors seen from the outside are translucent, the selected wire or route is on top.
 
 use super::instancing::tri_normal;
-use super::scene3d::{light, packed_normal, shade, Scene3d, SceneFace, SceneLine, SceneSide, NO_TINT};
+use super::scene3d::{light, packed_normal, shade, Highlight, Scene3d, SceneFace, SceneLine, SceneSide, NO_TINT};
 use super::OUTER_WALLS;
 use egui::{Color32, Pos2, Rect, Vec2};
 use glow::HasContext;
@@ -284,8 +284,8 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
     };
     // The round tubes made here, then the other faces of the tubes.
     let put_tubes = |faces: &mut Vec<u8>| {
-        for t in scene.round_tubes.iter().flat_map(|t| t.faces()).chain(scene.tubes.iter().copied()) {
-            put_face(faces, &t.pts, t.n, t.normal, t.color, -1.0);
+        for (t, tint) in scene.tube_faces() {
+            put_face(faces, &t.pts, t.n, t.normal, t.color, if tint == NO_TINT { -1.0 } else { tint as f32 });
         }
     };
     let mut spans: Vec<Span> = Vec::new();
@@ -316,31 +316,7 @@ fn geometry(scene: &Scene3d, instanced: bool) -> Geometry {
         }
         spans.push(Span { first, count: faces.len() as i32 / FACE_STRIDE - first });
     }
-    let mut lines = Vec::with_capacity(lines_size);
-    let add = |lines: &mut Vec<u8>, l: &SceneLine, color: Color32| {
-        // Two triangles across the segment: (end, side) of each corner.
-        for (t, side) in [(0.0, -1.0), (0.0, 1.0), (1.0, 1.0), (0.0, -1.0), (1.0, 1.0), (1.0, -1.0)] {
-            put(lines, &l.a);
-            put(lines, &l.b);
-            lines.extend_from_slice(&color.to_array());
-            put(lines, &[t, side, l.least, l.diameter]);
-        }
-    };
-    let span = |lines: &mut Vec<u8>, fill: &mut dyn FnMut(&mut Vec<u8>)| {
-        let first = lines.len() as i32 / LINE_STRIDE;
-        fill(lines);
-        Span { first, count: lines.len() as i32 / LINE_STRIDE - first }
-    };
-    // Lines drawn as tubes are left out; a selected one stays on top as a thin line.
-    let flat = || scene.wires.iter().filter(|w| !w.line.tube);
-    let wires = span(&mut lines, &mut |v: &mut Vec<u8>| flat().for_each(|w| add(v, &w.line, w.line.color)));
-    let stripes = span(&mut lines, &mut |v: &mut Vec<u8>| flat().for_each(|w| w.line.stripe.into_iter().for_each(|s| add(v, &w.line, s))));
-    let top = span(&mut lines, &mut |v: &mut Vec<u8>| {
-        for l in &scene.lines {
-            let thin = SceneLine { diameter: 0.0, least: l.least.min(2.0), ..l.clone() };
-            add(v, if l.tube { &thin } else { l }, l.color);
-        }
-    });
+    let (lines, [wires, stripes, top]) = lines(scene, &Highlight::default(), lines_size);
     // The meshes, and the instances mesh by mesh.
     let (mut meshes, mut mesh_spans, mut instances, mut order) = (Vec::with_capacity(meshes_size), Vec::new(), Vec::with_capacity(instances_size), Vec::new());
     if instanced {
@@ -394,6 +370,39 @@ pub(super) fn vertex_bytes(scene: &Scene3d, instanced: bool) -> usize {
     sizes(scene, &face_buckets(scene, instanced), instanced).iter().sum()
 }
 
+/// The vertices of the lines of `scene` as `h` highlights them ([`Scene3d::look`]), with
+/// room for `size` bytes, and where those among the equipment, their stripes and those on
+/// top are. A new highlight only sends them again (only those not drawn as tubes are
+/// among them).
+fn lines(scene: &Scene3d, h: &Highlight, size: usize) -> (Vec<u8>, [Span; 3]) {
+    let mut lines = Vec::with_capacity(size);
+    let add = |lines: &mut Vec<u8>, l: &SceneLine, color: Color32, least: f32| {
+        // Two triangles across the segment: (end, side) of each corner.
+        for (t, side) in [(0.0, -1.0), (0.0, 1.0), (1.0, 1.0), (0.0, -1.0), (1.0, 1.0), (1.0, -1.0)] {
+            put(lines, &l.a);
+            put(lines, &l.b);
+            lines.extend_from_slice(&color.to_array());
+            put(lines, &[t, side, least, l.diameter]);
+        }
+    };
+    let span = |lines: &mut Vec<u8>, fill: &mut dyn FnMut(&mut Vec<u8>)| {
+        let first = lines.len() as i32 / LINE_STRIDE;
+        fill(lines);
+        Span { first, count: lines.len() as i32 / LINE_STRIDE - first }
+    };
+    // Lines drawn as tubes are left out; a selected one stays on top as a thin line.
+    let flat = || scene.wires.iter().filter(|w| !w.line.tube).filter_map(|w| Some((&w.line, scene.look(&w.line, h)?)));
+    let wires = span(&mut lines, &mut |v: &mut Vec<u8>| flat().for_each(|(l, (color, _, least))| add(v, l, color, least)));
+    let stripes = span(&mut lines, &mut |v: &mut Vec<u8>| flat().for_each(|(l, (_, stripe, least))| stripe.into_iter().for_each(|s| add(v, l, s, least))));
+    let top = span(&mut lines, &mut |v: &mut Vec<u8>| {
+        for l in scene.lines.iter().chain(&scene.top_lines(h)) {
+            let thin = SceneLine { diameter: 0.0, least: l.least.min(2.0), ..l.clone() };
+            add(v, if l.tube { &thin } else { l }, l.color, if l.tube { thin.least } else { l.least });
+        }
+    });
+    (lines, [wires, stripes, top])
+}
+
 /// The texture of the colours of `tints` for the `count` tints of a scene: `TINT_ROW` a
 /// row, opaque for a colour, transparent for none. Its size and its pixels.
 fn tint_texels(tints: &[Option<Color32>], count: usize) -> ((i32, i32), Vec<u8>) {
@@ -406,6 +415,11 @@ fn tint_texels(tints: &[Option<Color32>], count: usize) -> ((i32, i32), Vec<u8>)
         }
     }
     ((size.0 as i32, size.1 as i32), texels)
+}
+
+/// The colours of the highlights of the lines of the user ([`crate::env`]).
+fn highlight_colors() -> [Color32; 2] {
+    [super::wire_highlight(), crate::env::selection(Color32::from_rgb(255, 150, 40))]
 }
 
 /// The renderer shared with the paint callbacks; `failed` once it could not draw.
@@ -460,13 +474,14 @@ impl Gpu {
 
 /// How a frame shows the scene: the camera, the opacity of the walls seen from the
 /// outside, whether the walls in front are left out, the background, the colours of the
-/// tints of the scene ([`super::PanelUi::tints_3d`]).
+/// tints of the scene ([`super::PanelUi::tints_3d`]) and what is highlighted of its lines.
 pub(super) struct Frame {
     pub camera: Camera,
     pub opacity: f32,
     pub hide_front: bool,
     pub background: Color32,
     pub tints: Vec<Option<Color32>>,
+    pub highlight: Highlight,
 }
 
 /// Framebuffer of the view: multisampled colour, depth and stencil, and the texture it
@@ -723,6 +738,8 @@ struct Renderer {
     /// The colours of the tints ([`tint_texels`]) and the scene and colours they are of.
     tint_texture: glow::Texture,
     tinted: Option<(u64, Vec<Option<Color32>>)>,
+    /// The scene and what was highlighted (in which colours) when its lines were sent.
+    lined: Option<(u64, Highlight, [Color32; 2])>,
     /// Scene uploaded and where its parts are.
     uploaded: u64,
     spans: Spans,
@@ -782,7 +799,7 @@ impl Renderer {
             }
             gl.bind_texture(glow::TEXTURE_2D, None);
             let samples = gl.get_parameter_i32(glow::MAX_SAMPLES).clamp(0, SAMPLES);
-            Ok(Renderer { faces, lines, copy, face_vao, face_vbo, line_vao, line_vbo, copy_vao, meshes, mesh_vao, mesh_vbo, instance_vbo, instances: Vec::new(), sent: Vec::new(), tint_texture, tinted: None, uploaded: 0, spans: Spans::default(), target: None, samples })
+            Ok(Renderer { faces, lines, copy, face_vao, face_vbo, line_vao, line_vbo, copy_vao, meshes, mesh_vao, mesh_vbo, instance_vbo, instances: Vec::new(), sent: Vec::new(), tint_texture, tinted: None, lined: None, uploaded: 0, spans: Spans::default(), target: None, samples })
         }
     }
 
@@ -849,6 +866,17 @@ impl Renderer {
                 gl.bind_buffer(glow::ARRAY_BUFFER, None);
                 (self.uploaded, self.spans, self.instances) = (scene.id, g.spans, g.instances);
                 self.sent = vec![u32::MAX];
+                self.lined = Some((scene.id, Highlight::default(), highlight_colors()));
+            }
+            // A new highlight of the wires sends the lines again (not those drawn as tubes).
+            let lined = (scene.id, frame.highlight.clone(), highlight_colors());
+            if self.lined.as_ref() != Some(&lined) {
+                let (data, [wires, stripes, top]) = lines(scene, &frame.highlight, 0);
+                gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.line_vbo));
+                gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &data, glow::STATIC_DRAW);
+                gl.bind_buffer(glow::ARRAY_BUFFER, None);
+                (self.spans.wires, self.spans.stripes, self.spans.top) = (wires, stripes, top);
+                self.lined = Some(lined);
             }
             // A new selection only sends the colours of the tints.
             if self.tinted.as_ref().is_none_or(|(id, tints)| *id != scene.id || *tints != frame.tints) {

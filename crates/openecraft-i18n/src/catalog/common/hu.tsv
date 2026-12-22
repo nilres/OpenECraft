@@ -89,6 +89,7 @@ Change	Változás
 Changing the data or the results afterwards takes the signature away.	Az adatok vagy eredmények utólagos módosítása törli az aláírást.
 Channel	Csatorna
 Characteristic	Jelleggörbe
+Check	Ellenőrzés
 Check settings	Ellenőrzési beállítások
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checking the project	A projekt ellenőrzése folyamatban
@@ -320,6 +321,7 @@ Integration	Integráció
 Internal (bottom)	Belső (alul)
 Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
+Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
@@ -397,6 +399,8 @@ Material	Anyag
 Measured at the origin	A betáplálási ponton mérve
 Median {} %	Medián {} %
 Medium	Közeg
+Message	Üzenet
+Messages	Üzenetek
 Metal carriers meeting at a node are connected	Az egy csomópontban találkozó fém kábeltartók össze vannak kötve
 Metre	Méter
 Millimetre	Milliméter
@@ -516,6 +520,7 @@ Number of down conductors (0: as many as the class needs for the walls)	A leveze
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Számozza a készülékazonosítókat struktúránként és kódbetűnként, a kapcsolási rajz sorrendjében (oldal, oszlop, fentről lefelé)
 OK	OK
+Object	Objektum
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
@@ -888,6 +893,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz

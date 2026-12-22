@@ -52,7 +52,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `export_symbol_file` writes a shipped symbol file into a folder of the source code (roadmap 3.32).
     // 135: `generate_from_specification_file` reads a specification sheet on disk (roadmap 6.9);
     // 136: `file_schemas` writes the schemas of the files of a project into a folder (roadmap 3.21).
-    assert!(all().count() <= 136, "the project commands are plugin commands: {}", all().count());
+    // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5).
+    assert!(all().count() <= 137, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

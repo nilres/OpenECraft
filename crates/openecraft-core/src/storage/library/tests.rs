@@ -1724,3 +1724,28 @@ fn a_segment_definition_is_a_file_of_its_own_that_leaves_the_preplanning() {
     assert_eq!(read.preplanning, prj.preplanning);
     assert_eq!(read.library_ids["segment_definition"], prj.library_ids["segment_definition"]);
 }
+
+/// The item numbers of a symbol and a function definition are part of their library files, and
+/// the project folder names the format that keeps them.
+#[test]
+fn item_numbers_are_kept_in_the_files_of_their_items() {
+    let mut prj = project_with_a_lamp();
+    prj.symbols[0].number = "1.50.10.10.2.10.1.A".into();
+    prj.property_db.functions.push(crate::model::functions::FunctionDef { key: "user.own".into(), name: "Own".into(), symbol: "user:acme_lamp".into(), number: "1.50.10.10.2.990".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let mut moved = storage::split(&prj).unwrap();
+    extract(&mut moved).unwrap();
+    let library: Files = moved.iter().filter(|(p, _)| is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let holds = |kind: &str, number: &str| library.iter().any(|(p, c)| p.contains(&format!("/{kind}/")) && String::from_utf8_lossy(c).contains(number));
+    assert!(holds("symbol", "1.50.10.10.2.10.1.A") && holds("function_definition", "1.50.10.10.2.990"));
+    let mut back: Files = moved.into_iter().filter(|(p, _)| !is_file(p)).collect();
+    restore(&mut back, &library).unwrap();
+    let (read, _) = storage::join(&back).unwrap();
+    assert_eq!(read.symbols[0].number, "1.50.10.10.2.10.1.A");
+    assert_eq!(read.property_db.functions[0].number, "1.50.10.10.2.990");
+    assert_eq!(crate::item_numbers::stored(&read), crate::item_numbers::stored(&prj));
+    assert_eq!(read.file_format(), crate::model::NEWEST_FORMAT);
+    // Shipped symbols have their numbers in a table of their own.
+    let shipped = crate::symlib::shipped_symbol(&prj, "user:acme_lamp", None, "general", Some(crate::symbols::Category::Loads), None).unwrap();
+    assert!(shipped.number.is_empty());
+}

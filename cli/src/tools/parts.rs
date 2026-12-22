@@ -302,6 +302,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("path", Kind::Str, tr_const!("Parts folder or catalog file (JSON)")),
             optional("check", Kind::Str, tr_const!("Only the findings of this check: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash or stray")),
+            optional("shared", Kind::Bool, tr_const!("The parts are meant for the shared parts of OpenECraft: each needs its licence")),
         ],
         needs_project: false,
         run: check_parts,
@@ -315,17 +316,18 @@ fn check_parts(_: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(check) = a.str("check").filter(|c| !checks.contains(c)) {
         return Err(tr_fmt!("{} is no check of the parts; the checks are: {}", check, checks.join(", ")));
     }
+    let shared = a.flag("shared");
     let path = std::path::Path::new(a.str("path").unwrap_or_default());
     let found: Vec<parts_folder::FileFinding> = if path.is_dir() {
         // A folder one level too deep or mistyped would pass with no parts.
         if !path.join(parts_folder::PARTS).is_dir() {
             return Err(tr_fmt!("{} is no parts folder: it has no folder parts/", fsys::display_path(path)));
         }
-        parts_folder::check(&fsys::Native, path)
+        parts_folder::check(&fsys::Native, path, shared)
     } else {
         let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", fsys::display_path(path), openecraft_i18n::io_error(&e)))?;
         let parts = openecraft_parts::bundled::parse(&text).map_err(|e| tr_fmt!("{} is no catalog: {}", fsys::display_path(path), e))?.parts;
-        openecraft_parts::quality::check_parts(&parts).into_iter().map(|(i, finding)| parts_folder::FileFinding { file: String::new(), number: parts[i].number.clone(), finding }).collect()
+        openecraft_parts::quality::check_parts(&parts, shared).into_iter().map(|(i, finding)| parts_folder::FileFinding { file: String::new(), number: parts[i].number.clone(), finding }).collect()
     };
     let found: Vec<_> = found.into_iter().filter(|f| a.str("check").is_none_or(|c| f.finding.check == c)).collect();
     let errors = found.iter().filter(|f| f.finding.severity == Severity::Error).count();

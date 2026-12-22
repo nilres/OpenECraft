@@ -88,6 +88,7 @@ Change	Ændring
 Changing the data or the results afterwards takes the signature away.	Ændres data eller resultater bagefter, fjernes underskriften.
 Channel	Kanal
 Characteristic	Karakteristik
+Check	Kontrol
 Check settings	Kontrolindstillinger
 Check {} failed: {}	Kontrol {} mislykkedes: {}
 Checking the project	Projektet kontrolleres
@@ -318,6 +319,7 @@ Integration	Integration
 Internal (bottom)	Intern (nederst)
 Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
+Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
@@ -395,6 +397,8 @@ Material	Materiale
 Measured at the origin	Målt ved forsyningspunktet
 Median {} %	Median {} %
 Medium	Medie
+Message	Meddelelse
+Messages	Meddelelser
 Metal carriers meeting at a node are connected	Metalliske kabelbærere, der mødes ved en knude, er forbundet
 Metre	Meter
 Millimetre	Millimeter
@@ -514,6 +518,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Antal ne
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummererer enhedsmærkningerne pr. struktur og kendebogstav i diagramrækkefølge (side, kolonne, oppefra og ned)
 OK	OK
+Object	Objekt
 Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
@@ -884,6 +889,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks

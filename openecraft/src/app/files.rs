@@ -871,7 +871,8 @@ impl App {
     /// Files dropped onto a window (`None`: the main window): the first project among
     /// them (a project file or folder, or the file of another program an importer reads)
     /// replaces the project of that window like one of the recent list, after the
-    /// questions about unsaved changes and an older format. Other files are named, and so
+    /// questions about unsaved changes and an older format. Without a project among them, a
+    /// file only an import into the open project reads opens the import preview. Other files are named, and so
     /// is a window of panes of several projects, where no project is meant.
     pub(super) fn open_dropped(&mut self, ctx: &egui::Context, dropped: Vec<egui::DroppedFileHandle>, window: Option<u32>) {
         if dropped.is_empty() {
@@ -883,6 +884,10 @@ impl App {
         }
         let plugins = &self.plugins;
         let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()));
+        if let (None, Some(file)) = (&found, into()) {
+            return self.drop_into_project(ctx, file.clone(), window);
+        }
         let Some((path, file)) = found else {
             let names: Vec<String> = dropped.iter().map(|f| io::short_name(&f.path().display().to_string()).to_string()).collect();
             let browser = !openecraft_ui::io::has_file_system();
@@ -906,6 +911,24 @@ impl App {
         let viewport = window.map_or(egui::ViewportId::ROOT, crate::app::pane_windows_ui::viewport_id);
         ctx.send_viewport_cmd_to(viewport, egui::ViewportCommand::Focus);
         self.request_replace(ctx, Replace::Dropped(project, path.display().to_string(), file));
+    }
+
+    /// A file only an import into the open project reads, dropped onto a window (`None`: the
+    /// main window): read for the import preview of the project of that window.
+    fn drop_into_project(&mut self, ctx: &egui::Context, file: egui::DroppedFileHandle, window: Option<u32>) {
+        let path = file.path().display().to_string();
+        if self.closed {
+            return self.notify_error(ctx, tr_fmt!("{} is imported into the open project: open or start a project first", io::short_name(&path)));
+        }
+        let project = match self.dropped_onto(window) {
+            Ok(project) => project,
+            Err(false) => return,
+            Err(true) => return self.notify_error(ctx, tr("This window shows panes of several projects: drop the file onto the main window or onto the window of a project")),
+        };
+        self.bring_to_front(project);
+        if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::ImportInto) {
+            self.notify_error(ctx, tr_fmt!("Cannot read {}: {}", io::short_name(&path), e));
+        }
     }
 
     /// The project `project` in front, if it is open.
@@ -1182,14 +1205,38 @@ impl App {
 
     /// A file of another system read for the import preview: the import that reads it is
     /// chosen by its name; the preview shows what it would change before anything is imported.
+    /// More than one import that reads it: the preview offers them, the first is read first.
     fn import_into_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
-        match self.plugins.merger_for(name).cloned() {
-            Some(merger) => self.import_preview.set_file(merger, name, loaded.bytes.clone()),
-            None if name.to_lowercase().ends_with(".aml") && self.plugins.command("import_automationml").is_some() => self.import_preview.set_automationml(name, loaded.bytes.clone()),
-            None => return self.notify_error(ctx, tr_fmt!("No import reads {}", name)),
+        let mergers: Vec<openecraft_api::Merger> = self.plugins.mergers_for(name).into_iter().cloned().collect();
+        if !mergers.is_empty() {
+            self.import_preview.set_file_of(mergers, name, loaded.bytes.clone());
+        } else if self.reads_automationml(name) {
+            self.import_preview.set_automationml(name, loaded.bytes.clone());
+        } else {
+            return self.notify_error(ctx, tr_fmt!("No import reads {}", name));
         }
         self.show_pane(Pane::Tool(ToolPane::ImportPreview));
+    }
+
+    fn reads_automationml(&self, name: &str) -> bool {
+        name.to_lowercase().ends_with(".aml") && self.plugins.command("import_automationml").is_some()
+    }
+
+    /// Whether only an import into the open project reads the file of the name: no project
+    /// importer does and it is no project file.
+    pub(super) fn imports_into(&self, name: &str) -> bool {
+        let name = io::short_name(name);
+        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || self.reads_automationml(name))
+    }
+
+    /// A file only an import into the open project reads, dropped or chosen in File › Open:
+    /// the import preview shows it; without an open project it says that one is needed.
+    fn open_into_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        if self.closed {
+            return self.notify_error(ctx, tr_fmt!("{} is imported into the open project: open or start a project first", io::short_name(&loaded.name)));
+        }
+        self.import_into_loaded(ctx, loaded);
     }
 
     /// The window with the parameters of an import.
@@ -1266,6 +1313,9 @@ impl App {
         }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
+        }
+        if self.imports_into(&loaded.name) {
+            return self.open_into_project(ctx, loaded);
         }
         let manifest = openecraft_core::store::layout::is_manifest(std::path::Path::new(&loaded.name));
         let to_browser = if manifest && self.browser.is_some() { loaded.folder.take() } else { None };

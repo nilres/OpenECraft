@@ -565,7 +565,6 @@ Changes the tag of all functions of this device	Muuttaa tämän laitteen kaikkie
 Chat with an AI model of your choice that reads the project and changes it with your approval	Keskustele valitsemasi tekoälymallin kanssa, joka lukee projektin ja muuttaa sitä hyväksynnälläsi
 ChatGPT subscription (Codex)	ChatGPT-tilaus (Codex)
 Chats	Keskustelut
-Check	Tarkistus
 Check ({} errors)	Tarkistus ({} virhettä)
 Check again	Tarkista uudelleen
 Check all	Valitse kaikki
@@ -2043,8 +2042,6 @@ Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
 Merged with the parts already known: {}	Yhdistetty jo tunnettuihin osiin: {}
-Message	Viesti
-Messages	Viestit
 Messages ({})	Viestit ({})
 Messages of this session	Tämän istunnon viestit
 Meter cabinet wizard	Mittarikeskusavustaja
@@ -2391,7 +2388,6 @@ Number within the section if the target is in the same section	Numero osion sis�
 Numbering	Numerointi
 Numbers removed from {} wires	Numerot poistettu {} johdosta
 Numeric	Luku
-Object	Objekti
 Object snap	Objektitartunta
 Observer	Tarkkailija
 Of it the feeder cables up to the board: {} %	Tästä syöttökaapelit jakokeskukseen asti: {} %

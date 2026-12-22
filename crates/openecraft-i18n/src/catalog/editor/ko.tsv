@@ -418,7 +418,6 @@ Changes the page order; the name stays	페이지 순서를 바꿉니다. 이름�
 Changes the tag of all functions of this device	이 장치의 모든 기능의 태그를 변경합니다
 Chat with an AI model of your choice that reads the project and changes it with your approval	프로젝트를 읽고 승인을 받아 변경하는, 원하는 AI 모델과 채팅
 Chats	채팅
-Check	검사
 Check ({} errors)	검사(오류 {}개)
 Check again	다시 검사
 Check all	모두 선택
@@ -1553,8 +1552,6 @@ Measures against common cause failure (at least 65 points)	공통 원인 고장�
 Median illuminance outside	바깥 조도의 중앙값
 Merge a symbol library file	심볼 라이브러리 파일 병합
 Merged with the parts already known: {}	이미 알려진 부품과 병합됨: {}
-Message	메시지
-Messages	메시지
 Messages ({})	메시지 ({})
 Messages of this session	이 세션의 메시지
 Middle	가운데
@@ -1822,7 +1819,6 @@ Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
 Numeric	숫자
-Object	개체
 Observer	관찰자
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘

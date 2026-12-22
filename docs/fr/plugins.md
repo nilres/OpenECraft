@@ -233,7 +233,12 @@ qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin int�
 `pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), ainsi que `connections` et `cables`. La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
 l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points` et
-`wire.name`. Un projet garde ses
+`wire.name`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
+leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severity`, `issue.check`,
+`issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) et `comments`
+(racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,
+`comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) sont ce que montrent le volet
+Messages et la liste du volet Révision. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
 (`Plugins::view_of` en trouve une par son nom) ; un nom déjà listé est omis. `list_views`
@@ -318,7 +323,7 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source` : le plugin répond à `list_reports` ; `report_steps` : étapes de code de définitions de rapport, auxquelles répond `report_step` ; un hôte qui ne les connaît pas les ignore) (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `explanation` d'un contrôle dit ce que signifient ses messages et comment les corriger, affiché avec chaque message dans le volet Messages et donné par les outils `check` et `list_checks` ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres et les vues ne sont que des données, aucune requête ne suit; `graphics` d'une commande, d'une vérification, d'un rapport, d'un exportateur ou d'un prompt vaut `false` pour un élément qui ne lit aucun dessin, voir plus bas; une vue que l'hôte ne peut pas évaluer, par exemple avec un format incorrect, fait refuser le plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source` : le plugin répond à `list_reports` ; `report_steps` : étapes de code de définitions de rapport, auxquelles répond `report_step` ; un hôte qui ne les connaît pas les ignore) (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `explanation` d'un contrôle dit ce que signifient ses messages et comment les corriger, affiché avec chaque message dans le volet Messages et donné par les outils `check` et `list_checks` ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres et les vues ne sont que des données, aucune requête ne suit; `graphics` d'une commande, d'une vérification, d'un rapport, d'un exportateur ou d'un prompt vaut `false` pour un élément qui ne lit aucun dessin, voir plus bas; une vue que l'hôte ne peut pas évaluer, par exemple avec un format incorrect, fait refuser le plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien. `objects` nomme d'autres objets du message et `discriminator` distingue les messages sur les mêmes objets : tous deux forment sa clé, par laquelle un message accepté est retrouvé (sans `discriminator`, le texte les distingue). `fix` propose une correction rapide : la commande `command` des plugins avec ses `args`, proposée sous le nom `title` dans le volet Messages et donnée par l'outil `check`. Un contrôle qui déclare `"pages": true` dans `describe` est local et est interrogé avec `"pages": [<page index>, …]` par une exécution sur certaines pages, en une requête : il répond avec les messages de ces pages (l'hôte ne garde que ceux-là) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
@@ -1296,6 +1301,10 @@ Les hôtes qui annoncent `library_standards` conservent `standards` dans le proj
 
 Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder` ; vide la retire) définit la bibliothèque maître de General, un dossier de l'entreprise que `sync_library` prend comme `source` quand aucune n'est nommée et avec lequel l'éditeur compare à l'ouverture du projet (`masters` de `list_standards`). `set_library_follow` (`mode` : `offer` ou `apply` ; `followed` de `list_standards`) définit comment le projet suit cette bibliothèque maître : avec `apply`, l'éditeur reprend sans demander les éléments plus récents dans la bibliothèque maître, en une seule étape d'annulation, à l'ouverture du projet et lors de *Synchroniser la bibliothèque…*, et ne propose que le reste (jamais un élément nouveau, un élément modifié des deux côtés, une copie plus récente du projet ou un élément épinglé) ; refusée sans bibliothèque maître, et retirer la bibliothèque maître retire aussi le mode. `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
+### Numéros d'élément du projet
+
+Les symboles et définitions de fonction du projet gardent un numéro d'élément propre (feuille de route 3.7), selon le schéma de numérotation de leur type (`list_numbering_schemes`) : `number` d'un symbole et d'une définition de fonction dans le fichier de projet, omis quand il est vide (un projet qui en contient un est écrit au format 2026.12.21). `set_item_number` (plugin `numbering` ; `kind` `symbol` ou `function_definition`, `key`, `number`, vide le retire) le donne en une étape d'annulation et refuse un numéro qui ne correspond pas au schéma, qu'un autre élément du type possède (pour une définition de fonction aussi un élément livré), ou dont le segment des points de connexion (le cinquième ; `n` pour un nombre quelconque) diffère des points de connexion de l'élément ; `list_item_numbers` (`kind`, facultatif) liste les éléments avec leur `number` (`null` : aucun). `list_function_definitions` et `define_function` affichent `number` (une définition livrée son numéro dérivé) ; une copie sous une autre clé (`from`) ne reprend pas le numéro de sa base. Le contrôle `item_numbers` signale de tels numéros écrits à la main dans les fichiers. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
 ### Empreintes des éléments de bibliothèque
 
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
@@ -1375,3 +1384,48 @@ rétrocompatibles et `API_VERSION` ne change pas.
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### Passerelles d'automate
+
+Un plugin peut relier la simulation à un automate hors d'elle : TwinCAT, PLCSIM Advanced, un automate logiciel sur un
+autre ordinateur. Il liste des **passerelles d'automate** sous `plc_gateways` de `describe` : `name`, `title`, `run` (le
+programme, lancé dans le dossier du plugin comme son `run`) et `params` (ses réglages, comme un AMS Net ID). L'hôte fait
+de chacune un backend d'automate à côté du programme intégré (`list_plc_backends` ; un plugin Rust en ajoute un avec
+`reg.plc_backend(PlcBackend { … })` et `PlcKind::Link`) et lance son programme une fois par exécution de la simulation,
+avec la variable d'environnement `OPENECRAFT_PLC_GATEWAY` égale au nom de la passerelle. Le programme et l'hôte
+échangent alors un objet JSON par ligne sur son entrée et sa sortie standard ; les lignes de la sortie qui ne sont pas
+un objet JSON sont ignorées, et la fin de ce qu'il écrit sur stderr accompagne l'erreur qui arrête l'exécution.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Valeurs : `BOOL` en `true` / `false`, `INT` en valeur brute (analogique de 0 à 27648), `REAL` en nombre (volts). Les
+  noms sont ceux des points ; la passerelle les qualifie comme son automate le demande (`GVL_IO.Start`, comme l'export
+  `plc_twincat`). Une sortie que la réponse omet garde sa valeur.
+- `program` est le programme d'automate du projet en texte structuré, pour une passerelle qui l'exécute (un automate
+  logiciel) ; une passerelle qui relie un automate ayant son propre programme le laisse de côté.
+- `mode` : `lockstep` (par défaut) est un cycle de l'automate par `scan` : la passerelle écrit les entrées, fait
+  tourner l'automate d'un cycle et lit les sorties (TwinCAT avec TC1701 External Control, PLCSIM Advanced). `free` :
+  l'automate tourne sur sa propre horloge, la passerelle écrit les entrées et lit les sorties, et la simulation suit
+  l'horloge de l'ordinateur à la vitesse 1. `ready.modes` indique ce que la passerelle sait faire ; l'hôte refuse une
+  exécution dans un mode qu'elle ne liste pas.
+- `ready.missing` : les noms que l'automate ne connaît pas ; l'exécution démarre sans eux et les liste.
+- L'éditeur parle à la passerelle sur un thread à côté de sa fenêtre, si bien qu'un automate qui répond lentement ou
+  pas du tout ne la bloque jamais ; la ligne de commande l'attend. `simulate` prend `plc`, `plc_args`, `plc_mode` et
+  `all_scenarios` ; le serveur MCP ne lance une passerelle que s'il a été lancé avec `--allow-plc <names>`. La
+  vérification du projet joue les scénarios avec le programme intégré. Les passerelles ne sont pas disponibles dans le
+  navigateur. L'ajout est rétrocompatible ; `API_VERSION` ne change pas.

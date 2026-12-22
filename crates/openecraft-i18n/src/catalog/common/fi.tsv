@@ -99,6 +99,7 @@ Changing the data or the results afterwards takes the signature away.	Tietojen t
 Channel	Kanava
 Characteristic	Ominaiskäyrä
 Charging points	Latauspisteet
+Check	Tarkistus
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
@@ -348,6 +349,7 @@ Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 Intersection	Leikkauspiste
+Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
@@ -433,6 +435,8 @@ Material owner device tag	Materiaalin omistavan laitteen tunnus
 Measured at the origin	Mitattu liittymiskohdassa
 Median {} %	Mediaani {} %
 Medium	Väliaine
+Message	Viesti
+Messages	Viestit
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
 Method	Menetelmä
 Metre	Metri
@@ -567,6 +571,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Alastulo
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä (sivu, sarake, ylhäältä alas)
 OK	OK
+Object	Objekti
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
@@ -957,6 +962,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko

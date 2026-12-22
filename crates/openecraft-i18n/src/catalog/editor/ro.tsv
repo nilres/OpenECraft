@@ -428,7 +428,6 @@ Changes the page order; the name stays	Schimbă ordinea paginilor; numele rămâ
 Changes the tag of all functions of this device	Modifică identificatorul tuturor funcțiilor acestui dispozitiv
 Chat with an AI model of your choice that reads the project and changes it with your approval	Discutați cu un model IA ales de dvs. care citește proiectul și îl modifică cu aprobarea dvs.
 Chats	Discuții
-Check	Verificare
 Check ({} errors)	Verificare ({} erori)
 Check again	Verifică din nou
 Check all	Bifare totală
@@ -1593,8 +1592,6 @@ Measures against common cause failure (at least 65 points)	Măsuri împotriva de
 Median illuminance outside	Mediana iluminării exterioare
 Merge a symbol library file	Combinare cu un fișier de bibliotecă de simboluri
 Merged with the parts already known: {}	Combinate cu articolele deja cunoscute: {}
-Message	Mesaj
-Messages	Mesaje
 Messages ({})	Mesaje ({})
 Messages of this session	Mesajele acestei sesiuni
 Middle	Mijloc
@@ -1868,7 +1865,6 @@ Number within the section if the target is in the same section	Număr în secți
 Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
 Numeric	Numeric
-Object	Obiect
 Observer	Observator
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Din diametrul exterior; țevile se curbează cu coturi de un diametru și jumătate

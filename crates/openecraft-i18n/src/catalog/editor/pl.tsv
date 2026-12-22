@@ -428,7 +428,6 @@ Changes the page order; the name stays	Zmienia kolejność stron; nazwa pozostaj
 Changes the tag of all functions of this device	Zmienia oznaczenie wszystkich funkcji tego urządzenia
 Chat with an AI model of your choice that reads the project and changes it with your approval	Czat z wybranym modelem AI, który czyta projekt i zmienia go za Twoją zgodą
 Chats	Czaty
-Check	Kontrola
 Check ({} errors)	Kontrola (błędy: {})
 Check again	Sprawdź ponownie
 Check all	Zaznacz wszystkie
@@ -1594,8 +1593,6 @@ Measures against common cause failure (at least 65 points)	Środki przeciwko usz
 Median illuminance outside	Mediana natężenia oświetlenia na zewnątrz
 Merge a symbol library file	Scal plik biblioteki symboli
 Merged with the parts already known: {}	Scalono z już znanymi artykułami: {}
-Message	Komunikat
-Messages	Komunikaty
 Messages ({})	Komunikaty ({})
 Messages of this session	Komunikaty tej sesji
 Middle	Środek
@@ -1869,7 +1866,6 @@ Number within the section if the target is in the same section	Numer w sekcji, j
 Numbering	Numeracja
 Numbers removed from {} wires	Usunięto numery z przewodów: {}
 Numeric	Liczbowy
-Object	Obiekt
 Observer	Obserwator
 Of the outer diameter, as laid fixed	Średnicy zewnętrznej, ułożone na stałe
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Średnicy zewnętrznej; rury są gięte kolanami o promieniu półtorej średnicy

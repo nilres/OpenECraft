@@ -7,6 +7,7 @@
 
 pub mod catalog_folders;
 mod json;
+pub mod outside;
 pub mod sqlite;
 
 use crate::auth::{sha256_hex, Account};
@@ -211,6 +212,11 @@ pub trait Backend: Send {
     /// [`catalog_folders`]); a database has nothing to read.
     fn refresh(&mut self) -> io::Result<Vec<catalog_folders::Outside>> {
         Ok(Vec::new())
+    }
+    /// The parts folders of a backend that keeps its parts there: what the looks for outside
+    /// changes ([`outside`]) work on.
+    fn folders(&mut self) -> Option<&mut catalog_folders::FolderBackend> {
+        None
     }
 }
 
@@ -645,6 +651,16 @@ impl Store {
         let outside = self.backend.refresh();
         *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
         let outside = outside?;
+        let n = self.store_outside(outside)?;
+        if n > 0 {
+            *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        }
+        Ok(n)
+    }
+
+    /// Stores the changes other programs made to the part files as one revision
+    /// ([`Store::reindex`]).
+    fn store_outside(&mut self, outside: Vec<catalog_folders::Outside>) -> io::Result<usize> {
         if outside.is_empty() {
             return Ok(0);
         }
@@ -665,8 +681,39 @@ impl Store {
             change.history.push(Snapshot { number: o.number.clone(), entry: HistoryEntry { revision, time, change: kind, ..Default::default() }, part });
         }
         self.commit(change, true)?;
-        *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
         Ok(outside.len())
+    }
+
+    /// The folder of the parts folders, none on a database ([`outside::look`]).
+    fn parts_dir(&mut self) -> Option<std::path::PathBuf> {
+        self.backend.folders().map(|f| f.dir().to_path_buf())
+    }
+
+    /// The files of `listed` that are not as the server last read or wrote them, by their part.
+    fn outside_groups(&mut self, listed: &outside::Seen) -> Vec<outside::Group> {
+        self.backend.folders().map(|f| f.changed(listed)).unwrap_or_default()
+    }
+
+    /// Leaves out the groups whose files the server wrote as they are now.
+    fn drop_own(&mut self, groups: &mut Vec<outside::Group>) {
+        if let Some(folders) = self.backend.folders() {
+            groups.retain(|g| !folders.own(g));
+        }
+    }
+
+    /// Stores what other programs changed of the parts read by [`outside::look`]; returns the
+    /// number of parts changed, added and removed. A change that is not stored is found again by
+    /// the next look. The search index stays: the commit brings it up to date.
+    fn take_outside(&mut self, read: Vec<(outside::Group, outside::Content)>) -> io::Result<usize> {
+        let paths: Vec<String> = read.iter().flat_map(|(g, _)| g.files.iter().map(|(rel, _)| rel.clone())).collect();
+        let Some(folders) = self.backend.folders() else { return Ok(0) };
+        let done = folders.take(read).and_then(|outside| self.store_outside(outside));
+        if done.is_err() {
+            if let Some(folders) = self.backend.folders() {
+                folders.unsee(paths);
+            }
+        }
+        done
     }
 
     /// Notes the model flags of parts stored by an earlier version (see

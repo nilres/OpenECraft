@@ -347,6 +347,22 @@ fn run_view_lists_the_numbering_units_and_the_cables() {
     assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
 }
 
+#[test]
+fn run_view_lists_the_messages_of_the_check_and_the_comments() {
+    let mut prj = demo_project();
+    let checked = run("check", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let issues = checked["issues"].as_array().unwrap().len();
+    assert!(issues > 0);
+    let mut rows = Vec::new();
+    assert_eq!(walk(&mut prj, "messages", json!([]), &mut rows), issues as u64);
+    assert!(rows.iter().all(|r| r["object"].as_str().unwrap().starts_with("issue:") && r["cells"].as_array().unwrap().len() == 4), "{rows:?}");
+    let page = prj.pages[0].id;
+    let id = openecraft_core::review::add_comment(&mut prj, page, openecraft_core::geom::p(1.0, 1.0), "ann", "2026-12-21", "Check the fuse");
+    let comments = run("run_view", Some(&mut prj), json!({ "view": "comments" }), &mut NoFiles).unwrap();
+    assert_eq!(comments["rows"][0]["object"].as_str(), Some(format!("comment:{id}").as_str()), "{comments}");
+    assert_eq!(comments["rows"][0]["cells"][4].as_str(), Some("Check the fuse"));
+}
+
 fn add_texts(page: &str, n: usize) -> Vec<Value> {
     (0..n).map(|i| json!({ "command": "add_text", "args": { "page": page, "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") } })).collect()
 }

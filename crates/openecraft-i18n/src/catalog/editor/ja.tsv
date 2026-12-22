@@ -419,7 +419,6 @@ Changes the page order; the name stays	ページの順序を変更します。�
 Changes the tag of all functions of this device	このデバイスのすべての機能のタグを変更します
 Chat with an AI model of your choice that reads the project and changes it with your approval	プロジェクトを読み取り、承認を得て変更する、選択した AI モデルとチャット
 Chats	チャット
-Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
 Check again	再チェック
 Check all	すべて選択
@@ -1555,8 +1554,6 @@ Measures against common cause failure (at least 65 points)	共通原因故障に
 Median illuminance outside	屋外の中央値照度
 Merge a symbol library file	シンボルライブラリファイルをマージ
 Merged with the parts already known: {}	既知の部品と統合: {}
-Message	メッセージ
-Messages	メッセージ
 Messages ({})	メッセージ ({})
 Messages of this session	このセッションのメッセージ
 Middle	中央
@@ -1824,7 +1821,6 @@ Number wires	電線に番号を付ける
 Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
 Numeric	数値
-Object	オブジェクト
 Observer	観測者
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
