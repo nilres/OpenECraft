@@ -112,10 +112,16 @@ impl Branch {
     /// removed them. A page is taken whole: its page file and its drawing come from the side that kept it.
     pub fn merge(&self, main: &Project, take: &BTreeMap<String, Side>) -> Result<Project, Vec<Conflict>> {
         let fail = |e: String| vec![Conflict { file: String::new(), place: e }];
-        let base = storage::split(&self.base).map_err(fail)?;
+        let mut base = storage::split(&self.base).map_err(fail)?;
         let ours = storage::split(main).map_err(fail)?;
         let head = self.project().map_err(fail)?;
-        let theirs = storage::split(&head).map_err(fail)?;
+        let mut theirs = storage::split(&head).map_err(fail)?;
+        // The counter of ids is a file of client 0 only, and a stored branch reads back as client 0: a project of
+        // another client has no such file, which is no removal.
+        if !ours.contains_key(storage::NEXT_ID_FILE) {
+            base.remove(storage::NEXT_ID_FILE);
+            theirs.remove(storage::NEXT_ID_FILE);
+        }
         let (mut files, found) = storage::merge::merge_files(&base, &ours, &theirs);
         let conflicts = conflicts_of(&found);
         let open: Vec<Conflict> = conflicts.iter().filter(|c| !take.contains_key(&c.file)).cloned().collect();
