@@ -374,6 +374,10 @@ project; the benchmark prints the memory but does not enforce it.
 The 5,000-page run also showed the existing `open` step (the JSON and the analysis, not the folder) over its limit
 at 414 s against 400 s, and the analysis of the session at 749 s, on a computer short of memory; neither is a step of
 this item.
+Run again after the merge of master (2026-12-22, 1,000 pages, four other builds on the computer): from the cache
+1.3 s and 1.7 s with one page shown, the open project 49.3 / 49.4 MB (master's model grew); the steps that read or
+write every file were slowed by the disk the builds shared (storage.md). The bench's cache is the one an open of the
+files writes, without the index of normalising since master, so that open normalises again.
 
 **PR 7 (L, in parts). `PageGraphics` behind accessors.** The reader list in storage.md (every read and write of the
 five fields by crate and kind: drawing, editing, export, comparison, IDs, and the readers inside the analysis:
