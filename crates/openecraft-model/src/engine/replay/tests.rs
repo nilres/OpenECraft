@@ -234,3 +234,20 @@ fn devices_named_by_id_are_replayed_by_their_tags() {
     let again = replay_all(&mut p, &[read]);
     assert_eq!((again.applied, again.already), (0, 2), "replayed twice, the same project");
 }
+
+/// Only the tag of a symbol may name a device by id: an id read for the text of another property
+/// is a conflict, never a text with the mark of an id in the project.
+#[test]
+fn an_id_in_the_text_of_another_property_is_a_conflict() {
+    let mut p = project();
+    p.names.insert("-K1".into(), 77);
+    let text = line(1, vec![TypedOp::SetProp { object: 11, page: PAGE, prop: PropRef::SymbolLabel, before: Value::Text(String::new()), after: Value::Text("-K1".into()) }]).to_json();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    v["v"] = 2.into();
+    v["ops"][0]["typed"]["set_prop"]["after"]["text"] = 77.into();
+    let read: Line = serde_json::from_value(v).unwrap();
+    let report = replay_all(&mut p, &[read]);
+    assert_eq!((report.applied, report.conflicts.len()), (0, 1));
+    assert_eq!(report.conflicts[0].target, "device:?77");
+    assert_eq!(p.pages[0].symbols[0].label, "");
+}
