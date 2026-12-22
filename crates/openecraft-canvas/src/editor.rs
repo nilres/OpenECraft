@@ -1102,6 +1102,12 @@ impl Editor {
         if self.coords.picking_base {
             return tr("Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel").to_string();
         }
+        if self.text_mode {
+            return tr_fmt!(
+                "Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode",
+                self.cmd_key(Cmd::TextMode)
+            );
+        }
         let finish = Action::FinishPolyline.id();
         match &self.tool {
             Tool::Select => format!(

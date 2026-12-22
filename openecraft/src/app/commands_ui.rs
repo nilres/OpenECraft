@@ -700,14 +700,11 @@ impl App {
             Cmd::TextMode if self.active_doc == Pane::LayoutView => {
                 let on = !self.panel_ui.text_mode();
                 if !self.panel_ui.set_text_mode(&self.session.prj, on) {
-                    self.notify(ctx, tr("Select an item of the layout first: text mode shows its labels"));
+                    self.notify(ctx, tr("Text mode works in the front view of an enclosure and in the floor plan of a room"));
                 }
             }
             Cmd::TextMode => {
-                let on = !self.editor.text_mode;
-                if !self.editor.set_text_mode(on) {
-                    self.notify(ctx, tr("Select a symbol or a wire first: text mode shows their texts"));
-                }
+                self.editor.set_text_mode(!self.editor.text_mode);
             }
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {

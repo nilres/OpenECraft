@@ -494,6 +494,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::PathFunctionText
             | Cmd::WireTool
             | Cmd::TextTool
+            | Cmd::TextMode
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
@@ -791,7 +792,7 @@ pub static ALL: &[Def] = &[
     d(C::TextMode, "text_mode", tr_const!("Text mode"), I::Text)
         .toggle()
         .keys("Shift+T")
-        .tip(tr_const!("Shows every text of the selected symbols and wires with a frame, empty ones too: drag a text to move it, turn it by its handle, make its box narrower or wider by its side grips and format it in the bar below it; Esc or a click beside the texts ends it")),
+        .tip(tr_const!("Switches text mode on or off: every text of the selected symbol or wire, and then of the one clicked, is shown with a frame, empty ones too; drag a text to move it, turn it by its handle, make its box narrower or wider by its side grips and format it in the bar below it. Text mode stays on until Esc or this command ends it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),

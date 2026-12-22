@@ -487,9 +487,8 @@ pub fn preview(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: usize, 
         let mut host = FormTexts { items: &mut form.items, value: &value };
         t.update(&host);
         let out = t.input(ui, &resp, resp.rect, &screen, &mut host, resp.hovered() || resp.has_focus());
-        if let Some(click) = out.leave {
+        if out.leave {
             fu.texts = None;
-            fu.item = click.and_then(|q| form.items.iter().enumerate().map(|(i, it)| (i, it.distance(q))).filter(|(_, d)| *d <= 6.0 / zoom).min_by(|a, b| a.1.total_cmp(&b.1)).map(|(i, _)| i));
         }
     } else if edit {
         pick(fu, &resp, ui, &mut form.items, origin, zoom);

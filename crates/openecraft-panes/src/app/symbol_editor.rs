@@ -1193,9 +1193,8 @@ pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size
             let mut host = SymbolTexts { inst: symbol_preview(u), u };
             se.texts.update(&host);
             let out = se.texts.input(ui, &resp, rect, &screen, &mut host, resp.hovered() || resp.has_focus());
-            if let Some(click) = out.leave {
+            if out.leave {
                 se.set_tool(SymTool::Select);
-                se.hit = click.and_then(|q| symlib::hit(u, q, 6.0 / se.zoom));
             }
         }
         (SymTool::Pin, Some(q)) if clicked => {

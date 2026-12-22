@@ -624,7 +624,7 @@ des autres symboles.
 ## Mode texte
 
 *Édition › Mode texte* (Maj + T) affiche chaque texte des symboles et fils sélectionnés
-dans un cadre en tirets (sans sélection, il ne commence pas) : le bloc de
+dans un cadre en tirets : le bloc de
 repère, les propriétés placées, les désignations des points de connexion, les textes des
 points d'interruption, l'image de contacts, les étiquettes placées des fils (numéro,
 couleur, section, âme, câble) et les textes des âmes. Un champ sans valeur a aussi un cadre
@@ -639,8 +639,11 @@ ensemble ; les flèches les déplacent pour que la ligne de base de la première
 sur la ligne de grille suivante, Alt + flèche de 0,1 mm ; Tab et Maj + Tab passent la poignée au texte suivant et au précédent dans l'ordre
 de lecture. Pendant le glissement, une ligne fine relie chaque texte à son symbole ou à son
 fil : une étiquette placée d'un fil va au milieu du fil droit de sa connexion le plus proche
-de l'endroit où elle est déposée, aussi sur un autre fil de la même connexion. Échap ou un
-clic à côté des textes termine le mode texte. Les places sont enregistrées avec le projet,
+de l'endroit où elle est déposée, aussi sur un autre fil de la même connexion. Un clic sur
+un autre symbole ou fil affiche ses textes à la place, un clic à côté de tous les objets
+aucun. Le mode texte s'active et se désactive : il commence aussi sans sélection et reste
+actif jusqu'à ce qu'Échap ou *Édition › Mode texte* le termine (un autre outil le termine
+aussi). Les places sont enregistrées avec le projet,
 chaque impression et chaque export les montre.
 
 Plusieurs champs avec poignée sont déplacés, tournés (chacun autour de sa propre place, du
@@ -653,7 +656,7 @@ poignée à leur état au début du mode texte (ou quand leur symbole ou fil l'a
 
 Le mode texte agit aussi dans la vue de face de l'implantation de l'armoire (*Édition ›
 Mode texte*, Maj + T, ou *Mode texte* dans le menu contextuel de la sélection) : il encadre
-les étiquettes des éléments sélectionnés (le repère d'un appareil, la section et la longueur
+les étiquettes des éléments sélectionnés, puis de l'élément cliqué (le repère d'un appareil, la section et la longueur
 de coupe d'un rail, d'une goulotte ou d'une barre, la référence d'un accessoire), qui sont
 glissées sur la grille de l'implantation, tournées, dimensionnées, dotées d'une largeur de
 cadre, mises en forme, ramenées et réinitialisées de la même façon ; les pages de

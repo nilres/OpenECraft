@@ -617,7 +617,7 @@ como el de los demás símbolos.
 ## Modo de texto
 
 *Edición › Modo de texto* (Mayús + T) muestra cada texto de los símbolos y conexiones
-seleccionados en un marco discontinuo (sin selección no empieza): el bloque de identificación, las propiedades colocadas, las designaciones de
+seleccionados en un marco discontinuo: el bloque de identificación, las propiedades colocadas, las designaciones de
 los puntos de conexión, los textos de los puntos de interrupción, la imagen de contactos,
 las etiquetas colocadas de las conexiones (número, color, sección, núcleo, cable) y los
 textos de los núcleos. Un campo sin valor también tiene marco y muestra su nombre en gris encima;
@@ -633,7 +633,10 @@ siguiente línea de la rejilla, Alt + flecha en 0,1 mm; Tab y Mayús + Tab pasan
 lectura. Mientras se arrastran textos, una línea fina lleva de cada uno a su símbolo o
 conexión: una etiqueta colocada de una conexión va al centro de la conexión recta de su
 conexión más cercana al punto donde se suelta, también a otra conexión de la misma conexión.
-Esc o un clic junto a los textos termina el modo de texto. Las posiciones se guardan con
+Un clic en otro símbolo u otra conexión muestra sus textos en su lugar, un clic junto a
+todos los objetos ninguno. El modo de texto se activa y se desactiva: empieza también sin
+selección y sigue activo hasta que Esc o *Edición › Modo de texto* lo termina (otra
+herramienta también lo termina). Las posiciones se guardan con
 el proyecto, así que toda impresión y toda exportación las muestran.
 
 Varios campos con asa se mueven, giran (cada uno sobre su propio sitio, el mismo ángulo),
@@ -646,7 +649,8 @@ a como estaban al empezar el modo de texto (o cuando su símbolo o conexión se 
 
 El modo de texto funciona también en la vista frontal de la disposición del armario
 (*Edición › Modo de texto*, Mayús + T, o *Modo de texto* en el menú contextual de la
-selección): enmarca los rótulos de los elementos seleccionados (la identificación de un
+selección): enmarca los rótulos de los elementos seleccionados, luego del elemento
+pulsado (la identificación de un
 aparato, la sección y la longitud de corte de un carril, canal o barra, el número de
 artículo de un accesorio), que se arrastran en la rejilla de la disposición, se giran, se
 dimensionan, reciben un ancho de cuadro, se formatean, se descartan y se restablecen del

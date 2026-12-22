@@ -216,7 +216,7 @@ fn texts_start_where_their_alignment_puts_them() {
 #[test]
 fn every_text_stands_on_its_baseline() {
     let prj = demo_project();
-    let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+    let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1" && &*s.sym == "coil")).unwrap();
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[page], true);
     let p = pairs(&dxf);
     let mut a2 = 0;

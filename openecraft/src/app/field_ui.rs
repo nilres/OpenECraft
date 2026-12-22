@@ -271,7 +271,7 @@ impl App {
             t.update(&host);
             let out = t.input(ui, &resp, rect, &screen, &mut host, resp.hovered() || resp.has_focus());
             t.draw(ui, &painter, &pal, rect, &screen, &mut host);
-            if out.leave.is_some() {
+            if out.leave {
                 fu.texts = None;
             }
         }
