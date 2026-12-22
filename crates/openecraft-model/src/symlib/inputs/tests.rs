@@ -117,7 +117,7 @@ fn nested_conditions_have_to_hold_together() {
 
 #[test]
 fn keys_keep_values_and_scale() {
-    let list = values(&[("outlets", "3"), ("label", "50 % & ä=ö? @2"), ("empty", "")]);
+    let list = values(&[("outlets", "3"), ("label", "50 % & ä=ö? @2"), ("blank", "")]);
     let key = with_values("user:socket@0.5", &list);
     assert_eq!(scale_of(&key).1, 0.5, "{key}");
     assert!(!key.contains(' ') && key.contains('ä'), "{key}");
