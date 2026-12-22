@@ -1,6 +1,8 @@
 use super::*;
 use crate::dock::{self, Pane, ToolPane};
 use crate::page_views::Place;
+use openecraft_core::engine::Origin;
+use openecraft_core::text_fields;
 pub(crate) use openecraft_panes::app::dock_ui::*;
 
 
@@ -479,6 +481,21 @@ impl App {
             T::Structure => self.structure_pane(ui),
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
+            T::BulkReplace => {
+                let can_replace = !self.view_only() && self.plugins.command("update_symbol").is_some();
+                let held = self.pages_held_by_others();
+                let out = openecraft_panes::app::bulk_replace::bulk_replace_pane(ui, &mut self.session, &self.plugins, &mut self.bulk_replace, can_replace, &held);
+                let ctx = ui.ctx().clone();
+                if let Some(n) = out.notice {
+                    self.notify(&ctx, n);
+                }
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Forms => self.forms_pane(ui),
             T::ReportDesigner => {
                 let view_only = self.view_only();
@@ -614,6 +631,7 @@ impl App {
             Ok(()) => self.page_copy.keep(&self.session.prj, copy),
             Err(e) => self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string()),
         }
+        self.end_texts_left(&ctx);
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
@@ -665,6 +683,25 @@ impl App {
             } else {
                 self.review_pick(at);
             }
+        }
+    }
+
+    /// Text mode was left: what its texts have set as their symbol gives it is not user defined any more.
+    fn end_texts_left(&mut self, ctx: &egui::Context) {
+        // While there is a step to redo this is asked every frame: nothing to count then.
+        if self.editor.texts_left().is_empty() || self.editor.read_only || self.session.history.can_redo() {
+            return;
+        }
+        if self.session.has_open_ops() {
+            // Once the last change of the texts is a step.
+            ctx.request_repaint();
+            return;
+        }
+        // Not on a page another user has locked meanwhile.
+        let locked: BTreeSet<u64> = (0..self.session.prj.pages.len()).filter(|i| self.page_holder(*i).is_some()).flat_map(|i| self.session.prj.pages[i].symbols.iter().map(|s| s.id)).collect();
+        let owners = self.editor.texts_left() - &locked;
+        if drop_given_texts(&mut self.session, &owners) {
+            self.editor.end_texts_left();
         }
     }
 
@@ -1119,6 +1156,27 @@ impl Docked<'_> {
     pub fn documents_in_window(&self, tiles: &egui_tiles::Tiles<Pane>) -> usize {
         tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
     }
+}
+
+/// Drops the settings of the texts of `owners` that are as their symbol gives them ([`text_fields::drop_given`]), in
+/// the undo step before it: nothing is seen of it, so it is none of its own. Gives false while there is a step to
+/// redo, which a change would take away.
+fn drop_given_texts(session: &mut Session, owners: &BTreeSet<u64>) -> bool {
+    if session.history.can_redo() {
+        return false;
+    }
+    if text_fields::has_given(&session.prj, owners) {
+        let before = session.history.state();
+        let done = session.edit_typed(Origin::Editor, "drop_given_texts", |prj| {
+            let mut copy = openecraft_core::engine::CopyOnWrite::new(prj);
+            text_fields::drop_given(copy.write(), owners);
+            Ok(copy.ops())
+        });
+        if done.is_ok() && session.history.state() != before {
+            session.history.join_last();
+        }
+    }
+    true
 }
 
 #[cfg(test)]
