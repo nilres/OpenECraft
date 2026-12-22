@@ -184,7 +184,7 @@ fn an_agent_kept_on_a_branch_writes_no_project_past_it() {
     }
     let manifest = s.path.clone().unwrap().display().to_string();
     let before = s.project().unwrap().clone();
-    let e = run(&mut s, "new_project", json!({ "path": manifest })).unwrap_err();
+    let e = run(&mut s, "new_project", json!({ "path": manifest, "overwrite": true })).unwrap_err();
     assert!(e.contains("OPENECRAFT_MCP_BRANCH"), "{e}");
     assert!(crate::session::read_project(std::path::Path::new(&manifest)).unwrap().0 == before);
 }
