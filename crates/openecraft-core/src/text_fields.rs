@@ -311,7 +311,8 @@ pub fn copy_settings(prj: &mut Project, page_i: usize, from: u64, to: &BTreeSet<
             _ => at,
         };
         let placed = |key: FieldKey, t: Option<TextPlace>| t.map(|t| TextPlace { offset: place(key, t.offset), ..t });
-        s.user_defined.texts = src.user_defined.texts.clone();
+        // A device box drawn to a size has no texts of the graphics to set.
+        s.user_defined.texts = if s.size.is_none() { src.user_defined.texts.clone() } else { Default::default() };
         s.tag_offset = src.tag_offset.map(|o| place(FieldKey::Tag, o));
         s.tag_text = src.tag_text.clone();
         s.pin_placements = src.pin_placements.clone();

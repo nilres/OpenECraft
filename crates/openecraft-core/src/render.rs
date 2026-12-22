@@ -927,8 +927,9 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 d.graphic(false);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
-                // Nothing is counted for the many symbols without a setting of their own.
-                let set = if s.user_defined.texts.is_empty() {
+                // Nothing is counted for the many symbols without a setting of their own. A device
+                // box drawn to a size has none of these fields (`symbol_fields`): nothing set applies.
+                let set = if s.user_defined.texts.is_empty() || s.size.is_some() {
                     None
                 } else {
                     let before = seen.iter().filter(|k| **k == field_name(*kind)).count();
@@ -1627,7 +1628,7 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
     def.prims
         .iter()
         .filter_map(|prim| match prim {
-            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } if !s.user_defined.texts.contains_key("TAG") => {
+            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } if s.size.is_some() || !s.user_defined.texts.contains_key("TAG") => {
                 Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s, *pos, &|| def.bounds), VAnchor::Middle))
             }
             _ => None,

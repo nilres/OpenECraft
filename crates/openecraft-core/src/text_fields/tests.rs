@@ -469,6 +469,16 @@ fn the_settings_of_the_texts_of_one_symbol_are_copied_to_the_others_of_its_kind(
 }
 
 #[test]
+fn a_symbol_drawn_to_a_size_takes_no_settings_of_texts_of_the_graphics() {
+    let mut prj = terminals();
+    prj.pages[0].symbols[1].size = Some(p(20.0, 10.0));
+    let key = graphic(&prj, 7, "71").key;
+    move_by(&mut prj, 0, 7, key, p(8.0, -4.0));
+    assert_eq!(copy_settings(&mut prj, 0, 7, &BTreeSet::from([8])), 0);
+    assert!(prj.pages[0].symbols[1].user_defined.is_empty(), "it has none of these texts to set them back");
+}
+
+#[test]
 fn copied_places_go_along_with_the_orientation_of_the_symbol() {
     for (rot, mirror) in [(1, false), (2, false), (3, true), (0, true)] {
         let mut prj = terminals();

@@ -673,7 +673,8 @@ impl App {
 
     /// Text mode was left: what its texts have set as their symbol gives it is not user defined any more.
     fn end_texts_left(&mut self, ctx: &egui::Context) {
-        if self.editor.texts_left().is_empty() || self.editor.read_only {
+        // While there is a step to redo this is asked every frame: nothing to count then.
+        if self.editor.texts_left().is_empty() || self.editor.read_only || self.session.history.can_redo() {
             return;
         }
         if self.session.has_open_ops() {
