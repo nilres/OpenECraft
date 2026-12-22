@@ -108,9 +108,10 @@ pub fn replay(p: &mut Project, line: &Line, report: &mut Report) {
 }
 
 /// `op` with the devices it names by id ([`key_id`]) named by the tags `p` has for them; none when
-/// it names none so; the id when `p` has no device with it. A device op of version 2 follows the id
-/// it carries to the tag the device has now (renamed since); without that id in `p` it keeps its tag,
-/// unless another device holds the tag now (the id then).
+/// it names none so; the id when `p` has no device with it or the op gives it as the text of
+/// another property than the tag of a symbol. A device op of version 2 follows the id it carries to
+/// the tag the device has now (renamed since); without that id in `p` it keeps its tag, unless
+/// another device holds the tag now (the id then).
 fn named(p: &Project, op: &TypedOp) -> Result<Option<TypedOp>, u64> {
     let tag = |key: &str| key_id(key).map(|id| p.names.tag_of(id).map(str::to_string).ok_or(id)).transpose();
     let follow = |key: &str, id: u64| match p.names.tag_of(id) {
@@ -142,6 +143,14 @@ fn named(p: &Project, op: &TypedOp) -> Result<Option<TypedOp>, u64> {
                 before: b.map_or_else(|| before.clone(), Value::Text),
                 after: a.map_or_else(|| after.clone(), Value::Text),
             }),
+        },
+        // Only the tag of a symbol names a device: an id in the text of another property has no tag to stand for.
+        TypedOp::SetProp { before, after, .. } => match [before, after].into_iter().find_map(|v| match v {
+            Value::Text(key) => key_id(key),
+            _ => None,
+        }) {
+            Some(id) => return Err(id),
+            None => None,
         },
         _ => None,
     })

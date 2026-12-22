@@ -33,6 +33,10 @@ pub struct Line {
     /// UTC, `2026-12-03T14:05:09.120Z`.
     pub time: String,
     pub front_end: Origin,
+    /// Who made the change: the identity of the editor or `--author` of the command line
+    /// (roadmap 3.15). Left out when empty: lines written before it read, readers before it skip it.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub author: String,
     pub command: String,
     pub ops: Vec<LineOp>,
 }
@@ -69,6 +73,7 @@ impl Line {
             session: session.to_string(),
             time: utc_time(time_ms),
             front_end: txn.origin,
+            author: String::new(),
             command: txn.command.clone(),
             ops: txn.ops.iter().map(LineOp::of).collect(),
         }
@@ -95,6 +100,12 @@ impl Line {
             Ok(_) => Err(format!("line {} does not read back as written", self.seq)),
             Err(e) => Err(format!("line {} does not read back: {e}", self.seq)),
         }
+    }
+
+    /// The line naming `author` as who made it.
+    pub fn by(mut self, author: &str) -> Line {
+        self.author = author.to_string();
+        self
     }
 
     /// The day of the line, `YYYY-MM-DD` (UTC).

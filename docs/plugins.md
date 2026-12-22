@@ -241,7 +241,12 @@ order, and each of the `inputs` is a text that keeps the objects where one of it
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
 `page_tree` and `panel_layout`), and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
-formats read `wire.number`, `wire.points` and `wire.name`. A project keeps views of its own (`forms.view_defs`), which `define_view`
+formats read `wire.number`, `wire.points` and `wire.name`. The views `messages` (root `issue`: the messages of the check by the category of their
+check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
+`issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) and `comments` (root `comment`:
+the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
+`comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
+Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
@@ -321,14 +326,15 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `explanation` of a check says what its messages mean and how to fix them, shown with each message in the Messages pane and given by the tools `check` and `list_checks`; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). `fix` offers a quick fix: the command `command` of the plugins with its `args`, offered as `title` in the Messages pane and given by the tool `check`. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – asked only of a plugin with `"report_source": true`: the reports it offers for this project, each run with `report` like a fixed one; a name a fixed report already has, or one that is not snake_case, is left out, and an error lists none |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – asked only of a plugin with `report_steps`: the table of a report definition that names the step, translated headers, `targets` one per row (`null`: none); the answer is the table shown, read like the answer to `report`; `widths` (relative column widths), `sum_rows` (how many of the last rows are totals, not data), `not_summed` (columns whose value there is no sum), `tag_columns` (columns of device tags) and `device_link_columns` (columns whose tags link to their devices) are optional: left out, those of the request stay when the headers are the same |
 | `{"method": "pane", "name", "project"}` | like `report`: the table the pane shows |
-| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | any answer; an `error` is shown, the change stays |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"seq", "kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | any answer; an `error` is shown, the change stays |
+| `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | any answer; an `error` comes with the next event, and the events are sent again with the next request |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
@@ -391,6 +397,15 @@ beside them; a misspelled name refuses the plugin. Without `kinds` and `objects`
 all of its `objects`. A built-in plugin subscribes with
 `reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. The objects
 on a page created or deleted are listed with it.
+
+An `events` entry with `"interval": 2` (seconds, 1 to 3,600) gathers the events: the plugin
+gets one `events` request at most once in that time, with the events in order. Ten quick edits are
+one request with ten events. Each step has `seq`, its number in the log; `since` is the last step
+the plugin was sent before. A request that fails is sent again with the next events and the same
+`since`, so none is lost; its error is shown with the next event. More than 200 events waiting
+(the steps the log keeps) become one of `everything`. When the plugin is unloaded or the program
+ends, what it gathered is sent at once. A host before it ignores `interval` and sends `event`
+requests.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
@@ -466,6 +481,15 @@ the MCP server run it before a project is open, on an empty project that is then
 the default is `true`. Only a command with the effect `read` may say so: a plugin that declares
 it for another command is refused when it is loaded, so that no change is lost without a word.
 A plugin in Rust says it with `.without_project()` after `reg.command(…)` and `.effect(Effect::Read)`.
+
+`right` of a command names the right per function it needs besides the right to change what it changes
+(roadmap 4.11): `edit_library`, `edit_parts`, `generate`, `release` or `export`; a plugin in Rust says it with
+`.right("edit_library")` after `reg.command(…)`. Every command runs under the rights of the user on the open project
+(`Plugins::set_rights`, a shared project: given by the project server): a missing right, or a step that changes a page
+without `edit_pages` or project data without `edit_project`, is refused with the error kind `refused` and the project
+stays as it was, in the editor, on the command line and in MCP alike. Reading needs no right per function, except
+`export`. Review records and inspection results need `review` or a right to edit, and starting, releasing
+or removing a revision (also with `start_revision`) needs `release`.
 
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
@@ -755,6 +779,8 @@ Parts representing complete PLC modules use one `FunctionTemplate` per channel, 
 `set_plc_card` preserves authored channel addresses for metadata-only changes. Supplying `start_byte`, `output_byte`, `readdress:true`, or a Rockwell `slot` rebuilds addresses from configuration. An imported head description with empty ports and no configured bus keeps an empty port list; it does not acquire an inferred PROFINET interface.
 
 Racks are rows of their station (`racks` of a station in `get_plc_hardware`: number, slots, part). `set_rack` creates or changes one, `remove_rack` removes it and leaves its cards on the station without rack. A card refers to its rack by a hidden ID; `set_plc_card` takes the rack number of the card's station and creates the rack when the station has none of that number. `plc_hardware` reports a card on a rack its station lacks and a slot beyond the slots of its rack.
+
+Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
 Station scheme conversion includes complete-module digital channels and their linked representations. It retains each configured address offset and signal name. Custom address text that is not a supported digital address remains unchanged.
 
@@ -1207,12 +1233,16 @@ Hosts advertising `library_standards` keep `standards` in the project: `order` (
 
 The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; empty takes it back) sets the master library of General, a folder of the company that `sync_library` takes as its `source` when none is named and the editor compares with when the project is opened (`masters` of `list_standards`). `set_library_follow` (`mode`: `offer` or `apply`; `followed` of `list_standards`) sets how the project follows that master: with `apply` the editor takes the items newer in the master without asking, as one undo step, when the project is opened and on *Synchronize library…*, and offers only the rest (never a new item, one changed on both sides, a newer project copy or a pinned item); refused without a master library, and taking the master back takes the mode with it. `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame the pages use would no longer be found. Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` and `import_plot_styles`; `list_page_templates` gives `standard` (the standard a template comes from) and counts a template as `builtin` only while no standard has it; `parts_company_forms` leaves out the plot frames a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames of the pages taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+### Item numbers of the project
+
+The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 ### Library item hashes
 
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
@@ -1278,3 +1308,47 @@ additions are backwards compatible and `API_VERSION` is unchanged.
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### PLC gateways
+
+A plugin can link the simulation to a PLC outside it: TwinCAT, PLCSIM Advanced, a soft PLC on another computer. It
+lists **PLC gateways** under `plc_gateways` of `describe`: `name`, `title`, `run` (the program, started in the folder of
+the plugin like its `run`) and `params` (its settings, such as an AMS Net ID). The host makes each one a PLC backend
+beside the built-in program (`list_plc_backends`; a Rust plugin adds one with `reg.plc_backend(PlcBackend { … })` and
+`PlcKind::Link`) and starts its program once per simulation run, with the environment variable
+`OPENECRAFT_PLC_GATEWAY` set to the name of the gateway. Program and host then exchange one JSON object per line on its
+stdin and stdout; lines of stdout that are no JSON object are left out, and the end of what it writes to stderr comes
+with the error that stops the run.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Values: `BOOL` as `true` / `false`, `INT` as the raw number (analog 0 to 27648), `REAL` as a number (volts). The
+  names are those of the points; the gateway qualifies them as its PLC needs (`GVL_IO.Start`, like the export
+  `plc_twincat`). An output the answer leaves out keeps its value.
+- `program` is the PLC program of the project in Structured Text, for a gateway that runs it (a soft PLC); one that
+  links a PLC with a program of its own leaves it aside.
+- `mode`: `lockstep` (the default) is one cycle of the PLC per `scan`: the gateway writes the inputs, lets the PLC run
+  one cycle and reads the outputs (TwinCAT with TC1701 External Control, PLCSIM Advanced). `free`: the PLC runs on its
+  own clock, the gateway writes the inputs and reads the outputs, and the simulation follows the clock of the computer
+  at speed 1. `ready.modes` says what the gateway can do; the host refuses a run in a mode it does not list.
+- `ready.missing`: names the PLC does not know; the run starts without them and lists them.
+- The editor talks to the gateway on a thread beside its window, so a PLC that answers slowly or not at all never holds
+  it up; the command line waits for it. `simulate` takes `plc`, `plc_args`, `plc_mode` and `all_scenarios`; the MCP
+  server starts a gateway only when it was started with `--allow-plc <names>`. The project check plays the scenarios
+  with the built-in program. Gateways are not available in the browser. The addition is backwards compatible;
+  `API_VERSION` is unchanged.

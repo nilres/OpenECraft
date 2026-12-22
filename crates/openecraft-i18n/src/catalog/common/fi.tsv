@@ -46,6 +46,7 @@ As with every website, the server that delivers this page receives the IP addres
 Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
 At rest	Lepotilassa
+Attribute block	Ominaisuuslohko
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attribuuttitunnisteet tai tekstit paikkamerkkeineen: TAG={placeholder};… (attribuutit ilman paikkamerkkiä jätetään pois)
 Author	Tekijä
 Automatic	Automaattinen
@@ -72,6 +73,7 @@ Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi 
 Bundles	Niput
 Busbar	Kokoojakisko
 Busbar holder	Kokoojakiskon pidike
+Cabinet	Keskuskaappi
 Cable	Kaapeli
 Cable clamp rail	Kaapelinkiinnityskisko
 Cable core	Kaapelin johdin
@@ -99,6 +101,7 @@ Changing the data or the results afterwards takes the signature away.	Tietojen t
 Channel	Kanava
 Characteristic	Ominaiskäyrä
 Charging points	Latauspisteet
+Check	Tarkistus
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
@@ -140,6 +143,7 @@ Connection points	Liitäntäpisteet
 Connection points: {}	Liitäntäpisteet: {}
 Connections	Yhteydet
 Connector	Liitin
+Contact image	Kosketinkuvio
 Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
@@ -192,6 +196,7 @@ Device (PV generator) the modules belong to; its parts then count them in the bi
 Device box	Laitelaatikko
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
+Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
@@ -244,6 +249,7 @@ Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
 Exclude from bill of materials	Jätä pois osaluettelosta
+Export	Vienti
 Export as CSV…	Vie CSV-muodossa…
 Export as JSON…	Vie JSON-muodossa…
 Export failed: {}	Vienti epäonnistui: {}
@@ -292,6 +298,7 @@ Functional safety	Toiminnallinen turvallisuus
 Functions	Toiminnot
 Fuse	Sulake
 General	Yleiset
+Generate	Luo
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generaattorin liitäntäkotelo (laite), johon ketjut tulevat, sieltä DC-pääkaapeli kullekin vaihtosuuntaajalle; tyhjä: ei mitään
 Gives up a subproject: its pages are unlocked again	Hylkää aliprojektin: sen sivujen lukitus poistetaan
 Gland plate	Läpivientilevy
@@ -348,6 +355,7 @@ Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 Intersection	Leikkauspiste
+Invalid item number: {}	Virheellinen nimikenumero: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
@@ -360,6 +368,7 @@ Jumper	Silta
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
+Label	Merkintä
 Language	Kieli
 Languages	Kielet
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Suurin sallittu häikäisyluku (UGR), 10–40; 0: käyttötarkoituksen arvo
@@ -433,6 +442,8 @@ Material owner device tag	Materiaalin omistavan laitteen tunnus
 Measured at the origin	Mitattu liittymiskohdassa
 Median {} %	Mediaani {} %
 Medium	Väliaine
+Message	Viesti
+Messages	Viestit
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
 Method	Menetelmä
 Metre	Metri
@@ -567,6 +578,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Alastulo
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä (sivu, sarake, ylhäältä alas)
 OK	OK
+Object	Objekti
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
@@ -581,6 +593,7 @@ Orientation	Suunta
 Other	Muu
 Other aspect	Muu aspekti
 Outer diameter	Ulkohalkaisija
+Outline	Ääriviiva
 Output	Lähtö
 Output file; without it the content is returned	Tulostiedosto; ilman sitä sisältö palautetaan
 Output voltage (V)	Lähtöjännite (V)
@@ -679,6 +692,7 @@ Problem	Ongelma
 Problems	Ongelmat
 Process engineering	Prosessitekniikka
 Product	Tuote
+Product designation levels	Tuotetunnuksen tasot
 Product group	Tuoteryhmä
 Product subgroup	Tuotealaryhmä
 Product top group	Tuotepääryhmä
@@ -733,6 +747,7 @@ Reject	Hylkää
 Relative humidity	Suhteellinen kosteus
 Relay	Rele
 Relay, time relay, counter	Rele, aikarele, laskuri
+Release	Vapauta
 Released	Vapautettu
 Released pages cannot be moved	Vapautettuja sivuja ei voi siirtää
 Remark	Huomautus
@@ -892,6 +907,7 @@ Test instrument	Mittalaite
 Test instruments (IEC 61557)	Mittalaitteet (IEC 61557)
 Tested by	Testaaja
 Text	Teksti
+Text height in mm	Tekstin korkeus (mm)
 Text to find	Etsittävä teksti
 Texts	Tekstit
 The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	PE-riviliittimet kytkeytyvät asennuskiskoon: yhdistettyinä toisiinsa ja keskuksen muihin vastaaviin riviliitinrimoihin
@@ -957,6 +973,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko

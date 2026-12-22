@@ -433,6 +433,9 @@ impl App {
     }
 
     pub(super) fn save_document(&mut self, ctx: &egui::Context, page: usize) {
+        if !self.may_export(ctx) {
+            return;
+        }
         let Some(doc) = self.session.prj.pages[page].graphics().document().cloned() else { return };
         match doc.bytes() {
             Ok(bytes) => {

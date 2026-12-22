@@ -428,7 +428,6 @@ Changes the page order; the name stays	Wijzigt de paginavolgorde; de naam blijft
 Changes the tag of all functions of this device	Wijzigt de aanduiding van alle functies van dit apparaat
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat met een AI-model naar keuze dat het project leest en met uw toestemming wijzigt
 Chats	Chats
-Check	Controle
 Check ({} errors)	Controle ({} fouten)
 Check again	Opnieuw controleren
 Check all	Alles aanvinken
@@ -612,7 +611,6 @@ Connectors	Connectoren
 Connects free connection points of the selected symbols with facing ones	Verbindt vrije aansluitpunten van de geselecteerde symbolen met tegenover elkaar liggende
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
-Contact image	Contactspiegel
 Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
 Contact image placed by hand	Contactspiegel handmatig geplaatst
 Contacts with connection points	Contacten met aansluitpunten
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwiss
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
 Explain this message of the project check on page {} and how to fix it: {}	Leg deze melding van de projectcontrole op pagina {} uit en hoe ze te verhelpen is: {}
-Export	Exporteren
 Export AutomationML…	AutomationML exporteren…
 Export CSV	CSV exporteren
 Export CSV…	CSV exporteren…
@@ -1158,7 +1155,6 @@ Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
 Gather windows	Vensters verzamelen
-Generate	Genereren
 Generate all	Alles genereren
 Generate pages	Pagina's genereren
 Generate pages from page macros by options and rules	Pagina's genereren uit paginamacro's op basis van opties en regels
@@ -1431,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	KiCad-printpl
 KiCad import failed: {}	KiCad importeren mislukt: {}
 KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
-Label	Label
 Label (grey)	Label (grijs)
 Label field	Labelveld
 Labeling scheme	Markeringsschema
@@ -1593,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Maatregelen tegen uit
 Median illuminance outside	Mediaan van de verlichtingssterkte buiten
 Merge a symbol library file	Een symboolbibliotheekbestand samenvoegen
 Merged with the parts already known: {}	Samengevoegd met al bekende artikelen: {}
-Message	Bericht
-Messages	Meldingen
 Messages ({})	Meldingen ({})
 Messages of this session	Meldingen van deze sessie
 Middle	Midden
@@ -1868,7 +1861,6 @@ Number within the section if the target is in the same section	Nummer binnen de 
 Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
-Object	Object
 Observer	Waarnemer
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
@@ -1990,7 +1982,6 @@ Outer walls	Buitenwanden
 Outgoing point	Uitgaand punt
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
-Outline	Contour
 Outlines	Contouren
 Output bytes	Uitgangsbytes
 Output failed: {}	Uitvoer mislukt: {}
@@ -2305,7 +2296,6 @@ Region	Gebied
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
 Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat
-Release	Vrijgeven
 Release all	Alles vrijgeven
 Release page	Pagina van de versie
 Release route	Route vrijgeven

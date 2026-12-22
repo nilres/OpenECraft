@@ -428,7 +428,6 @@ Changes the page order; the name stays	Změní pořadí stránek; název zůstan
 Changes the tag of all functions of this device	Změní označení všech funkcí tohoto přístroje
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat s modelem AI podle vašeho výběru, který čte projekt a mění ho s vaším souhlasem
 Chats	Chaty
-Check	Kontrola
 Check ({} errors)	Kontrola (chyby: {})
 Check again	Zkontrolovat znovu
 Check all	Zaškrtnout vše
@@ -612,7 +611,6 @@ Connectors	Konektory
 Connects free connection points of the selected symbols with facing ones	Propojí volné přípojné body vybraných symbolů s protilehlými
 Connects to the project server and shows its projects, without the project of the last session	Připojí se k serveru projektů a zobrazí jeho projekty, bez projektu z poslední relace
 Consecutive addresses from the start byte, in schematic order	Po sobě jdoucí adresy od počátečního bajtu, v pořadí ve schématu
-Contact image	Zrcadlo kontaktů
 Contact image of coils and overload relays	Zrcadlo kontaktů cívek a tepelných relé
 Contact image placed by hand	Zrcadlo kontaktů umístěno ručně
 Contacts with connection points	Kontakty s přípojnými body
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Výměn
 Explain the selected items and how they are connected.	Vysvětli vybrané prvky a jak jsou propojeny.
 Explain this message of the project check and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu a jak ji odstranit: {}
 Explain this message of the project check on page {} and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu na stránce {} a jak ji odstranit: {}
-Export	Export
 Export AutomationML…	Exportovat AutomationML…
 Export CSV	Exportovat CSV
 Export CSV…	Exportovat CSV…
@@ -1158,7 +1155,6 @@ Further project settings	Další nastavení projektu
 Gap	Mezera
 Gap between devices	Mezera mezi přístroji
 Gather windows	Shromáždit okna
-Generate	Vytvořit
 Generate all	Vytvořit vše
 Generate pages	Generovat stránky
 Generate pages from page macros by options and rules	Vytvořit stránky z maker stránek podle voleb a pravidel
@@ -1431,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	Deska KiCad i
 KiCad import failed: {}	Import KiCad se nezdařil: {}
 KiCad netlist	Seznam sítí KiCad
 LM Studio (on this computer)	LM Studio (na tomto počítači)
-Label	Popisek
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
 Labeling scheme	Schéma popisování
@@ -1593,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Opatření proti poru
 Median illuminance outside	Medián venkovní osvětlenosti
 Merge a symbol library file	Sloučit soubor knihovny symbolů
 Merged with the parts already known: {}	Sloučeno s již známými díly: {}
-Message	Zpráva
-Messages	Zprávy
 Messages ({})	Zprávy ({})
 Messages of this session	Zprávy této relace
 Middle	Uprostřed
@@ -1868,7 +1861,6 @@ Number within the section if the target is in the same section	Číslo v oddílu
 Numbering	Číslování
 Numbers removed from {} wires	Čísla odebrána z {} vodičů
 Numeric	Číselný
-Object	Objekt
 Observer	Pozorovatel
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
@@ -1990,7 +1982,6 @@ Outer walls	Vnější stěny
 Outgoing point	Odchozí bod
 Outlets	Zásuvky
 Outlets, switches, heating	Zásuvky, spínače, topení
-Outline	Obrys
 Outlines	Obrysy
 Output bytes	Výstupní bajty
 Output failed: {}	Vydání se nezdařilo: {}
@@ -2305,7 +2296,6 @@ Region	Oblast
 Rejected and closed ones too	I zamítnuté a uzavřené
 Relative column width	Relativní šířka sloupce
 Relative to the project folder where the file lies in it or beside it	Relativní ke složce projektu, pokud soubor leží v ní nebo vedle ní
-Release	Uvolnit
 Release all	Uvolnit vše
 Release page	Stránka vydání
 Release route	Uvolnit trasu
