@@ -1046,6 +1046,7 @@ X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
 Y (mm)	Y (mm)
 Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
 Yes	Kyllä
+Yes / no	Kyllä / ei
 Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
