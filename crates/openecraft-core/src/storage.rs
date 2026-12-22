@@ -120,6 +120,7 @@ const PARTS_FOLDER: &str = "data/parts/";
 const PART_KEY: &str = "number";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
+pub(crate) const NEXT_ID_FILE: &str = "data/next_id.json";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
 pub const EMBEDDED: &str = "files/";

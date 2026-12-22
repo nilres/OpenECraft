@@ -1127,11 +1127,11 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
     }
 
     /// The gaps are the frame; the line between two panes shows when it is grabbed.
-    fn resize_stroke(&self, style: &egui::Style, state: egui_tiles::ResizeState) -> egui::Stroke {
+    fn resize_stroke(&self, ui: &egui::Ui, _resize_id: egui::Id, state: egui::HighlightState) -> egui::Stroke {
         match state {
-            egui_tiles::ResizeState::Idle => egui::Stroke::NONE,
-            egui_tiles::ResizeState::Hovering => egui::Stroke::new(2.0, style.visuals.selection.bg_fill),
-            egui_tiles::ResizeState::Dragging => egui::Stroke::new(2.0, style.visuals.selection.stroke.color),
+            egui::HighlightState::Idle => egui::Stroke::NONE,
+            egui::HighlightState::Hovered => egui::Stroke::new(2.0, ui.visuals().selection.bg_fill),
+            egui::HighlightState::Active => egui::Stroke::new(2.0, ui.visuals().selection.stroke.color),
         }
     }
 
@@ -1163,7 +1163,7 @@ impl Docked<'_> {
                 blank.append(" ", (width - 3.0).max(0.0), egui::TextFormat::default());
                 let closable = state.closable && open;
                 let mut plain = PlainTab(blank.into(), TAB_MARGIN);
-                let r = plain.tab_ui(tiles, ui, id, tile, &egui_tiles::TabState { closable, ..state.clone() });
+                let r = plain.tab_ui(tiles, ui, id, tile, &egui_tiles::TabState { closable, ..*state });
                 let color = if state.active { ui.visuals().strong_text_color() } else { ui.visuals().text_color() };
                 let left = r.rect.left() + TAB_MARGIN;
                 let at = egui::Rect::from_min_size(egui::pos2(left, r.rect.center().y - icon / 2.0), egui::Vec2::splat(icon));
