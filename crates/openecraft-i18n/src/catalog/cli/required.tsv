@@ -508,8 +508,8 @@ wire {} on page {}	Leitung {} auf Seite {}	fil {} sur la page {}	hilo {} en la p
 {} is no project folder or split project	{} ist kein Projektordner und kein geteiltes Projekt	{} n'est ni un dossier de projet ni un projet fractionné	{} no es una carpeta de proyecto ni un proyecto dividido
 {} is no script of steps as JSON: {}	{} ist kein Skript mit Schritten als JSON: {}	{} n'est pas un script d'étapes en JSON : {}	{} no es un script de pasos en JSON: {}
 {} is not a device of the circuit	{} ist kein Betriebsmittel der Schaltung	{} n'est pas un appareil du circuit	{} no es un dispositivo del circuito
-{} is the project folder open here: change it with the tools, or open another project first	{} ist der hier geöffnete Projektordner: Ändern Sie ihn mit den Werkzeugen oder öffnen Sie zuerst ein anderes Projekt	{} est le dossier de projet ouvert ici : modifiez-le avec les outils ou ouvrez d'abord un autre projet	{} es la carpeta de proyecto abierta aquí: modifíquela con las herramientas o abra antes otro proyecto
 {} is not in a git work tree: run git init first	{} liegt in keinem git-Arbeitsverzeichnis: führen Sie zuerst git init aus	{} n'est dans aucun arbre de travail git : lancez d'abord git init	{} no está en un árbol de trabajo de git: ejecute primero git init
+{} is the project folder open here: change it with the tools, or open another project first	{} ist der hier geöffnete Projektordner: Ändern Sie ihn mit den Werkzeugen oder öffnen Sie zuerst ein anderes Projekt	{} est le dossier de projet ouvert ici : modifiez-le avec les outils ou ouvrez d'abord un autre projet	{} es la carpeta de proyecto abierta aquí: modifíquela con las herramientas o abra antes otro proyecto
 {} of {} projects failed	{} von {} Projekten fehlgeschlagen	{} projets sur {} en échec	{} de {} proyectos fallaron
 {} on page {}	{} auf Seite {}	{} sur la page {}	{} en la página {}
 {} warning: {} ({})	{} Warnung: {} ({})	{} avertissement : {} ({})	{} aviso: {} ({})
