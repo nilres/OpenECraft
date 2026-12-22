@@ -465,7 +465,7 @@ fn a_step_the_host_journaled_before_it_went_without_an_answer_is_journaled_once(
             let host = local::Host::start(fsys::native(), &plant, 7, journal.session(), journal.seq(), "editor", Arc::new(|| {})).unwrap().unwrap();
             ready.send(()).unwrap();
             loop {
-                for local::Incoming { request, reply } in host.poll() {
+                for local::Incoming { request, reply, .. } in host.poll() {
                     assert!(reply.take());
                     match request {
                         local::Request::Apply(txn) => {
