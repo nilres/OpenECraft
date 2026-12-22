@@ -537,7 +537,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid form: {}	잘못된 양식: {}
-Invalid item number: {}	잘못된 항목 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
@@ -1542,7 +1541,6 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
-Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (one of {})	알 수 없는 라이브러리 항목 종류: {} ({} 중 하나)
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}

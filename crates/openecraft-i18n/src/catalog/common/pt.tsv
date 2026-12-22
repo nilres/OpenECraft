@@ -320,6 +320,7 @@ Integration	Integração
 Internal (bottom)	Interno (embaixo)
 Internal separation	Separação interna
 Interruption point	Ponto de interrupção
+Invalid item number: {}	Número de item inválido: {}
 Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
@@ -888,6 +889,7 @@ Unknown face: {}	Face desconhecida: {}
 Unknown field: {}	Campo desconhecido: {}
 Unknown format: {}	Formato desconhecido: {}
 Unknown function definition: {}	Definição de função desconhecida: {}
+Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown language: {}	Idioma desconhecido: {}
 Unknown macro box	Caixa de macro desconhecida

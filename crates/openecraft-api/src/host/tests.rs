@@ -110,6 +110,29 @@ fn built_in_plugins_are_loaded() {
     assert!(models.contains(&"contacts") && models.contains(&"loads"), "{models:?}");
 }
 
+struct CsvMerger;
+
+impl Plugin for CsvMerger {
+    fn info(&self) -> Info {
+        Info { id: "csv_merger".into(), name: Text::Borrowed("CSV"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.merger("other_list", "Other list", &["CSV"], vec![], |_, _| Ok(Default::default()));
+        Ok(())
+    }
+}
+
+#[test]
+fn every_merger_of_an_extension_is_found_the_first_one_first() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&CsvMerger, Origin::BuiltIn).unwrap();
+    let names: Vec<&str> = p.mergers_for("devices.Csv").iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["device_list", "other_list"]);
+    assert_eq!(p.merger_for("devices.csv").unwrap().name, names[0]);
+    assert!(p.mergers_for("plant.oec").is_empty());
+}
+
 /// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
 /// without a code change.
 #[test]

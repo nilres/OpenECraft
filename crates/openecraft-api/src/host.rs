@@ -525,6 +525,11 @@ impl Plugins {
         self.mergers().find(|m| m.reads(file))
     }
 
+    /// All mergers that read files with this name, the one of `merger_for` first.
+    pub fn mergers_for(&self, file: &str) -> Vec<&Merger> {
+        self.mergers().filter(|m| m.reads(file)).collect()
+    }
+
     /// The schemes of letter codes the plugins offer (the built-in ones first).
     pub fn letter_schemes(&self) -> impl Iterator<Item = &LetterScheme> {
         self.enabled().flat_map(|r| &r.letter_schemes)

@@ -320,6 +320,7 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
@@ -888,6 +889,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса

@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Os pontos de interrupção referem-se a: all (padrão), star, pairs ou chain
 Invalid answer of the plugin: {}	Resposta inválida do plug-in: {}
 Invalid form: {}	Formulário inválido: {}
-Invalid item number: {}	Número de item inválido: {}
 Invalid region type: {}	Tipo de região inválido: {}
 Invalid report definition: {}	Definição de relatório inválida: {}
 Invalid title block elements: {}	Elementos de selo inválidos: {}
@@ -1563,7 +1562,6 @@ Unknown insulation: {}	Isolação desconhecida: {}
 Unknown jump style: {}	Estilo de salto desconhecido: {}
 Unknown jumper kind: {}	Tipo de ponte desconhecido: {}
 Unknown jumping wire: {}	Fio que salta desconhecido: {}
-Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of library item: {} (one of {})	Tipo de item de biblioteca desconhecido: {} (um de {})
 Unknown kind of mounting plane: {}	Tipo de plano de montagem desconhecido: {}
 Unknown kind: {}	Tipo desconhecido: {}

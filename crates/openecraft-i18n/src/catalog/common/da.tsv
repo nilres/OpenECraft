@@ -320,6 +320,7 @@ Integration	Integration
 Internal (bottom)	Intern (nederst)
 Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
+Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
@@ -887,6 +888,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks

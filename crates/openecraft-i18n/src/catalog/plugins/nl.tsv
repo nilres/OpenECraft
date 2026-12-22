@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid form: {}	Ongeldig formulier: {}
-Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid region type: {}	Ongeldig gebiedstype: {}
 Invalid report definition: {}	Ongeldige rapportdefinitie: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
@@ -1563,7 +1562,6 @@ Unknown insulation: {}	Onbekende isolatie: {}
 Unknown jump style: {}	Onbekende sprongstijl: {}
 Unknown jumper kind: {}	Onbekende brugsoort: {}
 Unknown jumping wire: {}	Onbekende springende draad: {}
-Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (one of {})	Onbekend soort bibliotheekitem: {} (een van {})
 Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}
 Unknown kind: {}	Onbekende soort: {}

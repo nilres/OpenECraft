@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid form: {}	Formular nevalid: {}
-Invalid item number: {}	Număr de element nevalid: {}
 Invalid region type: {}	Tip de regiune nevalid: {}
 Invalid report definition: {}	Definiție de raport nevalidă: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
@@ -1563,7 +1562,6 @@ Unknown insulation: {}	Izolație necunoscută: {}
 Unknown jump style: {}	Stil de salt necunoscut: {}
 Unknown jumper kind: {}	Tip de punte necunoscut: {}
 Unknown jumping wire: {}	Fir care sare necunoscut: {}
-Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (one of {})	Tip necunoscut de element de bibliotecă: {} (unul dintre {})
 Unknown kind of mounting plane: {}	Tip necunoscut de plan de montaj: {}
 Unknown kind: {}	Tip necunoscut: {}

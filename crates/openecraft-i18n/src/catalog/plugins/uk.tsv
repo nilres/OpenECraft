@@ -541,7 +541,6 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
 Invalid form: {}	Недійсна форма: {}
-Invalid item number: {}	Неприпустимий номер елемента: {}
 Invalid region type: {}	Неприпустимий тип області: {}
 Invalid report definition: {}	Неприпустиме визначення звіту: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
@@ -1563,7 +1562,6 @@ Unknown insulation: {}	Невідома ізоляція: {}
 Unknown jump style: {}	Невідомий стиль перескоку: {}
 Unknown jumper kind: {}	Невідомий тип перемички: {}
 Unknown jumping wire: {}	Невідомий провід, що перескакує: {}
-Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (one of {})	Невідомий вид елемента бібліотеки: {} (один із {})
 Unknown kind of mounting plane: {}	Невідомий вид монтажної площини: {}
 Unknown kind: {}	Невідомий тип: {}

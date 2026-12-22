@@ -783,6 +783,8 @@ Full page name (=A1+CAB1&EFS/3)	Nome completo da página (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Trecho mais cheio (mm)
 Function and location	Função e localização
 Function category	Categoria de função
+Function definition {} has the item number {} of the built-in definition {}	A definição de função {} tem o número de item {} da definição integrada {}
+Function definitions {} and {} have the same item number {}	As definições de função {} e {} têm o mesmo número de item {}
 Function of the page	Função da página
 Function text shown	Texto de função exibido
 Function, installation site and location	Função, local de instalação e localização
@@ -1010,6 +1012,12 @@ Isolating and switching devices in the right places	Dispositivos de seccionament
 It holds data of a newer version of OpenECraft: open the project again	Ele contém dados de uma versão mais recente do OpenECraft: abra o projeto novamente
 Item	Item
 Item ID	ID do item
+Item number {} has {} segments, the numbering scheme of its kind has {}	O número de item {} tem {} segmentos, o esquema de numeração do seu tipo tem {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	O número de item {} da definição de função {} não se ajusta ao esquema de numeração das definições de função
+Item number {} of function definition {} names {} connection points, the definition has {}	O número de item {} da definição de função {} indica {} pontos de conexão, a definição tem {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	O número de item {} do símbolo {} não se ajusta ao esquema de numeração dos símbolos
+Item number {} of symbol {} names {} connection points, the symbol has {}	O número de item {} do símbolo {} indica {} pontos de conexão, o símbolo tem {}
+Item numbers of the project's symbols and function definitions	Números de item dos símbolos e definições de função do projeto
 Items	Itens
 Items from standards further down the list	Itens de normas mais abaixo na lista
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -2140,6 +2148,7 @@ Switching frequency	Frequência de manobras
 Switching output	Saída de comutação
 Symbol {} belongs to no device: it is no placement of a function	O símbolo {} não pertence a nenhum dispositivo: não é um posicionamento de uma função
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Símbolos como linhas e textos soltos em vez de blocos com as identificações dos dispositivos e os pontos de conexão como atributos
+Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo número de item {}
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
 Tabloid landscape	Tabloid paisagem

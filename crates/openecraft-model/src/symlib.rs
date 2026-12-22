@@ -97,6 +97,7 @@ impl Default for UserSymbol {
             name: "New symbol".into(),
             library: "User".into(),
             sort_key: String::new(),
+            number: String::new(),
             letter: "A".into(),
             class: String::new(),
             func: Func::Main { mirror: false },
@@ -552,6 +553,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         name,
         library: "User".into(),
         sort_key: String::new(),
+        number: String::new(),
         letter: def.letter.into(),
         class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
@@ -864,6 +866,8 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
     symbol.key = shipped_key;
     symbol.library.clear();
     symbol.sort_key.clear();
+    // A shipped symbol has its number in `item_schemes/symbols.tsv`.
+    symbol.number.clear();
     symbol.based_on.clear();
     Ok(symbol)
 }

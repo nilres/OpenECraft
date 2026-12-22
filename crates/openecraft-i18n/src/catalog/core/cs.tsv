@@ -783,6 +783,8 @@ Full page name (=A1+CAB1&EFS/3)	Úplný název stránky (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
+Function definition {} has the item number {} of the built-in definition {}	Definice funkce {} má číslo položky {} dodávané definice {}
+Function definitions {} and {} have the same item number {}	Definice funkcí {} a {} mají stejné číslo položky {}
 Function of the page	Funkce stránky
 Function text shown	Zobrazený text funkce
 Function, installation site and location	Funkce, místo instalace a umístění
@@ -1010,6 +1012,12 @@ Isolating and switching devices in the right places	Odpojovací a spínací př�
 It holds data of a newer version of OpenECraft: open the project again	Obsahuje data novější verze OpenECraft: otevřete projekt znovu
 Item	Prvek
 Item ID	ID položky
+Item number {} has {} segments, the numbering scheme of its kind has {}	Číslo položky {} má {} segmentů, schéma číslování jeho druhu má {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Číslo položky {} definice funkce {} neodpovídá schématu číslování definic funkcí
+Item number {} of function definition {} names {} connection points, the definition has {}	Číslo položky {} definice funkce {} udává {} připojovacích bodů, definice jich má {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Číslo položky {} symbolu {} neodpovídá schématu číslování symbolů
+Item number {} of symbol {} names {} connection points, the symbol has {}	Číslo položky {} symbolu {} udává {} připojovacích bodů, symbol jich má {}
+Item numbers of the project's symbols and function definitions	Čísla položek symbolů a definic funkcí projektu
 Items	Prvky
 Items from standards further down the list	Položky z norem níže v seznamu
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -2140,6 +2148,7 @@ Switching frequency	Četnost spínání
 Switching output	Spínací výstup
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nepatří k žádnému přístroji: není umístěním funkce
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboly jako jednotlivé čáry a texty místo bloků s označeními zařízení a připojovacími body jako atributy
+Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné číslo položky {}
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
 Tabloid landscape	Tabloid na šířku

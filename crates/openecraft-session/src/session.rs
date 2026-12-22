@@ -1016,6 +1016,9 @@ impl Session {
         self.journal = None;
         let open = if self.fs.is_some() { Journal::open_inline } else { Journal::open };
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| open(self.file_system(), dir, self.prj.client).ok());
+        if let Some(j) = &mut self.journal {
+            j.set_author(&self.writer.author);
+        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -1965,10 +1968,13 @@ impl Session {
         self.history.follow_limit();
     }
 
-    /// The next revision lines name the identity set now ([`default_author`]): after the
-    /// settings of this computer changed.
+    /// The next revision lines and journal lines name the identity set now ([`default_author`]):
+    /// after the settings of this computer changed.
     pub fn follow_author(&mut self) {
         self.writer.author = default_author();
+        if let Some(j) = &mut self.journal {
+            j.set_author(&self.writer.author);
+        }
     }
 
     /// Takes the edit still open back: the project as last committed.

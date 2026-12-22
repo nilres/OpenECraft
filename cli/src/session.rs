@@ -121,7 +121,7 @@ pub struct Session {
     /// The revision lines of the library items the writes of the project folder make
     /// (`store::history`): one segment per working copy, day and branch.
     pub writer: Writer,
-    /// The author of the revision lines (`--author`); none: the identity the user set, else the login name.
+    /// The author of the revision lines and the history lines (`--author`); none: the identity the user set, else the login name.
     pub author: Option<String>,
     /// Writes no project: a dry run of `run_script`; saving is refused, a project folder is not written.
     pub dry_run: bool,
@@ -711,7 +711,8 @@ impl Session {
 
     /// Keeps the steps written to the project folder of `dir` since the last write (undo and
     /// redo as such) in its history, in the segment of the runs of the command line of today
-    /// and the branch of git ([`folder_history::record_run`]). An error is a warning: the
+    /// and the branch of git ([`folder_history::record_run`]), naming the author of the
+    /// revision lines. An error is a warning: the
     /// changes are in the files, and the steps are tried again with the next write.
     fn keep_history(&mut self, dir: &Path) {
         let (Some(h), Some(prj)) = (&self.history, &self.project) else { return };
@@ -732,7 +733,7 @@ impl Session {
             .collect();
         let fs = openecraft_core::fsys::Native;
         let session = folder_history::run_session(folder_history::git_branch(&fs, dir).as_deref());
-        match folder_history::record_run(&fs, dir, prj.client, &session, &txns, openecraft_core::uuid::now_ms()) {
+        match folder_history::record_run(&fs, dir, prj.client, &session, &self.writer.author, &txns, openecraft_core::uuid::now_ms()) {
             Ok(_) => self.historied = last,
             Err(e) => self.warnings.push(tr_fmt!("The history of the project folder cannot be written: {}", openecraft_i18n::io_error(&e))),
         }

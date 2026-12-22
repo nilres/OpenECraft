@@ -4360,6 +4360,27 @@ fn a_journaled_folder_writes_a_line_per_step_on_its_file_system() {
     assert_eq!(s.journal_status().map(|st| st.durable), Some(3));
 }
 
+/// The lines of the journal name the author of the revision lines: the identity set, also
+/// one set while the folder is open.
+#[test]
+fn journal_lines_name_the_identity_of_the_user() {
+    use openecraft_core::settings::{self, Levels};
+    use openecraft_core::store::journal;
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.set_fold_times(FoldTimes::default());
+    let _clock = test_clock(&mut s);
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    let mut levels = Levels::default();
+    settings::set_in(&mut levels.user, settings::IDENTITY, "Ann Smith").unwrap();
+    settings::with_levels(levels, || s.follow_author());
+    s.prj.test_edit().info.name = "Again".into();
+    s.commit(true);
+    let authors: Vec<String> = journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.into_iter().flat_map(|seg| seg.lines).map(|l| l.author).collect();
+    assert_eq!(authors, [default_author(), "Ann Smith".to_string()]);
+}
+
 /// A folder another tab of the browser edits is shown, never written.
 #[test]
 fn a_detached_folder_is_not_written() {
