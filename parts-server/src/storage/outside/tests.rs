@@ -148,6 +148,25 @@ fn a_file_put_beside_a_part_or_replaced_is_taken_in_and_a_removed_one_stays() {
 }
 
 #[test]
+fn a_file_put_beside_a_part_is_not_written_over_by_one_attached_on_the_server_before_the_look() {
+    let (store, dir) = server();
+    let file = dir.join("acme/files/ACME/K2/manual.pdf");
+    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+    std::fs::write(&file, b"outside").unwrap();
+    lock(&store).attach("ann", "ACME.K2", "manual.pdf", None, b"server".to_vec()).unwrap().unwrap();
+    assert_eq!(std::fs::read(&file).unwrap(), b"outside", "left for the look");
+    assert_eq!(look(&store, NOW).unwrap(), 1);
+    let ids: Vec<String> = get(&store, "ACME.K2").attachments.iter().map(|a| a.id.clone()).collect();
+    assert_eq!(ids, vec![sha256_hex(b"outside")]);
+    assert_eq!(lock(&store).file(&sha256_hex(b"server")).unwrap().unwrap().data, b"server", "the one of the server is that of the history");
+    // Once taken in, it is written over as before.
+    lock(&store).attach("ann", "ACME.K2", "manual.pdf", None, b"again".to_vec()).unwrap().unwrap();
+    assert_eq!(std::fs::read(&file).unwrap(), b"again");
+    assert_eq!(look(&store, NOW).unwrap(), 0);
+    end(store, &dir);
+}
+
+#[test]
 fn a_file_replaced_or_added_while_the_server_was_stopped_is_taken_in_at_the_start() {
     let (store, dir) = server();
     let files = dir.join("acme/files/ACME/K1");

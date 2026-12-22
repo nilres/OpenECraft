@@ -696,6 +696,9 @@ impl FolderBackend {
                 };
                 match data {
                     // The database keeps the file too: one not written beside the part is still served.
+                    // One another program put there that no look has taken in yet stays: the next
+                    // look makes it the current file, the one of the server that of the history.
+                    Some(data) if self.not_taken_in(&path) && !FS.read(&path).is_ok_and(|d| d == data) => log::warn!("{} was put there by another program and is not read yet: not replaced by the file of part {}", path.display(), p.number),
                     Some(data) if !FS.read(&path).is_ok_and(|d| d == data) => match put_file(&path, &data) {
                         Ok(()) => written.push(path),
                         Err(e) => log::warn!("the file {} of part {} is not written beside it: {e}", a.name, p.number),
@@ -740,6 +743,20 @@ impl FolderBackend {
                 Err(e) => log::warn!("{}: {e}", path.display()),
             }
         }
+    }
+
+    /// Whether the file `path` was put there or changed by another program since the server last
+    /// read or wrote it ([`outside`]), with a content the database does not keep: writing over it
+    /// would lose it.
+    fn not_taken_in(&self, path: &Path) -> bool {
+        let Ok(rel) = path.strip_prefix(&self.dir) else { return false };
+        let rel = rel.to_string_lossy().replace('\\', "/");
+        let pending = match outside::mark(path) {
+            // Before the first listing every file would be new.
+            Ok(Some(now)) => self.seen.get(&rel).map_or(!self.seen.is_empty(), |seen| *seen != now),
+            _ => false,
+        };
+        pending && FS.read(path).is_ok_and(|d| self.inner.file(&sha256_hex(&d)).is_ok_and(|f| f.is_none()))
     }
 
     /// Whether the file `path` holds the content the database keeps under `id`.
