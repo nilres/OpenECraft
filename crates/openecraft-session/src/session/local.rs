@@ -375,44 +375,43 @@ impl Session {
         let Some(manifest) = self.stored_at.clone() else { return };
         let Some(dir) = manifest.parent().map(Path::to_path_buf) else { return };
         let fs = openecraft_core::fsys::Native;
+        let wait = |s: &mut Session, mut joined: Joined| {
+            s.journal = None;
+            joined.waiting.push(Event::Gone(String::new()));
+            s.guest = Some(joined);
+        };
+        if local::Client::join(&fs, &dir).is_err() && tries == 1 {
+            return wait(self, joined);
+        }
         // The journal before the history: a fold moves the lines from one to the other.
         let mut left: Vec<Line> = replay::pending(&fs, &dir).map(|p| p.lines().to_vec()).unwrap_or_default();
         left.extend(journal_history::kept_after(&fs, &dir, self.prj.client, joined.after.max(joined.own)));
         joined.confirm_journaled(left);
-        // Without a journal of its own while another program holds the folder.
-        let silent = tries == 1 && local::Client::join(&fs, &dir).is_err();
-        self.journal = (!silent).then(|| journal::Journal::open(openecraft_core::fsys::native(), &dir, self.prj.client).ok()).flatten();
+        self.journal = journal::Journal::open(openecraft_core::fsys::native(), &dir, self.prj.client).ok();
         if let Some(j) = &mut self.journal {
             j.set_author(&self.writer.author);
         }
-        match if silent { Found::Silent } else { self.host_or_join(&manifest, joined.unconfirmed.clone(), tries) } {
+        match self.host_or_join(&manifest, joined.unconfirmed.clone(), tries) {
             Found::Joined(next) => {
                 self.journal = None;
                 self.guest = Some(*next);
                 return;
             }
-            Found::Silent => {
-                self.journal = None;
-                joined.waiting.push(Event::Gone(String::new()));
-                self.guest = Some(joined);
-                let wake = self.wake_fn();
-                std::thread::spawn(move || {
-                    std::thread::sleep(ANNOUNCE_WAIT);
-                    wake();
-                });
-                return;
-            }
+            Found::Silent => return wait(self, joined),
             Found::Host | Found::Alone => {}
         }
         // Read as the host: nobody writes them now. The load finishes a fold the old host was
         // ended in. The files as they are: the base of the next fold, which compares the whole project.
-        if let Ok(loaded) = ProjectFolderStore::open(&manifest).and_then(|f| f.load()) {
-            let mut disk = loaded.project;
-            disk.normalize();
-            self.stored = Some(disk);
-        }
+        let mut project = match ProjectFolderStore::open(&manifest).and_then(|f| f.load()) {
+            Ok(loaded) => {
+                let mut disk = loaded.project;
+                disk.normalize();
+                self.stored = Some(disk.clone());
+                disk
+            }
+            Err(_) => self.prj.project.clone(),
+        };
         let pending = replay::pending(&fs, &dir).ok();
-        let mut project = self.stored.clone().unwrap_or_else(|| self.prj.project.clone());
         // The lines the files lack by number: what this session heard, and the journal's own over it.
         let folded = journal::folded_seq(&fs, &dir).unwrap_or(0);
         let mut lines: BTreeMap<u64, Line> = joined.recent.iter().map(|l| (l.seq, l.clone())).collect();
