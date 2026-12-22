@@ -9,13 +9,19 @@ use openecraft_core::symbols::Anchor;
 use openecraft_core::xml::{self, Element};
 use openecraft_core::zip;
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 const MM_PER_INCH: f64 = 25.4;
 /// The largest number of inches read from a file (25 km); larger or not finite values are left out.
 const MAX_INCHES: f64 = 1.0e6;
-/// Maximum group/master nesting depth to guard against malformed cyclic files.
+/// The farthest a point may lie on a page, in inches: nested groups multiply their factors.
+const MAX_PAGE_INCHES: f64 = 1.0e9;
+/// Deepest nesting of shapes inside of masters (the shapes of a page are limited by the XML reader).
 const MAX_SHAPE_DEPTH: usize = 32;
+/// How much a drawing may read (elements of the file, `shape_weight`) and draw (lines, ellipses
+/// and texts) from its masters.
+const MAX_MASTER_ELEMENTS: usize = 50_000_000;
+const MAX_MASTER_ITEMS: usize = 1_000_000;
 
 /// Options controlling how Visio pages are placed onto OpenECraft schematic sheets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,26 +64,18 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     let mut prj = Project::default();
     prj.pages.clear();
     let mut left_out = Vec::new();
-    let mut skipped = Skipped::default();
+    let mut walk = Walk::new(&raw_doc.masters);
 
     let area = frame::project_default(&prj).area();
     let draw_area = (area.min.x + 2.0, area.min.y + 2.0, area.max.x - 2.0, area.max.y - 2.0);
     let (aw, ah) = ((draw_area.2 - draw_area.0).max(10.0), (draw_area.3 - draw_area.1).max(10.0));
 
     for (idx, vp) in raw_doc.pages.into_iter().enumerate() {
-        let mut prims = Vec::new();
         for shape in &vp.elements {
-            collect_shape(
-                shape,
-                Transform::identity(),
-                (1.0, 1.0),
-                &raw_doc.masters,
-                None,
-                0,
-                &mut prims,
-                &mut skipped,
-            );
+            collect_shape(shape, Place { tf: Transform::identity(), scale: (1.0, 1.0), inherited: None, levels: 0 }, &mut walk)?;
         }
+        let mut prims = std::mem::take(&mut walk.out);
+        prims.retain(ParsedPrim::is_drawable);
 
         let at = ops::add_page(&mut prj, PageKind::Schematic, idx);
         prj.pages[at].description = vp.name.clone();
@@ -219,6 +217,7 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
         }
     }
 
+    let skipped = walk.skipped;
     if skipped.rows > 0 {
         left_out.push(tr_fmt!("{} Visio geometry rows of an unknown kind were left out", skipped.rows));
     }
@@ -231,7 +230,7 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
 
 struct RawVisioDoc {
     pages: Vec<RawVisioPage>,
-    /// Master ID -> root `<Shape>` element of that master.
+    /// Master ID -> shape of the master (`master_shape`).
     masters: HashMap<String, Element>,
 }
 
@@ -282,7 +281,12 @@ fn read_vsdx(bytes: &[u8]) -> Result<RawVisioDoc, String> {
     }
 
     let mut pages = Vec::new();
+    let mut seen = HashSet::new();
     for (name, height_in, path) in ordered {
+        // Every page has a part of its own.
+        if !seen.insert(path.clone()) {
+            continue;
+        }
         let Some(xml_bytes) = map.get(&path) else { continue };
         let root = xml::parse(&String::from_utf8_lossy(xml_bytes))?;
         let elements = root
@@ -326,10 +330,11 @@ fn read_vsdx_masters(map: &HashMap<String, Vec<u8>>) -> HashMap<String, Element>
     };
     let rel_targets = parse_rels(map, &rels_path, &base_dir);
 
-    for m in masters_root.children("Master") {
+    let mut seen = HashSet::new();
+    for (idx, m) in masters_root.children("Master").enumerate() {
         let Some(id) = m.attr("ID") else { continue };
-        if let Some(inline) = m.child("Shapes").and_then(|s| s.child("Shape")) {
-            masters.insert(id.to_string(), inline.clone());
+        if let Some(inline) = master_shape(m) {
+            masters.insert(id.to_string(), inline);
             continue;
         }
         let target = m
@@ -337,14 +342,35 @@ fn read_vsdx_masters(map: &HashMap<String, Vec<u8>>) -> HashMap<String, Element>
             .and_then(|r| r.attr("id").or_else(|| r.attr("r:id")))
             .and_then(|rid| rel_targets.get(rid))
             .cloned()
-            .unwrap_or_else(|| part_path(&base_dir, &format!("master{id}.xml")));
+            .unwrap_or_else(|| part_path(&base_dir, &format!("master{}.xml", idx + 1)));
+        // Every master has a part of its own.
+        if !seen.insert(target.clone()) {
+            continue;
+        }
         let Some(part_bytes) = map.get(&target) else { continue };
         let Ok(part_root) = xml::parse(&String::from_utf8_lossy(part_bytes)) else { continue };
-        if let Some(root_shape) = part_root.child("Shapes").and_then(|s| s.child("Shape")) {
-            masters.insert(id.to_string(), root_shape.clone());
+        if let Some(shape) = master_shape(&part_root) {
+            masters.insert(id.to_string(), shape);
         }
     }
     masters
+}
+
+/// The shape of a master from the element that holds its `<Shapes>`. A master of several shapes is
+/// placed as a group of them, so they are read as one.
+fn master_shape(holder: &Element) -> Option<Element> {
+    let shapes = holder.child("Shapes")?;
+    let mut top = shapes.children("Shape");
+    let first = top.next()?;
+    if top.next().is_none() {
+        return Some(first.clone());
+    }
+    Some(Element {
+        name: "Shape".to_string(),
+        attrs: vec![("Type".to_string(), "Group".to_string())],
+        children: vec![shapes.clone()],
+        ..Default::default()
+    })
 }
 
 fn parse_rels(map: &HashMap<String, Vec<u8>>, rels_path: &str, base_dir: &str) -> HashMap<String, String> {
@@ -406,8 +432,8 @@ fn read_vdx(bytes: &[u8]) -> Result<RawVisioDoc, String> {
     if let Some(masters_el) = root.child("Masters") {
         for m in masters_el.children("Master") {
             let Some(id) = m.attr("ID") else { continue };
-            if let Some(root_shape) = m.child("Shapes").and_then(|s| s.child("Shape")) {
-                masters.insert(id.to_string(), root_shape.clone());
+            if let Some(shape) = master_shape(m) {
+                masters.insert(id.to_string(), shape);
             }
         }
     }
@@ -424,31 +450,42 @@ struct Transform {
     m11: f64,
     tx: f64,
     ty: f64,
+    /// The map turns by `angle_rad` after it mirrored left and right (`mirrored`).
     angle_rad: f64,
+    mirrored: bool,
 }
 
 impl Transform {
     fn identity() -> Self {
-        Self { m00: 1.0, m01: 0.0, m10: 0.0, m11: 1.0, tx: 0.0, ty: 0.0, angle_rad: 0.0 }
+        Self { m00: 1.0, m01: 0.0, m10: 0.0, m11: 1.0, tx: 0.0, ty: 0.0, angle_rad: 0.0, mirrored: false }
     }
 
     fn apply(&self, lx: f64, ly: f64) -> (f64, f64) {
         (self.tx + self.m00 * lx + self.m01 * ly, self.ty + self.m10 * lx + self.m11 * ly)
     }
 
-    fn child(&self, pin_x: f64, pin_y: f64, loc_x: f64, loc_y: f64, angle: f64) -> Self {
-        let (c, s) = (angle.cos(), angle.sin());
-        // Local point -> parent: Pin + Rot(angle) * (p - LocPin)
-        let ltx = pin_x - (c * loc_x - s * loc_y);
-        let lty = pin_y - (s * loc_x + c * loc_y);
+    /// An angle in local coordinates as it is on the page.
+    fn turned(&self, angle: f64) -> f64 {
+        self.angle_rad + if self.mirrored { -angle } else { angle }
+    }
+
+    fn child(&self, pin: (f64, f64), loc: (f64, f64), angle: f64, (flip_x, flip_y): (bool, bool)) -> Self {
+        let (s, c) = angle.sin_cos();
+        let (fx, fy) = (if flip_x { -1.0 } else { 1.0 }, if flip_y { -1.0 } else { 1.0 });
+        // Local point -> parent: Pin + Rot(angle) * Flip * (p - LocPin)
+        let (a00, a01, a10, a11) = (c * fx, -s * fy, s * fx, c * fy);
+        let ltx = pin.0 - (a00 * loc.0 + a01 * loc.1);
+        let lty = pin.1 - (a10 * loc.0 + a11 * loc.1);
         Self {
-            m00: self.m00 * c + self.m01 * s,
-            m01: -self.m00 * s + self.m01 * c,
-            m10: self.m10 * c + self.m11 * s,
-            m11: -self.m10 * s + self.m11 * c,
+            m00: self.m00 * a00 + self.m01 * a10,
+            m01: self.m00 * a01 + self.m01 * a11,
+            m10: self.m10 * a00 + self.m11 * a10,
+            m11: self.m10 * a01 + self.m11 * a11,
             tx: self.tx + self.m00 * ltx + self.m01 * lty,
             ty: self.ty + self.m10 * ltx + self.m11 * lty,
-            angle_rad: self.angle_rad + angle,
+            // Mirroring top and bottom is mirroring left and right and half a turn.
+            angle_rad: self.turned(angle) + if flip_y { std::f64::consts::PI } else { 0.0 },
+            mirrored: self.mirrored ^ flip_x ^ flip_y,
         }
     }
 
@@ -461,6 +498,7 @@ impl Transform {
             tx: self.tx,
             ty: self.ty,
             angle_rad: self.angle_rad,
+            mirrored: self.mirrored,
         }
     }
 }
@@ -505,64 +543,141 @@ enum ParsedPrim {
     },
 }
 
-#[allow(clippy::too_many_arguments)]
-fn collect_shape(
-    el: &Element,
-    parent_tf: Transform,
-    parent_scale: (f64, f64),
-    masters: &HashMap<String, Element>,
-    inherited: Option<&Element>,
-    depth: usize,
-    out: &mut Vec<ParsedPrim>,
-    skipped: &mut Skipped,
-) {
-    if depth >= MAX_SHAPE_DEPTH {
-        return;
+impl ParsedPrim {
+    /// Whether every point is a number within reach of a page.
+    fn is_drawable(&self) -> bool {
+        let ok = |v: f64| v.is_finite() && v.abs() <= MAX_PAGE_INCHES;
+        match self {
+            ParsedPrim::Poly { pts, .. } => pts.iter().all(|&(x, y)| ok(x) && ok(y)),
+            ParsedPrim::Ellipse { cx, cy, rx, ry, .. } => ok(*cx) && ok(*cy) && ok(*rx) && ok(*ry),
+            ParsedPrim::Text { x, y, .. } => ok(*x) && ok(*y),
+        }
+    }
+}
+
+/// Everything the shapes of a drawing are collected with, over all its pages.
+struct Walk<'a> {
+    /// Master ID -> shape of the master.
+    masters: &'a HashMap<String, Element>,
+    /// The masters whose content is being drawn: one that uses itself ends there.
+    active: Vec<&'a str>,
+    /// What masters may still add, in elements read and in items drawn: masters that use each
+    /// other several times multiply a small file without end.
+    elements_left: usize,
+    items_left: usize,
+    out: Vec<ParsedPrim>,
+    skipped: Skipped,
+}
+
+impl<'a> Walk<'a> {
+    fn new(masters: &'a HashMap<String, Element>) -> Self {
+        Self { masters, active: Vec::new(), elements_left: MAX_MASTER_ELEMENTS, items_left: MAX_MASTER_ITEMS, out: Vec::new(), skipped: Skipped::default() }
     }
 
-    let master = el
+    fn too_much() -> String {
+        tr("The masters (stencils) of the Visio file expand to too many shapes").to_string()
+    }
+
+    /// Counts a shape of a master that is read for a placed shape.
+    fn charge_element(&mut self, el: &Element) -> Result<(), String> {
+        self.elements_left = self.elements_left.checked_sub(shape_weight(el)).ok_or_else(Self::too_much)?;
+        Ok(())
+    }
+
+    /// Counts what was drawn from a master since `out` had `from` items.
+    fn charge_items(&mut self, from: usize) -> Result<(), String> {
+        let drawn: usize = self.out[from..]
+            .iter()
+            .map(|pr| match pr {
+                ParsedPrim::Poly { pts, .. } => 1 + pts.len() / 8,
+                ParsedPrim::Ellipse { .. } => 1,
+                ParsedPrim::Text { text, .. } => 1 + text.len() / 64,
+            })
+            .sum();
+        self.items_left = self.items_left.checked_sub(drawn).ok_or_else(Self::too_much)?;
+        Ok(())
+    }
+}
+
+/// How much work a shape of a master is without its child shapes, in elements.
+fn shape_weight(el: &Element) -> usize {
+    fn subtree(el: &Element) -> usize {
+        let values: usize = el.attrs.iter().map(|(_, v)| v.len()).sum();
+        1 + (el.text.len() + values) / 16 + el.children.iter().map(subtree).sum::<usize>()
+    }
+    let content: usize = el.children.iter().map(|c| if c.name == "Shapes" { c.children.len() } else { subtree(c) }).sum();
+    64 + content
+}
+
+/// Where a shape is drawn and what it inherits from.
+#[derive(Clone, Copy)]
+struct Place<'e> {
+    /// Coordinates of the parent -> page.
+    tf: Transform,
+    /// Factors from the parent's master to the parent, for values inherited in its coordinates.
+    scale: (f64, f64),
+    /// The shape of the parent's master this one stands for (`MasterShape`).
+    inherited: Option<&'e Element>,
+    /// Levels inside of masters; 0 for a shape of the page.
+    levels: usize,
+}
+
+fn collect_shape(el: &Element, at: Place, walk: &mut Walk) -> Result<(), String> {
+    // A subshape removed from an instance keeps its place in the file.
+    if at.levels > MAX_SHAPE_DEPTH || deleted(el) {
+        return Ok(());
+    }
+    let Place { tf: parent_tf, scale: parent_scale, .. } = at;
+    let first_item = walk.out.len();
+
+    let masters = walk.masters;
+    let own_master = el
         .attr("Master")
-        .and_then(|id| masters.get(id))
-        .or(inherited)
-        .filter(|m| !std::ptr::eq(*m, el));
+        .and_then(|id| masters.get_key_value(id))
+        .filter(|(id, _)| !walk.active.contains(&id.as_str()));
+    let master = own_master.map(|(_, m)| m).or(at.inherited);
+    if at.levels > 0 {
+        walk.charge_element(el)?;
+    }
+    if let Some(m) = master {
+        walk.charge_element(m)?;
+    }
 
-    let el_begin_end = begin_end_of(el);
-    let begin_end = el_begin_end.or_else(|| {
-        master.and_then(begin_end_of).map(|(bx, by, ex, ey)| {
-            (bx * parent_scale.0, by * parent_scale.1, ex * parent_scale.0, ey * parent_scale.1)
-        })
-    });
-
-    let (w, h, pin_x, pin_y, angle) = if let Some((bx, by, ex, ey)) = el_begin_end {
-        let dw = (ex - bx).hypot(ey - by);
-        let da = (ey - by).atan2(ex - bx);
-        (
-            shape_f64(el, "Width").unwrap_or(dw),
-            eff_scaled_f64(el, master, "Height", parent_scale.1).unwrap_or(0.0),
-            shape_f64(el, "PinX").unwrap_or((bx + ex) * 0.5),
-            shape_f64(el, "PinY").unwrap_or((by + ey) * 0.5),
-            shape_f64(el, "Angle").unwrap_or(da),
-        )
-    } else {
-        let (default_pin_x, default_pin_y, default_w, default_angle) = if let Some((bx, by, ex, ey)) = begin_end {
-            ((bx + ex) * 0.5, (by + ey) * 0.5, (ex - bx).hypot(ey - by), (ey - by).atan2(ex - bx))
-        } else {
-            (0.0, 0.0, 0.0, 0.0)
-        };
-        (
-            eff_scaled_f64(el, master, "Width", parent_scale.0).unwrap_or(default_w),
-            eff_scaled_f64(el, master, "Height", parent_scale.1).unwrap_or(0.0),
-            eff_scaled_f64(el, master, "PinX", parent_scale.0).unwrap_or(default_pin_x),
-            eff_scaled_f64(el, master, "PinY", parent_scale.1).unwrap_or(default_pin_y),
-            eff_f64(el, master, "Angle").unwrap_or(default_angle),
-        )
+    // Begin and end of a 1D shape, in the coordinates of the parent.
+    let own_ends = ["BeginX", "BeginY", "EndX", "EndY"].iter().any(|&name| shape_f64(el, name).is_some());
+    let begin_end = begin_end_of(el, master, parent_scale);
+    let (ends_pin_x, ends_pin_y, ends_w, ends_angle) = match begin_end {
+        Some((bx, by, ex, ey)) => ((bx + ex) * 0.5, (by + ey) * 0.5, (ex - bx).hypot(ey - by), (ey - by).atan2(ex - bx)),
+        None => (0.0, 0.0, 0.0, 0.0),
     };
+    // Own ends say more than the size and place of the master; a shape with an own size says
+    // everything that differs from its master, also when its ends do not lie on its x axis.
+    let own_size = shape_f64(el, "Width").is_some() || shape_f64(el, "Height").is_some();
+    let base = if own_ends { None } else { master };
+    let angle_base = if own_ends && !own_size { None } else { master };
+    let angle = eff_f64(el, angle_base, "Angle").unwrap_or(ends_angle);
+    // The factors along the axes of the shape, which may be turned in its parent.
+    let along_x = (angle.cos() * parent_scale.0).hypot(angle.sin() * parent_scale.1);
+    let along_y = (angle.sin() * parent_scale.0).hypot(angle.cos() * parent_scale.1);
+    let w = eff_scaled_f64(el, base, "Width", along_x).unwrap_or(ends_w);
+    let h = eff_scaled_f64(el, master, "Height", along_y).unwrap_or(0.0);
+    let pin_x = eff_scaled_f64(el, base, "PinX", parent_scale.0).unwrap_or(ends_pin_x);
+    let pin_y = eff_scaled_f64(el, base, "PinY", parent_scale.1).unwrap_or(ends_pin_y);
 
     let (scale_x, scale_y) = master_scale(master, w, h);
     let loc_x = eff_scaled_f64(el, master, "LocPinX", scale_x).unwrap_or(w * 0.5);
     let loc_y = eff_scaled_f64(el, master, "LocPinY", scale_y).unwrap_or(h * 0.5);
+    let flip = |name: &str| eff_f64(el, master, name).unwrap_or(0.0) != 0.0;
 
-    let tf = parent_tf.child(pin_x, pin_y, loc_x, loc_y, angle);
+    let tf = parent_tf.child((pin_x, pin_y), (loc_x, loc_y), angle, (flip("FlipX"), flip("FlipY")));
+    // The ends on the page: those of the master are where the master has them, not this shape.
+    let line_ends = begin_end.map(|(bx, by, ex, ey)| {
+        if own_ends {
+            (parent_tf.apply(bx, by), parent_tf.apply(ex, ey))
+        } else {
+            (tf.apply(0.0, loc_y), tf.apply(w, loc_y))
+        }
+    });
 
     let line_pat = eff_f64(el, master, "LinePattern").unwrap_or(1.0) as i32;
     let fill_pat = eff_f64(el, master, "FillPattern").unwrap_or(0.0) as i32;
@@ -576,6 +691,9 @@ fn collect_shape(
     // 1. Parse geometry sections (VSDX <Section N="Geometry"> and VDX <Geom>), inheriting from master
     let mut parsed_any_geom = false;
     for (own_sec, master_sec) in merged_geom_sections(el, master) {
+        if own_sec.or(master_sec).is_some_and(deleted) {
+            continue;
+        }
         let no_show = geom_flag(own_sec, master_sec, "NoShow", false);
         if no_show {
             continue;
@@ -588,60 +706,51 @@ fn collect_shape(
             continue;
         }
 
-        let own_rows = own_sec.map(geom_rows).unwrap_or_default();
-        let (rows, from_master) = if !own_rows.is_empty() {
-            (own_rows, false)
-        } else if let Some(ms) = master_sec {
-            (geom_rows(ms), true)
-        } else {
-            (Vec::new(), false)
-        };
-        let (sx, sy) = if from_master { (scale_x, scale_y) } else { (1.0, 1.0) };
-
         let mut pts: Vec<(f64, f64)> = Vec::new();
-        for row in rows {
-            let kind = row.attr("T").unwrap_or(row.name.as_str());
-            match kind {
+        for row in merged_rows(own_sec, master_sec) {
+            match row.kind() {
                 "MoveTo" => {
-                    flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, out);
-                    let lx = row_f64(row, "X").unwrap_or(0.0) * sx;
-                    let ly = row_f64(row, "Y").unwrap_or(0.0) * sy;
+                    flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, &mut walk.out);
+                    let lx = row.value("X", scale_x).unwrap_or(0.0);
+                    let ly = row.value("Y", scale_y).unwrap_or(0.0);
                     pts.push(tf.apply(lx, ly));
                     parsed_any_geom = true;
                 }
                 "RelMoveTo" => {
-                    flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, out);
-                    let lx = row_f64(row, "X").unwrap_or(0.0) * w;
-                    let ly = row_f64(row, "Y").unwrap_or(0.0) * h;
+                    flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, &mut walk.out);
+                    let lx = row.value("X", 1.0).unwrap_or(0.0) * w;
+                    let ly = row.value("Y", 1.0).unwrap_or(0.0) * h;
                     pts.push(tf.apply(lx, ly));
                     parsed_any_geom = true;
                 }
                 "LineTo" => {
-                    let lx = row_f64(row, "X").unwrap_or(0.0) * sx;
-                    let ly = row_f64(row, "Y").unwrap_or(0.0) * sy;
+                    let lx = row.value("X", scale_x).unwrap_or(0.0);
+                    let ly = row.value("Y", scale_y).unwrap_or(0.0);
                     pts.push(tf.apply(lx, ly));
                     parsed_any_geom = true;
                 }
                 "RelLineTo" => {
-                    let lx = row_f64(row, "X").unwrap_or(0.0) * w;
-                    let ly = row_f64(row, "Y").unwrap_or(0.0) * h;
+                    let lx = row.value("X", 1.0).unwrap_or(0.0) * w;
+                    let ly = row.value("Y", 1.0).unwrap_or(0.0) * h;
                     pts.push(tf.apply(lx, ly));
                     parsed_any_geom = true;
                 }
                 "Ellipse" => {
-                    let ex = row_f64(row, "X").map(|v| v * sx).unwrap_or(w * 0.5);
-                    let ey = row_f64(row, "Y").map(|v| v * sy).unwrap_or(h * 0.5);
-                    let ax = row_f64(row, "A").map(|v| v * sx).unwrap_or(w);
-                    let ay = row_f64(row, "B").map(|v| v * sy).unwrap_or(ey);
-                    let cx_p = row_f64(row, "C").map(|v| v * sx).unwrap_or(ex);
-                    let cy_p = row_f64(row, "D").map(|v| v * sy).unwrap_or(h);
+                    let ex = row.value("X", scale_x).unwrap_or(w * 0.5);
+                    let ey = row.value("Y", scale_y).unwrap_or(h * 0.5);
+                    let ax = row.value("A", scale_x).unwrap_or(w);
+                    let ay = row.value("B", scale_y).unwrap_or(ey);
+                    let cx_p = row.value("C", scale_x).unwrap_or(ex);
+                    let cy_p = row.value("D", scale_y).unwrap_or(h);
                     let (pcx, pcy) = tf.apply(ex, ey);
                     let (pa_x, pa_y) = tf.apply(ax, ay);
                     let (pc_x, pc_y) = tf.apply(cx_p, cy_p);
                     let rx = (pa_x - pcx).hypot(pa_y - pcy);
                     let ry = (pc_x - pcx).hypot(pc_y - pcy);
+                    // Turned by a quarter, the first axis is the vertical one.
+                    let (rx, ry) = if (pa_y - pcy).abs() > (pa_x - pcx).abs() { (ry, rx) } else { (rx, ry) };
                     if rx > 1e-5 && ry > 1e-5 {
-                        out.push(ParsedPrim::Ellipse {
+                        walk.out.push(ParsedPrim::Ellipse {
                             cx: pcx,
                             cy: pcy,
                             rx,
@@ -655,28 +764,26 @@ fn collect_shape(
                     }
                 }
                 "ArcTo" | "EllipticalArcTo" | "NURBSTo" | "SplineStart" | "SplineKnot" | "PolyLineTo" => {
-                    if let (Some(lx), Some(ly)) = (row_f64(row, "X"), row_f64(row, "Y")) {
-                        pts.push(tf.apply(lx * sx, ly * sy));
+                    if let (Some(lx), Some(ly)) = (row.value("X", scale_x), row.value("Y", scale_y)) {
+                        pts.push(tf.apply(lx, ly));
                         parsed_any_geom = true;
                     }
                 }
                 _ => {
-                    skipped.rows += 1;
+                    walk.skipped.rows += 1;
                 }
             }
         }
-        flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, out);
+        flush_poly(&mut pts, draw_fill, width_mm, line_color, fill_color, dashed, &mut walk.out);
     }
 
     let is_group = el.attr("Type") == Some("Group") || master.is_some_and(|m| m.attr("Type") == Some("Group"));
 
     // 2. 1D Connector fallback (BeginX/BeginY -> EndX/EndY when no Geometry section was present)
     if !parsed_any_geom && !is_group {
-        if let Some((bx, by, ex, ey)) = begin_end {
-            let p0 = parent_tf.apply(bx, by);
-            let p1 = parent_tf.apply(ex, ey);
+        if let Some((p0, p1)) = line_ends {
             if (p0.0 - p1.0).abs() + (p0.1 - p1.1).abs() > 1e-6 && has_line {
-                out.push(ParsedPrim::Poly {
+                walk.out.push(ParsedPrim::Poly {
                     pts: vec![p0, p1],
                     closed: false,
                     width_mm,
@@ -688,8 +795,11 @@ fn collect_shape(
         }
     }
 
-    if !parsed_any_geom && begin_end.is_none() && el.child("Shapes").is_none() && el.attr("Master").is_some() && master.is_none() {
-        skipped.masters += 1;
+    // The subshapes of an instance name the shape of the master of their group.
+    let master_missing = master.is_none()
+        && (el.attr("Master").is_some_and(|id| !masters.contains_key(id)) || (at.levels == 0 && el.attr("MasterShape").is_some()));
+    if master_missing && !parsed_any_geom && begin_end.is_none() && el.child("Shapes").is_none() {
+        walk.skipped.masters += 1;
     }
 
     // 3. Shape text (<Text>...</Text>) — honours TxtPinX/TxtPinY and 1D connector midpoints
@@ -716,16 +826,17 @@ fn collect_shape(
             ) {
                 let (px, py) = tf.apply(tpx, tpy);
                 let txt_ang = eff_f64(el, master, "TxtAngle").unwrap_or(0.0);
-                (px, py, (tf.angle_rad + txt_ang).to_degrees() as f32)
-            } else if let Some((bx, by, ex, ey)) = begin_end {
+                (px, py, tf.turned(txt_ang).to_degrees() as f32)
+            } else if let Some((p0, p1)) = line_ends {
                 // 1D connector label without TxtPinX/Y: keep horizontal at the connector midpoint
-                let (px, py) = parent_tf.apply((bx + ex) * 0.5, (by + ey) * 0.5);
+                let (px, py) = ((p0.0 + p1.0) * 0.5, (p0.1 + p1.1) * 0.5);
                 (px, py, parent_tf.angle_rad.to_degrees() as f32)
             } else {
                 let anchor_lx = match align {
-                    Anchor::Left => 0.0,
                     Anchor::Center => w * 0.5,
-                    Anchor::Right => w,
+                    // Text is never mirrored: its left is the right side of a mirrored shape.
+                    Anchor::Left => if tf.mirrored { w } else { 0.0 },
+                    Anchor::Right => if tf.mirrored { 0.0 } else { w },
                 };
                 let anchor_ly = match valign {
                     VAnchor::Top => h,
@@ -735,7 +846,7 @@ fn collect_shape(
                 let (px, py) = tf.apply(anchor_lx, anchor_ly);
                 (px, py, tf.angle_rad.to_degrees() as f32)
             };
-            out.push(ParsedPrim::Text {
+            walk.out.push(ParsedPrim::Text {
                 x: tx,
                 y: ty,
                 text,
@@ -746,6 +857,10 @@ fn collect_shape(
                 angle_deg: text_angle_deg,
             });
         }
+    }
+
+    if master.is_some() || at.levels > 0 {
+        walk.charge_items(first_item)?;
     }
 
     // 4. Recursively descend into child shapes of a Group (merging instance overrides with master children)
@@ -765,40 +880,49 @@ fn collect_shape(
                 overridden.insert(id);
                 master_by_id.get(id).copied()
             });
-            collect_shape(sub, tf, (scale_x, scale_y), masters, sub_master, depth + 1, out, skipped);
+            let levels = if at.levels > 0 { at.levels + 1 } else { 0 };
+            collect_shape(sub, Place { tf, scale: (scale_x, scale_y), inherited: sub_master, levels }, walk)?;
         }
     }
 
     if !master_children.is_empty() {
-        let scaled_tf = tf.scale(scale_x, scale_y);
+        if let Some((id, _)) = own_master {
+            walk.active.push(id.as_str());
+        }
+        let place = Place { tf: tf.scale(scale_x, scale_y), scale: (1.0, 1.0), inherited: None, levels: at.levels + 1 };
         for mc in master_children {
             if mc.attr("ID").is_some_and(|id| overridden.contains(id)) {
                 continue;
             }
-            collect_shape(mc, scaled_tf, (1.0, 1.0), masters, None, depth + 1, out, skipped);
+            collect_shape(mc, place, walk)?;
+        }
+        if own_master.is_some() {
+            walk.active.pop();
         }
     }
+    Ok(())
 }
 
-fn begin_end_of(el: &Element) -> Option<(f64, f64, f64, f64)> {
+fn begin_end_of(el: &Element, master: Option<&Element>, scale: (f64, f64)) -> Option<(f64, f64, f64, f64)> {
     match (
-        shape_f64(el, "BeginX"),
-        shape_f64(el, "BeginY"),
-        shape_f64(el, "EndX"),
-        shape_f64(el, "EndY"),
+        eff_scaled_f64(el, master, "BeginX", scale.0),
+        eff_scaled_f64(el, master, "BeginY", scale.1),
+        eff_scaled_f64(el, master, "EndX", scale.0),
+        eff_scaled_f64(el, master, "EndY", scale.1),
     ) {
         (Some(bx), Some(by), Some(ex), Some(ey)) => Some((bx, by, ex, ey)),
         _ => None,
     }
 }
 
+/// The factors from the size of the master to the size `w` x `h` of a shape placed from it.
 fn master_scale(master: Option<&Element>, w: f64, h: f64) -> (f64, f64) {
     let Some(m) = master else {
         return (1.0, 1.0);
     };
     let ratio = |inst: f64, mval: Option<f64>| -> f64 {
         match mval {
-            Some(mv) if mv.abs() > 1e-6 && inst.abs() > 1e-6 => {
+            Some(mv) if mv.abs() > 1e-6 => {
                 let r = inst / mv;
                 if r.is_finite() && r.abs() <= MAX_INCHES { r } else { 1.0 }
             }
@@ -845,6 +969,62 @@ fn geom_rows(sec: &Element) -> Vec<&Element> {
         .iter()
         .filter(|c| c.name == "Row" || is_vdx_geom_row(&c.name))
         .collect()
+}
+
+/// Whether an instance removed this shape, section or row of its master.
+fn deleted(el: &Element) -> bool {
+    matches!(el.attr("Del"), Some("1" | "true"))
+}
+
+/// A row of a geometry section: the cells of the shape before those of its master.
+#[derive(Clone, Copy)]
+struct GeomRow<'a> {
+    own: Option<&'a Element>,
+    master: Option<&'a Element>,
+}
+
+impl<'a> GeomRow<'a> {
+    fn kind(&self) -> &'a str {
+        self.own.and_then(row_kind).or_else(|| self.master.and_then(row_kind)).unwrap_or("Row")
+    }
+
+    /// A cell; the value of the master is in its size and multiplied by `scale`.
+    fn value(&self, name: &str, scale: f64) -> Option<f64> {
+        self.own.and_then(|r| row_f64(r, name)).or_else(|| self.master.and_then(|r| row_f64(r, name)).map(|v| v * scale))
+    }
+}
+
+/// What a row draws: `T` of a `.vsdx` row, the name of a `.vdx` one.
+fn row_kind(row: &Element) -> Option<&str> {
+    row.attr("T").or_else(|| (row.name != "Row").then_some(row.name.as_str()))
+}
+
+/// The rows of a section of a shape and of its master, merged by their `IX`.
+fn merged_rows<'a>(own: Option<&'a Element>, master: Option<&'a Element>) -> Vec<GeomRow<'a>> {
+    let own_rows = own.map(geom_rows).unwrap_or_default();
+    let master_rows = master.map(geom_rows).unwrap_or_default();
+    if master_rows.is_empty() {
+        return own_rows.into_iter().filter(|r| !deleted(r)).map(|r| GeomRow { own: Some(r), master: None }).collect();
+    }
+    if own_rows.is_empty() {
+        return master_rows.into_iter().filter(|r| !deleted(r)).map(|r| GeomRow { own: None, master: Some(r) }).collect();
+    }
+    let ix = |i: usize, r: &Element| r.attr("IX").and_then(|v| v.trim().parse::<usize>().ok()).unwrap_or(i + 1);
+    let mut rows: BTreeMap<usize, GeomRow<'a>> = BTreeMap::new();
+    for (i, r) in master_rows.into_iter().enumerate().filter(|(_, r)| !deleted(r)) {
+        rows.insert(ix(i, r), GeomRow { own: None, master: Some(r) });
+    }
+    for (i, r) in own_rows.into_iter().enumerate() {
+        let key = ix(i, r);
+        if deleted(r) {
+            rows.remove(&key);
+            continue;
+        }
+        // A row of another kind counts its cells differently.
+        let base = rows.get(&key).and_then(|m| m.master).filter(|m| row_kind(r).is_none_or(|k| row_kind(m) == Some(k)));
+        rows.insert(key, GeomRow { own: Some(r), master: base });
+    }
+    rows.into_values().collect()
 }
 
 fn geom_flag(own: Option<&Element>, master: Option<&Element>, name: &str, default: bool) -> bool {
