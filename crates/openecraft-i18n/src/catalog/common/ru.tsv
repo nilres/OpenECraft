@@ -88,6 +88,7 @@ Change	Изменение
 Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
 Channel	Канал
 Characteristic	Характеристика
+Check	Проверка
 Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
 Checking the project	Идёт проверка проекта
@@ -395,6 +396,8 @@ Material	Материал
 Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
+Message	Сообщение
+Messages	Сообщения
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
 Metre	Метр
 Millimetre	Миллиметр
@@ -514,6 +517,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Числ
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
 OK	OK
+Object	Объект
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом

@@ -85,6 +85,7 @@ Change	변경
 Changing the data or the results afterwards takes the signature away.	나중에 데이터나 결과를 변경하면 서명이 취소됩니다.
 Channel	채널
 Characteristic	특성
+Check	검사
 Check settings	검사 설정
 Check {} failed: {}	검사 {} 실패: {}
 Checking the project	프로젝트 검사 중
@@ -389,6 +390,8 @@ Material	재질
 Measured at the origin	인입점에서 측정
 Median {} %	중앙값 {} %
 Medium	매체
+Message	메시지
+Messages	메시지
 Metal carriers meeting at a node are connected	노드에서 만나는 금속 케이블 지지대는 서로 연결됨
 Metre	미터
 Millimetre	밀리미터
@@ -508,6 +511,7 @@ Number of down conductors (0: as many as the class needs for the walls)	인하 �
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	구조 및 식별 문자별로 회로도 순서(페이지, 열, 위에서 아래)에 따라 장치 태그에 번호를 매깁니다
 OK	OK
+Object	개체
 Off	끄기
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만

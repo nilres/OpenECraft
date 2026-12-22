@@ -2006,13 +2006,15 @@ impl Session {
     /// chose: the groups it shows and the rows they index. Its rows are kept and brought up to date
     /// here, not when the project changes: a view no pane shows costs nothing. The index is built
     /// first if a committed change has not reached it ([`Session::refresh`]); a view of the analysis
-    /// (the numbering units) reads the analysis of the moment and is built again once per analysis.
+    /// (the numbering units) reads the analysis of the moment and is built again once per analysis;
+    /// a view of the messages when they changed.
     pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
         self.refresh_index(false);
         let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
-        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let checks = || plugins.checks().map(|c| (c.name.clone(), openecraft_api::params::text(&c.title).to_string())).collect();
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, checks, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
     }

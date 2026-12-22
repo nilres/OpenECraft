@@ -233,7 +233,12 @@ qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin int�
 `pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), ainsi que `connections` et `cables`. La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
 l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points` et
-`wire.name`. Un projet garde ses
+`wire.name`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
+leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severity`, `issue.check`,
+`issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) et `comments`
+(racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,
+`comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) sont ce que montrent le volet
+Messages et la liste du volet Révision. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
 (`Plugins::view_of` en trouve une par son nom) ; un nom déjà listé est omis. `list_views`

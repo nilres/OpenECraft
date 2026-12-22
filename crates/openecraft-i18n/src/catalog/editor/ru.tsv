@@ -428,7 +428,6 @@ Changes the page order; the name stays	Меняет порядок листов;
 Changes the tag of all functions of this device	Изменяет обозначение всех функций этого устройства
 Chat with an AI model of your choice that reads the project and changes it with your approval	Чат с выбранной вами ИИ-моделью, которая читает проект и изменяет его с вашего согласия
 Chats	Чаты
-Check	Проверка
 Check ({} errors)	Проверка (ошибок: {})
 Check again	Проверить снова
 Check all	Отметить все
@@ -1592,8 +1591,6 @@ Measures against common cause failure (at least 65 points)	Меры против
 Median illuminance outside	Медианная освещённость снаружи
 Merge a symbol library file	Объединить с файлом библиотеки символов
 Merged with the parts already known: {}	Объединено с уже известными изделиями: {}
-Message	Сообщение
-Messages	Сообщения
 Messages ({})	Сообщения ({})
 Messages of this session	Сообщения этого сеанса
 Middle	Посередине
@@ -1867,7 +1864,6 @@ Number within the section if the target is in the same section	Номер в р�
 Numbering	Нумерация
 Numbers removed from {} wires	Номера удалены у проводов: {}
 Numeric	Числовой
-Object	Объект
 Observer	Наблюдатель
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра

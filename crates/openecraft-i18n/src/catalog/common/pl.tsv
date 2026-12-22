@@ -88,6 +88,7 @@ Change	Zmiana
 Changing the data or the results afterwards takes the signature away.	Późniejsza zmiana danych lub wyników usuwa podpis.
 Channel	Kanał
 Characteristic	Charakterystyka
+Check	Kontrola
 Check settings	Ustawienia kontroli
 Check {} failed: {}	Kontrola {} nie powiodła się: {}
 Checking the project	Sprawdzanie projektu
@@ -399,6 +400,8 @@ Material	Materiał
 Measured at the origin	Zmierzone w złączu
 Median {} %	Mediana {} %
 Medium	Medium
+Message	Komunikat
+Messages	Komunikaty
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
 Metre	Metr
 Millimetre	Milimetr
@@ -518,6 +521,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Liczba p
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeruje oznaczenia urządzeń według struktury i litery kodu w kolejności schematu (strona, kolumna, od góry do dołu)
 OK	OK
+Object	Obiekt
 Off	Wył.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst

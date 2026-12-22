@@ -9,7 +9,7 @@ use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::forms::ViewDef;
+use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
@@ -688,8 +688,17 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let an = openecraft_view::needs_analysis(&def).then(|| Analysis::build(prj));
-    let found = openecraft_view::rows_in(prj, &idx, an.as_ref(), &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    });
+    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;

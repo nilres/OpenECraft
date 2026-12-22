@@ -88,6 +88,7 @@ Change	Зміна
 Changing the data or the results afterwards takes the signature away.	Подальша зміна даних або результатів знімає підпис.
 Channel	Канал
 Characteristic	Характеристика
+Check	Перевірка
 Check settings	Параметри перевірки
 Check {} failed: {}	Помилка перевірки {}: {}
 Checking the project	Триває перевірка проєкту
@@ -395,6 +396,8 @@ Material	Матеріал
 Measured at the origin	Виміряно на вводі
 Median {} %	Медіана {} %
 Medium	Середовище
+Message	Повідомлення
+Messages	Повідомлення
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
 Metre	Метр
 Millimetre	Міліметр
@@ -514,6 +517,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Object	Об’єкт
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом

@@ -417,7 +417,6 @@ Changes the page order; the name stays	更改页顺序；名称不变
 Changes the tag of all functions of this device	更改此设备所有功能的标识符
 Chat with an AI model of your choice that reads the project and changes it with your approval	与您选择的 AI 模型对话，它会读取项目并在您批准后更改项目
 Chats	对话
-Check	检查
 Check ({} errors)	检查（{} 个错误）
 Check again	重新检查
 Check all	全部勾选
@@ -1552,8 +1551,6 @@ Measures against common cause failure (at least 65 points)	防止共因失效的
 Median illuminance outside	室外照度中位数
 Merge a symbol library file	合并符号库文件
 Merged with the parts already known: {}	已与已知部件合并：{}
-Message	消息
-Messages	消息
 Messages ({})	消息 ({})
 Messages of this session	本次会话的消息
 Middle	中间
@@ -1820,7 +1817,6 @@ Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
 Numeric	数值
-Object	对象
 Observer	观察者
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
