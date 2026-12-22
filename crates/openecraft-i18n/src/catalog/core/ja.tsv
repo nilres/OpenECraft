@@ -2862,8 +2862,8 @@ yellow	黄
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
-{}: the constraint {} ({}) names an item or a point that does not exist	{}: 拘束 {} ({}) は存在しない要素または点を指しています
-{}: the constraint {} ({}) of {} is off by {}	{}: 拘束 {} ({})、{}: ずれ {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: 制約 {} ({}) は存在しない要素または点を指しています
+{}: the constraint {} ({}) of {} is off by {}	{}: 制約 {} ({})、{}: ずれ {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} の切り欠きが扉の左右の合わせ目にまたがっているため、手作業で加工します
 {}: the device has its main function at symbol {}; place that function instead	{}: デバイスの主機能はシンボル {} にあります。その機能を配置してください
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: デバイスには盤レイアウトに配置できる主機能がありません。place_panel_device を使用してください
