@@ -61,7 +61,7 @@ pub fn inputs_list(ui: &mut egui::Ui, u: &UserSymbol) -> Option<Definition> {
     egui::CollapsingHeader::new(tr_fmt!("Inputs ({})", u.inputs.len())).id_salt("symbol_inputs").default_open(!u.inputs.is_empty()).show(ui, |ui| {
         ui.weak(tr("Parameters of the symbol, such as the number of outlets; elements can be there on a condition over them"));
         for (i, input) in u.inputs.iter().enumerate() {
-            let id = egui::Id::new(("symbol_input", &u.key, i));
+            let id = egui::Id::unique(("symbol_input", &u.key, i));
             let with = |f: &dyn Fn(&mut SymbolInput)| {
                 let mut inputs = u.inputs.clone();
                 f(&mut inputs[i]);
@@ -127,7 +127,7 @@ pub fn condition_field(ui: &mut egui::Ui, u: &UserSymbol, hits: &[Hit]) -> Optio
     }
     let same = conditions.iter().all(|c| c == first);
     ui.label(tr("Condition")).on_hover_text(tr("The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always"));
-    let id = egui::Id::new(("symbol_condition", &u.key, hits.iter().map(|h| format!("{h:?}")).collect::<String>()));
+    let id = egui::Id::unique(("symbol_condition", &u.key, hits.iter().map(|h| format!("{h:?}")).collect::<String>()));
     let when = typed(ui, id, if same { first } else { "" }, 180.0, if same { tr("Always there") } else { tr("Different conditions") })?;
     let mut change = Definition::default();
     for hit in hits {

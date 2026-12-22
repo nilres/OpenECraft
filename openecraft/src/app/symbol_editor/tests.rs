@@ -462,7 +462,7 @@ fn conditions_and_inputs_are_one_undo_step_each_and_refused_with_a_reason() {
 fn a_condition_is_taken_when_its_field_is_left() {
     use openecraft_panes::app::symbol_inputs_ui::typed;
     let ctx = egui::Context::default();
-    let id = egui::Id::new("condition");
+    let id = egui::Id::unique("condition");
     let mut taken = Vec::new();
     ctx.memory_mut(|m| m.request_focus(id.with("field")));
     let key = |key| egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
