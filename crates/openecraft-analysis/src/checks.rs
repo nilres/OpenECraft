@@ -1093,7 +1093,7 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 }
 
 /// Jumper links that are loose, run in a circle or have a kind their terminal does not take,
-/// PLC addresses used more than once.
+/// PLC addresses and symbolic addresses used more than once.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
@@ -1121,6 +1121,10 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         } else {
             v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used {} times on card {}", addr, points.len(), cards[0]).discriminated(format!("{addr}|{}", points.len())));
         }
+    }
+    for (symbol, points) in openecraft_core::plc::duplicate_symbols(prj, nl) {
+        let addresses: Vec<&str> = points.iter().map(|p| p.address.as_str()).collect();
+        v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "Symbolic address {} used by {} points: {}", symbol, points.len(), addresses.join(", ")).discriminated(format!("symbol|{symbol}")));
     }
     v
 }

@@ -2746,6 +2746,38 @@ pub struct PlcCard {
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
+    /// The address areas of the card (roadmap 2.30 PR 4); empty: derived from the start bytes and
+    /// the description (`plc_hw::modules`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub areas: Vec<plc_hw::AddressArea>,
+}
+
+impl PlcCard {
+    /// First byte of the inputs (`input`) or outputs.
+    pub fn start(&self, input: bool) -> u32 {
+        if input { self.start_byte } else { self.output_byte.unwrap_or(self.start_byte) }
+    }
+
+    /// Moves the stored areas by as many bytes as the start bytes moved from those of `old`.
+    pub fn follow_starts(&mut self, old: &PlcCard) {
+        for input in [true, false] {
+            let delta = i64::from(self.start(input)) - i64::from(old.start(input));
+            for a in self.areas.iter_mut().filter(|a| a.input() == input) {
+                a.start = (i64::from(a.start) + delta).clamp(0, u32::MAX.into()) as u32;
+            }
+        }
+    }
+
+    /// Sets the areas and the start bytes to their first input and output area.
+    pub fn set_areas(&mut self, areas: Vec<plc_hw::AddressArea>) {
+        let first = |input: bool| areas.iter().filter(|a| a.input() == input).map(|a| a.start).min();
+        match (first(true), first(false)) {
+            (Some(i), o) => (self.start_byte, self.output_byte) = (i, o.filter(|o| *o != i)),
+            (None, Some(o)) => (self.start_byte, self.output_byte) = (o, None),
+            (None, None) => {}
+        }
+        self.areas = areas;
+    }
 }
 
 /// When a cross reference shows the structure of the page it points to.
