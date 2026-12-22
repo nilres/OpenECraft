@@ -844,7 +844,10 @@ fn a_plugin_with_an_interval_gets_quick_edits_as_one_request_in_order() {
         (handler.run)(&prj, &stepped(n, &[n])).unwrap();
     }
     assert!(sent.lock().unwrap().is_empty());
-    std::thread::sleep(Duration::from_millis(1500));
+    let deadline = std::time::Instant::now() + Duration::from_secs(20);
+    while sent.lock().unwrap().is_empty() && std::time::Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(20));
+    }
     let requests = std::mem::take(&mut *sent.lock().unwrap());
     assert_eq!(requests.len(), 1, "{requests:?}");
     let revisions: Vec<u64> = requests[0]["events"].as_array().unwrap().iter().map(|e| e["revision"].as_u64().unwrap()).collect();
@@ -891,6 +894,27 @@ fn events_a_plugin_failed_to_take_are_sent_again_with_the_next() {
     outbox.flush();
     let last = sent.lock().unwrap().last().unwrap().clone();
     assert_eq!((revisions(&last), last["events"][0]["everything"].clone()), (vec![10 + MAX_PENDING as u64], json!(true)));
+}
+
+#[test]
+fn since_is_the_last_step_sent_also_after_the_log_started_again() {
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let outbox = Outbox::new(
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req["since"].clone());
+            Ok(json!({}))
+        }),
+        Duration::from_secs(3600),
+    );
+    outbox.push(&stepped(1, &[5, 6])).unwrap();
+    outbox.flush();
+    // Another project: its log counts from 1 again.
+    outbox.push(&stepped(2, &[1])).unwrap();
+    outbox.flush();
+    outbox.push(&stepped(3, &[2])).unwrap();
+    outbox.flush();
+    assert_eq!(*sent.lock().unwrap(), [json!(0), json!(6), json!(1)]);
 }
 
 #[test]

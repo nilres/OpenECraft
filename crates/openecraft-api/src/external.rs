@@ -165,7 +165,10 @@ impl Outbox {
 
     fn push(self: &Arc<Self>, ev: &crate::ProjectEvent) -> Result<(), String> {
         let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
-        q.upto = ev.steps.iter().map(|s| s.seq).fold(q.upto, u64::max);
+        // The last step, not the highest: the log numbers its steps anew when it is cleared.
+        if let Some(step) = ev.steps.last() {
+            q.upto = step.seq;
+        }
         q.events.push(ev.clone());
         q.bound();
         if !q.waiting {
