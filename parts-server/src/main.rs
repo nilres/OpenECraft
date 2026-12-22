@@ -205,7 +205,9 @@ async fn main() {
             importer,
             master_data: args.master_data.clone(),
             max_bytes: args.max_upload_gb << 30,
-            server: uploads::local_address(args.bind),
+            // shortcut: the importer checks the certificate like any client, so a self-signed one
+            // fails until clients pin certificates (#1468 PR 2).
+            server: if args.tls.is_some() { uploads::local_address(args.bind).replacen("http://", "https://", 1) } else { uploads::local_address(args.bind) },
         };
         log::info!("EDZ files of at most {} GB can be uploaded, imported by {}{}", args.max_upload_gb, config.importer.display(), config.master_data.as_ref().map_or(String::new(), |d| format!(" with the master data of {}", d.display())));
         match uploads::Uploads::new(config) {
@@ -224,16 +226,28 @@ async fn main() {
     }
     let store = state.store.clone();
     let listener = tokio::net::TcpListener::bind(args.bind).await.unwrap_or_else(|e| fail(format!("cannot listen on {}: {e}", args.bind)));
+    let tls = args.tls.as_ref().map(|source| openecraft_auth::tls::load(source).unwrap_or_else(|e| fail(e)));
+    let scheme = if tls.is_some() { "https" } else { "http" };
     match &args.base_path {
-        Some(base) => log::info!("listening on http://{} (also under {base})", args.bind),
-        None => log::info!("listening on http://{}", args.bind),
+        Some(base) => log::info!("listening on {scheme}://{} (also under {base})", args.bind),
+        None => log::info!("listening on {scheme}://{}", args.bind),
+    }
+    if let Some(c) = &tls {
+        log::info!("certificate {} (SHA-256 {})", openecraft_auth::tls::short_code(&c.fingerprint), c.fingerprint);
     }
     let shutdown = async {
         tokio::signal::ctrl_c().await.ok();
         log::info!("shutting down");
     };
     let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
-    if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(shutdown).await {
+    let served = match tls {
+        Some(c) => match openecraft_auth::tls::Listener::serve(listener, c.server) {
+            Ok(l) => axum::serve(l, app).with_graceful_shutdown(shutdown).await,
+            Err(e) => Err(e),
+        },
+        None => axum::serve(listener, app).with_graceful_shutdown(shutdown).await,
+    };
+    if let Err(e) = served {
         fail(format!("server error: {e}"));
     }
     // A look for outside changes that is storing some finishes first; none starts any more. The

@@ -498,6 +498,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `rename_device` `old` / `new` (now `tag` / `new_tag`), `rename` of `set_potential`,
   `set_fluid_group` and `set_pct_loop` (now `new_name`), `replace_text` `text` / `with`
   (now `find` / `replace`).
+- Require encryption: requests over plain `http://` go only to this computer
+  (`localhost`, `127.0.0.1`, `::1`); every other server is reached over `https://`.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false` allows `http://` for tests and closed lab
+  networks ([project server](project-server.md)).
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`

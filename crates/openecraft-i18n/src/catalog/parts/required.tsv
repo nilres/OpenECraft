@@ -722,6 +722,7 @@ you	Sie	vous	usted
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados
 {} is larger than {} GB	{} ist größer als {} GB	{} dépasse {} Go	{} supera los {} GB
+{} is not encrypted: use its https:// address. While Require encryption is on (Advanced), plain http:// only goes to this computer.	{} ist nicht verschlüsselt: Verwenden Sie seine https://-Adresse. Solange Verschlüsselung erzwingen eingeschaltet ist (Erweitert), geht einfaches http:// nur an diesen Computer.	{} n'est pas chiffré : utilisez son adresse https://. Tant que Exiger le chiffrement est activé (Avancé), le http:// simple ne va qu'à cet ordinateur.	{} no está cifrado: use su dirección https://. Mientras Exigir cifrado esté activado (Avanzado), el http:// sin cifrar solo va a este equipo.
 {} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
 {} of {} parts files	{} von {} Artikeldateien	{} fichiers d'articles sur {}	{} de {} archivos de artículos
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
