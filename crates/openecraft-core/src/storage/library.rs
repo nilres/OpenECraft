@@ -2,14 +2,20 @@
 //! one item (a part, a symbol, a title block, a plot frame, a macro, a report scheme, a
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer, the form of a report kind, a rule set, the plot style
-//! table, the dictionary, a labeling scheme, a page type, a report definition, a check scheme, a view definition, a revision style) in a minimal envelope (format version, ID, kind, standard, key,
+//! table, the dictionary, a labeling scheme, a page type, a report definition, a check scheme, a view definition, a revision style, an
+//! import scheme, an export profile, a numbering scheme of the revision index, a segment definition) in a minimal envelope (format version, ID, kind, standard, key,
 //! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
 //! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
 //! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`); a
 //! report definition and a view definition are keyed by their names; a check scheme, keyed by its
 //! name, is taken out of the check settings of the index (`check_settings/schemes`), its file
 //! has the ID the scheme holds (#1126); a revision style, keyed by its name, out of the
-//! revision marking of the index (`revision_marking/styles`). The
+//! revision marking of the index (`revision_marking/styles`); an import scheme and an export profile,
+//! keyed by their names, out of the integration of the index (`integration/import_schemes`,
+//! `integration/export_profiles`, plan 3.22 follow-ups PR 2); a numbering
+//! scheme of the revision index, keyed by its name, out of the revision marking of the index
+//! (`revision_marking/index_schemes`); a segment definition, keyed by its key, out of the
+//! pre-planning (`data/preplanning.json`, `definitions`, roadmap 2.28). The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -39,7 +45,7 @@
 use crate::model::Project;
 use crate::storage::canonical::Node;
 use crate::storage::{canonical, edit_index, Filed, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use serde_json::Value;
@@ -55,8 +61,9 @@ pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
-/// definitions are files; none before. Layouts 15 to 17 kept 2: no version wrote its view definitions
-/// or its revision styles into a record of a folder. Reading takes a record item
+/// definitions are files; none before. Layouts 15 to 24 kept 2: no version wrote its view definitions,
+/// its revision styles, its import schemes, its export profiles, its numbering schemes of the revision index or its
+/// segment definitions into a record of a folder. Reading takes a record item
 /// that differs from the file of its key for a conflict only beside an index of the version the kind is
 /// in files from ([`filed_from`]): beside an older one the record is that of an upgrade save that
 /// stopped after the library files, and the files win.
@@ -118,7 +125,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 22] = [
+const KINDS: [Kind; 26] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -141,6 +148,10 @@ const KINDS: [Kind; 22] = [
     Kind { name: "check_scheme", source: Source::Whole { file: INDEX, field: "check_settings/schemes", key: "name" }, read: Some(read::<crate::model::checks::CheckScheme> as Read), traced: false },
     Kind { name: "view_definition", source: Source::Whole { file: FORMS, field: "view_defs", key: "name" }, read: Some(read::<crate::model::forms::ViewDef> as Read), traced: false },
     Kind { name: "revision_style", source: Source::Whole { file: INDEX, field: "revision_marking/styles", key: "name" }, read: Some(read::<crate::model::revision_style::RevisionStyle> as Read), traced: false },
+    Kind { name: "import_scheme", source: Source::Whole { file: INDEX, field: "integration/import_schemes", key: "name" }, read: Some(read::<crate::model::integration::ImportScheme> as Read), traced: false },
+    Kind { name: "export_profile", source: Source::Whole { file: INDEX, field: "integration/export_profiles", key: "name" }, read: Some(read::<crate::model::integration::ExportProfile> as Read), traced: false },
+    Kind { name: "revision_index_scheme", source: Source::Whole { file: INDEX, field: "revision_marking/index_schemes", key: "name" }, read: Some(read::<crate::model::revision_index::IndexScheme> as Read), traced: false },
+    Kind { name: "segment_definition", source: Source::Whole { file: "data/preplanning.json", field: "definitions", key: "key" }, read: Some(read::<crate::model::preplanning::SegmentDefinition> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -152,6 +163,9 @@ const LAYOUT_10_KINDS: usize = 16;
 /// The kinds of a folder of layout 12: the labeling schemes of layout 11, then the page types.
 #[cfg(test)]
 const LAYOUT_12_KINDS: usize = 18;
+/// The kinds of a folder of layout 19, before the import schemes and export profiles of layout 20.
+#[cfg(test)]
+const LAYOUT_19_KINDS: usize = 22;
 
 /// The IDs of the items by kind and key.
 type Ids = BTreeMap<String, BTreeMap<String, String>>;
@@ -209,9 +223,10 @@ pub fn part_dir() -> String {
     item_dir(&KINDS[0])
 }
 
-/// The part the library file of a part holds (`content`); none when it holds none.
-pub fn read_part(content: &[u8]) -> Option<openecraft_parts::Part> {
-    serde_json::from_slice::<Envelope<openecraft_parts::Part>>(content).ok().filter(|e| e.kind == KINDS[0].name).map(|e| e.item)
+/// The parts the library file of a part holds (`content`), its variants after it, each whole
+/// ([`openecraft_parts::variant::PartRecord`]); none when it holds none.
+pub fn read_parts(content: &[u8]) -> Option<Vec<openecraft_parts::Part>> {
+    openecraft_parts::variant::read_parts(content)
 }
 
 /// Whether `rel` may be the library file of a part as a folder before layout 9 named it
@@ -675,6 +690,10 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         for (path, content) in library.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
             let invalid = |why: String| tr_fmt!("Not a valid project file: {}", format!("{path}: {why}"));
             let envelope: Envelope = serde_json::from_slice(content).map_err(|e| invalid(e.to_string()))?;
+            // A project keeps each part it uses in a file of its own: the variants beside a part would be lost.
+            if kind.name == KINDS[0].name && envelope.format == openecraft_parts::variant::FILE_FORMAT {
+                return Err(invalid(tr("a part file with variants belongs in a parts folder, not in a project").into()));
+            }
             if envelope.format > VERSION {
                 return Err(invalid(format!("format {}", envelope.format)));
             }
@@ -1102,6 +1121,10 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "check_scheme" => out.check_settings.schemes = from.check_settings.schemes.clone(),
         "view_definition" => out.forms.view_defs = from.forms.view_defs.clone(),
         "revision_style" => out.revision_marking.styles = from.revision_marking.styles.clone(),
+        "import_scheme" => out.integration.import_schemes = from.integration.import_schemes.clone(),
+        "export_profile" => out.integration.export_profiles = from.integration.export_profiles.clone(),
+        "revision_index_scheme" => out.revision_marking.index_schemes = from.revision_marking.index_schemes.clone(),
+        "segment_definition" => out.preplanning.definitions = from.preplanning.definitions.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;
@@ -1126,6 +1149,28 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
         files.insert(format!("{dir}{}.json", stem_of_path(&path)), content);
     }
     files
+}
+
+/// The shipped symbol file of `symbol` (roadmap 3.32, prepared by `symlib::shipped_symbol`): the file a project
+/// folder writes for it, in the standard `standard` with the ID of a shipped symbol of it (that of a project file
+/// for `iec` and `general`, unless the other of the two draws the key too). The path below the shipped library folder
+/// (`iec/symbol/<stem>.json`) and the bytes.
+pub fn shipped_symbol_file(symbol: &crate::model::symlib::UserSymbol, standard: &str) -> Result<(String, Vec<u8>), String> {
+    if !(standard.starts_with(|c: char| c.is_ascii_lowercase()) && standard.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')) {
+        return Err(tr_fmt!("{} is no name of a standard: lowercase letters, digits and _", standard));
+    }
+    let mut alone = Project::default();
+    alone.symbols.push(symbol.clone());
+    let files = files(&alone)?;
+    let kind = KINDS.iter().find(|k| k.name == "symbol").expect("symbol kind");
+    let dir = item_dir(kind);
+    let (path, bytes) = files.iter().find(|(path, _)| path.starts_with(&dir)).ok_or_else(|| tr_fmt!("No symbol {} in the project", symbol.key))?;
+    let mut envelope: Envelope = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
+    if !crate::model::symlib::shipped_file_has_project_id(standard, &symbol.key) {
+        envelope.id = Project::derived_standard_library_id(standard, kind.name, &symbol.key);
+    }
+    envelope.standard = standard.to_string();
+    Ok((format!("{standard}/{}/{}", kind.name, &path[dir.len()..]), canonical(&envelope)?))
 }
 
 /// The files of the project as a folder of layout 9 held them: the forms of the report kinds, the
@@ -1156,6 +1201,19 @@ pub(crate) fn layout_12_files(prj: &Project) -> Files {
     extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed).unwrap();
     let index = crate::storage::index_with_library(&files[INDEX], 1, filed).unwrap().unwrap();
     files.insert(INDEX.into(), index);
+    files
+}
+
+/// The files of the project as a folder of layout 19 held them: the import schemes and export
+/// profiles in the integration of the index, without IDs.
+#[cfg(test)]
+pub(crate) fn layout_19_files(prj: &Project) -> Files {
+    let mut files = crate::storage::split(prj).unwrap();
+    let mut filed = Filed::new();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_19_KINDS], |_| true, &mut filed).unwrap();
+    if let Some(index) = crate::storage::index_with_library(&files[INDEX], INDEX_LIBRARY, filed).unwrap() {
+        files.insert(INDEX.into(), index);
+    }
     files
 }
 

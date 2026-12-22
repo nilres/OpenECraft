@@ -104,9 +104,10 @@ pub(super) fn number(prj: &Project, tag: &str, key: &str) -> Option<f64> {
 }
 
 /// The part of a device with a function of this kind, otherwise its first part.
-fn part_of<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<&'a Part> {
-    let parts = device_parts(prj, tag);
-    parts.iter().find(|p| p.functions.iter().any(|f| f.kind == kind)).or(parts.first()).copied()
+fn part_of<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<std::borrow::Cow<'a, Part>> {
+    let mut parts = device_parts(prj, tag);
+    let i = parts.iter().position(|p| p.functions.iter().any(|f| f.kind == kind)).unwrap_or(0);
+    (i < parts.len()).then(|| parts.swap_remove(i))
 }
 
 /// Power without data: what a device of the kind typically takes.
@@ -140,6 +141,7 @@ fn small_power(p: &Part, u: f64) -> Option<f64> {
 /// data given as a current.
 pub(super) fn of_load(prj: &Project, tag: &str, kind: FnKind, u: f64, three_phase: bool) -> Rating {
     let part = part_of(prj, tag, kind);
+    let part = part.as_deref();
     let voltage = match kind {
         FnKind::Coil | FnKind::Valve | FnKind::Brake => number(prj, tag, "device.coil_voltage"),
         _ => None,
@@ -201,6 +203,7 @@ fn two_voltages(text: &str) -> (Option<f64>, Option<f64>) {
 
 pub(super) fn converter(prj: &Project, tag: &str) -> ConverterData {
     let part = part_of(prj, tag, FnKind::PowerSupply);
+    let part = part.as_deref();
     let (input, output) = part.map(|p| two_voltages(&p.voltage)).unwrap_or((None, None));
     let efficiency = part.and_then(|p| p.tech_value("Efficiency")).and_then(|v| value_with_unit(v, "%")).map(|v| f64::from(v) / 100.0).filter(|e| (0.1..=1.0).contains(e)).unwrap_or(0.9);
     ConverterData { input, output, current: part.and_then(|p| parse_current(&p.current)).map(f64::from), efficiency }
@@ -215,6 +218,7 @@ pub(super) struct TransformerData {
 
 pub(super) fn transformer(prj: &Project, tag: &str) -> TransformerData {
     let part = part_of(prj, tag, FnKind::Transformer);
+    let part = part.as_deref();
     let text = part.map(|p| if p.voltage.contains('/') { p.voltage.as_str() } else { p.description.as_str() }).unwrap_or("");
     let (primary, secondary) = match two_voltages(text) {
         (Some(a), Some(b)) => (Some(a), Some(b)),

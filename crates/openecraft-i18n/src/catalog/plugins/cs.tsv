@@ -164,7 +164,6 @@ Check the entire project whatever the scope says	Zkontrolovat celý projekt bez 
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Zkontroluje rozvržení rozváděče: kolize, odstupy (montážní, větrací, EMC), servisní prostor, výšky nad podlahou, třídy kolizí, teploty a vyrobitelnost
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Zkontroluje projekt (chyby, upozornění, tipy) nebo jeho část: stránky, uzel struktury, zařízení nebo objekty
 Checks the project and explains its errors and warnings	Zkontroluje projekt a vysvětlí jeho chyby a varování
-Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Volí, jak se změny od revize označují na stránkách a v exportech: styl revize podle názvu (prázdné: vestavěný styl) a revizi, od které se označují (prázdné: poslední uvolněná). Bez parametrů jen oznámí nastavení
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Volí zakončení konců vodičů: odizolované, s dutinkou nebo lisovaným okem; v připojovacím bodě, ve všech připojovacích bodech zařízení nebo jen pro jeden vodič
 Chosen value	Zvolená hodnota
 Class name	Název třídy
@@ -542,10 +541,8 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid form: {}	Neplatný formulář: {}
-Invalid item number: {}	Neplatné číslo položky: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
-Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
 Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 Invalid view definition: {}	Neplatná definice pohledu: {}
@@ -569,7 +566,7 @@ Key figures of the project and a list of its device tags	Klíčové ukazatele pr
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
 Key of a project symbol (list_symbols)	Klíč symbolu projektu (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	Klíč vestavěného typu, jehož stránky ho mohou převzít (list_page_types)
-Key of the item: its name; project for the plot style table	Klíč položky: její název; project pro tabulku stylů tisku
+Key of the item: its name; project for the plot style table; the key of a symbol	Klíč položky: její název; project pro tabulku stylů tisku; klíč symbolu
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Klíč vedeného prvku: označení kabelu, hose:od|do trubky, od|do vodiče
 Key of the type	Klíč typu
 Key of the type (list_page_types)	Klíč typu (list_page_types)
@@ -580,7 +577,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Seznam sítí KiCad desky (obsah souboru .net)
 KiCad symbol library: the content of a .kicad_sym	Knihovna symbolů KiCad (obsah souboru .kicad_sym)
 Kind of furniture: desk, shelf, partition or machine	Druh nábytku: desk, shelf, partition nebo machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Druh položky knihovny, kterou může norma obsahovat: plot_frame, macro, page_template nebo plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	Druh položky knihovny, kterou může norma obsahovat: plot_frame, macro, page_template, plot_style_table nebo symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Druh položky knihovny, jak jej uvádí list_numbering_schemes, např. symbol, function_definition, part, plot_frame (čísla maker souboru knihovny maker: list_macros)
 Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
@@ -1055,6 +1052,7 @@ Plugin id '{}' is not snake_case	ID pluginu '{}' není snake_case
 Plugin {} is loaded twice	Plugin {} je načten dvakrát
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} vyžaduje novější OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: příkaz {} nepotřebuje projekt, ale může ho změnit; bez projektu může běžet jen příkaz s účinkem read
+Plugin {}: command {} needs the right {}, which does not exist	Plugin {}: příkaz {} vyžaduje právo {}, které neexistuje
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je neplatný nebo již použitý
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
@@ -1224,7 +1222,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	Druhý port jako stanice:port
 Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
-Segment {} already exists	Segment {} již existuje
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou
 Selective up to this short-circuit current in kA (0: not given)	Selektivní až do tohoto zkratového proudu v kA (0: neuvedeno)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku
@@ -1404,7 +1401,6 @@ Terminal designation to put it before; without it: at the end	Označení svorky,
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Označení svorky, nebo klíč svorky na patře nastaveném na symbolu (3@2)
 Terminal designations in strip order, separated by commas	Označení svorek v pořadí svorkovnice, oddělená čárkami
 Terminal order, levels, jumpers, spare terminals and accessories	Pořadí svorek, patra, propojky, rezervní svorky a příslušenství
-Text height in mm	Výška textu v mm
 Text height in mm (0: fitted to the page)	Výška textu v mm (0: přizpůsobená stránce)
 Text height in mm (default 3.5)	Výška textu v mm (výchozí 3.5)
 Text in id, name or order number	Text v ID, názvu nebo objednacím čísle
@@ -1433,7 +1429,7 @@ The counters this computer kept for the project, by client number	Čítače, kte
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1565,7 +1561,6 @@ Unknown insulation: {}	Neznámá izolace: {}
 Unknown jump style: {}	Neznámý styl přeskoku: {}
 Unknown jumper kind: {}	Neznámý druh propojky: {}
 Unknown jumping wire: {}	Neznámý přeskakující vodič: {}
-Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (one of {})	Neznámý druh položky knihovny: {} (jeden z {})
 Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}

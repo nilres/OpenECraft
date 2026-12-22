@@ -51,7 +51,7 @@ fn shared_graphics_render_each_cable_context_and_update_after_inventory_edits() 
     for (id,tag,value) in [(20,"-W1","First cable"),(30,"-W2","Second cable")] {
         prj.cables.push(Cable {id,tag:tag.into(),cable_type:value.into(),..Default::default()});
         prj.pages[0].symbols.push(SymbolInst {id:id+1,sym:"user:cable_context".into(),pos:p(id as f32,20.),tag:"Caption".into(),
-            values:std::collections::BTreeMap::from([("function.cable".into(),tag.into())]),..Default::default()});
+            values:std::collections::BTreeMap::from([("function.cable".into(),tag.into())]).into(),..Default::default()});
     }
     let before=openecraft_core::svg::page_svg_with(&prj, &openecraft_core::analysis::Analysis::build(&prj), 0);assert!(before.contains("First cable") && before.contains("Second cable"));
     prj.cables[0].cable_type="Edited cable".into();

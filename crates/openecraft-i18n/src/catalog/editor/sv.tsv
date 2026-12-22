@@ -301,7 +301,6 @@ At the origin	I origo
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Vid matningspunkten: Ik3 max {} kA, Ik1 min {} kA
 At the top level	På översta nivån
 Attach an enclosure here	Bygg ihop en kapsling här
-Author	Författare
 Auto-connect	Autoanslut
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Autoanslut hittade ingen fri anslutningspunkt mitt emot dess armar: rita de saknade ledarna till det, eller placera det i linje med fria anslutningspunkter
 Auto-connect selection	Autoanslut markering
@@ -429,7 +428,6 @@ Changes the page order; the name stays	Ändrar sidordningen; namnet består
 Changes the tag of all functions of this device	Ändrar beteckningen för alla funktioner i den här apparaten
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chatta med en valfri AI-modell som läser projektet och ändrar det med ditt godkännande
 Chats	Chattar
-Check	Kontroll
 Check ({} errors)	Kontroll ({} fel)
 Check again	Kontrollera igen
 Check all	Markera alla
@@ -468,6 +466,7 @@ Choose file…	Välj fil…
 Choose image…	Välj bild…
 Choose pages	Välj sidor
 Choose the building.	Välj byggnaden.
+Choose the symbol to draw instead	Välj symbolen som ritas i stället
 Chooses the pages whose structure starts with this	Väljer de sidor vars struktur börjar med det här
 Circle	Cirkel
 Circuits of a generic manifold	Kretsar för en generisk fördelare
@@ -612,7 +611,6 @@ Connectors	Kontaktdon
 Connects free connection points of the selected symbols with facing ones	Ansluter lediga anslutningspunkter för de markerade symbolerna med motstående
 Connects to the project server and shows its projects, without the project of the last session	Ansluter till projektservern och visar dess projekt, utan projektet från senaste sessionen
 Consecutive addresses from the start byte, in schematic order	Löpande adresser från startbyten, i schemaordning
-Contact image	Kontaktavbildning
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
 Contacts with connection points	Kontakter med anslutningspunkter
@@ -784,7 +782,6 @@ Deselect	Avmarkera
 Designation side	Beteckningens sida
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
-Device box	Apparatbox
 Device description (GSDML, ESI)	Enhetsbeskrivning (GSDML, ESI)
 Device descriptions	Enhetsbeskrivningar
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Enhetsbeskrivningar för PROFINET-enheter (GSDML) och EtherCAT-enheter (ESI)
@@ -1012,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Utbyte 
 Explain the selected items and how they are connected.	Förklara de markerade objekten och hur de är anslutna.
 Explain this message of the project check and how to fix it: {}	Förklara det här meddelandet från projektkontrollen och hur det åtgärdas: {}
 Explain this message of the project check on page {} and how to fix it: {}	Förklara det här meddelandet från projektkontrollen på sida {} och hur det åtgärdas: {}
-Export	Export
 Export AutomationML…	Exportera AutomationML…
 Export CSV	Exportera CSV
 Export CSV…	Exportera CSV…
@@ -1159,7 +1155,6 @@ Further project settings	Övriga projektinställningar
 Gap	Mellanrum
 Gap between devices	Avstånd mellan apparater
 Gather windows	Samla fönstren
-Generate	Generera
 Generate all	Generera alla
 Generate pages	Generera sidor
 Generate pages from page macros by options and rules	Generera sidor från sidmakron utifrån alternativ och regler
@@ -1432,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	KiCad-kretsko
 KiCad import failed: {}	KiCad-importen misslyckades: {}
 KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
-Label	Etikett
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
 Labeling scheme	Märkningsschema
@@ -1536,7 +1530,6 @@ Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
 Looking for updates…	Söker efter uppdateringar…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
-Loop	Slinga
 Lower edge	Nederkant
 Lowered	Neddragen
 Lowest fault current	Lägsta felström
@@ -1595,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Åtgärder mot fel me
 Median illuminance outside	Median av belysningsstyrkan utomhus
 Merge a symbol library file	Sammanfoga en symbolbiblioteksfil
 Merged with the parts already known: {}	Sammanfogade med redan kända artiklar: {}
-Message	Meddelande
-Messages	Meddelanden
 Messages ({})	Meddelanden ({})
 Messages of this session	Meddelanden från denna session
 Middle	Mitten
@@ -1870,7 +1861,6 @@ Number within the section if the target is in the same section	Nummer inom avsni
 Numbering	Numrering
 Numbers removed from {} wires	Nummer borttagna från {} ledningar
 Numeric	Tal
-Object	Objekt
 Observer	Observatör
 Of the outer diameter, as laid fixed	Av ytterdiametern, fast förlagd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av ytterdiametern; rör böjs med böjar på en och en halv diameter
@@ -1967,7 +1957,7 @@ Opens	Öppnas
 Opens its properties (in the 3D view: turns the view to it)	Öppnar dess egenskaper (i 3D-vyn: vrider vyn mot den)
 Opens the downloaded disk image: drag OpenECraft into Applications	Öppnar den hämtade skivavbilden: dra OpenECraft till Program
 Opens the page of the release	Öppnar versionens sida
-Opens the pages for printing in the browser with its print dialog	Öppnar sidorna för utskrift i webbläsaren med dess utskriftsdialog
+Opens the print dialog of the system with the pages; in the browser, the browser's	Öppnar systemets utskriftsdialog med sidorna; i webbläsaren webbläsarens
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öppnar projektfilen från ett annat program, till exempel Elektroplanung (.epr), som ett nytt projekt
 Open…	Öppna…
 Operate	Manövrera
@@ -1992,7 +1982,6 @@ Outer walls	Ytterväggar
 Outgoing point	Utgående punkt
 Outlets	Uttag
 Outlets, switches, heating	Uttag, brytare, värme
-Outline	Kontur
 Outlines	Konturer
 Output bytes	Utgångsbyte
 Output failed: {}	Utmatningen misslyckades: {}
@@ -2207,7 +2196,6 @@ Print all pages…	Skriv ut alla sidor…
 Print current page…	Skriv ut aktuell sida…
 Printed	Utskriven
 Printing and export	Utskrift och export
-Printing failed: {}	Utskriften misslyckades: {}
 Priority	Prioritet
 Production	Tillverkning
 Production wire list and bill of materials	Tillverkningsledningslista och stycklista
@@ -2308,7 +2296,6 @@ Region	Område
 Rejected and closed ones too	Även avvisade och stängda
 Relative column width	Relativ kolumnbredd
 Relative to the project folder where the file lies in it or beside it	Relativ till projektmappen när filen ligger i den eller bredvid den
-Release	Frisläpp
 Release all	Frigör alla
 Release page	Versionens sida
 Release route	Frigör dragning
@@ -3743,6 +3730,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} av {} ledningar
 {} of {} wires assigned to cores of {}	{} av {} ledningar tilldelade ledare i {}
 {} of {} wires numbered	{} av {} ledningar numrerade
+{} on generated pages were left as they are	{} på genererade sidor lämnades oförändrade
 {} on released pages were left as they are	{} på frisläppta sidor lämnades oförändrade
 {} on {}	{} på {}
 {} options switched	{} alternativ växlade
