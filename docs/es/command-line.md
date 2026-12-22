@@ -472,7 +472,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivo de mapa, las claves de ID de un archivo de grupo, el sobre de un elemento de
   biblioteca) alrededor del registro, aprendido del proyecto de demostración y de cada
   proyecto de ejemplo; un editor comprueba y completa un archivo con él. El conjunto de
-  habilidades para agentes los guarda en `skill/schemas/`.
+  habilidades para agentes los guarda en `skill/schemas/`. Los valores de las filas de
+  propiedades los describen las definiciones de propiedades integradas: cada una por su ID
+  con su clave, tipo, opciones y unidad. `--project` en lugar de `--path` escribe los
+  esquemas de un proyecto, también con sus propias definiciones de propiedades, en su
+  `.cache/schemas/`, y un `.vscode/settings.json` que da a cada archivo su esquema si la
+  carpeta no tiene uno.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -480,6 +485,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli find_device --path plant --tag -K1
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
+  openecraft-cli file_schemas --project plant
   ```
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido
