@@ -538,7 +538,7 @@ impl Draw for EguiDraw<'_> {
 /// the baseline, and stretched along it by `wide` (the width factor of the letters),
 /// applied before the shape's rotation.
 fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32) -> Mesh {
-    let tex = painter.fonts(|f| f.font_image_size());
+    let tex = painter.fonts(|f| f.font_image_resolution());
     let options = painter.ctx().tessellation_options(|o| *o);
     let local = TextShape::new(Pos2::ZERO, shape.galley.clone(), shape.fallback_color).with_underline(shape.underline);
     let mut mesh = Mesh::default();
