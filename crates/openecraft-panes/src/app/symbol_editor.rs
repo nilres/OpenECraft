@@ -1077,6 +1077,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
                     }
                     ui.end_row();
                 }
+                Prim::When { .. } => {}
                 }
             });
             match prim {
