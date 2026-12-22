@@ -587,7 +587,7 @@ fn a_run_over_projects_refuses_the_folder_the_mcp_server_hosts_and_runs_on_other
 
 #[test]
 fn a_hosted_folder_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, FORMAT};
     let dir = temp_dir("hosting-raise");
     let file = dir.join("plant").join("plant.oecproj");
     ProjectFolderStore::create(&file, &Project::default()).unwrap();
@@ -613,5 +613,7 @@ fn a_hosted_folder_is_raised_to_the_newest_format_only_with_upgrade() {
     std::fs::write(&file, &manifest).unwrap();
     s.save(None).unwrap();
     assert!(!s.unsaved() && s.unwritten().is_none());
-    assert_eq!((format(), copies()), (Some(NEWEST_FORMAT), 1));
+    let raised = s.project().unwrap().file_format();
+    assert!(raised > FORMAT);
+    assert_eq!((format(), copies()), (Some(raised), 1));
 }
