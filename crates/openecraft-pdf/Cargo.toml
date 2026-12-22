@@ -9,7 +9,7 @@ license = "MIT OR Apache-2.0"
 openecraft-core = { path = "../openecraft-core" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-fonts = { path = "../openecraft-fonts" }
-miniz_oxide = "0.8"
+miniz_oxide = "0.9"
 png = "0.18"
 epaint_default_fonts = "0.38"
 
