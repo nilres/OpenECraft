@@ -350,6 +350,7 @@ Compressed air	Stlačený vzduch
 Compressed air supply	Přívod stlačeného vzduchu
 Compressor	Kompresor
 Condition '{}' needs OPTION=value	Podmínka '{}' vyžaduje OPTION=hodnota
+Condition {}: {}	Podmínka {}: {}
 Conductor class	Třída vodiče
 Conductors selected for current-carrying capacity and voltage drop	Vodiče zvoleny podle proudové zatížitelnosti a úbytku napětí
 Conduit	Elektroinstalační trubka
@@ -2244,6 +2245,8 @@ The function shown by {} is not in the project	Funkce zobrazená symbolem {} nen
 The glare from the windows at the seat with the most: DGP {}, {}	Oslnění od oken na místě s nejvyšší hodnotou: DGP {}, {}
 The illuminance outside is above 0	Venkovní osvětlenost je nad 0
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
+The input {} has no value	Vstup {} nemá hodnotu
+The input {} is there twice	Vstup {} existuje dvakrát
 The inputs of a view need names of their own	Vstupy pohledu potřebují vlastní názvy
 The item is no frame in an opening of a side wall	Prvek není rámeček v otvoru boční stěny
 The key {} is no ID of the form client.counter	Klíč {} není ID ve tvaru client.counter
@@ -2323,6 +2326,7 @@ The separator of join stays its first argument	Oddělovač funkce join zůstáv�
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
+The symbol has no inputs	Symbol nemá vstupy
 The symbol has no name.	Symbol nemá název.
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
@@ -2749,7 +2753,9 @@ yellow	žlutá
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} není ID: ID je celé číslo z klienta a čítače
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
+{} is no input of the symbol	{} není vstup symbolu
 {} is no luminaire for the ceiling	{} není stropní svítidlo
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} není název vstupu: malá písmena, číslice a _, ne slovo jazyka formátů
 {} is no valid library item of the kind {}: it was not applied	{} není platná položka knihovny druhu {}: nebyla použita
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
@@ -2806,6 +2812,7 @@ yellow	žlutá
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
 {} takes a colour written #rrggbb, not {}	{} přijímá barvu zapsanou jako #rrggbb, ne {}
+{} takes a number	{} přijímá číslo
 {} takes a number from {} to {}	{} přijímá číslo od {} do {}
 {} takes a whole number from {} to {}	{} přijímá celé číslo od {} do {}
 {} takes {} values	Počet hodnot, které přijímá {}: {}

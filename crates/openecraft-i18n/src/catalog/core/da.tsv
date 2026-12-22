@@ -350,6 +350,7 @@ Compressed air	Trykluft
 Compressed air supply	Trykluftforsyning
 Compressor	Kompressor
 Condition '{}' needs OPTION=value	Betingelsen '{}' kræver OPTION=værdi
+Condition {}: {}	Betingelse {}: {}
 Conductor class	Lederklasse
 Conductors selected for current-carrying capacity and voltage drop	Ledere valgt efter strømværdi og spændingsfald
 Conduit	Installationsrør
@@ -2244,6 +2245,8 @@ The function shown by {} is not in the project	Funktionen vist af {} er ikke i p
 The glare from the windows at the seat with the most: DGP {}, {}	Blændingen fra vinduerne på pladsen med den kraftigste: DGP {}, {}
 The illuminance outside is above 0	Belysningsstyrken udenfor er over 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
+The input {} has no value	Indgangen {} har ingen værdi
+The input {} is there twice	Indgangen {} findes to gange
 The inputs of a view need names of their own	En visnings input skal have hver sit navn
 The item is no frame in an opening of a side wall	Elementet er ingen ramme i en åbning i en sidevæg
 The key {} is no ID of the form client.counter	Nøglen {} er intet ID af formen client.counter
@@ -2323,6 +2326,7 @@ The separator of join stays its first argument	Separatoren for join forbliver de
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
+The symbol has no inputs	Symbolet har ingen indgange
 The symbol has no name.	Symbolet har intet navn.
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
@@ -2748,7 +2752,9 @@ yellow	gul
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
+{} is no input of the symbol	{} er ikke en indgang i symbolet
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} er ikke et navn på en indgang: små bogstaver, cifre og _, ikke et ord i formatsproget
 {} is no valid library item of the kind {}: it was not applied	{} er ikke et gyldigt bibliotekselement af typen {}: det blev ikke anvendt
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
@@ -2805,6 +2811,7 @@ yellow	gul
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
 {} takes a colour written #rrggbb, not {}	{} tager en farve skrevet #rrggbb, ikke {}
+{} takes a number	{} tager et tal
 {} takes a number from {} to {}	{} tager et tal fra {} til {}
 {} takes a whole number from {} to {}	{} tager et heltal fra {} til {}
 {} takes {} values	{} tager {} værdier
