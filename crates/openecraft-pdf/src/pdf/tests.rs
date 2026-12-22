@@ -80,8 +80,9 @@ fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("a(b)\\"), "a\\(b\\)\\\\");
     assert_eq!(pdf_string("1.5 mm² – x"), "1.5 mm\\262 \\226 x");
     assert_eq!(pdf_string("Ω"), "?");
-    // Helvetica at 1.25 times the size, other WinAnsi letters as wide as a digit.
-    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 6.67).abs() < 0.01);
+    // Helvetica with capitals as high as the size (8 / 0.718 em), other WinAnsi letters as
+    // wide as a digit.
+    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 7.43).abs() < 0.01);
     assert!((openecraft_core::text::drawn_width("1.5 mm² – x", 8.0, false) - openecraft_core::text::drawn_width("1.5 mm0 0 x", 8.0, false)).abs() < 1e-4);
     // Text strings (bookmarks, title, file names): literals for ASCII, else UTF-16BE.
     assert_eq!(text_string("=A1/1 (Main)"), "(=A1/1 \\(Main\\))");
@@ -343,7 +344,7 @@ fn with_document(pdfa: bool) -> String {
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    openecraft_core::revision::add_checkpoint(&mut prj, "B", "", "", "").unwrap();
     export(&prj, Options { pdfa, layers: false, ..Default::default() })
 }
 
@@ -550,9 +551,9 @@ fn bold_texts_are_aligned_by_the_widths_of_the_bold_font() {
         let td = ops.iter().position(|o| *o == "Td").unwrap();
         ops[td - 2].parse::<f32>().unwrap() / K
     };
-    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2.5 mm.
-    assert!((start(true) - (100.0 - 5.14)).abs() < 0.01, "{}", start(true));
-    assert!((start(false) - (100.0 - 4.445)).abs() < 0.01, "{}", start(false));
+    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2 / 0.718 = 2.79 mm.
+    assert!((start(true) - (100.0 - 5.727)).abs() < 0.01, "{}", start(true));
+    assert!((start(false) - (100.0 - 4.952)).abs() < 0.01, "{}", start(false));
 }
 
 #[test]
@@ -575,9 +576,9 @@ fn linked_reports() -> Project {
     let mut prj = openecraft_core::sample::example("lamp_circuit").unwrap();
     let id = prj.new_id();
     prj.pages[1].symbols.push(SymbolInst { id, sym: "term".into(), pos: p(300.0, 200.0), tag: "-X1".into(), label: "1".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
-    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false }], ..Default::default() };
+    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false, ..Default::default() }], ..Default::default() };
     prj.devices.insert("-X1".into(), part("GEN.LMP-RD-24"));
-    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true }], ..Default::default() });
+    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true, ..Default::default() }], ..Default::default() });
     let mut list = prj.pages[2].clone();
     list.id = prj.new_id();
     list.kind = PageKind::Report(ReportKind::DeviceList.into());
@@ -638,7 +639,7 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     use openecraft_core::model::PartRef;
     let mut prj = linked_reports();
     // -P2, -S1 and -X1 share a part: one cell lists the three.
-    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false });
+    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false, ..Default::default() });
     let an = openecraft_analysis::checked_analysis(&prj);
     let pdf = plain(&document_pages(&prj, &an, &[1, 2]));
     let shown = pdf.split(" Tj").filter_map(|s| s.rsplit_once(" Td (")).find(|(_, t)| t.contains("-S1") && t.starts_with('-') && !t.starts_with("-S1")).expect("a cell with -S1 after another tag");
@@ -646,8 +647,8 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     let words: Vec<&str> = op.rsplit("BT ").next().unwrap().split(' ').collect();
     let (fs, x0): (f32, f32) = (words[words.len() - 4].parse().unwrap(), words[words.len() - 2].parse().unwrap());
     let prefix = &text[..text.find("-S1").unwrap()];
-    // Helvetica: the drawn width at 1.25 times the size.
-    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs / 1.25, false);
+    // Helvetica: the font size is the size over the height of its capitals.
+    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs * openecraft_core::text_height::HELVETICA_CAP, false);
     let at = an.index.devices["-S1"].mains[0].pos;
     assert!((link_x(&pdf, &prj, at) - expected).abs() < 0.1, "{} != {expected} for {text}", link_x(&pdf, &prj, at));
 }

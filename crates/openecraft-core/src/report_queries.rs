@@ -78,7 +78,6 @@ fn rest(prj: &Project) -> Project {
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
-    r.baselines.clear();
     r.workflow = Default::default();
     r.template = Default::default();
     r.page_templates.clear();
@@ -88,6 +87,7 @@ fn rest(prj: &Project) -> Project {
     r.subprojects = Default::default();
     r.import_sources.clear();
     r.check_settings = Default::default();
+    r.revision_marking = Default::default();
     r.next_id = 0;
     r
 }

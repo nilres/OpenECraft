@@ -1,0 +1,50 @@
+{
+  "id": "a375639da2f8c34a1a682d02ba0c069f",
+  "name": "PXC.2966171",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.2966171",
+  "item": {
+    "number": "PXC.2966171",
+    "type_number": "PLC-RSC- 24DC/21",
+    "order_number": "2966171",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Relay module PLC-RSC- 24DC/21, 1 CO, 24 V DC, with base and relay",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Relay",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "6 A",
+    "power": "",
+    "tech_data": "Contacts: 1 CO",
+    "certificates": "",
+    "datasheet": "",
+    "width": 6.2,
+    "height": 80,
+    "depth": 94,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

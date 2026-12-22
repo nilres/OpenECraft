@@ -566,6 +566,10 @@ pub enum ReportRoot {
     ConnectionPoint,
     /// The cores of the cables with both ends, as the cable connections list them.
     CableCore,
+    /// The terminal strips with their terminals, spares, jumpers and parts, as the terminal strip overview lists them.
+    TerminalStrip,
+    /// The elements of the terminal strips on the rail, as the terminal line-up lists them.
+    StripElement,
     /// The wires, cables and tubes routed in 3D, as the routing list lists them.
     Route,
     /// The bundles of the 3D routing, as the bundle list lists them.
@@ -574,6 +578,16 @@ pub enum ReportRoot {
     FieldCable,
     /// The bonding conductors, then the bonding points, as the equipotential bonding lists them.
     Bonding,
+    /// The numbering units of the connections (`wirenum::units`), each by its first wire
+    /// ([`crate::properties::Object::Wire`]): what the Connections pane lists. Views only, so not in
+    /// [`ReportRoot::ALL`].
+    WireUnit,
+    /// The messages of the project check, each by the key of its finding
+    /// ([`crate::properties::Object::Issue`]): what the Messages pane lists. Views only.
+    Issue,
+    /// The comments of the review that are not deleted, each by its id
+    /// ([`crate::properties::Object::Comment`]): what the Review pane lists. Views only.
+    Comment,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -583,7 +597,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding, ReportRoot::TerminalStrip, ReportRoot::StripElement];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -604,10 +618,15 @@ impl ReportRoot {
             ReportRoot::PlugPin => tr("Plug pins"),
             ReportRoot::ConnectionPoint => tr("Connection points"),
             ReportRoot::CableCore => tr("Cores"),
+            ReportRoot::TerminalStrip => tr("Terminal strips"),
+            ReportRoot::StripElement => tr("Strip elements"),
             ReportRoot::Route => tr("Wires, cables and tubes"),
             ReportRoot::Bundle => tr("Bundles"),
             ReportRoot::FieldCable => tr("Field cables"),
             ReportRoot::Bonding => tr("Equipotential bonding"),
+            ReportRoot::WireUnit => tr("Numbering units"),
+            ReportRoot::Issue => tr("Messages"),
+            ReportRoot::Comment => tr("Comments"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -627,6 +646,11 @@ impl ReportRoot {
             | ReportRoot::Bundle
             | ReportRoot::FieldCable
             | ReportRoot::Bonding
+            | ReportRoot::TerminalStrip
+            | ReportRoot::StripElement
+            | ReportRoot::WireUnit
+            | ReportRoot::Issue
+            | ReportRoot::Comment
             | ReportRoot::Unknown(_) => return None,
         })
     }
@@ -650,6 +674,8 @@ impl ReportRoot {
             ReportRoot::PlugPin => Some(DerivedKind::PlugPin),
             ReportRoot::ConnectionPoint => Some(DerivedKind::ConnectionPoint),
             ReportRoot::CableCore => Some(DerivedKind::CableCore),
+            ReportRoot::TerminalStrip => Some(DerivedKind::TerminalStrip),
+            ReportRoot::StripElement => Some(DerivedKind::StripElement),
             ReportRoot::Route => Some(DerivedKind::Route),
             ReportRoot::Bundle => Some(DerivedKind::Bundle),
             ReportRoot::FieldCable => Some(DerivedKind::FieldCable),
@@ -761,6 +787,13 @@ pub enum LevelKey {
     Structure,
     /// The type designation of a device.
     Type,
+    /// The page tree of the structure management (`Structures::page_tree`), the groups in the
+    /// order their first page occurs.
+    PageTree,
+    /// The sections of the pages, nested; the pages outside any first.
+    Section,
+    /// The pages of the panel layout gathered by enclosure, at the place of the first one.
+    PanelLayout,
     /// The text of a format.
     Format(String),
 }

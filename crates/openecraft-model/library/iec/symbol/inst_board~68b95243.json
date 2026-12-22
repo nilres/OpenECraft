@@ -1,0 +1,65 @@
+{
+  "id": "2443b7e52a07396a9c3dc2e0d071c5fe",
+  "name": "Distribution board",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_board",
+  "item": {
+    "name": "Distribution board",
+    "key": "inst_board",
+    "library": "",
+    "letter": "A",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -2},
+            {"x": 4, "y": -2},
+            {"x": 4, "y": 2},
+            {"x": -4, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": 2},
+            {"x": 4, "y": -2},
+            {"x": 4, "y": 2}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation",
+    "function_kind": "Generic"
+  }
+}

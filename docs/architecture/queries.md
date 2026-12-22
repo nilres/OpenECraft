@@ -72,7 +72,7 @@ Navigators, filters, tree views and property overviews are one stored item, the 
 | --- | --- |
 | Root kind | The kind of object listed: pages, devices, functions, terminals, connections, parts and so on |
 | Filter | A format expression over the root object, or a reference to a `schemes/filters` item. The editor shows it as lines of criteria (property, operator, value, active, negated, language), joined by AND with an OR line starting an alternative ([E-23-052](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)); lines and expression are the same parsed tree |
-| Grouping | Ordered levels, each a built-in key (`structure`, nested by the identifiers of the structure, or `type`, the type designation), which runs no format, or a format that gives the group key, and a block format for the group node; a leaf format per object type ([E-23-063](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)). No levels is a list view |
+| Grouping | Ordered levels, each a built-in key (`structure`, nested by the identifiers of the structure, or `type`, the type designation, for devices; `page_tree`, `section` and `panel_layout` for pages), which runs no format, or a format that gives the group key, and a block format for the group node; a leaf format per object type ([E-23-063](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)). No levels is a list view |
 | Sort | Formats with direction, per level |
 | Columns | A format and a width each, in order; the property configuration scheme of the property overview is a view with columns only ([E-23-070](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)) |
 | Quick inputs | Named parameters of the filter that the pane shows as input boxes; several may be used at once ([E-23-130](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)) |
@@ -93,6 +93,23 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   nothing but the device's tag, its row and the parts (`is_local`: the shipped ones), evaluates the rows of those
   tags only; any other view evaluates all its rows once after a change, until formats record their reads
   ([plan 2.41](../roadmap/plans/2-41-views.md), PR 9).
+- **Drawing.** The Devices pane (`openecraft_panes::app::devices_pane`) asks for its view only when the project
+  (`Prj::generation`), the filter, the work area or the language changed, and only when it was drawn the frame
+  before; it flattens the tree into lines of one height (groups, devices, the places of an open device) and draws
+  only those on screen, so an idle frame evaluates no row and makes no title. The project server's page groups its
+  devices with the same view.
+- **Views of the analysis.** The root `wire_unit` lists the numbering units of the connections (`wirenum::units`),
+  each the object of its first wire (`wire:<id>`) with its number, connection points and net name read without the
+  interpreter (`wire.number`, `wire.points`, `wire.name`). The session builds such a view once per analysis
+  (`Analysis::id`), whatever else changed; the Connections pane draws the shipped view `connections`. The Cables
+  pane draws the view `cables` (root `cable`) and takes the cores of a cable open from the device index
+  (`Index::cable_cores`), not from the pages. The root `issue` lists the messages of the check (`Analysis::issues`),
+  each the object of its finding (`issue:<key>`, `Issue::finding_key`) with the page, object, check title and
+  category read without the interpreter; the session makes it again when the messages, the project or the language
+  changed, since a check run of a part replaces the messages of the same analysis. The root `comment` lists the
+  comments of the review (`comment:<id>`) and is made again after any change. The Messages pane draws the view
+  `messages` and keeps its switches (severity, accepted, page) and the column sorted by; the Review pane lists the
+  view `comments` and keeps its switches (all pages, done ones).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 

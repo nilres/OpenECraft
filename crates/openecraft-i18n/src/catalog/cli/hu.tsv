@@ -99,6 +99,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Megkeresi a projektalkatrészek Vault-elemeit (elemszám vagy Part Number tulajdonság alapján), és felsorolja a tételazonosító, a revízió és az életciklus-állapot változásait; apply esetén átveszi őket
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Megkeresi egy készülék fájljait és sorait: teljes azonosító, például =PLANT+CAB1-K1, vagy struktúra nélküli azonosító, például -K1, minden ilyen nevű készülékhez
 Folder id (default root)	Mappaazonosító (alapértelmezés: root)
+Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it	EPLAN szimbólumkönyvtár-exportok (.esl) mappája: innen kerülnek be azoknak a szimbólumoknak a definíciói, amelyeket a makrók csak megneveznek
 Folder the copies go into	A mappa, amelybe a másolatok kerülnek
 Folder with project files	Projektfájlokat tartalmazó mappa
 Folder with project files (instead of a database; default: the current folder)	Projektfájlokat tartalmazó mappa (adatbázis helyett; alapértelmezés: az aktuális mappa)
@@ -163,17 +164,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Az importáló neve (alapértelmezés: a kiterjesztés alapján)
 Name of the knowledge vault (default Vault)	A vault neve (alapértelmezés: Vault)
 Name of the pane	A panel neve
+Name of the project on the project server	A projekt neve a projektkiszolgálón
 Name of the scheme to choose; none = the letters of the symbols, unchecked	A választandó séma neve; none = a szimbólumok betűi, ellenőrzés nélkül
 Name of the template (default: its template name, otherwise the project name)	A sablon neve (alapértelmezett: a sablonneve, különben a projekt neve)
 Name of the workspace	Munkaterület neve
 Names of the workspaces, separated by commas (default: all)	A munkaterületek nevei vesszővel elválasztva (alapértelmezés: mind)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
 New file name (save as)	Új fájlnév (mentés másként)
-New part number	Új cikkszám
 No grant of {} found	Nem található hozzárendelés ehhez: {}
 No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})
 No profile named {}	Nincs ilyen nevű profil: {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Nincs projektkiszolgáló kiválasztva: adja meg a --project-server kapcsolóval vagy az OPENECRAFT_PROJECT_SERVER változóval
 No role {} defined	Nincs definiálva {} szerepkör
 No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
@@ -195,6 +197,7 @@ Open it with upgrade and save it, or convert it with convert_project	Nyissa meg 
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Megnyit egy projektfájlt vagy archívumot (régebbi fájlformátumút csak upgrade kapcsolóval ment)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Megnyit egy projektfájlt vagy archívumot a vaultból; a cél nélküli vault_upload ennek új verzióját adja be
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Megnyit egy projektet a projektkiszolgálóról (--project-server, OPENECRAFT_PROJECT_SERVER) a kiszolgáló által adott jogokkal; a módosítások nem kerülnek vissza, a save_project útvonallal másolatot ír
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Egy másik program, pl. az Elektroplanung (.epr) projektfájlját új projektként nyitja meg; nincs fájlja, amíg a save_project nem kap útvonalat
 Order: Number, Manufacturer, Description, Price or Modified	Sorrend: Number, Manufacturer, Description, Price vagy Modified
 Output file	Kimeneti fájl
@@ -303,16 +306,19 @@ Text to search for	Keresendő szöveg
 The catalog needs a name	A katalógushoz név szükséges
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Az alkatrészek az OpenECraft közös alkatrészei közé készülnek: mindegyiknek kell licenc
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
+The project server has no project {} for this user	A projektkiszolgálón nincs {} projekt ennek a felhasználónak
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	A tároló sekély, így a feltöltött objektumok nem azonosíthatók: előbb töltse le az előzményeit (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
 The table a pane of a plugin shows of the open project (the panes: plugins)	A táblázat, amelyet egy bővítmény panelje a megnyitott projektről mutat (a panelek: plugins)
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Ez a projekt abból az időből való, amikor a szövegméretek még nem a nagybetűk magasságai voltak (ISO 3098): szövegei kb. 11 %-kal nagyobban nyomtatódnak. Az upgrade_text_heights --mode scale megtartja a nyomtatott magasságukat, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lerövidíti az alkatrészszerver összes alkatrészének előzményeit, eltávolítja a már nem használt fájlokat, és tömöríti az adatbázist (csak rendszergazdák)
 Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}. A listát az openecraft-cli help parancs jeleníti meg.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples
@@ -320,6 +326,7 @@ Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oe
 Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
 Unknown pane: {}	Ismeretlen panel: {}
 Unknown plugin: {}	Ismeretlen bővítmény: {}
+Unknown role: {}	Ismeretlen szerepkör: {}
 Unknown structure template: {}	Ismeretlen struktúrasablon: {}
 Unknown template {}: give a built-in one ({}) or a project file	Ismeretlen sablon: {}; adjon meg egy beépítettet ({}) vagy egy projektfájlt
 Unknown {}: {} (possible: {})	Ismeretlen {}: {} (lehetséges: {})
@@ -362,6 +369,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user vagy group
 user, workstation or company	user, workstation vagy company
 wire {} on page {}	{} vezeték a(z) {}. oldalon
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} megosztott projekt: a parancssor nem küld módosításokat a projektkiszolgálónak, semmi sem változott. Módosítsa a szerkesztőben
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	A(z) {} archívum, és nem változik: mentse a projektet projektfájlként (save_project --path <file>.oec), vagy alakítsa át az archívumot (convert_project)
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} a régebbi {} fájlformátumú, és nem íródik: előbb alakítsa át {} formátumra a convert_project paranccsal (az eredeti mellette megmarad)

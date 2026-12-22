@@ -1,0 +1,50 @@
+{
+  "id": "6632ced59e408695689dd10f18ae53a3",
+  "name": "HAG.HXA011H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HXA011H",
+  "item": {
+    "number": "HAG.HXA011H",
+    "type_number": "HXA011H",
+    "order_number": "HXA011H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Undervoltage release 24 V DC for x160 / P160 / x250 / P250 / x630 / P630",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Undervoltage release",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "",
+    "power": "",
+    "tech_data": "Only one undervoltage release per circuit breaker",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "D1 D2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Inside",
+    "fits": [
+      "HAG.HNT161GR"
+    ]
+  }
+}

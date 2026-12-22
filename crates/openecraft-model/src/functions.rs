@@ -683,13 +683,13 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));
         };
-        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
-            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
-        }
-        // A default kept as it is is no change: locking its property or bounds given later
-        // do not keep the rest of the definition from being changed.
+        // A default kept as it is is no change: locking its property, narrowing its levels or
+        // bounds given later do not keep the rest of the definition from being changed.
         if old.and_then(|o| o.get(k)).is_some_and(|o| o.trim() == d.defaults[k].trim()) {
             continue;
+        }
+        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
+            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
         if !d.defaults[k].trim().is_empty() && pd.locked() {
             return Err(tr_fmt!("{} is locked and cannot be changed", pd.title()));
@@ -714,7 +714,8 @@ pub fn derive(prj: &Project, from: &FunctionDef) -> FunctionDef {
         n += 1;
         key = format!("{base}_{n}");
     }
-    FunctionDef { key, name: from.title(), builtin: false, ..from.clone() }
+    // The item number stays with `from`: two definitions never have the same one.
+    FunctionDef { key, name: from.title(), builtin: false, number: String::new(), ..from.clone() }
 }
 
 /// Removes a project definition; symbols using it go back to their default one.
@@ -745,7 +746,7 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
     let function = prj.editable_function(symbol_id)?;
     let (fp, fi) = prj.function_place(&prj.pages[pi].symbols[si]).and_then(|(page, f)| prj.pages[page].symbols.iter().position(|o| o.id == f.id).map(|i| (page, i))).unwrap_or((pi, si));
     let builtin_own = default_for_symbol(prj, &prj.pages[fp].symbols[fi].sym).key == d.key;
-    let scheme = (!d.scheme.is_empty()).then(|| crate::props::scheme(prj, &d.scheme).cloned()).flatten();
+    let scheme = crate::props::scheme(prj, &d.scheme).map(|s| (s.clone(), crate::props::scheme_id(prj, s)));
     prj.pages[fp].symbols[fi].function_def = if builtin_own { String::new() } else { d.key.clone() };
     let s = &mut prj.pages[pi].symbols[si];
     let pins = d.pin_list();
@@ -755,8 +756,8 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
             s.pins[i] = p;
         }
     }
-    if let Some(scheme) = scheme {
-        crate::props::apply_scheme(&symbols, s, &scheme);
+    if let Some((scheme, id)) = scheme {
+        crate::props::apply_scheme(&symbols, s, &scheme, &id);
     }
     Ok(())
 }

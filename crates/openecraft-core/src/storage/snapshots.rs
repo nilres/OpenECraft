@@ -5,15 +5,22 @@
 //! snapshot stores every file, each later one only those that changed. The snapshot is named
 //! by the hash of its list, so taking the same state twice costs nothing.
 //!
-//! In a folder the record of a revision (`data/revisions.json`) names its snapshot instead of
-//! holding its pages, and the record of a baseline (`data/baselines/`) names its snapshot
-//! instead of holding the project ([`fold`]); reading fills them again ([`fill`]). In memory
-//! nothing changes. A split project, an archive and the project server keep the pages and
-//! projects in the records.
+//! In a folder the record of a revision (`data/revisions.json`) names the snapshots of its
+//! pages and of its project instead of holding them ([`fold`]); reading fills them again
+//! ([`fill`]). In memory nothing changes. A split project, an archive and the project server
+//! keep the pages and projects in the records.
+//!
+//! A revision that keeps the whole project (a release or a checkpoint, #1178) names one
+//! snapshot, of the project, while its pages are those of the project ([`pages_with_rows`]):
+//! reading gives it the pages of that project. It names a snapshot of its pages beside it when
+//! they differ (a page added by `revision::start_next`). Folders of layouts 16 to 18 kept the
+//! baselines in `data/baselines/`; reading turns them into revisions
+//! (`Project::take_baselines`) before the snapshots are filled.
 
 use super::canonical::{written, Node};
-use super::{file_stem, list_path as record_list_path, stamps, Files};
+use super::{stamps, Files};
 use crate::model::compare::Stored;
+use crate::properties::pages_with_rows;
 use crate::model::revision::Snapshot;
 use crate::model::{Page, Project};
 use openecraft_i18n::tr_fmt;
@@ -25,8 +32,8 @@ pub const DIR: &str = "revisions";
 /// The folder of the files of the snapshots, by their hash.
 const STORE: &str = "revisions/files";
 const REVISIONS: &str = "data/revisions.json";
-const BASELINES: &str = "data/baselines";
 const SNAPSHOT: &str = "snapshot";
+const PROJECT_SNAPSHOT: &str = "project_snapshot";
 
 /// Path → BLAKE3 hash of the file.
 type List = BTreeMap<String, String>;
@@ -89,7 +96,7 @@ pub fn files(id: &str, read: &dyn Fn(&str) -> Option<Vec<u8>>) -> Result<Files, 
 }
 
 /// The snapshots this process took or read, by the pages or project they keep: a save takes a
-/// snapshot of a revision or baseline again only when its pages or project are others.
+/// snapshot of a revision again only when its pages or project are others.
 static PAGES: Mutex<Vec<(Weak<Vec<Page>>, String)>> = Mutex::new(Vec::new());
 static PROJECTS: Mutex<Vec<(Weak<Project>, String)>> = Mutex::new(Vec::new());
 
@@ -103,6 +110,30 @@ fn remember<T>(cache: &Mutex<Vec<(Weak<T>, String)>>, of: &Arc<T>, id: &str) {
     if let Ok(mut cache) = cache.lock() {
         cache.retain(|(weak, _)| weak.strong_count() > 0 && !weak.upgrade().is_some_and(|held| Arc::ptr_eq(&held, of)));
         cache.push((Arc::downgrade(of), id.to_string()));
+    }
+}
+
+/// Pages of revisions and their projects found to agree ([`agree`]), while both live.
+type Pair = (Weak<Vec<Page>>, Weak<Project>);
+static PAIRED: Mutex<Vec<Pair>> = Mutex::new(Vec::new());
+
+/// Whether the pages `r` are those of the project `b` ([`pages_with_rows`]).
+fn agree(r: &Snapshot, b: &Stored) -> bool {
+    let held = |pairs: &Vec<Pair>| pairs.iter().any(|(p, q)| p.upgrade().is_some_and(|p| Arc::ptr_eq(&p, &r.0)) && q.upgrade().is_some_and(|q| Arc::ptr_eq(&q, &b.0)));
+    if PAIRED.lock().is_ok_and(|pairs| held(&pairs)) {
+        return true;
+    }
+    let same = *pages_with_rows(&b.0) == **r.0;
+    if same {
+        pair(r, b);
+    }
+    same
+}
+
+fn pair(r: &Snapshot, b: &Stored) {
+    if let Ok(mut pairs) = PAIRED.lock() {
+        pairs.retain(|(p, q)| p.strong_count() > 0 && q.strong_count() > 0);
+        pairs.push((Arc::downgrade(&r.0), Arc::downgrade(&b.0)));
     }
 }
 
@@ -126,70 +157,58 @@ fn snapshot_of<T>(cache: &Mutex<Vec<(Weak<T>, String)>>, of: &Arc<T>, make: impl
     Ok(id)
 }
 
-/// Puts the record `node` (a map) in the form of a folder: without the field `field`, naming the snapshot `id`.
-fn name_snapshot(node: &mut Node, field: &str, id: &str) {
+/// Puts the record `node` (a map) in the form of a folder: without pages and project, naming the
+/// snapshots `pages` and `project`.
+fn name_snapshots(node: &mut Node, pages: Option<String>, project: Option<String>) {
     if let Node::Map(fields) = node {
-        fields.retain(|(key, _)| key != field && key != SNAPSHOT);
-        fields.push((SNAPSHOT.into(), Node::Value(id.into())));
+        fields.retain(|(key, _)| !["pages", "project", SNAPSHOT, PROJECT_SNAPSHOT].contains(&key.as_str()));
+        fields.extend(pages.map(|id| (SNAPSHOT.into(), Node::Value(id.into()))));
+        fields.extend(project.map(|id| (PROJECT_SNAPSHOT.into(), Node::Value(id.into()))));
     }
 }
 
 /// The files of a save of a project folder: `files` (the split of `prj`) with the records of the
-/// revisions and baselines among them in the form of a folder, naming their snapshots; returns the
-/// files of the snapshots that are not `present` yet. The files `beside` gives (`models/`) go into
-/// every snapshot taken: a snapshot holds what the project needs.
+/// revisions among them in the form of a folder, naming their snapshots; returns the files of the
+/// snapshots that are not `present` yet. The files `beside` gives (`models/`) go into every
+/// snapshot taken: a snapshot holds what the project needs.
 pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, present: &dyn Fn(&str) -> bool) -> Result<Files, String> {
     let mut out = Files::new();
     // Read once, and only for a snapshot that is taken.
     let read = std::cell::OnceCell::new();
     let beside = || read.get_or_init(beside).clone();
     let beside: &dyn Fn() -> Files = &beside;
-    if let Some(content) = files.get(REVISIONS) {
-        let mut node: Node = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-        if let Node::List(records) = &mut node {
-            if records.len() == prj.revisions.len() {
-                for (record, r) in records.iter_mut().zip(&prj.revisions) {
-                    // A record whose snapshot could not be read keeps naming it.
-                    let id = if r.pages.is_empty() && is_id(&r.snapshot) { r.snapshot.clone() } else { snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)? };
-                    name_snapshot(record, "pages", &id);
-                }
-                files.insert(REVISIONS.into(), written(&node));
+    let Some(content) = files.get(REVISIONS) else { return Ok(out) };
+    let mut node: Node = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    if let Node::List(records) = &mut node {
+        if records.len() == prj.revisions.len() {
+            for (record, r) in records.iter_mut().zip(&prj.revisions) {
+                // A record whose snapshot could not be read keeps naming it.
+                let project = if !r.project.is_default() {
+                    Some(snapshot_of(&PROJECTS, &r.project.0, || (*r.project.0).clone(), beside, present, &mut out)?)
+                } else {
+                    Some(r.project_snapshot.clone()).filter(|id| is_id(id))
+                };
+                let pages = if r.pages.is_empty() && is_id(&r.snapshot) {
+                    Some(r.snapshot.clone())
+                } else if project.is_some() && (r.pages.is_empty() || (!r.project.is_default() && agree(&r.pages, &r.project))) {
+                    None
+                } else {
+                    Some(snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)?)
+                };
+                name_snapshots(record, pages, project);
             }
-        }
-    }
-    let whole = format!("{BASELINES}.json");
-    let baseline = |b: &crate::model::compare::Baseline, node: &mut Node, out: &mut Files| -> Result<(), String> {
-        let id = if b.project.is_default() && is_id(&b.snapshot) { b.snapshot.clone() } else { snapshot_of(&PROJECTS, &b.project.0, || (*b.project.0).clone(), beside, present, out)? };
-        name_snapshot(node, "project", &id);
-        Ok(())
-    };
-    if let Some(content) = files.get(&whole) {
-        let mut node: Node = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-        if let Node::List(records) = &mut node {
-            if records.len() == prj.baselines.len() {
-                for (record, b) in records.iter_mut().zip(&prj.baselines) {
-                    baseline(b, record, &mut out)?;
-                }
-                files.insert(whole, written(&node));
-            }
-        }
-    } else {
-        for b in &prj.baselines {
-            let path = record_list_path(BASELINES, &file_stem(&b.name), true);
-            let Some(content) = files.get(&path) else { continue };
-            let mut node: Node = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-            baseline(b, &mut node, &mut out)?;
-            files.insert(path, written(&node));
+            files.insert(REVISIONS.into(), written(&node));
         }
     }
     Ok(out)
 }
 
-/// Fills the revisions and baselines of `prj` read from a project folder whose records name
-/// their snapshots: each snapshot is read from the files `read` gives (paths in the folder) by
-/// `open` (`store::layout::read_files`). A revision keeps the pages of its snapshot, a baseline
-/// its project. A record whose snapshot is missing or damaged keeps what it holds and names the
-/// snapshot still, so that a save keeps the name (the file check names a missing list).
+/// Fills the revisions of `prj` read from a project folder whose records name their snapshots:
+/// each snapshot is read from the files `read` gives (paths in the folder) by `open`
+/// (`store::layout::read_files`). A revision keeps the project of its project snapshot and the
+/// pages of its snapshot, the pages of its project without one. A record whose snapshot is
+/// missing or damaged keeps what it holds and names the snapshot still, so that a save keeps the
+/// name (the file check names a missing list).
 pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dyn Fn(&Files) -> Result<Project, String>) {
     let mut read_ids: BTreeMap<String, Arc<Project>> = BTreeMap::new();
     let mut project = |id: &str| -> Option<Arc<Project>> {
@@ -201,18 +220,24 @@ pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dy
         read_ids.insert(id.to_string(), opened.clone());
         Some(opened)
     };
-    for r in prj.revisions.iter_mut().filter(|r| !r.snapshot.is_empty() && r.pages.0.is_empty()) {
-        if let Some(kept) = project(&r.snapshot) {
-            // Taken of pages with their rows as values (`properties::pages_with_rows`), so read back alike.
-            r.pages = Snapshot(Arc::new(kept.pages.clone()));
-            remember(&PAGES, &r.pages.0, &r.snapshot);
+    for r in prj.revisions.iter_mut() {
+        if !r.project_snapshot.is_empty() && r.project.is_default() {
+            if let Some(kept) = project(&r.project_snapshot) {
+                r.project = Stored(kept);
+                remember(&PROJECTS, &r.project.0, &r.project_snapshot);
+                if r.snapshot.is_empty() && r.pages.is_empty() {
+                    r.pages = Snapshot(Arc::new(pages_with_rows(&r.project.0).into_owned()));
+                    pair(&r.pages, &r.project);
+                }
+            }
         }
-    }
-    // A record that names its snapshot holds no project: it reads as the default one.
-    for b in prj.baselines.iter_mut().filter(|b| !b.snapshot.is_empty() && b.project.is_default()) {
-        if let Some(kept) = project(&b.snapshot) {
-            b.project = Stored(kept);
-            remember(&PROJECTS, &b.project.0, &b.snapshot);
+        if !r.snapshot.is_empty() && r.pages.0.is_empty() {
+            if let Some(kept) = project(&r.snapshot) {
+                // Taken of pages with their rows as values (`properties::pages_with_rows`), or of the
+                // whole project at release, whose pages read with their rows: read back alike.
+                r.pages = Snapshot(Arc::new(pages_with_rows(&kept).into_owned()));
+                remember(&PAGES, &r.pages.0, &r.snapshot);
+            }
         }
     }
 }

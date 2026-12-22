@@ -1,0 +1,53 @@
+{
+  "id": "bc1012473d523c8826e54192097c0ae1",
+  "name": "LOX.100652",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LOX.100652",
+  "item": {
+    "number": "LOX.100652",
+    "type_number": "Energy Meter 1/5A CT Tree",
+    "order_number": "100652",
+    "manufacturer": "Loxone",
+    "supplier": "",
+    "description": "Energy meter 3-phase for 1 A / 5 A current transformers, Tree, MID, both directions, DIN rail",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Energy meter",
+    "identifier": "P",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "3 x 230/400 V AC",
+    "current": "1 A / 5 A (transformer)",
+    "power": "",
+    "tech_data": "Accuracy class: C (MID)\nInterface: Loxone Tree\nModules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 90,
+    "depth": 62,
+    "weight": 0.25,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 1
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "1S1 1S2 2S1 2S2 3S1 3S2 V1 V2 V3 N",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "24V GND T+ T-",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

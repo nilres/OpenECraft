@@ -147,6 +147,22 @@ fn project_folders_open_and_save_through_their_manifest() {
     assert!(ProjectFolder::open(&file).is_ok(), "the manifest is still a manifest");
 }
 
+/// Plan 2.29, PR 2: a project folder written before the core rows gets them from its wires when the command line opens it.
+#[test]
+fn a_project_folder_without_core_rows_gets_them_when_it_is_opened() {
+    let dir = temp_dir("session-core-rows");
+    let carried = |p: &Project| -> std::collections::BTreeSet<(String, String)> { p.cables.iter().flat_map(|c| c.core_rows.iter().filter(|r| r.connection.is_some()).map(move |r| (c.tag.clone(), r.name.clone()))).collect() };
+    let mut prj = openecraft_core::sample::demo_project();
+    let synced = carried(&prj);
+    assert!(!synced.is_empty());
+    prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(carried(s.project().unwrap()), synced);
+}
+
 #[test]
 fn saving_to_a_new_manifest_makes_a_project_folder() {
     let dir = temp_dir("session-new-oecproj");
@@ -796,7 +812,7 @@ fn further_placements_follow_the_edits_of_the_tools() {
 
 #[test]
 fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
     let dir = temp_dir("session-raise");
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
@@ -821,11 +837,11 @@ fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
     other.agree_upgrade();
     other.save(None).unwrap();
     assert_eq!(std::fs::read(&backup).unwrap(), original);
-    assert_eq!(on_disk(), NEWEST_FORMAT);
+    assert_eq!(on_disk(), DATED_FORMAT);
     // The session that wrote the file first is asked nothing.
     std::fs::write(&file, &original).unwrap();
     std::fs::remove_file(&backup).unwrap();
     raise(&mut s);
     s.save(None).unwrap();
-    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+    assert!(on_disk() == DATED_FORMAT && !backup.exists());
 }

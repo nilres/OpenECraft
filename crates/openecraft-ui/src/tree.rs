@@ -99,6 +99,17 @@ pub fn node<R>(ui: &mut Ui, header: CollapsingHeader, id_salt: impl std::hash::H
 
 /// The keys of a tree on the node `id` whose header is `header`.
 fn keys(ui: &Ui, header: &egui::Response, id: Id) {
+    if row_keys(ui, header) == Some(TreeKey::ExpandAll) {
+        ui.ctx().data_mut(|d| d.insert_temp(mark_id(), ExpandAll { root: id, busy: true }));
+    }
+}
+
+/// The keys of a tree on a node drawn as one row of a list (a list of virtual rows draws no
+/// body below its header): `header` is the row, its id that of the node's [`CollapsingState`],
+/// which the keys open and close. Gives the key; after `*` the caller opens the nodes below.
+///
+/// [`CollapsingState`]: egui::collapsing_header::CollapsingState
+pub fn row_keys(ui: &Ui, header: &egui::Response) -> Option<TreeKey> {
     let ctx = ui.ctx();
     if header.clicked() {
         ctx.data_mut(|d| d.insert_temp(current_id(), header.id));
@@ -108,7 +119,7 @@ fn keys(ui: &Ui, header: &egui::Response, id: Id) {
     let hovered = ctx.pointer_hover_pos().is_some_and(|p| ui.clip_rect().contains(p) && ctx.layer_id_at(p).is_none_or(|l| l == ui.layer_id()));
     // `+`, `-` and `*` typed into a text field (a filter, a designation) stay there.
     if !focused && (ctx.text_edit_focused() || !(current(ctx) == Some(header.id) && hovered)) {
-        return;
+        return None;
     }
     let mut actions = Vec::new();
     ctx.input_mut(|i| {
@@ -120,7 +131,7 @@ fn keys(ui: &Ui, header: &egui::Response, id: Id) {
             None => true,
         })
     });
-    let Some(&action) = actions.last() else { return };
+    let &action = actions.last()?;
     if focused {
         // Left and Right act on the node instead of moving the focus beside it.
         ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
@@ -128,10 +139,8 @@ fn keys(ui: &Ui, header: &egui::Response, id: Id) {
     let mut state = egui::collapsing_header::CollapsingState::load_with_default_open(ctx, header.id, false);
     state.set_open(action != TreeKey::Collapse);
     state.store(ctx);
-    if action == TreeKey::ExpandAll {
-        ctx.data_mut(|d| d.insert_temp(mark_id(), ExpandAll { root: id, busy: true }));
-    }
     ctx.request_repaint();
+    Some(action)
 }
 
 #[cfg(test)]

@@ -1,6 +1,6 @@
 # Révisions, revue et gestion des modifications
 
-Révisions avec pages verrouillées et modifications marquées, le circuit d'approbation, les références avec comparaison et fusion, les commentaires et annotations redline, et les demandes de modification.
+Révisions avec pages verrouillées et modifications marquées, le circuit d'approbation, les points de contrôle avec comparaison et fusion, les commentaires et annotations redline, et les demandes de modification.
 
 ## Révisions
 
@@ -12,6 +12,34 @@ supprimés) sont listées, marquées sur les pages par un triangle de révision 
 rapportées dans la *vue d'ensemble des révisions* ; les éléments modifiés nomment les
 propriétés modifiées avec l'ancienne et la nouvelle valeur
 (`Device tag: -K1 › -K2; Position`).
+
+La commande `revision_changes` (ligne de commande, MCP, l'onglet Plugins) liste les
+modifications depuis n'importe quelle révision ou n'importe quel point de contrôle, choisi par
+son nom, et pas seulement depuis la dernière révision diffusée : les éléments modifiés de chaque
+page et, pour une révision qui garde tout le projet (diffusée par cette version ou une version
+ultérieure) et pour un point de contrôle, les appareils, borniers, connecteurs, câbles, articles
+et paramètres modifiés, comparés à ce projet.
+
+Le volet *Révisions* choisit comment les modifications sont marquées : *Style de révision*
+choisit l'un des styles de révision du projet (*Style intégré* : le seul triangle de révision)
+et *Marques depuis* la révision depuis laquelle les modifications sont marquées, dans la liste
+des révisions (par défaut *Dernière révision diffusée*). Les pages à l'écran, la vue d'ensemble des
+révisions et chaque export suivent ce choix ; la commande `set_revision_marking` règle les deux
+en ligne de commande et dans MCP. Un export peut marquer les modifications autrement sans changer
+le projet : les exports PDF, SVG, HTML, DXF et DWG prennent un *Style de révision* et des *Marques
+depuis* qui leur sont propres (paramètres `style` et `since` ; par défaut *Comme dans le projet*).
+
+Les *Repères de révision* du même volet règlent l'aspect du triangle avec l'indice de révision :
+*Afficher* le masque partout (même là où le style de révision en place un), *Couleur propre* lui
+donne sa propre couleur au lieu de celle des marques du style et *Taille* sa hauteur (3,8 mm sauf
+modification, 1,5 à 20 mm) ; les pages, la vue d'ensemble et les exports suivent, et
+`set_revision_marking` prend la même chose avec `marker`, `marker_color` et `marker_size`. Chaque
+ligne de la liste des révisions a *Modifier la date, l'auteur et la description*, qui les corrige
+aussi pour une révision libérée (son indice et les pages qu'elle conserve restent), et *Supprimer
+la révision*, qui retire un brouillon comme une révision libérée après confirmation : les pages
+qu'une révision libérée conservait sont perdues, la révision du projet revient à la dernière
+libérée restante et les modifications sont marquées depuis celle-ci. Les commandes sont
+`edit_revision` et `delete_revision`.
 
 Une modification qui changerait des pages libérées (renommer un appareil ou un câble, un
 identifiant de la structure, une cellule d'un tableau, un symbole sur une page, les codes
@@ -34,23 +62,28 @@ diffusée une fois approuvée. Les pages modifiées de quelque manière que ce s
 la soumission bloquent la diffusion jusqu'à ce que la révision soit soumise de nouveau
 (les approbations antérieures deviennent caduques).
 
-## Références et comparaison / fusion
+## Points de contrôle et comparaison / fusion
 
-Une référence enregistre le projet entier (pages, appareils,
-articles, câbles, implantation d'armoire, paramètres) ; la diffusion d'une révision en
-enregistre une automatiquement.
-*Données de projet › Comparer et références…* compare le projet à une référence, aux
-pages d'une révision ou à un autre fichier de projet : pages ajoutées / supprimées /
-modifiées (avec les éléments modifiés), appareils, articles, potentiels, câbles,
-faisceaux, armoires, borniers, connecteurs, cartes API et sections de paramètres. Les
-différences sélectionnées sont reprises.
+Une révision diffusée garde le projet entier tel qu'il était à sa diffusion (pages, appareils,
+articles, câbles, implantation d'armoire, paramètres). Un point de contrôle le garde aussi sans
+rien diffuser : il figure avec les révisions, mais ne verrouille aucune page et ne prend aucun
+indice de révision. *Données de projet › Comparer et points de contrôle…* crée et supprime les
+points de contrôle et compare le projet à une révision, à un point de contrôle ou à un autre
+fichier de projet : pages ajoutées / supprimées / modifiées (avec les éléments modifiés),
+appareils, articles, potentiels, câbles, faisceaux, armoires, borniers, connecteurs, cartes
+API et sections de paramètres. Les différences sélectionnées sont reprises. Un projet d'une
+version antérieure est converti à l'ouverture : la référence qu'une diffusion a enregistrée
+devient le projet de sa révision, une référence enregistrée à la main un point de contrôle. En
+ligne de commande et dans MCP, la commande `checkpoint` crée un point de contrôle et, avec
+`discard`, le supprime.
 
 Les commandes `compare_projects` et `verify_incoming` (ligne de commande, MCP, l'onglet
-Plugins) listent les modifications objet par objet, par l'identifiant de chaque objet :
+Plugins ; le paramètre `revision` désigne une révision ou un point de contrôle, `baseline` est
+son ancien nom) listent les modifications objet par objet, par l'identifiant de chaque objet :
 ajoutés, supprimés, modifiés et déplacés, avec chaque propriété modifiée et son ancienne et
 sa nouvelle valeur ; un appareil renommé est modifié, non supprimé et ajouté.
-`verify_incoming` vérifie un projet entrant par rapport à une référence (une référence du
-projet ou un autre projet) sans modifier ni l'un ni l'autre : ses modifications, le
+`verify_incoming` vérifie un projet entrant par rapport à une référence (une révision, un
+point de contrôle ou un autre projet) sans modifier ni l'un ni l'autre : ses modifications, le
 contrôle des données, les constats des contrôles que la référence n'a pas et les règles de
 planification enfreintes.
 

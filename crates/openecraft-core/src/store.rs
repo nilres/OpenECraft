@@ -9,7 +9,7 @@
 use crate::archive::Conversion;
 use crate::changes::{ChangeSet, Input};
 use crate::fsys::{self, Fs};
-use crate::model::{Page, Project, FORMAT, NEWEST_FORMAT};
+use crate::model::{FileFormat, Page, Project, FORMAT, NEWEST_FORMAT};
 use crate::storage::{self, folder, Files};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
@@ -25,7 +25,10 @@ pub mod journal;
 pub mod layout;
 pub mod library_sync;
 pub mod local;
+pub mod library_watch;
+pub mod parts_folder;
 pub mod parts_index;
+pub mod parts_zip;
 pub mod replay;
 
 pub use crate::storage::folder::Saved;
@@ -79,22 +82,27 @@ pub fn backup_original(path: &Path, conv: &Conversion, read: Option<&[u8]>) -> R
 
 /// Where [`backup_original`] keeps the original of `path` of the format `from` (`read`:
 /// the bytes of a file as they were read). Refused for a folder at the root of a drive.
-pub fn backup_path(path: &Path, from: u32, read: &[u8]) -> Result<PathBuf, String> {
+pub fn backup_path(path: &Path, from: FileFormat, read: &[u8]) -> Result<PathBuf, String> {
     if is_folder(path) { layout::backup_path(path, from) } else { Ok(crate::archive::backup_path(path, from, read)) }
 }
 
-/// Whether writing `prj` over a file of the format `from` raises it to the newest format, which
+/// Whether writing `prj` over a file of the format `from` raises it to a dated format, which
 /// the versions that wrote it cannot open. A file older than [`FORMAT`] was asked about when it
 /// was opened ([`Conversion::converted`]) and does not count.
-pub fn raises(from: u32, prj: &Project) -> bool {
-    (FORMAT..NEWEST_FORMAT).contains(&from) && prj.file_format() == NEWEST_FORMAT
+pub fn raises(from: FileFormat, prj: &Project) -> bool {
+    raises_to(from, prj.file_format(), NEWEST_FORMAT)
+}
+
+/// [`raises`] for a project written in `written` by a build whose newest format is `newest`.
+fn raises_to(from: FileFormat, written: FileFormat, newest: FileFormat) -> bool {
+    (FORMAT..written).contains(&from) && written.is_dated() && written <= newest
 }
 
 /// The format the project at `path` has on the disk when writing `prj` there raises it
 /// ([`raises`]); none when it does not, or there is no project yet.
-pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Option<u32> {
-    // The disk is read only for a project that needs the newest format.
-    if prj.file_format() != NEWEST_FORMAT {
+pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Option<FileFormat> {
+    // The disk is read only for a project that needs a dated format.
+    if !prj.file_format().is_dated() {
         return None;
     }
     let from = if layout::is_manifest(path) {
@@ -108,7 +116,7 @@ pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Opt
 
 /// Keeps the project at `path`, of the format `from`, as it is on the disk before it is written
 /// over in a newer format, beside it as [`backup_original`] does. Returns the copy.
-pub fn keep_original(path: &Path, from: u32) -> Result<PathBuf, String> {
+pub fn keep_original(path: &Path, from: FileFormat) -> Result<PathBuf, String> {
     use fsys::FileSystem as _;
     if is_folder(path) {
         return layout::keep_original(path, from);

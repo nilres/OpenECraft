@@ -28,6 +28,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
 mod points;
+mod strips;
 mod routes;
 mod shipped;
 pub use shipped::shipped;
@@ -47,6 +48,8 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
         Some(DerivedKind::Connection | DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
+        Some(DerivedKind::StripElement) => &[],
     }
 }
 
@@ -454,6 +457,8 @@ impl DerivedRows {
             DerivedKind::PlugPin => points::plug_pins(prj, rd.connections()),
             DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
             DerivedKind::CableCore => points::cores(prj, rd.connections()),
+            DerivedKind::TerminalStrip => strips::strips(prj, rd.netlist(), rd.open()),
+            DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Route => routes::routes(prj, rd.routing()),
             DerivedKind::Bundle => routes::bundles(rd.routing()),
             DerivedKind::FieldCable => routes::field_cables(prj, rd.field()),
@@ -515,9 +520,9 @@ impl DerivedRows {
                     text_value(&p.data_type),
                     text_value(&p.channel),
                     text_value(&p.terminal),
-                    text_value(&card.station),
+                    text_value(prj.plc.card_station(&card)),
                     text_value(&plc_hw::card_domain(prj, &p.card)),
-                    number_value(&card.rack),
+                    number_value(prj.plc.card_rack(&card)),
                     number_value(&card.slot),
                     byte,
                     bit,

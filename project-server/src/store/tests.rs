@@ -228,8 +228,8 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
     // Its sections are of a kind this version cannot read: the format is checked first.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", NEWEST_FORMAT + 1), 1);
-    assert!(text.contains(&format!("\"format\": {},", NEWEST_FORMAT + 1)));
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", (NEWEST_FORMAT + 1).number()), 1);
+    assert!(text.contains(&format!("\"format\": {},", (NEWEST_FORMAT + 1).number())));
     assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();
@@ -253,5 +253,25 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
     assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
     assert!(reopened.get("Newer").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_folders_are_kept_and_a_deleted_project_leaves_them() {
+    let dir = temp_dir("folders");
+    let mut store = Store::open(&dir).unwrap();
+    for name in ["Plant 1", "Plant 2"] {
+        store.create(name, Project::default(), "anna", 100, None).unwrap();
+    }
+    let mut folders = store.folders().clone();
+    folders.create("Customers/Customer A").unwrap();
+    folders.place("Plant 1", "Customers/Customer A").unwrap();
+    folders.place("Plant 2", "Customers").unwrap();
+    store.set_folders(folders).unwrap();
+    store.delete("Plant 2").unwrap();
+    let reloaded = Store::open(&dir).unwrap();
+    assert_eq!(reloaded.folders().list(), ["Customers", "Customers/Customer A"]);
+    assert_eq!(reloaded.folders().of("Plant 1"), "Customers/Customer A");
+    assert!(!reloaded.folders().projects.contains_key("Plant 2"));
     let _ = std::fs::remove_dir_all(&dir);
 }

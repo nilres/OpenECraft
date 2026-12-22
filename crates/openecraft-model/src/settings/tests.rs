@@ -248,6 +248,26 @@ fn one_undo_step_keeps_an_amended_change_together() {
 }
 
 #[test]
+fn the_limits_of_the_readability_check_take_numbers_in_their_range() {
+    let mut prj = Project::default();
+    assert_eq!((min_text_height(&prj), text_clearance(&prj)), (MIN_TEXT_HEIGHT_DEFAULT, 0.0));
+    set(&mut prj, "min_text_height", "2").unwrap();
+    set(&mut prj, "text_clearance", "0,5").unwrap();
+    assert_eq!((min_text_height(&prj), text_clearance(&prj)), (2.0, 0.5));
+    for value in ["-1", "20.5", "wide"] {
+        assert!(set(&mut prj, MIN_TEXT_HEIGHT, value).is_err(), "{value}");
+    }
+    reset(&mut prj, MIN_TEXT_HEIGHT).unwrap();
+    with_levels(user(&[(MIN_TEXT_HEIGHT, "2.5"), (TEXT_CLEARANCE, "3")]), || {
+        assert_eq!(min_text_height(&prj), 2.5, "the level of the user");
+        assert_eq!(text_clearance(&prj), 0.5, "the project wins");
+    });
+    // A value written by hand is kept within the range.
+    prj.info.properties.insert(MIN_TEXT_HEIGHT.into(), "900".into());
+    assert_eq!(min_text_height(&prj), 20.0);
+}
+
+#[test]
 fn counts_of_settings_stay_in_their_range() {
     let mut prj = Project::default();
     for bad in ["0", "10001", "-3"] {
@@ -498,4 +518,13 @@ fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its
     }
     assert_eq!(set_in(&mut Values::new(), "import_tessellation", "FINE"), Ok(IMPORT_TESSELLATION));
     assert!(set_in(&mut Values::new(), IMPORT_UNIT, "ft").is_err(), "a unit that is no choice");
+}
+
+#[test]
+fn the_highest_planning_level_takes_a_whole_number_in_its_range() {
+    let mut prj = Project::default();
+    assert_eq!(max_planning_level(&prj), MAX_PLANNING_LEVEL_DEFAULT);
+    set(&mut prj, "max_planning_level", "1").unwrap();
+    assert_eq!(max_planning_level(&prj), 1);
+    assert!(set(&mut prj, MAX_PLANNING_LEVEL, "100").is_err());
 }

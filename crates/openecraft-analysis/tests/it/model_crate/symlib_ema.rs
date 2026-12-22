@@ -42,7 +42,7 @@ fn repeating_a_card_uses_each_channel_then_starts_a_new_device() {
     let vs = decode(&source).unwrap();
     let part = parts::Part { number: "Card".into(), eplan_variants: vs.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
     let other = parts::Part { number: "Other".into(), ..part.clone() };
-    let db = parts::PartsDb { parts: vec![part.clone(), other.clone()] };
+    let db = parts::PartsDb::new(vec![part.clone(), other.clone()]);
     let mut prj = Project::new_default();
     let mut tags = Vec::new();
     for (k, (article, i)) in (0..9).map(|i| (&part, i % 8)).chain(std::iter::once((&other, 0))).enumerate() {
@@ -95,7 +95,7 @@ fn part_symbol_ready_agrees_with_part_symbol_for_the_channels_of_a_card() {
     let source = two_channel_card();
     let vs = decode(&source).unwrap();
     let part = parts::Part { number: "Card".into(), eplan_variants: vs.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
-    let db = parts::PartsDb { parts: vec![part.clone()] };
+    let db = parts::PartsDb::new(vec![part.clone()]);
     let mut prj = Project::new_default();
     assert_eq!(part_symbol_ready(&prj, &part, None), Ready::NeedsInstall);
     let first = part_symbol(&mut prj.clone(), &part, None).unwrap();
@@ -295,6 +295,34 @@ fn placeholder_preserves_selected_set_and_escaped_values() {
 }
 
 #[test]
+fn a_placeholder_object_without_a_symbol_is_a_placeholder_too() {
+    // As Pilz writes them: no library and no symbol number.
+    let control = r#"<O106 A1="106/1" A1892="" A1896="Designation;Channel"><S114x1894 A2011="T 0" A2012="4;T0"/><S109x1895 R1906="17/2"/><P11 P19301="T 0"/></O106>"#;
+    let v = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{control}"))).unwrap();
+    assert!(v[0].unresolved.iter().all(|u| u.record != "O106"), "{:?}", v[0].unresolved);
+    assert_eq!((v[0].placeholders[0].selected.as_str(), &v[0].placeholders[0].sets[0].values), ("T 0", &vec!["4".to_string(), "T0".to_string()]));
+}
+
+#[test]
+fn a_potential_point_is_drawn_from_its_definition_without_a_pin() {
+    let point = r#"<O93 A1="93/1" A1261="0" A1262="25" A1263="0" A1691="0V"><S40x1201 A762="64/52"/><P11 P33000="0V"/></O93>"#;
+    let text = MACRO.replace("<O4><O26>", &format!("<O4><O26>{point}"));
+    let glyph = UserSymbol {
+        key: "user:eplan-lib:SPECIAL:25:0".into(),
+        prims: vec![Prim::Line { a: p(0., 0.), b: p(0., 4.), dashed: false }],
+        pins: vec![UserPin { pos: p(0., 4.), label: "1".into(), internal: false }],
+        ..Default::default()
+    };
+    let without = &decode(&text).unwrap()[0];
+    assert_eq!(without.unresolved.iter().filter(|u| u.master == "SPECIAL/25/0").count(), 1);
+    let with = &decode_with_library(&text, &[glyph]).unwrap()[0];
+    assert!(with.unresolved.iter().all(|u| u.master != "SPECIAL/25/0"), "{:?}", with.unresolved);
+    assert_eq!(with.symbol.pins.len(), without.symbol.pins.len(), "the point adds no pin");
+    assert_eq!(with.symbol.prims.len(), without.symbol.prims.len() + 1);
+    assert!(with.connection_markers.iter().any(|m| m.kind == "potential connection point" && m.object == "93/1"));
+}
+
+#[test]
 fn empty_multilingual_properties_stay_blank() {
     assert_eq!(display_text("??_??@;"), "");
     assert_eq!(display_text("de_DE@;en_US@;"), "");
@@ -460,6 +488,183 @@ fn explicit_logic_and_mirrored_contacts_use_the_master_direction() {
 }
 
 #[test]
+fn device_connection_points_391_and_392_are_single_pins_named_by_their_plug() {
+    // As in Festo's servo drive macros of EPLAN 2025: the plug in A194 or in P11/P20406.
+    let up = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0">"#, r#"A185="5" A186="L1" A194="X9A" A1261="0" A1262="391" A1263="0">"#);
+    let v = decode(&up).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 4.), label: "X9A.5".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/391")), "{:?}", v[0].unresolved);
+    let down = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#, r#"A185="1" A186="BR-CH" A194="" A1261="0" A1262="392" A1263="2"><S61x183 A1061="1"/><P11 P20406="X9B"/>"#);
+    let v = decode(&down).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 12.), label: "X9B.1".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/392")), "{:?}", v[0].unresolved);
+}
+
+#[test]
+fn a_connection_point_designated_with_a_dot_is_named_by_its_plug() {
+    // As the X21 point of Siemens' SINAMICS G120C macro: designation `.`, plug in P20406.
+    let dot = |props: &str| MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#, &format!(r#"A185="." A1261="0" A1262="17" A1263="0"><S61x183 A1061="1"/>{props}"#));
+    let v = decode(&dot(r#"<P11 P20406="X21"/>"#)).unwrap();
+    assert_eq!(v[0].symbol.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), ["X21"]);
+    let v = decode(&dot("")).unwrap();
+    assert_eq!(v[0].symbol.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), [""]);
+}
+
+#[test]
+fn the_description_of_a_connection_point_is_written_where_and_as_turned_as_its_field_says() {
+    // As the terminals of Siemens' SINAMICS G120C: the description (20029) vertical below
+    // the point, its designation (20028) a pin label, no other copy of the description.
+    let text = MACRO.replace(
+        r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/><S40x1201 A762="80/84"/>"#,
+        r#"A185="31" A186="+24V IN" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/><S40x1201 A762="80/84"/><S53x5 A771="20028" A772="1" A501="1.5/-3"><S54x505 A962="0" A966="4"/></S53x5><S53x5 A771="20029" A772="1" A501="0/-9"><S54x505 A962="1.5707963267949" A966="3"/></S53x5>"#,
+    );
+    let v = decode(&text).unwrap();
+    let texts: Vec<_> = v[0].symbol.prims.iter().filter_map(|g| match g { Prim::Text { text, pos, angle, .. } => Some((text.as_str(), *pos, *angle)), _ => None }).collect();
+    let [("+24V IN", pos, Some(angle))] = texts[..] else { panic!("{texts:?}") };
+    assert!((angle - 90.).abs() < 0.01, "{angle}");
+    assert!((pos.x - 9.1).abs() < 0.01 && (pos.y - 17.).abs() < 0.01, "{pos:?}");
+    assert_eq!(v[0].symbol.pins.iter().map(|pin| pin.label.as_str()).collect::<Vec<_>>(), ["31"]);
+}
+
+#[test]
+fn single_connection_points_of_the_iec_library_get_a_pin_at_their_insertion_point() {
+    // As the L+, M and SH points of Siemens' ET 200SP macros: PLC connection points
+    // (category 300) and device connection points (1302) of IEC_symbol.
+    let iec = |category: &str, designation: &str| {
+        MACRO.replace(r#"<ESymLib ID="0" Name="SPECIAL"/>"#, r#"<ESymLib ID="0" Name="SPECIAL"/><ESymLib ID="1" Name="IEC_symbol"/>"#).replace(
+            r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0">"#,
+            &format!(r#"A185="{designation}" A186="24VDC" A1261="1" A1262="352" A1263="0" A1381="{category}">"#),
+        )
+    };
+    for (category, designation) in [("300", "L+"), ("1302", "SH")] {
+        let v = decode(&iec(category, designation)).unwrap();
+        assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 8.), label: designation.into(), internal: false }], "{category}");
+        assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("IEC_symbol/352")), "{:?}", v[0].unresolved);
+    }
+    // Another function of the library keeps its master unknown.
+    let v = decode(&iec("200", "L+")).unwrap();
+    assert!(v[0].symbol.pins.is_empty());
+    assert!(v[0].unresolved.iter().any(|u| u.master == "IEC_symbol/352/0"), "{:?}", v[0].unresolved);
+}
+
+#[test]
+fn a_two_sided_plug_contact_of_the_iec_library_gets_a_pin_for_its_outer_side() {
+    // As the sockets (234) and pins (238) of Festo's servo drives.
+    let plug = |designation: &str, overrides: usize| {
+        let logic = r#"<S16x1062 A161="1"/>"#.repeat(overrides);
+        MACRO.replace(r#"<ESymLib ID="0" Name="SPECIAL"/>"#, r#"<ESymLib ID="0" Name="SPECIAL"/><ESymLib ID="1" Name="IEC_symbol"/>"#).replace(
+            r#"<O17 A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#,
+            &format!(r#"<O17 A185="{designation}" A186=";" A1261="1" A1262="238" A1263="0" A1381="1400"><S61x183 A1061="0">{logic}</S61x183>"#),
+        )
+    };
+    for designation in ["2:1i;2:1", "2:1;2:1i"] {
+        let v = decode(&plug(designation, 2)).unwrap();
+        assert_eq!(
+            v[0].symbol.pins,
+            [UserPin { pos: p(8., 8.), label: "2:1".into(), internal: false }],
+            "{designation}"
+        );
+        assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("IEC_symbol/238")), "{:?}", v[0].unresolved);
+    }
+    // Two unrelated designations or a missing connection point stay unknown.
+    for (designation, overrides) in [("2:1;2:2", 2), ("2:1i;2:1", 1)] {
+        let v = decode(&plug(designation, overrides)).unwrap();
+        assert!(v[0].unresolved.iter().any(|u| u.master == "IEC_symbol/238/0"), "{designation}: {:?}", v[0].unresolved);
+    }
+}
+
+#[test]
+fn a_plug_is_named_once_and_its_points_are_designated_on_the_side_of_their_field() {
+    // As the X9A row of Festo's servo drives: every point places the plug name left
+    // of its ring (20406) and its designation right of it (20036).
+    let point = |d: &str, x: u32| {
+        format!(
+            r#"<O17 A185="{d}" A1261="0" A1262="391" A1263="0" A1381="1302"><S61x183 A1061="1"/><P11 P20406="X9A"/><S40x1201 A762="{x}/84"/><S53x5 A771="20406" A772="0" A501="-2/0"/><S53x5 A771="20036" A772="0" A501="2/0"/></O17>"#
+        )
+    };
+    let text = MACRO.replace(
+        r#"<O17 A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/><S40x1201 A762="80/84"/></O17>"#,
+        &[point("2", 88), point("1", 80), point("3", 96)].concat(),
+    );
+    let v = decode(&text).unwrap();
+    let symbol = &v[0].symbol;
+    let names: Vec<_> = symbol.prims.iter().filter_map(|g| match g { Prim::Text { pos, text, .. } if text == "X9A" => Some(pos.x), _ => None }).collect();
+    let first = symbol.pins.iter().find(|pin| pin.label == "X9A.1").unwrap().pos.x;
+    assert_eq!(names.len(), 1, "{names:?}");
+    assert!(names[0] < first, "{names:?} {first}");
+    let labels: Vec<_> = symbol.pins.iter().enumerate().filter(|(_, pin)| pin.label.starts_with("X9A.")).map(|(i, _)| symbol.pin_label_sides.get(&i)).collect();
+    assert_eq!(labels, [Some(&openecraft_core::model::LabelSide::Right); 3]);
+}
+
+#[test]
+fn a_function_without_a_connection_point_misses_none() {
+    // The main function of a PLC box in Siemens' macros: SPECIAL 14, no connection point.
+    let text = MACRO.replace(r#"<O17 A185="9" A1261="0" A1262="999" A1263="1"><S40x1201 A762="96/84"/></O17>"#, r#"<O17 A1261="0" A1262="14" A1263="0" A1381="301"><S61x183 A1061="0" A1063="0"/><S40x1201 A762="96/84"/></O17>"#);
+    let v = decode(&text).unwrap();
+    assert!(v[0].unresolved.is_empty(), "{:?}", v[0].unresolved);
+    assert_eq!(v[0].symbol.pins.len(), 1);
+    // With a designation it has a point to connect, which stays unresolved.
+    let v = decode(&text.replace(r#"<O17 A1261="0" A1262="14""#, r#"<O17 A185="3" A1261="0" A1262="14""#)).unwrap();
+    assert!(v[0].unresolved.iter().any(|u| u.master == "SPECIAL/14/0"), "{:?}", v[0].unresolved);
+}
+
+#[test]
+fn a_plc_box_drawn_with_its_points_is_a_module_with_channels() {
+    // As the ET 200SP modules of Siemens: a PLC box (301) with its supply and channel points.
+    let point = |d: &str, x: u32, kind: &str, props: &str| {
+        format!(r#"<O17 A185="{d}" A1261="0" A1262="13" A1263="1" A1381="300" A1382="{kind}"><S61x183 A1061="1"/><P11 {props}/><S40x1201 A762="{x}/84"/></O17>"#)
+    };
+    let points = [
+        point("L+", 60, "2\" A1383=\"5", ""),
+        point("2", 68, "1\" A1383=\"2", r#"P20405="BOOL" P20407="1""#),
+        point("1", 76, "1\" A1383=\"2", r#"P20405="BOOL" P20407="0""#),
+        point("3", 84, "1\" A1383=\"3", r#"P20405="BOOL" P20407="0""#),
+        point("5", 92, "1\" A1383=\"4", r#"P20405="INT" P20407="0""#),
+    ]
+    .concat();
+    let box_ = r#"<O17 A1261="0" A1262="14" A1263="0" A1381="301"><S61x183 A1061="0"/><S40x1201 A762="72/92"/></O17>"#;
+    let text = MACRO.replace(
+        r#"<O17 A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/><S40x1201 A762="80/84"/></O17>
+<O17 A185="9" A1261="0" A1262="999" A1263="1"><S40x1201 A762="96/84"/></O17>"#,
+        &format!("{box_}{points}"),
+    );
+    let v = decode(&text).unwrap();
+    let symbol = &v[0].symbol;
+    let label = |pin: usize| symbol.pins[pin].label.as_str();
+    let channels: Vec<_> =
+        symbol.plc_channels.iter().map(|c| (label(c.signal_pin.unwrap()), c.input, c.analog, c.data_type.as_str(), c.index)).collect();
+    assert_eq!(
+        channels,
+        [("1", Some(true), false, "Bool", 0), ("2", Some(true), false, "Bool", 1), ("5", Some(true), true, "Int", 0), ("3", Some(false), false, "Bool", 0)]
+    );
+    // Without the PLC box the points stay points of a device.
+    let v = decode(&text.replace(box_, "")).unwrap();
+    assert!(v[0].symbol.plc_channels.is_empty());
+}
+
+#[test]
+fn an_eplan_image_becomes_a_picture_of_the_symbol() {
+    let png = b"\x89PNG\r\n\x1a\nlogo";
+    let hex: String = png.iter().map(|b| format!("{b:02x}")).collect();
+    let image = |hidden: &str| {
+        format!(
+            r#"<O91 A1="91/1" A406="{hidden}" A1651="80/84" A1652="92/87" A1671="$(IMG)\Logo(1).png" A1674="1181" A1675="236"/><ExternalFile Path="$(IMG)\Logo(1).png" Coding="Hex">{hex}</ExternalFile>"#
+        )
+    };
+    let v = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("0")))).unwrap();
+    let pictures: Vec<_> = v[0].symbol.prims.iter().filter(|prim| matches!(prim, Prim::Image { .. })).collect();
+    let data = openecraft_core::document::Document::new("Logo(1).png", png).data;
+    // Top left, top right, bottom right, bottom left, y down from the reference point.
+    assert_eq!(pictures, [&Prim::Image { name: "Logo(1).png".into(), data, corners: [p(8., 5.), p(20., 5.), p(20., 8.), p(8., 8.)] }]);
+    assert!(!v[0].warnings.iter().any(|w| w.contains("O91") || w.contains("ExternalFile")), "{:?}", v[0].warnings);
+    // A hidden image is not drawn; one without its file is noted.
+    let hidden = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("1")))).unwrap();
+    assert!(!hidden[0].symbol.prims.iter().any(|prim| matches!(prim, Prim::Image { .. })));
+    let missing = decode(&MACRO.replace("<O4><O26>", r#"<O4><O26><O91 A1="91/1" A1651="80/84" A1652="92/87" A1671="$(IMG)\x.png"/>"#)).unwrap();
+    assert!(missing[0].warnings.contains("image $(IMG)\\x.png"), "{:?}", missing[0].warnings);
+}
+
+#[test]
 fn repeated_two_sided_designations_remain_two_independent_endpoints() {
     let text = MACRO.replace("A185=\"1\"", "A185=\"L1;L1\"").replace("A1262=\"13\"", "A1262=\"22\"");
     let v = decode(&text).unwrap();
@@ -468,6 +673,31 @@ fn repeated_two_sided_designations_remain_two_independent_endpoints() {
     let v = decode(&text.replace("L1;L1", "A;B")).unwrap();
     assert!(v[0].symbol.pins.is_empty());
     assert_eq!(v[0].unresolved[0].designations, ["A", "B"]);
+}
+
+#[test]
+fn a_two_sided_device_connection_point_393_has_both_ends_named_by_its_designation() {
+    // As the coil connections of Festo's valves: designation `1;`, outer and inner end.
+    let text = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#, r#"A185="1;" A186=";" A1261="0" A1262="393" A1263="0" A1381="1302"><S61x183 A1061="1"><S16x1062 A161="1"/><S16x1062 A161="2"/></S61x183>"#);
+    let v = decode(&text).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 4.), label: "1".into(), internal: false }, UserPin { pos: p(8., 10.), label: "1".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/393")), "{:?}", v[0].unresolved);
+}
+
+#[test]
+fn a_black_box_whose_points_are_left_open_draws_only_its_frame() {
+    // As the pressure sensor of Festo's soft start valves: SPECIAL 0 named INT, points `n`.
+    let black_box = |logic: &str| {
+        MACRO.replace(
+            r#"<O17 A185="9" A1261="0" A1262="999" A1263="1"><S40x1201 A762="96/84"/></O17>"#,
+            &format!(r#"<O17 A185="INT" A1261="0" A1262="0" A1263="0" A1381="604"><S61x183 A1061="1">{logic}</S61x183><S40x1201 A762="96/84"/><S89x5 A1651="0/-4" A1652="8/0"/></O17>"#),
+        )
+    };
+    let v = decode(&black_box(r#"<S16x1062 A161="n"/>"#)).unwrap();
+    assert!(v[0].unresolved.is_empty(), "{:?}", v[0].unresolved);
+    // A named point of its own stays unresolved.
+    let v = decode(&black_box(r#"<S16x1062 A161="1"/>"#)).unwrap();
+    assert!(v[0].unresolved.iter().any(|u| u.master == "SPECIAL/0/0"), "{:?}", v[0].unresolved);
 }
 
 #[test]
@@ -507,8 +737,9 @@ fn texts_keep_their_justification() {
     assert_eq!(text("9", "6ES7"), (p(2., 2. - 0.7), Anchor::Right));
     assert_eq!(text("2", "X10"), (p(2., 2. + 1.1), Anchor::Center));
     assert_eq!(text("0", "X10"), (p(2., 2.), Anchor::Left));
-    // The last line of a bottom justified text stands on the point.
-    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.5));
+    // The last line of a bottom justified text stands on the point, a line (1.4 sizes) below
+    // the first.
+    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.8));
 }
 
 #[test]
@@ -584,6 +815,30 @@ fn reimport_preserves_placed_pin_overrides_when_new_contacts_precede_existing_on
     let moved = decode(&MACRO.replace("80/84", "84/84")).unwrap();
     import_project(&mut project, &moved);
     assert_eq!(project.symbols[0], expanded[0].symbol);
+}
+
+#[test]
+fn a_reimport_that_adds_pins_reaches_the_project_symbol() {
+    // An older import did not understand the contact: the definition has no pins.
+    let pinless = decode(&MACRO.replace(r#"A1262="13""#, r#"A1262="998""#)).unwrap();
+    let with_pins = decode(MACRO).unwrap();
+    assert!(pinless[0].symbol.pins.is_empty() && with_pins[0].symbol.pins.len() == 1);
+    let part = |variants: &[Variant]| openecraft_parts::Part { number: "EK1100".into(), eplan_variants: variants.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
+    let mut project = openecraft_core::model::Project::new_default();
+    let (key, pins) = part_symbol(&mut project, &part(&pinless), None).unwrap();
+    assert!(pins.is_empty());
+    project.pages[0].symbols.push(openecraft_core::model::SymbolInst { sym: key.into(), ..Default::default() });
+    assert_eq!(part_symbol_ready(&project, &part(&with_pins), None), Ready::NeedsInstall);
+    let (key, pins) = part_symbol(&mut project, &part(&with_pins), None).unwrap();
+    assert_eq!((key, pins), (with_pins[0].symbol.key.as_str(), vec!["1".to_string()]));
+    assert_eq!(project.symbols.iter().find(|s| s.key == key).unwrap().pins, with_pins[0].symbol.pins);
+    // An edited definition stays as it was.
+    let mut edited = openecraft_core::model::Project::new_default();
+    part_symbol(&mut edited, &part(&pinless), None).unwrap();
+    edited.symbols[0].name = "Local edit".into();
+    let (_, pins) = part_symbol(&mut edited, &part(&with_pins), None).unwrap();
+    assert!(pins.is_empty());
+    assert_eq!(edited.symbols[0].name, "Local edit");
 }
 
 #[test]

@@ -214,6 +214,8 @@ pub enum Open {
     Property { object: properties::Object, key: String, value: String },
     /// The value of a property frozen as a value of its own (it followed a format).
     Freeze { object: properties::Object, key: String },
+    /// The value of a property for the whole project (empty: none).
+    ProjectValue { key: String, value: String },
 }
 
 /// A click of the pane: one named undo step each.
@@ -232,13 +234,17 @@ pub enum Step {
     MoveToDevice { page: PageRef, symbol: u64, tag: String },
     RenumberContact { page: PageRef, symbol: u64 },
     /// Removes the part of the row `index` of the device, which must be `number`.
-    RemovePart { tag: String, index: usize, number: String },
+    /// Removes the part reference `id` with its accessories (roadmap 2.22).
+    RemovePart { tag: String, id: u64 },
     AddAccessory { tag: String, number: String },
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
     RenameDevice { symbol: u64, tag: String },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
+    /// A suggestion of the dictionaries chosen under a text field: `text` sets the field, the translations of
+    /// `chosen` the project dictionary has not yet go into it.
+    Suggestion { text: Open, chosen: openecraft_core::translation::Suggestion },
 }
 
 /// What the pane collected while it was drawn.
@@ -399,6 +405,7 @@ impl Open {
             }
             Open::Property { object, key, value } => tables::set_property(prj, &object, &key, &value)?,
             Open::Freeze { object, key } => properties::freeze(prj, &object, &key).map(|_| ())?,
+            Open::ProjectValue { key, value } => properties::set_project_default(prj, &key, &value)?,
         }
         Ok(())
     }
@@ -471,12 +478,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             if prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal) {
                 strips::check_strip_change(prj, pi, si, &tag)?;
             }
-            let points = if device_boxes::is_box(&s) { device_boxes::points_of(prj, &prj.pages[pi], s.id) } else { Vec::new() };
-            prj.pages[pi].symbols[si].set_tag(tag.clone());
-            for p in prj.pages[pi].symbols.iter_mut().filter(|p| points.contains(&p.id)) {
-                p.tag.clone_from(&tag);
-            }
-            Ok(())
+            openecraft_core::placement_ops::retag(prj, symbol, &tag).map(|_| ())
         })
         .map(|()| None),
         Step::RenumberContact { page, symbol } => edit_copy(session, "renumber_contact", |prj| {
@@ -488,10 +490,12 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             Ok(())
         })
         .map(|()| None),
-        Step::RemovePart { tag, index, number } => edit_copy(session, "remove_device_part", |prj| {
-            let data = prj.devices.get_mut(&tag).filter(|d| d.parts.get(index).is_some_and(|p| p.number == number)).ok_or_else(|| changed().to_string())?;
-            data.parts.remove(index);
-            Ok(())
+        Step::RemovePart { tag, id } => edit_copy(session, "remove_device_part", |prj| {
+            let data = prj.devices.get_mut(&tag).ok_or_else(|| changed().to_string())?;
+            match openecraft_core::model::part_refs::remove(&mut data.parts, id).is_empty() {
+                true => Err(changed().to_string()),
+                false => Ok(()),
+            }
         })
         .map(|()| None),
         Step::AddAccessory { tag, number } => edit_copy(session, "add_device_accessory", |prj| parts::add_accessory(prj, parts_db, &tag, &number, 1).map(|_| ())).map(|()| None),
@@ -502,6 +506,12 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         .map(|()| None),
         Step::RenameDevice { symbol, tag } => run_named(session, plugins, "rename_symbol_device", serde_json::json!({ "id": symbol, "new_tag": tag })).map(|_| None),
         Step::FunctionDefinition { symbol, key } => run_named(session, plugins, "assign_function_definition", serde_json::json!({ "id": symbol, "function": key })).map(|_| None),
+        Step::Suggestion { text, chosen } => edit_copy(session, "take_translation_suggestion", |prj| {
+            text.write(prj)?;
+            openecraft_core::translation::take(&mut prj.languages, &chosen);
+            Ok(())
+        })
+        .map(|()| None),
     }
 }
 

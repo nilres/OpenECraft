@@ -6,7 +6,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::checks::{Accepted, Level};
+use openecraft_core::model::checks::{Accepted, CheckType, Level};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -54,6 +54,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_level,
     },
     CtxSpec {
+        name: "set_message_type",
+        help: tr_const!("Sets when a kind of message or the messages of a check are looked for in the check scheme the project uses; an edit that makes a message set to prevent is refused"),
+        params: &[
+            param("code", Kind::Str, tr_const!("Message code, e.g. wires.3f9a1c, or the name of a check")),
+            param("type", Kind::Str, tr_const!("none, offline, online, prevent, module, or default to take the change back")),
+        ],
+        run: set_type,
+    },
+    CtxSpec {
         name: "accept_message",
         help: tr_const!("Accepts a message as checked, so that it is no longer counted until it changes"),
         params: &[
@@ -63,18 +72,35 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("note", Kind::Str, tr_const!("Why the message is accepted")),
             optional("user", Kind::Str, tr_const!("Who accepted it")),
             optional("date", Kind::Str, tr_const!("Date of the acceptance")),
+            optional("content", Kind::Str, tr_const!("What the message says as shown by check (content): with reopen_changed_messages the message comes back when it says something else")),
         ],
         run: accept,
+    },
+    CtxSpec {
+        name: "reopen_changed_messages",
+        help: tr_const!("Sets whether an accepted message comes back as open when its text changes (a device or pin renamed, a value changed) instead of staying accepted while its check finds it about the same objects"),
+        params: &[optional("enabled", Kind::Bool, tr_const!("Accepted messages come back when their text changes (default true)"))],
+        run: reopen_changed,
     },
 ];
 
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
+    use openecraft_core::settings::{min_text_height, min_text_height_floor, text_clearance};
     let s = &prj.check_settings;
+    let mm = |v: f32| (f64::from(v) * 1000.0).round() / 1000.0;
     Ok(json!({
-        "scheme": s.scheme,
+        "scheme": s.active().map(|x| x.name.as_str()).unwrap_or_default(),
+        "scheme_id": s.scheme_id,
         "disabled": s.disabled_checks(),
+        "types": s.active().map(|x| x.types.iter().map(|(code, t)| (code.clone(), json!(t.key()))).collect::<serde_json::Map<_, _>>()).unwrap_or_default(),
         "levels": s.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
-        "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date })).collect::<Vec<_>>(),
+        "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date, "content": a.content })).collect::<Vec<_>>(),
+        "reopen_changed": s.reopen_changed,
+        "limits": {
+            "min_text_height": mm(min_text_height(prj)),
+            "min_text_height_floor": mm(min_text_height_floor(prj)),
+            "text_clearance": mm(text_clearance(prj)),
+        },
     }))
 }
 
@@ -129,6 +155,21 @@ fn set_level(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_type(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let code = a.req("code").trim().to_string();
+        if !is_code(&code) {
+            return Err(tr_fmt!("{} is not a message code as shown by check (e.g. wires.3f9a1c)", code));
+        }
+        let t = match a.req("type").trim().to_ascii_lowercase().as_str() {
+            "default" | "" => None,
+            other => Some(CheckType::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown type of check: {}", other)))?),
+        };
+        prj.check_settings.set_check_type(&code, t);
+        show(prj, a)
+    })
+}
+
 /// A level as the commands take it; `default` (or nothing): none.
 fn level(text: &str) -> Result<Option<Level>, String> {
     Ok(match text.trim().to_ascii_lowercase().as_str() {
@@ -154,8 +195,15 @@ fn accept(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if a.value("accept").and_then(Value::as_bool).unwrap_or(true) {
             let s = |n: &str| a.str(n).unwrap_or_default().to_string();
             // Whether the key is one of format 11 (`Accepted::keyed`) shows once the checks ran (`checks::follow_former_keys`).
-            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date"), keyed: false });
+            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date"), keyed: false, content: s("content").trim().to_string() });
         }
+        show(prj, a)
+    })
+}
+
+fn reopen_changed(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        prj.check_settings.reopen_changed = a.value("enabled").and_then(Value::as_bool).unwrap_or(true);
         show(prj, a)
     })
 }

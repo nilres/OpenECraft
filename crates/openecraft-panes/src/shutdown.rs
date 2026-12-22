@@ -1,7 +1,7 @@
 //! Prepare the last autosave and write the cache of a project folder without blocking the
 //! closing window.
 
-use crate::{autosave::Autosave, jobs::Job, session::Session};
+use crate::{autosave::{Autosave, PartsClose}, jobs::Job, session::Session};
 use openecraft_core::macros::MacroLibrary;
 use openecraft_i18n::tr_const;
 use openecraft_parts::PartsDb;
@@ -74,6 +74,7 @@ impl Shutdown {
         // Beside a folder of the private file system the close writes a project that changed to IndexedDB,
         // which the worker need not have finished: that copy is the newer one at the next start.
         let (previous, store, ready, mark) = autosave.closing(session);
+        let route = autosave.parts_closing(parts);
         let (parts, macros) = (parts.clone(), macros.clone());
         let job = Job::start(String::new(), ctx, move || {
             if let Some(previous) = previous {
@@ -91,13 +92,26 @@ impl Shutdown {
                 prepared.set_string("project_packed", if project_ok { String::new() } else { packed });
             }
             progress.store(2, Ordering::Relaxed);
-            if ready {
-                store.store("parts_db", parts.to_json().into_bytes());
-            }
-            if ready && store.works() {
-                prepared.set_string("parts_db", String::new());
-            } else {
-                prepared.set_string("parts_db", parts.to_json());
+            match route {
+                PartsClose::Store => {
+                    if ready {
+                        store.store("parts_db", parts.to_json().into_bytes());
+                    }
+                    if ready && store.works() {
+                        prepared.set_string("parts_db", String::new());
+                    } else {
+                        prepared.set_string("parts_db", parts.to_json());
+                    }
+                }
+                // A folder that cannot be written leaves a copy in the store, which the next start
+                // does not read: the folder keeps the parts of the save before.
+                PartsClose::Folder(Some(write)) => {
+                    if let Err(e) = write.run(&parts) {
+                        log::warn!("The parts folder was not written at the close: {e}");
+                        store.store("parts_db", parts.to_json().into_bytes());
+                    }
+                }
+                PartsClose::Folder(None) | PartsClose::Pending => {}
             }
             progress.store(3, Ordering::Relaxed);
             prepared.set_string("macros", macros.to_json());

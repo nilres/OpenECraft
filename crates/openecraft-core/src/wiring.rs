@@ -56,7 +56,7 @@ impl Order {
         }
     }
 
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             Order::Device => "device",
             Order::Position => "position",
@@ -65,8 +65,14 @@ impl Order {
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<Order> {
-        Order::ALL.into_iter().find(|o| o.code() == code.trim())
+        Order::ALL.into_iter().find(|o| o.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -209,8 +215,8 @@ pub fn set_mark(prj: &mut Project, w: &RoutedWire, mark: Option<Mark>, note: &st
     prj.wiring_marks.retain(|m| !m.matches(w));
     if let Some(mark) = mark {
         prj.wiring_marks.push(WiringMark {
-            from: w.from.clone(),
-            to: w.to.clone(),
+            from: w.from.as_str().into(),
+            to: w.to.as_str().into(),
             mark,
             note: note.trim().to_string(),
             color: w.color.clone(),

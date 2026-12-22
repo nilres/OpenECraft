@@ -20,7 +20,8 @@ fn issues_come_back_as_they_were_sent() {
     let mut accepted = Issue::new(Severity::Warning, key, vec!["-K1".into(), "3".into()], Some((2, 77)));
     accepted.check = "wires".into();
     accepted.accepted = true;
-    let named = Issue::new(Severity::Error, key, vec!["-K2".into(), "4".into()], Some((1, 5))).about([9, 7]).discriminated("pin 3");
+    let fix = openecraft_core::issue::Fix { text: IssueText::Template { key, args: vec!["-K2".into(), "5".into()] }, command: "link_placement".into(), args: serde_json::json!({ "id": 5, "function": 9 }) };
+    let named = Issue::new(Severity::Error, key, vec!["-K2".into(), "4".into()], Some((1, 5))).about([9, 7]).discriminated("pin 3").fixed_by(fix);
     let issues = vec![Issue::new(Severity::Error, key, vec!["a".into(), "b".into()], None), accepted, named, Issue::plain(Severity::Info, "A finished text {}", Some((0, u64::MAX)))];
     let back = read_issues(&write_issues(&issues).unwrap()).unwrap();
     assert_eq!(back, issues);

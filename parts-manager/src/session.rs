@@ -166,7 +166,7 @@ impl Session {
 
     /// All parts as a parts database (export).
     pub fn database(&self) -> PartsDb {
-        PartsDb { parts: self.parts.clone() }
+        PartsDb::new(self.parts.clone())
     }
 
     /// Opens a server catalog, or starts a new one (`None`) for `manufacturer`.

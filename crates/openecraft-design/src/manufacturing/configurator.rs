@@ -210,10 +210,10 @@ pub fn import(prj: &mut Project, text_in: &str) -> Result<Imported, String> {
             out.skipped.push(part);
             continue;
         };
-        let part_data = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == part);
-        let w = number(a, &["w", "width"]).or(part_data.map(|p| p.width)).filter(|v| *v > 0.0).unwrap_or(40.0);
-        let h = number(a, &["h", "height"]).or(part_data.map(|p| p.height)).filter(|v| *v > 0.0).unwrap_or(40.0);
-        let d = part_data.map(|p| p.depth).filter(|v| *v > 0.0).unwrap_or(20.0);
+        let size = crate::parts::find_part(prj, None, &part).map(|p| (p.width, p.height, p.depth));
+        let w = number(a, &["w", "width"]).or(size.map(|s| s.0)).filter(|v| *v > 0.0).unwrap_or(40.0);
+        let h = number(a, &["h", "height"]).or(size.map(|s| s.1)).filter(|v| *v > 0.0).unwrap_or(40.0);
+        let d = size.map(|s| s.2).filter(|v| *v > 0.0).unwrap_or(20.0);
         if add_item(prj, ei, PanelItem { kind: ItemKind::Accessory, part, face, w, h, d, ..Default::default() }, x, y) {
             out.accessories += 1;
         }

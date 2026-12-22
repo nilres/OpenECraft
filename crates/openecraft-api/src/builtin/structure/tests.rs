@@ -66,6 +66,20 @@ fn renaming_an_identifier_is_one_undoable_step() {
     assert_eq!(after.pages[0].function, "YY");
 }
 
+/// An identifier with a reserved character from an import is listed by the check and can be renamed or removed.
+#[test]
+fn stored_identifiers_with_reserved_characters_can_be_renamed_and_removed() {
+    let (p, _) = setup();
+    let mut prj = demo_project();
+    prj.pages[0].function = "QQ?".into();
+    let id = prj.pages[0].id;
+    let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ?", "new_id": "YY" }), true, &[id]);
+    assert_eq!(after.pages[0].function, "YY");
+    prj.structures.define_code("document", "E\\S", "", None);
+    let after = step(&p, &prj, "remove_structure", json!({ "aspect": "document", "id": "E\\S" }), false, &[]);
+    assert!(after.structures.code("document", "E\\S").is_none());
+}
+
 #[test]
 fn structure_boxes_are_undone_with_the_devices_that_follow() {
     let (p, _) = setup();
@@ -478,4 +492,39 @@ fn moving_a_code_before_itself_changes_nothing() {
     let args = json!({ "aspect": "document", "id": "EFS", "before": "EFS" });
     p.run(p.command("move_structure").unwrap(), &mut work, args.as_object().unwrap()).unwrap();
     assert_eq!(work.structures.page_aspects, prj.structures.page_aspects);
+}
+
+/// A notation is set in one step of the structure settings, refused when a tag would read two ways, and
+/// read back with the defaults.
+#[test]
+fn the_structure_notation_is_one_step_and_refuses_a_broken_one() {
+    let (p, prj) = setup();
+    let args = json!({ "aspect": "function", "separator": "=" });
+    assert!(changes(&p, &prj, "set_structure_notation", args.clone()).contains(Input::Area("structures")));
+    let after = step(&p, &prj, "set_structure_notation", args, true, &[]);
+    assert_eq!(after.structures.notation.separator(Aspect::Function), "=");
+    assert_eq!(after.pages, prj.pages, "tags stay stored in the default notation");
+    let mut work = after.clone();
+    let read = p.run(p.command("structure_notation").unwrap(), &mut work, json!({}).as_object().unwrap()).unwrap();
+    assert_eq!(read[1], json!({ "aspect": "function", "title": "Function", "prefix": "=", "separator": "=" }));
+    assert_eq!(read[5]["separator"], ".");
+    assert_eq!(work, after);
+    let broken = json!({ "aspect": "function", "separator": "+" });
+    let e = p.run(p.command("set_structure_notation").unwrap(), &mut work, broken.as_object().unwrap()).unwrap_err();
+    assert!(e.contains("=A1+B2"), "{e}");
+    assert_eq!(work, after);
+    // Back to the default: the notation is empty again, so the file does not change.
+    step(&p, &after, "set_structure_notation", json!({ "aspect": "function", "separator": "" }), true, &[]);
+    let restored = step(&p, &after, "set_structure_notation", json!({ "aspect": "=", "separator": "." }), true, &[]);
+    assert!(restored.structures.notation.is_empty());
+}
+
+/// The signs of the notation are reserved where an identifier is typed (plan 4.6 PR 3).
+#[test]
+fn an_identifier_with_a_sign_of_the_notation_is_refused() {
+    let (p, prj) = setup();
+    let mut work = step(&p, &prj, "set_structure_notation", json!({ "aspect": "location", "prefix": "@" }), true, &[]);
+    let run = |work: &mut Project, id: &str| p.run(p.command("define_structure").unwrap(), work, json!({ "aspect": "location", "id": id }).as_object().unwrap());
+    assert!(run(&mut work, "CAB@1").unwrap_err().contains('@'));
+    assert!(run(&mut work, "CAB1").is_ok());
 }

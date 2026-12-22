@@ -71,8 +71,14 @@ fn devices_are_grouped_by_structure() {
     let tags = ["=A1-K1", "-K2", "=A1-K3"].map(String::from);
     let groups = device_groups(&tags);
     assert_eq!(groups, vec![(String::new(), vec![&tags[1]]), ("=A1".to_string(), vec![&tags[0], &tags[2]])]);
-    assert_eq!(device_title("=A1-K1", true), "-K1");
-    assert_eq!(device_title("=A1-K1", false), "=A1-K1");
+    let mut prj = Project::default();
+    assert_eq!(device_title(&prj, "=A1-K1", true), "-K1");
+    assert_eq!(device_title(&prj, "=A1-K1", false), "=A1-K1");
+    // Shown in the notation of the project, grouped by the stored structure.
+    prj.structures.notation.set(Aspect::Function, Some("!"), None);
+    prj.structures.notation.set(Aspect::Product, Some("~"), None);
+    assert_eq!(device_title(&prj, "=A1-K1", true), "~K1");
+    assert_eq!(device_title(&prj, "=A1-K1", false), "!A1~K1");
 }
 
 #[test]
@@ -110,8 +116,8 @@ fn the_view_has_every_page_section_and_device() {
     assert_eq!(view.sections.len(), prj.sections.len());
     assert!(view.pages.iter().any(|p| p.section != 0));
     assert!(view.pages.iter().all(|p| p.section == 0 || view.sections.iter().any(|s| s.id == p.section)));
-    let devices: usize = view.devices.iter().map(|g| g.devices.len()).sum();
-    assert_eq!(devices, idx.devices.len());
+    let devices: std::collections::BTreeSet<&String> = view.devices.iter().flat_map(|g| &g.devices).map(|d| &d.tag).collect();
+    assert_eq!(devices.len(), idx.devices.len());
     let ids: Vec<u64> = view.pages.iter().map(|p| p.id).collect();
     assert!(view.devices.iter().flat_map(|g| &g.devices).flat_map(|d| &d.places).all(|p| ids.contains(&p.page)));
     let json = serde_json::to_string(&view).unwrap();
@@ -149,4 +155,29 @@ fn devices_of_a_moved_identifier_are_listed_first() {
     assert_eq!(structures(&prj), ["", "=A", "=B"]);
     prj.structures.move_segment(Function, "B", Some("A")).unwrap();
     assert_eq!(structures(&prj), ["", "=B", "=A"]);
+}
+
+#[test]
+fn the_view_lists_devices_under_their_further_designations_as_the_editor_does() {
+    let mut prj = sample::demo_project();
+    let idx = Index::build(&prj);
+    let tag = idx.sorted_tags()[0].clone();
+    prj.devices.entry(tag.clone()).or_default().values.insert(structure::FURTHER_DESIGNATIONS.into(), "=B2-K5".into());
+    let view = project_view(&prj, &idx, Lang::En);
+    let groups: Vec<&str> = view.devices.iter().filter(|g| g.devices.iter().any(|d| d.tag == tag)).map(|g| g.structure.as_str()).collect();
+    assert_eq!(groups, [Dt::parse(&tag).structure().as_str(), "=B2"]);
+    // The groups follow the tree of the editor: those of a structure before the deeper ones.
+    let groups = device_groups_in(&prj, idx.sorted_tags());
+    let tree = structure_tree(&prj, groups);
+    fn order(nodes: &[Node<&String>], out: &mut Vec<String>) {
+        for n in nodes {
+            if !n.items.is_empty() {
+                out.push(n.structure.clone());
+            }
+            order(&n.children, out);
+        }
+    }
+    let mut expected = Vec::new();
+    order(&tree, &mut expected);
+    assert_eq!(view.devices.iter().map(|g| g.structure.clone()).collect::<Vec<_>>(), expected);
 }

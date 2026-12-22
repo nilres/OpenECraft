@@ -127,6 +127,8 @@ A function has **connection points**. A point is a row with a permanent ID, so t
 
 **Invariants.** *Rejected:* a function's number of points equals its definition's, except for a definition that takes any number. *On a standard switch:* points are matched by `designation`; a point the new symbol lacks stays with the old symbol and is reported ([ids-and-names.md](ids-and-names.md#ids)).
 
+**As built (roadmap 2.43).** A point's ID is composite: the hidden ID of its function's symbol and a point number unique within that function (`SymbolInst::point_ids`, empty for 1, 2, 3 … in pin order; `point_max`, the highest number given out, so a dropped number is never given again). Old files load and save unchanged, and two clients that open the same old file agree on every ID without a merge. Overrides are kept per point number (`point_values`); defaults come from the symbol, not yet from the function definition. Matching: a library symbol that gains or loses pins (at open, paste and at the commit of a symbol edit) keeps each point on the pin of its designation where both are unique, the others by place; a symbol replaced by another keeps its points by place, as its wire ends and designations follow by place, and reports the points it drops. Library changes drop points without a report.
+
 ## Connections and definition points
 
 Resolves [AG-02](../roadmap/decisions.md#d-ag02): as in EPLAN, a connection is generated from the drawing, and the data a user enters on it is stored on a definition point placed on the line ([E-06-001](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/06-connections.md), [E-06-021](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/06-connections.md)).
@@ -238,7 +240,7 @@ A device has any number of part references and at most one with `role = main`. R
 | `templates` | Function templates, ordered by `sort_key` |
 | `accessories` | Rows of `part_key`, `quantity`, `required` (bool), `placement` (`none`, `beside`, `within`) |
 | `assembly` | Rows of `part_key`, `quantity`, and for a module the `position` it fills ([E-13-026](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/13-parts.md)) |
-| `variants` | `variant_of` (a part key) and the fields that differ; a variant is a part of its own that inherits the rest |
+| `variants` | in the part file of the base: a variant ID, a part key and the fields that differ; in memory a whole part with `variant_of` and `variant` |
 | `patterns` | Connection point patterns and mounting data ([AG-08](coverage.md#ag-08-3d-layout-space-assemblies-mates-mounting-logic-drilling-and-nc-data-adr)) |
 
 **Function templates.** Each has `definition_key` (exact), an optional `designation`, an optional `level`, `is_main` and a `sort_key`.
