@@ -326,7 +326,7 @@ Klemme sind getrennte Verbindungen). Automatische Nummerierung: fortlaufend, Sei
 (`3.4.1`) oder nach Potenzialname (`L1`, `+24V`), mit Präfix und Startwert; manuell
 gesetzte Nummern bleiben erhalten. Gezeigt im Schaltplan, in der Verbindungsliste und
 der Leitungsliste des Schaltschranks; Prüfungen auf widersprüchliche und doppelte
-Nummern. Ein Projekt mit Verbindungsnummern wird im Dateiformat 11 geschrieben, das
+Nummern. Ein Projekt mit Verbindungsnummern wird im Dateiformat 2026.12.20 geschrieben, das
 Version 0.1.6 und ältere nicht öffnen.
 
 Für vorkonfektionierte Leitungen kann das Projekt stattdessen jede Leitung nummerieren

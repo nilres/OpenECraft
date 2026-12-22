@@ -114,6 +114,31 @@ fn frame_texts_escape_and_trim_like_title_blocks_and_stay_empty_on_pages_without
     assert_eq!(crate::frame::column_range(&prj, at), (String::new(), String::new()));
 }
 
+/// A freely drawn frame names its columns and rows by its path areas, in its texts and
+/// its references; a generated frame draws its strips over them.
+#[test]
+fn path_areas_fill_the_texts_of_a_free_frame_and_the_strips() {
+    use crate::frame::PlotFrame;
+    let mut prj = Project::default();
+    let text = |pos: P, text: &str| Prim::Text { pos, text: text.into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None };
+    let (column_areas, row_areas) = (vec![[20.0, 200.0], [220.0, 40.0], [260.0, 140.0]], vec![[20.0, 30.0], [50.0, 200.0]]);
+    let artwork = vec![text(p(100., 15.), "{frame.column}"), text(p(230., 15.), "{frame.column}"), text(p(15., 100.), "{frame.row}")];
+    crate::frame::set(&mut prj, PlotFrame { name: "Free".into(), column_areas: column_areas.clone(), row_areas: row_areas.clone(), artwork, ..Default::default() }).unwrap();
+    prj.forms.default_frame = "Free".into();
+    let mut d = Rec::default();
+    draw_frame(&mut d, &prj, 0);
+    assert_eq!(d.texts.iter().map(|t| t.1.as_str()).collect::<Vec<_>>(), ["1", "2", "B"]);
+    assert_eq!(crate::frame::column_of(&prj, 0, p(240.0, 100.0)), "2");
+    assert_eq!(crate::frame::column_range(&prj, 0), ("1".into(), "3".into()));
+    let generated = PlotFrame { column_areas, row_areas, ..Default::default() };
+    let mut d = Rec::default();
+    draw_plot_frame(&mut d, &prj, 0, &generated);
+    let strip = |top: bool| d.texts.iter().filter(|t| if top { t.0.y < 14.0 } else { t.0.x < 14.0 && t.0.y < 250.0 }).map(|t| (t.0, t.1.as_str())).collect::<Vec<_>>();
+    assert_eq!(strip(true).iter().map(|t| t.1).collect::<Vec<_>>(), ["1", "2", "3"]);
+    assert!((strip(true)[1].0.x - 240.0).abs() < 1e-3);
+    assert_eq!(strip(false).iter().map(|t| (t.1, t.0.y)).collect::<Vec<_>>(), [("A", 35.0), ("B", 150.0)]);
+}
+
 /// The frame editor's preview draws the title block in the edited frame, also when the
 /// page uses another one.
 #[test]
@@ -164,7 +189,7 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
     for rot in 0..4 { for mirror in [false,true] {
         let mut s = SymbolInst {pos:p(40.,40.),rot,mirror,function_text:"Header".into(),..Default::default()};
         let mut draw = Rec::default();
-        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new(),&refs);
+        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new(),&refs,None);
         assert_eq!(draw.styled.iter().map(|(_,t,_)|t.as_str()).collect::<Vec<_>>(),["Header","/11.4","/12.2","Tail"]);
         assert_eq!(draw.page_links.iter().map(|(_,_,page)|*page).collect::<Vec<_>>(),[0,1]);
         assert_eq!(draw.link_symbols,[11,12]);
@@ -174,7 +199,7 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
         }
         s.function_text.clear();
         let mut short = Rec::default();
-        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new(),&refs);
+        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new(),&refs,None);
         assert_eq!(short.styled.len(),3);
         assert_eq!(short.styled[0].0,s.pos+block.row_pos(0,3).transform(rot,mirror));
     }}
@@ -242,7 +267,7 @@ fn placed_wire_labels_render_live_values_despite_hidden_automatic_labels_after_r
         prj.pages[0].wires[0].core=value.into();
         prj=Project::from_json(&prj.to_json()).unwrap();
         let an=Analysis::build(&prj);let mut draw=Rec::default();
-        draw_wire_labels(&mut draw,&prj,(&an.netlist,&an.open),0,&core_labels_with_index(&prj,&an.index,0));
+        draw_wire_labels(&mut draw,&prj,(&an.netlist,&an.open),0,&core_labels_with_index(&prj,&an.index,0), false);
         if value.is_empty() {assert!(draw.styled.is_empty());}
         else {
             assert_eq!(draw.styled.len(),1);
@@ -293,7 +318,7 @@ fn attribute_block_part_values_use_full_identity_on_structured_pages() {
     });
     prj.parts.push(crate::model::Part { number: "SECOND".into(), manufacturer: "Maker".into(), ..Default::default() });
     prj.devices.insert("=F1+L1-K1".into(), crate::model::DeviceData {
-        parts: vec![crate::model::PartRef { number: "FIRST".into(), count: 1, total:false }, crate::model::PartRef { number: "SECOND".into(), count: 1, total:false }], ..Default::default()
+        parts: vec![crate::model::PartRef { number: "FIRST".into(), count: 1, total:false, ..Default::default() }, crate::model::PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() }], ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst {
         id: 10, sym: "user:block".into(), tag: "=F1+L1-K1".into(), function_text: "Live".into(), pos: p(40., 40.),
@@ -316,13 +341,13 @@ fn separately_annotated_wires_keep_properties_without_duplicate_labels() {
     let prj = Project::from_json(&prj.to_json()).unwrap();
     let analysis = Analysis::build(&prj);
     let mut hidden = Rec::default();
-    draw_wire_labels(&mut hidden, &prj, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&prj, &analysis.index, 0));
+    draw_wire_labels(&mut hidden, &prj, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&prj, &analysis.index, 0), false);
     assert!(hidden.texts.is_empty() && hidden.lines.is_empty(), "nor the point the number moved onto");
     assert_eq!((prj.pages[0].conn_defs[0].number.as_str(), prj.pages[0].conn_defs[0].hidden), ("101", true));
     let mut visible = prj.clone();
     visible.pages[0].wires[0].hide_labels = false;
     let mut draw = Rec::default();
-    draw_wire_labels(&mut draw, &visible, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&visible, &analysis.index, 0));
+    draw_wire_labels(&mut draw, &visible, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&visible, &analysis.index, 0), false);
     assert_eq!(draw.texts.iter().filter(|(_,text,_,_)| text == "101").count(), 1, "the number once");
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "-W1"));
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "BN"));
@@ -427,7 +452,7 @@ fn part_pictures_show_the_picture_of_the_chosen_part_fitted_into_their_area() {
     prj.parts.push(crate::model::Part { number: "WIDE".into(), picture: png(400, 100), ..Default::default() });
     prj.parts.push(crate::model::Part { number: "TALL".into(), picture: png(100, 200), ..Default::default() });
     prj.parts.push(crate::model::Part { number: "BARE".into(), ..Default::default() });
-    let part = |number: &str| crate::model::PartRef { number: number.into(), count: 1, total: false };
+    let part = |number: &str| crate::model::PartRef { number: number.into(), count: 1, total: false, ..Default::default() };
     prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![part("WIDE"), part("TALL")], ..Default::default() });
     prj.devices.insert("-K2".into(), crate::model::DeviceData { parts: vec![part("BARE")], ..Default::default() });
     let place = |id, sym: &str, tag: &str, pos, rot| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos, rot, ..Default::default() };
@@ -654,7 +679,7 @@ fn cover_rows_sit_centred_inside_their_box() {
     prj.info.company = "Schaltanlagenbau Musterstadt GmbH & Co. KG, Werk Nord".into();
     let cover = prj.pages.iter().position(|pg| pg.kind == PageKind::Cover).unwrap();
     let mut d = Rec::default();
-    draw_cover(&mut d, &prj, &crate::frame::of_page(&prj, cover));
+    draw_cover(&mut d, &prj, &crate::frame::of_page(&prj, cover), false);
     let (a, b) = *d.rects.last().unwrap();
     let rows: Vec<_> = d.texts.iter().filter(|t| t.0.y > a.y).collect();
     assert_eq!(rows.len(), 10);
@@ -732,6 +757,17 @@ fn a_window_cuts_what_crosses_its_edge() {
     assert!(d.texts.is_empty());
 }
 
+#[test]
+fn a_window_keeps_the_rotation_of_texts() {
+    let mut d = Rec::default();
+    let mut w = Window { d: &mut d, r: R::from_points(p(0.0, 0.0), p(10.0, 10.0)) };
+    let style = TextStyle { angle: 90.0, ..TextStyle::plain(2.0, Anchor::Center, VAnchor::Middle) };
+    w.styled_text(p(5.0, 5.0), "upright", &style, Ink::Text);
+    w.styled_text(p(12.0, 5.0), "outside", &style, Ink::Text);
+    assert_eq!(d.styled.len(), 1, "{:?}", d.styled);
+    assert_eq!((d.styled[0].1.as_str(), d.styled[0].2.angle), ("upright", 90.0));
+}
+
 /// A rail of `n` remote I/O modules, 15 mm wide, in the enclosure +1E62.
 fn rail_of_modules(n: usize) -> Enclosure {
     let items = (0..n)
@@ -745,10 +781,83 @@ fn a_mounting_page_prints_the_tag_without_the_location_of_its_enclosure() {
     let mut e = rail_of_modules(2);
     e.items[1].tag = "+2E1-K1".into();
     let (page, editor) = (PageTags::page(None), PageTags::default());
-    assert_eq!(page.text(&e, &e.items[0]), "-ADI1");
-    assert_eq!(page.text(&e, &e.items[1]), "+2E1-K1", "another location stays");
-    assert_eq!(editor.text(&e, &e.items[0]), "+1E62-ADI1");
+    let mut prj = Project::default();
+    assert_eq!(page.text(&prj, &e, &e.items[0]), "-ADI1");
+    assert_eq!(page.text(&prj, &e, &e.items[1]), "+2E1-K1", "another location stays");
+    assert_eq!(editor.text(&prj, &e, &e.items[0]), "+1E62-ADI1");
+    // In the notation of the project (plan 4.6 PR 3).
+    prj.structures.notation.set(crate::structure::Aspect::Product, Some("~"), None);
+    prj.structures.notation.set(crate::structure::Aspect::Location, Some("@"), None);
+    assert_eq!(page.text(&prj, &e, &e.items[1]), "@2E1~K1");
+    assert_eq!(editor.text(&prj, &e, &e.items[0]), "@1E62~ADI1");
     assert_eq!((page.size(0.35), editor.size(0.35)), (PAGE_TAG_MIN, 0.35));
+}
+
+#[test]
+fn the_window_of_a_face_holds_its_rails_and_ducts() {
+    let prj = Project::default();
+    let mut e = rail_of_modules(2);
+    let devices = face_window(&prj, &e, Face::Plate);
+    let duct = PanelItem { id: 90, kind: ItemKind::Duct, face: Face::Plate, x: 50.0, y: 800.0, w: 1000.0, h: 60.0, ..Default::default() };
+    e.items.push(duct.clone());
+    let m = e.face_offset(Face::Plate);
+    let r = face_window(&prj, &e, Face::Plate);
+    assert!(r.max.x >= 1050.0 + m.x && r.max.y >= 860.0 + m.y, "{r:?}");
+    assert!(r.max.x > devices.max.x && r.max.y > devices.max.y, "{devices:?} {r:?}");
+    // A door alone shows its devices: the ducts behind it, drawn dashed without a label, do not widen it.
+    for i in &mut e.items {
+        i.face = Face::Door;
+    }
+    let with = face_window(&prj, &e, Face::Door);
+    e.items.retain(|i| i.kind != ItemKind::Duct);
+    assert_eq!(with, face_window(&prj, &e, Face::Door));
+    // Without devices the whole face shows, as before.
+    e.items = vec![duct];
+    let (w, h) = e.view_size(Face::Plate);
+    assert_eq!(face_window(&prj, &e, Face::Plate), R::from_points(p(0.0, 0.0), p(w, h)));
+}
+
+#[test]
+fn the_label_of_an_upright_duct_stays_in_the_duct_on_a_page_of_one_face() {
+    let mut prj = Project::default();
+    let item = |id, kind, x, y, w, h| PanelItem { id, kind, face: Face::Plate, x, y, w, h, ..Default::default() };
+    // The duct reaches far over the devices beside it.
+    let items = vec![
+        item(3, ItemKind::Device, 60.0, 250.0, 80.0, 60.0),
+        item(4, ItemKind::Device, 340.0, 250.0, 80.0, 60.0),
+        item(5, ItemKind::Duct, 220.0, 60.0, 40.0, 500.0),
+    ];
+    prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 600.0, items, ..Default::default() });
+    let mut d = Rec::default();
+    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), &crate::frame::PlotFrame::default());
+    let (c, text, style) = d.styled.iter().find(|t| t.1.contains("500 mm")).expect("the label of the duct");
+    assert_eq!(style.angle, 90.0);
+    let half = p(0.0, text_width(text, style.size) / 2.0);
+    // The outline of the duct is whole and holds the label from end to end.
+    let outlines = d.polys.iter().filter(|o| !o.2).map(|o| o.0.iter().skip(1).fold(R::from_points(o.0[0], o.0[0]), |mut r, q| {
+        r.extend(*q);
+        r
+    }));
+    let duct = |r: &R| ((r.max.y - r.min.y) / (r.max.x - r.min.x) - 500.0 / 40.0).abs() < 0.1;
+    assert!(outlines.into_iter().any(|r| duct(&r) && r.contains(*c - half) && r.contains(*c + half)), "{c:?} {half:?} {:?}", d.polys);
+}
+
+#[test]
+fn the_label_beside_a_full_rail_stays_on_a_page_of_one_face() {
+    let mut prj = Project::default();
+    let item = |id, kind, x, y, w, h| PanelItem { id, kind, face: Face::Plate, x, y, w, h, ..Default::default() };
+    // A device covers the whole rail: its label stands under it.
+    let items = vec![item(3, ItemKind::Device, 180.0, 60.0, 100.0, 200.0), item(4, ItemKind::Rail, 210.0, 60.0, 35.0, 200.0)];
+    prj.layout.enclosures.push(Enclosure { id: 2, width: 600.0, height: 800.0, items, ..Default::default() });
+    let e = &prj.layout.enclosures[0];
+    let (t, label, size) = profile_label_place(e, &e.items[1], 1.0).expect("room beside the rail");
+    let m = e.face_offset(Face::Plate);
+    let end = t + m.y + text_width(&label, size) / 2.0;
+    assert!(end > 260.0 + m.y + 40.0, "the label reaches further than the margin: {end}");
+    assert!(face_window(&prj, e, Face::Plate).max.y >= end);
+    let mut d = Rec::default();
+    draw_mounting_page(&mut d, &prj, 2, Some(Face::Plate), &crate::frame::PlotFrame::default());
+    assert!(d.styled.iter().any(|t| t.1 == label && t.2.angle == 90.0), "{:?}", d.styled);
 }
 
 #[test]
@@ -2218,6 +2327,29 @@ fn a_symbol_with_a_tag_field_writes_its_tag_once() {
     assert_eq!(d.texts.iter().filter(|t| t.1 == "Level").count(), 1);
 }
 
+/// The tag fields parse the stored tag and show their part in the notation of the project
+/// (plan 4.6 PR 3).
+#[test]
+fn the_tag_fields_of_a_symbol_follow_the_notation() {
+    let mut prj = Project::default();
+    let field = |kind, y| Prim::Field { kind, pos: p(3., y), size: 2., anchor: Anchor::Left, angle: None };
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:fields".into(), show_tag: true,
+        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
+        pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false }], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:fields".into(), pos: p(100.0, 100.0), tag: "=A1-U1-K1".into(), ..Default::default() });
+    prj.structures.notation.set(crate::structure::Aspect::Function, Some("!"), None);
+    prj.structures.notation.set(crate::structure::Aspect::Product, Some("~"), None);
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    let texts: Vec<&str> = d.texts.iter().map(|t| t.1.as_str()).collect();
+    for shown in ["!A1~U1~K1", "~K1", "~U1~K1"] {
+        assert!(texts.contains(&shown), "{shown}: {texts:?}");
+    }
+    assert!(texts.iter().all(|t| !t.contains("-K1")), "{texts:?}");
+    assert_eq!(prj.pages[0].symbols[0].tag, "=A1-U1-K1");
+}
+
 #[test]
 fn a_tag_row_of_a_property_block_counts_as_a_tag_field() {
     use crate::symbols::{BlockAlign, PropertyBlock};
@@ -2455,6 +2587,7 @@ fn resulting_labels_fall_back_to_the_values_of_the_wire() {
         (&an.netlist, &an.open),
         0,
         &core_labels_with_index(&prj, &an.index, 0),
+        false,
     );
     assert_eq!(
         draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(),
@@ -2503,7 +2636,7 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     let an = Analysis::build(&prj);
     assert!(an.open.net_of_wire(10).is_some());
     let mut draw = Rec::default();
-    draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
+    draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0), false);
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
 }
 
@@ -2518,7 +2651,7 @@ fn a_placed_number_label_shows_the_number_of_a_definition_point() {
     let drawn = |prj: &Project| {
         let an = Analysis::build(prj);
         let mut draw = Rec::default();
-        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0));
+        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0), false);
         draw.styled.iter().map(|s| s.1.clone()).collect::<Vec<_>>()
     };
     assert_eq!(drawn(&prj), ["5"]);

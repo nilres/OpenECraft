@@ -62,7 +62,7 @@ const AC_DC: &[&str] = &["AC", "DC", "AC/DC"];
 const IP: &[&str] = &["IP00", "IP20", "IP40", "IP44", "IP54", "IP55", "IP65", "IP66", "IP67", "IP68", "IP69K"];
 const POLLUTION: &[&str] = &["1", "2", "3", "4"];
 const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
-const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface"];
+const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
     // ------------------------------------------------------------------ project
@@ -610,4 +610,8 @@ pub(super) const ROWS: &[Row] = &[
     // Where a new terminal or a function without a tag of its own looks for the strip or tag it adopts (F08.10, F04.4).
     r("project.search_direction", tr_const!("Search direction of strip and tag adoption"), Project, General, Choice, "").of(SEARCH_DIRECTIONS).setting(),
     r("page.search_direction", tr_const!("Search direction of strip and tag adoption"), Page, General, Choice, "").of(SEARCH_DIRECTIONS),
+    r("project.skip_required_accessories", tr_const!("Do not add the required accessories of a part selected for a device"), Project, General, Bool, "").setting(),
+    r("project.max_planning_level", tr_const!("Highest level of detail of a planning object"), Project, General, Integer, "").setting(),
+    r("project.units", tr_const!("Units of measurement"), Project, Documentation, Choice, "").of(&["mm", "in"]),
+    r("page.cover_layout", tr_const!("Cover sheet layout"), Page, General, Choice, "").of(&["built_in", "own"]),
 ];

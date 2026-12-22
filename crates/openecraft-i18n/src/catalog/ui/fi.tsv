@@ -1,4 +1,5 @@
 # English<TAB>Suomi – openecraft-ui: shared widgets and dialogs (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+(by its kind)	(lajin mukaan)
 (no manufacturer)	(ei valmistajaa)
 (no product group)	(ei tuoteryhmää)
 (no supplier)	(ei toimittajaa)
@@ -22,12 +23,17 @@ All parts are up to date	Kaikki osat ovat ajan tasalla
 Already in the parts database	On jo osatietokannassa
 Apply {} updates	Ota käyttöön {} päivitystä
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Kotelon alueet, joilla ei saa olla laitteita (sijoittelu) tai aukkoja ja reikiä (aukko); sijainti ja koko pinnan koordinaateissa kuten sen kohteilla.
+Assume Windows trackpad	Oleta Windows-kosketuslevy
+Can be mounted directly on the wall or ceiling of a room, without a rail	Voidaan asentaa suoraan tilan seinään tai kattoon ilman asennuskiskoa
+Cannot write {} to the storage of the browser	Kohdetta {} ei voida kirjoittaa selaimen tallennustilaan
 Check the parts database for updates	Tarkista osatietokannan päivitykset
 Checking for part updates…	Tarkistetaan osien päivityksiä…
 Clearance front	Etäisyys edessä
 Clearance left	Etäisyys vasemmalla
 Clearance right	Etäisyys oikealla
 Click a face, edge or corner to look from there; drag to orbit	Napsauta pintaa, särmää tai kulmaa katsoaksesi sieltä; vedä kiertääksesi
+Comfortable	Mukava
+Compact (desktop)	Tiivis (työpöytä)
 Compared with {} parts of the server	Verrattu palvelimen {} osaan
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vertaa paikallisia osia osapalvelimeen: uudemmat versiot, poistumassa olevat, valikoimasta poistuneet ja poistetut osat
 Connect to a parts server and search.	Muodosta yhteys osapalvelimeen ja hae.
@@ -117,6 +123,7 @@ Parts this part is assembled from; the bill of materials lists them under it	Osa
 Personal access token	Henkilökohtainen käyttöoikeustokeni
 Place by clicking into the view	Sijoita napsauttamalla näkymää
 Placing	Sijoittelu
+Plan symbol	Tasopiirrossymboli
 Prices / other	Hinnat / muut
 Remember sign-in	Muista kirjautuminen
 Remember token on this computer	Muista tunniste tällä tietokoneella
@@ -129,7 +136,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Raportti kopioit
 Report copied. Paste it into the GitHub issue form and submit it there.	Raportti kopioitu. Liitä se GitHubin issue-lomakkeeseen ja lähetä se siellä.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Virheestä ilmoittaminen avaa GitHubin selaimessasi lomakkeessa näkyvillä tiedoilla; sitä ennen ei lähetetä mitään.
 Reports are public. A GitHub account is needed to submit them.	Raportit ovat julkisia. Niiden lähettämiseen tarvitaan GitHub-tili.
-Reset filter	Nollaa suodatin
 Restricted areas: {}	Kielletyt alueet: {}
 Retake screenshot	Ota kuvakaappaus uudelleen
 Review your report on GitHub and submit it there.	Tarkista raporttisi GitHubissa ja lähetä se siellä.
@@ -157,15 +163,20 @@ Smallest conductor the clamp takes (0: not known)	Pienin johdin, jonka liitin ot
 Stands on the floor of a room	Seisoo huoneen lattialla
 Stands on the floor of a room, like pumps, tanks and compressors	Seisoo huoneen lattialla, kuten pumput, säiliöt ja kompressorit
 Steps to reproduce (optional)	Toistamisen vaiheet (valinnainen)
+Strict	Tiukka
 Successor {}	Seuraaja {}
+Symbol of the part on installation plans (IEC 60617-11); by its kind: socket outlet, switch, light … from its subgroup	Osan piirrosmerkki asennustasopiirustuksissa (IEC 60617-11); lajin mukaan: pistorasia, kytkin, valaisin … sen alaryhmästä
 Take {} values from the technical data	Ota {} arvoa teknisistä tiedoista
 Technical details	Tekniset tiedot
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-etunäkymää käytetään kaapin etunäkymässä ja asennuskuvasivuilla, 3D-mallia kaapin 3D-näkymässä. Molemmat sovitetaan asennustietoihin (leveys × korkeus × syvyys).
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Palvelimen osoite ja asetuksesi säilytetään käyttäjäkansiossasi tällä tietokoneella; käyttöoikeustokenia ja salasanaasi ei tallenneta.
+The base part is not in this parts list	Perusosa ei ole tässä osaluettelossa
+The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base.	Perusosa, jonka tiedosto säilyttää tästä osasta vain sen, mikä poikkeaa. Kenttä, joka on sama kuin perusosan, seuraa perusosaa.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editori muodostaa yhteyden vain määrittämiisi palvelimiin: osapalvelimet, projektipalvelimet, EPLAN Data Portal ja Autodesk Vault saavat pyyntösi, kirjautumisesi ja sen, mitä tallennat niihin. Niiden ylläpitäjillä on omat tietosuojaselosteensa.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Valmistajan tiedosto, jossa on valaisimen joka suuntaan lähettämä valo; valaistuslaskenta käyttää sitä
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Malli ({} × {} × {}) poikkeaa asennustiedoista ({} × {} × {}); se venytetään asennustietojen mukaiseksi.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	Ainoa poikkeus on esiasetettu osapalvelin: OpenECraft-projektin julkinen osapalvelin, https://parts-server.openecraft.org, vastaanottaa pyyntösi ja laitteesi IP-osoitteen, kun ohjelma muodostaa siihen yhteyden. Anna toisen osapalvelimen osoite käyttääksesi sitä sen sijaan.
+The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it	Osa ei toimi ilman sitä: osan valitseminen laitteelle lisää sen, ja projektin tarkistus ilmoittaa laitteesta, jolta se puuttuu
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Osien hallinta ei aseta evästeitä. Se säilyttää palvelimen osoitteen ja asetuksesi selaimesi tallennustilassa; selaimen sivustotietojen tyhjentäminen poistaa ne. Käyttöoikeustokenia ja salasanaasi ei tallenneta.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Osien hallinta ei käytä seurantaa eikä analytiikkaa; OpenECraftin tekijöille ei lähetetä mitään.
 The parts server has no library {} yet	Osapalvelimella ei ole vielä kirjastoa {}
@@ -178,6 +189,7 @@ This part is an accessory	Tämä osa on lisävaruste
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Päivitysten löytämiseksi OpenECraft kysyy käynnistyessään GitHubilta uusinta julkaisua, ellet poista tätä käytöstä asetuksista; GitHub saa tietokoneesi IP-osoitteen.
 Top group	Pääryhmä
 Top group {}, product group {}, subgroup {}	Pääryhmä {}, tuoteryhmä {}, alaryhmä {}
+Touch (tablet)	Kosketus (tabletti)
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Käännä mallia niin, että sen etupuoli on katsojaan päin (+Z) ja yläpuoli on +Y
 Turn the view 90° to the left	Käännä näkymää 90° vasemmalle
 Turn the view 90° to the right	Käännä näkymää 90° oikealle
@@ -187,6 +199,8 @@ Uploading {} parts…	Ladataan {} osaa palvelimelle…
 Use generated connection points again	Käytä taas luotuja liitäntäpisteitä
 Use macros	Käytä makroja
 Use model size as mounting data	Käytä mallin kokoa asennustietoina
+Variant ID	Variantin tunnus
+Variant of	Muunnos osasta
 Voltage / current	Jännite / virta
 WALL	SEINÄ
 Wall mounting	Seinäasennus
@@ -238,6 +252,7 @@ up to {} mm²	enintään {} mm²
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementtiä, osan EPLAN-makrosta
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} kolmiota
 {} – unreadable faces left out: {}	{} – lukukelvottomat pinnat jätetty pois: {}
+{} – {} mm²	{} – {} mm²
 {}, {} wires per connection point	{}, {} johtoa liitäntäpistettä kohti
 {}: 2D front view with {} elements assigned to {}	{}: 2D-etunäkymä, jossa {} elementtiä, määritetty kohteeseen {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-malli, jossa {} kolmiota ({} × {} × {} mm), määritetty kohteeseen {}

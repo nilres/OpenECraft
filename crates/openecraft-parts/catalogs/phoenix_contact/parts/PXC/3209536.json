@@ -1,0 +1,45 @@
+{
+  "id": "a0ee66badb6448c167c74c827994bd3d",
+  "name": "PXC.3209536",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.3209536",
+  "item": {
+    "number": "PXC.3209536",
+    "type_number": "PT 2,5-PE",
+    "order_number": "3209536",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Protective conductor terminal block PT 2,5-PE, push-in, 2.5 mm², green-yellow",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "PE terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: PE\nCross-section: 2.5 mm²\nEnd bracket: PXC.3022218",
+    "certificates": "",
+    "datasheet": "",
+    "width": 5.2,
+    "height": 48.5,
+    "depth": 29.3,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

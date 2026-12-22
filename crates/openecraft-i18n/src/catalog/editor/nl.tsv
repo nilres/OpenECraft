@@ -1,6 +1,6 @@
+# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaal {}
   (built-in)	  (ingebouwd)
-# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(als de ruimte)
 (choose a part)	(kies een artikel)
 (choose)	(kiezen)
@@ -162,6 +162,7 @@ Add task area	Taakgebied toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
 Add the missing ones	Ontbrekende toevoegen
 Add to device	Aan apparaat toevoegen
+Add to the device's parts	Toevoegen aan de artikelen van het apparaat
 Add to the pre-planning	Aan de voorplanning toevoegen
 Add user	Gebruiker toevoegen
 Add view	Aanzicht toevoegen
@@ -300,7 +301,6 @@ At the origin	In de oorsprong
 At the supply point: Ik3 max {} kA, Ik1 min {} kA	Op het voedingspunt: Ik3 max {} kA, Ik1 min {} kA
 At the top level	Op het hoogste niveau
 Attach an enclosure here	Hier een behuizing aanbouwen
-Author	Auteur
 Auto-connect	Automatisch verbinden
 Auto-connect found no free connection point facing its arms: draw the missing wires to it, or place it in line with free connection points	Automatisch verbinden vond geen vrij aansluitpunt tegenover zijn armen: teken de ontbrekende draden ernaartoe, of plaats het in lijn met vrije aansluitpunten
 Auto-connect selection	Selectie automatisch verbinden
@@ -428,7 +428,6 @@ Changes the page order; the name stays	Wijzigt de paginavolgorde; de naam blijft
 Changes the tag of all functions of this device	Wijzigt de aanduiding van alle functies van dit apparaat
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat met een AI-model naar keuze dat het project leest en met uw toestemming wijzigt
 Chats	Chats
-Check	Controle
 Check ({} errors)	Controle ({} fouten)
 Check again	Opnieuw controleren
 Check all	Alles aanvinken
@@ -467,6 +466,7 @@ Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
 Choose pages	Pagina's kiezen
 Choose the building.	Kies het gebouw.
+Choose the symbol to draw instead	Kies het symbool dat in plaats daarvan wordt getekend
 Chooses the pages whose structure starts with this	Kiest de pagina's waarvan de structuur hiermee begint
 Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
@@ -611,7 +611,6 @@ Connectors	Connectoren
 Connects free connection points of the selected symbols with facing ones	Verbindt vrije aansluitpunten van de geselecteerde symbolen met tegenover elkaar liggende
 Connects to the project server and shows its projects, without the project of the last session	Verbindt met de projectserver en toont zijn projecten, zonder het project van de laatste sessie
 Consecutive addresses from the start byte, in schematic order	Opeenvolgende adressen vanaf de startbyte, in schemavolgorde
-Contact image	Contactspiegel
 Contact image of coils and overload relays	Contactspiegel van spoelen en thermische relais
 Contact image placed by hand	Contactspiegel handmatig geplaatst
 Contacts with connection points	Contacten met aansluitpunten
@@ -783,7 +782,6 @@ Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
 Destination: each end shows the connection point at the other end	Bestemming: elk uiteinde toont het aansluitpunt aan het andere uiteinde
-Device box	Apparaatbox
 Device description (GSDML, ESI)	Apparaatbeschrijving (GSDML, ESI)
 Device descriptions	Apparaatbeschrijvingen
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Apparaatbeschrijvingen van PROFINET-apparaten (GSDML) en EtherCAT-apparaten (ESI)
@@ -1011,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwiss
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
 Explain this message of the project check on page {} and how to fix it: {}	Leg deze melding van de projectcontrole op pagina {} uit en hoe ze te verhelpen is: {}
-Export	Exporteren
 Export AutomationML…	AutomationML exporteren…
 Export CSV	CSV exporteren
 Export CSV…	CSV exporteren…
@@ -1065,7 +1062,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen
 Fill	Vullen
 Filled	Gevuld
 Filled arrow	Gevulde pijl
-Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -1159,7 +1155,6 @@ Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
 Gather windows	Vensters verzamelen
-Generate	Genereren
 Generate all	Alles genereren
 Generate pages	Pagina's genereren
 Generate pages from page macros by options and rules	Pagina's genereren uit paginamacro's op basis van opties en regels
@@ -1432,7 +1427,6 @@ KiCad board imported as device {} on page {}: {} connection points	KiCad-printpl
 KiCad import failed: {}	KiCad importeren mislukt: {}
 KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
-Label	Label
 Label (grey)	Label (grijs)
 Label field	Labelveld
 Labeling scheme	Markeringsschema
@@ -1536,7 +1530,6 @@ Logo on the cover page	Logo op het voorblad
 Longer values are drawn smaller (0 = no limit)	Langere waarden worden kleiner getekend (0 = geen limiet)
 Looking for updates…	Zoeken naar updates…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft; Instellingen › Updates bepaalt of die op de achtergrond wordt geïnstalleerd
-Loop	Lus
 Lower edge	Onderrand
 Lowered	Neergelaten
 Lowest fault current	Laagste foutstroom
@@ -1595,8 +1588,6 @@ Measures against common cause failure (at least 65 points)	Maatregelen tegen uit
 Median illuminance outside	Mediaan van de verlichtingssterkte buiten
 Merge a symbol library file	Een symboolbibliotheekbestand samenvoegen
 Merged with the parts already known: {}	Samengevoegd met al bekende artikelen: {}
-Message	Bericht
-Messages	Meldingen
 Messages ({})	Meldingen ({})
 Messages of this session	Meldingen van deze sessie
 Middle	Midden
@@ -1870,7 +1861,6 @@ Number within the section if the target is in the same section	Nummer binnen de 
 Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
-Object	Object
 Observer	Waarnemer
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
@@ -1967,7 +1957,7 @@ Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
 Opens the downloaded disk image: drag OpenECraft into Applications	Opent de gedownloade schijfkopie: sleep OpenECraft naar Apps
 Opens the page of the release	Opent de pagina van de versie
-Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
+Opens the print dialog of the system with the pages; in the browser, the browser's	Opent het afdrukdialoogvenster van het systeem met de pagina's; in de browser dat van de browser
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
 Open…	Openen…
 Operate	Bedienen
@@ -1992,7 +1982,6 @@ Outer walls	Buitenwanden
 Outgoing point	Uitgaand punt
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
-Outline	Contour
 Outlines	Contouren
 Output bytes	Uitgangsbytes
 Output failed: {}	Uitvoer mislukt: {}
@@ -2104,6 +2093,7 @@ Picture of	Afbeelding van
 Pie of a circle: centre, start point and end point	Cirkelsector: middelpunt, beginpunt en eindpunt
 Pin to the top of the list	Bovenaan de lijst vastmaken
 Pin-out	Pinbezetting
+Pinned at the project's revision	Vastgezet op de revisie van het project
 Pipe run	Leidingtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Leidingtracé op een wand, het plafond of de vloer van de ruimte, waarlangs slangen, buizen en leidingen worden gelegd: klik de hoekpunten, dubbelklik of druk op Enter om te voltooien
 Pipe run {} mm – double-click or Enter to finish	Leidingtracé {} mm – dubbelklik of druk op Enter om te voltooien
@@ -2206,7 +2196,6 @@ Print all pages…	Alle pagina's afdrukken…
 Print current page…	Huidige pagina afdrukken…
 Printed	Afgedrukt
 Printing and export	Afdrukken en exporteren
-Printing failed: {}	Afdrukken mislukt: {}
 Priority	Prioriteit
 Production	Productie
 Production wire list and bill of materials	Productiedraadlijst en stuklijst
@@ -2307,7 +2296,6 @@ Region	Gebied
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
 Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat
-Release	Vrijgeven
 Release all	Alles vrijgeven
 Release page	Pagina van de versie
 Release route	Route vrijgeven
@@ -2373,8 +2361,10 @@ Reopen last project	Laatste project opnieuw openen
 Repair {} findings	{} bevindingen herstellen
 Replace	Vervangen
 Replace all	Alles vervangen
+Replace part…	Artikel vervangen…
 Replace text	Tekst vervangen
 Replace with	Vervangen door
+Replace {}	{} vervangen
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Vervangen door de versie op de projectserver: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Replaced when the configurator generates again; switch off to keep the page	Wordt vervangen wanneer de configurator opnieuw genereert; schakel uit om de pagina te behouden
 Replaced while you held no lock	Vervangen terwijl je geen vergrendeling had
@@ -2601,6 +2591,7 @@ Select a file to import it	Selecteer een bestand om het te importeren
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecteer een functiedefinitie. Projectdefinities (vet) kunnen worden gewijzigd en worden in eigenschappenbibliotheken opgeslagen.
 Select a macro.	Selecteer een macro.
 Select a part. Double click adds it to the device.	Selecteer een artikel. Dubbelklikken voegt het toe aan het apparaat.
+Select a part. Double click puts it in place of {}.	Selecteer een artikel. Dubbelklikken zet het in de plaats van {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecteer een plaatsingsschema. Een schema plaatst eigenschappen naast symbolen; symbolen die het gebruiken, worden bijgewerkt wanneer het wijzigt.
 Select a project in the list	Selecteer een project in de lijst
 Select a report block.	Selecteer een rapportblok.
@@ -3089,6 +3080,7 @@ The project has no reference drawings	Het project heeft geen referentietekeninge
 The project has no rooms	Het project heeft geen ruimtes
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Het project wordt op de achtergrond geanalyseerd en gecontroleerd; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, blijven de weergaven die de analyse nodig hebben leeg tot die klaar is.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Het project wordt gecontroleerd in een worker naast de pagina; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, zijn meldingen die naar een plaats wijzen verborgen tot het project opnieuw is gecontroleerd.
+The project keeps its revision of this item: unpin it to take the source's	Het project houdt zijn revisie van dit element: maak het los om die van de bron over te nemen
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Het project van de laatste sessie kon niet uit het bestandssysteem van de browser worden gelezen. Het blijft daar en verschijnt weer bij de volgende start die het kan lezen; download wat u tot dan tekent.
 The project of the last session is now kept in the browser's file system.	Het project van de laatste sessie wordt nu bewaard in het bestandssysteem van de browser.
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
@@ -3738,6 +3730,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} van {} draden
 {} of {} wires assigned to cores of {}	{} van {} draden toegewezen aan aders van {}
 {} of {} wires numbered	{} van {} draden genummerd
+{} on generated pages were left as they are	{} op gegenereerde pagina's zijn ongewijzigd gelaten
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld

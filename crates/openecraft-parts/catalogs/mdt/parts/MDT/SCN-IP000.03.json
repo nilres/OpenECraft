@@ -1,0 +1,45 @@
+{
+  "id": "f1e07579243dac8e47dc36199c30097c",
+  "name": "MDT.SCN-IP000.03",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.SCN-IP000.03",
+  "item": {
+    "number": "MDT.SCN-IP000.03",
+    "type_number": "SCN-IP000.03",
+    "order_number": "SCN-IP000.03",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX IP interface with management, DIN rail",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "KNX system device",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: KNX\nNetwork: Ethernet (KNXnet/IP)",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX- LAN",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

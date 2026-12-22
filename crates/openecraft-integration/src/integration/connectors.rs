@@ -58,8 +58,8 @@ fn objects(rows: &[Row]) -> Value {
     Value::Array(rows.iter().map(object).collect())
 }
 
-fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn part(prj: &Project, number: &str) -> Option<Part> {
+    crate::parts::find_part(prj, None, number).map(std::borrow::Cow::into_owned)
 }
 
 fn page_kind(k: PageKind) -> &'static str {
@@ -77,6 +77,12 @@ fn page_kind(k: PageKind) -> &'static str {
     }
 }
 
+/// The GUID of an object in exchange files; empty for a project without an ID, whose GUIDs
+/// would be alike in every project.
+fn guid(prj: &Project, id: Option<u64>) -> String {
+    id.filter(|_| !prj.info.id.is_empty()).map(|id| prj.guid(id)).unwrap_or_default()
+}
+
 fn enclosure_of(prj: &Project, tag: &str) -> String {
     crate::panel::locate(prj, tag).and_then(|(e, _)| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_default()
 }
@@ -85,7 +91,7 @@ fn items(prj: &Project, an: &Analysis) -> Vec<Row> {
     bom(prj, an)
         .into_iter()
         .map(|l| {
-            let p = part(prj, &l.part).cloned().unwrap_or_default();
+            let p = part(prj, &l.part).unwrap_or_default();
             let link = prj.integration.items.get(&l.part).cloned().unwrap_or_default();
             vec![
                 (Field::PartNumber, l.part.clone()),
@@ -115,7 +121,7 @@ fn devices(prj: &Project) -> Vec<Row> {
         .iter()
         .map(|(tag, d)| {
             let number = d.parts.first().map(|r| r.number.clone()).unwrap_or_default();
-            let p = part(prj, &number).cloned().unwrap_or_default();
+            let p = part(prj, &number).unwrap_or_default();
             vec![
                 (Field::Tag, tag.clone()),
                 (Field::PartNumber, number),
@@ -123,6 +129,7 @@ fn devices(prj: &Project) -> Vec<Row> {
                 (Field::Manufacturer, p.manufacturer),
                 (Field::TypeNumber, p.type_number),
                 (Field::Enclosure, enclosure_of(prj, tag)),
+                (Field::Guid, guid(prj, prj.device_id(tag))),
             ]
         })
         .collect()
@@ -143,6 +150,7 @@ fn placements(prj: &Project) -> Vec<Row> {
                 (Field::Width, fmt_number(it.w)),
                 (Field::Height, fmt_number(it.h)),
                 (Field::Depth, fmt_number(it.d)),
+                (Field::Guid, guid(prj, prj.device_id(&it.tag))),
             ]);
         }
     }
@@ -221,6 +229,7 @@ fn documents(prj: &Project) -> Vec<Row> {
                 (Field::DocumentNumber, link.number),
                 (Field::Revision, link.revision),
                 (Field::Status, page_kind(p.kind).into()),
+                (Field::Guid, guid(prj, Some(p.id))),
             ]
         })
         .collect()
@@ -267,7 +276,7 @@ pub fn plm(prj: &Project, an: &Analysis) -> String {
     let mut locations: std::collections::BTreeMap<String, Vec<Value>> = Default::default();
     for (tag, d) in prj.devices.iter().filter(|(_, d)| !d.parts.is_empty()) {
         let parts: Vec<Value> = d.parts.iter().map(|r| json!({ Field::PartNumber.code(): r.number, Field::Quantity.code(): r.quantity() })).collect();
-        locations.entry(enclosure_of(prj, tag)).or_default().push(json!({ Field::Tag.code(): tag, Field::Description.code(): d.description, "parts": parts }));
+        locations.entry(enclosure_of(prj, tag)).or_default().push(json!({ Field::Tag.code(): tag, Field::Description.code(): d.description, Field::Guid.code(): guid(prj, prj.device_id(tag)), "parts": parts }));
     }
     let structure: Vec<Value> = locations.into_iter().map(|(loc, devices)| json!({ Field::Enclosure.code(): loc, "devices": devices })).collect();
     let v = json!({
@@ -338,7 +347,7 @@ pub fn procurement(prj: &Project, an: &Analysis) -> String {
     let mut rows: Vec<(String, String, Row)> = bom(prj, an)
         .into_iter()
         .map(|l| {
-            let p = part(prj, &l.part).cloned().unwrap_or_default();
+            let p = part(prj, &l.part).unwrap_or_default();
             let link = prj.integration.items.get(&l.part).cloned().unwrap_or_default();
             let need = (l.quantity - link.stock.unwrap_or(0.0)).max(0.0);
             let pack = p.pack_quantity.max(1) as f32;

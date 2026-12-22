@@ -29,6 +29,10 @@ Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
+Align bottom	Zarovnat dolů
+Align left	Zarovnat doleva
+Align right	Zarovnat doprava
+Align top	Zarovnat nahoru
 Aluminium	Hliník
 Ambient temperature	Okolní teplota
 Angle	Úhel
@@ -40,6 +44,7 @@ Area	Oblast
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
 At rest	V klidu
+Author	Autor
 Automatic	Automaticky
 Automation	Automatizace
 Aux	Pomocné
@@ -80,13 +85,16 @@ Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centimetre	Centimetr
+Centre horizontally	Zarovnat vodorovně na střed
 Centre point	Střed
+Centre vertically	Zarovnat svisle na střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
 Changing the data or the results afterwards takes the signature away.	Pozdější změna údajů nebo výsledků odstraní podpis.
 Channel	Kanál
 Characteristic	Charakteristika
+Check	Kontrola
 Check settings	Nastavení kontroly
 Check {} failed: {}	Kontrola {} selhala: {}
 Checking the project	Probíhá kontrola projektu
@@ -128,6 +136,7 @@ Connection points	Přípojné body
 Connection points: {}	Přípojné body: {}
 Connections	Spojení
 Connector	Konektor
+Contact image	Zrcadlo kontaktů
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
 Contacts bounce when they close	Kontakty při sepnutí zakmitávají
@@ -176,7 +185,7 @@ Description (page macros: default the page description)	Popis (makra stránek: v
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
-Device connection box three-phase	Přípojná krabice spotřebiče třífázová
+Device box	Box zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -224,6 +233,7 @@ Equipotential bonding	Ochranné pospojování
 Error	Chyba
 Errors	Chyby
 Escape route	Úniková cesta
+Export	Export
 Export as CSV…	Exportovat jako CSV…
 Export as JSON…	Exportovat jako JSON…
 Export failed: {}	Export se nezdařil: {}
@@ -240,7 +250,9 @@ Files	Soubory
 Fill level	Zaplnění
 Filter	Filtr
 Filter circuits…	Filtrovat obvody…
+Filter connections…	Filtrovat spojení…
 Filter devices…	Filtrovat přístroje…
+Filter projects…	Filtrovat projekty…
 First fault current Id (A)	Proud první poruchy Id (A)
 Fit	Přizpůsobit
 Fits	Hodí se k
@@ -266,6 +278,7 @@ Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
 General	Obecné
+Generate	Vytvořit
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
 Gland plate	Přírubová deska
@@ -315,6 +328,8 @@ Integration	Integrace
 Internal (bottom)	Interní (dole)
 Internal separation	Vnitřní oddělení
 Interruption point	Bod přerušení
+Invalid item number: {}	Neplatné číslo položky: {}
+Invalid segment name: {}	Neplatný název segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
 Item ids (default: the whole page as a page macro)	ID prvků (výchozí: celá stránka jako makro stránky)
@@ -322,11 +337,10 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
-Junction box with terminals	Odbočná krabice se svorkami
-Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
+Label	Popisek
 Language	Jazyk
 Languages	Jazyky
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
@@ -369,6 +383,7 @@ Location (+)	Umístění (+)
 Locked	Uzamčená
 Locked by {}	Uzamčeno uživatelem {}
 Logo	Logo
+Loop	Smyčka
 Loop impedance Zs (Ω)	Impedance smyčky Zs (Ω)
 Luminaires	Svítidla
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Svítidla bez rozložení svítivosti a bez světelného toku zůstávají tmavá: {}
@@ -392,6 +407,8 @@ Material	Materiál
 Measured at the origin	Měřeno v předávacím místě
 Median {} %	Medián {} %
 Medium	Médium
+Message	Zpráva
+Messages	Zprávy
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
 Metre	Metr
 Millimetre	Milimetr
@@ -425,6 +442,7 @@ Never	Nikdy
 New group	Nová skupina
 New installation	Nová instalace
 New name	Nový název
+New part number	Nové číslo artiklu
 Next	Další
 Next inspection	Příští revize
 Next page	Další stránka
@@ -434,6 +452,8 @@ No cable {}	Žádný kabel {}
 No circuit {}	Žádný obvod {}
 No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
+No connection {}	Žádné spojení {}
+No core {} on cable {}	Žádná žíla {} na kabelu {}
 No device {}	Přístroj {} neexistuje
 No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
@@ -456,6 +476,7 @@ No parts found	Nebyly nalezeny žádné artikly
 No planned device {}	Žádný plánovaný přístroj {}
 No plug {}	Žádný konektor {}
 No project is open: use open_project or new_project first	Není otevřen žádný projekt: nejprve použijte open_project nebo new_project
+No projects found	Nebyly nalezeny žádné projekty
 No protection {}	Žádná ochrana {}
 No protective measure of its own	Žádné vlastní ochranné opatření
 No report block named {}	Žádný blok výkazů s názvem {}
@@ -507,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Počet s
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Očísluje označení přístrojů podle struktury a identifikačního písmene v pořadí schématu (stránka, sloupec, shora dolů)
 OK	OK
+Object	Objekt
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
@@ -521,6 +543,7 @@ Orientation	Orientace
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
+Outline	Obrys
 Output	Výstup
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
@@ -609,6 +632,7 @@ Press	Lis
 Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
+Printing failed: {}	Tisk selhal: {}
 Privacy	Ochrana soukromí
 Problem	Problém
 Problems	Problémy
@@ -666,6 +690,7 @@ Reject	Zamítnout
 Relative humidity	Relativní vlhkost vzduchu
 Relay	Relé
 Relay, time relay, counter	Relé, časové relé, čítač
+Release	Uvolnit
 Released	Uvolněno
 Released pages cannot be moved	Uvolněné stránky nelze přesouvat
 Remark	Poznámka
@@ -688,6 +713,7 @@ Required	Požadováno
 Required illuminance	Požadovaná osvětlenost
 Required uniformity	Požadovaná rovnoměrnost
 Reserve	Rezerva
+Reset filter	Obnovit filtr
 Resistor	Rezistor
 Resolution	Rozlišení
 Responsible for the content	Odpovědný za obsah
@@ -727,6 +753,7 @@ Search parts	Hledat artikly
 Searching…	Hledání…
 Section	Oddíl
 Segment	Úsek
+Segment {} already exists	Segment {} již existuje
 Select	Vybrat
 Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vytvořte nový.
 Selection list	Výběrový seznam
@@ -792,6 +819,7 @@ Supply system	Napájecí síť
 Swing frame	Výklopný rám
 Symbol	Symbol
 Symbol key	Klíč symbolu
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolická adresa
 Symbols	Symboly
 System	Systém
@@ -815,6 +843,7 @@ Test instrument	Měřicí přístroj
 Test instruments (IEC 61557)	Měřicí přístroje (IEC 61557)
 Tested by	Zkoušel
 Text	Text
+Text height in mm	Výška textu v mm
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
@@ -874,6 +903,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra
@@ -975,6 +1005,7 @@ yes	ano
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
 {} parts	Artikly: {}
+{} projects	Projekty: {}
 {} symbols	Symboly: {}
 {} users	Uživatelé: {}
 {} wires	Vodiče: {}

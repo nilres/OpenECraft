@@ -52,6 +52,12 @@ const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, a
 pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
 pub const EPLAN_REFRESH: Param = optional("refresh", Kind::Bool, tr_const!("Without symbols: also read the project's definitions again, replacing them"));
 
+mod texts;
+use texts::{format_text, list_text_fields, move_text, reset_text};
+
+const TEXT_OWNER: Param = param("id", Kind::Int, tr_const!("Id of the symbol or wire the text belongs to"));
+const TEXT_FIELD: Param = param("field", Kind::Str, tr_const!("Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, label:<n>, core or cable"));
+
 pub struct Drawing;
 
 impl Plugin for Drawing {
@@ -133,6 +139,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
         ],
         run: |c, a| c.edit(|p| insert_macro(p, a)),
+    },
+    CtxSpec {
+        name: "update_macro",
+        help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
+        params: &[
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+        ],
+        run: |c, a| c.edit(|p| update_macro(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -254,6 +269,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
         run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
+    },
+    CtxSpec {
+        name: "copy_symbol_for_all",
+        help: tr_const!("Copies a symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them; placements on released pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), optional("name", Kind::Str, tr_const!("Name of the copy"))],
+        run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
+    },
+    CtxSpec {
+        name: "replace_symbol_for_all",
+        help: tr_const!("Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), param("replacement", Kind::Str, tr_const!("Key of the symbol to draw them with, from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol_for_all(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -767,6 +794,41 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| align_core_labels(p, a)),
     },
     CtxSpec {
+        name: "list_text_fields",
+        help: tr_const!("Lists the texts of the symbols and wires of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings"),
+        params: &[PAGE, optional("id", Kind::Int, tr_const!("Only the texts of this symbol or wire"))],
+        run: |c, a| list_text_fields(c.project(), a),
+    },
+    CtxSpec {
+        name: "move_text",
+        help: tr_const!("Moves a text of a symbol or wire by an offset in mm, as dragging it in text mode does"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD, optional("dx", Kind::Num, tr_const!("Offset to the right in mm")), optional("dy", Kind::Num, tr_const!("Offset downwards in mm"))],
+        run: |c, a| on_its_page!(c, a, move_text),
+    },
+    CtxSpec {
+        name: "format_text",
+        help: tr_const!("Sets the text height, bold, italic, alignment, angle, layer or box width of a text of a symbol or wire, as far as the text keeps them"),
+        params: &[
+            PAGE,
+            TEXT_OWNER,
+            TEXT_FIELD,
+            optional("size", Kind::Num, tr_const!("Text height in mm, 0.5 to 100")),
+            optional("bold", Kind::Bool, tr_const!("Bold letters")),
+            optional("italic", Kind::Bool, tr_const!("Italic letters")),
+            optional("align", Kind::Str, tr_const!("Alignment: left, center or right")),
+            optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise")),
+            optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer)")),
+            optional("box_width", Kind::Num, tr_const!("Width of the text box in mm, the text wraps at it (0: as wide as the text)")),
+        ],
+        run: |c, a| on_its_page!(c, a, format_text),
+    },
+    CtxSpec {
+        name: "reset_text",
+        help: tr_const!("Takes a text of a symbol or wire back to its automatic place and settings"),
+        params: &[PAGE, TEXT_OWNER, TEXT_FIELD],
+        run: |c, a| on_its_page!(c, a, reset_text),
+    },
+    CtxSpec {
         name: "preview_cable_definition",
         help: tr_const!("Previews crossed wires and free cable cores without changing assignments"),
         params: &[PAGE, param("points", Kind::Points, tr_const!("Start and end point of the line")), optional("cable", Kind::Str, tr_const!("Cable tag, e.g. -W1"))],
@@ -1162,9 +1224,10 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     let function_texts: std::collections::HashMap<&str, &str> = prj.symbols.iter().map(|u| (u.key.as_str(), u.default_function_text.as_str())).collect();
     let defaults: std::collections::HashMap<_, _> = prj.symbols.iter().map(|u| (u.key.as_str(), &u.default_values)).collect();
     let user: Vec<SymbolRef> = prj.symbols.iter().filter_map(|u| prj.symbol(&u.key)).collect();
+    // Each shipped key as the project's standards draw it.
     let list = symbols::library()
         .iter()
-        .map(SymbolRef::Builtin)
+        .filter_map(|d| prj.symbol(d.key))
         .chain(user)
         .filter(|d| query.is_empty() || d.key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
         .filter(|d| category.as_ref().is_none_or(|c| snake(d.category) == *c))
@@ -1203,11 +1266,11 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
 /// it is missing or empty.
 fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
     let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
-    ops::check_tag(tag)?;
+    ops::check_tag_in(&prj.structures.notation, tag)?;
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
-fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
@@ -1258,7 +1321,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         out["wires_cut"] = json!(cut);
     }
     if let Some(tag) = plc_tag {
-        parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
+        parts::link_unassigned_plc_parts(prj, &parts::PartsDb::new(Vec::new()), Some(&tag));
     }
     Ok(out)
 }
@@ -1402,6 +1465,21 @@ fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> 
     Ok(json!({ "symbol": key, "ids": ids }))
 }
 
+fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let done = ops::copy_symbol_for_all(prj, key, a.str("name").unwrap_or_default(), &BTreeSet::new())?;
+    Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
+}
+
+fn replace_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let new = symbol_def(prj, a.req("replacement"))?.key;
+    let done = ops::replace_symbol_for_all(prj, key, new, &BTreeSet::new())?;
+    Ok(json!({ "replaced": done.replaced, "left_on_released_pages": done.released, "left_on_generated_pages": done.generated }))
+}
+
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
     let items=a.value("definitions").and_then(|v|v.get("items")).filter(|v|v.is_array())
         .ok_or_else(||tr("Symbol definitions need an items array").to_string())?;
@@ -1474,6 +1552,13 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
 }
 
+fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let name = lib.pick(a.str("name"), "")?.name;
+    let done = macro_boxes::update_macro(prj, &lib, Some(&name));
+    Ok(json!({ "macro": name, "updated": done.updated, "locked": done.locked, "pages": done.pages }))
+}
+
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
@@ -1492,7 +1577,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim().to_string();
     let db = parts::PartsDb::default();
-    let part = parts::lookup(prj, None, &number).or_else(|| parts::catalog().iter().find(|p| p.number == number)).cloned();
+    let part = parts::find_part(prj, None, &number).map(std::borrow::Cow::into_owned);
     let part = part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
     let i = editable(prj, a.req("page"))?;
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
@@ -1572,7 +1657,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
     let tag = match a.str("tag") {
         Some(t) => {
-            ops::check_tag(t)?;
+            ops::check_tag_in(&prj.structures.notation, t)?;
             Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
         }
         None => None,

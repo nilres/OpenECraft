@@ -2,10 +2,10 @@
 use super::*;
 
 pub(super) fn enabled(prj:&Project,page:&Page)->bool {
-    page.values.get("page.explicit_wire_junctions").is_some_and(|v|v=="true") || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
+    page.values.explicit_wire_junctions() || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
 }
 
-pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool)->PageScan {
+pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBases)->PageScan {
     let mut uf=Uf {parent:Vec::new()};
     let wire_nodes:Vec<_>=page.wires.iter().map(|_|uf.add()).collect();
     let pins_only=device_points(prj,page);
@@ -52,7 +52,10 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool)->PageScan {
             for &(a,b) in &def.bridges {bridges.push((nodes[a],nodes[b]));}
         }
         if let Some(&n)=nodes.first() {
-            if def.func==Func::Terminal {scan.terminals.push(((s.tag.clone(),prj.terminal_key(s)),n));}
+            if def.func==Func::Terminal {
+                let base=bases.get(&s.block).filter(|(tag,_)| s.block!=s.id && *tag==s.tag).map(|(_,label)| label.as_str());
+                scan.terminals.push(((s.tag.clone(),crate::model::terminal_blocks::key(s,base)),n));
+            }
             if matches!(def.func,Func::Plug(_)) && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),s.label.clone()),n));}
             match def.func {
                 Func::Potential if !s.label.is_empty()=>scan.named.push((format!("pot:{}",s.label),n)),

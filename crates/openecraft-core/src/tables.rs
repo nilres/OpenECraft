@@ -193,7 +193,7 @@ impl TableKind {
 }
 
 mod registry;
-pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_columns, rows_in, PropColumn, ViewUnits};
+pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
@@ -523,10 +523,14 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                         (Some(n), _) if n == value => return Ok(false),
                         (None, true) => return Ok(false),
                         (Some(_), true) => {
-                            d.parts.remove(0);
+                            // The row goes with its accessories (roadmap 2.22).
+                            match d.parts[0].id {
+                                0 => drop(d.parts.remove(0)),
+                                id => drop(crate::model::part_refs::remove(&mut d.parts, id)),
+                            }
                         }
                         (Some(_), false) => d.parts[0].number = value.to_string(),
-                        (None, false) => d.parts.push(PartRef { number: value.to_string(), count: 1, total:false }),
+                        (None, false) => d.parts.push(PartRef { number: value.to_string(), count: 1, total:false, ..Default::default() }),
                     }
                 }
             }
@@ -666,8 +670,16 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             if prj.pages[pi].locked {
                 return Err(locked_error(prj, [prj.pages[pi].id]));
             }
+            if kind == TableKind::Plc && column == 8 {
+                let s = &prj.pages[pi].symbols[si];
+                if s.own(prj, "plc.symbolic").unwrap_or_default() == value {
+                    return Ok(false);
+                }
+                crate::properties::put(prj, &crate::properties::Object::Function(id), "plc.symbolic", value);
+                return Ok(true);
+            }
             let s = &mut prj.pages[pi].symbols[si];
-            return Ok(if kind==TableKind::Plc && column==8 {set_text(s.values.entry("plc.symbolic".into()).or_default(),value)} else if column == 1 { set_text(&mut s.label, value) } else { set_text(&mut s.function_text, &value.replace("\\n", "\n")) });
+            return Ok(if column == 1 { set_text(&mut s.label, value) } else { set_text(&mut s.function_text, &value.replace("\\n", "\n")) });
         }
         TableKind::Pages => {
             let id: u64 = key.parse().map_err(|_| tr_fmt!("No page {}", key))?;

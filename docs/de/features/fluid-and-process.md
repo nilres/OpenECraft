@@ -57,7 +57,24 @@ Zustand jedes geplanten Geräts gegenüber dem Schaltplan (geplant, projektiert,
 abweichend; auch eine Prüfung und die Auswertung *Vorplanung*), Schaltplanseiten, die
 aus den Seitenmakros der noch nicht projektierten Geräte erzeugt werden, und der
 Austausch als CSV / Excel (Befehle `preplanning`, `add_segment`, `plan_device`, …;
-Werkzeuge `import_preplanning`, `generate_preplanning_pages`).
+Werkzeuge `import_preplanning`, `generate_preplanning_pages`). Ein erzeugtes Gerät
+oder eines, das der Befehl `refine_planned_device` nennt, ist die Detaillierung seines
+geplanten Geräts: Das geplante Gerät behält seine ID, ist über die ID mit dem Gerät
+verknüpft (auch nach einer Umbenennung des Geräts) und gibt ihm seine Beschreibung und
+seinen Artikel, wo das Gerät keine hat.
+Planungsobjekte sind Abschnitte und, in einem Abschnitt, Funktionen, Stellen,
+Planungscontainer und Verbindungspläne (`create_planning_object`; ein Objekt liegt in
+einem Abschnitt oder in einem seiner Container, nie in einer Funktion). Jedes hat einen
+Detaillierungsgrad (`set_planning_level`, 0 für den gröbsten); die Prüfung `preplanning`
+meldet einen Grad über der Einstellung `project.max_planning_level` (3 ohne Wert).
+Ein Planungsobjekt kann aus einer Abschnittsdefinition angelegt werden
+(`create_planning_object` mit `definition`), einem Bibliothekselement mit der Art des
+Objekts, Vorgabewerten und verschachtelten Kindobjekten; die eingebauten Definitionen, eine
+je Art, haben die Art als Schlüssel (`segment`, `function`, …). Nach einer Detaillierung listet
+`refinement_diff` die seit der Übertragung geänderten Planungswerte (Beschreibung, Artikel);
+ein im Gerät von Hand geänderter Wert ist ein Konflikt. `apply_refinement_update` setzt die
+übrigen in einem Schritt und behält die Konflikte. Ein fehlendes Gerät meldet die Prüfung
+`preplanning`; es wird nicht erneut erzeugt.
 
 ## Einpolige / allpolige Projektierung
 

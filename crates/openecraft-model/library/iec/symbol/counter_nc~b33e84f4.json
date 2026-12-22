@@ -1,0 +1,99 @@
+{
+  "id": "048dd7c434b37df80e30d48925efa305",
+  "name": "Counter contact NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "counter_nc",
+  "item": {
+    "name": "Counter contact NC",
+    "key": "counter_nc",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Nc"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8, "y": -1.5},
+            {"x": -5, "y": -1.5},
+            {"x": -5, "y": 1.5},
+            {"x": -8, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -6.5, "y": -2.6},
+          "text": "n",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "21"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "22"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "Nc"
+  }
+}

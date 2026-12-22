@@ -1,0 +1,81 @@
+{
+  "id": "3bc6d6c0dfe71b0d4fa601e96e751243",
+  "name": "Hour meter",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "hour_meter",
+  "item": {
+    "name": "Hour meter",
+    "key": "hour_meter",
+    "library": "",
+    "letter": "P",
+    "class": "meter",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -4},
+            {"x": 4, "y": -4},
+            {"x": 4, "y": 4},
+            {"x": -4, "y": 4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": -1.5},
+          "b": {"x": 4, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 1},
+          "text": "h",
+          "size": 1.8,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "measuring",
+    "function_kind": "Meter"
+  }
+}

@@ -65,7 +65,7 @@ pub static TOOLS: &[Tool] = &[
             optional("files", Kind::Str, tr_const!("Project files, separated by ';'")),
             optional("folder", Kind::Str, tr_const!("All project files of a folder")),
             optional("on_error", Kind::Str, tr_const!("What a failed project does to the run: stop (default; the projects after it are skipped) or continue")),
-            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped")),
+            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped and listed for each object")),
             super::project::UPGRADE,
             optional("output", Kind::Str, tr_const!("Folder for the log of each project (<project file>.log)")),
         ],
@@ -329,9 +329,9 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
         crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
-        // The steps name their files as they would alone.
-        if let Some(root) = &s.mcp_root {
-            crate::mcp::confine_call(root, name, &mut args)?;
+        // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
+        if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
+            crate::mcp::confine_call(root, None, name, &mut args)?;
         }
         out.push((name.to_string(), args));
     }
@@ -420,9 +420,13 @@ fn run_files(folder: &Path) -> Result<Vec<(PathBuf, PathBuf)>, String> {
 fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool) -> Value {
     let (mut answers, mut log) = (Vec::new(), vec![format!("open {}", file.display())]);
     let project = file.file_stem().unwrap_or_default().to_string_lossy().to_string();
-    let mut step = Value::Null;
+    let (mut step, mut opened) = (Value::Null, None);
     let mut ran = || -> Result<(), String> {
         run.open_as(&file.display().to_string(), if upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+        // A dry run tells what the steps would change.
+        if run.dry_run {
+            opened = Some(run.project()?.clone());
+        }
         for (i, (name, step_args)) in steps.iter().enumerate() {
             step = json!(i);
             let entry = super::lookup(run, name).ok_or_else(|| tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))?;
@@ -433,7 +437,7 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
             }
             // The files named after the project stay in the folder of the MCP server too.
             if let Some(root) = run.mcp_root.clone() {
-                crate::mcp::confine_call(&root, name, &mut args)?;
+                crate::mcp::confine_call(&root, run.project().ok(), name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));
@@ -447,6 +451,9 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
     };
     let outcome = ran();
     let mut out = json!({ "file": file.display().to_string(), "ok": outcome.is_ok(), "results": answers });
+    if let (Ok(()), Some(before), Ok(after)) = (&outcome, &opened, run.project()) {
+        out["changes"] = openecraft_api::output::changes_json(before, after);
+    }
     if let Err(e) = outcome {
         let code = openecraft_api::kind_of(&e).code();
         let at = match &step {
