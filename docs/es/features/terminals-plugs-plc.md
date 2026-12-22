@@ -17,7 +17,7 @@ longitud de la regleta en el armario, puntos de conexión por borne); **accesori
 automáticos** a partir de los datos técnicos de los artículos de borne
 (`End bracket: …`, `End plate: …`, `Jumper: …` con artículos de puente `Poles: n`; un artículo de soporte final en la
 lista de artículos de la regleta, grupo de productos `End bracket`, sustituye al de los
-datos técnicos): un
+datos técnicos, esté donde esté en la lista): un
 soporte final en ambos extremos, una tapa final después del último borne de cada
 artículo, puentes enchufables de la longitud más corta que encaje (cortados si son más
 largos, con los dientes partidos en los bornes intermedios) – en la lista de
@@ -27,7 +27,7 @@ tiene un interruptor para los accesorios automáticos.
 **Bornes de varios niveles**: un borne en el nivel 2 o superior se asienta en el bloque
 del borne anterior (un artículo por bloque, dato técnico `Levels: 2`); el diagrama de
 bornes lista cada nivel, la disposición del carril y la lista de materiales cuentan
-bloques, y la comprobación notifica más niveles de los que tiene el artículo. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
+bloques, y la comprobación notifica más niveles de los que tiene el artículo. En la disposición del armario, un borne de un nivel superior se cablea a los puntos de conexión de su bloque, también con una designación propia. El nivel también puede fijarse en el propio símbolo del borne (`set_terminal` con `id`,
 el id del símbolo que da `get_strip`; un número de borne como `3@2` en la tabla de
 bornes, las propiedades, la ventana de regletas de bornes, `set_properties` o la
 etiqueta de `place_symbol` / `update_symbol`; el campo *Nivel de borne* de las
@@ -71,7 +71,11 @@ su bloque (los artículos no tienen puntos por nivel), y un cable entre dos nive
 designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
-enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
+enchufables y los de silleta deben quedarse en un mismo nivel. **Sin cables
+donde hay un puente**: los bornes en un puente (que no sea de cable), en una barra o en el
+carril de montaje ya están unidos; una línea entre dos de ellos figura por eso en la lista
+de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
+no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
@@ -230,7 +234,10 @@ notifican las direcciones usadas en varias tarjetas. Cada exportación escribe l
 las variables en los caracteres y la longitud que acepta su herramienta (`ä` como `ae`, un
 espacio como `_`; como máximo 24 caracteres para STEP 7, 32 para Control Expert, 40 para
 Studio 5000, 128 para TIA Portal), los mantiene únicos y lista tras la exportación cada nombre
-simbólico que cambió.
+simbólico que cambió. La lista para TwinCAT 3 se probó con TwinCAT 3.1.4024: *Agregar ›
+Elemento existente* la toma sin cambios, y como es `qualified_only`, el programa nombra sus
+variables con el nombre de la lista, `GVL_IO.Start`. La simulación puede funcionar con el
+propio TwinCAT ([Un PLC externo](simulation.md#un-plc-externo)).
 
 ## Marcado
 

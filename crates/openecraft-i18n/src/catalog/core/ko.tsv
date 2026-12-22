@@ -38,6 +38,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	눈�
 A luminaire turns in steps of 90°	조명기구는 90° 단위로 회전합니다
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
+A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
+A page needs a name	페이지에는 이름이 필요합니다
 A pair the current passes through joins connection point {} to itself	전류가 통과하는 쌍이 연결 지점 {}을(를) 자기 자신과 연결합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	계획 보조 도구이며 규격에 따른 검증이 아닙니다: 주광 없이, 조명기구의 배광과 표면 및 가구가 반사하는 빛으로 구한 방의 유지 조도
@@ -484,6 +486,7 @@ Description of the page's location (structure management)	페이지 위치의 �
 Designer	설계자
 Desk	책상
 Device connection box	기기 연결 박스
+Device connection box three-phase	3상 기기 연결 박스
 Device connection diagram	장치 연결 다이어그램
 Device data of {} without symbol or panel item	심볼 또는 패널 항목이 없는 {}의 장치 데이터
 Device description file	장치 설명 파일
@@ -584,7 +587,9 @@ Earth electrode	접지극
 Earth rod	접지봉
 East-west on a flat roof	평지붕에 동서 방향
 Edit pages	페이지 편집
+Edit parts	부품 편집
 Edit project data	프로젝트 데이터 편집
+Edit the library	라이브러리 편집
 Efficiency	효율
 Efficiency class	효율 등급
 Electrical data	전기 데이터
@@ -976,6 +981,8 @@ JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼
 Junction box	정션 박스
+Junction box with terminals	단자가 있는 정션 박스
+Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Keep free	비워 두기
 Key switch NC	키 스위치 b접점
 Key switch NC, latching	키 스위치 b접점, 래칭
@@ -1227,6 +1234,7 @@ Names panel item {}, which the files do not have	파일에 없는 패널 항목 
 Names section {}, which the files do not have	파일에 없는 구역 {}을(를) 가리킵니다
 Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
+Needs the right {}	권한 {} 필요
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)

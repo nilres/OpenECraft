@@ -76,7 +76,7 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   cherry-pick is under way or in a shallow clone, and runs the built-in command `renumber_working_copy` (also over
   MCP and in the Plugins tab, `working_copy::resolve_here`): the local copy takes a new client number (the one the
   other side registers to this computer, one it registered here, or an unused one) and its objects and custom
-  property ids (the range `(client + 1) << 16`) the base does not have are renumbered, with every reference to
+  property ids (those of the client, `"client.counter"` from counter 65,536 on) the base does not have are renumbered, with every reference to
   them, as one change (`Project::resolve_clash`). The ids the project keeps as text are renumbered at their known
   places: the page ids of the export baseline (`|page_id`) and the item of accepted check messages. It refuses when
   no number is left and when a subproject taken out holds ids to renumber (its file keeps the old ids). The client

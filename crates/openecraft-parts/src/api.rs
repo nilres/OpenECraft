@@ -23,6 +23,8 @@
 //! | PUT / DELETE | `/api/v1/catalogs/{id}` | create, change, delete a catalog (editor) |
 //! | GET | `/api/v1/catalogs/{id}/logo` | the logo of the catalog's company (image) |
 //! | PUT / DELETE | `/api/v1/catalogs/{id}/logo?name=` | image body (PNG, JPEG, GIF, WebP, SVG; editor of the catalog) → [`Catalog`] |
+//! | GET | `/api/v1/catalogs/{id}/parts.zip` | the catalog as a ZIP archive of its parts folder: `catalog.json`, the part files, their pictures, 3D models and files (reader) |
+//! | POST | `/api/v1/catalogs/{id}/parts.zip` | ZIP body of a parts folder: imports its parts into the catalog, creating it from `catalog.json` when missing (editor) → [`ImportResult`] with the parts that failed the quality gate |
 //! | GET / PUT | `/api/v1/catalogs/{id}/grants` | [`Grant`](crate::access::Grant) list on the catalog ([`catalog_scope`](crate::portal::catalog_scope), administrator) |
 //! | POST | `/api/v1/login` | [`Login`] → [`Session`] |
 //! | POST | `/api/v1/register` | [`Login`] → [`Session`]: a new reader account, if [`ServerInfo::registration`]; `202` and a session without token while it awaits approval |
@@ -156,6 +158,8 @@ pub struct ServerInfo {
     pub registration: bool,
     /// The dashboard is shown (`GET /api/v1/dashboard`).
     pub dashboard: bool,
+    /// The server holds the shared parts of OpenECraft: a suggested part states its licence.
+    pub shared_parts: bool,
 }
 
 impl ServerInfo {
@@ -227,6 +231,26 @@ impl Accessories {
 pub struct ImportResult {
     pub imported: usize,
     pub revision: u64,
+    /// The parts (or files) that were not imported, and why; the others were.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub failed: Vec<ImportFailure>,
+}
+
+/// A part (or a file of a parts folder) an import left out: the finding of the quality gate
+/// ([`crate::quality`]) or the check of the server that refused it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportFailure {
+    /// The part number; empty for a file that holds no part.
+    pub number: String,
+    /// The file in the parts folder; empty for an import of no parts folder.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub file: String,
+    /// The check that refused it (one of [`crate::quality::CHECKS`], those of a parts folder,
+    /// or `server`).
+    pub check: String,
+    /// Why, in English.
+    pub message: String,
 }
 
 /// The answer of a failed request: the message, and the kind of the error where the server names it (one of
@@ -615,6 +639,11 @@ pub fn file_path(id: &str) -> String {
 
 pub fn catalog_path(id: &str) -> String {
     format!("{API_PREFIX}/catalogs/{}", encode_component(id))
+}
+
+/// Path of the ZIP archive of the parts folder of a catalog (export and import).
+pub fn catalog_zip_path(id: &str) -> String {
+    format!("{}/parts.zip", catalog_path(id))
 }
 
 /// Path of the logo of a catalog ([`crate::portal::Catalog::logo`]).

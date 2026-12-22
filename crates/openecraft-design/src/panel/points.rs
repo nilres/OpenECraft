@@ -59,7 +59,7 @@ pub fn exit_vector(exit: Exit) -> V3 {
 pub fn nozzles(prj: &Project, it: &PanelItem) -> Vec<(String, V3, V3)> {
     let Some(part) = super::part_by_number(prj, &it.part) else { return Vec::new() };
     let Some(mesh) = part.model_3d.as_deref() else { return Vec::new() };
-    crate::parts::nozzles(part)
+    crate::parts::nozzles(&part)
         .into_iter()
         .map(|n| {
             let (a, b) = (super::place_point(mesh, it, n.at), super::place_point(mesh, it, add(n.at, n.dir)));
@@ -84,8 +84,8 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
         let sized;
         let part=if part.size().is_none() {
             let (w,h)=if it.rotation.is_some_and(|rotation|rotation.is_quarter()) {(it.h,it.w)} else {(it.w,it.h)};
-            sized=Part {width:w,height:h,depth:it.d,..part.clone()};&sized
-        } else {part};
+            sized=Part {width:w,height:h,depth:it.d,..part.as_ref().clone()};&sized
+        } else {&*part};
         let size=part.size().unwrap_or([it.w,it.h,it.d.max(1e-3)]);
         let mut out=Vec::new();
         piece_points(&mut out,part,size,it,super::item_rotation(it,size[1]));
@@ -96,7 +96,7 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
         let rotation = super::item_rotation(it, a.h);
         let mut out = Vec::new();
         for piece in a.pieces() {
-            piece_points(&mut out, piece.part, piece.size, &a.piece_item(it, piece), rotation);
+            piece_points(&mut out, &piece.part, piece.size, &a.piece_item(it, piece), rotation);
         }
         // Accessories built into the main part: their terminals on its box (generated
         // ones laid out over it as if the accessory were as large).
@@ -106,7 +106,7 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
                 Some(size) if !part.connection_points.is_empty() => piece_points(&mut out, part, size, &main, rotation),
                 _ => {
                     let [w, h, d] = a.main.size;
-                    let sized = Part { width: w, height: h, depth: d, ..(*part).clone() };
+                    let sized = Part { width: w, height: h, depth: d, ..part.as_ref().clone() };
                     piece_points(&mut out, &sized, a.main.size, &main, rotation);
                 }
             }
@@ -121,9 +121,9 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
         return out;
     }
     let Some(data) = prj.devices.get(&it.tag) else { return Vec::new() };
-    let parts: Vec<(&Part, u32)> =
-        data.parts.iter().filter(|r|r.quantity()>0).filter_map(|r| prj.parts.iter().find(|p| p.number == r.number).map(|p| (p, r.quantity()))).collect();
-    let Some((main, [mw, mh, md])) = parts.iter().find_map(|(p, _)| p.size().map(|s| (*p, s))) else { return Vec::new() };
+    let resolved: Vec<(std::borrow::Cow<Part>, u32)> = data.parts.iter().filter(|r|r.quantity()>0).filter_map(|r| super::project_part(prj, &r.number).map(|p| (p, r.quantity()))).collect();
+    let parts: Vec<(&Part, u32)> = resolved.iter().map(|(p, n)| (&**p, *n)).collect();
+    let Some((main, [mw, mh, md])) = super::main_part(&parts) else { return Vec::new() };
     let mut layers = vec![Layer { part: main, size: [mw, mh, md], z: 0.0 }];
     let mut depth = md;
     for (p, count) in &parts {
@@ -141,10 +141,10 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
         let mut out = Vec::new();
         let along_y = places.windows(2).all(|w| (w[0].0.x - w[1].0.x).abs() < 0.01);
         for (k, (sub, number, label)) in places.iter().enumerate() {
-            let part = super::part_by_number(prj, number).unwrap_or(main);
+            let part = super::part_by_number(prj, number).unwrap_or(std::borrow::Cow::Borrowed(main));
             let size = part.size().unwrap_or([mw, mh, md]);
             let from = out.len();
-            piece_points(&mut out, part, size, sub, super::item_rotation(sub, size[1]));
+            piece_points(&mut out, &part, size, sub, super::item_rotation(sub, size[1]));
             let gap_to = |n: &PanelItem| if along_y { (sub.y - n.y - n.h).max(n.y - sub.y - sub.h) } else { (sub.x - n.x - n.w).max(n.x - sub.x - sub.w) };
             let (before, after) = (k.checked_sub(1).map(|j| &places[j].0), places.get(k + 1).map(|p| &p.0));
             for p in &mut out[from..] {
@@ -173,19 +173,32 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
     // Places along the device: (start, width, terminal number, layers). Terminal
     // strips have one per terminal with its own part, in the widths of the strip
     // layout; other devices one for the whole device.
-    let mut cells: Vec<(f32, f32, String, Vec<Layer>)> = Vec::new();
     let layout = if strip { crate::strips::strip_layout(prj, &it.tag) } else { Vec::new() };
+    // The part of each element, variants resolved: the cells borrow them.
+    let element_parts: Vec<_> = layout.iter().map(|e| super::part_by_number(prj, &e.part)).collect();
+    let mut cells: Vec<(f32, f32, String, Vec<Layer>)> = Vec::new();
     let total: f32 = layout.iter().map(|e| e.width).sum();
     if layout.is_empty() || total <= 0.0 {
         cells.push((0.0, along, String::new(), layers));
     } else {
         let mut at = 0.0;
-        for e in &layout {
+        for (e, part) in layout.iter().zip(&element_parts) {
             let width = e.width * along / total;
             if let crate::strips::ElementKind::Terminal(label) = &e.kind {
-                let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == e.part).unwrap_or(main);
+                let part = part.as_deref().unwrap_or(main);
                 let size = part.size().unwrap_or([mw, mh, md]);
-                cells.push((at, width, label.clone(), vec![Layer { part, size, z: 0.0 }]));
+                // The terminals on the upper levels of a block with a designation of
+                // their own share its points (see `point_of`).
+                let upper = e.levels.iter().map(|(_, key)| key.split('@').next().unwrap_or(key)).filter(|l| l != label);
+                let mut names: Vec<&str> = vec![label];
+                for l in upper {
+                    if !names.contains(&l) {
+                        names.push(l);
+                    }
+                }
+                for name in names {
+                    cells.push((at, width, name.to_string(), vec![Layer { part, size, z: 0.0 }]));
+                }
             }
             at += width;
         }
@@ -231,8 +244,8 @@ fn piece_points(out: &mut Vec<PlacedPoint>, part: &Part, [pw, ph, pd]: [f32; 3],
 /// leading number that no point has (`2S1`) is the point without it (`S1`) of the part
 /// of that number: of the second of the current transformers behind the poles of a
 /// fuse switch disconnector strip. A terminal on an upper level of a multi-level block
-/// (`3@2`) lands on the point of its block, named by the designation: parts have no
-/// connection points per level.
+/// (`3@2`, or one with a designation of its own) lands on the point of its block:
+/// parts have no connection points per level.
 pub fn point_of<'a>(prj: &Project, points: &'a [PlacedPoint], s: &SymbolInst, pin: usize) -> Option<&'a PlacedPoint> {
     let def = prj.symbol(&s.sym)?;
     if def.func == Func::Terminal {

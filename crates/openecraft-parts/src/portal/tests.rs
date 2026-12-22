@@ -307,8 +307,9 @@ fn sorting_by_keys_orders_like_the_comparison() {
 #[test]
 fn series_of_type_numbers() {
     let cases = [
-        ("3RT2015-1BB41", Some("3RT20")),
-        ("3KD3034-0NE40-0", Some("3KD30")),
+        // The rule of Siemens order numbers is gone (#756): the general one applies.
+        ("3RT2015-1BB41", Some("3RT")),
+        ("3KD3034-0NE40-0", Some("3KD")),
         ("NA1-3200A-3200A-M/4", Some("NA1")),
         ("NM8S-630R/315/3/M", Some("NM8S")),
         ("3G3MX2-AB004-P-E", Some("3G3MX2")),
@@ -361,13 +362,13 @@ fn the_search_filters_by_series_and_by_what_parts_have() {
     let all = vec![with_3d, with_sheet, other];
     let r = PartQuery::default().search(&all, 1);
     let values = |name: &str| r.attributes.iter().find(|f| f.name == name).map(|f| f.values.iter().map(|v| (v.value.clone(), v.count)).collect::<Vec<_>>());
-    assert_eq!(values(SERIES), Some(vec![("3RT20".to_string(), 2), ("3RV20".to_string(), 1)]));
+    assert_eq!(values(SERIES), Some(vec![("3RT".to_string(), 2), ("3RV".to_string(), 1)]));
     assert_eq!(values(HAS_3D), Some(vec![(YES.to_string(), 1)]));
     assert_eq!(values(HAS_DATASHEET), Some(vec![(YES.to_string(), 1)]));
     assert_eq!(values(HAS_MACRO), Some(vec![(YES.to_string(), 1)]));
     assert_eq!(values(HAS_2D), None, "no part has a 2D view: no filter");
 
-    let q = PartQuery { attributes: vec![(SERIES.into(), "3rt20".into()), (HAS_3D.into(), YES.into())], ..Default::default() };
+    let q = PartQuery { attributes: vec![(SERIES.into(), "3rt".into()), (HAS_3D.into(), YES.into())], ..Default::default() };
     let r = q.search(&all, 1);
     assert_eq!(r.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["SIE.3RT2015-1BB41"]);
     assert_eq!(q.apply(&all).0, 1, "the list filters alike");
