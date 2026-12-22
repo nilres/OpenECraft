@@ -3589,6 +3589,8 @@ fn the_turning_handle_and_the_format_bar_act_on_every_field_with_a_handle() {
     }
     let merged = crate::text_frames::merged(hs.iter().map(|h| text_fields::format_of(&prj, 0, h.0, h.1)));
     assert_eq!((merged.size, merged.anchor.is_some(), merged.layer.is_some()), (Some(4.0), true, true));
+}
+
 /// Place in another representation (2.19 PR 5b): a click asks for the armed function once more, on an overview page with
 /// its own symbol, and changes nothing itself; a drop places what is dropped and keeps the arm.
 #[test]
