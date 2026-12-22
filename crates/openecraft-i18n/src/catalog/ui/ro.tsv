@@ -124,7 +124,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Raport copiat. P
 Report copied. Paste it into the GitHub issue form and submit it there.	Raport copiat. Lipiți-l în formularul de issue GitHub și trimiteți-l acolo.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Raportarea unei erori deschide GitHub în browserul dumneavoastră cu detaliile afișate de formular; nimic nu este trimis înainte.
 Reports are public. A GitHub account is needed to submit them.	Rapoartele sunt publice. Pentru a le trimite este nevoie de un cont GitHub.
-Reset filter	Resetare filtru
 Restricted areas: {}	Zone interzise: {}
 Retake screenshot	Refă captura de ecran
 Review your report on GitHub and submit it there.	Verificați raportul pe GitHub și trimiteți-l acolo.
@@ -231,6 +230,7 @@ up to {} mm²	până la {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elemente
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elemente, din macroul EPLAN al articolului
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} triunghiuri
+{} – unreadable faces left out: {}	{} – fețe ilizibile omise: {}
 {}, {} wires per connection point	{}, {} conductoare pe punct de conexiune
 {}: 2D front view with {} elements assigned to {}	{}: vedere frontală 2D cu {} elemente atribuită lui {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: model 3D cu {} triunghiuri ({} × {} × {} mm) atribuit lui {}

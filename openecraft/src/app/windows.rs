@@ -4,6 +4,42 @@ use openecraft_core::analysis::{Progress, Step};
 pub(crate) use openecraft_panes::app::windows::*;
 
 impl App {
+    /// Asks what becomes of the text sizes of a project made before they were heights of the
+    /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
+    fn text_heights_window(&mut self, ctx: &egui::Context) {
+        if !self.text_heights.contains(&self.current) || self.upgrade.pending().is_some() {
+            return;
+        }
+        // Only who may edit the project is asked: a viewer of a shared one is not.
+        if self.view_only() {
+            self.text_heights.remove(&self.current);
+            return;
+        }
+        let mut mode = None;
+        egui::Modal::new(egui::Id::unique("text_heights")).show(ctx, |ui| {
+            ui.set_width(420.0);
+            ui.label(tr("This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?"));
+            ui.add_space(8.0);
+            if ui.button(tr("Scale to keep the printed height")).clicked() {
+                mode = Some("scale");
+            }
+            if ui.button(tr("Scale and round to 0.1 mm")).clicked() {
+                mode = Some("scale_round");
+            }
+            if ui.button(tr("Keep the values")).clicked() {
+                mode = Some("keep");
+            }
+        });
+        let Some(mode) = mode else { return };
+        self.text_heights.remove(&self.current);
+        let Some(c) = self.plugins.command("upgrade_text_heights").cloned() else { return };
+        let mut args = serde_json::Map::new();
+        args.insert("mode".into(), mode.into());
+        if let Err(e) = self.session.run_command(&self.plugins, &c, openecraft_core::engine::Origin::Editor, &args) {
+            self.notify_error(ctx, e);
+        }
+    }
+
     pub(super) fn closing_window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.remote.poll_credentials();
@@ -42,6 +78,7 @@ impl App {
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         self.discard_window(ctx);
         self.upgrade_window(ctx);
+        self.text_heights_window(ctx);
         self.raised_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
@@ -59,6 +96,7 @@ impl App {
         self.whats_new_window(ctx);
         self.template_windows(ctx);
         self.wizard_window(ctx);
+        self.library_sync_window(ctx);
     }
 
     /// What is done while a project opens (its analysis is built in the background):
@@ -171,13 +209,19 @@ impl App {
                 }
                 self.activate(before);
             }
-            Some(Some(false)) => {
-                if let Some(r) = self.discard.discard() {
-                    self.perform(ctx, r);
-                }
-            }
+            Some(Some(false)) => self.discard_changes(ctx, close),
             Some(None) => self.discard_cancelled(ctx),
             None => {}
+        }
+    }
+
+    /// Discard changes in the question about unsaved changes; `close`: of every project.
+    pub(super) fn discard_changes(&mut self, ctx: &egui::Context, close: bool) {
+        for n in self.unsaved_projects(close) {
+            self.with_project(n, |app| app.session.discard_unfolded());
+        }
+        if let Some(r) = self.discard.discard() {
+            self.perform(ctx, r);
         }
     }
 
@@ -391,7 +435,7 @@ impl App {
                         // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
                         let is_bom = kind == ReportKind::BillOfMaterials.into() && self.session.report_current(kind);
                         let bom = if is_bom { openecraft_integration::integration::bom(&self.session.prj, &self.session.analysis) } else { Vec::new() };
-                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, &bom, &[]);
+                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &bom, &[]);
                         // `integration::bom` leaves out the rows without a part: count the lines it keeps.
                         let mut line = 0;
                         for (row, target) in table.rows.iter().zip(&table.targets) {
@@ -555,14 +599,19 @@ impl App {
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
         // Closed, the selection draws nothing; open, it only reads the project and the chosen part is a step.
         if self.parts_ui.selector_open() {
-            if let Some((tag, number)) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
-                if let Err(e) = assign_part(&mut self.session, &self.parts_db, &tag, &number) {
+            if let Some(c) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
+                let done = match &c.replace {
+                    Some(old) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
+                    None => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number),
+                };
+                if let Err(e) = done {
                     self.notify_error(ctx, e);
                 }
             }
         }
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
         self.parts_import_window(ctx);

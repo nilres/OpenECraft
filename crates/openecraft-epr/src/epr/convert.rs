@@ -414,8 +414,9 @@ struct Converter<'a> {
     view: View,
     /// Sheets whose drawing is larger than the drawing area.
     oversized: usize,
-    /// Terminals of a strip that were seen: their number gives the level of the next.
-    terminals: HashMap<(String, i32), u8>,
+    /// Terminals of a strip that were seen: their number gives the level of the next, which
+    /// stands on the block of the first (its ID).
+    terminals: HashMap<(String, i32), (u8, u64)>,
     skipped: Vec<String>,
     parameters: bool,
     unknown: usize,
@@ -895,7 +896,7 @@ impl<'a> Converter<'a> {
             self.place(pl, &tag_of(pl, sh), page, &mut pins);
         }
         // Wires are connected where the file says so, not where they happen to touch.
-        page.values.insert("page.explicit_wire_junctions".into(), "true".into());
+        page.values.set_explicit_wire_junctions(true);
         let mut targets: HashMap<u64, Target> = HashMap::new();
         for o in &sh.objects {
             match o.kind {
@@ -1047,15 +1048,15 @@ impl<'a> Converter<'a> {
         let strip = plant.strips.iter().find(|s| s.0 == o.strip).map_or(String::new(), |s| s.1.trim().to_string());
         let strip = if strip.is_empty() || strip.starts_with(['-', '=', '+']) { strip } else { format!("-{strip}") };
         let tag = structure::complete_at(page, c, &strip);
-        let level = self.terminals.entry((tag.clone(), o.number)).or_insert(0);
-        *level += 1;
-        let label = if *level > 1 { format!("{}.{}", o.number, level) } else { o.number.to_string() };
-        if *level > 1 {
-            self.prj.strips.entry(tag.clone()).or_default().levels.insert(label.clone(), *level);
+        let id = self.prj.new_id();
+        let (level, base) = *self.terminals.entry((tag.clone(), o.number)).and_modify(|(n, _)| *n += 1).or_insert((1, id));
+        let label = if level > 1 { format!("{}.{}", o.number, level) } else { o.number.to_string() };
+        if level > 1 {
             self.levels = true;
         }
         let sym = symlib::scaled_key(&self.helper(TERMINAL), view.factor);
-        page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos: c, rot, tag, label, ..Default::default() });
+        let (level, block) = if level > 1 { (Some(level), base) } else { (None, 0) };
+        page.symbols.push(SymbolInst { id, sym, pos: c, rot, tag, label, level, block, ..Default::default() });
         targets.insert(o.id, Target::Points(vec![c + p(0.0, -radius).transform(rot, false), c + p(0.0, radius).transform(rot, false)]));
     }
 

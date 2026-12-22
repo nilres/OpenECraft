@@ -1,0 +1,93 @@
+{
+  "id": "eb00d7549481f02886bcf584cbfbe0db",
+  "name": "NO contact, on-delay",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "no_on",
+  "item": {
+    "name": "NO contact, on-delay",
+    "key": "no_on",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "NoOnDelay"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": -0.5},
+          "b": {"x": -4, "y": -0.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0.5},
+          "b": {"x": -4, "y": 0.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5.5, "y": -1.5},
+            {"x": -5.1117716, "y": -1.4488888},
+            {"x": -4.75, "y": -1.2990382},
+            {"x": -4.4393396, "y": -1.0606604},
+            {"x": -4.200962, "y": -0.75000024},
+            {"x": -4.051111, "y": -0.38822892},
+            {"x": -4, "y": 2.6226832e-7},
+            {"x": -4.051111, "y": 0.38822874},
+            {"x": -4.200962, "y": 0.7500001},
+            {"x": -4.4393396, "y": 1.0606601},
+            {"x": -4.75, "y": 1.299038},
+            {"x": -5.111771, "y": 1.4488888},
+            {"x": -5.5, "y": 1.5}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "17"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "18"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "NoOnDelay"
+  }
+}

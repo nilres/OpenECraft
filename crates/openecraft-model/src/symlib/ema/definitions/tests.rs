@@ -37,6 +37,21 @@ fn a_project_export_is_known_by_its_root() {
 }
 
 #[test]
+fn the_export_of_one_symbol_library_is_read_as_that_library() {
+    // EPLAN's Master data › Symbols › Export writes one library, named by its root, without the table.
+    let esl = r#"<?xml version="1.0" encoding="utf-8" ?>
+<EplanPxfRoot Name="LAMPS" Type="SymbolLibrary" Version="2022.0.17561">
+<O46 A1="46/1"><O20 A1="20/1" A241="LMP" A242="5"><O45 A1="45/1"><S48x823 A861="0" A862="0/4" A863="1"/></O45></O20></O46>
+</EplanPxfRoot>"#;
+    assert!(is_definitions_export(esl) && !is_project_export(esl));
+    assert!(is_definitions_export(EXPORT));
+    assert!(!is_definitions_export(r#"<EplanPxfRoot Name="Lamp" Type="WindowMacro"><O17/></EplanPxfRoot>"#));
+    let (defs, missing) = read(esl, &wanted("LAMPS/5").unwrap()).unwrap();
+    assert!(missing.is_empty());
+    assert_eq!(defs.iter().map(|d| (d.key.as_str(), d.library.as_str())).collect::<Vec<_>>(), [("user:eplan-lib:LAMPS:5:0", "LAMPS")]);
+}
+
+#[test]
 fn the_libraries_are_the_blocks_in_the_order_of_the_table() {
     let (defs, missing) = read(EXPORT, &[]).unwrap();
     assert!(missing.is_empty());

@@ -2,6 +2,7 @@
 (all)	(alle)
 (no entries)	(ingen poster)
 (no structure)	(ingen struktur)
+(none)	(ingen)
 (optional)	(valgfri)
 --json needs a JSON object	--json kræver et JSON-objekt
 3D	3D
@@ -39,6 +40,7 @@ Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alle websteder modtager serveren, der leverer denne side, din enheds IP-adresse for at kunne svare.
 Aspect	Aspekt
 At rest	I hvile
+Author	Forfatter
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjælpe
@@ -78,6 +80,7 @@ Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" adskiller dens niveauer, f.eks. Motorer / Stjerne-trekant
+Centimetre	Centimeter
 Centre point	Centrum
 Centred	Centreret
 Certificates	Certifikater
@@ -85,6 +88,7 @@ Change	Ændring
 Changing the data or the results afterwards takes the signature away.	Ændres data eller resultater bagefter, fjernes underskriften.
 Channel	Kanal
 Characteristic	Karakteristik
+Check	Kontrol
 Check settings	Kontrolindstillinger
 Check {} failed: {}	Kontrol {} mislykkedes: {}
 Checking the project	Projektet kontrolleres
@@ -123,8 +127,10 @@ Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
+Connection points: {}	Tilslutningspunkter: {}
 Connections	Forbindelser
 Connector	Stikforbinder
+Contact image	Kontaktspejl
 Contact voltage UB (V)	Berøringsspænding UB (V)
 Contactor	Kontaktor
 Contacts bounce when they close	Kontakterne preller, når de slutter
@@ -173,7 +179,7 @@ Description (page macros: default the page description)	Beskrivelse (sidemakroer
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
-Device connection box three-phase	Apparattilslutningsdåse trefaset
+Device box	Enhedsboks
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -221,6 +227,7 @@ Equipotential bonding	Potentialudligning
 Error	Fejl
 Errors	Fejl
 Escape route	Flugtvej
+Export	Eksport
 Export as CSV…	Eksportér som CSV…
 Export as JSON…	Eksportér som JSON…
 Export failed: {}	Eksporten mislykkedes: {}
@@ -230,13 +237,16 @@ Face	Flade
 Failed	Mislykkedes
 Fastening	Fastgørelse
 Favorites	Favoritter
+Field cables	Feltkabler
 Field wiring	Feltledningsføring
 File	Filer
 Files	Filer
 Fill level	Fyldningsgrad
 Filter	Filter
 Filter circuits…	Filtrer kredse…
+Filter connections…	Filtrer forbindelser…
 Filter devices…	Filtrer enheder…
+Filter projects…	Filtrer projekter…
 First fault current Id (A)	Fejlstrøm ved første fejl Id (A)
 Fit	Tilpas
 Fits	Passer til
@@ -262,6 +272,7 @@ Functional safety	Funktionel sikkerhed
 Functions	Funktioner
 Fuse	Sikring
 General	Generelt
+Generate	Generer
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
 Gland plate	Flangeplade
@@ -290,6 +301,7 @@ Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
+Inch	Tomme
 Incomplete	Ufuldstændig
 Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
@@ -310,6 +322,8 @@ Integration	Integration
 Internal (bottom)	Intern (nederst)
 Internal separation	Intern opdeling
 Interruption point	Afbrydelsespunkt
+Invalid item number: {}	Ugyldigt elementnummer: {}
+Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
 Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
@@ -317,11 +331,10 @@ Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
-Junction box with terminals	Samledåse med klemmer
-Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
+Label	Etiket
 Language	Sprog
 Languages	Sprog
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Største tilladte blændingsvurdering (UGR), 10 til 40; 0: den for anvendelsen
@@ -331,7 +344,7 @@ Last changed	Sidst ændret
 Last changed by	Sidst ændret af
 Layer	Lag
 Layers	Lag
-Leave out stored baselines and wiring marks	Udelad gemte baselines og ledningsmarkeringer
+Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
 Left	Venstre
 Left side	Venstre side
 Legal and privacy	Juridisk information og privatliv
@@ -364,6 +377,7 @@ Location (+)	Placering (+)
 Locked	Låst
 Locked by {}	Låst af {}
 Logo	Logo
+Loop	Sløjfe
 Loop impedance Zs (Ω)	Sløjfeimpedans Zs (Ω)
 Luminaires	Armaturer
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Armaturer uden lysfordeling og uden lysstrøm forbliver mørke: {}
@@ -387,7 +401,11 @@ Material	Materiale
 Measured at the origin	Målt ved forsyningspunktet
 Median {} %	Median {} %
 Medium	Medie
+Message	Meddelelse
+Messages	Meddelelser
 Metal carriers meeting at a node are connected	Metalliske kabelbærere, der mødes ved en knude, er forbundet
+Metre	Meter
+Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Mindste antal cifre i tælleren (foranstillede nuller)
 Missing parameter: {}	Manglende parameter: {}
 Missing value for --{}	Manglende værdi for --{}
@@ -409,17 +427,16 @@ NC contact	Brydekontakt
 NO contact	Sluttekontakt
 Name	Navn
 Name (default: the name of the file)	Navn (standard: filens navn)
-Name of the block	Blokkens navn
 Name of the copy	Navn på kopien
 Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
-Name of the scheme	Skemaets navn
 Name of the template	Skabelonens navn
 Net	Net
 Never	Aldrig
 New group	Ny gruppe
 New installation	Ny installation
 New name	Nyt navn
+New part number	Nyt artikelnummer
 Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side
@@ -429,6 +446,8 @@ No cable {}	Intet kabel {}
 No circuit {}	Ingen kreds {}
 No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
+No connection {}	Ingen forbindelse {}
+No core {} on cable {}	Ingen leder {} i kabel {}
 No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen flugtvej {}
@@ -451,10 +470,12 @@ No parts found	Ingen artikler fundet
 No planned device {}	Ingen planlagt enhed {}
 No plug {}	Intet stik {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
+No projects found	Ingen projekter fundet
 No protection {}	Ingen beskyttelse {}
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No report block {}	Ingen rapportblok {}
+No revision {}	Ingen revision {}
 No room named {}	Intet rum med navnet {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
 No rule {}	Ingen regel {}
@@ -501,6 +522,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Antal ne
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummererer enhedsmærkningerne pr. struktur og kendebogstav i diagramrækkefølge (side, kolonne, oppefra og ned)
 OK	OK
+Object	Objekt
 Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
@@ -515,6 +537,7 @@ Orientation	Retning
 Other	Andet
 Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
+Outline	Omrids
 Output	Udgang
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
@@ -603,6 +626,7 @@ Press	Presse
 Previous page	Forrige side
 Price	Pris
 Price unit	Prisenhed
+Printing failed: {}	Udskrivningen mislykkedes: {}
 Privacy	Privatliv
 Problem	Problem
 Problems	Problemer
@@ -660,6 +684,7 @@ Reject	Afvis
 Relative humidity	Relativ luftfugtighed
 Relay	Relæ
 Relay, time relay, counter	Relæ, tidsrelæ, tæller
+Release	Frigiv
 Released	Frigivet
 Released pages cannot be moved	Frigivne sider kan ikke flyttes
 Remark	Bemærkning
@@ -682,6 +707,7 @@ Required	Påkrævet
 Required illuminance	Krævet belysningsstyrke
 Required uniformity	Krævet jævnhed
 Reserve	Reserve
+Reset filter	Nulstil filter
 Resistor	Modstand
 Resolution	Opløsning
 Responsible for the content	Ansvarlig for indholdet
@@ -721,6 +747,7 @@ Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
 Segment	Afsnit
+Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste
@@ -786,6 +813,7 @@ Supply system	Forsyningsnet
 Swing frame	Svingramme
 Symbol	Symbol
 Symbol key	Symbolnøgle
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolsk adresse
 Symbols	Symboler
 System	System
@@ -809,6 +837,7 @@ Test instrument	Måleinstrument
 Test instruments (IEC 61557)	Måleinstrumenter (IEC 61557)
 Tested by	Afprøvet af
 Text	Tekst
+Text height in mm	Teksthøjde i mm
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
@@ -833,7 +862,6 @@ The reference drawing {} has no linked file	Referencetegningen {} har ingen tilk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Grundens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The required values are not reached	De krævede værdier nås ikke
 The required values are reached	De krævede værdier nås
-The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The scheme needs a name	Skemaet skal have et navn
 The sign-in was cancelled	Login blev annulleret
 The template has no parameter {}	Skabelonen har ingen parameter {}
@@ -868,6 +896,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
 Unknown macro box	Ukendt makroboks
@@ -876,7 +905,6 @@ Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
-Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
@@ -885,7 +913,9 @@ Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
+Unknown view: {}	Ukendt visning: {}
 Update	Opdater
+Upload	Upload
 Uploading {}…	Uploader {}…
 Use	Anvendelse
 User	Bruger
@@ -908,6 +938,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
 Window	Vindue
@@ -967,6 +998,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} parts	{} artikler
+{} projects	{} projekter
 {} symbols	{} symboler
 {} users	{} brugere
 {} wires	{} ledninger

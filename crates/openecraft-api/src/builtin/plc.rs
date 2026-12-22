@@ -100,12 +100,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_plc_card,
     },
     CtxSpec {
+        name: "set_rack",
+        help: tr_const!("Creates or changes a rack of a PLC station"),
+        params: &[
+            param("station", Kind::Str, STATION),
+            param("number", Kind::Str, tr_const!("Rack number")),
+            optional("slots", Kind::Int, tr_const!("Number of slots (0: no limit)")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+        ],
+        run: set_rack,
+    },
+    CtxSpec {
+        name: "remove_rack",
+        help: tr_const!("Removes a rack of a PLC station; its cards stay on the station without rack"),
+        params: &[param("station", Kind::Str, STATION), param("number", Kind::Str, tr_const!("Rack number"))],
+        run: remove_rack,
+    },
+    CtxSpec {
         name: "set_bus_system",
         help: tr_const!("Creates or changes a bus system (PROFINET, EtherCAT, …)"),
         params: &[
             param("name", Kind::Str, tr_const!("Bus system name, e.g. PN/IE_1")),
             optional("kind", Kind::Str, tr_const!("profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen")),
             optional("subnet", Kind::Str, tr_const!("First address of the subnet, e.g. 192.168.0.0")),
+            optional("new_name", Kind::Str, tr_const!("Renames the bus system")),
             optional("remove", Kind::Bool, tr_const!("Removes the bus system with its connections")),
         ],
         run: set_bus_system,
@@ -166,7 +184,7 @@ pub fn hardware_json(prj: &Project) -> Value {
         .stations
         .iter()
         .map(|st| {
-            let modules: Vec<Value> = plc_hw::modules(prj, &st.name)
+            let modules: Vec<Value> = plc_hw::modules(prj, st.id)
                 .iter()
                 .map(|m| {
                     json!({
@@ -187,12 +205,13 @@ pub fn hardware_json(prj: &Project) -> Value {
                 "tag": st.tag,
                 "device": plc_hw::station_description(prj, st).map(|d| d.id),
                 "scheme": st.scheme.key(),
-                "network": st.network,
+                "network": if st.network_name.is_empty() { prj.plc.bus_name(st.bus) } else { &st.network_name },
                 "address": st.address,
                 "device_number": st.device_number,
-                "controller": st.controller,
+                "controller": hw.controller_name(st),
                 "comment": st.comment,
                 "ports": plc_hw::ports(prj, st).iter().map(|p| p.name.clone()).collect::<Vec<_>>(),
+                "racks": st.racks.iter().map(|r| json!({ "number": r.number, "slots": r.slots, "part": r.part })).collect::<Vec<_>>(),
                 "modules": modules,
             })
         })
@@ -202,7 +221,7 @@ pub fn hardware_json(prj: &Project) -> Value {
         "stations": stations,
         "unassigned_cards": unassigned,
         "bus_systems": hw.networks.iter().map(|n| json!({ "name": n.name, "kind": n.kind.key(), "subnet": n.subnet })).collect::<Vec<_>>(),
-        "connections": hw.connections.iter().map(|c| json!({ "network": c.network, "a": c.a.to_string(), "b": c.b.to_string(), "cable": c.cable })).collect::<Vec<_>>(),
+        "connections": hw.connections.iter().map(|c| json!({ "network": if c.network_name.is_empty() { hw.bus_name(c.bus) } else { &c.network_name }, "a": hw.port_text(&c.a), "b": hw.port_text(&c.b), "cable": c.cable })).collect::<Vec<_>>(),
         "bus_cables": prj.cables.iter().filter(|c| c.bus.is_some() || !plc_hw::cable_links(prj, &c.tag).is_empty()).map(|c| json!({
             "cable": c.tag,
             "type": c.cable_type,
@@ -270,12 +289,23 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
+        let bus = match a.str("network") {
+            Some(n) if n.trim().is_empty() => Some(0),
+            Some(n) => Some(prj.plc.network(n).or_else(|| prj.plc.network(n.trim())).map(|n| n.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No bus system {}", n)))?),
+            None => None,
+        };
         let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
         if let Some(new) = new_name.filter(|n| prj.plc.station(n).is_some()) {
             return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Station {} exists already", new)));
         }
+        let controller = match a.str("controller") {
+            Some(c) if c.trim().is_empty() => Some(0),
+            Some(c) => Some(prj.plc.station(c).or_else(|| prj.plc.station(c.trim())).map(|s| s.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", c)))?),
+            None => None,
+        };
         if prj.plc.station(&name).is_none() {
-            prj.plc.stations.push(Station { name: name.clone(), ..Default::default() });
+            let id = prj.new_id();
+            prj.plc.stations.push(Station { id, name: name.clone(), ..Default::default() });
         }
         let i = prj.plc.stations.iter().position(|st| st.name == name).unwrap();
         let old_scheme = prj.plc.stations[i].scheme;
@@ -283,12 +313,18 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let st = &mut prj.plc.stations[i];
             st.kind = kind.unwrap_or(st.kind);
             st.scheme = scheme.unwrap_or(st.scheme);
+            if let Some(bus) = bus {
+                st.bus = bus;
+                st.network_name.clear();
+            }
+            if let Some(c) = controller {
+                st.controller = c;
+                st.controller_name.clear();
+            }
             for (key, field) in [
                 ("tag", &mut st.tag),
                 ("device", &mut st.device),
-                ("network", &mut st.network),
                 ("address", &mut st.address),
-                ("controller", &mut st.controller),
                 ("comment", &mut st.comment),
             ] {
                 if let Some(v) = a.str(key) {
@@ -300,9 +336,14 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         }
         let converted = if prj.plc.stations[i].scheme != old_scheme { plc_hw::convert_addresses(prj) } else { 0 };
+        // Cards, remote I/O and connections refer to the ID: a rename changes only the name.
         if let Some(new) = new_name {
-            plc_hw::rename_station(prj, &name, new);
+            prj.plc.stations[i].name = new.to_string();
         }
+        // Those an older file put on a station of this name, which did not exist then, are on it now.
+        prj.plc.resolve_own_names();
+        prj.plc.resolve_cards(&mut prj.plc_cards);
+        prj.settle_racks();
         let mut v = hardware_json(prj);
         v["addresses_changed"] = converted.into();
         Ok(v)
@@ -333,15 +374,18 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
+        let station = prj.plc.station_id(a.str("station").unwrap_or(""));
         let c = prj.plc_cards.entry(card.clone()).or_default();
-        if let Some(v) = a.str("station") {
-            c.station = v.to_string();
+        if a.str("station").is_some() {
+            c.station = station;
+            c.station_name.clear();
         }
         if let Some(v) = a.str("device") {
             c.device = v.to_string();
         }
         if let Some(v) = int_in(a, "rack", 0, NO_LIMIT)? {
-            c.rack = v.to_string();
+            c.rack = 0;
+            c.rack_number = v.to_string();
         }
         if let Some(v) = int_in(a, "slot", 0, NO_LIMIT)? {
             c.slot = v.to_string();
@@ -352,12 +396,60 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.int("output_byte") {
             c.output_byte = (v >= 0).then_some(v as u32);
         }
+        // The rack of that number of the card's station, made where it has none.
+        prj.settle_racks();
         let readdress=a.flag("readdress") || a.int("start_byte").is_some() || a.int("output_byte").is_some()
             || a.int("slot").is_some() && plc_hw::scheme_of(prj,&card)==Scheme::Rockwell;
         let n = if readdress {openecraft_core::plc::readdress(prj, &card)} else {0};
         let mut v = hardware_json(prj);
         v["addresses_changed"] = n.into();
         Ok(v)
+    })
+}
+
+/// The index of the station `name` and the rack number of `a`.
+fn rack_of(prj: &Project, a: &Args) -> Result<(usize, String), String> {
+    let name = a.req("station");
+    let i = prj.plc.stations.iter().position(|s| s.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", name)))?;
+    match a.req("number").trim() {
+        "" => Err(tr_fmt!("Missing parameter: {}", "number")),
+        n => Ok((i, n.to_string())),
+    }
+}
+
+fn set_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (i, number) = rack_of(prj, a)?;
+        let slots = int_in(a, "slots", 0, u32::MAX.into())?;
+        if !prj.plc.stations[i].racks.iter().any(|r| r.number == number) {
+            let id = prj.new_id();
+            prj.plc.stations[i].racks.push(plc_hw::Rack { id, number: number.clone(), ..Default::default() });
+        }
+        let r = prj.plc.stations[i].racks.iter_mut().find(|r| r.number == number).unwrap();
+        if let Some(n) = slots {
+            r.slots = n as u32;
+        }
+        if let Some(p) = a.str("part") {
+            r.part = p.to_string();
+        }
+        // Cards that name the rack by number are on it now.
+        prj.settle_racks();
+        Ok(hardware_json(prj))
+    })
+}
+
+fn remove_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (i, number) = rack_of(prj, a)?;
+        let st = &mut prj.plc.stations[i];
+        let Some(id) = st.racks.iter().find(|r| r.number == number).map(|r| r.id) else {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No rack {} in station {}", number, st.name)));
+        };
+        st.racks.retain(|r| r.id != id);
+        for c in prj.plc_cards.values_mut().filter(|c| c.rack == id) {
+            c.rack = 0;
+        }
+        Ok(hardware_json(prj))
     })
 }
 
@@ -376,30 +468,45 @@ fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Ok(hardware_json(prj));
         }
         let kind = a.str("kind").map(|k| BusKind::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown bus system: {}", k)))).transpose()?;
+        let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
+        if let Some(new) = new_name.filter(|n| prj.plc.network(n).is_some()) {
+            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Bus system {} exists already", new)));
+        }
         if prj.plc.network(&name).is_none() {
             let kind = kind.unwrap_or_default();
             let subnet = if kind.ethernet() { "192.168.0.0".to_string() } else { String::new() };
-            prj.plc.networks.push(BusSystem { name: name.clone(), kind, subnet });
+            let id = prj.new_id();
+            prj.plc.networks.push(BusSystem { id, name: name.clone(), kind, subnet });
         }
         let net = prj.plc.networks.iter_mut().find(|n| n.name == name).unwrap();
+        // Stations and connections refer to the ID: a rename changes only the name.
+        if let Some(new) = new_name {
+            net.name = new.to_string();
+        }
         if let Some(k) = kind {
             net.kind = k;
         }
         if let Some(v) = a.str("subnet") {
             net.subnet = v.to_string();
         }
+        // Stations an older file put on a bus system of this name, which did not exist then, are on it now.
+        prj.plc.resolve_own_names();
         Ok(hardware_json(prj))
     })
 }
 
-fn port(s: &str) -> Result<PortRef, String> {
+/// A port given as `station:port`, by the ID of its station.
+fn port(prj: &Project, s: &str) -> Result<PortRef, String> {
     let (st, p) = s.split_once(':').ok_or_else(|| tr_fmt!("Port must be given as station:port: {}", s))?;
-    Ok(PortRef::new(st.trim(), p.trim()))
+    match prj.plc.station_id(st.trim()) {
+        0 => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", st.trim()))),
+        id => Ok(PortRef::new(id, p.trim())),
+    }
 }
 
 fn connect_ports(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let (pa, pb) = (port(a.req("a"))?, port(a.req("b"))?);
+        let (pa, pb) = (port(prj, a.req("a"))?, port(prj, a.req("b"))?);
         plc_hw::connect(prj, pa.clone(), pb.clone(), a.str("cable").unwrap_or(""))?;
         let i = prj.plc.connections.iter().position(|c| c.a == pa && c.b == pb).unwrap();
         if a.flag("create_cable") && prj.plc.connections[i].cable.is_empty() {
@@ -420,11 +527,11 @@ fn create_bus_cables(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
 
 fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let p = port(a.req("port"))?;
+        let p = port(prj, a.req("port"))?;
         let before = prj.plc.connections.len();
         prj.plc.connections.retain(|c| c.a != p && c.b != p);
         if prj.plc.connections.len() == before {
-            return Err(tr_fmt!("Port {} is not connected", p));
+            return Err(tr_fmt!("Port {} is not connected", prj.plc.port_text(&p)));
         }
         Ok(hardware_json(prj))
     })

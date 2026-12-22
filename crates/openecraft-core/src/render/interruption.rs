@@ -24,7 +24,7 @@ pub fn label_size(def: &SymbolDef) -> f32 {
     .unwrap_or(2.5)
 }
 
-/// Width of a name or cross reference as drawn (1.25 × size, Arial in the exports): the
+/// Width of a name or cross reference as drawn (at its em size, Arial in the exports): the
 /// shared estimate is too narrow for names of capitals and digits such as `L1_OUT`, and
 /// the cross reference follows right after the name.
 fn name_width(text: &str, size: f32) -> f32 {
@@ -37,7 +37,7 @@ fn name_width(text: &str, size: f32) -> f32 {
             _ => 0.72,
         })
         .sum();
-    em * size * 1.25
+    em * size * crate::text_height::EM
 }
 
 /// Where the name and the cross reference are drawn.

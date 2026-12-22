@@ -2,6 +2,7 @@
 (all)	（全部）
 (no entries)	（无条目）
 (no structure)	（无结构）
+(none)	（无）
 (optional)	（可选）
 --json needs a JSON object	--json 需要一个 JSON 对象
 3D	3D
@@ -39,6 +40,7 @@ Area	区域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
 At rest	初始状态
+Author	作者
 Automatic	自动
 Automation	自动化
 Aux	辅助
@@ -83,6 +85,7 @@ Change	更改
 Changing the data or the results afterwards takes the signature away.	之后修改数据或结果会撤销签名。
 Channel	通道
 Characteristic	特性
+Check	检查
 Check settings	检查设置
 Check {} failed: {}	检查 {} 失败：{}
 Checking the project	正在检查项目
@@ -120,8 +123,10 @@ Connection class {} already exists	连接类别 {} 已存在
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
+Connection points: {}	连接点：{}
 Connections	连接
 Connector	连接器
+Contact image	触点映像
 Contact voltage UB (V)	接触电压 UB (V)
 Contactor	接触器
 Contacts bounce when they close	触点闭合时弹跳
@@ -170,7 +175,7 @@ Description (page macros: default the page description)	描述（页宏：默认
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
-Device connection box three-phase	三相设备接线盒
+Device box	设备框
 Device connection point	设备连接点
 Device description	设备描述
 Device tag	设备标识符
@@ -217,6 +222,7 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
 Export failed: {}	导出失败：{}
@@ -226,13 +232,16 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Field cables	现场电缆
 Field wiring	现场接线
 File	文件
 Files	文件
 Fill level	填充率
 Filter	筛选
 Filter circuits…	筛选回路…
+Filter connections…	筛选连接…
 Filter devices…	筛选设备…
+Filter projects…	筛选项目…
 First fault current Id (A)	第一次故障电流 Id (A)
 Fit	适合窗口
 Fits	适配
@@ -258,6 +267,7 @@ Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
 General	常规
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
@@ -286,6 +296,7 @@ Illuminance of the walls	墙照度
 Image	图像
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
+Inch	英寸
 Incomplete	不完整
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
@@ -305,6 +316,8 @@ Insulation test voltage (V)	绝缘测试电压 (V)
 Integration	集成
 Internal (bottom)	内部（下）
 Interruption point	中断点
+Invalid item number: {}	无效的条目编号：{}
+Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	元素 ID（默认：整页作为页宏）
@@ -312,11 +325,10 @@ Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
 Join the Discord server	加入 Discord 服务器
 Jumper	跳线
-Junction box with terminals	带端子的接线盒
-Junction box with terminals three-phase	带端子的三相接线盒
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
+Label	标签
 Language	语言
 Languages	语言
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
@@ -326,7 +338,7 @@ Last changed	最后修改
 Last changed by	最后修改者
 Layer	图层
 Layers	图层
-Leave out stored baselines and wiring marks	省略已存储的基线和接线标记
+Leave out checkpoints, release projects and wiring marks	省略检查点、发布的项目和接线标记
 Left	左
 Left side	左侧
 Legal and privacy	法定信息与隐私
@@ -359,6 +371,7 @@ Location (+)	位置 (+)
 Locked	已锁定
 Locked by {}	已被 {} 锁定
 Logo	标志
+Loop	回路
 Loop impedance Zs (Ω)	回路阻抗 Zs (Ω)
 Luminaires	灯具
 Luminaires without a light distribution and without a luminous flux stay dark: {}	没有配光也没有光通量的灯具保持不亮：{}
@@ -382,7 +395,11 @@ Material	材料
 Measured at the origin	在电源进线处测量
 Median {} %	中位数 {} %
 Medium	介质
+Message	消息
+Messages	消息
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
+Metre	米
+Millimetre	毫米
 Minimum digits of the counter (leading zeros)	计数器最小位数（前导零）
 Missing parameter: {}	缺少参数：{}
 Missing value for --{}	缺少 --{} 的值
@@ -404,17 +421,16 @@ NC contact	常闭触点
 NO contact	常开触点
 Name	名称
 Name (default: the name of the file)	名称（默认：文件名）
-Name of the block	块名称
 Name of the copy	副本名称
 Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
-Name of the scheme	方案名称
 Name of the template	模板名称
 Net	网络
 Never	从不
 New group	新建组
 New installation	新安装
 New name	新名称
+New part number	新部件编号
 Next	下一页
 Next inspection	下次检验
 Next page	下一页
@@ -424,6 +440,8 @@ No cable {}	没有电缆 {}
 No circuit {}	没有回路 {}
 No circuits found	未找到回路
 No connection point {}	没有连接点 {}
+No connection {}	没有连接 {}
+No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
@@ -446,10 +464,12 @@ No parts found	未找到部件
 No planned device {}	已规划设备 {} 不存在
 No plug {}	没有插头 {}
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
+No projects found	未找到项目
 No protection {}	没有保护 {}
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
 No report block {}	没有报表块 {}
+No revision {}	没有修订 {}
 No room named {}	没有名为 {} 的房间
 No routed wire {} – {}	没有已布线的导线 {} – {}
 No rule {}	没有规则 {}
@@ -496,6 +516,7 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	按结构和标识字母以原理图顺序（页、列、从上到下）为设备标识符编号
 OK	OK
+Object	对象
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
@@ -510,6 +531,7 @@ Orientation	方向
 Other	其他
 Other aspect	其他方面
 Outer diameter	外径
+Outline	轮廓
 Output	输出
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
@@ -598,6 +620,7 @@ Press	压力机
 Previous page	上一页
 Price	价格
 Price unit	价格单位
+Printing failed: {}	打印失败：{}
 Privacy	隐私
 Problem	问题
 Problems	问题
@@ -654,6 +677,7 @@ Reject	拒绝
 Relative humidity	相对湿度
 Relay	继电器
 Relay, time relay, counter	继电器、时间继电器、计数器
+Release	发布
 Released	已发布
 Released pages cannot be moved	无法移动已发布页
 Remark	备注
@@ -676,6 +700,7 @@ Required	要求
 Required illuminance	要求照度
 Required uniformity	要求均匀度
 Reserve	备用
+Reset filter	重置筛选
 Resistor	电阻器
 Resolution	分辨率
 Responsible for the content	内容管理人
@@ -715,6 +740,7 @@ Search parts	搜索部件
 Searching…	正在搜索…
 Section	分节
 Segment	布线段
+Segment {} already exists	规划段 {} 已存在
 Select	选择
 Select a part in the tree or create a new one.	在树中选择一个部件或新建一个部件。
 Selection list	选择列表
@@ -780,6 +806,7 @@ Supply system	供电系统
 Swing frame	旋转框架
 Symbol	符号
 Symbol key	符号键
+Symbol: {}	符号：{}
 Symbolic address	符号地址
 Symbols	符号
 System	系统
@@ -803,6 +830,7 @@ Test instrument	测试仪器
 Test instruments (IEC 61557)	测试仪器 (IEC 61557)
 Tested by	测试人
 Text	文本
+Text height in mm	文本高度 (mm)
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
@@ -827,7 +855,6 @@ The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
 The required values are not reached	未达到要求值
 The required values are reached	已达到要求值
-The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
@@ -863,6 +890,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
@@ -871,7 +899,6 @@ Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
 Unknown part: {}	未知部件：{}
 Unknown property: {}	未知属性：{}
-Unknown report scheme: {}	未知报表方案：{}
 Unknown report step: {}	未知报表步骤：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
@@ -880,7 +907,9 @@ Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
+Unknown view: {}	未知视图：{}
 Update	更新
+Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
 User	用户
@@ -903,6 +932,7 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	气象文件 (EPW)
 Weight	重量
+Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0
 Window	窗
@@ -960,6 +990,7 @@ yes	是
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
 {} parts	{} 个部件
+{} projects	{} 个项目
 {} symbols	{} 个符号
 {} users	{} 个用户
 {} wires	{} 条导线

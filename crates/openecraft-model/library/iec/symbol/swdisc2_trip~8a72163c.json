@@ -1,0 +1,148 @@
+{
+  "id": "d38f0f61d9cd905fa625d98fc45cceb9",
+  "name": "Switch-disconnector 2-pole, automatic tripping",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "swdisc2_trip",
+  "item": {
+    "name": "Switch-disconnector 2-pole, automatic tripping",
+    "key": "swdisc2_trip",
+    "library": "",
+    "letter": "Q",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.8, "y": -2},
+          "b": {"x": 0.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.5, "y": -0.6},
+            {"x": -0.5, "y": -0.6},
+            {"x": -0.5, "y": 0.6},
+            {"x": -1.5, "y": 0.6}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 6, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.2, "y": -2},
+          "b": {"x": 8.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 6.5, "y": -0.6},
+            {"x": 7.5, "y": -0.6},
+            {"x": 7.5, "y": 0.6},
+            {"x": 6.5, "y": 0.6}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": 7.1, "y": 0},
+          "dashed": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SwitchNo"
+  }
+}

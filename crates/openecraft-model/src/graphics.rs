@@ -5,6 +5,8 @@ use crate::geom::{dist_to_segment, p, P, R};
 use crate::model::*;
 pub use crate::model::graphics::{DefaultLayers, Layer, LineType, LineTypeDef, Projection};
 
+pub mod segments;
+
 impl Default for Layer {
     fn default() -> Self {
         Layer { name: String::new(), visible: true, locked: false, print: true, color: None, line_type: LineType::Solid, line_type_name: String::new(), weight: 0.0, text_size: 0.0, text_bold: false, text_italic: false, transparency: 0, plot_style: String::new() }
@@ -990,6 +992,15 @@ pub fn image_bounds(img: &ImageItem) -> R {
 pub fn image_hit(img: &ImageItem, q: P) -> bool {
     let r = R::from_points(img.a, img.b);
     r.contains(turn_about(r.center(), q, -img.angle))
+}
+
+/// The AutoCAD colour index nearest to a colour (1 … 255). A grey takes a grey index (black
+/// 7, the greys 8, 9 and 250 … 255), never a tinted shade of the hue wheel.
+pub fn aci_of(rgb: [u8; 3]) -> u8 {
+    let d = |c: [u8; 3]| (0..3).map(|i| (c[i] as i32 - rgb[i] as i32).pow(2)).sum::<i32>();
+    let grey = |n: &u8| matches!(n, 7..=9 | 250..=255);
+    let neutral = rgb[0] == rgb[1] && rgb[1] == rgb[2];
+    (1..=255u8).filter(|n| !neutral || grey(n)).min_by_key(|n| d(aci_rgb(*n))).unwrap_or(7)
 }
 
 /// AutoCAD colour index 1 … 255 as RGB. The nine standard colours and the greys are the

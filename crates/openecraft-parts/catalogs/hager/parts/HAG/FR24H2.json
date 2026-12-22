@@ -1,0 +1,42 @@
+{
+  "id": "f0fcfe9fe971afb561b8b24ae8eef64c",
+  "name": "HAG.FR24H2",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.FR24H2",
+  "item": {
+    "number": "HAG.FR24H2",
+    "type_number": "FR24H2",
+    "order_number": "FR24H2",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Floor-standing cabinet univers IP55, protection class II, 1850 x 1050 x 400 mm with 200 mm plinth, 4 fields, for distribution systems",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Mounting",
+    "subgroup": "Enclosure",
+    "identifier": "",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Plinth: 200\nProtection: IP55\nProtection class: II\nFields: 4\nRated voltage: 690 V\nMaterial: sheet steel, powder-coated, RAL 7035",
+    "certificates": "",
+    "datasheet": "",
+    "width": 1050,
+    "height": 1850,
+    "depth": 400,
+    "weight": 92,
+    "mounting": "Floor",
+    "functions": [],
+    "accessories": [
+      "HAG.FZ831",
+      "HAG.FZ402"
+    ]
+  }
+}

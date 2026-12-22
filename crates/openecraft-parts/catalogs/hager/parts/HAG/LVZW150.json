@@ -1,0 +1,74 @@
+{
+  "id": "85fc4e39be19366087acabf0878fb90e",
+  "name": "HAG.LVZW150",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LVZW150",
+  "item": {
+    "number": "HAG.LVZW150",
+    "type_number": "LVZW150",
+    "order_number": "LVZW150",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Current transformer 150/5 A, class 1, clipped in behind a pole of an NH1 - NH3 fuse switch disconnector strip (185 mm)",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Current transformer",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "150 / 5 A",
+    "power": "",
+    "tech_data": "Accuracy class: 1\nPower loss: 1 W",
+    "certificates": "",
+    "datasheet": "",
+    "width": 90,
+    "height": 80,
+    "depth": 60,
+    "weight": 0.4,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "CurrentTransformer",
+        "pins": "P1 P2 S1 S2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Behind",
+    "fits": [
+      "HAG.LVSG1CPX",
+      "HAG.LVSG2CPX",
+      "HAG.LVSG3CPX"
+    ],
+    "connection_points": [
+      {
+        "pin": "P1",
+        "pos": [35, 40, 60],
+        "exit": "Front"
+      },
+      {
+        "pin": "P2",
+        "pos": [55, 40, 60],
+        "exit": "Front"
+      },
+      {
+        "pin": "S1",
+        "pos": [10, 0, 30],
+        "exit": "Up"
+      },
+      {
+        "pin": "S2",
+        "pos": [80, 0, 30],
+        "exit": "Up"
+      }
+    ]
+  }
+}

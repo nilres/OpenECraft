@@ -7,7 +7,7 @@ use openecraft_core::graphics::{self};
 use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
-use openecraft_core::{forms, structure};
+use openecraft_core::{forms, structure, translation};
 use egui::RichText;
 
 /// A small T with the diagonal of a variant and the targets numbered as in the
@@ -142,6 +142,129 @@ pub fn angle_row(ui: &mut egui::Ui, angle: &mut f32) {
     ui.end_row();
 }
 
+/// The start and the end angle of an arc or a sector, typed; the centre, the radius and
+/// the direction stay.
+pub fn arc_angle_rows(ui: &mut egui::Ui, s: &mut Shape) {
+    use graphics::segments;
+    let Some((mut start, mut end)) = segments::arc_angles(s) else { return };
+    let angle = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.0..=360.0).clamp_existing_to_range(false).speed(1.0).suffix(" °")).changed();
+    ui.label(tr("Start angle"));
+    if angle(ui, &mut start) {
+        segments::set_arc_angles(s, Some(start), None);
+    }
+    ui.end_row();
+    ui.label(tr("End angle"));
+    if angle(ui, &mut end) {
+        segments::set_arc_angles(s, None, Some(end));
+    }
+    ui.end_row();
+}
+
+/// The name of a point of the segment table of `s`.
+fn point_title(s: &Shape, role: graphics::segments::Role) -> String {
+    use graphics::segments::Role;
+    match role {
+        Role::Start => tr("Start point").to_string(),
+        Role::End => tr("End point").to_string(),
+        Role::Corner(i) if s.kind == ShapeKind::Rect => openecraft_i18n::tr_fmt!("Corner {}", i + 1),
+        Role::Corner(i) => openecraft_i18n::tr_fmt!("Point {}", i + 1),
+        Role::Centre => tr("Centre").to_string(),
+        Role::ArcStart => tr("Start of the arc").to_string(),
+        Role::ArcEnd => tr("End of the arc").to_string(),
+    }
+}
+
+/// The segment table of a shape ([`graphics::segments`]): its points with coordinates from
+/// `origin` (the base point of the page), the straight segments between them with their
+/// length at the drawing scale `scale` and their angle, all typed; points of polylines,
+/// polygons and splines are inserted and removed. Nothing for a shape without points.
+pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::geom::P, scale: f32) {
+    use graphics::segments;
+    use openecraft_ui::icons::{self, Icon};
+    let points = segments::points(s);
+    if points.is_empty() {
+        return;
+    }
+    let segs = segments::segments(s);
+    let free = matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon);
+    enum Act {
+        Point(usize, openecraft_core::geom::P),
+        Segment(usize, Option<f32>, Option<f32>),
+        Insert(usize),
+        Remove(usize),
+    }
+    let mut act = None;
+    egui::CollapsingHeader::new(tr("Segment table")).id_salt("segment_table").default_open(true).show(ui, |ui| {
+        if origin != openecraft_core::geom::P::default() {
+            ui.weak(tr("Coordinates from the base point of the page"));
+        }
+        egui::Grid::new("segment_points").num_columns(4).striped(true).show(ui, |ui| {
+            for h in [tr("Point"), tr("X (mm)"), tr("Y (mm)"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, (role, q)) in points.iter().enumerate() {
+                ui.label(point_title(s, *role));
+                let (mut x, mut y) = (q.x - origin.x, q.y - origin.y);
+                let cx = ui.add(egui::DragValue::new(&mut x).speed(0.5).max_decimals(3)).changed();
+                let cy = ui.add(egui::DragValue::new(&mut y).speed(0.5).max_decimals(3)).changed();
+                if cx || cy {
+                    act = Some(Act::Point(i, openecraft_core::geom::p(x + origin.x, y + origin.y)));
+                }
+                if free && ui.add_enabled_ui(segments::removable(s, i), |ui| icons::button(ui, Icon::Delete, tr("Removes the point"))).inner.clicked() {
+                    act = Some(Act::Remove(i));
+                }
+                ui.end_row();
+            }
+        });
+        if segs.is_empty() {
+            return;
+        }
+        ui.add_space(4.0);
+        egui::Grid::new("segment_lengths").num_columns(4).striped(true).show(ui, |ui| {
+            for h in [tr("Segment"), tr("Length"), tr("Angle"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, g) in segs.iter().enumerate() {
+                let (from, to) = if s.kind == ShapeKind::Rect { (g.from, g.to) } else { (g.from + 1, g.to + 1) };
+                ui.label(format!("{from} – {to}"));
+                if g.editable {
+                    let (mut l, mut a) = (g.length * scale, g.angle);
+                    if ui.add(egui::DragValue::new(&mut l).range(0.0..=1_000_000.0).clamp_existing_to_range(false).speed(0.5 * scale).max_decimals(3).suffix(" mm")).changed() {
+                        act = Some(Act::Segment(i, Some(l / scale), None));
+                    }
+                    if ui.add(egui::DragValue::new(&mut a).range(0.0..=360.0).clamp_existing_to_range(false).speed(1.0).max_decimals(3).suffix(" °")).changed() {
+                        act = Some(Act::Segment(i, None, Some(a)));
+                    }
+                } else {
+                    ui.label(format!("{:.2} mm", g.length * scale));
+                    ui.label(format!("{:.2} °", g.angle));
+                }
+                if free && icons::button(ui, Icon::Plus, tr("Inserts a point in the middle of the segment")).clicked() {
+                    act = Some(Act::Insert(i));
+                }
+                ui.end_row();
+            }
+        });
+    });
+    match act {
+        Some(Act::Point(i, q)) => {
+            segments::set_point(s, i, q);
+        }
+        Some(Act::Segment(i, l, a)) => {
+            segments::set_segment(s, i, l, a);
+        }
+        Some(Act::Insert(i)) => {
+            segments::insert_point(s, i);
+        }
+        Some(Act::Remove(i)) => {
+            segments::remove_point(s, i);
+        }
+        None => {}
+    }
+}
+
 /// Own colour of an item (none: the layer's or the normal colour).
 pub fn color_field(ui: &mut egui::Ui, color: &mut Option<[u8; 3]>) {
     ui.horizontal(|ui| {
@@ -222,10 +345,15 @@ pub fn valign_title(v: VAnchor) -> &'static str {
 }
 
 /// Properties of a free text: content with placeholders, height, rotation,
-/// alignment, wrapping, style, frame, hyperlink, layer and path function text.
-pub fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
+/// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
+/// suggestion of the dictionaries chosen under the content, which `t` has taken.
+pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut TextItem, names: &[String]) -> Option<translation::Suggestion> {
     ui.label(RichText::new(if t.path_function { tr("Path function text") } else { tr("Text") }).strong());
-    ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
+    let r = ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
+    let chosen = super::languages_ui::suggestion_popup(&r, prj, &t.text).map(|(text, chosen)| {
+        t.text = text;
+        chosen
+    });
     egui::ComboBox::from_id_salt("tph")
         .selected_text(tr("Insert placeholder…"))
         .width(200.0)
@@ -286,7 +414,7 @@ pub fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
         ui.end_row();
         ui.label(tr("Link"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut t.link).desired_width(150.0));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.link, 150.0));
             if openecraft_parts::api::is_web_link(&t.link) {
                 if ui.button(tr("Open link")).on_hover_text(tr("Ctrl + click on the text opens it as well")).clicked() {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(t.link.trim().to_string()));
@@ -303,6 +431,7 @@ pub fn text_properties(ui: &mut egui::Ui, t: &mut TextItem, names: &[String]) {
     ui.checkbox(&mut t.path_function, tr("Path function text"))
         .on_hover_text(tr("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)"));
     color_field(ui, &mut t.color);
+    chosen
 }
 
 /// What the context menu of a device in the navigator asks for.
@@ -427,3 +556,6 @@ pub fn pin_label_placement(ui: &mut egui::Ui, s: &mut SymbolInst, stacks: &[(usi
         }
     });
 }
+
+#[cfg(test)]
+mod tests;

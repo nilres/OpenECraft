@@ -1,0 +1,48 @@
+{
+  "id": "66e74b982dfc01672a5094cfa622eb18",
+  "name": "COSMO.CBRTLTHFEN",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CBRTLTHFEN",
+  "item": {
+    "number": "COSMO.CBRTLTHFEN",
+    "type_number": "CBRTLTHFEN",
+    "order_number": "CBRTLTHFEN",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Single-room control box RTL + TH for remote adjustment: return temperature limiter and room thermostat, flush-mounted, white",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Control box",
+    "identifier": "QN",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 250 mm\nConnection: 3/4\" Eurocone\nHousing: brass\nDimensions: approximate, see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 150,
+    "height": 150,
+    "depth": 45,
+    "weight": 0.9,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

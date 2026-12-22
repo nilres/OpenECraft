@@ -7,6 +7,7 @@
 use super::{page_name, Section};
 use crate::model::{ByDevice, Page, Project};
 use crate::revision::{ChangeKind, Detail};
+use openecraft_i18n::tr_const;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -64,22 +65,50 @@ impl ObjectChange {
 /// PLC cards by id, cables, harnesses and enclosures by id, parts, potentials and connection
 /// classes by name, and the settings by section.
 pub fn changes(a: &Project, b: &Project) -> Vec<ObjectChange> {
+    (0..STEPS.len()).flat_map(|i| step(a, b, i)).collect()
+}
+
+/// The steps of [`changes`], one kind of object after the other, by what they compare (English,
+/// translated where shown): a job runs them one by one and gives the records of each as it goes.
+pub const STEPS: [&str; 6] = [
+    tr_const!("Pages"),
+    tr_const!("Devices"),
+    tr_const!("Terminal strips, plugs and PLC cards"),
+    tr_const!("Cables, harnesses and enclosures"),
+    tr_const!("Parts, potentials and connection classes"),
+    tr_const!("Settings"),
+];
+
+/// The records of step `i` of [`STEPS`]; none past the last.
+pub fn step(a: &Project, b: &Project, i: usize) -> Vec<ObjectChange> {
     let mut out = Vec::new();
-    pages(a, b, &mut out);
-    by_device("Device", a, b, &crate::properties::devices_with_rows(a), &crate::properties::devices_with_rows(b), true, &mut out);
-    by_device("Terminal strip", a, b, &a.strips, &b.strips, false, &mut out);
-    by_device("Plug", a, b, &a.plugs, &b.plugs, false, &mut out);
-    by_device("PLC card", a, b, &a.plc_cards, &b.plc_cards, false, &mut out);
-    listed("Cable", &crate::properties::cables_with_rows(a), &crate::properties::cables_with_rows(b), |c| (Some(c.id), c.tag.clone()), &mut out);
-    listed("Harness", &a.harnesses, &b.harnesses, |h| (Some(h.id), h.tag.clone()), &mut out);
-    listed("Enclosure", &a.layout.enclosures, &b.layout.enclosures, |e| (Some(e.id), e.name.clone()), &mut out);
-    listed("Part", &a.parts, &b.parts, |p| (None, p.number.clone()), &mut out);
-    listed("Potential", &a.potentials, &b.potentials, |p| (None, p.name.clone()), &mut out);
-    listed("Connection class", &a.connection_classes, &b.connection_classes, |c| (None, c.name.clone()), &mut out);
-    for s in Section::ALL {
-        if !s.same(a, b) {
-            out.push(ObjectChange { property: s.title().into(), ..ObjectChange::whole(Kind::Changed, "Settings", None, s.title().into(), None) });
+    match i {
+        0 => pages(a, b, &mut out),
+        1 => by_device("Device", a, b, &crate::properties::devices_with_rows(a), &crate::properties::devices_with_rows(b), true, &mut out),
+        2 => {
+            by_device("Terminal strip", a, b, &a.strips, &b.strips, false, &mut out);
+            by_device("Plug", a, b, &a.plugs, &b.plugs, false, &mut out);
+            // The station by name, as the list shows it.
+            by_device("PLC card", a, b, &a.plc.cards_named(&a.plc_cards), &b.plc.cards_named(&b.plc_cards), false, &mut out);
         }
+        3 => {
+            listed("Cable", &crate::properties::cables_with_rows(a), &crate::properties::cables_with_rows(b), |c| (Some(c.id), c.tag.clone()), &mut out);
+            listed("Harness", &a.harnesses, &b.harnesses, |h| (Some(h.id), h.tag.clone()), &mut out);
+            listed("Enclosure", &a.layout.enclosures, &b.layout.enclosures, |e| (Some(e.id), e.name.clone()), &mut out);
+        }
+        4 => {
+            listed("Part", &a.parts, &b.parts, |p| (None, p.number.clone()), &mut out);
+            listed("Potential", &a.potentials, &b.potentials, |p| (None, p.name.clone()), &mut out);
+            listed("Connection class", &a.connection_classes, &b.connection_classes, |c| (None, c.name.clone()), &mut out);
+        }
+        5 => {
+            for s in Section::ALL {
+                if !s.same(a, b) {
+                    out.push(ObjectChange { property: s.title().into(), ..ObjectChange::whole(Kind::Changed, "Settings", None, s.title().into(), None) });
+                }
+            }
+        }
+        _ => {}
     }
     out
 }

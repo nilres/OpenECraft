@@ -29,7 +29,7 @@ name=openecraft-$1-server-check
 trap 'docker rm -f "$name" > /dev/null 2>&1 || true' EXIT
 
 docker run -d --name "$name" -p "$port:$inner" -e "$token=ci-token" "$image" "${args[@]}" > /dev/null
-for _ in $(seq 60); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
+for _ in $(seq 120); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
 curl -fsS "http://127.0.0.1:$port/" > /dev/null || { docker logs "$name"; exit 1; }
 docker exec "$name" ls /usr/share/doc/openecraft/THIRD-PARTY-LICENSES.html
 docker logs "$name"

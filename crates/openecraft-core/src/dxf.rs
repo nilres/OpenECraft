@@ -17,7 +17,7 @@ use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 
 /// Layers: name and AutoCAD colour index.
-const LAYERS: [(&str, u8); 7] = [
+const LAYERS: [(&str, u8); 8] = [
     ("OEC_LINES", 7),
     ("OEC_WIRES", 5),
     ("OEC_TEXT", 7),
@@ -25,12 +25,14 @@ const LAYERS: [(&str, u8); 7] = [
     ("OEC_XREF", 4),
     ("OEC_ERROR", 1),
     ("OEC_FILL", 9),
+    (HIDDEN_LAYER, 8),
 ];
 
-pub use crate::dxf_header::{header, TEXT_STYLE};
+pub use crate::dxf_header::{header, HIDDEN_LAYER, TEXT_STYLE};
 use crate::dxf_header::header_with;
 
-/// Invisible attributes of every symbol block: the full device tag and the symbol.
+/// Invisible attributes of every symbol block, on [`HIDDEN_LAYER`]: the full device tag and
+/// the symbol.
 pub const TAG_ATTRIBUTE: &str = "OEC_TAG";
 pub const SYMBOL_ATTRIBUTE: &str = "OEC_SYMBOL";
 
@@ -222,6 +224,27 @@ pub fn exported_layers(prj: &Project) -> HashMap<String, String> {
     out
 }
 
+/// Where the baseline of a text placed at `pos` starts, for programs that do not heed its
+/// alignment: the others place it by that.
+fn text_start(pos: P, text: &str, st: &TextStyle) -> P {
+    let width = st.width * if st.font == crate::model::PropFont::Mono {
+        text.chars().count() as f32 * 0.6 * crate::text_height::em(st.size, crate::text_height::COURIER_CAP)
+    } else {
+        crate::text::drawn_width(text, st.size, false)
+    };
+    let left = width * match st.h {
+        Anchor::Left => 0.0,
+        Anchor::Center => 0.5,
+        Anchor::Right => 1.0,
+    };
+    baseline_at(pos, st) + crate::text::rotate(P { x: -left, y: 0.0 }, st.angle)
+}
+
+/// The point of the baseline of a text placed at `pos` below (turned: beside) its anchor.
+fn baseline_at(pos: P, st: &TextStyle) -> P {
+    pos + crate::text::rotate(P { x: 0.0, y: st.size * crate::render::baseline(st.v) }, st.angle)
+}
+
 impl DxfDraw {
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
         DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None }
@@ -268,6 +291,14 @@ impl DxfDraw {
         let solid_on_dashed = !dashed && matches!(kind, "LINE" | "POLYLINE" | "CIRCLE") && self.dashed_layers.contains(&name);
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n");
+        // A colour of its own (a coloured wire, a revision mark): the nearest colour index and the true colour.
+        // Black only as index 7, which CAD programs show in the line colour of their background.
+        if let Ink::Color(rgb @ [r, g, b]) = ink {
+            match crate::graphics::aci_of(rgb) {
+                7 => out.push_str("62\n7\n"),
+                aci => { let _ = write!(out, "62\n{aci}\n420\n{}\n", (r as u32) << 16 | (g as u32) << 8 | b as u32); }
+            }
+        }
         if dashed {
             out.push_str("6\nDASHED\n");
         } else if solid_on_dashed {
@@ -283,15 +314,20 @@ impl DxfDraw {
             (Some(_), Sink::Def) => "ATTDEF",
             (Some(_), _) => "ATTRIB",
         };
-        self.entity(kind, ink, false);
-        self.pt(10, pos);
+        if attribute.is_some_and(|(_, flags)| flags & 1 != 0) {
+            let _ = write!(self.target(), "0\n{kind}\n8\n{HIDDEN_LAYER}\n");
+        } else {
+            self.entity(kind, ink, false);
+        }
+        // Equal symbols share a definition whatever the values of their attributes.
+        self.pt(10, text_start(pos, if kind == "ATTDEF" { "" } else { text }, st));
         // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
         let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
         let (k, turn) = self.placed();
         let angle = st.angle + turn;
         let out = self.target();
         let style = if st.font == crate::model::PropFont::Mono { "MONO" } else { TEXT_STYLE };
-        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * 0.9 * k, shown);
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * crate::render::CAP_HEIGHT * k, shown);
         if let Some((tag, flags)) = attribute {
             if kind == "ATTDEF" {
                 let _ = write!(out, "3\n{tag}\n");
@@ -312,14 +348,12 @@ impl DxfDraw {
             Anchor::Center => 1,
             Anchor::Right => 2,
         };
-        let v = match st.v {
-            VAnchor::Top => 3,
-            VAnchor::Middle => 2,
-            VAnchor::Bottom => 1,
-        };
-        // Attributes keep the vertical alignment in 74 (73 is their field length).
-        let _ = write!(out, "72\n{h}\n{}\n{v}\n", if attribute.is_some() { 74 } else { 73 });
-        self.pt(11, pos);
+        // Vertically every text stands on its baseline: CAD programs measure top, middle and
+        // bottom by their own fonts, and nanoCAD ignores them on attributes (#1023). The
+        // aligned point is the baseline below the anchor; attributes keep the vertical
+        // alignment in 74 (73 is their field length).
+        let _ = write!(out, "72\n{h}\n{}\n0\n", if attribute.is_some() { 74 } else { 73 });
+        self.pt(11, baseline_at(pos, st));
     }
 
     /// An attribute of the symbol drawn now: its definition and its value.
@@ -444,11 +478,26 @@ impl Draw for DxfDraw {
         }
     }
 
-    fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, _fill: bool) {
+    fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, fill: bool) {
         self.entity("CIRCLE", ink, false);
         self.pt(10, c);
-        let r = r * self.placed().0;
-        let _ = write!(self.target(), "40\n{r:.3}\n");
+        let k = self.placed().0;
+        let _ = write!(self.target(), "40\n{:.3}\n", r * k);
+        if !fill {
+            return;
+        }
+        // A filled circle (the dot of a junction) as a donut over it: a closed polyline of two
+        // half circles through the middle of the radius, as wide as the radius, which every
+        // reader fills; CIRCLE has no fill (#1023).
+        self.entity("POLYLINE", ink, false);
+        let w = r * k;
+        let _ = write!(self.target(), "66\n1\n70\n1\n40\n{w:.3}\n41\n{w:.3}\n10\n0.0\n20\n0.0\n30\n0.0\n");
+        for x in [-r / 2.0, r / 2.0] {
+            self.entity("VERTEX", ink, false);
+            self.pt(10, c + P { x, y: 0.0 });
+            self.target().push_str("42\n1.0\n");
+        }
+        self.entity("SEQEND", ink, false);
     }
 
     fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {

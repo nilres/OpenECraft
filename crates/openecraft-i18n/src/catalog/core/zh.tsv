@@ -1,6 +1,7 @@
 # English<TAB>简体中文 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	（任意）
 (missing main function)	(缺失主功能)
+(no part)	（无部件）
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
 10 · Pump room	10 · 泵房
@@ -22,6 +23,8 @@
 9 · Electrical room	9 · 电气室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
+A checkpoint needs a name	检查点需要名称
+A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
@@ -30,10 +33,13 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	织
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
+A level, a sort and an input of a view need a format	视图的级别、排序和输入需要格式
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	眩光评级的限值介于 10 和 40 之间；0 采用用途的值
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
+A page named {} already exists	名为 {} 的页已存在
+A page needs a name	页面需要名称
 A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	这是规划辅助，而非依据标准的验证：房间的维持照度，由其灯具的配光以及表面和家具反射的光计算得出，不含日光
@@ -48,6 +54,11 @@ A section number consists of letters and digits and does not start with 0	分节
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
+A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
+A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
+A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
+A text of {} leaves the drawing area	{} 的文本超出绘图区域
+A text of {} runs into the title block	{} 的文本进入标题栏
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	带互锁接触器、可双向运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	星形启动、三角形运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直接启动的三相电机：主电路和控制电路按电机功率选型，可选端子图、连接列表、设备列表和物料清单
@@ -55,6 +66,7 @@ A title block needs a name	标题栏需要名称
 A value expected at the end of the program	程序末尾应有一个值
 A value expected instead of {}	此处应为值，而不是 {}
 A variable needs a name	变量需要名称
+A view cannot list this kind of object yet	视图还不能列出此类对象
 A whole number expected instead of {}	此处应为整数，而不是 {}
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	导线、电缆符号、连接定义或电缆定义显示的标识符与其电缆名称不同
 A0 landscape	A0 横向
@@ -164,6 +176,7 @@ Blinds are lowered at {} of the {} windows to the sky	{} 个通向天空的窗�
 Bonding conductor {} refers to the unknown bonding point {}	等电位联结导体 {} 引用了未知联结点 {}
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
+Bonding {}	等电位联结 {}
 Both ends	两端
 Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
@@ -184,6 +197,7 @@ Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
 Bundle	线缆束
 Bundle list	线缆束列表
+Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm
 Buried	直埋
 Bus address	总线地址
@@ -288,6 +302,7 @@ Circular milling	圆周铣削
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 版按固有功能划分的类别：-KF1 继电器、-QA1 接触器、-SJ1 按钮
 Classroom	教室
 Clear sky	晴空
+Clearance between the texts on the pages	页面上文本之间的间距
 Clip / snap-on	卡扣 / 卡装
 Clockwise	顺时针
 Cloud	云线
@@ -469,6 +484,7 @@ Description of the page's location (structure management)	页的位置描述（�
 Designer	设计者
 Desk	办公桌
 Device connection box	设备接线盒
+Device connection box three-phase	三相设备接线盒
 Device connection diagram	设备连接图
 Device data of {} without symbol or panel item	{} 的设备数据没有符号或布局元件
 Device description file	设备描述文件
@@ -481,10 +497,13 @@ Device list	设备列表
 Device marker	设备标牌
 Device model {}: the symbols or the paths are missing	设备模型 {}：缺少符号或路径
 Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 不能包含空格或分隔符 ; | , :
+Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} already exists	设备 {} 已存在
 Device {} does not exist	设备 {} 不存在
 Devices and connection points	设备和连接点
+Devices by structure	按结构列出设备
+Devices by type	按类型列出设备
 Devices should have a part (IEC 60204-1, 17.2: parts list)	设备应有部件（IEC 60204-1, 17.2：部件清单）
 Devices without power loss	没有功率损耗的设备
 Dew point (°C)	露点 (°C)
@@ -566,7 +585,9 @@ Earth electrode	接地极
 Earth rod	垂直接地极
 East-west on a flat roof	平屋顶上东西向
 Edit pages	编辑页
+Edit parts	编辑部件
 Edit project data	编辑项目数据
+Edit the library	编辑库
 Efficiency	效率
 Efficiency class	能效等级
 Electrical data	电气数据
@@ -662,6 +683,7 @@ Ferrule from	起点端冷压端子
 Ferrule to	终点端冷压端子
 Ferrule {} mm² {}	管型端子 {} mm² {}
 Field cable routing	现场电缆布线
+Field cable {}	现场电缆 {}
 Field cable {} cannot be routed from {} to {}	现场电缆 {} 无法从 {} 敷设到 {}
 Field cable {}: {} is not placed in the plant layout	现场电缆 {}：{} 未放置在工厂布局中
 Field devices	现场设备
@@ -887,7 +909,6 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
-Inch	英寸
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -956,6 +977,8 @@ Items from standards further down the list	来自列表中靠后标准的项
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
+Junction box with terminals	带端子的接线盒
+Junction box with terminals three-phase	带端子的三相接线盒
 Keep free	保持空出
 Kelvin	开
 Key switch NC	钥匙开关，常闭
@@ -977,6 +1000,7 @@ Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内�
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
+Least height of the texts on the pages	页面上文本的高度下限
 Left door leaf	左门扇
 Left door leaf (front view)	左门扇（正视图）
 Left side panel	左侧板
@@ -1058,6 +1082,8 @@ Mains frequency	电网频率
 Mains voltage	电网电压
 Maintenance	维护
 Maintenance interval	维护间隔
+Make the drawing on page {} a further placement of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的另一放置
+Make the drawing on page {} a pair cross-reference of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的成对交叉引用
 Manage project access	管理项目访问权限
 Manifold	汇流板
 Manual	手册
@@ -1100,10 +1126,8 @@ Message levels	消息级别
 Metal cable carrier	金属电缆桥架
 Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
-Metre	米
 Metric horsepower	公制马力
 Milliampere	毫安
-Millimetre	毫米
 Millisecond	毫秒
 Millivolt	毫伏
 Minimum	最小值
@@ -1111,6 +1135,7 @@ Minimum ambient temperature	最低环境温度
 Minimum bending radius	最小弯曲半径
 Minimum clearance	最小间距
 Minimum conductor cross-section	最小导体截面积
+Minimum height of the texts on the pages	页面上文本的最小高度
 Minimum operating temperature	最低工作温度
 Minute	分
 Mirror contacts	镜像触点
@@ -1201,6 +1226,7 @@ Names panel item {}, which the files do not have	引用了文件中不存在的�
 Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
+Needs the right {}	需要权限 {}
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)
@@ -1211,8 +1237,6 @@ New own item of the visual inspection	目视检查的新自定义项目
 Nibbling	步冲
 No blind is \"{}\": {}	没有名为 \"{}\" 的遮阳帘：{}
 No connection between {} and {}	{} 和 {} 之间没有连接
-No connection {}	没有连接 {}
-No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
@@ -1230,6 +1254,8 @@ No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No reference drawing {} on the page	页上没有参考图纸 {}
 No report block at or below {}	{} 及其下层没有报表块
+No revision style with the ID {}	没有 ID 为 {} 的修订样式
+No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
@@ -1267,6 +1293,7 @@ Not connected	未连接
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
+Not redone: {} changed {} since the undo	未重做：{} 在撤销之后更改了 {}
 Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
 Nothing required	无要求
 Number of NC contacts	常闭触点数
@@ -1713,10 +1740,12 @@ Response time	响应时间
 Results	结果
 Return / exhaust line	回流 / 排气管路
 Revision overview (changes)	修订概览（更改）
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	此导出中标记更改所用的修订样式，按名称；空：内置样式（默认：项目的选择）
 Revision table: author of the last revision (2: the one before …)	修订表：最近一次修订的作者（2：再前一次 …）
 Revision table: date of the last revision (2: the one before …)	修订表：最近一次修订的日期（2：再前一次 …）
 Revision table: description of the last revision (2: the one before …)	修订表：最近一次修订的说明（2：再前一次 …）
 Revision table: index of the last revision (2: the one before …)	修订表：最近一次修订的索引（2：再前一次 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	此导出中标记更改所依据的修订，按名称；空：最后发布的修订（默认：项目的选择）
 Right door leaf	右门扇
 Right door leaf (front view)	右门扇（正视图）
 Right side panel	右侧板
@@ -1755,6 +1784,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房�
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
 Round punch	圆形冲头
+Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}
@@ -1963,6 +1993,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直通：
 Strain relief	拉力释放
 Stretched	拉伸
 Strip (mm)	剥线 (mm)
+Strip element {}	端子排元件 {}
+Strip elements	端子排元件
 Strip {} already has {} spare terminals	端子排 {} 已有 {} 个备用端子
 Stripping from (mm)	起点端剥线长度 (mm)
 Stripping to (mm)	终点端剥线长度 (mm)
@@ -1972,6 +2004,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	结构标识符 {} 包含页方面的符号 {}：使用它的页标识不明确
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
 Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
+Structure identifier {} must not contain the reserved character {}	结构标识符 {} 不得包含保留字符 {}
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
@@ -2059,12 +2092,14 @@ Terminal of the motor circuit	电机电路的端子
 Terminal parts	端子物料
 Terminal strip data of {} without terminals	{} 的端子排数据没有端子
 Terminal strip overview	端子排概览
+Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2111,6 +2146,7 @@ The function shown by {} is in an inactive option or outside this subproject	{} 
 The function shown by {} is not in the project	{} 显示的功能不在项目中
 The glare from the windows at the seat with the most: DGP {}, {}	座位最多处的窗户眩光：DGP {}，{}
 The illuminance outside is above 0	室外照度大于 0
+The inputs of a view need names of their own	视图的输入需要各自的名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
 The key {} is no ID of the form client.counter	键 {} 不是 client.counter 形式的 ID
 The key {} is written more than once	键 {} 被写了多次
@@ -2186,6 +2222,7 @@ The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
+The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时
 The weather file states no latitude and longitude	气象文件没有给出纬度和经度
@@ -2610,6 +2647,7 @@ yellow	黄色
 {} is not on the same level as {}	{} 与 {} 不在同一层级
 {} is not placed in the plant layout	{} 未放置在工厂布局中
 {} is on page {}, which is released: renaming it would change the page	{} 位于已发布页 {} 上：重命名会更改该页
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} 已固定在项目的修订版本：请先取消固定（pin_library_revision 加 unpin）
 {} is placed at the missing node {}	{} 放置在不存在的节点 {} 上
 {} is planned twice ({} and {})	{} 被规划了两次（{} 和 {}）
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
@@ -2648,6 +2686,7 @@ yellow	黄色
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
 {} takes a colour written #rrggbb, not {}	{} 接受 #rrggbb 格式的颜色，而不是 {}
+{} takes a number from {} to {}	{} 需要从 {} 到 {} 的数值
 {} takes a whole number from {} to {}	{} 需要从 {} 到 {} 的整数
 {} takes {} values	{} 需要 {} 个值
 {} texts are not translated into {}	{} 个文本未翻译为 {}
@@ -2686,6 +2725,7 @@ yellow	黄色
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}：操作元件 {} 离地 {} mm，建议 {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}：接闪杆 {} 不在屋顶上
 {}: auxiliary function(s) without main function	{}：辅助功能没有主功能
+{}: block {} has no terminal on level {}	{}：端子块 {} 的第 {} 层没有端子
 {}: block {} has two terminals on level {}	{}：端子块 {} 的第 {} 层有两个端子
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}：分断能力 {} kA 低于短路电流 {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}：位于 {} mm 处的线槽填充率为 {} %（限值 {} %）
@@ -2695,6 +2735,8 @@ yellow	黄色
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
 {}: compression method not supported	{}：不支持该压缩方法
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
+{}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
 {}: core {} is not a core of the cable ({})	{}：芯线 {} 不是电缆的芯线（{}）
 {}: core {} of flat cable {} lands on pin {}	{}：扁平电缆芯线 {}（{}）接在引脚 {} 上
 {}: core {} used for {} connections	{}：芯线 {} 用于 {} 个连接
@@ -2710,6 +2752,7 @@ yellow	黄色
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}：接地极 {} 没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: earth rod {} stands inside the walls of the building	{}：垂直接地极 {} 位于建筑物墙体以内
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}：{2} 处的故障电流 {1} A 无法在 {3} s 内切断（需要 {4} A）
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 功能定义 {} 没有声明与连接点相符的连接点对，电位在此停止
 {}: function texts differ in the single-line diagram and the schematic	{}：单线图和原理图中的功能文本不同
 {}: hole of {} is too close to the cutout of {} on the {}	{0}：{1} 的孔距离 {3} 上 {2} 的开孔太近
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}：{2} 上 {1} 的孔位于禁止开孔区域内
@@ -2722,7 +2765,6 @@ yellow	黄色
 {}: jumper {} crosses an end plate or end bracket	{}：跳线 {} 跨越终端盖板或终端固定件
 {}: jumper {} includes a PE terminal	{}：跳线 {} 包含 PE 端子
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}：跳线 {} 需要 {} 极，最长的跳线部件只有 {} 极
-{}: jumper {} on terminal {}, which is not placed	{}：跳线 {} 位于未放置的端子 {} 上
 {}: lets through {} A²s, cable {} withstands {} A²s	{}：允通 {} A²s，电缆 {} 可承受 {} A²s
 {}: linked electrical device {} is not in the schematic	{}：关联的电气设备 {} 不在原理图中
 {}: linked fluid device is not in the schematic	{}：关联的流体设备不在原理图中
@@ -2777,12 +2819,14 @@ yellow	黄色
 {}: symbol {} draws no main function; exchange the symbol first	{}：符号 {} 不表示主功能；请先更换符号
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}：符号 {} 有 {} 个连接点，已绘制的符号有 {} 个
 {}: symbol {} is no function of this device	{}: 符号 {} 不是此设备的功能
+{}: terminal {} does not stand next to its block {}	{}：端子 {} 不在其端子块 {} 旁边
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}：端子 {} 的层来自端子排；请在那里修改（不带 id 的 set_terminal），或先设为 1
 {}: terminal {} has its levels on its symbols; change them there	{}：端子 {} 的层设在其符号上；请在那里修改
 {}: terminal {} has levels both from the strip and on its symbols	{}：端子 {} 的层同时来自端子排和其符号
 {}: terminal {} is on level {}, but no terminal block is before it	{}：端子 {} 位于第 {} 层，但其前面没有端子块
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} uses {} levels, its part {} has {}	{}：端子 {} 使用 {} 层，其部件 {} 有 {} 层
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在

@@ -239,15 +239,15 @@ fn a_tool_of_the_headless_server_only_says_why_it_is_not_here() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut session = Session::new(demo_project(), None);
     let (before, marked) = (project(&session), marks(&session));
-    for name in ["save_project", "open_project", "parts_search", "vault_open"] {
+    for name in ["new_project", "open_project", "parts_search", "vault_open"] {
         let (described, _, _) = mcp_call(&mut session, &plugins, "describe_tool", json!({ "name": name }));
         assert!(described["isError"] == true && text(&described).contains("headless MCP server"), "{name}: {described}");
         let (called, changed, _) = mcp_call(&mut session, &plugins, name, json!({}));
         assert!(called["isError"] == true && text(&called).contains("headless MCP server") && !changed, "{name}: {called}");
     }
-    let (found, _, _) = mcp_call(&mut session, &plugins, "find_tools", json!({ "query": "save project" }));
+    let (found, _, _) = mcp_call(&mut session, &plugins, "find_tools", json!({ "query": "new project" }));
     let found: Value = serde_json::from_str(text(&found)).unwrap();
-    assert!(found["headless_only"].as_array().unwrap().iter().any(|t| t["name"] == "save_project" && t["why"].as_str().unwrap().contains("File menu")), "{found}");
+    assert!(found["headless_only"].as_array().unwrap().iter().any(|t| t["name"] == "new_project" && t["why"].as_str().unwrap().contains("File menu")), "{found}");
     let (unknown, _, _) = mcp_call(&mut session, &plugins, "describe_tool", json!({ "name": "fly" }));
     assert_eq!(text(&unknown), "unknown tool: fly");
     assert_eq!((project(&session), marks(&session)), (before, marked));
@@ -399,7 +399,7 @@ fn an_agent_works_in_the_page_pane_its_page_opened_in_when_the_page_is_frozen() 
     app.goto_page(0, 0);
     app.run(&ctx, crate::commands::Cmd::FreezePage);
     let id = *openecraft_core::ops::all_ids(&app.session.prj.pages[2]).first().unwrap();
-    app.assistant_changed(&ctx, Changed { project: false, undone: false }, Some((2, vec![id])));
+    app.assistant_changed(&ctx, Changed { project: false, undone: false }, Wanted { show: Some((2, vec![id])), ..Default::default() });
     app.run_deferred(&ctx);
     assert_eq!(app.session.page, 0, "the frozen page stays");
     assert_eq!(app.agent_view(), (2, vec![id]), "the page pane the page opened in");
@@ -410,4 +410,185 @@ fn an_agent_works_in_the_page_pane_its_page_opened_in_when_the_page_is_frozen() 
     assert!(!app.agent_view().1.contains(&999_999));
     app.session.page = app.session.prj.pages.len() + 3;
     assert_eq!(app.agent_view().0, app.session.prj.pages.len() - 1);
+}
+
+/// An edit reaches the project folder with its fold, seconds later: the tools on the folder fold it
+/// first, and say so instead of answering from the old history when it cannot be folded.
+#[test]
+fn the_library_tools_read_the_history_with_the_edit_just_made() {
+    use openecraft_core::model::{symlib::UserSymbol, SymbolInst};
+    use openecraft_core::store::{layout, ProjectFolder};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let dir = std::env::temp_dir().join(format!("oec-assistant-unfolded-{}", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &Project::default()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut session = Session::new(Project::default(), None);
+    session.replace(ProjectFolder::open(&manifest).unwrap().load().unwrap().project, Some(manifest.display().to_string()), None);
+    // The time stands still: no fold comes due by itself.
+    session.set_clock(|| 1_796_306_709_120);
+    let item = json!({ "kind": "symbol", "key": "user:x" });
+    let has_revision = |answer: &Value| answer["revisions"].as_array().unwrap().iter().any(|r| r["hash"] == answer["hash"]);
+
+    super::super::edit_copy(&mut session, "add_symbol", |prj| {
+        prj.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+        Ok(())
+    })
+    .unwrap();
+    assert!(session.fold_due_in().is_some(), "the edit waits for its fold");
+    assert_eq!(editor_effect(&plugins, "library_history", &args(item.clone())), Some(Effect::Read));
+    let steps = session.history.undo_steps();
+    let (answer, changed) = call(&mut session, &plugins, "library_history", item.clone());
+    let answer = answer.unwrap();
+    assert!(has_revision(&answer), "{answer}");
+    assert!(!changed && !session.dirty() && session.history.undo_steps() == steps, "a read: no step of its own");
+
+    // The next edits need the newest file format, which the user has not agreed to: the fold is held.
+    super::super::edit_copy(&mut session, "rename_symbol", |prj| {
+        prj.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X 2".into();
+        Ok(())
+    })
+    .unwrap();
+    super::super::edit_copy(&mut session, "place_symbol", |prj| {
+        prj.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+        Ok(())
+    })
+    .unwrap();
+    let source = dir.join("plant").display().to_string();
+    for (name, a) in [("library_history", item.clone()), ("sync_library", json!({ "source": source, "dry_run": true })), ("sync_library", json!({ "source": source }))] {
+        let (result, changed) = call(&mut session, &plugins, name, a);
+        assert!(result.unwrap_err().contains("out of date") && !changed, "{name}");
+    }
+    assert!(session.take_raise(), "the editor asks the user");
+    // Without what needs the format the folder is written again.
+    session.undo();
+    let (answer, _) = call(&mut session, &plugins, "library_history", item);
+    let answer = answer.unwrap();
+    assert!(has_revision(&answer), "{answer}");
+    drop(session);
+    _ = std::fs::remove_dir_all(&dir);
+}
+
+/// `close_page` closes page tabs in the window: the page shown turns to the next tab, and
+/// `others` keeps one tab open (#1151).
+#[test]
+fn an_agent_closes_page_tabs_in_the_editor() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = Session::new(demo_project(), None);
+    app.closed = false;
+    let ids: Vec<u64> = app.session.prj.pages.iter().take(3).map(|p| p.id).collect();
+    app.page_tabs = ids.clone();
+    app.goto_page(1, 0);
+    let call = |app: &mut App, a: Value| {
+        let tabs = app.ordered_page_tabs();
+        let (page, selection) = app.agent_view();
+        let mut work = Tools(&mut app.session, false);
+        let mut host = EditorHost::new(&app.plugins, &mut work, page, selection).with_tabs(tabs);
+        let answer = host.call("close_page", &args(a));
+        let (changed, wanted) = outcome(&mut host);
+        app.assistant_changed(&ctx, changed, wanted);
+        app.run_deferred(&ctx);
+        answer
+    };
+    call(&mut app, json!({})).unwrap();
+    assert_eq!(app.ordered_page_tabs(), [ids[0], ids[2]]);
+    assert_eq!(app.session.page, 2, "the next tab is shown");
+    let name = openecraft_core::structure::page_full_name(&app.session.prj.pages[0]);
+    let answer = call(&mut app, json!({ "page": name, "others": true })).unwrap();
+    assert_eq!(app.ordered_page_tabs(), [ids[0]]);
+    assert_eq!(app.session.page, 0);
+    assert_eq!(answer["open"], json!([name]));
+    assert!(call(&mut app, json!({})).unwrap_err().contains("only one open"));
+    assert_eq!(app.ordered_page_tabs(), [ids[0]]);
+}
+
+/// `save_project` saves the open project to its file as Save does; a project without a file is
+/// the user's to save (#1151).
+#[test]
+fn an_agent_saves_the_project_to_its_file() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = Session::new(demo_project(), None);
+    app.closed = false;
+    let save = |app: &mut App| {
+        let (page, selection) = app.agent_view();
+        let mut work = Tools(&mut app.session, false);
+        let mut host = EditorHost::new(&app.plugins, &mut work, page, selection);
+        let answer = host.call("save_project", &Map::new());
+        let (changed, wanted) = outcome(&mut host);
+        app.assistant_changed(&ctx, changed, wanted);
+        answer
+    };
+    assert_eq!(save(&mut app).unwrap_err(), openecraft_assistant::host::NO_FILE);
+    let dir = std::env::temp_dir().join(format!("oec-assistant-save-{}", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("demo.oec");
+    app.session.file_name = Some(file.display().to_string());
+    let answer = save(&mut app).unwrap();
+    assert_eq!(answer["file"], json!(file.display().to_string()));
+    let saved = Project::from_json(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    assert_eq!(saved.pages.len(), app.session.prj.pages.len());
+    assert!(!app.session.dirty(), "saved");
+    _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn editor_host_runs_code_mode_as_one_undo_step_with_dry_run_and_file_block() {
+    let mut plugins = Plugins::default();
+    for p in openecraft_api::builtin::plugins() {
+        plugins.add(p.as_ref(), openecraft_api::Origin::BuiltIn).unwrap();
+    }
+    let mut session = Session::new(Project::default(), None);
+
+    let (described, _, _) = mcp_call(&mut session, &plugins, "describe_tool", json!({ "name": "set_wire_numbering" }));
+    let sig = described["structuredContent"]["tsSignature"].as_str().expect("tsSignature present");
+    assert!(sig.contains(r#"scheme?: "sequential" | "page_column" | "potential" | "format";"#), "{sig}");
+    assert!(sig.contains(r#"per?: "connection" | "wire";"#), "{sig}");
+    assert!(sig.contains("range: 0..9"), "{sig}");
+
+    let (dry, changed, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); for (let i = 0; i < 10; i++) oec.add_spare_terminal({ strip: '-X1' }); ({ ok: true })",
+            "dry_run": true
+        }),
+    );
+    assert_eq!(dry["isError"], false, "{dry}");
+    assert!(!changed, "dry_run must not mark session changed");
+    assert_eq!(dry["structuredContent"]["applied"], false);
+    assert!(dry["structuredContent"]["changes_count"].as_u64().unwrap() > 0);
+    assert!(!session.prj.strips.contains_key("-X1"));
+
+    let (applied, changed, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); for (let i = 0; i < 20; i++) oec.add_spare_terminal({ strip: '-X1' }); oec.get_strip({ strip: '-X1' }).terminals.length"
+        }),
+    );
+    assert_eq!(applied["isError"], false, "{applied}");
+    assert!(changed);
+    assert_eq!(applied["structuredContent"]["applied"], true);
+    assert_eq!(applied["structuredContent"]["result"], 20);
+    assert_eq!(session.prj.strips["-X1"].spares, 20);
+    assert_eq!(session.history.undo_steps(), 1);
+    session.undo();
+    assert!(!session.prj.strips.contains_key("-X1"), "one undo reverts the whole run_code batch");
+
+    let (refused, _, _) = mcp_call(
+        &mut session,
+        &plugins,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X2' }); oec.export({ format: 'csv', path: '/tmp/escape.csv' });"
+        }),
+    );
+    assert_eq!(refused["isError"], true, "{refused}");
+    assert_eq!(refused["structuredContent"]["code"], "refused", "{refused}");
+    assert!(!session.prj.strips.contains_key("-X2"), "file refusal inside editor rolls back prior commands");
 }

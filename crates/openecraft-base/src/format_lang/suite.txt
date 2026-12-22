@@ -701,6 +701,10 @@ pad("ab", 5, "*")
 pad("abcd", 2)
 => abcd
 
+## pad_digits fills the digits a text starts with
+pad_digits("3.a", 2) & "," & pad_digits("12", 3) & "," & pad_digits("A", 2) & "," & pad_digits("123", 2)
+=> 03.a,012,A,123
+
 ## pad_left and pad_right
 "|" & pad_left("ab", 4) & "|" & pad_right("ab", 4, ".") & "|"
 => |  ab|ab..|

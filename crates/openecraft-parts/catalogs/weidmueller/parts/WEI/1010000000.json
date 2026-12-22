@@ -1,0 +1,45 @@
+{
+  "id": "83bc982297d51fc3fd1dd9a970bbeb15",
+  "name": "WEI.1010000000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WEI.1010000000",
+  "item": {
+    "number": "WEI.1010000000",
+    "type_number": "WPE 2.5",
+    "order_number": "1010000000",
+    "manufacturer": "Weidmüller",
+    "supplier": "",
+    "description": "PE terminal WPE 2.5, screw, 2.5 mm², green-yellow",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "PE terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: PE\nCross-section: 2.5 mm²\nEnd bracket: WEI.1061200000",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

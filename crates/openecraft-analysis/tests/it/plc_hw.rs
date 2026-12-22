@@ -11,11 +11,13 @@ fn messages(prj: &Project) -> Vec<String> {
 /// Controller and two remote I/O stations on one bus system of `kind`.
 fn line(kind: BusKind) -> Project {
     let mut prj = demo_project();
-    prj.plc.networks.push(BusSystem { name: "NET".into(), kind, subnet: String::new() });
-    prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), network: "NET".into(), ..Default::default() });
+    let bus = prj.new_id();
+    prj.plc.networks.push(BusSystem { id: bus, name: "NET".into(), kind, subnet: String::new() });
+    prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), bus, ..Default::default() });
     for n in ["ET1", "ET2"] {
-        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller: "CPU".into(), network: "NET".into(), ..Default::default() });
+        prj.plc.stations.push(Station { name: n.into(), kind: StationKind::IoDevice, controller_name: "CPU".into(), bus, ..Default::default() });
     }
+    prj.upgrade_plc_ids();
     prj
 }
 

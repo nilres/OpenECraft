@@ -1,0 +1,64 @@
+{
+  "id": "576739530f18e4c39b277ca69a0065bd",
+  "name": "Switch, 1-pole (installation)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_switch",
+  "item": {
+    "name": "Switch, 1-pole (installation)",
+    "key": "inst_switch",
+    "library": "",
+    "letter": "S",
+    "class": "manual_switch",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 1,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.7, "y": -0.7},
+          "b": {"x": 3.2, "y": -3.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 3.2, "y": -3.2},
+          "b": {"x": 4, "y": -2.4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation",
+    "function_kind": "Generic"
+  }
+}

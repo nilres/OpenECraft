@@ -4,6 +4,8 @@ Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes 
 
 Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
 
+Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé.
+
 ## Éditeur de borniers
 
 Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,
@@ -16,7 +18,7 @@ techniques contiennent `Terminal type: PE`, toutes les autres son article de pas
 (`End bracket: …`, `End plate: …`,
 `Jumper: …` avec des articles de pont `Poles: n` ; un article de butée d'arrêt dans la
 liste d'articles du bornier, groupe de produits `End bracket`, remplace celui des données
-techniques) : une butée d'arrêt aux deux
+techniques, où qu'il figure dans la liste) : une butée d'arrêt aux deux
 extrémités, un flasque d'extrémité après la dernière borne de chaque article, des ponts
 enfichables de la plus courte longueur qui convient (coupés s'ils sont plus longs, dents
 cassées aux bornes intermédiaires) – dans la nomenclature, le plan de bornes,
@@ -26,7 +28,7 @@ commutateur pour les accessoires automatiques.
 **Bornes à étages** : une borne à l'étage 2 ou supérieur se trouve sur le bloc de la
 borne qui la précède (un article par bloc, données techniques `Levels: 2`) ; le plan de
 bornes liste chaque étage, la disposition sur le rail et la nomenclature comptent les
-blocs, et la vérification signale plus d'étages que l'article n'en a. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
+blocs, et la vérification signale plus d'étages que l'article n'en a. Dans l'implantation, une borne d'un étage supérieur est câblée aux points de raccordement de son bloc, même avec une désignation propre. L'étage peut aussi être réglé sur le symbole de la borne lui-même (`set_terminal` avec
 `id`, l'id du symbole donné par `get_strip` ; un numéro de borne comme `3@2` dans la
 table des bornes, les propriétés, la fenêtre des borniers, `set_properties` ou le libellé
 de `place_symbol` / `update_symbol` ; le champ *Étage de borne* des propriétés ; ou le
@@ -51,11 +53,16 @@ les mélangerait, ou un changement d'étage qui donnerait une même clé à deux
 refusé avec la raison, et seules les bornes des pages de schéma ont des étages. La
 vérification signale une désignation avec des étages des deux endroits, un bloc avec deux
 bornes au même étage et un étage du fichier de projet qui n'est pas de 1 à 9 (il compte comme aucun étage, comme
-0 ; un étage qui n'est pas un nombre entier jusqu'à 255 disparaît à l'enregistrement). Un pont appartient à la clé d'une borne et relie exactement les
-bornes de ses clés, aussi sur un même étage d'un bloc à l'autre ; il suit sa borne vers
-un autre étage, sauf si un autre symbole garde l'ancienne clé. Dans la fenêtre des
-borniers et le champ *Étage de borne*, une désignation avec des étages sur ses symboles
-reçoit le nouvel étage sur le symbole, toute autre par le bornier, comme avant. La
+0 ; un étage qui n'est pas un nombre entier jusqu'à 255 disparaît à l'enregistrement). Un pont est une chaîne de liaisons entre
+bornes : il relie exactement les bornes qu'il lie, aussi sur un même étage d'un bloc à
+l'autre, et reste sur elles quand elles changent de désignation, d'étage ou de place ;
+supprimer une borne au milieu d'un pont relie ses voisines. Dans la fenêtre des borniers et le champ *Étage de borne*, une borne dont une autre
+borne du schéma a aussi la désignation reçoit le nouvel étage sur son propre symbole, de
+sorte que des bornes placées comme `3`, `3`, `3` deviennent une à une les étages d'un
+bloc (un placement supplémentaire d'une borne est la même borne) ; une désignation avec
+des étages sur ses symboles le reçoit sur le symbole de la ligne, toute autre par le
+bornier, comme avant. Une désignation qui tient son étage du bornier le garde là :
+l'étage 1 le reprend d'abord. La
 renumérotation et la copie d'un bloc gardent ses étages sous un même numéro, et la liste
 des révisions nomme un étage modifié. Un bornier placé en entier dans l'implantation
 prend la longueur de ses blocs après un changement d'étage (`set_terminal`, `set_properties`, `place_symbol`,
@@ -66,7 +73,11 @@ raccordement de leur bloc (les articles n'ont pas de points par étage), et un f
 deux étages d'une désignation est traité comme un fil entre deux bornes du bornier. **Types de pont** :
 ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jumper`) et
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
-doivent rester sur un seul étage. Commandes :
+doivent rester sur un seul étage. **Pas de fil là où il y a un pont** : les bornes sur un pont (autre que
+filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une ligne entre deux
+d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
+ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
+un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
@@ -91,8 +102,10 @@ d'article de pont ; une barre N interrompue est une barre par section. Une barre
 chaque borne sur laquelle elle repose : une barre qui passe une borne qui n'en fait pas
 partie est signalée par la vérification des borniers ; la nomenclature compte sa longueur
 en mètres (donnée technique `Busbar` de l'article de borne : l'article de la barre, les
-largeurs des bornes sa longueur). *Renuméroter les ponts 1 … n* dans la fenêtre du
-bornier numérote les ponts dans l'ordre du bornier à partir de 1. **PE par le rail
+largeurs des bornes sa longueur). Les numéros de
+pont ne sont pas enregistrés : les chaînes sont numérotées 1 … n d'elles-mêmes dans l'ordre
+du bornier, donc *Renuméroter les ponts 1 … n* dans la fenêtre du bornier
+(`renumber_jumpers`) ne change rien. **PE par le rail
 de montage** (fenêtre du bornier, `set_strip pe_rail=true`) : les bornes PE du bornier
 touchent le rail de montage et sont reliées entre elles et à celles des autres borniers
 de ce type du même tableau (l'armoire où ils sont placés, sinon leurs repères sans le
@@ -103,6 +116,15 @@ d'une borne dont l'article ne dit rien de ses points de serrage (il faut une bor
 plus de points de raccordement, un pont ou un embout double). Le symbole *Borne à quatre
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
+
+**Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
+les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
+numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,
+celui du premier d'entre eux ; un numéro saisi à la main d'un côté est repris par les
+autres. Avec *Un numéro par fil (entre deux points de raccordement)*, un côté prolongé
+vers un autre fil garde ses propres numéros. La vérification *Câbles et numéros de fils*
+avertit lorsque les côtés portent des numéros différents, p. ex. après l'activation de
+l'option et avant une nouvelle numérotation des liaisons.
 
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
@@ -116,7 +138,9 @@ de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`) (#796).
 et douille (paire accouplée, deux points de connexion), broche mâle et douille femelle
 (un chacune) ; repère = connecteur (`-X10`), désignation = broche. Les broches mâles et
 femelles de même désignation sont accouplées : le potentiel passe, les deux côtés sont
-des liaisons distinctes (numéros de fils, câbles). Les broches sont numérotées par
+des liaisons distinctes (numéros de fils, câbles). Un connecteur peut être couplé à un contre-connecteur d'un autre repère (`couple_plugs`, `uncouple_plugs` ; `get_plug`
+nomme le contre-connecteur) : leurs broches de même désignation sont accouplées de la même façon, et la vérification
+signale un contre-connecteur qui n'est pas un connecteur, qui n'existe plus ou qui n'est pas couplé en retour. Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
 connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le
@@ -215,7 +239,11 @@ globales IEC 61131-3 (CODESYS) ; les adresses
 utilisées sur plusieurs cartes sont signalées. Chaque export écrit les noms de variables dans
 les caractères et la longueur que son outil accepte (`ä` en `ae`, une espace en `_` ; au plus
 24 caractères pour STEP 7, 32 pour Control Expert, 40 pour Studio 5000, 128 pour TIA Portal),
-les garde uniques et liste après l'export chaque nom symbolique qu'il a modifié.
+les garde uniques et liste après l'export chaque nom symbolique qu'il a modifié. La liste pour
+TwinCAT 3 a été essayée avec TwinCAT 3.1.4024 : *Ajouter › Élément existant* la reprend telle
+quelle, et comme elle est `qualified_only`, le programme nomme ses variables avec le nom de la
+liste, `GVL_IO.Start`. La simulation peut tourner avec TwinCAT lui-même ([Un automate
+externe](simulation.md#un-automate-externe)).
 
 ## Marquage
 

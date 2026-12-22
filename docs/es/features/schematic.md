@@ -8,6 +8,24 @@ Páginas, dispositivos y su estructura, referencias cruzadas en vivo, herramient
 
 Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
+Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
+cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
+En la pestaña del marco, **Áreas de ruta** › **Definir uno por uno** convierte las
+columnas y filas uniformes en áreas cuyos bordes y tamaños se pueden cambiar y se
+muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
+La comprobación *Áreas de ruta de los marcos* (`plot_frame_areas`) avisa de áreas que
+se solapan, están fuera del borde o no tienen ancho ni alto.
+
+La portada integrada (título, descripción y un recuadro con empresa, autor, fecha, revisión y
+número de páginas) se edita como cualquier página: *Editar el diseño de la portada* en la
+pestaña *Plantillas de página* del panel *Formularios y marcos*, que se muestra mientras hay una portada abierta
+(comando `edit_cover_layout`), coloca sus textos y su recuadro en la página como elementos
+para mover, cambiar o eliminar y desactiva el diseño integrado para esa página (propiedad de
+página *Diseño de la portada*); los textos conservan textos especiales como `{company}` como
+valores, así que siguen al proyecto. El botón de copia de una fila de la pestaña *Plantillas de página*
+hace de cualquier plantilla de página, también una integrada, una plantilla del proyecto
+(comando `copy_page_template`); una copia de la portada recibe los mismos elementos, así la
+portada propia de una empresa se diseña una vez y se inserta desde allí.
 
 ## Ingeniería orientada a dispositivos
 
@@ -430,7 +448,9 @@ regleta de bornes), alineación a la izquierda / centrada / a la derecha, un anc
 vertical, ajuste de línea a una anchura fijada, un factor de anchura de las letras
 (0,8: rotulación estrecha; se dibuja así en pantalla y en las exportaciones SVG, PDF y
 DXF / DWG), negrita / cursiva / subrayado, un borde y un fondo opaco, y un hipervínculo
-(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Los **textos
+(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Un doble clic en un
+texto libre lo edita en la página: Intro o un clic al lado conserva el texto (un paso de
+deshacer), Mayús + Intro parte la línea, Esc lo deja como estaba. Los **textos
 especiales** muestran propiedades del proyecto y de la página en cualquier lugar de una
 página: los marcadores de posición como `{page}`, `{project}` o `{prop:Name}` (los
 mismos que en los cajetines, Insertar › Texto especial) se rellenan cuando se dibuja la
@@ -476,6 +496,17 @@ propiedades (*Tipo de línea*, *Longitud del patrón*; `set_shape_line_type`), u
 panel Capas (`set_layer_line_type`). Los patrones se dibujan como trazos, igual en pantalla y
 en la exportación PDF, SVG y DXF / DWG. Los proyectos sin la tabla se escriben como antes;
 las versiones anteriores dibujan una línea así discontinua.
+
+**Tabla de segmentos:** las propiedades de una línea, polilínea, polígono, spline,
+rectángulo, círculo, elipse, arco o sector listan sus puntos con sus coordenadas (desde el
+punto base de la página si hay uno) y los tramos rectos entre ellos con su longitud y su
+ángulo, todos editables: una longitud o un ángulo escrito mueve el punto final de su tramo,
+el centro mueve toda la forma, una esquina de un rectángulo conserva la esquina opuesta. Los
+puntos de polilíneas, polígonos y splines se insertan en el centro de un tramo y se eliminan
+allí. Los arcos y los sectores toman un *Ángulo inicial* y un *Ángulo final* escritos; los
+ángulos cuentan en sentido antihorario desde 0 hacia la derecha. Línea de comandos / MCP:
+`get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
+`insert_shape_point` y `remove_shape_point`.
 
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
@@ -553,6 +584,19 @@ refleja con cada símbolo colocado; los textos o hilos que estorban siguen despl
 designación, y un lado elegido en un símbolo colocado tiene prioridad. Comando:
 `set_pin_designation_side`.
 
+Cada punto de conexión de una función colocada tiene un identificador estable que conserva
+cuando el símbolo se sustituye por otro, cuando su símbolo de biblioteca gana o pierde
+puntos de conexión y cuando el proyecto se guarda y se vuelve a abrir (un símbolo de
+biblioteca mantiene cada punto en el pin de su designación); un punto que el nuevo símbolo
+no tiene se elimina, una sustitución del símbolo lo notifica, y su identificador no se
+vuelve a asignar.
+Un punto lleva además atributos lógicos: su designación, una descripción, su tipo
+(eléctrico, fluido o interno, según el símbolo), el tipo de señal y de potencial, la
+dirección (in, out, both, none), la terminación, cuántas conexiones admite, los tipos de
+puente que acepta, la transferencia de potencial y el tipo de puerto fluido. Los formatos
+los leen como propiedades de `connection_points` (por ejemplo `id` o `direction`).
+Comandos: `list_points`, `set_point_property`, `reset_point_property`.
+
 Colocado automáticamente, el bloque de identificador queda a la izquierda de un símbolo
 vertical y encima de uno horizontal. Donde allí chocaría con un símbolo vecino, pasa al
 otro lado, encima o debajo, lo primero que quede libre de símbolos y de hilos con todas
@@ -569,6 +613,66 @@ Las entradas y salidas del PLC escriben el identificador de su tarjeta y su dire
 campos propios; su bloque de identificador contiene su texto de función y se coloca, se
 arrastra y se ajusta en *Colocación de propiedades* (*Presentación* en las propiedades)
 como el de los demás símbolos.
+
+## Modo de texto
+
+*Edición › Modo de texto* (Mayús + T) muestra cada texto de los símbolos y conexiones
+seleccionados en un marco discontinuo: el bloque de identificación, las propiedades colocadas, las designaciones de
+los puntos de conexión, los textos de los puntos de interrupción, la imagen de contactos,
+las etiquetas colocadas de las conexiones (número, color, sección, núcleo, cable) y los
+textos de los núcleos. Un campo sin valor también tiene marco y muestra su nombre en gris encima;
+un clic en él escribe su valor en el sitio, un doble clic lo hace en cualquier campo con un
+valor propio. Un clic da a un campo un asa: arrástrelo en la rejilla (Alt: libremente),
+gírelo con su asa de giro (como el asa de un símbolo: pasos de 15°, 1° con Alt pulsada), estreche o ensanche su
+cuadro con las asas laterales, y el texto se ajusta al cuadro. La barra inferior fija la
+altura del texto, negrita y cursiva, la alineación, el ángulo, la capa y el ancho del
+cuadro, en la medida en que el texto los tenga, y *Restablecer* lo devuelve a su posición
+automática. Ctrl + clic en otro símbolo o conexión muestra también sus textos. Ctrl + clic o un marco da un asa a varios campos, que se mueven y se formatean
+juntos; las flechas los mueven para que la línea base de la primera línea caiga en la
+siguiente línea de la rejilla, Alt + flecha en 0,1 mm; Tab y Mayús + Tab pasan el asa al texto siguiente y al anterior en orden de
+lectura. Mientras se arrastran textos, una línea fina lleva de cada uno a su símbolo o
+conexión: una etiqueta colocada de una conexión va al centro de la conexión recta de su
+conexión más cercana al punto donde se suelta, también a otra conexión de la misma conexión.
+Un clic en otro símbolo u otra conexión muestra sus textos en su lugar, un clic junto a
+todos los objetos ninguno. El modo de texto se activa y se desactiva: empieza también sin
+selección y sigue activo hasta que Esc o *Edición › Modo de texto* lo termina (otra
+herramienta también lo termina). Las posiciones se guardan con
+el proyecto, así que toda impresión y toda exportación las muestran.
+
+Varios campos con asa se mueven, giran (cada uno sobre su propio sitio, el mismo ángulo),
+reciben el mismo ancho de cuadro y el mismo ajuste de la barra juntos; un clic en uno de
+ellos conserva los demás y le pone las asas. El bloque de identificación tiene su propia
+altura de texto (las demás líneas en proporción), negrita y cursiva, alineación, ángulo y
+ancho de cuadro, y cada exportación lo dibuja así. *Descartar* devuelve los textos con asa
+a como estaban al empezar el modo de texto (o cuando su símbolo o conexión se unió a él);
+*Restablecer* los lleva a su posición y ajustes automáticos.
+
+El modo de texto funciona también en la vista frontal de la disposición del armario
+(*Edición › Modo de texto*, Mayús + T, o *Modo de texto* en el menú contextual de la
+selección): enmarca los rótulos de los elementos seleccionados, luego del elemento
+pulsado (la identificación de un
+aparato, la sección y la longitud de corte de un carril, canal o barra, el número de
+artículo de un accesorio), que se arrastran en la rejilla de la disposición, se giran, se
+dimensionan, reciben un ancho de cuadro, se formatean, se descartan y se restablecen del
+mismo modo; las páginas de la disposición los dibujan así.
+
+Las demás vistas dibujadas tienen el mismo modo de texto, con un botón *Modo de texto*
+propio o Mayús + T sobre el dibujo: el editor de símbolos (los textos, campos y bloques de
+atributos del símbolo: lugar, altura, alineación y ángulo), el editor de cajetines (los
+textos del cajetín, fijos y con marcadores: lugar, altura, negrita, cursiva, alineación y
+ángulo) y el plano de la instalación del cableado de campo (los nombres de los contornos y
+tramos y las identificaciones de las posiciones: lugar, altura, negrita, cursiva y ángulo,
+la altura en metros de la instalación). Marcos, asas, pasos de giro, la barra, Ctrl + clic,
+el marco alrededor de varios, Tab, las flechas y *Descartar* actúan como arriba; los textos
+de un símbolo y de un cajetín no tienen lugar automático, por eso su barra no tiene
+*Restablecer*. Las filas de un bloque de atributos girado siguen sucediéndose a través de su
+texto.
+
+En la planta de un local, *Edición › Modo de texto* (Mayús + T) enmarca los números y
+longitudes de las paredes y tabiques, los nombres de los armarios que hay en él y las
+identificaciones de las piezas sobre su suelo: lugar, altura, negrita, cursiva y ángulo, con
+*Descartar* y *Restablecer*. Un texto con altura fijada la conserva en mm del local; los
+demás quedan igual de altos en pantalla con cualquier zoom.
 
 ## Buscar
 
@@ -632,7 +736,7 @@ los encabezados de informe en inglés).
 esquema estructuradas y páginas de informe; cuadro de distribución con vista general
 unifilar e informes de climatización y de cortocircuito) o de cualquier archivo de
 proyecto; *Guardar como plantilla de proyecto…* escribe el proyecto actual sin
-revisiones, líneas base, comentarios, marcas de cableado ni mensajes de comprobación
+revisiones, puntos de control, comentarios, marcas de cableado ni mensajes de comprobación
 aceptados. Línea de comandos: `new_project --template Machine` (o un archivo);
 `new_project --example <name>` parte de un
 [proyecto de ejemplo](../../../README.md#example-projects).

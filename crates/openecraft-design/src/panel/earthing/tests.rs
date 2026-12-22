@@ -74,7 +74,7 @@ fn an_electrode_is_led_up_to_its_busbar() {
         e.site = Some(crate::panel::SitePlace { x: 1000.0, z: 1000.0, angle: 0.0 });
     }
     let mut d = crate::model::DeviceData::default();
-    d.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false });
+    d.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=X1".into(), d);
     prj.parts.push(crate::parts::catalog().iter().find(|p| p.number == "GEN.MET-BAR-10").unwrap().clone());
     let h = prj.layout.enclosures[ri].height;
@@ -113,4 +113,16 @@ fn the_parts_follow_the_material_and_the_diameter() {
     prj.layout.buildings[bi].electrodes.iter_mut().find(|e| e.id == ring).unwrap().part = "X.MY-WIRE".into();
     assert_eq!(part(&prj, ring), "X.MY-WIRE");
     assert_eq!(Material::from_key("copper-bonded steel"), Some(Material::CopperBondedSteel));
+}
+
+#[test]
+fn a_variant_is_picked_with_the_subgroup_material_and_diameter_of_its_base() {
+    let (mut prj, bi) = building();
+    let rod = add_electrode(&mut prj, bi, ElectrodeKind::Rod, None).unwrap();
+    let e = prj.layout.buildings[bi].electrodes.iter_mut().find(|e| e.id == rod).unwrap();
+    (e.material, e.diameter) = (Some(Material::GalvanisedSteel), 25.0);
+    // Roadmap 2.22: the variant stores only its description; the first of equal parts wins.
+    prj.parts.push(Part { number: "X.ROD-FE25".into(), variant_of: "GEN.ER-ROD-FE25-1500".into(), description: "Earth rod of the site".into(), ..Default::default() });
+    let e = prj.layout.buildings[bi].electrodes.iter().find(|e| e.id == rod).unwrap();
+    assert_eq!(part_of(&prj, e), "X.ROD-FE25");
 }

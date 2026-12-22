@@ -124,7 +124,6 @@ Report copied. Keep it to submit on GitHub when you are online.	Звіт ско�
 Report copied. Paste it into the GitHub issue form and submit it there.	Звіт скопійовано. Вставте його у форму issue на GitHub і надішліть там.
 Reporting a bug opens GitHub in your browser with the details the form shows; nothing is sent before.	Повідомлення про помилку відкриває GitHub у вашому браузері з відомостями, які показує форма; до цього нічого не надсилається.
 Reports are public. A GitHub account is needed to submit them.	Звіти публічні. Щоб надіслати їх, потрібен обліковий запис GitHub.
-Reset filter	Скинути фільтр
 Restricted areas: {}	Заборонені зони: {}
 Retake screenshot	Зробити знімок екрана знову
 Review your report on GitHub and submit it there.	Перевірте звіт на GitHub і надішліть його там.
@@ -231,6 +230,7 @@ up to {} mm²	до {} мм²
 {} × {} mm, {} elements	{} × {} мм, елементів: {}
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} мм, елементів: {}, з макросу EPLAN виробу
 {} × {} × {} mm, {} triangles	{} × {} × {} мм, трикутників: {}
+{} – unreadable faces left out: {}	{} – пропущено нечитабельні грані: {}
 {}, {} wires per connection point	{}, {} проводів на точку підключення
 {}: 2D front view with {} elements assigned to {}	{}: 2D-фронтальний вигляд з {} елементами призначено {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-модель з {} трикутниками ({} × {} × {} мм) призначено {}

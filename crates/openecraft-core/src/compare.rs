@@ -1,5 +1,6 @@
 //! Comparing two states of a project and taking differences over: another project
-//! file, a baseline (stored state of the whole project) or a revision (pages only).
+//! file or a revision: a release or a checkpoint keeps the whole project, a revision released
+//! before #1178 its pages only.
 //! Elements are matched by id (pages, cables, enclosures) or by name (devices,
 //! parts, potentials, strips, plugs, PLC cards); everything else is compared per
 //! section.
@@ -10,11 +11,11 @@ use crate::revision::{ChangeKind, Snapshot};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
-pub use crate::model::compare::{Baseline, Stored};
+pub use crate::model::compare::Stored;
 
 pub mod changes;
 
-/// The project as stored in a baseline: without revisions, baselines and review.
+/// The project as a revision keeps it: without revisions and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();
     copy.revisions.clear();
@@ -24,9 +25,28 @@ pub fn stored_copy(prj: &Project) -> Project {
     copy
 }
 
-pub fn add_baseline(prj: &mut Project, name: &str, date: &str, author: &str, description: &str) {
-    let project = Stored(Arc::new(stored_copy(prj)));
-    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project });
+/// The project revision `i` keeps ([`crate::revision::Revision::project`]): of its release or of
+/// the checkpoint; none for a revision released before #1178, a draft and one in review.
+pub fn kept_project(prj: &Project, i: usize) -> Option<Arc<Project>> {
+    prj.revisions.get(i).filter(|r| !r.project.is_default()).map(|r| r.project.0.clone())
+}
+
+/// The project as it was at revision `i`: the project it keeps ([`kept_project`]), otherwise the
+/// project with the pages of the revision (its devices, parts and settings are then the ones of
+/// now).
+pub fn at_revision(prj: &Project, i: usize) -> Option<Arc<Project>> {
+    let r = prj.revisions.get(i)?;
+    Some(kept_project(prj, i).unwrap_or_else(|| Arc::new(with_revision_pages(prj, &r.pages))))
+}
+
+/// The changes of the project since revision `i` that are not on its pages: devices, terminal
+/// strips, plugs, PLC cards, cables, harnesses, enclosures, parts, potentials, connection
+/// classes and settings (steps 1 to 5 of [`changes::changes`]; the pages are
+/// [`crate::revision::pending_since`]). None for a revision without a project of its own
+/// ([`kept_project`]).
+pub fn since_revision(prj: &Project, i: usize) -> Vec<changes::ObjectChange> {
+    let Some(old) = kept_project(prj, i) else { return Vec::new() };
+    (1..changes::STEPS.len()).flat_map(|k| changes::step(&old, prj, k)).collect()
 }
 
 /// The project with the pages of revision `i` (for comparing with a revision).
@@ -116,7 +136,8 @@ impl Section {
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
             Section::Wires => wires(a) == wires(b),
             Section::Layout => layout_settings(a) == layout_settings(b),
-            Section::PlcHardware => a.plc == b.plc,
+            // The IDs of the bus systems and stations are each project's own: compared by name.
+            Section::PlcHardware => a.plc.by_name() == b.plc.by_name(),
             Section::Symbols => a.symbols == b.symbols,
             Section::Forms => a.forms == b.forms,
             Section::ReportBlocks => a.report_blocks == b.report_blocks,
@@ -160,7 +181,29 @@ impl Section {
                 to.layout = layout_settings(from);
                 to.layout.enclosures = enclosures;
             }
-            Section::PlcHardware => to.plc = from.plc.clone(),
+            Section::PlcHardware => {
+                // The IDs belong to `to`: a bus system or station it has keeps its ID, a new one gets its own (`from` may be another project).
+                let mut hw = from.plc.by_name();
+                for n in &mut hw.networks {
+                    n.id = match to.plc.bus_id(&n.name) {
+                        0 => to.new_id(),
+                        id => id,
+                    };
+                }
+                for s in &mut hw.stations {
+                    s.id = match to.plc.station_id(&s.name) {
+                        0 => to.new_id(),
+                        id => id,
+                    };
+                }
+                hw.resolve_own_names();
+                // The cards of `to` stay on the stations of their names.
+                to.plc_cards = to.plc.cards_named(&to.plc_cards);
+                hw.resolve_cards(&mut to.plc_cards);
+                to.plc = hw;
+                // Racks come without IDs, the cards name them by number.
+                to.settle_racks();
+            }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
             Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),
@@ -350,7 +393,7 @@ pub fn diff(current: &Project, other: &Project) -> Vec<Difference> {
     }
     mapped(&current.strips, &other.strips, Item::Strip, &mut out);
     mapped(&current.plugs, &other.plugs, Item::Plug, &mut out);
-    mapped(&current.plc_cards, &other.plc_cards, Item::PlcCard, &mut out);
+    mapped(&current.plc.cards_named(&current.plc_cards), &other.plc.cards_named(&other.plc_cards), Item::PlcCard, &mut out);
     for s in Section::ALL {
         if !s.same(current, other) {
             out.push(Difference { item: Item::Section(s), kind: ChangeKind::Modified, name: s.title().into(), details: Vec::new() });
@@ -400,12 +443,24 @@ struct Links {
     symbols: BTreeMap<u64, u64>,
     /// Placements by their id now, with the id of their function in the other project.
     away: Vec<(u64, u64)>,
+    /// The strips taken, whose jumpers name the symbols by their ids in the other project.
+    strips: Vec<String>,
+    /// The cables taken (ids), whose cores name the symbols by their ids in the other project.
+    cables: Vec<u64>,
 }
 
 impl Links {
     /// Points the placements to their functions once all pages are taken; one whose function did not
     /// come along keeps its data as a function of its own.
     fn finish(self, to: &mut Project, from: &Project) {
+        for tag in &self.strips {
+            if let Some(data) = to.strips.get_mut(tag.as_str()) {
+                data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
+            }
+        }
+        for c in to.cables.iter_mut().filter(|c| self.cables.contains(&c.id)) {
+            c.remap_connections(|id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
+        }
         for &(id, function) in &self.away {
             let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) else { continue };
             s.function = self.symbols.get(&function).copied().unwrap_or(function);
@@ -549,12 +604,21 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             to.property_rows.remove_where(|o| o == *id);
             take_keyed(&mut to.cables, &crate::properties::cables_with_rows(from), |c| c.id == *id);
             to.move_values_to_rows();
+            links.cables.push(*id);
         }
         Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
         Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),
-        Item::Strip(k) => take_mapped(&mut to.strips, &from.strips, k),
+        Item::Strip(k) => {
+            take_mapped(&mut to.strips, &from.strips, k);
+            links.strips.push(k.clone());
+        }
         Item::Plug(k) => take_mapped(&mut to.plugs, &from.plugs, k),
-        Item::PlcCard(k) => take_mapped(&mut to.plc_cards, &from.plc_cards, k),
+        Item::PlcCard(k) => {
+            // The station by name: its ID in `from` means nothing in `to`.
+            take_mapped(&mut to.plc_cards, &from.plc.cards_named(&from.plc_cards), k);
+            to.plc.resolve_cards(&mut to.plc_cards);
+            to.settle_racks();
+        }
         Item::Section(s) => s.take(to, from),
     }
 }

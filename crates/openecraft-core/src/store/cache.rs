@@ -143,7 +143,7 @@ struct Header {
     build: String,
     layout: u32,
     folder_layout: u32,
-    model_format: u32,
+    model_format: crate::model::FileFormat,
     codec: Codec,
     folder: String,
     parts: Vec<(String, u64)>,
@@ -273,13 +273,12 @@ impl Cached {
     /// The project of the sections with the graphics files of its pages and the embedded
     /// files it names, read from the folder `dir`: a graphics file must hold the hash of its
     /// stamp. An embedded file that is not there is left out (`sections::decode` fails for
-    /// one the project needs). Also gives the embedded files read (`documents/<name>`). What
-    /// normalising the project derives is taken from its index when the cache has one
-    /// (`storage::indexes::NORMALISED`).
+    /// one the project needs). Also gives the embedded files read (`documents/<name>`).
     /// `on_disk`: the drawings are given back (by page: [`Drawn`]) instead of joined, for pages
     /// kept on disk (plan 3.27, section 6); a graphics file the cache knows at the hash of its
     /// stamp ([`Files::drawings`]) is not read at all (PR 11), only the presence of the embedded
-    /// files it names is checked.
+    /// files it names is checked. What normalising the project derives is taken from its index
+    /// when the cache has one (`storage::indexes::NORMALISED`).
     pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<Decoded, String> {
         let normalised = indexes::find(&self.indexes().collect::<Vec<_>>(), &indexes::NORMALISED);
         self.project_with(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk, normalised)

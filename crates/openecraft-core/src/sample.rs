@@ -26,7 +26,7 @@ mod site;
 mod star_delta;
 mod workflow;
 
-pub use bench::{big_page_project, bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES};
+pub use bench::{big_page_project, bench_project, layout_bench_project, structured_bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES, LAYOUT_BENCH_PAGES};
 
 /// An example project of the gallery.
 pub struct Example {
@@ -180,6 +180,12 @@ pub const EXAMPLES: [Example; 19] = [
 /// The project with the hidden ids of its devices.
 fn synced(mut prj: Project) -> Project {
     prj.sync_device_ids();
+    // The values the builders wrote into the maps are rows, as a file read keeps them.
+    prj.move_values_to_rows();
+    // The cores of the wires are on the rows of their cables too, as an opened file has them (plan 2.29, PR 2).
+    crate::line::sync(&mut prj);
+    // In the format it is written in: part references need the newest (roadmap 2.22).
+    prj.format = prj.format.max(prj.file_format());
     prj
 }
 
@@ -191,7 +197,7 @@ pub fn example(key: &str) -> Option<Project> {
 /// Device data with the parts of each tag; the parts are copied into the project.
 fn assign_parts(prj: &mut Project, db: &PartsDb, devices: &[(&str, &[&str])]) {
     for (tag, parts) in devices {
-        let refs = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total:false }).collect();
+        let refs = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total:false, ..Default::default() }).collect();
         prj.devices.insert(tag.to_string(), DeviceData { parts: refs, ..Default::default() });
         for n in *parts {
             crate::parts::ensure_in_project(prj, db, n);
@@ -257,14 +263,6 @@ impl Pg<'_> {
     pub(crate) fn pins(&mut self, pins: &[&str]) -> &mut Self {
         if let Some(s) = self.prj.pages[self.page].symbols.last_mut() {
             s.pins = pins.iter().map(|x| x.to_string()).collect();
-        }
-        self
-    }
-
-    /// The side of the texts of the interruption point placed last.
-    pub(crate) fn side(&mut self, side: TextSide) -> &mut Self {
-        if let Some(s) = self.prj.pages[self.page].symbols.last_mut() {
-            s.text_side = side;
         }
         self
     }
@@ -390,7 +388,7 @@ pub fn demo_project() -> Project {
     let mut g = Pg { prj: &mut prj, page };
     g.sym("intr", 20.0, 24.0, 1, "", "24V", "").w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
-    g.sym("estop", 40.0, 40.0, 0, "-S1", "", "Emergency stop").w(40.0, 24.0, 40.0, 36.0);
+    g.sym("estop", 40.0, 40.0, 0, "-S1", "", "Emergency stop").tag_at(4.0, -3.0).w(40.0, 24.0, 40.0, 36.0);
     g.sym("pb_nc", 40.0, 56.0, 0, "-S2", "", "Stop").w(40.0, 44.0, 40.0, 52.0);
     g.sym("pb_no", 40.0, 76.0, 0, "-S3", "", "Start").w(40.0, 60.0, 40.0, 72.0);
     g.sym("no", 64.0, 76.0, 0, "-K1", "", "").pins(&["13", "14"]);
@@ -459,6 +457,8 @@ pub fn demo_project() -> Project {
     add_door_harness(&mut prj);
     add_simulation(&mut prj);
     prj.sync_device_ids();
+    prj.move_values_to_rows();
+    crate::line::sync(&mut prj);
     prj
 }
 

@@ -14,7 +14,10 @@ use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::BTreeMap;
-pub use crate::model::forms::{Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp};
+pub use crate::model::forms::{
+    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
+    ViewLevel,
+};
 
 /// Size of the title block area (origin at its top left corner).
 pub const AREA_W: f32 = crate::frame::TITLE_W;
@@ -390,8 +393,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "frame" => crate::frame::display_name(crate::frame::page_frame_name(prj, page_i)),
         "frame.paper" => crate::frame::of_page(prj, page_i).paper.name().into(),
         "frame.size" => crate::frame::of_page(prj, page_i).summary(),
-        "frame.columns" => crate::frame::of_page(prj, page_i).columns.to_string(),
-        "frame.rows" => crate::frame::of_page(prj, page_i).rows.to_string(),
+        "frame.columns" => crate::frame::of_page(prj, page_i).column_count().to_string(),
+        "frame.rows" => crate::frame::of_page(prj, page_i).row_count().to_string(),
         "frame.column.first" => crate::frame::column_range(prj, page_i).0,
         "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
@@ -466,7 +469,7 @@ pub fn stamp_text(prj: &Project) -> Option<&str> {
         Some(Status::Draft) => &s.draft,
         Some(Status::InReview | Status::Rejected) => &s.review,
         Some(Status::Approved) => &s.approved,
-        Some(Status::Released) => &s.released,
+        Some(Status::Released | Status::Checkpoint) => &s.released,
         None if crate::revision::last_released(prj).is_some() => &s.released,
         None => &s.draft,
     };
@@ -484,7 +487,7 @@ pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
     // Fitted: the longest line along 70 % of the page's diagonal at the angle.
     let (sin, cos) = s.angle.to_radians().sin_cos();
     let reach = (area.width() / cos.abs().max(0.01)).min(area.height() / sin.abs().max(0.01)) * 0.7;
-    let size = if s.size > 0.0 { s.size } else { (reach / (longest * 0.62)).clamp(5.0, 80.0) };
+    let size = if s.size > 0.0 { s.size } else { (reach / (longest * crate::text::LETTER)).clamp(5.0, 80.0) };
     let style = crate::render::TextStyle { angle: s.angle, bold: true, ..crate::render::TextStyle::plain(size, Anchor::Center, VAnchor::Middle) };
     let c = area.center();
     for (i, l) in text.lines().enumerate() {

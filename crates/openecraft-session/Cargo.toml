@@ -2,7 +2,7 @@
 name = "openecraft-session"
 version.workspace = true
 edition = "2021"
-description = "The open project of an OpenECraft application: undo history, analysis with the checks and reports of the plugins, device index and saved state; no UI"
+description = "The open project of an OpenECraft application: undo history, analysis with the checks and reports of the plugins, device index, the views asked for and saved state; no UI"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
@@ -10,8 +10,12 @@ openecraft-core = { path = "../openecraft-core" }
 openecraft-api = { path = "../openecraft-api" }
 openecraft-jobs = { path = "../openecraft-jobs" }
 openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-view = { path = "../openecraft-view" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
+
+[dev-dependencies]
+openecraft-base = { path = "../openecraft-base" }
 
 [features]
 # The setup of tests in other crates: `Prj::test_edit` and `Session::edit` (enabled by dev-dependencies only).
