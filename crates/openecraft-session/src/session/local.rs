@@ -12,7 +12,7 @@
 //! journals what the old host never confirmed; or it follows the program that took over first.
 
 use super::Session;
-use openecraft_core::engine::journal::{Line, LineOp};
+use openecraft_core::engine::journal::Line;
 use openecraft_core::engine::{self, log, replay as engine_replay, Txn};
 use openecraft_core::model::Project;
 use openecraft_core::store::local::guest::{Event, Guest};
@@ -141,6 +141,10 @@ const ANNOUNCE_WAIT: std::time::Duration = std::time::Duration::from_millis(20);
 
 /// How often a guest that closes looks for a program that takes what its host never took.
 const LEAVE_TRIES: usize = 3;
+
+/// How far above the numbers a guest saw it numbers the steps it leaves in a journal of its own:
+/// the folds of the program that holds the folder record numbers below them, so they stay unfolded.
+const LEFT_GAP: u64 = 1_000_000;
 
 /// How long a host that closes answers the guests of this program at most ([`Session::answer_last_requests`]).
 const LAST_ANSWERS: std::time::Duration = std::time::Duration::from_secs(10);
@@ -526,7 +530,9 @@ impl Session {
 
     /// A session that follows a host gives it up: what it sent is handed over first. What a host
     /// that went never took is this session's to keep: it takes over, or hands it to the program
-    /// that did, before it leaves.
+    /// that did, before it leaves. Where neither works (a program holds the folder and does not
+    /// say where it listens, or takes nothing), it leaves its steps in a journal of its own for
+    /// the next open.
     fn leave_guest(&mut self) {
         for _ in 0..LEAVE_TRIES {
             if self.guest.is_some() {
@@ -542,6 +548,20 @@ impl Session {
                 return;
             }
             self.take_over_host(joined, ANNOUNCE_TRIES);
+            if self.guest.as_ref().is_some_and(|j| !j.waiting.is_empty()) {
+                break;
+            }
+        }
+        let Some(mut joined) = self.guest.take() else { return };
+        joined.settle();
+        let Some(dir) = self.stored_at.as_deref().and_then(Path::parent).filter(|_| !joined.unconfirmed.is_empty()) else { return };
+        if let Ok(mut journal) = journal::Journal::open(openecraft_core::fsys::native(), dir, self.prj.client) {
+            journal.set_author(&self.writer.author);
+            journal.go_on_after(joined.seen + LEFT_GAP);
+            for (_, txn) in &joined.unconfirmed {
+                _ = journal.record(txn);
+            }
+            _ = journal.flush();
         }
     }
 
@@ -617,10 +637,10 @@ impl Session {
     }
 }
 
-/// Whether `line` is the line of the transaction `txn`.
+/// Whether `line`, read from the disk, is the line of the transaction `txn`: compared as it reads back.
 fn is_line_of(line: &Line, txn: &Txn) -> bool {
-    let same = |(a, b): (&LineOp, &engine::Op)| matches!((a, b), (LineOp::Typed(a), engine::Op::Typed(b)) if a == b);
-    line.command == txn.command && line.ops.len() == txn.ops.len() && line.ops.iter().zip(&txn.ops).all(same)
+    let sent = Line::at(line.seq, 0, "", txn, 0).encode().ok().and_then(|json| serde_json::from_str::<Line>(&json).ok());
+    sent.is_some_and(|sent| sent.command == line.command && sent.ops == line.ops)
 }
 
 /// The ops that make `to` of `from`, as one line.
