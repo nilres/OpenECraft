@@ -70,6 +70,27 @@ fn recording_again_tessellates_only_what_changed() {
 }
 
 #[test]
+fn empty_runs_of_the_page_do_not_move_the_keys_after_them() {
+    let def = Project::default().symbol("coil").expect("a built-in symbol");
+    let record = |ids: &[u64], prev: Option<&Scene>| {
+        let mut b = SceneBuilder::default();
+        b.line(p(0.0, 0.0), p(10.0, 0.0), 0.25, Ink::Frame, false);
+        for id in ids {
+            b.begin_symbol(&def, &SymbolInst { id: *id, ..Default::default() });
+            b.line(p(0.0, 0.0), p(0.0, 10.0), 0.25, Ink::Line, false);
+            b.end_symbol();
+        }
+        // Drawn by the page after its symbols, as revision marks and macro boxes are.
+        b.line(p(0.0, 5.0), p(10.0, 5.0), 0.25, Ink::Ghost, true);
+        b.finish(prev)
+    };
+    let a = record(&[1, 2], None);
+    let b = record(&[2], Some(&a));
+    assert_eq!(b.diff(&a), Diff { changed: vec![], removed: vec![Key { owner: Owner::Symbol(1), n: 0 }] });
+    assert_eq!(b.tessellated, 0);
+}
+
+#[test]
 fn a_selection_changes_only_the_selected_chunks() {
     let prj = sample();
     let a = record(&prj, 0, &screen(), None);

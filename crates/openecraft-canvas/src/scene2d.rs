@@ -251,6 +251,11 @@ impl SceneBuilder {
     }
 
     fn start(&mut self, owner: Owner) {
+        // A run that drew nothing gives its number back, so that the keys of the runs after it
+        // do not depend on how many symbols and items came before.
+        if let Some((key, _)) = self.chunks.pop_if(|c| c.0.owner != owner && c.1.is_empty()) {
+            *self.counts.get_mut(&key.owner).expect("a counted chunk") -= 1;
+        }
         if self.chunks.last().is_some_and(|c| c.0.owner == owner) {
             return;
         }
