@@ -141,11 +141,12 @@ fn definition_places(prj: &Project, tag: &str, symbols: &[Option<&SymbolInst>]) 
     // The contacts the function templates of its parts define, as often as each part is
     // there, but no more often than there are functions to match.
     let most = u32::try_from(symbols.len()).unwrap_or(u32::MAX);
-    let templates: Vec<(ContactKind, Vec<String>)> = device
-        .parts
+    // A variant defines the contacts of its base (roadmap 2.22), which the project holds with it.
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let parts: Vec<_> = device.parts.iter().filter_map(|r| find(&r.number).map(|p| (openecraft_parts::variant::resolve(p, &find), r.quantity().min(most)))).collect();
+    let templates: Vec<(ContactKind, Vec<String>)> = parts
         .iter()
-        .filter_map(|r| prj.parts.iter().find(|p| p.number == r.number).map(|p| (p, r.quantity().min(most))))
-        .flat_map(|(p, n)| (0..n).flat_map(move |_| p.functions.iter()))
+        .flat_map(|(p, n)| (0..*n).flat_map(move |_| p.functions.iter()))
         .filter_map(|f| Some((template_contact(f.kind)?, f.pin_list())))
         .take(symbols.len().saturating_mul(64))
         .collect();
@@ -334,7 +335,7 @@ pub fn fluid(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<(Strin
     let forward = prj.fluid.links.get(tag).into_iter().flatten();
     let reverse = prj.fluid.links.iter().filter(|(_, tags)| tags.iter().any(|t| t == tag)).map(|(t, _)| t);
     forward.chain(reverse).map(|other| {
-        let rel = crate::structure::relative(&prj.pages[page_i], other);
+        let rel = prj.structures.notation.show(&crate::structure::relative(&prj.pages[page_i], other));
         match idx.devices.get(other).and_then(|d| d.mains.first()) {
             Some(m) => (format!("{rel} {}", m.reference_from(prj, page_i)), Some(m.page)),
             None => (format!("{rel} ?"), None),
@@ -370,8 +371,8 @@ pub fn interruption_text(prj: &Project, idx: &Index, page_i: usize, symbol: &Sym
             "page" => prj.pages[loc.page].name.clone(),
             "column" => crate::frame::column_at(prj, loc.page, loc.pos).unwrap_or_default(),
             "label" => prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id).map(|s| s.label.clone()).unwrap_or_default(),
-            "device" => device().unwrap_or_default(),
-            "device.short" => device().map(|tag| crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag)).unwrap_or_default(),
+            "device" => device().map(|tag| prj.structures.notation.show(&tag)).unwrap_or_default(),
+            "device.short" => device().map(|tag| prj.structures.notation.show(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag))).unwrap_or_default(),
             "pin" => landed().map(|pin| pin_text(prj, pin)).unwrap_or_default(),
             _ => return None,
         })

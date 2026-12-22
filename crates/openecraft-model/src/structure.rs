@@ -27,7 +27,10 @@ use crate::model::structure::{in_places, split_level};
 use crate::model::{natural_cmp, Page, PageKind, Project};
 use crate::sort_key;
 use std::collections::{BTreeMap, BTreeSet};
+pub use page_name::PageNameError;
 
+pub mod notation;
+pub mod page_name;
 pub mod segments;
 pub mod tag_fields;
 
@@ -256,6 +259,16 @@ pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, true)
 }
 
+/// [`check_identifier`] that also refuses the characters of the project's notation
+/// ([`notation::Notation::reserved_in`]).
+pub fn check_identifier_in(n: &notation::Notation, aspect: Aspect, s: &str) -> Result<String, String> {
+    let id = check_identifier(aspect, s)?;
+    match n.reserved_in(&id) {
+        Some(c) => Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c)),
+        None => Ok(id),
+    }
+}
+
 /// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
 /// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
 pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
@@ -298,8 +311,10 @@ pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
 /// part, else its part number; None without a part.
 pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
     let number = &prj.devices.get(tag)?.parts.first()?.number;
-    let part = prj.parts.iter().find(|p| p.number == *number);
-    let ty = part.map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
+    // A variant takes the type number of its base (roadmap 2.22).
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let part = find(number).map(|p| openecraft_parts::variant::resolve(p, &find));
+    let ty = part.as_ref().map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
     (!ty.trim().is_empty()).then(|| format!("%{}", ty.trim()))
 }
 
@@ -485,8 +500,13 @@ pub fn set_page_aspect(prj: &mut Project, page: usize, kind: &PageAspectKind, co
 /// ([`page_designation`])? Numbers per section: by any page; per designation: by a
 /// page of the same designation.
 pub fn name_taken(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> bool {
+    taken_by(prj, except, name, designation).is_some()
+}
+
+/// The page that takes `name` (see [`name_taken`]).
+pub fn taken_by(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> Option<usize> {
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    prj.pages.iter().enumerate().any(|(i, p)| Some(i) != except && p.name == name && (!per || page_designation(p) == designation))
+    prj.pages.iter().enumerate().position(|(i, p)| Some(i) != except && p.name == name && (!per || page_designation(p) == designation))
 }
 
 /// Splits a page designation (`=A1+CAB1&EFS`, `&EFS`) into its structure and page
@@ -540,24 +560,20 @@ pub fn page_full_name(page: &Page) -> String {
 /// pages have is refused with their full names instead of taking the first of them,
 /// unless it is the full name of one (a page without structure). A full name several
 /// pages have (merged or imported projects) is refused too.
-pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, String> {
+pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, PageNameError> {
     let name = name.trim();
     let named: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| pg.name == name).map(|(i, _)| i).collect();
     if let [i] = named[..] {
         return Ok(Some(i));
     }
-    let mut full = prj.pages.iter().enumerate().filter(|(_, pg)| page_full_name(pg) == name).map(|(i, _)| i);
-    if let Some(i) = full.next() {
-        if full.next().is_some() {
-            return Err(tr_fmt!("Several pages are named {}, rename one of them", name));
-        }
-        return Ok(Some(i));
-    }
-    if named.is_empty() {
-        return Ok(None);
-    }
-    let full: Vec<String> = named.iter().map(|&i| page_full_name(&prj.pages[i])).collect();
-    Err(tr_fmt!("Several pages are named {}, give the full name: {}", name, full.join(", ")))
+    let full: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| page_full_name(pg) == name).map(|(i, _)| i).collect();
+    let several = match full[..] {
+        [i] => return Ok(Some(i)),
+        [] if named.is_empty() => return Ok(None),
+        [] => named,
+        _ => full,
+    };
+    Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| page_full_name(&prj.pages[i])).collect() })
 }
 
 /// Complete tag of a tag entered on a page: missing aspects come from the page.
@@ -978,8 +994,8 @@ impl Structures {
         serde_json::from_str(text).map_err(|e| tr_fmt!("Not a structure template: {}", e))
     }
 
-    /// Takes the aspects, the page tree and the page numbering of a template file
-    /// (those it sets), adds its identifiers and codes (descriptions of defined ones
+    /// Takes the aspects, the page tree, the page numbering and a notation that passes
+    /// [`notation::check`] of a template file (those it sets), adds its identifiers and codes (descriptions of defined ones
     /// stay) and work areas. Returns the number of identifiers and codes added.
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
@@ -990,6 +1006,9 @@ impl Structures {
         }
         if !other.page_numbers.is_default() {
             self.page_numbers = other.page_numbers;
+        }
+        if !other.notation.is_empty() && notation::check(&other.notation).is_ok() {
+            self.notation = other.notation.clone();
         }
         let mut n = 0;
         for p in &other.page_aspects {
@@ -1435,6 +1454,8 @@ pub fn problems(prj: &Project) -> Vec<String> {
             }
         }
     }
+    let notation = &prj.structures.notation;
+    let reserved_in = |s: &str| reserved_in(s).or_else(|| notation.reserved_in(s));
     for u in usage.iter().filter(|u| !crate::model::structure_refs::is_missing_row(&u.id)) {
         if let Some(c) = reserved_in(&u.id) {
             out.push(tr_fmt!("Structure identifier {} must not contain the reserved character {}", u.aspect.format(&u.id), c));

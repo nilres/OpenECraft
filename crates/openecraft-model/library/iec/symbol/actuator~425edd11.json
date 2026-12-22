@@ -1,0 +1,92 @@
+{
+  "id": "e6307a3be78cd57db4f0fa1529d11d2f",
+  "name": "Valve actuator (open / close)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "actuator",
+  "item": {
+    "name": "Valve actuator (open / close)",
+    "key": "actuator",
+    "library": "",
+    "letter": "M",
+    "class": "motor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 19, "y": 0},
+            {"x": 19, "y": 10},
+            {"x": -3, "y": 10}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 5},
+          "r": 3.5,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 5},
+          "text": "M",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "3"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Actuator"
+  }
+}

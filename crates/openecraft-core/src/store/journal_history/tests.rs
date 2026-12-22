@@ -99,12 +99,13 @@ fn runs_of_the_command_line_share_one_segment_per_day_and_branch() {
     assert_eq!(run_session(Some("main")), "cli-main");
     let (a, b) = (run_session(Some("feat/x")), run_session(Some("feat_x")));
     assert!(a.starts_with("cli-feat_x-") && a != b, "{a} {b}");
-    assert_eq!(record_run(&fs, dir(), 12, "cli-main", &[txn("A"), txn("B")], now).unwrap(), 2);
-    assert_eq!(record_run(&fs, dir(), 12, "cli-main", &[txn("C")], now + 60_000).unwrap(), 1);
-    record_run(&fs, dir(), 12, "cli-other", &[txn("D")], now).unwrap();
+    assert_eq!(record_run(&fs, dir(), 12, "cli-main", "Ann", &[txn("A"), txn("B")], now).unwrap(), 2);
+    assert_eq!(record_run(&fs, dir(), 12, "cli-main", "", &[txn("C")], now + 60_000).unwrap(), 1);
+    record_run(&fs, dir(), 12, "cli-other", "", &[txn("D")], now).unwrap();
     let segments = read(&fs, dir());
     assert_eq!(segments.iter().map(Segment::id).collect::<Vec<_>>(), ["12/2026-12-03-cli-main.jsonl", "12/2026-12-03-cli-other.jsonl"]);
     assert_eq!(segments[0].lines.iter().map(|l| l.seq).collect::<Vec<_>>(), [1, 2, 3]);
+    assert_eq!(segments[0].lines.iter().map(|l| l.author.as_str()).collect::<Vec<_>>(), ["Ann", "Ann", ""]);
     // Recorded as folded: a writer of the journal goes on after them.
     assert_eq!(journal::last_seq(&fs, dir()).unwrap(), 4);
     assert_eq!(segments[1].lines[0].seq, 4);
@@ -167,11 +168,11 @@ fn two_branches_merge_their_history_without_a_conflict() {
     let main = git(&root, &["rev-parse", "--abbrev-ref", "HEAD"]).unwrap();
     git(&root, &["checkout", "-q", "-b", "other"]).unwrap();
     keep(&fs, &dir, &[line(2, 12, "one", 1)]).unwrap();
-    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), &[txn("X")], 1_796_256_000_100).unwrap();
+    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), "", &[txn("X")], 1_796_256_000_100).unwrap();
     commit(&root, "other");
     git(&root, &["checkout", "-q", &main]).unwrap();
     keep(&fs, &dir, &[line(2, 12, "two", 2)]).unwrap();
-    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), &[txn("Y")], 1_796_256_000_200).unwrap();
+    record_run(&fs, &dir, 12, &run_session(git_branch(&fs, &dir).as_deref()), "", &[txn("Y")], 1_796_256_000_200).unwrap();
     commit(&root, "main");
     git(&root, &["merge", "-q", "--no-edit", "other"]).unwrap();
     assert!(git(&root, &["status", "--porcelain"]).unwrap().is_empty(), "merged without a conflict");
@@ -223,4 +224,36 @@ fn the_revision_lines_of_the_library_items_share_the_folder_and_are_no_error_of_
     assert_eq!(ordered(&read(&fs, dir())).len(), 1);
     let items = super::super::history::library(&fs, dir());
     assert_eq!((items.damaged, items.items.len()), (0, 1));
+}
+
+#[test]
+fn a_query_filters_the_ordered_lines_and_names_a_broken_chain() {
+    let fs = MemoryFs::default();
+    let next_day = 86_400_000;
+    let device = TypedOp::RenameDevice { id: 42, before: "-K1".into(), after: "-K2".into() };
+    let rename = Line::at(3, 14, "c3d4", &Txn::new(ClientId(14), Origin::Cli, "rename_device", 0, vec![Op::Typed(device)]), 1_796_256_000_000 + next_day).by("Ann");
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 12, "a1b2", 1), rename]).unwrap();
+    let all = query(&fs, dir(), &Query::default());
+    assert_eq!(all["matched"], 3);
+    assert_eq!(all["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>(), [1, 2, 3]);
+    assert_eq!(all["lines"][0]["ops"][0]["set_prop"]["after"], serde_json::json!({ "text": "P1" }), "{}", all["lines"][0]);
+    assert_eq!(all["broken"], serde_json::json!([]));
+    // By object (a page of the property, a device by its ID), client, author, front end, command and time.
+    let ask = |q: Query| query(&fs, dir(), &q)["lines"].as_array().unwrap().iter().map(|l| l["seq"].as_u64().unwrap()).collect::<Vec<_>>();
+    assert_eq!(ask(Query { object: Some(7), ..Query::default() }), [1, 2]);
+    assert_eq!(ask(Query { object: Some(42), ..Query::default() }), [3]);
+    assert_eq!(ask(Query { client: Some("12".into()), ..Query::default() }), [1, 2]);
+    assert_eq!(ask(Query { author: Some("Ann".into()), ..Query::default() }), [3]);
+    assert_eq!(all["lines"][2]["author"], "Ann");
+    assert_eq!(ask(Query { front_end: Some(Origin::Cli), ..Query::default() }), [3]);
+    assert_eq!(ask(Query { command: Some("rename_page".into()), ..Query::default() }), [1, 2]);
+    assert_eq!(ask(Query { since: Some("2026-12-04".into()), ..Query::default() }), [3]);
+    assert_eq!(ask(Query { until: Some("2026-12-03".into()), ..Query::default() }), [1, 2], "the whole day");
+    assert_eq!(ask(Query { limit: 2, ..Query::default() }), [2, 3], "the latest");
+    // A changed segment is named.
+    let first = dir().join(segment_path("12", "2026-12-03", "a1b2"));
+    keep(&fs, dir(), &[line(4, 12, "e5f6", 2)]).unwrap();
+    let changed = String::from_utf8(fs.read(&first).unwrap()).unwrap().replace("P1", "P9");
+    fs.write(&first, changed.as_bytes()).unwrap();
+    assert_eq!(query(&fs, dir(), &Query::default())["broken"], serde_json::json!([{ "kind": "changed", "segment": "12/2026-12-03-a1b2.jsonl", "by": "12/2026-12-03-e5f6.jsonl" }]));
 }

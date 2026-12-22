@@ -56,7 +56,7 @@ fn opening_a_newer_project_keeps_the_open_one() {
     let (mut app, ctx) = app();
     app.session.file_name = Some("open.oec".into());
     let prj = openecraft_core::sample::demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {},", NEWEST_FORMAT.number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {},", prj.file_format().number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     // A project file, and a folder picked in the browser.
     let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
         .map(|(name, content)| {
@@ -721,7 +721,7 @@ fn imported_parts_refresh_the_project_as_one_named_step() {
     let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
     one_named_step(&mut app, "import_parts", |app| app.add_parts(&ctx, Ok(vec![part.clone()]), false, source));
     assert_eq!(app.session.prj.parts.iter().find(|p| p.number == part.number).unwrap().description, "Imported description");
-    assert!(app.parts_db.parts.iter().any(|p| p.number == part.number && p.description == "Imported description"));
+    assert!(app.parts_db.iter().any(|p| p.number == part.number && p.description == "Imported description"));
 }
 
 #[test]
@@ -735,7 +735,7 @@ fn a_model_read_for_a_part_of_the_project_is_one_named_step() {
     assert!(app.session.prj.parts.iter().find(|p| p.number == number).unwrap().model_2d.is_some());
     // A model for a part of the database is no change of the project.
     let (before, rev) = (snapshot(&app), app.session.history.rev);
-    let db = app.parts_db.parts.first().expect("the database has parts").number.clone();
+    let db = app.parts_db.summaries().first().expect("the database has parts").number.clone();
     app.parts_ui.ask_model(crate::parts_ui::Source::Database, db);
     app.model_read(&ctx, "front.svg", read());
     assert!(snapshot(&app) == before && app.session.history.rev == rev);
@@ -758,13 +758,13 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
     let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
     // Refused at the commit: the project is taken back, no undo step stays.
-    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.parts.clone());
+    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.to_vec());
     app.messages.clear();
     app.add_parts(&ctx, Ok(vec![card]), false, source);
     assert!(snapshot(&app) == before, "the project is as it was");
     assert_eq!(app.session.history.log().entries().len(), steps, "no undo step");
     assert!(!errors(&app).is_empty(), "the failure is told");
-    assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
+    assert!(app.parts_db.to_vec() == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
 
@@ -929,7 +929,7 @@ fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
 /// nothing, Upgrade keeps the original beside it first.
 #[test]
 fn saving_in_the_newest_format_asks_and_keeps_the_original() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, FORMAT, DATED_FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -949,13 +949,13 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     assert!(app.saves_under_way());
     let backup = format!("plant.oec.format{FORMAT}.bak");
     let r = app.raised.remove(0);
-    assert!(r.question.contains(&backup) && r.question.contains(&NEWEST_FORMAT.to_string()), "{}", r.question);
+    assert!(r.question.contains(&backup) && r.question.contains(&DATED_FORMAT.to_string()), "{}", r.question);
     assert!(app.session.dirty() && !dir.join(&backup).exists());
     assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
     app.agree_raised(&ctx, r);
     assert!(!app.session.dirty() && app.raised.is_empty());
     assert_eq!(std::fs::read_to_string(dir.join(&backup)).unwrap(), original);
-    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), NEWEST_FORMAT);
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), DATED_FORMAT);
     // Saved again without a question.
     app.save(&ctx, false);
     assert!(app.raised.is_empty());
@@ -998,4 +998,100 @@ fn the_export_form_gives_the_revision_marking_chosen_in_it() {
     let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
     assert_eq!((args["style"].as_str(), args["since"].as_str()), (Some(""), Some("A")), "the built-in style, revision A");
     assert_eq!(args["pages"].as_str(), Some("=A1+CAB1"), "a designation keeps its =");
+}
+
+const DEVICES: &str = "tag;id;description\n-K1;4711;Main contactor\n";
+
+/// A folder of its own for the test with the device list `devices.csv` in it.
+fn device_list_file(test: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("openecraft-into-{test}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("devices.csv");
+    std::fs::write(&file, DEVICES).unwrap();
+    (dir, file)
+}
+
+#[test]
+fn a_dropped_device_list_opens_the_import_preview_of_the_open_project() {
+    let (dir, file) = device_list_file("drop");
+    let (mut app, ctx) = app();
+    let before = app.session.prj.clone();
+    app.open_dropped(&ctx, vec![dropped(file.clone())], None);
+    app.poll_loaded(&ctx);
+    assert!(app.discard.pending().is_none(), "nothing replaces the project");
+    assert!(app.import_preview.open);
+    assert_eq!(app.import_preview.merger_name(), Some("device_list"));
+    assert_eq!(app.import_preview.source.as_ref().unwrap().name, "devices.csv");
+    assert_eq!(app.session.prj, before, "nothing is imported before the preview is applied");
+    // Chosen in File › Open, the same.
+    app.import_preview.discard();
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    assert_eq!(app.import_preview.merger_name(), Some("device_list"));
+
+    // Without an open project it says that one is needed.
+    let (mut app, ctx) = self::app();
+    app.closed = true;
+    app.open_dropped(&ctx, vec![dropped(file.clone())], None);
+    app.poll_loaded(&ctx);
+    assert!(!app.import_preview.open && app.import_preview.source.is_none());
+    let text = &app.messages.last().unwrap().text;
+    assert!(text.contains("devices.csv") && text.contains("open or start a project first"), "{text}");
+    app.open_loaded_project(&ctx, &mut load(&file, Purpose::Project), false);
+    assert!(app.import_preview.source.is_none());
+    assert!(app.messages.last().unwrap().text.contains("open or start a project first"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_project_file_still_opens_as_a_project() {
+    let (dir, file) = device_list_file("project");
+    let (mut app, ctx) = app();
+    for name in ["plant.oec", "plant.oecz", "Plant.oecproj", "plant.epj", "plant.epr", "notes.txt"] {
+        assert!(!app.imports_into(name), "{name}");
+    }
+    assert!(app.imports_into("devices.CSV"));
+    // A project dropped with a device list opens; the device list is not shown.
+    let project = dir.join("dropped.oec");
+    let mut prj = Project::new_default();
+    prj.info.name = "Dropped with a list".into();
+    std::fs::write(&project, prj.to_json()).unwrap();
+    app.open_dropped(&ctx, vec![dropped(file.clone()), dropped(project.clone())], None);
+    app.poll_loaded(&ctx);
+    assert_eq!(app.session.prj.info.name, "Dropped with a list");
+    assert!(app.import_preview.source.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A plugin with a second import of device lists, which names its system `other`.
+struct OtherList;
+
+impl openecraft_api::Plugin for OtherList {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "other_list".into(), name: openecraft_api::Text::Borrowed("Other list"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.merger("other_list", "Other list", &["csv"], vec![], |bytes, _| openecraft_core::interchange::device_csv(&String::from_utf8_lossy(bytes), "other"));
+        Ok(())
+    }
+}
+
+#[test]
+fn the_preview_offers_every_import_of_the_extension_and_reads_the_file_again() {
+    let (dir, file) = device_list_file("choice");
+    let (mut app, ctx) = app();
+    app.plugins.add(&OtherList, openecraft_api::Origin::External("other_list".into())).unwrap();
+    app.open_dropped(&ctx, vec![dropped(file)], None);
+    app.poll_loaded(&ctx);
+    let offered: Vec<&str> = app.import_preview.mergers.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(offered, ["device_list", "other_list"]);
+    app.import_preview.refresh(&app.session);
+    let system = |app: &App| app.import_preview.proposal.as_ref().unwrap().as_ref().unwrap().system.clone();
+    assert_eq!(system(&app), "csv");
+    app.import_preview.choose_merger("other_list");
+    app.import_preview.refresh(&app.session);
+    assert_eq!(app.import_preview.merger_name(), Some("other_list"));
+    assert_eq!(system(&app), "other", "read again by the import chosen");
+    let _ = std::fs::remove_dir_all(&dir);
 }

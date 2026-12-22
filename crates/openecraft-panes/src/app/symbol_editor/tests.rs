@@ -48,7 +48,7 @@ fn the_copy_tree_is_built_again_only_for_another_search() {
     assert!(Arc::ptr_eq(&found, &se.copy_tree()));
     let count = |nodes: &[CatalogNode]| nodes.iter().map(|n| n.count).sum::<usize>();
     assert!(count(&found) > 0 && count(&found) < count(&all));
-    assert_eq!(count(&all), symbols::library().len());
+    assert_eq!(count(&all), symbols::library().iter().filter(|d| symbols::alias(d.key).is_none()).count(), "every built-in symbol but the aliases");
 }
 
 #[test]

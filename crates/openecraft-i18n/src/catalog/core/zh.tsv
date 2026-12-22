@@ -38,6 +38,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	眩�
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
+A page named {} already exists	名为 {} 的页已存在
+A page needs a name	页面需要名称
 A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	这是规划辅助，而非依据标准的验证：房间的维持照度，由其灯具的配光以及表面和家具反射的光计算得出，不含日光
@@ -482,6 +484,7 @@ Description of the page's location (structure management)	页的位置描述（�
 Designer	设计者
 Desk	办公桌
 Device connection box	设备接线盒
+Device connection box three-phase	三相设备接线盒
 Device connection diagram	设备连接图
 Device data of {} without symbol or panel item	{} 的设备数据没有符号或布局元件
 Device description file	设备描述文件
@@ -582,7 +585,9 @@ Earth electrode	接地极
 Earth rod	垂直接地极
 East-west on a flat roof	平屋顶上东西向
 Edit pages	编辑页
+Edit parts	编辑部件
 Edit project data	编辑项目数据
+Edit the library	编辑库
 Efficiency	效率
 Efficiency class	能效等级
 Electrical data	电气数据
@@ -972,6 +977,8 @@ Items from standards further down the list	来自列表中靠后标准的项
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
+Junction box with terminals	带端子的接线盒
+Junction box with terminals three-phase	带端子的三相接线盒
 Keep free	保持空出
 Kelvin	开
 Key switch NC	钥匙开关，常闭
@@ -1219,6 +1226,7 @@ Names panel item {}, which the files do not have	引用了文件中不存在的�
 Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
+Needs the right {}	需要权限 {}
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)

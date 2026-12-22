@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Пр
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A page named {} already exists	Лист с именем {} уже существует
+A page needs a name	Странице нужно имя
 A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Вспомогательное средство проектирования, а не проверка по стандарту: поддерживаемая освещённость помещения по светораспределениям его светильников и свету, отражаемому его поверхностями и мебелью, без дневного света
@@ -509,6 +511,7 @@ Description of the page's location (structure management)	Описание ме�
 Designer	Разработчик
 Desk	Стол
 Device connection box	Соединительная коробка для подключения прибора
+Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
 Device connection diagram	Схема подключения устройств
 Device data of {} without symbol or panel item	Данные устройства {} без символа или элемента компоновки
 Device description file	Файл описания устройства
@@ -609,7 +612,9 @@ Earth electrode	Заземлитель
 Earth rod	Вертикальный заземлитель
 East-west on a flat roof	Восток-запад на плоской крыше
 Edit pages	Редактирование листов
+Edit parts	Редактирование изделий
 Edit project data	Редактирование данных проекта
+Edit the library	Редактирование библиотеки
 Efficiency	КПД
 Efficiency class	Класс энергоэффективности
 Electrical data	Электрические характеристики
@@ -777,6 +782,8 @@ Full page name (=A1+CAB1&EFS/3)	Полное имя листа (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Наиболее заполненный участок (мм)
 Function and location	Функциональное назначение и место установки
 Function category	Категория функции
+Function definition {} has the item number {} of the built-in definition {}	Определение функции {} имеет номер элемента {} поставляемого определения {}
+Function definitions {} and {} have the same item number {}	Определения функций {} и {} имеют одинаковый номер элемента {}
 Function of the page	Функциональное назначение листа
 Function text shown	Отображаемый текст функции
 Function, installation site and location	Функциональное назначение, объект установки и место установки
@@ -1004,12 +1011,20 @@ Isolating and switching devices in the right places	Устройства отк�
 It holds data of a newer version of OpenECraft: open the project again	Он содержит данные более новой версии OpenECraft: откройте проект снова
 Item	Элемент
 Item ID	ID позиции
+Item number {} has {} segments, the numbering scheme of its kind has {}	Номер элемента {} имеет {} сегментов, схема нумерации его вида имеет {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Номер элемента {} определения функции {} не соответствует схеме нумерации определений функций
+Item number {} of function definition {} names {} connection points, the definition has {}	Номер элемента {} определения функции {} указывает {} точек подключения, у определения их {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер элемента {} символа {} не соответствует схеме нумерации символов
+Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
+Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items	Элементы
 Items from standards further down the list	Элементы из стандартов ниже по списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
 Junction box	Распределительная коробка
+Junction box with terminals	Распределительная коробка с клеммами
+Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Keep a backup of a project file when it is saved	Сохранять резервную копию файла проекта при сохранении
 Keep free	Оставить свободным
 Kelvin	Кельвин
@@ -1281,6 +1296,7 @@ Names section {}, which the files do not have	Ссылается на разде
 Names snapshot {}, which the files do not have	Ссылается на снимок {}, которого нет в файлах
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
+Needs the right {}	Требуется право {}
 Net {}	Цепь {}
 Nets	Цепи
 Network (m)	Сеть (м)
@@ -2130,6 +2146,7 @@ Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
+Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
 Tabloid landscape	Tabloid альбомная

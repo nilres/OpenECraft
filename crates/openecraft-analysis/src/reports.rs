@@ -567,7 +567,7 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         (tr_const!("Part number"), 1.6),
     ];
     let listed = || idx.sorted_tags().into_iter().filter_map(|tag| prj.devices.get(tag)).flat_map(|d| &d.parts).filter_map(|r| openecraft_core::parts::find_part(prj, None, &r.number));
-    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(p).trim().is_empty())).collect();
+    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(&p).trim().is_empty())).collect();
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     if typed {
         cols.push((tr_const!("Type designation (%)"), 1.6));
@@ -600,13 +600,13 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         for (i, r) in refs.into_iter().enumerate() {
             let part = r.and_then(|r| openecraft_core::parts::find_part(prj, None, &r.number));
             let number = r.map(|r| if r.count > 1 { format!("{}× {}", r.count, r.number) } else { r.number.clone() }).unwrap_or_default();
-            let part_desc = part.map(|p| p.description.clone()).unwrap_or_default();
+            let part_desc = part.as_ref().map(|p| p.description.clone()).unwrap_or_default();
             let mut row = if i == 0 {
                 vec![tag.clone(), name.clone(), ftext.replace('\n', " "), loc_str(prj, loc.page, loc.pos), dev.auxs.len().to_string(), number]
             } else {
                 vec![tag.clone(), String::new(), String::new(), String::new(), String::new(), number]
             };
-            row.extend(part_cols.iter().map(|c| part.map(|p| (c.2)(p).to_string()).unwrap_or_default()));
+            row.extend(part_cols.iter().map(|c| part.as_deref().map(|p| (c.2)(p).to_string()).unwrap_or_default()));
             if typed {
                 row.push(if i == 0 { openecraft_core::structure::type_designation(prj, tag).unwrap_or_default() } else { String::new() });
             }
@@ -683,10 +683,9 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], conn
     for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
         add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
     }
-    let catalog = openecraft_core::parts::catalog();
     // Metered cable without a length must not become one metre of material.
     for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
-        let metered = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m");
+        let metered = openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m");
         let qty = if c.length.is_finite() && c.length > 0.0 { c.length } else if metered { 0.0 } else { 1.0 };
         add(&c.part, qty, &mut std::iter::once(c.tag.clone()));
     }
@@ -753,13 +752,12 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let groups = bom_groups(prj, idx, wiring, conns);
-    let catalog = openecraft_core::parts::catalog();
     // Metered cable without a length: its quantity is not known.
     let unknown_lengths: BTreeSet<&String> = prj
         .cables
         .iter()
         .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
-        .filter(|c| prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m"))
+        .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
         .map(|c| &c.part)
         .collect();
     // Wiring and mounting material may come straight from the built-in catalog.
@@ -767,7 +765,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
     // Totals per currency: prices in different currencies are never added up.
     let mut sums: BTreeMap<String, (f32, bool)> = BTreeMap::new();
     for (i, (part, BomGroup { qty, used: tags, components })) in groups.iter().enumerate() {
-        let pd = prj.parts.iter().chain(catalog.iter()).find(|p| &p.number == part).cloned().unwrap_or_else(|| Part {
+        let pd = openecraft_core::parts::find_part(prj, None, part).map(std::borrow::Cow::into_owned).unwrap_or_else(|| Part {
             description: "(part not in project – synchronize parts)".into(),
             ..Default::default()
         });
@@ -800,7 +798,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         // Components of an assembly below it, included in its price.
         let first_cut = components.len() + 1;
         for (k, (sub, n)) in components.iter().enumerate() {
-            let sd = prj.parts.iter().chain(catalog.iter()).find(|p| &p.number == sub).cloned().unwrap_or_default();
+            let sd = openecraft_core::parts::find_part(prj, None, sub).map(std::borrow::Cow::into_owned).unwrap_or_default();
             let cells = part_cells(&sd);
             t.push(
                 [vec![
@@ -1073,7 +1071,8 @@ pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [String; 10] {
         c.cross_section.clone(),
         c.cable.clone(),
         c.core.clone(),
-        c.wire_type.clone(),
+        // A jumper between two terminals by its kind, instead of a wire.
+        if c.joint.is_empty() { c.wire_type.clone() } else { openecraft_core::strips::joint_title(c.joint).to_string() },
     ]
 }
 

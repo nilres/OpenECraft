@@ -25,6 +25,50 @@ fn a_function_keeps_the_template_of_its_designations() {
     assert_eq!(apply_designations(&mut prj, None, "-K1"), 0);
 }
 
+/// Roadmap 2.22, decision 10: the template a function keeps goes before the designations and the
+/// order of the places; a project with such a function is written in the newest file format.
+#[test]
+fn a_function_keeps_its_template_before_its_designations() {
+    let mut prj = Project::default();
+    let part = Part {
+        number: "T.K1".into(),
+        functions: vec![FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::No, "23 24"), FunctionTemplate::new(FnKind::No, "33 34")],
+        ..Default::default()
+    };
+    prj.parts.push(part);
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
+    let no = |id: u64, x: f32, pins: &[&str]| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), pins: pins.iter().map(|p| p.to_string()).collect(), ..Default::default() };
+    prj.pages[0].symbols.extend([no(7, 10.0, &["13", "14"]), no(8, 20.0, &[])]);
+    assert_eq!(keep_templates(&mut prj, None, "-K1"), 2);
+    let kept: Vec<u32> = prj.pages[0].symbols.iter().map(|s| s.template).collect();
+    assert_eq!(kept, [1, 2]);
+    let mut alone = Project::default();
+    alone.pages[0].symbols.push(SymbolInst { template: 1, ..no(9, 0.0, &[]) });
+    assert_eq!(alone.file_format(), crate::model::DATED_FORMAT, "the builds before would lose the template");
+    alone.pages[0].symbols[0].template = 0;
+    assert!(alone.file_format() < crate::model::DATED_FORMAT);
+    // The second contact, without designations, keeps the third template: the order of the places does not decide.
+    prj.pages[0].symbols[1].template = 3;
+    let pairing = pair_templates(&prj, None, "-K1");
+    let pins: Vec<(u64, &str)> = pairing.pairs.iter().map(|(f, t)| (f.id, t.pins.as_str())).collect();
+    assert_eq!(pins, vec![(7, "13 14"), (8, "33 34")]);
+    assert_eq!(open_templates(&prj, None, "-K1"), vec![(2, FunctionTemplate::new(FnKind::No, "23 24"))]);
+    assert!(unpaired_functions(&prj, None, "-K1").is_empty());
+    // Designations that name another template of its kind go before a kept template (its number
+    // shifts when the parts change): applying the designations leaves them.
+    prj.pages[0].symbols[1].pins = vec!["23".into(), "24".into()];
+    assert_eq!(apply_designations(&mut prj, None, "-K1"), 0);
+    assert_eq!(pair_templates(&prj, None, "-K1").pairs[1].1.pins, "23 24");
+    // A template that is no longer there, or of another kind, is passed over.
+    prj.pages[0].symbols[1].pins.clear();
+    prj.pages[0].symbols[1].template = 9;
+    assert_eq!(pair_templates(&prj, None, "-K1").pairs[1].1.pins, "23 24");
+    let text = serde_json::to_string(&prj.pages[0].symbols[1]).unwrap();
+    assert!(text.contains("\"template\":9"));
+    prj.pages[0].symbols[1].template = 0;
+    assert!(!serde_json::to_string(&prj.pages[0].symbols[1]).unwrap().contains("template"));
+}
+
 #[test]
 fn a_part_brings_its_assembly_into_the_project() {
     let mut db = PartsDb::default();
@@ -289,4 +333,102 @@ fn an_assembly_that_contains_itself_names_its_way_back() {
     assert_eq!(assembly_cycle("T.D", &components), None);
     assert_eq!(assembly_cycle("T.X", &components), None);
     assert_eq!(assembly_cycle("T.SELF", &|_: &str| vec!["T.SELF".to_string()]), Some(vec!["T.SELF".to_string()]));
+}
+
+/// Roadmap 2.22 PR 5: a variant brings its base into the project, is resolved by `find_part`, and
+/// makes the project be written in the newest file format.
+#[test]
+fn a_variant_brings_its_base_and_is_resolved_on_read() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), width: 45.0, ..Default::default() });
+    db.upsert(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    let before = prj.file_format();
+    ensure_in_project(&mut prj, &db, "T.24V");
+    let numbers: Vec<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["T.24V", "T.BASE"]);
+    assert_eq!(prj.parts[0].manufacturer, "", "the project keeps the variant as it is stored");
+    let v = find_part(&prj, None, "T.24V").unwrap();
+    assert_eq!((v.manufacturer.as_str(), v.width, v.voltage.as_str()), ("Maker", 45.0, "24 V"));
+    assert_eq!(stored_part(&prj, None, "T.24V").unwrap().width, 0.0);
+    assert_ne!(before, crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+}
+
+#[test]
+fn a_variant_fills_its_functions_with_the_templates_of_its_base() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")], ..Default::default() });
+    db.upsert(Part { number: "T.K.24V".into(), variant_of: "T.K".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    add_to_device(&mut prj, &db, "-K1", "T.K.24V", 1);
+    assert!(prj.parts.iter().find(|p| p.number == "T.K.24V").unwrap().functions.is_empty(), "kept as it is stored");
+    assert_eq!(available_functions(&prj, None, "-K1"), [FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22")]);
+    let no = SymbolInst { id: 7, sym: "no".into(), tag: "-K1".into(), ..Default::default() };
+    prj.pages[0].symbols.push(no);
+    let pairing = pair_templates(&prj, None, "-K1");
+    assert_eq!(pairing.pairs.iter().map(|(f, t)| (f.id, t.pins.as_str())).collect::<Vec<_>>(), [(7, "13 14")]);
+    assert_eq!(pairing.open, [FunctionTemplate::new(FnKind::Nc, "21 22")]);
+}
+
+#[test]
+fn copying_a_variant_keeps_it_sparse_and_brings_its_bases() {
+    let source = [
+        Part { number: "T.A".into(), manufacturer: "Maker".into(), ..Default::default() },
+        Part { number: "T.B".into(), variant_of: "T.A".into(), width: 45.0, ..Default::default() },
+        Part { number: "T.C".into(), variant_of: "T.B".into(), voltage: "24 V".into(), ..Default::default() },
+        Part { number: "T.X".into(), variant_of: "T.Y".into(), ..Default::default() },
+        Part { number: "T.Y".into(), variant_of: "T.X".into(), ..Default::default() },
+    ];
+    let find = |n: &str| source.iter().find(|p| p.number == n).cloned();
+    let mut prj = Project::default();
+    copy_with_bases(&mut prj, "T.C", &find);
+    assert_eq!(prj.parts, source[..3].iter().rev().cloned().collect::<Vec<_>>(), "each as it is stored");
+    let c = find_part(&prj, None, "T.C").unwrap();
+    assert_eq!((c.manufacturer.as_str(), c.width, c.voltage.as_str()), ("Maker", 45.0, "24 V"));
+    // A part already there stays as it is; a missing base of it comes along.
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.B".into(), variant_of: "T.A".into(), width: 50.0, ..Default::default() });
+    copy_with_bases(&mut prj, "T.B", &find);
+    assert_eq!(prj.parts.iter().map(|p| (p.number.as_str(), p.width)).collect::<Vec<_>>(), [("T.B", 50.0), ("T.A", 0.0)]);
+    // A cycle ends; an unknown part copies nothing.
+    let mut prj = Project::default();
+    copy_with_bases(&mut prj, "T.X", &find);
+    assert_eq!(prj.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["T.X", "T.Y"]);
+    copy_with_bases(&mut prj, "T.NONE", &find);
+    assert_eq!(prj.parts.len(), 2);
+}
+
+/// Roadmap 2.22 PR 5: a variant of an accessory that stores only what differs is an accessory: its
+/// row accompanies the part it fits, and it is reported where it fits none.
+#[test]
+fn a_variant_of_an_accessory_is_an_accessory() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), ..Default::default() });
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.AUX.24V".into(), variant_of: "T.AUX".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", false).unwrap();
+    assert_eq!(add_accessory(&mut prj, &db, "-K1", "T.AUX.24V", 1).unwrap(), "T.K");
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX.24V", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(loose_accessories(&prj).is_empty());
+    prj.parts.push(Part { number: "T.X".into(), ..Default::default() });
+    let row = |number: &str, id: u64, role: PartRole| PartRef { number: number.into(), count: 1, id, role, ..Default::default() };
+    prj.devices.entry("-K2".into()).or_default().parts = vec![row("T.X", 900, PartRole::Main), row("T.AUX.24V", 901, PartRole::Accessory)];
+    assert_eq!(loose_accessories(&prj), [("-K2".to_string(), "T.AUX.24V".to_string())]);
+}
+
+#[test]
+fn the_base_of_a_used_variant_is_no_unused_part() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.BASE".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.VAR".into(), variant_of: "T.BASE".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.LOOSE".into(), variant_of: "T.BASE".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.VAR".into(), count: 1, ..Default::default() });
+    assert_eq!(unused(&prj), ["T.LOOSE"]);
+    assert_eq!(purge_unused(&mut prj), 1);
+    assert_eq!(find_part(&prj, None, "T.VAR").unwrap().variant_of, "T.BASE");
+    assert!(prj.parts.iter().any(|p| p.number == "T.BASE"));
 }
