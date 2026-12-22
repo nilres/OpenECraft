@@ -265,6 +265,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_symbol_replacements(c.project(), a),
     },
     CtxSpec {
+        name: "list_symbol_types",
+        help: tr_const!("Lists the symbols placed in the project with the number of their placements, those on released and generated pages apart: what replace_symbol_for_all can replace"),
+        params: &[optional("query", Kind::Str, tr_const!("Text in the key or name"))],
+        run: |c, a| list_symbol_types(c.project(), a),
+    },
+    CtxSpec {
         name: "copy_symbol_to_project",
         help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
@@ -1454,6 +1460,28 @@ fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
     let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
         .into_iter()
         .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn list_symbol_types(prj: &Project, a: &Args) -> Result<Value, String> {
+    let query = a.str("query").unwrap_or_default().to_lowercase();
+    let list: Vec<Value> = ops::symbol_types(prj, &BTreeSet::new())
+        .into_iter()
+        .filter_map(|(key, found)| prj.symbol(&key).map(|d| (key, d, found)))
+        .filter(|(key, d, _)| query.is_empty() || key.to_lowercase().contains(&query) || d.name.to_lowercase().contains(&query))
+        .map(|(key, d, found)| {
+            json!({
+                "key": key,
+                "name": d.name,
+                "category": snake(d.category),
+                "pins": d.pins.len(),
+                "placements": found.total(),
+                "editable": found.placed.len(),
+                "on_released_pages": found.released,
+                "on_generated_pages": found.generated,
+            })
+        })
         .collect();
     Ok(Value::Array(list))
 }

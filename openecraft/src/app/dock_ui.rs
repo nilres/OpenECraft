@@ -479,6 +479,21 @@ impl App {
             T::Structure => self.structure_pane(ui),
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
+            T::BulkReplace => {
+                let can_replace = !self.view_only() && self.plugins.command("update_symbol").is_some();
+                let held = self.pages_held_by_others();
+                let out = openecraft_panes::app::bulk_replace::bulk_replace_pane(ui, &mut self.session, &self.plugins, &mut self.bulk_replace, can_replace, &held);
+                let ctx = ui.ctx().clone();
+                if let Some(n) = out.notice {
+                    self.notify(&ctx, n);
+                }
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Forms => self.forms_pane(ui),
             T::ReportDesigner => {
                 let view_only = self.view_only();
