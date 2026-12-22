@@ -614,7 +614,9 @@ Earth electrode	Electrod de pământare
 Earth rod	Electrod vertical de pământ
 East-west on a flat roof	Est-vest pe acoperiș plat
 Edit pages	Editare pagini
+Edit parts	Editare articole
 Edit project data	Editare date proiect
+Edit the library	Editare bibliotecă
 Efficiency	Randament
 Efficiency class	Clasă de eficiență
 Electrical data	Date electrice
@@ -782,6 +784,8 @@ Full page name (=A1+CAB1&EFS/3)	Nume complet al paginii (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Porțiunea cea mai plină (mm)
 Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
+Function definition {} has the item number {} of the built-in definition {}	Definiția de funcție {} are numărul de element {} al definiției livrate {}
+Function definitions {} and {} have the same item number {}	Definițiile de funcție {} și {} au același număr de element {}
 Function of the page	Funcția paginii
 Function text shown	Text de funcție afișat
 Function, installation site and location	Funcție, amplasament și loc de montare
@@ -1009,6 +1013,12 @@ Isolating and switching devices in the right places	Dispozitive de separare și 
 It holds data of a newer version of OpenECraft: open the project again	Conține date ale unei versiuni mai noi de OpenECraft: deschideți din nou proiectul
 Item	Element
 Item ID	ID articol
+Item number {} has {} segments, the numbering scheme of its kind has {}	Numărul de element {} are {} segmente, schema de numerotare a tipului său are {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Numărul de element {} al definiției de funcție {} nu se potrivește schemei de numerotare a definițiilor de funcție
+Item number {} of function definition {} names {} connection points, the definition has {}	Numărul de element {} al definiției de funcție {} indică {} puncte de conexiune, definiția are {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Numărul de element {} al simbolului {} nu se potrivește schemei de numerotare a simbolurilor
+Item number {} of symbol {} names {} connection points, the symbol has {}	Numărul de element {} al simbolului {} indică {} puncte de conexiune, simbolul are {}
+Item numbers of the project's symbols and function definitions	Numerele de element ale simbolurilor și definițiilor de funcție ale proiectului
 Items	Elemente
 Items from standards further down the list	Elemente din standarde mai jos în listă
 JIS (JIS C 0617)	JIS (JIS C 0617)
@@ -1289,6 +1299,7 @@ Names section {}, which the files do not have	Numește secțiunea {}, pe care fi
 Names snapshot {}, which the files do not have	Numește instantaneul {}, pe care fișierele nu îl au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
+Needs the right {}	Necesită dreptul {}
 Net {}	Rețeaua {}
 Nets	Rețele
 Network (m)	Rețea (m)
@@ -2139,6 +2150,7 @@ Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
 Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboluri ca linii și texte separate în loc de blocuri cu identificatorii echipamentelor și punctele de conexiune ca atribute
+Symbols {} and {} have the same item number {}	Simbolurile {} și {} au același număr de element {}
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
 Tabloid landscape	Tabloid vedere

@@ -67,7 +67,7 @@ struct TubeWay {
     color: Color32,
     stripe: Option<Color32>,
     width: f32,
-    on_top: bool,
+    looks: Looks,
     target: RouteRef,
     /// Sides of the tube and points per quarter turn of its bends.
     sides: usize,
@@ -171,31 +171,51 @@ type WireStretch = (usize, Vec<V3>, Vec<(f32, usize)>, [V3; 2], [bool; 2]);
 
 /// [`EndLook`] of the end `at` of the wire of `cross_section` from `at` to `to` (none for
 /// an unknown cross-section): its termination ([`production::Ends::end`]; a twin ferrule
-/// shown at the first of its wires), dimmed like the wire (`dim`, see
-/// [`super::wire_look`]).
-pub(super) fn wire_end(prj: &Project, ends: &production::Ends, at: &str, to: &str, cross_section: &str, dim: bool) -> EndLook {
+/// shown at the first of its wires).
+pub(super) fn wire_end(prj: &Project, ends: &production::Ends, at: &str, to: &str, cross_section: &str) -> EndLook {
     let Some(t) = ends.end(prj, at, to, cross_section) else { return EndLook::default() };
     let outer = openecraft_core::harness::outer_diameter(cross_section);
     let pieces = t
         .pieces(cross_section, outer)
         .into_iter()
-        .map(|p| {
-            let c = Color32::from_rgb(p.color[0], p.color[1], p.color[2]);
-            (p, if dim { c.gamma_multiply(0.3) } else { c })
-        })
+        .map(|p| (p, Color32::from_rgb(p.color[0], p.color[1], p.color[2])))
         .collect();
     EndLook { pieces, straight: t.straight(cross_section, outer) }
 }
 
+/// How a wire of `code` (mounted: `done`) looks selected and while another wire is
+/// selected ([`super::wire_look`]).
+pub(super) fn wire_looks(palette: super::WireColors, code: &str, done: bool) -> Looks {
+    let selected = super::wire_look(palette, code, true, done, false).2;
+    let (color, stripe, least) = super::wire_look(palette, code, false, done, true);
+    Looks { least: [selected, least], dimmed: (color, stripe) }
+}
+
+/// What a way of `target` is to be highlighted as (none: nothing).
+fn way_of(target: &RouteRef) -> Option<WayOf> {
+    match target {
+        RouteRef::Wire(wi) => Some(WayOf::Wire(*wi)),
+        RouteRef::Item(key) => Some(WayOf::Route(key.clone())),
+        RouteRef::None => None,
+    }
+}
+
+/// The colour `c` of a piece of an end of a wire while another wire is selected
+/// ([`super::wire_look`] dims the wire alike).
+pub(super) fn dimmed_end(c: Color32) -> Color32 {
+    c.gamma_multiply(0.3)
+}
+
 /// A piece of a way as it is drawn: its points (along which the processor draws it as
-/// a line), diameter, colour and stripe, and the triangles of a flat piece of an end
-/// (none for a round tube).
+/// a line), diameter, colour and stripe, the triangles of a flat piece of an end (none
+/// for a round tube), and whether it is a piece of an end.
 pub(super) struct Drawn {
     pub path: Vec<V3>,
     pub diameter: f32,
     pub color: Color32,
     pub stripe: Option<Color32>,
     pub flat: Vec<vec3::Tri>,
+    pub end: bool,
 }
 
 /// A way cut into its pieces as they are drawn: the ends ([`EndLook`]) at its first and
@@ -204,7 +224,7 @@ pub(super) struct Drawn {
 pub(super) fn with_ends(points: &[V3], diameter: f32, color: Color32, stripe: Option<Color32>, ends: &[EndLook; 2], up: V3) -> Vec<Drawn> {
     let total: f32 = ends.iter().flat_map(|e| e.iter()).map(|p| p.0.length).sum();
     if total <= 0.0 || vec3::path_length(points) <= total + diameter {
-        return vec![Drawn { path: points.to_vec(), diameter, color, stripe, flat: Vec::new() }];
+        return vec![Drawn { path: points.to_vec(), diameter, color, stripe, flat: Vec::new(), end: false }];
     }
     // The pieces of an end cut off the start of `rest`, the tip first.
     let cut = |rest: &mut Vec<V3>, pieces: &EndLook| {
@@ -218,7 +238,7 @@ pub(super) fn with_ends(points: &[V3], diameter: f32, color: Color32, stripe: Op
                 }
                 _ => Vec::new(),
             };
-            out.push(Drawn { path: head, diameter: piece.diameter, color: c, stripe: None, flat });
+            out.push(Drawn { path: head, diameter: piece.diameter, color: c, stripe: None, flat, end: true });
             *rest = tail;
         }
         out
@@ -228,7 +248,7 @@ pub(super) fn with_ends(points: &[V3], diameter: f32, color: Color32, stripe: Op
     rest.reverse();
     let last = cut(&mut rest, &ends[1]);
     rest.reverse();
-    out.push(Drawn { path: rest, diameter, color, stripe, flat: Vec::new() });
+    out.push(Drawn { path: rest, diameter, color, stripe, flat: Vec::new(), end: false });
     out.extend(last.into_iter().rev().map(|mut d| {
         d.path.reverse();
         d
@@ -386,6 +406,8 @@ pub(super) struct RoundTube {
     pub sides: usize,
     /// How many triangles it has.
     pub count: usize,
+    /// The tints ([`Scene3d::tints`]) of its colour and of its stripe; [`NO_TINT`] for none.
+    pub tints: [u32; 2],
 }
 
 impl RoundTube {
@@ -395,18 +417,18 @@ impl RoundTube {
         let mut apart = path.clone();
         apart.dedup_by(|a, b| vec3::length(sub(*a, *b)) < 1e-3);
         let count = if apart.len() < 2 || diameter <= 0.0 { 0 } else { 2 * sides.max(3) * apart.len() };
-        RoundTube { path, diameter, color, stripe, sides, count }
+        RoundTube { path, diameter, color, stripe, sides, count, tints: [NO_TINT; 2] }
     }
 
-    /// Its faces.
-    pub(super) fn faces(&self) -> impl Iterator<Item = TubeFace> + '_ {
+    /// Its faces, each with its tint.
+    pub(super) fn faces(&self) -> impl Iterator<Item = (TubeFace, u32)> + '_ {
         vec3::tube(&self.path, self.diameter / 2.0, self.sides).into_iter().map(|(tri, side)| {
             let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
-            let base = match self.stripe {
-                Some(stripe) if side < self.sides / 3 => stripe,
-                _ => self.color,
+            let (base, tint) = match self.stripe {
+                Some(stripe) if side < self.sides / 3 => (stripe, self.tints[1]),
+                _ => (self.color, self.tints[0]),
             };
-            TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, normal, base)
+            (TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, normal, base), tint)
         })
     }
 }
@@ -430,6 +452,102 @@ pub(super) enum Tint {
     Array(u64, bool),
     /// The tops of a roof: building and roof (its id).
     Roof(usize, u64),
+    /// A piece of a wire, cable or tube (its index in [`Scene3d::ways`]).
+    Way(u32, Piece),
+}
+
+/// What a [`Tint::Way`] is of its way.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum Piece {
+    /// Its colour, or its stripe, between its ends.
+    Color,
+    Stripe,
+    /// A piece of an end (a ferrule, a terminal) in its own colour.
+    End(Color32),
+}
+
+/// A wire, cable, tube or earthing line of a scene, highlighted without a new scene
+/// ([`Highlight`]): selected, it takes the colour of the highlight, wider, and is drawn on
+/// top of everything ([`SceneWay::top`]); while another wire is selected a wire is dimmed.
+/// Its tints, its lines and the faces of its tubes point to it.
+pub(super) struct SceneWay {
+    pub of: WayOf,
+    pub looks: Looks,
+    /// How it is drawn on top while selected; none: where it is (an earthing line).
+    pub top: Option<Top>,
+}
+
+/// What a [`SceneWay`] is.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum WayOf {
+    Wire(usize),
+    Route(String),
+    /// An earth electrode or the lightning protection: the building and what it belongs to.
+    Earthing(usize, lightning::Owner),
+}
+
+/// How a way looks selected and while another wire is selected: the least width (px)
+/// of its lines in each, and its colour and stripe dimmed ([`super::wire_look`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(super) struct Looks {
+    pub least: [f32; 2],
+    pub dimmed: (Color32, Option<Color32>),
+}
+
+/// A way drawn on top of everything while it is selected.
+pub(super) enum Top {
+    /// A round tube: its way ([`Scene3d::tube_paths`]), diameter, ends and the direction its
+    /// flat ends face ([`with_ends`]).
+    Tube { path: usize, diameter: f32, ends: Box<[EndLook; 2]>, up: V3 },
+    /// A line through its points of a diameter.
+    Line { points: Vec<V3>, diameter: f32 },
+}
+
+/// How a way of a scene is highlighted ([`Highlight::state`]).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum State {
+    Plain,
+    Selected,
+    Dimmed,
+}
+
+/// What the 3D view highlights without a new scene: the wire selected and the items at
+/// its ends, the cable or tube and the earthing line selected.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(super) struct Highlight {
+    pub wire: Option<usize>,
+    pub ends: Option<(u64, u64)>,
+    pub route: Option<String>,
+    pub earthing: Option<(usize, lightning::Owner)>,
+}
+
+impl Highlight {
+    pub(super) fn is_empty(&self) -> bool {
+        *self == Highlight::default()
+    }
+
+    /// How a way of `of` is drawn: selected, dimmed (a wire while another one is selected)
+    /// or as it is.
+    pub(super) fn state(&self, of: &WayOf) -> State {
+        let selected = match of {
+            WayOf::Wire(wi) => self.wire == Some(*wi),
+            WayOf::Route(key) => self.route.as_ref() == Some(key),
+            WayOf::Earthing(b, owner) => self.earthing == Some((*b, *owner)),
+        };
+        match selected {
+            true => State::Selected,
+            false if matches!(of, WayOf::Wire(_)) && self.wire.is_some() => State::Dimmed,
+            false => State::Plain,
+        }
+    }
+
+    /// The colour of a way of `of` while it is selected.
+    fn color(of: &WayOf) -> Color32 {
+        match of {
+            WayOf::Earthing(..) => crate::env::selection(Color32::from_rgb(255, 150, 40)),
+            _ => wire_highlight(),
+        }
+    }
 }
 
 /// The colour of the mounting of the PV array selected.
@@ -515,6 +633,16 @@ pub(super) struct SceneLine {
     pub diameter: f32,
     /// Drawn as a round tube by the graphics card ([`Scene3d::tubes`]).
     pub tube: bool,
+    /// The way ([`Scene3d::ways`]) it is of, [`NONE`] for none, and whether it is a piece
+    /// of an end of it.
+    pub way: u32,
+    pub end: bool,
+}
+
+impl Default for SceneLine {
+    fn default() -> Self {
+        SceneLine { a: [0.0; 3], b: [0.0; 3], color: Color32::TRANSPARENT, stripe: None, least: 0.0, diameter: 0.0, tube: false, way: NONE, end: false }
+    }
 }
 
 /// A piece of a line among the equipment, cut where it enters and leaves the ducts.
@@ -570,6 +698,10 @@ pub(super) struct Scene3d {
     /// as faces.
     pub round_tubes: Vec<RoundTube>,
     pub tubes: Vec<TubeFace>,
+    /// The tints of `tubes`: from the face of each (its index) on, until the next.
+    pub tube_tints: Vec<(u32, u32)>,
+    /// The wires, cables, tubes and earthing lines that can be highlighted ([`Highlight`]).
+    pub ways: Vec<SceneWay>,
     /// Boxes (min, max) of the equipment, and which of them are ducts.
     pub objects: Vec<(V3, V3)>,
     pub ducts: Vec<bool>,
@@ -762,6 +894,76 @@ impl Scene3d {
         let pts: Vec<V3> = faces.iter().flat_map(|f| f.pts[..f.n as usize].to_vec()).collect();
         let bounds = if pts.is_empty() { ([0.0; 3], [0.0; 3]) } else { bounds(&pts) };
         Scene3d { id: NEXT_SCENE.fetch_add(1, Ordering::Relaxed), bounds, faces, ..Default::default() }
+    }
+
+    /// How the line `l` is drawn while `h` is highlighted: its colour, stripe and least
+    /// width; none while it is drawn on top instead ([`Scene3d::top_lines`]).
+    pub(super) fn look(&self, l: &SceneLine, h: &Highlight) -> Option<(Color32, Option<Color32>, f32)> {
+        let plain = Some((l.color, l.stripe, l.least));
+        let Some(way) = self.ways.get(l.way as usize).filter(|_| !h.is_empty()) else { return plain };
+        match h.state(&way.of) {
+            State::Plain => plain,
+            State::Selected if way.top.is_some() => None,
+            State::Selected => Some((if l.end { l.color } else { Highlight::color(&way.of) }, None, way.looks.least[0])),
+            State::Dimmed if l.end => Some((dimmed_end(l.color), None, way.looks.least[1])),
+            State::Dimmed => Some((way.looks.dimmed.0, way.looks.dimmed.1, way.looks.least[1])),
+        }
+    }
+
+    /// The lines of the ways selected in `h` drawn on top of everything: in the colour of
+    /// the highlight without their stripes, their ends in their own colours.
+    pub(super) fn top_lines(&self, h: &Highlight) -> Vec<SceneLine> {
+        let mut out = Vec::new();
+        if h.wire.is_none() && h.route.is_none() {
+            return out;
+        }
+        for (i, way) in self.ways.iter().enumerate().filter(|(_, w)| w.top.is_some() && h.state(&w.of) == State::Selected) {
+            let (color, least, way_index) = (Highlight::color(&way.of), way.looks.least[0], i as u32);
+            match way.top.as_ref() {
+                Some(Top::Tube { path, diameter, ends, up }) => {
+                    for d in with_ends(&self.tube_paths[*path].0, *diameter, color, None, ends, *up) {
+                        out.extend(d.path.windows(2).map(|seg| SceneLine { a: seg[0], b: seg[1], color: d.color, stripe: None, least, diameter: d.diameter, tube: true, way: way_index, end: d.end }));
+                    }
+                }
+                Some(Top::Line { points, diameter }) => out.extend(points.windows(2).map(|seg| SceneLine { a: seg[0], b: seg[1], color, stripe: None, least, diameter: *diameter, tube: false, way: way_index, end: false })),
+                None => {}
+            }
+        }
+        out
+    }
+
+    /// A new way of `of` looking `looks`, drawn on top as `top` while selected: its index.
+    fn add_way(&mut self, of: WayOf, looks: Looks, top: Option<Top>) -> u32 {
+        self.ways.push(SceneWay { of, looks, top });
+        self.ways.len() as u32 - 1
+    }
+
+    /// A new tint of the way `way`.
+    fn way_tint(&mut self, way: u32, piece: Piece) -> u32 {
+        self.tints.push(Tint::Way(way, piece));
+        self.tints.len() as u32 - 1
+    }
+
+    /// Adds the faces of a tube that take the colour of `tint`.
+    fn add_tubes(&mut self, faces: impl IntoIterator<Item = TubeFace>, tint: u32) {
+        let mut faces = faces.into_iter().peekable();
+        if faces.peek().is_some() && self.tube_tints.last().is_none_or(|r| r.1 != tint) {
+            self.tube_tints.push((self.tubes.len() as u32, tint));
+        }
+        self.tubes.extend(faces);
+    }
+
+    /// The faces of the tubes the graphics card draws, each with its tint: the round tubes
+    /// made here, then the flat ones.
+    pub(super) fn tube_faces(&self) -> impl Iterator<Item = (TubeFace, u32)> + '_ {
+        let mut run = 0;
+        let flat = self.tubes.iter().enumerate().map(move |(i, f)| {
+            while self.tube_tints.get(run + 1).is_some_and(|r| r.0 as usize <= i) {
+                run += 1;
+            }
+            (*f, self.tube_tints.get(run).filter(|r| r.0 as usize <= i).map_or(NO_TINT, |r| r.1))
+        });
+        self.round_tubes.iter().flat_map(|t| t.faces()).chain(flat)
     }
 }
 
@@ -1101,19 +1303,17 @@ impl PanelUi {
                     if on_roof && self.hide_ceiling {
                         continue;
                     }
-                    let (mut color, stripe, least) = earthing_look(line.what);
-                    let selected = self.selected_earthing == Some((bi, line.owner));
-                    if selected {
-                        color = crate::env::selection(Color32::from_rgb(255, 150, 40));
-                    }
-                    let (diameter, least) = (line.diameter, if selected { least + 1.5 } else { least });
+                    // Selected, in the selection colour without its stripe and wider.
+                    let (color, stripe, least) = earthing_look(line.what);
+                    let diameter = line.diameter;
+                    let way = s.add_way(WayOf::Earthing(bi, line.owner), Looks { least: [least + 1.5, least], dimmed: (color, stripe) }, None);
                     let mut pts: Vec<V3> = line.points.iter().map(|&q| to_view(q)).collect();
                     if let [q] = pts[..] {
                         // A test joint: a short thick piece of the down conductor.
                         pts = vec![[q[0], q[1] - 40.0, q[2]], [q[0], q[1] + 40.0, q[2]]];
                     }
                     for w in pts.windows(2) {
-                        s.wires.push(SceneWire { line: SceneLine { a: w[0], b: w[1], color, stripe: stripe.filter(|_| !selected), least, diameter, tube: false }, inside: None });
+                        s.wires.push(SceneWire { line: SceneLine { a: w[0], b: w[1], color, stripe, least, diameter, way, ..Default::default() }, inside: None });
                         s.earthing_picks.push((w[0], w[1], (bi, line.owner)));
                     }
                 }
@@ -1299,7 +1499,7 @@ impl PanelUi {
                 };
                 let pts: Vec<V3> = line.points.iter().map(|&q| to_view(q)).collect();
                 for w in pts.windows(2) {
-                    s.wires.push(SceneWire { line: SceneLine { a: w[0], b: w[1], color, stripe, least: 1.5, diameter, tube: false }, inside: None });
+                    s.wires.push(SceneWire { line: SceneLine { a: w[0], b: w[1], color, stripe, least: 1.5, diameter, ..Default::default() }, inside: None });
                 }
             }
         }
@@ -1347,7 +1547,7 @@ impl PanelUi {
     /// `ctx` repaints when that is done.
     pub(super) fn scene_3d(&mut self, ctx: &egui::Context, prj: &Project, an: &Analysis, ei: usize, shown: &[(usize, SitePose)]) -> Arc<Scene3d> {
         self.layouts.collect();
-        let state = self.scene_state(an, ei, shown);
+        let state = self.scene_state(prj, an, ei, shown);
         let current = |s: &&Arc<Scene3d>| s.waiting.is_none_or(|k| !self.layouts.outdated(k));
         if let Some(s) = self.scene.as_ref().filter(|s| !self.busy() && s.analysis == an.id && s.state == state && s.layout == prj.layout).filter(current) {
             return s.clone();
@@ -1362,30 +1562,71 @@ impl PanelUi {
         s
     }
 
+    /// What the 3D view of `shown` highlights without a new scene: the wire selected (where
+    /// it is in an enclosure shown) and its ends, the cable or tube and the earthing line
+    /// selected.
+    pub(super) fn highlight_3d(&self, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
+        let wire = self.wire_index(an).filter(|&i| shown.iter().any(|(k, _)| an.wiring[i].in_enclosure(*k)));
+        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), earthing: self.selected_earthing }
+    }
+
+    /// The wire selected in `shown` when it is drawn only while it is selected: a link of
+    /// one device, a core of a routed cable, or any while the wires are hidden (and it is
+    /// not mounted). The scene of it is a new one.
+    fn wire_drawn_selected(&self, prj: &Project, an: &Analysis, shown: &[(usize, SitePose)]) -> Option<usize> {
+        let wi = self.highlight_3d(an, shown).wire?;
+        let w = &an.wiring[wi];
+        let shown = self.show_wires || self.done_wires.contains(&w.key());
+        let in_cable = !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
+        let drawn = match openecraft_core::routing3d::wire_in_3d(&prj.layout, w) {
+            true => shown,
+            false => shown && !w.links_one_device() && !in_cable,
+        };
+        (!drawn).then_some(wi)
+    }
+
+    /// The cable or tube selected while the wires, cables and tubes are hidden: drawn only
+    /// while it is selected.
+    fn route_drawn_selected(&self) -> Option<&str> {
+        self.selected_route.as_deref().filter(|_| !self.show_wires)
+    }
+
     /// The colours the tints of `scene` take now (`None`: their faces keep their own): the
-    /// selection in the enclosure `ei`, then what is linked to it (not the drives), the PV
-    /// array and the roof selected.
-    pub(super) fn tints_3d(&self, scene: &Scene3d, ei: usize) -> Vec<Option<Color32>> {
-        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() {
+    /// selection in the enclosure `ei`, then what is linked to it and the ends of the wire
+    /// selected (not the drives), the PV array and the roof selected, and the wires, cables
+    /// and tubes as `h` highlights them.
+    pub(super) fn tints_3d(&self, scene: &Scene3d, ei: usize, h: &Highlight) -> Vec<Option<Color32>> {
+        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() && h.wire.is_none() && h.route.is_none() {
             return Vec::new();
         }
         let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
         let linked = wire_highlight();
+        let at_end = |id: u64| h.ends.is_some_and(|(a, b)| a == id || b == id);
         scene
             .tints
             .iter()
             .map(|t| match *t {
                 Tint::Item((k, id)) | Tint::Drive((k, id)) if k == ei && self.selection.contains(&id) => Some(selected),
-                Tint::Item((_, id)) if self.linked.contains(&id) => Some(linked),
+                Tint::Item((_, id)) if self.linked.contains(&id) || at_end(id) => Some(linked),
                 Tint::Array(id, modules) if self.selected_array == Some(id) => Some(if modules { selected } else { SELECTED_MOUNTING }),
                 Tint::Roof(b, r) if self.selected_roof.is_some_and(|t| t.building == b && t.roof == r) => Some(SELECTED_ROOF),
+                Tint::Way(w, piece) => {
+                    let way = &scene.ways[w as usize];
+                    match (h.state(&way.of), piece) {
+                        (State::Plain, _) | (State::Selected, Piece::End(_)) => None,
+                        (State::Selected, _) => Some(Highlight::color(&way.of)),
+                        (State::Dimmed, Piece::Color) => Some(way.looks.dimmed.0),
+                        (State::Dimmed, Piece::Stripe) => way.looks.dimmed.1,
+                        (State::Dimmed, Piece::End(c)) => Some(dimmed_end(c)),
+                    }
+                }
                 _ => None,
             })
             .collect()
     }
 
     /// Hash of the state of the view the scene depends on.
-    fn scene_state(&self, an: &Analysis, ei: usize, shown: &[(usize, SitePose)]) -> u64 {
+    fn scene_state(&self, prj: &Project, an: &Analysis, ei: usize, shown: &[(usize, SitePose)]) -> u64 {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         // The enclosure shown matters only when not all of them are: with all, it is the one
         // the selection is highlighted in ([`PanelUi::tints_3d`]).
@@ -1397,19 +1638,14 @@ impl PanelUi {
             pose.at.map(f32::to_bits).hash(&mut h);
             pose.angle.to_bits().hash(&mut h);
         }
-        // The colour of the user (`crate::env`) of the selected wire: a change shows at once.
-        // The selection and what is linked to it are not part of the scene (`tints_3d`).
-        wire_highlight().hash(&mut h);
-        // The selected earthing line is drawn in the selection colour in the scene (a PV array by its tints).
-        if self.selected_earthing.is_some() {
-            crate::env::selection(Color32::TRANSPARENT).hash(&mut h);
-        }
-        self.wire_index(an).hash(&mut h);
+        // The selection, what is linked to it and the wire, cable, tube or earthing line
+        // selected are not part of the scene (`tints_3d`, [`Highlight`]), but a wire, cable
+        // or tube drawn only while it is selected.
+        (self.wire_drawn_selected(prj, an, shown), self.route_drawn_selected()).hash(&mut h);
         (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
         // The PV array and the roof selected only colour their tints too.
-        (self.hide_pv_modules, self.see_through_pv, self.selected_earthing).hash(&mut h);
-        (&self.selected_route, self.selected_object).hash(&mut h);
+        (self.hide_pv_modules, self.see_through_pv, self.selected_object).hash(&mut h);
         unordered(self.done_items.iter()).hash(&mut h);
         unordered(self.done_wires.iter()).hash(&mut h);
         h.finish()
@@ -1449,9 +1685,9 @@ impl PanelUi {
         // Whether a box is the object's own (not enlarged by a turn of the door or the
         // enclosure).
         let mut exact: Vec<bool> = Vec::new();
-        let shown_wire = |i: usize| shown.iter().any(|(k, _)| an.wiring[i].in_enclosure(*k));
-        let selected_wire = self.wire_index(an).filter(|i| shown_wire(*i));
-        let wire_ends = selected_wire.map(|i| an.wiring[i].items);
+        // The wire selected where it is drawn only while it is selected; the others are
+        // highlighted without a new scene ([`Highlight`]).
+        let selected_wire = self.wire_drawn_selected(prj, an, shown);
         // Wires through one cable passage pass it side by side, each on a place of its
         // own in a square round the middle of the passage.
         let mut through_passages: std::collections::HashMap<[i32; 3], Vec<usize>> = std::collections::HashMap::new();
@@ -1729,15 +1965,13 @@ impl PanelUi {
                 on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(plate_z)], hi))));
             }
             for it in &e.items {
-                // At the end of the selected wire, with a problem or mounted: the whole item in
-                // that colour, its model's own colours otherwise. Selected or of the function
+                // With a problem or mounted: the whole item in that colour, its model's own
+                // colours otherwise. Selected, of the function selected or at an end of the wire
                 // selected, its faces take that colour over them ([`PanelUi::tints_3d`]).
                 let (first, tint) = (s.faces.len(), s.tints.len() as u32);
                 s.tints.push(Tint::Item((k, it.id)));
                 let tinted = |s: &mut Scene3d| s.faces[first..].iter_mut().for_each(|f| f.tint = tint);
-                let highlight = if wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
-                    Some(wire_highlight())
-                } else if problems.contains(&it.id) {
+                let highlight = if problems.contains(&it.id) {
                     Some(Color32::from_rgb(230, 70, 70))
                 } else if self.done_items.contains(&it.id) {
                     Some(Color32::from_rgb(110, 185, 125))
@@ -1994,7 +2228,8 @@ impl PanelUi {
                 if !self.show_wires && !selected && !done {
                     continue;
                 }
-                let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, selected, done, selected_wire.is_some());
+                let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, false, done, false);
+                let looks = wire_looks(super::WireColors::of(prj), &wire.color, done);
                 let diameter = openecraft_core::harness::outer_diameter(&wire.cross_section);
                 // Door ends run along the door and over the hinge loop; the part on the
                 // door swings with it (and how far each point turns with the door).
@@ -2138,8 +2373,7 @@ impl PanelUi {
                 // the mounting plate.
                 let bend = prj.layout.routing.bend_radius(RouteKind::Wire, diameter);
                 let on_plate = !e.is_room() && wire.door == (None, None);
-                let dim = selected_wire.is_some() && !selected;
-                let end = [wire_end(prj, &an.ends, &wire.from, &wire.to, &wire.cross_section, dim), wire_end(prj, &an.ends, &wire.to, &wire.from, &wire.cross_section, dim)];
+                let end = [wire_end(prj, &an.ends, &wire.from, &wire.to, &wire.cross_section), wire_end(prj, &an.ends, &wire.to, &wire.from, &wire.cross_section)];
                 for (i, path, shares, leave, connected) in &paths {
                     let door: Vec<DoorPoint> = match shares.iter().any(|s| s.0 > 0.0) {
                         true => path.iter().zip(shares).map(|(q, &(share, leaf))| DoorPoint { at: pose.apply(*q), share, hinge: hinge(leaf).0, axis: hinge(leaf).1 }).collect(),
@@ -2185,16 +2419,14 @@ impl PanelUi {
                     let path: Vec<V3> = path.iter().map(|q| pose.apply(*q)).collect();
                     if diameter > 0.0 {
                         let bends = vec![bend; path.len()];
-                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, on_top: selected, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, leave: leave.map(|x| pose.turn(x)), ends, door }));
+                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, leave: leave.map(|x| pose.turn(x)), ends, door }));
                         continue;
                     }
-                    for seg in with_door(&path, &door, delta).windows(2) {
+                    let points = with_door(&path, &door, delta);
+                    let way = s.add_way(WayOf::Wire(wi), looks, Some(Top::Line { points: points.clone(), diameter }));
+                    for seg in points.windows(2) {
                         let (a, b) = (seg[0], seg[1]);
-                        if selected {
-                            s.lines.push(SceneLine { a, b, color, stripe: None, least: width, diameter, tube: false });
-                        } else {
-                            equipment_wires.push(SceneLine { a, b, color, stripe, least: width, diameter, tube: false });
-                        }
+                        equipment_wires.push(SceneLine { a, b, color, stripe, least: width, diameter, way, ..Default::default() });
                         s.picks.push((a, b, RouteRef::Wire(wi)));
                     }
                 }
@@ -2258,14 +2490,15 @@ impl PanelUi {
                 }
             }
         }
-        for line in self.routing_lines_3d(prj, an, &keys, &to_view, selected_wire) {
+        for line in self.routing_lines_3d(prj, an, &keys, &to_view, selected_wire, self.route_drawn_selected()) {
             if line.diameter > 0.0 {
                 let (sides, steps) = if matches!(line.target, RouteRef::Wire(_)) { (WIRE_SIDES, 2) } else { (TUBE_SIDES, 4) };
-                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, on_top: line.on_top, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, leave: line.leave, ends: line.ends, door: Vec::new() });
+                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, leave: line.leave, ends: line.ends, door: Vec::new() });
                 continue;
             }
+            let way = way_of(&line.target).map_or(NONE, |of| s.add_way(of, line.looks, Some(Top::Line { points: line.points.clone(), diameter: 0.0 })));
             for seg in line.points.windows(2) {
-                let l = SceneLine { a: seg[0], b: seg[1], color: line.color, stripe: line.stripe, least: line.width, diameter: 0.0, tube: false };
+                let l = SceneLine { a: seg[0], b: seg[1], color: line.color, stripe: line.stripe, least: line.width, way, ..Default::default() };
                 if line.on_top {
                     s.lines.push(SceneLine { stripe: None, ..l });
                 } else {
@@ -2314,22 +2547,21 @@ impl PanelUi {
             // The ferrules, terminals or bare conductors at the connection points; flat
             // terminals face away from the plate.
             let up = if t.rest == [0.0; 3] { [0.0, 0.0, 1.0] } else { t.rest };
-            for Drawn { path, diameter, color, stripe, flat } in with_ends(points, t.diameter, t.color, t.stripe, &t.ends, up) {
+            // Its colour, stripe and ends take the colours of its tints while it is
+            // highlighted ([`Highlight`]).
+            let top = Top::Tube { path: s.tube_paths.len() - 1, diameter: t.diameter, ends: Box::new(t.ends.clone()), up };
+            let way = way_of(&t.target).map(|of| s.add_way(of, t.looks, Some(top)));
+            let tint = |s: &mut Scene3d, piece: Piece| way.map_or(NO_TINT, |w| s.way_tint(w, piece));
+            let [color_tint, stripe_tint] = [tint(&mut s, Piece::Color), t.stripe.map_or(NO_TINT, |_| tint(&mut s, Piece::Stripe))];
+            for Drawn { path, diameter, color, stripe, flat, end } in with_ends(points, t.diameter, t.color, t.stripe, &t.ends, up) {
+                let tints = if end { [tint(&mut s, Piece::End(color)), NO_TINT] } else { [color_tint, stripe_tint] };
                 if flat.is_empty() {
-                    s.round_tubes.push(RoundTube::new(path.clone(), diameter, color, stripe, t.sides));
+                    s.round_tubes.push(RoundTube { tints, ..RoundTube::new(path.clone(), diameter, color, stripe, t.sides) });
                 }
-                for tri in flat {
-                    let normal = norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])));
-                    s.tubes.push(TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, normal, color));
-                }
-                for seg in path.windows(2) {
-                    let l = SceneLine { a: seg[0], b: seg[1], color, stripe, least: t.width, diameter, tube: true };
-                    if t.on_top {
-                        s.lines.push(SceneLine { stripe: None, ..l });
-                    } else {
-                        equipment_wires.push(l);
-                    }
-                }
+                let faces = flat.into_iter().map(|tri| TubeFace::new([tri[0], tri[1], tri[2], tri[2]], 3, norm(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0]))), color));
+                s.add_tubes(faces, tints[0]);
+                let way = way.unwrap_or(NONE);
+                equipment_wires.extend(path.windows(2).map(|seg| SceneLine { a: seg[0], b: seg[1], color, stripe, least: t.width, diameter, tube: true, way, end }));
             }
             if !matches!(t.target, RouteRef::None) {
                 s.picks.extend(points.windows(2).map(|seg| (seg[0], seg[1], t.target.clone())));
@@ -2341,6 +2573,7 @@ impl PanelUi {
             // The cable ties of the bundles of wires and cables that run freely: a band
             // round the tubes of its routes where they pass each.
             let cell = prj.layout.routing.grid.max(5.0);
+            let mut ties = Vec::new();
             for b in an.routing.bundles.iter().filter(|b| !b.ties.is_empty()) {
                 let leg = bundles::way_of(b, &an.routing.items, cell).0;
                 let room = leg.filter(|&k| prj.layout.enclosures[k].is_room());
@@ -2368,13 +2601,13 @@ impl PanelUi {
                         let (u, v) = (vec3::scale(spoke(k), radius), vec3::scale(spoke(k + 1), radius));
                         let out = norm(add(u, v));
                         // Its outside, and its inside seen through the gaps between the tubes.
-                        for (pts, normal) in [([add(ends[0], u), add(ends[0], v), add(ends[1], v), add(ends[1], u)], out), ([add(ends[1], u), add(ends[1], v), add(ends[0], v), add(ends[0], u)], vec3::scale(out, -1.0))] {
-                            s.tubes.push(TubeFace::new(pts, 4, normal, TIE_COLOR));
-                        }
+                        let sides = [([add(ends[0], u), add(ends[0], v), add(ends[1], v), add(ends[1], u)], out), ([add(ends[1], u), add(ends[1], v), add(ends[0], v), add(ends[0], u)], vec3::scale(out, -1.0))];
+                        ties.extend(sides.map(|(pts, normal)| TubeFace::new(pts, 4, normal, TIE_COLOR)));
                     }
-                    equipment_wires.push(SceneLine { a: ends[0], b: ends[1], color: TIE_COLOR, stripe: None, least: 1.0, diameter: 2.0 * radius, tube: true });
+                    equipment_wires.push(SceneLine { a: ends[0], b: ends[1], color: TIE_COLOR, least: 1.0, diameter: 2.0 * radius, tube: true, ..Default::default() });
                 }
             }
+            s.add_tubes(ties, NO_TINT);
         }
         // Wires, cut where they enter and leave the ducts and the devices: the parts
         // inside a device are not seen.

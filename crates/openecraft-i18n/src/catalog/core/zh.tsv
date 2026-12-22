@@ -586,7 +586,9 @@ Earth electrode	接地极
 Earth rod	垂直接地极
 East-west on a flat roof	平屋顶上东西向
 Edit pages	编辑页
+Edit parts	编辑部件
 Edit project data	编辑项目数据
+Edit the library	编辑库
 Efficiency	效率
 Efficiency class	能效等级
 Electrical data	电气数据
@@ -1226,6 +1228,7 @@ Names panel item {}, which the files do not have	引用了文件中不存在的�
 Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
+Needs the right {}	需要权限 {}
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)

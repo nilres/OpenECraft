@@ -231,7 +231,12 @@ Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, 
 `pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`) sowie `connections` und `cables`.
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
-`wire.points` und `wire.name`. Ein Projekt
+`wire.points` und `wire.name`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
+Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `issue.severity`, `issue.check`,
+`issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) und `comments`
+(Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,
+`comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
+und die Liste des Bereichs Kommentare. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
@@ -315,14 +320,15 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source`: das Plugin beantwortet `list_reports`; `report_steps`: Code-Schritte von Auswertungsdefinitionen, beantwortet von `report_step`; ein Host, der sie nicht kennt, übergeht sie) (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `explanation` einer Prüfung sagt, was ihre Meldungen bedeuten und wie man sie behebt, gezeigt mit jeder Meldung im Bereich Meldungen und ausgegeben von den Werkzeugen `check` und `list_checks`; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben und Ansichten sind nur Daten, es folgt keine Anfrage; `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exporters oder eines Prompts ist `false` für einen, der keine Zeichnung liest, siehe unten; eine Ansicht, die der Host nicht auswerten kann, etwa mit einem fehlerhaften Format, weist das Plugin ab) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"], "interval"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: das Plugin beantwortet `list_reports`; `report_steps`: Code-Schritte von Auswertungsdefinitionen, beantwortet von `report_step`; ein Host, der sie nicht kennt, übergeht sie) (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `explanation` einer Prüfung sagt, was ihre Meldungen bedeuten und wie man sie behebt, gezeigt mit jeder Meldung im Bereich Meldungen und ausgegeben von den Werkzeugen `check` und `list_checks`; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben und Ansichten sind nur Daten, es folgt keine Anfrage; `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exporters oder eines Prompts ist `false` für einen, der keine Zeichnung liest, siehe unten; eine Ansicht, die der Host nicht auswerten kann, etwa mit einem fehlerhaften Format, weist das Plugin ab) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts. `objects` nennt weitere Objekte der Meldung und `discriminator` unterscheidet Meldungen zu denselben Objekten: Beide bilden ihren Schlüssel, an dem eine akzeptierte Meldung wiedererkannt wird (ohne `discriminator` unterscheidet sie der Text). `fix` bietet eine Schnellkorrektur an: den Befehl `command` der Plugins mit seinen `args`, im Bereich Meldungen als `title` angeboten und vom Werkzeug `check` ausgegeben. Eine Prüfung, die in `describe` `"pages": true` angibt, ist lokal und wird bei einem Lauf über einige Seiten in einer Anfrage mit `"pages": [<page index>, …]` gefragt: Sie antwortet mit den Meldungen auf diesen Seiten (der Host behält nur diese) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – nur bei einem Plugin mit `"report_source": true` angefragt: die Berichte, die es für dieses Projekt anbietet, jeder wie ein fester mit `report` ausgeführt; ein Name, den ein fester Bericht schon hat, oder einer, der nicht snake_case ist, entfällt, und ein Fehler liefert keine |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – nur bei einem Plugin mit `report_steps` angefragt: die Tabelle einer Auswertungsdefinition, die den Schritt nennt, übersetzte Überschriften, `targets` eines je Zeile (`null`: keines); die Antwort ist die angezeigte Tabelle, gelesen wie die Antwort auf `report`; `widths` (relative Spaltenbreiten), `sum_rows` (wie viele der letzten Zeilen Summen sind, keine Daten), `not_summed` (Spalten, deren Wert dort keine Summe ist), `tag_columns` (Spalten mit Betriebsmittelkennzeichen) und `device_link_columns` (Spalten, deren Kennzeichen zu ihren Betriebsmitteln verweisen) sind optional: Fehlen sie, gelten die der Anfrage weiter, wenn die Überschriften gleich sind |
 | `{"method": "pane", "name", "project"}` | wie `report`: die Tabelle, die das Fenster zeigt |
-| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | beliebige Antwort; ein `error` wird angezeigt, die Änderung bleibt |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"seq", "kind", "origin", "command"}], "objects": {"<change>": {"<object>": [<id>, …]}}}` | beliebige Antwort; ein `error` wird angezeigt, die Änderung bleibt |
+| `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | beliebige Antwort; ein `error` kommt mit dem nächsten Ereignis, und die Ereignisse werden mit der nächsten Anfrage erneut gesendet |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (Text; `changed` optional: die Namen, die das Plugin geändert hat, weil das Ziel sie nicht annimmt, wie es `accepts` von `describe` angibt (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); die Frontends zeigen sie an; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname; `charset`, die Zeichen eines Exportprofils, an einen Exporter mit `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` ist der Inhalt der Datei, base64-kodiert; `left_out` (optional) sagt in Sätzen, was die Datei enthält und das Projekt nicht |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – nur bei einem Importer, der mit `"notes": true` beschrieben ist: was über die Datei zu wissen ist, bevor sie importiert wird, in Sätzen; auf einen Satz können Zeilen mit Einzelheiten folgen (nach `\n`), die der Editor darunter auflistet |
@@ -390,6 +396,16 @@ es daneben nennt; ein falsch geschriebener Name weist das Plugin ab. Ohne `kinds
 behält das Ereignis alle seine `objects`. Ein eingebautes Plugin abonniert mit
 `reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Die
 Objekte einer erstellten oder gelöschten Seite stehen mit ihr in der Liste.
+
+Ein Eintrag von `events` mit `"interval": 2` (Sekunden, 1 bis 3.600) sammelt die Ereignisse: Das
+Plugin bekommt höchstens einmal in dieser Zeit eine Anfrage `events` mit den Ereignissen in ihrer
+Reihenfolge. Zehn schnelle Änderungen sind eine Anfrage mit zehn Ereignissen. Jeder Schritt hat
+`seq`, seine Nummer im Protokoll; `since` ist der letzte Schritt, den das Plugin zuvor bekam. Eine
+Anfrage, die scheitert, wird mit den nächsten Ereignissen und demselben `since` erneut gesendet,
+so dass keines verloren geht; ihr Fehler wird mit dem nächsten Ereignis gezeigt. Mehr als 200
+wartende Ereignisse (die Schritte, die das Protokoll behält) werden eines von `everything`. Wird
+das Plugin entladen oder endet das Programm, wird das Gesammelte sofort gesendet. Ein Host davor
+übergeht `interval` und sendet Anfragen `event`.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es
@@ -468,6 +484,15 @@ MCP-Server führen ihn aus, bevor ein Projekt geöffnet ist, auf einem leeren Pr
 verworfen wird; der Standard ist `true`. Nur ein Befehl mit der Wirkung `read` darf das sagen: ein
 Plugin, das es für einen anderen Befehl angibt, wird beim Laden abgelehnt, damit keine Änderung
 wortlos verloren geht. Ein Plugin in Rust sagt es mit `.without_project()` nach `reg.command(…)` und `.effect(Effect::Read)`.
+
+`right` eines Befehls nennt das Recht je Funktion, das er neben dem Recht braucht, das zu ändern, was er ändert
+(Roadmap 4.11): `edit_library`, `edit_parts`, `generate`, `release` oder `export`; ein Plugin in Rust sagt es mit
+`.right("edit_library")` nach `reg.command(…)`. Jeder Befehl läuft mit den Rechten des Benutzers am offenen Projekt
+(`Plugins::set_rights`, ein geteiltes Projekt: vom Projektserver gegeben): ein fehlendes Recht, oder ein Schritt, der
+eine Seite ohne `edit_pages` oder Projektdaten ohne `edit_project` ändert, wird mit der Fehlerart `refused` abgelehnt,
+und das Projekt bleibt, wie es war, im Editor, in der Kommandozeile und in MCP gleich. Lesen braucht kein Recht je
+Funktion, außer `export`. Prüfvermerke und Prüfergebnisse brauchen `review` oder ein Recht zum Bearbeiten, und eine
+Revision zu beginnen, freizugeben oder zu entfernen (auch mit `start_revision`) braucht `release`.
 
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):
@@ -1293,12 +1318,16 @@ Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `or
 
 Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_library_follow` (`mode`: `offer` oder `apply`; `followed` von `list_standards`) legt fest, wie das Projekt dieser Stammbibliothek folgt: Mit `apply` übernimmt der Editor die in der Stammbibliothek neueren Elemente ohne Rückfrage als ein Rückgängig-Schritt, wenn das Projekt geöffnet wird und bei *Bibliothek abgleichen…*, und bietet nur den Rest an (nie ein neues Element, ein auf beiden Seiten geändertes, eine neuere Kopie des Projekts oder ein angeheftetes Element); ohne Stammbibliothek abgelehnt, und das Zurücknehmen der Stammbibliothek nimmt den Modus mit. `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
+### Elementnummern des Projekts
+
+Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnummer (Roadmap 3.7) nach dem Nummerierungsschema ihrer Art (`list_numbering_schemes`): `number` eines Symbols und einer Funktionsdefinition in der Projektdatei, weggelassen, wenn leer (ein Projekt mit einer solchen Nummer wird im Format 2026.12.21 geschrieben). `set_item_number` (Plugin `numbering`; `kind` `symbol` oder `function_definition`, `key`, `number`, leer nimmt sie zurück) vergibt sie in einem Rückgängig-Schritt und lehnt eine Nummer ab, die nicht zum Schema passt, die ein anderes Element der Art hat (bei einer Funktionsdefinition auch ein mitgeliefertes) oder deren Segment der Anschlusspunkte (das fünfte; `n` für eine beliebige Zahl) von den Anschlusspunkten des Elements abweicht; `list_item_numbers` (`kind`, optional) listet die Elemente mit ihrer `number` (`null`: keine). `list_function_definitions` und `define_function` zeigen `number` (eine mitgelieferte Definition ihre abgeleitete); eine Kopie unter einem anderen Schlüssel (`from`) übernimmt die Nummer ihrer Vorlage nicht. Die Prüfung `item_numbers` meldet solche Nummern, die von Hand in die Dateien geschrieben wurden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 ### Hashes der Bibliothekselemente
 
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
@@ -1372,3 +1401,48 @@ Vorgabe. Alte Dateien laden unverändert; die Erweiterungen sind abwärtskompati
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### SPS-Gateways
+
+Ein Plugin kann die Simulation mit einer SPS außerhalb von ihr verbinden: TwinCAT, PLCSIM Advanced, eine Soft-SPS auf
+einem anderen Rechner. Es führt **SPS-Gateways** unter `plc_gateways` von `describe` auf: `name`, `title`, `run` (das
+Programm, gestartet im Ordner des Plugins wie dessen `run`) und `params` (seine Einstellungen, etwa eine AMS Net ID).
+Der Host macht aus jedem ein SPS-Backend neben dem eingebauten Programm (`list_plc_backends`; ein Rust-Plugin fügt eines
+mit `reg.plc_backend(PlcBackend { … })` und `PlcKind::Link` hinzu) und startet sein Programm einmal je Simulationslauf,
+mit der Umgebungsvariablen `OPENECRAFT_PLC_GATEWAY` auf dem Namen des Gateways. Programm und Host tauschen dann ein
+JSON-Objekt je Zeile über seine Standardeingabe und -ausgabe aus; Zeilen der Ausgabe, die kein JSON-Objekt sind,
+werden übergangen, und das Ende dessen, was es auf stderr schreibt, steht beim Fehler, der den Lauf anhält.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Werte: `BOOL` als `true` / `false`, `INT` als Rohwert (analog 0 bis 27648), `REAL` als Zahl (Volt). Die Namen sind
+  die der Punkte; das Gateway qualifiziert sie, wie seine SPS es braucht (`GVL_IO.Start`, wie der Export
+  `plc_twincat`). Ein Ausgang, den die Antwort auslässt, behält seinen Wert.
+- `program` ist das SPS-Programm des Projekts in Strukturiertem Text, für ein Gateway, das es ausführt (eine Soft-SPS);
+  eines, das eine SPS mit eigenem Programm anbindet, lässt es beiseite.
+- `mode`: `lockstep` (die Vorgabe) ist ein Zyklus der SPS je `scan`: das Gateway schreibt die Eingänge, lässt die SPS
+  einen Zyklus laufen und liest die Ausgänge (TwinCAT mit TC1701 External Control, PLCSIM Advanced). `free`: die SPS
+  läuft mit ihrer eigenen Uhr, das Gateway schreibt die Eingänge und liest die Ausgänge, und die Simulation folgt der
+  Uhr des Computers mit Geschwindigkeit 1. `ready.modes` sagt, was das Gateway kann; der Host lehnt einen Lauf in
+  einer Betriebsart ab, die es nicht aufführt.
+- `ready.missing`: Namen, die die SPS nicht kennt; der Lauf startet ohne sie und führt sie auf.
+- Der Editor spricht auf einem Thread neben seinem Fenster mit dem Gateway, sodass eine SPS, die langsam oder gar nicht
+  antwortet, ihn nie aufhält; die Kommandozeile wartet auf sie. `simulate` nimmt `plc`, `plc_args`, `plc_mode` und
+  `all_scenarios`; der MCP-Server startet ein Gateway nur, wenn er mit `--allow-plc <names>` gestartet wurde. Die
+  Projektprüfung spielt die Szenarien mit dem eingebauten Programm. Gateways gibt es im Browser nicht. Die Ergänzung
+  ist abwärtskompatibel; `API_VERSION` bleibt unverändert.

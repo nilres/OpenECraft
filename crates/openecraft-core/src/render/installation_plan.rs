@@ -601,6 +601,18 @@ impl Draw for Clip<'_> {
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);
     }
+    fn item(&mut self, id: Option<u64>) {
+        self.d.item(id);
+    }
+    fn begin_symbol(&mut self, def: &SymbolDef, s: &SymbolInst) {
+        self.d.begin_symbol(def, s);
+    }
+    fn end_symbol(&mut self) {
+        self.d.end_symbol();
+    }
+    fn detail(&mut self, size: Option<f32>) {
+        self.d.detail(size);
+    }
 }
 
 /// Draws into another [`Draw`] scaled by `k` and moved to `o` (a symbol of the
@@ -633,6 +645,18 @@ impl Draw for Scaled<'_> {
     fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
         let pos = self.at(pos);
         self.d.text(pos, text, size * self.k, h, v, ink);
+    }
+    fn item(&mut self, id: Option<u64>) {
+        self.d.item(id);
+    }
+    fn begin_symbol(&mut self, def: &SymbolDef, s: &SymbolInst) {
+        self.d.begin_symbol(def, s);
+    }
+    fn end_symbol(&mut self) {
+        self.d.end_symbol();
+    }
+    fn detail(&mut self, size: Option<f32>) {
+        self.d.detail(size.map(|s| s * self.k));
     }
 }
 

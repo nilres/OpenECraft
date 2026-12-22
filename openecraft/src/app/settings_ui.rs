@@ -740,7 +740,7 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Upload, tr("Export…")).clicked() {
                     let json = self.ribbon.custom.to_json();
-                    self.export(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json);
+                    self.save_bytes(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json.as_bytes());
                 }
                 if icons::text_button(ui, Icon::Download, tr("Import…")).clicked() {
                     self.io.open(&ctx, Purpose::Ribbon);

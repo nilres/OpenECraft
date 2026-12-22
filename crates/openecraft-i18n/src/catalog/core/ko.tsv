@@ -588,7 +588,9 @@ Earth electrode	접지극
 Earth rod	접지봉
 East-west on a flat roof	평지붕에 동서 방향
 Edit pages	페이지 편집
+Edit parts	부품 편집
 Edit project data	프로젝트 데이터 편집
+Edit the library	라이브러리 편집
 Efficiency	효율
 Efficiency class	효율 등급
 Electrical data	전기 데이터
@@ -1234,6 +1236,7 @@ Names panel item {}, which the files do not have	파일에 없는 패널 항목 
 Names section {}, which the files do not have	파일에 없는 구역 {}을(를) 가리킵니다
 Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
+Needs the right {}	권한 {} 필요
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
