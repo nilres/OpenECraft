@@ -648,6 +648,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
   `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
   ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).
+- **Zeichnungen als Seiten**: `import_dxf --path plant.dxf --symbols true` (`import_dwg` für
+  eine DWG) legt eine Zeichnung auf eine neue Seite, ihre Blöcke als Symbole und deren
+  Attribute als Betriebsmittelkennzeichen und Eigenschaften;
+  `--attributes "BMK=tag,PN=part"` ordnet die Attribute zu. Mit `--dry_run true` ändert es
+  nichts und antwortet mit der Seite, den Symbolen und den Betriebsmitteln, die der Import
+  hinzufügen oder ändern würde
+  ([Datenaustausch](features/data-exchange.md#ausgabe--datenaustausch)).
 - **Referenzzeichnungen**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   legt eine DXF oder DWG eines anderen Gewerks unter eine Seite (`--building`, `--level`:
   unter eine Etage), mit der Datei verknüpft und als eingebettete Kopie gespeichert;

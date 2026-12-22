@@ -373,6 +373,9 @@ impl App {
                 if out.open_file {
                     self.io.open(&ctx, Purpose::ImportInto);
                 }
+                if let Some(page) = out.page {
+                    self.goto_page(page, 0);
+                }
                 if let Some(n) = out.notice {
                     self.notify_ok(&ctx, n);
                 }

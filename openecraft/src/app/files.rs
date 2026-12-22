@@ -50,6 +50,7 @@ pub(super) struct Raised {
 }
 
 use super::edit_step as step;
+use openecraft_dxf::dxf_import;
 
 impl App {
     /// The file a save or export suggests: named after the project, as every file named
@@ -1708,14 +1709,23 @@ impl App {
         self.plugins.command(name).map(|_| ()).ok_or_else(|| tr_fmt!("The plugin {} is switched off", plugin))
     }
 
-    /// A DXF / DWG drawing becomes a new page after the current one.
+    /// A DXF / DWG drawing becomes a new page after the current one; one whose blocks carry
+    /// device tags is shown in the import preview first.
     pub(super) fn import_drawing(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let description = name.rsplit_once('.').map(|x| x.0).unwrap_or(name).to_string();
         let is_dwg = openecraft_dwg::dwg::is_dwg(&loaded.bytes);
         let after = self.session.page;
+        let dxf = match openecraft_dwg::dwg::drawing_dxf(&loaded.bytes) {
+            Ok(dxf) if dxf_import::tagged_blocks(&dxf) => {
+                let after = self.session.prj.pages.get(after).map_or(0, |p| p.id);
+                self.import_preview.set_drawing(name, dxf, is_dwg, after);
+                return self.show_pane(Pane::Tool(ToolPane::ImportPreview));
+            }
+            dxf => dxf,
+        };
         let command = if is_dwg { "import_dwg" } else { "import_dxf" };
-        match step(&mut self.session, command, |prj| openecraft_dwg::dwg::import_drawing(prj, &loaded.bytes, &description, after, Default::default())) {
+        match dxf.and_then(|dxf| step(&mut self.session, command, |prj| dxf_import::import_page(prj, &dxf, &description, after, Default::default()))) {
             Ok(r) => {
                 self.goto_page(r.page, 0);
                 let page = self.session.prj.pages[r.page].name.clone();

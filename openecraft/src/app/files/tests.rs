@@ -1095,3 +1095,40 @@ fn the_preview_offers_every_import_of_the_extension_and_reads_the_file_again() {
     assert_eq!(system(&app), "other", "read again by the import chosen");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A drawing with a block whose reference has the device tag -M77.
+const TAGGED_DXF: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n8\n0\n2\nMOTOR\n10\n0\n20\n0\n0\nCIRCLE\n8\n0\n10\n0\n20\n0\n40\n5\n0\nENDBLK\n0\nENDSEC\n\
+0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n50\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n-M77\n2\nTAG\n0\nSEQEND\n8\n0\n0\nENDSEC\n0\nEOF\n";
+
+/// A frame of the import preview with `events`; the widgets it showed (accesskit): label and centre.
+fn preview_frame(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<(String, egui::Pos2)> {
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000.0, 800.0))), events, ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| app.pane_ui(ui, Pane::Tool(ToolPane::ImportPreview), &Default::default()));
+    out.textures_delta.clear();
+    let nodes = out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter());
+    nodes.filter_map(|(_, n)| Some((n.label().or(n.value())?.to_string(), n.bounds()?))).map(|(l, b)| (l, egui::pos2(((b.x0 + b.x1) / 2.0) as f32, ((b.y0 + b.y1) / 2.0) as f32))).collect()
+}
+
+#[test]
+fn a_drawing_with_device_tags_is_previewed_and_its_page_shown_when_applied() {
+    let (mut app, ctx) = app();
+    ctx.enable_accesskit();
+    let (before, rev) = (snapshot(&app), app.session.history.rev);
+    app.file_loaded(&ctx, file(Purpose::Drawing, "plant.dxf", TAGGED_DXF));
+    assert!(app.import_preview.open && snapshot(&app) == before, "nothing is imported before the preview is applied");
+    app.session.page = 0;
+    preview_frame(&mut app, &ctx, Vec::new());
+    let widgets = preview_frame(&mut app, &ctx, Vec::new());
+    assert!(widgets.iter().any(|(l, _)| l.contains("-M77")), "{widgets:?}");
+    let (_, at) = widgets.iter().find(|(l, _)| l == "Import all (3)").unwrap_or_else(|| panic!("{widgets:?}"));
+    for pressed in [true, false] {
+        preview_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(*at), egui::Event::PointerButton { pos: *at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+    }
+    assert_eq!(errors(&app), Vec::<String>::new());
+    assert_eq!(app.session.history.rev, rev + 1);
+    assert_eq!(app.session.page, 2, "the new page, after the one shown when the file was opened");
+    assert_eq!(app.session.prj.pages[2].symbols[0].tag, "-M77");
+    assert!(!app.import_preview.open);
+    app.session.undo();
+    assert_eq!(snapshot(&app), before);
+}

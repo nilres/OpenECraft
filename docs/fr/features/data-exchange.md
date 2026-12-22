@@ -61,6 +61,17 @@ lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/a
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
 
+Un dessin dont les blocs portent un repère d'appareil comme attribut (`TAG`, `NAME`,
+`DEVICE`, `DESIGNATION` ou `BMK`) s'ouvre d'abord dans l'aperçu d'import. L'aperçu liste la
+page, les symboles et les appareils que l'import ajouterait, les appareils que le projet a
+déjà (trouvés par leur repère ; ils conservent leurs données et ne reçoivent que les articles
+et les propriétés qui leur manquent) et les entités qu'il laisse de côté. Rien ne change
+avant *Tout importer*, qui importe le dessin en une seule étape d'annulation et montre la
+nouvelle page. Les paramètres au-dessus de la liste transforment les blocs en symboles
+(cochés au départ), réduisent un grand dessin et font correspondre les attributs, p. ex.
+`BMK=tag,PN=part`. Ligne de commande / MCP : `import_dxf` et `import_dwg` avec `symbols`, et
+`dry_run` pour la proposition.
+
 **Dessins de référence** (*Insertion › Dessin de référence…* ; la section *Dessins de
 référence* des *Propriétés de la page* et, pour un niveau, de l'onglet *Plan sur papier*
 du volet *Bâtiments*) : le DXF ou DWG d'un autre corps de métier – le plan de
