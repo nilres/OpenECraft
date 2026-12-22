@@ -587,7 +587,7 @@ fn scheme_editor(ui: &mut egui::Ui, s: &mut ImportScheme, columns: &[String], st
     egui::ScrollArea::horizontal().id_salt("import_scheme_editor_scroll").auto_shrink([false, true]).show(ui, |ui| {
         egui::Grid::new("import_scheme_editor").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Name"));
-            ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(160.0));
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.name, 160.0));
             ui.end_row();
             ui.label(tr("System"));
             ui.add(egui::TextEdit::singleline(&mut s.system).hint_text(tr("e.g. erp; empty: as the import says")).desired_width(160.0));

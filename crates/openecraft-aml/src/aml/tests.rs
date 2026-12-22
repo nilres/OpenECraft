@@ -3,10 +3,11 @@ use crate::sample::demo_project;
 
 fn configured() -> Project {
     let mut prj = demo_project();
-    prj.plc.stations.push(Station { name: "CPU".into(), tag: "-A0".into(), device: "GEN.CPU-PN".into(), ..Default::default() });
-    prj.plc.stations.push(Station { name: "ET1".into(), kind: StationKind::IoDevice, device: "GEN.IM-PN".into(), comment: "Remote <I/O>".into(), ..Default::default() });
-    prj.plc_cards.insert("-A1".into(), PlcCard { station: "CPU".into(), ..Default::default() });
-    prj.plc_cards.insert("-A2".into(), PlcCard { station: "ET1".into(), ..Default::default() });
+    let (cpu, et1) = (prj.new_id(), prj.new_id());
+    prj.plc.stations.push(Station { id: cpu, name: "CPU".into(), tag: "-A0".into(), device: "GEN.CPU-PN".into(), ..Default::default() });
+    prj.plc.stations.push(Station { id: et1, name: "ET1".into(), kind: StationKind::IoDevice, device: "GEN.IM-PN".into(), comment: "Remote <I/O>".into(), ..Default::default() });
+    prj.plc_cards.insert("-A1".into(), PlcCard { station: cpu, ..Default::default() });
+    prj.plc_cards.insert("-A2".into(), PlcCard { station: et1, ..Default::default() });
     plc_hw::auto_configure(&mut prj, false);
     prj.plc.connections[0].cable = "-W10".into();
     prj
@@ -44,14 +45,12 @@ fn round_trip_into_an_empty_configuration() {
     let res = import(&mut copy, &text).unwrap();
     assert_eq!((res.stations, res.modules, res.networks, res.connections), (2, 2, 1, 1));
     assert_eq!(res.texts, 3, "texts of -A1 come back from the tag table");
-    for st in &prj.plc.stations {
-        assert_eq!(copy.plc.station(&st.name), Some(st), "{}", st.name);
-    }
-    assert_eq!(copy.plc.networks, prj.plc.networks);
-    assert_eq!(copy.plc.connections, prj.plc.connections);
+    // The IDs are each project's own: compared by name.
+    let (a, b) = (prj.plc.by_name(), copy.plc.by_name());
+    assert_eq!((&b.stations, &b.networks, &b.connections), (&a.stations, &a.networks, &a.connections));
     for card in ["-A1", "-A2"] {
-        let (a, b) = (&prj.plc_cards[card], &copy.plc_cards[card]);
-        assert_eq!((&a.station, &a.rack, &a.slot, a.start_byte, a.output_byte), (&b.station, &b.rack, &b.slot, b.start_byte, b.output_byte));
+        let (a, b) = (prj.plc.card_named(&prj.plc_cards[card]), copy.plc.card_named(&copy.plc_cards[card]));
+        assert_eq!((&a.station_name, &a.rack_number, &a.slot, a.start_byte, a.output_byte), (&b.station_name, &b.rack_number, &b.slot, b.start_byte, b.output_byte));
     }
     assert!(copy.plc.descriptions.is_empty(), "all order numbers are known");
     assert!(plc_hw::problems(&copy).is_empty(), "{:?}", plc_hw::problems(&copy).iter().map(|i| i.message()).collect::<Vec<_>>());
@@ -154,6 +153,11 @@ fn an_import_is_proposed_first_and_finds_renamed_cards_by_their_id() {
     assert_eq!(keys(Kind::PlcStation), [("CPU", Action::Add), ("ET1", Action::Add)]);
     assert_eq!(keys(Kind::PlcModule), [("-A1", Action::Add), ("-A2", Action::Add)]);
     assert!(p.rows.iter().filter(|r| r.kind == Kind::PlcModule).all(|r| r.records_key && !r.foreign.is_empty()), "{p:?}");
+    // The rows name the stations and bus systems, never their hidden IDs.
+    let fields: Vec<&str> = p.rows.iter().flat_map(|r| &r.changes).map(|c| c.field.as_str()).collect();
+    assert!(!fields.iter().any(|f| ["id", "bus", "station_id", "controller_id"].contains(f)), "{fields:?}");
+    let change = |key: &str, field: &str| p.rows.iter().find(|r| r.key == key).and_then(|r| r.changes.iter().find(|c| c.field == field)).map(|c| c.new.clone());
+    assert_eq!((change("-A2", "station"), change("ET1", "controller")), (Some("ET1".to_string()), Some("CPU".to_string())), "{p:?}");
     assert!(copy.plc.stations.is_empty() && copy.plc_cards.is_empty(), "a proposal changes nothing");
 
     import(&mut copy, &text).unwrap();

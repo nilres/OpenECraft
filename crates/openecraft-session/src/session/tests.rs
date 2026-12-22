@@ -4628,3 +4628,127 @@ fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
     s.prj.test_edit().pages[1].name.push('X');
     assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
 }
+
+/// A language chosen with no edit of the project computes the block values again (review of #1358).
+#[test]
+fn block_values_follow_a_language_change_without_an_edit() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_i18n::{with_lang, Lang};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    set(&mut prj, &k1, "user.code", "a").unwrap();
+    let s = Session::new(prj, None);
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(with_lang(Lang::En, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with_lang(Lang::De, || s.block_value(&k1, "user.label")), "Xa");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
+/// A block property that shows a setting of this computer follows a change of the setting with no edit of the
+/// project, as the reports do (review of #1371).
+#[test]
+fn block_values_follow_a_setting_of_this_computer_without_an_edit() {
+    use openecraft_core::properties::{define, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let mut prj = Project::default();
+    define(&mut prj, PropDef { key: "user.steps".into(), name: "user.steps".into(), class: ObjectClass::Device, group: Group::User, format: FormatDef { text: "project.undo_steps".into(), ..Default::default() }, ..Default::default() }).unwrap();
+    prj.devices.insert("-K1".into(), openecraft_core::model::DeviceData::default());
+    let k1 = Object::Device("-K1".into());
+    let s = Session::new(prj, None);
+    let with = |steps: &str| with_levels(Levels { user: [(UNDO_STEPS.to_string(), steps.to_string())].into(), ..Default::default() }, || s.values().get(&k1, "user.steps"));
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(with("4321"), "4321");
+    assert_eq!(s.block_values_computed(), 1);
+    assert_eq!(with("4322"), "4322");
+    assert_eq!(s.block_values_computed(), 2);
+}
+
+/// Block values follow edits, undo and redo of the session, and an edit computes
+/// again only those whose reads changed.
+#[test]
+fn block_values_follow_edits_undo_and_redo_and_only_changed_ones_are_computed() {
+    use openecraft_core::properties::{define, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    let user = |key: &str| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, group: Group::User, ..Default::default() };
+    let mut prj = Project::default();
+    define(&mut prj, user("user.code")).unwrap();
+    define(&mut prj, PropDef { format: FormatDef { text: "\"X\" & user.code".into(), ..Default::default() }, ..user("user.label") }).unwrap();
+    for tag in ["-K1", "-K2"] {
+        prj.devices.insert(tag.into(), openecraft_core::model::DeviceData::default());
+        set(&mut prj, &Object::Device(tag.into()), "user.code", "a").unwrap();
+    }
+    let (k1, k2) = (Object::Device("-K1".into()), Object::Device("-K2".into()));
+    let mut s = Session::new(prj, None);
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xa".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 2);
+
+    s.edit(openecraft_core::engine::Origin::default(), "set_property", |p| set(p, &Object::Device("-K1".into()), "user.code", "b").unwrap());
+    assert_eq!((s.block_value(&k1, "user.label"), s.block_value(&k2, "user.label")), ("Xb".into(), "Xa".into()));
+    assert_eq!(s.block_values_computed(), 3);
+    s.undo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xa");
+    s.redo();
+    assert_eq!(s.block_value(&k1, "user.label"), "Xb");
+    assert_eq!(s.block_value(&k2, "user.label"), "Xa");
+    assert_eq!(s.block_values_computed(), 5);
+}
+
+/// Roadmap 2.7 PR 7b: what the front ends read through the session (the properties pane, the tables pane) equals
+/// `properties::get` on the demo and every example with block properties added, after edits, undo, redo and a change
+/// of the language, which computes the block properties again.
+#[test]
+fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_examples() {
+    use openecraft_core::properties::{self, define, keys_of, set, FormatDef, Group, Object, ObjectClass, PropDef};
+    use openecraft_core::tables::{self, TableKind};
+    let user = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, group: Group::User, ..Default::default() };
+    let block = |key: &str, class, text: &str| PropDef { format: FormatDef { text: text.into(), ..Default::default() }, ..user(key, class) };
+    let projects = std::iter::once(demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for mut prj in projects {
+        define(&mut prj, user("user.code", ObjectClass::Device)).unwrap();
+        define(&mut prj, user("user.prefix", ObjectClass::Project)).unwrap();
+        define(&mut prj, block("user.label", ObjectClass::Device, "project.user.prefix & \"-\" & user.code")).unwrap();
+        define(&mut prj, block("user.f_label", ObjectClass::Function, "\"F:\" & device.user.code")).unwrap();
+        let mut objects = vec![Object::Project];
+        objects.extend(prj.pages.iter().take(20).map(|p| Object::Page(p.id)));
+        objects.extend(prj.all_tags().into_iter().take(30).map(Object::Device));
+        objects.extend(prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.is_placement()).take(30).map(|s| Object::Function(s.id)));
+        objects.extend(prj.cables.iter().take(10).map(|c| Object::Cable(c.tag.clone())));
+        let Some(first) = prj.all_tags().into_iter().next() else { continue };
+        let first = Object::Device(first);
+        let s = std::cell::RefCell::new(Session::new(prj, None));
+        let same = |what: &str| {
+            let s = s.borrow();
+            let values = s.values();
+            for obj in objects.iter().filter(|o| o.exists(&s.prj)) {
+                for (k, _) in keys_of(&s.prj, obj, false, false) {
+                    assert_eq!(values.get(obj, &k), properties::get(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                    assert_eq!(values.display(obj, &k), properties::display(&s.prj, obj, &k), "{what}: {obj:?} {k}");
+                }
+            }
+            let (nl, open) = (&s.analysis.netlist, &s.analysis.open);
+            for kind in [TableKind::Devices, TableKind::Cables] {
+                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
+            }
+        };
+        same("opened");
+        let edit = |key: &str, obj: &Object, value: &str| {
+            let (obj, key, value) = (obj.clone(), key.to_string(), value.to_string());
+            s.borrow_mut().edit(openecraft_core::engine::Origin::default(), "set_property", move |p| set(p, &obj, &key, &value).unwrap());
+        };
+        edit("user.code", &first, "c1");
+        same("device edited");
+        edit("user.prefix", &Object::Project, "P");
+        same("project edited");
+        s.borrow_mut().undo();
+        same("undone");
+        s.borrow_mut().redo();
+        same("redone");
+        let computed = s.borrow().block_values_computed();
+        openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || same("in German"));
+        assert!(s.borrow().block_values_computed() > computed, "a change of the language computes the block properties again");
+    }
+}

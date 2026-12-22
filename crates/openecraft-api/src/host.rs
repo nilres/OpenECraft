@@ -939,7 +939,7 @@ pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterato
 
 /// [`run_checks_until`], with the queries or without (each check runs its function).
 fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
-    let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).collect();
+    let checks: Vec<&Check> = checks.into_iter().filter(|c| c.runs(prj)).collect();
     if cancelled() {
         return None;
     }
@@ -999,7 +999,7 @@ pub fn accepted_check(id: &str) -> &str {
 /// No query is kept: a scoped result is no result of the whole project.
 pub fn run_check<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, run: &CheckRun, previous: &[Issue]) -> Vec<Issue> {
     let completed: std::collections::BTreeSet<&str> = prj.check_settings.accepted.iter().map(|a| accepted_check(&a.id)).collect();
-    let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).filter(|c| !run.completed_only || completed.contains(c.name.as_str())).collect();
+    let checks: Vec<&Check> = checks.into_iter().filter(|c| c.runs(prj)).filter(|c| !run.completed_only || completed.contains(c.name.as_str())).collect();
     let pages = run.pages().map(|p| p.into_iter().filter(|p| *p < prj.pages.len()).collect::<Vec<usize>>());
     let failed = |c: &Check, e: String| vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", c.name, e)];
     let found = openecraft_core::analysis::par_map(&checks, |c| match (&c.pages, &pages) {

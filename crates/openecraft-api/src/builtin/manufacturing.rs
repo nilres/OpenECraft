@@ -40,6 +40,7 @@ impl Plugin for PanelManufacturing {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         add_ctx_commands(reg, CTX_COMMANDS)?;
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
+            .check_trade("mechanical")
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))
             .report("production_status", tr_const!("Production status"), |prj, _| Ok(status_report(prj)))

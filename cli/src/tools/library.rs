@@ -27,7 +27,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("key", Kind::Str, tr_const!("Key of the symbol in the project")),
             param("folder", Kind::Str, tr_const!("Library folder of the shipped symbols; the file goes to <folder>/<standard>/symbol/")),
-            optional("standard", Kind::Str, tr_const!("Standard of the drawing: iec, nfpa or general (default: general)")),
+            optional("standard", Kind::Str, tr_const!("Standard of the drawing: iec, nfpa, ch or general (default: general)")),
             optional("shipped_key", Kind::Str, tr_const!("Key of the shipped symbol (default: the key without user:, in lowercase)")),
             optional("category", Kind::Str, tr_const!("Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)")),
             optional("function_kind", Kind::Str, tr_const!("Function kind for parts and function templates, e.g. Coil, No or Motor3 (default: that of the symbol or of the built-in symbol it copies)")),
@@ -62,7 +62,7 @@ fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => None,
     };
     let standard = a.str("standard").map(str::trim).filter(|s| !s.is_empty()).unwrap_or("general");
-    let symbol = openecraft_core::symlib::shipped_symbol(s.project()?, a.req("key"), a.str("shipped_key"), category, function_kind)?;
+    let symbol = openecraft_core::symlib::shipped_symbol(s.project()?, a.req("key"), a.str("shipped_key"), standard, category, function_kind)?;
     let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&symbol, standard)?;
     let path = std::path::Path::new(a.req("folder")).join(&rel);
     if let Some(dir) = path.parent() {

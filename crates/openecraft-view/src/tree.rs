@@ -519,7 +519,7 @@ pub fn row_title(prj: &Project, def: &ViewDef, row: &Row, structured: bool) -> S
         return unit.title();
     }
     match &row.object {
-        Object::Device(tag) => device_title(tag, structured),
+        Object::Device(tag) => device_title(prj, tag, structured),
         other => other.title(prj),
     }
 }

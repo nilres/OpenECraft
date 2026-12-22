@@ -55,8 +55,11 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
   `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
-  colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
-  `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
+  colonnes CSV `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  (numéros d'article séparés par `,`, par ` | ` quand l'un contient une virgule) ;
+  références BMEcat des types `accessories` et `base_product` ; XML EPLAN et EDZ
+  `P_ARTICLE_ISACCESSORY` et `<accessoryposition>` (`necessary` : obligatoire ; une liste
+  d'accessoires donne ses articles, obligatoires quand elle est insérée complète).
 - **Liens** vers les pages et fichiers du fabricant (onglet *Liens*) : la fiche
   technique et une liste de liens, chacun avec son type (page produit, fiche technique,
   manuel, certificat, dessin, modèle 3D, données EPLAN (EDZ), description d'appareil
@@ -74,13 +77,23 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   comme inclus). Elle prend les articles des appareils dans le relevé des articles, une
   ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
   d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
-  lui-même par ses ensembles.
+  lui-même par ses ensembles. Les fichiers XML EPLAN et EDZ donnent les composants à partir
+  de `<assemblyposition>` et `<moduleposition>` (`count`) ; l'export XML EPLAN les écrit
+  comme `<assemblyposition>`.
 - **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
   *Portail de données*, `variant_of` dans les données de l'article). Il n'enregistre que ce
   qui diffère : chaque champ qu'il laisse vide, à zéro ou sans entrée prend à la lecture la
   valeur de son article de base, le long d'une chaîne de variantes. Une variante ne peut pas
   vider à nouveau un champ. Choisir une variante apporte son article de base dans le
   projet ; la vérification `variant_cycle` signale un article qui est une variante de lui-même.
+  Colonne CSV `Variant of`. Dans les fichiers XML EPLAN et EDZ, chaque variante d'un article
+  (`<variant>`) devient un article entier à part, pas une variante d'article : la variante 1
+  (ou la première, si aucune n'est 1) garde le numéro d'article, une autre sans numéro propre
+  est numérotée `<numéro d'article>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …), une avec son
+  propre `P_ARTICLE_PARTNR` garde celui-ci.
+  L'export XML EPLAN écrit chaque article comme un `<part>` à part, une variante d'article
+  complète, avec ses positions d'accessoires, de sorte que les articles importés se relisent
+  tels qu'ils étaient.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

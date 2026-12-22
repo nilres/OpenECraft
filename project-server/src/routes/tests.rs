@@ -1348,3 +1348,60 @@ async fn a_function_is_not_deleted_where_its_placement_is_locked() {
     both.sort();
     assert_eq!(ignored, both);
 }
+
+#[tokio::test]
+async fn projects_are_sorted_in_folders_shared_by_all_users() {
+    let app = app(Some(TOKEN));
+    let t = sign_in(&app, &[("olga", Some(ProjectRole::Editor), &[]), ("vera", Some(ProjectRole::Viewer), &[])]).await;
+    let (olga, vera) = (&t[0], &t[1]);
+    let req = CreateRequest { name: "Plant 1".into(), user: String::new(), project: two_pages() };
+    assert!(with(&app, "POST", "/api/v1/projects", olga, &req).await.0.is_success());
+
+    let folder = |path: &str| FolderRequest { path: path.into() };
+    let (s, text) = with(&app, "POST", "/api/v1/folders", olga, &folder("Customers/Customer A")).await;
+    assert!(s.is_success(), "{s} {text}");
+    assert_eq!(serde_json::from_str::<FolderList>(&text).unwrap().folders, ["Customers", "Customers/Customer A"], "with the folder above it");
+    assert_eq!(with(&app, "POST", "/api/v1/folders", olga, &folder("Customers")).await.0, StatusCode::CONFLICT);
+    assert_eq!(with(&app, "POST", "/api/v1/folders", olga, &folder("a//b")).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(with(&app, "POST", "/api/v1/folders", vera, &folder("Archive")).await.0, StatusCode::FORBIDDEN, "a viewer sorts nothing");
+
+    let to = |folder: &str| ProjectMove { folder: folder.into() };
+    assert_eq!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", olga, &to("Missing")).await.0, StatusCode::NOT_FOUND);
+    assert_eq!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", vera, &to("Customers")).await.0, StatusCode::FORBIDDEN);
+    assert!(with(&app, "PUT", "/api/v1/projects/plant%201/folder", olga, &to("Customers/Customer A")).await.0.is_success(), "the name in any case");
+    let (_, text) = with(&app, "GET", "/api/v1/projects", vera, &()).await;
+    let seen: Vec<ProjectSummary> = serde_json::from_str(&text).unwrap();
+    assert_eq!(seen[0].folder, "Customers/Customer A", "every user sees the same place");
+
+    // A renamed folder takes its project along; the rights stay on the project's name.
+    let rename = FolderRename { from: "Customers".into(), to: "Archive/Customers".into() };
+    assert!(with(&app, "POST", "/api/v1/folders/rename", olga, &rename).await.0.is_success());
+    let (_, text) = with(&app, "GET", "/api/v1/projects", olga, &()).await;
+    let moved: Vec<ProjectSummary> = serde_json::from_str(&text).unwrap();
+    assert_eq!(moved[0].folder, "Archive/Customers/Customer A");
+    assert!(moved[0].rights.contains(&ProjectRight::ManageAccess), "the creator still manages it");
+    let (_, text) = with(&app, "GET", "/api/v1/folders", vera, &()).await;
+    assert_eq!(serde_json::from_str::<FolderList>(&text).unwrap().folders, ["Archive", "Archive/Customers", "Archive/Customers/Customer A"]);
+
+    // A folder holding a project stays; once empty it goes.
+    assert_eq!(with(&app, "POST", "/api/v1/folders/delete", olga, &folder("Archive")).await.0, StatusCode::CONFLICT);
+    assert!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", olga, &to("")).await.0.is_success());
+    let (s, text) = with(&app, "POST", "/api/v1/folders/delete", olga, &folder("Archive")).await;
+    assert!(s.is_success(), "{s} {text}");
+    assert!(serde_json::from_str::<FolderList>(&text).unwrap().folders.is_empty());
+    let (_, text) = with(&app, "GET", "/api/v1/projects", olga, &()).await;
+    assert!(!text.contains("\"folder\""), "a project at the top level has no folder");
+}
+
+#[tokio::test]
+async fn a_copy_lies_beside_its_original() {
+    let app = app(None);
+    create(&app, "anna").await;
+    let _: FolderList = ok(&app, "POST", "/api/v1/folders", &FolderRequest { path: "Templates".into() }).await;
+    let _: FolderList = ok(&app, "PUT", "/api/v1/projects/Plant%201/folder", &ProjectMove { folder: "Templates".into() }).await;
+    let req = CopyRequest { name: "Plant 2".into(), user: "anna".into(), ..Default::default() };
+    let _: Opened = ok(&app, "POST", "/api/v1/projects/Plant%201/copy", &req).await;
+    let list: Vec<ProjectSummary> = ok(&app, "GET", "/api/v1/projects", &()).await;
+    assert_eq!(list.len(), 2);
+    assert!(list.iter().all(|p| p.folder == "Templates"), "{list:?}");
+}
