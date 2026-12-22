@@ -3220,3 +3220,38 @@ fn the_compact_interruption_point_pairs_with_the_classic_one() {
     run(&mut s, "update_symbol", json!({ "page": "2", "id": inc, "symbol": "intr_compact" })).unwrap();
     assert_eq!(refs(&mut s, out), vec![Some(inc)]);
 }
+
+#[test]
+fn inputs_of_symbols_are_defined_and_set_by_commands() {
+    use crate::builtin::step_testing::{refused, step};
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let pin = |x: f32, label: &str| UserPin { pos: openecraft_core::geom::p(x, -8.0), label: label.into(), ..Default::default() };
+    let line = symbols::Prim::Line { a: openecraft_core::geom::p(0.0, -8.0), b: openecraft_core::geom::p(0.0, 0.0), dashed: false };
+    prj.symbols.push(UserSymbol { key: "user:socket".into(), name: "Socket".into(), letter: "X".into(), func: Func::Main { mirror: false }, prims: vec![line], pins: vec![pin(0.0, "L"), pin(4.0, "D")], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:socket".into(), tag: "-X1".into(), pos: openecraft_core::geom::p(60.0, 100.0), pins: vec!["L".into(), "D".into()], ..Default::default() });
+    prj.fix_next_id();
+    let inputs = json!({"items": [{"name": "usb", "kind": "bool", "default": false}, {"name": "outlets", "kind": "number", "default": 1, "values": [1, 2, 3, 4]}]});
+    let prj = step(&p, &prj, "define_symbol_inputs", json!({"symbol": "user:socket", "inputs": inputs, "pins": {"1": "usb"}, "graphics": {"0": "outlets >= 2"}}), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].pins, ["L"]);
+    assert_eq!((prj.symbols[0].inputs[1].default.as_deref(), prj.symbols[0].inputs[1].values.len()), (Some("1"), 4));
+
+    let prj = step(&p, &prj, "set_symbol_inputs", json!({"id": 1, "values": {"usb": true, "outlets": 3}}), true, &[page]);
+    assert_eq!((prj.pages[0].symbols[0].sym.as_str(), &prj.pages[0].symbols[0].pins[..]), ("user:socket?outlets=3&usb=true", &["L".to_string(), "D".to_string()][..]));
+    let mut s = new_session();
+    *s.project_mut().unwrap() = prj.clone();
+    let listed = run(&mut s, "define_symbol_inputs", json!({"symbol": "user:socket"})).unwrap();
+    assert_eq!((&listed["pins"][1]["when"], &listed["graphics"][0]["when"]), (&json!("usb"), &json!("outlets >= 2")));
+    assert_eq!(run(&mut s, "list_symbols", json!({"query": "user:socket"})).unwrap()[0]["inputs"][0]["name"], "usb");
+    let set = run(&mut s, "set_symbol_inputs", json!({"id": 1, "values": {"usb": null}})).unwrap();
+    assert_eq!((&set["inputs"], set["pins"].as_array().unwrap().len()), (&json!({"outlets": "3"}), 1));
+
+    assert!(refused(&p, &prj, "set_symbol_inputs", json!({"id": 1, "values": {"outlets": 5}})).contains("1, 2, 3, 4"));
+    assert!(refused(&p, &prj, "set_symbol_inputs", json!({"id": 1, "values": {"usb": [1]}})).contains("[1]"));
+    assert!(refused(&p, &prj, "define_symbol_inputs", json!({"symbol": "user:socket", "pins": {"0": "gone"}})).contains("gone"));
+    let mut released = prj;
+    released.pages[0].locked = true;
+    refused(&p, &released, "set_symbol_inputs", json!({"id": 1, "values": {"usb": false}}));
+}

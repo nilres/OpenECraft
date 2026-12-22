@@ -830,7 +830,7 @@ pub(crate) fn drop_misfits(prj: &mut Project, page: usize, id: u64) {
 
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second;
 /// the definition points on those wires keep their share of the drawn length.
-fn follow_points(page: &mut Page, moves: &[(P, P)]) {
+pub(crate) fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
     let lines: HashMap<u64, usize> = page.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
     let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {

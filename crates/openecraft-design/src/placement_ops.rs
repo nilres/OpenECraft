@@ -42,7 +42,7 @@ pub fn drawn(prj: &Project, id: u64) -> Result<(usize, &SymbolInst, SymbolRef), 
 }
 
 /// Refuses an edit of released pages among `pages`.
-fn released(prj: &Project, pages: impl IntoIterator<Item = usize>) -> Result<(), String> {
+pub fn released(prj: &Project, pages: impl IntoIterator<Item = usize>) -> Result<(), String> {
     let refusal = Refusal::of(prj, pages.into_iter().map(|i| prj.pages[i].id));
     if refusal.is_empty() {
         Ok(())
