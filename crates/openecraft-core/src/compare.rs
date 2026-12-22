@@ -180,6 +180,8 @@ impl Section {
                 let enclosures = std::mem::take(&mut to.layout.enclosures);
                 to.layout = layout_settings(from);
                 to.layout.enclosures = enclosures;
+                // Its lists name devices by the tags: the ids of `from` name others here.
+                to.bind_devices_of("layout");
             }
             Section::PlcHardware => {
                 // The IDs belong to `to`: a bus system or station it has keeps its ID, a new one gets its own (`from` may be another project).
@@ -209,7 +211,10 @@ impl Section {
             Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),
             Section::Configuration => to.configuration = from.configuration.clone(),
             Section::Marking => to.marking = from.marking.clone(),
-            Section::Fluid => to.fluid = from.fluid.clone(),
+            Section::Fluid => {
+                to.fluid = from.fluid.clone();
+                to.bind_devices_of("fluid");
+            }
             Section::Process => to.pct_loops = from.pct_loops.clone(),
             Section::Languages => to.languages = from.languages.clone(),
             Section::Structures => {

@@ -446,7 +446,9 @@ impl Hardware {
     pub fn named(&self, st: &Station) -> Station {
         let network_name = if st.network_name.is_empty() { self.bus_name(st.bus) } else { &st.network_name };
         let racks = st.racks.iter().map(|r| Rack { id: 0, ..r.clone() }).collect();
-        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), racks, ..st.clone() }
+        // The head by its tag alone: the id of its device is this project's.
+        let tag = super::device_ref::DeviceText::from(st.tag.as_str());
+        Station { id: 0, bus: 0, network_name: network_name.to_string(), controller: 0, controller_name: self.controller_name(st).to_string(), racks, tag, ..st.clone() }
     }
 
     /// This hardware with its bus systems and stations referred to by name and without IDs, as
