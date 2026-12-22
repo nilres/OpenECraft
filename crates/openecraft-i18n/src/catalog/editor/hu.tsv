@@ -489,6 +489,7 @@ Click in a room to place {}	Kattintson egy helyiségbe {} elhelyezéséhez
 Click in the panel layout: a single item of an assembly	Kattintás a szekrényelrendezésben: egy szerelvény egyetlen eleme
 Click into the page to place the image	Kattintson az oldalra a kép elhelyezéséhez
 Click into the page to place {}	Kattintson az oldalra a(z) {} elhelyezéséhez
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kattintson egy oldalra a funkció újbóli megrajzolásához, pl. egyvonalas vagy áttekintő oldalon · {} forgatás · {} tükrözés · Esc vagy jobb kattintás: mégse
 Click on a roof of building {}	Kattintson a(z) {} épület egyik tetejére
 Click on a wall	Kattintson egy falra
 Click on a wire to place the connection definition point	Kattintson egy vezetékre az összeköttetés-definíciós pont elhelyezéséhez
@@ -915,6 +916,7 @@ Drawing as new page	Rajz új oldalként
 Drawn as a connection dot; the routing stays	Csatlakozási pontként rajzolva; az útvonal megmarad
 Drawn form	Rajzolt űrlap
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Egy szimbólum kiválasztott elhelyezéseit a teljes projektben egy másik szimbólummal rajzolja meg egyetlen visszavonási lépésben, anélkül hogy kijelölné őket az oldalakon
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Még egyszer megrajzolja a kijelölt szimbólum funkcióját, pl. egyvonalas vagy áttekintő oldalon: az új szimbólum a funkció adatait mutatja
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	A kijelölt szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú fölé rajzolja
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	A kijelölt szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú alá rajzolja
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Táblázat helyett megrajzolja a lécet a sorkapcsokkal és áthidalásokkal, a kábeleket az ereikkel, illetve a rézsíneket a műhely számára; az űrlap oszlopai nem használatosak
@@ -2120,6 +2122,7 @@ Place an enclosure, device or machine location at this node	Szekrény, készül�
 Place connection definition point	Összeköttetés-definíciós pont elhelyezése
 Place connection points	Csatlakozási pontok elhelyezése
 Place functions of this device	A készülék funkcióinak elhelyezése
+Place in another representation	Elhelyezés más ábrázolásban
 Place in schematic	Elhelyezés a kapcsolási rajzon
 Place in the building	Hely az épületben
 Place in the plant	Hely a létesítményben
@@ -3042,6 +3045,7 @@ The name {} is used twice: rename one of them	A(z) {} név kétszer szerepel: ne
 The names of its pages follow	Oldalainak neve is változik
 The names of the pages follow	Az oldalak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
+The new symbol cuts {} wires	Az új szimbólum {} vezetéket vág el
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	A következő kattintás vagy beírt pont lesz ennek a lapnak a bázispontja: az állapotsor ehhez képest mutatja a koordinátákat, a beírt x y innen indul; !x y a lap egy pontját adja meg
 The object has changed in the meantime	Az objektum közben megváltozott
 The open project already has your version	A megnyitott projekt már az Ön változatát tartalmazza
