@@ -755,6 +755,9 @@ impl Session {
     /// from the folder after its fold, so the next tool works on what the host has; when
     /// it does not answer, the steps stay unsaved.
     fn forward(&mut self) -> Result<(), String> {
+        if let Some(Ok(client)) = &mut self.host {
+            client.author.clone_from(&self.writer.author);
+        }
         let client = match &self.host {
             None => return Ok(()),
             Some(Err(why)) => return Err(why.clone()),

@@ -73,6 +73,27 @@ fn a_transaction_of_another_program_is_a_step_and_a_line_of_the_hosts_journal() 
     assert_eq!(s.prj.pages[0].name, name);
 }
 
+/// Lines of the host and of a run share the journal and the client number: an undo of the run
+/// takes back the run's step after a reopen too, not the last one of the host.
+#[test]
+fn an_undo_of_another_program_leaves_the_hosts_steps_undoable_after_a_reopen() {
+    let (_dir, manifest) = project_folder("undo-reopened");
+    let mut s = open_folder(&manifest);
+    let (page, name, creator) = (s.prj.pages[0].name.clone(), s.prj.info.name.clone(), s.prj.info.creator.clone());
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "First".into());
+    let txn = rename_page(&s.prj, &page, "From the command line");
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn.clone())) else { panic!("applied") };
+    s.edit(Origin::Editor, "rename", |p| p.info.creator = "Second".into());
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(Txn { command: "undo".into(), ..txn.inverse() })) else { panic!("applied") };
+    drop(s);
+    let mut s = open_folder(&manifest);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.creator.as_str()), (page.as_str(), "Second"));
+    s.undo();
+    assert_eq!((s.prj.info.name.as_str(), s.prj.info.creator.as_str()), ("First", creator.as_str()));
+    s.undo();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.name.as_str()), (page.as_str(), name.as_str()));
+}
+
 #[test]
 fn another_program_reads_the_files_after_the_fold_it_asked_for() {
     let (_dir, manifest) = project_folder("fold");

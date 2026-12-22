@@ -500,18 +500,15 @@ fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
         Err(_) => ClientId(u64::MAX),
     };
     let who = Who { author: line.author.clone(), time: line.time.clone() };
+    let ops = || line.ops.iter().map(|op| if let LineOp::Typed(t) = op { Some(Op::Typed(t.clone())) } else { None }).collect::<Option<Vec<Op>>>();
+    // A line of a newer format, or one that names a device by id (roadmap 2.2b PR 5), which only the replay names by tag.
+    if line.v > crate::engine::journal::VERSION || line.ops.iter().any(|op| matches!(op, LineOp::Typed(t) if t.names_device_by_id())) {
+        return Past::Barrier;
+    }
     match line.command.as_str() {
-        "undo" => Past::Undo(by, line.ops.len()),
-        "redo" => Past::Redo(by, line.ops.len(), who),
-        // A line of a newer format, or one that names a device by id (roadmap 2.2b PR 5), which only the replay names by tag.
-        _ if line.v > crate::engine::journal::VERSION || line.ops.iter().any(|op| matches!(op, LineOp::Typed(t) if t.names_device_by_id())) => Past::Barrier,
-        command => {
-            let ops: Option<Vec<Op>> = line.ops.iter().map(|op| if let LineOp::Typed(t) = op { Some(Op::Typed(t.clone())) } else { None }).collect();
-            match ops {
-                Some(ops) => Past::Do(Txn::new(by, line.front_end, command, 0, ops), who),
-                None => Past::Barrier,
-            }
-        }
+        "undo" => ops().map_or(Past::Barrier, |ops| Past::Undo(by, ops)),
+        "redo" => ops().map_or(Past::Barrier, |ops| Past::Redo(by, ops, who)),
+        command => ops().map_or(Past::Barrier, |ops| Past::Do(Txn::new(by, line.front_end, command, 0, ops), who)),
     }
 }
 

@@ -945,8 +945,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   `.session/local.json`; a request is a line of JSON (`Request::Fold`, `Request::Apply` with a transaction) and so
   is its answer, which the session gives on its own thread (`Session::serve_clients`, while no edit is open). A run
   of the command line or MCP that opens the folder asks for the fold, reads the files, and sends each step instead
-  of writing them; the editor applies it as a step of its history from the run's origin and flushes its journal
-  before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
+  of writing them; the editor applies it as a step of its history from the run's origin, its line naming the
+  author of the run, and flushes its journal before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
   refuses makes the run read the project again; a host that does not answer leaves the run without writes, and a
   request it does not take within a minute (`Reply::take`) is withdrawn and never done. A run whose host went
   writes the folder alone from then on, one whose host opened the folder again joins it anew (another port and

@@ -64,13 +64,13 @@ impl Session {
         }
         // Every edit of this program is committed (no op is open): this writes what the files lack before them.
         let mut changed = self.commit(true);
-        for local::Incoming { request, reply } in std::mem::take(&mut self.requests) {
+        for local::Incoming { request, author, reply } in std::mem::take(&mut self.requests) {
             if !reply.take() {
                 continue;
             }
             let answer = match request {
                 local::Request::Fold => self.fold_for_client(),
-                local::Request::Apply(txn) => self.apply_for_client(txn),
+                local::Request::Apply(txn) => self.apply_for_client(txn, &author),
             };
             changed |= matches!(answer, local::Answer::Applied { .. });
             reply.answer(answer);
@@ -96,11 +96,18 @@ impl Session {
     }
 
     /// Applies a transaction of another program as one step, journaled and flushed before
-    /// it is confirmed (others act on it). An op whose value changed here meanwhile refuses it whole.
-    fn apply_for_client(&mut self, txn: openecraft_core::engine::Txn) -> local::Answer {
+    /// it is confirmed (others act on it), its line naming `author`. An op whose value changed here meanwhile refuses it whole.
+    fn apply_for_client(&mut self, txn: openecraft_core::engine::Txn, author: &str) -> local::Answer {
         let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
         let before = self.journal.as_ref().map_or(0, |j| j.seq());
-        if let Err(e) = self.edit_ops(txn.origin, command, txn.ops) {
+        if let Some(j) = self.journal.as_mut().filter(|_| !author.is_empty()) {
+            j.set_author(author);
+        }
+        let applied = self.edit_ops(txn.origin, command, txn.ops);
+        if let Some(j) = &mut self.journal {
+            j.set_author(&self.writer.author);
+        }
+        if let Err(e) = applied {
             return local::Answer::Refused(e.to_string());
         }
         // A journal that cannot write keeps the line in memory and the folds write the change: applied all the same.

@@ -579,6 +579,7 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
     let manifest = file.clone();
     let run = std::thread::spawn(move || {
         let mut s = session();
+        s.set_author(Some("Ann".into()));
         s.open(manifest.to_str().unwrap()).unwrap();
         said.send(s.project().unwrap().pages[0].name.clone()).unwrap();
         rename_in_run(&mut s, "From the run").unwrap();
@@ -617,6 +618,7 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
     assert_eq!(sessions.len(), 1, "{sessions:?}");
     let from_run: Vec<String> = lines.iter().filter(|l| l.front_end == Origin::Cli).map(|l| l.command.clone()).collect();
     assert_eq!(from_run, ["rename"], "the refused step is no line");
+    assert!(lines.iter().all(|l| (l.author == "Ann") == (l.front_end == Origin::Cli)), "the run's line alone names its author: {lines:?}");
     drop(editor);
     assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Editor again", "folded by the editor on close");
 }
