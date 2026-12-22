@@ -69,6 +69,9 @@ fn power_loss_rule_reads_every_place() {
     let rule = library().into_iter().find(|r| r.id == "iec61439-1").unwrap().checks.remove(0);
     let missing = |prj: &Project| items(prj, &[], Scope::Part).into_iter().filter(|i| !rule.require.holds(i)).map(|i| i.label).collect::<Vec<_>>();
     assert_eq!(missing(&prj), ["NONE"]);
+    prj.property_db.project_defaults.insert("device.power_loss".into(), "5".into());
+    assert_eq!(missing(&prj), ["NONE"], "a default is no data of a device");
+    prj.property_db.project_defaults.clear();
     set(&mut prj, &Object::Device("-A1".into()), "device.power_loss", "10").unwrap();
     assert_eq!(missing(&prj), ["NONE"], "one of its two devices has none");
     set(&mut prj, &Object::Device("-A2".into()), "device.power_loss", "10").unwrap();

@@ -47,6 +47,8 @@ pub enum Cooling {
     CoolingUnit(f32),
 }
 
+const POWER_LOSS: &str = "device.power_loss";
+
 /// Result of the climate calculation of an enclosure.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClimateResult {
@@ -68,17 +70,30 @@ pub struct ClimateResult {
     pub open: bool,
 }
 
-/// Power loss of a device (W) and whether it was set for the device instead of coming
-/// from its parts; `None` without data.
-pub fn device_loss(prj: &Project, tag: &str) -> Option<(f32, bool)> {
-    let (value, origin) = properties::get_origin(prj, &Object::Device(tag.into()), "device.power_loss");
+/// Power loss of a device (W) and where it comes from: set for the device, its parts or a default; `None`
+/// without data.
+pub fn device_loss(prj: &Project, tag: &str) -> Option<(f32, Origin)> {
+    let (value, origin) = properties::get_origin(prj, &Object::Device(tag.into()), POWER_LOSS);
     let loss = value.parse::<f32>().ok().filter(|l| l.is_finite())?;
-    Some((loss.max(0.0), origin != Origin::Part))
+    Some((loss.max(0.0), origin))
+}
+
+/// The power loss set for the device itself (W), not one of its parts or a default.
+pub fn own_loss(prj: &Project, tag: &str) -> Option<f32> {
+    properties::stored(prj, &Object::Device(tag.into()), POWER_LOSS)?;
+    device_loss(prj, tag).filter(|(_, origin)| *origin == Origin::Stored).map(|(l, _)| l)
+}
+
+/// Keeps the symbols of the devices for a list of [`device_loss`] when a function definition has a default, which
+/// each device looks for at its symbol.
+pub(crate) fn keep_symbols(prj: &Project) -> Option<properties::KeptDeviceSymbols<'_>> {
+    prj.property_db.functions.iter().any(|f| f.defaults.contains_key(POWER_LOSS)).then(|| properties::keep_device_symbols(prj))
 }
 
 /// Power loss of the devices placed in an enclosure and the devices that have parts
 /// without power loss data. A device placed several times counts once.
 pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
+    let _kept = keep_symbols(prj);
     let mut loss = 0.0;
     let mut without = Vec::new();
     let mut seen = std::collections::BTreeSet::new();

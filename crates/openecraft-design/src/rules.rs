@@ -152,7 +152,7 @@ pub fn kind_code(k: PotentialKind) -> &'static str {
 /// The highest power loss set for the devices of a part, when every one of them has one (W).
 fn loss_set_at_devices(prj: &Project, part: &str) -> Option<f32> {
     let users = prj.devices.iter().filter(|(_, d)| d.parts.iter().any(|r| r.number == part));
-    let losses: Option<Vec<f32>> = users.map(|(tag, _)| crate::climate::device_loss(prj, tag).filter(|(_, own)| *own).map(|(l, _)| l)).collect();
+    let losses: Option<Vec<f32>> = users.map(|(tag, _)| crate::climate::own_loss(prj, tag)).collect();
     losses?.into_iter().reduce(f32::max)
 }
 

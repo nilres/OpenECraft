@@ -28,6 +28,7 @@ use super::{Climate, Installation};
 use crate::issue::Issue;
 use crate::model::Project;
 use crate::panel::{part_by_number, Enclosure, ItemKind};
+use crate::properties::Origin;
 use crate::table::Table;
 
 /// Load of every circuit against the rated current of its devices (IEC 61439-1,
@@ -187,32 +188,38 @@ fn number(v: &str) -> Option<f32> {
 /// Effective power loss of the devices placed in an enclosure: (at rated current,
 /// with the circuits at 80 %, largest rated current, devices without data).
 fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<String>) {
+    let _kept = super::keep_symbols(prj);
     let (mut rated, mut loaded, mut current, mut without) = (0.0, 0.0, None::<f32>, Vec::new());
     let mut seen = std::collections::BTreeSet::new();
     for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
         if !seen.insert(it.tag.as_str()) {
             continue;
         }
-        let Some(dev) = prj.devices.get(&it.tag) else { continue };
-        let parts: Vec<_> = dev.parts.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
+        let refs = prj.devices.get(&it.tag).map_or(&[][..], |d| d.parts.as_slice());
+        let parts: Vec<_> = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
         // Every device counts with its rated current, also one without power loss data.
         for i in parts.iter().filter_map(|(p, _)| rated_current(p)) {
             current = Some(current.map_or(i, |c| c.max(i)));
         }
         match super::device_loss(prj, &it.tag) {
             // Set for the device: the loss at its real load, not reduced any further.
-            Some((l, true)) => {
+            Some((l, Origin::Stored)) => {
                 rated += l;
                 loaded += l;
             }
-            Some(_) => {
+            Some((_, Origin::Part)) => {
                 for (part, n) in &parts {
                     let l = part.power_loss().unwrap_or(0.0) * n;
                     rated += l;
                     loaded += if rated_current(part).is_some() { l * LOAD * LOAD } else { l };
                 }
             }
-            None if !dev.parts.is_empty() => without.push(it.tag.clone()),
+            // A default stands for the loss at the rated current, like the one of a part.
+            Some((l, _)) => {
+                rated += l;
+                loaded += if parts.iter().any(|(p, _)| rated_current(p).is_some()) { l * LOAD * LOAD } else { l };
+            }
+            None if !refs.is_empty() => without.push(it.tag.clone()),
             None => {}
         }
     }

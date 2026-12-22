@@ -140,6 +140,7 @@ pub fn plume_rise(it: &PanelItem, loss: f32) -> f32 {
 
 /// Heat map of the mounting plate of an enclosure.
 pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
+    let _kept = climate::keep_symbols(prj);
     let c = &e.climate;
     let result = climate::calculate(prj, e);
     let mean = if result.cooling == Cooling::None { result.inside } else { c.inside_max.max(c.ambient_max) };
@@ -235,6 +236,7 @@ pub struct DeviceTemperature {
 
 /// Temperatures at the devices on the mounting plate.
 pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<DeviceTemperature> {
+    let _kept = climate::keep_symbols(prj);
     let default = Some(prj.layout.checks.device_temperature).filter(|v| *v > 0.0);
     e.items
         .iter()

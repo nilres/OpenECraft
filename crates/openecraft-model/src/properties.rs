@@ -1755,6 +1755,8 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key).map(|v| from_map(d, &v).into_owned()),
         Level::Symbol if !d.allows(OverrideLevel::Function) => None,
+        // Only a project definition has defaults: without one for the key no symbol is looked for.
+        Level::Symbol if !prj.property_db.functions.iter().any(|f| f.defaults.contains_key(key)) => None,
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
         // Part data is text in the unit of the property (`part.power` "5.5" for kW).
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()).map(|v| from_map(d, &v).into_owned()),
@@ -2364,6 +2366,11 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
+            if key == "device.parts_power_loss" {
+                let part = |n: &str| project_part(prj, n).or_else(|| crate::parts::find_part(prj, None, n));
+                let losses = dev.into_iter().flat_map(|d| &d.parts).filter_map(|r| Some((part(&r.number)?.power_loss()? * r.quantity() as f32) as f64));
+                return Some(losses.reduce(|a, b| a + b).map(num).unwrap_or_default());
+            }
             let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);
@@ -2398,7 +2405,6 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.part_count" => dev.map(|d| d.parts.iter().map(|r| r.count).sum::<u32>().to_string()).unwrap_or_else(|| "0".into()),
                 "device.price" => num(parts.iter().map(|(p, n)| p.total_price(*n as f32) as f64).sum()),
                 "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum()),
-                "device.parts_power_loss" => dev.and_then(|d| d.parts.iter().filter_map(|r| Some((project_part(prj, &r.number)?.power_loss()? * r.quantity() as f32) as f64)).reduce(|a, b| a + b)).map(num).unwrap_or_default(),
                 _ => return None,
             })
         }
