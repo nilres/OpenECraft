@@ -469,7 +469,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，使用用户的栅格大小
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
-Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	设备的抓取点：start（左边或上边）、center（默认）或 end（右边或下边）
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	设备的固定点：start（左边或上边）、center（默认）或 end（右边或下边）
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	将机柜的程序作为作业移交生产：所有面和铜排的清单和程序
 Has a divider between power and signal cables	动力电缆与信号电缆之间有隔板
 Height above the floor in metres	离地高度，单位为米
@@ -648,7 +648,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	列出项目的库条目及其类型、键、ID 和内容散列；条目的每次更改（若条目包含其名称，则包括重命名）都会改变散列
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	按目标语言列出项目文本中没有翻译的行及其所在位置
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
-Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	列出机柜导轨的安装点及其设备的抓取点在面上的位置，以及每个设备安装所用的点对
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	列出机柜导轨的安装点及其设备的固定点在面上的位置，以及每个设备安装所用的点对
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	列出库条目的编号方案：类型、分段和树的层级
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the page types: the built-in ones and those of the project, with their flags	列出页类型：内置的和项目的，以及它们的标志
@@ -746,7 +746,7 @@ Mounting plane: its name or its number in the cabinet (1 is the first)	安装平
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	导轨的安装点：line（任意位置，默认）、start（左端或上端）、center 或 end（右端或下端）
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
-Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	用一对点将设备安装到导轨上：其抓取点位于导轨的安装点上 (list_mounting_points)
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	用一对点将设备安装到导轨上：其固定点位于导轨的安装点上 (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	将标记方案的一列移到另一列之前；导出的标记按此顺序排列
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	移动导线、电缆或管子布线的一个控制点；布线无法经过该点时会报告错误
 Moves a core of a cable before another core; wires keep their cores	将电缆的一根芯线移到另一根芯线之前；导线保留其芯线
@@ -1010,7 +1010,7 @@ Pin designation	引脚标识
 Pin designation to put it before; without it: at the end	要放在其前面的引脚标识；省略：放在末尾
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	将库项固定在项目的修订版本：库同步将其列为已固定，即使来源更新也不会替换或删除，直到取消固定
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	将库项固定到其类型列表中的某个标准，使其键无论前面有什么都从该标准解析
-Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	抓取点在线上的位置，从导轨起点算起，单位 mm；默认为离设备最近的位置
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	固定点在线上的位置，从导轨起点算起，单位 mm；默认为离设备最近的位置
 Placed by hand: X offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 X 偏移（mm）
 Placed by hand: Y offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 Y 偏移（mm）
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	占位符值 KEY=值; KEY2=值（可使用 {OPTION}）
