@@ -297,3 +297,37 @@ fn an_undo_after_reopening_is_refused_over_a_later_write_of_another_client() {
     let notice = crate::engine::writes::notice(&conflicts, e.project());
     assert!(notice.contains("Bob (2026-12-03 00:05 UTC)"), "{notice}");
 }
+
+#[test]
+fn undo_after_a_reopen_reads_the_history_back_to_the_day_with_enough_own_lines() {
+    let fs = MemoryFs::default();
+    let day = 86_400_000;
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), line(2, 14, "c3d4", 1), line(3, 12, "a1b2", day), line(4, 12, "a1b2", 2 * day), line(5, 14, "c3d4", 2 * day + 1)]).unwrap();
+    let days = |want| {
+        let (segments, cut) = recent(&fs, dir(), "12", want);
+        (segments.iter().map(Segment::id).collect::<Vec<_>>(), cut)
+    };
+    // A day is read whole: the other client's lines of the newest day too.
+    assert_eq!(days(1), (vec!["12/2026-12-05-a1b2.jsonl".to_string(), "14/2026-12-05-c3d4.jsonl".to_string()], true));
+    assert_eq!(days(2).0.len(), 3);
+    let (mut all, cut) = days(9);
+    all.sort();
+    assert!(!cut);
+    assert_eq!(all, read(&fs, dir()).iter().map(Segment::id).collect::<Vec<_>>());
+}
+
+#[test]
+fn the_steps_of_a_session_that_runs_now_are_not_undone_by_another() {
+    let fs = crate::fsys::Native;
+    let dir = std::env::temp_dir().join(format!("openecraft-past-{}-live", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    // Two windows of this computer: one runs on, the other ended.
+    keep(&fs, &dir, &[line(1, 12, "a1b2", 0), line(2, 12, "e5f6", 1)]).unwrap();
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    let held = fs.hold(&dir.join(journal::DIR).join(journal::live_name(12, "a1b2"))).unwrap();
+    let clients = |steps: Vec<Past>| steps.into_iter().filter_map(|p| if let Past::Do(t, _) = p { Some(t.client) } else { None }).collect::<Vec<_>>();
+    assert_eq!(clients(past(&fs, &dir, 12, ClientId(0))), [ClientId(12 + ELSEWHERE), ClientId(0)]);
+    drop(held);
+    assert_eq!(clients(past(&fs, &dir, 12, ClientId(0))), [ClientId(0), ClientId(0)], "it ended");
+    _ = std::fs::remove_dir_all(&dir);
+}

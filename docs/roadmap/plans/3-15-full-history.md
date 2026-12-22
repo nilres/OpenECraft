@@ -50,7 +50,8 @@ history queries answer on CLI and MCP, and an export carries no history.
    property since, and a property both sides of a merge changed is not undone across it, in tests.
    Split in two:
    - **3a** (this PR): `journal_history::past` reads the lines of the history in their order, then the lines of the
-     journal it lacks (not those of a program that has the folder open), as steps (`engine::Past`): an undo line
+     journal it lacks (not those of a program that has the folder open), of the newest days only, as steps
+     (`engine::Past`; the lines of a session that runs now are another client's): an undo line
      takes back the newest steps of its client up to its number of ops (steps joined into one), a redo applies them
      again, a line of fields set whole or a replaced project is a barrier. `Engine::resume` rebuilds the undo stack
      of the session's client from them, within the undo limit, and the writes of all clients (`Writers::record_by`,

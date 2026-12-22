@@ -11,7 +11,8 @@ use super::txn::{ClientId, Txn};
 use super::{cap, Engine};
 
 /// Added to the number of another client of the history whose number is the session's own
-/// client id, so that the two stay apart; the notice takes it off again.
+/// client id, and to the session's own number for the lines of a session of it that runs now
+/// (another window), so that they stay apart; the notice takes it off again.
 pub const ELSEWHERE: u64 = 1 << 32;
 
 /// Who made a step of an earlier session and when (UTC, as the journal writes it).

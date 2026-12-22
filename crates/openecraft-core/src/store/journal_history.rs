@@ -408,35 +408,94 @@ pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session:
     Ok(added)
 }
 
+/// How many lines of its own client [`past`] reads back at least: twice the undo steps, for the
+/// undos and redos among them.
+const RECENT_LINES: usize = 2 * crate::history::MAX_STEPS;
+
 /// The steps of the history and the journal of `project_dir` as undo reads them after a reopen
 /// or a takeover ([`crate::engine::Engine::resume`]), oldest first: the lines of the history in
 /// their order ([`ordered`]), then the lines of the journal it lacks, but those of a program that
-/// has the folder open now (they are not in the files). `own` is the client number of the
-/// session, `me` its id in the engine.
-/// shortcut: reads every line, linear in the history; the index of the open cache (3.27) when long histories are seen
+/// has the folder open now (they are not in the files). Only the history of the newest days is
+/// read ([`recent`]): undo reaches no further back. The lines of a session that runs now (another
+/// window of this computer) are another client's: its steps are its own to undo. `own` is the
+/// client number of the session, `me` its id in the engine.
+/// shortcut: reads the lines of the newest days; the index of the open cache (3.27) when long days are seen
 pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> Vec<Past> {
-    let segments = read(fs, project_dir);
+    let own = own.to_string();
+    let (segments, cut) = recent(fs, project_dir, &own, RECENT_LINES);
     let kept = ordered(&segments);
     let seen: HashSet<(&str, &str, u64)> = kept.iter().map(|l| (l.client.as_str(), l.session.as_str(), l.seq)).collect();
+    // A journal line older than the lines read may be one of them left out (a segment the fold kept but did not remove).
+    let floor = if cut { kept.iter().map(|l| l.seq).min().unwrap_or(0) } else { 0 };
     let journal = journal::segments(fs, project_dir).unwrap_or_default();
     let mut waiting: Vec<&Line> = journal
         .segments
         .iter()
         .filter(|s| !journal::is_live(fs, project_dir, &s.name))
         .flat_map(|s| &s.lines)
-        .filter(|l| !seen.contains(&(l.client.as_str(), l.session.as_str(), l.seq)))
+        .filter(|l| l.seq > floor && !seen.contains(&(l.client.as_str(), l.session.as_str(), l.seq)))
         .collect();
     waiting.sort_by_key(|l| l.seq);
-    let own = own.to_string();
-    kept.into_iter().chain(waiting).map(|l| past_of(l, &own, me)).collect()
+    let running = running(fs, project_dir);
+    let live = |l: &Line| running.iter().any(|(client, session)| *client == l.client && *session == l.session);
+    kept.into_iter().chain(waiting).map(|l| past_of(l, &own, live(l), me)).collect()
+}
+
+/// The segments of the history of `project_dir` of the newest days, back to the day by which the
+/// client `own` has `want` lines, and whether older ones were left out. A day is read whole (the
+/// name of a segment starts with it), so every line left out is older than the lines read.
+fn recent(fs: &dyn FileSystem, project_dir: &Path, own: &str, want: usize) -> (Vec<Segment>, bool) {
+    let root = project_dir.join(DIR);
+    let mut files: Vec<(String, String, PathBuf)> = Vec::new();
+    for client in fs.list(&root).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir) {
+        for e in fs.list(&root.join(&client.name)).unwrap_or_default() {
+            if !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == journal::SEGMENT_EXT) {
+                files.push((client.name.clone(), e.name, e.path));
+            }
+        }
+    }
+    // Newest day first.
+    files.sort_by(|a, b| b.1.get(..10).cmp(&a.1.get(..10)).then_with(|| (&a.0, &a.1).cmp(&(&b.0, &b.1))));
+    let mut out = Vec::new();
+    let mut lines = 0;
+    let mut day: Option<&str> = None;
+    for (client, name, path) in &files {
+        if lines >= want && name.get(..10) != day {
+            return (out, true);
+        }
+        day = name.get(..10);
+        let Ok(bytes) = fs.read(path) else { continue };
+        let segment = parse(client, name, &bytes);
+        if *client == own {
+            lines += segment.lines.len();
+        }
+        out.push(segment);
+    }
+    (out, false)
+}
+
+/// The sessions that run now ([`journal::is_live`]): client and session of each lock of the
+/// journal a program holds.
+fn running(fs: &dyn FileSystem, project_dir: &Path) -> Vec<(String, String)> {
+    let suffix = format!(".{}", journal::LIVE_EXT);
+    let entries = fs.list(&project_dir.join(journal::DIR)).unwrap_or_default();
+    entries
+        .into_iter()
+        .filter(|e| !e.stat.is_dir)
+        .filter_map(|e| {
+            let (client, session) = e.name.strip_suffix(suffix.as_str())?.split_once('-')?;
+            fs.is_held(&e.path).then(|| (client.to_string(), session.to_string()))
+        })
+        .collect()
 }
 
 /// A line as a step: an undo or redo by its command, a change of typed ops, or a barrier (fields
-/// set whole, a project replaced: no values to take back).
-fn past_of(line: &Line, own: &str, me: ClientId) -> Past {
+/// set whole, a project replaced: no values to take back). `live`: the line is of a session that
+/// runs now.
+fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
     let by = match line.client.parse::<u64>() {
-        _ if line.client == own => me,
-        Ok(n) if n == me.0 => ClientId(n + ELSEWHERE),
+        _ if line.client == own && !live => me,
+        Ok(n) if n == me.0 || line.client == own => ClientId(n + ELSEWHERE),
         Ok(n) => ClientId(n),
         Err(_) => ClientId(u64::MAX),
     };
