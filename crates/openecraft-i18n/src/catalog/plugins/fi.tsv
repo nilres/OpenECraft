@@ -322,7 +322,6 @@ Connection point designations separated by commas or blanks	Liitäntäpisteiden 
 Connection point designations to show, comma separated	Näytettävät liitäntäpisteiden tunnukset pilkuin erotettuina
 Connection point designations, comma separated, e.g. 13,14	Liitäntäpisteiden merkinnät pilkuin erotettuina, esim. 13,14
 Connection point designations, comma separated, e.g. L,N,PE (default: the next numbers)	Liitäntäpisteiden tunnukset pilkuin erotettuina, esim. L,N,PE (oletus: seuraavat numerot)
-Connection point index {} is out of range	Liitäntäpisteen indeksi {} on sallitun alueen ulkopuolella
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Liitäntäpiste, esim. -K1:13, tai laite, esim. -K1 (kaikki sen liitäntäpisteet)
 Connection point: its designation, or #id for its stable id	Liitäntäpiste: sen tunnus tai #id sen pysyvälle tunnisteelle
 Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards	Liitäntäpisteet muodossa nimi:x,y puolipistein erotettuina, mm vasemmasta yläkulmasta, y alaspäin
@@ -2451,7 +2450,6 @@ Unknown table: {}	Tuntematon taulukko: {}
 Unknown termination: {}	Tuntematon pääte: {}
 Unknown turn: {}	Tuntematon kääntösuunta: {}
 Unknown usage: {}	Tuntematon käyttötapa: {}
-Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown value for per: {} (connection or wire)	Tuntematon per-arvo: {} (connection tai wire)
 Unknown value for reuse: {} (never or fill_gaps)	Tuntematon arvo parametrille reuse: {} (never tai fill_gaps)
 Unknown value {} for {}	Tuntematon arvo {} parametrille {}
