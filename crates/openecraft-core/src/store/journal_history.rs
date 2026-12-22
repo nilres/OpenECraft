@@ -503,6 +503,8 @@ fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
     match line.command.as_str() {
         "undo" => Past::Undo(by, line.ops.len()),
         "redo" => Past::Redo(by, line.ops.len(), who),
+        // A line of a newer format may name devices by id (roadmap 2.2b PR 5), which only the replay names by tag.
+        _ if line.v > crate::engine::journal::VERSION => Past::Barrier,
         command => {
             let ops: Option<Vec<Op>> = line.ops.iter().map(|op| if let LineOp::Typed(t) = op { Some(Op::Typed(t.clone())) } else { None }).collect();
             match ops {

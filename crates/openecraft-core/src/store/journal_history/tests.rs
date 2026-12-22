@@ -275,6 +275,17 @@ fn the_past_of_undo_is_the_history_then_the_journal_it_lacks() {
     assert_eq!(past, [Past::Do(step(me, "P1"), who("", 0)), Past::Do(step(ClientId(14), "P2"), who("Bob", 1)), Past::Do(step(me, "P3"), who("", 2)), Past::Undo(me, 1)]);
 }
 
+/// A step of a line of a newer format (devices named by id) is not put on the undo stack as it
+/// was read: no undo crosses it.
+#[test]
+fn a_step_of_a_newer_line_format_is_a_barrier() {
+    let fs = MemoryFs::default();
+    let newer = Line { v: crate::engine::journal::VERSION + 1, ..line(2, 12, "a1b2", 1) };
+    keep(&fs, dir(), &[line(1, 12, "a1b2", 0), newer]).unwrap();
+    let past = past(&fs, dir(), 12, ClientId(0));
+    assert!(matches!(past.as_slice(), [Past::Do(..), Past::Barrier]), "{past:?}");
+}
+
 #[test]
 fn another_client_with_the_number_of_the_own_id_stays_another() {
     let fs = MemoryFs::default();
