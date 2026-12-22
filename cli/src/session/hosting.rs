@@ -18,6 +18,7 @@ use super::{join_host, step_txn, with_origin, Session};
 use openecraft_core::engine::journal::Line;
 use openecraft_core::engine::{self, replay as replay_line, ClientId, Op, Txn};
 use openecraft_core::fsys::{self, Native};
+use openecraft_core::model::Project;
 use openecraft_core::store::journal::{self, Journal};
 use openecraft_core::store::{fold, layout, local, replay, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_fmt};
