@@ -108,6 +108,23 @@ impl Project {
         self.allocate_tag_reserved(structure, letter, &BTreeSet::new())
     }
 
+    /// Takes back the device tags given since `before` that no object has: a paste may give a tag and then rename the
+    /// device. Their numbers are free again.
+    pub fn drop_unused_tags(&mut self, before: Numbering) {
+        let given = self.numbering.given.split_off(before.given.len().min(self.numbering.given.len()));
+        let used: BTreeSet<&str> = self.tags_in_use().collect();
+        let kept: Vec<Given> = given.iter().filter(|g| g.group != DEVICE || used.contains(g.value.as_str())).cloned().collect();
+        if kept.len() == given.len() {
+            self.numbering.given.extend(kept);
+            return;
+        }
+        self.numbering = before;
+        for g in kept {
+            self.numbering.record(&g.group, &g.scope, &g.value, g.next);
+        }
+        self.numbering.key_by_ids(&self.structures);
+    }
+
     /// Gives the tag [`Project::next_tag_reserved`] previews, marked as given automatically.
     pub fn allocate_tag_reserved(&mut self, structure: &str, letter: &str, reserved: &BTreeSet<String>) -> String {
         let plan = self.tag_plan(PLAIN, None, structure, letter);

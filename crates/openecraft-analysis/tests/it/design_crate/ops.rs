@@ -1844,3 +1844,20 @@ fn copying_a_symbol_twice_gives_two_names() {
     let names: Vec<&str> = prj.symbols.iter().map(|u| u.name.as_str()).collect();
     assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2"]);
 }
+
+/// Regression: a paste into a structure box uses up no number of the page's structure (roadmap 2.31).
+#[test]
+fn a_paste_into_a_structure_box_keeps_the_numbers_of_the_page() {
+    use openecraft_core::model::structure::StructureBox;
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "coil".into(), tag: "-K1".into(), pos: p(20.0, 20.0), ..Default::default() });
+    let mut b = StructureBox { id: 901, a: p(80.0, 80.0), b: p(200.0, 200.0), ..Default::default() };
+    b.structure.location = "CAB2".into();
+    prj.pages[0].structure_boxes.push(b);
+    let clip = copy(&prj.pages[0], &BTreeSet::from([900]));
+    let ids = paste(&mut prj, 0, &clip, p(120.0, 120.0));
+    let tag = prj.pages[0].symbols.iter().find(|s| ids.contains(&s.id)).unwrap().tag.clone();
+    assert!(tag.starts_with("+CAB2-K"), "{tag}");
+    assert_eq!(prj.next_tag("", "K"), "-K2");
+    assert!(prj.numbering.given.iter().all(|g| g.value != "-K2"), "{:?}", prj.numbering.given);
+}
