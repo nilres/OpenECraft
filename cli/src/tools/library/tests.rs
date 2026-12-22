@@ -247,3 +247,49 @@ fn project_history_needs_a_project_folder() {
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
     assert!(run(&mut s, "project_history", json!({})).is_err());
 }
+
+/// The file of the symbol `user:x` in the project folder `dir`.
+fn symbol_file(dir: &std::path::Path) -> std::path::PathBuf {
+    let mut stack = vec![dir.join("library/general/symbol")];
+    while let Some(at) = stack.pop() {
+        for e in std::fs::read_dir(&at).unwrap().flatten() {
+            let path = e.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else if std::fs::read_to_string(&path).unwrap().contains("\"user:x\"") {
+                return path;
+            }
+        }
+    }
+    panic!("no file of user:x");
+}
+
+#[test]
+fn apply_library_files_reads_back_a_file_edited_between_two_calls() {
+    let (mut s, dir) = folder_session("library-files");
+    assert_eq!(run(&mut s, "apply_library_files", json!({})).unwrap(), json!({ "applied": [], "invalid": [] }));
+    let path = symbol_file(&dir);
+    let mut envelope: serde_json::Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    envelope["item"]["name"] = json!("Edited");
+    std::fs::write(&path, serde_json::to_vec_pretty(&envelope).unwrap()).unwrap();
+    let bad = dir.join("library/general/symbol/broken.json");
+    std::fs::write(&bad, b"{ not json").unwrap();
+    let answer = run(&mut s, "apply_library_files", json!({})).unwrap();
+    assert_eq!(answer["applied"], json!(["symbol:user:x"]), "{answer}");
+    assert_eq!(answer["invalid"].as_array().map(Vec::len), Some(1), "{answer}");
+    assert!(answer["invalid"][0].as_str().unwrap().contains("broken.json"), "{answer}");
+    assert_eq!(s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().name, "Edited");
+    s.commit();
+    assert_eq!(std::fs::read(&bad).unwrap(), b"{ not json", "an invalid file stays as it is");
+    let again = run(&mut s, "apply_library_files", json!({})).unwrap();
+    assert_eq!(again["applied"], json!([]), "applied once: {again}");
+    run(&mut s, "undo", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().name, "X");
+}
+
+#[test]
+fn apply_library_files_needs_a_project_folder() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    assert!(run(&mut s, "apply_library_files", json!({})).is_err());
+}
