@@ -3,13 +3,15 @@
 //! and the fan, heat exchanger (sealed enclosures) or cooling unit needed to keep the
 //! inside temperature, with the air flow corrected for the altitude; the heater keeps
 //! the lowest inside temperature and the dew point of the ambient air. Power losses
-//! come from the tech data of the parts (`Power loss: 7.5 W`). An open mounting
+//! come from the property `device.power_loss`: set at the device, otherwise the sum of
+//! its parts (mounting data or tech data `Power loss: 7.5 W`). An open mounting
 //! assembly has no walls and no inside air: its devices give off their heat to the
 //! room air, so it needs neither cooling nor heating.
 
 use openecraft_i18n::tr_fmt;
 use crate::model::Project;
 use crate::panel::{Enclosure, ItemKind};
+use crate::properties::{self, Object, Origin};
 pub mod rise;
 pub use crate::model::climate::{Climate, Installation, Material};
 
@@ -66,22 +68,27 @@ pub struct ClimateResult {
     pub open: bool,
 }
 
-/// Power loss of a part from its tech data (`Power loss: 7.5 W`).
-pub fn power_loss(part: &crate::parts::Part) -> Option<f32> {
-    let v = part.data_value("Power loss")?;
-    let num: String = v.chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
-    num.replace(',', ".").parse().ok()
+/// Power loss of a device (W) and whether it was set for the device instead of coming
+/// from its parts; `None` without data.
+pub fn device_loss(prj: &Project, tag: &str) -> Option<(f32, bool)> {
+    let (value, origin) = properties::get_origin(prj, &Object::Device(tag.into()), "device.power_loss");
+    let loss = value.parse::<f32>().ok().filter(|l| l.is_finite())?;
+    Some((loss.max(0.0), origin != Origin::Part))
 }
 
 /// Power loss of the devices placed in an enclosure and the devices that have parts
-/// without power loss data.
+/// without power loss data. A device placed several times counts once.
 pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
     let mut loss = 0.0;
     let mut without = Vec::new();
-    for it in e.items.iter().filter(|i| i.kind == ItemKind::Device) {
-        match crate::panel::thermal::device_loss(prj, &it.tag) {
-            Some(l) => loss += l,
-            None if prj.devices.get(&it.tag).is_some_and(|d| !d.parts.is_empty()) && !without.contains(&it.tag) => without.push(it.tag.clone()),
+    let mut seen = std::collections::BTreeSet::new();
+    for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
+        if !seen.insert(it.tag.as_str()) {
+            continue;
+        }
+        match device_loss(prj, &it.tag) {
+            Some((l, _)) => loss += l,
+            None if prj.devices.get(&it.tag).is_some_and(|d| !d.parts.is_empty()) => without.push(it.tag.clone()),
             None => {}
         }
     }

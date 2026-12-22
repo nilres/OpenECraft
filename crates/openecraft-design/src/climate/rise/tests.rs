@@ -212,3 +212,38 @@ fn too_much_loss_makes_devices_too_warm() {
 fn check_issues(prj: &Project) -> Vec<String> {
     problems(prj).iter().map(|i| i.message()).collect()
 }
+
+/// The power loss set at a device replaces the one of its parts everywhere (#1473).
+#[test]
+fn power_loss_set_at_a_device() {
+    use crate::properties::{get_origin, set, Object, Origin};
+    let mut prj = board("");
+    let t1 = Object::Device("-T1".into());
+    assert_eq!(get_origin(&prj, &t1, "device.power_loss"), ("8".to_string(), Origin::Part));
+    set(&mut prj, &t1, "device.power_loss", "100 W").unwrap();
+    // Half load at the switch: 6 W, taken as they are instead of at 80 % of the rated current.
+    set(&mut prj, &Object::Device("-Q1".into()), "device.power_loss", "6").unwrap();
+    let e = &prj.layout.enclosures[0];
+    let v = verify(&prj, e);
+    assert!(close(v.rated_loss, 115.0, 1e-4) && close(v.loss, 106.0 + 0.64 * 9.0, 1e-4), "{v:?}");
+    assert_eq!(v.current, Some(63.0));
+    assert!(close(crate::climate::calculate(&prj, e).loss, 115.0, 1e-4));
+    let map = crate::panel::thermal::heat_map(&prj, e);
+    assert!(map.sources.iter().any(|s| close(s.loss, 100.0, 1e-4)));
+    // A device whose part has no power loss is no longer listed.
+    prj.parts.iter_mut().find(|p| p.number == "PS").unwrap().tech_data.clear();
+    assert!(verify(&prj, &prj.layout.enclosures[0]).without_data.is_empty());
+    set(&mut prj, &t1, "device.power_loss", "").unwrap();
+    assert_eq!(verify(&prj, &prj.layout.enclosures[0]).without_data, ["-T1"]);
+}
+
+/// A strip and some of its terminals placed separately give off the heat of the strip once.
+#[test]
+fn device_placed_twice_counts_once() {
+    let mut prj = board("");
+    prj.layout.enclosures[0].items.push(device(9, "-T1", "PS", 650.0));
+    let e = &prj.layout.enclosures[0];
+    assert!(close(crate::climate::calculate(&prj, e).loss, 29.0, 1e-4));
+    let sum: f32 = crate::panel::thermal::heat_map(&prj, e).sources.iter().map(|s| s.loss).sum();
+    assert!(close(sum, 29.0, 1e-3), "{sum}");
+}

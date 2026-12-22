@@ -194,23 +194,26 @@ fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<St
             continue;
         }
         let Some(dev) = prj.devices.get(&it.tag) else { continue };
-        let mut any = false;
-        for r in &dev.parts {
-            let Some(part) = part_by_number(prj, &r.number) else { continue };
-            let Some(l) = super::power_loss(&part) else { continue };
-            let l = l * r.quantity() as f32;
-            any = true;
-            rated += l;
-            match rated_current(&part) {
-                Some(i) => {
-                    loaded += l * LOAD * LOAD;
-                    current = Some(current.map_or(i, |c| c.max(i)));
-                }
-                None => loaded += l,
-            }
+        let parts: Vec<_> = dev.parts.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
+        // Every device counts with its rated current, also one without power loss data.
+        for i in parts.iter().filter_map(|(p, _)| rated_current(p)) {
+            current = Some(current.map_or(i, |c| c.max(i)));
         }
-        if !any && !dev.parts.is_empty() {
-            without.push(it.tag.clone());
+        match super::device_loss(prj, &it.tag) {
+            // Set for the device: the loss at its real load, not reduced any further.
+            Some((l, true)) => {
+                rated += l;
+                loaded += l;
+            }
+            Some(_) => {
+                for (part, n) in &parts {
+                    let l = part.power_loss().unwrap_or(0.0) * n;
+                    rated += l;
+                    loaded += if rated_current(part).is_some() { l * LOAD * LOAD } else { l };
+                }
+            }
+            None if !dev.parts.is_empty() => without.push(it.tag.clone()),
+            None => {}
         }
     }
     (rated, loaded, current, without)

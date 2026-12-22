@@ -2398,6 +2398,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.part_count" => dev.map(|d| d.parts.iter().map(|r| r.count).sum::<u32>().to_string()).unwrap_or_else(|| "0".into()),
                 "device.price" => num(parts.iter().map(|(p, n)| p.total_price(*n as f32) as f64).sum()),
                 "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum()),
+                "device.parts_power_loss" => dev.and_then(|d| d.parts.iter().filter_map(|r| Some((project_part(prj, &r.number)?.power_loss()? * r.quantity() as f32) as f64)).reduce(|a, b| a + b)).map(num).unwrap_or_default(),
                 _ => return None,
             })
         }
