@@ -2207,6 +2207,8 @@ impl eframe::App for App {
         self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
         self.connections_pane.update(&mut self.session, &self.plugins);
         self.cables_pane.update(&mut self.session, &self.plugins);
+        self.check_ui.update(&mut self.session, &self.plugins);
+        self.review_ui.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);

@@ -323,7 +323,7 @@ fn the_skill_names_only_commands_that_exist() {
 #[test]
 fn the_skill_has_the_schema_of_every_kind_of_file() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../skill/schemas");
-    let generated = super::files::schemas().unwrap();
+    let generated = super::files::schemas(&openecraft_core::model::Project::default()).unwrap();
     let mut committed: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
     committed.sort();
     let mut named: Vec<String> = generated.keys().map(|kind| format!("{kind}.schema.json")).collect();

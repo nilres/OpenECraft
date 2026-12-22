@@ -99,6 +99,7 @@ Changing the data or the results afterwards takes the signature away.	Tietojen t
 Channel	Kanava
 Characteristic	Ominaiskäyrä
 Charging points	Latauspisteet
+Check	Tarkistus
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
@@ -436,6 +437,8 @@ Material owner device tag	Materiaalin omistavan laitteen tunnus
 Measured at the origin	Mitattu liittymiskohdassa
 Median {} %	Mediaani {} %
 Medium	Väliaine
+Message	Viesti
+Messages	Viestit
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
 Method	Menetelmä
 Metre	Metri
@@ -570,6 +573,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Alastulo
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä (sivu, sarake, ylhäältä alas)
 OK	OK
+Object	Objekti
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin

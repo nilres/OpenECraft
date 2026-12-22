@@ -428,7 +428,6 @@ Changes the page order; the name stays	Змінює порядок сторін�
 Changes the tag of all functions of this device	Змінює позначення всіх функцій цього пристрою
 Chat with an AI model of your choice that reads the project and changes it with your approval	Чат з обраною вами ШІ-моделлю, яка читає проєкт і змінює його з вашої згоди
 Chats	Чати
-Check	Перевірка
 Check ({} errors)	Перевірка (помилок: {})
 Check again	Перевірити знову
 Check all	Позначити все
@@ -1590,8 +1589,6 @@ Measures against common cause failure (at least 65 points)	Заходи прот
 Median illuminance outside	Медіана зовнішньої освітленості
 Merge a symbol library file	Об’єднати файл бібліотеки символів
 Merged with the parts already known: {}	Об'єднано з уже відомими виробами: {}
-Message	Повідомлення
-Messages	Повідомлення
 Messages ({})	Повідомлення ({})
 Messages of this session	Повідомлення цього сеансу
 Middle	Посередині
@@ -1865,7 +1862,6 @@ Number within the section if the target is in the same section	Номер у р�
 Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
 Numeric	Числовий
-Object	Об’єкт
 Observer	Спостерігач
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Від зовнішнього діаметра; труби згинаються відводами у півтора діаметра

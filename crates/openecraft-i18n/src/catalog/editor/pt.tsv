@@ -428,7 +428,6 @@ Changes the page order; the name stays	Muda a ordem das páginas; o nome permane
 Changes the tag of all functions of this device	Altera o identificador de todas as funções deste dispositivo
 Chat with an AI model of your choice that reads the project and changes it with your approval	Converse com um modelo de IA de sua escolha que lê o projeto e o altera com sua aprovação
 Chats	Chats
-Check	Verificação
 Check ({} errors)	Verificação ({} erros)
 Check again	Verificar novamente
 Check all	Marcar todos
@@ -1591,8 +1590,6 @@ Measures against common cause failure (at least 65 points)	Medidas contra falhas
 Median illuminance outside	Iluminância externa mediana
 Merge a symbol library file	Mesclar um arquivo de biblioteca de símbolos
 Merged with the parts already known: {}	Mesclados com as peças já conhecidas: {}
-Message	Mensagem
-Messages	Mensagens
 Messages ({})	Mensagens ({})
 Messages of this session	Mensagens desta sessão
 Middle	Centro
@@ -1866,7 +1863,6 @@ Number within the section if the target is in the same section	Número na seçã
 Numbering	Numeração
 Numbers removed from {} wires	Números removidos de {} fios
 Numeric	Numérico
-Object	Objeto
 Observer	Observador
 Of the outer diameter, as laid fixed	Do diâmetro exterior, em instalação fixa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Do diâmetro exterior; os tubos rígidos são curvados com curvas de um diâmetro e meio

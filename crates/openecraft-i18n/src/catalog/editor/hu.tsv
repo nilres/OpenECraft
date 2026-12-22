@@ -429,7 +429,6 @@ Changes the page order; the name stays	Megváltoztatja az oldalak sorrendjét; a
 Changes the tag of all functions of this device	Módosítja a készülék összes funkciójának azonosítóját
 Chat with an AI model of your choice that reads the project and changes it with your approval	Csevegés egy választott MI-modellel, amely olvassa a projektet, és az Ön jóváhagyásával módosítja
 Chats	Csevegések
-Check	Ellenőrzés
 Check ({} errors)	Ellenőrzés ({} hiba)
 Check again	Újraellenőrzés
 Check all	Összes bejelölése
@@ -1594,8 +1593,6 @@ Measures against common cause failure (at least 65 points)	Közös okú meghibá
 Median illuminance outside	A kinti megvilágítás mediánja
 Merge a symbol library file	Szimbólumkönyvtár-fájl egyesítése
 Merged with the parts already known: {}	Egyesítve a már ismert cikkekkel: {}
-Message	Üzenet
-Messages	Üzenetek
 Messages ({})	Üzenetek ({})
 Messages of this session	A munkamenet üzenetei
 Middle	Középen
@@ -1871,7 +1868,6 @@ Number within the section if the target is in the same section	Szakaszon belüli
 Numbering	Számozás
 Numbers removed from {} wires	Számok eltávolítva {} vezetékről
 Numeric	Szám
-Object	Objektum
 Observer	Megfigyelő
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják

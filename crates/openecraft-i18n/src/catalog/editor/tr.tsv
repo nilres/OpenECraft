@@ -433,7 +433,6 @@ Changes the page order; the name stays	Sayfa sırasını değiştirir; ad aynı 
 Changes the tag of all functions of this device	Bu cihazın tüm fonksiyonlarının etiketini değiştirir
 Chat with an AI model of your choice that reads the project and changes it with your approval	Projeyi okuyan ve onayınızla değiştiren, seçtiğiniz bir yapay zeka modeliyle sohbet edin
 Chats	Sohbetler
-Check	Kontrol
 Check ({} errors)	Kontrol ({} hata)
 Check again	Yeniden kontrol et
 Check all	Tümünü işaretle
@@ -1600,8 +1599,6 @@ Measures against common cause failure (at least 65 points)	Ortak nedenli arızal
 Median illuminance outside	Dış aydınlık şiddetinin medyanı
 Merge a symbol library file	Bir sembol kütüphanesi dosyasını birleştir
 Merged with the parts already known: {}	Zaten bilinen parçalarla birleştirildi: {}
-Message	Mesaj
-Messages	Mesajlar
 Messages ({})	Mesajlar ({})
 Messages of this session	Bu oturumun mesajları
 Middle	Orta
@@ -1876,7 +1873,6 @@ Number within the section if the target is in the same section	Hedef aynı böl�
 Numbering	Numaralandırma
 Numbers removed from {} wires	{} telden numaralar kaldırıldı
 Numeric	Sayısal
-Object	Nesne
 Observer	Gözlemci
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
