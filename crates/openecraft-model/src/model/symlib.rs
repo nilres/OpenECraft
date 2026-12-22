@@ -81,10 +81,14 @@ impl SymbolList {
 }
 
 impl UserSymbol {
-    /// Becomes `new`, its definition read again, and keeps its place in the library it stays in.
+    /// Becomes `new`, its definition read again, and keeps its place in the library it stays in
+    /// and the item number the project gave it when `new` brings none (roadmap 3.7).
     pub fn replace_with(&mut self, mut new: UserSymbol) {
         if new.library == self.library {
             new.sort_key = std::mem::take(&mut self.sort_key);
+        }
+        if new.number.is_empty() {
+            new.number = std::mem::take(&mut self.number);
         }
         *self = new;
     }
