@@ -703,7 +703,8 @@ fn base_modules_respect_their_rules() {
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
-    ("exporters", &["analysis", "charset", "crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_image", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
+    ("page_image", &["analysis", "model", "plotstyle", "projects", "structure", "svg", "zip"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
 

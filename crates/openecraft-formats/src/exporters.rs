@@ -2,13 +2,14 @@
 //! and the harnesses in 3D, SolidCraft among them) as registry entries ([`Exporter`]). [`builtin`] is the whole list of
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
-use openecraft_core::exporters::{marked, output, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
+use crate::page_image::{self, DEFAULT_WIDTH, WIDTHS};
+use openecraft_core::exporters::{marked, output, page_index, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
 use openecraft_core::charset::{Changed, Charset};
 use openecraft_core::ext::{Export, Exported, Exporter, Registry};
 use openecraft_core::params::{optional, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
 use openecraft_harness_formats::wire_machines;
-use openecraft_i18n::tr_const;
+use openecraft_i18n::{tr, tr_const};
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
@@ -18,6 +19,7 @@ const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
+const WIDTH: Param = optional("width", Kind::Int, tr_const!("Width of the picture in pixels, 100 to 10000 (default: 2000)")).range(*WIDTHS.start(), *WIDTHS.end());
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
 
@@ -52,6 +54,10 @@ fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
     a.str("file").filter(|f| !f.trim().is_empty()).unwrap_or(default)
 }
 
+fn width(a: &Args) -> i64 {
+    a.int("width").unwrap_or(DEFAULT_WIDTH)
+}
+
 /// The entries of this crate with the entry of the core list each follows.
 const PLACES: &[(&str, &str)] = &[
     ("aml", "plc_plcnext"),
@@ -62,6 +68,8 @@ const PLACES: &[(&str, &str)] = &[
     ("wire_komax", "harness_processing"),
     ("wire_schleuniger", "wire_komax"),
     ("wire_rittal", "wire_schleuniger"),
+    ("png", "svg"),
+    ("png_zip", "png"),
     ("pdf", "html"),
     ("dxf", "pdf"),
     ("dwg", "dxf"),
@@ -105,6 +113,14 @@ fn entries() -> Vec<Exporter> {
     .accepts(wire_machines::schleuniger_charset())
     .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
     .accepts(wire_machines::rittal_charset())
+    .exporter_with("png", tr_const!("PNG picture (one page)"), "png", true, vec![PAGE, WIDTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let page = page_index(prj, a)?.ok_or_else(|| tr("This format needs a page").to_string())?;
+        marked(prj, an, a, |prj, an| page_image::png(prj, an, page, width(a), output(a)?).map(Export::Binary))
+    })
+    .exporter_with("png_zip", tr_const!("Pages as PNG pictures (ZIP)"), "zip", true, vec![PAGES, WIDTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| page_image::png_zip(prj, an, &pages, width(a), output(a)?).map(Export::Binary))
+    })
     .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
         let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;

@@ -645,7 +645,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Marcas de revisión por exportación**: `export --format pdf --options "since=A"`
   marca los cambios desde la revisión A solo en este archivo, `style=Red` los dibuja con
   ese estilo de revisión del proyecto; un valor vacío (`since=`, `style=`) toma la última
-  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, HTML, DXF y DWG
+  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, PNG, HTML, DXF y DWG
   admiten ambos; sin ellos, una exportación sigue la elección del proyecto
   (`set_revision_marking`), que queda como está
   ([revisiones](features/revisions-and-review.md)).

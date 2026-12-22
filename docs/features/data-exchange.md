@@ -15,7 +15,8 @@ style `OEC` in Arial) per page or all pages side by side, or as sheets (export o
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
 paper size, in a DXF or DWG of AutoCAD 2004; every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option
-*Explode*, `explode`: single lines and texts instead), SVG per page, printable HTML, production wire list (CSV with wire numbers,
+*Explode*, `explode`: single lines and texts instead), SVG per page, pages as **PNG** pictures (`png` one page, `png_zip` a file per page named after it; 100 to 10000
+pixels wide, in colour, grey or black and white), printable HTML, production wire list (CSV with wire numbers,
 ends, colour, cross-section, routed length, stripping length and termination of
 both ends (ferrule per DIN 46228-4, twin ferrule, ring, fork, pin, flat plug or
 receptacle terminal) with their parts, a twin ferrule named with the other wire and

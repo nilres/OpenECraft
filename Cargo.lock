@@ -4221,12 +4221,14 @@ version = "0.1.7"
 name = "openecraft-formats"
 version = "0.1.7"
 dependencies = [
+ "epaint_default_fonts",
  "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
  "openecraft-dwg",
  "openecraft-epj",
  "openecraft-epr",
+ "openecraft-fonts",
  "openecraft-freecad",
  "openecraft-harness-formats",
  "openecraft-i18n",
@@ -4234,6 +4236,8 @@ dependencies = [
  "openecraft-kicad",
  "openecraft-pdf",
  "openecraft-xt",
+ "png 0.18.1",
+ "resvg",
  "serde_json",
 ]
 
