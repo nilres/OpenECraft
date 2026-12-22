@@ -2195,6 +2195,9 @@ pub struct PlacedProp {
     /// Docking, centring, base point, column and row.
     #[serde(skip_serializing_if = "is_zero")]
     pub position: PropPosition,
+    /// Changed at the symbol: placing its scheme again keeps this text ("user defined").
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub local: bool,
 }
 
 impl Default for PlacedProp {
@@ -2212,6 +2215,7 @@ impl Default for PlacedProp {
             fit: Default::default(),
             value: Default::default(),
             position: Default::default(),
+            local: false,
         }
     }
 }

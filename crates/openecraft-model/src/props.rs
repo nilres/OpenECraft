@@ -227,7 +227,7 @@ fn moved_by(pp: &PlacedProp, reference: P) -> P {
 /// A scheme from the properties placed at a symbol.
 pub fn capture(symbols: &Symbols, s: &SymbolInst, name: &str) -> Scheme {
     let r = reference(symbols, s);
-    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), ..pp.clone() }).collect();
+    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), local: false, ..pp.clone() }).collect();
     Scheme { name: name.trim().into(), entries, pin_labels: s.pin_text.clone(), contact_image: s.contact_text.clone(), ..Default::default() }
 }
 
@@ -235,10 +235,47 @@ pub fn capture(symbols: &Symbols, s: &SymbolInst, name: &str) -> Scheme {
 /// symbol refers to it by its ID `id` ([`scheme_id`]).
 pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &str) {
     let r = reference(symbols, s);
-    s.props = scheme.entries.iter().map(|e| PlacedProp { offset: e.offset + moved_by(e, r), ..e.clone() }).collect();
+    s.props = scheme.entries.iter().map(|e| placed(e, r)).collect();
     s.pin_text = scheme.pin_labels.clone();
     s.contact_text = scheme.contact_image.clone();
     s.scheme = id.into();
+}
+
+/// The entry `e` of a scheme placed at a symbol with the reference point `r`.
+fn placed(e: &PlacedProp, r: P) -> PlacedProp {
+    PlacedProp { offset: e.offset + moved_by(e, r), local: false, ..e.clone() }
+}
+
+/// Places a scheme again at a symbol that uses it ([`apply_scheme`]), keeping the texts changed
+/// at the symbol (`local`): they take the place of the scheme's entries of their key.
+pub fn place_again(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &str) {
+    let local: Vec<PlacedProp> = s.props.iter().filter(|pp| pp.local).cloned().collect();
+    apply_scheme(symbols, s, scheme, id);
+    let mut props: Vec<PlacedProp> = Vec::new();
+    for pp in std::mem::take(&mut s.props) {
+        if !local.iter().any(|l| l.key == pp.key) {
+            props.push(pp);
+        } else if !props.iter().any(|q| q.key == pp.key) {
+            props.extend(local.iter().filter(|l| l.key == pp.key).cloned());
+        }
+    }
+    let added: Vec<PlacedProp> = local.into_iter().filter(|l| !props.iter().any(|q| q.key == l.key)).collect();
+    props.extend(added);
+    s.props = props;
+}
+
+/// Takes the scheme's entries of `key` again at a symbol in place of its texts of that key,
+/// marks and all. False where the scheme does not place `key`.
+pub fn reset_property(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, key: &str) -> bool {
+    let r = reference(symbols, s);
+    let from: Vec<PlacedProp> = scheme.entries.iter().filter(|e| e.key == key).map(|e| placed(e, r)).collect();
+    if from.is_empty() {
+        return false;
+    }
+    let at = s.props.iter().position(|pp| pp.key == key).unwrap_or(s.props.len());
+    s.props.retain(|pp| pp.key != key);
+    s.props.splice(at..at, from);
+    true
 }
 
 /// Makes a scheme the default of a symbol variant (empty `scheme_name`: none).
@@ -421,7 +458,7 @@ pub fn remove_scheme(prj: &mut Project, name: &str) {
 }
 
 /// Places the scheme `r` (ID or name) again at all symbols of editable pages that use
-/// it. Returns the number of symbols updated.
+/// it, keeping their texts changed at the symbol ([`place_again`]). Returns the number of symbols updated.
 pub fn reapply(prj: &mut Project, r: &str) -> usize {
     let symbols = prj.symbol_table();
     let Some(scheme) = scheme(prj, r).cloned() else { return 0 };
@@ -429,7 +466,7 @@ pub fn reapply(prj: &mut Project, r: &str) -> usize {
     let mut n = 0;
     for pg in prj.pages.iter_mut().filter(|pg| pg.is_editable()) {
         for s in pg.symbols.iter_mut().filter(|s| refers(&s.scheme, &scheme, &id)) {
-            apply_scheme(&symbols, s, &scheme, &id);
+            place_again(&symbols, s, &scheme, &id);
             n += 1;
         }
     }

@@ -363,7 +363,11 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
         .iter()
         .map(|s| {
             let mut v = symbol_json(prj, &symbols, s);
-            v["placed_properties"] = s.props.iter().map(|pp| json!({ "key": pp.key, "dx": pp.offset.x, "dy": pp.offset.y, "size": pp.size, "hidden": pp.text.hidden, "dock_to": pp.position.dock.as_ref().map(|d| d.to.as_str()) })).collect();
+            v["placed_properties"] = s.props.iter().map(|pp| json!({ "key": pp.key, "dx": pp.offset.x, "dy": pp.offset.y, "size": pp.size, "hidden": pp.text.hidden, "dock_to": pp.position.dock.as_ref().map(|d| d.to.as_str()), "user_defined": pp.local })).collect();
+            if let Some(sc) = openecraft_core::props::scheme(prj, &s.scheme) {
+                v["scheme"] = sc.name.clone().into();
+                v["user_defined"] = s.props.iter().any(|pp| pp.local).into();
+            }
             v
         })
         .collect();

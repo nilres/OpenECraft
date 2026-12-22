@@ -341,6 +341,47 @@ fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
 }
 
 #[test]
+fn a_text_changed_at_a_symbol_survives_placing_its_scheme_again_until_it_is_reset() {
+    let (mut s, id) = motor_session();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
+    run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
+    let m2 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    let props = |s: &mut Session, sid: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == sid).unwrap().props.clone();
+    assert!(props(&mut s, m2).iter().all(|pp| !pp.local));
+
+    // Moved at one symbol: marked, and kept when the scheme is edited and placed again.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.rated_power", "dx": 30, "dy": 5 })).unwrap();
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    let moved = props(&mut s, m2)[0].clone();
+    assert!(moved.local && moved.offset == openecraft_core::geom::p(30.0, 5.0));
+    let r = run(&mut s, "edit_property_schemes", json!({ "schemes": "Plate", "settings": { "bold": true } })).unwrap();
+    assert_eq!(r["symbols"], 2);
+    let after = props(&mut s, m2);
+    assert_eq!(after.iter().map(|pp| pp.key.as_str()).collect::<Vec<_>>(), ["device.rated_power", "device.speed", "device.supplementary[3]"]);
+    assert_eq!(after[0], moved);
+    assert!(after[1].text.bold && !after[1].local && after[2].local);
+
+    // "User defined" in the page's symbols, for the symbol and its text.
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    let row = |sid: u64| page["symbols"].as_array().unwrap().iter().find(|x| x["id"] == sid).unwrap().clone();
+    assert_eq!((row(m2)["scheme"].clone(), row(m2)["user_defined"].clone(), row(m2)["placed_properties"][0]["user_defined"].clone()), (json!("Plate"), json!(true), json!(true)));
+    assert_eq!(row(id)["user_defined"], false);
+
+    // Reset: the scheme's text again; a text the scheme does not place goes.
+    let r = run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.rated_power" })).unwrap();
+    assert_eq!((r["scheme"].clone(), r["user_defined"].clone()), (json!("Plate"), json!(true)));
+    run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).unwrap();
+    assert_eq!(props(&mut s, m2), props(&mut s, id));
+    assert!(run(&mut s, "reset_placed_property", json!({ "id": m2, "key": "device.supplementary[3]" })).is_err());
+    // Placing the scheme at chosen symbols replaces their changes.
+    run(&mut s, "place_property", json!({ "id": m2, "key": "device.speed", "dx": 40 })).unwrap();
+    run(&mut s, "apply_property_scheme", json!({ "name": "Plate", "ids": [m2] })).unwrap();
+    assert_eq!(props(&mut s, m2), props(&mut s, id));
+}
+
+#[test]
 fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     let (mut s, id) = motor_session();
     run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
@@ -637,7 +678,9 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("save_property_scheme", json!({ "name": "Plate", "id": id }));
     let m2 = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 }))["id"].clone();
     c.step("apply_property_scheme", json!({ "name": "Plate", "ids": [m2] }));
+    c.step("place_property", json!({ "id": m2, "key": "device.rated_power", "dx": 30 }));
     c.step("edit_property_schemes", json!({ "schemes": "Plate", "settings": { "italic": true } }));
+    c.step("reset_placed_property", json!({ "id": m2, "key": "device.rated_power" }));
     c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
     c.step("rename_property_scheme", json!({ "name": "Plate", "new_name": "Motor plate" }));
     c.covers(CTX_COMMANDS);

@@ -1,0 +1,1 @@
+- **Texts changed at a symbol stay:** a property text changed at a symbol that uses a placement scheme (with `place_property`, or moved in the editor) is marked as user defined, and editing the scheme and placing it again keeps it. The new command `reset_placed_property` takes the scheme's text again. `get_page` shows which symbols and texts are user defined.

@@ -3287,7 +3287,11 @@ impl Editor {
             PropHandle::Symbol(id, part) => {
                 if let Some(s) = page.symbols.iter_mut().find(|s| s.id == id) {
                     match part {
-                        Handle::Prop(i) => s.props[i].offset = to,
+                        Handle::Prop(i) => {
+                            s.props[i].offset = to;
+                            // Moved at a symbol of a scheme: placing the scheme again keeps it.
+                            s.props[i].local |= !s.scheme.is_empty();
+                        }
                         Handle::Tag => s.tag_offset = Some(to),
                         Handle::ContactImage => s.contact_image_offset = Some(to),
                         Handle::Pin(i) => {

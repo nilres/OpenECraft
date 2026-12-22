@@ -303,6 +303,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
         run: |c, a| on_symbol_page(c, a, remove_placed_property),
     },
+    CtxSpec {
+        name: "reset_placed_property",
+        help: tr_const!("Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
+        run: |c, a| on_symbol_page(c, a, reset_placed_property),
+    },
 ];
 
 const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
@@ -992,6 +998,8 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     placement::apply(&mut pp, a)?;
+    // Changed at a symbol of a scheme: placing the scheme again keeps it.
+    pp.local = !sym.scheme.is_empty();
     if let Some(d) = &pp.position.dock {
         if d.to == pp.key || !sym.props.iter().any(|q| q.key == d.to) {
             return Err(tr_fmt!("Property {} is not placed at symbol {}", d.to, id));
@@ -1031,6 +1039,21 @@ fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let before = sym.props.len();
     sym.props.retain(|pp| pp.key != key);
     Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
+}
+
+fn reset_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
+    let id = symbol_id(a)?;
+    let key = a.req("key").trim();
+    let (pi, si) = editable_symbol(prj, id)?;
+    let sym = &prj.pages[pi].symbols[si];
+    let scheme = props::scheme(prj, &sym.scheme).cloned().ok_or_else(|| tr_fmt!("Symbol {} uses no placement scheme", id))?;
+    if !scheme.entries.iter().any(|e| e.key == key) {
+        return remove_placed_property(prj, a);
+    }
+    let sym = &mut prj.pages[pi].symbols[si];
+    props::reset_property(&symbols, sym, &scheme, key);
+    Ok(json!({ "id": id, "key": key, "scheme": scheme.name, "placed": sym.props.len(), "user_defined": sym.props.iter().any(|pp| pp.local) }))
 }
 
 /// The page and the index of the symbol `id`, refused where it is missing or its page cannot change.
