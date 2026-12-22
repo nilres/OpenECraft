@@ -2067,6 +2067,21 @@ impl App {
     }
 }
 
+impl App {
+    /// The rights on the project in `session` (roadmap 4.11) given to the commands and the direct edits alike: the
+    /// project server limits the main project only.
+    pub(crate) fn follow_rights(&mut self) {
+        let rights = if self.current == crate::projects::MAIN { self.remote.project_rights() } else { Default::default() };
+        if *self.plugins.rights() != rights {
+            self.plugins.set_rights(rights.clone());
+        }
+        // A project opened in between has a session of its own.
+        if self.session.rights != rights {
+            self.session.rights = rights;
+        }
+    }
+}
+
 impl eframe::App for App {
     /// Tab picks the next routing of the connection symbol tool while no widget has
     /// the keyboard focus, instead of moving the focus to the first widget.
@@ -2090,6 +2105,7 @@ impl eframe::App for App {
             self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
+        self.follow_rights();
         self.end_symbol_trial();
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();

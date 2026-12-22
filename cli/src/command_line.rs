@@ -67,6 +67,11 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
         return Ok(version());
     }
     session.set_author(inv.options.author.clone());
+    if let Some(role) = &inv.options.role {
+        let role = openecraft_core::collab::ProjectRole::ALL.into_iter().find(|r| r.name().eq_ignore_ascii_case(role.trim())).ok_or_else(|| tr_fmt!("Unknown role: {}", role))?;
+        session.set_role(role);
+    }
+    session.project_server = crate::project_server::ProjectServer::from_settings(&inv.options, |k| std::env::var(k).ok());
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
@@ -107,7 +112,11 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
             let params = tools::from_cli(tool.clone(), json.as_deref(), &inv.params)?;
             if tool.needs_project() {
                 let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
-                session.open_as(path, if inv.options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+                if inv.options.project_server.is_some() {
+                    session.open_shared(path)?;
+                } else {
+                    session.open_as(path, if inv.options.upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+                }
             }
             // A folder changed since this app wrote it (a merge, a pull): the files and
             // the data check as read, before the command writes the folder.

@@ -601,7 +601,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   catálogos incluidos. Son errores los archivos que no contienen ningún artículo (`read`),
   nombrados o escritos de otra forma que como los escribe un proyecto (`file_name`,
   `canonical`), una imagen o un modelo 3D dentro del archivo de artículo en lugar de al
-  lado (`beside`), un archivo de artículo en el lugar de un modelo 3D (`clash`), los
+  lado (`beside`), un archivo de artículo en el lugar de un modelo 3D (`clash`), una entrada de variante que no se puede leer o una ID repetida (`variant`), los
   archivos que no pertenecen a ningún artículo (`stray`), los artículos que el servidor de
   artículos rechazaría (`part`) y los números de artículo dados dos veces o con otras
   mayúsculas (`duplicate`, `number_case`); falla si hay alguno, con los hallazgos en JSON

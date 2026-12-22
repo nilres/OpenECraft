@@ -43,8 +43,17 @@ impl App {
         Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
     }
 
+    /// The right the user lacks for a command on the open project (roadmap 4.11), as text.
+    pub(super) fn cmd_refusal(&self, cmd: Cmd) -> Option<String> {
+        let layout = matches!(self.active_doc, Pane::LayoutView | Pane::LightingView);
+        missing_right(cmd, layout, self.plugins.rights()).map(openecraft_core::collab::needs)
+    }
+
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
+        if self.cmd_refusal(cmd).is_some() {
+            return false;
+        }
         let has_sel = !self.editor.selection.is_empty();
         let pages = self.session.prj.pages.len();
         let page = self.session.page;
@@ -469,6 +478,9 @@ impl App {
             Cmd::ImportSymbols => self.io.open(ctx, Purpose::Symbols),
             Cmd::ImportPageTemplates => self.io.open(ctx, Purpose::PageTemplates),
             Cmd::PrintAll | Cmd::PrintPage => {
+                if !self.may_export(ctx) {
+                    return;
+                }
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
                 let (prj, an) = (&self.session.prj, &self.session.analysis);
@@ -1428,6 +1440,14 @@ impl App {
         }
     }
 
+    /// The tooltip of a command greyed out for a missing right: which one.
+    pub(super) fn refusal_tip(&self, r: egui::Response, cmd: Cmd) -> egui::Response {
+        match self.cmd_refusal(cmd) {
+            Some(why) => r.on_disabled_hover_text(why),
+            None => r,
+        }
+    }
+
     /// A button that runs a command (with its shortcut and tooltip).
     pub(super) fn cmd_button(&mut self, ui: &mut egui::Ui, cmd: Cmd) {
         let def = commands::def(cmd);
@@ -1440,6 +1460,7 @@ impl App {
         };
         let tip = self.cmd_tip(cmd);
         let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
+        let r = self.refusal_tip(r, cmd);
         if r.clicked() {
             let ctx = ui.ctx().clone();
             self.run(&ctx, cmd);

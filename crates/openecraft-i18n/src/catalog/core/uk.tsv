@@ -612,7 +612,9 @@ Earth electrode	Заземлювач
 Earth rod	Вертикальний заземлювач
 East-west on a flat roof	Схід-захід на плоскому даху
 Edit pages	Редагувати сторінки
+Edit parts	Редагувати вироби
 Edit project data	Редагувати дані проєкту
+Edit the library	Редагувати бібліотеку
 Efficiency	ККД
 Efficiency class	Клас енергоефективності
 Electrical data	Електричні дані
@@ -1294,6 +1296,7 @@ Names section {}, which the files do not have	Посилається на роз
 Names snapshot {}, which the files do not have	Посилається на знімок {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
+Needs the right {}	Потрібне право {}
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)

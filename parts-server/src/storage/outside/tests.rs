@@ -57,7 +57,7 @@ fn edit(file: &Path, from: &str, to: &str) {
 
 /// A part file as another program writes it.
 fn put_part(dir: &Path, folder: &str, part: &Part) -> PathBuf {
-    parts_folder::update(&Native, &dir.join(folder), std::slice::from_ref(part), std::slice::from_ref(part), &[]).unwrap();
+    parts_folder::update(&Native, &dir.join(folder), std::slice::from_ref(part), std::slice::from_ref(part), &[], &|_| String::new()).unwrap();
     dir.join(folder).join(PARTS).join(format!("{}.json", part_file::stem(&part.number)))
 }
 
@@ -115,6 +115,24 @@ fn parts_changed_added_and_removed_are_found_while_the_server_runs() {
     put_part(&dir, "acme", &part("ACME.K2"));
     assert_eq!(look(&store, NOW).unwrap(), 1);
     assert_eq!(changes(&store, "ACME.K2")[0], ChangeKind::Created);
+    end(store, &dir);
+}
+
+#[test]
+fn a_file_with_variants_changed_outside_gives_each_of_its_parts_and_drops_none() {
+    let (store, dir) = server();
+    let base = get(&store, "ACME.K1");
+    let of = |id: &str| Part { number: format!("ACME.K1-V{id}"), variant_of: "ACME.K1".into(), variant: id.into(), voltage: format!("{id} V"), ..base.clone() };
+    lock(&store).put_parts("ann", vec![of("2"), of("3")]).unwrap();
+    let file = dir.join("acme/parts/ACME/K1.json");
+    assert!(!dir.join("acme/parts/ACME/K1-V2.json").exists());
+    look(&store, NOW).unwrap();
+    // Another program changes the base and one variant in the file of the base.
+    edit(&file, "\"Relay ACME.K1\"", "\"Contactor by hand\"");
+    edit(&file, "\"3 V\"", "\"30 V\"");
+    look(&store, NOW).unwrap();
+    assert_eq!((get(&store, "ACME.K1").description.as_str(), get(&store, "ACME.K1-V2").description.as_str()), ("Contactor by hand", "Contactor by hand"));
+    assert_eq!((get(&store, "ACME.K1-V2").voltage.as_str(), get(&store, "ACME.K1-V3").voltage.as_str()), ("2 V", "30 V"));
     end(store, &dir);
 }
 

@@ -14,7 +14,7 @@
 use super::catalog_folders::{take_in, CatalogFile, MARKER};
 use super::{Store, StoredFile};
 use openecraft_core::fsys::{FileSystem, Native, Stat};
-use openecraft_core::storage::stamps;
+use openecraft_core::storage::{part_file, stamps};
 use openecraft_core::store::parts_folder::{self, CATALOG, FILES, PARTS};
 use openecraft_parts::portal::Catalog;
 use openecraft_parts::Part;
@@ -178,8 +178,9 @@ pub fn changed(seen: &Seen, now: &Seen) -> Vec<Group> {
 
 /// What the changed files of a part hold now.
 pub enum Content {
-    /// The part with the hash of its file, the files beside it that the server does not know yet.
-    Part { part: Box<Part>, hash: String, files: Vec<StoredFile> },
+    /// The parts of the file (the part, then its variants) with the hash of the file, each with the
+    /// files beside it that the server does not know yet.
+    Part { parts: Vec<(Part, Vec<StoredFile>)>, hash: String },
     /// The `catalog.json`.
     Catalog(Box<Catalog>),
     Gone,
@@ -203,7 +204,8 @@ fn read(dir: &Path, group: &Group) -> Option<Content> {
     if group.stem.is_empty() {
         return Some(serde_json::from_slice::<CatalogFile>(&bytes).map_or(Content::Broken, |file| Content::Catalog(Box::new(file.catalog))));
     }
-    let Some(part) = parts_folder::read_part(&Native, &folder, &rel, "").filter(|p| !p.number.trim().is_empty()) else { return Some(Content::Broken) };
+    let parts = parts_folder::read_parts(&Native, &folder, &rel, "");
+    let Some(part) = parts.first().filter(|p| !p.number.trim().is_empty()) else { return Some(Content::Broken) };
     // A picture or model that cannot be read would be taken for a removed one.
     for (end, there) in [("jpg", !part.picture.is_empty()), ("mesh.json", part.model_3d.is_some())] {
         let path = folder.join(format!("{PARTS}/{}.{end}", group.stem));
@@ -212,8 +214,13 @@ fn read(dir: &Path, group: &Group) -> Option<Content> {
             return Some(Content::Broken);
         }
     }
-    let (part, files) = take_in(&folder, &group.stem, part).ok()?;
-    Some(Content::Part { part: Box::new(part), hash: stamps::hash(&bytes), files })
+    // A variant in the file of its base has the files beside it under its own number.
+    let mut taken = Vec::with_capacity(parts.len());
+    for (i, part) in parts.into_iter().enumerate() {
+        let stem = if i == 0 { group.stem.clone() } else { part_file::stem(&part.number) };
+        taken.push(take_in(&folder, &stem, part).ok()?);
+    }
+    Some(Content::Part { parts: taken, hash: stamps::hash(&bytes) })
 }
 
 fn lock(store: &Mutex<Store>) -> MutexGuard<'_, Store> {

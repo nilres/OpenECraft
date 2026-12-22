@@ -45,7 +45,7 @@
 use crate::model::Project;
 use crate::storage::canonical::Node;
 use crate::storage::{canonical, edit_index, Filed, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use serde_json::Value;
@@ -223,9 +223,10 @@ pub fn part_dir() -> String {
     item_dir(&KINDS[0])
 }
 
-/// The part the library file of a part holds (`content`); none when it holds none.
-pub fn read_part(content: &[u8]) -> Option<openecraft_parts::Part> {
-    serde_json::from_slice::<Envelope<openecraft_parts::Part>>(content).ok().filter(|e| e.kind == KINDS[0].name).map(|e| e.item)
+/// The parts the library file of a part holds (`content`), its variants after it, each whole
+/// ([`openecraft_parts::variant::PartRecord`]); none when it holds none.
+pub fn read_parts(content: &[u8]) -> Option<Vec<openecraft_parts::Part>> {
+    openecraft_parts::variant::read_parts(content)
 }
 
 /// Whether `rel` may be the library file of a part as a folder before layout 9 named it
@@ -689,6 +690,10 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         for (path, content) in library.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
             let invalid = |why: String| tr_fmt!("Not a valid project file: {}", format!("{path}: {why}"));
             let envelope: Envelope = serde_json::from_slice(content).map_err(|e| invalid(e.to_string()))?;
+            // A project keeps each part it uses in a file of its own: the variants beside a part would be lost.
+            if kind.name == KINDS[0].name && envelope.format == openecraft_parts::variant::FILE_FORMAT {
+                return Err(invalid(tr("a part file with variants belongs in a parts folder, not in a project").into()));
+            }
             if envelope.format > VERSION {
                 return Err(invalid(format!("format {}", envelope.format)));
             }

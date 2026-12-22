@@ -162,6 +162,10 @@ pub struct Command {
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,
+    /// The right per function the command needs besides the right to change what it changes (roadmap 4.11): the
+    /// name of an `openecraft_core::collab::FunctionRight` (`edit_library`, `edit_parts`, `generate`, `release`,
+    /// `export`); `None`: none.
+    pub right: Option<String>,
 }
 
 /// Adds its issues to the project check.
@@ -756,7 +760,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None });
         self
     }
 
@@ -774,6 +778,7 @@ impl Registry {
             run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
             ctx: Some(run),
             needs_project: true,
+            right: None,
         });
         self
     }
@@ -783,6 +788,15 @@ impl Registry {
     pub fn without_project(&mut self) -> &mut Self {
         if let Some(c) = self.commands.last_mut() {
             c.needs_project = false;
+        }
+        self
+    }
+
+    /// Says which right per function the command added last needs (roadmap 4.11); a name that is no right is refused
+    /// when the plugin is added.
+    pub fn right(&mut self, right: &str) -> &mut Self {
+        if let Some(c) = self.commands.last_mut() {
+            c.right = Some(right.into());
         }
         self
     }

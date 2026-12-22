@@ -613,7 +613,9 @@ Earth electrode	Dispersore di terra
 Earth rod	Dispersore a picchetto
 East-west on a flat roof	Est-ovest su tetto piano
 Edit pages	Modifica pagine
+Edit parts	Modifica articoli
 Edit project data	Modifica dati del progetto
+Edit the library	Modifica libreria
 Efficiency	Rendimento
 Efficiency class	Classe di efficienza
 Electrical data	Dati elettrici
@@ -1295,6 +1297,7 @@ Names section {}, which the files do not have	Nomina la sezione {}, che i file n
 Names snapshot {}, which the files do not have	Nomina lo snapshot {}, che i file non hanno
 Names structure identifier row {}, which the files do not have	Nomina la riga {} degli identificatori di struttura, che i file non hanno
 Names {}, which the files do not have	Nomina {}, che i file non hanno
+Needs the right {}	Richiede il diritto {}
 Net {}	Rete {}
 Nets	Reti
 Network (m)	Rete (m)

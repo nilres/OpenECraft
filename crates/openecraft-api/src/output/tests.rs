@@ -448,3 +448,28 @@ fn check_messages_give_the_explanation_of_their_check() {
     let pages = list.as_array().unwrap().iter().find(|c| c["name"] == "page_numbers").unwrap().clone();
     assert!(pages["explanation"].as_str().is_some_and(|t| t.contains("same name")), "{pages}");
 }
+
+/// Roadmap 4.11: every tool that puts something of the project outside asks for the right to export.
+#[test]
+fn what_leaves_the_project_needs_the_right_to_export() {
+    use openecraft_core::collab::Rights;
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut call = |plugins: &Plugins, name: &str, a: Value| {
+        let mut files = Memory::default();
+        let result = super::run(find(name).unwrap(), plugins, Some(&mut prj), &Args(&args(a)), &mut files);
+        (result, files.0.len())
+    };
+    let page = demo_project().pages[0].name.clone();
+    let outside = [("export", json!({ "format": "pdf" })), ("export", json!({ "format": "pdf", "path": "a.pdf" })), ("report", json!({ "kind": "device_list", "path": "a.csv" })), ("preview", json!({ "page": page }))];
+    for (name, a) in &outside {
+        assert!(call(&plugins, name, a.clone()).0.is_ok(), "{name} {a}");
+    }
+    plugins.set_rights(Rights { project: None, functions: Some(Default::default()) });
+    for (name, a) in outside {
+        let (result, written) = call(&plugins, name, a);
+        assert_eq!((crate::kind_of(&result.unwrap_err()), written), (crate::ErrorKind::Refused, 0), "{name}");
+    }
+    assert!(call(&plugins, "report", json!({ "kind": "device_list" })).0.is_ok(), "reading a report is no export");
+    assert!(export_content(&plugins, None, &demo_project(), &Args(&args(json!({ "format": "pdf" }))), None).is_err());
+}

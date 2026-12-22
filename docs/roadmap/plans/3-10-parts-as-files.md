@@ -67,8 +67,8 @@ the files beside the part (5), the licence (7), the two severities (8), imports 
 
 1. The part rows of a device stay inside the device record and name parts by number. The part data is in the part
    files of this plan: a folder with one file per part.
-2. A part variant is stored as `variant_of` plus the fields that differ, in its own part file, and resolved on read
-   (2.22 PR 5 adds the field). A part file therefore holds the part as stored, never resolved.
+2. The variants of a part are in the part file of the part, each with only the fields that differ, and whole parts in
+   memory (2.22, decision 8). First built as `variant_of` in a part file of its own, which is still read.
 
 3. **One part file shape everywhere.** A part file is the library file of a part as a project folder writes it
    (`library/general/part/<prefix>/<rest>.json`: the envelope of `kind` `part` with the `Part` as its `item`, written

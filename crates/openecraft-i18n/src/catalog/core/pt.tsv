@@ -613,7 +613,9 @@ Earth electrode	Eletrodo de aterramento
 Earth rod	Haste de aterramento
 East-west on a flat roof	Leste-oeste em telhado plano
 Edit pages	Editar páginas
+Edit parts	Editar peças
 Edit project data	Editar dados do projeto
+Edit the library	Editar biblioteca
 Efficiency	Rendimento
 Efficiency class	Classe de eficiência
 Electrical data	Dados elétricos
@@ -1295,6 +1297,7 @@ Names section {}, which the files do not have	Nomeia a seção {}, que os arquiv
 Names snapshot {}, which the files do not have	Nomeia o snapshot {}, que os arquivos não têm
 Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
+Needs the right {}	Requer o direito {}
 Net {}	Rede {}
 Nets	Redes
 Network (m)	Rede (m)

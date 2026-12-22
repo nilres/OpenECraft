@@ -1009,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Schimb 
 Explain the selected items and how they are connected.	Explică elementele selectate și cum sunt conectate.
 Explain this message of the project check and how to fix it: {}	Explică acest mesaj al verificării proiectului și cum se remediază: {}
 Explain this message of the project check on page {} and how to fix it: {}	Explică acest mesaj al verificării proiectului de pe pagina {} și cum se remediază: {}
-Export	Export
 Export AutomationML…	Export AutomationML…
 Export CSV	Export CSV
 Export CSV…	Export CSV…
@@ -1156,7 +1155,6 @@ Further project settings	Alte setări ale proiectului
 Gap	Distanță
 Gap between devices	Distanță între dispozitive
 Gather windows	Adună ferestrele
-Generate	Generare
 Generate all	Generare toate
 Generate pages	Generare pagini
 Generate pages from page macros by options and rules	Generare pagini din macro-uri de pagină după opțiuni și reguli
@@ -2298,7 +2296,6 @@ Region	Regiune
 Rejected and closed ones too	Și cele respinse și închise
 Relative column width	Lățime relativă a coloanei
 Relative to the project folder where the file lies in it or beside it	Relativ la folderul proiectului când fișierul se află în el sau lângă el
-Release	Aprobare
 Release all	Eliberare toate
 Release page	Pagina versiunii
 Release route	Eliberare traseu

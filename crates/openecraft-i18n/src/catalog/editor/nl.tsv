@@ -1009,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwiss
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
 Explain this message of the project check on page {} and how to fix it: {}	Leg deze melding van de projectcontrole op pagina {} uit en hoe ze te verhelpen is: {}
-Export	Exporteren
 Export AutomationML…	AutomationML exporteren…
 Export CSV	CSV exporteren
 Export CSV…	CSV exporteren…
@@ -1156,7 +1155,6 @@ Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
 Gather windows	Vensters verzamelen
-Generate	Genereren
 Generate all	Alles genereren
 Generate pages	Pagina's genereren
 Generate pages from page macros by options and rules	Pagina's genereren uit paginamacro's op basis van opties en regels
@@ -2298,7 +2296,6 @@ Region	Gebied
 Rejected and closed ones too	Ook afgewezen en gesloten
 Relative column width	Relatieve kolombreedte
 Relative to the project folder where the file lies in it or beside it	Relatief aan de projectmap wanneer het bestand daarin of ernaast staat
-Release	Vrijgeven
 Release all	Alles vrijgeven
 Release page	Pagina van de versie
 Release route	Route vrijgeven

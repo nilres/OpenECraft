@@ -1008,7 +1008,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Обм�
 Explain the selected items and how they are connected.	Объясни выделенные элементы и то, как они соединены.
 Explain this message of the project check and how to fix it: {}	Объясни это сообщение проверки проекта и как его устранить: {}
 Explain this message of the project check on page {} and how to fix it: {}	Объясни это сообщение проверки проекта на листе {} и как его устранить: {}
-Export	Экспорт
 Export AutomationML…	Экспортировать AutomationML…
 Export CSV	Экспортировать CSV
 Export CSV…	Экспортировать CSV…
@@ -1155,7 +1154,6 @@ Further project settings	Другие настройки проекта
 Gap	Зазор
 Gap between devices	Зазор между устройствами
 Gather windows	Собрать окна
-Generate	Создать
 Generate all	Создать все
 Generate pages	Создать листы
 Generate pages from page macros by options and rules	Создание листов из макросов листов по параметрам и правилам
@@ -2297,7 +2295,6 @@ Region	Область
 Rejected and closed ones too	Также отклонённые и закрытые
 Relative column width	Относительная ширина столбца
 Relative to the project folder where the file lies in it or beside it	Относительно папки проекта, если файл лежит в ней или рядом
-Release	Выпустить
 Release all	Освободить все
 Release page	Страница выпуска
 Release route	Освободить трассу

@@ -450,6 +450,20 @@ pub fn effect_of(tool: &Tool, args: &Map<String, Value>) -> Effect {
     }
 }
 
+/// Whether a call puts the project, or a part of it, outside: an export, a picture of a page, or a file.
+fn exports(tool: &Tool, args: &Map<String, Value>) -> bool {
+    matches!(tool.name, "export" | "preview") || args.get("path").and_then(Value::as_str).is_some_and(|p| !p.trim().is_empty())
+}
+
+/// Runs `tool` for a front end under the rights of the user (roadmap 4.11): what leaves the project needs the right to
+/// export; what a tool changes is checked with the step it makes.
+pub fn run(tool: &Tool, plugins: &Plugins, prj: Option<&mut Project>, args: &Args, files: &mut dyn Files) -> Result<Value, String> {
+    if exports(tool, args.0) {
+        plugins.may_export()?;
+    }
+    (tool.run)(plugins, prj, args, files)
+}
+
 fn need(prj: Option<&mut Project>) -> Result<&mut Project, String> {
     prj.ok_or_else(|| tr("No project is open: use open_project or new_project first").to_string())
 }
@@ -883,6 +897,7 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 /// the export profile `profile` (the others given win): the project's, else that of its company
 /// library on `fs` (none: the project's only); `file` is the name of the file it goes to.
 pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+    plugins.may_export()?;
     let profile = match (a.str("profile"), fs) {
         (Some(p), Some(fs)) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
         (Some(p), None) => Some(interchange::profile(prj, p)?.clone()),

@@ -231,6 +231,7 @@ Error	Błąd
 Errors	Błędy
 Escape route	Droga ewakuacyjna
 Exclude from bill of materials	Wyklucz z zestawienia materiałów
+Export	Eksport
 Export as CSV…	Eksportuj jako CSV…
 Export as JSON…	Eksportuj jako JSON…
 Export failed: {}	Eksport nie powiódł się: {}
@@ -275,6 +276,7 @@ Functional safety	Bezpieczeństwo funkcjonalne
 Functions	Funkcje
 Fuse	Bezpiecznik
 General	Ogólne
+Generate	Generuj
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Skrzynka przyłączeniowa generatora (urządzenie), do której biegną stringi, stamtąd główny kabel DC do każdego falownika; puste: brak
 Gives up a subproject: its pages are unlocked again	Porzuca podprojekt: jego strony zostają ponownie odblokowane
 Gland plate	Płyta dławicowa
@@ -686,6 +688,7 @@ Reject	Odrzuć
 Relative humidity	Wilgotność względna
 Relay	Przekaźnik
 Relay, time relay, counter	Przekaźnik, przekaźnik czasowy, licznik
+Release	Wydaj
 Released	Wydane
 Released pages cannot be moved	Nie można przenosić wydanych stron
 Remark	Uwaga

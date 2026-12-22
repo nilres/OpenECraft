@@ -5,6 +5,7 @@ use crate::params::{Args, Param};
 use crate::{Ctx, Effect, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::model::Project;
+use openecraft_core::collab::FunctionRight;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_i18n::tr_const;
@@ -113,6 +114,27 @@ const READ: &[&str] = &[
 /// [`READ`] only read, all others may change what is there.
 pub fn effect(name: &str) -> Effect {
     if name.starts_with("list_") || name.starts_with("get_") || READ.contains(&name) { Effect::Read } else { Effect::Change }
+}
+
+/// The right per function a built-in command, a tool ([`crate::output`], the command line) or a named edit of the editor
+/// needs (roadmap 4.11); the others need only the right to change what they change.
+pub fn right(name: &str) -> Option<FunctionRight> {
+    use FunctionRight::*;
+    Some(match name {
+        "copy_library_item" | "copy_symbol_to_project" | "create_symbol_from_image" | "import_eplan_symbol_definitions" | "import_kicad_symbols" | "make_macro" | "save_panel_macro" | "pin_library_item" | "remove_library_item" | "resolve_library_item" | "sync_library" | "save_property_scheme" | "edit_property_schemes" | "set_import_scheme" | "remove_import_scheme" | "set_export_profile" | "remove_export_profile" => EditLibrary,
+        "pin_library_revision" | "set_library_follow" | "set_library_master" | "copy_symbol_for_all" | "update_macro" | "update_panel_macro" | "rename_property_scheme" | "save_page_template" | "copy_page_template" | "delete_page_template" | "set_revision_index_scheme" => EditLibrary,
+        "set_title_block" | "title_block_from_dxf" | "rename_title_block" | "delete_title_block" | "set_default_title_block" => EditLibrary,
+        "select_part" | "apply_cable_part" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "replace_part" | "replace_device_part" | "remove_device_part" | "assign_part" => EditParts,
+        "generate_meter_cabinet" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
+        "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
+        "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
+        "import_parts" | "import_photometry" => EditParts,
+        "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
+        "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
+        "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "output_reports" | "integration_export" => Export,
+        "save_macro" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
+        _ => return None,
+    })
 }
 
 /// Names of the checks of the built-in plugins.

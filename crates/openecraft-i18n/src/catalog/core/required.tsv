@@ -772,7 +772,9 @@ Earth electrode	Erder	Prise de terre	Electrodo de tierra
 Earth rod	Tiefenerder	Piquet de terre	Pica de tierra
 East-west on a flat roof	Ost-West auf einem Flachdach	Est-ouest sur un toit plat	Este-oeste en una cubierta plana
 Edit pages	Seiten bearbeiten	Modifier les pages	Editar páginas
+Edit parts	Artikel bearbeiten	Modifier les articles	Editar artículos
 Edit project data	Projektdaten bearbeiten	Modifier les données du projet	Editar datos del proyecto
+Edit the library	Bibliothek bearbeiten	Modifier la bibliothèque	Editar la biblioteca
 Efficiency	Wirkungsgrad	Rendement	Rendimiento
 Efficiency class	Effizienzklasse	Classe de rendement	Clase de eficiencia
 Electrical data	Elektrische Daten	Données électriques	Datos eléctricos
@@ -1570,6 +1572,7 @@ Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Da
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
+Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Net {}	Netz {}	Réseau {}	Red {}
 Nets	Netze	Réseaux	Redes
 Network (m)	Netz (m)	Réseau (m)	Red (m)
@@ -3192,6 +3195,7 @@ XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Baujahr	Année de construction	Año de fabricación
 Yes / no	Ja / nein	Oui / non	Sí / no
 Zener diode	Z-Diode	Diode Zener	Diodo Zener
+a part file with variants belongs in a parts folder, not in a project	eine Artikeldatei mit Varianten gehört in einen Artikelordner, nicht in ein Projekt	un fichier d'article avec variantes appartient à un dossier d'articles, pas à un projet	un archivo de artículo con variantes pertenece a una carpeta de artículos, no a un proyecto
 above	oben	en haut	arriba
 accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
@@ -3311,17 +3315,20 @@ the file belongs to no part (a part file of the same name, or the folder of its 
 the file cannot be read: {}	die Datei kann nicht gelesen werden: {}	le fichier ne peut pas être lu : {}	no se puede leer el archivo: {}
 the file holds a part but has the name of the 3D model of the part beside it	die Datei enthält einen Artikel, hat aber den Namen des 3D-Modells des Artikels daneben	le fichier contient un article mais porte le nom du modèle 3D de l'article à côté	el archivo contiene un artículo pero tiene el nombre del modelo 3D del artículo de al lado
 the file holds no part	die Datei enthält keinen Artikel	le fichier ne contient aucun article	el archivo no contiene ningún artículo
+the file holds the variant ID {} twice	die Datei enthält die Varianten-ID {} zweimal	le fichier contient deux fois l'ID de variante {}	el archivo contiene dos veces la ID de variante {}
 the file is no 3D model: {}	die Datei ist kein 3D-Modell: {}	le fichier n'est pas un modèle 3D : {}	el archivo no es un modelo 3D: {}
 the file is not written as a project writes it (one property per line)	die Datei ist nicht so geschrieben, wie ein Projekt sie schreibt (eine Eigenschaft pro Zeile)	le fichier n'est pas écrit comme un projet l'écrit (une propriété par ligne)	el archivo no está escrito como lo escribe un proyecto (una propiedad por línea)
 the file of the part '{}' is {}	die Datei des Artikels '{}' ist {}	le fichier de l'article '{}' est {}	el archivo del artículo '{}' es {}
 the file of the part '{}' would have the name of a 3D model ({})	die Datei des Artikels '{}' hätte den Namen eines 3D-Modells ({})	le fichier de l'article '{}' aurait le nom d'un modèle 3D ({})	el archivo del artículo '{}' tendría el nombre de un modelo 3D ({})
 the file of the part would have the name of a 3D model: {}	die Datei des Artikels hätte den Namen eines 3D-Modells: {}	le fichier de l'article porterait le nom d'un modèle 3D : {}	el archivo del artículo tendría el nombre de un modelo 3D: {}
 the file {} of the part '{}' is not in its folder {} of the parts folder	die Datei {} des Artikels '{}' liegt nicht in seinem Ordner {} des Artikelordners	le fichier {} de l'article '{}' n'est pas dans son dossier {} du dossier d'articles	el archivo {} del artículo '{}' no está en su carpeta {} de la carpeta de artículos
+the part '{}' cannot be written	der Artikel '{}' kann nicht geschrieben werden	l'article '{}' ne peut pas être écrit	el artículo '{}' no se puede escribir
 the part file names a file of the folder: the files of a part are found by its folder	die Artikeldatei nennt eine Datei des Ordners: die Dateien eines Artikels werden über seinen Ordner gefunden	le fichier d'article nomme un fichier du dossier : les fichiers d'un article sont trouvés par son dossier	el archivo del artículo nombra un archivo de la carpeta: los archivos de un artículo se encuentran por su carpeta
 the parts '{}' and '{}' would have the same file {}	die Artikel '{}' und '{}' hätten dieselbe Datei {}	les articles '{}' et '{}' auraient le même fichier {}	los artículos '{}' y '{}' tendrían el mismo archivo {}
 the picture of the part '{}' is no base64	das Bild des Artikels '{}' ist kein Base64	l'image de l'article '{}' n'est pas en base64	la imagen del artículo '{}' no está en base64
 the picture of the part is no base64	das Bild des Artikels ist kein Base64	l'image de l'article n'est pas en base64	la imagen del artículo no está en base64
 the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
+the variant {} of the file cannot be read: {}	die Variante {} der Datei kann nicht gelesen werden: {}	la variante {} du fichier ne peut pas être lue : {}	la variante {} del archivo no se puede leer: {}
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
 turquoise	türkis	turquoise	turquesa
 unknown row {}	unbekannte Zeile {}	ligne inconnue {}	fila desconocida {}
@@ -3370,6 +3377,7 @@ yellow	gelb	jaune	amarillo
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas
 {} devices or cables have the tag of a device or cable in another structure and were left without a tag	{} Geräte oder Kabel haben das Kennzeichen eines Geräts oder Kabels in einer anderen Struktur und blieben ohne Kennzeichen	{} appareils ou câbles ont le repère d'un appareil ou d'un câble d'une autre structure et sont restés sans repère	{} aparatos o cables tienen el identificador de un aparato o de un cable de otra estructura y quedaron sin identificador
 {} devices were linked to their parts	{} Geräte wurden mit ihren Artikeln verknüpft	{} appareils ont été liés à leurs articles	{} dispositivos se han vinculado a sus artículos
+{} did not come back as it was written: nothing was removed	{} kam nicht so zurück, wie die Datei geschrieben wurde: Es wurde nichts entfernt	{} n'a pas été relu tel qu'il a été écrit : rien n'a été supprimé	{} no se volvió a leer tal como se escribió: no se eliminó nada
 {} differences taken over	{} Unterschiede übernommen	{} différences reprises	{} diferencias adoptadas
 {} does not fit {}: choose a part of its kind	{} passt nicht zu {}: einen Artikel seiner Art wählen	{} ne convient pas à {} : choisir un article de son type	{} no corresponde a {}: elija un artículo de su tipo
 {} does not lead to a set of objects	{} führt nicht zu einer Menge von Objekten	{} ne mène pas à un ensemble d'objets	{} no lleva a un conjunto de objetos
@@ -3486,6 +3494,7 @@ yellow	gelb	jaune	amarillo
 {} is not on the same level as {}	{} liegt nicht auf derselben Ebene wie {}	{} n'est pas au même niveau que {}	{} no está en el mismo nivel que {}
 {} is not part of a date pattern	{} gehört nicht zu einem Datumsmuster	{} ne fait pas partie d'un motif de date	{} no forma parte de un patrón de fecha
 {} is not placed in the plant layout	{} ist nicht im Anlagenlayout platziert	{} n'est pas placé dans le plan d'installation	{} no está colocado en el plano de la instalación
+{} is not written: it holds variants or a newer format that cannot be read ({})	{} wird nicht geschrieben: Die Datei enthält Varianten oder ein neueres Format, das nicht gelesen werden kann ({})	{} n'est pas écrit : le fichier contient des variantes ou un format plus récent qui ne peut pas être lu ({})	{} no se escribe: el archivo contiene variantes o un formato más nuevo que no se puede leer ({})
 {} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} ist auf dem Stand des Projekts angeheftet: zuerst lösen (pin_library_revision mit unpin)	{} est épinglé à la révision du projet : détachez-le d'abord (pin_library_revision avec unpin)	{} está fijado en la revisión del proyecto: suéltelo primero (pin_library_revision con unpin)
 {} is placed at the missing node {}	{} ist am fehlenden Knoten {} platziert	{} est placé au nœud manquant {}	{} está colocado en el nodo inexistente {}

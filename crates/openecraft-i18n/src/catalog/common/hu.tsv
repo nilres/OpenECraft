@@ -229,6 +229,7 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
 Export as JSON…	Exportálás JSON-ként…
 Export failed: {}	Sikertelen exportálás: {}
@@ -273,6 +274,7 @@ Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
 General	Általános
+Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
@@ -684,6 +686,7 @@ Reject	Elutasítás
 Relative humidity	Relatív páratartalom
 Relay	Relé
 Relay, time relay, counter	Relé, időrelé, számláló
+Release	Kiadás
 Released	Kiadva
 Released pages cannot be moved	A kiadott oldalak nem helyezhetők át
 Remark	Megjegyzés

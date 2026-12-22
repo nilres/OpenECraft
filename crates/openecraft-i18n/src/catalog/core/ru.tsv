@@ -612,7 +612,9 @@ Earth electrode	Заземлитель
 Earth rod	Вертикальный заземлитель
 East-west on a flat roof	Восток-запад на плоской крыше
 Edit pages	Редактирование листов
+Edit parts	Редактирование изделий
 Edit project data	Редактирование данных проекта
+Edit the library	Редактирование библиотеки
 Efficiency	КПД
 Efficiency class	Класс энергоэффективности
 Electrical data	Электрические характеристики
@@ -1294,6 +1296,7 @@ Names section {}, which the files do not have	Ссылается на разде
 Names snapshot {}, which the files do not have	Ссылается на снимок {}, которого нет в файлах
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
+Needs the right {}	Требуется право {}
 Net {}	Цепь {}
 Nets	Цепи
 Network (m)	Сеть (м)

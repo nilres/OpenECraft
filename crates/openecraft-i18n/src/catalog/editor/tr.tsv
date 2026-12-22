@@ -1017,7 +1017,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PD
 Explain the selected items and how they are connected.	Seçili öğeleri ve nasıl bağlandıklarını açıkla.
 Explain this message of the project check and how to fix it: {}	Proje kontrolünün bu mesajını ve nasıl düzeltileceğini açıkla: {}
 Explain this message of the project check on page {} and how to fix it: {}	Proje kontrolünün {} sayfasındaki bu mesajını ve nasıl düzeltileceğini açıkla: {}
-Export	Dışa aktar
 Export AutomationML…	AutomationML dışa aktar…
 Export CSV	CSV dışa aktar
 Export CSV…	CSV dışa aktar…
@@ -1164,7 +1163,6 @@ Further project settings	Diğer proje ayarları
 Gap	Boşluk
 Gap between devices	Cihazlar arası mesafe
 Gather windows	Pencereleri topla
-Generate	Oluştur
 Generate all	Tümünü oluştur
 Generate pages	Sayfaları oluştur
 Generate pages from page macros by options and rules	Seçeneklere ve kurallara göre sayfa makrolarından sayfa oluştur
@@ -2309,7 +2307,6 @@ Region	Bölge
 Rejected and closed ones too	Reddedilenler ve kapatılanlar da
 Relative column width	Göreli sütun genişliği
 Relative to the project folder where the file lies in it or beside it	Dosya proje klasöründeyse veya yanındaysa proje klasörüne göre göreli
-Release	Yayımla
 Release all	Tümünü serbest bırak
 Release page	Sürüm sayfası
 Release route	Güzergâhı serbest bırak

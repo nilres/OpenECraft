@@ -223,6 +223,7 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
 Export failed: {}	エクスポートに失敗しました: {}
@@ -267,6 +268,7 @@ Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ
 General	全般
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
 Gland plate	グランドプレート
@@ -676,6 +678,7 @@ Reject	却下
 Relative humidity	相対湿度
 Relay	リレー
 Relay, time relay, counter	リレー、タイマーリレー、カウンター
+Release	リリース
 Released	リリース済み
 Released pages cannot be moved	リリース済みのページは移動できません
 Remark	備考

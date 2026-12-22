@@ -75,10 +75,11 @@ impl Unpacked {
         let mut out = Vec::new();
         for (path, _) in walk_listed(&self.fs, &self.dir.join(PARTS)) {
             let rel = rel_path(&self.dir, &path);
-            if let Some(part) = rel.ends_with(".json").then(|| parts_folder::read_part(&self.fs, &self.dir, &rel, "")).flatten() {
-                out.push((rel, part));
+            if rel.ends_with(".json") {
+                out.extend(parts_folder::read_parts(&self.fs, &self.dir, &rel, "").into_iter().map(|part| (rel.clone(), part)));
             }
         }
+        // A variant stays after the part whose file it is in.
         out.sort_by(|a, b| a.0.cmp(&b.0));
         out
     }

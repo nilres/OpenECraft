@@ -1361,7 +1361,6 @@ Explain this message of the project check on page {} and how to fix it: {}	Erkl�
 Explicit junctions	Explizite Verbindungen	Jonctions explicites	Uniones explícitas
 Exploded view	Explosionsansicht	Vue éclatée	Vista explosionada
 Exploded view on or off	Explosionsansicht ein oder aus	Vue éclatée activée ou désactivée	Vista explosionada activada o desactivada
-Export	Export	Export	Exportación
 Export AutomationML…	AutomationML exportieren…	Exporter AutomationML…	Exportar AutomationML…
 Export CSV	CSV exportieren	Exporter en CSV	Exportar CSV
 Export CSV…	CSV exportieren…	Exporter en CSV…	Exportar CSV…
@@ -1557,7 +1556,6 @@ Gap between docked texts	Abstand zwischen angedockten Texten	Écart entre textes
 Gather windows	Programmfenster einsammeln	Rassembler les fenêtres	Reunir las ventanas
 Gemini subscription (Gemini CLI)	Gemini-Abo (Gemini CLI)	Abonnement Gemini (Gemini CLI)	Suscripción de Gemini (Gemini CLI)
 General supply meter	Zähler Allgemeinstrom	Compteur des services généraux	Contador de servicios comunes
-Generate	Erzeugen	Générer	Generar
 Generate all	Alle erzeugen	Tout générer	Generar todo
 Generate pages	Seiten erzeugen	Générer les pages	Generar páginas
 Generate pages from page macros by options and rules	Seiten aus Seitenmakros nach Optionen und Regeln erzeugen	Générer des pages à partir de macros de page selon des options et des règles	Generar páginas a partir de macros de página según opciones y reglas
@@ -3001,7 +2999,6 @@ Region: draw an outline of any shape whose devices take its structure identifier
 Rejected and closed ones too	Auch abgelehnte und geschlossene	Aussi les refusées et clôturées	También las rechazadas y cerradas
 Relative column width	Relative Spaltenbreite	Largeur relative de la colonne	Ancho relativo de la columna
 Relative to the project folder where the file lies in it or beside it	Relativ zum Projektordner, wenn die Datei darin oder daneben liegt	Relatif au dossier du projet lorsque le fichier s'y trouve ou à côté	Relativo a la carpeta del proyecto cuando el archivo está dentro o al lado
-Release	Freigeben	Diffuser	Liberar
 Release all	Alle freigeben	Tout libérer	Liberar todo
 Release page	Seite der Version	Page de la version	Página de la versión
 Release route	Verlegung freigeben	Libérer le tracé	Liberar el recorrido

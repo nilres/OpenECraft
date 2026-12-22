@@ -1009,7 +1009,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Interc�
 Explain the selected items and how they are connected.	Explique os itens selecionados e como estão conectados.
 Explain this message of the project check and how to fix it: {}	Explique esta mensagem da verificação do projeto e como corrigi-la: {}
 Explain this message of the project check on page {} and how to fix it: {}	Explique esta mensagem da verificação do projeto na página {} e como corrigi-la: {}
-Export	Exportação
 Export AutomationML…	Exportar AutomationML…
 Export CSV	Exportar CSV
 Export CSV…	Exportar CSV…
@@ -1156,7 +1155,6 @@ Further project settings	Outras configurações do projeto
 Gap	Espaçamento
 Gap between devices	Espaço entre dispositivos
 Gather windows	Reunir as janelas
-Generate	Gerar
 Generate all	Gerar tudo
 Generate pages	Gerar páginas
 Generate pages from page macros by options and rules	Gerar páginas a partir de macros de página por opções e regras
@@ -2298,7 +2296,6 @@ Region	Região
 Rejected and closed ones too	Também as rejeitadas e fechadas
 Relative column width	Largura relativa da coluna
 Relative to the project folder where the file lies in it or beside it	Relativo à pasta do projeto quando o arquivo está dentro dela ou ao lado
-Release	Liberar
 Release all	Liberar tudo
 Release page	Página da versão
 Release route	Liberar rota

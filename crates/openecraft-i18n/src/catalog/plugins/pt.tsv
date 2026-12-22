@@ -1052,6 +1052,7 @@ Plugin id '{}' is not snake_case	O ID de plug-in '{}' não está em snake_case
 Plugin {} is loaded twice	O plug-in {} foi carregado duas vezes
 Plugin {} needs a newer OpenECraft (API {})	O plug-in {} precisa de um OpenECraft mais recente (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: o comando {} não precisa de projeto, mas pode alterá-lo; apenas um comando com o efeito read pode ser executado sem projeto
+Plugin {}: command {} needs the right {}, which does not exist	Plug-in {}: o comando {} requer o direito {}, que não existe
 Plugin {}: the name '{}' is invalid or already taken	Plug-in {}: o nome '{}' é inválido ou já está em uso
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: o botão da faixa de opções {} inicia o comando {}, que o plugin não tem
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plug-in {}: a chave de símbolo '{}' deve começar com user: e ser própria

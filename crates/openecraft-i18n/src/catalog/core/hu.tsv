@@ -612,7 +612,9 @@ Earth electrode	Földelő
 Earth rod	Rúdföldelő
 East-west on a flat roof	Kelet-nyugat lapostetőn
 Edit pages	Oldalak szerkesztése
+Edit parts	Alkatrészek szerkesztése
 Edit project data	Projektadatok szerkesztése
+Edit the library	Könyvtár szerkesztése
 Efficiency	Hatásfok
 Efficiency class	Hatásfokosztály
 Electrical data	Villamos adatok
@@ -1294,6 +1296,7 @@ Names section {}, which the files do not have	A fájlokban nem szereplő {} szak
 Names snapshot {}, which the files do not have	A fájlokban nem szereplő {} pillanatképre hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
+Needs the right {}	Szükséges jog: {}
 Net {}	{} hálózat
 Nets	Hálózatok
 Network (m)	Hálózat (m)
