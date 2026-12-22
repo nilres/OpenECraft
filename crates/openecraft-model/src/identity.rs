@@ -777,6 +777,17 @@ impl Project {
         self.devices.ids_agree(id) && self.strips.ids_agree(id) && self.plugs.ids_agree(id) && self.plc_cards.ids_agree(id)
     }
 
+    /// Whether an id of a device or a cable of `last` is gone (deleted, or its tag took another id):
+    /// the store form of `last` may name it in a holder whose text stays, so no file of the holders
+    /// ([`REF_FIELDS`]) can be kept as `last` wrote it.
+    pub fn refs_moved_from(&self, last: &Project) -> bool {
+        let cables: std::collections::HashSet<u64> = self.cables.iter().map(|c| c.id).collect();
+        last.names.iter().any(|(_, id)| self.names.tag_of(*id).is_none()) || last.cables.iter().any(|c| !cables.contains(&c.id))
+    }
+
+    /// The fields of a project whose holders name devices or cables ([`Project::bind_devices`]).
+    pub const REF_FIELDS: [&'static str; 13] = REF_FIELDS;
+
     /// The project as it is written: with the ids of all its devices.
     pub fn complete(&self) -> std::borrow::Cow<'_, Project> {
         if self.device_ids_current() {

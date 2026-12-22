@@ -1,5 +1,4 @@
 use super::*;
-use crate::model::{FORMAT, STANDARDS_FORMAT};
 use serde_json::{json, Value};
 
 /// The key of the test item of `kind`.
@@ -213,20 +212,16 @@ fn a_project_without_standards_loads_resolves_and_writes_as_before() {
     let mut prj = with_general(library("general"));
     let json = serde_json::to_value(&prj).unwrap();
     assert!(json.get("standards").is_none(), "General alone writes nothing");
-    assert_eq!(prj.file_format(), FORMAT);
     let back: Project = serde_json::from_value(json).unwrap();
     assert!(back.standards.is_default());
     assert_eq!(back.standards.list("plot_frame"), [GENERAL]);
     lookups_from(&back, GENERAL);
-    // A list naming standards that hold nothing changes no lookup, and older builds read it.
+    // A list naming standards that hold nothing changes no lookup.
     prj.standards.order = vec!["iec".into()];
     lookups_from(&prj, GENERAL);
-    assert_eq!(prj.file_format(), FORMAT);
-    // With items in a standard, they round-trip, in the format older builds refuse.
+    // With items in a standard, they round-trip.
     prj.standards.libraries.insert("iec".into(), library("iec"));
     prj.standards.pins.entry("macro".into()).or_default().insert("user:k".into(), GENERAL.into());
-    assert_eq!(prj.file_format(), STANDARDS_FORMAT);
-    assert!(prj.to_json().contains(&format!("\"format\": {STANDARDS_FORMAT},")));
     let back: Project = serde_json::from_value(serde_json::to_value(&prj).unwrap()).unwrap();
     assert_eq!(back.standards, prj.standards);
 }

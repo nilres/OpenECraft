@@ -48,9 +48,11 @@ fn sample_projects_round_trip() {
 fn pages_and_records_are_canonical_files() {
     let prj = demo_project();
     let files = split(&prj).unwrap();
-    for pg in &prj.pages {
+    let joined = join(&files).unwrap().0;
+    for (pg, back) in prj.pages.iter().zip(&joined.pages) {
+        // A page read alone names its devices by id until the project names them.
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert!(graphics::engineering_eq(&page, pg) && !page.has_graphics(), "{}", pg.id);
+        assert!(graphics::engineering_eq(back, pg) && !page.has_graphics(), "{}", pg.id);
         assert_eq!(files.contains_key(&graphics::path(pg.id)), pg.has_graphics());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
@@ -263,13 +265,13 @@ fn the_standards_of_a_project_are_kept_in_the_index() {
     // format older builds read).
     let plain = split(&without_points()).unwrap();
     assert!(!plain.values().any(|f| String::from_utf8_lossy(f).contains("\"standards\"")));
-    assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT)));
+    assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT.number())));
     let prj = with_standards();
     let files = split(&prj).unwrap();
     // In the index (no new layout), in the format older builds refuse: they would draw
     // General's items instead.
     assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
-    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
+    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT.number())));
     let (back, _) = join(&files).unwrap();
     assert!(back == prj);
     assert_eq!(back.resolve("plot_frame", "Client").unwrap().standard, "general");
@@ -1233,4 +1235,25 @@ fn property_values_are_written_per_object_in_group_files() {
     let joined = join(&both).unwrap().0.property_rows;
     assert_eq!(joined.get(b, PropId(7), 0), Some(&PropValue::Text("theirs".into())));
     assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
+}
+
+/// The store form names the device of a holder by its id (roadmap 2.2b PR 5c): a tag that took
+/// another id (the device deleted and made again) leaves no page or field of holders as the save
+/// before wrote it, whose id is gone; a save without that keeps them.
+#[test]
+fn the_files_of_holders_are_written_again_when_an_id_they_name_is_gone() {
+    let last = demo_project();
+    let bound = last.pages.iter().flat_map(|pg| pg.symbols.iter().map(move |s| (pg.id, s))).find(|(_, s)| s.device.id().is_some()).map(|(pg, s)| (pg, s.tag.clone()));
+    let (page, tag) = bound.unwrap();
+    let mut prj = last.clone();
+    prj.info.name = "Renamed".into();
+    let (_, kept) = split_since(&prj, Some(&last)).unwrap();
+    assert!(kept.covers(&format!("{PAGES}/{page}.json")) && kept.fields.contains(&"layout"));
+    prj.names.insert(tag.clone(), 999_999);
+    prj.adopt_device_ids();
+    prj.bind_devices();
+    let (files, kept) = split_since(&prj, Some(&last)).unwrap();
+    let name = format!("{PAGES}/{page}.json");
+    assert!(!kept.covers(&name) && !kept.fields.contains(&"layout"));
+    assert!(text(&files, &name).contains("\"id\": 999999"), "{}", text(&files, &name));
 }

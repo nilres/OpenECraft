@@ -140,11 +140,12 @@ pub struct FieldRules {
 
 /// An accessory of a cable at one end (device tag of the end) or at both ends.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Accessory {
     pub id: u64,
     pub cable: super::device_ref::CableText,
-    /// Device tag of the end; empty = at both ends.
+    /// Device tag of the end; empty = at both ends. The store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub at: String,
     /// The device of `at` by id, in memory only (set the text with [`Accessory::set_at`]).
     #[serde(skip)]
@@ -154,6 +155,10 @@ pub struct Accessory {
     /// Quantity per end.
     pub count: u32,
 }
+
+super::device_ref::ref_pairs!(Accessory, |a| [super::device_ref::pair::device(a.at_device, &a.at), 0], |a, [id, _]| if id != 0 {
+    a.at_device = super::device_ref::DeviceRef(id);
+});
 
 impl Accessory {
     /// Sets the device tag of the end (empty: both ends). The accessory is unbound until

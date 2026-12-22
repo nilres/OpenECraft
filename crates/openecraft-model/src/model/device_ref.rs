@@ -65,6 +65,12 @@ pub trait Reference: Copy + Default {
     /// The text that waits for the tags of the ids of the key `key` of the store form ([`key_id`])
     /// and the reference to them; none when `key` is a text.
     fn of_key(key: &str) -> Option<(String, Self)>;
+
+    /// The id and pin the store form writes for the text `text` bound to `self`
+    /// ([`super::structure_refs::stored_ref`]); none: the text. A route key stays a text (roadmap 2.2b PR 5d).
+    fn stored(self, _text: &str) -> Option<(u64, Option<&str>)> {
+        None
+    }
 }
 
 impl Reference for DeviceRef {
@@ -75,6 +81,10 @@ impl Reference for DeviceRef {
     fn of_key(key: &str) -> Option<(String, Self)> {
         key_id(key).map(|(id, pin)| (waiting_text(id, pin), DeviceRef(id)))
     }
+
+    fn stored(self, text: &str) -> Option<(u64, Option<&str>)> {
+        super::structure_refs::stored_ref(false, self.id(), text)
+    }
 }
 
 impl Reference for CableRef {
@@ -84,6 +94,10 @@ impl Reference for CableRef {
 
     fn of_key(key: &str) -> Option<(String, Self)> {
         key_id(key).filter(|(_, pin)| pin.is_none()).map(|(id, _)| (waiting_text(id, None), CableRef(id)))
+    }
+
+    fn stored(self, text: &str) -> Option<(u64, Option<&str>)> {
+        super::structure_refs::stored_ref(true, self.id(), text)
     }
 }
 
@@ -184,18 +198,17 @@ pub type RouteText = RefText<RouteRef>;
 
 /// A text that names a device or a cable and its reference `R`, in memory only ([`DeviceText`],
 /// [`CableText`], [`RouteText`]).
-/// It is written as the text alone, so lists of them keep their file and exchange form; a new
+/// The exchange form writes the text alone; the store form writes a bound one by the id
+/// ([`Reference::stored`]: `{"id": 17}`, `{"id": 17, "pin": "A1"}`). A new
 /// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
 /// It is read as a text or as the store form by id (roadmap 2.2b PR 5): `{"id": 17}`,
 /// `{"id": 17, "pin": "A1"}` or a key of [`Reference::of_key`] (`~17`, also as a map key), bound to
 /// the id with a text that waits for its tag until the project is read.
 /// The text is set with [`RefText::set`] (the walks of `identity.rs` and `tag_fields.rs`
 /// borrow both through [`RefText::parts_mut`]).
-#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
-#[serde(transparent)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct RefText<R: Reference> {
     text: String,
-    #[serde(skip)]
     reference: R,
 }
 
@@ -235,6 +248,29 @@ impl<R: Reference> RefText<R> {
     pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut R) {
         (&mut self.text, &mut self.reference)
     }
+}
+
+impl<R: Reference> serde::Serialize for RefText<R> {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self.reference.stored(&self.text) {
+            Some((id, pin)) => IdForm { id, pin }.serialize(s),
+            None => s.serialize_str(&self.text),
+        }
+    }
+}
+
+/// The store form of a reference by id: `{"id": 17}`, `{"id": 17, "pin": "A1"}`.
+#[derive(serde::Serialize)]
+struct IdForm<'a> {
+    id: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pin: Option<&'a str>,
+}
+
+/// Writes a map whose keys are references as texts: keys by id are roadmap 2.2b PR 5d
+/// (`#[serde(serialize_with = "...::keyed_by_text")]`).
+pub fn keyed_by_text<T: serde::Serialize, S: serde::Serializer>(map: &T, s: S) -> Result<S::Ok, S::Error> {
+    super::structure_refs::nested(|| map.serialize(s))
 }
 
 impl<'de, R: Reference> serde::Deserialize<'de> for RefText<R> {
@@ -364,6 +400,111 @@ pub fn set_texts(list: &mut Vec<DeviceText>, texts: impl IntoIterator<Item = Str
 pub fn point_tag(point: &str) -> &str {
     point.split_once(':').map_or(point, |(tag, _)| tag)
 }
+
+/// The holders that keep the text of a device or a cable as a `String` beside its reference
+/// (symbols, wires, connection and cable definitions, enclosures, panel items, harness ends, cable
+/// accessories): their texts are written as [`RefText`] writes its text, by the id in the store form
+/// (roadmap 2.2b PR 5c). A field sees no other, so the holder ([`ref_pairs`]) puts the ids of its
+/// pairs here while it is written, and takes the ids read after it was read.
+pub mod pair {
+    use super::{CableRef, DeviceRef, DeviceText, IdForm, Reference};
+    use serde::{Deserialize, Serialize};
+    use std::cell::Cell;
+
+    thread_local! {
+        /// The ids of the first and second pair of the holder being written or read (0: a text).
+        static IDS: Cell<[u64; 2]> = const { Cell::new([0; 2]) };
+    }
+
+    /// The id the store form writes for `text` bound to `r` (0: the text).
+    pub fn device(r: DeviceRef, text: &str) -> u64 {
+        r.stored(text).filter(|(_, pin)| pin.is_none()).map_or(0, |(id, _)| id)
+    }
+
+    /// [`device`] for a cable.
+    pub fn cable(r: CableRef, text: &str) -> u64 {
+        r.stored(text).map_or(0, |(id, _)| id)
+    }
+
+    /// Writes a holder (`work`) whose pairs are written as `ids`.
+    pub fn writing<T>(ids: [u64; 2], work: impl FnOnce() -> T) -> T {
+        let before = IDS.with(|c| c.replace(ids));
+        let written = work();
+        IDS.with(|c| c.set(before));
+        written
+    }
+
+    /// Reads a holder (`work`) and the ids its pairs were read with (0: a text).
+    pub fn reading<T, E>(work: impl FnOnce() -> Result<T, E>) -> Result<(T, [u64; 2]), E> {
+        let before = IDS.with(|c| c.replace([0; 2]));
+        let read = work();
+        let ids = IDS.with(|c| c.replace(before));
+        read.map(|holder| (holder, ids))
+    }
+
+    fn write<S: serde::Serializer>(i: usize, text: &str, s: S) -> Result<S::Ok, S::Error> {
+        match IDS.with(Cell::get)[i] {
+            0 => s.serialize_str(text),
+            id => IdForm { id, pin: None }.serialize(s),
+        }
+    }
+
+    fn read<'de, D: serde::Deserializer<'de>>(i: usize, d: D) -> Result<String, D::Error> {
+        let read = DeviceText::deserialize(d)?;
+        if let Some(id) = read.id() {
+            IDS.with(|c| {
+                let mut ids = c.get();
+                ids[i] = id;
+                c.set(ids);
+            });
+        }
+        Ok(read.text)
+    }
+
+    /// `serialize_with` of the text of the first pair.
+    pub fn first<S: serde::Serializer>(text: &str, s: S) -> Result<S::Ok, S::Error> {
+        write(0, text, s)
+    }
+
+    /// `serialize_with` of the text of the second pair.
+    pub fn second<S: serde::Serializer>(text: &str, s: S) -> Result<S::Ok, S::Error> {
+        write(1, text, s)
+    }
+
+    /// `deserialize_with` of the text of the first pair.
+    pub fn read_first<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+        read(0, d)
+    }
+
+    /// `deserialize_with` of the text of the second pair.
+    pub fn read_second<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+        read(1, d)
+    }
+}
+
+/// `Serialize` and `Deserialize` of a holder of [`pair`]s, whose derived ones are its inherent
+/// functions (`#[serde(remote = "Self")]`): `|holder| ids` the ids its pairs are written by
+/// ([`pair::device`], [`pair::cable`]), `|holder, ids| …` binds the ids read.
+macro_rules! ref_pairs {
+    ($ty:ty, |$w:ident| $write:expr, |$r:ident, $ids:pat_param| $read:expr) => {
+        impl serde::Serialize for $ty {
+            fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+                let $w = self;
+                $crate::model::device_ref::pair::writing($write, || <$ty>::serialize(self, s))
+            }
+        }
+
+        impl<'de> serde::Deserialize<'de> for $ty {
+            fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+                #[allow(unused_mut)]
+                let (mut $r, $ids) = $crate::model::device_ref::pair::reading(|| <$ty>::deserialize(d))?;
+                $read;
+                Ok($r)
+            }
+        }
+    };
+}
+pub(crate) use ref_pairs;
 
 #[cfg(test)]
 mod tests;

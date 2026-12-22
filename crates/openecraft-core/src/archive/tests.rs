@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::DATED_FORMAT;
+use crate::model::PROP_IDS_FORMAT;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
 use crate::sample::demo_project;
@@ -43,7 +43,7 @@ fn archive_contains_project_files_and_manifest() {
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
     let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
-    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", DATED_FORMAT));
+    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));
     assert_eq!(m.version, SPLIT_VERSION);
     // The files of a split project, its index first, and the PDF.
     assert_eq!((m.files.first().map(String::as_str), m.files.last().map(String::as_str)), (Some(storage::INDEX), Some("project.pdf")));
@@ -102,16 +102,15 @@ fn old_files_are_converted() {
     let (prj, conv) = convert(old).unwrap();
     assert_eq!(conv.from, 0);
     assert!(conv.converted());
-    assert_eq!(conv.steps.len(), 5);
+    assert_eq!(conv.steps.len(), 6);
     assert!(conv.message().unwrap().contains("1"));
-    // Its part references have ids now, which only the newest format keeps (roadmap 2.22).
-    assert_eq!(prj.format, DATED_FORMAT);
+    assert_eq!(prj.format, FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    let written = format!("\"format\": {}", DATED_FORMAT.number());
+    let written = format!("\"format\": {}", FORMAT.number());
     assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: DATED_FORMAT, steps: Vec::new() });
+    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
     let newer = prj.to_json().replace(&written, &format!("\"format\": {}", (NEWEST_FORMAT + 1).number()));
     let err = convert(&newer).unwrap_err();
     assert!(err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
@@ -197,8 +196,6 @@ fn property_ids_of_format_2026_12_20_are_upgraded() {
     let (again, conv) = convert(&text).unwrap();
     assert!(conv.steps.is_empty());
     assert_eq!((again.property_db, again.property_rows), (prj.property_db, prj.property_rows));
-    // Without property ids a project stays in the format 0.1.7 reads.
-    assert!(crate::sample::demo_project().file_format() <= DATED_FORMAT);
 }
 
 /// One fixture per format version `convert` still reads (see `fixtures/`).
@@ -213,11 +210,10 @@ const FIXTURES: [(u32, &str); 8] = [
     (7, include_str!("fixtures/format7.oec")),
 ];
 
-/// One fixture per format this version reads without a conversion: from [`FORMAT`] to
-/// [`NEWEST_FORMAT`], the project of `format7.oec` with what each format holds first (a
-/// standard, a region, a keyed accepted message, a property row). `format11.oec` is the
-/// file of 2026.12.20 as the development builds of that format numbered it.
-const CURRENT_FIXTURES: [(FileFormat, &str); 6] = [
+/// One fixture per format from 8 to the one before [`FORMAT`], the project of `format7.oec` with
+/// what each format holds first (a standard, a region, a keyed accepted message, a property row).
+/// `format11.oec` is the file of 2026.12.20 as the development builds of that format numbered it.
+const NAMED_FIXTURES: [(FileFormat, &str); 6] = [
     (FileFormat::counted(8), include_str!("fixtures/format8.oec")),
     (FileFormat::counted(9), include_str!("fixtures/format9.oec")),
     (FileFormat::counted(10), include_str!("fixtures/format10.oec")),
@@ -241,9 +237,7 @@ fn every_old_fixture_upgrades_on_open() {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
             assert_eq!(conv.from, from);
             assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
-            // The newest format for a fixture with part references (roadmap 2.22).
-            assert_eq!(prj.format, prj.file_format());
-            assert!(prj.format == FORMAT || prj.format == DATED_FORMAT || prj.format == NEWEST_FORMAT, "format {from}");
+            assert_eq!((prj.format, prj.file_format()), (FORMAT, FORMAT), "format {from}");
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
             assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new() });
@@ -252,33 +246,43 @@ fn every_old_fixture_upgrades_on_open() {
     }
 }
 
-/// The formats from [`FORMAT`] on are this version's own: read without a conversion, kept as
-/// they are (11 as the 2026.12.20 it stands for) and written back the same.
+/// The formats 8 to 2026.12.21 named devices by their tags in the holders: opened, they are converted
+/// to [`FORMAT`] (the original is kept), which names them by id, and written back read without a step
+/// as the same project; the tags of the holders are those of the file.
 #[test]
-fn every_current_fixture_opens_without_a_conversion() {
-    for (from, text) in CURRENT_FIXTURES {
-        for bytes in [text.as_bytes().to_vec(), archive_of_version_1(text)] {
+fn every_fixture_of_the_formats_by_tag_upgrades_on_open() {
+    for (from, text) in NAMED_FIXTURES {
+        // The fixtures hold no symbol: one shows the first device.
+        let tag = convert(text).unwrap().0.names.iter().next().map(|(t, _)| t.clone()).unwrap();
+        let mut v: serde_json::Value = serde_json::from_str(text).unwrap();
+        v["pages"][0]["symbols"].as_array_mut().unwrap().push(serde_json::json!({ "id": 990_001, "sym": "coil", "tag": tag }));
+        v["next_id"] = 990_002.into();
+        let text = v.to_string();
+        for bytes in [text.as_bytes().to_vec(), archive_of_version_1(&text)] {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
-            assert_eq!(conv, Conversion { from, steps: Vec::new() }, "format {from}");
-            assert!(!conv.converted() && conv.message().is_none(), "format {from}");
-            let kept = if from == FileFormat::counted(11) { DATED_FORMAT } else { from };
-            assert_eq!((prj.format, prj.file_format()), (kept, kept), "format {from}");
-            let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
-            assert_eq!(conv, Conversion { from: kept, steps: Vec::new() });
+            assert_eq!(conv.from, from);
+            assert!(conv.converted() && conv.steps.last().is_some_and(|s| s == "1 device and cable references saved as ids"), "format {from}: {:?}", conv.steps);
+            assert_eq!((prj.format, prj.file_format()), (FORMAT, FORMAT), "format {from}");
+            let written = prj.to_json();
+            assert!(written.contains("\"tag\": {\n") && written.contains("\"id\": "), "format {from}");
+            let (again, conv) = read_project(written.as_bytes()).unwrap();
+            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() }, "format {from}");
             assert!(again == prj, "format {from}");
+            assert_eq!(serde_json::to_value(&again).unwrap(), serde_json::to_value(&prj).unwrap(), "format {from}: the exchange form");
+            assert_eq!(again.to_json(), written, "format {from}");
         }
     }
-    assert_eq!(CURRENT_FIXTURES[0].0, FORMAT);
-    assert_eq!(CURRENT_FIXTURES[5].0, NEWEST_FORMAT);
+    assert_eq!(NAMED_FIXTURES[0].0, FileFormat::counted(8));
+    assert_eq!(NAMED_FIXTURES[5].0, PROP_IDS_FORMAT);
+    assert!(PROP_IDS_FORMAT < FORMAT && FORMAT == NEWEST_FORMAT);
 }
 
 #[test]
 fn the_steps_of_each_fixture_are_reported() {
     let all = |from: usize| convert(FIXTURES[from].1).unwrap().1.steps;
-    let steps = |from: usize| all(from).into_iter().filter(|s| !s.contains("names saved as rows")).collect::<Vec<_>>();
-    // Every format before 8 gets its names as rows; the fixture of format 7 has four devices.
-    assert_eq!(all(7), vec!["4 device, cable and harness names saved as rows".to_string()]);
-    assert!(all(3).last().is_some_and(|s| s.ends_with("names saved as rows")));
+    let steps = |from: usize| all(from).into_iter().filter(|s| !s.contains("names saved as rows") && !s.contains("saved as ids")).collect::<Vec<_>>();
+    // Every format before 8 gets its names as rows; the fixture of format 7 has four devices and no holder of them.
+    assert_eq!(all(7), ["4 device, cable and harness names saved as rows"]);
     let has = |from: usize, text: &str| assert!(steps(from).iter().any(|s| s.contains(text)), "format {from}: {:?}", steps(from));
     has(0, "single part assignments");
     has(0, "placed properties converted");
@@ -476,7 +480,7 @@ fn a_project_with_mounting_planes_is_written_in_the_newest_format() {
     assert_eq!(prj.file_format(), FORMAT);
     crate::panel::add_plane(&mut prj, 0, crate::panel::MountingPlane { w: 200.0, h: 200.0, distance: 50.0, ..Default::default() }).unwrap();
     assert_eq!(prj.file_format(), FORMAT);
-    assert!(prj.to_json().contains(&format!("\"format\": {FORMAT},")));
+    assert!(prj.to_json().contains(&format!("\"format\": {},", FORMAT.number())));
     // This version reads it back without a note.
     let (back, conv) = convert(&prj.to_json()).unwrap();
     assert_eq!(back.layout.enclosures[0].planes.len(), 1);
@@ -527,8 +531,7 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let mut files = crate::storage::split(&prj).unwrap();
     let index = files.get_mut(crate::storage::INDEX).unwrap();
     let mut v: serde_json::Value = serde_json::from_slice(index).unwrap();
-    // Its jumpers are links now, which only the newest format holds.
-    assert_eq!(v["project"]["format"], crate::model::DATED_FORMAT);
+    assert_eq!(v["project"]["format"], FORMAT);
     v["project"]["format"] = 3.into();
     *index = serde_json::to_vec(&v).unwrap();
     let (joined, conv) = crate::storage::join(&files).unwrap();
@@ -544,103 +547,6 @@ fn file_format_reads_the_top_level_format() {
     assert!(refuse_newer_file(format!("{{ \"format\": {} }}", (crate::model::NEWEST_FORMAT + 1).number()).as_bytes()).is_err());
 }
 
-#[test]
-fn a_project_with_regions_is_written_in_the_format_that_holds_them() {
-    use crate::model::{REGIONS_FORMAT, STANDARDS_FORMAT};
-    let region = || crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() };
-    // Without regions: the format before, opened without a conversion.
-    let mut prj = crate::model::Project::default();
-    assert_eq!(prj.file_format(), FORMAT);
-    let (_, conv) = convert(&prj.to_json()).unwrap();
-    assert!(!conv.converted());
-    // With a region: format 10, which a version of the format before refuses instead of
-    // dropping the rows of the region; read back by this one.
-    prj.pages[0].regions.push(region());
-    let text = prj.to_json();
-    assert!(text.contains(&format!("\"format\": {REGIONS_FORMAT},")), "{}", &text[..200]);
-    let (back, conv) = convert(&text).unwrap();
-    assert!(!conv.converted());
-    assert_eq!(back.pages[0].regions.len(), 1);
-    assert!(refuse_newer(NEWEST_FORMAT).is_ok() && refuse_newer(NEWEST_FORMAT + 1).is_err());
-    // The region gone, the format before again; a region on a parked page keeps format 10.
-    prj.pages[0].regions.clear();
-    assert_eq!(prj.file_format(), FORMAT);
-    let mut parked = prj.clone();
-    let mut page = parked.pages[0].clone();
-    page.regions.push(region());
-    parked.model_options.options.push(crate::model::options::ModelOption { name: "Off".into(), parked: vec![crate::model::options::Parked { page: page.id, index: 0, item: crate::model::options::Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
-    assert_eq!(parked.file_format(), REGIONS_FORMAT);
-    // Standards alone keep format 9, which the builds of that format open and this one reads;
-    // with a region besides, format 10.
-    let mut standards = prj.clone();
-    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
-    assert_eq!(standards.file_format(), STANDARDS_FORMAT);
-    let (back, conv) = convert(&standards.to_json()).unwrap();
-    assert!(!conv.converted() && !back.standards.libraries.is_empty());
-    standards.pages[0].regions.push(region());
-    assert_eq!(standards.file_format(), REGIONS_FORMAT);
-}
-
-/// Format 10 is read by 0.1.6, which knows no point placed for a number and no pre-planned
-/// connection: a project that holds one, wherever it is kept, is written in format 11.
-#[test]
-fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_format() {
-    use crate::model::connection::PinKey;
-    use crate::model::{compare, options, page_templates::PageTemplate, revision, ConnDef, REGIONS_FORMAT};
-    use std::sync::Arc;
-    assert!(DATED_FORMAT > REGIONS_FORMAT && refuse_newer(DATED_FORMAT).is_ok());
-    let number = ConnDef { id: 900_001, line: 900_000, t: 0.5, hidden: true, number: "5".into(), ..Default::default() };
-    let planned = ConnDef { id: 900_002, from: Some(PinKey(12, 0)), to: Some(PinKey(7, 1)), ..Default::default() };
-    // A point placed by hand is known to the older versions.
-    let mut plain = Project::default();
-    plain.pages[0].conn_defs.push(ConnDef { id: 900_003, number: "W1".into(), ..Default::default() });
-    assert_eq!(plain.file_format(), FORMAT);
-    for point in [number, planned] {
-        let mut page = plain.pages[0].clone();
-        page.conn_defs.push(point.clone());
-        let parked = |item: options::Item| options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: page.id, index: 0, item, order: Vec::new() }], ..Default::default() };
-        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "checkpoint", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
-        held[0].1.pages = vec![page.clone()];
-        held[1].1.model_options.options.push(parked(options::Item::Page(Box::new(page.clone()))));
-        held[2].1.model_options.options.push(parked(options::Item::ConnDef(point.clone())));
-        held[3].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(vec![page.clone()])), ..Default::default() });
-        let whole = Arc::new(held[0].1.clone());
-        held[4].1.revisions.push(revision::Revision { name: "B1".into(), state: revision::State::Checkpoint, project: compare::Stored(whole), ..Default::default() });
-        let mut template = PageTemplate { name: "T".into(), ..Default::default() };
-        template.content.conn_defs.push(point);
-        held[5].1.page_templates.push(template);
-        for (at, prj) in held {
-            assert_eq!(prj.file_format(), DATED_FORMAT, "{at}");
-            assert!(prj.to_json().contains(&format!("\"format\": {},", DATED_FORMAT.number())), "{at}");
-        }
-    }
-}
-
-/// So is one with a further placement or an auxiliary function: 0.1.6 would take the placement
-/// for a function of its own.
-#[test]
-fn a_project_with_further_placements_is_written_in_the_newest_format() {
-    use crate::model::{options, page_templates::PageTemplate, revision, SymbolInst};
-    use std::sync::Arc;
-    let symbol = SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() };
-    let mut plain = Project::default();
-    plain.pages[0].symbols.push(symbol.clone());
-    assert_eq!(plain.file_format(), FORMAT);
-    for symbol in [SymbolInst { id: 900_002, function: 900_001, ..symbol.clone() }, SymbolInst { id: 900_002, auxiliary: true, ..symbol }] {
-        let mut held = vec![("page", plain.clone()), ("parked symbol", plain.clone()), ("revision", plain.clone()), ("page template", plain.clone())];
-        held[0].1.pages[0].symbols.push(symbol.clone());
-        let pages = held[0].1.pages.clone();
-        held[1].1.model_options.options.push(options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: pages[0].id, index: 0, item: options::Item::Symbol(Box::new(symbol.clone())), order: Vec::new() }], ..Default::default() });
-        held[2].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(pages)), ..Default::default() });
-        let mut template = PageTemplate { name: "T".into(), ..Default::default() };
-        template.content.symbols.push(symbol);
-        held[3].1.page_templates.push(template);
-        for (at, prj) in held {
-            assert_eq!(prj.file_format(), DATED_FORMAT, "{at}");
-        }
-    }
-}
-
 /// The wire numbers of an older file are on points once it is open: the project is stamped with
 /// the format it is then written in.
 #[test]
@@ -652,7 +558,7 @@ fn an_older_file_with_wire_numbers_is_stamped_with_the_newest_format() {
     prj.fix_next_id();
     assert_eq!(prj.file_format(), FORMAT);
     let (read, conv) = convert(&prj.to_json()).unwrap();
-    assert_eq!((conv.from, read.format, read.file_format()), (FORMAT, DATED_FORMAT, DATED_FORMAT));
+    assert_eq!((conv.from, read.format, read.file_format()), (FORMAT, FORMAT, FORMAT));
     let (again, _) = convert(&read.to_json()).unwrap();
     assert!(again == read);
 }

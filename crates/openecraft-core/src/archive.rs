@@ -274,6 +274,15 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} device, cable and harness names saved as rows", names));
         }
     }
+    if from < FORMAT {
+        // 2026.12.22 writes the device or cable a holder names by its id (roadmap 2.2b PR 5c).
+        let mut bound = prj.complete().into_owned();
+        bound.bind_devices();
+        let held = bound.bound_ids().into_iter().filter(|id| *id != 0).count();
+        if held > 0 {
+            steps.push(tr_fmt!("{} device and cable references saved as ids", held));
+        }
+    }
     Ok((prj, Conversion { from, steps }))
 }
 

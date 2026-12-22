@@ -643,38 +643,40 @@ fn further_placements_follow_the_edits_of_the_tools() {
     assert_eq!(s.project().unwrap().pages[1].symbols[0].function, 100);
 }
 
+/// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): a file of
+/// the format before it (2026.12.21, devices by tag) is written only with upgrade, which keeps the
+/// original; a file of the format is written without asking.
 #[test]
-fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
+fn a_file_of_the_format_before_ids_is_written_only_with_upgrade() {
+    use openecraft_core::model::{SymbolInst, FORMAT, PROP_IDS_FORMAT};
     let dir = temp_dir("session-raise");
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
     let on_disk = || archive::file_format(&std::fs::read(&file).unwrap());
-    // A main function keeps the other one auxiliary.
-    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let mut v = serde_json::to_value(&prj).unwrap();
+    v["format"] = PROP_IDS_FORMAT.number().into();
+    let original = serde_json::to_string_pretty(&v).unwrap();
+    std::fs::write(&file, &original).unwrap();
+    assert_eq!(on_disk(), PROP_IDS_FORMAT);
     let mut s = session();
-    s.replace(Project::default(), None);
-    s.save(Some(path)).unwrap();
-    let original = std::fs::read(&file).unwrap();
+    s.open_as(path, Upgrade::Ask).unwrap();
+    s.edit("", |p| p.info.name = "Plant".into()).unwrap();
+    let err = s.save(None).unwrap_err();
+    assert!(err.contains("older file format") && err.contains("upgrade"), "{err}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
+    s.agree_upgrade();
+    s.save(None).unwrap();
+    let backup = dir.join(format!("plant.oec.format{PROP_IDS_FORMAT}.bak"));
+    assert_eq!(std::fs::read_to_string(&backup).unwrap(), original);
     assert_eq!(on_disk(), FORMAT);
-    let backup = dir.join(format!("plant.oec.format{FORMAT}.bak"));
-    // Another session opens it: refused without consent, the changes stay.
+    // Written in the format, the symbol names its device by id; the next save asks nothing.
+    assert!(std::fs::read_to_string(&file).unwrap().contains("\"tag\": {\n"));
     let mut other = session();
     other.open(path).unwrap();
-    assert!(other.not_written().is_none());
-    raise(&mut other);
-    let e = other.save(None).unwrap_err();
-    assert!(e.contains("pass upgrade") && other.not_written().as_deref() == Some(e.as_str()), "{e}");
-    assert!(other.unsaved() && !backup.exists());
-    assert_eq!(std::fs::read(&file).unwrap(), original);
-    other.agree_upgrade();
+    other.edit("", |p| p.info.name = "Plant 2".into()).unwrap();
     other.save(None).unwrap();
-    assert_eq!(std::fs::read(&backup).unwrap(), original);
-    assert_eq!(on_disk(), DATED_FORMAT);
-    // The session that wrote the file first is asked nothing.
-    std::fs::write(&file, &original).unwrap();
-    std::fs::remove_file(&backup).unwrap();
-    raise(&mut s);
-    s.save(None).unwrap();
-    assert!(on_disk() == DATED_FORMAT && !backup.exists());
+    assert!(on_disk() == FORMAT && !dir.join(format!("plant.oec.format{FORMAT}.bak")).exists());
 }

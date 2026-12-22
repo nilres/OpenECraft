@@ -92,8 +92,10 @@ fn node_of<T: Serialize>(value: &T, split: bool) -> Option<Node> {
     serde_json::from_str(&text.ok()?).ok()
 }
 
+/// A record names devices by the ids of rows the driver does not have: they are written as they were read.
 fn through<T: Serialize + DeserializeOwned>(bytes: &[u8], split: bool) -> Option<Node> {
-    node_of(&serde_json::from_slice::<T>(bytes).ok()?, split)
+    let value = serde_json::from_slice::<T>(bytes).ok()?;
+    structure_refs::store_form(&Rows::default(), || structure_refs::holders_scope(|| node_of(&value, split)))
 }
 
 /// A page names its identifiers by the ids of rows the driver does not have: they are

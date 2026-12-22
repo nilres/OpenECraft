@@ -75,8 +75,8 @@ fn projects_are_archived_converted_and_verified() {
     let old = dir.join("old.oec");
     std::fs::write(&old, r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#).unwrap();
     let c = run(&mut s, "convert_project", json!({ "path": old.display().to_string() })).unwrap();
-    assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(0), Some(u64::from(openecraft_core::model::FORMAT))));
-    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::FORMAT)));
+    assert_eq!((c["from"].as_u64(), &c["to"]), (Some(0), &openecraft_core::model::FORMAT.shown()));
+    assert!(std::fs::read_to_string(&old).unwrap().contains(&format!("\"format\": {}", openecraft_core::model::FORMAT.number())));
     // The original is kept beside it.
     assert!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap().contains("\"name\": \"Old\""));
     let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
@@ -357,7 +357,7 @@ fn an_older_project_folder_is_converted_in_place_and_then_written() {
     // convert_project upgrades the folder in place, keeping its project ID.
     let mut s = session();
     let c = run(&mut s, "convert_project", json!({ "path": path })).unwrap();
-    assert_eq!(c["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert_eq!(c["from"], (openecraft_core::model::FORMAT - 1).shown());
     assert!(dir.join(format!("plant.format{}.bak", openecraft_core::model::FORMAT - 1)).join("project.json").is_file());
     edit(true);
     let mut s = session();
@@ -400,7 +400,7 @@ fn reorganize_project_keeps_a_backup_and_the_same_project() {
     make_older(&dir.join("plant").join("project.json"));
     let mut s = session();
     let r = run(&mut s, "reorganize_project", json!({ "path": path })).unwrap();
-    assert_eq!(r["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert_eq!(r["from"], (openecraft_core::model::FORMAT - 1).shown());
     assert_eq!(r["check"]["passed"], json!(true), "{r}");
     let backup = std::path::PathBuf::from(r["backup"].as_str().unwrap());
     assert!(backup.join("project.json").is_file() && backup.join("plant.oecproj").is_file());

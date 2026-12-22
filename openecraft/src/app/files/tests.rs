@@ -925,62 +925,27 @@ fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
     assert_eq!(app.session.prj.info.name, openecraft_core::model::Project::new_default().info.name);
 }
 
-/// Save asks before a project file of the format 8 is written in the newest format: Cancel writes
-/// nothing, Upgrade keeps the original beside it first.
+/// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): Save writes
+/// a project file of it without asking and keeps no copy.
 #[test]
-fn saving_in_the_newest_format_asks_and_keeps_the_original() {
-    use openecraft_core::model::{SymbolInst, FORMAT, DATED_FORMAT};
+fn saving_a_file_of_the_format_asks_nothing() {
+    use openecraft_core::model::{SymbolInst, FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("plant.oec");
     let mut prj = openecraft_core::model::Project::default();
     prj.normalize();
-    let original = prj.to_json();
-    std::fs::write(&file, &original).unwrap();
+    std::fs::write(&file, prj.to_json()).unwrap();
     let (mut app, ctx) = app();
     app.replace_project(prj, Some(file.display().to_string()));
-    // A main function keeps the other one auxiliary.
     app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
     app.session.commit(true);
     app.save(&ctx, false);
-    app.save(&ctx, false);
-    assert_eq!(app.raised.len(), 1, "asked once at a time");
-    assert!(app.saves_under_way());
-    let backup = format!("plant.oec.format{FORMAT}.bak");
-    let r = app.raised.remove(0);
-    assert!(r.question.contains(&backup) && r.question.contains(&DATED_FORMAT.to_string()), "{}", r.question);
-    assert!(app.session.dirty() && !dir.join(&backup).exists());
-    assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
-    app.agree_raised(&ctx, r);
-    assert!(!app.session.dirty() && app.raised.is_empty());
-    assert_eq!(std::fs::read_to_string(dir.join(&backup)).unwrap(), original);
-    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), DATED_FORMAT);
-    // Saved again without a question.
-    app.save(&ctx, false);
-    assert!(app.raised.is_empty());
+    assert!(app.raised.is_empty() && !app.session.dirty());
+    assert!(!dir.join(format!("plant.oec.format{FORMAT}.bak")).exists());
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), FORMAT);
     let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// Discard changes takes those that wait for the newest file format out of the journal of the
-/// folder: the next open does not replay them.
-#[test]
-fn discard_changes_takes_them_out_of_the_journal() {
-    use openecraft_core::model::{Project, SymbolInst};
-    use openecraft_core::store::{journal, ProjectFolderStore};
-    let (mut app, ctx) = app();
-    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
-    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
-    ProjectFolderStore::create_in(&fs, &manifest, &Project::default()).unwrap();
-    let project = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
-    app.replace_project_in(Some(fs.clone()), false, project, Some(manifest.display().to_string()));
-    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-    app.session.commit(true);
-    let segments = || journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.len();
-    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(Project::new_default()), None));
-    assert!(app.discard.pending().is_some() && segments() == 1);
-    app.discard_changes(&ctx, false);
-    assert!(app.discard.pending().is_none() && segments() == 0);
 }
 
 #[test]

@@ -458,10 +458,10 @@ fn a_full_save_finishes_a_stopped_fold_first() {
     assert!(!fs.exists(&dir.join(fold::JOURNAL)) && !fs.exists(&dir.join(format!("{page}.tmp"))));
 }
 
-/// A file of the format 8 counts as raised once the project needs the newest format; a project in
-/// that format, an older file (asked about when it was opened) and a missing one do not.
+/// Every project is written in [`FORMAT`]: no file of it is raised, an older file was asked about
+/// when it was opened, a missing one is none; the original of either is kept beside it.
 #[test]
-fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
+fn a_project_raises_no_file_it_is_written_over() {
     let dir = temp_dir("raised");
     let plain = Project::default();
     let mut raised = plain.clone();
@@ -474,7 +474,7 @@ fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
     FolderStore::create(&split, &plain).unwrap();
     for path in [&file, &manifest, &split] {
         assert_eq!(raised_from(&fsys::Native, path, &plain), None, "{}", path.display());
-        assert_eq!(raised_from(&fsys::Native, path, &raised), Some(FORMAT), "{}", path.display());
+        assert_eq!(raised_from(&fsys::Native, path, &raised), None, "{}", path.display());
     }
     assert_eq!(keep_original(&file, FORMAT).unwrap(), dir.join(format!("plant.oec.format{FORMAT}.bak")));
     let copy = keep_original(&manifest, FORMAT).unwrap();
@@ -486,14 +486,13 @@ fn a_project_that_needs_the_newest_format_raises_the_file_it_is_written_over() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The release that names the newest format after its date upgrades the files of 11 (and of 8
-/// to 10) that need it, as it upgrades every older format.
+/// A later format that only some projects need raises the files of [`FORMAT`] that it is written
+/// over, as it upgrades every older format.
 #[test]
-fn a_dated_newest_format_upgrades_the_files_of_11() {
+fn a_dated_newest_format_raises_the_files_of_the_format() {
     let (eleven, dated) = (crate::model::FileFormat::counted(11), crate::model::FileFormat::dated(2027, 1, 15));
-    assert!(raises_to(eleven, dated, dated));
     assert!(raises_to(FORMAT, dated, dated));
-    assert!(!raises_to(eleven, crate::model::REGIONS_FORMAT, dated), "a project without the newest data is written in an older format");
+    assert!(!raises_to(FORMAT, FORMAT, dated), "a project without the newest data is written in the format");
     assert!(!raises_to(dated, dated, dated));
     assert!(!raises_to(FORMAT - 1, dated, dated), "asked about when it was opened");
     assert!(crate::archive::refuse_newer_than(eleven, dated).is_ok());

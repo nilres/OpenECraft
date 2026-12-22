@@ -1615,7 +1615,10 @@ fn the_side_tables_are_bound_after_building_and_reading_and_their_exchange_form_
 fn the_old_file_form_of_the_side_tables_round_trips_unchanged() {
     let prj = side_tabled();
     let json = prj.to_json();
-    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    // The store form names them by id (roadmap 2.2b PR 5c), the exchange form by tag as before.
+    let stored: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(stored["pct_loops"][0]["devices"], serde_json::json!([{"id": prj.names["-K1"]}, {"id": prj.names["-S1"]}]));
+    let value = serde_json::to_value(&prj).unwrap();
     assert_eq!(value["pct_loops"][0]["devices"], serde_json::json!(["-K1", "-S1"]));
     assert_eq!(value["review"]["requests"][0]["devices"], serde_json::json!(["-M1", "-NOROW"]));
     assert_eq!(value["inspection"]["results"][0]["circuit"], "-F1");
@@ -1637,7 +1640,7 @@ fn the_old_file_form_of_the_side_tables_round_trips_unchanged() {
     // An empty device of a solar array or an electrode is left out as before.
     let mut empty = prj.clone();
     empty.layout.plot.solar.last_mut().unwrap().combiner.set("");
-    let value: serde_json::Value = serde_json::from_str(&empty.to_json()).unwrap();
+    let value = serde_json::to_value(&empty).unwrap();
     assert!(value["layout"]["plot"]["solar"].as_array().unwrap().last().unwrap().get("combiner").is_none());
     assert_eq!(Project::from_json(&json).unwrap().to_json(), json);
 }
@@ -1950,7 +1953,9 @@ fn the_side_cables_are_bound_after_building_and_reading_and_their_exchange_form_
         assert_eq!(*id, Some(cable_id(&prj, tag)), "{kind} {tag}");
     }
     let json = prj.to_json();
-    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let stored: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(stored["plc"]["connections"][0]["cable"], serde_json::json!({"id": cable_id(&prj, "-WT1")}), "the store form names it by id");
+    let value = serde_json::to_value(&prj).unwrap();
     assert_eq!(value["plc"]["connections"][0]["cable"], "-WT1");
     assert_eq!(value["field"]["routes"][0]["cable"], "-WT2");
     assert_eq!(value["field"]["accessories"][0]["cable"], "-WT1");
@@ -2152,7 +2157,9 @@ fn the_points_and_route_keys_are_bound_after_building_and_reading_and_their_exch
     assert!(holders.iter().any(|h| h.1 == "-NOROW" && h.2.is_none()), "a tag without a device stays unbound");
     assert!(holders.iter().any(|h| h.1 == "-WT1" && h.2 == Some(cable_id(&prj, "-WT1"))), "a cable route names its cable");
     let json = prj.to_json();
-    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let stored: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(stored["wiring_marks"][0]["from"], serde_json::json!({"id": prj.names["-K1"], "pin": "A1"}), "the store form names it by id");
+    let value = serde_json::to_value(&prj).unwrap();
     assert_eq!(value["wiring_marks"][0]["from"], "-K1:A1");
     assert_eq!(value["wiring_marks"][0]["to"], "-S1:13");
     let terminations = &value["layout"]["terminations"];
@@ -2172,7 +2179,7 @@ fn the_points_and_route_keys_are_bound_after_building_and_reading_and_their_exch
     let back = Project::from_json(&json).unwrap();
     assert!(points_agree(&back));
     assert_eq!(point_holders(&back), holders);
-    assert_eq!(back.to_json(), json, "the old file form round-trips unchanged");
+    assert_eq!(back.to_json(), json, "the file form round-trips unchanged");
 }
 
 #[test]

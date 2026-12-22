@@ -1157,20 +1157,15 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
     }
 }
 
+/// Every project is written in [`crate::model::FORMAT`]: a merge of the files keeps it, also where the
+/// standards of the sides are a conflict.
 #[test]
-fn a_merged_index_takes_the_format_its_standards_need() {
-    use crate::model::{FORMAT, STANDARDS_FORMAT};
+fn a_merged_index_keeps_the_format() {
+    use crate::model::FORMAT;
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
-    // Without the points placed for wire numbers, which need a newer format on their own.
-    let mut plain = demo_project();
-    plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
-    // And without part references, which need the newest format too (roadmap 2.22).
-    plain.devices.values_mut().for_each(|d| d.parts.clear());
-    plain.format = plain.file_format();
+    let plain = demo_project();
     let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
-    // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
-    // are a conflict that keeps ours, the format must not take their change alone.
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     ours.standards.libraries.entry("nfpa".into()).or_default().plot_frame.push(frame("B"));
     theirs.standards.libraries.clear();
@@ -1178,16 +1173,11 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert_eq!(conflicts, ["project.oecp: project.standards"]);
     let merged = join(&files).unwrap().0;
     assert!(merged.standards.libraries.contains_key("nfpa"));
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
-    // Both sides without standards: the older format stays.
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
     let mut renamed = plain.clone();
     renamed.info.name = "Renamed".into();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
-    // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
-    let numbered = demo_project();
-    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::DATED_FORMAT));
 }
 
 #[test]

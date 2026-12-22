@@ -67,3 +67,74 @@ fn a_project_read_by_id_names_its_devices_by_tag() {
     let plain = Project::read_json(&text).unwrap();
     assert_eq!((plain.devices, plain.wiring_marks[0].clone()), (back.devices, back.wiring_marks[0].clone()));
 }
+
+/// A project with bound holders of each kind: a symbol, a wire of a cable, a wiring mark, an enclosure
+/// with a panel item, a harness end and a cable accessory; `-K9` gets its row when it is written.
+fn held() -> Project {
+    use crate::model::{field::Accessory, harness::{End, Harness}, panel::{Enclosure, PanelItem}, Cable, Page, PageKind, SymbolInst, Wire};
+    let mut prj = Project::default();
+    prj.pages.clear();
+    prj.names.insert("-K1".into(), 77);
+    prj.devices.insert("-K1".into(), DeviceData::default());
+    prj.cables.push(Cable { id: 90, tag: "-W1".into(), ..Default::default() });
+    let mut pg = Page::new(1, "1", "", PageKind::Schematic);
+    pg.symbols = vec![SymbolInst { id: 5, tag: "-K1".into(), ..Default::default() }, SymbolInst { id: 6, tag: "-K9".into(), ..Default::default() }];
+    pg.wires.push(Wire { id: 7, cable: "-W1".into(), ..Default::default() });
+    prj.pages.push(pg);
+    prj.wiring_marks = vec![WiringMark { from: "-K1:1".into(), to: "-K9:2".into(), ..Default::default() }];
+    let item = PanelItem { id: 9, tag: "-K9".into(), owner_device: "-K1".into(), ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 8, device_tag: "-K1".into(), items: vec![item], ..Default::default() });
+    prj.harnesses.push(Harness { id: 91, tag: "-WH1".into(), ends: vec![End { device: "-K1".into(), ..Default::default() }], ..Default::default() });
+    prj.field.accessories.push(Accessory { id: 92, cable: "-W1".into(), at: "-K1".into(), ..Default::default() });
+    prj.bind_devices();
+    prj
+}
+
+/// The store form (roadmap 2.2b PR 5c) names the device or cable of a bound holder by its id, a cable
+/// and a harness by their rows of the names alone, and reads back as the project, bound; the exchange
+/// form keeps every text.
+#[test]
+fn the_store_form_names_bound_holders_by_id() {
+    let prj = held();
+    let v: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let by_id = |id: u64| serde_json::json!({ "id": id });
+    let k9 = prj.complete().names.get("-K9").copied().unwrap();
+    let (pg, enc) = (&v["pages"][0], &v["layout"]["enclosures"][0]);
+    assert_eq!([&pg["symbols"][0]["tag"], &pg["symbols"][1]["tag"], &pg["wires"][0]["cable"]], [&by_id(77), &by_id(k9), &by_id(90)]);
+    assert_eq!([&v["wiring_marks"][0]["from"], &v["wiring_marks"][0]["to"]], [&serde_json::json!({ "id": 77, "pin": "1" }), &serde_json::json!({ "id": k9, "pin": "2" })]);
+    assert_eq!([&enc["device_tag"], &enc["items"][0]["tag"], &enc["items"][0]["owner_device"]], [&by_id(77), &by_id(k9), &by_id(77)]);
+    assert_eq!([&v["harnesses"][0]["ends"][0]["device"], &v["field"]["accessories"][0]["at"], &v["field"]["accessories"][0]["cable"]], [&by_id(77), &by_id(77), &by_id(90)]);
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert!(back == *prj.complete());
+    assert_eq!((back.cables[0].tag.as_str(), back.harnesses[0].tag.as_str()), ("-W1", "-WH1"));
+    assert_eq!((back.pages[0].symbols[0].device.id(), back.pages[0].wires[0].cable_ref.id(), back.layout.enclosures[0].items[0].owner.id()), (Some(77), Some(90), Some(77)));
+    assert_eq!(back.to_json(), prj.to_json());
+    let x = serde_json::to_value(&prj).unwrap();
+    let texts = [&x["pages"][0]["symbols"][0]["tag"], &x["pages"][0]["wires"][0]["cable"], &x["wiring_marks"][0]["from"], &x["layout"]["enclosures"][0]["items"][0]["owner_device"], &x["cables"][0]["tag"]];
+    assert_eq!(texts, ["-K1", "-W1", "-K1:1", "-K1", "-W1"].map(serde_json::Value::from).each_ref(), "the exchange form");
+}
+
+/// A text set without its setter (still bound to the id of another tag) is written as its own tag: the
+/// text decides, not the id it was bound to.
+#[test]
+fn a_holder_whose_text_is_not_the_tag_of_its_id_keeps_its_text() {
+    let mut prj = held();
+    prj.pages[0].symbols[0].tag = "-K2".into();
+    assert_eq!(prj.pages[0].symbols[0].device.id(), Some(77));
+    let back = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(back.pages[0].symbols[0].tag, "-K2");
+    assert_ne!(back.pages[0].symbols[0].device.id(), Some(77));
+}
+
+/// The merge driver reads and writes a page alone: an id it read (the text waiting for its tag) is
+/// written as the id again.
+#[test]
+fn a_page_read_alone_writes_its_ids_again() {
+    use crate::model::{structure_refs, Page};
+    let prj = held();
+    let v: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let pg: Page = serde_json::from_value(v["pages"][0].clone()).unwrap();
+    assert_eq!((pg.symbols[0].tag.as_str(), pg.symbols[0].device.id()), ("?77", Some(77)));
+    let again = structure_refs::store_form(&structure_refs::rows_of_file(&pg), || structure_refs::pages_scope(|| serde_json::to_value(&pg).unwrap()));
+    assert_eq!(again["symbols"][0]["tag"], serde_json::json!({ "id": 77 }));
+}

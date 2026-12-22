@@ -817,17 +817,17 @@ pub struct SiteLink {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Enclosure {
     pub id: u64,
     /// Location designation, e.g. "+CAB1".
     pub name: String,
     pub part: String,
     /// Device whose primary article is represented by this enclosure body.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub device_tag: String,
     /// Device accounting for this body as an additional article, not its mounting parent.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `device_tag` by id, in memory only (set the text with [`Enclosure::set_device_tag`]).
     #[serde(skip)]
@@ -942,6 +942,19 @@ pub struct Enclosure {
     pub separation: Option<Separation>,
 }
 
+super::device_ref::ref_pairs!(
+    Enclosure,
+    |e| [super::device_ref::pair::device(e.device, &e.device_tag), super::device_ref::pair::device(e.owner, &e.owner_device)],
+    |e, [device, owner]| {
+        if device != 0 {
+            e.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            e.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
+
 /// The ratings of a power switchgear and controlgear assembly (IEC 61439-1, 5;
 /// IEC 61439-2), as its manufacturer declares them. 0 or empty: not declared.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1030,11 +1043,12 @@ pub struct SitePlace {
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct PanelItem {
     pub id: u64,
     pub kind: ItemKind,
-    /// Device tag (devices only).
+    /// Device tag (devices only); the store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub tag: String,
     /// One separately placed terminal of the strip; empty for the whole device.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -1043,7 +1057,7 @@ pub struct PanelItem {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub single_part: bool,
     /// Material ownership, independent of the physical mounting relationship.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `tag` by id, in memory only (set the text with [`PanelItem::set_tag`]).
     #[serde(skip)]
@@ -1112,6 +1126,19 @@ pub struct PanelItem {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub uncovered: bool,
 }
+
+super::device_ref::ref_pairs!(
+    PanelItem,
+    |it| [super::device_ref::pair::device(it.device, &it.tag), super::device_ref::pair::device(it.owner, &it.owner_device)],
+    |it, [device, owner]| {
+        if device != 0 {
+            it.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            it.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
 
 impl PanelItem {
     /// Sets the device tag. The item is unbound until [`crate::Project::bind_devices`] (which every

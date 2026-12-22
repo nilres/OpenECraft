@@ -1300,3 +1300,50 @@ fn verify_reports_a_lost_row_of_a_report_block_once() {
     let found = openecraft_core::verify::verify_with(&back, &an).findings.iter().filter(|f| f.message.contains("report block") && f.message.contains(&format!("row {gone},"))).count();
     assert_eq!(found, 1);
 }
+
+/// Every string value of the store form `v` with where it is (map keys are not values).
+fn strings(v: &Value, at: String, out: &mut Vec<(String, String)>) {
+    match v {
+        Value::String(s) => out.push((at, s.clone())),
+        Value::Array(a) => a.iter().enumerate().for_each(|(i, x)| strings(x, format!("{at}[{i}]"), out)),
+        Value::Object(o) => o.iter().for_each(|(k, x)| strings(x, format!("{at}.{k}"), out)),
+        _ => {}
+    }
+}
+
+/// Roadmap 2.2 done-when test 2 for the holders (2.2b PR 5c): the store form of no example holds a
+/// device tag, or a connection point of one, as a text; a holder names its device by id. Named
+/// exceptions: the rows of the names and the tags of cables and harnesses (they are the tags), free
+/// texts of pages and property rows, the pages of revisions (snapshots keep their texts) and the fluid links, whose
+/// keys are texts until roadmap 2.2b PR 5d.
+#[test]
+fn no_device_tag_is_stored_as_text_in_a_holder_of_any_example() {
+    const EXCEPTIONS: [&str; 5] = [".names[", ".texts[", ".property_rows[", ".revisions[", ".fluid.links."];
+    let own_tag = |at: &str| ["cables", "harnesses"].iter().any(|list| at.strip_prefix(&format!(".{list}[")).and_then(|rest| rest.split_once("]")).is_some_and(|(i, rest)| i.parse::<usize>().is_ok() && rest == ".tag"));
+    for (name, prj) in projects() {
+        let tags: std::collections::HashSet<&str> = prj.names.iter().map(|(tag, _)| tag.as_str()).collect();
+        let mut all = Vec::new();
+        strings(&stored(&prj), String::new(), &mut all);
+        let held: Vec<_> = all
+            .into_iter()
+            .filter(|(_, s)| tags.contains(s.as_str()) || s.split_once(':').is_some_and(|(tag, _)| tags.contains(tag)))
+            .filter(|(at, _)| !EXCEPTIONS.iter().any(|e| at.contains(e)) && !own_tag(at))
+            .collect();
+        assert!(held.is_empty(), "{name}: {held:?}");
+    }
+}
+
+/// The exchange form keeps the texts: no holder of any example names its device by id there.
+#[test]
+fn the_exchange_form_of_every_example_names_devices_by_tag() {
+    for (name, prj) in projects() {
+        let text = exchange(&prj).to_string();
+        let by_id = stored(&prj).to_string();
+        let bound = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.device.id().is_some());
+        if let Some(s) = bound {
+            let id = s.device.id().unwrap();
+            assert!(by_id.contains(&format!("\"tag\":{{\"id\":{id}}}")), "{name}");
+            assert!(!text.contains(&format!("\"tag\":{{\"id\":{id}}}")) && text.contains(&format!("\"tag\":{}", serde_json::to_string(&s.tag).unwrap())), "{name}");
+        }
+    }
+}
