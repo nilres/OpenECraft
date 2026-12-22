@@ -1592,7 +1592,7 @@ fn define_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
         .map(|(i, prim)| {
             let b = symbols::prim_bounds(prim);
             let text = if let symbols::Prim::Text { text, .. } = prim.plain() { Some(text) } else { None };
-            json!({ "index": i, "text": text, "bounds": b.is_valid().then(|| [b.min.x, b.min.y, b.max.x, b.max.y]), "when": symbol_inputs::condition(prim) })
+            json!({ "index": i, "text": text, "bounds": b.is_valid().then_some([b.min.x, b.min.y, b.max.x, b.max.y]), "when": symbol_inputs::condition(prim) })
         })
         .collect();
     Ok(json!({ "symbol": key, "inputs": u.inputs, "pins": pins, "graphics": graphics }))
