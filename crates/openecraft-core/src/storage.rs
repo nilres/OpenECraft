@@ -400,6 +400,15 @@ fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     Some((head.layout, format))
 }
 
+/// The page file and the graphics file of the page that `path`, one of the two, belongs to; none for another file.
+pub fn page_files(path: &str) -> Vec<String> {
+    let page = graphics::page_file(path).or_else(|| {
+        let stem = path.strip_prefix(PAGES)?.strip_prefix('/')?.strip_suffix(".json")?;
+        (!stem.contains('/')).then(|| path.to_string())
+    });
+    page.map(|page| { let drawn = format!("{}{}", page.trim_end_matches(".json"), graphics::EXT); vec![page, drawn] }).unwrap_or_default()
+}
+
 /// The files of the project.
 pub fn split(prj: &Project) -> Result<Files, String> {
     split_since(prj, None).map(|(files, _)| files)

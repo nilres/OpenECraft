@@ -1672,6 +1672,7 @@ Not a change request file: {}	Keine Änderungsantragsdatei: {}	Pas un fichier de
 Not a comparison: {}	Kein Vergleich: {}	Pas une comparaison : {}	No es una comparación: {}
 Not a connection point: {}	Kein Anschlusspunkt: {}	Pas un point de connexion : {}	No es un punto de conexión: {}
 Not a current in A: {}	Kein Strom in A: {}	Pas un courant en A : {}	No es una corriente en A: {}
+Not a name of a branch: {}	Kein Name eines Zweigs: {}	Pas un nom de branche : {}	No es un nombre de rama: {}
 Not a number	Keine Zahl	Pas un nombre	No es un número
 Not a number: {}	Keine Zahl: {}	Pas un nombre : {}	No es un número: {}
 Not a packed project	Kein gepacktes Projekt	Pas un projet compressé	No es un proyecto comprimido
@@ -2705,7 +2706,8 @@ The bit of {} is outside the bits {} to {}	Das Bit von {} liegt außerhalb der B
 The bits of an address must start at 0 or above and be at least 1	Die Bits einer Adresse müssen bei 0 oder höher beginnen und mindestens 1 umfassen	Les bits d'une adresse doivent commencer à 0 ou plus et être au moins 1	Los bits de una dirección deben empezar en 0 o más y ser al menos 1
 The board has no outline on the layer Edge.Cuts	Die Platine hat keinen Umriss auf der Lage Edge.Cuts	La carte n'a pas de contour sur la couche Edge.Cuts	La placa no tiene contorno en la capa Edge.Cuts
 The branch {} cannot be read: {}	Der Zweig {} kann nicht gelesen werden: {}	La branche {} ne peut pas être lue : {}	La rama {} no se puede leer: {}
-The branch {} has no start	Der Zweig {} hat keinen Ausgangsstand	La branche {} n'a pas d'état de départ	La rama {} no tiene estado inicial
+The branch {} cannot be written: {}	Der Zweig {} kann nicht geschrieben werden: {}	La branche {} ne peut pas être écrite : {}	La rama {} no se puede escribir: {}
+The branch {} exists already	Den Zweig {} gibt es schon	La branche {} existe déjà	La rama {} ya existe
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Die Schrankanreihung in ihrem Raum: L-förmiger Grundriss, Innenwand, Tür und Fenster, die Anreihung an ihrem Platz, eine Tragschiene mit Steckdose an einer Wand, eine wandmontierte Notleuchte und eine Kabelrinne unter der Decke.	Les armoires juxtaposées dans leur local : plan en L, cloison, porte et fenêtre, les armoires à leur place, un rail avec une prise murale, un éclairage de secours fixé au mur et un chemin de câbles sous le plafond.	La batería de armarios en su sala: planta en L, tabique, puerta y ventana, la batería en su lugar, un carril con una toma de corriente en una pared, una luz de emergencia montada en la pared y una bandeja de cables bajo el techo.
 The cable of {} needs at least {} cores	Das Kabel von {} braucht mindestens {} Adern	Le câble de {} doit avoir au moins {} conducteurs	El cable de {} necesita al menos {} conductores
 The cable tag {} cannot be built from its structure and name; it is kept as written	Das Kabelkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de câble {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de cable {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
@@ -2850,6 +2852,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Die Plotstiltabelle kommt aus der Norm {}: Um die des Projekts zu ändern, entfernen Sie sie aus der Norm oder nehmen Sie die Norm aus der Liste	La table de styles de tracé vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La tabla de estilos de trazado viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
 The prefix of {} must be 1 to 4 characters long	Das Präfix von {} muss 1 bis 4 Zeichen lang sein	Le préfixe de {} doit comporter de 1 à 4 caractères	El prefijo de {} debe tener de 1 a 4 caracteres
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
+The project and the branch each have a device {} of their own: rename one of them, then merge	Das Projekt und der Zweig haben je ein eigenes Betriebsmittel {}: eines umbenennen, dann zusammenführen	Le projet et la branche ont chacun leur propre appareil {} : renommez l'un des deux, puis fusionnez	El proyecto y la rama tienen cada uno un aparato {} propio: cambie el nombre de uno de ellos y fusione después
 The project cannot be written as files: {}	Das Projekt kann nicht als Dateien geschrieben werden: {}	Le projet ne peut pas être écrit sous forme de fichiers : {}	El proyecto no se puede escribir como archivos: {}
 The project does not open: {}	Das Projekt lässt sich nicht öffnen: {}	Le projet ne s'ouvre pas : {}	El proyecto no se abre: {}
 The project file {} is missing	Die Projektdatei {} fehlt	Le fichier de projet {} est manquant	Falta el archivo de proyecto {}
@@ -2929,6 +2932,7 @@ The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de
 The working plane has to lie between the floor and the ceiling at {} mm	Die Nutzebene muss zwischen dem Boden und der Decke auf {} mm liegen	Le plan utile doit se trouver entre le sol et le plafond à {} mm	El plano de trabajo debe estar entre el suelo y el techo a {} mm
 The year of weather does not hold the 8760 hours of a year	Das Wetterjahr enthält nicht die 8760 Stunden eines Jahres	L'année météorologique ne contient pas les 8760 heures d'une année	El año meteorológico no contiene las 8760 horas de un año
 There is a page template {} already	Es gibt bereits eine Seitenvorlage {}	Il existe déjà un modèle de page {}	Ya existe una plantilla de página {}
+There is no branch {}	Es gibt keinen Zweig {}	Il n'y a pas de branche {}	No hay ninguna rama {}
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja
@@ -3225,6 +3229,7 @@ accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
 and {} more parts	und {} weitere Artikel	et {} autres articles	y {} artículos más
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
+another program changed it	ein anderes Programm hat ihn geändert	un autre programme l'a modifiée	otro programa la ha modificado
 auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {})
 auto: {} (connection class {})	auto: {} (Verbindungsklasse {})	auto : {} (classe de liaison {})	auto: {} (clase de conexión {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
