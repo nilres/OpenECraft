@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, PlcBackend, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -321,6 +321,7 @@ impl Plugins {
     fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
+            models.plc_backends = self.plc_backends().cloned().collect();
         }
         if let Ok(mut reports) = self.reports.write() {
             *reports = self.report_list();
@@ -559,6 +560,23 @@ impl Plugins {
     /// asks the last one first.
     pub fn device_models(&self) -> impl Iterator<Item = &DeviceModel> {
         self.enabled().flat_map(|r| &r.device_models)
+    }
+
+    /// The PLCs the simulation can run with, the built-in program first.
+    pub fn plc_backends(&self) -> impl Iterator<Item = &PlcBackend> {
+        self.enabled().flat_map(|r| &r.plc_backends)
+    }
+
+    pub fn plc_backend(&self, name: &str) -> Option<&PlcBackend> {
+        self.plc_backends().find(|b| b.name == name)
+    }
+
+    /// Lets the command `simulate` link these PLCs outside the simulation (`*`: all): for a
+    /// command line, where waiting for one holds up nothing. The editor runs them beside its window.
+    pub fn allow_plc_links(&mut self, names: &[&str]) {
+        if let Ok(mut models) = self.models.write() {
+            models.links = names.iter().map(|n| n.to_string()).collect();
+        }
     }
 
     /// The machine translations of the project texts, the built-in ones first.

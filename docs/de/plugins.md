@@ -315,7 +315,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source`: das Plugin beantwortet `list_reports`; `report_steps`: Code-Schritte von Auswertungsdefinitionen, beantwortet von `report_step`; ein Host, der sie nicht kennt, übergeht sie) (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `explanation` einer Prüfung sagt, was ihre Meldungen bedeuten und wie man sie behebt, gezeigt mit jeder Meldung im Bereich Meldungen und ausgegeben von den Werkzeugen `check` und `list_checks`; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben und Ansichten sind nur Daten, es folgt keine Anfrage; `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exporters oder eines Prompts ist `false` für einen, der keine Zeichnung liest, siehe unten; eine Ansicht, die der Host nicht auswerten kann, etwa mit einem fehlerhaften Format, weist das Plugin ab) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: das Plugin beantwortet `list_reports`; `report_steps`: Code-Schritte von Auswertungsdefinitionen, beantwortet von `report_step`; ein Host, der sie nicht kennt, übergeht sie) (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `explanation` einer Prüfung sagt, was ihre Meldungen bedeuten und wie man sie behebt, gezeigt mit jeder Meldung im Bereich Meldungen und ausgegeben von den Werkzeugen `check` und `list_checks`; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben und Ansichten sind nur Daten, es folgt keine Anfrage; `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exporters oder eines Prompts ist `false` für einen, der keine Zeichnung liest, siehe unten; eine Ansicht, die der Host nicht auswerten kann, etwa mit einem fehlerhaften Format, weist das Plugin ab) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts. `objects` nennt weitere Objekte der Meldung und `discriminator` unterscheidet Meldungen zu denselben Objekten: Beide bilden ihren Schlüssel, an dem eine akzeptierte Meldung wiedererkannt wird (ohne `discriminator` unterscheidet sie der Text). `fix` bietet eine Schnellkorrektur an: den Befehl `command` der Plugins mit seinen `args`, im Bereich Meldungen als `title` angeboten und vom Werkzeug `check` ausgegeben. Eine Prüfung, die in `describe` `"pages": true` angibt, ist lokal und wird bei einem Lauf über einige Seiten in einer Anfrage mit `"pages": [<page index>, …]` gefragt: Sie antwortet mit den Meldungen auf diesen Seiten (der Host behält nur diese) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
@@ -1381,3 +1381,48 @@ Vorgabe. Alte Dateien laden unverändert; die Erweiterungen sind abwärtskompati
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### SPS-Gateways
+
+Ein Plugin kann die Simulation mit einer SPS außerhalb von ihr verbinden: TwinCAT, PLCSIM Advanced, eine Soft-SPS auf
+einem anderen Rechner. Es führt **SPS-Gateways** unter `plc_gateways` von `describe` auf: `name`, `title`, `run` (das
+Programm, gestartet im Ordner des Plugins wie dessen `run`) und `params` (seine Einstellungen, etwa eine AMS Net ID).
+Der Host macht aus jedem ein SPS-Backend neben dem eingebauten Programm (`list_plc_backends`; ein Rust-Plugin fügt eines
+mit `reg.plc_backend(PlcBackend { … })` und `PlcKind::Link` hinzu) und startet sein Programm einmal je Simulationslauf,
+mit der Umgebungsvariablen `OPENECRAFT_PLC_GATEWAY` auf dem Namen des Gateways. Programm und Host tauschen dann ein
+JSON-Objekt je Zeile über seine Standardeingabe und -ausgabe aus; Zeilen der Ausgabe, die kein JSON-Objekt sind,
+werden übergangen, und das Ende dessen, was es auf stderr schreibt, steht beim Fehler, der den Lauf anhält.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Werte: `BOOL` als `true` / `false`, `INT` als Rohwert (analog 0 bis 27648), `REAL` als Zahl (Volt). Die Namen sind
+  die der Punkte; das Gateway qualifiziert sie, wie seine SPS es braucht (`GVL_IO.Start`, wie der Export
+  `plc_twincat`). Ein Ausgang, den die Antwort auslässt, behält seinen Wert.
+- `program` ist das SPS-Programm des Projekts in Strukturiertem Text, für ein Gateway, das es ausführt (eine Soft-SPS);
+  eines, das eine SPS mit eigenem Programm anbindet, lässt es beiseite.
+- `mode`: `lockstep` (die Vorgabe) ist ein Zyklus der SPS je `scan`: das Gateway schreibt die Eingänge, lässt die SPS
+  einen Zyklus laufen und liest die Ausgänge (TwinCAT mit TC1701 External Control, PLCSIM Advanced). `free`: die SPS
+  läuft mit ihrer eigenen Uhr, das Gateway schreibt die Eingänge und liest die Ausgänge, und die Simulation folgt der
+  Uhr des Computers mit Geschwindigkeit 1. `ready.modes` sagt, was das Gateway kann; der Host lehnt einen Lauf in
+  einer Betriebsart ab, die es nicht aufführt.
+- `ready.missing`: Namen, die die SPS nicht kennt; der Lauf startet ohne sie und führt sie auf.
+- Der Editor spricht auf einem Thread neben seinem Fenster mit dem Gateway, sodass eine SPS, die langsam oder gar nicht
+  antwortet, ihn nie aufhält; die Kommandozeile wartet auf sie. `simulate` nimmt `plc`, `plc_args`, `plc_mode` und
+  `all_scenarios`; der MCP-Server startet ein Gateway nur, wenn er mit `--allow-plc <names>` gestartet wurde. Die
+  Projektprüfung spielt die Szenarien mit dem eingebauten Programm. Gateways gibt es im Browser nicht. Die Ergänzung
+  ist abwärtskompatibel; `API_VERSION` bleibt unverändert.

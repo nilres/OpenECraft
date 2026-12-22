@@ -315,7 +315,7 @@ editor más antiguo.
 
 | Petición | Respuesta |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `explanation` de una comprobación dice qué significan sus mensajes y cómo corregirlos, mostrado con cada mensaje en el panel Mensajes y dado por las herramientas `check` y `list_checks`; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras y las vistas son solo datos, no sigue ninguna petición; `graphics` de un comando, una comprobación, un informe, un exportador o un prompt es `false` para uno que no lee ningún dibujo, ver más abajo; una vista que el host no puede evaluar, por ejemplo con un formato incorrecto, hace que se rechace el plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics", "right"}], "checks": [{"name", "title", "explanation", "scope", "pages", "reads": ["…"], "graphics", "trade"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"], "kinds": ["…"], "objects": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}], "translators": [{"name", "title", "help"}], "plc_gateways": [{"name", "title", "run": ["…"], "params"}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `explanation` de una comprobación dice qué significan sus mensajes y cómo corregirlos, mostrado con cada mensaje en el panel Mensajes y dado por las herramientas `check` y `list_checks`; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras y las vistas son solo datos, no sigue ninguna petición; `graphics` de un comando, una comprobación, un informe, un exportador o un prompt es `false` para uno que no lee ningún dibujo, ver más abajo; una vista que el host no puede evaluar, por ejemplo con un formato incorrecto, hace que se rechace el plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator", "fix": {"title", "command", "args"}}]}` – `page` / `item` / `objects` / `discriminator` / `fix` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada. `objects` nombra otros objetos del mensaje y `discriminator` distingue los mensajes sobre los mismos objetos: ambos forman su clave, por la que se reconoce un mensaje aceptado (sin `discriminator`, el texto los distingue). `fix` ofrece una corrección rápida: el comando `command` de los plugins con sus `args`, ofrecido como `title` en el panel Mensajes y dado por la herramienta `check`. Una comprobación que declara `"pages": true` en `describe` es local y una ejecución sobre algunas páginas la consulta en una petición con `"pages": [<page index>, …]`: responde con los mensajes de esas páginas (el host solo guarda esos) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
@@ -1389,3 +1389,48 @@ cambios; las ampliaciones son compatibles con versiones anteriores y `API_VERSIO
 ```json
 {"source": "-K2:A1", "target": "-K1:A1"}
 ```
+
+### Pasarelas de PLC
+
+Un plugin puede conectar la simulación a un PLC fuera de ella: TwinCAT, PLCSIM Advanced, un PLC de software en otro
+ordenador. Enumera **pasarelas de PLC** en `plc_gateways` de `describe`: `name`, `title`, `run` (el programa, iniciado
+en la carpeta del plugin como su `run`) y `params` (su configuración, como un AMS Net ID). El host convierte cada una en
+un backend de PLC junto al programa integrado (`list_plc_backends`; un plugin de Rust añade uno con
+`reg.plc_backend(PlcBackend { … })` y `PlcKind::Link`) e inicia su programa una vez por ejecución de la simulación, con
+la variable de entorno `OPENECRAFT_PLC_GATEWAY` igual al nombre de la pasarela. El programa y el host intercambian
+entonces un objeto JSON por línea en su entrada y salida estándar; las líneas de la salida que no son un objeto JSON se
+omiten, y el final de lo que escribe en stderr acompaña al error que detiene la ejecución.
+
+```jsonc
+// host -> gateway, once
+{"hello": {"api": 1, "cycle": 0.01, "mode": "lockstep", "args": {"ams_net_id": "5.1.2.3.1.1"},
+           "points": [{"name": "Start", "address": "%I0.0", "type": "BOOL", "input": true},
+                      {"name": "Valve", "address": "%Q0.0", "type": "BOOL", "input": false}],
+           "program": "Valve := Start;"}}
+// gateway -> host, within 10 s
+{"ready": {"modes": ["lockstep", "free"], "missing": []}}
+// each cycle of the PLC, answered within 2 s
+{"scan": {"time": 1.23, "inputs": {"Start": true}}}
+{"outputs": {"Valve": true}}
+// at the end; a program still running shortly after is stopped
+{"stop": {}}
+// instead of an answer: stops the run with the message
+{"error": "ADS error 1861"}
+```
+
+- Valores: `BOOL` como `true` / `false`, `INT` como valor bruto (analógico de 0 a 27648), `REAL` como número
+  (voltios). Los nombres son los de los puntos; la pasarela los cualifica como su PLC necesita (`GVL_IO.Start`, como la
+  exportación `plc_twincat`). Una salida que la respuesta omite conserva su valor.
+- `program` es el programa de PLC del proyecto en texto estructurado, para una pasarela que lo ejecuta (un PLC de
+  software); una que conecta un PLC con programa propio lo deja de lado.
+- `mode`: `lockstep` (el valor por defecto) es un ciclo del PLC por `scan`: la pasarela escribe las entradas, hace que
+  el PLC ejecute un ciclo y lee las salidas (TwinCAT con TC1701 External Control, PLCSIM Advanced). `free`: el PLC
+  funciona con su propio reloj, la pasarela escribe las entradas y lee las salidas, y la simulación sigue el reloj del
+  ordenador a velocidad 1. `ready.modes` dice lo que la pasarela sabe hacer; el host rechaza una ejecución en un modo
+  que no enumera.
+- `ready.missing`: los nombres que el PLC no conoce; la ejecución empieza sin ellos y los enumera.
+- El editor habla con la pasarela en un hilo junto a su ventana, de modo que un PLC que responde despacio o no responde
+  nunca la bloquea; la línea de comandos lo espera. `simulate` admite `plc`, `plc_args`, `plc_mode` y `all_scenarios`;
+  el servidor MCP solo inicia una pasarela si se inició con `--allow-plc <names>`. La comprobación del proyecto
+  reproduce los escenarios con el programa integrado. Las pasarelas no están disponibles en el navegador. La adición es
+  compatible con versiones anteriores; `API_VERSION` no cambia.

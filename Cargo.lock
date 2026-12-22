@@ -3913,6 +3913,7 @@ dependencies = [
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
+ "openecraft-base",
  "openecraft-canvas",
  "openecraft-client",
  "openecraft-core",
@@ -4479,6 +4480,7 @@ name = "openecraft-session"
 version = "0.1.7"
 dependencies = [
  "openecraft-api",
+ "openecraft-base",
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-jobs",

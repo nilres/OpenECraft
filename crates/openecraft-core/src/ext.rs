@@ -13,6 +13,7 @@ use crate::charset::{Changed, Charset};
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
+use crate::simulation::plc::{PlcError, PlcLink, PlcProgram, PlcSetup};
 use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
@@ -685,6 +686,41 @@ pub struct RibbonButton {
     pub group: Text,
 }
 
+/// Makes the program of a PLC that runs in the simulation; none: the outputs are what is
+/// forced; an error stops the PLC with it.
+pub type PlcProgramFn = dyn Fn(&PlcSetup, &Args) -> Result<Option<Box<dyn PlcProgram>>, PlcError> + Send + Sync;
+/// Links a PLC outside the simulation; may wait (a process, the network), so it is called
+/// beside the window.
+pub type PlcLinkFn = dyn Fn(&PlcSetup, &Args) -> Result<Box<dyn PlcLink>, PlcError> + Send + Sync;
+
+/// What a PLC backend runs.
+#[derive(Clone)]
+pub enum PlcKind {
+    /// A program the simulation runs itself (the Structured Text interpreter).
+    Program(Arc<PlcProgramFn>),
+    /// A PLC outside the simulation (a PLC gateway).
+    Link(Arc<PlcLinkFn>),
+}
+
+/// A PLC the simulation can run with ([`Registry::plc_backend`]): the built-in program
+/// or a PLC gateway of a plugin.
+#[derive(Clone)]
+pub struct PlcBackend {
+    pub name: String,
+    pub title: Text,
+    /// Its settings (an AMS Net ID, an address): of the computer, not of the project.
+    pub params: Vec<Param>,
+    pub kind: PlcKind,
+    /// The program a link starts, with its folder: the user allows it before it first runs.
+    pub starts: Option<String>,
+}
+
+impl PlcBackend {
+    pub fn is_link(&self) -> bool {
+        matches!(self.kind, PlcKind::Link(_))
+    }
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -709,6 +745,8 @@ pub struct Registry {
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// The PLCs the simulation can run with.
+    pub plc_backends: Vec<PlcBackend>,
     /// Buttons in the ribbon that start commands of the plugin.
     pub ribbon: Vec<RibbonButton>,
     pub panes: Vec<PluginPane>,
@@ -961,6 +999,12 @@ impl Registry {
         self
     }
 
+    /// A PLC the simulation can run with: a program of its own, or a PLC outside it.
+    pub fn plc_backend(&mut self, backend: PlcBackend) -> &mut Self {
+        self.plc_backends.push(backend);
+        self
+    }
+
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
         self.on_change_of(name, Subscription::default(), run)
@@ -1032,7 +1076,8 @@ impl Registry {
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
         let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t)
+        let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b)
     }
 }
 
