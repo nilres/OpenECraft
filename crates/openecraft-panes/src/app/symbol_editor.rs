@@ -1524,6 +1524,18 @@ pub fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2)
     Handles::new(symbol_grips::grips(prim), turn, symbol_grips::frame(prim).map_or(0.0, |f| f.angle), to_screen)
 }
 
+/// Draws the graphics of a symbol; what the values of the preview hide is faint, below the rest.
+fn draw_graphics(d: &mut EguiDraw, u: &UserSymbol, there: &[bool], inst: &SymbolInst) {
+    if there.iter().all(|there| *there) {
+        return render::draw_prims(d, &u.prims, inst, Ink::Line);
+    }
+    for shown in [false, true] {
+        let prims: Vec<Prim> = u.prims.iter().zip(there).filter(|(_, x)| **x == shown).map(|(prim, _)| prim.clone()).collect();
+        d.force = (!shown).then_some(Ink::Ghost);
+        render::draw_prims(d, &prims, inst, Ink::Line);
+    }
+}
+
 pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size: egui::Vec2) {
     let pal = Palette::new(ui.visuals().dark_mode);
     let (resp, painter) = ui.allocate_painter(size, Sense::click_and_drag());
@@ -1640,16 +1652,7 @@ pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size
     let mut d = EguiDraw { painter: &painter, origin, zoom: se.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
     let inst = symbol_preview(u);
     let (pins_there, prims_there) = symlib::inputs::shown(u, &se.preview);
-    if prims_there.iter().all(|there| *there) {
-        render::draw_prims(&mut d, &u.prims, &inst, Ink::Line);
-    } else {
-        // What the values of the preview hide is faint, below the rest.
-        for there in [false, true] {
-            let prims: Vec<Prim> = u.prims.iter().zip(&prims_there).filter(|(_, x)| **x == there).map(|(prim, _)| prim.clone()).collect();
-            d.force = (!there).then_some(Ink::Ghost);
-            render::draw_prims(&mut d, &prims, &inst, Ink::Line);
-        }
-    }
+    draw_graphics(&mut d, u, &prims_there, &inst);
     if let Some(Hit::Prim(i)) = se.hit {
         if let Some(prim) = u.prims.get(i) {
             render::draw_prims(&mut d, std::slice::from_ref(prim), &inst, Ink::Selected);
