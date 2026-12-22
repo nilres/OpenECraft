@@ -44,7 +44,8 @@ fn a_property_library_with_an_older_revision_keeps_the_projects_definition_in_a_
     ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
     let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
     let mut s = session();
-    s.open(manifest.to_str().unwrap()).unwrap();
+    // A custom property raises the file format: agreed, so that the folder and its history are written.
+    s.open_as(manifest.to_str().unwrap(), crate::session::Upgrade::Agreed).unwrap();
     run(&mut s, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device" })).unwrap();
     let first = dir.join("first.json");
     run(&mut s, "export_property_library", json!({ "path": first.to_str().unwrap() })).unwrap();
