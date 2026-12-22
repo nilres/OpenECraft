@@ -11,8 +11,18 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
+Una carpeta de artículos se abre desde su índice de búsqueda (`.cache/parts-index.json`,
+reconstruido a partir de los archivos de artículos si falta): un archivo de artículo se
+lee cuando el artículo se muestra, se edita o se usa, así que una base grande se abre
+rápido.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus
@@ -38,11 +48,18 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   artículo sobre el que se asienta cada uno; sus funciones se suman a los contactos del
   dispositivo; la comprobación `accessories` notifica un accesorio en un dispositivo sin
   un artículo al que se adapte; el diseño del armario y la vista 3D lo dibujan en su
-  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Línea
-  de comandos / MCP: `list_accessories`, `add_accessory`; servidor de artículos:
+  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Un
+  accesorio sin el que el artículo no funciona se marca como *Requerido*: elegir el
+  artículo para un dispositivo lo añade, salvo que el ajuste
+  `project.skip_required_accessories` esté activado, y la comprobación
+  `required_accessories` informa de un dispositivo al que le falta. Línea
+  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
-  `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
-  `P_ARTICLE_ISACCESSORY`.
+  `Fits`, `Required accessories` (números de artículo separados por `,`, por ` | ` cuando
+  uno contiene una coma); referencias BMEcat de los tipos `accessories` y
+  `base_product`; XML de EPLAN y EDZ `P_ARTICLE_ISACCESSORY` y `<accessoryposition>`
+  (`necessary`: obligatorio; una lista de accesorios da sus artículos, obligatorios cuando
+  se inserta completa).
 - **Enlaces** a las páginas y archivos del fabricante (pestaña *Enlaces*): la hoja de
   datos y una lista de enlaces, cada uno con su tipo (página del producto, hoja de
   datos, manual, certificado, dibujo, modelo 3D, datos EPLAN (EDZ), descripción del
@@ -56,8 +73,35 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
-  los lista bajo el conjunto (los conjuntos anidados se resuelven, con el precio como
-  incluido).
+  los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,
+  con el precio como incluido). Toma los artículos de los equipos de la relación de
+  artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
+  componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
+  contiene a sí mismo a través de sus conjuntos. Los archivos XML de EPLAN y EDZ dan los
+  componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
+  exportación XML de EPLAN los escribe como `<assemblyposition>`.
+- **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
+  *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
+  `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,
+  su número de artículo y solo los campos que difieren; entre ellos, un campo que una
+  variante tiene vacío o a cero donde su artículo base tiene un valor. En el árbol, en la
+  búsqueda y en el servidor de artículos, cada variante es un artículo completo con su propio
+  número. Cuando cambia el artículo base, lo siguen los campos que eran iguales en la
+  variante. Una variante cuyo artículo base está en otra carpeta de artículos, o eliminado,
+  tiene un archivo de artículo completo propio. Un artículo que nombra un artículo base sin
+  ID de variante (archivos antiguos, un archivo CSV sin la columna `Variant`) toma de su
+  artículo base los campos que deja vacíos; en la base de datos de artículos se convierte en
+  una variante completa al abrirse, y su próximo cambio lo lleva al archivo del artículo
+  base. La comprobación `variant_cycle` informa de un artículo así que es una variante de sí
+  mismo. Columnas CSV `Variant of` y `Variant`. En los archivos XML de EPLAN y EDZ, cada
+  variante de un artículo
+  (`<variant>`) pasa a ser un artículo completo propio, no una variante de artículo: la
+  variante 1 (o la primera, si ninguna es 1) conserva el número de artículo, otra sin número
+  propio se numera `<número de artículo>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …) y una con
+  su propio `P_ARTICLE_PARTNR` lo conserva.
+  La exportación XML de EPLAN escribe cada artículo como un `<part>` propio, una variante de
+  artículo completa, con sus posiciones de accesorios, de modo que los artículos importados
+  se vuelven a leer tal como eran.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
@@ -137,6 +181,13 @@ una sala.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
   dispositivo con cantidad (contactor + bloque auxiliar).
+- **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
+  dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
+  en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
+  entre reemplazar y añadir. El nuevo artículo conserva el lugar, la cantidad y las
+  funciones vinculadas al anterior; las designaciones de los puntos de conexión se
+  mantienen («Aplicar designaciones» toma las del nuevo artículo). En la línea de
+  comandos / MCP: `replace_part`.
 - Las plantillas de función gobiernan los **contactos de reserva** en la imagen de
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
@@ -148,7 +199,30 @@ una sala.
   designaciones. Lista las plantillas que quedan libres (funciones de reserva por
   colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
   artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
-  designaciones propias reemplaza aparecen con las designaciones que tenían.
+  designaciones propias reemplaza aparecen con las designaciones que tenían. Una función
+  conserva la plantilla con la que se emparejó; `open_templates`, `unpaired_functions` y
+  `place_open_template` listan las plantillas libres y las funciones sin ninguna y colocan una
+  función a partir de una plantilla libre.
+- **Dispositivos con canales (actuadores KNX y similares):** una plantilla de función puede
+  nombrar el canal que representa (su descripción, `Channel A`); una función colocada a partir
+  de ella, con `place_open_template` o con *Aplicar designaciones*, recibe ese nombre como texto
+  de función, y la lista de funciones sin colocar lo muestra. Así un actuador es un solo
+  dispositivo: su vista general con la conexión al bus en una página, cada canal en la página de
+  su circuito con una referencia cruzada a la vista general y de vuelta, una línea en la lista
+  de materiales. Los artículos genéricos `GEN.KNX-…` (fuentes de alimentación, acoplador de
+  línea, router e interfaz IP, interfaz USB, actuadores de conmutación de 4 a 24 canales,
+  reguladores, actuadores de persianas, calefacción y RGBW, entradas binarias) y los
+  dispositivos KNX de los catálogos incluidos (ABB, Gira, Hager, Jung, MDT, Schneider Electric,
+  Siemens, Theben) llevan tales plantillas.
+- **Bus KNX:** un dispositivo es un dispositivo KNX cuando uno de sus artículos tiene
+  `Bus: KNX` en sus datos técnicos (o su bus de campo es KNX). Su dirección física es la
+  propiedad de dispositivo *Dirección de bus* (`1.1.5`; una fuente de alimentación recibe su
+  línea, `1.1`). La comprobación `knx` informa de direcciones que no lo son o están asignadas dos
+  veces, líneas sin fuente de alimentación KNX, líneas cuyos dispositivos consumen más corriente
+  de bus de la que dan sus fuentes (`Bus current: 10 mA` en los datos técnicos, 10 mA cuando
+  falta) y líneas de más de 64 dispositivos; el informe *Dispositivos KNX* los lista por línea.
+  En la línea de comandos / MCP: `list_knx_devices`, y `number_knx_addresses` numera una línea
+  en el orden del esquema.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

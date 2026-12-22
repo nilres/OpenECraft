@@ -1,0 +1,48 @@
+{
+  "id": "39cda93133cfc1a63d3394adc94227d8",
+  "name": "MDT.SCN-RTR55S.01",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.SCN-RTR55S.01",
+  "item": {
+    "number": "MDT.SCN-RTR55S.01",
+    "type_number": "SCN-RTR55S.01",
+    "order_number": "SCN-RTR55S.01",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX room temperature controller Smart 55 with display, pure white glossy, flush-mounted",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Sensors, switches, pushbuttons",
+    "subgroup": "Room thermostat",
+    "identifier": "BT",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "30 V DC (KNX)",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 1500 mm\nBus: KNX\nDesign: 55 mm (frames of the 55 mm ranges)\nDimensions: with frame",
+    "certificates": "",
+    "datasheet": "",
+    "width": 80,
+    "height": 80,
+    "depth": 14,
+    "weight": 0.06,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX-",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

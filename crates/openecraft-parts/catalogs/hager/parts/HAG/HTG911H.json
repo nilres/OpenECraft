@@ -1,0 +1,48 @@
+{
+  "id": "1864b2482e3f0f077f58eb884962fd0c",
+  "name": "HAG.HTG911H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HTG911H",
+  "item": {
+    "number": "HAG.HTG911H",
+    "type_number": "HTG911H",
+    "order_number": "HTG911H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Power supply 230 V AC / 24 V DC 2.5 A (60 W at 70 °C), short-circuit proof, 4 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Power supply",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC / 24 V DC",
+    "current": "2.5 A",
+    "power": "60 W",
+    "tech_data": "Modules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 90,
+    "depth": 65,
+    "weight": 0.3,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 7
+    },
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "L N PE L+ M",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

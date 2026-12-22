@@ -17,17 +17,17 @@ use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_sy
 fn explicit_macro_accessories_do_not_replace_local_articles_or_add_automatic_parts() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    let part=|number:&str,count,total|PartRef {number:number.into(),count,total};
+    let part=|number:&str,count,total|PartRef {number:number.into(),count,total, ..Default::default()};
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("LOCAL",4,false)],..Default::default()});
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("INCOMING",1,false),part("ACCESSORY",2,true)],..Default::default()});
     paste(&mut prj,0,&clip,p(20.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false)]));
     clip.device_part_additions.insert("-X1".into(),BTreeSet::from(["INCOMING".into(),"ACCESSORY".into(),"UNASSIGNED".into()]));
     paste(&mut prj,0,&clip,p(40.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false),part("ACCESSORY",2,true)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false),part("ACCESSORY",2,true)]));
     prj.devices.get_mut("-X1").unwrap().parts[1].count=7;
     paste(&mut prj,0,&clip,p(60.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false),part("ACCESSORY",7,true)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false),part("ACCESSORY",7,true)]));
 }
 
 #[test]
@@ -40,7 +40,7 @@ fn controlled_temporary_renames_keep_cables_consistent_during_batch_operations()
     assert_eq!(prj.pages[0].wires[0].cable,temporary);
     rename_device(&mut prj,temporary,"-W2");
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W2");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W2");
 }
 
 /// A `:` separates the pin of a connection point (`-A1:3`), so a tag must not hold one: a
@@ -88,10 +88,10 @@ fn generic_rename_uses_the_cable_identity_when_no_ordinary_device_shares_it() {
     assert!(rename_problem(&prj,"-W1","-W2").is_none());rename_device(&mut prj,"-W1","-W2");
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
     assert_eq!(prj.pages[0].wires[0].cable,"-W2");assert_eq!(prj.pages[0].wires[0].core,"BN");
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W2");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W2");
     assert_eq!(prj.layout.enclosures[0].owner_device,"-W2");assert_eq!(prj.layout.enclosures[0].items[0].owner_device,"-W2");
     remove_cable(&mut prj,0);
-    assert!(prj.devices["-Child"].values["device.material_owner"].is_empty());
+    assert!(prj.device_own("-Child", "device.material_owner").unwrap_or_default().is_empty());
     assert!(prj.layout.enclosures[0].owner_device.is_empty());
 }
 
@@ -101,11 +101,11 @@ fn selected_cable_rename_preserves_the_shared_ordinary_device_and_its_ownership(
     assert!(rename_symbol_device(&mut prj,11,"-W2").unwrap());
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
     assert_eq!(prj.pages[0].symbols[1].tag,"-W1");assert!(prj.devices.contains_key("-W1"));
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W1");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W1");
     assert_eq!(prj.layout.enclosures[0].owner_device,"-W1");
     assert!(rename_symbol_device(&mut prj,13,"-K1").unwrap());
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
-    assert_eq!(prj.pages[0].symbols[1].tag,"-K1");assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-K1");
+    assert_eq!(prj.pages[0].symbols[1].tag,"-K1");assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-K1");
 }
 
 #[test]
@@ -143,7 +143,7 @@ use openecraft_core::geom::p;
 fn invalid_cable_tag_drafts_do_not_change_inventory_or_drawing_references() {
     let mut prj=Project {cables:vec![Cable {id:10,tag:"-W1".into(),..Default::default()},Cable {id:20,tag:"-W2".into(),..Default::default()}],..Default::default()};
     prj.pages[0].wires.push(Wire {id:30,cable:"-W1".into(),core:"BN".into(),..Default::default()});
-    prj.pages[0].symbols.push(SymbolInst {id:31,tag:"-W1".into(),values:BTreeMap::from([("function.cable".into(),"-W1".into())]),..Default::default()});
+    prj.pages[0].symbols.push(SymbolInst {id:31,tag:"-W1".into(),values:BTreeMap::from([("function.cable".into(),"-W1".into())]).into(),..Default::default()});
     let baseline=prj.clone();
     for value in [""," ","-W2","W3","-W 3","-W3;4"] {
         assert!(rename_project_cable(&mut prj,10,value).is_err());assert_eq!(prj,baseline,"{value}");
@@ -161,9 +161,9 @@ fn invalid_cable_tag_drafts_do_not_change_inventory_or_drawing_references() {
 fn explicit_cable_marker_articles_retarget_even_when_the_old_article_is_shared() {
     let mut prj=Project::default();
     prj.cables.push(Cable {tag:"-Shared".into(),part:"OLD".into(),..Default::default()});
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,tag,bound) in [(1,"-Shared",true),(2,"Custom caption",true),(3,"-Shared",false)] {
-        let mut symbol=SymbolInst {id,tag:tag.into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()};
+        let mut symbol=SymbolInst {id,tag:tag.into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]).into(),..Default::default()};
         if bound {symbol.values.insert("function.cable".into(),"-Shared".into());}
         prj.pages[0].symbols.push(symbol);
     }
@@ -180,7 +180,7 @@ fn cable_renames_follow_explicit_markers_definitions_and_inactive_options() {
     use openecraft_core::model::options::{Item,ModelOption,Parked};
     let mut prj=Project::default();
     prj.cables.push(Cable {id:100,tag:"-Shared".into(),cores:"BN BU".into(),..Default::default()});
-    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]),..Default::default()},
+    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]).into(),..Default::default()},
                             SymbolInst {id:2,tag:"-Shared".into(),function_text:"Motor".into(),..Default::default()}];
     prj.devices.insert("-Shared".into(),DeviceData::default());
     prj.field.places.push(openecraft_core::field::Place {tag:"-Shared".into(),..Default::default()});
@@ -215,7 +215,7 @@ fn cable_renames_follow_explicit_markers_definitions_and_inactive_options() {
 fn device_rename_preserves_a_shared_explicit_cable_marker_and_its_route() {
     let mut prj=Project::default();
     prj.cables.push(Cable {tag:"-Shared".into(),..Default::default()});
-    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]),..Default::default()},
+    prj.pages[0].symbols=vec![SymbolInst {id:1,tag:"-Shared".into(),values:BTreeMap::from([("function.cable".into(),"-Shared".into())]).into(),..Default::default()},
                             SymbolInst {id:2,tag:"-Shared".into(),..Default::default()}];
     prj.field.route_mut("-Shared").via.push(9);
     prj.field.places.push(openecraft_core::field::Place {tag:"-Shared".into(),..Default::default()});
@@ -231,9 +231,9 @@ fn device_rename_preserves_a_shared_explicit_cable_marker_and_its_route() {
 fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_shared_motor_selection() {
     let mut prj=Project::default();
     prj.cables.push(Cable {id:10,tag:"-Shared".into(),part:"OLD".into(),length:25.,cores:"BN BU".into(),..Default::default()});
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,number) in [(1,"OLD"),(2,"MOTOR"),(3,"MISSING")] {
-        prj.pages[0].symbols.push(SymbolInst {id,tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),number.into())]),..Default::default()});
+        prj.pages[0].symbols.push(SymbolInst {id,tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),number.into())]).into(),..Default::default()});
     }
     let before=serde_json::to_value(&prj).unwrap();
     let part=Part {number:"NEW".into(),tech_data:"Outer diameter: 6.3 mm".into(),..Default::default()};
@@ -255,8 +255,8 @@ fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_share
 #[test]
 fn ordinary_device_article_references_are_not_retargeted_as_cable_material() {
     let mut prj=Project::default();
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false}],..Default::default()});
-    prj.pages[0].symbols.push(SymbolInst {tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
+    prj.pages[0].symbols.push(SymbolInst {tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]).into(),..Default::default()});
     assert_eq!(retarget_cable_part_references(&mut prj,"-Shared","OLD","NEW"),0);
     assert_eq!(prj.pages[0].symbols[0].selected_part_number(&prj),Some("OLD"));
 }
@@ -269,7 +269,7 @@ fn portable_cables_keep_core_links_and_reserve_incoming_tags_across_structures()
     for (id,tag) in [(1,"=SRC+OLD-W1"),(2,"=SRC+OLD-W2")] {
         clip.cables.push(Cable {id,tag:tag.into(),cores:"BN BU".into(),length:25.,part:"C1".into(),diameter:6.3,..Default::default()});
         clip.symbols.push(SymbolInst {id:id+10,sym:"coil".into(),tag:tag.into(),pos:p(id as f32*10.,0.),
-            values:BTreeMap::from([("function.cable".into(),tag.into())]),..Default::default()});
+            values:BTreeMap::from([("function.cable".into(),tag.into())]).into(),..Default::default()});
         clip.wires.push(Wire {id:id+20,a:p(0.,id as f32*5.),b:p(40.,id as f32*5.),cable:tag.into(),core:"BN".into(),..Default::default()});
     }
     clip.conn_defs.push(ConnDef {id:40,pos:p(20.,5.),cable:"=SRC+OLD-W1".into(),core:"BU".into(),..Default::default()});
@@ -316,16 +316,17 @@ fn portable_material_counts_and_properties_survive_insertion_and_fresh_device_re
     let mut prj=Project::default();let mut clip=Clip::new();
     prj.devices.insert("-K1".into(),DeviceData {description:"Existing unplaced".into(),..Default::default()});
     clip.symbols.push(SymbolInst {id:1,sym:"coil".into(),tag:"-K1".into(),..Default::default()});
-    let data=DeviceData {parts:vec![PartRef {number:"PRIMARY".into(),count:1,total:false},
-        PartRef {number:"PRIMARY".into(),count:0,total:true},PartRef {number:"EXTRA".into(),count:3,total:true}],
+    let data=DeviceData {parts:vec![PartRef {number:"PRIMARY".into(),count:1,total:false, ..Default::default()},
+        PartRef {number:"PRIMARY".into(),count:0,total:true, ..Default::default()},PartRef {number:"EXTRA".into(),count:3,total:true, ..Default::default()}],
         values:BTreeMap::from([("device.rated_power".into(),"7.5".into()),("device.exclude_from_bom".into(),"true".into()),
                               ("device.material_owner".into(),"-Outside".into())]),..Default::default()};
     clip.devices.insert("-K1".into(),data.clone());
     paste(&mut prj,0,&clip,p(80.,40.));
-    assert_eq!(prj.devices["-K2"].parts,data.parts);
-    assert_eq!(prj.devices["-K2"].values["device.rated_power"],"7.5");
-    assert_eq!(prj.devices["-K2"].values["device.exclude_from_bom"],"true");
-    assert!(prj.devices["-K2"].values["device.material_owner"].is_empty());
+    assert_eq!(PartRef::materials(&prj.devices["-K2"].parts),PartRef::materials(&data.parts));
+    // A quantity is read in SI, also from the map the paste fills in the unit of the property (#1211).
+    assert_eq!(prj.device_own("-K2", "device.rated_power").unwrap_or_default(),"7500");
+    assert_eq!(prj.device_own("-K2", "device.exclude_from_bom").unwrap_or_default(),"true");
+    assert!(prj.device_own("-K2", "device.material_owner").unwrap_or_default().is_empty());
     assert_eq!(prj.devices["-K1"].description,"Existing unplaced");
 }
 
@@ -345,7 +346,7 @@ fn portable_owner_links_follow_structure_and_renaming_without_consuming_another_
     let symbols:Vec<_>=prj.pages[0].symbols.iter().filter(|s|inserted.contains(&s.id)).collect();
     let owner=symbols.iter().find(|s|s.label=="Owner").unwrap();let child=symbols.iter().find(|s|s.label=="Child").unwrap();
     assert_eq!(owner.tag,"=DST+NEW-K3");assert_eq!(child.tag,"=DST+NEW-K2");
-    assert_eq!(prj.devices[&child.tag].values["device.material_owner"],owner.tag);
+    assert_eq!(prj.device_own(&child.tag, "device.material_owner").unwrap_or_default(),owner.tag);
     assert_eq!(symbols.iter().find(|s|s.label=="Secondary").unwrap().tag,owner.tag);
 }
 
@@ -353,34 +354,34 @@ fn portable_owner_links_follow_structure_and_renaming_without_consuming_another_
 fn pasting_a_device_keeps_the_articles_of_an_existing_one_and_fills_an_empty_one() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    let part=|number:&str|PartRef {number:number.into(),count:1,total:false};
+    let part=|number:&str|PartRef {number:number.into(),count:1,total:false, ..Default::default()};
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("WDU2.5")],..Default::default()});
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("PT2.5")],..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("PT2.5")]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("PT2.5")]));
     clip.symbols[0].values.insert("function.part_number".into(),"WDU2.5".into());
     paste(&mut prj,0,&clip,p(100.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("PT2.5"),part("WDU2.5")],"a selected article stays resolvable");
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("PT2.5"),part("WDU2.5")]),"a selected article stays resolvable");
     clip.symbols[0].values.clear();
     prj.devices.get_mut("-X1").unwrap().parts.clear();
     paste(&mut prj,0,&clip,p(120.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("WDU2.5")]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("WDU2.5")]));
 }
 
 #[test]
 fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_and_properties() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    clip.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false},
-        PartRef {number:"TB".into(),count:2,total:true}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]),..Default::default()});
-    prj.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false}],
+    clip.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()},
+        PartRef {number:"TB".into(),count:2,total:true, ..Default::default()}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]),..Default::default()});
+    prj.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()}],
         values:BTreeMap::from([("device.note".into(),"Local".into())]),..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
     assert_eq!(prj.devices["-X1"].parts.len(),2);assert_eq!(prj.devices["-X1"].parts[1].count,2);
     prj.devices.get_mut("-X1").unwrap().parts[1].count=5;
     paste(&mut prj,0,&clip,p(120.,40.));
     assert_eq!(prj.devices["-X1"].parts.len(),2);assert_eq!(prj.devices["-X1"].parts[1].count,5);
-    assert_eq!(prj.devices["-X1"].values["device.note"],"Local");
+    assert_eq!(prj.device_own("-X1", "device.note").unwrap_or_default(),"Local");
 }
 
 #[test]
@@ -907,10 +908,10 @@ fn the_wires_of_one_connection_share_a_core() {
 fn renaming_reaches_lists_of_tags_and_inactive_options() {
     let mut prj = openecraft_core::sample::demo_project();
     let (pi, tag) = prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag.starts_with("-K")).map(|s| (i, s.tag.clone()))).unwrap();
-    prj.pct_loops.push(openecraft_core::model::process::PctLoop { devices: vec![tag.clone()], ..Default::default() });
-    let subsystem = openecraft_core::model::safety::Subsystem { devices: vec![tag.clone()], channel2: vec![tag.clone()], ..Default::default() };
+    prj.pct_loops.push(openecraft_core::model::process::PctLoop { devices: vec![tag.as_str().into()], ..Default::default() });
+    let subsystem = openecraft_core::model::safety::Subsystem { devices: vec![tag.as_str().into()], channel2: vec![tag.as_str().into()], ..Default::default() };
     prj.electrical.safety.push(openecraft_core::model::safety::SafetyFunction { subsystems: vec![subsystem], ..Default::default() });
-    prj.review.requests.push(openecraft_core::model::review::ChangeRequest { id: 1, rev: 1, devices: vec![tag.clone()], ..Default::default() });
+    prj.review.requests.push(openecraft_core::model::review::ChangeRequest { id: 1, rev: 1, devices: vec![tag.as_str().into()], ..Default::default() });
     let sym = prj.pages[pi].symbols.iter().find(|s| s.tag == tag).unwrap().id;
     openecraft_core::options::define(&mut prj, "Opt", "", "").unwrap();
     openecraft_core::options::assign(&mut prj, "Opt", &[sym]).unwrap();
@@ -918,8 +919,8 @@ fn renaming_reaches_lists_of_tags_and_inactive_options() {
     rename_device(&mut prj, &tag, "-K99");
     assert_eq!(prj.pct_loops[0].devices, ["-K99"]);
     let s = &prj.electrical.safety[0].subsystems[0];
-    assert_eq!((s.devices.as_slice(), s.channel2.as_slice()), (&["-K99".to_string()][..], &["-K99".to_string()][..]));
-    assert_eq!((prj.review.requests[0].devices.as_slice(), prj.review.requests[0].rev), (&["-K99".to_string()][..], 2));
+    assert_eq!((s.devices.as_slice(), s.channel2.as_slice()), (&["-K99".into()][..], &["-K99".into()][..]));
+    assert_eq!((prj.review.requests[0].devices.as_slice(), prj.review.requests[0].rev), (&["-K99".into()][..], 2));
     openecraft_core::options::set_active(&mut prj, "Opt", true).unwrap();
     assert_eq!(prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == sym).map(|s| s.tag.as_str()), Some("-K99"));
 }
@@ -1144,17 +1145,20 @@ fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
     let mut src = Project::default();
     place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
     place(&mut src, 2, "plc_in", "-A1", "I4.1", None);
-    let card = PlcCard { start_byte: 4, rack: "0".into(), slot: "1".into(), station: "ST1".into(), ..Default::default() };
+    let card = PlcCard { start_byte: 4, rack_number: "0".into(), slot: "1".into(), station: 5, ..Default::default() };
     src.plc_cards.insert("-A1".into(), card.clone());
-    src.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
-    src.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ST2".into(), ..Default::default() });
+    src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 5, name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
+    src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 6, name: "ST2".into(), ..Default::default() });
+    src.settle_racks();
     let clip = copy_all(&src);
     assert_eq!(clip.plc_stations.len(), 1);
 
     let mut prj = Project::default();
     paste(&mut prj, 0, &clip, p(20., 40.));
-    assert_eq!(prj.plc_cards["-A1"], card);
-    assert_eq!(prj.plc.stations, clip.plc_stations);
+    // The IDs are each project's own: compared by name.
+    assert_eq!(prj.plc.card_named(&prj.plc_cards["-A1"]), src.plc.card_named(&card));
+    assert_eq!(prj.plc.by_name().stations, clip.plc_stations);
+    assert_ne!(prj.plc.stations[0].id, 0, "the station gets an ID of the target");
     assert_eq!(labels_of(&prj, "-A1"), ["I4.0", "I4.1"]);
     // The card is there now: the second insert takes its next free addresses.
     prj.plc_cards.get_mut("-A1").unwrap().description = "Local".into();
@@ -1162,6 +1166,52 @@ fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
     assert_eq!(labels_of(&prj, "-A1"), ["I4.0", "I4.1", "I4.2", "I4.3"]);
     assert_eq!(prj.plc_cards["-A1"].description, "Local");
     assert_eq!(prj.plc.stations.len(), 1);
+}
+
+/// The clip names the bus system of a station: pasted into another project, the station is on
+/// that project's bus system of the name, never on the one that has the source's ID there.
+#[test]
+fn a_pasted_station_is_on_the_bus_system_of_its_name_in_the_target() {
+    use openecraft_core::model::plc_hw::{BusSystem, Station};
+    let mut src = Project::default();
+    place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
+    src.plc_cards.insert("-A1".into(), PlcCard { station: 3, ..Default::default() });
+    src.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
+    src.plc.stations.push(Station { id: 3, name: "ST1".into(), bus: 7, ..Default::default() });
+    let clip = copy_all(&src);
+    assert_eq!((clip.plc_stations[0].bus, clip.plc_stations[0].network_name.as_str()), (0, "PN1"), "the clip names the bus system");
+
+    let mut prj = Project::default();
+    prj.plc.networks.push(BusSystem { id: 7, name: "OTHER".into(), ..Default::default() });
+    prj.plc.networks.push(BusSystem { id: 9, name: "PN1".into(), ..Default::default() });
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    let st = prj.plc.station("ST1").unwrap();
+    assert_eq!((st.bus, st.network_name.as_str()), (9, ""));
+    // Without a bus system of that name the name stays, and is reported.
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    let st = prj.plc.station("ST1").unwrap();
+    assert_eq!((st.bus, st.network_name.as_str()), (0, "PN1"));
+}
+
+/// The clip names the station of a card: pasted into another project, the card is on that
+/// project's station of the name, never on the one that has the source's ID there.
+#[test]
+fn a_pasted_card_is_on_the_station_of_its_name_in_the_target() {
+    use openecraft_core::model::plc_hw::Station;
+    let mut src = Project::default();
+    place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
+    src.plc_cards.insert("-A1".into(), PlcCard { station: 3, ..Default::default() });
+    src.plc.stations.push(Station { id: 3, name: "ST1".into(), ..Default::default() });
+    let clip = copy_all(&src);
+    assert_eq!((clip.plc_cards["-A1"].station, clip.plc_cards["-A1"].station_name.as_str()), (0, "ST1"), "the clip names the station");
+
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station { id: 3, name: "OTHER".into(), ..Default::default() });
+    prj.plc.stations.push(Station { id: 9, name: "ST1".into(), ..Default::default() });
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    assert_eq!((prj.plc_cards["-A1"].station, prj.plc_cards["-A1"].station_name.as_str()), (9, ""));
+    assert_eq!(prj.plc.stations.len(), 2, "no station comes along");
 }
 
 #[test]
@@ -1666,4 +1716,85 @@ fn an_older_clip_names_a_terminal_on_the_block_of_another_designation_by_its_des
     clip.upgrade_terminal_order(&src);
     assert!(clip.strips["-X1"].jumpers.is_empty());
     assert_eq!(clip.strips["-X1"].links, [JumperLink::new(1, 2, JumperKind::PlugIn)]);
+}
+
+#[test]
+fn copy_symbol_for_all_draws_every_placement_with_the_copy() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (0, 2), (1, 3)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.pages[1].symbols.push(SymbolInst { id: 4, sym: "lamp".into(), ..Default::default() });
+    let done = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "Heater 1 kW", &BTreeSet::new()).unwrap();
+    assert_eq!((done.drawn, done.locked, done.held), (3, 0, 0));
+    let key = done.key;
+    let copy = prj.symbols.iter().find(|u| u.key == key).unwrap();
+    assert_eq!((copy.name.as_str(), copy.based_on.as_str()), ("Heater 1 kW", "heater"));
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, [key.as_str(), key.as_str(), key.as_str(), "lamp"]);
+    // The functions keep what the built-in symbol stood for.
+    assert!(prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == key).all(|s| !prj.function_of(s).function_def.is_empty()));
+}
+
+#[test]
+fn copy_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (1, 2), (1, 3), (2, 4)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        pg.id = 100 + i as u64;
+    }
+    prj.pages[1].locked = true;
+    let held: BTreeSet<u64> = [102].into();
+    let done = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "", &held).unwrap();
+    assert_eq!((done.drawn, done.locked, done.held), (1, 2, 1));
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, [done.key.as_str(), "heater", "heater", "heater"]);
+}
+
+#[test]
+fn replace_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (0, 2), (1, 3), (2, 4)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.pages[0].symbols.push(SymbolInst { id: 5, sym: "lamp".into(), ..Default::default() });
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        pg.id = 100 + i as u64;
+    }
+    prj.pages[1].locked = true;
+    let held: BTreeSet<u64> = [102].into();
+    let found = of_symbol_type(&prj, "heater", &held);
+    assert_eq!((found.placed, found.released_pages, found.released, found.held), (vec![(0, 1), (0, 2)], vec![101], 1, 1));
+    let done = replace_symbol_for_all(&mut prj, "heater", "lamp", &held).unwrap();
+    assert_eq!(done, ReplacedForAll { replaced: 2, released: 1, generated: 0, held: 1 });
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, ["lamp", "lamp", "lamp", "heater", "heater"]);
+    // Nothing left to change: the released page refuses, an unknown symbol is named.
+    let before = prj.clone();
+    let err = replace_symbol_for_all(&mut prj, "heater", "lamp", &held).unwrap_err();
+    assert!(err.contains("released pages"), "{err}");
+    assert!(replace_symbol_for_all(&mut prj, "lamp", "no_such_symbol", &held).unwrap_err().contains("no_such_symbol"));
+    assert_eq!(prj, before);
+}
+
+#[test]
+fn copying_a_symbol_twice_gives_two_names() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    copy_symbol_to_project(&mut prj, 0, &[1]).unwrap();
+    copy_symbol_to_project(&mut prj, 0, &[2]).unwrap();
+    let names: Vec<&str> = prj.symbols.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2"]);
 }

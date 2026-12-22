@@ -32,6 +32,7 @@
 use crate::fsys::{FileSystem, Native};
 use crate::model::options::Item;
 use crate::model::{ConnDef, Page, Project};
+use crate::model::properties::PropId;
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -550,7 +551,7 @@ pub struct Renumbered {
     pub from: Vec<u16>,
     pub to: u16,
     pub ids: BTreeMap<u64, u64>,
-    pub props: BTreeMap<u32, u32>,
+    pub props: BTreeMap<PropId, PropId>,
 }
 
 /// The lowest id of a client other than 0.
@@ -590,14 +591,14 @@ fn read_side(json: &serde_json::Value) -> Result<(Project, BTreeSet<u64>), Strin
     Ok((prj, ids))
 }
 
-/// The custom property ids of the client number `client` ([`crate::properties::PropId`]).
-fn prop_range(client: u16) -> std::ops::Range<u32> {
-    ((u32::from(client) + 1) << 16)..((u32::from(client) + 2) << 16)
+/// The client number of a custom property id ([`crate::properties::PropId`]); none for a built-in one.
+fn prop_client(id: PropId) -> Option<u16> {
+    (!id.is_builtin() && !id.is_none()).then(|| id.client())
 }
 
 /// The property ids a project defines or has values of.
-fn prop_ids(prj: &Project) -> BTreeSet<u32> {
-    prj.property_db.properties.iter().map(|d| d.id.0).chain(prj.property_rows.props().into_iter().map(|p| p.0)).collect()
+fn prop_ids(prj: &Project) -> BTreeSet<PropId> {
+    prj.property_db.properties.iter().map(|d| d.id).chain(prj.property_rows.props()).collect()
 }
 
 /// The fields of a property value ([`crate::model::prop_rows`]): what they hold is the
@@ -643,12 +644,12 @@ fn renumber_json(v: &mut serde_json::Value, map: &BTreeMap<u64, u64>, keyed: boo
 /// Replaces the custom property ids of `map` in the JSON of a project where the model keeps
 /// them: the definitions (`property_db.properties[].id`), the names bound in their formats
 /// (`format.bindings[].id`) and the value rows (`property_rows[].prop`).
-fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
+fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<PropId, PropId>) {
     use serde_json::Value;
     let swap = |v: Option<&mut Value>| {
         if let Some(v) = v {
-            if let Some(new) = v.as_u64().and_then(|p| u32::try_from(p).ok()).and_then(|p| map.get(&p)) {
-                *v = Value::from(*new);
+            if let Some(new) = serde_json::from_value::<PropId>(v.clone()).ok().and_then(|p| map.get(&p)) {
+                *v = Value::from(new.to_string());
             }
         }
     };
@@ -667,8 +668,8 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 
 /// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
 /// baseline ([`BASELINE_PAGE_ID`]), the objects a check message accepted was about (the
-/// last part of `Issue::finding_key`, `code:hash:items`) and the symbols a pre-planned definition
-/// point connects ([`ConnDef::planned`]).
+/// last part of `Issue::finding_key`, `code:hash:items`), the symbols a pre-planned definition
+/// point connects ([`ConnDef::planned`]) and those of the connections cable cores carry.
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     // The protections are keyed by id (roadmap 2.36).
     for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
@@ -689,6 +690,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     let plans = |pages: &[Page]| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some()));
     let in_pages = |pages: &mut [Page]| pages.iter_mut().flat_map(|pg| &mut pg.conn_defs).for_each(plan);
     in_pages(&mut prj.pages);
+    let cores = |cables: &mut [crate::model::Cable]| cables.iter_mut().for_each(|c| c.remap_connections(|id| Some(map.get(&id).copied().unwrap_or(id))));
+    let carry = |p: &Project| p.cables.iter().any(|c| c.core_rows.iter().any(|r| r.connection.is_some()));
+    cores(&mut prj.cables);
     for parked in prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
         match &mut parked.item {
             Item::Page(pg) => pg.conn_defs.iter_mut().for_each(plan),
@@ -701,6 +705,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     }
     for r in prj.revisions.iter_mut().filter(|r| plans(&r.project.0.pages)) {
         in_pages(&mut std::sync::Arc::make_mut(&mut r.project.0).pages);
+    }
+    for r in prj.revisions.iter_mut().filter(|r| carry(&r.project.0)) {
+        cores(&mut std::sync::Arc::make_mut(&mut r.project.0).cables);
     }
 }
 
@@ -755,7 +762,7 @@ impl Project {
                         taken.add(Client { number: *number, ..Default::default() });
                     }
                 }
-                let props = ours_props.iter().chain(&theirs_props).filter(|p| **p >= 1 << 16).map(|p| ((p >> 16) - 1) as u16);
+                let props = ours_props.iter().chain(&theirs_props).filter_map(|p| prop_client(*p));
                 for number in ours_ids.iter().chain(&theirs_ids).map(|id| client_of(*id)).chain(props) {
                     if taken.get(number).is_none() {
                         taken.add(Client { number, ..Default::default() });
@@ -774,10 +781,9 @@ impl Project {
         let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).filter_map(|id| Some(given_counter(*id)? + 1)).max();
         let start = counters.get(&to).copied().unwrap_or(0).max(used.unwrap_or(0));
         let ids: BTreeMap<u64, u64> = ours_ids.iter().filter(|id| from.contains(&client_of(**id)) && !pushed.contains(id)).zip(start..).map(|(old, counter)| (*old, make(to, counter))).collect();
-        let range = prop_range(to);
-        let first = ours_props.iter().chain(&theirs_props).filter(|p| range.contains(p)).max().map_or(range.start, |p| p + 1);
-        let moved = ours_props.iter().filter(|p| from.iter().any(|n| prop_range(*n).contains(p)) && !pushed_props.contains(p));
-        let props: BTreeMap<u32, u32> = moved.zip(first..range.end).map(|(old, new)| (*old, new)).collect();
+        let first = ours_props.iter().chain(&theirs_props).filter(|p| prop_client(**p) == Some(to)).map(|p| p.counter() + 1).max().unwrap_or(0).max(PropId::FIRST_CUSTOM);
+        let moved = ours_props.iter().filter(|p| prop_client(**p).is_some_and(|n| from.contains(&n)) && !pushed_props.contains(p));
+        let props: BTreeMap<PropId, PropId> = moved.zip(first..).map(|(old, counter)| (*old, PropId::make(to, counter))).collect();
         // The file of a subproject taken out keeps the old ids: inserted later it would bring them back.
         for child in self.subprojects.children.iter().filter(|c| c.out) {
             let first = (child.first_id >= FIRST_ID).then(|| client_of(child.first_id));

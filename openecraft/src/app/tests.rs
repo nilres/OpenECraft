@@ -238,6 +238,16 @@ fn the_schematic_crosshair_setting_is_stored_with_the_shell() {
 }
 
 #[test]
+fn the_dark_theme_keeps_white_sheets_unless_switched_off() {
+    assert!(ShellState::default().white_sheets);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert!(old.white_sheets, "stores written before get white sheets too");
+    let shell = ShellState { white_sheets: false, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert!(!stored.white_sheets);
+}
+
+#[test]
 fn catalog_logos_are_shown_unless_switched_off() {
     let shell = ShellState { catalog_logos: false, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
@@ -676,7 +686,7 @@ fn placing_app() -> (App, SymbolInst, SymbolInst) {
     let mut card = openecraft_core::parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
     let relay = openecraft_core::parts::Part { number: "REL.1".into(), ..Default::default() };
-    app.parts_db = PartsDb { parts: vec![card, relay] };
+    app.parts_db = PartsDb::new(vec![card, relay]);
     app.session = crate::session::Session::new(prj, None);
     app.closed = false;
     let id = app.session.prj.next_id + 100;
@@ -816,7 +826,7 @@ fn with_unassigned_plc_part() -> (Project, PartsDb) {
     prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
     let mut card = Part { number: "BEC.EL3174".into(), ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
-    (prj, PartsDb { parts: vec![card] })
+    (prj, PartsDb::new(vec![card]))
 }
 
 #[test]
@@ -847,6 +857,10 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     app.parts_db = db;
     app.replace_project(prj, Some(index.display().to_string()));
     app.session.commit(true);
+    // The linked part is a part reference, which needs the newest file format (roadmap 2.22): the
+    // fold waits for the user's consent to it.
+    assert!(app.session.raised_from().is_some());
+    app.session.agree_raise();
     // The operation journal's transactions reach the files with a fold.
     app.session.fold_now();
     let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;

@@ -1,0 +1,23 @@
+{
+  "catalog": {
+    "id": "merten",
+    "name": "Merten",
+    "manufacturer": "Merten",
+    "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Merten",
+    "description": "Cooker connection boxes (Herdanschlussdosen) for flush mounting of Merten (Schneider Electric). From public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.se.com/ww/en/download/",
+        "title": "Schneider Electric downloads"
+      }
+    ]
+  },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.se.com/de/de/product/{order_number}/"
+    }
+  ]
+}

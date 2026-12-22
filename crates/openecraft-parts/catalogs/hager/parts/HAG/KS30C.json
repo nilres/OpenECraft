@@ -1,0 +1,45 @@
+{
+  "id": "89d9bf3a73240846f86291299d4af644",
+  "name": "HAG.KS30C",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.KS30C",
+  "item": {
+    "number": "HAG.KS30C",
+    "type_number": "KS30C",
+    "order_number": "KS30C",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Busbar terminal for Al / Cu cables 120 - 300 mm² on busbars 20 - 30 x 5 - 10 mm, 600 A",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Feed-through terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "600 A",
+    "power": "",
+    "tech_data": "Conductor: Al / Cu, 120 - 300 mm²\nBusbar: 20 - 30 x 5 - 10 mm\nTightening torque: 30 Nm",
+    "certificates": "",
+    "datasheet": "",
+    "width": 41,
+    "height": 51,
+    "depth": 86,
+    "weight": 0.3,
+    "mounting": "Busbar 30 x 10",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

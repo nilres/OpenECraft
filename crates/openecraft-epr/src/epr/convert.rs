@@ -896,7 +896,7 @@ impl<'a> Converter<'a> {
             self.place(pl, &tag_of(pl, sh), page, &mut pins);
         }
         // Wires are connected where the file says so, not where they happen to touch.
-        page.values.insert("page.explicit_wire_junctions".into(), "true".into());
+        page.values.set_explicit_wire_junctions(true);
         let mut targets: HashMap<u64, Target> = HashMap::new();
         for o in &sh.objects {
             match o.kind {

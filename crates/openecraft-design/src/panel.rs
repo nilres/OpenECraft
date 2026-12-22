@@ -60,7 +60,7 @@ pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
 pub use fastening::{fastening_material, Fastening};
 pub use fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
 pub use lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
-pub use macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, remove_macro, save_macro, ItemGroup, PanelMacro};
+pub use macros::{all_macros, builtin_macros, changed_with_placements, group_members, insert_macro, macro_from_items, placements, remove_macro, save_macro, update_placements, ItemGroup, PanelMacro};
 pub use placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
 pub use points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
@@ -73,7 +73,7 @@ pub use rooms::{
 pub use rooms::inner_footprint;
 pub use weight::{enclosure_weight, Weight};
 pub use system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
-pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
+pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 
 /// Distance between enclosure wall and mounting plate edge.
 pub const PLATE_MARGIN: f32 = 25.0;
@@ -209,7 +209,8 @@ pub fn plate_box(min: V3, max: V3) -> Vec<Tri> {
 
 /// Surface of an item in enclosure coordinates: the part's 3D model, or its box.
 pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part]) -> Vec<Tri> {
-    let mesh = parts.iter().find(|p| it.kind == ItemKind::Device && p.number == it.part).and_then(|p| p.model_3d.as_ref());
+    let part = (it.kind == ItemKind::Device).then(|| crate::parts::part_in(parts, &it.part)).flatten();
+    let mesh = part.as_deref().and_then(|p| p.model_3d.as_ref());
     match mesh.map(|m| place_mesh(m, it)).filter(|t| !t.is_empty()) {
         Some(tris) => place_triangles(e, it, tris),
         None => {
@@ -240,7 +241,7 @@ pub fn new_enclosure(prj: &mut Project, part: &str, name: &str) -> Enclosure {
             e.height = pd.height;
             e.depth = if pd.depth > 0.0 { pd.depth } else { e.depth };
         }
-        if let Some(s) = system_of_part(pd) {
+        if let Some(s) = system_of_part(&pd) {
             apply_system(&mut e, s.id(), None);
         }
         // An enclosure delivered with its plinth (part data `Plinth: 200`).
@@ -332,7 +333,7 @@ pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) ->
 /// as its part lies the way that fits, however short it is (a section of a 185 mm
 /// system shorter than the system is wide); otherwise along its longer side.
 pub fn bars_along_x(parts: &[crate::parts::Part], bar: &PanelItem) -> bool {
-    let (wide, _) = part_profile(ItemKind::Busbar, parts.iter().find(|x| x.number == bar.part));
+    let (wide, _) = part_profile(ItemKind::Busbar, crate::parts::part_in(parts, &bar.part).as_deref());
     let (across_y, across_x) = ((bar.h - wide).abs() < 0.5, (bar.w - wide).abs() < 0.5);
     if across_y != across_x {
         across_y
@@ -407,7 +408,7 @@ pub fn mm_text(v: f32) -> String {
 
 /// Profile width and height of rails / ducts (from the part or the defaults).
 pub fn profile(prj: &Project, kind: ItemKind, part: &str) -> (f32, f32) {
-    part_profile(kind, prj.parts.iter().find(|x| x.number == part))
+    part_profile(kind, project_part(prj, part).as_deref())
 }
 
 /// Profile width and height of a rail / duct part (the defaults without data).
@@ -624,15 +625,22 @@ pub struct Cell {
     pub part: String,
 }
 
-pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a crate::parts::Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+/// A part of the project or the built-in catalog, a variant with the fields of its base filled in
+/// (roadmap 2.22); a part that is no variant is borrowed as it is stored.
+pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
+    crate::parts::find_part(prj, None, number)
+}
+
+/// Part `number` of the project (not the catalog), resolved like [`part_by_number`].
+pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
+    crate::parts::project_part(prj, number)
 }
 
 /// Terminal strips: one cell per element of the strip layout (terminals, end plates,
 /// end brackets), scaled to the item. Empty for other items.
 pub fn strip_cells(prj: &Project, it: &PanelItem) -> Vec<Cell> {
     let Some(main) = part_by_number(prj, &it.part).filter(|_| it.kind == ItemKind::Device) else { return Vec::new() };
-    if !crate::strips::is_terminal_part(main) {
+    if !crate::strips::is_terminal_part(&main) {
         return Vec::new();
     }
     if it.single_part || !it.terminal.is_empty() {
@@ -732,6 +740,7 @@ pub fn duct_boxes(e: &Enclosure, it: &PanelItem, cover: bool) -> Vec<((V3, V3), 
 pub fn rail_mesh(prj: &Project, it: &PanelItem) -> Vec<(Tri, Option<[u8; 3]>)> {
     use crate::parts::mechanics::{rail_boxes, rail_web, RailProfile};
     let part = part_by_number(prj, &it.part);
+    let part = part.as_deref();
     let profile = part.map_or(RailProfile::TopHat { perforated: true }, RailProfile::of);
     let along_x = it.horizontal();
     let (len, width) = if along_x { (it.w, it.h) } else { (it.h, it.w) };
@@ -812,7 +821,7 @@ fn through_door(prj: &Project, it: &PanelItem, tris: Vec<(Tri, Option<[u8; 3]>)>
     if it.face != Face::Door || it.kind != ItemKind::Device {
         return tris;
     }
-    let Some(out) = part_by_number(prj, &it.part).and_then(|p| tech_number(p, "Outside")).filter(|o| *o > 0.0 && *o < it.d) else { return tris };
+    let Some(out) = part_by_number(prj, &it.part).and_then(|p| tech_number(&p, "Outside")).filter(|o| *o > 0.0 && *o < it.d) else { return tris };
     let door = prj.layout.enclosures.iter().find(|e| e.item(it.id).is_some()).map_or(WALL, Enclosure::wall);
     let behind = it.d - out;
     let z = |v: f32| {
@@ -860,7 +869,7 @@ fn device_mesh_placed(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<
         }
         let wall = prj.layout.enclosures.iter().find(|e| e.item(it.id).is_some()).map_or(0.0, |e| e.wall());
         let (min, size) = (mesh.bounds().0, mesh.size());
-        let out = tech_number(part, "Outside").filter(|o| *o > 0.0).unwrap_or(size[2]).min(size[2]);
+        let out = tech_number(&part, "Outside").filter(|o| *o > 0.0).unwrap_or(size[2]).min(size[2]);
         let through = (-wall - it.z).max(0.1) / out;
         // Placed with its depth as it is: the depth along the axis is worked out here.
         let along = PanelItem { face: if it.face == Face::Bottom { Face::Roof } else { it.face }, z: 0.0, d: size[2], ..it.clone() };
@@ -893,7 +902,7 @@ fn device_mesh_placed(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<
     if let Some(places) = busbars::terminals_on_bars(prj, it) {
         let mut out = Vec::new();
         for (sub, number, _) in places {
-            match part_by_number(prj, &number).and_then(|p| p.model_3d.as_ref()) {
+            match part_by_number(prj, &number).as_deref().and_then(|p| p.model_3d.as_ref()) {
                 Some(mesh) => out.extend(painted(mesh, place_mesh(mesh, &sub))),
                 None => out.extend(plate_box([sub.x, sub.y, sub.z], [sub.x + sub.w, sub.y + sub.h, sub.z + sub.d]).into_iter().map(|t| (t, None))),
             }
@@ -902,7 +911,8 @@ fn device_mesh_placed(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<
     }
     let cells = strip_cells(prj, it);
     if cells.is_empty() {
-        let mesh = part_by_number(prj, &it.part)?.model_3d.as_ref()?;
+        let part = part_by_number(prj, &it.part)?;
+        let mesh = part.model_3d.as_ref()?;
         let mut tris = place_mesh(mesh, it);
         // A motor turned end for end by its drive (its shaft towards the machine).
         if let Some((k, c)) = drives::turned_motor(prj, it) {
@@ -917,7 +927,7 @@ fn device_mesh_placed(prj: &Project, it: &PanelItem) -> Option<Vec<(Tri, Option<
     let rotation = device_rotation(prj,it);
     let mut out = Vec::new();
     for c in cells {
-        match part_by_number(prj, &c.part).and_then(|p| p.model_3d.as_ref()) {
+        match part_by_number(prj, &c.part).as_deref().and_then(|p| p.model_3d.as_ref()) {
             Some(mesh) => out.extend(painted(mesh, place_mesh_in(mesh, it, c.at, c.len))),
             None => {
                 let cell=front_cell(it,rotation,c.at,c.len);
@@ -941,9 +951,10 @@ pub fn device_size(prj: &Project, tag: &str) -> Option<DeviceSize> {
     let parts: Vec<_> = data
         .parts
         .iter()
-        .filter_map(|r| prj.parts.iter().find(|x| x.number == r.number).map(|pd| (pd, r.quantity())))
+        .filter_map(|r| project_part(prj, &r.number).map(|pd| (pd, r.quantity())))
         .collect();
-    let (main, [mw, mh, _]) = parts.iter().find_map(|(pd, _)| pd.size().map(|dims| (*pd, dims)))?;
+    let parts: Vec<(&crate::parts::Part, u32)> = parts.iter().map(|(pd, n)| (&**pd, *n)).collect();
+    let (main, [mw, mh, _]) = main_part(&parts)?;
     let length: f32 = crate::strips::strip_layout(prj, tag).iter().map(|e| e.width).sum();
     let w = if length > 0.0 { length } else { mw };
     Some(DeviceSize { tag: tag.into(), part: main.number.clone(), w, h: mh, d: strip_depth(&parts), from_part: true })
@@ -963,7 +974,7 @@ pub fn refit_strip(prj: &mut Project, tag: &str, old: f32) -> usize {
     for (ei, e) in prj.layout.enclosures.iter().enumerate() {
         for (k, it) in e.items.iter().enumerate() {
             let whole = it.kind == ItemKind::Device && it.tag == tag && !it.single_part && it.terminal.is_empty();
-            if !whole || part_by_number(prj, &it.part).is_none_or(|p| !is_strip_part(p)) {
+            if !whole || part_by_number(prj, &it.part).is_none_or(|p| !is_strip_part(&p)) {
                 continue;
             }
             let rotated = device_rotation(prj, it).is_quarter();
@@ -1016,6 +1027,16 @@ pub(crate) fn is_strip_part(main: &crate::parts::Part) -> bool {
     !main.functions.is_empty() && main.functions.iter().all(|f| f.kind == FnKind::Terminal)
 }
 
+/// The main part of a device among its parts, with its size: for a terminal strip (a
+/// terminal part among them, and every part with functions one) its first terminal
+/// part, wherever end brackets, end plates and other parts without functions stand in
+/// the list; otherwise the first part with a size.
+pub(crate) fn main_part<'p>(parts: &[(&'p crate::parts::Part, u32)]) -> Option<(&'p crate::parts::Part, [f32; 3])> {
+    let sized = || parts.iter().filter_map(|(p, _)| p.size().map(|s| (*p, s)));
+    let strip = parts.iter().all(|(p, _)| p.functions.is_empty() || is_strip_part(p));
+    strip.then(|| sized().find(|(p, _)| is_strip_part(p))).flatten().or_else(|| sized().next())
+}
+
 /// Depth of a terminal strip: its parts stand side by side on the rail, the deepest
 /// counts.
 pub(crate) fn strip_depth(parts: &[(&crate::parts::Part, u32)]) -> f32 {
@@ -1046,7 +1067,7 @@ pub fn locate<'a>(prj: &'a Project, tag: &str) -> Option<(usize, &'a PanelItem)>
     let direct = |t: &str| {
         prj.layout.find_device(t).or_else(|| prj.fluid.groups.iter().find(|g| g.members.iter().any(|m| m == t)).and_then(|g| prj.layout.find_device(&g.tag)))
     };
-    direct(tag).or_else(|| crate::electrofluid::fluid_devices_of(prj, tag).into_iter().find_map(|f| direct(f)))
+    direct(tag).or_else(|| crate::electrofluid::fluid_devices_of(prj, tag).into_iter().find_map(direct))
 }
 
 /// Resolve a terminal by its designation, with legacy whole-strip placement as a
@@ -1079,10 +1100,11 @@ pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(u
 /// (e.g. motors in the field) are not listed, nor members of a placed group and coils
 /// on a placed valve.
 pub fn devices_to_place(prj: &Project) -> Vec<DeviceSize> {
-    let groups = prj.fluid.groups.iter().map(|g| &g.tag).filter(|t| !t.is_empty() && !prj.devices.contains_key(*t));
+    let groups = prj.fluid.groups.iter().map(|g| g.tag.as_str()).filter(|t| !t.is_empty() && !prj.devices.contains_key(*t));
     let mut v: Vec<DeviceSize> = prj
         .devices
         .keys()
+        .map(String::as_str)
         .chain(groups)
         .filter(|t| locate(prj, t).is_none())
         .filter(|t| !prj.fluid.groups.iter().any(|g| g.tag == **t && g.members.iter().any(|m| prj.layout.find_device(m).is_some())))
@@ -1146,8 +1168,8 @@ pub fn tech_number(part: &crate::parts::Part, name: &str) -> Option<f32> {
 /// Clamping range of a cable gland part in mm (technical data "Clamping range min" /
 /// "max"), from the project's parts or the catalog.
 pub fn clamping_range(prj: &Project, part: &str) -> Option<(f32, f32)> {
-    let p = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == part)?;
-    Some((tech_number(p, "Clamping range min")?, tech_number(p, "Clamping range max")?))
+    let p = part_by_number(prj, part)?;
+    Some((tech_number(&p, "Clamping range min")?, tech_number(&p, "Clamping range max")?))
 }
 
 /// Faces an accessory can be mounted on (part data `Faces: Left, Right`); all faces
@@ -1163,7 +1185,7 @@ pub fn allowed_faces(part: &crate::parts::Part) -> Vec<Face> {
 /// a face: its size from the part, sticking out of the face as far as the part data
 /// `Outside` says.
 pub fn new_accessory(prj: &mut Project, part: &str, face: Face, at: P) -> PanelItem {
-    let pd = part_by_number(prj, part).cloned();
+    let pd = part_by_number(prj, part).map(std::borrow::Cow::into_owned);
     let [w, h, d] = pd.as_ref().and_then(|p| p.size()).unwrap_or([DEFAULT_DEVICE.0, DEFAULT_DEVICE.1, DEFAULT_DEVICE.2]);
     let outside = pd.as_ref().and_then(|p| tech_number(p, "Outside")).unwrap_or(0.0);
     PanelItem { id: prj.new_id(), kind: ItemKind::Accessory, part: part.into(), x: snap(at.x), y: snap(at.y), w, h, d, z: -outside, face, ..Default::default() }
@@ -1180,7 +1202,7 @@ pub fn place_accessory(prj: &mut Project, enc: usize, part: &str, face: Face, at
     }
     stand_on_floor(&prj.layout.enclosures[enc], &mut item);
     // Outlets and switches go on the walls of a room at their usual height.
-    if let Some(height) = part_by_number(prj, part).and_then(|p| tech_number(p, "Mounting height")) {
+    if let Some(height) = part_by_number(prj, part).and_then(|p| tech_number(&p, "Mounting height")) {
         at_mounting_height(&prj.layout.enclosures[enc], &mut item, height);
     }
     Some(fit::add_panel(prj, enc, item))
@@ -1361,7 +1383,7 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
             if joint {
                 continue;
             }
-            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && parts.iter().any(|p| p.number == it.part && p.model_3d.is_some());
+            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && crate::parts::part_in(parts, &it.part).is_some_and(|p| p.model_3d.is_some());
             if (modelled(a) || modelled(b)) && !surfaces_intersect(&item_surface(e, a, parts), &item_surface(e, b, parts)) {
                 continue;
             }
@@ -1933,7 +1955,8 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
     let pos = positions(&prj.layout);
     // The links of one device made already (a schematic may run through one twice).
     let mut linked: HashSet<(String, String)> = HashSet::new();
-    for (n, c) in conns.iter().enumerate() {
+    // Terminals joined by a jumper or the mounting rail take no wire.
+    for (n, c) in conns.iter().enumerate().filter(|(_, c)| c.joint.is_empty()) {
         let sa = &prj.pages[c.a.page].symbols[c.a.sym];
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
@@ -1953,7 +1976,6 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             open_at.push(n);
             continue;
         };
-        if terminals && sa.tag==sb.tag && ia.id==ib.id {continue;}
         if busbar_system(&prj.layout, &pos, ea, ia).is_some_and(|system| busbar_system(&prj.layout, &pos, eb, ib) == Some(system)) {
             continue; // connected by the bars of the busbar system both are mounted on
         }
@@ -2198,6 +2220,7 @@ pub fn cut_pieces(prj: &Project) -> Vec<(String, String, f32, usize)> {
 /// length of the panel rules.
 pub fn stock_length(prj: &Project, part: &str) -> f32 {
     let pd = part_by_number(prj, part);
+    let pd = pd.as_deref();
     pd.and_then(|p| data_number(p, "Stock length"))
         .or_else(|| pd.filter(|p| p.quantity_unit != "m" && p.width > 0.0).map(|p| p.width))
         .unwrap_or(prj.layout.checks.stock_length)
@@ -2276,7 +2299,8 @@ pub fn layout_material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
             }
         }
         for (part, mm) in lengths {
-            let pd = prj.parts.iter().find(|x| x.number == part);
+            let pd = project_part(prj, &part);
+            let pd = pd.as_deref();
             // Parts sold per metre are counted in metres, others in pieces of their length.
             let qty = match pd {
                 Some(pd) if pd.quantity_unit == "m" => (mm / 1000.0 * 100.0).ceil() / 100.0,

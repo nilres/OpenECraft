@@ -1,0 +1,58 @@
+{
+  "id": "e9484d8cffc9a198946ab914006447c6",
+  "name": "Protective earth",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "ground",
+  "item": {
+    "name": "Protective earth",
+    "key": "ground",
+    "library": "",
+    "letter": "",
+    "func": "Potential",
+    "domain": "Electrical",
+    "default_label": "PE",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.5, "y": 0},
+          "b": {"x": 2.5, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.6, "y": 1},
+          "b": {"x": 1.6, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": 2},
+          "b": {"x": 0.7, "y": 2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "potentials"
+  }
+}

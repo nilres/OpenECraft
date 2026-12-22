@@ -1,0 +1,48 @@
+{
+  "id": "84e2c0dda4077bc41c4b5c93b23a8ff9",
+  "name": "HAG.LT253",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LT253",
+  "item": {
+    "number": "HAG.LT253",
+    "type_number": "LT253",
+    "order_number": "LT253",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "NH fuse switch disconnector size NH2, 3P, 400 A, for 60 mm busbar systems",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse switch disconnector",
+    "identifier": "Q",
+    "price": 398,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "400 A",
+    "power": "",
+    "tech_data": "Fuse size: NH2\nBusbar system: 60 mm\nConnection: M10 bolt\nPower loss: 32.0 W\nStandard: IEC 60947-3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 210,
+    "height": 306,
+    "depth": 130,
+    "weight": 5.2,
+    "mounting": "Busbar 60 mm",
+    "mounting_data": {
+      "power_loss": 32
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

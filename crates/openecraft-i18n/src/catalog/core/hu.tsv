@@ -38,9 +38,12 @@ A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A level, a sort and an input of a view need a format	Egy nézet szintjéhez, rendezéséhez és beviteléhez formátum kell
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	A káprázási érték határa 10 és 40 között van; a 0 a használat értékét veszi
+A list of devices outside the pages shows a tag other than the name of its device	Az oldalakon kívüli készüléklista a készüléke nevétől eltérő azonosítót mutat
 A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A page named {} already exists	Már létezik {} nevű oldal
+A page needs a name	Az oldalnak nevet kell adni
 A pair the current passes through joins connection point {} to itself	Egy pár, amelyen át az áram folyik, a(z) {} csatlakozási pontot önmagával köti össze
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Tervezési segédlet, nem szabvány szerinti igazolás: a helyiség karbantartott megvilágítása a lámpatestek fényeloszlásából és a felületek és a bútorok által visszavert fényből, nappali fény nélkül
@@ -72,7 +75,7 @@ A value expected instead of {}	{} helyett érték várható
 A variable needs a name	Egy változónak név kell
 A view cannot list this kind of object yet	Egy nézet még nem tud ilyen objektumokat felsorolni
 A whole number expected instead of {}	{} helyett egész szám várható
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Egy vezeték, kábelszimbólum, összeköttetés-definíció vagy kábeldefiníció a kábele nevétől eltérő azonosítót mutat
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Egy vezeték, kábelszimbólum, összeköttetés-definíció, kábeldefiníció, buszkapcsolat vagy terepi kábel kábele nevétől eltérő azonosítót mutat
 A0 landscape	A0 fekvő
 A1 landscape	A1 fekvő
 A2 landscape	A2 fekvő
@@ -102,10 +105,6 @@ Alarm limit H	H riasztási határ
 Alarm limit HH	HH riasztási határ
 Alarm limit L	L riasztási határ
 Alarm limit LL	LL riasztási határ
-Align bottom	Igazítás alulra
-Align left	Igazítás balra
-Align right	Igazítás jobbra
-Align top	Igazítás felülre
 All aspects (with product)	Minden aspektus (termékkel)
 All devices of page {} are in the schematic already	A(z) {} oldal összes készüléke már szerepel a kapcsolási rajzon
 All symbols of the library instead of those the project uses	A könyvtár összes szimbóluma a projekt által használtak helyett
@@ -274,8 +273,6 @@ Capacitor, polarized	Kondenzátor, polarizált
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
-Centre horizontally	Vízszintes középre igazítás
-Centre vertically	Függőleges középre igazítás
 Centrifugal pump	Centrifugálszivattyú
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	A projektmappában egy másik program és a megnyitott projekt is módosította: {}{}. Mentse a projektet más néven, vagy nyissa meg újra, és ismételje meg a módosításokat
 Changed since mounted	Módosult a szerelés óta
@@ -509,6 +506,7 @@ Description of the page's location (structure management)	Az oldal szerelési he
 Designer	Tervező
 Desk	Íróasztal
 Device connection box	Készülékcsatlakozó doboz
+Device connection box three-phase	Háromfázisú készülékcsatlakozó doboz
 Device connection diagram	Készülékbekötési terv
 Device data of {} without symbol or panel item	{} készülékadatai szimbólum vagy elrendezési elem nélkül
 Device description file	Eszközleíró fájl
@@ -521,6 +519,7 @@ Device list	Készüléklista
 Device marker	Készülékjelölő
 Device model {}: the symbols or the paths are missing	{} készülékmodell: hiányoznak a szimbólumok vagy az utak
 Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosító nem tartalmazhat szóközt és ; | , : elválasztót
+Device tag {} must not contain the reserved character {}	A(z) {} eszközjelölés nem tartalmazhatja a(z) {} foglalt karaktert
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} already exists	A(z) {} készülék már létezik
 Device {} does not exist	A(z) {} készülék nem létezik
@@ -608,7 +607,9 @@ Earth electrode	Földelő
 Earth rod	Rúdföldelő
 East-west on a flat roof	Kelet-nyugat lapostetőn
 Edit pages	Oldalak szerkesztése
+Edit parts	Alkatrészek szerkesztése
 Edit project data	Projektadatok szerkesztése
+Edit the library	Könyvtár szerkesztése
 Efficiency	Hatásfok
 Efficiency class	Hatásfokosztály
 Electrical data	Villamos adatok
@@ -776,6 +777,8 @@ Full page name (=A1+CAB1&EFS/3)	Teljes oldalnév (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Legtelibb szakasz (mm)
 Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
+Function definition {} has the item number {} of the built-in definition {}	A(z) {} funkciódefiníció tételszáma {}, a(z) {} beépített definícióé
+Function definitions {} and {} have the same item number {}	A(z) {} és {} funkciódefiníciónak azonos a tételszáma: {}
 Function of the page	Az oldal funkciója
 Function text shown	Megjelenített funkciószöveg
 Function, installation site and location	Funkció, telepítési hely és szerelési hely
@@ -1003,12 +1006,20 @@ Isolating and switching devices in the right places	Leválasztó és kapcsolók�
 It holds data of a newer version of OpenECraft: open the project again	Az OpenECraft egy újabb verziójának adatait tartalmazza: nyissa meg újra a projektet
 Item	Elem
 Item ID	Tételazonosító
+Item number {} has {} segments, the numbering scheme of its kind has {}	A(z) {} tételszámnak {} szegmense van, a fajtája számozási sémájának {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	A(z) {1} funkciódefiníció {0} tételszáma nem illik a funkciódefiníciók számozási sémájába
+Item number {} of function definition {} names {} connection points, the definition has {}	A(z) {1} funkciódefiníció {0} tételszáma {2} csatlakozási pontot jelöl, a definíciónak {3} van
+Item number {} of symbol {} does not fit the numbering scheme of symbols	A(z) {1} szimbólum {0} tételszáma nem illik a szimbólumok számozási sémájába
+Item number {} of symbol {} names {} connection points, the symbol has {}	A(z) {1} szimbólum {0} tételszáma {2} csatlakozási pontot jelöl, a szimbólumnak {3} van
+Item numbers of the project's symbols and function definitions	A projekt szimbólumainak és funkciódefinícióinak tételszámai
 Items	Elemek
 Items from standards further down the list	A listában lejjebb álló szabványok elemei
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
+Junction box with terminals	Kötődoboz kapcsokkal
+Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
 Kelvin	Kelvin
@@ -1073,6 +1084,7 @@ Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
 List of values	Értékek listája
+Lists of devices outside the pages bound to the device of their tag	Az oldalakon kívüli készüléklisták az azonosítójuk készülékéhez kötve
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
@@ -1280,6 +1292,7 @@ Names section {}, which the files do not have	A fájlokban nem szereplő {} szak
 Names snapshot {}, which the files do not have	A fájlokban nem szereplő {} pillanatképre hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
+Needs the right {}	Szükséges jog: {}
 Net {}	{} hálózat
 Nets	Hálózatok
 Network (m)	Hálózat (m)
@@ -1291,8 +1304,6 @@ Nibbling	Nibbelés
 No blind is \"{}\": {}	Nincs ilyen árnyékoló: \"{}\": {}
 No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
 No connection between {} and {}	Nincs kapcsolat {} és {} között
-No connection {}	Nincs {} összeköttetés
-No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nincs szabad hely tömszelencének azokon az oldalakon, amelyeken a kábel kiléphet: csináljon helyet, vagy adjon hozzá kábelbevezető karimát
@@ -1398,6 +1409,7 @@ Only {}	Csak {}
 Open	Nyitott
 Open area	Nyílt terület
 Open connection point {} ({})	Nyitott csatlakozási pont: {} ({})
+Open connection points of terminals on a jumper	Áthidalt sorkapcsok nyitott csatlakozási pontjai
 OpenDocument file	OpenDocument-fájl
 Operating hours	Üzemórák
 Operating range of the coil	A tekercs működési tartománya
@@ -2075,6 +2087,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	A(z) {} struktúraazonosító egy oldalaspektus {} jelét tartalmazza: az ezt tartalmazó oldaljelölések nem egyértelműek
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
 Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
+Structure identifier {} must not contain the reserved character {}	A(z) {} struktúraazonosító nem tartalmazhatja a(z) {} foglalt karaktert
 Structure identifiers	Struktúraazonosítók
 Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
@@ -2129,6 +2142,7 @@ Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
 Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
+Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
 Tabloid landscape	Tabloid fekvő
@@ -2536,7 +2550,7 @@ Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} k�
 Wire refers to unknown connection class {}	Az összeköttetés ismeretlen összeköttetési osztályra hivatkozik: {}
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók és kábeldefiníciók az azonosítójuk kábeléhez kötve
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók, kábeldefiníciók, buszkapcsolatok és terepi kábelek az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek
 Wiring machine	Huzalfeldolgozó automata
 Wiring machine job list (CSV)	Huzalfeldolgozó automata feladatlistája (CSV)
@@ -2705,6 +2719,7 @@ yellow	sárga
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
+{} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
@@ -2750,6 +2765,7 @@ yellow	sárga
 {} is not on the same level as {}	{} nem ugyanazon a szinten van, mint {}
 {} is not placed in the plant layout	{} nincs elhelyezve a létesítmény-elrendezésben
 {} is on page {}, which is released: renaming it would change the page	A(z) {} a kiadott {} oldalon van: az átnevezés megváltoztatná az oldalt
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} a projekt revíziójához van rögzítve: előbb oldja fel (pin_library_revision az unpin kapcsolóval)
 {} is placed at the missing node {}	{} a hiányzó {} csomóponton van elhelyezve
 {} is planned twice ({} and {})	{} kétszer van tervezve ({} és {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0} csak {2} A-ig szelektív ehhez képest: {1} (zárlati áram {3} A)

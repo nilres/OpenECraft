@@ -168,13 +168,19 @@ fn contacts_are_renumbered_in_one_step() {
 fn parts_and_designations_are_steps_of_their_device() {
     let mut prj = openecraft_core::sample::demo_project();
     let part = prj.parts.first().map(|p| p.number.clone()).unwrap_or_else(|| "P1".into());
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: part.clone(), count: 1, total: false }, PartRef { number: "X2".into(), count: 2, total: false }];
+    prj.parts.push(openecraft_core::parts::Part { number: "X2".into(), accessories: vec!["X2.AUX".into()], ..Default::default() });
+    prj.parts.push(openecraft_core::parts::Part { number: "X2.AUX".into(), accessory: true, fits: vec!["X2".into()], ..Default::default() });
+    let row = |number: &str, id: u64| PartRef { number: number.into(), id, ..Default::default() };
+    let mut aux = row("X2.AUX", 9_000_092);
+    (aux.role, aux.accessory_of) = (openecraft_core::parts::PartRole::Accessory, 9_000_091);
+    prj.devices.entry("-K1".into()).or_default().parts = vec![row(&part, 9_000_090), row("X2", 9_000_091), aux];
     let mut session = Session::new(prj, None);
-    // A row that is not the one drawn is refused.
-    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K1".into(), index: 1, number: part.clone() }));
-    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K9".into(), index: 0, number: part.clone() }));
-    one_step(&mut session, "remove_device_part", |s| step(s, Step::RemovePart { tag: "-K1".into(), index: 1, number: "X2".into() })).unwrap();
-    assert_eq!(session.prj.devices["-K1"].parts.len(), 1);
+    // A row that is not there any more is refused.
+    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K1".into(), id: 999 }));
+    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K9".into(), id: 9_000_091 }));
+    // A row goes with its accessory, in one step: the accessory is not put under another part (roadmap 2.22).
+    one_step(&mut session, "remove_device_part", |s| step(s, Step::RemovePart { tag: "-K1".into(), id: 9_000_091 })).unwrap();
+    assert_eq!(session.prj.devices["-K1"].parts.iter().map(|r| r.id).collect::<Vec<_>>(), [9_000_090]);
     // An accessory that fits no part of the device says why and changes nothing.
     refused(&mut session, |s| step(s, Step::AddAccessory { tag: "-K1".into(), number: "NO-SUCH-PART".into() }));
 }
@@ -363,6 +369,9 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     let (tpage, term) = session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (PageRef { index: i, id: pg.id }, s.id))).unwrap();
     one_open(&mut session, Open::TerminalKey { page: tpage, symbol: term, tag: "-X1".into(), key: "7".into() });
     one_open(&mut session, Open::Property { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into(), value: "Show".into() });
+    // The menu of a row sets the value for the whole project: a device without its own shows it.
+    one_open(&mut session, Open::ProjectValue { key: "device.board_overview".into(), value: "Show".into() });
+    assert_eq!(properties::get_origin(&session.prj, &properties::Object::Device("-X1".into()), "device.board_overview"), ("Show".to_string(), properties::Origin::Project));
     let data = session.prj.devices.get("-K1").cloned().unwrap_or_default();
     one_open(&mut session, Open::DeviceData { tag: "-K1".into(), before: Box::new(data.clone()), after: Box::new(DeviceData { description: "Main".into(), ..data }) });
     refused(&mut session, |s| open_edit(s, Open::Freeze { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into() }));
@@ -434,46 +443,44 @@ fn a_function_definition_is_picked_by_the_command_and_is_one_step() {
 fn project_with_a_main_part(db: &PartsDb) -> Project {
     let prj = project(&session());
     let main = db
-        .parts
         .iter()
         .filter(|p| !p.accessory && !p.functions.is_empty())
         .find(|p| {
             let mut trial = prj.clone();
-            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
+            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false, ..Default::default() }];
             parts::apply_designations(&mut trial, Some(db), "-K1") > 0
         })
         .expect("a part that renames the pins of -K1")
         .number
         .clone();
     let mut prj = prj;
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false, ..Default::default() }];
     prj
 }
 
 #[test]
 fn designations_come_from_the_parts_of_the_device_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let mut session = Session::new(project_with_a_main_part(&db), None);
     one_step(&mut session, "apply_part_designations", |s| properties_step(s, &plugins(), &db, Step::ApplyDesignations { tag: "-K1".into() })).unwrap();
 }
 
 #[test]
 fn an_accessory_that_fits_the_part_is_added_in_one_step() {
-    let db = PartsDb { parts: parts::bundled::default_parts() };
+    let db = PartsDb::new(parts::bundled::default_parts());
     let prj = project(&session());
     // A part of the database with an accessory that fits it.
     let (main, number) = db
-        .parts
         .iter()
         .filter(|p| !p.accessory)
         .find_map(|p| {
             let mut trial = prj.clone();
-            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
+            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false, ..Default::default() }];
             parts::accessory_choices(&trial, Some(&db), "-K1").into_iter().next().map(|(a, _)| (p.number.clone(), a.number.clone()))
         })
         .expect("a part of the bundled database with an accessory");
     let mut prj = prj;
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false, ..Default::default() }];
     let mut session = Session::new(prj, None);
     one_step(&mut session, "add_device_accessory", |s| properties_step(s, &plugins(), &db, Step::AddAccessory { tag: "-K1".into(), number: number.clone() })).unwrap();
     assert!(session.prj.devices["-K1"].parts.iter().any(|p| p.number == number));
@@ -593,4 +600,23 @@ fn texts_go_to_the_symbol_of_the_page_where_an_id_is_there_twice() {
     Open::FunctionText { page, symbols: vec![id], text: "Twin".into() }.write(&mut prj).unwrap();
     assert_eq!(prj.pages[page.index].symbols[0].function_text, "Twin");
     assert_eq!(prj.pages[at].symbols.iter().find(|s| s.id == id).unwrap().function_text, text);
+}
+
+#[test]
+fn a_chosen_suggestion_sets_the_text_and_takes_its_new_translations_in_one_step() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj.languages.set("Main motor", "de", "Hauptmotor");
+    let mut session = Session::new(prj, None);
+    let (page, id) = symbol_of(&session, "-K1");
+    let chosen = openecraft_core::translation::Suggestion {
+        text: "Main motor".into(),
+        translations: [("de".to_string(), "Motor".to_string()), ("fr".to_string(), "Moteur principal".to_string())].into(),
+        system: true,
+    };
+    one_step(&mut session, "take_translation_suggestion", |s| step(s, Step::Suggestion { text: Open::FunctionText { page, symbols: vec![id], text: "Main motor".into() }, chosen: chosen.clone() })).unwrap();
+    let langs = &session.prj.languages;
+    assert_eq!((langs.lookup("Main motor", "de"), langs.lookup("Main motor", "fr")), (Some("Hauptmotor"), Some("Moteur principal")), "the project's own stays");
+    assert_eq!(SymbolFields::shown(&session.prj, find_symbol(&session, page, id)).function_text, "Main motor");
+    refused(&mut session, |s| step(s, Step::Suggestion { text: Open::FunctionText { page: GONE, symbols: vec![id], text: "x".into() }, chosen }));
 }

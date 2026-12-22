@@ -1,0 +1,48 @@
+{
+  "id": "25b76a5c94800a4c050a178db762b08e",
+  "name": "LDV.4058075375116",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075375116",
+  "item": {
+    "number": "LDV.4058075375116",
+    "type_number": "SF BLKH 250 S EM 10W/4000K WT IP65",
+    "order_number": "4058075375116",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED emergency bulkhead light SURFACE BULKHEAD 250 SENSOR EMERGENCY, 11.5 W, 800 lm (300 lm in emergency mode), 4000 K, IP65, round 258 mm, white, with motion and daylight sensor, 3 h LiFePO4 battery and automatic test, surface-mounted on walls or ceilings",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Emergency light",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "11.5 W",
+    "tech_data": "Mounting height: 2000 mm\nLuminous flux: 800 lm\nColour temperature: 4000 K\nProtection: IP65\nImpact resistance: IK10\nProtection class: II\nDimmable: no\nPower in emergency mode: 3 W\nLuminous flux in emergency mode: 300 lm\nEmergency duration: 3 h\nBattery: LiFePO4\nOperation: maintained or non-maintained\nEAN: 4058075375116",
+    "certificates": "",
+    "datasheet": "",
+    "width": 258,
+    "height": 258,
+    "depth": 70,
+    "weight": 0.81,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

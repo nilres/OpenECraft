@@ -1,0 +1,55 @@
+{
+  "id": "eaacaa0ccd003498bb94752f5b99556c",
+  "name": "ABB.1SBL177001R1310",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "ABB.1SBL177001R1310",
+  "item": {
+    "number": "ABB.1SBL177001R1310",
+    "type_number": "AF16-30-10-13",
+    "order_number": "1SBL177001R1310",
+    "manufacturer": "ABB",
+    "supplier": "",
+    "description": "Contactor AF16-30-10-13, AC-3 16 A / 7.5 kW / 400 V, coil 100 - 250 V AC/DC, 1 NO",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Power contactor",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "100 - 250 V AC/DC",
+    "current": "16 A (AC-3)",
+    "power": "7.5 kW / 400 V",
+    "tech_data": "Auxiliary contacts: 1 NO",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "MainContacts3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "13 14",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

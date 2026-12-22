@@ -3,7 +3,9 @@
 //! by the inputs and a work area and groups them level by level, running none. The titles and
 //! cells of rows are made one by one for those shown ([`row_title`], [`cells`]).
 
+use crate::messages::{comment_rows, issue_rows, CommentRow, IssueRow};
 use crate::project::{device_title, sort_groups, structure_tree, Node};
+use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{self, compare, describe, evaluate_text, ERROR_TEXT};
 use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
@@ -11,7 +13,9 @@ use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::properties::Object;
 use openecraft_core::sections;
+use openecraft_core::netlist::pin_designation;
 use openecraft_core::structure::{self, Dt, WorkArea};
+use openecraft_core::{conndef, wirenum};
 use openecraft_i18n::{tr, tr_fmt};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -20,10 +24,127 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
     pub object: Object,
+    /// What a row of a numbering unit, a message or a comment shows and leads to.
+    pub item: Option<Box<Item>>,
     /// The group keys of each level; several only for further designations, the own one first.
     keys: Vec<Vec<String>>,
     /// The texts of each input, lower case.
     search: Vec<Vec<String>>,
+}
+
+/// What a row of a kind outside the properties of the project carries: its names are read without
+/// the interpreter.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Item {
+    /// Root `wire_unit`.
+    Unit(WireUnit),
+    /// Root `issue`.
+    Issue(IssueRow),
+    /// Root `comment`.
+    Comment(CommentRow),
+}
+
+impl Item {
+    /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`]).
+    fn value(&self, text: &str) -> Option<Value> {
+        match self {
+            Item::Unit(u) => u.value(text),
+            Item::Issue(i) => i.value(text),
+            Item::Comment(c) => c.value(text),
+        }
+    }
+
+    fn title(&self) -> String {
+        match self {
+            Item::Unit(u) => u.title(),
+            Item::Issue(i) => i.issue.message(),
+            Item::Comment(c) => c.title(),
+        }
+    }
+}
+
+impl Row {
+    /// The numbering unit of a row of the root `wire_unit`.
+    pub fn unit(&self) -> Option<&WireUnit> {
+        match self.item.as_deref() {
+            Some(Item::Unit(u)) => Some(u),
+            _ => None,
+        }
+    }
+
+    /// The message of a row of the root `issue`.
+    pub fn issue(&self) -> Option<&IssueRow> {
+        match self.item.as_deref() {
+            Some(Item::Issue(i)) => Some(i),
+            _ => None,
+        }
+    }
+
+    /// The comment of a row of the root `comment`.
+    pub fn comment(&self) -> Option<&CommentRow> {
+        match self.item.as_deref() {
+            Some(Item::Comment(c)) => Some(c),
+            _ => None,
+        }
+    }
+}
+
+/// A numbering unit of the connections (root `wire_unit`, `wirenum::units`) with the texts its row
+/// shows, made once per analysis ([`wire_units`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct WireUnit {
+    /// Its wire number; empty when it has none.
+    pub number: String,
+    /// The connection points it joins, sorted, ` – ` between them.
+    pub points: String,
+    /// The name of its net.
+    pub name: String,
+    /// Its wires as page and id; the first leads to it and keys its row ([`Object::Wire`]).
+    pub wires: Vec<(usize, u64)>,
+}
+
+/// The names a view of numbering units reads, without the interpreter: the number, the connection
+/// points and the name of the net of a unit.
+pub const WIRE_NAMES: [&str; 3] = ["wire.number", "wire.points", "wire.name"];
+
+impl WireUnit {
+    /// The value of one of [`WIRE_NAMES`].
+    fn value(&self, text: &str) -> Option<Value> {
+        let [number, points, name] = WIRE_NAMES;
+        Some(Value::Text(match text.trim() {
+            t if t == number => self.number.clone(),
+            t if t == points => self.points.clone(),
+            t if t == name => self.name.clone(),
+            _ => return None,
+        }))
+    }
+
+    /// The title of its row: the number, `–` without one, and the connection points.
+    pub fn title(&self) -> String {
+        if self.number.is_empty() {
+            format!("–  {}", self.points)
+        } else {
+            format!("{}  {}", self.number, self.points)
+        }
+    }
+}
+
+/// The numbering units of the analysis `an` of `prj` that have wires, in the order of the kind: by
+/// number, then by the connection points.
+pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
+    let points = conndef::Index::all(prj);
+    let mut units: Vec<WireUnit> = wirenum::units(prj, &an.open)
+        .iter()
+        .filter(|n| !n.wires.is_empty())
+        .map(|net| {
+            let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(prj, *p)).collect();
+            pins.sort_by(|a, b| natural_cmp(a, b));
+            pins.dedup();
+            WireUnit { number: wirenum::number_in(prj, &points, net), points: pins.join(" – "), name: net.name.clone(), wires: net.wires.clone() }
+        })
+        .collect();
+    units.sort_by(|a, b| natural_cmp(&a.number, &b.number).then_with(|| natural_cmp(&a.points, &b.points)));
+    units
 }
 
 /// The objects a view keeps, before its inputs and a work area.
@@ -87,12 +208,16 @@ impl TreeNode {
 
 /// Refuses a definition that no view can show, with the reason.
 pub fn check(def: &ViewDef) -> Result<(), String> {
-    if !matches!(def.root, ReportRoot::Device | ReportRoot::Page) {
+    if !matches!(def.root, ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment) {
         return Err(tr("A view cannot list this kind of object yet").into());
     }
     let of_pages = |by: &LevelKey| matches!(by, LevelKey::PageTree | LevelKey::Section | LevelKey::PanelLayout);
     let of_devices = |by: &LevelKey| matches!(by, LevelKey::Structure | LevelKey::Type);
-    let fits = |by: &LevelKey| if def.root == ReportRoot::Page { !of_devices(by) } else { !of_pages(by) };
+    let fits = |by: &LevelKey| match def.root {
+        ReportRoot::Page => !of_devices(by),
+        ReportRoot::Device => !of_pages(by),
+        _ => !of_devices(by) && !of_pages(by),
+    };
     if !def.levels.iter().all(|l| fits(&l.by)) {
         return Err(tr("A level of the view does not group this kind of object").into());
     }
@@ -161,15 +286,44 @@ fn structures_of(prj: &Project, tag: &str) -> Vec<String> {
     keys
 }
 
-/// The objects of a view in the order shown, with what [`tree`] groups and filters by.
+/// The objects of a view in the order shown, with what [`tree`] groups and filters by. A view of
+/// the analysis ([`needs_analysis`]) takes [`rows_in`].
 pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, String> {
+    rows_in(prj, idx, None, def)
+}
+
+/// Whether the rows of the view come from an analysis of the project: the numbering units and the
+/// messages of its check ([`Analysis::issues`]).
+pub fn needs_analysis(def: &ViewDef) -> bool {
+    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue)
+}
+
+/// [`rows`] with the analysis `an` of `prj`, which a view of numbering units or messages needs.
+pub fn rows_in(prj: &Project, idx: &Index, an: Option<&Analysis>, def: &ViewDef) -> Result<ViewRows, String> {
+    rows_with(prj, idx, an, &HashMap::new(), def)
+}
+
+/// [`rows_in`] with the titles of the checks by their names (`checks`), which a message shows and
+/// is found by; a check without one shows its name.
+pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, def: &ViewDef) -> Result<ViewRows, String> {
     check(def)?;
-    let mut error = None;
-    let objects: Vec<Object> = match def.root {
-        ReportRoot::Page => prj.pages.iter().map(|p| Object::Page(p.id)).collect(),
-        _ => idx.sorted_tags().into_iter().map(|t| Object::Device(t.clone())).collect(),
+    let item = |i: Item| Some(Box::new(i));
+    let objects: Vec<(Object, Option<Box<Item>>)> = match def.root {
+        ReportRoot::WireUnit => {
+            let an = an.ok_or_else(|| tr("A view of numbering units needs the analysis of the project").to_string())?;
+            wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.wires[0].1), item(Item::Unit(u)))).collect()
+        }
+        ReportRoot::Issue => {
+            let an = an.ok_or_else(|| tr("A view of messages needs the check of the project").to_string())?;
+            issue_rows(prj, &an.issues, checks).into_iter().map(|i| (Object::Issue(i.issue.finding_key()), item(Item::Issue(i)))).collect()
+        }
+        ReportRoot::Comment => comment_rows(prj).into_iter().map(|c| (Object::Comment(c.id), item(Item::Comment(c)))).collect(),
+        ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
+        ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
+        _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
     };
-    let mut sorted: Vec<(Row, Vec<Value>)> = objects.into_iter().filter_map(|object| row(prj, def, object, &mut error)).collect();
+    let mut error = None;
+    let mut sorted: Vec<(Row, Vec<Value>)> = objects.into_iter().filter_map(|(object, item)| row(prj, def, object, item, &mut error)).collect();
     sorted.sort_by(|a, b| {
         let mut orders = def.sorts.iter().zip(a.1.iter().zip(&b.1)).map(|(s, (x, y))| if s.descending { compare(y, x) } else { compare(x, y) });
         orders.find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
@@ -179,9 +333,9 @@ pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, Strin
 
 /// The row of `object` with its sort values; none when the filter leaves it out. The first failure
 /// of a format goes to `error`.
-fn row(prj: &Project, def: &ViewDef, object: Object, error: &mut Option<String>) -> Option<(Row, Vec<Value>)> {
+fn row(prj: &Project, def: &ViewDef, object: Object, item: Option<Box<Item>>, error: &mut Option<String>) -> Option<(Row, Vec<Value>)> {
     let mut read = |object: &Object, text: &str| -> Value {
-        let v = value(prj, object, text);
+        let v = item.as_ref().and_then(|u| u.value(text)).unwrap_or_else(|| value(prj, object, text));
         if let (Value::Error(message), None) = (&v, &*error) {
             *error = Some(message.clone());
         }
@@ -211,7 +365,7 @@ fn row(prj: &Project, def: &ViewDef, object: Object, error: &mut Option<String>)
     };
     let search = def.inputs.iter().map(|i| i.of.iter().map(&mut text).collect()).collect();
     let by = def.sorts.iter().map(|s| read(&object, &s.format)).collect();
-    Some((Row { object, keys, search }, by))
+    Some((Row { object, item, keys, search }, by))
 }
 
 /// Whether a row of the view reads nothing but its device's tag and row of the device table (and
@@ -250,7 +404,7 @@ pub fn update_rows(prj: &Project, idx: &Index, def: &ViewDef, rows: &mut ViewRow
     for tag in tags {
         let at = rows.rows.partition_point(|r| tag_order(tag_of(r), tag) == Ordering::Less);
         let held = rows.rows.get(at).is_some_and(|r| tag_of(r) == tag);
-        let made = idx.devices.contains_key(tag).then(|| row(prj, def, Object::Device(tag.clone()), &mut rows.error)).flatten();
+        let made = idx.devices.contains_key(tag).then(|| row(prj, def, Object::Device(tag.clone()), None, &mut rows.error)).flatten();
         evaluated += usize::from(idx.devices.contains_key(tag));
         match (held, made) {
             (true, Some((r, _))) => rows.rows[at] = r,
@@ -430,23 +584,43 @@ impl Grouping<'_> {
 /// The title of a row in a group ([`TreeNode::structured`]).
 pub fn row_title(prj: &Project, def: &ViewDef, row: &Row, structured: bool) -> String {
     if !def.leaf.trim().is_empty() {
-        return shown(value(prj, &row.object, &def.leaf));
+        return shown(value_of(prj, row, &def.leaf));
+    }
+    if let Some(item) = &row.item {
+        return item.title();
     }
     match &row.object {
-        Object::Device(tag) => device_title(tag, structured),
+        Object::Device(tag) => device_title(prj, tag, structured),
         other => other.title(prj),
     }
 }
 
 /// The texts of a row in the columns of the view.
 pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
-    def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value(prj, &row.object, &c.format)) }).collect()
+    def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
 }
 
-/// The place a row leads to, as page and symbol: the first main function of the device, else its
-/// first auxiliary or other one, its first overview symbol or device box.
+/// The value of a format at a row: the names of a numbering unit, a message or a comment from its
+/// [`Item`].
+fn value_of(prj: &Project, row: &Row, text: &str) -> Value {
+    row.item.as_ref().and_then(|u| u.value(text)).unwrap_or_else(|| value(prj, &row.object, text))
+}
+
+/// The place a row leads to, as page and item: the first main function of a device, else its
+/// first auxiliary or other one, its first overview symbol or device box; the first wire of a
+/// numbering unit; the first core of a cable; the target of a message.
 pub fn target(idx: &Index, row: &Row) -> Option<(usize, u64)> {
-    let Object::Device(tag) = &row.object else { return None };
+    match row.item.as_deref() {
+        Some(Item::Unit(unit)) => return unit.wires.first().copied(),
+        Some(Item::Issue(i)) => return i.issue.target,
+        Some(Item::Comment(_)) => return None,
+        None => {}
+    }
+    let tag = match &row.object {
+        Object::Device(tag) => tag,
+        Object::Cable(tag) => return idx.cable_cores.get(tag)?.first().map(|c| (c.0, c.1)),
+        _ => return None,
+    };
     let dev = idx.devices.get(tag)?;
     [&dev.mains, &dev.auxs, &dev.others, &dev.overviews, &dev.boxes].into_iter().find_map(|locs| locs.first()).map(|l| (l.page, l.sym_id))
 }

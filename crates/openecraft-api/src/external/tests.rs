@@ -71,7 +71,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({
                     "commands": [{ "name": "set_title", "help": "Sets the title", "params": [{ "name": "title", "kind": "str" }] }, { "name": "fail", "effect": "read" }],
-                    "checks": [{ "name": "titled", "title": "Title set", "scope": "local" }, { "name": "global_one" }],
+                    "checks": [{ "name": "titled", "title": "Title set", "explanation": "Give the project a title.", "scope": "local", "trade": "fluid" }, { "name": "global_one" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
                     "importers": [
@@ -134,6 +134,8 @@ fn external_plugins_answer_json_requests() {
 
     let scope = |name: &str| p.checks().find(|c| c.name == name).unwrap().scope;
     assert_eq!((scope("titled"), scope("global_one")), (crate::Scope::Local, crate::Scope::Global));
+    let trade = |name: &str| p.checks().find(|c| c.name == name).unwrap().trade.clone();
+    assert_eq!((trade("titled"), trade("global_one")), ("fluid".to_string(), String::new()), "a check without a trade is of every trade");
     let titles = p.report("titles").unwrap();
     assert_eq!(titles.keywords, ["ISO 7200"]);
     assert!(titles.matches("Titles", "iso 7200"));
@@ -152,6 +154,9 @@ fn external_plugins_answer_json_requests() {
     let fix = issues[4].fix.as_ref().unwrap();
     assert_eq!((fix.title(), fix.command.as_str(), &fix.args), ("Name it".to_string(), "set_title", &json!({ "title": "T" })));
     assert!(issues[0].fix.is_none());
+    // The explanation of the check goes with each of its messages; a check without one has none.
+    assert_eq!(p.explanation(&issues[0]).as_deref(), Some("Give the project a title."));
+    assert_eq!(p.explanation(&Issue { check: "global_one".into(), ..issues[0].clone() }), None);
     assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
@@ -200,7 +205,7 @@ fn plugin_programs_that_hang_are_stopped() {
     let start = Instant::now();
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
-    assert!(start.elapsed() < Duration::from_secs(20));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(20)));
 }
 
 #[test]
@@ -294,7 +299,7 @@ fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
     // The export asks the plugin like the editor does: its rows are in the PDF, with
     // a link for each row that leads somewhere.
     let args = json!({ "format": "pdf" }).as_object().unwrap().clone();
-    let pdf = openecraft_pdf::pdf::decoded::contents(&crate::output::export_content(&p, &prj, &Args(&args), None).unwrap().text().unwrap());
+    let pdf = openecraft_pdf::pdf::decoded::contents(&crate::output::export_content(&p, Some(&openecraft_core::fsys::MemoryFs::default()), &prj, &Args(&args), None).unwrap().text().unwrap());
     assert!(pdf.contains("(Cover sheet) Tj") && pdf.contains("(Gone) Tj"));
     assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
     assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
@@ -767,7 +772,149 @@ fn an_external_plugin_is_told_only_of_the_areas_it_subscribed_to_with_the_steps(
     let req = sent.lock().unwrap()[0].clone();
     assert_eq!(req["pages"], json!([]));
     assert!(!req["enclosures"].as_array().unwrap().is_empty(), "{req}");
-    assert_eq!(req["steps"], json!([{ "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+    assert_eq!(req["steps"], json!([{ "seq": req["steps"][0]["seq"], "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+    assert!(req["steps"][0]["seq"].as_u64().unwrap() > 0);
+}
+
+#[test]
+fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
+    let plugin = |events: Value, log: Arc<std::sync::Mutex<Vec<Value>>>| {
+        let info = Info { id: "object_events".into(), name: Text::Owned("Object events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "events": events.clone() })),
+            Some("event") => {
+                log.lock().unwrap().push(req.clone());
+                Ok(json!({}))
+            }
+            m => Err(format!("unexpected {m:?}")),
+        }))
+    };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin(json!([{ "event": "changed", "kinds": ["created"], "objects": ["symbol"] }]), sent.clone()), Origin::External("events".into())).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = openecraft_core::history::History::new(&prj);
+    let args = |v: Value| v.as_object().unwrap().clone();
+    let told = crate::Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(sent.lock().unwrap().is_empty(), "an enclosure is no symbol");
+    let told = crate::Told::at(&h);
+    let placed = p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap().0;
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!(req["objects"], json!({ "created": { "symbol": [placed["id"]] } }), "{req}");
+    assert_eq!(req["pages"], json!([]), "no areas asked for");
+    // Its undo deletes the symbol: nothing for a subscriber to created ones.
+    let told = crate::Told::at(&h);
+    assert_eq!(h.undo(&mut prj), None);
+    assert_eq!(p.change_event(&h, told).unwrap().objects["deleted"]["symbol"], vec![placed["id"].as_u64().unwrap()]);
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert_eq!(sent.lock().unwrap().len(), 1);
+    // A misspelled kind refuses the plugin.
+    let err = Plugins::default().add(&plugin(json!([{ "event": "changed", "objects": ["symbols"] }]), sent), Origin::External("events".into())).unwrap_err();
+    assert!(err.contains("symbols"), "{err}");
+}
+
+/// An event of the steps `seqs`.
+fn stepped(revision: u64, seqs: &[u64]) -> crate::ProjectEvent {
+    let steps = seqs.iter().map(|&seq| crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into() }).collect();
+    crate::ProjectEvent { revision, pages: vec![revision], steps, ..Default::default() }
+}
+
+#[test]
+fn a_plugin_with_an_interval_gets_quick_edits_as_one_request_in_order() {
+    let info = Info { id: "slow_events".into(), name: Text::Owned("Slow events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": [{ "event": "changed", "interval": 1 }] })),
+        Some(m) if m.starts_with("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let handler = p.list()[0].registry.events[0].clone();
+    let prj = openecraft_core::sample::demo_project();
+    for n in 1..=10 {
+        (handler.run)(&prj, &stepped(n, &[n])).unwrap();
+    }
+    assert!(sent.lock().unwrap().is_empty());
+    let deadline = std::time::Instant::now() + Duration::from_secs(20);
+    while sent.lock().unwrap().is_empty() && std::time::Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let requests = std::mem::take(&mut *sent.lock().unwrap());
+    assert_eq!(requests.len(), 1, "{requests:?}");
+    let revisions: Vec<u64> = requests[0]["events"].as_array().unwrap().iter().map(|e| e["revision"].as_u64().unwrap()).collect();
+    assert_eq!((requests[0]["method"].clone(), requests[0]["since"].clone(), revisions), (json!("events"), json!(0), (1..=10).collect()));
+    assert_eq!(requests[0]["events"][9]["steps"][0]["seq"], json!(10));
+    // The next request starts after the last step sent; a plugin dropped sends what it gathered.
+    (handler.run)(&prj, &stepped(11, &[11])).unwrap();
+    drop((handler, p));
+    let requests = sent.lock().unwrap().clone();
+    assert_eq!((requests.len(), requests[0]["since"].clone(), requests[0]["events"][0]["revision"].clone()), (1, json!(10), json!(11)));
+}
+
+#[test]
+fn events_a_plugin_failed_to_take_are_sent_again_with_the_next() {
+    let fail = Arc::new(std::sync::atomic::AtomicBool::new(true));
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let (log, failing) = (sent.clone(), fail.clone());
+    let outbox = Outbox::new(
+        Arc::new(move |req: &Value| match failing.load(std::sync::atomic::Ordering::SeqCst) {
+            true => Err("busy".to_string()),
+            false => {
+                log.lock().unwrap().push(req.clone());
+                Ok(json!({}))
+            }
+        }),
+        Duration::from_secs(3600),
+    );
+    outbox.push(&stepped(1, &[1, 2])).unwrap();
+    outbox.flush();
+    // The error comes with the next event, which is sent with the one that failed.
+    assert_eq!(outbox.push(&stepped(2, &[3])), Err("busy".to_string()));
+    fail.store(false, std::sync::atomic::Ordering::SeqCst);
+    outbox.flush();
+    outbox.push(&stepped(3, &[4])).unwrap();
+    outbox.flush();
+    let requests = sent.lock().unwrap().clone();
+    let revisions = |r: &Value| r["events"].as_array().unwrap().iter().map(|e| e["revision"].as_u64().unwrap()).collect::<Vec<_>>();
+    assert_eq!((revisions(&requests[0]), requests[0]["since"].clone()), (vec![1, 2], json!(0)));
+    assert_eq!((revisions(&requests[1]), requests[1]["since"].clone()), (vec![3], json!(3)));
+    // More events than the log holds steps become one of everything.
+    for n in 0..=MAX_PENDING as u64 {
+        outbox.push(&stepped(10 + n, &[10 + n])).unwrap();
+    }
+    outbox.flush();
+    let last = sent.lock().unwrap().last().unwrap().clone();
+    assert_eq!((revisions(&last), last["events"][0]["everything"].clone()), (vec![10 + MAX_PENDING as u64], json!(true)));
+}
+
+#[test]
+fn since_is_the_last_step_sent_also_after_the_log_started_again() {
+    let sent = Arc::new(Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let outbox = Outbox::new(
+        Arc::new(move |req: &Value| {
+            log.lock().unwrap().push(req["since"].clone());
+            Ok(json!({}))
+        }),
+        Duration::from_secs(3600),
+    );
+    outbox.push(&stepped(1, &[5, 6])).unwrap();
+    outbox.flush();
+    // Another project: its log counts from 1 again.
+    outbox.push(&stepped(2, &[1])).unwrap();
+    outbox.flush();
+    outbox.push(&stepped(3, &[2])).unwrap();
+    outbox.flush();
+    assert_eq!(*sent.lock().unwrap(), [json!(0), json!(6), json!(1)]);
 }
 
 #[test]
@@ -775,6 +922,7 @@ fn an_event_gets_less_time_than_a_command() {
     assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), Duration::from_secs(1)), Duration::from_secs(1));
+    assert_eq!(time_for(&json!({ "method": "events" }), TIMEOUT), EVENT_TIMEOUT);
 }
 
 #[test]
@@ -1446,4 +1594,31 @@ fn an_external_plugin_with_a_broken_view_is_refused() {
     let e = p.add(&viewer("device.tag &"), Origin::External("viewer".into())).unwrap_err();
     assert!(e.contains("viewer") && e.contains("The formula ends too early"), "{e}");
     assert!(p.list().is_empty() && p.views().next().is_none());
+}
+
+#[test]
+fn translators_are_read_from_describe_and_answered_by_translate() {
+    let info = Info { id: "translate".into(), name: Text::Owned("Translate".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "translators": [{ "name": "upper", "title": "Upper case", "help": "Capitals" }] })),
+        Some("translate") => {
+            assert_eq!((req["name"].as_str(), req["source"].as_str(), req["target"].as_str()), (Some("upper"), Some("en"), Some("de")));
+            assert!(req.get("project").is_none(), "only the lines leave the host");
+            let lines: Vec<Value> = req["lines"].as_array().unwrap().iter().map(|l| l.as_str().map_or(Value::Null, |l| l.to_uppercase().into())).collect();
+            Ok(json!({ "translations": lines }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("translate".into())).unwrap();
+    let t = p.translators().next().unwrap();
+    assert_eq!((crate::params::text(&t.title), crate::params::text(&t.help)), ("Upper case", "Capitals"));
+    let mut prj = demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    let missing = openecraft_core::translation::missing(&prj, "de");
+    let c = p.command("machine_translate").unwrap().clone();
+    let v = p.run(&c, &mut prj, json!({ "language": "de" }).as_object().unwrap()).unwrap();
+    assert_eq!(v["filled"].as_u64(), Some(missing.len() as u64));
+    assert_eq!(prj.languages.lookup(&missing[0], "de"), Some(missing[0].to_uppercase().as_str()));
 }
