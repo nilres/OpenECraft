@@ -414,7 +414,7 @@ fn stations_and_cards_of_another_project_are_compared_and_taken_by_the_names_of_
 /// of the ids of the other project.
 #[test]
 fn device_lists_taken_from_another_project_follow_their_tags() {
-    use crate::model::{electrofluid::DeviceGroup, panel::PvArray, plc_hw::Station};
+    use crate::model::{electrofluid::DeviceGroup, panel::PvArray, plc_hw::Station, process::PctLoop};
     let mut to = demo_project();
     to.sync_device_ids();
     let mut from = to.clone();
@@ -426,10 +426,11 @@ fn device_lists_taken_from_another_project_follow_their_tags() {
     from.layout.plot.solar.push(PvArray { device: "-K1".into(), ..Default::default() });
     let id = from.new_id();
     from.plc.stations.push(Station { id, name: "ST9".into(), tag: "-K1".into(), ..Default::default() });
+    from.pct_loops.push(PctLoop { name: "909".into(), devices: vec!["-K1".into()], ..Default::default() });
     from.bind_devices();
     let (k1, s1) = (to.names["-K1"], to.names["-S1"]);
     assert_eq!(from.fluid.groups.last().unwrap().tag.id(), Some(s1));
-    for s in [Section::Fluid, Section::Layout, Section::PlcHardware] {
+    for s in [Section::Fluid, Section::Layout, Section::PlcHardware, Section::Process] {
         take(&mut to, &from, &Item::Section(s));
     }
     // What the step of the take-over does at its end: the row of a bound device decides its text.
@@ -440,5 +441,7 @@ fn device_lists_taken_from_another_project_follow_their_tags() {
     assert_eq!((pv.device.as_str(), pv.device.id()), ("-K1", Some(k1)));
     let st = to.plc.station("ST9").unwrap();
     assert_eq!((st.tag.as_str(), st.tag.id()), ("-K1", Some(k1)));
+    let l = to.pct_loops.last().unwrap();
+    assert_eq!((l.devices[0].as_str(), l.devices[0].id()), ("-K1", Some(k1)));
     assert!(to.side_refs_agree());
 }

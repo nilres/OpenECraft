@@ -215,7 +215,10 @@ impl Section {
                 to.fluid = from.fluid.clone();
                 to.bind_devices_of("fluid");
             }
-            Section::Process => to.pct_loops = from.pct_loops.clone(),
+            Section::Process => {
+                to.pct_loops = from.pct_loops.clone();
+                to.bind_devices_of("pct_loops");
+            }
             Section::Languages => to.languages = from.languages.clone(),
             Section::Structures => {
                 // The ids belong to `to`: an identifier it has keeps its id, a new one gets its own (`from` may be another project),
