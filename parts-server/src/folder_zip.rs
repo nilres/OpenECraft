@@ -42,7 +42,7 @@ pub fn pack(catalog: &Catalog, mut parts: Vec<Part>, file: &dyn Fn(&str) -> Opti
         part.attachments = kept;
     }
     // A picture that is no base64 is left out, as in the parts folders of the server.
-    parts_folder::update(&fs, dir, &parts, &parts, &[])?;
+    parts_folder::update(&fs, dir, &parts, &parts, &[], &|_| String::new())?;
     parts_zip::pack(&fs, dir, date)
 }
 

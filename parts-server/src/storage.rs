@@ -154,6 +154,11 @@ pub trait Backend: Send {
     fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
         numbers_found_by_search(self, number)
     }
+    /// The whole variants of the parts `bases` as (base, number); none where only the search index of
+    /// the store tells them.
+    fn variants_of(&self, _bases: &HashSet<&str>) -> Option<Vec<(String, String)>> {
+        None
+    }
     /// Number of parts per catalog id.
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>>;
     fn catalogs(&self) -> io::Result<Vec<Catalog>>;
@@ -424,6 +429,8 @@ fn slim(p: &Part) -> Part {
         group: p.group.clone(),
         subgroup: p.subgroup.clone(),
         catalog: p.catalog.clone(),
+        variant_of: p.variant_of.clone(),
+        variant: p.variant.clone(),
         lifecycle: p.lifecycle,
         revision: p.revision,
         modified: p.modified,
@@ -861,7 +868,8 @@ impl Store {
         let mut change = Change::default();
         let mut out = Vec::new();
         let mut seen: HashMap<String, usize> = HashMap::new();
-        for part in parts {
+        let given = parts.len();
+        for part in self.with_variants(parts)? {
             let old = match seen.get(&part.number) {
                 Some(&i) => Some(change.parts[i].clone()),
                 None => self.backend.part(&part.number)?,
@@ -891,7 +899,57 @@ impl Store {
             change.files = files.into_iter().filter(|f| used.contains(f.id.as_str())).collect();
             self.commit(change, true)?;
         }
+        out.truncate(given);
         Ok(out)
+    }
+
+    /// `parts` as they are stored: one that takes fields from a base the server knows is a whole
+    /// variant of it (`openecraft_parts::variant`), and after them the variants of the changed ones
+    /// that are not among `parts`, following their base within its catalog.
+    fn with_variants(&self, mut parts: Vec<Part>) -> io::Result<Vec<Part>> {
+        if parts.iter().any(Part::inherits) {
+            let mut bases: HashMap<String, Part> = HashMap::new();
+            let own: HashMap<&str, &Part> = parts.iter().map(|p| (p.number.as_str(), p)).collect();
+            let mut wanted: Vec<String> = parts.iter().filter(|p| p.inherits()).map(|p| p.variant_of.clone()).collect();
+            while let Some(number) = wanted.pop() {
+                if own.contains_key(number.as_str()) || bases.contains_key(&number) {
+                    continue;
+                }
+                if let Some(base) = self.backend.part(&number)? {
+                    wanted.extend(base.inherits().then(|| base.variant_of.clone()));
+                    bases.insert(number, base);
+                }
+            }
+            let find = |n: &str| own.get(n).copied().or_else(|| bases.get(n));
+            let mut whole = Vec::new();
+            for (i, p) in parts.iter().enumerate().filter(|(_, p)| p.inherits()) {
+                if let Some(mut variant) = openecraft_parts::variant::adopt(p, &find) {
+                    // The ID it has on the server stays.
+                    if let Some(old) = self.backend.part(&p.number)?.filter(|old| old.is_variant() && old.variant_of == variant.variant_of) {
+                        variant.variant = old.variant;
+                    }
+                    whole.push((i, variant));
+                }
+            }
+            for (i, variant) in whole {
+                parts[i] = variant;
+            }
+        }
+        let given: HashSet<&str> = parts.iter().map(|p| p.number.as_str()).collect();
+        let listed = match self.backend.variants_of(&given) {
+            Some(list) => list,
+            None => self.with_slim(|all| all.iter().filter(|p| p.is_variant() && given.contains(p.variant_of.as_str())).map(|p| (p.variant_of.clone(), p.number.clone())).collect())?,
+        };
+        let mut following = Vec::new();
+        for (base, number) in listed.into_iter().filter(|(_, number)| !given.contains(number.as_str())) {
+            let (Some(old), Some(new), Some(variant)) = (self.backend.part(&base)?, parts.iter().rev().find(|p| p.number == base), self.backend.part(&number)?) else { continue };
+            if content(&old) != content(new) && variant.catalog.eq_ignore_ascii_case(&old.catalog) {
+                following.push(openecraft_parts::variant::follow(&old, new, &variant, &|_| false));
+            }
+        }
+        following.sort_by(|a, b| a.number.cmp(&b.number));
+        parts.extend(following);
+        Ok(parts)
     }
 
     /// Removes a part. Returns false if it did not exist.

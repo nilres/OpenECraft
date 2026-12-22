@@ -624,7 +624,39 @@ save compares only the parts read since the last one (`PartsDb::changes_since`) 
 parts server keeps its parts and catalogs in parts folders too, one per catalog below `--parts`
 (`parts-server/src/storage/catalog_folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
 database the rest (users, history, files). The attached files of a part are written beside it as well; the database
-keeps them too and serves them by their id. Not built yet: the variants of 2.22.
+keeps them too and serves them by their id.
+
+**Variants in the part file (built, 2.22).** The variants of a part are in its part file: a list `variants` beside
+the `item`, in an envelope of format 2 (a file without variants stays in format 1, byte for byte):
+
+```json
+{
+  "format": 2,
+  "kind": "part",
+  "key": "ACME.K1",
+  "item": { "number": "ACME.K1", "description": "Contactor", "voltage": "24 V", "weight": 0.4 },
+  "variants": [
+    { "variant": "2", "number": "ACME.K1-V2", "voltage": "230 V" },
+    { "variant": "3", "number": "ACME.K1-V3", "weight": 0, "description": null }
+  ]
+}
+```
+
+An entry names its ID, its part number and the fields that differ. A field it names is the variant's own, also when
+it is empty or zero; `null` sets the default of the field; a field it does not name is the base's. `revision`,
+`modified` and `portal_id` are never taken from the base. `openecraft_parts::variant::PartFile` is the one place that
+reads such a file: it gives every variant as a whole part with `variant_of` (the base) and `variant` (the ID), so the
+index, the search, the tree, the server, the zip import and the bundled catalogs know no second rule. The files
+beside a variant are named by its own number; without one of its own it has the picture, the model and the files of
+its base, unless its entry names `picture`, `model_3d` or `attachments`. `update` writes the whole file of every part
+it touches: a variant not among the changes keeps the fields its entry names and follows the base in the others
+(`variant::follow`), one that would not come back as it is gets a file of its own, and nothing is removed before the
+files written read back as they should. A file with variants that does not read, or of a newer format, is never
+written over. Variants of a removed base, or of one in another folder, are whole parts in files of their own. The
+gate finds an entry that does not read and an ID given twice (`variant`). A variant in a file of its own without an
+ID (`variant_of` with only the fields that differ, as development builds wrote it) is made whole when the folder is
+read (`variant::adopt`) and goes into the file of its base when it is saved next. A project folder keeps each part it
+uses, a variant too, in a whole file of its own and refuses a file of format 2.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

@@ -164,7 +164,7 @@ impl Project {
         // The parts of the project: an assigned part is copied into it (`parts::ensure_in_project`).
         let own = |n: &str| parts.iter().find(|p| p.number == n);
         // A variant of an accessory is an accessory: its role comes from the resolved part (roadmap 2.22).
-        let resolved: Vec<openecraft_parts::Part> = parts.iter().filter(|p| !p.variant_of.is_empty()).map(|p| openecraft_parts::variant::resolve(p, &own).into_owned()).collect();
+        let resolved: Vec<openecraft_parts::Part> = parts.iter().filter(|p| p.inherits()).map(|p| openecraft_parts::variant::resolve(p, &own).into_owned()).collect();
         let find = |n: &str| resolved.iter().find(|p| p.number == n).or_else(|| own(n));
         crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
         self.parts = parts;

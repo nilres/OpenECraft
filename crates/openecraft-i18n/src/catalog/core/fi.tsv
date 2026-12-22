@@ -3765,3 +3765,9 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
+the variant {} of the file cannot be read: {}	tiedoston varianttia {} ei voi lukea: {}
+the file holds the variant ID {} twice	tiedostossa on varianttitunnus {} kahdesti
+{} is not written: it holds variants or a newer format that cannot be read ({})	tiedostoa {} ei kirjoiteta: siinä on variantteja tai uudempi muoto, jota ei voi lukea ({})
+{} did not come back as it was written: nothing was removed	{} ei palautunut sellaisena kuin se kirjoitettiin: mitään ei poistettu
+the part '{}' cannot be written	osaa '{}' ei voi kirjoittaa

@@ -81,12 +81,20 @@ rápido.
   componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
   exportación XML de EPLAN los escribe como `<assemblyposition>`.
 - **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
-  *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
-  cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
-  base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
-  campo. Elegir una variante trae su artículo base al proyecto; la comprobación
-  `variant_cycle` informa de un artículo que es una variante de sí mismo. Columna CSV
-  `Variant of`. En los archivos XML de EPLAN y EDZ, cada variante de un artículo
+  *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
+  `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,
+  su número de artículo y solo los campos que difieren; entre ellos, un campo que una
+  variante tiene vacío o a cero donde su artículo base tiene un valor. En el árbol, en la
+  búsqueda y en el servidor de artículos, cada variante es un artículo completo con su propio
+  número. Cuando cambia el artículo base, lo siguen los campos que eran iguales en la
+  variante. Una variante cuyo artículo base está en otra carpeta de artículos, o eliminado,
+  tiene un archivo de artículo completo propio. Un artículo que nombra un artículo base sin
+  ID de variante (archivos antiguos, un archivo CSV sin la columna `Variant`) toma de su
+  artículo base los campos que deja vacíos; en la base de datos de artículos se convierte en
+  una variante completa al abrirse, y su próximo cambio lo lleva al archivo del artículo
+  base. La comprobación `variant_cycle` informa de un artículo así que es una variante de sí
+  mismo. Columnas CSV `Variant of` y `Variant`. En los archivos XML de EPLAN y EDZ, cada
+  variante de un artículo
   (`<variant>`) pasa a ser un artículo completo propio, no una variante de artículo: la
   variante 1 (o la primera, si ninguna es 1) conserva el número de artículo, otra sin número
   propio se numera `<número de artículo>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …) y una con

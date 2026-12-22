@@ -71,6 +71,9 @@ pub(crate) struct Indexed {
     /// Its 3D model is a file beside the part file.
     #[serde(default)]
     mesh: bool,
+    /// A variant that names its 3D model in the file of its base: it does not have the base's.
+    #[serde(default)]
+    own_mesh: bool,
     /// Made from the file in this refresh: its content differs from the one indexed before.
     #[serde(skip)]
     fresh: bool,
@@ -79,17 +82,22 @@ pub(crate) struct Indexed {
 impl parts_index::Indexed for Indexed {
     const FILE: &'static str = "parts-server-index.json";
     const FORMAT: &'static str = "openecraft.parts-server-index";
-    const VERSION: u32 = 1;
+    const VERSION: u32 = 2;
 
     fn of(part: &Part, stamp: Stamp, beside: &Beside) -> Indexed {
         // The 3D model is a file beside the part file.
-        let mesh = has_mesh(beside);
+        let own_mesh = beside.entry.is_some_and(|entry| entry.contains_key("model_3d"));
+        let mesh = has_mesh(beside, own_mesh);
         let models = model_flags(part) | if mesh { HAS_3D } else { 0 };
-        Indexed { stamp, part: lite(part), models, mesh, fresh: true }
+        Indexed { stamp, part: lite(part), models, mesh, own_mesh, fresh: true }
+    }
+
+    fn number(&self) -> &str {
+        &self.part.number
     }
 
     fn beside(&mut self, beside: &Beside) {
-        let mesh = has_mesh(beside);
+        let mesh = has_mesh(beside, self.own_mesh);
         if mesh != self.mesh {
             self.mesh = mesh;
             self.models = if mesh { self.models | HAS_3D } else { self.models & !HAS_3D };
@@ -105,9 +113,11 @@ impl parts_index::Indexed for Indexed {
     }
 }
 
-/// Whether the 3D model of the part file `beside.rel` is a file beside it.
-fn has_mesh(beside: &Beside) -> bool {
-    beside.rel.strip_suffix(".json").is_some_and(|stem| beside.has(&format!("{stem}.mesh.json")))
+/// Whether the 3D model of the part `beside` is a file beside it, or for a variant without one
+/// (`own`: it names its own) beside its base.
+fn has_mesh(beside: &Beside, own: bool) -> bool {
+    let has = |stem: &str| beside.has(&format!("{stem}.mesh.json"));
+    has(beside.stem) || (!own && beside.rel.strip_suffix(".json").is_some_and(has))
 }
 
 /// What the index keeps of a part: the fields of [`slim`] and those the dashboard and the yes/no
@@ -121,7 +131,7 @@ fn lite(p: &Part) -> Part {
 struct Loc {
     /// The parts folder (its name below the folder of the parts).
     folder: String,
-    /// The part file in it (`parts/SIE/3RT2015-1BB41.json`).
+    /// The part file in it (`parts/SIE/3RT2015-1BB41.json`), for a variant that of its base.
     rel: String,
     /// The hash of the part file as the server last read or wrote it.
     hash: String,
@@ -244,7 +254,7 @@ impl FolderBackend {
     /// The part of a known file, read whole.
     fn read(&self, loc: &Loc) -> Option<Part> {
         // The licence of the catalog is not given to the part: the file holds the part as stored.
-        let mut part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "");
+        let mut part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, &loc.part.number, "");
         match part.as_mut() {
             // A file another program put beside the part is served once a refresh took it in.
             Some(p) => p.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/"))),
@@ -320,7 +330,7 @@ impl FolderBackend {
             if old.is_some_and(|old| old.hash == loc.hash && old.folder == loc.folder) && !pending.contains_key(number) {
                 continue;
             }
-            let (part, files) = match parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "") {
+            let (part, files) = match parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, number, "") {
                 Some(part) => {
                     let (part, files) = self.take_in(&loc.folder, part);
                     (Some(part), files)
@@ -471,10 +481,30 @@ impl FolderBackend {
             }
         }
         let folders: Vec<String> = changed.keys().chain(removed.keys()).cloned().collect::<std::collections::BTreeSet<_>>().into_iter().collect();
+        let mut homes: HashMap<String, String> = HashMap::new();
         for folder in folders {
             let mine = changed.get(&folder).map(Vec::as_slice).unwrap_or_default();
             let gone = removed.get(&folder).map(Vec::as_slice).unwrap_or_default();
-            let synced = parts_folder::update(FS, &self.dir.join(&folder), mine, mine, gone).map_err(other)?;
+            let was = |number: &str| self.parts.get(number).filter(|loc| loc.folder == folder && loc.part.is_variant()).map(|loc| loc.part.variant_of.clone()).unwrap_or_default();
+            let path = self.dir.join(&folder);
+            // The files that may be written, as they are now: a part in one that another program changed
+            // meanwhile keeps the hash the server noted, so that the next refresh finds the change.
+            let bases = mine.iter().map(|p| p.number.clone()).chain(gone.iter().cloned()).flat_map(|n| [was(&n), n]).chain(mine.iter().filter(|p| p.is_variant()).map(|p| p.variant_of.clone()));
+            let hash = |rel: &str| FS.read(&path.join(rel)).map(|bytes| stamps::hash(&bytes)).unwrap_or_default();
+            let before: HashMap<String, String> = bases.filter(|n| !n.is_empty()).map(|n| format!("{PARTS}/{}.json", part_file::stem(&n))).map(|rel| (rel.clone(), hash(&rel))).collect();
+            let synced = parts_folder::update(FS, &path, mine, mine, gone, &was).map_err(other)?;
+            let now: HashSet<&str> = mine.iter().map(|p| p.number.as_str()).collect();
+            for (number, rel) in &synced.homes {
+                match self.parts.get_mut(number).filter(|loc| loc.folder == folder && !now.contains(number.as_str())) {
+                    Some(loc) if before.get(&loc.rel) == Some(&loc.hash) => {
+                        loc.rel.clone_from(rel);
+                        loc.hash = hash(rel);
+                    }
+                    Some(loc) => loc.rel.clone_from(rel),
+                    None => {}
+                }
+            }
+            homes.extend(synced.homes);
             for number in &synced.skipped {
                 log::warn!("the picture of part {number} is no base64: left out of its parts folder");
             }
@@ -493,7 +523,7 @@ impl FolderBackend {
         }
         for (folder, mine) in changed {
             for p in mine {
-                let rel = format!("{PARTS}/{}.json", part_file::stem(&p.number));
+                let rel = homes.remove(&p.number).unwrap_or_else(|| format!("{PARTS}/{}.json", part_file::stem(&p.number)));
                 let hash = FS.read(&self.dir.join(&folder).join(&rel)).map(|bytes| stamps::hash(&bytes)).unwrap_or_default();
                 let list = self.lower.entry(p.number.to_lowercase()).or_default();
                 if !list.contains(&p.number) {
@@ -547,7 +577,7 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
         }
         let (index, refresh, removed) = open_index_gone::<Indexed>(FS, path, &format!("{PARTS}/")).ok_or_else(|| other(format!("the index of {} cannot be written", path.display())))?;
         gone.extend(removed.into_iter().map(|entry| entry.part.number));
-        for (rel, entry) in index {
+        for (rel, entry) in index.into_iter().flat_map(|(rel, entries)| entries.into_iter().map(move |entry| (rel.clone(), entry))) {
             let number = entry.part.number.clone();
             if let Some(first) = parts.get(&number) {
                 log::warn!("part {number} is in {}/{} and in {}/{rel}: the first is served", first.folder, first.rel, folder.name);
@@ -651,11 +681,21 @@ pub fn copy(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
 fn copy_into(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
     let err = |e: io::Error| e.to_string();
     FS.create_dir_all(dir).map_err(err)?;
-    let mut numbers = Vec::new();
-    from.each_brief(&mut |p, _| numbers.push(p.number)).map_err(err)?;
-    numbers.sort();
-    let mut written: HashMap<String, String> = HashMap::with_capacity(numbers.len());
-    for chunk in numbers.chunks(COPY_BATCH) {
+    // A variant beside its base, whose file takes it.
+    let mut listed: Vec<(String, String)> = Vec::new();
+    from.each_brief(&mut |p, _| listed.push((if p.is_variant() { p.variant_of } else { p.number.clone() }, p.number))).map_err(err)?;
+    listed.sort();
+    let mut chunks: Vec<Vec<String>> = Vec::new();
+    let mut last = "";
+    for (base, number) in &listed {
+        match chunks.last_mut() {
+            Some(chunk) if chunk.len() < COPY_BATCH || base == last => chunk.push(number.clone()),
+            _ => chunks.push(vec![number.clone()]),
+        }
+        last = base;
+    }
+    let mut written: HashMap<String, String> = HashMap::with_capacity(listed.len());
+    for chunk in &chunks {
         let parts = from.candidates(&[], chunk, false).map_err(err)?;
         let mut by_folder: BTreeMap<String, Vec<Part>> = BTreeMap::new();
         for p in parts {
@@ -676,7 +716,8 @@ fn copy_into(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
                 if let Some(other) = written.insert(format!("{folder}/{rel}").to_lowercase(), p.number.clone()) {
                     return Err(format!("parts {other} and {} take the same file {folder}/{rel}", p.number));
                 }
-                match parts_folder::read_part(FS, &path, &rel, "") {
+                let base = p.is_variant().then(|| format!("{PARTS}/{}.json", part_file::stem(&p.variant_of)));
+                match base.iter().chain([&rel]).find_map(|rel| parts_folder::read_part(FS, &path, rel, &p.number, "")) {
                     Some(back) if back == *p => {}
                     Some(_) => return Err(format!("part {} reads back different from its file {folder}/{rel}", p.number)),
                     None => return Err(format!("part {} cannot be read back from {folder}/{rel}", p.number)),
@@ -692,10 +733,10 @@ fn copy_into(from: &dyn Backend, dir: &Path) -> Result<usize, String> {
     }
     // The index of the copy, which the server then opens with it: every part found once.
     let (found, ..) = scan(dir).map_err(err)?;
-    if found.len() != numbers.len() {
-        return Err(format!("{} parts in the database, {} found in the parts folders", numbers.len(), found.len()));
+    if found.len() != listed.len() {
+        return Err(format!("{} parts in the database, {} found in the parts folders", listed.len(), found.len()));
     }
-    Ok(numbers.len())
+    Ok(listed.len())
 }
 
 impl Backend for FolderBackend {
@@ -794,6 +835,11 @@ impl Backend for FolderBackend {
 
     fn set_note(&mut self, key: &str, value: &str) -> io::Result<()> {
         self.inner.set_note(key, value)
+    }
+
+    fn variants_of(&self, bases: &HashSet<&str>) -> Option<Vec<(String, String)>> {
+        let mine = |loc: &&Loc| loc.part.is_variant() && bases.contains(loc.part.variant_of.as_str());
+        Some(self.parts.values().filter(mine).map(|loc| (loc.part.variant_of.clone(), loc.part.number.clone())).collect())
     }
 
     /// The part files first (each through a temporary file), then the rest of the change. A
