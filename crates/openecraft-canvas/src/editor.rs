@@ -821,6 +821,14 @@ pub struct Editor {
     /// Plot frame of the page shown.
     frame: PlotFrame,
     textures: Textures,
+    /// Pages are drawn by the graphics card as retained scenes (roadmap 1.4; `OEC_GPU_PAGES=1`
+    /// and OpenGL), the painter otherwise and once the renderer failed.
+    pub gpu_pages: bool,
+    page_gpu: crate::scene2d::gpu::PageGpu,
+    /// The scene of the page drawn last by the graphics card, and its page.
+    scene: Option<(u64, crate::scene2d::Scene)>,
+    /// What the last frame drawn by the graphics card cost.
+    pub scene_stats: Option<crate::scene2d::gpu::SceneStats>,
     /// Wire routing preview: from, to and the path.
     route_cache: Option<(P, P, Vec<P>)>,
     snap_cache: Option<SnapCache>,
@@ -1003,6 +1011,10 @@ impl Default for Editor {
             screen: Rect::NOTHING,
             frame: PlotFrame::default(),
             textures: HashMap::new(),
+            gpu_pages: false,
+            page_gpu: Default::default(),
+            scene: None,
+            scene_stats: None,
             route_cache: None,
             snap_cache: None,
             snap_kinds: SnapKinds::default(),
@@ -2108,12 +2120,23 @@ impl Editor {
             faint.multiply_opacity(SWITCHED_OFF_OPACITY);
             off.draw(&mut EguiDraw { painter: &faint, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() });
         }
+        let mut links = Vec::new();
+        if self.gpu_pages && !self.page_gpu.failed() {
+            let mut b = crate::scene2d::SceneBuilder::default();
+            render::draw_page_with_core_labels(&mut b, prj, idx, an, page_i, &opts, &self.core_labels);
+            links = self.paint_scene(&painter, rect, origin, &pal, prj.pages[page_i].id, b);
+        } else {
+            (self.scene, self.scene_stats) = (None, None);
+        }
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
-        render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
+        if self.scene.is_none() {
+            render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
+        }
         if let Some(live) = &self.live {
             openecraft_core::simulation::live::draw(&mut d, live, self.live_phase);
         }
-        self.page_links = std::mem::take(&mut d.links);
+        links.append(&mut d.links);
+        self.page_links = links;
         self.page_links_of = Some(prj.pages[page_i].id);
         self.paint_plan_marks(&painter, rect, &pal);
 
@@ -2606,6 +2629,29 @@ impl Editor {
                 self.plan_marks.push((marks, radius, strong));
             }
         }
+    }
+
+    /// Draws the page recorded in `b` with the graphics card, its texts and pictures between
+    /// with the painter; the areas of its cross references.
+    fn paint_scene(&mut self, painter: &Painter, rect: Rect, origin: Pos2, pal: &Palette, page: u64, b: crate::scene2d::SceneBuilder) -> Vec<(R, usize)> {
+        use crate::scene2d::gpu::{palette_uniform, Step, Uniforms};
+        let prev = self.scene.take().filter(|(id, _)| *id == page);
+        let scene = b.finish(prev.as_ref().map(|(_, s)| s));
+        let (steps, stats) = self.page_gpu.prepare(&scene);
+        let (palette, dark) = palette_uniform(pal);
+        let u = Uniforms { origin, zoom: self.zoom, palette, dark };
+        let view = crate::scene2d::View { origin, zoom: self.zoom, ppp: painter.pixels_per_point(), pal };
+        for step in steps {
+            match step {
+                Step::Draw(ranges) => {
+                    painter.add(self.page_gpu.shape(painter.ctx(), rect, ranges, u));
+                }
+                Step::Painter(c, i) => scene.chunks[c].paint_call(painter, &view, Some(&self.textures), i),
+            }
+        }
+        let links = scene.links.clone();
+        (self.scene, self.scene_stats) = (Some((page, scene)), Some(stats));
+        links
     }
 
     /// Marks what is selected and what lies under the pointer on a plan page: a ring
