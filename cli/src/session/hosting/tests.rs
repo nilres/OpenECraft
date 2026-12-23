@@ -506,6 +506,107 @@ fn a_save_onto_a_folder_another_program_has_open_is_refused() {
     assert_eq!(stored(&theirs).info.name, "Ours");
 }
 
+fn branch_name(plant: &Path, branch: &str) -> String {
+    openecraft_core::branch::Branches::new(fsys::native(), plant).open(branch).unwrap().branch.project().unwrap().info.name
+}
+
+#[test]
+fn a_host_folds_and_lets_go_of_the_folder_while_it_works_on_a_branch() {
+    let dir = temp_dir("hosting-branch");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = mcp_on(&file);
+    rename_in_run(&mut s, "Main").unwrap();
+    assert_ne!(stored(&file).info.name, "Main", "only in the journal");
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    assert_eq!(stored(&file).info.name, "Main", "folded before the branch");
+    assert_eq!(branch_name(&plant, "agent"), "Main", "the branch starts from the last step");
+    assert!(!s.is_host() && !local::is_hosted(&Native, &plant), "another program may host the folder");
+    let lines = all_lines(&plant).len();
+    rename_in_run(&mut s, "On the branch").unwrap();
+    assert!(!s.unsaved(), "the branch has the step");
+    assert!(!s.serve_clients() && s.between_calls().is_empty() && s.fold_due_in().is_none());
+    s.host_folder(0);
+    assert!(!s.is_host(), "never the host with the project of a branch");
+    assert!(s.save(None).is_err(), "a branch is saved by itself");
+    assert!(!s.is_host() && s.branch.is_some());
+    assert_eq!(all_lines(&plant).len(), lines, "no line of the branch in the journal of the project");
+    // Back: the host again, with the history of the project.
+    s.leave_branch().unwrap();
+    assert!(s.is_host() && s.can_undo());
+    assert_eq!(s.project().unwrap().info.name, "Main");
+    rename_in_run(&mut s, "Main again").unwrap();
+    assert_eq!(all_lines(&plant).len(), lines + 1);
+    s.fold_now().unwrap();
+    assert_eq!((stored(&file).info.name, branch_name(&plant, "agent")), ("Main again".to_string(), "On the branch".to_string()));
+}
+
+#[test]
+fn a_host_back_from_a_branch_reads_what_another_program_wrote_meanwhile() {
+    let dir = temp_dir("hosting-branch-changed");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let mut other = mcp_on(&file);
+    assert!(other.is_host());
+    rename_in_run(&mut other, "Theirs").unwrap();
+    drop(other);
+    s.leave_branch().unwrap();
+    assert!(s.is_host());
+    assert_eq!(s.project().unwrap().info.name, "Theirs");
+    assert!(s.take_warnings().iter().any(|w| w.contains("while the tools worked on a branch")));
+    s.edit("rename_page", |p| p.pages[0].name = "Ours".into()).unwrap();
+    s.commit();
+    s.fold_now().unwrap();
+    let both = stored(&file);
+    assert_eq!((both.info.name.as_str(), both.pages[0].name.as_str()), ("Theirs", "Ours"));
+}
+
+#[test]
+fn a_host_back_from_a_branch_joins_the_program_that_has_the_folder_open_now() {
+    let dir = temp_dir("hosting-branch-join");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let done = Arc::new(AtomicBool::new(false));
+    let (ready, hosted) = channel();
+    let other = std::thread::spawn({
+        let (file, done) = (file.clone(), done.clone());
+        move || {
+            let mut other = mcp_on(&file);
+            assert!(other.is_host());
+            rename_in_run(&mut other, "Theirs").unwrap();
+            ready.send(()).unwrap();
+            while !done.load(Ordering::Relaxed) {
+                other.serve_clients();
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            other.project().unwrap().info.name.clone()
+        }
+    });
+    hosted.recv().unwrap();
+    s.leave_branch().unwrap();
+    assert!(!s.is_host() && s.follows_host());
+    assert_eq!(s.project().unwrap().info.name, "Theirs", "read after its fold");
+    rename_in_run(&mut s, "From the guest").unwrap();
+    done.store(true, Ordering::Relaxed);
+    assert_eq!(other.join().unwrap(), "From the guest");
+}
+
+#[test]
+fn an_mcp_server_kept_on_a_branch_does_not_host_the_folder_while_it_works() {
+    let dir = temp_dir("hosting-branch-kept");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let name = stored(&file).info.name;
+    let mut s = session();
+    s.mcp_branch = Some("agent".into());
+    let input = [call(1, "open_project", serde_json::json!({ "path": file.to_str().unwrap() })), call(2, "set_project_info", serde_json::json!({ "name": "By the agent" }))].join("\n");
+    crate::mcp::serve(&mut s, std::io::Cursor::new(input.into_bytes()), Output::default()).unwrap();
+    assert!(!s.is_host() && s.branch.is_some());
+    assert_eq!((stored(&file).info.name, branch_name(&plant, "agent")), (name, "By the agent".to_string()));
+}
+
 #[test]
 fn an_author_set_while_hosting_names_the_next_lines_of_the_journal() {
     let dir = temp_dir("hosting-author");

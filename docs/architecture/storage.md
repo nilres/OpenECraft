@@ -969,7 +969,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   open; a run of the command line whose host was killed replays those lines too before
   it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
   exclusive create, heartbeat, the fences `.save/<n>/`), not used yet.
-  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`).
+  An MCP server that opens a folder no program hosts is its host too (3.26 PR 5c, `cli/src/session/hosting.rs`),
+  but not while it works on a branch: `enter_branch` folds and lets go, `leave_branch` reads what changed and hosts or joins again.
   Limits: a one-shot command line run joins and never hosts; the guests on
   a network share, the hook installed for the user (3.29) and the browser's tabs come later.
 

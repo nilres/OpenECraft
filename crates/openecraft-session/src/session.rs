@@ -464,6 +464,8 @@ pub struct Session {
     /// Edits taken back, with their reason, to be shown once: they changed a protected object or device (roadmap 2.36),
     /// or their ops did not fit the committed project.
     pub refused: Vec<String>,
+    /// The branch shown (roadmap 3.12), with the project that waits beside it.
+    pub on_branch: Option<branches::OnBranch>,
     /// The rights of the user on the project (roadmap 4.11): direct edits are checked against them when committed, as
     /// the commands of `Plugins` (which hold the same rights) are; the default allows everything.
     pub rights: openecraft_core::collab::Rights,
@@ -735,6 +737,7 @@ impl Session {
             parts_narrowing: None,
             structure_kept: Vec::new(),
             refused: Vec::new(),
+            on_branch: None,
             rights: Default::default(),
             probe: Default::default(),
             library_watch: Default::default(),
@@ -758,6 +761,9 @@ impl Session {
     /// folder first. A project folder replays the transactions of its journal that its files
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+        // Another project opened over a branch: the branch keeps its last steps, the project waited in its folder.
+        self.flush_branch();
+        self.on_branch = None;
         // What the folder of the project before lacks goes there first, with the last steps of its
         // guests. The same folder opened again is read once more: it was read beside the window,
         // while this session still took steps of other programs and folded them.
@@ -981,6 +987,8 @@ impl Session {
     /// The journal of the folder starts a new editing session; what the folder before lacked
     /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
+        // A branch saved as a project of its own is that project from now on.
+        self.on_branch = None;
         let from = self.drawings.take();
         self.attach(from);
     }
@@ -1292,6 +1300,7 @@ impl Session {
     /// Hands the committed transactions (an edit, undo or redo) to the journal and folds them
     /// into the files when it is time ([`FoldTimes`]).
     fn flush_store(&mut self) {
+        self.flush_branch();
         if self.stored.is_none() {
             return;
         }
@@ -1675,7 +1684,8 @@ impl Session {
         let before = self.prj.info.id.clone();
         let renew = match self.file_name.as_deref() {
             Some(file) => file != path,
-            None => before.is_empty(),
+            // A branch has no file, but the ID of its project.
+            None => before.is_empty() || self.on_branch.is_some(),
         };
         if renew {
             self.take_project_id(layout::id_at(std::path::Path::new(path)));
@@ -1726,6 +1736,10 @@ impl Session {
     /// Changes since the last save (undo back to the saved state leaves none), or a write its file
     /// system has not confirmed yet ([`Session::awaiting_disk`]).
     pub fn dirty(&self) -> bool {
+        // A branch shown writes its operations after every step: only what could not be written is unsaved.
+        if let Some(on) = &self.on_branch {
+            return on.written != self.history.state();
+        }
         self.saved != Some(self.history.state()) || self.unconfirmed.is_some()
     }
 
@@ -3313,6 +3327,7 @@ fn moves_symbols(op: &Op) -> bool {
     matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
 
+pub mod branches;
 mod library_files;
 pub use library_files::{LibraryFiles, LIBRARY_FILES};
 

@@ -9,6 +9,10 @@
 //! ([`Lease::may_write`]): a new host moves the fences of the hosts before it to
 //! `.save/stale/`, so an old host that wakes in the middle of a save stops.
 //!
+//! Every time of the lease (`now`) is the time of the share ([`crate::storage::stamps::now`]),
+//! never the clock of the computer: heartbeats are compared between computers, and clocks
+//! further apart than the lease would take over a host that is alive.
+//!
 //! What is to come with the shared sessions (roadmap 5.11): the guests over the network,
 //! the saves staged in the fence, and the tests on Windows Server, Samba and a NAS that a
 //! reader on another computer sees the current listing. The takeover itself works as on one
@@ -130,7 +134,7 @@ pub fn current(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Option<(u6
     Ok(Some((n, file)))
 }
 
-/// Takes over the folder `project_dir` at the time `now` (milliseconds since 1970) for the
+/// Takes over the folder `project_dir` at the time `now` of the share (milliseconds since 1970) for the
 /// session `me` (its number and heartbeat are set here), unless a host renewed its lease
 /// within `times.lease`. The next number is made with an exclusive create; the fences of the
 /// hosts before go to `.save/stale/`, and the new host's is made.

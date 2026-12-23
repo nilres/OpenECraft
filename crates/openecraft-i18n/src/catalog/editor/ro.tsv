@@ -279,6 +279,7 @@ Ask again before this change	Întreabă din nou înaintea acestei modificări
 Ask or tell the assistant… # names a page or device, / a prompt	Întrebați asistentul sau dați-i o sarcină… # numește o pagină sau un dispozitiv, / un prompt
 Ask the AI assistant	Întreabă asistentul IA
 Ask the AI assistant about the selection	Întreabă asistentul IA despre selecție
+Asks before the two devices are joined	Întreabă înainte de a uni cele două dispozitive
 Aspects of the pages	Aspectele paginilor
 Aspects, identifiers and work areas as a file for other projects	Aspecte, identificatori și zone de lucru ca fișier pentru alte proiecte
 Assembly {}	Ansamblu {}
@@ -798,6 +799,7 @@ Device numbering…	Numerotare dispozitive…
 Device properties	Proprietăți dispozitiv
 Device selection	Selecție dispozitiv
 Device tags, separated by commas	Identificatori de dispozitiv, separați prin virgule
+Device {} exists: {} joins it with its functions, parts and places.	Dispozitivul {} există: {} se unește cu el cu funcțiile, articolele și locurile sale.
 Device, terminal, wire and cable markers for marking software	Marcaje de dispozitiv, bornă, conductor și cablu pentru software de marcare
 Devices ({})	Dispozitive ({})
 Devices are not copied: a device is placed once.	Dispozitivele nu se copiază: un dispozitiv se plasează o singură dată.
@@ -1314,6 +1316,7 @@ Import workspaces…	Import spații de lucru…
 Imported	Importat
 Imported {}	{} importat
 Imported {} entries of the property library	{} intrări din biblioteca de proprietăți au fost importate
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} intrări din biblioteca de proprietăți au fost importate; s-au păstrat reviziile mai noi ale proiectului: {}
 Imported {} into the parts database	{} a fost importat în baza de date de articole
 Imported {} macros	S-au importat {} macro-uri
 Imported {} page templates	S-au importat {} șabloane de pagină
@@ -1593,6 +1596,7 @@ Measured	Măsurat
 Measures against common cause failure (at least 65 points)	Măsuri împotriva defectelor de cauză comună (cel puțin 65 de puncte)
 Median illuminance outside	Mediana iluminării exterioare
 Merge a symbol library file	Combinare cu un fișier de bibliotecă de simboluri
+Merge devices	Unește dispozitivele
 Merged with the parts already known: {}	Combinate cu articolele deja cunoscute: {}
 Messages ({})	Mesaje ({})
 Messages of this session	Mesajele acestei sesiuni
@@ -1844,6 +1848,7 @@ Not declared	Nedeclarată
 Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
+Not imported, as the project has newer revisions of them: {}	Neimportate, deoarece proiectul are revizii mai noi ale lor: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
 Not known until the project is checked again	Necunoscut până când proiectul este verificat din nou
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele
@@ -2970,6 +2975,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Lumina naturală a încăperilor pe anul meteorologic al terenului: ponderea orelor de utilizare în care ea singură atinge iluminarea necesară, orele prea întunecate și prea luminoase, orele de soare și fiecare oră a anului pentru încăperea aleasă
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Zilele de la stânga la dreapta, orele fiecăreia de jos în sus, în culorile iluminării medii pe planul util; liniile marchează orele de utilizare
 The definition was changed meanwhile: Save replaces that version	Definiția s-a schimbat între timp: Salvare înlocuiește acea versiune
+The description and the values of the existing device stay; only missing ones are filled in.	Descrierea și valorile dispozitivului existent rămân; se completează doar cele lipsă.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Aparatul sau doza de derivație a circuitului de la care vine cablul următorului aparat: acolo circuitul se ramifică
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Dispozitivele simulării cu starea, tensiunea și curentul lor, precum și scenariile proiectului

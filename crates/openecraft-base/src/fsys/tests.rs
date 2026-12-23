@@ -398,3 +398,20 @@ fn a_flush_the_file_system_does_not_offer_is_told_apart() {
     assert!(!flush_unsupported(&io::Error::from(ErrorKind::StorageFull)));
     assert!(!flush_unsupported(&io::Error::from(ErrorKind::TimedOut)));
 }
+
+#[test]
+fn a_program_that_asks_whether_a_file_is_held_is_no_holder_to_another() {
+    let dir = disk_folder("native-is-held");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join(".lock");
+    assert!(!Native.is_held(&path), "missing");
+    let held = Native.try_hold(&path).unwrap().expect("nobody holds it");
+    assert!(Native.is_held(&path));
+    drop(held);
+    // Another program asks at this moment.
+    let asking = std::fs::File::open(&path).unwrap();
+    asking.try_lock_shared().unwrap();
+    assert!(!Native.is_held(&path));
+    drop(asking);
+    let _ = std::fs::remove_dir_all(dir);
+}
