@@ -18,8 +18,13 @@
 //! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
 //!   line-up only.
 //! - `wiring`: the line-ups joined in the order of the connections ([`virtual_wiring`]).
-//! - `ends`, `field_plan`, `pending(revision)`: [`Ends::new`], [`field::plan`] and
-//!   [`revision::pending_since`]; the last two read nothing else without a field network or
+//! - `field_jobs`: the cables of the plant with their ends; `field_split`: the parts of the
+//!   route network that hang together, with their cables; `field_part(node)`: one of them,
+//!   by its smallest node; `field_routes(node)`: the routes and the fill in it. An edit of a
+//!   part lays the cables of that part only.
+//! - `field_plan`: those parts joined, with the problems ([`field::plan`]).
+//! - `ends`, `pending(revision)`: [`Ends::new`] and [`revision::pending_since`]. `field_plan`
+//!   and `pending` read nothing else without a field network or
 //!   a released revision.
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
 //!   cables running through them ([`PanelQueries::duct_fill`]).
@@ -30,7 +35,8 @@
 //! The legacy functions stay beside them as the oracle of the equality tests.
 
 use crate::changes::ChangeSet;
-use crate::field::{self, Field, Plan};
+use crate::field::routes::{self, Job, Laid, Part, Split};
+use crate::field::{self, Field, Place, Plan};
 use crate::model::panel::{Enclosure, ItemKind, PanelItem};
 use crate::model::{Page, Project, SymbolInst};
 use crate::netlist::Connection;
@@ -39,7 +45,7 @@ use crate::production::Ends;
 use crate::revision::{PageChanges, Revision};
 use crate::routing3d::RouteRule;
 use openecraft_query::{Db, Durability, Error, Query};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// The enclosures of both ends of a connection.
@@ -55,6 +61,12 @@ const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), (Vec<RoutedWire>, Vec<OpenWire>)> = Query { name: "wiring", run: wiring };
 const ENDS: Query<(), Ends> = Query { name: "ends", run: ends };
+const FIELD_TAGS: Query<(), Vec<String>> = Query { name: "field_tags", run: field_tags };
+const FIELD_JOBS: Query<(), Vec<Job>> = Query { name: "field_jobs", run: field_jobs };
+const FIELD_SPLIT: Query<(), Split> = Query { name: "field_split", run: field_split };
+/// Keyed by the smallest node ID of the part.
+const FIELD_PART: Query<u64, Arc<Part>> = Query { name: "field_part", run: field_part };
+const FIELD_ROUTES: Query<u64, Laid> = Query { name: "field_routes", run: field_routes };
 const FIELD: Query<(), Plan> = Query { name: "field_plan", run: field_plan };
 /// Keyed by the index of the revision.
 const PENDING: Query<u64, Vec<PageChanges>> = Query { name: "pending", run: pending };
@@ -229,13 +241,46 @@ fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
     Ok(Ends::new(&prj, &conns))
 }
 
+/// The tags of the places: all the cables read of the field.
+fn field_tags(db: &Db, (): ()) -> Result<Vec<String>, Error> {
+    Ok(db.input::<(), Field>("field", &())?.places.iter().map(|p| p.tag.clone()).collect())
+}
+
+fn field_jobs(db: &Db, (): ()) -> Result<Vec<Job>, Error> {
+    let tags = db.get(&FIELD_TAGS, ())?;
+    if tags.is_empty() {
+        return Ok(Vec::new());
+    }
+    let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    let mut prj = project(db, &pages_of(&conns), Some(&|_| true))?;
+    prj.field.places = tags.iter().map(|t| Place { tag: t.clone(), ..Default::default() }).collect();
+    Ok(routes::jobs(&prj, &conns))
+}
+
+fn field_split(db: &Db, (): ()) -> Result<Split, Error> {
+    Ok(routes::split(&*db.input::<(), Field>("field", &())?, &*db.get(&FIELD_JOBS, ())?))
+}
+
+fn field_part(db: &Db, key: u64) -> Result<Arc<Part>, Error> {
+    Ok(db.get(&FIELD_SPLIT, ())?.parts.get(&key).cloned().unwrap_or_default())
+}
+
+fn field_routes(db: &Db, key: u64) -> Result<Laid, Error> {
+    Ok(routes::lay(&**db.get(&FIELD_PART, key)?))
+}
+
 fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     let f = db.input::<(), Field>("field", &())?;
-    let conns = db.input::<(), Vec<Connection>>("conns", &())?;
     // Without a network the plan reads nothing else.
-    let mut prj = if f.is_empty() { Project::default() } else { project(db, &pages_of(&conns), Some(&|_| true))? };
+    if f.is_empty() {
+        return Ok(field::plan(&Project { field: (*f).clone(), ..Default::default() }, &[]));
+    }
+    let (jobs, split) = (db.get(&FIELD_JOBS, ())?, db.get(&FIELD_SPLIT, ())?);
+    let laid = split.parts.keys().map(|key| Ok((*key, db.get(&FIELD_ROUTES, *key)?))).collect::<Result<BTreeMap<_, _>, Error>>()?;
+    // The problems read no page.
+    let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     prj.field = (*f).clone();
-    Ok(field::plan(&prj, if f.is_empty() { &[] } else { &conns }))
+    Ok(field::joined(&prj, &jobs, &split, &laid))
 }
 
 fn pending(db: &Db, i: u64) -> Result<Vec<PageChanges>, Error> {

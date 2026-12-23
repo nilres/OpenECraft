@@ -379,7 +379,7 @@ pub const TYPED: &[&str] = &[
     "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
-    "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_place", "field_add_outline", "field_route",
+    "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_edit_segment", "field_place", "field_add_outline", "field_route",
     "field_add_bond", "field_add_accessory", "field_remove", "field_rules", "field_plan", "grid_settings", "import_grid_profiles",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "generate_meter_cabinet",
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol", "list_knx_devices", "number_knx_addresses",
