@@ -314,6 +314,18 @@ pub fn wire_key(w: &RoutedWire) -> String {
     format!("{}|{}", w.from, w.to)
 }
 
+/// The ends of the wire `key` at the connection points of its devices, however it is laid (a
+/// wire along the ducts of the mounting plate has its ends on the plate).
+pub fn wire_ends(prj: &Project, conns: &[Connection], key: &str) -> Option<[End; 2]> {
+    let named = |c: &&Connection| {
+        let [a, b] = [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
+        key.split_once('|').is_some_and(|k| k == (&a, &b) || k == (&b, &a))
+    };
+    let c = conns.iter().find(named)?;
+    let pos = panel::positions(&prj.layout);
+    Some([c.a, c.b].map(|p| device_end(prj, &pos, &prj.pages[p.page].symbols[p.sym].tag, &[p])))
+}
+
 /// The wire is routed in 3D (instead of along the cable ducts of the mounting plate):
 /// every wire with [`RoutingRules::wires_3d`], the wires of a room and of a cabinet
 /// without cable ducts always ([`between_points`]) and a wire with control points

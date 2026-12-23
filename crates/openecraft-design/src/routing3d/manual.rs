@@ -587,6 +587,8 @@ pub struct Led {
     pub tight: Vec<usize>,
     /// It runs beside the route it follows.
     pub beside: bool,
+    /// One of its stretches goes a long way round: its bends have no room on the short one.
+    pub round: bool,
 }
 
 /// The free part of a lane beside a route: its line and length, and how much (mm) of the
@@ -940,31 +942,73 @@ impl Laying<'_> {
     }
 
     /// What going on from the stretch `a` into `b` costs: the bend at the control point,
-    /// much where it has no room.
-    fn joint(&self, a: &Stretch, b: &Stretch) -> f32 {
+    /// much where it has no room; and how much of each of them that bend takes. `taken`: what
+    /// the bend at its other end takes of `a` where that is straight; `None`: not known, half
+    /// of each straight one is left to that.
+    fn joint(&self, a: &Stretch, b: &Stretch, taken: Option<f32>) -> (f32, f32) {
         if a.automatic || b.automatic {
-            return 0.0;
+            return (0.0, 0.0);
         }
         let (pa, pb) = (&a.points, &b.points);
         let n = pa.len();
         let (u, v) = (sub(pa[n - 1], pa[n - 2]), sub(pb[1], pb[0]));
         let turn = angle(u, v);
         let need = self.tangent(turn.min(2.8));
-        // Between two control points a straight stretch is shared by the bends at both.
+        // A straight stretch is shared by the bends at both of its ends.
         let room = |points: &[V3], at_end: bool| {
             let m = points.len();
             if m == 2 {
-                return dist(points[0], points[1]) / 2.0;
+                let all = dist(points[0], points[1]);
+                return taken.map_or(all / 2.0, |taken| if at_end { all - taken } else { all });
             }
             let (x, y, z) = if at_end { (points[m - 3], points[m - 2], points[m - 1]) } else { (points[2], points[1], points[0]) };
             dist(y, z) - self.tangent(angle(sub(y, x), sub(z, y)))
         };
         let tight = turn > 2.36 || need > room(pa, true).min(room(pb, false)) + 0.1;
-        BEND_COST * turn / std::f32::consts::FRAC_PI_2 + if tight { TIGHT_COST } else { 0.0 }
+        (BEND_COST * turn / std::f32::consts::FRAC_PI_2 + if tight { TIGHT_COST } else { 0.0 }, need)
+    }
+
+    /// The cheapest way through one stretch of each of `ways`, with the bends at the control
+    /// points between them: the number of the stretch, and whether the bend it begins with has
+    /// no room.
+    fn cheapest(&self, ways: &[Vec<Stretch>]) -> Vec<(usize, bool)> {
+        struct Step {
+            stretch: usize,
+            from: usize,
+            cost: f32,
+            tight: bool,
+            taken: f32,
+        }
+        let start = self.req.straight[0];
+        let mut steps: Vec<Vec<Step>> = vec![ways[0].iter().enumerate().map(|(k, s)| Step { stretch: k, from: 0, cost: s.cost, tight: false, taken: start }).collect()];
+        for i in 1..ways.len() {
+            let mut row = Vec::new();
+            for (k, s) in ways[i].iter().enumerate() {
+                let onto = steps[i - 1].iter().enumerate().map(|(from, t)| {
+                    let (joint, taken) = self.joint(&ways[i - 1][t.stretch], s, Some(t.taken));
+                    Step { stretch: k, from, cost: t.cost + joint + s.cost, tight: joint >= TIGHT_COST, taken }
+                });
+                // How much the next bend may take of a straight one depends on where it comes from.
+                if s.points.len() == 2 {
+                    row.extend(onto);
+                } else {
+                    row.extend(onto.min_by(|x, y| x.cost.total_cmp(&y.cost)));
+                }
+            }
+            steps.push(row);
+        }
+        let mut at = steps.last().and_then(|row| (0..row.len()).min_by(|&x, &y| row[x].cost.total_cmp(&row[y].cost))).unwrap_or(0);
+        let mut chosen = Vec::with_capacity(ways.len());
+        for row in steps.iter().rev() {
+            chosen.push((row[at].stretch, row[at].tight));
+            at = row[at].from;
+        }
+        chosen.reverse();
+        chosen
     }
 
     /// [`Laying::through`] and the bend radius it is laid with: a tighter one where there is no
-    /// way with its own, or only one a long way round.
+    /// way with its own, or only one a long way round, as a whole or from one point to the next.
     pub fn best_through(&self, a: V3, b: V3, stops: &[Stop], slant_end: bool, beside: Option<&Beside>) -> Option<(Led, f32)> {
         let full = self.through(a, b, stops, slant_end, beside);
         if full.is_none() && stops.is_empty() && beside.is_some() {
@@ -975,7 +1019,8 @@ impl Laying<'_> {
         // The way beside another route is as long as that one's.
         let direct = beside.map_or(0.0, |l| l.length(a, b)).max(direct) + 4.0 * self.radius;
         let most = full.as_ref().map(|l| grid::length(&l.way.points));
-        if most.is_some_and(|l| l <= DETOUR * direct) {
+        let round = full.as_ref().is_some_and(|l| l.round);
+        if !round && most.is_some_and(|l| l <= DETOUR * direct) {
             return full.map(|l| (l, self.radius));
         }
         let tighter = TIGHTER.iter().find_map(|share| {
@@ -983,7 +1028,8 @@ impl Laying<'_> {
             let req = Request { turn: (self.space.cell * 0.5).max(radius), ..*self.req };
             let led = Laying { req: &req, radius, ..*self }.through(a, b, stops, slant_end, beside)?;
             let better = most.map_or(stops.is_empty() || led.missed.len() < stops.len(), |l| l > DETOUR * grid::length(&led.way.points));
-            better.then_some((led, radius))
+            let direct = |f: &Led| round && !led.round && led.missed.len() <= f.missed.len() && grid::length(&led.way.points) < grid::length(&f.way.points);
+            (better || full.as_ref().is_some_and(direct)).then_some((led, radius))
         });
         tighter.or_else(|| full.map(|l| (l, self.radius)))
     }
@@ -1016,7 +1062,7 @@ impl Laying<'_> {
         // (The automatic routing leaves an end along the axes only.)
         let short = if slanted { None } else { self.shorter(a, b, [true; 2], std::slice::from_ref(&way)) };
         let (way, radius) = short.map_or((way, radius), |s| (s, self.radius));
-        Some((Led { way: self.space.way_along(way.points, self.req), automatic: Vec::new(), missed: Vec::new(), tight: Vec::new(), beside: false }, radius))
+        Some((Led { way: self.space.way_along(way.points, self.req), automatic: Vec::new(), missed: Vec::new(), tight: Vec::new(), beside: false, round: false }, radius))
     }
 
     /// The leg from `a` to `b` through its control points, one stretch of it `beside` another
@@ -1029,7 +1075,7 @@ impl Laying<'_> {
         let clear_of = |i: usize, s: &Stop| !beside_end(self.req, i, self.radius, s.at);
         let mut kept: Vec<Stop> = stops.iter().filter(free).filter(|s| clear_of(0, s) && clear_of(1, s)).copied().collect();
         let mut ways: Vec<Vec<Stretch>> = Vec::with_capacity(kept.len() + 1);
-        let mut found_beside = false;
+        let mut found_beside = None;
         while ways.len() <= kept.len() {
             let i = ways.len();
             let last = i == kept.len();
@@ -1037,7 +1083,9 @@ impl Laying<'_> {
             let (q, slant) = kept.get(i).map_or((b, slant_end), |s| (s.at, s.slant));
             let ends = [i == 0, last];
             let along = beside.filter(|b| i == kept.iter().filter(|s| s.number < b.before).count()).map(|l| self.beside_route(p, q, ends, l));
-            found_beside |= matches!(along, Some(Some(_)));
+            if matches!(along, Some(Some(_))) {
+                found_beside = Some(i);
+            }
             let mut found = match along.clone() {
                 Some(Some(way)) => vec![way],
                 Some(None) if stops.is_empty() => return None,
@@ -1060,32 +1108,16 @@ impl Laying<'_> {
                 kept.remove(i);
             }
         }
-        let last = kept.len();
         let missed: Vec<usize> = stops.iter().filter(|s| !kept.iter().any(|k| k.number == s.number)).map(|s| s.number).collect();
-        // The cheapest way through all of them, with the bends at the control points.
-        let mut best: Vec<Vec<(f32, usize)>> = vec![ways[0].iter().map(|s| (s.cost, 0)).collect()];
-        for i in 1..ways.len() {
-            let row = ways[i]
-                .iter()
-                .map(|s| {
-                    let (cost, from) = ways[i - 1].iter().enumerate().map(|(k, t)| (best[i - 1][k].0 + self.joint(t, s), k)).min_by(|x, y| x.0.total_cmp(&y.0)).unwrap_or((f32::INFINITY, 0));
-                    (cost + s.cost, from)
-                })
-                .collect();
-            best.push(row);
-        }
-        let mut k = best[last].iter().enumerate().min_by(|x, y| x.1 .0.total_cmp(&y.1 .0))?.0;
-        let mut chosen = Vec::new();
-        for i in (0..ways.len()).rev() {
-            chosen.push(&ways[i][k]);
-            k = best[i][k].1;
-        }
-        chosen.reverse();
+        let steps = self.cheapest(&ways);
+        let chosen: Vec<&Stretch> = ways.iter().zip(&steps).map(|(w, s)| &w[s.0]).collect();
         let number = |i: usize| kept.get(i).map_or_else(|| stops.last().map_or(0, |s| s.number + 1), |s| s.number);
         let automatic = chosen.iter().enumerate().filter(|(_, s)| s.automatic).map(|(i, _)| number(i)).collect();
-        let tight = (1..chosen.len()).filter(|&i| self.joint(chosen[i - 1], chosen[i]) >= TIGHT_COST).map(|i| kept[i - 1].number).collect();
+        let tight = (1..chosen.len()).filter(|&i| steps[i].1).map(|i| kept[i - 1].number).collect();
         let points = grid::simplify(chosen.iter().flat_map(|s| s.points.iter().copied()).collect());
-        Some(Led { way: self.space.way_along(points, self.req), automatic, missed, tight, beside: found_beside })
+        let far = |s: &Stretch| grid::length(&s.points) > DETOUR * (square(s.points[0], s.points[s.points.len() - 1]) + 4.0 * self.radius);
+        let round = chosen.iter().enumerate().any(|(i, s)| Some(i) != found_beside && far(s));
+        Some(Led { way: self.space.way_along(points, self.req), automatic, missed, tight, beside: found_beside.is_some(), round })
     }
 
     /// The stretch from `a` to `b` (`ends`: these are the ends of the leg) beside the route
@@ -1225,7 +1257,7 @@ impl Laying<'_> {
                     if i == 1 {
                         way.points.reverse();
                     }
-                    let joint = self.joint(&way, &on);
+                    let joint = self.joint(&way, &on, None).0;
                     let cost = way.cost + joint + if slant { SLANT_COST } else { 0.0 };
                     let better = |b: &(f32, Vec<V3>, f32)| cost + APART_COST * cut < b.0 + APART_COST * b.2;
                     if joint < TIGHT_COST && best.as_ref().is_none_or(better) {

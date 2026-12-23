@@ -864,3 +864,25 @@ fn ways_lie_as_high_as_they_were_routed_in_a_duct_not_filled_from_its_floor() {
         assert!(floor[0] < low, "{floor:?}");
     }
 }
+
+/// Cores out of one sheath, beside each other in it: one that begins a little lower than the
+/// corner above it is no way back.
+#[test]
+fn every_core_of_a_cable_bends_into_its_terminal_with_its_radius() {
+    let (duct, block) = (([319.5, 386.0, 24.5], [595.3, 413.0, 103.0]), ([330.0, 302.9, 37.5], [377.2, 375.1, 72.8]));
+    let duct = Channel { inside: duct, floor: [0.0, 0.0, 1.0], rim: 20.8, wall: 2.0, from_floor: false };
+    let points: Vec<Vec<V3>> = [(342.1, 400.0), (347.3, 402.9), (352.5, 401.8), (357.7, 398.2), (362.9, 397.1)]
+        .iter()
+        .map(|&(x, y)| vec![[354.0, y, 30.5], [x, 400.0, 87.0], [x, 367.7, 87.0], [x, 367.7, 72.8]])
+        .collect();
+    let radii = [0.0, 14.0, 14.0, 0.0];
+    let ways: Vec<Way> = points
+        .iter()
+        .map(|p| Way { points: p, radii: &radii, diameter: 3.5, rest: [0.0, 0.0, 1.0], below: 60.0, steps: 6, held: false, tied: false, layer: 0, leave: [[0.0; 3], [0.0, 0.0, 5.0]], straight: [0.0, 14.1] })
+        .collect();
+    for (k, w) in lay_out(&ways, 5.0, &[block], &[duct], &[([0.0; 3], [1600.0, 700.0, 400.0])], &|_, _| true).unwrap().iter().enumerate() {
+        let top = w.iter().map(|q| q[2]).fold(0.0, f32::max);
+        assert!(top > 100.0, "core {k} lies at {top}: {w:?}");
+        assert!(tight_bends(&w[w.len() / 2..], 13.0).is_empty(), "core {k}: {:?}", tight_bends(w, 13.0));
+    }
+}

@@ -516,6 +516,26 @@ fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
     assert!(inside, "{} {route}", o[1]);
 }
 
+/// The height of a point in a slot comes from the connection points, not from how the wire is
+/// laid just now.
+#[test]
+fn the_same_points_lay_a_wire_the_same_way_whatever_it_had_before() {
+    let l = "-K1:2|-X1:1";
+    let duct = {
+        let s = demo();
+        let e = &s.project().unwrap().layout.enclosures[0];
+        e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().id
+    };
+    for points in [json!([{ "duct": duct, "side": 1, "x": 60 }, { "face": "plate", "x": 300, "y": 560 }]), json!([{ "duct": duct, "side": 1, "x": 80 }, { "duct": duct, "side": 1, "x": 280 }])] {
+        let mut s = demo();
+        let mut lay = |points: &Value| run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+        let first = lay(&points);
+        assert_eq!(first, lay(&points), "laid once more");
+        lay(&json!([{ "face": "plate", "x": 400, "y": 300 }]));
+        assert_eq!(first, lay(&points), "with other points before");
+    }
+}
+
 #[test]
 fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
     let mut s = demo();

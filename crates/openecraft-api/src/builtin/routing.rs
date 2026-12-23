@@ -1100,9 +1100,12 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
 
 /// Where a route bends first out of its ends; a core of a cable out of its connection point
 /// only, its other end lies in the cable duct already.
-fn ways_out(it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
+fn ways_out(prj: &Project, an: &Analysis, it: &routing3d::RoutedItem) -> Vec<[f32; 3]> {
     let out = |e: &routing3d::End| e.point.map(|q| std::array::from_fn(|k| q[k] + e.leave.map_or(0.0, |d| d[k]) * it.bend_radius));
-    it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect()
+    match routing3d::wire_ends(prj, &an.connections, &it.key).filter(|_| it.core.is_none()) {
+        Some(ends) => ends.iter().filter_map(out).collect(),
+        None => it.ends.iter().skip(usize::from(it.core.is_some())).filter_map(out).collect(),
+    }
 }
 
 fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1115,7 +1118,7 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
         let first = home_of(prj, it);
         let home = a.str("enclosure").unwrap_or(&first);
-        let ends = ways_out(it);
+        let ends = ways_out(prj, an, it);
         let laid = points.iter().enumerate().map(|(n, v)| point_of(prj, v, home, &ends, a.flag("exact")).map_err(|e| tr_fmt!("Point {}: {}", n + 1, e))).collect::<Result<Vec<_>, _>>()?;
         routing3d::manual::lay(prj, &an.routing, key, laid, a.flag("slant_end"))?;
         let beside = followers.iter().map(|f| key_of(an, f.as_str().unwrap_or_default())).collect::<Result<Vec<_>, _>>()?;
