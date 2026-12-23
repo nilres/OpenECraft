@@ -3,7 +3,7 @@
 How OpenECraft works with BIM ([ADR 0019](../adr/0019-electrical-discipline-of-bim.md), proposed; roadmap
 [6.21](../roadmap/phase-6-beyond.md#6-21)).
 
-**When:** long term. Until 6.21 starts, BIM is the IFC 4.3 export of today and there is no IFCX work (maintainer, #1135).
+**When:** long term. Until 6.21 starts, BIM is the IFC export of today (written as IFC4) and there is no IFCX work (maintainer, #1135).
 
 **In short:** BIM owns the building, OpenECraft owns the electrical logic and the inside of the cabinets. They are
 linked object by object by stable IFC ids and read each other's files instead of exporting and importing copies.
@@ -117,7 +117,7 @@ table names what each of them has that the mapping starts from:
 | [2.2](../roadmap/phase-2-object-model.md#2-2) structure identifiers | Location designations stay OpenECraft's own, made as in EPLAN; each may be mapped to a BIM spatial element by its GlobalId, many to one or one to many | `IfcSite`, `IfcBuilding`, `IfcBuildingStorey`, `IfcSpace`, `IfcZone` |
 | [2.6](../roadmap/phase-2-object-model.md#2-6) property schema | A property definition may name its property set, IFC name and bSDD id | Property sets, `IfcPropertySingleValue`, bSDD |
 | [2.14](../roadmap/phase-2-object-model.md#2-14) overrides | A value's source can be external (a referenced file), read-only unless overridden on purpose | Values read from the building layer |
-| 2.17 function definitions | A definition may name its IFC entity and predefined type, beside its IEC 81346-2 class | `IfcSwitchingDevice` `CIRCUITBREAKER`, `IfcElectricMotor`, … |
+| 2.17 function definitions | A definition may name its IFC entity and predefined type, beside its IEC 81346-2 class | `IfcProtectiveDevice` `CIRCUITBREAKER`, `IfcSwitchingDevice` `CONTACTOR`, `IfcElectricMotor`, … |
 | [2.43](../roadmap/phase-2-object-model.md#2-43) connection points | Direction, signal type and potential type translate to port attributes | `IfcDistributionPort` (`FlowDirection`, `SystemType`) |
 | F06.12 potentials and signals | A potential or signal may be published as a system or circuit | `IfcDistributionSystem`, `IfcDistributionCircuit` |
 | [2.27](../roadmap/phase-2-object-model.md#2-27) routing networks | A network may be read from a referenced file, read-only, instead of drawn | `IfcCableCarrierSegment`, `IfcCableCarrierFitting` |
@@ -133,7 +133,8 @@ mapped again.
 
 ## Asks for the BIM side
 
-What OpenECraft proposes to the OpenAEC Foundation and the IFCX community, so that the two work together natively:
+What OpenECraft would propose to the OpenAEC Foundation and the IFCX community, so that the two work together natively.
+None of it is raised with them before [6.21](../roadmap/phase-6-beyond.md#6-21) is near (maintainer, #1135):
 
 1. **An electrical extension of IFCX, maintained with OpenECraft:** what IFC 4.3 lacks for electrical detail:
    reference designations after IEC 81346, terminals and terminal strips, single wires (not only cables), potentials,
