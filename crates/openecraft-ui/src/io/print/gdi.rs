@@ -380,8 +380,9 @@ impl Canvas<'_> {
         (!font.is_null()).then_some(font)
     }
 
-    /// Sends the place of `node` on the page as a picture, with all the page shows there
-    /// (what is under a transparent picture); what follows is drawn over it.
+    /// Sends the place of `node` on the page as a picture: the node alone where it is
+    /// opaque, all the page shows where it is not (what lies under a transparent
+    /// picture). What follows is drawn over it.
     fn picture(&self, node: &Node, ts: Transform) -> Result<(), String> {
         // Not the absolute bounds: `usvg` places those of pictures wrongly.
         let bounds = match node {
@@ -399,12 +400,25 @@ impl Canvas<'_> {
         // The tree has 96 units per inch.
         let scale = (super::MAX_DPI / 96.0 / self.page.sx.hypot(self.page.ky)).min(1.0);
         let (w, h) = ((width as f32 * scale).ceil().max(1.0), (height as f32 * scale).ceil().max(1.0));
-        let mut pixmap = tiny_skia::Pixmap::new(w as u32, h as u32).ok_or("page too large")?;
-        pixmap.fill(tiny_skia::Color::WHITE);
-        let at = self.page.post_translate(-left as f32, -top as f32).post_scale(w / width as f32, h / height as f32);
-        resvg::render(self.tree, at, &mut pixmap.as_mut());
+        let on_picture = |t: Transform| t.post_translate(-left as f32, -top as f32).post_scale(w / width as f32, h / height as f32);
+        let empty = || tiny_skia::Pixmap::new(w as u32, h as u32).ok_or("page too large");
+        let mut alone = empty()?;
+        if let Some(b) = node.abs_layer_bounding_box() {
+            // `render_node` moves the node by these bounds.
+            resvg::render_node(node, on_picture(ts).pre_translate(b.x(), b.y()), &mut alone.as_mut());
+        }
+        let mut bits = alone.take();
+        if bits.as_chunks::<4>().0.iter().any(|p| p[3] != 255) {
+            let mut page = empty()?;
+            page.fill(tiny_skia::Color::WHITE);
+            resvg::render(self.tree, on_picture(self.page), &mut page.as_mut());
+            for (pixel, page) in bits.as_chunks_mut::<4>().0.iter_mut().zip(page.data().as_chunks::<4>().0) {
+                if pixel[3] != 255 {
+                    *pixel = *page;
+                }
+            }
+        }
         // Opaque: premultiplied equals straight; GDI wants blue, green, red.
-        let mut bits = pixmap.take();
         for pixel in bits.as_chunks_mut::<4>().0 {
             pixel.swap(0, 2);
         }
