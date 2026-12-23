@@ -624,6 +624,35 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
 }
 
 #[test]
+fn a_script_longer_than_the_log_of_its_steps_reaches_the_editor_whole() {
+    let dir = temp_dir("session-long-script");
+    let file = demo_folder(&dir);
+    let mut editor = openecraft_session::session::Session::new(Project::default(), None);
+    editor.replace(ProjectFolder::open(&file).unwrap().load().unwrap().project, Some(file.display().to_string()), None);
+    assert!(editor.is_host());
+    let manifest = file.clone();
+    let run = std::thread::spawn(move || {
+        let mut s = session();
+        s.open(manifest.to_str().unwrap()).unwrap();
+        s.hold_writes = true;
+        s.history.as_mut().unwrap().set_limit(1);
+        s.edit("rename_page", |p| p.pages[0].name = "First step".into()).unwrap();
+        for i in 1..=8 {
+            s.edit("rename", |p| p.info.name = format!("Step {i}")).unwrap();
+        }
+        assert!(s.history.as_ref().unwrap().log().entries()[0].txn.command == "rename", "the log lost the first step");
+        s.write_back().unwrap();
+        assert!(!s.unsaved());
+    });
+    while !run.is_finished() {
+        editor.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    run.join().unwrap();
+    assert_eq!((editor.prj.pages[0].name.as_str(), editor.prj.info.name.as_str()), ("First step", "Step 8"));
+}
+
+#[test]
 fn a_run_writes_nothing_while_the_editor_that_has_the_folder_open_does_not_answer() {
     let dir = temp_dir("session-unanswered");
     let file = demo_folder(&dir);

@@ -1012,3 +1012,27 @@ fn of_two_guests_of_a_killed_host_one_hosts_and_the_edits_of_both_stay() {
     assert_eq!(stored_names(&manifest), ["Of the second", "Of the third"]);
     assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.info.name, "Of the host");
 }
+
+#[test]
+fn a_request_that_waits_for_the_end_of_an_edit_is_not_done_in_the_project_opened_next() {
+    let (_dir, manifest) = project_folder("next");
+    let mut s = open_folder(&manifest);
+    let name = s.prj.pages[0].name.clone();
+    let txn = rename_page(&s.prj, &name, "From the command line");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let asking = std::thread::spawn(move || {
+        let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &dir) else { panic!("joins the host") };
+        client.apply(&txn)
+    });
+    let start = std::time::Instant::now();
+    while !s.has_requests() && start.elapsed() < std::time::Duration::from_secs(10) {
+        s.serve_clients(false);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(s.has_requests(), "kept for the end of the edit");
+    // The same pages in a project that is no folder: the transaction would fit.
+    s.replace(demo_project(), None, None);
+    assert!(!s.has_requests() && !s.serve_clients(true));
+    assert_eq!(s.prj.pages[0].name, name);
+    assert!(asking.join().unwrap().is_err(), "the other program hears that it is not done");
+}

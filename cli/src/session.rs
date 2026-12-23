@@ -767,7 +767,16 @@ impl Session {
         let entries = h.log().entries();
         // The log starts anew with a replacement.
         let after = if entries.last().map_or(0, |e| e.seq) < self.sent { 0 } else { self.sent };
-        let steps: Vec<(u64, engine::Txn)> = entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect();
+        let steps: Vec<(u64, engine::Txn)> = match (entries.first(), entries.last(), &self.saved) {
+            // The log keeps the last steps only and lost some the host lacks (a long script writes
+            // once, after its last step): what they changed together goes as one.
+            (Some(first), Some(last), Some(saved)) if first.seq > after + 1 => {
+                let ops: Vec<Op> = engine::diff(saved, h.committed()).into_iter().map(Op::Typed).collect();
+                let txn = engine::Txn { command: "run_script".into(), ops, ..last.txn.clone() };
+                if txn.ops.is_empty() { Vec::new() } else { vec![(last.seq, txn)] }
+            }
+            _ => entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect(),
+        };
         let mut sent = after;
         let mut refused = None;
         for (seq, txn) in &steps {
@@ -803,7 +812,7 @@ impl Session {
     fn rejoin(&mut self, why: String) -> Result<(), String> {
         let Some(Ok(before)) = &self.host else { return Err(why) };
         let Some(dir) = self.path.as_deref().and_then(Path::parent) else { return Err(why) };
-        match local::Client::join(&openecraft_core::fsys::Native, dir) {
+        match local::Client::join_waiting(&openecraft_core::fsys::Native, dir) {
             Ok(local::Join::Alone) => {
                 self.host = None;
                 self.historied = self.sent;
@@ -1377,7 +1386,7 @@ fn step_txn(e: &engine::log::Entry) -> engine::Txn {
 /// when its session file cannot be read.
 fn join_host(manifest: &Path) -> Result<Option<Result<local::Client, String>>, String> {
     let Some(dir) = manifest.parent() else { return Ok(None) };
-    match local::Client::join(&openecraft_core::fsys::Native, dir)? {
+    match local::Client::join_waiting(&openecraft_core::fsys::Native, dir)? {
         local::Join::Alone => Ok(None),
         local::Join::Joined(client) => Ok(Some(match client.fold() {
             Ok(_) => Ok(client),
