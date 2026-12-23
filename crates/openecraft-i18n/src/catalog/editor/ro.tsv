@@ -1109,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the daylight at a moment; the daylight factor is calculated without them	Pentru lumina naturală la un moment dat; factorul de lumină naturală se calculează fără ele
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Pentru denumirile plasate automat: Stânga este deasupra și Dreapta dedesubtul unei linii orizontale. O pagină poate avea valori proprii printre proprietățile sale; o denumire plasată manual sau deplasată la simbolul ei rămâne pe loc.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
 For the pages of all sections: . gives C.1, nothing C1	Pentru paginile tuturor secțiunilor: . dă C.1, nimic dă C1
 Form	Formă
@@ -1227,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elemente de încă
 Height (mm)	Înălțime (mm)
 Height above sea level	Altitudine
 Height above the floor	Înălțime deasupra podelei
-Height above the mounting plate	Înălțime deasupra plăcii de montaj
 Height above the plate	Înălțime deasupra plăcii
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Înălțimea muchiei sale inferioare deasupra podelei: un raft pe perete, un dulap suspendat
 Height of the eyes	Înălțimea ochilor
@@ -2066,6 +2066,7 @@ Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
 Pan the 3D view	Deplasarea vederii 3D
 Pan the page, the panel layout and the plans	Deplasarea paginii, a amplasării în tablou și a planurilor
+Pane in new window	Panou în fereastră nouă
 Pane menu	Meniul panoului
 Panel wiring report	Raport de cablare a tabloului
 Panes	Panouri
@@ -2651,6 +2652,7 @@ Servers	Servere
 Service space in front	Spațiu de service în față
 Set base point	Setați punctul de bază
 Set by hand	Setare manuală
+Set length	Lungime impusă
 Set the cable lengths to the planned cut lengths	Setați lungimile cablurilor la lungimile de tăiere planificate
 Set value	Setare valoare
 Sets the aspects of the pages and adds the template's identifiers	Setează aspectele paginilor și adaugă identificatorii șablonului
@@ -2733,6 +2735,7 @@ Shows the observer in the lighting view	Afișează observatorul în vizualizarea
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
 Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Afișează pagina într-o fereastră proprie cu panglica, de mutat pe alt monitor; modificările rămân în pas cu fereastra principală
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Afișează ultimul panou pe care s-a făcut clic (proprietăți, un navigator, un instrument, …) într-o fereastră proprie, de mutat pe alt monitor; tragerea filei sale în afara ferestrei face același lucru
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the room in the lighting view	Afișează încăperea în vizualizarea iluminatului
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Afișează încăperile ziua, la momentul terenului, cu corpurile de iluminat stinse: iluminarea pe planurile lor utile sub soarele așa cum se află atunci și cerul acelei ore, cu petele de soare pe podele și pereți

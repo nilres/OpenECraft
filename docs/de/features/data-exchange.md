@@ -14,11 +14,13 @@ geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Ran
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
-Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004; jedes Symbol
+Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, oder die gewählten Seiten als je eine Datei in
+einem ZIP-Archiv (`dxf_zip`, `dwg_zip`), nach der Seite benannt, auf Wunsch in einem Ordner
+je Strukturkennzeichen des Seitenbaums (`folders`); jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
-Linien und Texte stattdessen), SVG je Seite, Seiten als **PNG**-Bilder (`png` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen; 100 bis 10000
-Pixel breit, in Farbe, Grau oder Schwarzweiß), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts, wiederholte aus einem gemeinsamen Master; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
+Linien und Texte stattdessen), SVG je Seite, Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
+Pixel breit, in Farbe, Grau oder Schwarzweiß; `depth`: 24 Bit Farbe, 8 Bit Grau oder 1 Bit, `quality` eines JPG), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts, wiederholte aus einem gemeinsamen Master; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,
 Stiftkabelschuh, Flachstecker oder Flachsteckhülse) mit ihren Artikeln, eine
@@ -32,7 +34,11 @@ Web, PLM; Meter, ein Knoten je Gehäuse und Element, Farben), **STEP AP214** (MC
 facettierte Volumenkörper mit Farben, Millimeter, z nach oben), **IGES 5.3** (MCAD;
 B-Rep-Volumenkörper mit ebenen Flächen, offene Schalen für nicht geschlossene Netze,
 Farben und Namen), **IFC4** (BIM; ein Verteiler je Gehäuse mit seinen Komponenten als
-triangulierte Elemente), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
+triangulierte Elemente; die GlobalId eines Gehäuses und jedes Elements ist die GUID des
+Objekts, ein BIM-Programm findet es daher im nächsten Export wieder, auch wenn es verschoben
+oder umbenannt wurde; der Eigenschaftssatz `OpenECraft_Part` eines Gehäuses und jedes
+Elements enthält Betriebsmittelkennzeichen, Artikelnummer, Hersteller, Typnummer,
+Beschreibung und Gewicht in kg seines Artikels (bei Tragschiene, Kanal oder Sammelschiene für die Schnittlänge), soweit das Projekt sie kennt), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
 JT 8.1), **Parasolid XT** (MCAD wie SolidWorks, NX, Solid Edge, Onshape;
 Transmit-Text des Schemas V13 in Metern, jedes geschlossene Teil ein facettierter
 Volumenkörper, dessen koplanare Dreiecke zu ebenen Flächen zusammengefasst sind, offene

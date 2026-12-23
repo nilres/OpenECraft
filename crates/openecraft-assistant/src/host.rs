@@ -142,6 +142,11 @@ pub trait Host {
         self.tools().into_iter().find(|t| t.name == name).map(|t| t.effect)
     }
 
+    /// The commands of a stored script of the project that change it (`Plugins::script_changes`); `None` for another tool.
+    fn script_changes(&self, _name: &str) -> Option<Vec<String>> {
+        None
+    }
+
     /// Tools the host leaves to another server: names or prefixes ending in `*`, each
     /// with why ([`HEADLESS_ONLY`] for the editor).
     fn elsewhere(&self) -> &'static [(&'static str, &'static str)] {
@@ -360,7 +365,7 @@ const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server d
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
     ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
-    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("setup_git", PROJECT_FILES),
+    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES),
     ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
     ("branch_*", PROJECT_FILES),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
@@ -430,8 +435,9 @@ pub trait Workspace {
         Err(coded(ErrorKind::Refused, "apply_library_files is not supported by this workspace".to_string()))
     }
 
-    /// Takes back the last step of the undo history: `undo` with whether there was one.
-    fn undo(&mut self) -> Result<Value, String> {
+    /// Takes back the last step of the undo history: `undo` with whether there was one; with
+    /// `rest` what of it no other user changed since.
+    fn undo(&mut self, _rest: bool) -> Result<Value, String> {
         Err(NO_HISTORY.into())
     }
 
@@ -529,7 +535,7 @@ impl<'a> ProjectHost<'a> {
         let a = Args(args);
         let result = match tool.name {
             "undo" | "redo" => {
-                let result = if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
+                let result = if tool.name == "undo" { self.work.undo(a.flag("rest")) } else { self.work.redo() };
                 self.undone |= result.is_ok();
                 result
             }
@@ -548,8 +554,7 @@ impl<'a> ProjectHost<'a> {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
             }
             "batch" => {
-                // The approvals of the editor name commands, not what a stored script calls: none here yet.
-                let batch = output::batch_steps(self.plugins, None, args)?;
+                let batch = output::batch_steps(self.plugins, Some(self.work.project()), args)?;
                 if a.flag("dry_run") {
                     return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
                 }
@@ -589,6 +594,20 @@ pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     outputs.chain(hosted).chain(commands).collect()
 }
 
+/// The help of a stored script for an agent: text of the project, not of the program that offers the tools.
+pub fn script_help(script: &Command) -> String {
+    match script.help.trim() {
+        "" => "Stored script of the open project, without a description".into(),
+        help => format!("Stored script of the open project; its author describes it as: {help}"),
+    }
+}
+
+/// `tools` with the stored scripts of `prj`, each a tool of its own.
+fn with_scripts(mut tools: Vec<ToolInfo>, plugins: &Plugins, prj: &Project) -> Vec<ToolInfo> {
+    tools.extend(plugins.script_commands(prj).map(|c| ToolInfo { open_world: plugins.runs_external(&c), help: script_help(&c), name: c.name, params: c.params, effect: c.effect }));
+    tools
+}
+
 /// The help of a tool of [`output::HOSTED`] as this host runs it.
 fn hosted_help(tool: &Hosted) -> &'static str {
     match tool.name {
@@ -624,10 +643,11 @@ pub fn names_file(name: &str, args: &Map<String, Value>) -> bool {
 
 /// The names an approval of a call of `tool` covers, `effect` telling what a tool does: the tool itself, or for
 /// `batch` the commands of its steps that change the project, so that allowing one batch never allows another with
-/// other commands. `batch` itself is never one of them; none: nothing to allow.
-pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&str, &Map<String, Value>) -> Option<Effect>) -> Vec<String> {
+/// other commands. `batch` itself is never one of them; none: nothing to allow. A stored script stands for its commands
+/// too (`script`, [`Host::script_changes`]): its name says nothing of what it does once it is defined anew.
+pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&str, &Map<String, Value>) -> Option<Effect>, script: impl Fn(&str) -> Option<Vec<String>>) -> Vec<String> {
     if tool != output::BATCH.name {
-        return vec![tool.to_string()];
+        return script(tool).unwrap_or_else(|| vec![tool.to_string()]);
     }
     // A dry run changes nothing.
     if args.get("dry_run").and_then(Value::as_bool) == Some(true) {
@@ -637,22 +657,27 @@ pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&st
     for step in args.get("steps").and_then(Value::as_array).into_iter().flatten() {
         let name = step.get("command").and_then(Value::as_str).unwrap_or_default();
         let step_args = step.get("args").and_then(Value::as_object).cloned().unwrap_or_default();
-        if name != tool && effect(name, &step_args) != Some(Effect::Read) && !names.iter().any(|n| n == name) {
-            names.push(name.to_string());
+        if name == tool || effect(name, &step_args) == Some(Effect::Read) {
+            continue;
+        }
+        for name in script(name).unwrap_or_else(|| vec![name.to_string()]) {
+            if !names.contains(&name) {
+                names.push(name);
+            }
         }
     }
     names
 }
 
-/// What a call of a tool of [`project_tools`] does.
-pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+/// What a call of a tool of [`project_tools`] or of a stored script of `prj` does.
+pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<String, Value>) -> Option<Effect> {
     // Refused at once without changing anything: nothing for the user to allow.
     if names_file(name, args) {
         return Some(Effect::Read);
     }
     // A batch reads when all its commands read.
     if name == output::BATCH.name {
-        let changes = !approval_names(name, args, |n, a| project_effect(plugins, n, a)).is_empty();
+        let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
     // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
@@ -661,17 +686,21 @@ pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) 
     }
     match output::find(name) {
         Some(t) => Some(output::effect_of(t, args)),
-        None => output::HOSTED.iter().find(|t| t.name == name).map(|t| t.effect).or_else(|| plugins.command(name).map(|c| c.effect)),
+        None => output::HOSTED.iter().find(|t| t.name == name).map(|t| t.effect).or_else(|| plugins.command_of(prj, name).map(|c| c.effect)),
     }
 }
 
 impl Host for ProjectHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        project_tools(self.plugins)
+        with_scripts(project_tools(self.plugins), self.plugins, self.work.project())
+    }
+
+    fn script_changes(&self, name: &str) -> Option<Vec<String>> {
+        self.plugins.script_changes(self.work.project(), name)
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        project_effect(self.plugins, name, args)
+        project_effect(self.plugins, self.work.project(), name, args)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
@@ -693,7 +722,7 @@ impl Host for ProjectHost<'_> {
         if let Some(t) = output::HOSTED.iter().find(|t| t.name == name) {
             return self.hosted(t, args);
         }
-        let command = plugins.command(name).ok_or_else(|| format!("unknown tool: {name}"))?;
+        let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
             return plugins.run_read(command, self.work.project(), args);
         }
@@ -899,8 +928,8 @@ pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     project_tools(plugins).into_iter().filter(|t| t.name != MACHINE_TRANSLATE).chain(editor).chain([save]).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
 }
 
-/// What a call of a tool of [`editor_tools`] does; it needs no project.
-pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+/// What a call of a tool of [`editor_tools`] or of a stored script of `prj` does.
+pub fn editor_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<String, Value>) -> Option<Effect> {
     if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) || name == library_tools::HISTORY.name || name == history_tools::QUERY.name {
         return Some(Effect::Read);
     }
@@ -912,7 +941,7 @@ pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -
         let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
         return Some(if dry { Effect::Read } else { Effect::Change });
     }
-    project_effect(plugins, name, args)
+    project_effect(plugins, prj, name, args)
 }
 
 const TRANSLATOR_IN_THE_EDITOR: &str = "machine_translate waits for the translation service of a plugin, which the editor does not \
@@ -944,11 +973,15 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
 impl Host for EditorHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
         let in_folder = self.project.work.folder().is_some();
-        editor_tools(self.project.plugins).into_iter().filter(|t| in_folder || !FOLDER_TOOLS.iter().any(|f| f.name == t.name)).collect()
+        with_scripts(editor_tools(self.project.plugins), self.project.plugins, self.project.work.project()).into_iter().filter(|t| in_folder || !FOLDER_TOOLS.iter().any(|f| f.name == t.name)).collect()
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        editor_effect(self.project.plugins, name, args)
+        editor_effect(self.project.plugins, self.project.work.project(), name, args)
+    }
+
+    fn script_changes(&self, name: &str) -> Option<Vec<String>> {
+        self.project.script_changes(name)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {

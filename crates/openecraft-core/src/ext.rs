@@ -588,6 +588,8 @@ pub struct Subscription {
     pub kinds: Vec<String>,
     /// Kinds of objects ([`crate::changes::OBJECT_KINDS`]).
     pub objects: Vec<String>,
+    /// Also the steps the handlers of the same plugin made ([`Registry::on_change_edit`]), which it is not told of otherwise.
+    pub own: bool,
 }
 
 impl Subscription {
@@ -616,6 +618,10 @@ pub struct EventStep {
     pub origin: crate::engine::Origin,
     /// The command that made it; empty for a direct edit.
     pub command: String,
+    /// Set for a step an event handler or a stored script made.
+    pub cause: Option<crate::engine::Cause>,
+    /// Done here: not undone or redone, and not taken over from another program or user of the project.
+    pub made_here: bool,
 }
 
 impl ProjectEvent {
@@ -652,9 +658,11 @@ impl ProjectEvent {
     }
 }
 
-pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
+/// Answers the commands to run on the project, each as a step of `batch` (`{"command": name, "args": {…}}`).
+pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync;
 
-/// A handler of a plugin called after the project changed: it reads the project and cannot change it.
+/// A handler of a plugin called after the project changed: it reads the project and changes it only by the commands
+/// it answers.
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
@@ -1035,6 +1043,14 @@ impl Registry {
     /// [`Registry::on_change`] for the changes `of` only ([`ProjectEvent::only`]): the handler is called with
     /// that part of an event, and not at all for an event without it.
     pub fn on_change_of(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.on_change_edit(name, of, move |prj, event| run(prj, event).map(|()| Vec::new()))
+    }
+
+    /// [`Registry::on_change_of`] for a handler that edits: the commands it answers (as the steps of `batch`) run
+    /// after it as one undo step with the origin `Plugin`. They do not run when the event has no step made here (an undo,
+    /// a change of another user), or when something was undone meanwhile. The handler is not told of its own steps unless
+    /// `of.own` is set.
+    pub fn on_change_edit(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync + 'static) -> &mut Self {
         self.events.push(EventHandler { name: name.into(), of, run: Arc::new(run) });
         self
     }

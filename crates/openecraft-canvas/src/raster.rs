@@ -11,6 +11,45 @@ use egui::epaint::{ClippedPrimitive, ImageData, Primitive, Vertex};
 use egui::{Rect, TextureId, TexturesDelta};
 use std::collections::HashMap;
 
+/// The lines and texts of `shapes` too dark to be seen on the canvas of the dark theme: those
+/// that do not lie on a white sheet painted before them (#1536).
+pub(crate) fn dark_inks<'a>(shapes: impl IntoIterator<Item = &'a egui::Shape>) -> Vec<String> {
+    fn look(shape: &egui::Shape, sheets: &mut Vec<Rect>, out: &mut Vec<String>) {
+        if sheets.iter().any(|s| s.contains_rect(shape.visual_bounding_rect())) {
+            return;
+        }
+        let mut ink = |c: egui::Color32, what: String| {
+            let [r, g, b, a] = c.to_array();
+            if a > 100 && r.max(g).max(b) < 90 {
+                out.push(format!("{what}: {c:?}"));
+            }
+        };
+        match shape {
+            egui::Shape::Vec(v) => v.iter().for_each(|s| look(s, sheets, out)),
+            egui::Shape::Rect(r) if r.fill == egui::Color32::WHITE => sheets.push(r.rect),
+            egui::Shape::Rect(r) if r.stroke.width > 0.0 => ink(r.stroke.color, format!("frame {:?}", r.rect)),
+            egui::Shape::LineSegment { points, stroke } if stroke.width > 0.0 => ink(stroke.color, format!("line {points:?}")),
+            egui::Shape::Path(p) if p.fill == egui::Color32::WHITE => sheets.push(shape.visual_bounding_rect().expand(1.0)),
+            egui::Shape::Path(p) if p.stroke.width > 0.0 => {
+                if let egui::epaint::ColorMode::Solid(c) = p.stroke.color {
+                    ink(c, format!("path {:?}", p.points));
+                }
+            }
+            egui::Shape::Text(t) => {
+                for s in &t.galley.job.sections {
+                    let c = t.override_text_color.unwrap_or(if s.format.color == egui::Color32::PLACEHOLDER { t.fallback_color } else { s.format.color });
+                    ink(c, format!("text {}", t.galley.text()));
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    let mut sheets = Vec::new();
+    shapes.into_iter().for_each(|s| look(s, &mut sheets, &mut out));
+    out
+}
+
 /// A texture as the painter holds it: RGBA bytes as uploaded (premultiplied).
 struct Texture {
     size: [usize; 2],
