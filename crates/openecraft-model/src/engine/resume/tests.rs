@@ -193,6 +193,19 @@ fn a_step_that_no_longer_fits_is_dropped_with_a_notice() {
     assert_eq!(work, prj);
 }
 
+/// An agent may ask for the rest where nobody else changed anything: it hears why nothing was undone, too.
+#[test]
+fn undo_the_rest_of_a_step_that_no_longer_fits_gives_the_notice_of_undo() {
+    let mut prj = project();
+    let past = vec![rename(&mut prj, A, 1, "a")];
+    prj.pages[0].name = "1".into();
+    let mut h = History::new(&prj);
+    h.resume(past);
+    let mut work = prj.clone();
+    assert!(h.undo_rest(&mut work).expect("refused").contains("no longer holds"));
+    assert_eq!((h.can_undo(), work), (false, prj));
+}
+
 #[test]
 fn the_notice_names_the_client_of_a_write_without_an_author() {
     let conflict = crate::engine::Conflict { target: crate::engine::writes::Target::Object(1), prop: None, by: ClientId(ELSEWHERE), who: Some(Who::default()) };

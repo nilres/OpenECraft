@@ -461,9 +461,10 @@ impl History {
     /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):
     /// takes back what of the last step no other client changed since. Gives the notice when
     /// they changed all of it, or the reason of a protection, and then the project stays as it was.
+    /// Without a part to leave out it is [`History::undo`], with its notices.
     pub fn undo_rest(&mut self, prj: &mut Project) -> Option<String> {
-        if !self.can_undo() {
-            return None;
+        if !self.can_undo_rest() {
+            return self.undo(prj);
         }
         let conflicts = self.engine.undo_conflicts(self.client);
         let before = self.protected_before();
