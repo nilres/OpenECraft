@@ -2165,7 +2165,7 @@ fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
     let prj = demo_project();
     let depths = |steps: Vec<crate::EventStep>| {
         let event = crate::ProjectEvent { everything: true, steps, ..Default::default() };
-        let heard = tell(&p.event_handlers(), &prj, &event);
+        let heard = tell(&p.event_handlers(&prj), &prj, &event);
         (heard.answers.iter().map(|a| a.cause.depth).collect::<Vec<_>>(), heard.errors.len())
     };
     assert_eq!(depths(vec![event_step(1, true, None)]), (vec![1], 0));
