@@ -665,14 +665,14 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.end_row();
                 ui.label(tr("Product group"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut part.group).desired_width(200.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut part.group, 200.0));
                     let own: Vec<&'static str> = PRODUCT_GROUPS.iter().map(|(g, _)| *g).collect();
                     group_choice(ui, "grp", &mut part.group, &own, productgroups::GROUPS);
                 });
                 ui.end_row();
                 ui.label(tr("Product subgroup"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut part.subgroup).desired_width(200.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut part.subgroup, 200.0));
                     let own = PRODUCT_GROUPS.iter().find(|(g, _)| *g == part.group).map(|(_, s)| *s).unwrap_or(&[]);
                     group_choice(ui, "sub", &mut part.subgroup, own, productgroups::SUBGROUPS);
                 });
@@ -780,8 +780,8 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                             ui.selectable_value(&mut f.kind, k, tr(k.title()));
                         }
                     });
-                    ui.add(egui::TextEdit::singleline(&mut f.pins).desired_width(140.0).font(egui::TextStyle::Monospace));
-                    ui.add(egui::TextEdit::singleline(&mut f.description).desired_width(160.0));
+                    ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
+                    ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -799,18 +799,29 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.weak(tr("Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough."));
             ui.add_space(4.0);
             ui.label(RichText::new(tr("Accessories of this part")).strong());
-            let mut remove = None;
+            let (mut remove, mut toggle) = (None, None);
             for (i, a) in part.accessories.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let known = all_numbers.contains(a);
                     ui.label(RichText::new(a).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
+                    let mut required = part.required_accessories.contains(a);
+                    if ui.checkbox(&mut required, tr("Required")).on_hover_text(tr("The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it")).changed() {
+                        toggle = Some(a.clone());
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
+            if let Some(a) = toggle {
+                match part.required_accessories.iter().position(|r| *r == a) {
+                    Some(i) => drop(part.required_accessories.remove(i)),
+                    None => part.required_accessories.push(a),
+                }
+            }
             if let Some(i) = remove {
-                part.accessories.remove(i);
+                let gone = part.accessories.remove(i);
+                part.required_accessories.retain(|r| *r != gone);
             }
             let mut add = None;
             egui::ComboBox::from_id_salt("acc").selected_text(tr("➕ Add accessory")).width(240.0).show_ui(ui, |ui| {
@@ -934,7 +945,7 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
         ui.end_row();
         ui.label(tr("Successor"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut part.successor).desired_width(200.0).font(egui::TextStyle::Monospace));
+            ui.add(crate::ui_kit::text_field(ui, &mut part.successor, 200.0).font(egui::TextStyle::Monospace));
             egui::ComboBox::from_id_salt("succ").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
                 for n in all_numbers.iter().filter(|n| **n != part.number) {
                     if ui.selectable_label(part.successor == *n, n).clicked() {
@@ -944,6 +955,31 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
+        // Roadmap 2.22: the file of the base keeps what differs of a variant.
+        ui.label(tr("Variant of")).on_hover_text(tr("The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base."));
+        ui.horizontal(|ui| {
+            let typed = ui.add(crate::ui_kit::text_field(ui, &mut part.variant_of, 200.0).font(egui::TextStyle::Monospace));
+            if part.variant_of.is_empty() && !typed.has_focus() {
+                part.variant.clear();
+            }
+            egui::ComboBox::from_id_salt("variant").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
+                for n in all_numbers.iter().filter(|n| **n != part.number) {
+                    if ui.selectable_label(part.variant_of == *n, n).clicked() {
+                        part.variant_of = n.clone();
+                    }
+                }
+            });
+        });
+        ui.end_row();
+        if part.is_variant() {
+            ui.label(tr("Variant ID"));
+            // Never empty: without an ID the part would take its empty fields from the base again.
+            let mut id = part.variant.clone();
+            if ui.add(crate::ui_kit::text_field(ui, &mut id, 200.0)).changed() && !id.trim().is_empty() {
+                part.variant = id;
+            }
+            ui.end_row();
+        }
         let c = productgroups::classify(part);
         ui.label(tr("EPLAN numbers"));
         ui.label(tr_fmt!("Top group {}, product group {}, subgroup {}", c.top_group, c.group, c.subgroup))
@@ -957,6 +993,9 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
     });
     if !part.successor.is_empty() && !all_numbers.contains(&part.successor) {
         ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The successor is not in this parts list"));
+    }
+    if !part.variant_of.is_empty() && !all_numbers.contains(&part.variant_of) {
+        ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The base part is not in this parts list"));
     }
     if !part.attachments.is_empty() {
         ui.add_space(8.0);
@@ -1679,7 +1718,7 @@ pub fn part_picture(ui: &mut egui::Ui, part: &Part, max: f32) {
         return;
     }
     if let Some(texture) = picture_texture(ui.ctx(), &part.picture) {
-        let size = texture.size_vec2();
+        let size = texture.resolution_vec2();
         let scale = (max / size.x.max(size.y)).min(1.0);
         ui.add(egui::Image::new((texture.id(), size * scale)));
     }
@@ -1749,10 +1788,10 @@ pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
                         ui.selectable_value(&mut l.kind, k, tr(k.title()));
                     }
                 });
-                if ui.add(egui::TextEdit::singleline(&mut l.url).desired_width(280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
+                if ui.add(crate::ui_kit::text_field(ui, &mut l.url, 280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
                     l.kind = LinkKind::guess(&l.url);
                 }
-                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(150.0).hint_text(tr(l.kind.title())));
+                ui.add(crate::ui_kit::text_field(ui, &mut l.title, 150.0).hint_text(tr(l.kind.title())));
                 ui.horizontal(|ui| {
                     if l.is_web() {
                         ui.hyperlink_to("🔗", l.url.trim()).on_hover_text(tr("Open in the browser"));

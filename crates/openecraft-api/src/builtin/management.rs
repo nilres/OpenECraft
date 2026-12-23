@@ -65,25 +65,88 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "compare_projects",
-        help: tr_const!("Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a baseline of the project or with another project"),
+        help: tr_const!("Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a revision or checkpoint of the project or with another project"),
         params: &[
             optional("other", Kind::Object, tr_const!("The project compared with, as the JSON of a project file")),
-            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to compare with instead")),
+            optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to compare with instead")),
+            optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
         ],
         run: |c, a| compare_projects(c.project(), a),
     },
     CtxSpec {
         name: "revision_changes",
-        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision whose release stored the project, the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
+        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision that keeps the whole project (a release or a checkpoint), the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
         params: &[optional("revision", Kind::Str, tr_const!("Name of the revision; the last released one when left out"))],
         run: |c, a| revision_changes(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_revision_marking",
+        help: tr_const!("Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style), the revision they are marked since (empty: the last released one) and the look of the revision marker, the triangle with the revision name (shown, colour, size). Without parameters it only reports the setting"),
+        params: &[
+            optional("style", Kind::Str, tr_const!("Name of the revision style; empty: the built-in style")),
+            optional("since", Kind::Str, tr_const!("Name of the revision the changes are marked since; empty: the last released one")),
+            optional("marker", Kind::Bool, tr_const!("Whether the revision markers are drawn at all (false hides them, also where the style puts them)")),
+            optional("marker_color", Kind::Str, tr_const!("Colour of the revision markers as #rrggbb; empty: that of the style's marks")),
+            optional("marker_size", Kind::Num, tr_const!("Height of the revision markers in mm (1.5 to 20); 0: the default of 3.8 mm")),
+        ],
+        run: set_revision_marking,
+    },
+    CtxSpec {
+        name: "edit_revision",
+        help: tr_const!("Corrects the date, the author or the description of a revision or checkpoint, released ones too; its index and the pages it keeps stay"),
+        params: &[
+            param("revision", Kind::Str, tr_const!("Name of the revision")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+            optional("author", Kind::Str, tr_const!("Author")),
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: edit_revision,
+    },
+    CtxSpec {
+        name: "delete_revision",
+        help: tr_const!("Deletes a revision or checkpoint whatever its state, a released one too: the pages it kept are lost, the project's revision becomes the last released one left and the changes are marked since it. The pages stay locked as they are"),
+        params: &[param("revision", Kind::Str, tr_const!("Name of the revision"))],
+        run: delete_revision,
+    },
+    CtxSpec {
+        name: "revision_index",
+        help: tr_const!("Reports how the revision index is numbered: the numbering scheme the project uses (empty: the built-in counting, A, B, ... Z, AA), its schemes, the index of the next revision and a preview of the scheme. Chooses the scheme by its name, and checks a typed index: an index that breaks the sequence gets the index expected instead; a revision created with it anyway continues the count from it"),
+        params: &[
+            optional("scheme", Kind::Str, tr_const!("Name of the numbering scheme to use; empty: the built-in counting")),
+            optional("index", Kind::Str, tr_const!("A typed index to check against the sequence")),
+            optional("count", Kind::Int, tr_const!("Number of indexes in the preview (default 5)")),
+        ],
+        run: revision_index,
+    },
+    CtxSpec {
+        name: "set_revision_index_scheme",
+        help: tr_const!("Adds or replaces a numbering scheme of the revision index, a library item: separators (fixed text) and one counter, numeric or counting through the characters given (with A, K and S: A, K, S, AA, AK), with a minimum width and a filler; with remove it removes the scheme of the name"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("elements", Kind::List, tr_const!("The elements in their order: objects of the kind separator with a text, or of the kind counter with its characters (empty: numeric), width and filler")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: set_revision_index_scheme,
+    },
+    CtxSpec {
+        name: "checkpoint",
+        help: tr_const!("Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the checkpoint")),
+            optional("description", Kind::Str, tr_const!("Description")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+            optional("author", Kind::Str, tr_const!("Author (default: the signer of the project)")),
+            optional("discard", Kind::Bool, tr_const!("Remove the checkpoint instead of creating it")),
+        ],
+        run: checkpoint,
     },
     CtxSpec {
         name: "verify_incoming",
         help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
         params: &[
             optional("reference", Kind::Object, tr_const!("The reference project, as the JSON of a project file")),
-            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to use as the reference instead")),
+            optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to use as the reference instead")),
+            optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
         ],
         run: |c, a| verify_incoming(c.project(), a),
     },
@@ -202,18 +265,23 @@ fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<Stri
     json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired })
 }
 
-/// The project a comparison starts from: a baseline by name or a project given as JSON in `param`.
+/// The project a comparison starts from: a revision or checkpoint by name (`baseline` its former
+/// name, #1178) or a project given as JSON in `param`.
 fn other_state(prj: &Project, a: &Args, param: &str) -> Result<(String, Arc<Project>), String> {
-    let baseline = a.str("baseline").map(str::trim).filter(|b| !b.is_empty());
-    match (a.value(param).filter(|v| !v.is_null()), baseline) {
-        (Some(_), Some(_)) => Err(tr_fmt!("Give either {} or {}", param, "baseline")),
+    use openecraft_core::{compare, revision};
+    let named = |key: &str| a.str(key).map(str::trim).filter(|b| !b.is_empty());
+    match (a.value(param).filter(|v| !v.is_null()), named("revision").or_else(|| named("baseline"))) {
+        (Some(_), Some(_)) => Err(tr_fmt!("Give either {} or {}", param, "revision")),
         (Some(v), None) => Project::from_json(&v.to_string()).map(|p| (String::new(), Arc::new(p))).map_err(|e| tr_fmt!("Invalid value for {}: {}", param, e)),
-        (None, Some(name)) => prj.baselines.iter().find(|b| b.name == name).map(|b| (b.name.clone(), b.project.0.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No baseline {}", name))),
-        (None, None) => Err(tr_fmt!("Missing parameter: {}", format!("{param} / baseline"))),
+        (None, Some(name)) => {
+            let at = revision::by_name(prj, name).and_then(|i| compare::at_revision(prj, i));
+            at.map(|p| (name.to_string(), p)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)))
+        }
+        (None, None) => Err(tr_fmt!("Missing parameter: {}", format!("{param} / revision"))),
     }
 }
 
-fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
+pub(crate) fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
     let page = |id: Option<u64>| id.and_then(|id| prj.pages.iter().chain(&other.pages).find(|p| p.id == id)).map(|p| p.name.clone());
     let list: Vec<Value> = changes
         .iter()
@@ -224,9 +292,11 @@ fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Val
 }
 
 fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
-    let (baseline, other) = other_state(prj, a, "other")?;
+    let (revision, other) = other_state(prj, a, "other")?;
     let mut out = changes_json(prj, &other, &changes(&other, prj));
-    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    // `baseline`: the key before #1178.
+    out["revision"] = json!(Some(revision).filter(|b| !b.is_empty()));
+    out["baseline"] = out["revision"].clone();
     Ok(out)
 }
 
@@ -242,17 +312,171 @@ fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
             pc.changes.iter().map(|c| json!({ "page": pc.name, "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.what, "id": c.id, "label": c.label, "details": c.details_text() }))
         })
         .collect();
-    let whole = openecraft_core::compare::release_baseline(prj, i).map(|b| b.project.0.clone());
+    let whole = openecraft_core::compare::kept_project(prj, i);
     let objects = whole.as_ref().map(|old| changes_json(prj, old, &openecraft_core::compare::since_revision(prj, i)));
     Ok(json!({ "revision": prj.revisions[i].name, "pages": pages, "objects": objects, "project_at_release": whole.is_some() }))
 }
 
+fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    use openecraft_core::model::revision_style::MarkerLook;
+    let report = |prj: &Project| {
+        let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+        let look = &prj.revision_marking.marker;
+        let marker = json!({ "shown": !look.hidden, "color": look.color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")), "size": (f64::from(look.height()) * 100.0).round() / 100.0 });
+        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles, "marker": marker })
+    };
+    let (style, since) = (a.str("style").map(str::trim), a.str("since").map(str::trim));
+    let color = match a.str("marker_color").map(str::trim) {
+        Some("") => Some(None),
+        Some(c) => Some(Some(crate::builtin::common::hex_color(c)?)),
+        None => None,
+    };
+    let size = a.num("marker_size");
+    if size.is_some_and(|s| s != 0.0 && !MarkerLook::SIZES.contains(&s)) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The size of the revision marker is 1.5 to 20 mm, or 0 for the default").to_string()));
+    }
+    if style.is_none() && since.is_none() && a.value("marker").is_none() && color.is_none() && size.is_none() {
+        return Ok(report(ctx.project()));
+    }
+    ctx.beside_pages().edit(|prj| {
+        revision::set_marking(prj, style, since).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+        let look = &mut prj.revision_marking.marker;
+        if let Some(shown) = a.value("marker").and_then(Value::as_bool) {
+            look.hidden = !shown;
+        }
+        if let Some(color) = color {
+            look.color = color;
+        }
+        if let Some(size) = size {
+            look.size = size;
+        }
+        Ok(report(prj))
+    })
+}
+
+/// The revision named `name` of the project, as `edit_revision` and `delete_revision` look it up.
+fn revision_named(prj: &Project, name: &str) -> Result<usize, String> {
+    openecraft_core::revision::by_name(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name.trim())))
+}
+
+fn revision_json(r: &openecraft_core::model::revision::Revision) -> Value {
+    json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description, "state": format!("{:?}", r.state).to_lowercase() })
+}
+
+fn edit_revision(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = revision_named(ctx.project(), a.req("revision"))?;
+    ctx.beside_pages().edit(|prj| {
+        openecraft_core::revision::edit(prj, i, a.str("date"), a.str("author"), a.str("description"))?;
+        Ok(revision_json(&prj.revisions[i]))
+    })
+}
+
+fn delete_revision(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let i = revision_named(ctx.project(), a.req("revision"))?;
+    ctx.beside_pages().edit(|prj| {
+        let deleted = openecraft_core::revision::delete(prj, i)?;
+        Ok(json!({ "deleted": revision_json(&deleted), "revision": prj.info.revision }))
+    })
+}
+
+/// The numbering of the revision index as `revision_index` and `set_revision_index_scheme` report it.
+fn index_report(prj: &Project, count: usize) -> Value {
+    use openecraft_core::revision;
+    let schemes: Vec<&str> = prj.revision_marking.index_schemes.iter().map(|s| s.name.as_str()).collect();
+    let scheme = prj.revision_index_scheme();
+    json!({
+        "scheme": scheme.map(|s| s.name.as_str()).unwrap_or_default(),
+        "schemes": schemes,
+        "next": revision::next_name(prj),
+        "preview": scheme.map(|s| s.preview(count)).unwrap_or_default(),
+    })
+}
+
+fn revision_index(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let count = a.int("count").map_or(5, |n| n.clamp(0, 100) as usize);
+    let checked = |prj: &Project, mut out: Value| {
+        if let Some(index) = a.str("index") {
+            let expected = revision::breaks_sequence(prj, index);
+            out["index"] = json!({ "index": index.trim(), "fits": expected.is_none(), "expected": expected });
+        }
+        out
+    };
+    match a.str("scheme") {
+        None => Ok(checked(ctx.project(), index_report(ctx.project(), count))),
+        Some(name) => ctx.beside_pages().edit(|prj| {
+            revision::set_index_scheme(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Ok(checked(prj, index_report(prj, count)))
+        }),
+    }
+}
+
+fn set_revision_index_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision_index::{Element, IndexScheme};
+    let name = a.req("name").trim().to_string();
+    if name.is_empty() {
+        return Err(tr("A numbering scheme of the revision index needs a name").to_string());
+    }
+    let remove = a.flag("remove");
+    let scheme = if remove {
+        None
+    } else {
+        let elements: Vec<Element> = serde_json::from_value(a.value("elements").cloned().unwrap_or_else(|| json!([]))).map_err(|e| tr_fmt!("Elements of the scheme: {}", e))?;
+        let scheme = IndexScheme { name: name.clone(), elements, ..IndexScheme::default() };
+        scheme.check()?;
+        Some(scheme)
+    };
+    ctx.beside_pages().edit(|prj| {
+        let id = prj.library_id(openecraft_core::model::revision_index::KIND, &name);
+        let marking = &mut prj.revision_marking;
+        let at = marking.index_schemes.iter().position(|s| s.name == name);
+        let schemes = &mut marking.index_schemes;
+        match (scheme, at) {
+            (None, None) => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No numbering scheme of the revision index {}", name))),
+            (None, Some(i)) => {
+                schemes.remove(i);
+                // The project no longer uses the scheme it removed: it counts as before.
+                if marking.index_scheme == id {
+                    marking.index_scheme.clear();
+                }
+            }
+            (Some(mut scheme), Some(i)) => {
+                scheme.extra = std::mem::take(&mut schemes[i].extra);
+                schemes[i] = scheme;
+            }
+            (Some(scheme), None) => schemes.push(scheme),
+        }
+        Ok(index_report(prj, 5))
+    })
+}
+
+fn checkpoint(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision::State;
+    use openecraft_core::revision;
+    let name = a.req("name").trim();
+    ctx.beside_pages().edit(|prj| {
+        if a.flag("discard") {
+            // Among the checkpoints only: a revision may have the name too.
+            let i = prj.revisions.iter().rposition(|r| r.state == State::Checkpoint && r.name.trim() == name);
+            let i = i.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No checkpoint {}", name)))?;
+            revision::discard(prj, i);
+        } else {
+            let author = a.str("author").map(str::to_string).unwrap_or_else(|| openecraft_core::settings::signer(&[], &prj.info.creator));
+            revision::add_checkpoint(prj, name, a.str("date").unwrap_or_default(), &author, a.str("description").unwrap_or_default())?;
+        }
+        let checkpoints: Vec<Value> = prj.revisions.iter().filter(|r| r.state == State::Checkpoint).map(|r| json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description })).collect();
+        Ok(json!({ "checkpoints": checkpoints }))
+    })
+}
+
 fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {
-    let (baseline, reference) = other_state(prj, a, "reference")?;
+    let (revision, reference) = other_state(prj, a, "reference")?;
     let v = openecraft_analysis::incoming::verify_incoming(prj, &reference);
     let mut out = verification_json(prj, &v.data, Vec::new());
     out["passed"] = json!(v.passed());
-    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    out["revision"] = json!(Some(revision).filter(|b| !b.is_empty()));
+    out["baseline"] = out["revision"].clone();
     out["comparison"] = changes_json(prj, &reference, &v.changes);
     out["new_findings"] = v
         .new_findings
@@ -420,7 +644,7 @@ fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn remove_resolved_state(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     let prj = ctx.project();
-    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().map(|c| c.name).filter(|n| openecraft_core::checks::is_enabled(prj, n)).collect();
+    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().filter(|c| c.runs(prj)).map(|c| c.name).collect();
     let ids = maintenance::resolved_state(prj, &openecraft_analysis::checked_analysis(prj).issues, &ran);
     if !ids.is_empty() {
         ctx.beside_pages().edit(|prj| Ok(maintenance::remove_resolved_state(prj, &ids)))?;

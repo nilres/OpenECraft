@@ -39,7 +39,10 @@ pub mod mounting;
 pub mod preplanning;
 pub mod macro_box;
 pub mod plugs;
+pub mod terminal_blocks;
 pub mod terminal_order;
+pub mod jumper_links;
+pub mod part_refs;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -58,10 +61,12 @@ pub mod review;
 pub mod inspection;
 pub mod revision;
 pub mod revision_style;
+pub mod revision_index;
 pub mod released;
 pub mod protection;
 pub mod compare;
 pub mod connection;
+pub mod line;
 pub mod properties;
 pub mod prop_value;
 pub mod prop_rows;
@@ -97,6 +102,7 @@ pub mod extra;
 pub mod page_graphics;
 pub mod file_format;
 pub use file_format::FileFormat;
+pub use jumper_links::{JumperEnd, JumperLink};
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
@@ -117,27 +123,45 @@ pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
 pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
-/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// The file format 2026.12.20 (0.1.7, the counted format 11
+/// of its development builds named after the release) holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]) and planning objects with a kind, container, level
+/// of detail or order ([`preplanning::PlannedDevice::object`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
-/// accepted messages as open again, drop the couplings of plugs and sort strips by designation, so
+/// accepted messages as open again, drop the couplings of plugs, sort strips by designation and
+/// drop the IDs of planned devices and their links to the devices they were refined into, so
 /// they refuse the file. Settings of device tags of their own
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
+pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
+/// The newest file format this version reads and writes: 2026.12.21 writes the ids of
+/// properties as `"client.counter"` ([`crate::properties::PropId`]; #1211, step b), where
+/// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
+/// of the rows, so they refuse the file. Only a project that holds a property id (a value
+/// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
+/// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
+/// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
+/// dropped on a save too), an item number of a symbol or function definition of its own
+/// (dropped on a save as well, roadmap 3.7), segment definitions or the hashes of a `refines` link
+/// ([`preplanning::Preplanning::holds_newest`]) or a PLC station is written in it; every other stays in
+/// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
+/// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
+/// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 ///
-/// The one place that names the format of the unreleased work: 11, the last counted format,
-/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
-/// `docs/releasing.md`); a format raised after that release is named after the date of the
-/// change that raises it until its own release renames it. Development builds thus write a
-/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
+/// The one place that names the format of the unreleased work: the format of the last release
+/// until a change needs a new one, which is named after the date of that change until its own
+/// release renames it after the release's date (`docs/releasing.md`). Development builds thus
+/// write a format every later release reads (as older, upgraded with a backup) and no earlier
+/// one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -276,8 +300,9 @@ pub struct Project {
     /// Approvers of revisions (release workflow).
     #[serde(skip_serializing_if = "revision::Workflow::is_default")]
     pub workflow: revision::Workflow,
-    /// Stored states of the whole project (compare, take over).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    /// Stored states of the whole project of older files: read, never written. Reading turns them
+    /// into revisions ([`Project::take_baselines`], #1178), so it is empty after it.
+    #[serde(skip_serializing)]
     pub baselines: Vec<compare::Baseline>,
     /// Comments, redline / greenline markup, approvals and change requests.
     #[serde(skip_serializing_if = "review::Review::is_empty")]
@@ -721,10 +746,12 @@ pub enum ReportKind {
     CopperBars,
     /// The ratings of each assembly (IEC 61439) with what it is built into.
     AssemblyRatings,
+    /// The KNX devices with their individual addresses, lines and bus current.
+    KnxDevices,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 56] = [
+    pub const ALL: [ReportKind; 57] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -781,6 +808,7 @@ impl ReportKind {
         ReportKind::Lighting,
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
+        ReportKind::KnxDevices,
     ];
 
     /// English catalog key of the title.
@@ -842,6 +870,7 @@ impl ReportKind {
             ReportKind::BoardOverview => tr_const!("Distribution board overview"),
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
+            ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
         }
     }
 
@@ -909,6 +938,7 @@ impl ReportKind {
             ReportKind::BoardOverview => "board_overview",
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
+            ReportKind::KnxDevices => "knx_devices",
         }
     }
 
@@ -1106,8 +1136,8 @@ pub struct Page {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub junctions: Vec<Junction>,
     /// Page property values.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub values: properties::Values,
+    #[serde(skip_serializing_if = "properties::PageValues::is_empty")]
+    pub values: properties::PageValues,
     /// Window macros placed on the page (macro boxes).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub macro_boxes: Vec<macro_box::MacroBox>,
@@ -1503,6 +1533,11 @@ impl Default for Page {
 }
 
 impl Page {
+    /// The own text of a property of the page ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     /// Its content can be changed: a schematic, overview or graphics page that is
     /// not released. Report, cover and mounting pages are generated.
     pub fn is_editable(&self) -> bool {
@@ -1592,7 +1627,7 @@ impl Page {
             conn_defs: Vec::new(),
             cable_defs: Vec::new(),
             junctions: Vec::new(),
-            values: BTreeMap::new(),
+            values: Default::default(),
             macro_boxes: Vec::new(),
             structure_boxes: Vec::new(),
             regions: Vec::new(),
@@ -1703,9 +1738,9 @@ pub struct SymbolInst {
     /// are turned along it (read from bottom to top), as they are on a horizontal one.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub text_along: bool,
-    /// Terminals: level of this terminal of a multi-level block (1 = bottom), set on the
-    /// symbol itself, so that terminals with the same designation on several levels
-    /// differ. Missing: the level of the designation in the strip (`StripData::levels`).
+    /// Terminals: level of this terminal of a multi-level block (1 = bottom; missing: 1). Files
+    /// before roadmap 2.21 PR 2 could give it by the designation in the strip
+    /// (`StripData::levels`), which the load moves here ([`terminal_blocks`]).
     #[serde(default, skip_serializing_if = "level_not_saved", deserialize_with = "terminal_level")]
     pub level: Option<u8>,
     /// Terminals and plug pins: place among the terminals of the strip or the pins of the plug,
@@ -1713,6 +1748,15 @@ pub struct SymbolInst {
     /// ([`terminal_order`], roadmap 2.21).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
+    /// Terminals on an upper level: the hidden ID of the terminal whose block they stand on (0:
+    /// it starts a block or stands alone), so that a sort, a renumbering or a new designation
+    /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub block: u64,
+    /// The function template of its device's parts it was paired with: its place in the
+    /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub template: u32,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1725,6 +1769,13 @@ pub struct SymbolInst {
     /// Arrangement entry of the contact image (from the scheme).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contact_text: Option<ArrangedText>,
+    /// Look of the tag block set by hand (height, angle, alignment, box width, bold,
+    /// italic); None: as the page writes it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_text: Option<TagText>,
+    /// What is set at this placed symbol in place of what its symbol gives.
+    #[serde(skip_serializing_if = "UserDefined::is_empty")]
+    pub user_defined: UserDefined,
     /// Function definition; empty = the symbol's built-in one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub function_def: String,
@@ -1737,8 +1788,8 @@ pub struct SymbolInst {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
     /// Function, terminal and PLC connection point property values.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub values: properties::Values,
+    #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
+    pub values: properties::SymbolValues,
     /// Shared logical channels shown by several representations of this device.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub plc_bindings: BTreeMap<usize,plc_hw::ChannelBinding>,
@@ -1801,7 +1852,12 @@ impl SymbolInst {
     /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
     /// a cable symbol belongs to the cable, not to a device.
     pub fn is_cable_symbol(&self) -> bool {
-        self.values.get("function.cable").is_some_and(|v| *v == self.tag)
+        !self.values.cable().is_empty() && self.values.cable() == self.tag
+    }
+
+    /// The own text of a property of the symbol ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
     }
 
     /// The key of the symbol this one places, without its scale factor
@@ -1832,8 +1888,8 @@ impl SymbolInst {
 
     /// A cable marker follows its inventory; other explicit part references never fall back.
     pub fn selected_part_number<'a>(&self, prj: &'a Project) -> Option<&'a str> {
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(number) = prj.function_of(self).values.get("function.part_number") {
             if let Some(device) = prj.devices.get(&self.tag) {
@@ -1846,8 +1902,8 @@ impl SymbolInst {
 
     pub fn assigned_part_number<'a>(&self, prj: &'a Project, index: usize) -> Option<&'a str> {
         let index = index.checked_sub(1)?;
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(device) = prj.devices.get(&self.tag) {
             return device.parts.get(index).map(|part| part.number.as_str());
@@ -1857,7 +1913,7 @@ impl SymbolInst {
 
     /// Electrical identity of an interruption point; its displayed name stays unchanged.
     pub fn interruption_key(&self) -> String {
-        match self.values.get("function.connection_scope").filter(|scope| !scope.is_empty()) {
+        match Some(self.values.connection_scope()).filter(|scope| !scope.is_empty()) {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
@@ -1940,14 +1996,18 @@ impl Default for SymbolInst {
             text_along: false,
             level: None,
             sort_key: String::new(),
+            block: 0,
+            template: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
             contact_text: None,
+            tag_text: None,
+            user_defined: UserDefined::default(),
             function_def: String::new(),
             function: 0,
             auxiliary: false,
-            values: BTreeMap::new(),
+            values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
             pin_label: None,
@@ -1975,8 +2035,10 @@ impl SymbolInst {
         }
     }
 
-    /// Key of a terminal in the strip's jumpers and in references: its designation, and
-    /// for a terminal on an upper level set on the symbol `designation@level` (`3@2`).
+    /// Key of a terminal in the strip's jumpers and in references as the symbol alone gives
+    /// it: its designation, and for a terminal on an upper level `designation@level` (`3@2`).
+    /// One on the block of a terminal with another designation is called by its designation
+    /// alone ([`Project::terminal_key`]).
     pub fn terminal_key(&self) -> String {
         match self.own_level() {
             Some(l) => format!("{}@{}", self.label, l),
@@ -2334,7 +2396,7 @@ impl Wire {
     }
 
     pub fn requires_explicit_junctions(&self,page:&Page)->bool {
-        self.explicit_junctions.unwrap_or_else(||page.values.get("page.explicit_wire_junctions").is_some_and(|v|v=="true"))
+        self.explicit_junctions.unwrap_or_else(||page.values.explicit_wire_junctions())
     }
 
     pub fn junction_policy(&self)->&'static str {
@@ -2406,12 +2468,23 @@ pub struct Cable {
     /// Cable property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
+    /// The cores that carry data, by id (roadmap 2.29, [`line::Core`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub core_rows: Vec<line::Core>,
+    /// The shields of the cable as rows ([`line::Shield`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub shields: Vec<line::Shield>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
 
 impl Cable {
+    /// The own text of a property of the cable ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     pub fn core_list(&self) -> Vec<String> {
         self.cores.split_whitespace().map(String::from).collect()
     }
@@ -2447,6 +2520,17 @@ pub enum NumberScheme {
 impl NumberScheme {
     pub const ALL: [NumberScheme; 4] = [NumberScheme::Sequential, NumberScheme::PageColumn, NumberScheme::Potential, NumberScheme::Format];
 
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberScheme::Sequential => "sequential",
+            NumberScheme::PageColumn => "page_column",
+            NumberScheme::Potential => "potential",
+            NumberScheme::Format => "format",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn title(self) -> &'static str {
         match self {
             NumberScheme::Sequential => tr("Sequential (1, 2, 3 …)"),
@@ -2472,6 +2556,15 @@ pub enum NumberPer {
 impl NumberPer {
     pub const ALL: [NumberPer; 2] = [NumberPer::Connection, NumberPer::Wire];
 
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberPer::Connection => "connection",
+            NumberPer::Wire => "wire",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn title(self) -> &'static str {
         match self {
             NumberPer::Connection => tr("One number per connection (shared by its wires)"),
@@ -2488,21 +2581,28 @@ pub struct StripData {
     /// the terminals on load ([`terminal_order::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
-    /// Terminal designation -> jumper (bridge) number; terminals with the same
-    /// number are connected.
+    /// Terminal key -> jumper (bridge) number of an older file or clip: turned into
+    /// [`StripData::links`] on load ([`jumper_links::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumpers: BTreeMap<String, u32>,
+    /// The jumpers: links between connection points of terminals of the strip; a jumper over n
+    /// terminals is a chain of n-1 links (roadmap 2.21 PR 4).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<JumperLink>,
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_accessories: bool,
-    /// Terminal designation -> level of a multi-level terminal (missing = 1). A terminal
-    /// on level 2 or higher sits on the block of the terminal before it in strip order.
+    /// Terminal designation -> level of a multi-level terminal of an older file or clip (a
+    /// terminal on level 2 or higher sat on the block of the terminal before it in strip
+    /// order): turned into the levels and blocks of the terminals on load
+    /// ([`terminal_blocks::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, u8>,
-    /// Jumper number -> kind of jumper (missing = plug-in jumper).
+    /// Jumper number -> kind of jumper (missing = plug-in jumper) of an older file or clip,
+    /// which the upgrade puts on the links.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumper_kinds: BTreeMap<u32, JumperKind>,
     /// The PE terminals of the strip contact the mounting rail: they are connected with
@@ -2609,7 +2709,7 @@ impl JumperKind {
     pub const RAIL: &'static str = "rail";
 
     /// Name in commands, files and the hidden columns of reports (not translated).
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             JumperKind::PlugIn => "plug_in",
             JumperKind::Saddle => "saddle",
@@ -2618,8 +2718,16 @@ impl JumperKind {
         }
     }
 
+    /// Alias of [`JumperKind::code`] for [`openecraft_base::enum_keys!`].
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    /// All jumper kind codes in [`JumperKind::ALL`] order, for parameter metadata.
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<JumperKind> {
-        JumperKind::ALL.into_iter().find(|k| k.code() == code)
+        JumperKind::ALL.into_iter().find(|k| k.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -2633,18 +2741,59 @@ pub struct PlcCard {
     /// First byte of the outputs when it differs from the inputs' (mixed modules).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub output_byte: Option<u32>,
-    #[serde(skip_serializing_if = "stored_default")]
-    pub rack: String,
+    /// Hidden ID of the rack of its station the card is plugged into (0: none; roadmap 2.30 PR 3).
+    #[serde(rename = "rack_id", skip_serializing_if = "is_zero")]
+    pub rack: u64,
+    /// The rack by its number, as older files, clips and cards without station hold it: put on
+    /// the rack of that number of the card's station by [`Project::settle_racks`].
+    #[serde(rename = "rack", skip_serializing_if = "String::is_empty")]
+    pub rack_number: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub slot: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
-    /// Station of the hardware configuration the card is plugged into.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub station: String,
+    /// Hidden ID of the station of the hardware configuration the card is plugged into (0: none).
+    #[serde(rename = "station_id", skip_serializing_if = "is_zero")]
+    pub station: u64,
+    /// The station by name, as older files, clips and macros hold it: resolved to `station`
+    /// where a station has that name, otherwise kept and reported.
+    #[serde(rename = "station", skip_serializing_if = "String::is_empty")]
+    pub station_name: String,
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
+    /// The address areas of the card (roadmap 2.30 PR 4); empty: derived from the start bytes and
+    /// the description (`plc_hw::modules`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub areas: Vec<plc_hw::AddressArea>,
+}
+
+impl PlcCard {
+    /// First byte of the inputs (`input`) or outputs.
+    pub fn start(&self, input: bool) -> u32 {
+        if input { self.start_byte } else { self.output_byte.unwrap_or(self.start_byte) }
+    }
+
+    /// Moves the stored areas by as many bytes as the start bytes moved from those of `old`.
+    pub fn follow_starts(&mut self, old: &PlcCard) {
+        for input in [true, false] {
+            let delta = i64::from(self.start(input)) - i64::from(old.start(input));
+            for a in self.areas.iter_mut().filter(|a| a.input() == input) {
+                a.start = (i64::from(a.start) + delta).clamp(0, u32::MAX.into()) as u32;
+            }
+        }
+    }
+
+    /// Sets the areas and the start bytes to their first input and output area.
+    pub fn set_areas(&mut self, areas: Vec<plc_hw::AddressArea>) {
+        let first = |input: bool| areas.iter().filter(|a| a.input() == input).map(|a| a.start).min();
+        match (first(true), first(false)) {
+            (Some(i), o) => (self.start_byte, self.output_byte) = (i, o.filter(|o| *o != i)),
+            (None, Some(o)) => (self.start_byte, self.output_byte) = (o, None),
+            (None, None) => {}
+        }
+        self.areas = areas;
+    }
 }
 
 /// When a cross reference shows the structure of the page it points to.
@@ -2766,15 +2915,21 @@ impl ContactImagePlace {
     pub const ALL: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImagePlace::Symbol => "symbol",
             ContactImagePlace::PageBottom => "bottom",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImagePlace> {
-        Self::ALL.into_iter().find(|p| p.code() == code)
+        Self::ALL.into_iter().find(|p| p.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -2795,15 +2950,21 @@ impl ContactImageForm {
     pub const ALL: [ContactImageForm; 2] = [ContactImageForm::Mirror, ContactImageForm::Cross];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImageForm::Mirror => "mirror",
             ContactImageForm::Cross => "cross",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImageForm> {
-        Self::ALL.into_iter().find(|f| f.code() == code)
+        Self::ALL.into_iter().find(|f| f.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -3929,7 +4090,8 @@ pub fn is_left(a: &Anchor) -> bool {
 }
 
 impl Project {
-    /// A symbol this project can place: a built-in one or one of its user symbols.
+    /// A symbol this project can place: a built-in one, drawn as the project's standards
+    /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
         self.symbol_table().get(key)
     }
@@ -3937,16 +4099,22 @@ impl Project {
     /// The symbols this project can place, as a snapshot that does not borrow the
     /// project (for loops that change it).
     pub fn symbol_table(&self) -> crate::symlib::Symbols {
-        self.symbol_cache.table(&self.symbols)
+        self.symbol_cache.table(&self.symbols, &self.standards)
     }
 
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
     /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
-        let id = crate::objectid::make(self.client, self.next_id);
-        self.next_id += 1;
+        let (id, next) = self.peek_id();
+        self.next_id = next;
         id
+    }
+
+    /// The ID [`Project::new_id`] gives next and the counter after it, for an edit that
+    /// builds its ops from the project without changing it.
+    pub fn peek_id(&self) -> (u64, u64) {
+        let n = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
+        (crate::objectid::make(self.client, n), n + 1)
     }
 
     /// In a project template, a text holding a placeholder `{NAME}` of its parameters
@@ -3970,6 +4138,7 @@ impl Project {
     /// An error names the place in the file (`pages[2].kind: …`): read a second time
     /// with the path tracked, so that reading a valid file costs nothing more.
     pub fn read_json(text: &str) -> Result<Project, String> {
+        device_ref::take_read_ids();
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
@@ -3990,6 +4159,11 @@ impl Project {
     fn resolve_references(&mut self) {
         self.resolve_structure_refs();
         self.resolve_names();
+        // shortcut: parts read on other threads (the open cache, `structure_refs::reading_part`) do not
+        // report keys by id; nothing writes them before the store form switches (roadmap 2.2b PR 5c).
+        if device_ref::take_read_ids() {
+            self.resolve_device_keys();
+        }
     }
 
     /// Content of a project file: the store form, the pages name their structure identifiers by row
@@ -4008,10 +4182,12 @@ impl Project {
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
+    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a property id
+    /// (a value row, a property of its own), a part variant or a PLC station, else [`DATED_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
-    /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`])
+    /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
+    /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
+    /// jumpers as links ([`StripData::links`]), refined planned devices ([`preplanning::Preplanning::newest_format`])
     /// or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
@@ -4026,13 +4202,26 @@ impl Project {
             options::Item::Symbol(s) => s.newest_format(),
             _ => false,
         });
-        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
+        // The builds before keep neither checkpoints nor the project of a release (#1178).
+        let kept = || self.revisions.iter().any(|r| r.state == revision::State::Checkpoint || !r.project.is_default() || !r.project_snapshot.is_empty() || r.pages.0.iter().any(newest));
         let keyed = self.check_settings.accepted.iter().any(|a| a.keyed);
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        if tags || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
+        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
+        let linked = self.strips.values().any(|d| !d.links.is_empty());
+        // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
+        let refined = self.preplanning.newest_format();
+        // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
+        let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
+        if variants || self.holds_newest() {
             return NEWEST_FORMAT;
+        }
+        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+            return DATED_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
         if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
@@ -4042,14 +4231,33 @@ impl Project {
         if held { STANDARDS_FORMAT } else { FORMAT }
     }
 
+    /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
+    /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
+    /// PLC card with address areas, a check scheme with trades or an item number of a symbol or function definition,
+    /// also in the project kept by a revision or a baseline.
+    fn holds_newest(&self) -> bool {
+        let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
+        // 0.1.7 reads the station of a card, remote I/O or connection only by name (roadmap 2.30 PR 2).
+        let stations = self.plc.stations.iter().any(|s| s.id != 0);
+        // 0.1.7 drops the trades of a check scheme on a save, which then runs the checks of every trade (F15.2 PR 3).
+        let trades = self.check_settings.schemes.iter().any(|s| !s.trades.is_empty());
+        // 0.1.7 drops the address areas of a card on a save (roadmap 2.30 PR 4).
+        let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
+        // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
+        let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
+        // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
+        let planning = self.preplanning.holds_newest();
+        profile_checks || stations || trades || areas || numbers || planning || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+    }
+
     /// Whether pages have page aspects (designations): their signs are then reserved
     /// in structure identifiers.
     pub fn uses_page_aspects(&self) -> bool {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
-    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, parked
-    /// options and baselines too, so that a revision still equals the pages it was made of.
+    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, their projects
+    /// and parked options too, so that a revision still equals the pages it was made of.
     fn take_wire_numbers(&mut self) {
         self.pages.iter_mut().for_each(Page::take_wire_numbers);
         for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
@@ -4061,8 +4269,8 @@ impl Project {
         for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
         }
-        for b in self.baselines.iter_mut().filter(|b| outdated(&b.project.0.pages)) {
-            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
+        for r in self.revisions.iter_mut().filter(|r| outdated(&r.project.0.pages)) {
+            std::sync::Arc::make_mut(&mut r.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
         }
     }
 
@@ -4072,6 +4280,7 @@ impl Project {
     /// build. Its phases are measured ([`crate::phases`]).
     pub fn normalize(&mut self) {
         crate::phases::time("normalise", || {
+            self.take_baselines();
             self.standards.normalize_names();
             crate::phases::time("ids", || {
                 self.fix_next_id();
@@ -4080,6 +4289,7 @@ impl Project {
                 // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
                 let ids = self.library_ids.get("check_scheme").cloned().unwrap_or_default();
                 self.check_settings.resolve_ids(|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id("check_scheme", name)));
+                self.check_settings.schemes.iter_mut().for_each(crate::model::checks::CheckScheme::fold_none);
                 // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
                 let cs = &mut self.check_settings;
                 for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {
@@ -4098,15 +4308,22 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
-                let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
+                self.upgrade_plc_ids();
+                let floor = self.property_rows.next_prop_of(self.client);
                 self.property_db.assign_ids_above(self.client, floor);
+                // Values of files before format 4, and of built-in quantities before #1211, become rows.
+                self.move_values_to_rows();
             });
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));
             self.upgrade_terminal_order(&symbols);
+            self.upgrade_terminal_blocks(&symbols);
+            self.upgrade_jumpers(&symbols);
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
+                // After the migration: its rows get their ids and roles too (roadmap 2.22).
+                self.settle_part_refs();
                 self.refresh_rail_mounts();
             });
             if self.pages.is_empty() {
@@ -4128,15 +4345,69 @@ impl Project {
         }
     }
 
+    /// Gives the bus systems and stations of older files their hidden IDs and resolves the names
+    /// that stations, connections and cards refer to them by (roadmap 2.30 PR 1 and 2); a baseline
+    /// takes the IDs of the bus systems and stations of the same name here, so that it still equals
+    /// what it was taken of. Also for hardware built by name, as an import or a test builds it.
+    pub fn upgrade_plc_ids(&mut self) {
+        for i in 0..self.plc.networks.len() {
+            if self.plc.networks[i].id == 0 {
+                self.plc.networks[i].id = self.new_id();
+            }
+        }
+        for i in 0..self.plc.stations.len() {
+            if self.plc.stations[i].id == 0 {
+                self.plc.stations[i].id = self.new_id();
+            }
+        }
+        let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+        let stations = self.plc.station_ids();
+        self.plc.resolve_own_names();
+        self.plc.resolve_cards(&mut self.plc_cards);
+        let mut baselines = std::mem::take(&mut self.baselines);
+        let old = |p: &Project| p.plc.networks.iter().any(|n| n.id == 0) || p.plc.stations.iter().any(|s| s.id == 0);
+        for b in baselines.iter_mut().filter(|b| old(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            for n in prj.plc.networks.iter_mut().filter(|n| n.id == 0) {
+                n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            for s in prj.plc.stations.iter_mut().filter(|s| s.id == 0) {
+                s.id = stations.get(&s.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            prj.plc.resolve_own_names();
+            prj.plc.resolve_cards(&mut prj.plc_cards);
+        }
+        // Racks (PR 3): one per number the cards of a station name; a baseline takes the IDs of the
+        // racks of the same station and number here.
+        self.settle_racks();
+        let racks: BTreeMap<(String, String), u64> = self.plc.stations.iter().flat_map(|s| s.racks.iter().map(|r| ((s.name.clone(), r.number.clone()), r.id))).collect();
+        let unsettled = |p: &Project| p.plc.stations.iter().flat_map(|s| &s.racks).any(|r| r.id == 0) || p.plc_cards.values().any(|c| c.station != 0 && !c.rack_number.is_empty());
+        for b in baselines.iter_mut().filter(|b| unsettled(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            let (mut hw, mut cards) = (std::mem::take(&mut prj.plc), std::mem::take(&mut prj.plc_cards));
+            hw.settle_racks(&mut cards, |st, n| racks.get(&(st.to_string(), n.to_string())).copied().unwrap_or_else(|| self.new_id()));
+            (prj.plc, prj.plc_cards) = (hw, cards);
+        }
+        self.baselines = baselines;
+    }
+
+    /// Gives the racks of the PLC stations without ID one and puts the cards on the racks of their
+    /// station by number, making the racks a station lacks ([`plc_hw::Hardware::settle_racks`]).
+    pub fn settle_racks(&mut self) {
+        let (mut hw, mut cards) = (std::mem::take(&mut self.plc), std::mem::take(&mut self.plc_cards));
+        hw.settle_racks(&mut cards, |_, _| self.new_id());
+        (self.plc, self.plc_cards) = (hw, cards);
+    }
+
     /// Turns the orders by designation of strips and plugs in older files into keys on their
     /// terminals and pins ([`terminal_order::upgrade`], roadmap 2.21 PR 1); the keys go to the same
     /// symbols in the pages of revisions and parked options, so that a revision still equals the
-    /// pages it was made of, and a baseline keys its own.
+    /// pages it was made of, and the project of a revision keys its own.
     fn upgrade_terminal_order(&mut self, symbols: &crate::symlib::Symbols) {
-        for b in self.baselines.iter_mut() {
-            let p = &b.project.0;
+        for r in self.revisions.iter_mut() {
+            let p = &r.project.0;
             if p.strips.values().any(|d| !d.order.is_empty()) || p.plugs.values().any(|d| !d.order.is_empty()) {
-                std::sync::Arc::make_mut(&mut b.project.0).upgrade_terminal_order(symbols);
+                std::sync::Arc::make_mut(&mut r.project.0).upgrade_terminal_order(symbols);
             }
         }
         if !self.strips.values().any(|d| !d.order.is_empty()) && !self.plugs.values().any(|d| !d.order.is_empty()) {
@@ -4160,6 +4431,66 @@ impl Project {
                 terminal_order::follow(&mut pg.symbols, &keys);
             }
         }
+    }
+
+    /// Turns the jumpers by number of older files into links between their terminals
+    /// ([`jumper_links::upgrade`], roadmap 2.21 PR 4), after the order is on the keys; the project
+    /// of a revision turns its own.
+    fn upgrade_jumpers(&mut self, symbols: &crate::symlib::Symbols) {
+        for r in self.revisions.iter_mut().filter(|r| r.project.0.strips.values().any(jumper_links::is_legacy)) {
+            std::sync::Arc::make_mut(&mut r.project.0).upgrade_jumpers(symbols);
+        }
+        if !self.strips.values().any(jumper_links::is_legacy) {
+            return;
+        }
+        // The terminals parked in options keep their jumpers too, after those of the pages (a key
+        // on a page wins).
+        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).chain(jumper_links::parked_symbols(&self.model_options)).collect();
+        // After the blocks are on the terminals: a terminal on the block of another designation is
+        // named by its designation alone, as before.
+        let keys: std::collections::HashMap<u64, String> = all.iter().filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s) == Some(true), |s| keys.get(&s.id).cloned().unwrap_or_default());
+    }
+
+    /// Turns the levels by designation of the strips of older files into levels and blocks on
+    /// their terminals ([`terminal_blocks::upgrade`], roadmap 2.21 PR 2), after their order
+    /// became keys; revisions and parked options as [`Project::upgrade_terminal_order`]: the project
+    /// of a revision turns its own (since #1178 it holds the baselines of older files).
+    fn upgrade_terminal_blocks(&mut self, symbols: &crate::symlib::Symbols) {
+        for r in self.revisions.iter_mut().filter(|r| terminal_blocks::pending(&r.project.0)) {
+            std::sync::Arc::make_mut(&mut r.project.0).upgrade_terminal_blocks(symbols);
+        }
+        if !terminal_blocks::pending(self) {
+            return;
+        }
+        let analysed: Vec<bool> = self.pages.iter().map(|p| self.analysed(p)).collect();
+        let mut all: Vec<(bool, &mut SymbolInst)> = self.pages.iter_mut().zip(&analysed).flat_map(|(p, a)| p.symbols.iter_mut().map(move |s| (*a, s))).collect();
+        let blocks = terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s));
+        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+            match &mut p.item {
+                options::Item::Page(pg) => {
+                    terminal_blocks::follow(&mut pg.symbols, &blocks);
+                }
+                options::Item::Symbol(s) => {
+                    terminal_blocks::follow(std::slice::from_mut(&mut **s), &blocks);
+                }
+                _ => {}
+            }
+        }
+        for r in self.revisions.iter_mut().filter(|r| r.pages.0.iter().any(|pg| terminal_blocks::follows(&pg.symbols, &blocks))) {
+            for pg in std::sync::Arc::make_mut(&mut r.pages.0).iter_mut() {
+                terminal_blocks::follow(&mut pg.symbols, &blocks);
+            }
+        }
+    }
+
+    /// The key of terminal symbol `s` in the jumpers of its strip and in references
+    /// ([`SymbolInst::terminal_key`]): `designation@level` on an upper level, but the
+    /// designation alone for one on the block of a terminal with another designation
+    /// (`1`, `1+`, `1-`), which it names alone.
+    pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
+        terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }
 
     /// Makes `next_id` larger than the counter of every id of `ids` of this client: ids in use
@@ -4197,13 +4528,13 @@ impl Project {
     /// Moves the numbers older files keep on their wires onto points placed for them
     /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
     /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
-    /// parked options and baselines too: the point of a wire has the same ID in all of
+    /// their projects and parked options too: the point of a wire has the same ID in all of
     /// them, so that a revision still equals the pages it was made of, and on every computer
     /// and in every branch that opens the file ([`crate::objectid::derived`]).
     fn migrate_wire_numbers(&mut self) {
         let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
         let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
-        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(legacy));
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy) || r.project.0.pages.iter().any(legacy));
         if !self.pages.iter().any(legacy) && !parked() && !kept() {
             return;
         }
@@ -4211,7 +4542,6 @@ impl Project {
         let mut pages = std::mem::take(&mut self.pages);
         let mut options = std::mem::take(&mut self.model_options);
         let mut revisions = std::mem::take(&mut self.revisions);
-        let mut baselines = std::mem::take(&mut self.baselines);
         for pg in &mut pages {
             self.migrate_page_numbers(pg, &mut ids);
         }
@@ -4225,10 +4555,10 @@ impl Project {
         for r in revisions.iter_mut().filter(|r| r.pages.0.iter().any(legacy)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
         }
-        for b in baselines.iter_mut().filter(|b| b.project.0.pages.iter().any(legacy)) {
-            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
+        for r in revisions.iter_mut().filter(|r| r.project.0.pages.iter().any(legacy)) {
+            std::sync::Arc::make_mut(&mut r.project.0).pages.iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
         }
-        (self.pages, self.model_options, self.revisions, self.baselines) = (pages, options, revisions, baselines);
+        (self.pages, self.model_options, self.revisions) = (pages, options, revisions);
     }
 
     /// [`Project::migrate_wire_numbers`] of one page. A wire whose line holds a point placed
@@ -4281,7 +4611,7 @@ impl Project {
             } else {
                 legacy
             };
-            dev.parts.push(PartRef { number, count: 1, total:false });
+            dev.parts.push(PartRef { number, count: 1, total:false, ..Default::default() });
         }
         for (old, new) in remapped {
             self.parts.retain(|p| p.number != old);

@@ -1,11 +1,9 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::natural_cmp;
-use openecraft_core::structure;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_api::params::text;
 use openecraft_core::checks;
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::issue::Severity;
 use openecraft_core::model::checks::Level;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::check_ui::*;
@@ -119,50 +117,17 @@ impl App {
             self.export(ui.ctx(), "check.csv".into(), ("CSV", "csv"), csv);
         }
         let mut reason = std::mem::take(&mut self.check_ui.reason);
-        let st = &self.check_ui;
         let page = self.session.page;
-        let filter = st.filter.to_lowercase();
-        let titles: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+        let sort = self.check_ui.sort;
+        if !self.check_ui.is_current(&self.session) {
+            // The messages follow in the next frame (`CheckUi::update`).
+            ui.ctx().request_repaint();
+        }
+        let groups = self.check_ui.shown(page);
         let prj = &self.session.prj;
-        // Row: issue, page name, object (tag of the symbol), check title.
-        let mut rows: Vec<(&Issue, String, String, String)> = issues
-            .iter()
-            .filter(|i| match i.severity {
-                Severity::Error => st.errors,
-                Severity::Warning => st.warnings,
-                Severity::Info => st.notes,
-            })
-            .filter(|i| st.accepted || !i.accepted)
-            .filter(|i| !st.current_page || i.target.is_some_and(|t| t.0 == page))
-            .map(|i| {
-                let (pg, obj) = match i.target {
-                    Some((p, id)) => {
-                        let name = prj.pages.get(p).map(structure::page_full_name).unwrap_or_default();
-                        let obj = prj.pages.get(p).and_then(|pg| pg.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone()).unwrap_or_default();
-                        (name, obj)
-                    }
-                    None => (String::new(), String::new()),
-                };
-                // The title of the check that found it; its internal code is shown on hover.
-                let check = titles.iter().find(|t| t.0 == i.check).map_or(i.check.clone(), |t| t.1.clone());
-                let check = if check.is_empty() { i.code() } else { check };
-                (i, pg, obj, check)
-            })
-            .filter(|(i, pg, obj, check)| filter.is_empty() || [i.message().to_lowercase(), i.code(), pg.to_lowercase(), obj.to_lowercase(), check.to_lowercase()].iter().any(|t| t.contains(&filter)))
-            .collect();
-        let sort = st.sort;
-        rows.sort_by(|a, b| {
-            let o = match sort.0 {
-                1 | 5 => a.3.cmp(&b.3).then_with(|| a.0.code().cmp(&b.0.code())),
-                2 => a.0.message().cmp(&b.0.message()),
-                3 => natural_cmp(&a.1, &b.1),
-                4 => natural_cmp(&a.2, &b.2),
-                _ => (a.0.severity as u8).cmp(&(b.0.severity as u8)),
-            };
-            if sort.1 { o.reverse() } else { o }
-        });
         let on = commands_on(&self.plugins);
-        let groups = by_category(&prj.check_settings, rows, |r| r.0.check.as_str());
+        let explanations: std::collections::HashMap<&str, &str> = self.plugins.checks().filter_map(|c| Some((c.name.as_str(), text(c.explanation.as_ref()?)))).collect();
+        let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| self.plugins.command(c).is_some()).collect();
         let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
         let mut action = None;
         let mut sort_by = None;
@@ -178,11 +143,12 @@ impl App {
                 for (category, rows) in &groups {
                     if headings {
                         ui.label(String::new());
-                        let title = if category.is_empty() { tr("No category").to_string() } else { category.clone() };
+                        let title = if category.is_empty() { tr("No category").to_string() } else { category.to_string() };
                         ui.label(RichText::new(tr_fmt!("{} ({})", title, rows.len())).strong());
                         ui.end_row();
                     }
-                    for (issue, pg, obj, check) in rows {
+                    for m in rows {
+                        let (issue, pg, obj, check) = (&m.issue, &m.page, &m.object, &m.check);
                         let (icon, color) = match issue.severity {
                             Severity::Error => (Icon::Error, colors.error),
                             Severity::Warning => (Icon::Warning, colors.warning),
@@ -200,7 +166,8 @@ impl App {
                         let layout = issue.target.is_none() && issue.check == "panel_layout";
                         let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
                         let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                        let r = r.on_hover_text(format!("{}{accepted}\n\n{}", issue.message(), how));
+                        let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
+                        let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
                         if r.clicked() {
                             if let Some((pg, id)) = issue.target {
                                 action = Some(Action::Jump(pg, id));
@@ -214,6 +181,14 @@ impl App {
                                     action = Some(Action::Jump(pg, id));
                                 }
                                 ui.close();
+                            }
+                            if let Some(fix) = issue.fix.as_ref().filter(|_| !issue.accepted) {
+                                let known = fixes.contains(fix.command.as_str());
+                                let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
+                                if fix_btn.clicked() {
+                                    action = Some(Action::Edit(Step::Fix(fix.command.clone(), fix.args.clone())));
+                                    ui.close();
+                                }
                             }
                             let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
                             if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {
@@ -289,7 +264,7 @@ impl App {
 
     pub(super) fn check_settings_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+        let checks: Vec<(String, String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string(), c.explanation.as_ref().map_or_else(|| c.name.clone(), |t| format!("{}\n\n{}", c.name, text(t))))).collect();
         // Unknown while the issues shown are not those of the project as it is.
         let (known, stale) = self.session.stale_accepted().map_or((false, Vec::new()), |s| (true, s));
         let (mut export, mut import) = (false, false);
@@ -310,9 +285,9 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr("Checks")).strong()).default_open(true).show(ui, |ui| {
                     egui::ScrollArea::vertical().id_salt("checks").max_height(240.0).show(ui, |ui| {
-                        for (name, title) in &checks {
+                        for (name, title, hover) in &checks {
                             let mut on = !disabled.contains(name);
-                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(name).on_disabled_hover_text(plugin_off()).changed() {
+                            if ui.add_enabled(commands, egui::Checkbox::new(&mut on, title)).on_hover_text(hover).on_disabled_hover_text(plugin_off()).changed() {
                                 step = Some(Step::Check(name.clone(), on));
                             }
                         }

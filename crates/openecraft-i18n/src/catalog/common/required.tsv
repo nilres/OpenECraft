@@ -33,6 +33,10 @@ Add link	Link hinzufügen	Ajouter un lien	Añadir enlace
 Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favoritos
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
+Align bottom	Unten ausrichten	Aligner en bas	Alinear abajo
+Align left	Links ausrichten	Aligner à gauche	Alinear a la izquierda
+Align right	Rechts ausrichten	Aligner à droite	Alinear a la derecha
+Align top	Oben ausrichten	Aligner en haut	Alinear arriba
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
 Angle	Winkel	Angle	Ángulo
@@ -46,7 +50,9 @@ As with every website, the server that delivers this page receives the IP addres
 Aspect	Aspekt	Aspect	Aspecto
 Assembly ratings (IEC 61439)	Bemessungswerte der Schaltgerätekombination (IEC 61439)	Caractéristiques assignées de l'ensemble (IEC 61439)	Valores asignados del conjunto (IEC 61439)
 At rest	In Ruhe	Au repos	En reposo
+Attribute block	Attributblock	Bloc d’attributs	Bloque de atributos
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attributnamen oder Texte mit ihren Platzhaltern: TAG={placeholder};… (Attribute ohne einen werden ausgelassen)	Étiquettes d'attribut ou textes avec leurs espaces réservés : TAG={placeholder};… (les attributs sans espace réservé sont omis)	Etiquetas de atributo o textos con sus marcadores de posición: TAG={placeholder};… (los atributos sin uno se omiten)
+Author	Autor	Auteur	Autor
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
@@ -71,6 +77,7 @@ Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopier
 Bundles	Bündel	Faisceaux	Haces
 Busbar	Sammelschiene	Barre de cuivre	Pletina
 Busbar holder	Sammelschienenhalter	Support de jeu de barres	Soporte de barras
+Cabinet	Schrank	Armoire	Armario
 Cable	Kabel	Câble	Cable
 Cable clamp rail	Kabelabfangschiene	Rail de fixation des câbles	Riel de sujeción de cables
 Cable core	Kabelader	Conducteur du câble	Conductor del cable
@@ -90,7 +97,9 @@ Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centimetre	Zentimeter	Centimètre	Centímetro
+Centre horizontally	Horizontal zentrieren	Centrer horizontalement	Centrar horizontalmente
 Centre point	Zentrum	Centre	Centro
+Centre vertically	Vertikal zentrieren	Centrer verticalement	Centrar verticalmente
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
 Change	Änderung	Modification	Cambio
@@ -98,6 +107,7 @@ Changing the data or the results afterwards takes the signature away.	Werden Dat
 Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
 Charging points	Ladepunkte	Points de charge	Puntos de carga
+Check	Prüfung	Contrôle	Revisión
 Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comprobación
 Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
@@ -136,8 +146,10 @@ Connection class {} already exists	Verbindungsklasse {} existiert bereits	La cla
 Connection point	Anschluss	Point de raccordement	Punto de conexión
 Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
 Connection points	Anschlusspunkte	Points de connexion	Puntos de conexión
+Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
 Connections	Verbindungen	Liaisons	Conexiones
 Connector	Steckverbinder	Connecteur	Conector
+Contact image	Kontaktspiegel	Image de contacts	Imagen de contactos
 Contact voltage UB (V)	Berührungsspannung UB (V)	Tension de contact UB (V)	Tensión de contacto UB (V)
 Contactor	Schütz	Contacteur	Contactor
 Contacts bounce when they close	Kontakte prellen beim Schließen	Les contacts rebondissent à la fermeture	Los contactos rebotan al cerrarse
@@ -187,9 +199,10 @@ Description (page macros: default the page description)	Beschreibung (Seitenmakr
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
-Device connection box three-phase	Geräteanschlussdose dreiphasig	Boîte de raccordement d'appareil triphasée	Caja de conexión de aparato trifásica
+Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
+Device name only	Nur Gerätename	Nom d'appareil seul	Solo nombre del dispositivo
 Device tag	Betriebsmittelkennzeichen	Repère d'appareil	Designación de dispositivo
 Device tag of the board (default: the next free one)	Betriebsmittelkennzeichen der Platine (Standard: das nächste freie)	Repère d'appareil de la carte (par défaut : le prochain libre)	Identificador del equipo de la placa (por defecto: el siguiente libre)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Gerät, zu dem der Erdungsleiter der Unterkonstruktion führt (Erdungs- oder Potentialausgleichsschiene); leer: keines	Appareil auquel mène le conducteur de terre du support (barre de terre ou de liaison équipotentielle) ; vide : aucun	Equipo al que va el conductor de tierra de la estructura (barra de tierra o de equipotencialidad); vacío: ninguno
@@ -242,6 +255,7 @@ Error	Fehler	Erreur	Error
 Errors	Fehler	Erreurs	Errores
 Escape route	Rettungsweg	Chemin d'évacuation	Ruta de evacuación
 Exclude from bill of materials	Von der Stückliste ausschließen	Exclure de la nomenclature	Excluir de la lista de materiales
+Export	Export	Export	Exportación
 Export as CSV…	Als CSV exportieren…	Exporter en CSV…	Exportar como CSV…
 Export as JSON…	Als JSON exportieren…	Exporter en JSON…	Exportar como JSON…
 Export failed: {}	Export fehlgeschlagen: {}	Échec de l'export : {}	Error al exportar: {}
@@ -261,7 +275,9 @@ Files	Dateien	Fichiers	Archivos
 Fill level	Füllgrad	Taux de remplissage	Grado de llenado
 Filter	Filter	Filtre	Filtro
 Filter circuits…	Stromkreise filtern…	Filtrer les circuits…	Filtrar circuitos…
+Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter devices…	Betriebsmittel filtern …	Filtrer les appareils…	Filtrar dispositivos…
+Filter projects…	Projekte filtern …	Filtrer les projets…	Filtrar proyectos…
 First fault current Id (A)	Fehlerstrom beim ersten Fehler Id (A)	Courant de premier défaut Id (A)	Corriente del primer defecto Id (A)
 Fit	Einpassen	Ajuster	Ajustar
 Fits	Passt zu	Compatible avec	Compatible con
@@ -288,6 +304,7 @@ Functional safety	Funktionale Sicherheit	Sécurité fonctionnelle	Seguridad func
 Functions	Funktionen	Fonctions	Funciones
 Fuse	Sicherung	Fusible	Fusible
 General	Allgemein	Général	General
+Generate	Erzeugen	Générer	Generar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranschlusskasten (Gerät), zu dem die Strings führen, von dort eine DC-Hauptleitung zu jedem Wechselrichter; leer: keiner	Boîte de jonction générateur (appareil) vers laquelle vont les chaînes, de là un câble principal DC vers chaque onduleur ; vide : aucune	Caja de conexión del generador (equipo) a la que van los strings, desde allí un cable principal de CC a cada inversor; vacío: ninguna
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
@@ -344,6 +361,8 @@ Internal (bottom)	Intern (unten)	Interne (bas)	Interno (abajo)
 Internal separation	Innere Unterteilung	Séparation interne	Separación interna
 Interruption point	Unterbrechungspunkt	Point d'interruption	Punto de interrupción
 Intersection	Schnittpunkt	Intersection	Intersección
+Invalid item number: {}	Ungültige Elementnummer: {}	Numéro d'élément non valide : {}	Número de elemento no válido: {}
+Invalid segment name: {}	Ungültiger Segmentname: {}	Nom de segment non valide : {}	Nombre de segmento no válido: {}
 Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
@@ -352,11 +371,10 @@ Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
 Jumper	Brücke	Pont	Puente
-Junction box with terminals	Abzweigdose mit Klemmen	Boîte de dérivation avec bornes	Caja de derivación con bornes
-Junction box with terminals three-phase	Abzweigdose mit Klemmen dreiphasig	Boîte de dérivation avec bornes triphasée	Caja de derivación con bornes trifásica
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
+Label	Beschriftung	Libellé	Etiqueta
 Language	Sprache	Langue	Idioma
 Languages	Sprachen	Langues	Idiomas
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Größte zulässige Blendungsbewertung (UGR), 10 bis 40; 0: die der Nutzung	Indice d'éblouissement (UGR) maximal admis, 10 à 40 ; 0 : celui de l'usage	Índice de deslumbramiento (UGR) máximo admitido, de 10 a 40; 0: el del uso
@@ -366,7 +384,7 @@ Last changed	Zuletzt geändert	Dernière modification	Última modificación
 Last changed by	Zuletzt geändert von	Dernière modification par	Última modificación por
 Layer	Ebene	Calque	Capa
 Layers	Ebenen	Calques	Capas
-Leave out stored baselines and wiring marks	Gespeicherte Stände und Verdrahtungsmarkierungen weglassen	Omettre les états enregistrés et les marques de câblage	Omitir los estados guardados y las marcas de cableado
+Leave out checkpoints, release projects and wiring marks	Zwischenstände, Projektstände der Freigaben und Verdrahtungsmarkierungen weglassen	Omettre les points de contrôle, les projets des diffusions et les marques de câblage	Omitir los puntos de control, los proyectos de las liberaciones y las marcas de cableado
 Left	Links	Gauche	Izquierda
 Left side	Linke Seite	Côté gauche	Lado izquierdo
 Legal and privacy	Rechtliches und Datenschutz	Mentions légales et confidentialité	Aviso legal y privacidad
@@ -404,6 +422,7 @@ Location along the segment, 0 … 1	Position entlang des Segments, 0 … 1	Posit
 Locked	Gesperrt	Verrouillé	Bloqueada
 Locked by {}	Gesperrt von {}	Verrouillé par {}	Bloqueado por {}
 Logo	Logo	Logo	Logotipo
+Loop	Stelle	Boucle	Lazo
 Loop impedance Zs (Ω)	Schleifenimpedanz Zs (Ω)	Impédance de boucle Zs (Ω)	Impedancia de bucle Zs (Ω)
 Luminaires	Leuchten	Luminaires	Luminarias
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Leuchten ohne Lichtverteilung und ohne Lichtstrom bleiben dunkel: {}	Les luminaires sans distribution lumineuse ni flux lumineux restent éteints : {}	Las luminarias sin distribución luminosa ni flujo luminoso permanecen apagadas: {}
@@ -429,6 +448,8 @@ Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repèr
 Measured at the origin	Am Speisepunkt gemessen	Mesuré à l'origine	Medido en el origen
 Median {} %	Median {} %	Médiane {} %	Mediana {} %
 Medium	Medium	Fluide	Medio
+Message	Meldung	Message	Mensaje
+Messages	Meldungen	Messages	Mensajes
 Metal carriers meeting at a node are connected	Metallische Kabelträger, die sich an einem Knoten treffen, sind verbunden	Les supports métalliques qui se rejoignent à un nœud sont reliés	Los soportes metálicos que se unen en un nodo están conectados
 Method	Verfahren	Méthode	Método
 Metre	Meter	Mètre	Metro
@@ -445,7 +466,6 @@ Modules	Module	Modules	Módulos
 Modules in series	Module in Reihe	Modules en série	Módulos en serie
 Modules side by side in a row	Module nebeneinander in einer Reihe	Modules côte à côte dans une rangée	Módulos uno al lado de otro en una fila
 Motor	Motor	Moteur	Motor
-Motor (blind, window drive)	Motor (Rollladen, Fensterantrieb)	Moteur (volet, ouvre-fenêtre)	Motor (persiana, accionamiento de ventana)
 Motor protection switch	Motorschutzschalter	Disjoncteur-moteur	Guardamotor
 Mounted	Montiert	Monté	Montado
 Mounting	Montage	Montage	Montaje
@@ -469,17 +489,23 @@ Never	Nie	Jamais	Nunca
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
+New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
 Next	Weiter	Suivant	Siguiente
 Next inspection	Nächste Prüfung	Prochaine inspection	Próxima inspección
 Next page	Nächste Seite	Page suivante	Página siguiente
 No	Nein	Non	No
+No PLC is linked to the simulation	Mit der Simulation ist keine SPS verbunden	Aucun automate n'est relié à la simulation	No hay ningún PLC conectado a la simulación
+No PLC named {}	Keine SPS namens {}	Aucun automate nommé {}	Ningún PLC llamado {}
 No Vault item matches a part of the project	Kein Vault-Element passt zu einem Artikel des Projekts	Aucun élément Vault ne correspond à un article du projet	Ningún elemento de Vault coincide con un artículo del proyecto
 No building named {}	Kein Gebäude namens {}	Aucun bâtiment nommé {}	Ningún edificio llamado {}
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
+No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
+No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
+No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
 No escape route {}	Kein Rettungsweg {}	Pas de chemin d'évacuation {}	No hay ruta de evacuación {}
 No export profile named {}	Kein Exportprofil namens {}	Aucun profil d'exportation nommé {}	Ningún perfil de exportación llamado {}
@@ -496,6 +522,7 @@ No level {} in {}	Keine Ebene {} in {}	Pas de niveau {} dans {}	No hay nivel {} 
 No line type {}	Kein Linientyp {}	Aucun type de trait {}	No hay tipo de línea {}
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
+No numbering scheme of the revision index {}	Kein Nummernschema des Revisionsindex {}	Aucun schéma de numérotation de l'indice de révision {}	Ningún esquema de numeración del índice de revisión {}
 No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
@@ -506,14 +533,17 @@ No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron ar
 No planned device {}	Kein geplantes Gerät {}	Aucun appareil planifié {}	No hay ningún equipo planificado {}
 No plug {}	Kein Stecker {}	Aucun connecteur {}	No hay conector {}
 No project is open: use open_project or new_project first	Kein Projekt geöffnet: zuerst open_project oder new_project verwenden	Aucun projet ouvert : utilisez d'abord open_project ou new_project	No hay ningún proyecto abierto: use primero open_project o new_project
+No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
 No protection {}	Kein Schutz {}	Aucune protection {}	Ninguna protección {}
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
 No report block named {}	Kein Auswertungsblock namens {}	Aucun bloc de rapports nommé {}	Ningún bloque de informes llamado {}
 No report block {}	Kein Auswertungsblock {}	Aucun bloc de rapports {}	Ningún bloque de informes {}
+No revision {}	Keine Revision {}	Aucune révision {}	No hay revisión {}
 No room named {}	Kein Raum namens {}	Aucune pièce nommée {}	Ninguna sala llamada {}
 No routed wire {} – {}	Kein verlegter Draht {} – {}	Aucun fil acheminé {} – {}	Ningún cable enrutado {} – {}
 No rule {}	Keine Regel {}	Aucune règle {}	No hay regla {}
 No scenario named {}	Kein Szenario mit dem Namen {}	Aucun scénario nommé {}	No hay ningún escenario llamado {}
+No segment definition {}	Keine Abschnittsdefinition {}	Aucune définition de tronçon {}	No hay definición de tramo {}
 No segment {}	Kein Segment {}	Aucun segment {}	No hay ningún segmento {}
 No socket outlet, switch or light {}	Keine Steckdose, kein Schalter und keine Leuchte {}	Aucune prise, aucun interrupteur ni luminaire {}	Ninguna toma, interruptor ni luminaria {}
 No station {}	Keine Station {}	Pas de station {}	No hay estación {}
@@ -542,6 +572,7 @@ Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}
 Not a settings file: {}	Keine Einstellungsdatei: {}	Pas un fichier de réglages : {}	No es un archivo de ajustes: {}
 Not a symbol id: {}	Keine Symbol-ID: {}	Pas un identifiant de symbole : {}	No es un id de símbolo: {}
 Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de cartouches : {}	No es un archivo de cajetines: {}
+Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Spécification de conception non valide : {}	No es una especificación de diseño válida: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not applicable	Entfällt	Sans objet	No aplicable
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
@@ -556,9 +587,11 @@ Notes	Notizen	Notes	Notas
 Number	Nummer	Numéro	Número
 Number of cables	Anzahl Kabel	Nombre de câbles	Número de cables
 Number of down conductors (0: as many as the class needs for the walls)	Zahl der Ableitungen (0: so viele, wie die Klasse für die Wände braucht)	Nombre de conducteurs de descente (0 : autant que la classe en exige pour les murs)	Número de bajantes (0: tantas como la clase necesita para los muros)
+Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'emplacements (0 : sans limite)	Número de ranuras (0: sin límite)
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummeriert die Betriebsmittelkennzeichen je Struktur und Kennbuchstabe in Schaltplanreihenfolge (Seite, Spalte, von oben nach unten)	Numérote les repères d'appareils par structure et lettre repère dans l'ordre du schéma (page, colonne, de haut en bas)	Numera las identificaciones de dispositivos por estructura y letra de código en el orden del esquema (página, columna, de arriba abajo)
 OK	OK	OK	OK
+Object	Objekt	Objet	Objeto
 Off	Aus	Désactivé	Desactivado
 On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
@@ -573,6 +606,7 @@ Orientation	Ausrichtung	Orientation	Orientación
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
+Outline	Kontur	Contour	Contorno
 Output	Ausgang	Sortie	Salida
 Output file; without it the content is returned	Ausgabedatei; ohne sie wird der Inhalt zurückgegeben	Fichier de sortie ; sans lui, le contenu est renvoyé	Archivo de salida; sin él se devuelve el contenido
 Output voltage (V)	Ausgangsspannung (V)	Tension de sortie (V)	Tensión de salida (V)
@@ -665,11 +699,13 @@ Press	Presse	Presse	Prensa
 Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
 Price unit	Preiseinheit	Unité de prix	Unidad de precio
+Printing failed: {}	Drucken fehlgeschlagen: {}	Échec de l'impression : {}	Error al imprimir: {}
 Privacy	Datenschutz	Confidentialité	Privacidad
 Problem	Problem	Problème	Problema
 Problems	Probleme	Problèmes	Problemas
 Process engineering	Verfahrenstechnik	Génie des procédés	Ingeniería de procesos
 Product	Produkt	Produit	Producto
+Product designation levels	Produktkennzeichnungsebenen	Niveaux de désignation de produit	Niveles de designación de producto
 Product group	Produktgruppe	Groupe de produits	Grupo de productos
 Product subgroup	Produktuntergruppe	Sous-groupe de produits	Subgrupo de productos
 Product top group	Produkthauptgruppe	Groupe de produits principal	Grupo principal de productos
@@ -724,6 +760,7 @@ Reject	Ablehnen	Refuser	Rechazar
 Relative humidity	Relative Luftfeuchte	Humidité relative	Humedad relativa
 Relay	Relais	Relais	Relé
 Relay, time relay, counter	Relais, Zeitrelais, Zähler	Relais, relais temporisé, compteur	Relé, relé temporizado, contador
+Release	Freigeben	Diffuser	Liberar
 Released	Freigegeben	Validé	Liberado
 Released pages cannot be moved	Freigegebene Seiten können nicht verschoben werden	Les pages validées ne peuvent pas être déplacées	Las páginas liberadas no se pueden mover
 Remark	Bemerkung	Remarque	Observación
@@ -746,6 +783,7 @@ Required	Gefordert	Requis	Requerido
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
 Required uniformity	Geforderte Gleichmäßigkeit	Uniformité requise	Uniformidad requerida
 Reserve	Reserve	Réserve	Reserva
+Reset filter	Filter zurücksetzen	Réinitialiser le filtre	Restablecer el filtro
 Resistor	Widerstand	Résistance	Resistencia
 Resolution	Auflösung	Résolution	Resolución
 Resolution of the scan in dots per inch	Auflösung des Scans in Punkten pro Zoll	Résolution du scan en points par pouce	Resolución del escaneo en puntos por pulgada
@@ -761,7 +799,6 @@ Role	Rolle	Rôle	Rol
 Roof	Dach	Toit	Techo
 Room	Raum	Salle	Sala
 Room (location, e.g. +ROOM1); without: every room	Raum (Ort, z. B. +ROOM1); ohne: jeder Raum	Salle (emplacement, p. ex. +ROOM1) ; sans : toutes les salles	Sala (ubicación, p. ej. +ROOM1); sin ella: todas las salas
-Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Rooms	Räume	Salles	Salas
 Rotation	Drehung	Rotation	Rotación
 Round	Rund	Rond	Redondo
@@ -788,8 +825,10 @@ Search parts	Artikel suchen	Rechercher des articles	Buscar artículos
 Searching…	Suche läuft…	Recherche…	Buscando…
 Section	Abschnitt	Section	Sección
 Segment	Abschnitt	Tronçon	Tramo
+Segment {} already exists	Segment {} gibt es schon	Le segment {} existe déjà	El segmento {} ya existe
 Select	Auswählen	Sélectionner	Seleccionar
 Select a part in the tree or create a new one.	Wählen Sie einen Artikel im Baum oder legen Sie einen neuen an.	Sélectionnez un article dans l'arborescence ou créez-en un nouveau.	Selecciona un artículo en el árbol o crea uno nuevo.
+Select a placed symbol	Wählen Sie ein platziertes Symbol	Sélectionnez un symbole placé	Seleccione un símbolo colocado
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensor	Sensor	Capteur	Sensor
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores
@@ -856,6 +895,7 @@ Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
 Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
+Symbol: {}	Symbol: {}	Symbole : {}	Símbolo: {}
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica
 Symbols	Symbole	Symboles	Símbolos
 System	System	Système	Sistema
@@ -880,6 +920,7 @@ Test instrument	Messgerät	Appareil de mesure	Instrumento de medida
 Test instruments (IEC 61557)	Messgeräte (IEC 61557)	Appareils de mesure (CEI 61557)	Instrumentos de medida (IEC 61557)
 Tested by	Geprüft von	Vérifié par	Verificado por
 Text	Text	Texte	Texto
+Text height in mm	Texthöhe in mm	Hauteur du texte en mm	Altura del texto en mm
 Text to find	Zu suchender Text	Texte à rechercher	Texto a buscar
 Texts	Texte	Textes	Textos
 The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	Die PE-Klemmen kontaktieren die Tragschiene: untereinander und mit denen der anderen solchen Leisten des Verteilers verbunden	Les bornes PE touchent le rail de montage : reliées entre elles et à celles des autres borniers de ce type du tableau	Los bornes PE tocan el carril de montaje: unidos entre sí y con los de las demás regletas así del cuadro
@@ -908,11 +949,13 @@ The required values are not reached	Die geforderten Werte werden nicht erreicht	
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
+The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
 Thermal	Thermik	Thermique	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
+This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Zeit	Temps	Tiempo
 Title block	Schriftfeld	Cartouche	Cajetín
@@ -944,6 +987,7 @@ Unknown face: {}	Unbekannte Fläche: {}	Face inconnue : {}	Cara desconocida: {}
 Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
+Unknown kind of library item: {}	Unbekannte Art von Bibliothekselement: {}	Type d'élément de bibliothèque inconnu : {}	Tipo de elemento de biblioteca desconocido: {}
 Unknown kind of library item: {} (kinds: {})	Unbekannte Art von Bibliothekselement: {} (Arten: {})	Type d’élément de bibliothèque inconnu : {} (types : {})	Tipo de elemento de biblioteca desconocido: {} (tipos: {})
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida
@@ -963,6 +1007,7 @@ Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido 
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Update	Aktualisieren	Mettre à jour	Actualizar
+Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso
 User	Benutzer	Utilisateur	Usuario
@@ -1058,6 +1103,7 @@ yes	ja	oui	sí
 {} mm	{} mm	{} mm	{} mm
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} parts	{} Artikel	{} articles	{} artículos
+{} projects	{} Projekte	{} projets	{} proyectos
 {} symbols	{} Symbole	{} symboles	{} símbolos
 {} users	{} Benutzer	{} utilisateurs	{} usuarios
 {} wires	{} Leitungen	{} fils	{} hilos

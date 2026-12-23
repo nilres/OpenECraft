@@ -66,6 +66,8 @@ fn a_project_round_trips_through_a_folder() {
     // (Without the points placed for wire numbers, which need a newer format.)
     let mut standards = edited.clone();
     standards.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    standards.devices.values_mut().for_each(|d| d.parts.clear());
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
     standards.format = standards.file_format();
@@ -907,6 +909,8 @@ fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too
     // Without the points placed for wire numbers, which need the newest format.
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     prj.format = prj.file_format();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let format = || ProjectFolder::open(&folder.manifest_path).unwrap().manifest.format;
@@ -2914,6 +2918,71 @@ fn an_archive_of_a_folder_with_revision_styles_needs_archive_version_12() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// `prj` with an import scheme and an export profile, the kinds folder layout 20 added.
+fn with_interchange(mut prj: Project) -> Project {
+    use crate::model::integration::{ColumnMap, ExportProfile, ImportScheme};
+    let was = prj.clone();
+    prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: ColumnMap { column: "Tag".into(), convert: "upper(trim(value))".into() }, ..ImportScheme::default() });
+    prj.integration.export_profiles.push(ExportProfile { name: "For ERP".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    prj.sync_library_ids(&was);
+    prj
+}
+
+/// The library files of the kinds folder layout 20 added.
+fn interchange_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.starts_with("library/general/import_scheme") || rel.starts_with("library/general/export_profile")).collect()
+}
+
+#[test]
+fn a_folder_of_layout_19_with_schemes_in_its_index_opens_and_its_next_save_moves_them() {
+    let prj = with_interchange(demo_project());
+    let dir = temp_dir("layout-19").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    assert_eq!(interchange_files(&disk(&dir)).len(), 4, "{:?}", interchange_files(&disk(&dir)));
+    // As layout 19 wrote it: the scheme and the profile in the integration of the index, no files, no IDs.
+    for rel in interchange_files(&disk(&dir)) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    let index_path = dir.join(INDEX_FILE);
+    let mut index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index_path).unwrap()).unwrap();
+    index["project"]["integration"] = serde_json::to_value(&prj.integration).unwrap();
+    for at in ["/project/library_ids", "/library_ids"] {
+        if let Some(ids) = index.pointer_mut(at).and_then(serde_json::Value::as_object_mut) {
+            ids.remove("import_scheme");
+            ids.remove("export_profile");
+        }
+    }
+    std::fs::write(&index_path, serde_json::to_vec_pretty(&index).unwrap()).unwrap();
+    std::fs::write(&manifest, r#"{"layout": 19}"#).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 19);
+    let read = folder.load().unwrap().project;
+    assert_eq!(read.integration, prj.integration);
+    folder.save(&read).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(interchange_files(&disk(&dir)).len(), 4, "{:?}", interchange_files(&disk(&dir)));
+    let index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index_path).unwrap()).unwrap();
+    assert!(index["project"]["integration"].get("import_schemes").is_none(), "{}", index["project"]["integration"]);
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.integration, prj.integration);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_import_schemes_needs_archive_version_15() {
+    // Builds of folder layout 19 read archives up to version 14, and would read this one without the schemes.
+    const { assert!(FOLDER_LAYOUT >= 20 && archive::ARCHIVE_VERSION >= 15) };
+    let base = temp_dir("layout-20-oecz");
+    let prj = with_interchange(demo_project());
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert!(names.iter().any(|n| n.starts_with("library/general/import_scheme/")), "{names:?}");
+    assert!(names.iter().any(|n| n.starts_with("library/general/export_profile/")), "{names:?}");
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();
@@ -3033,16 +3102,13 @@ fn snapshot_files(fs: &Fs, manifest: &Path) -> BTreeSet<PathBuf> {
     walk(&**fs, &manifest.parent().unwrap().join("revisions/files")).into_iter().collect()
 }
 
-/// The revisions and baselines of two projects are the same.
+/// The revisions of two projects, with their projects, are the same.
 fn same_revisions(a: &Project, b: &Project) {
     assert_eq!(a.revisions.len(), b.revisions.len());
     for (a, b) in a.revisions.iter().zip(&b.revisions) {
-        assert!(a.pages == b.pages && (&a.name, &a.state, &a.description) == (&b.name, &b.state, &b.description), "revision {}", a.name);
+        assert!(a.pages == b.pages && a.project == b.project && (&a.name, &a.state, &a.description) == (&b.name, &b.state, &b.description), "revision {}", a.name);
     }
-    assert_eq!(a.baselines.len(), b.baselines.len());
-    for (a, b) in a.baselines.iter().zip(&b.baselines) {
-        assert!(a.project == b.project && a.name == b.name, "baseline {}", a.name);
-    }
+    assert!(a.baselines.is_empty() && b.baselines.is_empty());
 }
 
 #[test]
@@ -3076,16 +3142,15 @@ fn a_snapshot_read_back_equals_the_project_at_release() {
     ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
     let dir = manifest.parent().unwrap();
     let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
-    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    assert!(records.contains("\"project_snapshot\"") && !records.contains("\"pages\""), "{records}");
     let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
     assert!(loaded.changed.is_empty(), "{:?}", loaded.changed);
     same_revisions(&loaded.project, &prj);
-    // The snapshot of the released revision, which is the one of its baseline, gives the files of
-    // the project at release.
-    let id = &loaded.project.revisions[0].snapshot;
+    // The snapshot of the released revision gives the files of the project at release.
+    let id = &loaded.project.revisions[0].project_snapshot;
     let files = snapshots::files(id, &|name| mem.read(&dir.join(name)).ok()).unwrap();
     let read = read_files(storage::INDEX, &files).unwrap();
-    assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.baselines[0].project.0).unwrap());
+    assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.revisions[0].project.0).unwrap());
 }
 
 #[test]
@@ -3095,11 +3160,17 @@ fn an_old_folder_converts_and_opens_with_the_same_revisions() {
     let dir = manifest.parent().unwrap();
     let prj = released_demo();
     ProjectFolder::create_at_in(&mem, &manifest, &prj).unwrap();
-    // The folder as layout 15 wrote it: the records hold the pages and the projects, no snapshots.
-    let split = storage::split(&prj).unwrap();
-    for (name, content) in split.iter().filter(|(name, _)| *name == "data/revisions.json" || name.starts_with("data/baselines/")) {
-        mem.write(&dir.join(name), content).unwrap();
-    }
+    // The folder as layout 15 wrote it: the records hold the pages and the projects, no
+    // snapshots; the project of the release in its baseline.
+    let mut old = prj.clone();
+    let whole = std::mem::take(&mut old.revisions[0].project);
+    let split = storage::split(&old).unwrap();
+    mem.write(&dir.join("data/revisions.json"), &split["data/revisions.json"]).unwrap();
+    let r = &prj.revisions[0];
+    let baseline = crate::model::compare::Baseline { name: format!("Revision {}", r.name), date: r.date.clone(), author: r.author.clone(), description: r.description.clone(), project: whole, ..Default::default() };
+    let path = dir.join(storage::list_path("data/baselines", &storage::file_stem(&baseline.name), true));
+    mem.create_dir_all(path.parent().unwrap()).unwrap();
+    mem.write(&path, &serde_json::to_vec(&baseline).unwrap()).unwrap();
     for path in walk(&*mem, &dir.join(snapshots::DIR)) {
         mem.remove_file(&path).unwrap();
     }
@@ -3115,7 +3186,9 @@ fn an_old_folder_converts_and_opens_with_the_same_revisions() {
     assert!(stale);
     store.commit(&store.changes(Some(&read), &next, stale).unwrap()).unwrap();
     let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
-    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    assert!(records.contains("\"project_snapshot\"") && !records.contains("\"pages\""), "{records}");
+    // The baseline of the release went into its revision (#1178).
+    assert!(walk(&*mem, &dir.join("data/baselines")).is_empty());
     assert_eq!(ProjectFolder::open_in(&mem, &manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
     let reopened = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project;
     same_revisions(&reopened, &prj);
@@ -3148,12 +3221,13 @@ fn the_file_check_knows_the_snapshots() {
 }
 
 #[test]
-fn every_example_opens_with_the_revisions_and_baselines_it_was_saved_with() {
+fn every_example_opens_with_the_revisions_it_was_saved_with() {
     for example in crate::sample::EXAMPLES {
         let mem: Fs = fsys::MemoryFs::shared();
         let manifest = PathBuf::from(format!("/mem/snapshots/examples/{}/Plant.oecproj", example.key));
         let mut prj = (example.build)();
         crate::revision::create(&mut prj, "Z", "2026-12-18", "ann", "Release", false);
+        crate::revision::add_checkpoint(&mut prj, "Checkpoint", "2026-12-19", "ann", "").unwrap();
         ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
         let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
         assert!(loaded.changed.is_empty(), "{}: {:?}", example.key, loaded.changed);
@@ -3170,13 +3244,13 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
     let dir = manifest.parent().unwrap();
     let prj = released_demo();
     ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
-    // The records of the revisions and of the baselines.
+    // The records of the revisions.
     let records = || -> Vec<Vec<u8>> {
         let data = walk(&*mem, &dir.join("data"));
         data.iter().filter(|p| p.ends_with("revisions.json") || p.to_string_lossy().contains("baselines")).map(|p| mem.read(p).unwrap()).collect()
     };
     let before = records();
-    assert!(before.len() >= 2);
+    assert_eq!(before.len(), 1);
     let kept: Vec<(PathBuf, Vec<u8>)> = walk(&*mem, &dir.join(snapshots::DIR)).into_iter().map(|p| (p.clone(), mem.read(&p).unwrap())).collect();
     for (path, _) in &kept {
         mem.remove_file(path).unwrap();
@@ -3192,4 +3266,44 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
         mem.write(path, content).unwrap();
     }
     same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
+}
+
+/// `prj` with a numbering scheme of the revision index, the kind folder layout 22 added, chosen by its ID.
+fn with_index_scheme(mut prj: Project) -> Project {
+    use crate::model::revision_index::{Element, IndexScheme};
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }], ..IndexScheme::default() });
+    prj.sync_library_ids(&was);
+    let id = prj.library_id("revision_index_scheme", "AKS");
+    prj.choose_revision_index_scheme(&id).unwrap();
+    prj
+}
+
+#[test]
+fn a_folder_of_layout_21_takes_a_numbering_scheme_of_the_revision_index_whose_choice_survives_a_rename() {
+    use crate::store::ProjectStore;
+    let prj = demo_project();
+    let dir = temp_dir("layout-21-index-scheme").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    std::fs::write(&manifest, r#"{"layout": 21}"#).unwrap();
+    let with_scheme = with_index_scheme(prj.clone());
+    ProjectFolder::open(&manifest).unwrap().save(&with_scheme).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files: Vec<String> = disk(&dir).keys().filter(|rel| rel.starts_with("library/general/revision_index_scheme")).cloned().collect();
+    assert_eq!(files.len(), 2, "{files:?}");
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == with_scheme);
+    let id = base.revision_marking.index_scheme.clone();
+    let mut renamed = base.clone();
+    renamed.revision_marking.index_schemes[0].name = "Letters".into();
+    renamed.sync_library_ids(&base);
+    let set = store.changes(Some(&base), &renamed, false).unwrap();
+    store.commit(&set).unwrap();
+    let read = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    assert!(read == renamed);
+    assert_eq!(read.library_id("revision_index_scheme", "Letters"), id);
+    assert_eq!(read.revision_index_scheme().unwrap().name, "Letters");
+    assert_eq!(crate::revision::next_name(&read), "A");
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

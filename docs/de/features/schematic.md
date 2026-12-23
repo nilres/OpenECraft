@@ -8,6 +8,24 @@ Seiten, Betriebsmittel und ihre Struktur, mitlaufende Querverweise, Bearbeitungs
 
 Allpolige Schaltplanseiten (A3, 10 Spalten / 6 Zeilen, Schriftfeld),
 Deckblatt und erzeugte Berichtsseiten. Seitennavigator mit Umsortieren.
+Ein frei gezeichneter Plotrahmen kann eigene Pfadbereiche festlegen (Spalten und Zeilen
+beliebiger Breite); seine Texte, die Querverweise und die Pfadnummern folgen ihnen.
+Im Reiter des Plotrahmens macht **Pfadbereiche** › **Einzeln festlegen** aus den
+gleichmäßigen Spalten und Zeilen Bereiche, deren Kanten und Größen sich ändern lassen
+und über der Vorschau gezeigt werden; **Gleichmäßig** kehrt zum Raster zurück.
+Die Prüfung *Pfadbereiche der Plotrahmen* (`plot_frame_areas`) warnt vor Bereichen, die
+sich überlappen, außerhalb des Rahmens liegen oder keine Breite oder Höhe haben.
+
+Das eingebaute Deckblatt (Titel, Beschreibung und ein Rahmen mit Firma, Ersteller, Datum,
+Revision und Seitenanzahl) wird wie jede Seite bearbeitet: *Layout des Deckblatts bearbeiten*
+im Reiter *Seitenvorlagen* des Bereichs *Formulare und Rahmen*, angezeigt, solange ein Deckblatt offen ist (Befehl
+`edit_cover_layout`), legt seine Texte und seinen Rahmen als Elemente zum Verschieben, Ändern
+oder Löschen auf die Seite und schaltet das eingebaute Layout für diese Seite aus
+(Seiteneigenschaft *Layout des Deckblatts*); die Texte behalten Sondertexte wie `{company}` als
+Werte und folgen so weiter dem Projekt. Die Kopierschaltfläche einer Zeile des Reiters
+*Seitenvorlagen* macht aus jeder Seitenvorlage, auch einer eingebauten, eine Vorlage des Projekts
+(Befehl `copy_page_template`); eine Kopie des Deckblatts erhält dieselben Elemente, so wird
+ein eigenes Deckblatt der Firma einmal gestaltet und von dort eingefügt.
 
 ## Betriebsmittelorientiertes Arbeiten
 
@@ -257,6 +275,8 @@ Schließer und ein Öffner über einer Linie (die Hauptkontakte links davon, wen
 gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsler in
 beiden. Befehle:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
+
+Neben dem Unterbrechungspunkt mit offenem Pfeil hat die Bibliothek einen kompakten (*Unterbrechungspunkt, kompakt*, `intr_compact`): ein kurzer Stiel mit einem kleinen gefüllten Pfeil und dem Namen neben der Spitze, für dichte Verteilerzeichnungen. Er verhält sich in allem wie der andere: Richtung, Ketten und Querverweise kommen aus seiner Funktion, nicht aus seiner Zeichnung, und das Ersetzen des einen durch den anderen behält sie.
 
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
@@ -605,6 +625,68 @@ Felder; ihr Kennzeichenblock enthält ihren Funktionstext und wird wie der der a
 Symbole platziert, gezogen und in *Eigenschaftsplatzierung* (*Darstellung* in den
 Eigenschaften) eingestellt.
 
+## Textmodus
+
+*Bearbeiten › Textmodus* (Umschalt + T) zeigt jeden Text der gewählten Symbole und
+Verbindungen in einem gestrichelten Rahmen: den Kennzeichenblock, die platzierten Eigenschaften, die Anschlussbezeichnungen,
+die Texte von Unterbrechungspunkten, den Kontaktspiegel, die Texte, die das Symbol selbst aus seinem Betriebsmittel schreibt (Nummer und Leistenkennzeichen einer Klemme, Bezeichnung; nur was geändert wird, bleibt benutzerdefiniert an diesem Symbol, der Rest folgt dem Symbol), die platzierten
+Verbindungsbeschriftungen (Nummer, Farbe, Querschnitt, Ader, Kabel) und die Adertexte. Ein
+Feld ohne Wert hat ebenfalls einen Rahmen und zeigt seinen Namen in Grau darüber; ein Klick hinein
+schreibt seinen Wert an Ort und Stelle, ein Doppelklick tut das bei jedem Feld mit einem
+eigenen Wert. Ein Klick gibt einem Feld einen Griff: beim Ziehen rastet die Grundlinie seiner ersten Zeile auf das Raster der Seite (Alt:
+frei; bei einem schrägen Text dreht sich das Raster mit, so dass Texte mit demselben Winkel fluchten), der Drehgriff dreht es (wie der Griff eines Symbols: in Schritten von 15°, mit Alt um 1°), die
+seitlichen Griffe machen seinen Kasten schmaler oder breiter, und der Text bricht am
+Kasten um. Die Leiste darunter stellt Texthöhe, fett und kursiv, Ausrichtung, Winkel,
+Ebene und Kastenbreite ein, soweit der Text sie hat, und *Zurücksetzen* bringt ihn an
+seinen automatischen Platz zurück. Strg + Klick auf ein weiteres Symbol oder eine weitere Verbindung zeigt auch deren Texte. Strg + Klick oder ein Rahmen gibt mehreren Feldern einen
+Griff, die dann zusammen verschoben und formatiert werden; die Pfeiltasten verschieben sie so,
+dass die Grundlinie der ersten Zeile auf der nächsten Rasterlinie liegt, Alt + Pfeil um 0,1 mm; Strg + A gibt allen gezeigten Texten mit einem Wert einen Griff, und wo man die Gruppe auch anfasst, rastet der erste Text des zuerst gewählten Objekts auf das Raster; *Auf Auswahl übertragen* in der Leiste gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte des zuerst gewählten Objekts; Tab und Umschalt + Tab geben den
+Griff dem nächsten und dem vorigen Text in Leserichtung. Während Texte gezogen werden, führt
+eine dünne Linie von jedem zu seinem Symbol oder seiner Verbindung: eine platzierte
+Verbindungsbeschriftung kommt an die Mitte der geraden Verbindung ihrer Verbindung, die dem
+Ablageort am nächsten liegt, auch an eine andere Verbindung derselben Verbindung. Ein Klick
+auf ein anderes Symbol oder eine andere Verbindung zeigt stattdessen deren Texte, ein Klick
+neben alle Objekte keine. Der Textmodus wird ein- und ausgeschaltet: er beginnt auch ohne
+Auswahl und bleibt an, bis Esc oder *Bearbeiten › Textmodus* ihn beendet (auch ein anderes
+Werkzeug beendet ihn). Die Plätze werden mit dem Projekt
+gespeichert, so dass jeder Druck und jeder Export sie zeigt.
+
+Mehrere Felder mit Griff haben einen gemeinsamen Rahmen. Sie werden zusammen verschoben, der
+gegriffene Text rastet dabei auf das Raster; der Drehgriff an diesem Rahmen dreht sie als Gruppe um
+dessen Mitte, der Winkel in der Leiste dreht jedes um seinen eigenen Platz. Sie werden zusammen auf dieselbe Kastenbreite gebracht und von der Leiste gleich
+eingestellt; ein Klick auf eines von ihnen behält die anderen und setzt die Griffe darauf.
+Der Kennzeichenblock hat eine eigene Texthöhe (die übrigen Zeilen im Verhältnis), fett und
+kursiv, Ausrichtung, Winkel und Kastenbreite, und jeder Export zeichnet ihn so.
+*Verwerfen* bringt die Texte mit Griff dahin zurück, wie sie zu Beginn des Textmodus waren
+(oder als ihr Symbol oder ihre Verbindung dazukam); *Zurücksetzen* bringt sie an ihren
+automatischen Platz mit den automatischen Einstellungen.
+
+Der Textmodus wirkt auch in der Frontansicht des Schaltschrankaufbaus (*Bearbeiten ›
+Textmodus*, Umschalt + T, oder *Textmodus* im Kontextmenü der Auswahl): er rahmt die
+Beschriftungen der gewählten Elemente, danach des angeklickten (das Kennzeichen eines Geräts, Querschnitt und
+Zuschnittlänge einer Schiene, eines Kanals oder einer Sammelschiene, die Artikelnummer
+eines Zubehörs), die ebenso im Raster des Aufbaus gezogen, gedreht, in der Größe geändert,
+mit Kastenbreite versehen, formatiert, verworfen und zurückgesetzt werden; die Seiten des
+Aufbaus zeichnen sie so.
+
+Die anderen gezeichneten Ansichten haben denselben Textmodus, über eine eigene Schaltfläche
+*Textmodus* oder Umschalt + T über der Zeichnung: der Symboleditor (Texte, Felder und
+Attributblöcke des Symbols: Ort, Höhe, Ausrichtung und Winkel), der Schriftfeldeditor (die
+Texte des Schriftfelds, feste und mit Platzhaltern: Ort, Höhe, fett, kursiv, Ausrichtung
+und Winkel) und das Anlagenlayout der Feldverdrahtung (die Namen der Konturen und
+Abschnitte und die Kennzeichen der Plätze: Ort, Höhe, fett, kursiv und Winkel, die Höhe in
+Metern der Anlage). Rahmen, Griffe, Drehschritte, die Leiste, Strg + Klick, Rahmen um
+mehrere, Tab, die Pfeiltasten und *Verwerfen* wirken wie oben; die Texte eines Symbols und
+eines Schriftfelds haben keinen automatischen Ort, ihre Leiste hat darum kein
+*Zurücksetzen*. Die Zeilen eines gedrehten Attributblocks folgen weiter quer zu seinem Text
+aufeinander.
+
+Im Grundriss eines Raums rahmt *Bearbeiten › Textmodus* (Umschalt + T) die Nummern und
+Längen der Wände und Innenwände, die Namen der darin stehenden Schaltschränke und die
+Kennzeichen der Teile auf seinem Boden: Ort, Höhe, fett, kursiv und Winkel, mit *Verwerfen*
+und *Zurücksetzen*. Ein Text mit gesetzter Höhe behält sie in mm des Raums; die anderen
+bleiben bei jedem Zoom gleich hoch auf dem Bildschirm.
+
 ## Suchen
 
 **Suchen** (*Start › Suchen…*, `Strg+F`): durchsucht das ganze Projekt (Seitennamen und
@@ -667,7 +749,7 @@ aus Vorlage* beginnt mit einer mitgelieferten Vorlage (leeres Projekt nach IEC 6
 Maschine mit Deckblatt, Inhaltsverzeichnis, strukturierten Schaltplanseiten und
 Berichtsseiten; Verteiler mit einpoliger Übersicht, Klima- und Kurzschlussberichten) oder
 mit einer beliebigen Projektdatei; *Als Projektvorlage speichern…* schreibt das aktuelle
-Projekt ohne Revisionen, Baselines, Kommentare, Verdrahtungsmarkierungen und akzeptierte
+Projekt ohne Revisionen, Zwischenstände, Kommentare, Verdrahtungsmarkierungen und akzeptierte
 Prüfmeldungen.
 Befehlszeile: `new_project --template Machine` (oder eine Datei); `new_project --example
 <name>` beginnt mit einem [Beispielprojekt](../../../README.md#example-projects).

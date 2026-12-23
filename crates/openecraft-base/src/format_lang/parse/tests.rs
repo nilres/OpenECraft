@@ -216,7 +216,7 @@ fn calls_of_if_nested_in_the_condition_parse_at_once() {
         deeper = format!("if({deeper}, b, c)");
     }
     assert!(bad(&deeper).message.contains("nested too deeply"));
-    assert!(start.elapsed().as_secs() < 2, "{:?}", start.elapsed());
+    assert!(start.elapsed() < crate::timing::limit(std::time::Duration::from_secs(2)), "{:?}", start.elapsed());
 }
 
 #[test]

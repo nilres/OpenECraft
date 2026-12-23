@@ -1,0 +1,55 @@
+{
+  "id": "10a9f66289f8fa6a33b230490cc6ddab",
+  "name": "DEH.941300",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.941300",
+  "item": {
+    "number": "DEH.941300",
+    "type_number": "DSH TNC 255",
+    "order_number": "941300",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Combined arrester DEHNshield DSH TNC 255, TN-C system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "255 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 1 + 2 + 3 (T1 + T2 + T3)\nLightning impulse current Iimp: 12.5 kA per pole\nCircuit: 3+0",
+    "certificates": "",
+    "datasheet": "",
+    "width": 54,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.36,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PEN",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PEN",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PEN",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -8,6 +8,24 @@ Páginas, dispositivos y su estructura, referencias cruzadas en vivo, herramient
 
 Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
+Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
+cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
+En la pestaña del marco, **Áreas de ruta** › **Definir uno por uno** convierte las
+columnas y filas uniformes en áreas cuyos bordes y tamaños se pueden cambiar y se
+muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
+La comprobación *Áreas de ruta de los marcos* (`plot_frame_areas`) avisa de áreas que
+se solapan, están fuera del borde o no tienen ancho ni alto.
+
+La portada integrada (título, descripción y un recuadro con empresa, autor, fecha, revisión y
+número de páginas) se edita como cualquier página: *Editar el diseño de la portada* en la
+pestaña *Plantillas de página* del panel *Formularios y marcos*, que se muestra mientras hay una portada abierta
+(comando `edit_cover_layout`), coloca sus textos y su recuadro en la página como elementos
+para mover, cambiar o eliminar y desactiva el diseño integrado para esa página (propiedad de
+página *Diseño de la portada*); los textos conservan textos especiales como `{company}` como
+valores, así que siguen al proyecto. El botón de copia de una fila de la pestaña *Plantillas de página*
+hace de cualquier plantilla de página, también una integrada, una plantilla del proyecto
+(comando `copy_page_template`); una copia de la portada recibe los mismos elementos, así la
+portada propia de una empresa se diseña una vez y se inserta desde allí.
 
 ## Ingeniería orientada a dispositivos
 
@@ -257,6 +275,8 @@ contacto NA y un contacto NC sobre una línea (los contactos principales a su iz
 los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un contacto
 conmutado en ambas. Comandos:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
+
+Además del punto de interrupción con flecha abierta, la biblioteca tiene uno compacto (*Punto de interrupción, compacto*, `intr_compact`): un vástago corto con una pequeña flecha rellena y su nombre junto a la punta, para esquemas de distribución densos. Se comporta en todo como el otro: la dirección, las cadenas y las referencias cruzadas vienen de su función, no de su dibujo, y sustituir uno por otro las conserva.
 
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
@@ -596,6 +616,68 @@ campos propios; su bloque de identificador contiene su texto de función y se co
 arrastra y se ajusta en *Colocación de propiedades* (*Presentación* en las propiedades)
 como el de los demás símbolos.
 
+## Modo de texto
+
+*Edición › Modo de texto* (Mayús + T) muestra cada texto de los símbolos y conexiones
+seleccionados en un marco discontinuo: el bloque de identificación, las propiedades colocadas, las designaciones de
+los puntos de conexión, los textos de los puntos de interrupción, la imagen de contactos, los textos que el propio símbolo escribe de su aparato (número e identificador de regleta de un borne, designación; solo lo que se cambia queda definido por el usuario en este símbolo, el resto sigue al símbolo),
+las etiquetas colocadas de las conexiones (número, color, sección, núcleo, cable) y los
+textos de los núcleos. Un campo sin valor también tiene marco y muestra su nombre en gris encima;
+un clic en él escribe su valor en el sitio, un doble clic lo hace en cualquier campo con un
+valor propio. Un clic da a un campo un asa: al arrastrarlo, la línea base de su primera línea cae en la rejilla de la página (Alt: libremente; con un texto inclinado la rejilla gira con él, de modo que los textos con el mismo ángulo quedan alineados),
+gírelo con su asa de giro (como el asa de un símbolo: pasos de 15°, 1° con Alt pulsada), estreche o ensanche su
+cuadro con las asas laterales, y el texto se ajusta al cuadro. La barra inferior fija la
+altura del texto, negrita y cursiva, la alineación, el ángulo, la capa y el ancho del
+cuadro, en la medida en que el texto los tenga, y *Restablecer* lo devuelve a su posición
+automática. Ctrl + clic en otro símbolo o conexión muestra también sus textos. Ctrl + clic o un marco da un asa a varios campos, que se mueven y se formatean
+juntos; las flechas los mueven para que la línea base de la primera línea caiga en la
+siguiente línea de la rejilla, Alt + flecha en 0,1 mm; Ctrl + A da un asa a todos los textos mostrados que tienen un valor y, se agarre donde se agarre el grupo, el primer texto del objeto seleccionado primero es el que cae en la rejilla; *Aplicar a la selección* en la barra da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos del objeto seleccionado primero; Tab y Mayús + Tab pasan el asa al texto siguiente y al anterior en orden de
+lectura. Mientras se arrastran textos, una línea fina lleva de cada uno a su símbolo o
+conexión: una etiqueta colocada de una conexión va al centro de la conexión recta de su
+conexión más cercana al punto donde se suelta, también a otra conexión de la misma conexión.
+Un clic en otro símbolo u otra conexión muestra sus textos en su lugar, un clic junto a
+todos los objetos ninguno. El modo de texto se activa y se desactiva: empieza también sin
+selección y sigue activo hasta que Esc o *Edición › Modo de texto* lo termina (otra
+herramienta también lo termina). Las posiciones se guardan con
+el proyecto, así que toda impresión y toda exportación las muestran.
+
+Varios campos con asa tienen un marco común. Se mueven juntos y el texto agarrado cae en la
+rejilla; el asa de giro de ese marco los gira como grupo alrededor de su centro, mientras que el
+ángulo de la barra gira cada uno sobre su propio sitio;
+reciben el mismo ancho de cuadro y el mismo ajuste de la barra juntos; un clic en uno de
+ellos conserva los demás y le pone las asas. El bloque de identificación tiene su propia
+altura de texto (las demás líneas en proporción), negrita y cursiva, alineación, ángulo y
+ancho de cuadro, y cada exportación lo dibuja así. *Descartar* devuelve los textos con asa
+a como estaban al empezar el modo de texto (o cuando su símbolo o conexión se unió a él);
+*Restablecer* los lleva a su posición y ajustes automáticos.
+
+El modo de texto funciona también en la vista frontal de la disposición del armario
+(*Edición › Modo de texto*, Mayús + T, o *Modo de texto* en el menú contextual de la
+selección): enmarca los rótulos de los elementos seleccionados, luego del elemento
+pulsado (la identificación de un
+aparato, la sección y la longitud de corte de un carril, canal o barra, el número de
+artículo de un accesorio), que se arrastran en la rejilla de la disposición, se giran, se
+dimensionan, reciben un ancho de cuadro, se formatean, se descartan y se restablecen del
+mismo modo; las páginas de la disposición los dibujan así.
+
+Las demás vistas dibujadas tienen el mismo modo de texto, con un botón *Modo de texto*
+propio o Mayús + T sobre el dibujo: el editor de símbolos (los textos, campos y bloques de
+atributos del símbolo: lugar, altura, alineación y ángulo), el editor de cajetines (los
+textos del cajetín, fijos y con marcadores: lugar, altura, negrita, cursiva, alineación y
+ángulo) y el plano de la instalación del cableado de campo (los nombres de los contornos y
+tramos y las identificaciones de las posiciones: lugar, altura, negrita, cursiva y ángulo,
+la altura en metros de la instalación). Marcos, asas, pasos de giro, la barra, Ctrl + clic,
+el marco alrededor de varios, Tab, las flechas y *Descartar* actúan como arriba; los textos
+de un símbolo y de un cajetín no tienen lugar automático, por eso su barra no tiene
+*Restablecer*. Las filas de un bloque de atributos girado siguen sucediéndose a través de su
+texto.
+
+En la planta de un local, *Edición › Modo de texto* (Mayús + T) enmarca los números y
+longitudes de las paredes y tabiques, los nombres de los armarios que hay en él y las
+identificaciones de las piezas sobre su suelo: lugar, altura, negrita, cursiva y ángulo, con
+*Descartar* y *Restablecer*. Un texto con altura fijada la conserva en mm del local; los
+demás quedan igual de altos en pantalla con cualquier zoom.
+
 ## Buscar
 
 **Buscar** (*Inicio › Buscar…*, `Ctrl+F`): busca en todo el proyecto (nombres y
@@ -658,7 +740,7 @@ los encabezados de informe en inglés).
 esquema estructuradas y páginas de informe; cuadro de distribución con vista general
 unifilar e informes de climatización y de cortocircuito) o de cualquier archivo de
 proyecto; *Guardar como plantilla de proyecto…* escribe el proyecto actual sin
-revisiones, líneas base, comentarios, marcas de cableado ni mensajes de comprobación
+revisiones, puntos de control, comentarios, marcas de cableado ni mensajes de comprobación
 aceptados. Línea de comandos: `new_project --template Machine` (o un archivo);
 `new_project --example <name>` parte de un
 [proyecto de ejemplo](../../../README.md#example-projects).

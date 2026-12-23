@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Cameră electrică
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	O jaluzea este coborâtă cu 0 până la 1 din fereastra sa
+A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
@@ -37,9 +38,12 @@ A let line is a variable, not an element	O linie let este o variabilă, nu un el
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A level, a sort and an input of a view need a format	Un nivel, o sortare și o intrare ale unei vizualizări au nevoie de un format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	O limită a indicelui de orbire se află între 10 și 40; 0 preia pe cea a utilizării
+A list of devices outside the pages shows a tag other than the name of its device	O listă de dispozitive din afara paginilor afișează un identificator diferit de numele dispozitivului său
 A luminaire turns in steps of 90°	Un corp de iluminat se rotește în pași de 90°
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
+A page named {} already exists	Există deja o pagină cu numele {}
+A page needs a name	O pagină are nevoie de un nume
 A pair the current passes through joins connection point {} to itself	O pereche prin care trece curentul leagă punctul de conexiune {} de el însuși
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Un ajutor de planificare, nu o verificare conform unui standard: iluminarea menținută a încăperii, din distribuțiile luminoase ale corpurilor sale de iluminat și din lumina reflectată de suprafețele și de mobilierul ei, fără lumină naturală
@@ -71,7 +75,7 @@ A value expected instead of {}	Se așteaptă o valoare în loc de {}
 A variable needs a name	O variabilă are nevoie de un nume
 A view cannot list this kind of object yet	O vizualizare nu poate lista încă acest tip de obiect
 A whole number expected instead of {}	Se așteaptă un număr întreg în loc de {}
-A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Un conductor, un simbol de cablu, o definiție de conexiune sau o definiție de cablu afișează un identificator diferit de numele cablului său
+A wire, cable symbol, connection definition, cable definition, bus connection or field cable shows a tag other than the name of its cable	Un conductor, un simbol de cablu, o definiție de conexiune, o definiție de cablu, o conexiune de magistrală sau un cablu de câmp afișează un identificator diferit de numele cablului său
 A0 landscape	A0 vedere
 A1 landscape	A1 vedere
 A2 landscape	A2 vedere
@@ -101,10 +105,6 @@ Alarm limit H	Limită de alarmă H
 Alarm limit HH	Limită de alarmă HH
 Alarm limit L	Limită de alarmă L
 Alarm limit LL	Limită de alarmă LL
-Align bottom	Aliniere jos
-Align left	Aliniere la stânga
-Align right	Aliniere la dreapta
-Align top	Aliniere sus
 All aspects (with product)	Toate aspectele (cu produs)
 All devices of page {} are in the schematic already	Toate dispozitivele paginii {} sunt deja în schemă
 All symbols of the library instead of those the project uses	Toate simbolurile bibliotecii în locul celor folosite de proiect
@@ -134,6 +134,7 @@ Approvals	Omologări
 Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
+Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
 Asset number	Număr de inventar
 Assumed	Presupus
 Author of the last revision	Autorul ultimei revizii
@@ -273,8 +274,6 @@ Capacitor, polarized	Condensator, polarizat
 Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
-Centre horizontally	Centrare pe orizontală
-Centre vertically	Centrare pe verticală
 Centrifugal pump	Pompă centrifugă
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Modificat în dosarul proiectului de alt program și, de asemenea, în proiectul deschis: {}{}. Salvați proiectul sub alt nume sau deschideți-l din nou și repetați modificările
 Changed since mounted	Modificat de la montare
@@ -508,6 +507,7 @@ Description of the page's location (structure management)	Descrierea locului de 
 Designer	Proiectant
 Desk	Birou
 Device connection box	Doză de conectare a aparatului
+Device connection box three-phase	Doză de conectare a aparatului trifazată
 Device connection diagram	Schemă de conectare a dispozitivelor
 Device data of {} without symbol or panel item	Date de dispozitiv pentru {} fără simbol sau element de tablou
 Device description file	Fișier de descriere a dispozitivului
@@ -520,6 +520,7 @@ Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu poate conține spații sau separatorii ; | , :
+Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
@@ -607,7 +608,9 @@ Earth electrode	Electrod de pământare
 Earth rod	Electrod vertical de pământ
 East-west on a flat roof	Est-vest pe acoperiș plat
 Edit pages	Editare pagini
+Edit parts	Editare articole
 Edit project data	Editare date proiect
+Edit the library	Editare bibliotecă
 Efficiency	Randament
 Efficiency class	Clasă de eficiență
 Electrical data	Date electrice
@@ -775,6 +778,8 @@ Full page name (=A1+CAB1&EFS/3)	Nume complet al paginii (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Porțiunea cea mai plină (mm)
 Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
+Function definition {} has the item number {} of the built-in definition {}	Definiția de funcție {} are numărul de element {} al definiției livrate {}
+Function definitions {} and {} have the same item number {}	Definițiile de funcție {} și {} au același număr de element {}
 Function of the page	Funcția paginii
 Function text shown	Text de funcție afișat
 Function, installation site and location	Funcție, amplasament și loc de montare
@@ -1002,12 +1007,20 @@ Isolating and switching devices in the right places	Dispozitive de separare și 
 It holds data of a newer version of OpenECraft: open the project again	Conține date ale unei versiuni mai noi de OpenECraft: deschideți din nou proiectul
 Item	Element
 Item ID	ID articol
+Item number {} has {} segments, the numbering scheme of its kind has {}	Numărul de element {} are {} segmente, schema de numerotare a tipului său are {}
+Item number {} of function definition {} does not fit the numbering scheme of function definitions	Numărul de element {} al definiției de funcție {} nu se potrivește schemei de numerotare a definițiilor de funcție
+Item number {} of function definition {} names {} connection points, the definition has {}	Numărul de element {} al definiției de funcție {} indică {} puncte de conexiune, definiția are {}
+Item number {} of symbol {} does not fit the numbering scheme of symbols	Numărul de element {} al simbolului {} nu se potrivește schemei de numerotare a simbolurilor
+Item number {} of symbol {} names {} connection points, the symbol has {}	Numărul de element {} al simbolului {} indică {} puncte de conexiune, simbolul are {}
+Item numbers of the project's symbols and function definitions	Numerele de element ale simbolurilor și definițiilor de funcție ale proiectului
 Items	Elemente
 Items from standards further down the list	Elemente din standarde mai jos în listă
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
+Junction box with terminals	Doză de derivație cu cleme
+Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Keep a backup of a project file when it is saved	Păstrează o copie de rezervă a fișierului de proiect la salvare
 Keep free	Păstrare liber
 Kelvin	Kelvin
@@ -1072,6 +1085,7 @@ Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
 Lines of the type {} are drawn dashed.	Liniile de tipul {} sunt desenate întrerupt.
 List of values	Listă de valori
+Lists of devices outside the pages bound to the device of their tag	Liste de dispozitive din afara paginilor legate de dispozitivul identificatorului lor
 Literal braces	Acolade literale
 Litre per minute	Litru pe minut
 Litre per second	Litru pe secundă
@@ -1126,6 +1140,8 @@ Mains frequency	Frecvența rețelei
 Mains voltage	Tensiunea rețelei
 Maintenance	Întreținere
 Maintenance interval	Interval de întreținere
+Make the drawing on page {} a further placement of the function on page {}	Fă din desenul de pe pagina {} o plasare suplimentară a funcției de pe pagina {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Fă din desenul de pe pagina {} o referință încrucișată de pereche a funcției de pe pagina {}
 Maker's enclosure models	Modelele de carcase ale producătorului
 Manage project access	Gestionare acces la proiect
 Manifold	Bloc distribuitor
@@ -1277,6 +1293,7 @@ Names section {}, which the files do not have	Numește secțiunea {}, pe care fi
 Names snapshot {}, which the files do not have	Numește instantaneul {}, pe care fișierele nu îl au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
+Needs the right {}	Necesită dreptul {}
 Net {}	Rețeaua {}
 Nets	Rețele
 Network (m)	Rețea (m)
@@ -1288,8 +1305,6 @@ Nibbling	Nibelare
 No blind is \"{}\": {}	Nicio jaluzea nu este \"{}\": {}
 No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
 No connection between {} and {}	Nicio conexiune între {} și {}
-No connection {}	Nicio conexiune {}
-No core {} on cable {}	Niciun fir {} pe cablul {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
 No document embedded - choose a file in the page properties	Niciun document încorporat - alegeți un fișier în proprietățile paginii
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nu există loc liber pentru o presetupă pe fețele prin care poate ieși cablul: faceți loc sau adăugați o flanșă de intrare a cablurilor
@@ -1308,6 +1323,7 @@ No plugs	Niciun conector
 No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No report block at or below {}	Niciun bloc de raport pe sau sub {}
 No revision style with the ID {}	Niciun stil de revizie cu ID-ul {}
+No revision style {}	Niciun stil de revizie {}
 No room has luminaires or asks for light	Nicio încăpere nu are corpuri de iluminat sau nu cere lumină
 No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
@@ -1394,6 +1410,7 @@ Only {}	Doar {}
 Open	Deschis
 Open area	Zonă anti-panică
 Open connection point {} ({})	Punct de conexiune deschis {} ({})
+Open connection points of terminals on a jumper	Puncte de conexiune deschise ale clemelor pe o punte
 OpenDocument file	Fișier OpenDocument
 Operating hours	Ore de funcționare
 Operating range of the coil	Domeniul de funcționare al bobinei
@@ -1531,6 +1548,7 @@ Part differs	Articol diferit
 Part note	Notă articol
 Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
+Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
 Partition {}	Perete despărțitor {}
@@ -1805,10 +1823,12 @@ Response time	Timp de răspuns
 Results	Rezultate
 Return / exhaust line	Conductă de retur / evacuare
 Revision overview (changes)	Prezentare revizii (modificări)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Stilul de revizie cu care sunt marcate modificările în acest export, după nume; gol: stilul integrat (implicit: alegerea proiectului)
 Revision table: author of the last revision (2: the one before …)	Tabel de revizii: autorul ultimei revizii (2: a celei dinainte …)
 Revision table: date of the last revision (2: the one before …)	Tabel de revizii: data ultimei revizii (2: a celei dinainte …)
 Revision table: description of the last revision (2: the one before …)	Tabel de revizii: descrierea ultimei revizii (2: a celei dinainte …)
 Revision table: index of the last revision (2: the one before …)	Tabel de revizii: indicele ultimei revizii (2: a celei dinainte …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revizia de la care sunt marcate modificările în acest export, după nume; gol: ultima eliberată (implicit: alegerea proiectului)
 Right door leaf	Canatul drept al ușii
 Right door leaf (front view)	Canatul drept al ușii (vedere frontală)
 Right side panel	Perete lateral dreapta
@@ -2069,6 +2089,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identificatorul de structură {} conține semnul {} al unui aspect de pagină: denumirile de pagină care îl conțin sunt ambigue
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identificatorul de structură {} nu trebuie să conțină caracterul rezervat {}
 Structure identifiers	Identificatori de structură
 Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
@@ -2123,6 +2144,7 @@ Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
 Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboluri ca linii și texte separate în loc de blocuri cu identificatorii echipamentelor și punctele de conexiune ca atribute
+Symbols {} and {} have the same item number {}	Simbolurile {} și {} au același număr de element {}
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
 Tabloid landscape	Tabloid vedere
@@ -2230,6 +2252,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
+The library files could not be applied: {}	Fișierele bibliotecii nu au putut fi aplicate: {}
 The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
 The light transmittance of a glass is above 0 and at most 1	Factorul de transmisie luminoasă al unei sticle este peste 0 și cel mult 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Iluminatul unui etaj de birouri: un birou open-space, un coridor și o sală de ședințe cu utilizările lor, panouri LED cu o distribuție luminoasă proprie și downlight-uri drept câmpurile pe care zona Iluminat le dispune pentru iluminarea cerută de fiecare utilizare; harta de lux a nivelului, raportul încăperilor cu ce cer și ce ating, corpurile de iluminat pe planul de instalare.
@@ -2529,7 +2552,7 @@ Wire number {} is used for {} different potentials	Numărul de conductor {} este
 Wire refers to unknown connection class {}	Conexiunea se referă la clasa de conexiune necunoscută {}
 Wire {} – {} changed after it was wired	Conductorul {} – {} a fost modificat după cablare
 Wires at connection points	Conductoare la punctele de conexiune
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune și definiții de cablu legate de cablul identificatorului lor
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune, definiții de cablu, conexiuni de magistrală și cabluri de câmp legate de cablul identificatorului lor
 Wires, cables and tubes	Conductoare, cabluri și tuburi
 Wiring machine	Automat de prelucrare a conductoarelor
 Wiring machine job list (CSV)	Listă de lucrări pentru automatul de prelucrare a conductoarelor (CSV)
@@ -2698,6 +2721,7 @@ yellow	galben
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}
+{} has no part {}	{} nu are articolul {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri, faceți commit și îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase); configurați driverul de îmbinare; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
@@ -2726,6 +2750,7 @@ yellow	galben
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
+{} is no valid library item of the kind {}: it was not applied	{} nu este un element de bibliotecă valid de tipul {}: nu a fost aplicat
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
 {} is not a column of the report	{} nu este o coloană a raportului
@@ -2742,6 +2767,7 @@ yellow	galben
 {} is not on the same level as {}	{} nu este pe același nivel cu {}
 {} is not placed in the plant layout	{} nu este plasat în planul de amplasare a instalației
 {} is on page {}, which is released: renaming it would change the page	{} se află pe pagina {}, care este aprobată: redenumirea ar modifica pagina
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} este fixat la revizia proiectului: anulați mai întâi fixarea (pin_library_revision cu unpin)
 {} is placed at the missing node {}	{} este plasat la nodul lipsă {}
 {} is planned twice ({} and {})	{} este planificat de două ori ({} și {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} este selectiv față de {} doar până la {} A (curent de scurtcircuit {} A)
@@ -2785,6 +2811,7 @@ yellow	galben
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate
+{} was not applied: {}	{} nu a fost aplicat: {}
 {} wiring marks belong to wires that no longer exist	{} marcaje de cablare aparțin unor conductoare care nu mai există
 {} without device tag on page {}	{} fără identificator de dispozitiv pe pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nu poate fi pozat prin punctul său de trecere {}: nicio cale care păstrează jumătate din grosime liberă de tot și se curbează cu raza de {} mm. Este pozat fără punctele de trecere; mutați punctul de trecere.
@@ -2820,6 +2847,7 @@ yellow	galben
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: elementul de acționare {} este la {} mm deasupra podelei, recomandat {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: tija de captare {} stă în afara acoperișurilor
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
+{}: block {} has no terminal on level {}	{}: blocul {} nu are bornă pe nivelul {}
 {}: block {} has two terminals on level {}	{}: blocul {} are două borne pe nivelul {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacitatea de rupere {} kA este sub curentul de scurtcircuit {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalul de cablu la {} mm este umplut {} % (limită {} %)
@@ -2829,6 +2857,8 @@ yellow	galben
 {}: category {} needs a DCavg of at least 60 %	{}: categoria {} necesită un DCavg de cel puțin 60 %
 {}: category {} needs measures against common cause failure	{}: categoria {} necesită măsuri împotriva defectelor de cauză comună
 {}: compression method not supported	{}: metoda de comprimare nu este acceptată
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punctele de conexiune {} ale simbolului sunt cablate; doar un desen fără fire poate fi o referință încrucișată de pereche
+{}: connection points {} used by {} functions (pages {})	{}: punctele de conexiune {} folosite de {} funcții (paginile {})
 {}: core {} is not a core of the cable ({})	{}: firul {} nu este un fir al cablului ({})
 {}: core {} of flat cable {} lands on pin {}	{}: conductorul {} al cablului plat {} ajunge pe pinul {}
 {}: core {} used for {} connections	{}: firul {} este folosit pentru {} conexiuni
@@ -2857,7 +2887,6 @@ yellow	galben
 {}: jumper {} crosses an end plate or end bracket	{}: puntea {} traversează o placă de capăt sau un opritor de capăt
 {}: jumper {} includes a PE terminal	{}: puntea {} include o bornă PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: puntea {} necesită {} poli, cel mai lung articol de punte are {}
-{}: jumper {} on terminal {}, which is not placed	{}: puntea {} la borna {}, care nu este plasată
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: lasă să treacă {} A²s, cablul {} suportă {} A²s
 {}: linked electrical device {} is not in the schematic	{}: dispozitivul electric legat {} nu este în schemă
 {}: linked fluid device is not in the schematic	{}: dispozitivul de fluid legat nu este în schemă
@@ -2914,12 +2943,14 @@ yellow	galben
 {}: symbol {} draws no main function; exchange the symbol first	{}: simbolul {} nu desenează o funcție principală; înlocuiți mai întâi simbolul
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: numărul de puncte de conexiune al simbolului {} este {}, al simbolului desenat este {}
 {}: symbol {} is no function of this device	{}: simbolul {} nu este o funcție a acestui dispozitiv
+{}: terminal {} does not stand next to its block {}	{}: borna {} nu stă lângă blocul său {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: borna {} are nivelul de la șir; schimbați-l acolo (set_terminal fără id) sau setați-l întâi la 1
 {}: terminal {} has its levels on its symbols; change them there	{}: borna {} are nivelurile pe simbolurile ei; schimbați-le acolo
 {}: terminal {} has levels both from the strip and on its symbols	{}: borna {} are niveluri atât de la șir, cât și pe simbolurile ei
 {}: terminal {} is on level {}, but no terminal block is before it	{}: borna {} se află pe nivelul {}, dar înaintea ei nu există niciun bloc de borne
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: borna {} stă pe blocul unei borne care nu este pe șir
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: modelul 3D al {} are {} mm, carcasa {} mm: nu este folosit, vederea 3D arată pereți simpli

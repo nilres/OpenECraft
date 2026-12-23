@@ -338,8 +338,16 @@ impl Agent {
                 self.results.push(Block::ToolResult { id: call.id, content, is_error: true });
                 return false;
             }
-            Allow::Chat => self.allowed.extend(call.needs.iter().cloned()),
-            Allow::Always => approvals.always.extend(call.needs.iter().cloned()),
+            Allow::Chat => {
+                if call.tool != openecraft_api::output::RUN_CODE.name {
+                    self.allowed.extend(call.needs.iter().cloned());
+                }
+            }
+            Allow::Always => {
+                if call.tool != openecraft_api::output::RUN_CODE.name {
+                    approvals.always.extend(call.needs.iter().cloned());
+                }
+            }
             Allow::Once => {}
         }
         self.run(host, offer, call);

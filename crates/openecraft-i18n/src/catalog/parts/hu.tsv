@@ -96,7 +96,6 @@ Compressed air filters	Sűrítettlevegő-szűrők
 Compressors	Kompresszorok
 Condensate drain	Kondenzlevezető
 Connect to a parts server	Csatlakozás alkatrészszerverhez
-Connection points: {}	Csatlakozási pontok: {}
 Connection splicer / line connector	Vezetékelosztó / -összekötő
 Contact block	Érintkezőelem
 Contact insert	Érintkezőbetét
@@ -159,6 +158,7 @@ Duration	Időtartam
 EDZ archive (7-Zip)	EDZ-archívum (7-Zip)
 EDZ archive (ZIP)	EDZ-archívum (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN Data Portal archives of up to {} GB each. They are imported one after the other in the background; parts that the server has are merged.	EPLAN Data Portal archívumok, egyenként legfeljebb {} GB. A háttérben egymás után importálódnak; a szerveren már meglévő alkatrészek összevonódnak.
 EPLAN data (EDZ)	EPLAN-adatok (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makró: {} ábrázolás, ebből {} a kapcsolási rajzhoz
 EPLAN parts XML	EPLAN alkatrész-XML
@@ -167,7 +167,6 @@ Edit catalogs	Katalógusok szerkesztése
 Edit directory {}	{} címtár szerkesztése
 Edit group {}	{} csoport szerkesztése
 Edit part {}	{} alkatrész szerkesztése
-Edit parts	Alkatrészek szerkesztése
 Edit user {}	{} felhasználó szerkesztése
 Electrical engineering - special items	Villamosmérnöki terület – különleges elemek
 Electrically-operated mechanical devices	Villamos működtetésű mechanikus készülékek
@@ -202,7 +201,6 @@ Field distribution device	Terepi elosztó
 Files and history ({} files)	Fájlok és előzmények ({} fájl)
 Files larger than {} MB are not stored: {}	A(z) {} MB-nál nagyobb fájlok nem kerülnek mentésre: {}
 Filter fan	Szűrős ventilátor
-Filter projects…	Projektek szűrése…
 Filter sessions…	Munkamenetek szűrése…
 Filters	Szűrők
 Fixed displacement pumps	Állandó lökettérfogatú szivattyúk
@@ -246,6 +244,7 @@ Images (PNG, JPEG, GIF, WebP, SVG)	Képek (PNG, JPEG, GIF, WebP, SVG)
 Import / export	Importálás / exportálás
 Import parts	Alkatrészek importálása
 Imported {} parts (revision {})	{} alkatrész importálva ({}. revízió)
+Importing	Importálás
 In use by	Használja
 In use by {}	Használja: {}
 Inductors	Induktivitások
@@ -315,8 +314,8 @@ No grants: the roles of the users apply	Nincsenek hozzárendelések: a felhaszn�
 No grants: users have the rights of their role	Nincsenek hozzárendelések: a felhasználók a szerepkörük jogaival rendelkeznek
 No groups	Nincsenek csoportok
 No open sessions	Nincsenek nyitott munkamenetek
-No projects found	Nem található projekt
 No settings file for the level {}	Nincs beállításfájl a(z) {} szinthez
+No uploads yet	Még nincs feltöltés
 No users	Nincsenek felhasználók
 Nobody works on a project	Senki sem dolgozik projekten
 Non-return valves	Visszacsapó szelepek
@@ -435,6 +434,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Jelszó ismét
 Replace the roles and grants with those of the file?	Lecseréli a szerepköröket és a hozzárendeléseket a fájlban lévőkre?
 Replaced by {}	Helyettesítője: {}
+Required accessories: {}	Kötelező tartozékok: {}
 Resistors	Ellenállások
 Restore from a file	Visszaállítás fájlból
 Return flushing filters, all-autom.	Visszaöblítő szűrők, teljesen automatikus
@@ -527,6 +527,7 @@ Switch NO	Kapcsoló, záróérintkező
 Switching jumper	Kapcsolóhíd
 Switching lock	Kapcsolási retesz
 Swivel drives	Lengőhajtások
+Symbols the macros only name are taken from the EPLAN master data of the server.	A makrók által csak megnevezett szimbólumokat a szerver EPLAN-törzsadataiból veszi.
 System monitoring	Rendszerfelügyelet
 Temperature sensors	Hőmérséklet-érzékelők
 Terminal label	Sorkapocs-jelölőcímke
@@ -581,10 +582,12 @@ The sign-in server of Cloudflare Access names an address that is not https: {}	A
 The sign-in with Cloudflare Access cannot be saved for this server	A Cloudflare Access-bejelentkezés nem menthető ehhez a kiszolgálóhoz
 The test failed	A teszt nem sikerült
 The test succeeded	A teszt sikerült
+The upload broke off	A feltöltés megszakadt
 The upload is finished	A feltöltés befejeződött
 The users with their role, manufacturer, groups and last sign-in, without passwords.	A felhasználók a szerepkörükkel, gyártójukkal, csoportjaikkal és utolsó bejelentkezésükkel, jelszavak nélkül.
 Thermometers	Hőmérők
 Thermostat valves	Termosztátszelepek
+This server imports no uploaded files: put openecraft-cli beside it or start it with --importer.	Ez a szerver nem importál feltöltött fájlokat: tegye mellé az openecraft-cli programot, vagy indítsa a --importer kapcsolóval.
 This user name cannot be used	Ez a felhasználónév nem használható
 This user name is taken	Ez a felhasználónév foglalt
 Three-phase motor	Háromfázisú motor
@@ -608,8 +611,13 @@ Under the part (base)	A cikk alatt (alap)
 Unknown conflict rule: {} (refuse or rename)	Ismeretlen ütközési szabály: {} (refuse vagy rename)
 Unknown format	Ismeretlen formátum
 Unknown workspace template: {} ({})	Ismeretlen munkaterület-sablon: {} ({})
+Upload EDZ files	EDZ-fájlok feltöltése
+Uploaded: the import runs on the server	Feltöltve: az import a szerveren fut
+Uploading	Feltöltés alatt
 Uploading {} to Vault ({} %)…	{} feltöltése a Vaultba ({} %)…
 Uploading {} to Vault…	{} feltöltése a Vaultba…
+Uploading {}: {} of {}	{} feltöltése: {} / {}
+Uploads	Feltöltések
 User account	Felhasználói fiók
 User bind	Felhasználói kötés
 User deleted	Felhasználó törölve
@@ -632,6 +640,7 @@ Ventilator	Ventilátor
 Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	A megtekintők csak olvasásra nyitják meg a projekteket, a véleményezők véleményezéseket is mentenek, a szerkesztők módosítják és létrehozzák a projekteket, a projektvezetők törölhetik is őket és jogokat adnak rájuk, a rendszergazdák kezelik a szervert.
 Voltage source	Feszültségforrás
 Voltage source and generator	Feszültségforrás és generátor
+Waiting	Várakozik
 Waiting accounts cannot sign in; approve or reject them in Users.	A várakozó fiókok nem tudnak bejelentkezni; a Felhasználók részben hagyhatja jóvá vagy utasíthatja el őket.
 Washer	Alátét
 Water traps	Vízleválasztók
@@ -670,10 +679,15 @@ unexpected answer: {}	váratlan válasz: {}
 you	Ön
 {} ({}, {})	{} ({}, {})
 {} connections of the EPLAN macro are missing in its symbols	Az EPLAN-makró {} csatlakozása hiányzik a szimbólumaiból
+{} files skipped	{} fájl kihagyva
 {} has no checksum in SHA256SUMS	A(z) {} fájlnak nincs ellenőrzőösszege az SHA256SUMS fájlban
+{} imported, {} merged	{} importálva, {} összevonva
+{} is larger than {} GB	{} nagyobb, mint {} GB
+{} of {} parts files	{} / {} alkatrészfájl
 {} parts in {} catalogs, revision {}	{} alkatrész {} katalógusban, {}. revízió
 {} parts, {} catalogs, {}	{} alkatrész, {} katalógus, {}
-{} projects	{} projekt
+{} steps failed: {}	{} lépés sikertelen: {}
+{} symbols missing in the master data	{} szimbólum hiányzik a törzsadatokból
 {} – save to upload it	{} – a feltöltéshez mentse
 {}: a logo has at most 512 kB	{}: egy logó legfeljebb 512 kB
 {}: the catalog is no longer open	{}: a katalógus már nincs megnyitva

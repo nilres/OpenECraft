@@ -83,12 +83,100 @@ fn unpack_with_limit(bytes: &[u8], limit: u64) -> Result<Vec<(String, Vec<u8>)>,
     Ok(files)
 }
 
-/// Text of an XML file (UTF-8 or UTF-16 with byte order mark).
+/// EDZ archives of at most this size are read in memory ([`read`]); larger ones are
+/// unpacked to a folder ([`unpack_to`]) and read from there in pieces
+/// ([`crate::folder::Unpacked`]).
+pub const IN_MEMORY: u64 = 256 << 20;
+
+/// Unpacks the EDZ archive `path` into the folder `dest` (created when missing), one file
+/// at a time, so that an archive of several gigabytes never is in memory. Refuses entries
+/// that would leave the folder and more than `limit` bytes in all. Gives the bytes written.
+pub fn unpack_to(path: &std::path::Path, dest: &std::path::Path, limit: u64) -> Result<u64, String> {
+    use std::io::Write;
+    let error = |e: &dyn std::fmt::Display| format!("{}: {e}", path.display());
+    let mut head = [0u8; 6];
+    std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut head)).map_err(|e| error(&e))?;
+    let target = |name: &str| -> Result<std::path::PathBuf, String> {
+        let mut out = dest.to_path_buf();
+        for part in name.split(['/', '\\']).filter(|p| !p.is_empty() && *p != ".") {
+            if part == ".." || part.contains(':') {
+                return Err(format!("the EDZ archive has an entry outside its folder: {name}"));
+            }
+            out.push(part);
+        }
+        Ok(out)
+    };
+    let mut written = 0u64;
+    if !head.starts_with(&[b'7', b'z', 0xBC, 0xAF, 0x27, 0x1C]) {
+        // A ZIP EDZ (ABB) is small enough to read at once; one larger than it may unpack to
+        // (`read_zip` stops at `MAX_UNPACKED`) is refused before it is read.
+        let most = limit.min(openecraft_core::zip::MAX_UNPACKED as u64);
+        if std::fs::metadata(path).map_err(|e| error(&e))?.len() > most {
+            return Err(format!("the EDZ archive is larger than {} MB", most >> 20));
+        }
+        let bytes = std::fs::read(path).map_err(|e| error(&e))?;
+        for (name, data) in unpack_with_limit(&bytes, limit)? {
+            let out = target(&name)?;
+            if let Some(dir) = out.parent() {
+                std::fs::create_dir_all(dir).map_err(|e| error(&e))?;
+            }
+            std::fs::write(&out, &data).map_err(|e| error(&e))?;
+            written += data.len() as u64;
+        }
+        return Ok(written);
+    }
+    let file = std::fs::File::open(path).map_err(|e| error(&e))?;
+    let mut reader = ArchiveReader::new(std::io::BufReader::new(file), Password::empty()).map_err(|e| format!("not a readable EDZ archive: {e}"))?;
+    let mut failure = None;
+    reader
+        .for_each_entries(|entry, data| {
+            if entry.is_directory() {
+                return Ok(true);
+            }
+            let result = (|| -> Result<(), String> {
+                let out = target(entry.name())?;
+                if let Some(dir) = out.parent() {
+                    std::fs::create_dir_all(dir).map_err(|e| error(&e))?;
+                }
+                let mut file = std::io::BufWriter::new(std::fs::File::create(&out).map_err(|e| error(&e))?);
+                let mut left = limit.saturating_sub(written);
+                let mut buf = vec![0u8; 1 << 16];
+                loop {
+                    let n = data.read(&mut buf).map_err(|e| format!("not a readable EDZ archive: {e}"))?;
+                    if n == 0 {
+                        break;
+                    }
+                    if n as u64 > left {
+                        return Err(format!("the EDZ archive unpacks to more than {} MB", limit >> 20));
+                    }
+                    left -= n as u64;
+                    written += n as u64;
+                    file.write_all(&buf[..n]).map_err(|e| error(&e))?;
+                }
+                file.flush().map_err(|e| error(&e))
+            })();
+            match result {
+                Ok(()) => Ok(true),
+                Err(e) => {
+                    failure = Some(e);
+                    Ok(false)
+                }
+            }
+        })
+        .map_err(|e| format!("not a readable EDZ archive: {e}"))?;
+    failure.map_or(Ok(written), Err)
+}
+
+/// Text of an XML file: UTF-16 with byte order mark, UTF-8, otherwise Windows-1252 (as
+/// some manufacturers write their parts).
 pub fn text(data: &[u8]) -> String {
     match data {
         [0xFF, 0xFE, rest @ ..] => String::from_utf16_lossy(&rest.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect::<Vec<_>>()),
         [0xFE, 0xFF, rest @ ..] => String::from_utf16_lossy(&rest.as_chunks::<2>().0.iter().map(|c| u16::from_be_bytes(*c)).collect::<Vec<_>>()),
-        _ => String::from_utf8_lossy(data).into_owned(),
+        _ => match std::str::from_utf8(data) {
+            Ok(text) => text.to_owned(),
+            Err(_) => openecraft_core::charset::windows_1252(data),
+        },
     }
 }
 
@@ -96,11 +184,11 @@ pub fn text(data: &[u8]) -> String {
 /// macros of the Data Portal.
 pub const MACRO_EXTENSIONS: [&str; 2] = ["ema", "ems"];
 
-/// The content is an EPLAN macro (`EplanPxfRoot`), not a project export, whatever the
-/// name of its file: only its beginning is looked at.
+/// The content is an EPLAN macro (`EplanPxfRoot`), not a project or symbol library export,
+/// whatever the name of its file: only its beginning is looked at.
 pub fn is_macro(data: &[u8]) -> bool {
     let head = text(&data[..data.len().min(4096)]);
-    head.contains("<EplanPxfRoot") && !openecraft_core::symlib::ema::definitions::is_project_export(&head)
+    head.contains("<EplanPxfRoot") && !openecraft_core::symlib::ema::definitions::is_definitions_export(&head)
 }
 
 pub(crate) fn file_name(path: &str) -> &str {
@@ -140,6 +228,32 @@ fn manifest(root: &Element) -> Vec<(String, Vec<(String, String)>)> {
         .collect()
 }
 
+/// The part numbers the variants of each part of the parts XML texts get
+/// ([`openecraft_parts::variant_numbers`]), by the part's number.
+fn variant_numbers(texts: &[String]) -> Vec<(String, Vec<String>)> {
+    let mut out: Vec<(String, Vec<String>)> = Vec::new();
+    for root in texts.iter().filter_map(|t| xml::parse(t.trim_start_matches('\u{feff}')).ok()) {
+        let mut found = Vec::new();
+        root.descendants("part", &mut found);
+        for el in found {
+            let Some(partnr) = el.attribute("P_ARTICLE_PARTNR").map(openecraft_parts::language_text) else { continue };
+            let i = match out.iter().position(|(n, _)| *n == partnr) {
+                Some(i) => i,
+                None => {
+                    out.push((partnr, Vec::new()));
+                    out.len() - 1
+                }
+            };
+            for (_, number) in openecraft_parts::variant_numbers(el) {
+                if !number.is_empty() && !out[i].1.contains(&number) {
+                    out[i].1.push(number);
+                }
+            }
+        }
+    }
+    out
+}
+
 fn add(out: &mut Vec<EdzFile>, part: &str, item_type: &str, path: &str, data: &[u8]) {
     let name = file_name(path).to_string();
     if !out.iter().any(|f| f.part == part && f.name == name) {
@@ -167,15 +281,18 @@ pub(crate) fn read_with_library(bytes: &[u8], mappings: &[openecraft_core::symli
     let mut out = Vec::new();
     // The macro items (part, file name): one that is not a macro is reported, not skipped.
     let mut macro_items = Vec::new();
+    // A package names its part by the part number; its files belong to every variant of the part
+    // (`<part number>-V2`).
+    let variants = variant_numbers(&texts);
     for (key, items) in &packages {
-        if !parts.iter().any(|p| &p.number == key) {
-            continue;
-        }
-        for (item_type, path) in items.iter().filter(|(t, _)| t != "partxml") {
-            if let Some((_, data)) = files.iter().find(|(p, _)| p.eq_ignore_ascii_case(path)) {
-                add(&mut out, key, item_type, path, data);
-                if item_type == "macro" {
-                    macro_items.push((key.clone(), file_name(path).to_string()));
+        let numbers = variants.iter().find(|(n, _)| n == key).map_or_else(|| vec![key.clone()], |(_, numbers)| numbers.clone());
+        for number in numbers.iter().filter(|n| parts.iter().any(|p| &p.number == *n)) {
+            for (item_type, path) in items.iter().filter(|(t, _)| t != "partxml") {
+                if let Some((_, data)) = files.iter().find(|(p, _)| p.eq_ignore_ascii_case(path)) {
+                    add(&mut out, number, item_type, path, data);
+                    if item_type == "macro" {
+                        macro_items.push((number.clone(), file_name(path).to_string()));
+                    }
                 }
             }
         }

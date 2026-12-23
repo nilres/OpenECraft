@@ -24,7 +24,10 @@ pub mod integrity;
 pub mod journal;
 pub mod layout;
 pub mod library_sync;
+pub mod library_watch;
+pub mod parts_folder;
 pub mod parts_index;
+pub mod parts_zip;
 pub mod replay;
 
 pub use crate::storage::folder::Saved;
@@ -82,7 +85,7 @@ pub fn backup_path(path: &Path, from: FileFormat, read: &[u8]) -> Result<PathBuf
     if is_folder(path) { layout::backup_path(path, from) } else { Ok(crate::archive::backup_path(path, from, read)) }
 }
 
-/// Whether writing `prj` over a file of the format `from` raises it to the newest format, which
+/// Whether writing `prj` over a file of the format `from` raises it to a dated format, which
 /// the versions that wrote it cannot open. A file older than [`FORMAT`] was asked about when it
 /// was opened ([`Conversion::converted`]) and does not count.
 pub fn raises(from: FileFormat, prj: &Project) -> bool {
@@ -91,14 +94,14 @@ pub fn raises(from: FileFormat, prj: &Project) -> bool {
 
 /// [`raises`] for a project written in `written` by a build whose newest format is `newest`.
 fn raises_to(from: FileFormat, written: FileFormat, newest: FileFormat) -> bool {
-    (FORMAT..newest).contains(&from) && written == newest
+    (FORMAT..written).contains(&from) && written.is_dated() && written <= newest
 }
 
 /// The format the project at `path` has on the disk when writing `prj` there raises it
 /// ([`raises`]); none when it does not, or there is no project yet.
 pub fn raised_from(fs: &dyn fsys::FileSystem, path: &Path, prj: &Project) -> Option<FileFormat> {
-    // The disk is read only for a project that needs the newest format.
-    if prj.file_format() != NEWEST_FORMAT {
+    // The disk is read only for a project that needs a dated format.
+    if !prj.file_format().is_dated() {
         return None;
     }
     let from = if layout::is_manifest(path) {

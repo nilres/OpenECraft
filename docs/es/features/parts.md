@@ -11,8 +11,18 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
+Una carpeta de artículos se abre desde su índice de búsqueda (`.cache/parts-index.json`,
+reconstruido a partir de los archivos de artículos si falta): un archivo de artículo se
+lee cuando el artículo se muestra, se edita o se usa, así que una base grande se abre
+rápido.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus
@@ -38,11 +48,18 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   artículo sobre el que se asienta cada uno; sus funciones se suman a los contactos del
   dispositivo; la comprobación `accessories` notifica un accesorio en un dispositivo sin
   un artículo al que se adapte; el diseño del armario y la vista 3D lo dibujan en su
-  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Línea
-  de comandos / MCP: `list_accessories`, `add_accessory`; servidor de artículos:
+  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Un
+  accesorio sin el que el artículo no funciona se marca como *Requerido*: elegir el
+  artículo para un dispositivo lo añade, salvo que el ajuste
+  `project.skip_required_accessories` esté activado, y la comprobación
+  `required_accessories` informa de un dispositivo al que le falta. Línea
+  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
-  `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
-  `P_ARTICLE_ISACCESSORY`.
+  `Fits`, `Required accessories` (números de artículo separados por `,`, por ` | ` cuando
+  uno contiene una coma); referencias BMEcat de los tipos `accessories` y
+  `base_product`; XML de EPLAN y EDZ `P_ARTICLE_ISACCESSORY` y `<accessoryposition>`
+  (`necessary`: obligatorio; una lista de accesorios da sus artículos, obligatorios cuando
+  se inserta completa).
 - **Enlaces** a las páginas y archivos del fabricante (pestaña *Enlaces*): la hoja de
   datos y una lista de enlaces, cada uno con su tipo (página del producto, hoja de
   datos, manual, certificado, dibujo, modelo 3D, datos EPLAN (EDZ), descripción del
@@ -56,8 +73,35 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
-  los lista bajo el conjunto (los conjuntos anidados se resuelven, con el precio como
-  incluido).
+  los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,
+  con el precio como incluido). Toma los artículos de los equipos de la relación de
+  artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
+  componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
+  contiene a sí mismo a través de sus conjuntos. Los archivos XML de EPLAN y EDZ dan los
+  componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
+  exportación XML de EPLAN los escribe como `<assemblyposition>`.
+- **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
+  *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
+  `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,
+  su número de artículo y solo los campos que difieren; entre ellos, un campo que una
+  variante tiene vacío o a cero donde su artículo base tiene un valor. En el árbol, en la
+  búsqueda y en el servidor de artículos, cada variante es un artículo completo con su propio
+  número. Cuando cambia el artículo base, lo siguen los campos que eran iguales en la
+  variante. Una variante cuyo artículo base está en otra carpeta de artículos, o eliminado,
+  tiene un archivo de artículo completo propio. Un artículo que nombra un artículo base sin
+  ID de variante (archivos antiguos, un archivo CSV sin la columna `Variant`) toma de su
+  artículo base los campos que deja vacíos; en la base de datos de artículos se convierte en
+  una variante completa al abrirse, y su próximo cambio lo lleva al archivo del artículo
+  base. La comprobación `variant_cycle` informa de un artículo así que es una variante de sí
+  mismo. Columnas CSV `Variant of` y `Variant`. En los archivos XML de EPLAN y EDZ, cada
+  variante de un artículo
+  (`<variant>`) pasa a ser un artículo completo propio, no una variante de artículo: la
+  variante 1 (o la primera, si ninguna es 1) conserva el número de artículo, otra sin número
+  propio se numera `<número de artículo>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …) y una con
+  su propio `P_ARTICLE_PARTNR` lo conserva.
+  La exportación XML de EPLAN escribe cada artículo como un `<part>` propio, una variante de
+  artículo completa, con sus posiciones de accesorios, de modo que los artículos importados
+  se vuelven a leer tal como eran.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
@@ -137,6 +181,13 @@ una sala.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
   dispositivo con cantidad (contactor + bloque auxiliar).
+- **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
+  dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
+  en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
+  entre reemplazar y añadir. El nuevo artículo conserva el lugar, la cantidad y las
+  funciones vinculadas al anterior; las designaciones de los puntos de conexión se
+  mantienen («Aplicar designaciones» toma las del nuevo artículo). En la línea de
+  comandos / MCP: `replace_part`.
 - Las plantillas de función gobiernan los **contactos de reserva** en la imagen de
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
@@ -148,7 +199,30 @@ una sala.
   designaciones. Lista las plantillas que quedan libres (funciones de reserva por
   colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
   artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
-  designaciones propias reemplaza aparecen con las designaciones que tenían.
+  designaciones propias reemplaza aparecen con las designaciones que tenían. Una función
+  conserva la plantilla con la que se emparejó; `open_templates`, `unpaired_functions` y
+  `place_open_template` listan las plantillas libres y las funciones sin ninguna y colocan una
+  función a partir de una plantilla libre.
+- **Dispositivos con canales (actuadores KNX y similares):** una plantilla de función puede
+  nombrar el canal que representa (su descripción, `Channel A`); una función colocada a partir
+  de ella, con `place_open_template` o con *Aplicar designaciones*, recibe ese nombre como texto
+  de función, y la lista de funciones sin colocar lo muestra. Así un actuador es un solo
+  dispositivo: su vista general con la conexión al bus en una página, cada canal en la página de
+  su circuito con una referencia cruzada a la vista general y de vuelta, una línea en la lista
+  de materiales. Los artículos genéricos `GEN.KNX-…` (fuentes de alimentación, acoplador de
+  línea, router e interfaz IP, interfaz USB, actuadores de conmutación de 4 a 24 canales,
+  reguladores, actuadores de persianas, calefacción y RGBW, entradas binarias) y los
+  dispositivos KNX de los catálogos incluidos (ABB, Gira, Hager, Jung, MDT, Schneider Electric,
+  Siemens, Theben) llevan tales plantillas.
+- **Bus KNX:** un dispositivo es un dispositivo KNX cuando uno de sus artículos tiene
+  `Bus: KNX` en sus datos técnicos (o su bus de campo es KNX). Su dirección física es la
+  propiedad de dispositivo *Dirección de bus* (`1.1.5`; una fuente de alimentación recibe su
+  línea, `1.1`). La comprobación `knx` informa de direcciones que no lo son o están asignadas dos
+  veces, líneas sin fuente de alimentación KNX, líneas cuyos dispositivos consumen más corriente
+  de bus de la que dan sus fuentes (`Bus current: 10 mA` en los datos técnicos, 10 mA cuando
+  falta) y líneas de más de 64 dispositivos; el informe *Dispositivos KNX* los lista por línea.
+  En la línea de comandos / MCP: `list_knx_devices`, y `number_knx_addresses` numera una línea
+  en el orden del esquema.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 
@@ -251,9 +325,9 @@ una sala.
 
 Abra **Importar artículos** y seleccione el EDZ o el XML de artículo del proveedor; un diálogo indica el resultado: para cada artículo, lo que ha recibido (plantillas de función, puntos de conexión, patrón de taladrado, imagen, vista frontal 2D, modelo 3D, las representaciones de su macro EPLAN) y lo que no se pudo leer, y **Mostrar en la gestión de artículos** abre el artículo allí. Si la importación falla, el diálogo indica el motivo; **Informar de un error…** abre entonces el informe de error, rellenado con lo que la importación sabe del archivo (también cuando la importación ha dejado algo fuera). En el escritorio, el XML de artículo puede cargar un EMA asociado del mismo directorio. En **Centro de inserción › Dispositivos**, busque el artículo, selecciónelo y después seleccione la variante antes de colocarlo. Cada fila tiene una vista previa y lista las propiedades o las referencias de biblioteca sin resolver. Un EMA suelto también se puede abrir con **Importar biblioteca de símbolos**. Las ventanas de varios dispositivos etiquetadas explícitamente se pueden colocar como macros nativas.
 
-El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto, imágenes incrustadas (hasta 1 MB cada una) y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión de dispositivo 391 y 392 de macros más recientes (Festo, EPLAN 2025), que esa vista general no incluye, son conexiones simples dibujadas como la forma 17. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
+El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto, imágenes incrustadas (hasta 1 MB cada una) y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40; el punto de conexión de dispositivo de dos lados 393 recibe dos conexiones como la forma 22. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión de dispositivo 391 y 392 de macros más recientes (Festo, EPLAN 2025), que esa vista general no incluye, son conexiones simples dibujadas como la forma 17. Un punto de conexión de PLC o de dispositivo de la biblioteca de símbolos IEC con una sola conexión (los puntos L+, M y SH de las macros ET 200SP de Siemens) es una conexión en su punto de inserción, y una función sin ningún punto de conexión (la función principal de una caja de PLC, SPECIAL 14) no tiene nada que conectar, ni tampoco una caja negra cuyos puntos de conexión quedan abiertos (`n`, los sensores de las válvulas de Festo), que solo dibuja su marco. Un contacto de conector de dos lados de esa biblioteca (los zócalos y clavijas de los servoaccionamientos de Festo, designados `2:1` por fuera y `2:1i` por dentro) recibe una conexión para su lado exterior en el punto de inserción; su lado interior, que la macro no cablea, no recibe ninguna. Una caja de PLC dibujada con sus puntos de canal se convierte en un módulo de PLC completo: cada punto con un tipo de datos y una dirección es un canal de la tarjeta, numerado por dirección y señal en el orden de su designación de canal, de modo que el módulo aparece en el navegador de PLC. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
 
-Los símbolos de conexión de una macro de ventana se convierten en objetos nativos: los nodos en T (SPECIAL 64, 67 y 72), los ángulos (70) y las derivaciones dobles (69) se convierten en uniones en T, esquinas y cruces, los puntos de interrupción (8) en el símbolo de punto de interrupción con su nombre, girado hacia el punto de conexión alineado con él, los puntos de definición de conexión sin gráfica (45) en puntos de definición de conexión, y los recuadros de estructura (2) en recuadros de estructura con su rectángulo y sus aspectos. Los brazos de un símbolo de conexión son las direcciones de los puntos de conexión de su definición `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (de una exportación de proyecto), giradas con la colocación; su orden da la fuente y los dos destinos de una unión en T. Sin esa definición, un símbolo de conexión sigue siendo una colocación sin resolver. Una macro con tales objetos es una macro de ventana, también con un solo dispositivo, y al insertarla se trazan las conexiones automáticas entre sus objetos, de modo que aparecen sus cables; pertenecen a su caja de macro, de modo que actualizar la caja los vuelve a trazar y guardarla en la biblioteca los conserva. Con *Autoconexión*, el editor también conecta los puntos de conexión aún libres con el resto de la página.
+Los símbolos de conexión de una macro de ventana se convierten en objetos nativos: los nodos en T (SPECIAL 64, 66, 67 y 72), los ángulos (70) y las derivaciones dobles (69) se convierten en uniones en T, esquinas y cruces, los puntos de interrupción (8) en el símbolo de punto de interrupción con su nombre, girado hacia el punto de conexión alineado con él, los puntos de definición de conexión sin gráfica (45) en puntos de definición de conexión, y los recuadros de estructura (2) en recuadros de estructura con su rectángulo y sus aspectos. Los brazos de un símbolo de conexión son las direcciones de los puntos de conexión de su definición `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (de una exportación de proyecto), giradas con la colocación; su orden da la fuente y los dos destinos de una unión en T. Un ángulo sin esa definición se conecta como lo dibujan las macros de Festo (variantes A a D: derecha y abajo, derecha y arriba, arriba e izquierda, izquierda y abajo); cualquier otro símbolo de conexión sin ella sigue siendo una colocación sin resolver. Una macro con tales objetos es una macro de ventana, también con un solo dispositivo, y al insertarla se trazan las conexiones automáticas entre sus objetos, de modo que aparecen sus cables; pertenecen a su caja de macro, de modo que actualizar la caja los vuelve a trazar y guardarla en la biblioteca los conserva. Con *Autoconexión*, el editor también conecta los puntos de conexión aún libres con el resto de la página.
 
 El importador lee las referencias locales de ranura de pin y las referencias entrecomilladas de transferencia de potencial de conector/designación. Las referencias recíprocas e inequívocas entre contactos estáticos asignados del mismo dispositivo crean puentes nativos. Las reglas unidireccionales, los destinos que faltan, las identidades de dispositivo inciertas y el comportamiento de dispositivo no compatible quedan como diagnósticos. El importador mantiene las interrupciones de autoconexión, los metadatos de cable/pantalla y los puntos de definición de conexión separados de los segmentos de hilo. El XML de origen no contiene necesariamente una lista de hilos tendidos de origen a destino. [Lógica de puntos de conexión de EPLAN](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
@@ -261,4 +335,6 @@ Despliegue **Colocaciones sin resolver** en una variante de artículo para ver e
 
 Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto.
 
-Las definiciones `user:eplan-lib:LIBRARY:NUMBER:VARIANT` no tienen que dibujarse a mano: `import_eplan_symbols --path <export.epj>` las lee de una exportación de proyecto (PXF) de EPLAN (reconocida por su contenido, sea cual sea la extensión del archivo), que contiene las bibliotecas de símbolos de los datos maestros del proyecto: los puntos de conexión (con sus direcciones) y la gráfica de cada variante. `--symbols` indica los símbolos que se leerán (`IEC_symbol/20/0`, o `IEC_symbol/20` para todas las variantes); sin ello, la herramienta lee los maestros que las macros de sus artículos no pudieron asignar y de los que el proyecto no tiene definición, de modo que las definiciones dibujadas o corregidas a mano se conservan; `--refresh` vuelve a leer también las definiciones del proyecto. Una definición con la misma clave se sustituye, de modo que un símbolo de biblioteca modificado se actualiza, y el resultado lista las claves sustituidas. La misma importación es el comando `import_eplan_symbol_definitions` del plugin de dibujo, que toma el texto de la exportación (`xml`). Solo se analizan los símbolos pedidos, por lo que una exportación grande se lee en segundos. Las macros de ventana y los artículos importados antes conservan sus colocaciones sin resolver: impórtelos de nuevo para asignarlos con las nuevas definiciones.
+Las definiciones `user:eplan-lib:LIBRARY:NUMBER:VARIANT` no tienen que dibujarse a mano: `import_eplan_symbols --path <export.epj>` las lee de una exportación de proyecto (PXF) de EPLAN (reconocida por su contenido, sea cual sea la extensión del archivo), que contiene las bibliotecas de símbolos de los datos maestros del proyecto: los puntos de conexión (con sus direcciones) y la gráfica de cada variante. También lee la exportación de una sola biblioteca de símbolos (`.esl`, *Datos maestros › Símbolos › Exportar* en EPLAN), nombrada por su raíz; una exportación de proyecto guardada sin sus datos maestros enumera las bibliotecas sin sus símbolos. `--symbols` indica los símbolos que se leerán (`IEC_symbol/20/0`, o `IEC_symbol/20` para todas las variantes); sin ello, la herramienta lee los maestros que las macros de sus artículos no pudieron asignar y de los que el proyecto no tiene definición, de modo que las definiciones dibujadas o corregidas a mano se conservan; `--refresh` vuelve a leer también las definiciones del proyecto. Una definición con la misma clave se sustituye, de modo que un símbolo de biblioteca modificado se actualiza, y el resultado lista las claves sustituidas. La misma importación es el comando `import_eplan_symbol_definitions` del plugin de dibujo, que toma el texto de la exportación (`xml`). Solo se analizan los símbolos pedidos, por lo que una exportación grande se lee en segundos. Las macros de ventana y los artículos importados antes conservan sus colocaciones sin resolver: impórtelos de nuevo para asignarlos con las nuevas definiciones.
+
+En el escritorio, el editor toma estas definiciones por sí mismo de una carpeta con tales exportaciones de bibliotecas de símbolos: *Ajustes › General › Bibliotecas de símbolos de EPLAN › Elegir carpeta…* (o la misma fila en el diálogo *Importación de artículos*). Una importación de un archivo EDZ, un archivo de artículos o una macro de ventana añade entonces al proyecto, desde esa carpeta, las definiciones que faltan a sus macros. OpenECraft no incluye bibliotecas de símbolos de EPLAN; la carpeta contiene las exportaciones de su propio EPLAN, y `parts_import --master_data <carpeta>` hace lo mismo en la línea de comandos.

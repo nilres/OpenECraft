@@ -1,0 +1,50 @@
+{
+  "id": "8478fc76b51405fda8c08ceee63202f4",
+  "name": "HAG.ESC425",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.ESC425",
+  "item": {
+    "number": "HAG.ESC425",
+    "type_number": "ESC425",
+    "order_number": "ESC425",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Installation contactor 25 A, 4 NO, coil 230 V AC, 2 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Power contactor",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "25 A (AC-1)",
+    "power": "",
+    "tech_data": "Modules: 2",
+    "certificates": "",
+    "datasheet": "",
+    "width": 35,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.24,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "MainContacts4",
+        "pins": "1 3 5 7 2 4 6 8",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

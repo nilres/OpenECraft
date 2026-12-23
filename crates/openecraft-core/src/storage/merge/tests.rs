@@ -481,10 +481,12 @@ fn revisions_templates_and_baselines_of_layout_2_merge_by_their_values() {
     // A baseline is read as one.
     let mut with = prj.clone();
     with.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(prj.clone().into()), ..Default::default() });
+    // Files before #1178 held them; they are written no more.
     let files = split(&with).unwrap();
-    let (path, content) = files.iter().find(|(path, _)| path.starts_with("data/baselines/")).unwrap();
+    assert!(!files.keys().any(|path| path.starts_with("data/baselines/")));
+    let (path, content) = (&"data/baselines/As built.json".to_string(), &serde_json::to_vec(&with.baselines[0]).unwrap());
     assert!(through_of(path).is_some());
-    assert!(merge_file(path, content, content, content).unwrap().content == *content);
+    assert!(merge_file(path, content, content, content).unwrap().conflicts.is_empty());
 }
 
 #[test]
@@ -1162,6 +1164,8 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     // Without the points placed for wire numbers, which need a newer format on their own.
     let mut plain = demo_project();
     plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    plain.devices.values_mut().for_each(|d| d.parts.clear());
     plain.format = plain.file_format();
     let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
@@ -1183,7 +1187,7 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
     let numbered = demo_project();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::NEWEST_FORMAT));
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::DATED_FORMAT));
 }
 
 #[test]
@@ -1277,6 +1281,37 @@ fn two_branches_that_change_different_view_definitions_merge_cleanly() {
     assert!(conflicts[0].starts_with("library/general/view_definition/"), "{conflicts:?}");
 }
 
+#[test]
+fn two_branches_that_change_different_import_schemes_merge_cleanly() {
+    use crate::model::integration::{ExportProfile, ImportScheme, Missing};
+    let scheme = |name: &str| ImportScheme { name: name.into(), ..ImportScheme::default() };
+    let mut base = demo_project();
+    base.integration.import_schemes = vec![scheme("a"), scheme("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.integration.import_schemes[0].missing = Missing::Mark;
+    theirs.integration.import_schemes[1].system = "erp".into();
+    // A scheme or a profile each side adds is a file of its own.
+    ours.integration.import_schemes.push(scheme("ours"));
+    ours.sync_library_ids(&base);
+    theirs.integration.export_profiles.push(ExportProfile { name: "theirs".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    theirs.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.integration.import_schemes.iter().map(|s| s.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours"]);
+    let of = |name: &str| merged.integration.import_schemes.iter().find(|s| s.name == name).unwrap();
+    assert_eq!((of("a").missing, of("b").system.as_str()), (Missing::Mark, "erp"));
+    assert_eq!(merged.integration.export_profiles.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["theirs"]);
+    // The same scheme changed on both sides is a conflict of its file.
+    theirs.integration.import_schemes[0].missing = Missing::Delete;
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/import_scheme/"), "{conflicts:?}");
+}
+
 fn revision_style(name: &str) -> crate::model::revision_style::RevisionStyle {
     crate::model::revision_style::RevisionStyle { name: name.into(), ..crate::model::revision_style::RevisionStyle::builtin() }
 }
@@ -1328,4 +1363,84 @@ fn a_branch_of_layout_12_that_added_a_report_definition_merges_with_a_branch_of_
         let names: Vec<String> = join_folder(&out).forms.report_defs.into_iter().map(|d| d.name).collect();
         assert_eq!(names, ["ours", "theirs"]);
     }
+}
+
+/// A branch from before format 2026.12.21 writes the ids of properties as numbers; merged with
+/// one that writes them `"client.counter"`, a definition and its rows are the same record on both.
+#[test]
+fn property_ids_merge_across_the_formats_that_write_them() {
+    let old = |name: &str, extra: &str| format!(r#"{{ "properties": [ {{ "id": 196608, "key": "user.a", "name": "{name}" }}{extra} ] }}"#);
+    let base = old("A", "");
+    let ours = r#"{ "properties": [ { "id": "2.65536", "key": "user.a", "name": "A new" } ] }"#;
+    let theirs = old("A", r#", { "id": 196609, "key": "user.b", "name": "B", "format": { "text": "{user.a}", "bindings": [ { "start": 1, "end": 7, "id": 196608 } ] } }"#);
+    let (text, conflicts) = merged("data/property_db.json", &base, ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let lib: crate::properties::Library = serde_json::from_str(&text).unwrap();
+    let ids: Vec<String> = lib.properties.iter().map(|d| format!("{} {} {}", d.id, d.key, d.name)).collect();
+    assert_eq!(ids, ["2.65536 user.a A new", "2.65537 user.b B"]);
+    assert_eq!(lib.properties[1].format.bindings[0].id.to_string(), "2.65536");
+    assert!(!text.contains("196608"), "{text}");
+    // Rows by object, property and index, whichever form a side wrote.
+    let rows = |prop: &str, value: &str| format!(r#"{{ "format": 20261221, "property_rows": [ {{ "object": 5, "prop": {prop}, "value": {{ "text": "{value}" }} }} ] }}"#);
+    let (_, conflicts) = merged("data/rows.json", &rows("196608", "x"), &rows(r#""2.65536""#, "x"), &rows("196608", "y"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+}
+
+#[test]
+fn values_of_one_object_merge_by_property() {
+    use crate::model::prop_value::PropValue;
+    use crate::model::properties::PropId;
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("base".into())));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.property_rows.set(a, PropId(5), 0, Some(PropValue::Bool(true)));
+    theirs.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("theirs".into())));
+    theirs.property_rows.set(b, PropId(12), 0, Some(PropValue::Text("b".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(merged.property_rows.get(a, PropId(5), 0), Some(&PropValue::Bool(true)));
+    assert_eq!(merged.property_rows.get(b, PropId(12), 0), Some(&PropValue::Text("b".into())));
+    // The same value changed on both sides is a conflict that keeps ours.
+    ours.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("ours".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("ours".into())));
+}
+
+#[test]
+fn values_given_to_one_object_on_both_sides_merge_by_property() {
+    // The object had no values in the base: both sides add its record.
+    let ours = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": true}}}}"#;
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.12": {"text": "x"}}}}"#;
+    for base in ["", "{}"] {
+        let (out, conflicts) = merged("data/property_rows/0.0-255.json", base, ours, theirs);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert!(out.contains("\"0.5\"") && out.contains("\"0.12\""), "{out}");
+    }
+    // The same value given on both sides is a conflict.
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": false}}}}"#;
+    assert_eq!(merged("data/property_rows/0.0-255.json", "", ours, theirs).1.len(), 1);
+}
+
+/// Two branches that record different keys of one system merge without a conflict in the file of
+/// the system (layout 8); the same key given to two objects is a conflict that keeps ours.
+#[test]
+fn foreign_keys_of_one_system_merge_key_by_key() {
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.foreign_keys.put("eplan", "P0", Some(a));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.foreign_keys.put("eplan", "P1", Some(a));
+    theirs.foreign_keys.put("eplan", "P2", Some(b));
+    theirs.foreign_keys.put("erp", "4711", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((out.foreign_keys.object("eplan", "P0"), out.foreign_keys.object("eplan", "P1"), out.foreign_keys.object("eplan", "P2")), (Some(a), Some(a), Some(b)));
+    assert_eq!(out.foreign_keys.foreign("erp", b), Some("4711"));
+    theirs.foreign_keys.put("eplan", "P1", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(out.foreign_keys.object("eplan", "P1"), Some(a));
 }

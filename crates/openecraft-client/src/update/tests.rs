@@ -69,6 +69,38 @@ fn file_names_follow_the_release_files() {
 }
 
 #[test]
+fn updates_take_their_files_beside_the_names_of_launchers() {
+    // The files of a release as .github/workflows/release.yml writes them: the names of the
+    // updater and the copies under the names of ArtCraft Launcher (docs/releasing.md).
+    let names = [
+        "OpenECraft-0.2.0-setup.exe",
+        "OpenECraft-0.2.0-windows-x64-portable.zip",
+        "OpenECraft-0.2.0-x86_64.AppImage",
+        "OpenECraft-0.2.0-x86_64.AppImage.zsync",
+        "OpenECraft-0.2.0-linux-x86_64.AppImage",
+        "OpenECraft-0.2.0-linux-x86_64.tar.gz",
+        "OpenECraft-0.2.0-macos.dmg",
+        "OpenECraft-0.2.0-macos-universal.dmg",
+        SUMS,
+    ];
+    let asset = |name: &str| Asset { name: name.into(), browser_download_url: format!("https://example.org/{name}"), size: 1 };
+    let release = Release { tag_name: "v0.2.0".into(), assets: names.iter().map(|n| asset(n)).collect(), ..Default::default() };
+    let sums: String = names.iter().enumerate().map(|(i, n)| format!("{i:064x}  {n}\n")).collect();
+    let version = release.version().unwrap();
+    for (package, arch, expected) in [
+        (Package::WindowsSetup, "x86_64", "OpenECraft-0.2.0-setup.exe"),
+        (Package::AppImage, "x86_64", "OpenECraft-0.2.0-x86_64.AppImage"),
+        (Package::MacDiskImage, "aarch64", "OpenECraft-0.2.0-macos.dmg"),
+        (Package::MacDiskImage, "x86_64", "OpenECraft-0.2.0-macos.dmg"),
+    ] {
+        let file = package.file_name(&version, arch);
+        assert_eq!(release.asset(&file).map(|a| a.name.as_str()), Some(expected), "{package:?}");
+        let line = names.iter().position(|n| *n == expected).unwrap();
+        assert_eq!(checksum(&sums, &file), Some(format!("{line:064x}").as_str()), "{package:?}");
+    }
+}
+
+#[test]
 fn downloads_are_checked_against_the_sums() {
     let data = b"abc";
     let hash = sha256(data);

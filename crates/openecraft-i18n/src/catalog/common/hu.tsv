@@ -30,6 +30,10 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+Align bottom	Igazítás alulra
+Align left	Igazítás balra
+Align right	Igazítás jobbra
+Align top	Igazítás felülre
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -41,6 +45,7 @@ Area	Terület
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
+Author	Szerző
 Automatic	Automatikus
 Automation	Automatizálás
 Aux	Segéd
@@ -81,13 +86,16 @@ Catalog id	Katalógusazonosító
 Category	Kategória
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centimetre	Centiméter
+Centre horizontally	Vízszintes középre igazítás
 Centre point	Középpont
+Centre vertically	Függőleges középre igazítás
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
 Changing the data or the results afterwards takes the signature away.	Az adatok vagy eredmények utólagos módosítása törli az aláírást.
 Channel	Csatorna
 Characteristic	Jelleggörbe
+Check	Ellenőrzés
 Check settings	Ellenőrzési beállítások
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
 Checking the project	A projekt ellenőrzése folyamatban
@@ -126,8 +134,10 @@ Connection class {} already exists	A(z) {} összeköttetési osztály már léte
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
+Connection points: {}	Csatlakozási pontok: {}
 Connections	Összeköttetések
 Connector	Csatlakozó
+Contact image	Érintkezőtükör
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
 Contacts bounce when they close	Az érintkezők záráskor peregnek
@@ -176,7 +186,7 @@ Description (page macros: default the page description)	Leírás (oldalmakrók: 
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
-Device connection box three-phase	Háromfázisú készülékcsatlakozó doboz
+Device box	Eszközdoboz
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -225,6 +235,7 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
 Export as JSON…	Exportálás JSON-ként…
 Export failed: {}	Sikertelen exportálás: {}
@@ -241,7 +252,9 @@ Files	Fájlok
 Fill level	Töltöttség
 Filter	Szűrő
 Filter circuits…	Áramkörök szűrése…
+Filter connections…	Összeköttetések szűrése…
 Filter devices…	Készülékek szűrése…
+Filter projects…	Projektek szűrése…
 First fault current Id (A)	Első hiba árama Id (A)
 Fit	Illesztés
 Fits	Illeszkedik
@@ -267,6 +280,7 @@ Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
 General	Általános
+Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
@@ -316,6 +330,8 @@ Integration	Integráció
 Internal (bottom)	Belső (alul)
 Internal separation	Belső elválasztás
 Interruption point	Megszakítási pont
+Invalid item number: {}	Érvénytelen tételszám: {}
+Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
 Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
@@ -323,11 +339,10 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
-Junction box with terminals	Kötődoboz kapcsokkal
-Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
+Label	Felirat
 Language	Nyelv
 Languages	Nyelvek
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
@@ -337,7 +352,7 @@ Last changed	Utoljára módosítva
 Last changed by	Utoljára módosította
 Layer	Réteg
 Layers	Rétegek
-Leave out stored baselines and wiring marks	Az alapállapotok és huzalozási jelölések kihagyása
+Leave out checkpoints, release projects and wiring marks	Az ellenőrzőpontok, kiadási projektek és huzalozási jelölések kihagyása
 Left	Bal
 Left side	Bal oldal
 Legal and privacy	Jogi információk és adatvédelem
@@ -370,6 +385,7 @@ Location (+)	Szerelési hely (+)
 Locked	Zárolt
 Locked by {}	Zárolta: {}
 Logo	Logó
+Loop	Kör
 Loop impedance Zs (Ω)	Hurokimpedancia Zs (Ω)
 Luminaires	Lámpatestek
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Fényeloszlás és fényáram nélküli lámpatestek sötétek maradnak: {}
@@ -393,6 +409,8 @@ Material	Anyag
 Measured at the origin	A betáplálási ponton mérve
 Median {} %	Medián {} %
 Medium	Közeg
+Message	Üzenet
+Messages	Üzenetek
 Metal carriers meeting at a node are connected	Az egy csomópontban találkozó fém kábeltartók össze vannak kötve
 Metre	Méter
 Millimetre	Milliméter
@@ -426,6 +444,7 @@ Never	Soha
 New group	Új csoport
 New installation	Új létesítés
 New name	Új név
+New part number	Új cikkszám
 Next	Következő
 Next inspection	Következő felülvizsgálat
 Next page	Következő oldal
@@ -435,6 +454,8 @@ No cable {}	Nincs {} kábel
 No circuit {}	Nincs {} áramkör
 No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
+No connection {}	Nincs {} összeköttetés
+No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}
@@ -457,10 +478,12 @@ No parts found	Nem található alkatrész
 No planned device {}	Nincs ilyen tervezett készülék: {}
 No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
+No projects found	Nem található projekt
 No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No revision {}	Nincs {} revízió
 No room named {}	Nincs {} nevű helyiség
 No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No rule {}	Nincs {} szabály
@@ -507,6 +530,7 @@ Number of down conductors (0: as many as the class needs for the walls)	A leveze
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Számozza a készülékazonosítókat struktúránként és kódbetűnként, a kapcsolási rajz sorrendjében (oldal, oszlop, fentről lefelé)
 OK	OK
+Object	Objektum
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
@@ -521,6 +545,7 @@ Orientation	Tájolás
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
+Outline	Körvonal
 Output	Kimenet
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
@@ -609,6 +634,7 @@ Press	Prés
 Previous page	Előző oldal
 Price	Ár
 Price unit	Áregység
+Printing failed: {}	A nyomtatás sikertelen: {}
 Privacy	Adatvédelem
 Problem	Probléma
 Problems	Problémák
@@ -666,6 +692,7 @@ Reject	Elutasítás
 Relative humidity	Relatív páratartalom
 Relay	Relé
 Relay, time relay, counter	Relé, időrelé, számláló
+Release	Kiadás
 Released	Kiadva
 Released pages cannot be moved	A kiadott oldalak nem helyezhetők át
 Remark	Megjegyzés
@@ -688,6 +715,7 @@ Required	Előírt
 Required illuminance	Előírt megvilágítás
 Required uniformity	Előírt egyenletesség
 Reserve	Tartalék
+Reset filter	Szűrő alaphelyzetbe állítása
 Resistor	Ellenállás
 Resolution	Felbontás
 Responsible for the content	A tartalomért felelős
@@ -727,6 +755,7 @@ Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
 Segment	Szakasz
+Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista
@@ -793,6 +822,7 @@ Supply system	Tápláló hálózat
 Swing frame	Lengőkeret
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
+Symbol: {}	Szimbólum: {}
 Symbolic address	Szimbolikus cím
 Symbols	Szimbólumok
 System	Rendszer
@@ -816,6 +846,7 @@ Test instrument	Mérőműszer
 Test instruments (IEC 61557)	Mérőműszerek (IEC 61557)
 Tested by	Vizsgálta
 Text	Szöveg
+Text height in mm	Szövegmagasság mm-ben
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
@@ -875,6 +906,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz
@@ -893,6 +925,7 @@ Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
 Unknown view: {}	Ismeretlen nézet: {}
 Update	Frissítés
+Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat
 User	Felhasználó
@@ -975,6 +1008,7 @@ yes	igen
 {} mm	{} mm
 {} must not be negative	A(z) {} nem lehet negatív
 {} parts	{} alkatrész
+{} projects	{} projekt
 {} symbols	Szimbólumok: {}
 {} users	{} felhasználó
 {} wires	{} vezeték

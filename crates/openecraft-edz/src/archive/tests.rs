@@ -153,6 +153,41 @@ fn without_manifest_the_files_belong_to_the_only_part() {
 }
 
 #[test]
+fn an_edz_file_gives_the_required_accessories_and_the_variants_of_its_parts() {
+    let part = r#"<partsmanagement>
+ <part P_ARTICLE_PARTNR="SIE.3RT2015" P_ARTICLE_DESCR1="Contactor" P_ARTICLE_MANUFACTURER="SIE">
+  <variant P_ARTICLE_VARIANT="1" P_ARTICLE_VOLTAGE="24 V DC">
+   <accessoryposition partnr="SIE.3RT2916-1BB00" necessary="1" pos="1"/>
+   <accessoryposition partnr="SIE.3RH2911-1HA11" necessary="0" pos="2"/>
+  </variant>
+  <variant P_ARTICLE_VARIANT="2" P_ARTICLE_VOLTAGE="230 V AC"/>
+ </part>
+</partsmanagement>"#;
+    let lists = r#"<partsmanagement><accessorylist P_PART_ACCESSORYLIST_NAME="SIE.SET" P_ARTICLEACCESSORYLIST_INSERT_COMPLETE="1"><accessorylistposition partnr="SIE.CLIP" pos="1"/></accessorylist></partsmanagement>"#;
+    let with_list = part.replace(r#"necessary="0" pos="2"/>"#, r#"necessary="0" pos="2"/><accessoryposition partnr="SIE.SET" necessary="1" pos="3"/>"#);
+    let edz = read(&archive(&[("items/partxml/p.part.xml", with_list.as_bytes()), ("items/partxml/lists.xml", lists.as_bytes())])).unwrap();
+    let k = &edz.parts[0];
+    assert_eq!(k.accessories, ["SIE.3RT2916-1BB00", "SIE.3RH2911-1HA11", "SIE.CLIP"]);
+    assert_eq!(k.required_accessories, ["SIE.3RT2916-1BB00", "SIE.CLIP"], "the accessory list of another file of the archive");
+    let v = &edz.parts[1];
+    assert_eq!((v.number.as_str(), v.variant_of.as_str(), v.voltage.as_str(), v.description.as_str()), ("SIE.3RT2015-V2", "", "230 V AC", "Contactor"), "a whole part");
+}
+
+#[test]
+fn the_files_of_a_package_belong_to_every_variant_of_its_part() {
+    let manifest = r#"<manifest><packages><package type="part" key="SIE.3RT2015" name="SIE.3RT2015"><items>
+        <item type="partxml" name="part" locator="SIE.3RT2015.part.xml"/>
+        <item type="picture" name="picturefile" locator="SIE\3RT2015.png"/>
+        </items></package></packages></manifest>"#;
+    let part = r#"<partsmanagement><part P_ARTICLE_PARTNR="SIE.3RT2015" P_ARTICLE_MANUFACTURER="SIE"><variant P_ARTICLE_VARIANT="1"/><variant P_ARTICLE_VARIANT="2"/></part></partsmanagement>"#;
+    let edz = read(&archive(&[("manifest.xml", manifest.as_bytes()), ("items/partxml/SIE.3RT2015.part.xml", part.as_bytes()), ("items/picture/SIE/3RT2015.png", b"PNG")])).unwrap();
+    let numbers: Vec<&str> = edz.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["SIE.3RT2015", "SIE.3RT2015-V2"]);
+    let owners: Vec<&str> = edz.files.iter().map(|f| f.part.as_str()).collect();
+    assert_eq!(owners, ["SIE.3RT2015", "SIE.3RT2015-V2"], "the picture of the package is that of both variants");
+}
+
+#[test]
 fn archives_without_parts_and_other_files_are_refused() {
     assert!(read(&archive(&[("items/picture/logo.png", b"PNG")])).is_err());
     assert!(read(b"7z\xBC\xAF\x27\x1Cbroken").is_err());
@@ -342,4 +377,91 @@ fn a_macro_item_that_is_no_window_macro_is_reported_as_unreadable() {
     let part = read(&bytes).unwrap().parts.remove(0);
     let facts = part_facts(&part);
     assert_eq!(facts.problems, [crate::report::Problem::MacroMissing("CMMT-AS-C2-3A-MP-S1.ems".into())]);
+}
+
+#[test]
+fn parts_written_in_windows_1252_keep_their_letters() {
+    // Pilz writes its parts XML in the code page of Windows: "Stück", "60 °C".
+    assert_eq!(text(b"<a>St\xfcck, 60\xb0C</a>"), "<a>St\u{fc}ck, 60\u{b0}C</a>");
+    assert_eq!(text("<a>Stück</a>".as_bytes()), "<a>Stück</a>");
+}
+
+/// A new temporary folder for a test.
+fn temp(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("openecraft-edz-unpack-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn a_large_archive_is_unpacked_and_read_in_pieces_like_in_memory() {
+    let dir = temp("pieces");
+    let file = dir.join("logo.edz");
+    std::fs::write(&file, logo()).unwrap();
+    let root = dir.join("unpacked");
+    assert!(unpack_to(&file, &root, MAX_UNPACKED).unwrap() > 0);
+    let unpacked = crate::folder::Unpacked::new(&root).unwrap();
+    let files = unpacked.files();
+    assert_eq!(files.len(), 4, "parts, points, drilling pattern and manufacturer");
+    let article = unpacked.article(&files).unwrap();
+    assert_eq!(article.parts.len(), 1, "the files without parts are no parts");
+    let all: Vec<usize> = (0..article.parts.len()).collect();
+    let from_folder = article.load(&all, &[]).unwrap();
+    let in_memory = read(&logo()).unwrap();
+    let (a, b) = (&from_folder.parts[0], &in_memory.parts[0]);
+    assert_eq!((&a.number, &a.voltage, &a.functions, &a.connection_points, &a.mounting_data), (&b.number, &b.voltage, &b.functions, &b.connection_points, &b.mounting_data));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn unpacking_refuses_entries_outside_the_folder_and_too_much() {
+    let dir = temp("refused");
+    let file = dir.join("evil.edz");
+    std::fs::write(&file, archive(&[("../evil.xml", b"<partsmanagement/>")])).unwrap();
+    assert!(unpack_to(&file, &dir.join("out"), MAX_UNPACKED).unwrap_err().contains("outside"));
+    assert!(!dir.join("evil.xml").exists());
+    std::fs::write(&file, logo()).unwrap();
+    assert!(unpack_to(&file, &dir.join("small"), 100).unwrap_err().contains("more than"));
+    // A ZIP archive larger than it may unpack to is not read into memory.
+    let mut zip = b"PK\x03\x04".to_vec();
+    zip.resize(200, 0);
+    std::fs::write(&file, zip).unwrap();
+    assert!(unpack_to(&file, &dir.join("zip"), 100).unwrap_err().contains("larger than"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn a_large_archive_attaches_the_documents_and_3d_macros_of_its_parts_like_in_memory() {
+    let manifest = r#"<?xml version="1.0" encoding="utf-8"?><manifest><packages><package type="part" key="SE.Q" name="SE.Q"><items>
+        <item type="partxml" name="part" locator="SE.Q.part.xml"/>
+        <item type="document" name="externalDocument2" locator="Docs\Sheet (web).pdf"/>
+        <item type="macro" name="graphicmacro" locator="M\Q_3D.ema"/>
+        </items></package></packages></manifest>"#;
+    let part = r#"<?xml version="1.0" encoding="utf-8"?><partsmanagement><part P_ARTICLE_PARTNR="SE.Q" P_ARTICLE_MANUFACTURER="SE"
+        P_ARTICLE_EXTERNAL_DOCUMENT_1="https://example.com/q&#10;" P_ARTICLE_EXTERNAL_DOCUMENT_2="$(MD_DOCUMENTS)\Docs\Sheet (web).pdf&#10;en_US@Catalogue sheet;"
+        P_ARTICLE_MACRO="$(MD_MACROS)\M\Q_3D.ema"/></partsmanagement>"#;
+    let model = r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot Name="Q_3D" Type="WindowMacro"></EplanPxfRoot>"#;
+    let bytes = archive(&[
+        ("manifest.xml", manifest.as_bytes()),
+        ("items/partxml/SE.Q.part.xml", part.as_bytes()),
+        ("items/document/Docs/Sheet (web).pdf", b"%PDF-1.4"),
+        ("items/macro/M/Q_3D.ema", model.as_bytes()),
+    ]);
+    let dir = temp("documents");
+    let file = dir.join("q.edz");
+    std::fs::write(&file, &bytes).unwrap();
+    let root = dir.join("unpacked");
+    unpack_to(&file, &root, MAX_UNPACKED).unwrap();
+    let unpacked = crate::folder::Unpacked::new(&root).unwrap();
+    let article = unpacked.article(&unpacked.files()).unwrap();
+    let names = |files: &[EdzFile]| {
+        let mut names: Vec<(String, AttachmentKind)> = files.iter().map(|f| (f.name.clone(), f.kind)).collect();
+        names.sort_by(|a, b| a.0.cmp(&b.0));
+        names
+    };
+    let from_folder = names(&article.load(&[0], &[]).unwrap().files);
+    assert_eq!(from_folder, [("Q_3D.ema".to_string(), AttachmentKind::Other), ("Sheet (web).pdf".to_string(), AttachmentKind::guess("Sheet (web).pdf"))]);
+    assert_eq!(from_folder, names(&read(&bytes).unwrap().files));
+    std::fs::remove_dir_all(dir).unwrap();
 }

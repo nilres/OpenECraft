@@ -55,7 +55,7 @@ fn translations_skips_the_source_language_and_follows_the_dictionary() {
 #[test]
 fn integration_reports_a_blocked_part_until_it_is_released() {
     let (check, mut q, mut prj) = (declared("integration"), CheckQueries::default(), Project::default());
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     let first = q.recomputed();
     prj.integration.items.entry("P1".into()).or_default().lifecycle = "obsolete".into();
@@ -133,6 +133,8 @@ fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pa
     prj.standards.libraries.insert("nfpa".into(), frame("NFPA sheet"));
     prj.standards.libraries.insert("iec".into(), frame(&used));
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    // The symbols keep General alone, so that only the frames are named.
+    prj.standards.kinds.insert("symbol".into(), Vec::new());
     let (check, mut q) = (declared("standards"), CheckQueries::default());
     let direct = (check.run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(direct.len(), 1, "{direct:?}");

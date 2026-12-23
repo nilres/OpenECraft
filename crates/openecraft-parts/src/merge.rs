@@ -132,6 +132,7 @@ pub fn merge(known: &Part, imported: &Part) -> Part {
     let mut out: Part = serde_json::from_value(base).unwrap_or_else(|_| imported.clone());
     out.tech_data = merge_lines(&known.tech_data, &imported.tech_data);
     out.accessories = union(&known.accessories, &imported.accessories);
+    out.required_accessories = union(&known.required_accessories, &imported.required_accessories);
     out.fits = union(&known.fits, &imported.fits);
     out
 }
@@ -185,9 +186,9 @@ pub fn rename_references(parts: &mut [Part], renamed: &[(String, String)]) {
         }
     };
     for p in parts {
-        p.accessories.iter_mut().chain(p.fits.iter_mut()).chain(std::iter::once(&mut p.successor)).for_each(&rename);
+        p.accessories.iter_mut().chain(p.required_accessories.iter_mut()).chain(p.fits.iter_mut()).chain([&mut p.successor, &mut p.variant_of]).for_each(&rename);
         p.components.iter_mut().for_each(|c: &mut Component| rename(&mut c.number));
-        for list in [&mut p.accessories, &mut p.fits] {
+        for list in [&mut p.accessories, &mut p.required_accessories, &mut p.fits] {
             let mut seen = std::collections::BTreeSet::new();
             list.retain(|n| seen.insert(n.clone()));
         }

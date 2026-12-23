@@ -36,7 +36,7 @@ impl PropValue {
     pub fn display_in(&self, unit: &str) -> Option<String> {
         let PropValue::Quantity { si, group } = self else { return None };
         let unit = group.unit(unit)?;
-        Some(format!("{} {}", shown(unit.from_si(*si)), unit.symbol))
+        Some(format!("{} {}", shown(unit.from_si(*si)), unit.display))
     }
 
     /// The number of a value that has one, in SI for a quantity.
@@ -109,7 +109,7 @@ impl PropDef {
     /// Stored text shown in a unit ("5.5 kW"); other types as `format` does.
     pub fn format_in(&self, stored: &str, unit: &str) -> String {
         match (self.ty, self.view_unit(unit), self.parse_value(stored)) {
-            (DataType::Quantity, Some(u), PropValue::Quantity { si, .. }) => format!("{} {}", shown(u.from_si(si)), u.symbol),
+            (DataType::Quantity, Some(u), PropValue::Quantity { si, .. }) => format!("{} {}", shown(u.from_si(si)), u.display),
             _ => self.format(stored),
         }
     }

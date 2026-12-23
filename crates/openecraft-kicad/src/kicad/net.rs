@@ -144,7 +144,7 @@ fn node(prj: &Project, pin: crate::netlist::PinRef) -> Option<(String, String)> 
     }
     let own = || s.pins.get(pin.pin).filter(|d| !d.trim().is_empty()).cloned().unwrap_or_else(|| (pin.pin + 1).to_string());
     let designation = match s.func(&def) {
-        Func::Terminal => s.terminal_key(),
+        Func::Terminal => prj.terminal_key(s),
         Func::Plug(_) => s.label.clone(),
         Func::Plc if def.plc_channel.is_none() && def.plc_channels.is_empty() => s.label.clone(),
         _ => own(),
@@ -200,7 +200,8 @@ pub fn export(prj: &Project, an: &Analysis) -> String {
     for tag in &tags {
         let device = prj.devices.get(*tag);
         let number = device.and_then(|d| d.parts.first()).map(|r| r.number.as_str()).unwrap_or_default();
-        let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| !number.is_empty() && p.number == number);
+        let part = (!number.is_empty()).then(|| crate::parts::find_part(prj, None, number)).flatten();
+        let part = part.as_deref();
         let description = device.map(|d| d.description.trim()).unwrap_or_default();
         let of_part = part.map(|p| p.description.trim()).unwrap_or_default();
         let symbol = symbols.get(tag).map(|s| s.0).unwrap_or_default();

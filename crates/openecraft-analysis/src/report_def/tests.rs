@@ -689,7 +689,7 @@ fn lineup_table(prj: &Project) -> Table {
         ("Position (mm)", 1.0),
     ]);
     for strip in openecraft_core::strips::strip_tags(prj) {
-        let data = prj.strips.get(&strip).cloned().unwrap_or_default();
+        let numbers = openecraft_core::strips::jumper_numbers(prj, &strip);
         let terms = openecraft_core::strips::terminals(prj, &strip);
         let mut x = 0.0;
         for (i, e) in openecraft_core::strips::strip_layout(prj, &strip).into_iter().enumerate() {
@@ -702,7 +702,7 @@ fn lineup_table(prj: &Project) -> Table {
                 openecraft_core::strips::ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
                 openecraft_core::strips::ElementKind::EndPlate => (tr("End plate"), String::new(), None),
             };
-            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
+            let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let row = vec![
                 strip.clone(),
                 (i + 1).to_string(),
@@ -923,10 +923,10 @@ fn field_plant() -> Project {
         let id = prj.new_id();
         prj.field.segments.push(Segment { id, name: name.into(), a, b, kind, ..Default::default() });
     }
-    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0 });
-    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0 });
+    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0, ..Default::default() });
+    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0, ..Default::default() });
     let outline = prj.new_id();
-    prj.field.outlines.push(Outline { id: outline, name: "+M1".into(), points: vec![[8.0, -2.0], [12.0, -2.0], [12.0, 2.0], [8.0, 2.0]], conductive: true });
+    prj.field.outlines.push(Outline { id: outline, name: "+M1".into(), points: vec![[8.0, -2.0], [12.0, -2.0], [12.0, 2.0], [8.0, 2.0]], conductive: true, ..Default::default() });
     prj.field.bonds.push(Bond { id: 1, a: "MET".into(), b: "+CAB1".into(), kind: BondKind::Main, cross_section: "16".into(), length: 3.04, part: "H07V-K 16".into() });
     prj
 }
@@ -1136,7 +1136,9 @@ fn connection_values() -> Project {
         let id = prj.new_id();
         prj.cables.push(Cable { id, tag: tag.into(), cores: cores.into(), length, cable_type: cable_type.into(), cross_section: "1.5".into(), ..Default::default() });
     }
-    prj.strips.entry("-X1".into()).or_default().jumpers = [("1".to_string(), 1), ("3".to_string(), 1)].into();
+    for t in ["1", "3"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, 1);
+    }
     prj
 }
 
@@ -1237,7 +1239,7 @@ fn typed_values() -> Project {
         let (size, length) = values[i % values.len()];
         (w.cross_section, w.length) = (size.into(), length);
     }
-    let one = |name: &str, range: &str, devices: &[&str]| PctLoop { name: name.into(), range: range.into(), devices: devices.iter().map(|d| d.to_string()).collect(), ..Default::default() };
+    let one = |name: &str, range: &str, devices: &[&str]| PctLoop { name: name.into(), range: range.into(), devices: devices.iter().map(|d| (*d).into()).collect(), ..Default::default() };
     prj.pct_loops.extend([one("1.20", "4.20 mA", &["-B1", "-B10", "-B2"]), one("007", "1000", &["", "-B1"]), one("true", "", &[])]);
     prj
 }
@@ -1246,9 +1248,9 @@ fn typed_values() -> Project {
 fn strip_values() -> Project {
     let mut prj = demo_project();
     prj.info.name = "strips".into();
-    let strip = prj.strips.entry("-X1".into()).or_default();
-    strip.spares = 2;
-    strip.jumpers = [("1".to_string(), 1), ("3".to_string(), 2)].into();
+    prj.strips.entry("-X1".into()).or_default().spares = 2;
+    openecraft_core::strips::set_jumper(&mut prj, "-X1", "1", 1);
+    openecraft_core::strips::set_jumper(&mut prj, "-X1", "3", 2);
     prj
 }
 
@@ -1353,9 +1355,10 @@ fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers
     let cards = openecraft_core::plc::cards(&prj);
     let [a, b] = [cards[0].clone(), cards[1].clone()];
     let own = |name: &str| Station { name: name.into(), ..Default::default() };
-    prj.plc.stations = vec![own("CPU 1"), own("CPU 2"), Station { name: "ET 1".into(), kind: StationKind::IoDevice, controller: "CPU 2".into(), ..Default::default() }];
-    prj.plc_cards.insert(a.clone(), PlcCard { station: "CPU 1".into(), rack: "0".into(), slot: "4".into(), ..Default::default() });
-    prj.plc_cards.insert(b.clone(), PlcCard { station: "ET 1".into(), slot: "X2".into(), ..Default::default() });
+    prj.plc.stations = vec![own("CPU 1"), own("CPU 2"), Station { name: "ET 1".into(), kind: StationKind::IoDevice, controller_name: "CPU 2".into(), ..Default::default() }];
+    prj.plc_cards.insert(a.clone(), PlcCard { station_name: "CPU 1".into(), rack_number: "0".into(), slot: "4".into(), ..Default::default() });
+    prj.plc_cards.insert(b.clone(), PlcCard { station_name: "ET 1".into(), slot: "X2".into(), ..Default::default() });
+    prj.upgrade_plc_ids();
     // The second card has the addresses 10.0, 9.0 and so on.
     let mut byte = 10;
     for s in prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).filter(|s| s.tag == b) {

@@ -34,7 +34,7 @@ fn catalog_cable_geometry_is_applied_through_the_shared_registry() {
     s.project_mut().unwrap().parts.push(openecraft_core::parts::Part {number:"RELAY".into(),group:"Relays".into(),..Default::default()});
     let old=s.project().unwrap().cable("-W1").unwrap().part.clone();
     s.project_mut().unwrap().pages[0].symbols.push(openecraft_core::model::SymbolInst {id:999_999,sym:"coil".into(),tag:"-W1".into(),
-        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]),..Default::default()});
+        values:std::collections::BTreeMap::from([("function.part_number".into(),old)]).into(),..Default::default()});
     let result=run(&mut s,"apply_cable_part",json!({"cable":"-W1","part":"DECLARED"})).unwrap();
     assert_eq!((result["part"].as_str(),result["cores"].as_str()),(Some("DECLARED"),Some("BN BU")));
     assert!((result["diameter_mm"].as_f64().unwrap()-6.3).abs()<0.00001);
@@ -182,6 +182,12 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
     c.step("apply_cable_part", json!({ "cable": "-W5", "part": "GEN.CBL-4G1.5" }));
     c.step("move_cable_core", json!({ "cable": "-W1", "core": "GNYE", "before": "BN" }));
+    let key = c.prepare("list_connections", json!({}))[0]["key"].clone();
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BN", "connection": key }));
+    c.step("set_core_spare", json!({ "cable": "-W1", "core": "GNYE", "spare": true }));
+    c.step("add_shield", json!({ "cable": "-W1", "extent": "group", "cores": "BN GNYE" }));
+    let shield = c.prepare("list_cable_cores", json!({ "cable": "-W1" }))["shields"][0]["id"].clone();
+    c.step("remove_shield", json!({ "cable": "-W1", "shield": shield }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -212,4 +218,70 @@ fn cable_cores_are_moved_and_wires_keep_them() {
     assert_eq!(wires(&s), before, "wires keep their cores");
     assert_eq!(run(&mut s, "move_cable_core", json!({ "cable": "-W1", "core": "RD" })).unwrap_err(), "No core RD on cable -W1");
     assert_eq!(run(&mut s, "move_cable_core", json!({ "cable": "-W9", "core": "1" })).unwrap_err(), "No cable -W9");
+}
+
+/// Two different connection keys of the demo, as `list_connections` gives them.
+fn two_keys(s: &mut Session) -> (String, String) {
+    let all = run(s, "list_connections", json!({})).unwrap();
+    let mut keys: Vec<String> = all.as_array().unwrap().iter().map(|c| c["key"].as_str().unwrap().to_string()).collect();
+    keys.sort();
+    keys.dedup();
+    (keys[0].clone(), keys[1].clone())
+}
+
+#[test]
+fn cable_cores_carry_connections_and_shields_through_a_reload() {
+    let mut s = demo();
+    let (k1, k2) = two_keys(&mut s);
+    let cores = s.project().unwrap().cable("-W1").unwrap().core_list();
+    let (c0, c1, c2) = (cores[0].as_str(), cores[1].as_str(), cores[2].as_str());
+    let r = run(&mut s, "assign_core", json!({ "cable": "-W1", "core": c0, "connection": k1 })).unwrap();
+    assert_eq!(r["connection"], json!(k1));
+    run(&mut s, "assign_core", json!({ "cable": "-W1", "core": c1, "connection": k2 })).unwrap();
+    let before = s.project().unwrap().cable("-W1").unwrap().clone();
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-W1", "core": c2, "connection": k1 })).unwrap_err().contains("already carried"));
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-W1", "core": c2, "connection": "999:0-998:0" })).unwrap_err().contains("No connection"));
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-W1", "core": "XX" })).unwrap_err().contains("No core"));
+    assert_eq!(s.project().unwrap().cable("-W1").unwrap(), &before);
+    run(&mut s, "set_core_spare", json!({ "cable": "-W1", "core": c2, "spare": true })).unwrap();
+    let shield = run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "group", "cores": format!("{c0} {c1}"), "name": "S1" })).unwrap();
+    assert!(run(&mut s, "add_shield", json!({ "cable": "-W1", "extent": "half" })).unwrap_err().contains("Unknown shield extent"));
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert_eq!((listed["cores"][0]["connection"].clone(), listed["cores"][2]["spare"].clone()), (json!(k1), json!(true)));
+    assert_eq!((listed["shields"][0]["extent"].clone(), listed["shields"][0]["cores"].clone()), (json!("group"), json!([c0, c1])));
+    let prj = s.project().unwrap();
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.cable("-W1"), prj.cable("-W1"));
+    // Freed again, and the shield gone.
+    run(&mut s, "assign_core", json!({ "cable": "-W1", "core": c0 })).unwrap();
+    assert!(s.project().unwrap().cable("-W1").unwrap().core_row(c0).unwrap().connection.is_none());
+    run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": shield["shield"] })).unwrap();
+    assert!(s.project().unwrap().cable("-W1").unwrap().shields.is_empty());
+}
+
+#[test]
+fn renamed_cores_keep_their_connection() {
+    let mut s = demo();
+    let (k1, _) = two_keys(&mut s);
+    let cores = s.project().unwrap().cable("-W1").unwrap().core_list();
+    run(&mut s, "assign_core", json!({ "cable": "-W1", "core": cores[1], "connection": k1 })).unwrap();
+    let renamed: Vec<String> = (1..=cores.len()).map(|i| i.to_string()).collect();
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "cores": renamed.join(" ") })).unwrap();
+    let c = s.project().unwrap().cable("-W1").unwrap();
+    assert_eq!(c.core_row("2").and_then(|r| r.connection).map(|k| k.to_string()), Some(k1));
+}
+
+/// Plan 2.29, PR 2: a core taken off a wire leaves the core row of the cable in the same step, and undo puts it back.
+#[test]
+fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
+    let (plugins, mut prj) = crate::builtin::step_testing::setup();
+    prj.normalize();
+    let cable = prj.cable("-W1").unwrap();
+    let carried: Vec<String> = cable.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone()).collect();
+    assert!(carried.len() > 1, "{carried:?}");
+    let (page, w) = prj.pages.iter().find_map(|pg| pg.wires.iter().find(|w| w.cable == "-W1" && w.core == carried[0]).map(|w| (pg.name.clone(), w.id))).unwrap();
+    let after = crate::builtin::step_testing::step(&plugins, &prj, "update_wire", json!({ "page": page, "id": w, "cable": "", "core": "" }), false, &[]);
+    let row = |p: &Project, core: &str| p.cable("-W1").unwrap().core_row(core).and_then(|r| r.connection);
+    assert_eq!(row(&after, &carried[0]), None);
+    assert_eq!(row(&after, &carried[1]), row(&prj, &carried[1]));
 }

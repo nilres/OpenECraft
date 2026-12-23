@@ -1,0 +1,48 @@
+{
+  "id": "33c26e9cfc5df869e369793180092152",
+  "name": "HAG.HA354",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HA354",
+  "item": {
+    "number": "HAG.HA354",
+    "type_number": "HA354",
+    "order_number": "HA354",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Load break switch 3P 250 A with visible isolation, rotary handle",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Main switch",
+    "identifier": "Q",
+    "price": 407,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "415 V AC",
+    "current": "250 A",
+    "power": "",
+    "tech_data": "Poles: 3\nIndication: visible isolation\nStandard: IEC 60947-3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 150,
+    "height": 175,
+    "depth": 140,
+    "weight": 2.1,
+    "mounting": "Mounting plate",
+    "mounting_data": {
+      "power_loss": 18
+    },
+    "functions": [
+      {
+        "kind": "Disconnector3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

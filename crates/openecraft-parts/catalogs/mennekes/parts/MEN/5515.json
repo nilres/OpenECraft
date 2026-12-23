@@ -1,0 +1,48 @@
+{
+  "id": "a3ce20d1c9a977fa1f2701868299c211",
+  "name": "MEN.5515",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MEN.5515",
+  "item": {
+    "number": "MEN.5515",
+    "type_number": "5515",
+    "order_number": "5515",
+    "manufacturer": "Mennekes",
+    "supplier": "",
+    "description": "CEE wall socket 16 A 5-pole 400 V 6 h, IP67, screw terminals, large connection space for looping through",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Socket outlet",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nProtection: IP67\nPoles: 5\nClock position: 6 h\nConnection: screw terminals",
+    "certificates": "",
+    "datasheet": "",
+    "width": 118,
+    "height": 253,
+    "depth": 152,
+    "weight": 0.74,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "SocketOutlet",
+        "pins": "L1 L2 L3 N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -8,6 +8,23 @@ Pages, devices and their structure, live cross references, editing tools, naviga
 
 Multi-line schematic pages (A3, 10 columns / 6 rows, title block),
 cover sheet and generated report pages. Page navigator with reordering.
+A plot frame drawn freely can declare its own path areas (columns and rows of any
+width); its texts, the cross references and the path numbers follow them.
+In the plot frame tab, **Path areas** › **Set one by one** turns the even columns
+and rows into areas whose edges and sizes can be changed and are shown over the
+preview; **Even** goes back to the grid.
+The check *Path areas of the plot frames* (`plot_frame_areas`) warns about areas that
+overlap, lie outside the border or have no width or height.
+
+The built-in cover sheet (title, description and a box with company, creator, date, revision
+and number of pages) is edited like any page: *Edit cover sheet layout* in the *Page templates*
+tab of the *Forms and frames* pane, shown while a cover sheet is open (command `edit_cover_layout`),
+puts its texts and its box on the page as items to move, change or delete and switches the
+built-in layout off for that page (page property *Cover sheet layout*); the texts keep
+special texts such as `{company}` as their values, so they still follow the project. The copy
+button of a row of the *Page templates* tab makes a template of the project from any page
+template, a built-in one too (command `copy_page_template`); a copy of the cover sheet gets
+the same items, so a company's own cover sheet is laid out once and inserted from there.
 
 ## Device-oriented engineering
 
@@ -226,6 +243,8 @@ normally open and a normally closed contact above a line (the main contacts left
 if there are any) and the cross references of the contacts below it in their columns, a
 changeover contact in both. Commands:
 `set_cross_references --contact_image_place --contact_image_form`, `place_contact_image`.
+
+Besides the interruption point with its open arrow the library has a compact one (*Interruption point, compact*, `intr_compact`): a short stem with a small filled arrow and its name beside the tip, for dense distribution drawings. It behaves as the other in every way: direction, chains and cross references come from its function, not from its drawing, and replacing one by the other keeps them.
 
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow
@@ -533,6 +552,64 @@ PLC inputs and outputs write their card tag and their address in fields of their
 their tag block holds their function text and is placed, dragged and set in *Property
 placement* (*Display* in the properties) like that of the other symbols.
 
+## Text mode
+
+*Edit › Text mode* (Shift + T) shows every text of the selected symbols and wires in a
+dashed frame: the tag block, the placed
+properties, the connection point designations, the texts of interruption points, the
+contact image, the texts the symbol itself writes from its device (number and strip tag of a terminal, label; only what is changed is kept as user defined at this symbol, the rest follows the symbol), the placed wire labels (number, colour, cross-section, core, cable) and the
+cable core texts. A field without a value is framed too and shows its name in grey above it; a
+click into it types its value in place, a double-click does so for any field that holds
+a value of its own. A click gives a field a handle: drag it and the baseline of its first line lands on the grid of the page (Alt: freely; for a text at an angle the grid is turned with it, so that texts at the same angle line up),
+turn it by its turning handle (as the handle of a symbol: steps of 15°, 1° with Alt held), make its box
+narrower or wider by its side grips, and the text wraps at the box. The bar below it
+sets the text height, bold and italic, the alignment, the angle, the layer and the box
+width, as far as the text keeps them, and *Reset* takes it back to its automatic place.
+A click on another symbol or wire shows its texts instead, a click beside every object none;
+Ctrl + click on another symbol or wire shows its texts too. Ctrl + click or a frame gives several fields a handle, which then move and are formatted
+together; the arrow keys move them so that the baseline of the first line lands on the next
+grid line, Alt + arrow by 0.1 mm; Ctrl + A gives every text shown that has a value a handle, and wherever the group is taken hold of, the first text of the object selected first is the one that lands on the grid; *Apply to selection* in the bar gives every selected object with the same symbol the places and settings of all texts of the object selected first; Tab and Shift + Tab move the handle to the next and the previous text in
+reading order. While texts are dragged a thin line leads from each to its symbol or
+wire: a placed wire label goes to the middle of the straight wire of its connection
+nearest to where it is dropped, also to another wire of the same connection. Text mode is
+switched on and off: it also begins with nothing selected and stays on until Esc or
+*Edit › Text mode* ends it (another tool ends it too). The places are saved with the project, so every
+print and export shows them.
+
+Several fields with a handle have a frame around them. They move together, the text taken hold
+of landing on the grid; the turning handle on that frame turns them as a group about its middle,
+while the angle in the bar turns each about its own place; they get
+the same box width and take the same setting of the bar together; a click on one of them
+keeps the others and puts the handles on it. The tag block keeps a text height (its other
+lines in proportion), bold and italic, an alignment, an angle and a box width of its own,
+and every export draws it so. *Discard* takes the texts with a handle back to how they
+were when text mode began (or when their symbol or wire joined it); *Reset* takes them to
+their automatic place and settings.
+
+Text mode works in the front view of the panel layout too (*Edit › Text mode*, Shift + T,
+or *Text mode* in the context menu of the selection): it frames the labels of the selected
+items, then of the item clicked (the tag of a device, the cross-section and cut length of a rail, duct or busbar, the
+part number of an accessory), which are dragged on the grid of the layout, turned, sized,
+given a box width, formatted, discarded and reset in the same way; the pages of the layout
+draw them so.
+
+The other drawn views have the same text mode, from a *Text mode* button of their own or
+Shift + T over the drawing: the symbol editor (the texts, fields and attribute blocks of
+the symbol: place, height, alignment and angle), the title block editor (the texts of the
+title block, fixed and with placeholders: place, height, bold, italic, alignment and angle)
+and the plant layout of field wiring (the names of the outlines and segments and the tags
+of the places: place, height, bold, italic and angle, the height in metres of the plant).
+Frames, handles, turning steps, the bar, Ctrl + click, frames around several, Tab, the
+arrow keys and *Discard* work as above; the texts of a symbol and of a title block have no
+automatic place, so their bar has no *Reset*. The rows of an attribute block keep following
+each other across its text when it is turned.
+
+In the floor plan of a room *Edit › Text mode* (Shift + T) frames the numbers and lengths of
+the walls and inner walls, the names of the cabinets standing in it and the tags of the
+parts on its floor: place, height, bold, italic and angle, with *Discard* and *Reset*. A text
+given a height keeps it in mm of the room; the others stay as high on the screen at every
+zoom.
+
 ## Find
 
 **Find** (*Home › Find…*, `Ctrl+F`): searches the whole project (page names and
@@ -589,7 +666,7 @@ from template* starts from a built-in template (empty IEC 60204-1 project; machi
 with cover sheet, table of contents, structured schematic pages and report pages;
 distribution board with single-line overview, climate and short-circuit reports) or
 from any project file; *Save as project template…* writes the current project
-without revisions, baselines, review, wiring marks and accepted check messages.
+without revisions, checkpoints, review, wiring marks and accepted check messages.
 Command line: `new_project --template Machine` (or a file); `new_project --example
 <name>` starts from an [example project](../../README.md#example-projects).
 
