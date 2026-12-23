@@ -88,7 +88,6 @@ Accumulator	Akümülatör
 Accuracy	Doğruluk
 Accuracy class	Doğruluk sınıfı
 Activate option {} first: it hides content of these pages	Önce {} seçeneğini etkinleştirin: bu sayfaların içeriğini gizliyor
-Activate option {} in the subproject first	Önce alt projede {} seçeneğini etkinleştirin
 Activate option {} in the target project first	Önce hedef projede {} seçeneğini etkinleştirin
 Active representation types	Etkin gösterim türleri
 Actuated by	Tahrik eden
@@ -1318,6 +1317,7 @@ No light	Işık yok
 No luminaire of the room shines	Odanın hiçbir armatürü yanmıyor
 No luminaire {}	Armatür {} yok
 No luminaires	Armatür yok
+No option content is kept without a page under the id {}	{} id değeriyle sayfasız saklanan seçenek içeriği yok
 No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
 No pin {} on plug {}	{1} fişinde {0} pini yok
@@ -1420,6 +1420,8 @@ Operating hours	Çalışma saatleri
 Operating range of the coil	Bobinin çalışma aralığı
 Operator desk	Operatör masası
 Operator panel	Operatör paneli
+Option content {} is kept without a page: its page {} no longer exists	Seçenek içeriği {} sayfasız saklanıyor: sayfası {} artık yok
+Option content {} is kept without a page: the project holds another state of it	Seçenek içeriği {} sayfasız saklanıyor: projede bunun başka bir durumu var
 Option {} is inactive: its content is hidden	{} seçeneği etkin değil: içeriği gizli
 Option {}: {}	{} seçeneği: {}
 Option {}: {} assigned objects no longer exist	{} seçeneği: atanmış {} nesne artık mevcut değil
@@ -1518,6 +1520,7 @@ Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page types	Sayfa tipleri
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
 Page {} is locked	Sayfa {} kilitli
+Page {} is no schematic, overview or graphics page: it takes no objects	{} sayfası bir şema, genel bakış veya grafik sayfası değil: nesne alamaz
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
 Page {} is released: it cannot be changed	{} sayfası yayımlanmış: değiştirilemez
 Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
@@ -2710,7 +2713,6 @@ yellow	sarı
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	İşlem günlüğünün {} değişikliği, bu arada dosyalarda yapılan değişikliklerle çakışıyor: dosyalar kendi değerlerini koruyor
-{} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği, başka bir programın bu arada değiştirdiği dosyalara yeniden uygulandı
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	İşlem günlüğündeki tüm alanlara ait {} değişiklik yeniden uygulanamıyor: günlük değerlerini içermiyor
 {} differences taken over	{} fark aktarıldı

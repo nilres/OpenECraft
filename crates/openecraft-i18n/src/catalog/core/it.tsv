@@ -88,7 +88,6 @@ Accumulator	Accumulatore idraulico
 Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
-Activate option {} in the subproject first	Attiva prima l'opzione {} nel sottoprogetto
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
 Active representation types	Tipi di rappresentazione attivi
 Actuated by	Azionato da
@@ -1319,6 +1318,7 @@ No light	Nessuna luce
 No luminaire of the room shines	Nessun apparecchio di illuminazione del locale è acceso
 No luminaire {}	Nessun apparecchio di illuminazione {}
 No luminaires	Nessun apparecchio di illuminazione
+No option content is kept without a page under the id {}	Nessun contenuto di opzioni è conservato senza pagina con l'id {}
 No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No pin {} on plug {}	Nessun pin {} sul connettore {}
@@ -1422,6 +1422,8 @@ Operating hours	Ore di esercizio
 Operating range of the coil	Campo di funzionamento della bobina
 Operator desk	Pulpito di comando
 Operator panel	Pannello operatore
+Option content {} is kept without a page: its page {} no longer exists	Il contenuto dell'opzione {} è conservato senza pagina: la sua pagina {} non esiste più
+Option content {} is kept without a page: the project holds another state of it	Il contenuto dell'opzione {} è conservato senza pagina: il progetto ne contiene un altro stato
 Option {} is inactive: its content is hidden	L'opzione {} non è attiva: il suo contenuto è nascosto
 Option {}: {}	Opzione {}: {}
 Option {}: {} assigned objects no longer exist	Opzione {}: {} oggetti assegnati non esistono più
@@ -1520,6 +1522,7 @@ Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page types	Tipi di pagina
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
+Page {} is no schematic, overview or graphics page: it takes no objects	La pagina {} non è una pagina di schema, di panoramica o di grafica: non accetta oggetti
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Page {} is released: it cannot be changed	La pagina {} è rilasciata: non può essere modificata
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
@@ -2714,7 +2717,6 @@ yellow	giallo
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modifiche del giornale delle operazioni sono in conflitto con modifiche apportate nel frattempo ai file: i file mantengono i loro valori
-{} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate sui file che un altro programma ha modificato nel frattempo
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modifiche di campi interi nel giornale delle operazioni non possono essere riapplicate: il giornale non contiene i loro valori
 {} differences taken over	{} differenze acquisite

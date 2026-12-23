@@ -602,7 +602,7 @@ Consecutive addresses from the start byte, in schematic order	시작 바이트�
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
 Contacts with connection points	연결 지점이 있는 접점
-Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	비활성 옵션의 내용은 숨겨집니다. 그려지지 않고, 평가, 보고 또는 내보내기에서 제외됩니다.
+Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	비활성 옵션의 내용은 평가, 보고 또는 내보내기에서 제외됩니다. 페이지에서는 흐리게 그려지거나 숨겨집니다(보기 › 비활성 옵션).
 Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
 Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다시 배선하는 중…
@@ -655,6 +655,7 @@ Create and open	만들고 열기
 Create bus cables	버스 케이블 만들기
 Create draft	초안 만들기
 Create revision	개정 만들기
+Created	생성됨
 Created on the server	서버에서 만든 정보
 Created {}	생성: {}
 Created {} as a copy of {} and opened it	{}을(를) {}의 사본으로 만들고 열었습니다
@@ -747,6 +748,7 @@ Delete the property and all its values	속성 및 모든 값 삭제
 Delete this workspace	이 작업 공간 삭제
 Delete variant	변형 삭제
 Delete zone	구역 삭제
+Deleted	삭제됨
 Deleted completely: {} items of the layout, {} functions on the pages	완전히 삭제됨: 레이아웃 요소 {}개, 페이지의 기능 {}개
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	완전히 삭제됨: 레이아웃 요소 {}개, 페이지의 기능 {}개. 기능 {}개는 편집할 수 없는 페이지에 남습니다
 Deletes the report blocks at and below this level with the pages they generated	이 수준과 그 하위의 보고서 블록을 생성한 페이지와 함께 삭제합니다
@@ -897,6 +899,7 @@ Draws the selected symbols, texts, pictures and shapes over the others of their 
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 아래에 그립니다
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대, 심선이 있는 케이블 또는 작업장용 동바를 그립니다. 양식의 열은 사용되지 않습니다
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	기호를 크게 또는 작게 그립니다. 텍스트 크기는 유지되고 연결된 전선이 따라갑니다
+Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed	비활성 옵션의 내용을 페이지에 흐리게 그립니다. 끄면 숨겨지며 인쇄되지 않습니다
 Drilling list (CSV)	드릴 목록 (CSV)
 Drilling list of this face (CSV)	이 면의 드릴링 목록(CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	표시된 면의 드릴 패턴 (DXF, DWG 또는 CSV)
@@ -1989,6 +1992,7 @@ Page templates (JSON) from another project	다른 프로젝트의 페이지 템�
 Page tree	페이지 트리
 Page {} (deleted)	페이지 {}(삭제됨)
 Page {} ({})	페이지 {}({})
+Page {} belongs to option {}, which is switched off.	페이지 {}은(는) 비활성 옵션 {}에 속합니다.
 Page {} cannot be told apart by its name, rename it first	{} 페이지는 이름으로 구별할 수 없습니다. 먼저 이름을 바꾸세요
 Page {} is locked by {}: nothing can be copied onto it.	페이지 {}이(가) {}에 의해 잠겨 있습니다. 아무것도 복사할 수 없습니다.
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
@@ -2782,8 +2786,11 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	외함 도어를 열거나 닫습니다(도어 기기와 전선이 함께 움직임). 각도는 마우스 오른쪽 클릭 메뉴에 있습니다
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	회전 프레임을 열린 외함 밖으로 회전하거나 되돌립니다: 프레임에 장착된 것은 함께 회전하고, 전선은 힌지까지 회전합니다
 Switch off the check \"{}\"	\"{}\" 검사 끄기
+Switch the option on	옵션 활성화
 Switched off for this installation ({})	이 설치에서 꺼져 있습니다({})
 Switched off on this computer ({})	이 PC에서 꺼져 있습니다({})
+Switched-off option	비활성 옵션
+Switched-off options	비활성 옵션
 Switches	스위치
 Switches the options with a condition by the configurator options	조건이 있는 옵션을 컨피규레이터 옵션에 따라 전환합니다
 Switches to this workspace with its panes at their default places	이 작업 공간으로 전환하고 창을 기본 위치로 되돌립니다
@@ -2954,12 +2961,14 @@ The names of the pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
 The new symbol cuts {} wires	새 심볼이 전선 {}개를 자릅니다
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
+The object belongs to option {}, which is switched off.	이 객체는 비활성 옵션 {}에 속합니다.
 The object has changed in the meantime	그 사이에 개체가 변경되었습니다
 The open project already has your version	열린 프로젝트에 이미 내 버전이 있습니다
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	열린 프로젝트에 아직 프로젝트 서버에 저장되지 않은 변경 내용이 있습니다. 먼저 저장할지 묻습니다. 저장된 변경 내용만 사본에 포함됩니다.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	열린 프로젝트는 이 프로젝트의 로컬 복구 사본입니다. 그 변경 내용은 프로젝트 서버에 없으며 사본에 포함되지 않습니다.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	열린 프로젝트는 로컬 복구 사본입니다. 변경 사항은 프로젝트 서버에 저장되지 않았습니다. 공유 프로젝트를 열기 전에 로컬에 저장할지 버릴지 결정합니다.
 The open project keeps its own number of undo steps: {}	열린 프로젝트에는 자체 실행 취소 단계 수가 있습니다: {}
+The page belongs to a switched-off option – read only	이 페이지는 비활성 옵션에 속합니다 – 읽기 전용
 The page has changed	페이지가 변경되었습니다
 The page keeps this grid size; the other pages use yours	이 페이지는 이 그리드 크기를 유지하고, 다른 페이지는 사용자의 크기를 사용합니다
 The page name gets the section number	페이지 이름에 구역 번호가 붙습니다
@@ -3508,6 +3517,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{}은(는) 모두 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
 {} at {}, {}	{} {}, {}
 {} attached to {}	{}을(를) {}에 연결했습니다
+{} belongs to option {}, which is switched off.	{}은(는) 비활성 옵션 {}에 속합니다.
 {} bundles, {} branch points	번들 {}개, 분기점 {}개
 {} bundles, {} branch points, {} cable ties	번들 {}개, 분기점 {}개, 케이블 타이 {}개
 {} bus cables created	버스 케이블 {}개 만들어짐

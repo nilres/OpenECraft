@@ -255,7 +255,7 @@ fn store_modules_read_no_clock_or_process_of_std() {
             continue;
         }
         let mut text = std::fs::read_to_string(&file).unwrap();
-        if let Some((_, function)) = STD_CLOCK_CALLERS.iter().find(|(pinned, _)| *pinned == name) {
+        for (_, function) in STD_CLOCK_CALLERS.iter().filter(|(pinned, _)| *pinned == name) {
             text = outside_function(&text, function);
         }
         found.extend(std_clock_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
@@ -497,7 +497,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom", "symlib"]),
     ("symlib", &["geom", "model", "symbols", "text"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
@@ -508,7 +508,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("representation", &["model", "settings", "symbols"]),
     ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
     ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols", "symlib"]),
-    ("engine", &["geom", "model", "objectid"]),
+    ("engine", &["geom", "model", "objectid", "options"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
     ("frame", &["geom", "model"]),
@@ -649,9 +649,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("solidcraft", &["zip"]),
     ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "objectid", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
-    ("collab", &["error_kind", "inspection", "model", "placements", "report_blocks", "review"]),
+    ("collab", &["error_kind", "inspection", "model", "options", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "parallel", "phases", "properties", "schema"]),
+    ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
@@ -1920,4 +1920,119 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
     assert!(reads_strip_order("strips.insert(t, StripData { levels, ..d });"));
     assert!(!reads_strip_order("let top = e.levels.iter().max();"));
     assert!(!reads_strip_order("bld::level_index(b, key).map(|li| b.levels[li].id)"));
+}
+
+/// Roadmap 2.23 (D-AG05): what a switched-off option holds stays on its page, apart from what is in effect
+/// (`options::settle`). The lists of a page hold what is in effect; the rest is read by the files below alone, so the
+/// netlist, checks, reports and exports cannot take it for part of the project.
+#[test]
+fn switched_off_content_is_read_by_the_listed_files_alone() {
+    const READERS: [(&str, &str); 49] = [
+        ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
+        ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
+        ("crates/openecraft-api/src/builtin/tables.rs", "the command find, when it is asked for"),
+        ("crates/openecraft-canvas/src/editor.rs", "the page shown draws it faint"),
+        ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
+        ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
+        ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
+        ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
+        ("crates/openecraft-core/src/project_copy.rs", "a copy without pages has no switched-off ones"),
+        ("crates/openecraft-core/src/render/switched_off.rs", "the faint drawing, for the editor alone"),
+        ("crates/openecraft-core/src/report_blocks.rs", "the pages of a renamed report block"),
+        ("crates/openecraft-core/src/revision.rs", "a release covers what is switched off"),
+        ("crates/openecraft-core/src/search.rs", "the search finds it when it is asked for"),
+        ("crates/openecraft-core/src/storage.rs", "the files of a project"),
+        ("crates/openecraft-core/src/subproject.rs", "a subproject takes it along"),
+        ("crates/openecraft-core/src/transfer.rs", "a copied page takes it along"),
+        ("crates/openecraft-core/src/verify.rs", "the integrity of all data"),
+        ("crates/openecraft-design/src/conndef.rs", "an end that is switched off is no orphan"),
+        ("crates/openecraft-design/src/interchange.rs", "ids in use"),
+        ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
+        ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),
+        ("crates/openecraft-design/src/symbol_inputs.rs", "the values of placed symbols follow a renamed input"),
+        ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
+        ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
+        ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
+        ("crates/openecraft-model/src/identity.rs", "ids in use"),
+        ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
+        ("crates/openecraft-model/src/model.rs", "the field of a page"),
+        ("crates/openecraft-model/src/model/jumper_links.rs", "the upgrade of older files"),
+        ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
+        ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),
+        ("crates/openecraft-model/src/model/potentials.rs", "connection classes follow a rename"),
+        ("crates/openecraft-model/src/model/structure_levels.rs", "the levels of all identifiers"),
+        ("crates/openecraft-model/src/model/structure_refs.rs", "the rows of all identifiers"),
+        ("crates/openecraft-model/src/options.rs", "the filter"),
+        ("crates/openecraft-model/src/placements.rs", "a function that is switched off is not gone"),
+        ("crates/openecraft-model/src/properties.rs", "the property values of all symbols"),
+        ("crates/openecraft-model/src/props.rs", "the property arrangement of all symbols"),
+        ("crates/openecraft-model/src/schema.rs", "a renamed property of all symbols"),
+        ("crates/openecraft-model/src/sections.rs", "page names follow the number of their section"),
+        ("crates/openecraft-model/src/structure.rs", "page codes follow a rename, those in use stay"),
+        ("crates/openecraft-model/src/structure/segments.rs", "the identifiers in use"),
+        ("crates/openecraft-model/src/structure/tag_fields.rs", "the tags of all symbols"),
+        ("crates/openecraft-model/src/symlib.rs", "a symbol in use on switched-off content is in use"),
+        ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
+        ("crates/openecraft-model/src/translation.rs", "the texts in use"),
+        ("crates/openecraft-model/src/working_copy.rs", "new ids for all objects"),
+        ("crates/openecraft-panes/src/app/switched_off_ui.rs", "the faint pages of the page list and their window"),
+        ("openecraft/src/app/switched_off_ui.rs", "the option of a faint item or page"),
+    ];
+    let reads = |text: &str| text.lines().any(|l| reads_switched_off(&code_of(l)));
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !READERS.iter().any(|(name, _)| *name == display(p)))
+        .filter(|p| reads(&std::fs::read_to_string(p).unwrap()))
+        .map(|p| display(&p))
+        .collect();
+    assert!(problems.is_empty(), "read `pages` and the lists of a page, they hold what is in effect; a file that has to know switched-off content is listed here with its reason:\n{}", problems.join("\n"));
+    assert_pins_in_use(&READERS.map(|(name, _)| name), reads);
+}
+
+/// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
+fn reads_switched_off(code: &str) -> bool {
+    const NAMES: [&str; 30] = [
+        ".switched_off",
+        "switched_off_items",
+        "take_switched_off_items",
+        "fit_switched_off",
+        "leave_switched_off_out",
+        "switched_off_pages",
+        "switched_off_pages_mut",
+        "switched_off_ids",
+        "switched_off_in",
+        "each_switched_off_mut",
+        "each_symbol_mut",
+        "switched_off_members",
+        "carry_switched_off",
+        "drop_switched_off_pages",
+        "holds_switched_off",
+        "SwitchedOff::of",
+        "switched_off_alone",
+        "switched_off_by",
+        "switched_off_page_alone",
+        "switched_off_places",
+        "switched_off_apart",
+        "find_switched_off",
+        "switch_all_on",
+        "switch_all_options_on",
+        "with_all_options",
+        "option_content",
+        "whole_pages",
+        "whole_pages_mut",
+        "whole_project",
+        "lost_content",
+    ];
+    let word = |c: char| c.is_alphanumeric() || c == '_';
+    NAMES.iter().any(|name| code.match_indices(name).any(|(i, _)| (name.starts_with('.') || !code[..i].ends_with(word)) && !code[i + name.len()..].starts_with(word)))
+}
+
+#[test]
+fn the_guard_of_switched_off_content_finds_every_way_to_it() {
+    for code in ["for i in prj.switched_off() {", "page.switched_off.push(s);", "prj.whole_pages().count()", "pg.switched_off_items().iter()", "options::switched_off_in(&pages, o)"] {
+        assert!(reads_switched_off(code), "{code}");
+    }
+    for code in ["let switched_off = command.is_none();", "if switched_off {", "self.switched_off_hint()", "prj.pages.iter()"] {
+        assert!(!reads_switched_off(code), "{code}");
+    }
 }

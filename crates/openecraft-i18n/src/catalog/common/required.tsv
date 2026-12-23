@@ -375,6 +375,7 @@ Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
 Jumper	Brücke	Pont	Puente
+Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
@@ -933,6 +934,7 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	Das SPS-Plugin ist ausgeschaltet	Le plugin API est désactivé	El plugin de PLC está desactivado
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
+The changes could not be written to the files of the project	Die Änderungen konnten nicht in die Dateien des Projekts geschrieben werden	Les modifications n'ont pas pu être écrites dans les fichiers du projet	Los cambios no se pudieron escribir en los archivos del proyecto
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
@@ -958,7 +960,9 @@ The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un 
 The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
+The values of the operation journal could not be taken: {}	Die Werte des Operationsjournals konnten nicht übernommen werden: {}	Les valeurs du journal des transactions n'ont pas pu être reprises : {}	No se pudieron tomar los valores del diario de operaciones: {}
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
+There is no conflict {}	Es gibt keinen Konflikt {}	Il n'y a pas de conflit {}	No hay ningún conflicto {}
 Thermal	Thermik	Thermique	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
@@ -1096,6 +1100,7 @@ yes	ja	oui	sí
 {} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función
 {} cannot be operated by hand	{} lässt sich nicht von Hand betätigen	{} ne peut pas être actionné à la main	{} no se puede accionar a mano
+{} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} für Rückgängig aufbewahrte Zeichnungen konnten nicht aus dem Ordner gelesen werden, in dem das Projekt zuvor gespeichert war: Behalten Sie diesen Ordner	{} dessins conservés pour l'annulation n'ont pas pu être lus dans le dossier où le projet était enregistré auparavant : conservez ce dossier	No se pudieron leer {} dibujos guardados para deshacer de la carpeta en la que se guardó antes el proyecto: conserve esa carpeta
@@ -1112,6 +1117,7 @@ yes	ja	oui	sí
 {} lx, uniformity {}	{} lx, Gleichmäßigkeit {}	{} lx, uniformité {}	{} lx, uniformidad {}
 {} mm	{} mm	{} mm	{} mm
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
+{} on page {}	{} auf Seite {}	{} sur la page {}	{} en la página {}
 {} parts	{} Artikel	{} articles	{} artículos
 {} projects	{} Projekte	{} projets	{} proyectos
 {} symbols	{} Symbole	{} symboles	{} símbolos
@@ -1119,6 +1125,7 @@ yes	ja	oui	sí
 {} wires	{} Leitungen	{} fils	{} hilos
 {} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, zusammen mit der Leitung nach {}	{}, avec le fil vers {}	{}, junto con el cable hacia {}
+{}: the project was read again from the program that has it open	{}: Das Projekt wurde erneut von dem Programm gelesen, das es geöffnet hat	{} : le projet a été relu depuis le programme qui l'a ouvert	{}: el proyecto se volvió a leer del programa que lo tiene abierto
 {}: {}	{}: {}	{} : {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio

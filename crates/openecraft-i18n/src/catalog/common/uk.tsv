@@ -995,6 +995,7 @@ yes	так
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну
+{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
@@ -1007,6 +1008,7 @@ yes	так
 {} lx, uniformity {}	{} lx, рівномірність {}
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
+{} on page {}	{} на сторінці {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} symbols	Символів: {}

@@ -88,7 +88,6 @@ Accumulator	Acumulator
 Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
-Activate option {} in the subproject first	Activați mai întâi opțiunea {} în subproiect
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
 Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
@@ -1319,6 +1318,7 @@ No light	Fără lumină
 No luminaire of the room shines	Niciun corp de iluminat al încăperii nu luminează
 No luminaire {}	Niciun corp de iluminat {}
 No luminaires	Fără corpuri de iluminat
+No option content is kept without a page under the id {}	Niciun conținut de opțiuni nu este păstrat fără pagină sub id-ul {}
 No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
@@ -1421,6 +1421,8 @@ Operating hours	Ore de funcționare
 Operating range of the coil	Domeniul de funcționare al bobinei
 Operator desk	Pupitru de comandă
 Operator panel	Panou de operare
+Option content {} is kept without a page: its page {} no longer exists	Conținutul de opțiune {} este păstrat fără pagină: pagina sa {} nu mai există
+Option content {} is kept without a page: the project holds another state of it	Conținutul de opțiune {} este păstrat fără pagină: proiectul conține o altă stare a lui
 Option {} is inactive: its content is hidden	Opțiunea {} este inactivă: conținutul său este ascuns
 Option {}: {}	Opțiunea {}: {}
 Option {}: {} assigned objects no longer exist	Opțiunea {}: {} obiecte atribuite nu mai există
@@ -1519,6 +1521,7 @@ Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page types	Tipuri de pagină
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
+Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
@@ -2713,7 +2716,6 @@ yellow	galben
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modificări din jurnalul operațiilor sunt în conflict cu modificări făcute între timp în fișiere: fișierele își păstrează valorile
-{} changes of the operation journal were not in the files yet: they were replayed	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou peste fișierele pe care un alt program le-a modificat între timp
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modificări ale unor câmpuri întregi din jurnalul operațiilor nu pot fi aplicate din nou: jurnalul nu conține valorile lor
 {} differences taken over	{} diferențe preluate

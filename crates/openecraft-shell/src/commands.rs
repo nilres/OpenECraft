@@ -46,6 +46,7 @@ pub enum Cmd {
     ProjectProperties,
     ProjectMaintenance,
     NewProjectId,
+    ReplayConflicts,
     Settings,
     Quit,
     // Home
@@ -176,6 +177,7 @@ pub enum Cmd {
     ConnectionPoints,
     RevisionMarks,
     MacroBoxes,
+    SwitchedOffOptions,
     WireColours,
     HighlightDevice,
     Panes,
@@ -667,6 +669,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Removes what the project no longer uses and the accepted check messages no finding matches any more")),
     d(C::NewProjectId, "new_project_id", tr_const!("New project ID"), I::Info)
         .tip(tr_const!("Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own")),
+    d(C::ReplayConflicts, "replay_conflicts", tr_const!("Conflicts of the operation journal"), I::Warning).tool(ToolPane::ReplayConflicts)
+        .tip(tr_const!("Changes of the operation journal that conflict with changes made to the files meanwhile, such as a git pull: keep the files' value or take the journal's, property by property")),
     d(C::Settings, "settings", tr_const!("Settings…"), I::Settings).tip(tr_const!("Project and user settings in one dialog")),
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
@@ -847,6 +851,9 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionPoints, "connection_points", tr_const!("Connection points"), I::Pins).toggle(),
     d(C::RevisionMarks, "revision_marks", tr_const!("Revision marks"), I::RevisionMarks).toggle(),
     d(C::MacroBoxes, "macro_boxes", tr_const!("Macro boxes"), I::MacroBoxes).toggle().tip(tr_const!("Window macros placed on the pages (not printed)")),
+    d(C::SwitchedOffOptions, "switched_off_options", tr_const!("Switched-off options"), I::SwitchedOffOptions)
+        .toggle()
+        .tip(tr_const!("Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed")),
     d(C::WireColours, "wire_colours", tr_const!("Wire colours"), I::WireColours)
         .toggle()
         .tip(tr_const!("Draw wires in their colour (also in PDF and SVG); saved with the project")),

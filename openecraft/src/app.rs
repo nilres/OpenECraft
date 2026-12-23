@@ -35,6 +35,7 @@ mod cable_rename;
 mod replace_symbol;
 mod format_ui;
 mod released_ui;
+mod switched_off_ui;
 mod bug_report_ui;
 mod parts_import_ui;
 mod check_ui;
@@ -68,6 +69,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod replay_ui;
 mod library_sync_ui;
 mod engineering;
 mod field_ui;
@@ -190,6 +192,8 @@ pub struct App {
     format: Option<format_ui::Draft>,
     /// An edit of released pages waits for the answer whether to start the next revision.
     released: Option<released_ui::Prompt>,
+    /// The content of switched-off options: the item clicked, the page shown, their rows in the page list.
+    switched_off_ui: switched_off_ui::SwitchedOffUi,
     /// Report a bug: the form and its screenshot.
     bug_report: openecraft_ui::bug_report::Report,
     /// Report a bug was chosen: the form opens when the frame's windows are drawn.
@@ -361,6 +365,8 @@ pub struct App {
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
+    /// The conflicts of the replay of the operation journal (plan 3.26).
+    replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// The time of the input at the last look at the library files of the project folder.
@@ -692,6 +698,7 @@ impl App {
             bulk_replace: Default::default(),
             format: None,
             released: None,
+            switched_off_ui: Default::default(),
             bug_report: Default::default(),
             bug_report_wanted: false,
             bug_report_about: None,
@@ -799,6 +806,7 @@ impl App {
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
             import_preview: Default::default(),
+            replay_ui: Default::default(),
             library_items: Default::default(),
             library_sync: Default::default(),
             library_polled: 0.0,
@@ -1294,12 +1302,12 @@ impl App {
         for note in self.session.take_notes() {
             self.notify_warning(ctx, note);
         }
+        // An opening that replayed the journal with conflicts asks which values win.
+        if self.replay_ui.notice(&self.session) {
+            self.show_pane(Pane::Tool(ToolPane::ReplayConflicts));
+        }
         if let Some(e) = self.session.take_save_error() {
             self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
-        }
-        let foreign = self.session.take_store_foreign();
-        if foreign > 0 {
-            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
         }
     }
 
@@ -1605,6 +1613,10 @@ impl App {
         if can_commit {
             self.watch_library(ctx);
         }
+        // Requests that waited for the end of an edit; also from `logic`.
+        self.serve_other_programs(ctx);
+        // In the background the system may end the app without notice: the journal is flushed and folded.
+        self.session.window_focused(ctx.input(|i| i.focused));
         // The journal's transactions are folded into the project folders when it is time, also
         // those of projects in other windows and while a text field has the focus.
         if !can_commit {
@@ -2050,6 +2062,7 @@ impl App {
             (&mut self.templates_ui.open, Pane::Tool(T::ProjectTemplate)),
             (&mut self.compare_ui.open, Pane::Tool(T::Compare)),
             (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
+            (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
@@ -2133,6 +2146,7 @@ impl eframe::App for App {
     /// Runs also while the main window is minimized, `ui` does not.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.main_window.watch(ctx);
+        self.serve_other_programs(ctx);
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {

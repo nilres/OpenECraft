@@ -497,12 +497,12 @@ eliminar una revisión (también con `start_revision`) necesita `release`.
 `graphics` de un comando, una comprobación, un informe, una exportación o un prompt de `describe` es `false` para uno
 que no lee ningún dibujo (`document`, `shapes`, `dimensions`, `images` y `ref_drawings` de una página): sus
 peticiones reciben entonces `project` en la forma de ingeniería, cada página sin estos cinco campos, también las
-páginas de `revisions` y de su `project` y las aparcadas por `model_options`, de modo que una carpeta de proyecto, que lee
+páginas de `revisions` y de su `project` y las desactivadas de `model_options`, de modo que una carpeta de proyecto, que lee
 el dibujo de una página solo cuando hace falta, no lee ninguno para él. `"graphics": false` en `plugin.json` es el
 valor por defecto de cada entrada del plugin, también de sus paneles, pasos de informe y fuente de informes,
 que no tienen `graphics` propio; sin ninguno de los dos, una entrada recibe el proyecto entero, como
 antes. Una página del proyecto con el que responde un comando conserva el dibujo de la página enviada con su `id`
-(aparcada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
+(desactivada o no); una página respondida con un `id` nuevo es una página nueva y no conserva ninguno, mientras que la
 página del `id` anterior se borra con su dibujo. Una revisión respondida representa a la enviada con su
 `name` (en su orden donde los nombres se repiten), si no, cuando se renombró, a la siguiente enviada que ningún nombre
 tomó; sus páginas y las de su `project` conservan solo los dibujos de las páginas de esa. Las páginas de una revisión que el
@@ -514,6 +514,11 @@ existentes dice `"graphics": true` u omite el campo. Si no, una página conserva
 ese, comparado por el hash de su archivo gráfico, y un dibujo respondido para una página sustituye al enviado. Un
 comando que cambia un campo de una página de una carpeta de proyecto escribe un archivo de página. `API_VERSION` sigue
 igual.
+
+Las listas de una página (`symbols`, `wires`, …) y `pages` contienen lo que está vigente. Los elementos de una opción
+desactivada de `model_options` están en `switched_off` de su página, cada uno con su `index` en la lista completa y el
+`item`, y las páginas desactivadas en `switched_off_pages` de `model_options`. Un plugin que no trabaja con opciones
+devuelve ambos tal como los recibió.
 
 Cada comando integrado con el efecto `change` toma el parámetro `start_revision` (`openecraft_api::START_REVISION`, en la
 descripción del comando): cuando el cambio editaría páginas liberadas, el host inicia la revisión siguiente justo para

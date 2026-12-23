@@ -495,11 +495,11 @@ or removing a revision (also with `start_revision`) needs `release`.
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
 in the engineering form, every page without these five fields, also the pages of `revisions` and of their `project` and
-those parked by `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
+the switched-off ones of `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
 reads none for it. `"graphics": false` in `plugin.json` is the default of every entry of the plugin,
 also of its panes, report steps and report source, which have no `graphics` of their own; without either,
 an entry gets the whole project, as before. A page of the project a command answers with keeps the drawing of the
-page sent with its `id` (parked or not); a page answered under a new `id` is a new page and keeps none, while the page
+page sent with its `id` (switched off or not); a page answered under a new `id` is a new page and keeps none, while the page
 of the old `id` is deleted with its drawing. A revision answered stands for the one sent with its `name`
 (in their order where names repeat), else, when renamed, for the next one sent that no name took; its pages and those of its `project` keep the
 drawings of that one's pages only. The pages of a revision the command adds keep those of the project.
@@ -510,6 +510,11 @@ page it adds; a command that draws on existing pages says `"graphics": true` or 
 page keeps the drawing sent where its drawing is that one, compared by the hash of its graphics file, and a drawing
 answered for a page replaces the one sent. A command that changes one field of a page of a project folder writes one
 page file. `API_VERSION` stays the same.
+
+The lists of a page (`symbols`, `wires`, …) and `pages` hold what is in effect. The items of a switched-off option of
+`model_options` are in `switched_off` of their page, each with its `index` in the full list and the `item`, and
+switched-off pages in `switched_off_pages` of `model_options`. A plugin that does not work on options answers both as it
+got them.
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly

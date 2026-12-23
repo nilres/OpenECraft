@@ -76,6 +76,7 @@ Also remove entries the project no longer uses	Также удалить зап�
 Also renumber terminal strips, plugs and PLC cards	Также перенумеровать клеммные колодки, штекеры и платы ПЛК
 Also renumber wires with a fixed number	Перенумеровать также провода с фиксированным номером
 Also the items of layers that are not printed	Также элементы непечатаемых слоёв
+Also what inactive project options switch off; these hits name their option	Также то, что отключают неактивные опции проекта; в этих результатах указана их опция
 Altitude of the site in m	Высота места установки над уровнем моря в м
 Ambient temperature of the conductors in °C	Температура окружающей среды проводников в °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Объект без собственного значения получает значение самой внутренней содержащей его области, у которой оно есть
@@ -525,6 +526,7 @@ Identifier, e.g. A1 or CAB1	Идентификатор, например A1 ил
 Ids of interruption points	ID точек разрыва
 Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
+Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Освещённость снаружи, которой достигает половина светлых часов года, в lx; 0: неизвестна
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Освещённость под открытым пасмурным небом в lx, больше 0 (по умолчанию 10000)
@@ -670,7 +672,7 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Выводит список рамок листов (формат бумаги, ориентация, столбцы и строки) и рамку по умолчанию для проекта
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Выводит список штекеров с числом занятых контактов, числом контактов их изделий и изделиями
 Lists the potential definitions and the wire default of nets without a defined potential	Выводит список определений потенциалов и параметры проводов по умолчанию для цепей без определённого потенциала
-Lists the project options that show or hide model content	Выводит список опций проекта, которые показывают или скрывают содержимое модели
+Lists the project options that show or hide model content, each with its pages and page items (content: id, kind and page; without a page: kept content, see restore_lost_content)	Выводит список опций проекта, которые показывают или скрывают содержимое модели, каждую с её листами и объектами листов (content: id, kind и page; без page: сохранённое содержимое, см. restore_lost_content)
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Перечисляет промпты плагинов: задачи для ИИ-помощника с их параметрами
 Lists the properties of an object with their values and where they come from	Выводит список свойств объекта с их значениями и источником
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Выводит список определений свойств (встроенных и пользовательских) с классом объекта, группой, типом и единицей измерения
@@ -801,6 +803,7 @@ Name of the main earthing terminal	Имя главной заземляющей 
 Name of the motion	Имя движения
 Name of the mounting plane	Имя монтажной плоскости
 Name of the page	Имя листа
+Name of the page that takes the content	Имя листа, который принимает содержимое
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Имя заполнителя, например POWER_KW для {POWER_KW}: буквы, цифры и _
 Name of the prompt	Имя промпта
 Name of the region	Имя области
@@ -858,6 +861,7 @@ No identifier {} in the project	В проекте нет идентификат�
 No kind of blind is \"{}\": fabric or slats	Вида жалюзи \"{}\" не бывает: ткань или ламели
 No luminaire is item {}	Светильника с позицией {} нет
 No motion named {}	Нет движения с именем {}
+No option content is kept without a page	Нет содержимого опций, сохранённого без листа
 No page belongs to the structure node {}	Ни один лист не относится к узлу структуры {}
 No page item with id {}	Нет элемента листа с идентификатором {}
 No page template named {}	Нет шаблона листа с именем {}
@@ -1116,6 +1120,7 @@ Puts a drawing of another trade, given as DXF text, under a page or a level as a
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Ставит в помещение предмет мебели для расчёта освещения: короб, который затеняет свет и отражает его (desk, shelf, partition, machine), с размером его вида, если не задан другой; list_lighting показывает мебель помещения
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Помещает розетку, выключатель, светильник, нагревательный элемент, распределительную коробку или коробку для подключения прибора для защитного устройства в помещение в точке установки (потолочный светильник там на потолок, всё остальное на ближайшую стену на его высоте монтажа; вне помещения на внешнюю сторону его ближайшей стены) и в схему: новое устройство на странице электроустановки цепи с кабелем от предыдущего устройства или от указанного устройства; без защитного устройства только в помещение (розетки передачи данных и антенные, дымовые извещатели)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Ставит в помещение наблюдателя: того, чья блескость от светильников оценивается (UGR), в месте, с высотой глаз и направлением взгляда; помещение без наблюдателей оценивается на предполагаемых местах на сетке, которые смотрят вдоль обеих осей помещения
+Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Помещает содержимое опций проекта, сохранённое без листа (его называет check_project_data), на лист, а сохранённый лист — после него; содержимое неактивной опции остаётся там отключённым
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставит на потолок помещения вместо висящих там светильников наименьшее правильное поле светильников изделия, достигающее требуемой освещённости (см. estimate_luminaires); выдаёт поле и размещённые позиции
 Quantity (default 1)	Количество (по умолчанию 1)
 Quantity per end (default 1)	Количество на конец (по умолчанию 1)

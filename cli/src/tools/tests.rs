@@ -55,8 +55,11 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 137: `apply_library_files` reads the library files of a project folder on disk (roadmap 3.5);
     // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11).
     // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12);
-    // 140 to 145: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12).
-    assert!(all().count() <= 145, "the project commands are plugin commands: {}", all().count());
+    // 140 to 145: the branch tools read and write `branches/` of a project folder and switch the session's project (roadmap 3.12);
+    // 146: `fold_journal` asks the program that hosts a project folder to fold (roadmap 3.26);
+    // 147: `replay_conflicts` reads the conflicts of the replay that opening the project folder kept in the session;
+    // 148: `take_replayed` takes the journal's values of those conflicts.
+    assert!(all().count() <= 148, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

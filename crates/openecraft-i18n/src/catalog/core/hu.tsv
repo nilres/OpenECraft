@@ -88,7 +88,6 @@ Accumulator	Hidraulikus tároló
 Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
-Activate option {} in the subproject first	Először aktiválja a(z) {} opciót az alprojektben
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
 Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
@@ -1318,6 +1317,7 @@ No light	Nincs fény
 No luminaire of the room shines	A helyiség egyetlen lámpatestje sem világít
 No luminaire {}	Nincs ilyen lámpatest: {}
 No luminaires	Nincsenek lámpatestek
+No option content is kept without a page under the id {}	A(z) {} azonosító alatt nincs oldal nélkül megőrzött opciótartalom
 No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
 No pin {} on plug {}	Nincs {} láb a(z) {} csatlakozódugón
@@ -1420,6 +1420,8 @@ Operating hours	Üzemórák
 Operating range of the coil	A tekercs működési tartománya
 Operator desk	Kezelőpult
 Operator panel	Kezelőpanel
+Option content {} is kept without a page: its page {} no longer exists	A(z) {} opciótartalom oldal nélkül marad meg: a(z) {} oldala már nem létezik
+Option content {} is kept without a page: the project holds another state of it	A(z) {} opciótartalom oldal nélkül marad meg: a projekt egy másik állapotát tartalmazza
 Option {} is inactive: its content is hidden	A(z) {} opció inaktív: a tartalma rejtve van
 Option {}: {}	{} opció: {}
 Option {}: {} assigned objects no longer exist	{} opció: {} hozzárendelt objektum már nem létezik
@@ -1518,6 +1520,7 @@ Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page types	Oldaltípusok
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
 Page {} is locked	A(z) {} oldal zárolva van
+Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Page {} is released: it cannot be changed	A(z) {} oldal ki van adva: nem módosítható
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
@@ -2711,7 +2714,6 @@ yellow	sárga
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
-{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
 {} differences taken over	{} különbség átvéve

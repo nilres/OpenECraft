@@ -88,7 +88,6 @@ Accumulator	Akkumulator
 Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
-Activate option {} in the subproject first	Aktivér først option {} i delprojektet
 Activate option {} in the target project first	Aktivér først option {} i målprojektet
 Active representation types	Aktive repræsentationstyper
 Actuated by	Aktiveret af
@@ -1319,6 +1318,7 @@ No light	Intet lys
 No luminaire of the room shines	Ingen armatur i rummet lyser
 No luminaire {}	Ingen armatur {}
 No luminaires	Ingen armaturer
+No option content is kept without a page under the id {}	Der er intet optionsindhold bevaret uden en side under id'et {}
 No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
 No pin {} on plug {}	Intet ben {} på stik {}
@@ -1421,6 +1421,8 @@ Operating hours	Driftstimer
 Operating range of the coil	Spolens arbejdsområde
 Operator desk	Betjeningspult
 Operator panel	Betjeningspanel
+Option content {} is kept without a page: its page {} no longer exists	Optionsindhold {} bevares uden side: dets side {} findes ikke længere
+Option content {} is kept without a page: the project holds another state of it	Optionsindhold {} bevares uden side: projektet har en anden tilstand af det
 Option {} is inactive: its content is hidden	Option {} er inaktiv: dens indhold er skjult
 Option {}: {}	Option {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} tildelte objekter findes ikke længere
@@ -1519,6 +1521,7 @@ Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page types	Sidetyper
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} is locked	Side {} er låst
+Page {} is no schematic, overview or graphics page: it takes no objects	Side {} er ikke en diagram-, oversigts- eller grafikside: den kan ikke modtage objekter
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
 Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
@@ -2712,7 +2715,6 @@ yellow	gul
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ændringer i operationsjournalen er i konflikt med ændringer, der i mellemtiden er foretaget i filerne: filerne beholder deres værdier
-{} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen på de filer, som et andet program har ændret siden
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ændringer af hele felter i operationsjournalen kan ikke anvendes igen: journalen indeholder ikke deres værdier
 {} differences taken over	{} forskelle overtaget

@@ -995,6 +995,7 @@ yes	evet
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} içinde zaten bir {} montaj düzlemi var
 {} cannot be operated by hand	{} elle kumanda edilemez
+{} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
 {} exists already	{} zaten var
@@ -1007,6 +1008,7 @@ yes	evet
 {} lx, uniformity {}	{} lx, düzgünlük {}
 {} mm	{} mm
 {} must not be negative	{} negatif olamaz
+{} on page {}	{}, {} sayfasında
 {} parts	{} parça
 {} projects	{} proje
 {} symbols	{} sembol

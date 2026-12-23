@@ -13,7 +13,7 @@ use openecraft_core::index::Index;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, Clip, PlaceCtx};
-use openecraft_core::render::{self, Draw, Ink, Opts, TextStyle, VAnchor};
+use openecraft_core::render::{self, switched_off::SwitchedOff, Draw, Ink, Opts, TextStyle, VAnchor};
 use egui::emath::Rot2;
 use egui::epaint::{Tessellator, TextShape};
 use egui::Mesh;
@@ -672,6 +672,8 @@ fn crosshair_segments(rect: Rect, center: Pos2, full_canvas: bool) -> [[Pos2; 2]
 
 /// Pixels per millimetre at 100 % (real size on a 96 dpi screen).
 pub const ZOOM_ACTUAL: f32 = 3.78;
+/// How much of its colour what inactive options keep on a page is drawn with.
+const SWITCHED_OFF_OPACITY: f32 = 0.3;
 
 pub struct Editor {
     pub tool: Tool,
@@ -710,6 +712,10 @@ pub struct Editor {
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
+    /// What inactive options keep on the page is drawn faint; else it is hidden.
+    pub show_switched_off: bool,
+    /// That content of the page, for the analysis, the page and the number of its items.
+    switched_off: Option<((u64, u64, usize), SwitchedOff)>,
     /// Layer of new graphics, texts, dimensions and images.
     pub active_layer: String,
     /// The next text to place (path function text, special text); None: a plain text.
@@ -923,6 +929,8 @@ impl Default for Editor {
             center_on: None,
             insert: None,
             show_revision_marks: true,
+            show_switched_off: true,
+            switched_off: None,
             active_layer: String::new(),
             autoconnect: true,
             keep_connections: true,
@@ -1013,6 +1021,9 @@ pub struct CanvasOutput {
     pub review: Option<ReviewInput>,
     /// Click with the select tool (world position), for picking comments and markup.
     pub clicked: Option<P>,
+    /// Click with the select tool on an item drawn faint, where nothing in effect is: it belongs to an
+    /// inactive option.
+    pub faint_item: Option<u64>,
     /// Hyperlink of a text the user Ctrl-clicked.
     pub open_url: Option<String>,
     /// Cross reference the user Ctrl-clicked: the page it leads to and the item to
@@ -1058,6 +1069,18 @@ pub fn load_pictures(ctx: &egui::Context, textures: &mut Textures, pics: &[opene
             let tex = decode_image(ctx, &pic.file).map(|ci| ctx.load_texture(format!("form-picture-{id}"), ci, egui::TextureOptions::LINEAR));
             (id, tex)
         });
+    }
+}
+
+/// Loads the textures of images on a page that are not there yet or whose file changed.
+fn load_images(ctx: &egui::Context, textures: &mut Textures, images: &[ImageItem]) {
+    for img in images {
+        let fp = fingerprint(&img.file);
+        if textures.get(&img.id).is_some_and(|t| t.0 == fp) {
+            continue;
+        }
+        let tex = decode_image(ctx, &img.file).map(|ci| ctx.load_texture(format!("page-image-{}", img.id), ci, egui::TextureOptions::LINEAR));
+        textures.insert(img.id, (fp, tex));
     }
 }
 
@@ -1446,6 +1469,7 @@ impl Editor {
         self.autoroute = from.autoroute;
         self.show_macro_boxes = from.show_macro_boxes;
         self.show_revision_marks = from.show_revision_marks;
+        self.show_switched_off = from.show_switched_off;
         self.review_layer = from.review_layer;
         self.active_layer = from.active_layer.clone();
         self.clip = from.clip.clone();
@@ -1753,18 +1777,32 @@ impl Editor {
         }
     }
 
+    /// Keeps what inactive options keep on the page for drawing it faint; nothing while it is hidden.
+    fn follow_switched_off(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize, analysis: u64) {
+        let page = &prj.pages[page_i];
+        let key = (analysis, page.id, page.switched_off_items().len());
+        if key.2 == 0 || !self.show_switched_off {
+            self.switched_off = None;
+        } else if self.switched_off.as_ref().is_none_or(|(k, _)| *k != key) {
+            self.switched_off = SwitchedOff::of(prj, page_i).map(|off| (key, off));
+            if let Some((_, off)) = &self.switched_off {
+                load_images(ctx, &mut self.textures, off.images());
+            }
+        }
+    }
+
+    /// The item drawn faint at `q`.
+    fn switched_off_at(&self, q: P) -> Option<u64> {
+        let (_, off) = self.switched_off.as_ref()?;
+        // An editor of its own: the labels and the index this one keeps are those of the page in effect.
+        Editor { zoom: self.zoom, ..Editor::default() }.hit_for_action(off.project(), 0, q).filter(|id| off.holds(*id))
+    }
+
     /// Loads textures of the page's images and of the pictures of its title block
     /// and report form that are new or changed.
     fn update_textures(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize) {
         // Nothing to load while the drawn fields are not: drawing never waits on the disk.
-        for img in prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()) {
-            let fp = fingerprint(&img.file);
-            if self.textures.get(&img.id).is_some_and(|t| t.0 == fp) {
-                continue;
-            }
-            let tex = decode_image(ctx, &img.file).map(|ci| ctx.load_texture(format!("page-image-{}", img.id), ci, egui::TextureOptions::LINEAR));
-            self.textures.insert(img.id, (fp, tex));
-        }
+        load_images(ctx, &mut self.textures, prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()));
         load_pictures(ctx, &mut self.textures, &openecraft_core::forms::page_pictures(prj, page_i));
     }
 
@@ -1920,9 +1958,12 @@ impl Editor {
             self.coords.picking_base = false;
         }
 
+        self.follow_switched_off(ui.ctx(), prj, page_i, an.id);
+
         // ------------------------------------------------------------ mouse
         if self.tool == Tool::Select && pointer_tools && !self.coords.picking_base && resp.clicked_by(PointerButton::Primary) {
             out.clicked = world;
+            out.faint_item = world.filter(|w| !self.text_mode && self.live.is_none() && self.hit_for_action(prj, page_i, *w).is_none()).and_then(|w| self.switched_off_at(w));
         }
         // Right click selects what is under the cursor; the app shows the context menu.
         if self.tool == Tool::Select {
@@ -2020,6 +2061,12 @@ impl Editor {
             opts.symbol_inks = live.symbols.clone();
         }
         let origin = rect.min + self.offset;
+        // Below the page: what is in effect stays readable where both lie.
+        if let Some((_, off)) = self.switched_off.as_ref().filter(|_| self.live.is_none()) {
+            let mut faint = painter.clone();
+            faint.multiply_opacity(SWITCHED_OFF_OPACITY);
+            off.draw(&mut EguiDraw { painter: &faint, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() });
+        }
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: Some(&self.textures), links: Vec::new() };
         render::draw_page_with_core_labels(&mut d, prj, idx, an, page_i, &opts, &self.core_labels);
         if let Some(live) = &self.live {

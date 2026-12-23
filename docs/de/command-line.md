@@ -482,7 +482,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
   `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
   Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
-  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Ein Pre-Commit-Hook folgt später. `file_schemas` schreibt
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Der Pre-commit-Hook von git ruft
+  `fold_journal` auf (unten). `file_schemas` schreibt
   ein JSON Schema (Entwurf 2020-12) für jede Art von Datei in einen Ordner (`--path`),
   `<kind>.schema.json`: den Rahmen der Datei (der eine Schlüssel einer Map-Datei, die
   ID-Schlüssel einer Gruppendatei, die Hülle eines Bibliothekselements) um den Datensatz,
@@ -502,6 +503,66 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
   ```
+
+- **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der
+  Host des Ordners: Ein Lauf der Kommandozeile oder des MCP-Servers, der den Ordner
+  öffnet, tritt ihm bei, statt die Dateien zu schreiben. Der Editor schreibt zuerst, was
+  sein Operationsjournal enthält, in die Dateien, dann liest der Lauf sie; jeder Schritt
+  des Laufs geht an den Editor, der ihn sofort zeigt, in seinen Rückgängig-Verlauf
+  aufnimmt und in sein Journal schreibt, sodass der Ordner ein Journal hat. Lehnt der
+  Editor einen Schritt ab (er hat denselben Wert inzwischen geändert), schlägt der Befehl
+  fehl und der Lauf liest das Projekt erneut vom Editor. Antwortet der Editor nicht, liest
+  der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
+  öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
+  bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
+  Lauf zuerst ab, was das Journal enthält. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
+  einen anderen Wert einer Eigenschaft, die auch das Journal geändert hat, behält das Projekt
+  den Wert der Dateien: `open_project` zählt diese Konflikte in `replay_conflicts`, das
+  Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und
+  `take_replayed --take 0,2` übernimmt die Werte des Journals der genannten als einen Schritt
+  (ohne `--take` behalten alle den Wert der Dateien); der Editor fragt dasselbe in
+  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten nur,
+  solange das Projekt geöffnet ist: sind die Dateien geschrieben (der Editor schreibt sie bald nach
+  dem Öffnen), bleiben die Werte der Dateien. Ein zweiter Editor, der den Ordner öffnet,
+  tritt dem ersten auf dieselbe Weise bei und zeigt dessen Änderungen; schließt der erste,
+  übernimmt der zweite den Ordner und sein Journal. `fold_journal` ist für den
+  Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,
+  und schlägt fehl, solange Änderungen des Journals nicht in den Dateien sind, sodass der
+  Commit abgelehnt wird. Der Editor richtet den Hook noch nicht ein; als
+  `.git/hooks/pre-commit` gespeichert, ist er eine Zeile:
+
+  ```bash
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
+  ```
+
+- **Ein MCP-Server als Host.** Ein MCP-Server (`openecraft-cli mcp`), der einen
+  Projektordner öffnet, den kein anderes Programm geöffnet hat, ist dessen Host wie der
+  Editor: Jeder Schritt eines Werkzeugs ist sofort eine Zeile seines eigenen
+  Operationsjournals, auf der Festplatte, bevor das Werkzeug antwortet, und die Dateien folgen nach 2 s ohne Schritt, nach höchstens 10 s
+  fortlaufender Schritte, wenn ein anderes Programm darum bittet, bei `save_project` und
+  wenn der Server endet. Während der Agent nachdenkt, beantwortet der Server die anderen
+  Programme: Ein Lauf der Kommandozeile oder ein zweiter MCP-Server, der den Ordner
+  öffnet, tritt ihm bei, ein Editor, der ihn öffnet, folgt ihm und zeigt die Änderungen
+  des Agenten sofort, und `fold_journal` des Pre-commit-Hooks erreicht ihn. Eine Anfrage,
+  die während eines Werkzeugaufrufs eintrifft, wird danach beantwortet. Endet der Server,
+  schreibt er die Dateien, und ein Editor, der ihm folgt, übernimmt den Ordner; wird er
+  abgebrochen, spielt der Editor oder das nächste Programm sein Journal ab, sodass nichts
+  verloren geht. Ein einmaliger Lauf der Kommandozeile ist nie Host: Er schreibt die
+  Dateien, bevor er endet. Ein `open_project` oder ein `save_project` an einen anderen Ort, das fehlschlägt, lässt ihn Host des Ordners bleiben. Ein `save_project` auf einen Projektordner, den ein anderes Programm geöffnet hat, wird abgelehnt. Die Werkzeuge, die die Dateien des Ordners lesen oder
+  schreiben, dessen Host er ist (`show_file`, `check_files`, `find_device`, `fmt`,
+  `copy_project`, `convert_project`, `reorganize_project`, `file_schemas`, `project_history`,
+  `library_history`), schreiben sie zuerst. Dateien,
+  die ein anderes Programm inzwischen geändert hat (eine Bearbeitung von Hand, ein Checkout
+  von git), bleiben erhalten: Der Server liest das Projekt mit ihnen neu, führt seine
+  eigenen Änderungen darauf erneut aus (haben beide einen Wert geändert, behält die Datei
+  ihren) und meldet es in
+  der Antwort des Werkzeugs oder auf stderr. Eine Anfrage, die länger als 60 s auf das Ende
+  eines Werkzeugaufrufs wartet, wird zurückgezogen: Der Lauf der Kommandozeile, der sie
+  gesendet hat, schreibt seine Änderungen nicht, und der Pre-commit-Hook lehnt den Commit
+  ab; führen Sie sie nach dem Aufruf erneut aus.
+  Solange seine Werkzeuge auf einem Zweig des Projekts arbeiten (`branch_switch`), ist der Server nicht Host: Er
+  schreibt die Dateien vorher und ist wieder Host des Ordners oder tritt ihm bei, wenn er zum Projekt zurückkehrt.
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,

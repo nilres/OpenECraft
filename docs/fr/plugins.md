@@ -501,12 +501,12 @@ d'inspection demandent `review` ou un droit de modification, et commencer, diffu
 `graphics` d'une commande, d'une vérification, d'un rapport, d'un export ou d'un prompt de `describe` vaut `false`
 pour un élément qui ne lit aucun dessin (`document`, `shapes`, `dimensions`, `images` et `ref_drawings` d'une page) :
 ses requêtes reçoivent alors `project` sous la forme d'ingénierie, chaque page sans ces cinq champs, y compris les
-pages de `revisions` et de leur `project` et celles mises de côté par `model_options`, si bien qu'un dossier de projet, qui
+pages de `revisions` et de leur `project` et celles désactivées de `model_options`, si bien qu'un dossier de projet, qui
 ne lit le dessin d'une page que lorsqu'il en a besoin, n'en lit aucun pour lui. `"graphics": false` dans
 `plugin.json` est la valeur par défaut de chaque entrée du plugin, aussi de ses volets, étapes de rapport et source de
 rapports, qui n'ont pas de `graphics` propre ; sans l'un ni l'autre, une entrée reçoit le projet
 entier, comme avant. Une page du projet par lequel une commande répond garde le dessin de la page envoyée avec son
-`id` (mise de côté ou non) ; une page renvoyée sous un nouvel `id` est une nouvelle page et n'en garde aucun, tandis
+`id` (désactivée ou non) ; une page renvoyée sous un nouvel `id` est une nouvelle page et n'en garde aucun, tandis
 que la page de l'ancien `id` est supprimée avec son dessin. Une révision renvoyée tient lieu de celle
 envoyée avec son `name` (dans leur ordre là où les noms se répètent), sinon, si elle a été renommée, de la suivante
 envoyée qu'aucun nom n'a prise ; ses pages et celles de son `project` ne gardent que les dessins des pages de celle-ci. Les pages d'une révision
@@ -518,6 +518,11 @@ ajoute ; une commande qui dessine sur des pages existantes indique `"graphics": 
 garde le dessin envoyé là où son dessin est celui-ci, comparé par le hash de son fichier graphique, et un dessin
 renvoyé pour une page remplace celui envoyé. Une commande qui modifie un champ d'une page d'un dossier de projet écrit
 un fichier de page. `API_VERSION` reste le même.
+
+Les listes d'une page (`symbols`, `wires`, …) et `pages` contiennent ce qui est en vigueur. Les éléments d'une option
+désactivée de `model_options` se trouvent dans `switched_off` de leur page, chacun avec son `index` dans la liste
+complète et l'`item`, et les pages désactivées dans `switched_off_pages` de `model_options`. Un plugin qui ne travaille
+pas sur les options renvoie les deux tels qu'il les a reçus.
 
 Chaque commande intégrée d'effet `change` prend le paramètre `start_revision` (`openecraft_api::START_REVISION`, dans la
 description de la commande) : lorsque la modification changerait des pages libérées, l'hôte démarre la révision suivante

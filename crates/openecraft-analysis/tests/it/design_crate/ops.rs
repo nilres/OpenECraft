@@ -193,7 +193,8 @@ fn cable_renames_follow_explicit_markers_definitions_and_inactive_options() {
     let items=vec![Item::Page(Box::new(parked_page)),Item::Symbol(Box::new(prj.pages[0].symbols[0].clone())),
                    Item::Wire(Box::new(prj.pages[0].wires[0].clone())),Item::ConnDef(prj.pages[0].conn_defs[0].clone()),
                    Item::CableDef(prj.pages[0].cable_defs[0].clone())];
-    prj.model_options.options.push(ModelOption {parked:items.into_iter().map(|item|Parked {page:1,index:0,item,order:vec![]}).collect(),..Default::default()});
+    prj.model_options.options.push(ModelOption::default());
+    prj.model_options.hold(items.into_iter().map(|item|Parked {page:1,index:0,item,order:vec![]}).collect());
     prj.cables[0].tag="-W10".into();rename_cable(&mut prj,"-Shared","-W10");
     assert_eq!(prj.pages[0].symbols[0].tag,"-W10");assert_eq!(prj.pages[0].symbols[0].values["function.cable"],"-W10");
     assert_eq!(prj.pages[0].symbols[1].tag,"-Shared");assert!(prj.devices.contains_key("-Shared"));
