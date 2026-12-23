@@ -294,6 +294,8 @@ pub struct Plugins {
     translators: crate::builtin::languages::Translators,
     /// The commands of the enabled plugins, for the built-in `define_script`.
     known: crate::builtin::scripts::Commands,
+    /// The record kinds of the enabled plugins, for the built-in commands of records.
+    record_kinds: crate::builtin::records::Kinds,
     /// The limits a front end sets each command of a stored script (roadmap 2.44): what a script calls is only known while it
     /// runs, so the front end cannot look at it before. May change the arguments or refuse the command.
     pub step_guard: Option<StepGuard>,
@@ -311,7 +313,7 @@ impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone(), p.record_kinds.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -363,6 +365,12 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        for (name, kind) in &registry.record_kinds {
+            let twice = registry.record_kinds.iter().filter(|(n, _)| n == name).count() > 1;
+            if let Some(bad) = std::iter::once(name).chain(kind.fields.keys()).find(|n| twice || !is_snake_case(n)) {
+                return Err(tr_fmt!("Plugin {}: the name '{}' is invalid or already taken", info.id, bad));
+            }
+        }
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
             // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
@@ -406,6 +414,9 @@ impl Plugins {
         }
         if let Ok(mut translators) = self.translators.write() {
             *translators = self.translators().cloned().collect();
+        }
+        if let Ok(mut kinds) = self.record_kinds.write() {
+            *kinds = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.record_kinds.iter().map(|(name, kind)| (format!("{}.{name}", l.info.id), kind.clone()))).collect();
         }
     }
 

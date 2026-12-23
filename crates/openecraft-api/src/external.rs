@@ -93,6 +93,8 @@ struct Description {
     report_steps: Vec<StepDesc>,
     /// Machine translations of the project texts: answered by `translate` with one translation per line.
     translators: Vec<PaneDesc>,
+    /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
+    record_kinds: Vec<RecordKindDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
     plc_gateways: Vec<gateway::GatewayDesc>,
 }
@@ -227,6 +229,13 @@ impl Drop for Outbox {
     fn drop(&mut self) {
         self.flush();
     }
+}
+
+#[derive(Deserialize)]
+struct RecordKindDesc {
+    name: String,
+    #[serde(flatten)]
+    kind: openecraft_core::model::records::RecordKind,
 }
 
 #[derive(Deserialize)]
@@ -987,6 +996,9 @@ impl Plugin for External {
         }
         for s in desc.symbols {
             reg.symbol(s);
+        }
+        for k in desc.record_kinds {
+            reg.record_kind(k.name, k.kind);
         }
         for p in desc.panes {
             let (t, name, g) = (self.transport.clone(), p.name.clone(), self.graphics);

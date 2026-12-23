@@ -1,5 +1,5 @@
 ### Added
 
-- The project can hold records of plugins: data of a kind a plugin declares, stored in files of its own, undone field by
-  field, compared, and merged by the rule the kind names for each field, also where the plugin is missing (plugins create
-  them in a later step).
+- Plugins can keep records in the project: data of a kind the plugin declares (`record_kinds`), written with `set_record`
+  and `delete_record`, stored in files of its own, undone field by field, compared, and merged by the rule the kind names
+  for each field. Without the plugin the records stay and are merged all the same; only editing them needs it.

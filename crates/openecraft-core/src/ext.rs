@@ -769,6 +769,8 @@ pub struct Registry {
     pub events: Vec<EventHandler>,
     /// Machine translations of the project texts.
     pub translators: Vec<Translator>,
+    /// Kinds of records the plugin keeps in the project, by name (key in the project: `<plugin>.<name>`).
+    pub record_kinds: Vec<(String, crate::model::records::RecordKind)>,
 }
 
 impl Registry {
@@ -1068,6 +1070,13 @@ impl Registry {
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
         self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self
+    }
+
+    /// A kind of records kept in the project and written with `set_record`: undone field by field and merged by the
+    /// rule of each field, also where the plugin is missing.
+    pub fn record_kind(&mut self, name: impl Into<String>, kind: crate::model::records::RecordKind) -> &mut Self {
+        self.record_kinds.push((name.into(), kind));
         self
     }
 
