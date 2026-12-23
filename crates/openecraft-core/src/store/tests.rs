@@ -699,6 +699,32 @@ fn a_fold_writes_the_texts_a_rename_settles_beside_its_ops() {
     twins.fold("cable renamed");
 }
 
+/// A guest changes a symbol on the page it was on before another program moved it: the op names that page, the
+/// fold writes the page that holds the symbol.
+#[test]
+fn a_fold_writes_the_page_an_object_moved_to_when_the_op_names_the_page_before() {
+    use crate::engine::{find, Object, Place, PropRef, Value};
+    let start = with_cables();
+    let from = start.pages.iter().find(|pg| pg.symbols.iter().any(|s| !s.is_cable_symbol())).expect("a page with a symbol");
+    let (page, symbol) = (from.id, from.symbols.iter().find(|s| !s.is_cable_symbol()).unwrap().id);
+    let other = start.pages.iter().find(|pg| pg.id != page).unwrap().id;
+    let mut twins = Twins::new(&start);
+    let (at, _) = find(&twins.prj, symbol).unwrap();
+    twins.ops(vec![TypedOp::Move { object: symbol, from: at, to: Place { parent: other, index: 0 } }]);
+    twins.fold("moved");
+
+    let before = PropRef::SymbolFunctionText.get(&twins.prj, symbol).unwrap();
+    twins.ops(vec![TypedOp::SetProp { object: symbol, page, prop: PropRef::SymbolFunctionText, before, after: Value::Text("after the move".into()) }]);
+    twins.fold("property set, the page before named");
+
+    let (_, before) = find(&twins.prj, symbol).unwrap();
+    let mut after = before.clone();
+    let Object::Symbol(changed) = &mut after else { unreachable!() };
+    changed.pos.x += 4.0;
+    twins.ops(vec![TypedOp::Update { object: symbol, page, before, after }]);
+    twins.fold("updated, the page before named");
+}
+
 /// The files of a fold that stopped right after its save journal was written: the page `id`
 /// as `new` has it waits beside its place.
 fn stopped_fold(fs: &fsys::MemoryFs, dir: &Path, id: u64, old: &[u8], new: &[u8]) {
