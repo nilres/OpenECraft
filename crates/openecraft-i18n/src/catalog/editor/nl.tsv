@@ -1109,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Voor artikelen zonder Stock length; langere profielen moeten worden samengevoegd
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
 For the daylight at a moment; the daylight factor is calculated without them	Voor het daglicht op een moment; de daglichtfactor wordt zonder deze berekend
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Voor de automatisch geplaatste benamingen: Links is boven en Rechts onder een horizontale aansluitlijn. Een pagina kan eigen waarden bij haar eigenschappen hebben; een met de hand geplaatste of bij haar symbool verschoven benaming blijft waar ze is.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Voor de import in het EPLAN-artikelbeheer (P_ARTICLE_*-attributen, teksten in en_US)
 For the pages of all sections: . gives C.1, nothing C1	Voor de pagina's van alle secties: . geeft C.1, niets geeft C1
 Form	Vorm
@@ -2066,6 +2067,7 @@ Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
 Pan the 3D view	De 3D-weergave verschuiven
 Pan the page, the panel layout and the plans	Pagina, kastlay-out en plattegronden verschuiven
+Pane in new window	Paneel in nieuw venster
 Pane menu	Paneelmenu
 Panel wiring report	Rapport kastbedrading
 Panes	Panelen
@@ -2733,6 +2735,7 @@ Shows the observer in the lighting view	Toont de waarnemer in de verlichtingswee
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
 Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Toont de pagina in een eigen venster met het lint, om naar een andere monitor te verplaatsen; bewerkingen blijven gelijk met het hoofdvenster
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Toont het laatst aangeklikte paneel (eigenschappen, een navigator, een gereedschap, …) in een eigen venster, om naar een andere monitor te verplaatsen; het tabblad uit het venster slepen doet hetzelfde
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the room in the lighting view	Toont de ruimte in de verlichtingsweergave
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Toont de ruimtes overdag op het moment van het perceel, met de armaturen uit: de verlichtingssterkte op hun werkvlakken onder de zon zoals die dan staat en de hemel van dat uur, met de zonvlekken op vloeren en wanden

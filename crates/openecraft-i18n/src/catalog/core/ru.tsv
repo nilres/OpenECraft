@@ -578,6 +578,7 @@ Door leaf {}	Створка двери {}
 Door leaf {} (front view)	Створка двери {} (вид спереди)
 Double socket outlet with PE	Двойная розетка с заземляющим контактом
 Downstream	Нижестоящий
+Downward shift of the connection point designations	Сдвиг обозначений точек подключения вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
 Drill	Сверло
@@ -1841,6 +1842,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Правая створка двери
 Right door leaf (front view)	Правая створка двери (вид спереди)
 Right side panel	Правая боковая стенка
+Rightward shift of the connection point designations	Сдвиг обозначений точек подключения вправо
 Ring earth electrode	Кольцевой заземлитель
 Ring terminal	Кольцевой наконечник
 Rivet nut	Заклёпочная гайка
@@ -1989,6 +1991,7 @@ Short circuit between potentials {}	Короткое замыкание межд
 Short circuit between {} and {}	Короткое замыкание между {} и {}
 Short circuit between {} and {} through {}	Короткое замыкание между {} и {} через {}
 Shut-off valve	Запорный клапан
+Side of the connection point designations	Сторона обозначений точек подключения
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальные устройства и органы управления
