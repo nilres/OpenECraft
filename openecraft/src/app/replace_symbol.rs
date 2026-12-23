@@ -2,6 +2,7 @@ use super::App;
 use crate::dock::{Pane, ToolPane};
 use openecraft_core::symlib;
 use openecraft_i18n::{tr, tr_fmt};
+pub(crate) use openecraft_panes::app::bulk_replace::BulkReplace;
 pub(crate) use openecraft_panes::app::replace_symbol::*;
 
 impl App {
@@ -25,8 +26,7 @@ impl App {
     /// Opens the symbol editor on the user symbol `key`, shown whole.
     pub(super) fn edit_symbol(&mut self, key: String) {
         self.symed.stop_drag();
-        self.symed.sel = Some(key);
-        self.symed.hit = None;
+        self.symed.show_symbol(Some(key));
         self.symed.start = None;
         self.symed.fit_pending = true;
         self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
