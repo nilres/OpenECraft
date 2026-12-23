@@ -199,7 +199,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::InspectionSources => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::source_table(&openecraft_core::inspection::sources(&rd.view(&project))))))),
         ReportKind::LoadCalculation => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::load_calculation(&rd.view(&project), rd.netlist()))))),
         ReportKind::PowerSupplyBudget => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::power_supply_budget(&rd.view(&project), rd.netlist()))))),
-        ReportKind::PlugDiagram => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(plug_diagram(&rd.view(&project), rd.netlist(), rd.open()))))),
+        // The locations of the pins count the columns: a scope of its own, as for the connection list.
+        ReportKind::PlugDiagram => Some((
+            vec![Pages, Rest, Netlist, Open],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || plug_diagram(&prj, rd.netlist(), rd.open())))
+            }),
+        )),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
         ReportKind::Marking => Some((
             vec![Pages, Rest, Layout, Index, Connections],
