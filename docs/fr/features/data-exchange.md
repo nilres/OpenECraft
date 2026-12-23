@@ -36,7 +36,9 @@ données CN des plaques de montage, l'**implantation d'armoire en 3D** en **glTF
 **STEP AP214** (MCAD ; solides facettés avec couleurs, millimètres, z vers le haut),
 **IGES 5.3** (MCAD ; solides B-rep à faces planes, coques ouvertes pour les maillages
 non fermés, couleurs et noms), **IFC4** (BIM ; un tableau de distribution par armoire
-avec ses composants sous forme d'éléments triangulés), **JT** (visionneuses PLM ;
+avec ses composants sous forme d'éléments triangulés ; le GlobalId d'une armoire et de
+chaque élément est le GUID de l'objet : un logiciel BIM le retrouve dans l'export suivant,
+même déplacé ou renommé), **JT** (visionneuses PLM ;
 maillages en bandes de triangles par élément, structure JT 8.1),
 **Parasolid XT** (MCAD tels que SolidWorks, NX, Solid Edge, Onshape ; texte de
 transmission du schéma V13 en mètres, chaque pièce fermée étant un corps solide

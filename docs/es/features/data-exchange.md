@@ -33,7 +33,9 @@ datos NC de las placas de montaje, el **diseño del armario en 3D** como **glTF 
 (MCAD; sólidos facetados con colores, milímetros, z hacia arriba), **IGES 5.3** (MCAD;
 sólidos B-rep con caras planas, cáscaras abiertas para mallas no cerradas, colores y
 nombres), **IFC4** (BIM; un cuadro de distribución por envolvente con sus componentes
-como elementos triangulados), **JT** (visores PLM; mallas de tiras de triángulos por
+como elementos triangulados; el GlobalId de una envolvente y de cada elemento es el GUID del
+objeto, de modo que un programa BIM lo reconoce en la siguiente exportación aunque se haya
+movido o renombrado), **JT** (visores PLM; mallas de tiras de triángulos por
 elemento, estructura JT 8.1), **Parasolid XT** (MCAD como SolidWorks, NX, Solid Edge,
 Onshape; texto de transmisión del esquema V13 en metros, cada pieza cerrada un cuerpo
 sólido facetado cuyos triángulos coplanarios se fusionan en caras planas, las mallas

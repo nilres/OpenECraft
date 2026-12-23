@@ -30,7 +30,8 @@ PLM; metres, one node per enclosure and item, colours), **STEP AP214** (MCAD;
 faceted solids with colours, millimetres, z up), **IGES 5.3** (MCAD; B-rep solids
 with planar faces, open shells for non-closed meshes, colours and names), **IFC4**
 (BIM; a distribution board per enclosure with its components as triangulated
-elements), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
+elements; the GlobalId of an enclosure and of each item is the GUID of the object, so a
+BIM program finds it in the next export although it was moved or renamed), **JT** (PLM viewers; tri-strip meshes per item, JT 8.1 layout),
 **Parasolid XT** (MCAD such as SolidWorks, NX, Solid Edge, Onshape; transmit text of
 schema V13 in metres, every closed part a faceted solid body whose coplanar
 triangles are merged into planar faces, open meshes a sheet body) and **SolidCraft**

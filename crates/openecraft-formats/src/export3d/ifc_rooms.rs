@@ -35,7 +35,7 @@ fn optional(s: &str) -> String {
 }
 
 struct File<'a> {
-    f: Ifc,
+    f: Ifc<'a>,
     prj: &'a Project,
     history: usize,
     ctx: usize,
@@ -173,7 +173,7 @@ impl File<'_> {
 pub fn rooms_ifc(prj: &Project, file_name: &str) -> String {
     let name = if prj.info.name.is_empty() { "Rooms" } else { &prj.info.name };
     let seed = name.bytes().fold(0x84222325_cbf29ce4u64, |h, b| (h ^ b as u64).wrapping_mul(0x100_0000_01b3));
-    let mut f = Ifc { out: String::new(), next: 1, seed };
+    let mut f = Ifc::new(seed, None);
     // Who wrote it: IFC 2x3 asks for an owner history on everything.
     let person = f.add(&format!("IFCPERSON($,{},$,$,$,$,$,$)", text(if prj.info.creator.trim().is_empty() { "Unknown" } else { prj.info.creator.trim() })));
     let company = f.add(&format!("IFCORGANIZATION($,{},$,$,$)", text(if prj.info.company.trim().is_empty() { "Unknown" } else { prj.info.company.trim() })));

@@ -32,7 +32,9 @@ Web, PLM; Meter, ein Knoten je Gehäuse und Element, Farben), **STEP AP214** (MC
 facettierte Volumenkörper mit Farben, Millimeter, z nach oben), **IGES 5.3** (MCAD;
 B-Rep-Volumenkörper mit ebenen Flächen, offene Schalen für nicht geschlossene Netze,
 Farben und Namen), **IFC4** (BIM; ein Verteiler je Gehäuse mit seinen Komponenten als
-triangulierte Elemente), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
+triangulierte Elemente; die GlobalId eines Gehäuses und jedes Elements ist die GUID des
+Objekts, ein BIM-Programm findet es daher im nächsten Export wieder, auch wenn es verschoben
+oder umbenannt wurde), **JT** (PLM-Viewer; Tri-Strip-Netze je Element, Aufbau nach
 JT 8.1), **Parasolid XT** (MCAD wie SolidWorks, NX, Solid Edge, Onshape;
 Transmit-Text des Schemas V13 in Metern, jedes geschlossene Teil ein facettierter
 Volumenkörper, dessen koplanare Dreiecke zu ebenen Flächen zusammengefasst sind, offene
