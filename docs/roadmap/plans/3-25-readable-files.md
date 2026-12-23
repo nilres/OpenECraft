@@ -33,8 +33,9 @@ stays fast at any project size.
   tag plus 8 hex digits of its hash); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
   `symbols` `Rule::List("key")`; the rest `Rule::Whole`.
 - **Keys:** the four device maps are keyed by tag (`Project::devices: BTreeMap<String, DeviceData>`), with ObjectIds in
-  `device_ids`. Plan [2.2](2-2-structure-identifiers.md) PR 5 switches the store form to IDs (the "store form" of its
-  point 7); the readable layout of devices builds on it.
+  `device_ids`. Plan [2.2](2-2-structure-identifiers.md) PR 5 switched the store form to IDs (the "store form" of its
+  point 7): since split layout 9 and folder layout 24 the rows of the four maps are keyed `~17`, their files named by
+  that key ([storage](../../architecture/storage.md)); the readable layout of devices builds on it.
 - **Pages:** `Page` (`model.rs`) holds the engineering content (`symbols`, `wires`, `conn_defs`, `cable_defs`,
   `junctions`, `structure_boxes`, `macro_boxes`, `values`, `report`) and drawn content (`texts`, `shapes`,
   `dimensions`, `images`, `document`) in one struct and one file.

@@ -579,6 +579,14 @@ about part numbers of a project that differ only in case (3.10). `check_files`
 (`storage::file_check`) names a part in a file its number does not name (`wrong_file`). Not built yet: the parts
 database of the editor in the same files.
 
+**Tables by device (built, plan 2.2b PR 5d).** Since split layout 9 and folder layout 24 the rows of the tables by
+device (`devices`, `strips`, `plugs`, `plc_cards`: `storage::BY_DEVICE`, `Rule::Map`) are keyed by the ID of their
+device, `~17`, and their files are named by that key (`storage::file_stem`); the layings of the routes
+(`layout.laying`) are keyed by `~17:A1|~23:B2` or, for a cable, `~9`, the fluid links by `~17`. Renaming a device
+changes its row of `names` and no record file. Layout 8 and before keyed them by tag; such a folder is read as it is,
+and its first save or commit backs it up (`backup.oecz`) and writes every file in the new layout; a save stopped
+halfway is finished when the folder is opened again. Older builds refuse the result by its index layout.
+
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
 library file of a part, its stamp (`storage::stamps`), the number written in it and the
 searched text (`Part::text_fields` in lower case, one per line), under a header with format, version, the names
