@@ -73,7 +73,7 @@ fn a_project_round_trips_through_a_folder() {
     standards.format = standards.file_format();
     reopened.save(&standards).unwrap();
     let index = std::fs::read_to_string(dir.join("project.json")).unwrap();
-    assert!(index.contains("\"standards\"") && index.contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
+    assert!(index.contains("\"standards\"") && index.contains(&format!("\"format\": {},", crate::model::FORMAT.number())));
     assert!(reopened.load().unwrap().project == standards);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -904,7 +904,7 @@ fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
 }
 
 #[test]
-fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too() {
+fn a_commit_writes_the_file_format_in_the_manifest_and_the_backup_too() {
     let dir = temp_dir("format-commit").join("plant");
     // Without the points placed for wire numbers, which need the newest format.
     let mut prj = demo_project();
@@ -920,10 +920,10 @@ fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too
     standards.standards.order = vec!["iec".into()];
     let saved = folder.commit(&crate::store::Changeset::between(Some(&prj), &standards).unwrap()).unwrap();
     assert_eq!(saved.foreign, 0);
-    assert_eq!(format(), crate::model::STANDARDS_FORMAT);
+    assert_eq!(format(), crate::model::FORMAT);
     // The backup of the folder names the format of its files, not the one it was opened with.
     let backup = folder.backup_archive("2026-12-01", String::new(), crate::zip::MAX_UNPACKED).unwrap();
-    assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::STANDARDS_FORMAT);
+    assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::FORMAT);
     folder.commit(&crate::store::Changeset::between(Some(&standards), &prj).unwrap()).unwrap();
     assert_eq!(format(), crate::model::FORMAT);
     // A manifest left damaged (a merge with conflict markers) is kept and counted, the commit goes through.
@@ -1139,8 +1139,9 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     let mut old = storage::layout_2_files(prj);
     library::extract(&mut old).unwrap();
     // The records of the grouped kinds were one file each before layout 5, the part files had
-    // other names before layout 6.
-    let older = |rel: &str| storage::group_kind(rel).is_some() || rel.starts_with(PART_FILES);
+    // other names before layout 6, the rows of the tables by device were named by their tags
+    // before layout 9.
+    let older = |rel: &str| storage::group_kind(rel).is_some() || rel.starts_with(PART_FILES) || by_device(rel);
     for rel in canonical.keys().filter(|rel| older(rel)) {
         std::fs::remove_file(dir.join(rel)).unwrap();
     }
@@ -1164,6 +1165,11 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     }
     std::fs::write(manifest, r#"{"layout": 2}"#).unwrap();
     canonical
+}
+
+/// Whether `rel` is a file of a table by device.
+fn by_device(rel: &str) -> bool {
+    storage::BY_DEVICE.iter().any(|field| rel.starts_with(&format!("data/{field}/")))
 }
 
 /// The JSON files of the project and its library in a folder.
@@ -1191,6 +1197,8 @@ fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
     for (rel, content) in json_files(&canonical) {
         assert!(again.get(rel) == Some(content), "{rel}");
     }
+    // The rows named by their tags are gone.
+    assert!(again.keys().filter(|rel| by_device(rel)).all(|rel| canonical.contains_key(rel)));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -3171,14 +3179,14 @@ fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     let _ = fs.remove_file(&dir.join(BACKUP));
     let loaded = store.load().unwrap().project;
     recording.written.lock().unwrap().clear();
-    // The first commit of the day takes the backup, and a change of the standards changes the manifest's format.
+    // The first commit of the day takes the backup, and a new name changes the manifest.
     let mut standards = loaded.clone();
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
+    standards.info.name = "Renamed".into();
     store.commit_folded(&crate::store::Changeset::between(Some(&loaded), &standards).unwrap(), Some(3), &fold::Retry::default(), None).unwrap();
     let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
-    let format = ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format;
-    assert!(format == standards.file_format() && format > crate::model::FORMAT, "{format:?}");
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.name, "Renamed");
     assert!(fs.is_file(&dir.join(BACKUP)), "the backup of the day");
     let written = std::mem::take(&mut *recording.written.lock().unwrap());
     assert!(!written.is_empty());

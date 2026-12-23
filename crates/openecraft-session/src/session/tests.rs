@@ -4677,11 +4677,11 @@ fn the_drawings_an_export_loaded_go_again() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
-/// A project folder of the file format 8 whose project comes to need the newest one is not
-/// written before the user agrees; it stays unsaved, and an undo writes it again.
+/// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): an edit of a
+/// project folder of that format raises nothing and is written without asking.
 #[test]
-fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
-    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
+fn a_folder_of_the_format_is_written_without_asking() {
+    use openecraft_core::model::{SymbolInst, FORMAT};
     let dir = std::env::temp_dir().join(format!("openecraft-session-raise-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let manifest = dir.join("plant").join("plant.oecproj");
@@ -4689,77 +4689,12 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     let on_disk = || layout::format_on_disk(&openecraft_core::fsys::Native, &manifest);
     assert_eq!(on_disk(), Some(FORMAT));
     let mut s = open_folder(&manifest);
-    // A main function keeps the other one auxiliary.
-    let raise = |s: &mut Session| {
-        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-        s.commit(true);
-    };
-    raise(&mut s);
-    assert!(s.dirty() && s.take_raise());
-    assert_eq!((on_disk(), s.raised_from(), s.fold_due_in()), (Some(FORMAT), Some(FORMAT), None));
-    // After Cancel another edit does not ask again, Save does.
-    s.prj.test_edit().info.name = "Changed".into();
+    s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
     s.commit(true);
-    assert!(s.dirty() && !s.take_raise());
-    s.fold_now();
-    assert!(s.dirty() && s.take_raise());
-    // Without what needs the format the folder is written as before.
-    s.undo();
-    s.undo();
-    s.commit(true);
-    assert!(!s.dirty() && !s.take_raise());
-    assert_eq!(on_disk(), Some(FORMAT));
-    raise(&mut s);
-    assert!(s.dirty() && s.take_raise());
-    s.agree_raise();
+    assert!(!s.take_raise() && s.raised_from().is_none());
     s.fold_now();
     assert!(!s.dirty());
-    assert_eq!((on_disk(), s.raised_from()), (Some(DATED_FORMAT), None));
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// Changes that wait for the newest file format and were discarded are not replayed on the next
-/// open, nor those of an ended run of this client; those of another client are.
-#[test]
-fn discarded_changes_that_wait_for_the_newest_format_do_not_come_back() {
-    use openecraft_core::model::{SymbolInst, FORMAT};
-    let dir = std::env::temp_dir().join(format!("openecraft-session-discard-raise-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    let manifest = dir.join("plant").join("plant.oecproj");
-    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
-    let killed = || {
-        let mut s = open_folder(&manifest);
-        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
-        s.commit(true);
-        assert!(s.dirty() && s.raise.held);
-        kill(s);
-    };
-    let discarded = || {
-        let mut s = open_folder(&manifest);
-        assert_eq!(s.prj.pages[0].symbols.len(), 2, "replayed");
-        s.prj.test_edit().info.name = "Discarded".into();
-        s.commit(true);
-        assert!(s.dirty() && s.raise.held);
-        s.discard_unfolded();
-    };
-    killed();
-    discarded();
-    assert!(journaled(&manifest).is_empty());
-    let mut s = open_folder(&manifest);
-    s.commit(true);
-    assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded" && !s.dirty());
-    assert_eq!(layout::format_on_disk(&openecraft_core::fsys::Native, &manifest), Some(FORMAT));
-    drop(s);
-    // The same lines of another client stay.
-    killed();
-    let journal = manifest.parent().unwrap().join("journal");
-    let segment = std::fs::read_dir(&journal).unwrap().flatten().map(|e| e.file_name().into_string().unwrap()).find(|n| n.ends_with(".jsonl")).unwrap();
-    std::fs::rename(journal.join(&segment), journal.join(format!("9-{}", segment.split_once('-').unwrap().1))).unwrap();
-    discarded();
-    assert_eq!(journaled(&manifest).len(), 1);
-    let s = open_folder(&manifest);
-    assert!(s.prj.pages[0].symbols.len() == 2 && s.prj.info.name != "Discarded");
-    drop(s);
+    assert_eq!(on_disk(), Some(FORMAT));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -477,13 +477,17 @@ impl Tf {
 pub const MAX_OBJECTS: usize = 50_000;
 const MAX_SYMBOL_BYTES: usize = 5 << 20;
 
+/// The keys of the two ends of a line.
+type Ends = [(i64, i64); 2];
+
 /// What reading an object costs of the work allowed for the drawing of a symbol, besides its size.
 const OBJECT_WORK: usize = 20;
 
 /// The elements of `ents` with their layers; those on layer 0 take `layer0`, the layer
 /// of the block reference around them (0 at the top).
 pub fn entities(d: &Drawing, ents: &[Entity], tf: Tf, depth: usize, layer0: &str, out: &mut Vec<(String, Geo)>, skipped: &mut BTreeSet<String>) {
-    entities_within(d, ents, tf, depth, layer0, out, skipped, &mut usize::MAX);
+    let mut work = usize::MAX;
+    entities_within(d, ents, tf, depth, layer0, out, skipped, &mut work);
 }
 
 /// [`entities`] that stops when `work` is used up (0): every object read takes from it, by its size too, whether it
@@ -971,7 +975,7 @@ pub fn symbol_parts(text: &str) -> Result<SymbolParts, String> {
     for (i, pin) in out.pins.iter().enumerate() {
         points.entry(pin.pos.key()).or_default().push(i);
     }
-    let mut exported: HashMap<[(i64, i64); 2], Vec<(usize, usize)>> = HashMap::new();
+    let mut exported: HashMap<Ends, Vec<(usize, usize)>> = HashMap::new();
     for (a, b) in out.properties().unwrap_or_default().bridges.into_iter().rev() {
         if let (Some(&a), Some(&b)) = (out.places.get(&a), out.places.get(&b)) {
             exported.entry([out.pins[a].pos.key(), out.pins[b].pos.key()]).or_default().push((a, b));
