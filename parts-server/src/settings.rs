@@ -3,13 +3,18 @@
 //! keys, see `parts-server.example.toml`), the file over the defaults.
 
 use crate::storage::StorageKind;
+use axum::http::HeaderName;
 use clap::Parser;
-use openecraft_auth::server_config;
+use openecraft_auth::{server_config, tls};
 use openecraft_parts::api::{HistoryRetention, DEFAULT_PORT, HISTORY_KEEP};
 use openecraft_parts::legal::LegalNotice;
 use serde::Deserialize;
 use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
+use std::time::Duration;
+
+/// Seconds between two looks for changes made outside the server.
+pub const PARTS_CHECK_INTERVAL: u64 = 60;
 
 #[derive(Parser)]
 #[command(version, about = "Data portal (global parts database) server for OpenECraft")]
@@ -28,6 +33,21 @@ pub struct Args {
     /// [default: parts-db.sqlite].
     #[arg(long)]
     data: Option<PathBuf>,
+    /// Folder of the parts and catalogs: one parts folder per catalog with one JSON file
+    /// per part, as everywhere else; the parts of an existing database are copied there
+    /// once [default: `<data>.parts` next to the database].
+    #[arg(long, env = "OPENECRAFT_PARTS")]
+    parts: Option<PathBuf>,
+    /// Seconds between two looks at the folder of the parts for changes other programs made
+    /// (an edit, a `git pull`, a file dropped beside a part); 0 looks only at startup
+    /// [default: 60].
+    #[arg(long, env = "OPENECRAFT_PARTS_CHECK_INTERVAL")]
+    parts_check_interval: Option<u64>,
+    /// The server holds the shared parts of OpenECraft (`true`): a part suggested on the web
+    /// page or imported with a catalog archive must state its licence. A server of your own
+    /// needs none [default: false].
+    #[arg(long, env = "OPENECRAFT_SHARED_PARTS", value_parser = clap::builder::BoolishValueParser::new())]
+    shared_parts: Option<bool>,
     /// Copy all data of this database into a new, empty `--data` database first
     /// (e.g. `--migrate-from parts-db.json` when changing to SQLite).
     #[arg(long)]
@@ -60,11 +80,27 @@ pub struct Args {
     /// afterwards (`false`: less memory at rest, slower searches) [default: true].
     #[arg(long, env = "OPENECRAFT_SEARCH_INDEX", value_parser = clap::builder::BoolishValueParser::new())]
     search_index: Option<bool>,
-    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
-    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
-    /// machine; repeatable.
+    /// Reverse proxy whose `--client-ip-header` names the client (counted for failed
+    /// sign-ins), e.g. `127.0.0.1` for nginx or cloudflared on this machine; repeatable.
     #[arg(long = "trusted-proxy", value_delimiter = ',')]
     trusted_proxies: Vec<IpAddr>,
+    /// Header a trusted proxy names the client in, as its last address; it has to set
+    /// or remove what the client sent in it. `CF-Connecting-IP` only if every request
+    /// comes through Cloudflare [default: X-Forwarded-For].
+    #[arg(long)]
+    client_ip_header: Option<String>,
+    /// Certificate chain (PEM) for HTTPS, with `--tls-key`; without a TLS option the
+    /// server speaks plain HTTP (behind a reverse proxy that encrypts).
+    #[arg(long, env = "OPENECRAFT_TLS_CERT")]
+    tls_cert: Option<PathBuf>,
+    /// Private key (PEM) of `--tls-cert`.
+    #[arg(long, env = "OPENECRAFT_TLS_KEY")]
+    tls_key: Option<PathBuf>,
+    /// HTTPS with a self-signed certificate, made at the first start and kept in the
+    /// folder `<data>.tls` beside the database;
+    /// the server prints its fingerprint for the users to compare.
+    #[arg(long, env = "OPENECRAFT_TLS_SELF_SIGNED", num_args = 0..=1, default_missing_value = "true", value_parser = clap::builder::BoolishValueParser::new())]
+    tls_self_signed: Option<bool>,
     /// Path the server is also reached under behind a reverse proxy that sends it on,
     /// e.g. `/parts` for `https://example.com/parts`; the root keeps working.
     #[arg(long, env = "OPENECRAFT_BASE_PATH")]
@@ -77,6 +113,17 @@ pub struct Args {
     /// part always stays) [default: no limit].
     #[arg(long, env = "OPENECRAFT_HISTORY_MAX_AGE_DAYS")]
     history_max_age_days: Option<u64>,
+    /// The command line program that imports uploaded EDZ files [default:
+    /// `openecraft-cli` beside the server; without it nothing can be uploaded].
+    #[arg(long, env = "OPENECRAFT_IMPORTER")]
+    importer: Option<PathBuf>,
+    /// Folder of EPLAN symbol library exports (`.esl`) the imports of uploaded EDZ files
+    /// take the symbols from that the macros only name.
+    #[arg(long, env = "OPENECRAFT_MASTER_DATA")]
+    master_data: Option<PathBuf>,
+    /// Largest EDZ file that can be uploaded, in gigabytes [default: 10].
+    #[arg(long, env = "OPENECRAFT_MAX_UPLOAD_GB", value_parser = clap::value_parser!(u64).range(1..))]
+    max_upload_gb: Option<u64>,
 }
 
 /// The configuration file: the options without `--config` and `--migrate-from`.
@@ -86,6 +133,9 @@ struct File {
     bind: Option<SocketAddr>,
     storage: Option<StorageKind>,
     data: Option<PathBuf>,
+    parts: Option<PathBuf>,
+    parts_check_interval: Option<u64>,
+    shared_parts: Option<bool>,
     token: Option<String>,
     admin_user: Option<String>,
     install_catalogs: Vec<String>,
@@ -94,9 +144,16 @@ struct File {
     dashboard: Option<bool>,
     search_index: Option<bool>,
     trusted_proxies: Vec<IpAddr>,
+    client_ip_header: Option<String>,
     base_path: Option<String>,
     history_keep: Option<u64>,
     history_max_age_days: Option<u64>,
+    importer: Option<PathBuf>,
+    master_data: Option<PathBuf>,
+    max_upload_gb: Option<u64>,
+    tls_cert: Option<PathBuf>,
+    tls_key: Option<PathBuf>,
+    tls_self_signed: Option<bool>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -107,6 +164,12 @@ pub struct Settings {
     pub bind: SocketAddr,
     pub storage: StorageKind,
     pub data: PathBuf,
+    /// The folder of the parts folders.
+    pub parts: PathBuf,
+    /// Time between two looks for changes made outside the server; none: only at startup.
+    pub parts_check: Option<Duration>,
+    /// The server holds the shared parts of OpenECraft, which state their licence.
+    pub shared_parts: bool,
     pub migrate_from: Option<PathBuf>,
     /// Administrator token (not empty).
     pub token: Option<String>,
@@ -122,12 +185,22 @@ pub struct Settings {
     pub search_index: bool,
     /// Reverse proxies whose headers name the client.
     pub trusted_proxies: Vec<IpAddr>,
+    /// The header they name it in.
+    pub client_ip_header: HeaderName,
     /// Path the server is also reached under (`/parts`, no trailing slash).
     pub base_path: Option<String>,
     /// History kept per part.
     pub history: HistoryRetention,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
+    /// The certificate of HTTPS; `None`: plain HTTP.
+    pub tls: Option<tls::Source>,
+    /// The program that imports uploaded EDZ files; `None`: beside the server.
+    pub importer: Option<PathBuf>,
+    /// EPLAN master data for the imports of uploaded files.
+    pub master_data: Option<PathBuf>,
+    /// Largest upload in gigabytes.
+    pub max_upload_gb: u64,
 }
 
 impl Settings {
@@ -145,7 +218,17 @@ impl Settings {
     /// [`Settings::merge`] with the settings that can be wrong checked.
     fn checked(args: Args, file: File) -> Result<Settings, String> {
         let base_path = openecraft_web::base_path::parse(args.base_path.as_deref().or(file.base_path.as_deref()).unwrap_or(""))?;
-        Ok(Settings { base_path, ..Settings::merge(args, file) })
+        let client_ip_header = openecraft_auth::client_ip_header(args.client_ip_header.as_deref().or(file.client_ip_header.as_deref()))?;
+        let in_file = |p: PathBuf| match &args.config {
+            Some(config) => server_config::relative_to(config, p),
+            None => p,
+        };
+        let cert = args.tls_cert.clone().or(file.tls_cert.clone().map(in_file));
+        let key = args.tls_key.clone().or(file.tls_key.clone().map(in_file));
+        let self_signed = args.tls_self_signed.or(file.tls_self_signed).unwrap_or(false);
+        let settings = Settings::merge(args, file);
+        let tls = tls::Source::from_options(cert, key, self_signed, settings.data.with_extension("tls"))?;
+        Ok(Settings { base_path, client_ip_header, tls, ..settings })
     }
 
     fn merge(args: Args, file: File) -> Settings {
@@ -155,9 +238,12 @@ impl Settings {
         };
         let data = args.data.or(file.data.map(in_file)).unwrap_or_else(|| PathBuf::from("parts-db.sqlite"));
         let access = args.access.or(file.access.map(in_file)).unwrap_or_else(|| data.with_extension("access.json"));
+        let parts = args.parts.or(file.parts.map(in_file)).unwrap_or_else(|| data.with_extension("parts"));
         Settings {
             bind: args.bind.or(file.bind).unwrap_or(SocketAddr::from(([127, 0, 0, 1], DEFAULT_PORT))),
             storage: StorageKind::resolve(args.storage.or(file.storage), &data),
+            parts_check: Some(args.parts_check_interval.or(file.parts_check_interval).unwrap_or(PARTS_CHECK_INTERVAL)).filter(|s| *s > 0).map(Duration::from_secs),
+            shared_parts: args.shared_parts.or(file.shared_parts).unwrap_or(false),
             migrate_from: args.migrate_from,
             token: args.token.or(file.token).filter(|t| !t.trim().is_empty()),
             admin_user: args.admin_user.or(file.admin_user).filter(|n| !n.trim().is_empty()),
@@ -166,13 +252,19 @@ impl Settings {
             dashboard: args.dashboard.or(file.dashboard),
             search_index: args.search_index.or(file.search_index).unwrap_or(true),
             trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
+            client_ip_header: openecraft_auth::DEFAULT_CLIENT_IP_HEADER,
             base_path: None,
             history: HistoryRetention {
                 keep: args.history_keep.or(file.history_keep).map_or(HISTORY_KEEP, |n| usize::try_from(n).unwrap_or(usize::MAX).max(1)),
                 max_age_days: args.history_max_age_days.or(file.history_max_age_days),
             },
             legal: file.legal,
+            tls: None,
+            importer: args.importer.or(file.importer.map(in_file)),
+            master_data: args.master_data.or(file.master_data.map(in_file)),
+            max_upload_gb: args.max_upload_gb.or(file.max_upload_gb).unwrap_or(crate::uploads::DEFAULT_MAX_GB).max(1),
             data,
+            parts,
             access,
         }
     }

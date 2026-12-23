@@ -110,6 +110,45 @@ fn built_in_plugins_are_loaded() {
     assert!(models.contains(&"contacts") && models.contains(&"loads"), "{models:?}");
 }
 
+struct CsvMerger;
+
+impl Plugin for CsvMerger {
+    fn info(&self) -> Info {
+        Info { id: "csv_merger".into(), name: Text::Borrowed("CSV"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.merger("other_list", "Other list", &["CSV"], vec![], |_, _| Ok(Default::default()));
+        Ok(())
+    }
+}
+
+#[test]
+fn every_merger_of_an_extension_is_found_the_first_one_first() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&CsvMerger, Origin::BuiltIn).unwrap();
+    let names: Vec<&str> = p.mergers_for("devices.Csv").iter().map(|m| m.name.as_str()).collect();
+    // Those that read records come before the connectors of the integration.
+    assert_eq!(names[..2], ["device_list", "other_list"]);
+    assert!(names.contains(&"erp") && names.contains(&"mcad"));
+    assert_eq!(p.merger_for("devices.csv").unwrap().name, names[0]);
+    assert!(p.mergers_for("plant.oec").is_empty());
+}
+
+#[test]
+fn a_merger_is_not_guessed_among_several_connectors() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let names = |p: &Plugins, file: &str| p.mergers_for(file).iter().map(|m| m.name.clone()).collect::<Vec<_>>();
+    assert_eq!(p.merger_for("panel.FCStd").unwrap().name, "freecad");
+    assert_eq!(p.merger_for("board.net").unwrap().name, "kicad");
+    assert!(p.merger_for("bom.json").is_none() && names(&p, "bom.json").len() > 1);
+    // Without the device list only connectors are left.
+    p.set_enabled("project_imports", false);
+    assert!(p.merger_for("devices.csv").is_none() && names(&p, "devices.csv").len() > 1);
+    p.set_enabled("integration", false);
+    assert!(names(&p, "bom.json").is_empty() && p.merger("plm").is_none());
+}
+
 /// Roadmap 2.6 done-when: a custom property with a unit is added, stored, queried and shown
 /// without a code change.
 #[test]
@@ -206,6 +245,43 @@ fn a_value_at_a_level_the_definition_does_not_allow_is_refused() {
     assert!(run(&mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "overrides": "sometimes" })).is_err());
     // A built-in property keeps every level.
     run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "5" } })).unwrap();
+}
+
+#[test]
+fn a_value_at_a_level_the_definition_no_longer_allows_stops_applying_until_it_is_allowed_again() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    let define = |prj: &mut Project, overrides: &str| run(prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "default": "A", "overrides": overrides })).unwrap();
+    let row = |prj: &mut Project, tag: &str| {
+        let r = run(prj, "get_properties", json!({ "object": format!("device:{tag}") })).unwrap();
+        r["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.zone").unwrap().clone()
+    };
+    define(&mut prj, "");
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["inherited"]), (&json!("Z"), &json!("set"), &json!("B")));
+    assert_eq!((&m1["levels"], &m1["unapplied"]), (&json!(["project", "function", "object"]), &Value::Null));
+    // Narrowed to the object, the project value is kept in the file but no longer applies.
+    define(&mut prj, "object");
+    let (m1, m2) = (row(&mut prj, "-M1"), row(&mut prj, "-M2"));
+    assert_eq!((&m1["value"], &m1["inherited"], &m1["levels"]), (&json!("Z"), &json!("A"), &json!(["object"])));
+    assert_eq!((&m2["value"], &m2["origin"]), (&json!("A"), &json!("default")));
+    // Narrowed to the project, the object's own value stops applying; the project's comes back.
+    define(&mut prj, "project");
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["overridden"]), (&json!("B"), &json!("project"), &json!(false)));
+    assert_eq!(m1["unapplied"], "Z", "the kept own value is reported");
+    // Every level allowed again: both values apply as before, nothing was lost.
+    define(&mut prj, "project,function,object");
+    assert_eq!(row(&mut prj, "-M1")["value"], "Z");
+    assert_eq!(row(&mut prj, "-M2")["value"], "B");
 }
 
 #[test]
@@ -506,6 +582,7 @@ fn declared_and_wrapped_checks_run_like_the_plain_functions() {
             &prj,
             checks
                 .iter()
+                .filter(|c| openecraft_core::checks::is_enabled(&prj, &c.name))
                 .flat_map(|c| {
                     (c.run)(&prj, &an).unwrap_or_default().into_iter().map(|mut i| {
                         i.check = c.name.clone();
@@ -619,13 +696,12 @@ mod released_pages {
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
         prj.revisions.clear();
-        prj.baselines.clear();
         prj.info.revision.clear();
         let before = prj.clone();
         let mut h = History::new(&prj);
         rename(&p, &mut h, &mut prj, &tag, true).unwrap();
         assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", revision::State::Released), ("B", revision::State::Draft)]);
-        assert_eq!(prj.baselines.len(), 1);
+        assert!(!prj.revisions[0].project.is_default());
         assert!(prj.revisions[0].pages.0.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
         let after = prj.clone();
         h.undo(&mut prj);
@@ -641,7 +717,8 @@ mod released_pages {
         rename(&p, &mut h, &mut prj, &tag, true).unwrap();
         let open = revision::open_revision(&prj).unwrap();
         revision::release(&mut prj, open, true).unwrap();
-        assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("B", 2));
+        assert_eq!(prj.info.revision, "B");
+        assert!(prj.revisions.iter().all(|r| !r.project.is_default()));
         assert!(prj.pages.iter().all(|pg| pg.locked));
         assert!(revision::pending(&prj).is_empty());
     }
@@ -655,6 +732,22 @@ mod released_pages {
         rename(&p, &mut h, &mut prj, &tag, true).unwrap();
         rename(&p, &mut h, &mut prj, &other, true).unwrap();
         assert_eq!(prj.revisions.len(), 2);
+    }
+
+    /// Starting a revision needs the right to release (roadmap 4.11): an editor cannot unlock released pages this way.
+    #[test]
+    fn a_revision_is_started_only_with_the_right_to_release() {
+        use openecraft_core::collab::{ProjectRole, Rights};
+        let (mut p, mut prj, tag, _) = released();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        p.set_rights(Rights::of_role(ProjectRole::Editor));
+        let e = rename(&p, &mut h, &mut prj, &tag, true).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!((&prj, h.undo_steps()), (&before, 0));
+        p.set_rights(Rights::of_role(ProjectRole::Manager));
+        rename(&p, &mut h, &mut prj, &tag, true).unwrap();
+        assert_eq!(h.undo_steps(), 1);
     }
 
     #[test]
@@ -700,11 +793,10 @@ mod released_pages {
         // A project without any revision: the revision released first has the date too.
         let mut prj = before.clone();
         prj.revisions.clear();
-        prj.baselines.clear();
         // The history starts with the project as it is: a front end commits a change before a command.
         let mut h = History::new(&prj);
         dated(&p, &mut prj, &mut h);
-        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03") && prj.baselines.iter().all(|b| b.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
+        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
     }
 
     #[test]
@@ -1221,9 +1313,168 @@ fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
     let since = Told::at(&h);
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
     let after = prj.clone();
-    let errors = p.project_changed(&prj, &h, since);
+    let errors = p.project_changed(&prj, &h, since).errors;
     assert!(errors.len() == 1 && errors[0].contains("everything") && errors[0].contains("full"), "{errors:?}");
     assert!(prj == after && h.can_undo(), "the change stays");
+}
+
+type Heard = std::sync::Arc<std::sync::Mutex<Vec<(&'static str, crate::ProjectEvent)>>>;
+
+/// Handlers of the pages, of the panel layout and of everything.
+struct Subscriber(Heard);
+
+impl Plugin for Subscriber {
+    fn info(&self) -> Info {
+        Info { id: "subscriber".into(), name: Text::Borrowed("Subscriber"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for (name, areas) in [("pages", &["pages"][..]), ("layout", &["layout"][..]), ("all", &[][..])] {
+            let heard = self.0.clone();
+            reg.on_change_of(name, crate::Subscription::areas(areas), move |_, e| {
+                heard.lock().unwrap().push((name, e.clone()));
+                Ok(())
+            });
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
+    use openecraft_core::engine::Kind as Step;
+    let heard = Heard::default();
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Subscriber(heard.clone()), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let mut told = Told::at(&h);
+    let mut tell = |h: &History, prj: &Project| {
+        assert!(p.project_changed(prj, h, told).is_empty());
+        told = Told::at(h);
+        std::mem::take(&mut *heard.lock().unwrap())
+    };
+    let names = |events: &[(&'static str, crate::ProjectEvent)]| events.iter().map(|(n, _)| *n).collect::<Vec<&str>>();
+    // An edit of a page: the page handler gets the page and no area of the layout.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap();
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["pages", "all"]);
+    let (_, e) = &events[0];
+    assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
+    assert_eq!(e.steps, [crate::EventStep { seq: e.steps[0].seq, kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into(), cause: None, made_here: true }]);
+    // Nothing changed since: no event.
+    assert!(tell(&h, &prj).is_empty());
+    // An enclosure: the layout handler, not the page handler.
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["layout", "all"]);
+    assert!(events[0].1.pages.is_empty() && !events[0].1.enclosures.is_empty(), "{events:?}");
+    // Undo and redo are events of their kind.
+    h.undo(&mut prj);
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["layout", "all"]);
+    assert_eq!(events[0].1.steps.iter().map(|s| (s.kind, s.command.as_str())).collect::<Vec<_>>(), [(Step::Undo, "add_enclosure")]);
+    h.redo(&mut prj);
+    assert_eq!(tell(&h, &prj)[0].1.steps[0].kind, Step::Redo);
+    // An edit taken back before the handlers were told is none.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "coil", "x": 80, "y": 40 }))).unwrap();
+    h.undo(&mut prj);
+    assert!(tell(&h, &prj).is_empty());
+}
+
+#[test]
+fn an_event_is_cut_to_the_areas_asked_for() {
+    let e = crate::ProjectEvent { revision: 4, pages: vec![1], enclosures: vec![2], areas: vec!["pages".into(), "parts".into()], ..Default::default() };
+    let of = crate::Subscription::areas;
+    assert_eq!(e.only(&of(&[])), Some(e.clone()));
+    assert_eq!(e.only(&of(&["parts"])), Some(crate::ProjectEvent { revision: 4, areas: vec!["parts".into()], ..Default::default() }));
+    assert_eq!(e.only(&of(&["layout"])).map(|e| e.enclosures), Some(vec![2]));
+    assert_eq!(e.only(&of(&["devices"])), None);
+    let all = crate::ProjectEvent { everything: true, ..Default::default() };
+    assert_eq!(all.only(&of(&["devices"])), Some(all.clone()));
+}
+
+#[test]
+fn an_event_is_cut_to_the_objects_asked_for() {
+    let ids = |l: &[(&'static str, &[u64])]| l.iter().map(|(k, ids)| (*k, ids.to_vec())).collect::<std::collections::BTreeMap<_, _>>();
+    let objects = [("moved", ids(&[("symbol", &[1, 2])])), ("changed", ids(&[("text", &[3]), ("device", &[4])]))].into_iter().collect();
+    let e = crate::ProjectEvent { revision: 4, pages: vec![9], objects, ..Default::default() };
+    let of = crate::Subscription::objects;
+    assert_eq!(e.only(&of(&["moved"], &[])).unwrap().objects, [("moved", ids(&[("symbol", &[1, 2])]))].into_iter().collect());
+    assert_eq!(e.only(&of(&[], &["device"])).unwrap().objects, [("changed", ids(&[("device", &[4])]))].into_iter().collect());
+    assert!(e.only(&of(&[], &["device"])).unwrap().pages.is_empty(), "no areas asked for");
+    assert_eq!(e.only(&of(&["deleted"], &[])), None);
+    assert_eq!(e.only(&of(&["moved"], &["text"])), None);
+    // Areas without kinds or objects keep the objects whole.
+    assert_eq!(e.only(&crate::Subscription::areas(&["pages"])).unwrap().objects, e.objects);
+}
+
+/// A handler of the moved symbols and one of the devices.
+struct Watcher(Heard);
+
+impl Plugin for Watcher {
+    fn info(&self) -> Info {
+        Info { id: "watcher".into(), name: Text::Borrowed("Watcher"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for (name, kinds, objects) in [("moved", &["moved"][..], &["symbol"][..]), ("devices", &[][..], &["device"][..])] {
+            let heard = self.0.clone();
+            reg.on_change_of(name, crate::Subscription::objects(kinds, objects), move |_, e| {
+                heard.lock().unwrap().push((name, e.clone()));
+                Ok(())
+            });
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn a_batch_of_a_thousand_symbol_moves_is_one_event_with_their_ids_and_none_for_devices() {
+    let heard = Heard::default();
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Watcher(heard.clone()), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let i = prj.pages.iter().position(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    let template = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().clone();
+    let first = prj.next_id.max(1_000_000);
+    let mut page = prj.pages[i].clone();
+    page.symbols.extend((0..1000).map(|n| openecraft_core::model::SymbolInst { id: first + n, tag: String::new(), ..template.clone() }));
+    // The page alone, so that the 1,000 steps stay quick.
+    prj.pages = vec![page];
+    prj.next_id = first + 1000;
+    let page = prj.pages[0].id;
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    // The steps of a batch, joined as `Plugins::run_batch` joins them.
+    for n in 0..1000 {
+        use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+        let s = prj.pages[0].symbols.iter_mut().find(|s| s.id == first + n).unwrap();
+        let before = s.pos;
+        s.pos.x += 5.0;
+        let op = TypedOp::SetProp { object: first + n, page, prop: PropRef::SymbolPos, before: Value::Pos(before), after: Value::Pos(s.pos) };
+        h.set_known(true);
+        assert!(h.track_ops(&prj, vec![Op::Typed(op)], "move_items"));
+        h.join_batch();
+    }
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let events = std::mem::take(&mut *heard.lock().unwrap());
+    assert_eq!(events.iter().map(|(n, _)| *n).collect::<Vec<_>>(), ["moved"], "one event, none for the devices");
+    let moved = &events[0].1.objects["moved"]["symbol"];
+    assert_eq!(moved.len(), 1000);
+    assert!(moved.iter().all(|id| (first..first + 1000).contains(id)));
+    // A text edited: nothing for either.
+    let text = prj.pages.iter().flat_map(|pg| &pg.texts).next().map(|t| t.id).unwrap();
+    let told = Told::at(&h);
+    let before = prj.clone();
+    let t = prj.pages.iter_mut().flat_map(|pg| &mut pg.texts).find(|t| t.id == text).unwrap();
+    t.text.push_str(" (edited)");
+    let ops = openecraft_core::engine::diff(&before, &prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+    assert!(h.track_ops(&prj, ops, "edit_text"));
+    assert_eq!(p.change_event(&h, told).unwrap().objects["changed"]["text"], vec![text]);
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(heard.lock().unwrap().is_empty(), "a text edit is no device and no move");
 }
 
 fn scoped() -> (Plugins, std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
@@ -1673,4 +1924,285 @@ fn a_plugin_view_is_listed_before_those_of_the_project_and_keeps_its_name() {
     assert_eq!(p.view_of(&prj, ""), None);
     p.set_enabled("viewer", false);
     assert_eq!(listed(&p), ["Own", "Of the project"], "a disabled plugin hides no view");
+}
+
+/// Rights per function and per project, checked per operation (roadmap 4.11).
+mod rights {
+    use super::*;
+    use openecraft_core::collab::{FunctionRight, ProjectRight, ProjectRole, Rights};
+    use openecraft_core::engine::Origin as EngineOrigin;
+    use openecraft_core::history::History;
+
+    /// A command that changes only the first page.
+    struct PageEdit;
+
+    impl Plugin for PageEdit {
+        fn info(&self) -> Info {
+            Info { id: "page_edit".into(), name: Text::Borrowed("Page edit"), version: "1".into(), description: Text::Borrowed("") }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("describe_first_page", "Describes the first page", vec![], |prj, _| {
+                prj.pages[0].description = "described".into();
+                Ok(json!(null))
+            });
+            Ok(())
+        }
+    }
+
+    fn only(rights: &[ProjectRight]) -> Rights {
+        Rights { project: Some(rights.iter().copied().collect()), functions: None }
+    }
+
+    fn setup(rights: Rights) -> (Plugins, Project, History) {
+        let mut p = plugins();
+        p.add(&PageEdit, Origin::BuiltIn).unwrap();
+        p.set_rights(rights);
+        let prj = demo_project();
+        let h = History::new(&prj);
+        (p, prj, h)
+    }
+
+    fn run(p: &Plugins, h: &mut History, prj: &mut Project, name: &str, a: Value) -> Result<Value, String> {
+        p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, false, &args(a)).map(|(v, _)| v)
+    }
+
+    #[test]
+    fn a_built_in_command_needs_its_right_per_function() {
+        let mut p = Plugins::new(Vec::<String>::new());
+        for (name, right) in [("pin_library_item", FunctionRight::EditLibrary), ("select_part", FunctionRight::EditParts), ("generate_meter_cabinet", FunctionRight::Generate), ("set_revision_marking", FunctionRight::Release), ("export_grid_profiles", FunctionRight::Export)] {
+            assert_eq!((crate::builtin::right(name), p.command_right(name)), (Some(right), Some(right)), "{name}");
+            p.set_rights(Rights { project: None, functions: Some(Default::default()) });
+            let e = p.allowed(p.command(name).unwrap()).unwrap_err();
+            assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{name}: {e}");
+            p.set_rights(Rights { project: None, functions: Some([right].into()) });
+            assert_eq!(p.allowed(p.command(name).unwrap()), Ok(()), "{name}");
+        }
+        assert!(crate::builtin::right("list_pages").is_none() && p.command_right("list_pages").is_none());
+        p.set_rights(Rights::default());
+        assert!(p.commands().all(|c| p.allowed(c).is_ok()), "the default allows every command");
+    }
+
+    #[test]
+    fn a_change_of_the_project_data_needs_edit_project() {
+        let (p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditPages]));
+        let (before, log) = (prj.clone(), h.log().clone());
+        let e = run(&p, &mut h, &mut prj, "rename", json!({ "name": "X" })).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!(prj, before);
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+        let (p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditProject]));
+        assert_eq!(run(&p, &mut h, &mut prj, "rename", json!({ "name": "X" })).unwrap(), "X");
+        assert_eq!((prj.info.name.as_str(), h.undo_steps()), ("X", 1));
+    }
+
+    #[test]
+    fn a_change_of_a_page_needs_edit_pages() {
+        let (p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditProject]));
+        let (before, log) = (prj.clone(), h.log().clone());
+        let e = run(&p, &mut h, &mut prj, "describe_first_page", json!({})).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!(prj, before);
+        assert_eq!((h.log(), h.undo_steps()), (&log, 0));
+        let (p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditPages]));
+        run(&p, &mut h, &mut prj, "describe_first_page", json!({})).unwrap();
+        assert_eq!((prj.pages[0].description.as_str(), h.undo_steps()), ("described", 1));
+    }
+
+    #[test]
+    fn a_batch_with_a_refused_step_is_taken_back_as_a_whole() {
+        let (p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditProject]));
+        let (before, state) = (prj.clone(), h.state());
+        let batch = p.batch(&[json!({ "command": "rename", "args": { "name": "X" } }), json!({ "command": "describe_first_page", "args": {} })]).unwrap();
+        let e = p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Mcp, false, false).unwrap_err();
+        assert!(e.contains("Step 1 "), "{e}");
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!(prj, before, "the allowed first step is taken back too");
+        assert_eq!((h.state(), h.undo_steps()), (state, 0));
+    }
+
+    /// The tools of `run_code` that are no commands are held to the rights as well.
+    #[test]
+    fn a_change_inside_a_dynamic_batch_needs_the_rights_too() {
+        let (mut p, mut prj, mut h) = setup(only(&[ProjectRight::View, ProjectRight::EditProject]));
+        let before = prj.clone();
+        let mut batch = DynamicBatch::begin(&mut h, &mut prj, EngineOrigin::Mcp, false, false);
+        let edit = |prj: &mut Project| {
+            prj.pages[0].description = "described".into();
+            Ok(json!(null))
+        };
+        let e = batch.step_change(&p, "add_page", edit).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!(batch.project(), &before);
+        p.set_rights(Rights { project: None, functions: Some(Default::default()) });
+        let e = batch.step_change(&p, "assign_part", edit).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "assigning a part needs edit_parts: {e}");
+        p.set_rights(Rights::default());
+        batch.step_change(&p, "assign_part", edit).unwrap();
+        assert!(batch.made());
+    }
+
+    /// Inspection results belong to the review, as on the project server.
+    #[test]
+    fn a_reviewer_enters_inspection_results_and_edits_nothing_else() {
+        let mut p = Plugins::new(Vec::<String>::new());
+        let mut prj = demo_project();
+        let mut h = History::new(&prj);
+        let header = json!({ "header": { "inspector": "Kim" } });
+        p.set_rights(Rights::of_role(ProjectRole::Viewer));
+        let e = run(&p, &mut h, &mut prj, "inspection_report", header.clone()).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        p.set_rights(Rights::of_role(ProjectRole::Reviewer));
+        run(&p, &mut h, &mut prj, "inspection_report", header).unwrap();
+        assert_eq!(h.undo_steps(), 1);
+        let before = prj.clone();
+        let tag = prj.devices.keys().next().unwrap().clone();
+        let e = run(&p, &mut h, &mut prj, "rename_device", json!({ "tag": tag, "new_tag": "-K99" })).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!((&prj, h.undo_steps()), (&before, 1));
+    }
+
+    #[test]
+    fn a_viewer_reads_but_does_not_change() {
+        let mut p = Plugins::new(Vec::<String>::new());
+        p.set_rights(Rights::of_role(ProjectRole::Viewer));
+        let mut prj = demo_project();
+        let mut h = History::new(&prj);
+        let before = prj.clone();
+        let (pages, _) = p.run_txn(p.command("list_pages").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &Map::new()).unwrap();
+        assert_eq!(pages.as_array().map(Vec::len), Some(prj.pages.len()));
+        let tag = prj.devices.keys().next().unwrap().clone();
+        let e = p.run_txn(p.command("rename_device").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "tag": tag, "new_tag": "-K99" }))).unwrap_err();
+        assert_eq!(crate::kind_of(&e), crate::ErrorKind::Refused, "{e}");
+        assert_eq!(prj, before);
+        assert_eq!(h.undo_steps(), 0);
+    }
+}
+
+#[test]
+fn dynamic_batch_joins_1000_steps_rolls_back_and_supports_dry_run_diff() {
+    let mut plugins = Plugins::default();
+    plugins.add(&crate::builtin::terminals::Terminals, Origin::BuiltIn).unwrap();
+    let mut prj = Project::default();
+    let mut history = History::new(&prj);
+
+    let add_strip = plugins.command("add_strip").unwrap().clone();
+    let add_spare = plugins.command("add_spare_terminal").unwrap().clone();
+    let get_strip = plugins.command("get_strip").unwrap().clone();
+
+    let state_before = history.state();
+    let before_snap = prj.clone();
+
+    let mut dry = DynamicBatch::begin(&mut history, &mut prj, EngineOrigin::Mcp, true, false);
+    dry.step_command(&plugins, &add_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    let read_in_flight = dry.step_command(&plugins, &get_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    assert_eq!(read_in_flight["strip"], "-X1", "reads inside dynamic batch see prior mutations");
+    let dry_changes = openecraft_core::compare::changes::changes(&before_snap, dry.project());
+    assert!(!dry_changes.is_empty(), "dry run produces structured object changes");
+    dry.rollback();
+
+    assert_eq!(history.state(), state_before, "dry run rollback leaves history unchanged");
+    assert!(!prj.strips.contains_key("-X1"), "dry run rollback leaves project unchanged");
+
+    let mut batch = DynamicBatch::begin(&mut history, &mut prj, EngineOrigin::Mcp, true, false);
+    batch.step_command(&plugins, &add_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    for _ in 0..1000 {
+        batch.step_command(&plugins, &add_spare, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    }
+    batch.commit("run_code");
+
+    assert_eq!(prj.strips["-X1"].spares, 1000);
+    assert_eq!(history.undo_steps(), 1, "1001 dynamic steps collapse into one undo step");
+    assert_eq!(history.undo(&mut prj), None, "single undo reverts all 1001 steps");
+    assert!(!prj.strips.contains_key("-X1"));
+}
+
+/// A handler that answers with `steps`.
+struct Answering(&'static str, Value);
+
+impl Plugin for Answering {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed(self.0), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let steps = self.1.as_array().unwrap().clone();
+        reg.on_change_edit(self.0, crate::Subscription::default(), move |_, _| Ok(steps.clone()));
+        Ok(())
+    }
+}
+
+#[test]
+fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let describe = json!({ "command": "set_page", "args": { "page": page, "description": "Answered" } });
+    p.add(&Answering("fails", json!([describe, { "command": "set_page", "args": { "page": "no such page" } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("defines", json!([{ "command": "define_script", "args": { "definition": {} } }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("unknown", json!([{ "command": "no_such_command" }])), Origin::BuiltIn).unwrap();
+    p.add(&Answering("works", json!([describe])), Origin::BuiltIn).unwrap();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert!(heard.errors.is_empty() && heard.answers.len() == 4, "{heard:?}");
+    // The first one fails at its second step and is taken back, which undoes nothing the others answered.
+    let before = prj.clone();
+    let batch = p.answered(&heard.answers[0], &h, &prj).unwrap().unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, EngineOrigin::Plugin, false, false).unwrap_err();
+    assert!(prj == before);
+    for (i, name) in [(1, "define_script"), (2, "no_such_command")] {
+        let e = p.answered(&heard.answers[i], &h, &prj).err().unwrap();
+        assert!(e.contains(name) && e.contains(heard.answers[i].cause.plugin.as_str()), "{e}");
+    }
+    assert!(p.answered(&heard.answers[3], &h, &prj).unwrap().is_some());
+    p.step_guard = Some(std::sync::Arc::new(|_, name, _| Err(format!("{name} is not offered"))));
+    assert!(p.answered(&heard.answers[3], &h, &prj).err().unwrap().contains("set_page is not offered"));
+    p.step_guard = None;
+    // Not for a plugin switched off meanwhile, nor once the edit is undone.
+    p.set_enabled("works", false);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
+    p.set_enabled("works", true);
+    h.undo(&mut prj);
+    assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
+}
+
+/// A step of an event, made here or not, with the plugin and the depth of its cause.
+fn event_step(seq: u64, made_here: bool, cause: Option<(&str, u32)>) -> crate::EventStep {
+    let cause = cause.map(|(plugin, depth)| openecraft_core::engine::Cause { plugin: plugin.into(), seq: 0, depth });
+    crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause, made_here }
+}
+
+#[test]
+fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("works", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let prj = demo_project();
+    let depths = |steps: Vec<crate::EventStep>| {
+        let event = crate::ProjectEvent { everything: true, steps, ..Default::default() };
+        let heard = tell(&p.event_handlers(&prj), &prj, &event);
+        (heard.answers.iter().map(|a| a.cause.depth).collect::<Vec<_>>(), heard.errors.len())
+    };
+    assert_eq!(depths(vec![event_step(1, true, None)]), (vec![1], 0));
+    // Its own step with one another program made: that program answers the other.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", 1))), event_step(2, false, None)]), (vec![], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", 3)))]), (vec![4], 0));
+    // A direct edit starts anew, however long the answers beside it have gone on.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", MAX_CHAIN))), event_step(2, true, None)]), (vec![1], 0));
+    assert_eq!(depths(vec![event_step(1, false, Some(("other", MAX_CHAIN))), event_step(2, true, Some(("other", 1)))]), (vec![2], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", MAX_CHAIN)))]), (vec![], 1));
+}
+
+#[test]
+fn a_plugin_with_an_id_like_the_command_of_a_script_is_answered() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("script_tools", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let heard = p.project_changed(&prj, &h, told);
+    assert_eq!(heard.answers.len(), 1, "{heard:?}");
+    assert!(p.answered(&heard.answers[0], &h, &prj).unwrap().is_some());
 }

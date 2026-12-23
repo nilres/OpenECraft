@@ -606,6 +606,30 @@ async fn passwords_and_failed_sign_ins() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(state(Some(TOKEN)).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }));
+    sign_up(&app, "anna", "Reader", "").await;
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"name": "anna", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn unknown_tokens_are_refused_for_reading() {
     let app = app(Some(TOKEN));
     // No token reads anonymously, a wrong or expired one is an error.
@@ -1220,7 +1244,7 @@ async fn an_upload_is_refused_before_its_body_is_sent() {
 #[tokio::test]
 async fn new_part_submissions_need_a_confirmation_and_an_administrator() {
     let ro = app(None);
-    let app = app(Some(TOKEN));
+    let app = router(state(Some(TOKEN)).with_shared_parts(true));
     let editor = sign_up(&app, "erin", "Editor", "").await;
     let body = |confirmed: &str| format!(r#"{{"kind": "NewPart", "part": {{"number": "TEST.SUB", "description": "Suggested", "manufacturer": "ACME", "licence": "Datasheet of ACME"}}, "licence_confirmed": {confirmed}}}"#);
     // Signed in, but without the licence confirmation.
@@ -1356,7 +1380,7 @@ async fn approving_a_new_part_checks_its_successor_again() {
 
 #[tokio::test]
 async fn a_suggestion_passes_the_quality_gate_when_sent_and_when_approved() {
-    let app = app(Some(TOKEN));
+    let app = router(state(Some(TOKEN)).with_shared_parts(true));
     let reader = sign_up(&app, "russ", "Reader", "").await;
     let body = |fields: &str| format!(r#"{{"kind": "NewPart", "part": {{"number": "TEST.GATE", "description": "Made up", {fields}}}, "licence_confirmed": true}}"#);
     for (fields, named) in [
@@ -1382,6 +1406,26 @@ async fn a_suggestion_passes_the_quality_gate_when_sent_and_when_approved() {
 }
 
 #[tokio::test]
+async fn a_server_of_ones_own_needs_no_licence() {
+    let body = r#"{"kind": "NewPart", "part": {"number": "TEST.OWN", "description": "Made up", "manufacturer": "ACME"}}"#;
+    for shared in [false, true] {
+        let app = router(state(Some(TOKEN)).with_shared_parts(shared));
+        let info: ServerInfo = json(&app, "GET", "/api/v1/info", None, "").await;
+        assert_eq!(info.shared_parts, shared, "the web page asks for a licence only then");
+        let reader = sign_up(&app, "russ", "Reader", "").await;
+        let (status, text) = call(&app, "POST", "/api/v1/submissions", Some(&reader), body).await;
+        if shared {
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{text}");
+            continue;
+        }
+        assert_eq!(status, StatusCode::CREATED, "{text}");
+        let submission: Submission = serde_json::from_str(&text).unwrap();
+        let (status, text) = call(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
+        assert_eq!(status, StatusCode::OK, "{text}");
+    }
+}
+
+#[tokio::test]
 async fn importing_a_part_again_keeps_its_stated_licence() {
     let app = app(Some(TOKEN));
     let part = r#"{"number": "TEST.LIC", "description": "Made up", "licence": "CC BY 4.0"}"#;
@@ -1396,4 +1440,210 @@ async fn importing_a_part_again_keeps_its_stated_licence() {
 fn the_removal_text_does_not_promise_too_much() {
     assert!(web::SUBMIT_SCRIPT.contains("Signed-in users may ask for a part to be removed"));
     assert!(!web::SUBMIT_SCRIPT.contains("Anyone may ask"));
+}
+
+#[tokio::test]
+async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
+    // Without an importer nothing can be uploaded.
+    let (status, _) = call(&app(Some(TOKEN)), "GET", "/api/v1/uploads", Some(TOKEN), "").await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    let dir = std::env::temp_dir().join(format!("openecraft-upload-route-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let max = openecraft_parts::api::MAX_BODY as u64 + 1000;
+    let config = crate::uploads::Config { dir: dir.clone(), importer: dir.join("no-importer"), master_data: None, max_bytes: max, server: "http://127.0.0.1:1".into() };
+    let app = router(state(Some(TOKEN)).with_uploads(crate::uploads::Uploads::new(config).unwrap()));
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", None, "7z").await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    let reader = sign_up(&app, "reader", "Reader", "").await;
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", Some(&reader), "7z").await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=parts.csv", Some(TOKEN), "7z").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a%0Ab.edz", Some(TOKEN), "7z").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=big.edz", Some(TOKEN), vec![0; max as usize + 1]).await;
+    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
+    // Larger than other requests may be, within the limit of uploads.
+    let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=large.edz", Some(TOKEN), vec![0; max as usize]).await;
+    assert_eq!(status, StatusCode::OK);
+    let job: serde_json::Value = json(&app, "POST", "/api/v1/uploads?name=C%3A%5Cx%5CPilz.edz", Some(TOKEN), "7z-data").await;
+    assert_eq!((job["name"].as_str(), job["user"].as_str(), job["bytes"].as_u64()), (Some("Pilz.edz"), Some("admin"), Some(7)));
+    let list: serde_json::Value = json(&app, "GET", "/api/v1/uploads", Some(TOKEN), "").await;
+    assert_eq!(list["max_bytes"], max);
+    let jobs = list["jobs"].as_array().unwrap();
+    assert_eq!(jobs.len(), 3, "the refused one and the two taken");
+    assert_eq!((jobs[2]["name"].as_str(), jobs[2]["state"].as_str()), (Some("big.edz"), Some("failed")));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// A ZIP archive of the parts folder of `catalog.json` and `parts`, with the extra `files`.
+fn folder_zip(catalog: &str, parts: &[Part], files: &[(&str, &[u8])]) -> Vec<u8> {
+    use openecraft_core::fsys::{FileSystem, MemoryFs};
+    let fs = MemoryFs::new();
+    let dir = std::path::Path::new("/f");
+    fs.create_dir_all(&dir.join("parts")).unwrap();
+    fs.write(&dir.join("catalog.json"), catalog.as_bytes()).unwrap();
+    parts_folder::write(&fs, dir, parts).unwrap();
+    for (name, data) in files {
+        let path = dir.join(name);
+        fs.create_dir_all(path.parent().unwrap()).unwrap();
+        fs.write(&path, data).unwrap();
+    }
+    openecraft_core::store::parts_zip::pack(&fs, dir, "2026-12-20").unwrap()
+}
+
+fn zip_part(number: &str) -> Part {
+    Part { number: number.into(), description: format!("Relay {number}"), manufacturer: "ACME".into(), ..Default::default() }
+}
+
+#[tokio::test]
+async fn a_catalog_is_exported_and_imported_as_a_zip_of_its_parts_folder() {
+    let app = app(Some(TOKEN));
+    let body = r#"{"name": "ACME 2026", "manufacturer": "ACME", "version": "2026.1", "licence": "CC0"}"#;
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), body).await;
+    let picture = openecraft_parts::base64::encode(&[0xff, 0xd8, 0xff, 0xe0]);
+    let k1 = Part { picture, catalog: "acme".into(), ..zip_part("ACME.K1") };
+    let k2 = Part { catalog: "acme".into(), licence: "Datasheet of ACME".into(), ..zip_part("ACME.K2") };
+    for p in [&k1, &k2] {
+        call(&app, "PUT", &openecraft_parts::api::part_path(&p.number), Some(TOKEN), &serde_json::to_string(p).unwrap()).await;
+    }
+    send(&app, "POST", "/api/v1/parts/ACME.K1/attachments?name=sheet.pdf&kind=Manual", Some(TOKEN), b"%PDF-1.4".to_vec()).await;
+    let (status, headers, zip) = send(&app, "GET", "/api/v1/catalogs/acme/parts.zip", None, Vec::new()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers[header::CONTENT_TYPE], "application/zip");
+    let names: Vec<String> = openecraft_core::zip::read_zip(&zip).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert_eq!(names, ["catalog.json", "files/ACME/K1/sheet.pdf", "parts/ACME/K1.jpg", "parts/ACME/K1.json", "parts/ACME/K2.json"]);
+    assert_eq!(send(&app, "GET", "/api/v1/catalogs/nope/parts.zip", None, Vec::new()).await.0, StatusCode::NOT_FOUND);
+
+    // Imported unchanged: nothing changes.
+    let revision = json::<ServerInfo>(&app, "GET", "/api/v1/info", None, "").await.revision;
+    let (status, _, body) = send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip.clone()).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let result: ImportResult = serde_json::from_slice(&body).unwrap();
+    assert_eq!((result.imported, result.revision, result.failed.len()), (2, revision, 0));
+
+    // Into another server: the catalog from catalog.json, the parts as they were, the file.
+    let other = self::app(Some(TOKEN));
+    let (status, _, body) = send(&other, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let catalog: Catalog = json(&other, "GET", "/api/v1/catalogs/acme", None, "").await;
+    assert_eq!((catalog.name.as_str(), catalog.licence.as_str(), catalog.parts), ("ACME 2026", "CC0", 2));
+    let part: Part = json(&other, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    let original: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    let files = |p: &Part| p.attachments.iter().map(|a| (a.id.clone(), a.name.clone(), a.size)).collect::<Vec<_>>();
+    assert_eq!((part.picture.as_str(), part.licence.as_str(), files(&part)), (original.picture.as_str(), "", files(&original)));
+    assert_eq!(send(&other, "GET", &openecraft_parts::api::file_path(&part.attachments[0].id), None, Vec::new()).await.2, b"%PDF-1.4");
+}
+
+#[tokio::test]
+async fn a_zip_import_lists_the_parts_that_fail_and_imports_the_rest() {
+    let app = app(Some(TOKEN));
+    let catalog = r#"{ "catalog": { "id": "acme", "name": "ACME", "manufacturer": "ACME", "licence": "CC0" } }"#;
+    let parts = [zip_part("ACME.K1"), Part { description: String::new(), ..zip_part("ACME.K2") }, Part { successor: "ACME.K3".into(), ..zip_part("ACME.K3") }];
+    let zip = folder_zip(catalog, &parts, &[("parts/ACME/stray.jpg", b"x")]);
+    let (status, _, body) = send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip.clone()).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let result: ImportResult = serde_json::from_slice(&body).unwrap();
+    assert_eq!(result.imported, 1);
+    let failed: Vec<(&str, &str, &str)> = result.failed.iter().map(|f| (f.number.as_str(), f.file.as_str(), f.check.as_str())).collect();
+    assert_eq!(failed, [("", "parts/ACME/stray.jpg", "stray"), ("ACME.K2", "parts/ACME/K2.json", "part"), ("ACME.K3", "parts/ACME/K3.json", "server")]);
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    assert_eq!(part.catalog, "acme");
+    // No archive, a name outside the folder, no right to edit.
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), b"no zip".to_vec()).await.0, StatusCode::BAD_REQUEST);
+    let mut evil = openecraft_core::zip::ZipWriter::new("2026-12-20");
+    evil.add("../catalog.json", b"{}");
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), evil.finish()).await.0, StatusCode::BAD_REQUEST);
+    let reader = sign_up(&app, "russ", "Reader", "").await;
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(&reader), zip.clone()).await.0, StatusCode::FORBIDDEN);
+    let other = sign_up(&app, "olga", "Manufacturer", "Other").await;
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(&other), zip).await.0, StatusCode::FORBIDDEN);
+}
+
+#[tokio::test]
+async fn a_zip_import_into_a_stored_catalog_keeps_the_licence_the_gate_checked() {
+    let app = app(Some(TOKEN));
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), r#"{"manufacturer": "ACME"}"#).await;
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/open", Some(TOKEN), r#"{"manufacturer": "ACME", "licence": "CC0"}"#).await;
+    let import = |catalog: &'static str, zip: Vec<u8>| {
+        let app = app.clone();
+        async move {
+            let (status, _, body) = send(&app, "POST", &format!("/api/v1/catalogs/{catalog}/parts.zip"), Some(TOKEN), zip).await;
+            assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+            serde_json::from_slice::<ImportResult>(&body).unwrap()
+        }
+    };
+    // The licence of catalog.json, which the stored catalog does not have, goes into the part.
+    let result = import("acme", folder_zip(r#"{ "catalog": { "id": "acme", "licence": "CC0" } }"#, &[zip_part("ACME.K1")], &[])).await;
+    assert_eq!((result.imported, result.failed), (1, Vec::new()));
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    assert_eq!((part.catalog.as_str(), part.licence.as_str()), ("acme", "CC0"));
+    // Without a licence in catalog.json the part is checked with the one of the stored catalog.
+    let result = import("open", folder_zip(r#"{ "catalog": { "id": "open" } }"#, &[zip_part("ACME.K2")], &[])).await;
+    assert_eq!((result.imported, result.failed), (1, Vec::new()));
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K2", None, "").await;
+    assert_eq!((part.catalog.as_str(), part.licence.as_str()), ("open", ""));
+}
+
+#[tokio::test]
+async fn the_file_checks_of_the_gate_run_on_import_and_approval() {
+    let app = app(Some(TOKEN));
+    // An import leaves out the part whose picture is no base64.
+    let body = r#"[{"number": "IMP.1"}, {"number": "IMP.2", "picture": "not base64 !"}]"#;
+    let result: ImportResult = json(&app, "POST", "/api/v1/import", Some(TOKEN), body).await;
+    assert_eq!(result.imported, 1);
+    assert_eq!(result.failed.iter().map(|f| (f.number.as_str(), f.check.as_str())).collect::<Vec<_>>(), [("IMP.2", "read")]);
+    assert_eq!(call(&app, "GET", "/api/v1/parts/IMP.2", None, "").await.0, StatusCode::NOT_FOUND);
+
+    // A suggestion takes the licence of its catalog; a file of the name of a 3D model is refused.
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), r#"{"manufacturer": "ACME", "licence": "CC0"}"#).await;
+    let editor = sign_up(&app, "erin", "Editor", "").await;
+    let suggest = |part: &str| format!(r#"{{"kind": "NewPart", "part": {part}, "licence_confirmed": true}}"#);
+    let clash = suggest(r#"{"number": "SUB.K1.MESH", "description": "Relay", "manufacturer": "ACME", "catalog": "acme"}"#);
+    assert_eq!(call(&app, "POST", "/api/v1/submissions", Some(&editor), &clash).await.0, StatusCode::BAD_REQUEST);
+    let good = suggest(r#"{"number": "SUB.1", "description": "Relay", "manufacturer": "ACME", "catalog": "acme"}"#);
+    let (status, text) = call(&app, "POST", "/api/v1/submissions", Some(&editor), &good).await;
+    assert_eq!(status, StatusCode::CREATED, "{text}");
+    let submission: Submission = serde_json::from_str(&text).unwrap();
+    json::<Submission>(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
+    let part: Part = json(&app, "GET", "/api/v1/parts/SUB.1", None, "").await;
+    assert_eq!(part.licence, "", "stored as suggested: the catalog gives the licence");
+}
+
+/// The messages logged by all tests of the program.
+struct LoggedLines(Mutex<Vec<String>>);
+
+impl log::Log for LoggedLines {
+    fn enabled(&self, _: &log::Metadata) -> bool {
+        true
+    }
+
+    fn log(&self, record: &log::Record) {
+        self.0.lock().unwrap().push(record.args().to_string());
+    }
+
+    fn flush(&self) {}
+}
+
+/// The messages logged from now on that contain `part`, read when called.
+fn logged(part: &str) -> impl Fn() -> Vec<String> + '_ {
+    static LINES: LoggedLines = LoggedLines(Mutex::new(Vec::new()));
+    // Set by another test already.
+    let _ = log::set_logger(&LINES);
+    log::set_max_level(log::LevelFilter::Info);
+    move || LINES.0.lock().unwrap().iter().filter(|l| l.contains(part)).cloned().collect()
+}
+
+#[tokio::test]
+async fn names_of_failed_sign_ins_cannot_forge_log_lines() {
+    let app = app(Some(TOKEN));
+    let lines = logged("forged-login");
+    sign_up(&app, "forged-login", "Reader", "").await;
+    let seen = lines().len();
+    // A name without an account and a wrong password of an account.
+    for name in [r"x\n[INFO] forged-login", r"forged-login\n"] {
+        let (status, _) = call(&app, "POST", "/api/v1/login", None, &format!(r#"{{"name": "{name}", "password": "guess"}}"#)).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(lines()[seen..], [r"failed login of 'x\n[INFO] forged-login'", "failed login of 'forged-login'"]);
 }

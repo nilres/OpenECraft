@@ -77,8 +77,8 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     let (cab, motor) = (node(&mut prj, "CAB", 0.0, 0.0), node(&mut prj, "M", 10.0, 2.0));
     let id = prj.new_id();
     prj.field.segments.push(Segment { id, name: "T1".into(), a: cab, b: motor, kind: SegmentKind::Tray, ..Default::default() });
-    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0 });
-    prj.field.places.push(Place { tag: "-M1".into(), node: motor, drop: 1.0 });
+    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0, ..Default::default() });
+    prj.field.places.push(Place { tag: "-M1".into(), node: motor, drop: 1.0, ..Default::default() });
     let mut q = PanelQueries::default();
     assert_queries(&mut q, &prj, "field");
     let conns = conns_of(&prj);
@@ -134,6 +134,51 @@ fn moving_an_item_runs_the_wiring_and_ducts_of_its_line_up_only() {
 }
 
 #[test]
+fn a_routing_path_wires_its_line_up_only() {
+    use crate::panel::EnclosureExt;
+    let mut prj = example("building_services");
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let first = q.wiring(&prj, &conns_of(&prj));
+    let runs = q.recomputed("wiring_of");
+    let ei = first.0.iter().find(|w| w.route.via_ducts).unwrap().enclosure;
+    let id = prj.new_id();
+    let e = &mut prj.layout.enclosures[ei];
+    let points = [crate::geom::p(100.0, 0.0), crate::geom::p(100.0, e.plate_size().1)].map(|at| e.plate_point(at, 30.0)).to_vec();
+    e.paths.push(crate::routing3d::RoutingPath { id, points, width: 40.0, ..Default::default() });
+    for (n, closed) in [(1, false), (2, true)] {
+        prj.layout.enclosures[ei].paths[0].closed = closed;
+        assert_queries(&mut q, &prj, "path");
+        assert_eq!(q.recomputed("wiring_of") - runs, n, "the wiring of its line-up only");
+    }
+    assert!(q.wiring(&prj, &conns_of(&prj)) == first, "closed it changes nothing");
+}
+
+#[test]
+fn a_routing_rule_wires_its_line_up_only() {
+    use crate::routing3d::{wire_key, RouteRule, RouteStep, RuleTarget, Take};
+    let mut prj = example("building_services");
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+    let first = q.wiring(&prj, &conns_of(&prj));
+    let runs = q.recomputed("wiring_of");
+    let w = first.0.iter().find(|w| w.route.runs.len() > 1 && w.cable.is_empty() && w.legs.is_empty()).unwrap();
+    let steps = vec![RouteStep { take: Take::Through, object: w.route.runs[0].duct }];
+    let id = prj.new_id();
+    prj.layout.route_rules.push(RouteRule { id, applies_to: RuleTarget::Wire(wire_key(w).into()), steps });
+    assert_queries(&mut q, &prj, "rule");
+    assert_eq!(q.recomputed("wiring_of") - runs, 1, "the wiring of its line-up only");
+    let ruled = q.wiring(&prj, &conns_of(&prj));
+    let now = ruled.0.iter().find(|x| x.key() == w.key()).unwrap();
+    assert!(now.ruled.led && now.route.runs == w.route.runs, "through the duct it takes anyway");
+    // The second pass, after a duct got overfull, follows the rules too.
+    prj.layout.duct_fill_limit = 0.001;
+    assert_queries(&mut q, &prj, "overfull");
+    let again = q.wiring(&prj, &conns_of(&prj));
+    assert!(again.0.iter().find(|x| x.key() == w.key()).unwrap().route.runs.iter().any(|r| r.duct == w.route.runs[0].duct));
+}
+
+#[test]
 fn swapping_a_part_weighs_its_enclosure_again() {
     let mut prj = example("cabinet_lineup");
     let mut q = PanelQueries::default();
@@ -163,4 +208,18 @@ fn a_released_revision_makes_the_changes_depend_on_the_pages() {
     assert!(!q.changes(&prj).is_empty());
     prj.pages[2].name.push('x');
     assert_queries(&mut q, &prj, "edited");
+}
+
+#[test]
+fn changes_marked_since_a_draft_follow_the_pages_without_a_released_revision() {
+    let mut prj = crate::sample::demo_project();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "released");
+    // The release of A undone: no revision is released, the changes are marked since the draft A.
+    prj.revisions[0].state = crate::revision::State::Draft;
+    prj.revision_marking.since = "A".into();
+    prj.pages[0].name.push('x');
+    assert!(!crate::revision::pending(&prj).is_empty());
+    assert_queries(&mut q, &prj, "since the draft");
 }

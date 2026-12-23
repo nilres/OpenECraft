@@ -26,8 +26,8 @@ fn plant() -> (Project, [u64; 4], [u64; 4]) {
     let f1 = segment(&mut prj, "F1", j, m, SegmentKind::Free);
     let l1 = segment(&mut prj, "L1", cab, d, SegmentKind::Ladder);
     let l2 = segment(&mut prj, "L2", d, j, SegmentKind::Ladder);
-    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0 });
-    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0 });
+    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0, ..Default::default() });
+    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0, ..Default::default() });
     (prj, [cab, j, m, d], [t1, f1, l1, l2])
 }
 
@@ -99,11 +99,15 @@ fn classes_fill_and_dividers() {
     let mut w2 = prj.cables[0].clone();
     w2.tag = "-W2".into();
     w2.shielded = Some(true);
+    // A cable of its own: the rows of -W1 stay with -W1.
+    w2.core_rows.clear();
     prj.cables.push(w2);
     let wires: Vec<u64> = prj.pages.iter().flat_map(|p| p.wires.iter()).filter(|w| w.cable == "-W1").map(|w| w.id).take(1).collect();
     for w in prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).filter(|w| wires.contains(&w.id)) {
         w.cable = "-W2".into();
     }
+    // The rows follow the wires as an edit step makes them (plan 2.29): the cores are read from them.
+    crate::line::sync(&mut prj);
     let t = prj.field.segments.iter_mut().find(|x| x.id == s[0]).unwrap();
     t.width = 0.0;
     let plan = planned(&prj);
@@ -137,11 +141,11 @@ fn unplaced_ends_and_broken_references() {
     assert_eq!(plan.cable("-W1").unwrap().status, Status::NotPlaced("-M1".into()));
     assert!(plan.issues.iter().any(|i| i.message().contains("-M1")));
     // A machine location places all its devices.
-    prj.field.places.push(Place { tag: "+M1".into(), node: n[2], drop: 0.0 });
+    prj.field.places.push(Place { tag: "+M1".into(), node: n[2], drop: 0.0, ..Default::default() });
     assert_eq!(place_of(&prj, "+M1-M1"), Some((1, false)));
     assert_eq!(place_of(&prj, "-M1"), None);
     prj.field.route_mut("-W9").via.push(999);
-    prj.field.places.push(Place { tag: "-Q9".into(), node: 998, drop: 0.0 });
+    prj.field.places.push(Place { tag: "-Q9".into(), node: 998, drop: 0.0, ..Default::default() });
     let msgs: Vec<String> = planned(&prj).issues.into_iter().map(|i| i.message()).collect();
     assert!(msgs.iter().any(|m| m.contains("-W9")));
     assert!(msgs.iter().any(|m| m.contains("998")));

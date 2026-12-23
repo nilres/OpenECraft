@@ -74,7 +74,7 @@ pub fn format_value(d: &properties::PropDef, raw: &str, f: &PropValueFormat) -> 
     match d.parse_value(raw) {
         properties::PropValue::Quantity { si, group } if d.ty == properties::DataType::Quantity => {
             let unit = group.unit(&f.unit).or_else(|| group.unit(&d.unit)).unwrap_or(group.base());
-            with_unit(unit.from_si(si), unit.symbol)
+            with_unit(unit.from_si(si), unit.display)
         }
         properties::PropValue::Int(n) if d.ty == properties::DataType::Integer => with_unit(n as f64, &d.unit),
         properties::PropValue::Real(x) if d.ty == properties::DataType::Real => with_unit(x, &d.unit),
@@ -167,9 +167,47 @@ pub fn builtin_scheme(name: &str) -> Option<&'static Scheme> {
     builtin_schemes().iter().find(|s| s.name == name)
 }
 
-/// A scheme by name: built-in or the project's.
-pub fn scheme<'a>(prj: &'a Project, name: &str) -> Option<&'a Scheme> {
-    builtin_scheme(name).or_else(|| prj.property_db.schemes.iter().find(|s| s.name == name))
+/// The library kind of the schemes (`storage::library`).
+pub const KIND: &str = "property_scheme";
+
+/// The library ID of a scheme, which references hold: a built-in one has the ID
+/// derived from its name, which no project scheme may take.
+pub fn scheme_id(prj: &Project, s: &Scheme) -> String {
+    if s.builtin { Project::derived_library_id(KIND, &s.name) } else { prj.library_id(KIND, &s.name) }
+}
+
+/// Whether the reference `r` names the scheme `s`, whose ID is `id`: by the ID, or by the
+/// name an older file holds.
+pub fn refers(r: &str, s: &Scheme, id: &str) -> bool {
+    !r.is_empty() && (r == id || r == s.name)
+}
+
+/// A scheme by reference: its ID, or the name (of an older file, or typed); built-in or the
+/// project's. An ID wins over a name.
+pub fn scheme<'a>(prj: &'a Project, r: &str) -> Option<&'a Scheme> {
+    if r.is_empty() {
+        return None;
+    }
+    all_schemes(prj).find(|s| scheme_id(prj, s) == r).or_else(|| builtin_scheme(r)).or_else(|| prj.property_db.schemes.iter().find(|s| s.name == r))
+}
+
+impl Project {
+    /// Number of symbols that were taken from each scheme, by the name of the scheme (a
+    /// reference to no scheme by what it holds).
+    pub fn scheme_usage(&self) -> std::collections::BTreeMap<String, usize> {
+        let names = crate::props::names_by_id(self);
+        let mut out = std::collections::BTreeMap::new();
+        for s in self.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| !s.scheme.is_empty()) {
+            let name = names.get(&s.scheme).map_or(s.scheme.as_str(), |n| n);
+            *out.entry(name.to_string()).or_insert(0) += 1;
+        }
+        out
+    }
+}
+
+/// The name of every scheme by its ID, to resolve many references at once.
+pub fn names_by_id(prj: &Project) -> std::collections::HashMap<String, &str> {
+    all_schemes(prj).map(|s| (scheme_id(prj, s), s.name.as_str())).collect()
 }
 
 pub fn all_schemes(prj: &Project) -> impl Iterator<Item = &Scheme> {
@@ -189,39 +227,104 @@ fn moved_by(pp: &PlacedProp, reference: P) -> P {
 /// A scheme from the properties placed at a symbol.
 pub fn capture(symbols: &Symbols, s: &SymbolInst, name: &str) -> Scheme {
     let r = reference(symbols, s);
-    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), ..pp.clone() }).collect();
+    let entries = s.props.iter().map(|pp| PlacedProp { offset: pp.offset - moved_by(pp, r), local: false, ..pp.clone() }).collect();
     Scheme { name: name.trim().into(), entries, pin_labels: s.pin_text.clone(), contact_image: s.contact_text.clone(), ..Default::default() }
 }
 
-/// Places the properties of a scheme at a symbol (replacing the ones placed so far).
-pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme) {
+/// Places the properties of a scheme at a symbol (replacing the ones placed so far); the
+/// symbol refers to it by its ID `id` ([`scheme_id`]).
+pub fn apply_scheme(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &str) {
     let r = reference(symbols, s);
-    s.props = scheme.entries.iter().map(|e| PlacedProp { offset: e.offset + moved_by(e, r), ..e.clone() }).collect();
+    s.props = scheme.entries.iter().map(|e| placed(e, r)).collect();
     s.pin_text = scheme.pin_labels.clone();
     s.contact_text = scheme.contact_image.clone();
-    s.scheme = scheme.name.clone();
+    s.scheme = id.into();
+}
+
+/// The entry `e` of a scheme placed at a symbol with the reference point `r`.
+fn placed(e: &PlacedProp, r: P) -> PlacedProp {
+    PlacedProp { offset: e.offset + moved_by(e, r), local: false, ..e.clone() }
+}
+
+/// Places a scheme again at a symbol that uses it ([`apply_scheme`]), keeping the texts changed
+/// at the symbol (`local`): they take the place of the scheme's entries of their key.
+pub fn place_again(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &str) {
+    let local: Vec<PlacedProp> = s.props.iter().filter(|pp| pp.local).cloned().collect();
+    apply_scheme(symbols, s, scheme, id);
+    let mut props: Vec<PlacedProp> = Vec::new();
+    for pp in std::mem::take(&mut s.props) {
+        if !local.iter().any(|l| l.key == pp.key) {
+            props.push(pp);
+        } else if !props.iter().any(|q| q.key == pp.key) {
+            props.extend(local.iter().filter(|l| l.key == pp.key).cloned());
+        }
+    }
+    let added: Vec<PlacedProp> = local.into_iter().filter(|l| !props.iter().any(|q| q.key == l.key)).collect();
+    props.extend(added);
+    s.props = props;
+}
+
+/// Takes the marks of the texts changed at a symbol (`local`) away: what is placed there is now what
+/// its scheme places, or it has no scheme any more.
+pub fn forget_changes(s: &mut SymbolInst) {
+    s.props.iter_mut().for_each(|pp| pp.local = false);
+}
+
+/// Takes the scheme's entries of `key` again at a symbol in place of its texts of that key,
+/// marks and all. False where the scheme does not place `key`.
+pub fn reset_property(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, key: &str) -> bool {
+    let r = reference(symbols, s);
+    let from: Vec<PlacedProp> = scheme.entries.iter().filter(|e| e.key == key).map(|e| placed(e, r)).collect();
+    if from.is_empty() {
+        return false;
+    }
+    let at = s.props.iter().position(|pp| pp.key == key).unwrap_or(s.props.len());
+    s.props.retain(|pp| pp.key != key);
+    s.props.splice(at..at, from);
+    true
 }
 
 /// Makes a scheme the default of a symbol variant (empty `scheme_name`: none).
 pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result<(), String> {
-    let symbol = crate::symlib::scale_of(symbol.trim()).0;
+    let symbol = crate::symlib::library_key(symbol.trim());
     if prj.symbol(symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol: {}", symbol));
     }
     if scheme_name.is_empty() {
         prj.property_db.symbol_schemes.remove(symbol);
-    } else if scheme(prj, scheme_name).is_none() {
-        return Err(tr_fmt!("Unknown scheme: {}", scheme_name));
     } else {
-        prj.property_db.symbol_schemes.insert(symbol.into(), scheme_name.into());
+        let id = scheme(prj, scheme_name).map(|s| scheme_id(prj, s)).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme_name))?;
+        prj.property_db.symbol_schemes.insert(symbol.into(), id);
     }
     Ok(())
+}
+
+/// The ID of the scheme the reference `r` (ID or name) names.
+pub fn id_of(prj: &Project, r: &str) -> Option<String> {
+    scheme(prj, r).map(|s| scheme_id(prj, s))
+}
+
+/// Every scheme by its ID, which references hold, with its title: the rows to pick one from.
+pub fn choices(prj: &Project) -> Vec<(String, String)> {
+    all_schemes(prj).map(|s| (scheme_id(prj, s), s.title())).collect()
+}
+
+/// The library of the project as its file holds it ([`crate::properties::Library::for_export`]): the
+/// references to schemes by name, as the IDs of one project mean nothing in another.
+pub fn library_for_export(prj: &Project) -> crate::properties::Library {
+    let mut lib = prj.property_db.for_export();
+    for r in lib.symbol_schemes.values_mut().chain(lib.functions.iter_mut().map(|d| &mut d.scheme)) {
+        if let Some(s) = scheme(prj, r) {
+            *r = s.name.clone();
+        }
+    }
+    lib
 }
 
 /// The project's schemes that nothing uses: no symbol was taken from them and they
 /// are no default of a symbol variant or function definition.
 pub fn unused_schemes(prj: &Project) -> Vec<&Scheme> {
-    prj.property_db.unused_schemes(&prj.scheme_usage())
+    prj.property_db.unused_schemes(&prj.scheme_usage(), &|name| prj.library_id(KIND, name))
 }
 
 /// Takes the settings of the placed property `from` (text height, horizontal alignment, text, format, text box, alignment
@@ -293,42 +396,101 @@ pub fn define_scheme(prj: &mut Project, scheme: Scheme) -> Result<(), String> {
         Some(s) => *s = scheme,
         None => prj.property_db.schemes.push(scheme),
     }
+    claim_ids(prj);
+    Ok(())
+}
+
+/// Gives the schemes added in this step their ID at once, so that the same step can refer to
+/// them (`Project::follow_library_ids` would give them a new one after it): the ID derived from
+/// the name, which another project derives alike, or a new one where a renamed scheme holds that.
+pub fn claim_ids(prj: &mut Project) {
+    let ids = prj.library_ids.entry(KIND.into()).or_default();
+    for s in &prj.property_db.schemes {
+        if !ids.contains_key(&s.name) {
+            let derived = Project::derived_library_id(KIND, &s.name);
+            let id = if ids.values().any(|v| *v == derived) { crate::uuid::v7() } else { derived };
+            ids.insert(s.name.clone(), id);
+        }
+    }
+}
+
+/// Renames a project scheme. References by ID stay as they are; the ones by its old name
+/// (of older files) take its ID, so that none is left behind.
+pub fn rename_scheme(prj: &mut Project, name: &str, new_name: &str) -> Result<(), String> {
+    let new_name = new_name.trim();
+    let at = prj.property_db.schemes.iter().position(|s| s.name == name).ok_or_else(|| tr_fmt!("Unknown scheme: {}", name))?;
+    if new_name.is_empty() {
+        return Err(tr("The scheme needs a name").into());
+    }
+    if builtin_scheme(new_name).is_some() {
+        return Err(tr_fmt!("{} is a built-in scheme", new_name));
+    }
+    if new_name == name {
+        return Ok(());
+    }
+    if prj.property_db.schemes.iter().any(|s| s.name == new_name) {
+        return Err(tr_fmt!("{} exists already", new_name));
+    }
+    let id = prj.library_id(KIND, name);
+    let by_name = |r: &mut String| {
+        if r == name {
+            *r = id.clone();
+        }
+    };
+    prj.property_db.symbol_schemes.values_mut().for_each(by_name);
+    prj.property_db.functions.iter_mut().for_each(|d| by_name(&mut d.scheme));
+    prj.each_symbol_mut(&mut |s| by_name(&mut s.scheme));
+    prj.property_db.schemes[at].name = new_name.into();
+    let ids = prj.library_ids.entry(KIND.into()).or_default();
+    ids.remove(name);
+    ids.insert(new_name.into(), id);
     Ok(())
 }
 
 /// Removes a project scheme; symbols using it keep their placed properties.
 pub fn remove_scheme(prj: &mut Project, name: &str) {
+    let Some(gone) = prj.property_db.schemes.iter().find(|s| s.name == name).cloned() else { return };
+    let id = scheme_id(prj, &gone);
+    let used = |r: &str| refers(r, &gone, &id);
     prj.property_db.schemes.retain(|s| s.name != name);
-    prj.property_db.symbol_schemes.retain(|_, n| n != name);
-    prj.property_db.functions.iter_mut().filter(|d| d.scheme == name).for_each(|d| d.scheme.clear());
-    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.scheme == name) {
-        s.scheme.clear();
+    prj.property_db.symbol_schemes.retain(|_, r| !used(r));
+    prj.property_db.functions.iter_mut().filter(|d| used(&d.scheme)).for_each(|d| d.scheme.clear());
+    prj.each_symbol_mut(&mut |s| {
+        if used(&s.scheme) {
+            s.scheme.clear();
+            forget_changes(s);
+        }
+    });
+    if let Some(ids) = prj.library_ids.get_mut(KIND) {
+        ids.remove(name);
     }
 }
 
-/// Places the scheme again at all symbols of editable pages that use it. Returns
-/// the number of symbols updated.
-pub fn reapply(prj: &mut Project, name: &str) -> usize {
+/// Places the scheme `r` (ID or name) again at all symbols of editable pages that use
+/// it, keeping their texts changed at the symbol ([`place_again`]). Returns the number of symbols updated.
+pub fn reapply(prj: &mut Project, r: &str) -> usize {
     let symbols = prj.symbol_table();
-    let Some(scheme) = scheme(prj, name).cloned() else { return 0 };
+    let Some(scheme) = scheme(prj, r).cloned() else { return 0 };
+    let id = scheme_id(prj, &scheme);
     let mut n = 0;
     for pg in prj.pages.iter_mut().filter(|pg| pg.is_editable()) {
-        for s in pg.symbols.iter_mut().filter(|s| s.scheme == name) {
-            apply_scheme(&symbols, s, &scheme);
+        for s in pg.symbols.iter_mut().filter(|s| refers(&s.scheme, &scheme, &id)) {
+            place_again(&symbols, s, &scheme, &id);
             n += 1;
         }
     }
     n
 }
 
-/// Applies a scheme to symbols by id (on editable pages). Returns the number changed.
-pub fn apply_to(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, String> {
+/// Applies a scheme (ID or name) to symbols by id (on editable pages). Returns the number changed.
+pub fn apply_to(prj: &mut Project, r: &str, ids: &[u64]) -> Result<usize, String> {
     let symbols = prj.symbol_table();
-    let scheme = scheme(prj, name).cloned().ok_or_else(|| tr_fmt!("Unknown scheme: {}", name))?;
+    let scheme = scheme(prj, r).cloned().ok_or_else(|| tr_fmt!("Unknown scheme: {}", r))?;
+    let id = scheme_id(prj, &scheme);
     let mut n = 0;
     for pg in prj.pages.iter_mut().filter(|pg| pg.is_editable()) {
         for s in pg.symbols.iter_mut().filter(|s| ids.contains(&s.id)) {
-            apply_scheme(&symbols, s, &scheme);
+            apply_scheme(&symbols, s, &scheme, &id);
             n += 1;
         }
     }

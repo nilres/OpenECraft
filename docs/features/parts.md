@@ -10,8 +10,16 @@ manufacturer data. Parts are shared between installations through the
 A global **parts database** shared by all projects (product top group / group /
 subgroup tree, filter), with general, commercial (price, price unit, packaging, quantity
 unit), technical, mounting (dimensions, weight) data, accessories and a **function
-template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is stored
-in the app storage (desktop) / local storage (browser).
+template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is kept
+in a **parts folder**: a file for each part, its picture and 3D model beside it (the
+folder `parts/default/` of the app's data on the desktop, a folder of the private file
+system in the browser). *Settings › Parts database* lists the parts folders: one is
+active, another (a git checkout, a share) can be added and switched to. *Reset parts
+database…* starts a new empty folder and keeps the one before. The first start of a
+version with parts folders moves the database an earlier version kept there. A parts
+folder opens from its search index (`.cache/parts-index.json`, rebuilt from the part
+files when it is missing): a part file is read when the part is shown, edited or
+used, so a large database opens quickly.
 
 - **Accessories** that only work with other parts (auxiliary and signal contacts,
   contact blocks, tab *Accessories*): a part lists its accessories, an accessory can
@@ -32,10 +40,16 @@ in the app storage (desktop) / local storage (browser).
   its parts (*Add accessory*) and shows the part each one sits on; its functions add to
   the device's contacts; the check `accessories` reports an accessory on a device
   without a part it fits; the panel layout and the 3D view draw it at its place with
-  its own terminals, and the device gets wider or deeper. Command line / MCP:
-  `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
-  `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+  its own terminals, and the device gets wider or deeper. An accessory the part does
+  not work without is marked *Required*: selecting the part for a device adds it, unless
+  the setting `project.skip_required_accessories` is on, and the check
+  `required_accessories` reports a device that lacks it. Command line / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` (part
+  numbers separated by `,`, by ` | ` when one has a comma); BMEcat
+  references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
+  `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory
+  list gives its parts, required when it is inserted complete).
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
   list of links, each with its kind (product page, datasheet, manual, certificate,
   drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
@@ -48,7 +62,32 @@ in the app storage (desktop) / local storage (browser).
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
-  them under the assembly (nested assemblies resolved, priced as included).
+  them under the assembly (nested assemblies resolved at any depth, priced as included).
+  It takes the parts of the devices from the bill of parts, one row per part reference
+  with its device by id and the components of an assembly below it; the check
+  `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
+  and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
+  (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
+- **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
+  `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
+  holds all its variants, each with its ID, its part number and only the fields that differ;
+  a field a variant has empty or at zero where its base has a value is one of them. In the
+  tree, the search and on the parts server every variant is a whole part under its own
+  number. When the base changes, the fields that were the same in the variant follow it.
+  A variant whose base is in another parts folder, or is deleted, is a whole part file of
+  its own. A part that names a base without a variant ID (older files, a CSV file without the
+  column `Variant`) takes the fields it leaves empty from its base; in the parts database it
+  becomes a whole variant when it is opened, and the next change of it puts it into the file
+  of the base. The check `variant_cycle` reports such a part that is a variant of itself.
+  CSV columns `Variant of` and `Variant`. In EPLAN XML and
+  EDZ files variant 1 of a part (`<variant>`; the first, when none is 1) keeps the part
+  number and is the base part, the others become its variants: one without a part number of
+  its own is numbered `<part number>-V<P_ARTICLE_VARIANT>` (`-V2`, `-V3`, …), and one with
+  its own `P_ARTICLE_PARTNR` keeps that. Parts imported by an older version are grouped when
+  they are imported again.
+  The EPLAN XML export writes a part and its variants as one `<part>` with its `<variant>`s,
+  with their accessory positions, so that imported parts read back as they were; a variant
+  whose base is not in the export is a `<part>` of its own.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -69,6 +108,11 @@ in the app storage (desktop) / local storage (browser).
   models draw their terminals at the connection points. Edited in the part editor (tab
   *Connection points*: table, click into the front view to place one); the panel layout
   wires to them; CSV column `Connection points`: `A1:22.5/0/55/up|A2:…`.
+  A terminal entered at an angle is *Turned* from its direction in the front view and
+  *Tilted* to the front, in degrees; the wire leaves it that way in the 3D view, on the
+  door too. *Opening* is how deep the conductor goes in: the length of the ferrules
+  follows it. In the CSV column they stand behind the wire limits:
+  `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
 
 ## Graphics and 3D models
 
@@ -118,9 +162,43 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block).
+- **Replacing a part:** *Part selection…* in the context menu of a device replaces its
+  main part, *Replace part…* beside a part in the Parts tab of the properties that part;
+  a list in the dialog switches between replacing a part and adding one. The new part
+  keeps the place, the quantity and the functions bound to the old one; the connection
+  point designations stay (*Apply designations* takes those of the new part). On the
+  command line / MCP: `replace_part`.
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
+- **Device selection on the command line / MCP:** `select_part` makes a part the main
+  part of a device and pairs its function templates with the placed functions: a
+  function keeps the template of its connection point designations, the others take
+  the next template of their kind and its designations. It lists the templates left
+  open (spare functions to place) and the functions no template provides. A part's
+  accessories and the parts of an assembly come into the project with it. Functions whose
+  own designations it replaces are listed with the designations they had. A function keeps
+  the template it was paired with; `open_templates`, `unpaired_functions` and
+  `place_open_template` list the open templates and the functions without one and place a
+  function from an open template.
+- **Devices with channels (KNX actuators and the like):** a function template can name the
+  channel it stands for (its description, `Channel A`); a function placed from it, by
+  `place_open_template` or by *Apply designations*, takes that name as its function text, and
+  the list of unplaced functions shows it. So one actuator is one device: its overview with the
+  bus connection on one page, each channel on the page of its circuit with a cross reference to
+  the overview and back, one line in the bill of materials. The generic parts `GEN.KNX-…`
+  (power supplies, line coupler, IP router and interface, USB interface, switch actuators with
+  4 to 24 channels, dimmers, blind, heating and RGBW actuators, binary inputs) and the KNX
+  devices of the bundled catalogs (ABB, Gira, Hager, Jung, MDT, Schneider Electric, Siemens,
+  Theben) carry such templates.
+- **KNX bus:** a device is a KNX device when one of its parts has `Bus: KNX` in its technical
+  data (or its fieldbus is KNX). Its individual address is the device property *Bus address*
+  (`1.1.5`; a power supply gets its line, `1.1`). The check `knx` reports addresses that are
+  none or given twice, lines without a KNX power supply, lines whose devices draw more bus
+  current than their supplies give (`Bus current: 10 mA` in the technical data, 10 mA where it
+  is missing) and lines of more than 64 devices; the report *KNX devices* lists them by line.
+  On the command line / MCP: `list_knx_devices`, and `number_knx_addresses` numbers a line in
+  schematic order.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 
@@ -154,7 +232,9 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   a mounting rail of that size (*Mounting rail 35 mm*).
 - **EDZ** (EPLAN Data Portal archives, 7-Zip or ZIP as ABB publishes them): the parts XML inside is read as above,
   together with clearances, power loss and the datasheet link. Embedded 2D window
-  macros become project symbols. The product picture is kept with the part as a small
+  macros become project symbols. A macro is recognised by its content, whatever its
+  extension (`.ema`, or `.ems` as EPLAN 2025 saves those of the Data Portal); a macro
+  file of the part that is not a window macro this version reads is reported as such. The product picture is kept with the part as a small
   JPEG (at most 192 px) and shown in the part details with its mounting data
   (mounting, holes, cutout, clearances) and the wires its connection points take.
   A 3D macro of the part (EPLAN Pro Panel, `…_3D.ema`, `P_ARTICLE_MACRO`) gives it
@@ -192,7 +272,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   shipped with OpenECraft is merged into that part instead of replacing it (the editor,
   Parts Manager and `parts_import`). The known part is the one of the same number, else
   the one of the same order number from the same manufacturer (or the only part with
-  that order number); it keeps its number, and the files and references of the import
+  that order number; a variant is known by its number only); it keeps its number, and the files and references of the import
   follow it. The import's values win; what it lacks stays, such as the part data
   `Fields`, `Rows` and `Module spaces` of the Striebel & John cabinets and panels. The
   group and subgroup stay, the technical data are merged line by line (the import's
@@ -206,9 +286,9 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 Open **Import parts** and select the EDZ or the vendor's article XML; a dialog tells the result: for each part what it got (function templates, connection points, drilling pattern, picture, 2D front view, 3D model, the representations of its EPLAN macro) and what could not be read, and **Show in parts management** opens the part there. When the import fails, the dialog says why; **Report a bug…** then opens the bug report with what the import knows about the file filled in (also when the import left something out). On desktop, article XML can load a companion EMA from the same directory. Under **Insert center → Devices**, search for the part, select it, then select the variant before placing it. Each row has a preview and lists unresolved properties or library references. A loose EMA can also be opened using **Import symbol library**. Explicitly tagged multi-device windows can be placed as native macros.
 
-The decoder reads PXF window macros, embedded drawing blocks, affine transforms, basic vector graphics, text and selected property fields. Its built-in SPECIAL mappings cover PLC and device contacts 13, 17 and 20, plug and bus contact forms 34, 35 and 37, two-sided form 22 with a common designation, and overview form 40. These forms use the contact drawings in the 2007 EPLAN IEC symbol overview, pp. 1–2. Physical XYZ connection points continue to belong to the panel model.
+The decoder reads PXF window macros, embedded drawing blocks, affine transforms, basic vector graphics, text, embedded pictures (up to 1 MB each) and selected property fields. Its built-in SPECIAL mappings cover PLC and device contacts 13, 17 and 20, plug and bus contact forms 34, 35 and 37, two-sided form 22 with a common designation, and overview form 40. These forms use the contact drawings in the 2007 EPLAN IEC symbol overview, pp. 1–2. The device connection points 391 and 392 of newer macros (Festo, EPLAN 2025), which that overview lacks, are single pins drawn as form 17, and the two-sided 393 has two pins as form 22. A PLC or device connection point of the IEC symbol library with one connection (the L+, M and SH points of Siemens' ET 200SP macros) is a pin at its insertion point, and a function without any connection point (the main function of a PLC box, SPECIAL 14) has nothing to connect, nor has a black box whose connection points are left open (`n`, the sensors of Festo's valves), which only draws its frame. A two-sided plug contact of that library (the sockets and pins of Festo's servo drives, designated `2:1` outside and `2:1i` inside) gets a pin for its outer side at the insertion point; its inner side, which the macro does not wire, gets none. A PLC box drawn together with its channel points becomes a complete PLC module: each point with a data type and a direction is a channel of the card, numbered per direction and signal in the order of its channel designation, so that the module appears in the PLC navigator. Physical XYZ connection points continue to belong to the panel model.
 
-Connection symbols of a window macro become native objects: T-nodes (SPECIAL 64, 67 and 72), angles (70) and double junctions (69) become T-junctions, corners and crossings, interruption points (8) the interruption point symbol with their name, turned towards the connection point in line with them, connection definition points without graphic (45) connection definition points, and structure boxes (2) structure boxes with their rectangle and aspects. The arms of a connection symbol are the directions of the connection points of its definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (from a project export), turned with the placement; their order gives the source and the two targets of a T-junction. Without that definition a connection symbol stays an unresolved placement. A macro with such objects is a window macro, also with a single device, and inserting it draws the automatic connections between its items, so its wires appear; they belong to its macro box, so updating the box draws them again and saving it back keeps them. With *Auto-connect* on, the editor also connects the connection points still free with the rest of the page.
+Connection symbols of a window macro become native objects: T-nodes (SPECIAL 64, 66, 67 and 72), angles (70) and double junctions (69) become T-junctions, corners and crossings, interruption points (8) the interruption point symbol with their name, turned towards the connection point in line with them, connection definition points without graphic (45) connection definition points, and structure boxes (2) structure boxes with their rectangle and aspects. The arms of a connection symbol are the directions of the connection points of its definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (from a project export), turned with the placement; their order gives the source and the two targets of a T-junction. An angle without that definition connects as Festo's macros draw it (variants A to D: right and down, right and up, up and left, left and down); any other connection symbol without it stays an unresolved placement. A macro with such objects is a window macro, also with a single device, and inserting it draws the automatic connections between its items, so its wires appear; they belong to its macro box, so updating the box draws them again and saving it back keeps them. With *Auto-connect* on, the editor also connects the connection points still free with the rest of the page.
 
 The importer reads local pin-slot and quoted plug/designation potential-transfer references. Reciprocal, unambiguous references between mapped static contacts on the same device create native bridges. One-way rules, missing targets, uncertain device identities and unsupported device behavior remain diagnostics. The importer keeps autoconnect breaks, cable/shield metadata, and connection definition points separately from wire segments. The source XML does not necessarily contain a routed source-to-target wire list. [EPLAN connection point logic](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
@@ -216,4 +296,6 @@ Expand **Unresolved placements** for a part variant to view the master, source o
 
 Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision.
 
-The definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` need not be drawn by hand: `import_eplan_symbols --path <export.epj>` reads them from a project export (PXF) of EPLAN (known by its content, whatever the extension of the file), which carries the symbol libraries of the project's master data: the connection points (with their directions) and graphics of each variant. `--symbols` names the symbols to read (`IEC_symbol/20/0`, or `IEC_symbol/20` for all variants); without it the tool reads the masters its parts' macros could not map that the project has no definition of, so definitions drawn or corrected by hand stay; `--refresh` reads the project's definitions again too. A definition of the same key is replaced, so a changed library symbol is refreshed, and the result lists the replaced keys. The same import is the command `import_eplan_symbol_definitions` of the drawing plugin, which takes the text of the export (`xml`). Only the symbols asked for are parsed, so a large export is read in seconds. Window macros and parts imported before keep their unresolved placements: import them again to map them with the new definitions.
+The definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` need not be drawn by hand: `import_eplan_symbols --path <export.epj>` reads them from a project export (PXF) of EPLAN (known by its content, whatever the extension of the file), which carries the symbol libraries of the project's master data: the connection points (with their directions) and graphics of each variant. It also reads the export of a single symbol library (`.esl`, *Master data › Symbols › Export* in EPLAN), named by its root; a project export saved without its master data lists the libraries without their symbols. `--symbols` names the symbols to read (`IEC_symbol/20/0`, or `IEC_symbol/20` for all variants); without it the tool reads the masters its parts' macros could not map that the project has no definition of, so definitions drawn or corrected by hand stay; `--refresh` reads the project's definitions again too. A definition of the same key is replaced, so a changed library symbol is refreshed, and the result lists the replaced keys. The same import is the command `import_eplan_symbol_definitions` of the drawing plugin, which takes the text of the export (`xml`). Only the symbols asked for are parsed, so a large export is read in seconds. Window macros and parts imported before keep their unresolved placements: import them again to map them with the new definitions.
+
+On the desktop the editor takes these definitions by itself from a folder of such symbol library exports: *Settings › General › EPLAN symbol libraries › Choose folder…* (or the same row in the *Parts import* dialog). An import of an EDZ file, a parts file or a window macro then adds the definitions its macros lack from that folder to the project. OpenECraft ships no EPLAN symbol libraries; the folder holds the exports of your own EPLAN, and `parts_import --master_data <folder>` does the same on the command line.

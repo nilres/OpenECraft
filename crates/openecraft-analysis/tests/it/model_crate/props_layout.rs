@@ -42,7 +42,7 @@ fn laid_out(prj: &Project) -> Vec<Placed> {
     layout(prj, 0, &prj.pages[0].symbols[0], None).into_iter().flatten().collect()
 }
 
-const PLAIN: &str = r##"<text x="30.00" y="40.70" font-size="2.50" text-anchor="start" fill="#000">Main contactor</text>"##;
+const PLAIN: &str = r##"<text x="30.00" y="40.78" font-size="2.79" text-anchor="start" fill="#000">Main contactor</text>"##;
 
 #[test]
 fn a_file_without_the_settings_loads_and_draws_as_before() {
@@ -78,7 +78,8 @@ fn the_settings_are_saved_and_read_again() {
 fn font_draws_the_mono_family() {
     assert_eq!(one(|_| {}), vec![PLAIN.to_string()]);
     let mono = one(|pp| pp.text.font = PropFont::Mono);
-    assert!(mono[0].contains("font-family=\"monospace\""), "{mono:?}");
+    // Courier New: capitals 1170/2048 em, so the em of a 2 mm text is 3.5 mm.
+    assert!(mono[0].contains("font-family=\"Courier New, Courier, monospace\"") && mono[0].contains("font-size=\"3.50\""), "{mono:?}");
 }
 
 #[test]
@@ -144,6 +145,13 @@ fn hidden_texts_are_placed_but_not_drawn() {
 }
 
 #[test]
+fn the_size_is_the_height_of_the_capitals() {
+    let big = one(|pp| pp.size = 3.5);
+    assert!(big[0].contains(&format!("font-size=\"{:.2}\"", openecraft_core::text_height::em(3.5, openecraft_core::text_height::ARIAL_CAP))), "{big:?}");
+    assert_ne!(big, vec![PLAIN.to_string()]);
+}
+
+#[test]
 fn the_name_is_shown_in_front_of_the_value() {
     let shown = one(|pp| pp.name = true);
     assert!(shown[0].contains(": Main contactor"), "{shown:?}");
@@ -158,10 +166,10 @@ fn the_vertical_alignment_moves_the_text_against_its_position() {
         let at = t[0].find("y=\"").unwrap() + 3;
         t[0][at..].split('"').next().unwrap().parse::<f32>().unwrap()
     };
-    assert_eq!(y(PropVAlign::Middle), 40.7);
-    assert_eq!(y(PropVAlign::Top), 42.1);
+    assert_eq!(y(PropVAlign::Middle), 40.78);
+    assert_eq!(y(PropVAlign::Top), 42.18);
     assert_eq!(y(PropVAlign::Baseline), 40.0);
-    assert_eq!(y(PropVAlign::Bottom), 39.3);
+    assert_eq!(y(PropVAlign::Bottom), 39.38);
 }
 
 #[test]
@@ -320,7 +328,7 @@ fn shrinking_makes_the_text_fit_the_box() {
     assert_eq!(l.lines.len(), 1);
     assert!(l.bounds.width() <= 10.0 + 1e-3);
     let drawn = texts(&prj, "Main");
-    assert!(drawn[0].contains(&format!("font-size=\"{:.2}\"", narrow * 1.25)), "{drawn:?}");
+    assert!(drawn[0].contains(&format!("font-size=\"{:.2}\"", openecraft_core::text_height::em(narrow, openecraft_core::text_height::ARIAL_CAP))), "{drawn:?}");
 }
 
 // ------------------------------------------------------------- value and unit
@@ -415,6 +423,20 @@ fn x_and_y_can_come_from_the_column_and_row_of_the_page_path() {
     assert_eq!(laid_out(&prj)[0].anchor.y, 40.0);
 }
 
+#[test]
+fn x_and_y_from_the_column_and_row_follow_the_path_areas_of_the_frame() {
+    let mut prj = project(vec![placed(|pp| {
+        pp.offset = p(0.0, 0.0);
+        pp.position.x_from_column = true;
+        pp.position.y_from_row = true;
+    })]);
+    let free = openecraft_core::frame::PlotFrame { name: "Free".into(), column_areas: vec![[0.0, 1000.0]], row_areas: vec![[0.0, 600.0]], ..Default::default() };
+    openecraft_core::frame::set(&mut prj, free).unwrap();
+    prj.forms.default_frame = "Free".into();
+    let at = laid_out(&prj)[0].anchor;
+    assert!((at.x - 500.0).abs() < 1e-3 && (at.y - 300.0).abs() < 1e-3, "{at:?}");
+}
+
 fn docked(key: &str, side: DockSide, to: &str) -> PlacedProp {
     PlacedProp {
         key: key.into(),
@@ -435,7 +457,7 @@ fn docked_texts_sit_against_the_text_they_are_docked_to() {
     let prj = docking_project(vec![placed(|_| {}), docked("device.type_numbers", DockSide::Below, "device.description")]);
     let mut prj = prj;
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     assert_eq!(l.len(), 2);
     assert!((l[1].bounds.min.y - l[0].bounds.max.y - DOCK_GAP).abs() < 1e-3, "{:?}", l.iter().map(|x| x.bounds).collect::<Vec<_>>());
@@ -456,7 +478,7 @@ fn docking_works_on_every_side() {
         docked("device.parts", DockSide::Right, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     assert_eq!(l.len(), 4);
     let root = l[0].bounds;
@@ -482,7 +504,7 @@ fn nested_docked_texts_never_overlap() {
         props.extend(order.iter().map(|&k| all[k].clone()));
         let mut prj = docking_project(props);
         prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-        prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+        prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
         prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
         let l = laid_out(&prj);
         assert_eq!(l.len(), 5);
@@ -505,7 +527,7 @@ fn texts_docked_to_the_same_text_never_overlap() {
         docked("device.technical", DockSide::Right, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.get_mut("-K1").unwrap().values.insert("device.technical".into(), "24 V".into());
     prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
     let l = laid_out(&prj);
@@ -527,7 +549,7 @@ fn the_first_docked_texts_can_be_centred_on_the_text() {
         docked("device.parts", DockSide::Below, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "T".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     let centre = l[0].bounds.center().x;
     assert!((l[1].bounds.center().x - centre).abs() < 1e-3);
@@ -539,7 +561,7 @@ fn the_first_docked_texts_can_be_centred_on_the_text() {
 fn the_gap_between_docked_texts_is_a_setting() {
     let mut prj = docking_project(vec![placed(|_| {}), docked("device.type_numbers", DockSide::Below, "device.description")]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     prj.pages[0].symbols[0].props[1].format.dock_gap = 3.0;
     let l = laid_out(&prj);
     assert!((l[1].bounds.min.y - l[0].bounds.max.y - 3.0).abs() < 1e-3);

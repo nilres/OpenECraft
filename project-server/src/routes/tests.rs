@@ -52,8 +52,20 @@ fn app(token: Option<&str>) -> Router {
 }
 
 fn app_with(token: Option<&str>, web: bool) -> Router {
-    let server = Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
-    router(AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None, trusted_proxies: Default::default() })
+    app_of(Store::in_memory(), token, web)
+}
+
+fn app_of(store: Store, token: Option<&str>, web: bool) -> Router {
+    router(state_of(store, token, web))
+}
+
+fn state(token: Option<&str>, web: bool) -> AppState {
+    state_of(Store::in_memory(), token, web)
+}
+
+fn state_of(store: Store, token: Option<&str>, web: bool) -> AppState {
+    let server = Server { store, sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
+    AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None, trusted_proxies: Default::default() }
 }
 
 async fn call(app: &Router, method: &str, uri: &str, token: Option<&str>, body: String) -> (StatusCode, String) {
@@ -479,6 +491,31 @@ async fn failed_sign_ins_are_throttled() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(AppState { trusted_proxies: openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }, ..state(None, false) });
+    let admin = UserUpdate { password: Some("root-password".into()), role: Some(ProjectRole::Admin), projects: vec![], groups: None };
+    let _: ProjectUser = ok(&app, "PUT", "/api/v1/users/root", &admin).await;
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"user": "root", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn saves_with_a_base_revision_lock_free_changes_and_report_the_rest() {
     let app = app(None);
     let anna = create(&app, "anna").await;
@@ -631,6 +668,22 @@ async fn open_servers_are_not_taken_over_from_outside() {
     assert_eq!(from(&app, [203, 0, 113, 9], "PUT", "/api/v1/access", &Policy::<ProjectRight>::default()).await, StatusCode::FORBIDDEN);
     // The machine of the server sets up the first administrator.
     assert_eq!(from(&app, [127, 0, 0, 1], "PUT", "/api/v1/users/root", &admin).await, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn clients_of_a_proxy_do_not_pass_as_the_machine_of_the_server() {
+    let app = router(AppState { trusted_proxies: openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }, ..state(None, false) });
+    let admin = UserUpdate { password: Some("intruder-password".into()), role: Some(ProjectRole::Admin), projects: vec![], groups: None };
+    let req = Request::builder()
+        .method("PUT")
+        .uri("/api/v1/users/intruder")
+        .header(header::CONTENT_TYPE, "application/json")
+        .header("CF-Connecting-IP", "127.0.0.1")
+        .header("X-Forwarded-For", "203.0.113.9")
+        .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+        .body(Body::from(serde_json::to_string(&admin).unwrap()))
+        .unwrap();
+    assert_eq!(app.oneshot(req).await.unwrap().status(), StatusCode::FORBIDDEN);
 }
 
 #[tokio::test]
@@ -1323,26 +1376,106 @@ async fn a_save_is_refused_before_its_body_is_sent() {
 
 #[tokio::test]
 async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open() {
-    let app = app(None);
-    let anna = create(&app, "anna").await;
+    use openecraft_core::model::{FileFormat, ProjectInfo, FORMAT};
+    // The files on disk are of the format before the ID form, read as they are.
+    let older = FileFormat::dated(2026, 12, 21);
+    let mut store = Store::in_memory();
+    store.create("Plant 1", two_pages(), "admin", 1, None).unwrap();
+    store.projects.get_mut("Plant 1").unwrap().format = older;
+    let app = app_of(store, None, false);
+    let anna = open(&app, "anna").await;
     let ben = open(&app, "ben").await;
     let path = "/api/v1/projects/Plant%201";
+    // Not by the properties of the project either.
+    let loaded = properties(&app, "Plant%201").await;
+    let update = PropertiesUpdate { user: "carl".into(), revision: loaded.revision, info: ProjectInfo { description: "Raised".into(), ..loaded.info.clone() } };
+    let (code, msg) = error(&app, "PUT", &format!("{path}/properties"), &update).await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(msg.contains("2 other open sessions"), "{msg}");
     let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: anna.session.clone(), targets: vec![Target::Project] }).await;
     let mut a = anna.snapshot.project.clone();
-    a.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
-    a.standards.order = vec!["iec".into()];
+    a.info.description = "Raised".into();
     let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
     let (code, msg) = error(&app, "PUT", path, &req).await;
     assert_eq!(code, StatusCode::CONFLICT);
     assert!(msg.contains("file format") && msg.contains("1 other open sessions"), "{msg}");
     let snap: Snapshot = ok(&app, "GET", path, &()).await;
-    assert!(snap.project.standards.libraries.is_empty() && snap.project.format == openecraft_core::model::FORMAT);
-    // Ben closes: the save goes through in the newer format.
+    assert!(snap.project.info.description.is_empty());
+    // Ben closes: the save goes through and writes the newer format.
     let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
     assert!(code.is_success());
     let saved: Snapshot = ok(&app, "PUT", path, &req).await;
-    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
-    assert!(!saved.project.standards.libraries.is_empty());
+    assert_eq!((saved.project.info.description.as_str(), saved.project.format), ("Raised", FORMAT));
+    // Written in it, the project is saved while others have it open again.
+    let ben = open(&app, "ben").await;
+    let mut a = saved.project.clone();
+    a.info.description = "Again".into();
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: saved.revision, ..Default::default() };
+    let again: Snapshot = ok(&app, "PUT", path, &req).await;
+    assert_eq!(again.project.info.description, "Again");
+    drop(ben);
+}
+
+/// Every request that can write a project in a newer format: without a copy of it as it was
+/// the project is not written, and the copy is no project for anyone.
+#[tokio::test]
+async fn every_save_that_raises_the_file_format_keeps_a_copy_first() {
+    let path = "/api/v1/projects/Demo";
+    for way in ["save", "properties", "inspection"] {
+        let dir = std::env::temp_dir().join(format!("openecraft-project-server-raise-{way}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut store = Store::open(&dir).unwrap();
+        store.create("Demo", openecraft_core::sample::demo_project(), "admin", 1, None).unwrap();
+        let index = dir.join("Demo").join("Demo.oecp");
+        // The index names the format before.
+        let (format, older) = [openecraft_core::model::FORMAT, openecraft_core::model::FileFormat::dated(2026, 12, 21)].map(|f| format!("\"format\": {}", f.number())).into();
+        let text = std::fs::read_to_string(&index).unwrap();
+        assert!(text.contains(&format));
+        std::fs::write(&index, text.replacen(&format, &older, 1)).unwrap();
+        let app = app_of(Store::open(&dir).unwrap(), None, true);
+        let before = std::fs::read(&index).unwrap();
+        let (uri, body) = match way {
+            "save" => {
+                let opened: Opened = ok(&app, "POST", &format!("{path}/open"), &OpenRequest { user: "anna".into() }).await;
+                let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: opened.session.clone(), targets: vec![Target::Project] }).await;
+                let mut project = opened.snapshot.project.clone();
+                project.info.description = "Raised".into();
+                (path.to_string(), serde_json::to_string(&SaveRequest { session: opened.session.clone(), project, base_revision: opened.snapshot.revision, ..Default::default() }).unwrap())
+            }
+            "properties" => {
+                let loaded = properties(&app, "Demo").await;
+                let info = openecraft_core::model::ProjectInfo { description: "Raised".into(), ..loaded.info.clone() };
+                (format!("{path}/properties"), serde_json::to_string(&PropertiesUpdate { user: "anna".into(), revision: loaded.revision, info }).unwrap())
+            }
+            _ => {
+                let values = [("function".to_string(), "ok".to_string())].into_iter().collect();
+                (format!("{path}/inspection"), serde_json::to_string(&InspectionUpdate { user: "anna".into(), circuit: "-F1".into(), values, ..Default::default() }).unwrap())
+            }
+        };
+        let backups = dir.join(crate::backup::DIR);
+        assert!(!backups.exists(), "{way}: nothing was written yet");
+        std::fs::write(&backups, "").unwrap();
+        let (code, text) = call(&app, "PUT", &uri, None, body.clone()).await;
+        assert_eq!(code, StatusCode::INTERNAL_SERVER_ERROR, "{way}: {text}");
+        assert!(text.contains("could not keep a copy"), "{way}: {text}");
+        assert_eq!(std::fs::read(&index).unwrap(), before, "{way}");
+        std::fs::remove_file(&backups).unwrap();
+        let (code, text) = call(&app, "PUT", &uri, None, body).await;
+        assert!(code.is_success(), "{way}: {code} {text}");
+        assert_ne!(std::fs::read(&index).unwrap(), before, "{way}");
+        let kept: Vec<_> = std::fs::read_dir(backups.join("Demo")).unwrap().map(|e| e.unwrap().path()).collect();
+        assert_eq!(kept.len(), 1, "{way}: {kept:?}");
+        assert_eq!(std::fs::read(kept[0].join("Demo").join("Demo.oecp")).unwrap(), before, "{way}");
+        // Also after a start: neither listed nor opened.
+        for app in [app, app_of(Store::open(&dir).unwrap(), None, true)] {
+            let list: Vec<ProjectSummary> = ok(&app, "GET", "/api/v1/projects", &()).await;
+            assert_eq!(list.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Demo"], "{way}");
+            for name in [".backups", ".backups%2FDemo", "..%2F.backups"] {
+                assert_eq!(call(&app, "GET", &format!("/api/v1/projects/{name}"), None, String::new()).await.0, StatusCode::NOT_FOUND, "{way}: {name}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
 
 #[tokio::test]
@@ -1371,4 +1504,131 @@ async fn a_function_is_not_deleted_where_its_placement_is_locked() {
     let mut both = vec![Target::Page(p1), Target::Page(p2)];
     both.sort();
     assert_eq!(ignored, both);
+}
+
+#[tokio::test]
+async fn projects_are_sorted_in_folders_shared_by_all_users() {
+    let app = app(Some(TOKEN));
+    let t = sign_in(&app, &[("olga", Some(ProjectRole::Editor), &[]), ("vera", Some(ProjectRole::Viewer), &[])]).await;
+    let (olga, vera) = (&t[0], &t[1]);
+    let req = CreateRequest { name: "Plant 1".into(), user: String::new(), project: two_pages() };
+    assert!(with(&app, "POST", "/api/v1/projects", olga, &req).await.0.is_success());
+
+    let folder = |path: &str| FolderRequest { path: path.into() };
+    let (s, text) = with(&app, "POST", "/api/v1/folders", olga, &folder("Customers/Customer A")).await;
+    assert!(s.is_success(), "{s} {text}");
+    assert_eq!(serde_json::from_str::<FolderList>(&text).unwrap().folders, ["Customers", "Customers/Customer A"], "with the folder above it");
+    assert_eq!(with(&app, "POST", "/api/v1/folders", olga, &folder("Customers")).await.0, StatusCode::CONFLICT);
+    assert_eq!(with(&app, "POST", "/api/v1/folders", olga, &folder("a//b")).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(with(&app, "POST", "/api/v1/folders", vera, &folder("Archive")).await.0, StatusCode::FORBIDDEN, "a viewer sorts nothing");
+
+    let to = |folder: &str| ProjectMove { folder: folder.into() };
+    assert_eq!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", olga, &to("Missing")).await.0, StatusCode::NOT_FOUND);
+    assert_eq!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", vera, &to("Customers")).await.0, StatusCode::FORBIDDEN);
+    assert!(with(&app, "PUT", "/api/v1/projects/plant%201/folder", olga, &to("Customers/Customer A")).await.0.is_success(), "the name in any case");
+    let (_, text) = with(&app, "GET", "/api/v1/projects", vera, &()).await;
+    let seen: Vec<ProjectSummary> = serde_json::from_str(&text).unwrap();
+    assert_eq!(seen[0].folder, "Customers/Customer A", "every user sees the same place");
+
+    // A renamed folder takes its project along; the rights stay on the project's name.
+    let rename = FolderRename { from: "Customers".into(), to: "Archive/Customers".into() };
+    assert!(with(&app, "POST", "/api/v1/folders/rename", olga, &rename).await.0.is_success());
+    let (_, text) = with(&app, "GET", "/api/v1/projects", olga, &()).await;
+    let moved: Vec<ProjectSummary> = serde_json::from_str(&text).unwrap();
+    assert_eq!(moved[0].folder, "Archive/Customers/Customer A");
+    assert!(moved[0].rights.contains(&ProjectRight::ManageAccess), "the creator still manages it");
+    let (_, text) = with(&app, "GET", "/api/v1/folders", vera, &()).await;
+    assert_eq!(serde_json::from_str::<FolderList>(&text).unwrap().folders, ["Archive", "Archive/Customers", "Archive/Customers/Customer A"]);
+
+    // A folder holding a project stays; once empty it goes.
+    assert_eq!(with(&app, "POST", "/api/v1/folders/delete", olga, &folder("Archive")).await.0, StatusCode::CONFLICT);
+    assert!(with(&app, "PUT", "/api/v1/projects/Plant%201/folder", olga, &to("")).await.0.is_success());
+    let (s, text) = with(&app, "POST", "/api/v1/folders/delete", olga, &folder("Archive")).await;
+    assert!(s.is_success(), "{s} {text}");
+    assert!(serde_json::from_str::<FolderList>(&text).unwrap().folders.is_empty());
+    let (_, text) = with(&app, "GET", "/api/v1/projects", olga, &()).await;
+    assert!(!text.contains("\"folder\""), "a project at the top level has no folder");
+}
+
+#[tokio::test]
+async fn a_copy_lies_beside_its_original() {
+    let app = app(None);
+    create(&app, "anna").await;
+    let _: FolderList = ok(&app, "POST", "/api/v1/folders", &FolderRequest { path: "Templates".into() }).await;
+    let _: FolderList = ok(&app, "PUT", "/api/v1/projects/Plant%201/folder", &ProjectMove { folder: "Templates".into() }).await;
+    let req = CopyRequest { name: "Plant 2".into(), user: "anna".into(), ..Default::default() };
+    let _: Opened = ok(&app, "POST", "/api/v1/projects/Plant%201/copy", &req).await;
+    let list: Vec<ProjectSummary> = ok(&app, "GET", "/api/v1/projects", &()).await;
+    assert_eq!(list.len(), 2);
+    assert!(list.iter().all(|p| p.folder == "Templates"), "{list:?}");
+}
+
+/// Roadmap 4.11: the checks of the front ends only inform. A client that skips them is refused here: a viewer saves and
+/// locks nothing, and a change of a page without the right to edit pages is left out.
+#[tokio::test]
+async fn a_client_that_skips_the_checks_is_still_refused() {
+    let app = app(Some(TOKEN));
+    let t = sign_in(&app, &[("vic", Some(ProjectRole::Viewer), &[]), ("dora", None, &["data"])]).await;
+    let (vic, dora) = (&t[0], &t[1]);
+    let req = CreateRequest { name: "Plant 1".into(), user: "admin".into(), project: two_pages() };
+    assert_eq!(with(&app, "POST", "/api/v1/projects", TOKEN, &req).await.0, StatusCode::CREATED);
+    let mut policy: Settings<ProjectRight> = serde_json::from_str(&with(&app, "GET", "/api/v1/access", TOKEN, &()).await.1).unwrap();
+    policy.policy.roles.push(openecraft_parts::access::Role { name: "data".into(), description: String::new(), rights: [ProjectRight::View, ProjectRight::EditProject].into() });
+    policy.policy.grants.push(Grant::new(Subject::Group("data".into()), "data", "Plant 1"));
+    let (s, text) = with(&app, "PUT", "/api/v1/access", TOKEN, &policy.policy).await;
+    assert!(s.is_success(), "{text}");
+
+    for (who, viewer) in [(vic, true), (dora, false)] {
+        let (_, text) = with(&app, "POST", "/api/v1/projects/Plant%201/open", who, &OpenRequest::default()).await;
+        let opened: Opened = serde_json::from_str(&text).unwrap();
+        let page = Target::Page(opened.snapshot.project.pages[0].id);
+        let lock = LockRequest { session: opened.session.clone(), targets: vec![page] };
+        assert_eq!(with(&app, "POST", "/api/v1/projects/Plant%201/lock", who, &lock).await.0, StatusCode::FORBIDDEN);
+        let mut project = opened.snapshot.project.clone();
+        project.pages[0].description = "changed".into();
+        project.info.description = "changed".into();
+        let save = SaveRequest { session: opened.session.clone(), project, base_revision: opened.snapshot.revision, ..Default::default() };
+        let (s, text) = with(&app, "PUT", "/api/v1/projects/Plant%201", who, &save).await;
+        if viewer {
+            assert_eq!(s, StatusCode::FORBIDDEN, "{text}");
+            continue;
+        }
+        let saved: Snapshot = serde_json::from_str(&text).unwrap();
+        assert_eq!(saved.ignored, [page]);
+        let kept = opened.snapshot.project.pages[0].description.as_str();
+        assert_eq!((saved.project.pages[0].description.as_str(), saved.project.info.description.as_str()), (kept, "changed"));
+    }
+}
+
+/// The messages logged by all tests of the program.
+struct LoggedLines(Mutex<Vec<String>>);
+
+impl log::Log for LoggedLines {
+    fn enabled(&self, _: &log::Metadata) -> bool {
+        true
+    }
+
+    fn log(&self, record: &log::Record) {
+        self.0.lock().unwrap().push(record.args().to_string());
+    }
+
+    fn flush(&self) {}
+}
+
+/// The messages logged from now on that contain `part`, read when called.
+fn logged(part: &str) -> impl Fn() -> Vec<String> + '_ {
+    static LINES: LoggedLines = LoggedLines(Mutex::new(Vec::new()));
+    // Set by another test already.
+    let _ = log::set_logger(&LINES);
+    log::set_max_level(log::LevelFilter::Info);
+    move || LINES.0.lock().unwrap().iter().filter(|l| l.contains(part)).cloned().collect()
+}
+
+#[tokio::test]
+async fn names_of_failed_sign_ins_cannot_forge_log_lines() {
+    let app = app(Some(TOKEN));
+    let lines = logged("forged-login");
+    let req = LoginRequest { user: "x\n[INFO] forged-login".into(), password: "guess".into(), ..Default::default() };
+    assert_eq!(error(&app, "POST", "/api/v1/login", &req).await.0, StatusCode::UNAUTHORIZED);
+    assert_eq!(lines(), [r"failed sign-in of 'x\n[INFO] forged-login'"]);
 }

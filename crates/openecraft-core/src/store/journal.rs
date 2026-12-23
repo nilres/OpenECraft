@@ -26,7 +26,9 @@
 //! Limit: one writer per folder is assumed. Two programs that open one folder at once (the
 //! editor and the command line, two editors) each count from the same number; [`segments`]
 //! keeps the lines of both and lists the numbers of more than one session
-//! ([`Segments::shared`]). Local clients that join the first program are plan 3.26 PR 5.
+//! ([`Segments::shared`]). A command line run that finds an editor hosting the folder
+//! joins it and writes no journal ([`crate::store::local`]), and so does a second editor,
+//! which takes over the journal when the host goes ([`Journal::go_on_after`]).
 //! A session of [`Journal::open`] holds the lock of the operating system on its file
 //! `<client>-<session>.live` in `journal/` while it runs ([`is_live`]): a replay by another
 //! program leaves its lines to it.
@@ -35,7 +37,7 @@
 //! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
 //! with the files and then drops the folded segments of its session ([`drop_folded`]).
 //! Opening the folder replays the lines after the folded number ([`crate::store::replay`]).
-//! shortcut: no history yet, plan 3.26 PR 4
+//! The lines of a segment that goes are kept in the history first ([`crate::store::journal_history`]).
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
@@ -336,16 +338,53 @@ pub fn seq_json(seq: u64) -> Vec<u8> {
 
 /// Removes the segments of `session` of `client` whose lines are all folded (their numbers
 /// are `seq` or lower), once the fold that holds them is on the disk with its number
-/// ([`SEQ_FILE`]). The segments of other sessions stay. Returns how many went; a segment
-/// that cannot be read or removed stays.
+/// ([`SEQ_FILE`]); their lines go to the history first ([`super::journal_history::keep`]). The
+/// segments of other sessions stay. Returns how many went; a segment that cannot be read or
+/// removed stays, and all stay when the history cannot be written.
 pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, seq: u64) -> usize {
     let Ok(files) = segment_files(fs, project_dir) else { return 0 };
     let ours = |name: &str| {
         let (other, number, _, named, _, _) = segment_key(name);
         !other && number == client && named == session
     };
-    let folded = files.into_iter().filter(|(name, bytes)| ours(name) && bytes.as_ref().is_ok_and(|b| lines::max_seq(b) <= seq));
-    folded.filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
+    let folded: Vec<(String, Vec<u8>)> = files.into_iter().filter(|(name, _)| ours(name)).filter_map(|(name, bytes)| Some((name, bytes.ok()?))).filter(|(_, b)| lines::max_seq(b) <= seq).collect();
+    remove_kept(fs, project_dir, &folded)
+}
+
+/// Keeps the lines of the folded segments `folded` (name and bytes) in the history, then
+/// removes them; none goes when the history cannot be written. Returns how many went.
+pub(crate) fn remove_kept(fs: &dyn FileSystem, project_dir: &Path, folded: &[(String, Vec<u8>)]) -> usize {
+    let kept: Vec<Line> = folded.iter().flat_map(|(_, bytes)| lines::lines(bytes).lines).collect();
+    if super::journal_history::keep(fs, project_dir, &kept).is_err() {
+        return 0;
+    }
+    folded.iter().filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
+}
+
+/// Removes the segments `goes` takes by name whose lines are all above `after`: the user
+/// discarded them, so they are not replayed. One with lines of other programs (`theirs`) keeps
+/// these alone. A segment with an earlier line or one that cannot be read in full stays.
+/// Returns the names of those that went.
+pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool, theirs: impl Fn(&Line) -> bool) -> Vec<String> {
+    let mut gone = Vec::new();
+    for (name, bytes) in segment_files(fs, project_dir).unwrap_or_default() {
+        let Some(bytes) = bytes.ok().filter(|_| goes(&name)) else { continue };
+        let read = lines::lines(&bytes);
+        if read.error.is_some() || read.lines.iter().any(|l| l.seq <= after) {
+            continue;
+        }
+        let path = project_dir.join(DIR).join(&name);
+        match read.lines.iter().filter(|l| theirs(l)).map(Line::encode).collect::<Result<String, String>>() {
+            Ok(left) if left.is_empty() => {
+                if fs.remove_file(&path).is_ok() {
+                    gone.push(name);
+                }
+            }
+            Ok(left) => _ = fs.write_atomic(&path, left.as_bytes()),
+            Err(_) => {}
+        }
+    }
+    gone
 }
 
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
@@ -588,6 +627,8 @@ enum Mode {
 pub struct Journal {
     client: u16,
     session: String,
+    /// Who the next lines name as their author ([`Journal::set_author`]); none when empty.
+    author: String,
     /// The sequence number of the last line handed to the writer.
     seq: u64,
     /// The time of a transaction that carries none, in milliseconds since 1970.
@@ -698,14 +739,14 @@ impl Journal {
         let (tx, rx) = mpsc::channel();
         let timing = timing.bounded();
         let handle = std::thread::Builder::new().name("journal".into()).spawn(move || run(writer, &rx, timing)).expect("the journal thread starts");
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Thread { tx, handle: Some(handle) }, live: None }
+        Journal { client, session: session.to_string(), author: String::new(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Thread { tx, handle: Some(handle) }, live: None }
     }
 
     /// A journal written on the caller's thread, each line at once and flushed (no threads, as in the browser).
     pub fn inline(sink: impl Sink, client: u16, session: &str, after: u64) -> Journal {
         let durability = sink.durability();
         let (writer, status) = Journal::writer(Box::new(sink), client, session, after);
-        Journal { client, session: session.to_string(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Inline(Box::new(writer)), live: None }
+        Journal { client, session: session.to_string(), author: String::new(), seq: after, clock: Box::new(uuid::now_ms), status, durability, mode: Mode::Inline(Box::new(writer)), live: None }
     }
 
     /// Takes the time of a transaction that carries none (`Txn::time_ms` 0) from `clock`
@@ -735,6 +776,11 @@ impl Journal {
         (writer, status)
     }
 
+    /// The lines recorded from now on name `author` as who made them (roadmap 3.15).
+    pub fn set_author(&mut self, author: &str) {
+        self.author = author.to_string();
+    }
+
     /// Hands `txn` to the writer as the next line and returns its sequence number. With a
     /// thread ([`Journal::open`], [`Journal::start`]) it never waits for the disk; an inline
     /// journal writes and flushes the line before it returns. A transaction without a time
@@ -747,7 +793,7 @@ impl Journal {
         let refused = |why: String| WriteError { segment: DIR.into(), error: Some(Arc::new(io::Error::new(io::ErrorKind::InvalidData, why))) };
         let seq = self.seq.checked_add(1).ok_or_else(|| refused(format!("no sequence number after {}", self.seq)))?;
         let time = if txn.time_ms == 0 { (self.clock)() } else { txn.time_ms };
-        let line = Line::at(seq, self.client, &self.session, txn, time);
+        let line = Line::at(seq, self.client, &self.session, txn, time).by(&self.author);
         let json = line.encode().map_err(refused)?;
         self.seq = seq;
         if let Ok(mut s) = self.status.lock() {
@@ -846,6 +892,12 @@ impl Journal {
     /// Lines could not be written or flushed: the editor takes no edits until they are.
     pub fn is_read_only(&self) -> bool {
         self.error().is_some()
+    }
+
+    /// Numbers the lines that follow after `seq` too (a takeover: the guests saw numbers of
+    /// the old host up to `seq`, which its journal may have lost). Numbers are skipped, never reused.
+    pub fn go_on_after(&mut self, seq: u64) {
+        self.seq = self.seq.max(seq);
     }
 
     /// The sequence number of the last line recorded.

@@ -28,6 +28,7 @@ use super::{Climate, Installation};
 use crate::issue::Issue;
 use crate::model::Project;
 use crate::panel::{part_by_number, Enclosure, ItemKind};
+use crate::properties::Origin;
 use crate::table::Table;
 
 /// Load of every circuit against the rated current of its devices (IEC 61439-1,
@@ -188,29 +189,31 @@ fn number(v: &str) -> Option<f32> {
 /// with the circuits at 80 %, largest rated current, devices without data).
 fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<String>) {
     let (mut rated, mut loaded, mut current, mut without) = (0.0, 0.0, None::<f32>, Vec::new());
-    let mut seen = std::collections::BTreeSet::new();
-    for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-        if !seen.insert(it.tag.as_str()) {
-            continue;
+    for super::PlacedLoss { tag, loss, parts } in super::placed_losses(prj, e) {
+        // Every device counts with its rated current, also one without power loss data.
+        for i in parts.iter().filter_map(|(p, _)| rated_current(p)) {
+            current = Some(current.map_or(i, |c| c.max(i)));
         }
-        let Some(dev) = prj.devices.get(&it.tag) else { continue };
-        let mut any = false;
-        for r in &dev.parts {
-            let Some(part) = part_by_number(prj, &r.number) else { continue };
-            let Some(l) = super::power_loss(part) else { continue };
-            let l = l * r.quantity() as f32;
-            any = true;
-            rated += l;
-            match rated_current(part) {
-                Some(i) => {
-                    loaded += l * LOAD * LOAD;
-                    current = Some(current.map_or(i, |c| c.max(i)));
-                }
-                None => loaded += l,
+        match loss {
+            // Set for the device: the loss at its real load, not reduced any further.
+            Some((l, Origin::Stored)) => {
+                rated += l;
+                loaded += l;
             }
-        }
-        if !any && !dev.parts.is_empty() {
-            without.push(it.tag.clone());
+            Some((_, Origin::Part)) => {
+                for (part, n) in &parts {
+                    let l = part.power_loss().unwrap_or(0.0) * n;
+                    rated += l;
+                    loaded += if rated_current(part).is_some() { l * LOAD * LOAD } else { l };
+                }
+            }
+            // A default stands for the loss at the rated current, like the one of a part.
+            Some((l, _)) => {
+                rated += l;
+                loaded += if parts.iter().any(|(p, _)| rated_current(p).is_some()) { l * LOAD * LOAD } else { l };
+            }
+            None if prj.devices.get(tag).is_some_and(|d| !d.parts.is_empty()) => without.push(tag.to_string()),
+            None => {}
         }
     }
     (rated, loaded, current, without)
@@ -222,7 +225,7 @@ pub fn verify(prj: &Project, e: &Enclosure) -> Verification {
     let c = &e.climate;
     let (rated, loaded, current, without_data) = device_losses(prj, e);
     let extra = c.extra_loss.max(0.0);
-    let permissible = part_by_number(prj, &e.part).and_then(permissible_loss);
+    let permissible = part_by_number(prj, &e.part).and_then(|p| permissible_loss(&p));
     let mut v = Verification {
         rated_loss: rated + extra,
         loss: loaded + extra,
@@ -285,7 +288,7 @@ fn device_rises(prj: &Project, e: &Enclosure, sections: &[Calculation], rise: &d
             let height = if e.height > 0.0 { (1.0 - top / e.height).clamp(0.0, 1.0) } else { 1.0 };
             let x = (offset.x + i.x + i.w / 2.0) / e.width.max(1.0);
             let calc = sections.get(((x * sections.len() as f32) as usize).min(sections.len().saturating_sub(1))).unwrap_or(&none);
-            let part_limit = part_by_number(prj, &i.part).and_then(crate::panel::thermal::temperature_limit);
+            let part_limit = part_by_number(prj, &i.part).and_then(|p| crate::panel::thermal::temperature_limit(&p));
             DeviceRise {
                 tag: i.tag.clone(),
                 height,

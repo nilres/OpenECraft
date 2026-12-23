@@ -34,7 +34,10 @@ mod accessory_drop;
 mod cross;
 pub(crate) mod faces3d;
 mod gpu3d;
+mod instancing;
 mod grips_ui;
+mod hand_ui;
+mod text_mode;
 mod menu_write;
 mod nav3d;
 mod new_enclosure;
@@ -88,6 +91,13 @@ pub enum Tool {
     /// A mounting plane of this kind: a click on a face of the cabinet (in the 3D view
     /// or on the face shown) puts it in front of that face.
     Plane(panel::PlaneKind),
+    /// The control points of the route selected (or clicked first): click the surfaces it
+    /// passes, one after the other.
+    RouteByHand,
+    /// The route selected (or clicked first) runs beside the one clicked.
+    FollowRoute,
+    /// The route right-clicked lies under the one clicked next in the cable ducts.
+    LayUnder,
 }
 
 impl Tool {
@@ -158,6 +168,20 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
         Some(ProfileEnd::Start)
     } else {
         Some(ProfileEnd::End)
+    }
+}
+
+/// Devices that are moved on their own snap onto rails.
+fn snap_moved(e: &mut Enclosure, moved: &[u64]) {
+    if e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id)) {
+        return;
+    }
+    for id in moved {
+        if let Some(idx) = e.items.iter().position(|i| i.id == *id) {
+            let mut it = e.items[idx].clone();
+            if moved.len() == 1 { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            e.items[idx] = it;
+        }
     }
 }
 
@@ -562,7 +586,7 @@ struct PatternDialog {
 /// Enclosure accessories of the parts database, the project and the catalog.
 fn accessory_parts(db: &PartsDb, prj: &Project) -> Vec<parts::Part> {
     let mut v: Vec<parts::Part> = Vec::new();
-    for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+    for p in db.matching(|p| parts::mechanics::ACCESSORY_SUBGROUPS.contains(&p.subgroup.as_str())).chain(prj.parts.iter()).chain(parts::catalog()) {
         if parts::mechanics::ACCESSORY_SUBGROUPS.contains(&p.subgroup.as_str()) && !v.iter().any(|x| x.number == p.number) {
             v.push(p.clone());
         }
@@ -766,6 +790,8 @@ pub struct PanelUi {
     pattern: Option<PatternDialog>,
     /// Name of the 3D macro being saved from the selection.
     save_macro: Option<String>,
+    /// Saving it updates the placements of the macro of its name too.
+    save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
@@ -784,9 +810,13 @@ pub struct PanelUi {
     pub selected_route: Option<String>,
     /// A control point of the selected cable or tube being moved.
     control_drag: Option<routing_ui::ControlDrag>,
+    /// Laying routes by hand: the control point selected, the route to follow.
+    hand: hand_ui::Hand,
     /// The cable or tube right-clicked, for the entries of its control points in the
     /// context menu.
     route_menu: Option<routing_ui::RouteMenu>,
+    /// The wire end whose ferrule was right-clicked in the 3D view, for the context menu.
+    ferrule_clicked: Option<terminations::EndOf>,
     /// The route whose control point was added or moved and the analysis then: the
     /// status tells why it is laid without them once it is routed again.
     control_watch: Option<(String, u64)>,
@@ -804,6 +834,10 @@ pub struct PanelUi {
     selected_object: Option<u64>,
     /// The layout view is the document worked in: it takes the keys.
     pub keys_active: bool,
+    /// Text mode of the front view (Edit › Text mode): the labels of the selected items.
+    text: Option<text_mode::TextMode>,
+    /// Text mode of the floor plan of the room with this index.
+    plan_text: Option<(usize, crate::text_host::TextMode)>,
     /// Corners of the walls being drawn in the floor plan (x, z).
     wall_points: Vec<P>,
     plan_drag: Option<plan::PlanDrag>,
@@ -1015,6 +1049,7 @@ impl Default for PanelUi {
             export: None,
             pattern: None,
             save_macro: None,
+            save_updates: true,
             rail_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
@@ -1025,7 +1060,9 @@ impl Default for PanelUi {
             reserve_mode: routing3d::ReserveMode::Keepout,
             selected_route: None,
             control_drag: None,
+            hand: Default::default(),
             route_menu: None,
+            ferrule_clicked: None,
             control_watch: None,
             handles_3d: Vec::new(),
             selected_plane: None,
@@ -1033,6 +1070,8 @@ impl Default for PanelUi {
             plane_grips_3d: Vec::new(),
             selected_object: None,
             keys_active: true,
+            text: None,
+            plan_text: None,
             wall_points: Vec::new(),
             plan_drag: None,
             grip_drag: None,
@@ -1447,6 +1486,10 @@ impl PanelUi {
             ui.close();
         }
         ui.separator();
+        if self.view == View::Front && !self.site && ui.add_enabled(any, egui::Button::new(tr("Text mode")).shortcut_text("Shift+T")).on_hover_text(tr("Shows the labels of the selection to place, turn and format them")).clicked() {
+            self.set_text_mode(prj, !self.text_mode());
+            ui.close();
+        }
         self.schematic_entry(ui);
         if ui.add_enabled(any, egui::Button::new(tr("Properties"))).clicked() {
             self.open_properties = true;
@@ -1461,6 +1504,9 @@ impl PanelUi {
     }
 
     fn select_wire(&mut self, key: (String, String)) {
+        if self.selected_wire.as_ref() != Some(&key) {
+            self.hand.marker = None;
+        }
         self.selected_wire = Some(key);
         self.selection.clear();
         self.selected_route = None;
@@ -1474,6 +1520,7 @@ impl PanelUi {
         self.selected_wire = None;
         self.selected_route = None;
         self.control_drag = None;
+        self.hand.marker = None;
         self.selected_array = None;
         self.selected_earthing = None;
         self.selected_roof = None;
@@ -1509,6 +1556,9 @@ impl PanelUi {
     fn tool_allowed(&self, t: &Tool) -> bool {
         if *t == Tool::PipeRun {
             return self.in_room;
+        }
+        if matches!(t, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
+            return self.hand_allowed();
         }
         // Mounting planes divide the inside of a cabinet.
         if matches!(t, Tool::Plane(_)) {
@@ -1559,6 +1609,7 @@ impl PanelUi {
         self.start = None;
         self.path_points.clear();
         self.wall_points.clear();
+        self.hand_tool_chosen();
     }
 
     fn enclosure_index(&mut self, prj: &Project) -> Option<usize> {
@@ -1688,7 +1739,7 @@ impl PanelUi {
         let mut tree = NavTree::default();
         self.track_dragged_part(ui.ctx(), prj, db);
         // An enclosure dragged (or a part only the parts server has) can be dropped here.
-        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part)| part.as_ref().is_none_or(parts::is_enclosure));
+        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part, _)| part.as_ref().is_none_or(parts::is_enclosure));
         let tree_max_h = (ui.available_height() * 0.5).max(140.0);
         // Right-clicked or dropped onto outside the rows: the background of the tree.
         let r = ui_kit::card(ui, |ui| {
@@ -1930,7 +1981,7 @@ impl PanelUi {
                 let clicked = ui
                     .horizontal(|ui| {
                         let r = ui.selectable_label(active, text).on_hover_text(&d.part).clicked();
-                        let part = prj.parts.iter().chain(db.parts.iter()).find(|p| p.number == d.part);
+                        let part = prj.parts.iter().find(|p| p.number == d.part).or_else(|| db.get(&d.part));
                         if part.is_some_and(|p| p.wall_mountable()) {
                             openecraft_ui::part_editor::wall_badge(ui);
                         }
@@ -2017,7 +2068,7 @@ impl PanelUi {
             let auto_class = prj.layout.enclosures[ei].item(id).map(|it| panel::item_class(prj, &panel::device_kinds(prj), &PanelItem { class: String::new(), ..it.clone() })).unwrap_or_default();
             let custom = custom_classes(prj);
             let choices = match prj.layout.enclosures[ei].item(id).map(|it| it.kind) {
-                Some(k) if k.is_profile() => panel::profile_choices(k, db.parts.iter().chain(&prj.parts)),
+                Some(k) if k.is_profile() => panel::profile_choices(k, db.summaries().iter().chain(&prj.parts)),
                 _ => Vec::new(),
             };
             let mut new_part = None;
@@ -2030,7 +2081,9 @@ impl PanelUi {
             };
             let mut it = e.items[idx].clone();
             let before_item = it.clone();
-            let part = prj.parts.iter().chain(parts::catalog()).find(|p| p.number == it.part).cloned();
+            // A variant resolved along its bases (roadmap 2.22).
+            let find = |n: &str| prj.parts.iter().chain(parts::catalog()).find(|p| p.number == n);
+            let part = find(&it.part).map(|p| parts::variant::resolve(p, &find).into_owned());
             let (face_w, face_h) = e.face_size(it.face);
             let room_wall = e.is_room() && matches!(it.face, Face::Wall(_) | Face::Inner(..));
             let room_height = e.height;
@@ -2312,6 +2365,10 @@ impl PanelUi {
                 a.apply(&mut it, (face_w, face_h));
             } else if !it.anchor.is_free() && (it.x, it.y, it.w, it.h) != (before_item.x, before_item.y, before_item.w, before_item.h) {
                 it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+            }
+            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h);
+            if place(&it) != place(&before_item) {
+                panel::pairs::drop_broken(e, &mut it);
             }
             let group = it.group;
             if self.selection.is_empty() {
@@ -3090,7 +3147,7 @@ impl PanelUi {
             ui.label(RichText::new(&w.to).monospace().color(wire_highlight()));
             ui.end_row();
             ui.label(tr("Potential"));
-            ui.label(&w.net);
+            ui.label(&w.potential);
             ui.end_row();
             ui.label(tr("Length"));
             ui.label(format!("{:.0} mm", w.length));
@@ -3217,13 +3274,21 @@ impl PanelUi {
                 ui.text_edit_singleline(name);
             });
             ui.weak(tr("Items with an anchor keep it; the others are inserted relative to the click."));
+            let placed = panel::placements(prj, name.trim());
+            if placed > 0 {
+                ui.checkbox(&mut self.save_updates, tr_fmt!("Update its {} placements", placed));
+            }
             save = ui.add_enabled_ui(!name.trim().is_empty(), |ui| icons::text_button(ui, Icon::Check, tr("Save"))).inner.clicked();
         });
         if save {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                self.status = match panel::save_macro(prj, m) {
+                self.status = match panel::save_macro(prj, m.clone()) {
+                    Ok(()) if self.save_updates && panel::placements(prj, &name) > 0 => {
+                        let done = panel::update_placements(prj, &m);
+                        tr_fmt!("3D macro {} saved, {} placements updated in {}", name, done.groups, done.enclosures.join(", "))
+                    }
                     Ok(()) => tr_fmt!("3D macro {} saved", name),
                     Err(e) => e,
                 };
@@ -3273,7 +3338,7 @@ impl PanelUi {
                     ui.label(RichText::new(tr_fmt!("Placing {}", tag)).strong());
                 }
                 if let Some((kind, part)) = profile {
-                    let choices = panel::profile_choices(kind, db.parts.iter().chain(&prj.parts));
+                    let choices = panel::profile_choices(kind, db.summaries().iter().chain(&prj.parts));
                     if let Some(picked) = profile_part_combo(ui, "profilepart", &choices, &part) {
                         self.choose_profile_part(kind, &picked);
                     }
@@ -3319,8 +3384,9 @@ impl PanelUi {
             if self.view == View::ThreeD || (self.view == View::Front && !matches!(self.face, Face::Wall(_) | Face::Inner(..))) {
                 self.view = View::Plan;
             }
-        } else if matches!(tool, Tool::Plane(_)) {
-            // A mounting plane is placed in the 3D view or on the face shown.
+        } else if matches!(tool, Tool::Plane(_) | Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
+            // A mounting plane is placed in the 3D view or on the face shown, a route is
+            // laid by hand there too.
             if self.view != View::ThreeD {
                 self.view = View::Front;
             }
@@ -3329,6 +3395,8 @@ impl PanelUi {
         }
         if self.tool_allowed(&tool) {
             self.set_tool(tool);
+        } else if matches!(tool, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
+            self.status = tr("Routes are laid by hand on the mounting plate and in the 3D view").to_string();
         }
     }
 
@@ -3931,7 +3999,7 @@ impl PanelUi {
             return;
         }
         let mut list: Vec<&parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.matching(parts::Part::floor_standing).chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.floor_standing() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p);
             }
@@ -3964,7 +4032,7 @@ impl PanelUi {
             return;
         }
         let mut list: Vec<&parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.matching(parts::Part::wall_mountable).chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.wall_mountable() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p);
             }
@@ -4050,7 +4118,7 @@ impl PanelUi {
     fn put_into_schematic(&mut self, prj: &mut Project, part: &str, id: u64) {
         use openecraft_core::installation as inst;
         // Data and antenna outlets and smoke alarms have no circuit.
-        if !inst::find_part(prj, part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             self.status = tr("Placed: not connected to the mains, so not into the schematic").to_string();
             return;
         }
@@ -4075,7 +4143,7 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         let Some(it) = e.item(id).filter(|it| e.is_room() && it.tag.is_empty() && it.kind == ItemKind::Accessory) else { return };
         let part = it.part.clone();
-        if !inst::find_part(prj, &part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, &part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             return;
         }
         ui.separator();
@@ -4108,7 +4176,7 @@ impl PanelUi {
             .iter()
             .map(|(_, _, subgroups)| {
                 let mut list: Vec<&parts::Part> = Vec::new();
-                for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts()) {
+                for p in db.matching(|p| p.wall_mountable() && subgroups.contains(&p.subgroup.as_str())).chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts()) {
                     if p.wall_mountable() && subgroups.contains(&p.subgroup.as_str()) && !list.iter().any(|x| x.number == p.number) {
                         list.push(p);
                     }
@@ -4364,7 +4432,7 @@ impl PanelUi {
             return None;
         };
         let mut list: Vec<parts::Part> = Vec::new();
-        for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
+        for p in db.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
             if p.tech_value("Rack units").is_some() && !list.iter().any(|x| x.number == p.number) {
                 list.push(p.clone());
             }
@@ -4483,7 +4551,9 @@ impl PanelUi {
         if gesture.touch {
             if let Some(drag) = self.drag.take() {
                 let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &moved);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &moved);
+                panel::pairs::release_moved(e, &moved);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -4494,8 +4564,10 @@ impl PanelUi {
         let plate = ptr.map(|s| unmirror(self.s2w(rect, s)) - fm);
         let snapped = plate.map(|q| p(panel::snap(q.x), panel::snap(q.y)));
 
-        // Keyboard
-        if self.keys_active && !ui.ctx().egui_wants_keyboard_input() {
+        self.update_text_fields(prj, ei);
+        let text_on = self.text_mode();
+        // Keyboard (in text mode its own)
+        if self.keys_active && !ui.ctx().egui_wants_keyboard_input() && !text_on {
             let sc = crate::shortcuts::get(ui.ctx());
             let (esc, del, r, f) = ui.input(|i| (i.key_pressed(Key::Escape), sc.cmd_pressed(i, Cmd::Delete), sc.cmd_pressed(i, Cmd::Rotate), sc.cmd_pressed(i, Cmd::FitPage)));
             for ev in ui.input(|i| i.events.clone()) {
@@ -4511,7 +4583,9 @@ impl PanelUi {
                     _ => {}
                 }
             }
-            if del && !self.selection.is_empty() {
+            if self.selection.is_empty() && matches!(self.tool, Tool::Select | Tool::RouteByHand) {
+                self.hand_keys(ui, prj, an);
+            } else if del && !self.selection.is_empty() {
                 self.remove_selection(prj.write(), ei);
             }
             // Esc closes an open context menu only.
@@ -4544,12 +4618,17 @@ impl PanelUi {
         let finish = gestures.double_clicked(MouseAction::FinishByDoubleClick, &resp, mods);
         let sc = crate::shortcuts::get(ui.ctx());
         let enter = !ui.ctx().egui_wants_keyboard_input() && ui.input(|i| sc.action_pressed(i, Action::FinishPolyline));
+        self.hand_asked(prj, an);
         self.control_feedback(an);
         if self.tool == Tool::Select && self.double_click_other && gestures.double_clicked(MouseAction::OpenProperties, &resp, mods) && !self.pick().is_empty() {
             self.show_schematic = true;
         }
         match self.tool.clone() {
             _ if navigating => {}
+            Tool::Select if text_on => {
+                let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
+                self.text_input(ui, &resp, prj, ei, rect, kb);
+            }
             Tool::Select if self.grips_2d(ui, &resp, prj, ei, rect) => {}
             Tool::Select if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
             Tool::Select => self.select_and_move(ui, &resp, prj, ei, rect, an),
@@ -4658,6 +4737,8 @@ impl PanelUi {
                     self.set_tool(next.map(|d| Tool::PlaceDevice(d.tag)).unwrap_or(Tool::Select));
                 }
             }
+            Tool::RouteByHand if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
+            Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder => self.with_front(prj, ei, rect, |ui, prj, f| ui.hand_2d(&resp, prj, an, f)),
             Tool::Walls | Tool::InnerWalls => {}
             Tool::Paste => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
@@ -4727,6 +4808,13 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         painter.rect_filled(rect, 0.0, pal.canvas);
         let origin = rect.min + self.offset;
+        // The face with what stands over its edges; mirrored it takes the same room.
+        let sheet = e.items.iter().filter(|i| i.face == self.face).fold(Rect::from_min_size(Pos2::ZERO, vec2(ew, eh)), |r, i| {
+            let (a, b) = (egui::pos2(i.x + fm.x, i.y + fm.y), egui::pos2(i.x + i.w + fm.x, i.y + i.h + fm.y));
+            r.union(Rect::from_two_pos(a, b))
+        });
+        let sheet = mirror.map_or(sheet, |m| Rect::from_min_max(egui::pos2(m - sheet.max.x, sheet.min.y), egui::pos2(m - sheet.min.x, sheet.max.y)));
+        pal.lay_sheet(&painter, Rect::from_min_max(origin + sheet.min.to_vec2() * self.zoom, origin + sheet.max.to_vec2() * self.zoom).expand(16.0));
         let problems = panel::problems_of(&self.findings(prj, an, ei));
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror, textures: None, links: Vec::new() };
         render::draw_enclosure(&mut d, e, self.face, self.door_inside, p(0.0, 0.0), 1.0, &self.selection, &problems, prj);
@@ -4751,7 +4839,7 @@ impl PanelUi {
             let label = tr_fmt!("{} °C (max.)", format!("{:.0}", map.max));
             painter.text(hot + vec2(9.0, 0.0), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(12.0), heat_color(1.0));
             let range = tr_fmt!("Air temperature {} … {} °C", format!("{:.0}", map.min), format!("{:.0}", map.max));
-            painter.text(rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, range, egui::FontId::proportional(12.0), pal.line);
+            crate::editor::canvas_note(&painter, rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, &range, Palette::on_ui(ui.visuals().dark_mode).text);
         }
         // Cable ducts coloured by their fill level.
         if self.show_fill {
@@ -4844,16 +4932,10 @@ impl PanelUi {
         // Connection points of the selected device.
         if let [id] = self.selection.iter().copied().collect::<Vec<_>>()[..] {
             if let Some(it) = e.item(id).filter(|it| it.kind == ItemKind::Device && it.face == self.face) {
-                let ink = ui.visuals().text_color();
+                let ink = pal.text;
                 for pt in panel::device_points(prj, it) {
                     let c = to_screen(p(pt.pos[0], pt.pos[1]));
-                    let dir = match pt.exit {
-                        openecraft_core::parts::Exit::Up => vec2(0.0, -1.0),
-                        openecraft_core::parts::Exit::Down => vec2(0.0, 1.0),
-                        openecraft_core::parts::Exit::Left => vec2(-1.0, 0.0),
-                        openecraft_core::parts::Exit::Right => vec2(1.0, 0.0),
-                        openecraft_core::parts::Exit::Front => vec2(0.0, 0.0),
-                    };
+                    let dir = vec2(pt.dir[0], pt.dir[1]);
                     painter.line_segment([c, c + dir * 9.0], Stroke::new(1.5, WIRE_COLOR));
                     if pt.exact {
                         painter.circle_filled(c, 3.0, WIRE_COLOR);
@@ -4867,6 +4949,7 @@ impl PanelUi {
                 }
             }
         }
+        self.draw_hand_2d(&painter, prj, an, &hand_ui::Front { ei, rect, to_plate: &|s| unmirror(self.s2w(rect, s)) - fm, to_screen: &to_screen }, ptr);
         // Previews
         let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror, textures: None, links: Vec::new() };
         let m = fm;
@@ -4908,7 +4991,7 @@ impl PanelUi {
             (Tool::Rail | Tool::Duct | Tool::Busbar, Some(sn), _) => {
                 if let Some(a) = self.start {
                     let (kind, part) = self.profile_here().unwrap_or((ItemKind::Duct, panel::DUCT_PART.into()));
-                    let pd = prj.parts.iter().chain(&db.parts).chain(parts::catalog()).find(|x| x.number == part);
+                    let pd = prj.parts.iter().find(|x| x.number == part).or_else(|| db.get(&part)).or_else(|| parts::catalog().iter().find(|x| x.number == part));
                     let (pw, _) = panel::part_profile(kind, pd);
                     let horizontal = (sn.x - a.x).abs() >= (sn.y - a.y).abs();
                     let (r0, r1) = if horizontal {
@@ -4964,6 +5047,25 @@ impl PanelUi {
         let zoom = self.zoom;
         let screen = move |q: P| origin + vec2(mirror.map(|m| m - (q.x + fm.x)).unwrap_or(q.x + fm.x), q.y + fm.y) * zoom;
         self.accessory_drop_2d(ui, &resp, prj, ei, plate, &screen);
+        if self.text_mode() {
+            self.draw_text_mode(ui, &painter, &pal, prj, ei, rect);
+        }
+    }
+
+    /// Runs `f` with how points of the face shown lie on the screen.
+    fn with_front(&mut self, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect, f: impl FnOnce(&mut Self, &mut CopyOnWrite<'_>, &hand_ui::Front)) {
+        let (offset, zoom) = (self.offset, self.zoom);
+        let fm = prj.layout.enclosures[ei].face_offset(self.face);
+        let mirror = self.mirror(&prj.layout.enclosures[ei]);
+        let to_plate = move |s: Pos2| {
+            let x = (s.x - rect.min.x - offset.x) / zoom;
+            p(mirror.map(|m| m - x).unwrap_or(x) - fm.x, (s.y - rect.min.y - offset.y) / zoom - fm.y)
+        };
+        let to_screen = move |q: P| {
+            let x = q.x + fm.x;
+            Pos2::new(rect.min.x + offset.x + mirror.map(|m| m - x).unwrap_or(x) * zoom, rect.min.y + offset.y + (q.y + fm.y) * zoom)
+        };
+        f(self, prj, &hand_ui::Front { ei, rect, to_plate: &to_plate, to_screen: &to_screen });
     }
 
     /// The control points of the selected wire, cable or tube on the face shown: a right
@@ -5000,19 +5102,22 @@ impl PanelUi {
                 }
             }
         }
+        if resp.clicked_by(PointerButton::Primary) && self.control_drag.is_none() {
+            let h = resp.interact_pointer_pos().and_then(handle_at);
+            if self.click_marker(h.as_ref(), prj, an) {
+                return true;
+            }
+        }
         if resp.drag_started_by(PointerButton::Primary) && self.drag.is_none() {
             let origin = ui.input(|i| i.pointer.press_origin()).unwrap_or(rect.center());
             if let (Some(h), Some(key)) = (handle_at(origin), self.control_key(an)) {
-                self.control_drag = Some(routing_ui::ControlDrag { key, index: h.index, at: h.at, from: h.at, view: None });
+                self.control_drag = Some(routing_ui::ControlDrag { key, index: h.index, at: h.at, from: h.at, view: None, point: None });
             }
         }
         if self.control_drag.is_some() {
             let ptr = ui.input(|i| i.pointer.hover_pos()).or_else(|| resp.interact_pointer_pos());
-            if let (Some(d), Some(ptr)) = (self.control_drag.as_mut(), ptr) {
-                let q = to_plate(ptr);
-                d.at = routing_ui::moved_on_face(prj, &pos, ei, face, d.from, p(panel::snap(q.x), panel::snap(q.y)));
-                let shift = routing_ui::face_xy(prj, &pos, ei, face, d.at) - routing_ui::face_xy(prj, &pos, ei, face, d.from);
-                self.status = format!("ΔX {:.0}  ΔY {:.0} mm", shift.x, shift.y);
+            if let Some(ptr) = ptr {
+                self.drag_marker_2d(prj, an, &hand_ui::Front { ei, rect, to_plate: &to_plate, to_screen: &to_screen }, ptr);
             }
             if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
                 self.drop_control(prj.write(), an);
@@ -5022,6 +5127,7 @@ impl PanelUi {
         self.route_menu.is_some() && resp.secondary_clicked()
     }
 
+    #[allow(clippy::too_many_lines)]
     fn select_and_move(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect, an: &Analysis) {
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
@@ -5104,19 +5210,7 @@ impl PanelUi {
                             it.y = y0 + dy;
                         }
                     }
-                    // Devices that are moved on their own snap onto rails.
-                    let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                    let moving_rails = e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id));
-                    if !moving_rails {
-                        let single = moved.len() == 1;
-                        for id in moved {
-                            if let Some(idx) = e.items.iter().position(|i| i.id == id) {
-                                let mut it = e.items[idx].clone();
-                                if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
-                                e.items[idx] = it;
-                            }
-                        }
-                    }
+                    snap_moved(e, &drag.originals.iter().map(|o| o.0).collect::<Vec<u64>>());
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
             }
@@ -5140,7 +5234,9 @@ impl PanelUi {
                     .as_ref()
                     .map(|r| vec![r.id])
                     .unwrap_or_else(|| drag.originals.iter().map(|o| o.0).collect());
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &changed);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &changed);
+                panel::pairs::release_moved(e, &changed);
             }
         }
 

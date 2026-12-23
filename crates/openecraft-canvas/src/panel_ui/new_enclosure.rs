@@ -39,7 +39,7 @@ const COLUMNS: [f32; 5] = [190.0, 300.0, 120.0, 50.0, 50.0];
 /// The parts an enclosure can be made of: the parts database, the project, the example
 /// catalog and the catalogs shipped with OpenECraft.
 fn sources<'a>(prj: &'a Project, db: &'a PartsDb) -> impl Iterator<Item = &'a Part> {
-    db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts())
+    db.iter().chain(prj.parts.iter()).chain(parts::catalog()).chain(bundled_parts())
 }
 
 pub(super) fn find_part<'a>(prj: &'a Project, db: &'a PartsDb, number: &str) -> Option<&'a Part> {

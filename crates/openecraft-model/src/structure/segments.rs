@@ -11,7 +11,6 @@
 //! and the id of the level above.
 
 use super::{is_designation, Aspect, Dt, FURTHER_DESIGNATIONS};
-use crate::model::options::Item;
 use crate::model::structure::{split_level, StructureSegment, Structures};
 use crate::model::{natural_cmp, Page, Project};
 use std::collections::{HashMap, HashSet};
@@ -80,13 +79,8 @@ fn add_dt(needed: &mut Needed, dt: &Dt) {
 impl Project {
     fn structure_needed(&self) -> Needed {
         let mut needed = Needed::default();
-        for pg in &self.pages {
+        for pg in self.whole_pages() {
             add_page(&mut needed, pg);
-        }
-        for p in self.model_options.options.iter().flat_map(|o| &o.parked) {
-            if let Item::Page(pg) = &p.item {
-                add_page(&mut needed, pg);
-            }
         }
         for b in &self.report_blocks {
             for (a, id) in [(Aspect::Function, &b.function), (Aspect::Location, &b.location)] {
@@ -110,8 +104,8 @@ impl Project {
         for prefix in prefixes {
             add_dt(&mut needed, &Dt::parse(prefix));
         }
-        for d in self.devices.values() {
-            let Some(v) = d.values.get(FURTHER_DESIGNATIONS) else { continue };
+        for tag in self.devices.keys() {
+            let Some(v) = self.device_own(tag, FURTHER_DESIGNATIONS) else { continue };
             for line in v.lines().map(str::trim).filter(|l| is_designation(l)) {
                 add_dt(&mut needed, &Dt::parse(line));
             }
@@ -214,6 +208,7 @@ impl Structures {
             && self.page_tree == other.page_tree
             && self.page_numbers == other.page_numbers
             && self.page_separator == other.page_separator
+            && self.notation == other.notation
             && defined(self, other) == defined(other, self)
     }
 

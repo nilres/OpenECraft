@@ -1,0 +1,45 @@
+{
+  "id": "bfccd268e78ecdd2d6613c8678a3eb36",
+  "name": "SIE.5SY6106-6",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.5SY6106-6",
+  "item": {
+    "number": "SIE.5SY6106-6",
+    "type_number": "5SY6106-6",
+    "order_number": "5SY6106-6",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Miniature circuit breaker 1P B6, 6 kA, 230/400 V AC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "6 A",
+    "power": "",
+    "tech_data": "Characteristic: B\nBreaking capacity: 6 kA\nPoles: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 18,
+    "height": 90,
+    "depth": 70,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Breaker1",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

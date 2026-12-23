@@ -22,6 +22,7 @@ use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
 use super::library::Envelope;
 use super::Group;
+use crate::model::properties::PropId;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use openecraft_parts::Part;
@@ -91,8 +92,10 @@ fn node_of<T: Serialize>(value: &T, split: bool) -> Option<Node> {
     serde_json::from_str(&text.ok()?).ok()
 }
 
+/// A record names devices by the ids of rows the driver does not have: they are written as they were read.
 fn through<T: Serialize + DeserializeOwned>(bytes: &[u8], split: bool) -> Option<Node> {
-    node_of(&serde_json::from_slice::<T>(bytes).ok()?, split)
+    let value = serde_json::from_slice::<T>(bytes).ok()?;
+    structure_refs::store_form(&Rows::default(), || structure_refs::holders_scope(|| node_of(&value, split)))
 }
 
 /// A page names its identifiers by the ids of rows the driver does not have: they are
@@ -139,11 +142,28 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     } else {
         None
     };
+    // Property ids written as numbers by a side before format 2026.12.21: in the form of the other
+    // side (`client.counter`), so that a definition is the same record on both.
+    if path.ends_with("property_db.json") {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let mut dotted = false;
+        sides.iter_mut().for_each(|side| prop_ids_of(side, &mut |id| dotted |= matches!(id, Value::String(_))));
+        if dotted {
+            sides.iter_mut().for_each(|side| prop_ids_of(side, &mut |id| {
+                if let Some(n) = id.as_u64().and_then(|n| u32::try_from(n).ok()) {
+                    *id = Value::String(PropId::from_legacy(n).to_string());
+                }
+            }));
+        }
+    }
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
     let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
     let page_order = index || name == "project.json";
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group, at: Vec::new(), conflicts: Vec::new() };
+    // A record of the property values is that of an object that exists elsewhere: added on both
+    // sides, its values merge by property.
+    let records = group && !values_file(path);
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group: records, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its pages are
     // merged as the order of the pages like those of the index, `page_order`; `m.index`
     // stays off for it).
@@ -157,8 +177,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
             if let Node::Map(fields) = side {
                 if let Some((_, Node::Map(project))) = fields.iter().find(|(key, _)| key == "project") {
-                    if let Some((_, Node::Value(Value::Number(format)))) = project.iter().find(|(key, _)| key == "format") {
-                        crate::archive::refuse_newer(format.as_u64().unwrap_or(0) as u32)?;
+                    if let Some((_, Node::Value(format))) = project.iter().find(|(key, _)| key == "format") {
+                        crate::archive::refuse_newer(crate::model::file_format::of_value(format).unwrap_or(crate::model::FileFormat::from(u32::MAX)))?;
                     }
                 }
             }
@@ -216,12 +236,13 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // merged standards hold items (one side added them, the other wrote the older format).
     if m.index || name == "project.json" {
         lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
+        keep_names(&mut merged, [&ours, &theirs]);
         let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
         let content = holds_standards(&merged).then_some(crate::model::STANDARDS_FORMAT);
         if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
             if let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") {
                 if let Some((_, value)) = project.iter_mut().find(|(key, _)| key == "format") {
-                    *value = Node::Value(format.into());
+                    *value = Node::Value(format.number().into());
                 }
             }
         }
@@ -230,6 +251,47 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// The rows of the names of the project an index holds.
+fn names_of(index: &Node) -> &[Node] {
+    match field_named(index, "project").and_then(|project| field_named(project, "names")) {
+        Some(Node::List(rows)) => rows,
+        _ => &[],
+    }
+}
+
+/// Puts the names of devices and cables only one side still has into the merged index, marked `removed`
+/// ([`crate::model::names::ObjectName::removed`]): a page or record of that side may name them by id, and would
+/// show no tag. Whether there was one.
+fn keep_names(merged: &mut Node, sides: [&Node; 2]) -> bool {
+    let mut present: BTreeSet<u64> = names_of(merged).iter().map(|row| number(row, "id")).collect();
+    let harness = |row: &Node| matches!(field_named(row, "kind"), Some(Node::Value(Value::String(kind))) if kind == "harness");
+    let mut kept = Vec::new();
+    for row in sides.into_iter().flat_map(names_of).filter(|row| !harness(row)) {
+        if let (true, Node::Map(fields)) = (present.insert(number(row, "id")), row) {
+            let mut fields = fields.clone();
+            fields.retain(|(key, _)| key != "removed");
+            fields.push(("removed".into(), Node::Value(true.into())));
+            kept.push(Node::Map(fields));
+        }
+    }
+    if kept.is_empty() {
+        return false;
+    }
+    let Node::Map(fields) = merged else { return false };
+    let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") else { return false };
+    match project.iter_mut().find(|(key, _)| key == "names") {
+        Some((_, Node::List(rows))) => {
+            rows.extend(kept);
+            rows.sort_by_key(|row| number(row, "id"));
+        }
+        _ => {
+            project.retain(|(key, _)| key != "names");
+            project.push(("names".into(), Node::List(kept)));
+        }
+    }
+    true
 }
 
 /// The client number whose client file (`data/clients/<n>.json`) names another computer on
@@ -265,6 +327,11 @@ pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Canonical, String> {
     let through = through_of(path);
     let typed = read_typed(through, vec![(bytes, &mut node)]);
     Ok(Canonical { content: rewritten(through, typed, node), untyped: through.is_some() && !typed })
+}
+
+/// Whether a file reads as the model type of its kind; not for a kind the driver has no type for.
+pub fn reads(path: &str, bytes: &[u8]) -> bool {
+    through_of(path).is_some_and(|through| through(bytes, false).is_some())
 }
 
 /// A file in the form the writer gives it ([`canonical_file`]).
@@ -314,6 +381,12 @@ fn group_file(path: &str) -> bool {
     let Some(at) = path.rfind("data/") else { return false };
     let rest = &path[at..];
     super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is a group file of the property values of objects (`data/property_rows/0.0-255.json`).
+fn values_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    path.rfind("data/").is_some_and(|at| super::group_kind(&path[at..]) == Some(super::ROWS))
 }
 
 /// The file is the order of a grouped kind (`data/cables/order.json`).
@@ -408,12 +481,38 @@ fn to_keys(node: &mut Node) {
     }
 }
 
+/// Calls `f` with the ids of the property definitions of a property library and the ids their
+/// formats are bound to.
+fn prop_ids_of(lib: &mut Node, f: &mut impl FnMut(&mut Value)) {
+    let Node::Map(fields) = lib else { return };
+    let Some((_, Node::List(defs))) = fields.iter_mut().find(|(k, _)| k == "properties") else { return };
+    for def in defs {
+        let Node::Map(def) = def else { continue };
+        for (key, node) in def.iter_mut() {
+            match (key.as_str(), node) {
+                ("id", Node::Value(id)) => f(id),
+                ("format", Node::Map(format)) => {
+                    let Some((_, Node::List(bindings))) = format.iter_mut().find(|(k, _)| k == "bindings") else { continue };
+                    for b in bindings {
+                        if let Node::Map(b) = b {
+                            if let Some((_, Node::Value(id))) = b.iter_mut().find(|(k, _)| k == "id") {
+                                f(id);
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
 /// The file format an index names (`project.format`).
-fn format_of(index: &Node) -> Option<u32> {
+fn format_of(index: &Node) -> Option<crate::model::FileFormat> {
     let Node::Map(fields) = index else { return None };
     let Some(Node::Map(project)) = get(fields, "project") else { return None };
     match get(project, "format") {
-        Some(Node::Value(Value::Number(format))) => Some(format.as_u64().unwrap_or(0) as u32),
+        Some(Node::Value(format)) => crate::model::file_format::of_value(format),
         _ => None,
     }
 }
@@ -700,11 +799,18 @@ fn by_id(list: &[Node]) -> Option<Entries<'_>> {
             let Node::Map(fields) = node else { return None };
             let number = |name: &str| match fields.iter().find(|(k, _)| k == name) {
                 Some((_, Node::Value(Value::Number(n)))) => Some(n.to_string()),
+                // The id of a property definition, `"client.counter"`.
+                Some((_, Node::Value(Value::String(text)))) if name == "id" && text.contains('.') => PropId::parse(text).map(|p| p.to_string()),
+                _ => None,
+            };
+            // The property of a row, written as a number before format 2026.12.21.
+            let prop = || match fields.iter().find(|(k, _)| k == "prop") {
+                Some((_, Node::Value(v))) => serde_json::from_value::<PropId>(v.clone()).ok().map(|p| p.to_string()),
                 _ => None,
             };
             let id = match number("id") {
                 Some(id) => id,
-                None => format!("row:{}.{}.{}", number("object")?, number("prop")?, number("index").unwrap_or_else(|| "0".into())),
+                None => format!("row:{}.{}.{}", number("object")?, prop()?, number("index").unwrap_or_else(|| "0".into())),
             };
             seen.insert(id.clone()).then_some((id, node))
         })
@@ -754,6 +860,20 @@ pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Fil
         };
         if let Some(content) = content {
             out.insert(name.clone(), content);
+        }
+    }
+    // An index one side alone changed was taken as it is, without the names it removed. (git calls no
+    // driver for such a file: there `verify` lists what names a removed device.)
+    for name in [super::INDEX, "project.json"] {
+        let (Some(content), Some(o), Some(t)) = (out.get(name), ours.get(name), theirs.get(name)) else { continue };
+        if o == t {
+            continue;
+        }
+        let read = |bytes: &[u8]| serde_json::from_slice::<Node>(bytes).ok();
+        if let (Some(mut merged), Some(o), Some(t)) = (read(content), read(o), read(t)) {
+            if keep_names(&mut merged, [&o, &t]) {
+                out.insert(name.into(), written(&merged));
+            }
         }
     }
     (out, conflicts)

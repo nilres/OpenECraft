@@ -11,6 +11,7 @@ use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
 use crate::model::{Page, Project, SymbolInst};
 use crate::model::options::Item;
+use crate::model::page_types::DeviceScope;
 use crate::model::panel::{ItemKind, PanelItem};
 use crate::representation;
 use crate::symbols::{Category, Func, SymbolDef};
@@ -25,12 +26,6 @@ impl SymbolInst {
     /// Whether the symbol is a further placement of a function drawn elsewhere.
     pub fn is_placement(&self) -> bool {
         self.function != 0
-    }
-
-    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, or an auxiliary function.
-    pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview
@@ -119,7 +114,7 @@ impl Project {
         if let Some(found) = self.known_place(id) {
             return Some(found);
         }
-        // A parked function is on no page: asked again for each drawing of its placements.
+        // A switched-off function is on no page: asked again for each drawing of its placements.
         if parked(self).any(|s| s.id == id) {
             return None;
         }
@@ -146,31 +141,33 @@ impl Project {
     }
 }
 
-/// The symbols parked in inactive options, alone or with their page.
+/// The symbols of inactive options, alone or with their page.
 fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
-    prj.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
-        Item::Symbol(s) => std::slice::from_ref(&**s),
-        Item::Page(pg) => &pg.symbols[..],
-        _ => &[],
-    })
+    prj.switched_off().flat_map(|item| item.symbols())
 }
 
-/// The symbols on the pages, then the parked ones.
-fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+/// The symbols on the pages, then the switched-off ones.
+pub fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
     prj.pages.iter().flat_map(|p| &p.symbols).chain(parked(prj))
 }
 
 /// [`every`] to change them.
 fn every_mut(prj: &mut Project) -> impl Iterator<Item = &mut SymbolInst> {
-    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).flat_map(|p| match &mut p.item {
-        Item::Symbol(s) => std::slice::from_mut(&mut **s),
-        Item::Page(pg) => &mut pg.symbols[..],
-        _ => &mut [],
+    fn on_page(pg: &mut Page) -> impl Iterator<Item = &mut SymbolInst> {
+        pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut()))
+    }
+    let held = &mut prj.model_options;
+    let off = held.switched_off_pages.iter_mut().chain(&mut held.lost).flat_map(|p| {
+        let (page, item) = match &mut p.item {
+            Item::Page(pg) => (Some(on_page(pg)), None),
+            item => (None, Some(item.symbols_mut())),
+        };
+        page.into_iter().flatten().chain(item.into_iter().flatten())
     });
-    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).chain(parked)
+    prj.pages.iter_mut().flat_map(on_page).chain(off)
 }
 
-/// The symbols with the hidden ids `ids`, on the pages or parked, in one pass.
+/// The symbols with the hidden ids `ids`, on the pages or switched off, in one pass.
 fn by_id<'a>(prj: &'a Project, ids: &HashSet<u64>) -> HashMap<u64, &'a SymbolInst> {
     let mut out = HashMap::new();
     if !ids.is_empty() {
@@ -181,7 +178,7 @@ fn by_id<'a>(prj: &'a Project, ids: &HashSet<u64>) -> HashMap<u64, &'a SymbolIns
     out
 }
 
-/// The functions the further placements of `prj` name, on the pages or parked.
+/// The functions the further placements of `prj` name, on the pages or switched off.
 fn functions(prj: &Project) -> HashMap<u64, &SymbolInst> {
     by_id(prj, &every(prj).map(|s| s.function).filter(|f| *f != 0).collect())
 }
@@ -195,7 +192,7 @@ fn is_own(key: &str) -> bool {
 
 /// Whether the symbol holds function data itself, which a further placement never does.
 fn holds_data(s: &SymbolInst) -> bool {
-    s.auxiliary || !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.keys().any(|k| !is_own(k))
+    s.auxiliary || !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.iter().any(|(k, _)| !is_own(&k))
 }
 
 /// Gives `to` the function data of `from`; the values of the placement `to` stay.
@@ -206,8 +203,12 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.plc_bindings = from.plc_bindings.clone();
     to.level = from.level;
     to.auxiliary = from.auxiliary;
+    // The connection points are those of the function (roadmap 2.43).
+    to.point_ids = from.point_ids.clone();
+    to.point_max = from.point_max;
+    to.point_values = from.point_values.clone();
     to.values.retain(|k, _| is_own(k));
-    to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
+    to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.into_owned(), v.to_string())));
 }
 
 /// Copies the property rows of `from` in `source` to the object `to`, which has none.
@@ -227,6 +228,18 @@ pub fn can_be_placement(prj: &Project, page: usize, sym: &str) -> bool {
     prj.symbol(sym).is_some_and(|d| d.category != Category::Process) && matches!(representation::symbol_type(prj, page, sym).key, "single_line" | "overview")
 }
 
+pub use crate::representation::can_be_pair;
+
+/// The connection point designations of `s` on page `page` that a wire of the page ends at.
+pub fn wired_points(prj: &Project, page: usize, s: &SymbolInst) -> Vec<String> {
+    let Some(def) = prj.symbol(&s.sym) else { return Vec::new() };
+    let ends: HashSet<(i64, i64)> = prj.pages[page].wires.iter().flat_map(|w| [w.a.key(), w.b.key()]).collect();
+    (0..def.pins.len())
+        .filter(|i| ends.contains(&def.pin_world(*i, s.pos, s.rot, s.mirror).key()))
+        .map(|i| s.pins.get(i).filter(|p| !p.is_empty()).cloned().unwrap_or_else(|| def.pins[i].label.to_string()))
+        .collect()
+}
+
 /// The refusal of a symbol that cannot be a further placement ([`can_be_placement`]).
 pub fn no_placement(tag: &str) -> String {
     tr_fmt!("{}: only a single-line or overview symbol can be a further placement", tag)
@@ -234,7 +247,7 @@ pub fn no_placement(tag: &str) -> String {
 
 /// Whether the type `s` is drawn in on page `page` may hold the main function of a device.
 pub fn may_be_main(prj: &Project, page: usize, s: &SymbolInst) -> bool {
-    representation::symbol_type(prj, page, &s.sym).main_allowed
+    representation::placed_type(prj, page, s).main_allowed
 }
 
 /// Whether `s` is drawn with the symbol of a main function, be it the main one of its device or not.
@@ -244,9 +257,10 @@ pub fn draws_main(prj: &Project, s: &SymbolInst) -> bool {
 
 /// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
 /// a main function on analysed pages, without one the auxiliary ones among them, then the functions drawn in
-/// single-line and the like.
+/// single-line and the like, those also on a page that is not analysed ([`Project::device_scope`]).
 pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
-    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let on = |counts: fn(&Project, &Page) -> bool| prj.pages.iter().enumerate().filter(move |(_, p)| counts(prj, p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let mine = || on(|prj, p| prj.analysed(p));
     let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
     let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
     if !mains.is_empty() {
@@ -256,7 +270,7 @@ pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
     if !auxiliary.is_empty() {
         return auxiliary;
     }
-    mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
+    on(|prj, p| prj.device_scope(p) != DeviceScope::Nothing).filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
 }
 
 /// The function a panel item shows: an item of a whole device is the panel placement of its main function. None for a
@@ -267,7 +281,7 @@ pub fn item_function(prj: &Project, item: &PanelItem) -> Option<u64> {
 }
 
 /// The placement that takes the function `function` of the device `tag` over when its symbol goes: one of a type
-/// that may be the main function before the others, then page order, then the parked ones.
+/// that may be the main function before the others, then page order, then the switched-off ones.
 pub fn heir(prj: &Project, function: u64, tag: &str) -> Option<u64> {
     let main = |s: &SymbolInst| prj.placed_symbol(s.id).is_some_and(|(page, s)| may_be_main(prj, page, s));
     every(prj).filter(|s| s.function == function && s.tag == tag).min_by_key(|s| !main(s)).map(|s| s.id)
@@ -288,11 +302,9 @@ pub fn exchange(prj: &mut Project, from: u64, to: u64) {
 /// Makes the symbol `placement` a further placement of `function`, or with 0 a function of its
 /// own that keeps what it showed. A text the symbol has goes to a function without one.
 pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), String> {
-    let missing = |id: u64| tr_fmt!("No symbol with id {}", id);
     let (page, s) = prj.placed_symbol(placement).ok_or_else(|| missing(placement))?;
-    let released = |pages: &[usize]| Some(Refusal::of(prj, pages.iter().map(|i| prj.pages[*i].id))).filter(|r| !r.is_empty()).map(|r| r.refuse());
     if function == 0 {
-        if let Some(refusal) = released(&[page]) {
+        if let Some(refusal) = released(prj, &[page]) {
             return Err(refusal);
         }
         let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
@@ -310,9 +322,46 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         }
         return Ok(());
     }
+    linkable(prj, placement, function)?;
+    let text = s.function_text.clone();
+    if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
+        f.function_text = text;
+    }
+    // Its own values would be hidden, and come back when it becomes a function again.
+    prj.property_rows.remove_where(|o| o == placement);
+    if let Some(s) = symbol_mut(prj, placement) {
+        take_data(s, &SymbolInst::default());
+        s.function = function;
+    }
+    Ok(())
+}
+
+/// Whether [`link`] makes the symbol `placement` a further placement of `function` (not 0) without a refusal.
+pub fn can_link(prj: &Project, placement: u64, function: u64) -> bool {
+    function != 0 && linkable(prj, placement, function).is_ok()
+}
+
+fn missing(id: u64) -> String {
+    tr_fmt!("No symbol with id {}", id)
+}
+
+/// The refusal of a change of the pages `pages` where one of them is released.
+fn released(prj: &Project, pages: &[usize]) -> Option<String> {
+    Some(Refusal::of(prj, pages.iter().map(|i| prj.pages[*i].id))).filter(|r| !r.is_empty()).map(|r| r.refuse())
+}
+
+/// Why [`link`] refuses to make `placement` a further placement of `function` (not 0).
+fn linkable(prj: &Project, placement: u64, function: u64) -> Result<(), String> {
+    let (page, s) = prj.placed_symbol(placement).ok_or_else(|| missing(placement))?;
     let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
-    if !can_be_placement(prj, page, &s.sym) {
+    let pair = can_be_pair(prj, page, s, target_page, f);
+    if !pair && !can_be_placement(prj, page, &s.sym) {
         return Err(no_placement(&s.tag));
+    }
+    // Not wired: the wires would end at nothing (EPLAN draws a pair cross-reference without connections).
+    let wired = if pair { wired_points(prj, page, s) } else { Vec::new() };
+    if !wired.is_empty() {
+        return Err(tr_fmt!("{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference", s.tag, wired.join(", ")));
     }
     // A function can be left in single-line alone, where its multi-line symbol was removed.
     let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).is_some_and(|d| d.func.has_tag() && (f.func(&d) != Func::Overview || main_candidates(prj, &f.tag).contains(&f.id)));
@@ -331,20 +380,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     }
     // The function's page changes only when it takes the text.
     let takes_text = f.function_text.is_empty() && !s.function_text.is_empty();
-    if let Some(refusal) = released(&[page, if takes_text { target_page } else { page }]) {
-        return Err(refusal);
-    }
-    let text = s.function_text.clone();
-    if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
-        f.function_text = text;
-    }
-    // Its own values would be hidden, and come back when it becomes a function again.
-    prj.property_rows.remove_where(|o| o == placement);
-    if let Some(s) = symbol_mut(prj, placement) {
-        take_data(s, &SymbolInst::default());
-        s.function = function;
-    }
-    Ok(())
+    released(prj, &[page, if takes_text { target_page } else { page }]).map_or(Ok(()), Err)
 }
 
 // --------------------------------------------- placements follow their function
@@ -383,7 +419,7 @@ fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
     if tags.is_empty() {
         return BTreeSet::new();
     }
-    // A main function parked in an inactive option comes back.
+    // A main function switched off by an inactive option comes back.
     let is_main = |prj: &Project, s: &SymbolInst| !s.auxiliary && draws_main(prj, s);
     for s in every(prj).filter(|s| is_main(prj, s)) {
         tags.remove(s.tag.as_str());
@@ -404,8 +440,8 @@ fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
 
 /// What the further placements have to follow between `before` and `prj`: the new device tag of
 /// their function, and a function that was deleted, which lives on in one of its placements
-/// ([`heir`]). Functions and placements parked in an inactive option take part: a parked function
-/// is not gone, and a parked placement takes over where none is on a page. A device left with auxiliary
+/// ([`heir`]). Functions and placements switched off by an inactive option take part: a switched-off function
+/// is not gone, and a switched-off placement takes over where none is on a page. A device left with auxiliary
 /// functions alone gets the first of them as its main function.
 pub fn changes(prj: &Project, before: &Project) -> Follow {
     let mut out = Follow { mains: promoted(prj, before), ..Follow::default() };
@@ -500,11 +536,15 @@ pub fn refused(before: &Project, after: &Project) -> Option<String> {
 
 // ------------------------------------------------------------- copies
 
-/// Points the placements of `page` to the new ids of their functions, and the pre-planned definition
-/// points to those of the symbols they connect; a link without one stays.
+/// Points the placements of `page` to the new ids of their functions, its terminals on upper levels
+/// to those of their blocks, and the pre-planned definition points to those of the symbols they
+/// connect; a link without one stays.
 pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.is_placement()) {
         s.function = new(s.function).unwrap_or(s.function);
+    }
+    for s in page.symbols.iter_mut().filter(|s| s.block != 0) {
+        s.block = new(s.block).unwrap_or(s.block);
     }
     for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
         for end in [&mut c.from, &mut c.to].into_iter().flatten() {
@@ -513,12 +553,21 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     }
 }
 
-/// After symbols got new hidden ids (`new`: the new id of each old one): their placements name the new
-/// ids, unless another symbol has the old one now, and take the device tags of their functions.
+/// After symbols got new hidden ids (`new`: the new id of each old one): their placements, the
+/// terminals on their blocks and the jumpers of their strips name the new ids, unless another
+/// symbol has the old one now, and the placements take the device tags of their functions.
 pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
     let taken: HashSet<u64> = every(prj).map(|s| s.id).filter(|id| new.contains_key(id)).collect();
     for s in every_mut(prj).filter(|s| s.is_placement() && !taken.contains(&s.function)) {
         s.function = new.get(&s.function).copied().unwrap_or(s.function);
+    }
+    for s in every_mut(prj).filter(|s| s.block != 0 && !taken.contains(&s.block)) {
+        s.block = new.get(&s.block).copied().unwrap_or(s.block);
+    }
+    // A link the paste of a macro made again beside the one that now names the new id is there once.
+    for data in prj.strips.values_mut().filter(|d| !d.links.is_empty()) {
+        data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
+        crate::model::jumper_links::dedup(&mut data.links);
     }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in every_mut(prj).filter(|s| s.is_placement()) {
@@ -538,7 +587,7 @@ pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: f
         if let Some(f) = from.function_place(source.unwrap_or(s)).map(|(_, f)| f.clone()) {
             take_data(s, &f);
             for (key, text) in row_texts(from, f.id) {
-                s.values.entry(key).or_insert(text);
+                s.values.insert_missing(key, text);
             }
         }
         s.function = 0;
@@ -657,7 +706,7 @@ pub fn repair(prj: &mut Project) -> (usize, Vec<String>) {
             f.plc_bindings = own.plc_bindings;
         }
         f.level = f.level.or(own.level);
-        for (key, text) in own.values.into_iter().filter(|(k, _)| !is_own(k)) {
+        for (key, text) in own.values.to_map().into_iter().filter(|(k, _)| !is_own(k)) {
             match f.values.get(&key) {
                 None => {
                     f.values.insert(key, text);

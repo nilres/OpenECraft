@@ -1,5 +1,6 @@
 # English<TAB>Suomi – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(vain MCP-palvelin)
+A dry run writes no project	Koeajo ei kirjoita projektia
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Yhdistäminen, rebase tai cherry-pick on kesken: keskeytä se ensin (git merge --abort, git rebase --abort tai git cherry-pick --abort) ja suorita sitten resolve_client_clash
 A name in use: refuse (default, nothing is imported) or rename (the next free name, Name (2))	Käytössä oleva nimi: refuse (oletus, mitään ei tuoda) tai rename (seuraava vapaa nimi, Nimi (2))
 A name is given to the copy of one project only	Nimi annetaan vain yhden projektin kopiolle
@@ -9,20 +10,22 @@ A template needs a name	Mallilla on oltava nimi
 Access token for changes	Käyttöoikeustokeni muutoksia varten
 Access token of a Vault session or an Autodesk account instead of user and password	Vault-istunnon tai Autodesk-tilin käyttöoikeustokeni käyttäjän ja salasanan sijaan
 Address of the Vault server, e.g. https://vault.example.com	Vault-palvelimen osoite, esim. https://vault.example.com
+Adds the company's form library of the parts server (title blocks, report schemes, plot frames) or its grid operator profiles to the project	Lisää projektiin yrityksen lomakekirjaston osapalvelimelta (nimiöt, raporttimallit, piirustuskehykset) tai sen verkkoyhtiöprofiilit
 Adds the definitions and schemes of a property library file to the project	Lisää ominaisuuskirjastotiedoston määrittelyt ja skeemat projektiin
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Lisää toisen työtilatiedoston työtilat työtilatiedostoon (luodaan, jos puuttuu)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Hyväksy, että vanhemman tiedostomuodon projekti korvataan nykyisessä muodossa; alkuperäinen säilyy sen vieressä
-Agree to write over a project of an older file format at path; the original is kept beside it	Hyväksy, että sijainnin path vanhemman tiedostomuodon projekti korvataan; alkuperäinen säilyy sen vieressä
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Hyväksy, että vanhemman tiedostomuodon projekti korvataan nykyisessä muodossa; alkuperäinen säilyy sen vieressä; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Hyväksy, että sijainnin path vanhemman tiedostomuodon projekti korvataan; alkuperäinen säilyy sen vieressä; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 All project files of a folder	Kansion kaikki projektitiedostot
 Also list the code of every object class	Luettele myös jokaisen objektiluokan tunnus
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Palauta myös fasetit: ryhmien, valmistajien, luetteloiden, elinkaaren ja teknisten tietojen arvot lukumäärineen
 Also save the project in this local file	Tallenna projekti myös tähän paikalliseen tiedostoon
 Also take over values changed on both sides since the last export	Ota käyttöön myös arvot, joita on muutettu molemmilla puolilla edellisen viennin jälkeen
 Also verify each project (slower)	Validoi myös jokainen projekti (hitaampi)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Ottaa käyttöön table_get-komennolla viedyn (ja taulukkolaskennassa muutetun) CSV:n: muutetut solut asetetaan
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Ottaa käyttöön table_get-komennolla viedyn (ja taulukkolaskennassa muutetun) CSV- tai Excel-tiedoston (.xlsx): muutetut solut asetetaan
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Käyttää rakennemallia: sivujen aspektit, sen tunnukset ja sen sivuaspektien koodit (dokumenttilajit)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Hyväksyy osapalvelimelle rekisteröityneen käyttäjän, jotta hän voi kirjautua (vain järjestelmänvalvojat)
 Archive file (.oecz)	Arkistotiedosto (.oecz)
+Attribute mapping for symbols, e.g. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (default: TAG/NAME to the tag, DESC to the function text, …)	Symbolien attribuuttikuvaus, esim. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (oletus: TAG/NAME laitetunnukseksi, DESC toimintotekstiksi, …)
 Author of comments without one (default: the setting project.identity, else the user name)	Kommenttien kirjoittaja, jos sitä ei ole (oletus: asetus project.identity, muuten käyttäjänimi)
 AutomationML file	AutomationML-tiedosto
 Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Ennen projektikansion tai jaetun projektin yhdistämistä gitissä, git fetchin jälkeen tai asiakastiedostoon pysähtyneen ja keskeytetyn pullin jälkeen: jos toinen puoli otti myös tämän työkopion asiakasnumeron (kaksi kopiota otti sen ennen kuin kumpikaan lähetti), kopio ottaa uuden numeron ja numeroi uudelleen lähettämättömät objektinsa (joita yhdistämiskannassa annetun revision kanssa ei ole: vain toiseen haaraan lähetetyt objektit numeroidaan myös uudelleen) kaikkine viittauksineen; tee commit muuttuneista tiedostoista ja yhdistä sitten (git pull --no-rebase: rebase toistaa uudelleennumerointia edeltävät commitit)
@@ -35,11 +38,13 @@ CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- tai ED
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- tai ZIP-tiedosto
 Cannot run git: {}	gitiä ei voi suorittaa: {}
 Catalog data; without id it is derived from the name	Luettelon tiedot; ilman ID:tä se muodostetaan nimestä
+Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)	Lisäyskeskuksen luokka, esim. coils, contacts, loads tai fluid (oletus: symbolin oma)
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Muuttaa projektin ominaisuuksia monessa projektitiedostossa kerralla (kentät name, description, company, creator, date, revision tai projektiominaisuudet)
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
 Check-in comment	Sisäänkirjauksen kommentti
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Tarkistaa projektikansion tai jaetun projektin tiedostot ja nimeää jokaisen ongelman tiedostoineen ja riveineen: tiedostot, jotka eivät ole kelvollista JSONia tai sisältävät gitin yhdistämisristiriidan molemmat puolet, virheelliset tai kahdesti käytetyt tunnukset, useammin kuin kerran kirjoitetut avaimet, viittaukset objekteihin, joita tiedostoissa ei ole, asiakasnumeron tunnukset ilman sen tiedostoa kansiossa data/clients/ sekä tietueet muussa tiedostossa kuin niiden avaimen tai tunnuksen osoittamassa. Epäonnistuu, jos niitä on, ja antaa ne JSONina viimeisellä rivillä
+Checks parts with the quality gate of the parts server: a parts folder (part files below parts/) or a catalog file in the form of the bundled catalogs. Errors are files that are no part or are named or written otherwise than a project writes them, parts the parts server would refuse and part numbers given twice or in another case; warnings are values that do not fit together (a current far above power over voltage). Fails if there are errors, with the findings as JSON on the last line	Tarkistaa osat osapalvelimen laatutarkistuksella: osakansio (osatiedostot kansion parts/ alla) tai luettelotiedosto mukana tulevien luetteloiden muodossa. Virheitä ovat tiedostot, jotka eivät ole osia tai jotka on nimetty tai kirjoitettu eri tavalla kuin projekti ne kirjoittaa, osat, jotka osapalvelin hylkäisi, sekä kahteen kertaan tai eri kirjainkoolla annetut osanumerot; varoituksia ovat arvot, jotka eivät sovi yhteen (virta selvästi yli tehon jaettuna jännitteellä). Epäonnistuu virheiden esiintyessä ja tulostaa havainnot JSON-muodossa viimeiselle riville
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	Tarkistaa projektikansion tai jaetun projektin tiedostot ja nimeää jokaisen ongelman tiedostoineen ja riveineen: tiedostot, jotka eivät ole kelvollista JSONia tai sisältävät gitin yhdistämisristiriidan molemmat puolet, virheelliset tai kahdesti käytetyt tunnukset, useammin kuin kerran kirjoitetut avaimet, viittaukset objekteihin, joita tiedostoissa ei ole, asiakasnumeron tunnukset ilman sen tiedostoa kansiossa data/clients/ sekä tietueet muussa tiedostossa kuin niiden avaimen tai tunnuksen osoittamassa. Epäonnistuu, jos niitä on, ja antaa ne JSONina viimeisellä rivillä Nimeää myös arvot, joita niiden tiedostolajin skeema ei salli (skill/schemas/).
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Asiakasnumeron {} otti kaksi työkopiota, tietokoneilla {} ja {}: keskeytä yhdistäminen, suorita resolve_client_clash jommankumman haaran kopiossa ja tee commit, yhdistä sitten uudelleen (yhdistäminen, ei rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access on vain OpenECraft-osapalvelimen edessä
 Column mapping {field code: column name} (added to the profile's)	Sarakemääritys {kenttäkoodi: sarakkeen nimi} (lisätään profiilin määritykseen)
@@ -48,18 +53,17 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Konnektorivienti sen sijaan: erp, pdm, plm, ecad, mcad, procurement, wiring_machine tai exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Muodostaa yhteyden Autodesk Vaultiin (Vault Data API, Vault Professional 2025.2 tai uudempi): kirjautuu Vault-tilillä tai käyttää käyttöoikeustokenia ja näyttää yhteyden
 Convert the archive with convert_project first	Muunna arkisto ensin komennolla convert_project
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Muuntaa projektin nykyiseen tiedostomuotoon tai toiseen tallennustapaan: projektitiedosto, jaettu projekti (kansio versionhallintaa varten) tai arkisto
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Muuntaa projektin nykyiseen tiedostomuotoon tai toiseen tallennustapaan: projektitiedosto, jaettu projekti (kansio versionhallintaa varten) tai arkisto; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 Copies a workspace of a workspace file under a new name	Kopioi työtilatiedoston työtilan uudella nimellä
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopioi toisen projektitiedoston sivuja tähän projektiin uusin tunnistein ja piirtää ne tämän projektin standardin mukaan: samannimiset symbolit, osat, piirtokehykset, nimiöt, raporttimallit ja tasot jäävät tämän projektin omiksi; vain puuttuvat kopioidaan. Rakenteen mukaan valitut kaappiasennuksen ja rakennusten sivut ohitetaan
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopioi projektit kansioon, koko projektin tai sen osan (scope); ilman files-parametria kopioidaan avoin projekti
 Creates a new project (optionally the demo project) and saves it if a path is given	Luo uuden projektin (valinnaisesti esittelyprojektin) ja tallentaa sen, jos polku on annettu
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Luo tai muuttaa luettelon osapalvelimella (ID, nimi, valmistaja, versio, kuvaus)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Luo tai muuttaa raporttilohkon (yhdessä luodut raporttisivut, esim. yksi riviliitinkaavio rimaa kohden)
 Creates or changes a user of the parts server (administrators only)	Luo tai muuttaa osapalvelimen käyttäjän (vain järjestelmänvalvojat)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Luo tai korvaa osan osapalvelimella (sama JSON kuin parts_get; puuttuvat kentät ovat tyhjiä)
-Creates or replaces a report scheme	Luo tai korvaa raporttimallin
 DWG file	DWG-tiedosto
 DXF file	DXF-tiedosto
+DXF or DWG file	DXF- tai DWG-tiedosto
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro tai Other (oletus: tiedostonimen mukaan)
 Date for the exchange log	Päivämäärä siirtolokia varten
 Date of the project	Projektin päivämäärä
@@ -76,9 +80,11 @@ Dictionary file instead of the system dictionary's (OPENECRAFT_DICTIONARY or dic
 Discard unsaved changes of the open project	Hylkää avoimen projektin tallentamattomat muutokset
 Downloads a file of a part from the parts server	Lataa osan tiedoston osapalvelimelta
 Downloads a file version from the vault	Lataa tiedostoversion Vaultista
+EPLAN archive, macro, article XML, vendor folder or project export (PXF)	EPLAN-arkisto, makro, osa-XML, valmistajakansio tai projektivienti (PXF)
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Upottaa tiedoston (PDF, Office-dokumentti, kuva …) dokumenttisivuksi; PDF-vienti liittää sen sivuun
 Ends the running simulation	Lopettaa käynnissä olevan simulaation
 Error: {}	Virhe: {}
+Expected an EPLAN archive, window macro or article XML	Odotettiin EPLAN-arkistoa, ikkunamakroa tai osa-XML-tiedostoa
 Export name as shown by list_exports, e.g. pdf or step	Viennin nimi sellaisena kuin list_exports sen näyttää, esim. pdf tai step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Vie kaikki osapalvelimen osat CSV- tai EPLAN-osa-XML-muodossa
 Exports the project for another system with a connector, or as the neutral exchange file (connector exchange); later imports of that connector detect conflicts against this export	Vie projektin toiseen järjestelmään konnektorilla tai neutraalina siirtotiedostona (konnektori exchange); saman konnektorin myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
@@ -90,6 +96,7 @@ File of a project folder or split project	Projektikansion tai jaetun projektin t
 File of the common ancestor (%O of git)	Yhteisen edeltäjän tiedosto (gitin %O)
 File of the other program, e.g. a project of Elektroplanung (.epr)	Toisen ohjelman tiedosto, esim. Elektroplanung-projekti (.epr)
 File of the other side (%B of git)	Toisen puolen tiedosto (gitin %B)
+File of the other system, e.g. a device list (.csv)	Toisen järjestelmän tiedosto, esim. laiteluettelo (.csv)
 File of this side, replaced by the result (%A of git)	Tämän puolen tiedosto, korvataan tuloksella (gitin %A)
 File to embed	Upotettava tiedosto
 File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)	Tiedosto, johon projekti tallennetaan (.oec; .oecproj: projektikansio; .oecp: jaettu projekti tiedoston kansiossa)
@@ -100,25 +107,28 @@ Files that do not read as their type ({}): {}	Tiedostot, joita ei voi lukea tyyp
 Finds projects in the project database or a folder: terms separated by ';', each key=value, key~text or plain text	Etsii projekteja projektitietokannasta tai kansiosta: ehdot erotetaan merkillä ';', kukin muodossa avain=arvo, avain~teksti tai pelkkä teksti
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Etsii projektin osien Vault-nimikkeet (nimikenumeron tai ominaisuuden Part Number perusteella) ja luettelee nimikkeen ID:n, revision ja elinkaaren tilan muutokset; valinnalla apply ne otetaan käyttöön
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Etsii laitteen tiedostot ja rivit: täydellinen tunnus kuten =PLANT+CAB1-K1 tai tunnus ilman rakennetta kuten -K1 jokaiselle sen nimiselle laitteelle
+Folder for the log of each project (<project file>.log)	Kansio kunkin projektin lokille (<projektitiedosto>.log)
 Folder id (default root)	Kansion ID (oletus root)
+Folder in the git work tree (default: the folder of the open project, on the command line the current folder)	Kansio git-työhakemistossa (oletus: avoimen projektin kansio, komentorivillä nykyinen kansio)
+Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it	EPLAN-symbolikirjastovientien (.esl) kansio: siitä haetaan sellaisten symbolien määrittelyt, jotka makrot vain nimeävät
 Folder the copies go into	Kansio, johon kopiot tulevat
+Folder to write the schemas into	Kansio, johon skeemat kirjoitetaan
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Luotujen sivujen toiminto (=)
+Function kind for parts and function templates, e.g. Coil, No or Motor3 (default: that of the symbol or of the built-in symbol it copies)	Toimintolaji komponenteille ja toimintomalleille, esim. Coil, No tai Motor3 (oletus: symbolin tai sen kopioiman sisäänrakennetun symbolin laji)
 Further parameters of the export as name=value, separated by commas	Viennin muut parametrit muodossa nimi=arvo pilkuilla erotettuina
 GSDML or ESI file	GSDML- tai ESI-tiedosto
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Luo piirikaaviosivun jokaiselle suunnitellulle laitteelle, jolla on sivumakro ja joka ei vielä ole piirikaaviossa
-Generates the pages of the report blocks again (replacing the pages they generated before)	Luo raporttilohkojen sivut uudelleen (korvaa niiden aiemmin luomat sivut)
 Git revision of the other side (default: the upstream branch of the current one)	Toisen puolen git-revisio (oletus: nykyisen haaran upstream-haara)
 Give a device tag	Anna laitetunnus
+Give either path or project	Anna joko path tai project
 Give either template or path	Anna joko template tai path
 Give the folder the copies go into	Anna kansio, johon kopiot tulevat
 Give the project (path) or its files (files)	Anna projekti (path) tai sen tiedostot (files)
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Antaa projektin osalle valmistajansa valonjaon EULUMDAT-tiedostosta (.ldt) tai IES-tiedostosta (.ies); valaistuslaskenta käyttää sitä jokaiselle tämän osan valaisimelle
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
+Gives the open project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own; the project stays as it is	Antaa avoimelle projektikansiolle uuden projekti-ID:n, esim. käsin kopioidulle kansiolle, josta halutaan oma erillinen projektinsa; projekti pysyy muuttumattomana
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Antaa tontille säätiedoston (EPW) säävuoden tilojen päivänvaloa varten vuoden aikana (calculate_daylight_year); antaa tontin päivänvalon kuten set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Antaa työtilatiedoston työtilan tämän tietokoneen editorille, joka avaa sen seuraavalla käynnistyksellä ja säilyttää sen tallennettuna työtilana
 History entries kept per part (default: the setting of the server)	Osaa kohden säilytettävät historiamerkinnät (oletus: palvelimen asetus)
 Id of a file (file_id of vault_browse) that gets a new version	Sen tiedoston ID (vault_browse-komennon file_id), joka saa uuden version
@@ -126,21 +136,31 @@ Id of the file version (version_id of vault_browse)	Tiedostoversion ID (vault_br
 Id of the knowledge vault (taken from the session if not given)	Vaultin ID (otetaan istunnosta, jos ei annettu)
 Id of the plugin to disable	Poistettavan laajennuksen ID
 Id of the plugin to enable	Otettavan laajennuksen ID
+Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)	Projektin tai muuten sen pääkirjaston tuontimääritys, joka kertoo, missä sarakkeissa ovat laitetunnus, ID ja kentät (list_import_schemes)
+Imports EPLAN symbols from a file, a selected article in a folder or all window macros of a folder; from an EPLAN project export (PXF) it reads the symbol definitions into the symbol library like the command import_eplan_symbol_definitions, so that window macros get their connection points	Tuo EPLAN-symboleja tiedostosta, valitusta osasta kansiossa tai kansion kaikista ikkunamakroista; EPLAN-projektiviennistä (PXF) se lukee symbolimäärittelyt symbolikirjastoon komennon import_eplan_symbol_definitions tavoin, jotta ikkunamakrot saavat liitäntäpisteensä
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DWG-piirustuksen (AutoCAD R12 … 2018) grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DXF-piirustuksen grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
+Imports a file of another system into the open project, e.g. a device list: matches its records to the objects by their foreign key, else by device tag, and lists what would be added and changed; with dry_run false it makes the change as one undo step and records the foreign keys of the new devices	Tuo toisen järjestelmän tiedoston avoimeen projektiin, esim. laiteluettelon: yhdistää sen tietueet objekteihin vierasavaimen perusteella, muuten laitetunnuksen mukaan, ja luettelee lisättävät ja muuttuvat kohteet; arvolla dry_run false muutos tehdään yhtenä kumottavana vaiheena ja uusien laitteiden vierasavaimet tallennetaan
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	Tuo osatiedoston osapalvelimeen; EDZ-tiedoston kuvat ja makrot tallennetaan osiensa yhteyteen
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	Tuo laitekuvauksia GSDML- (PROFINET) tai ESI-tiedostosta (EtherCAT) projektiin
 Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	Ei tuo mitään: kertoo, mitä ennen tuontia on hyvä tietää (esim. kuinka moni lehti ei mahdu sivulleen) ja mitä parametreja tuojalla on
+Imports only the rows of these keys (device tags, part numbers, pages), separated by commas (default: all but deletions; a device is deleted only when its tag is named here)	Tuo vain näiden pilkuilla erotettujen avainten (laitetunnukset, osanumerot, sivut) rivit (oletus: kaikki paitsi poistot; laite poistetaan vain, jos sen tunnus on mainittu tässä)
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	Tuo esisuunnittelun segmentit ja suunnitellut laitteet CSV- tai Excel-tiedostosta (sarakkeet Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Lisää makron makrokirjastotiedostosta: ikkunamakron sivulle makrolaatikkona, sivumakron uutena sivuna sen jälkeen
 Inserts an edited subproject: its pages replace the pages taken out	Liittää muokatun aliprojektin takaisin: sen sivut korvaavat irrotetut sivut
-Invalid form: {}	Virheellinen lomake: {}
 Keep the file checked out after the check-in	Pidä tiedosto uloskirjattuna sisäänkirjauksen jälkeen
+Keeps the ID instead: opening the folder copied by hand no longer says it is a copy	Säilyttää sen sijaan ID:n: käsin kopioidun kansion avaaminen ei enää ilmoita sen olevan kopio
+Key of the shipped symbol (default: the key without user:, in lowercase)	Toimitetun symbolin avain (oletus: avain ilman etuliitettä user:, pienin kirjaimin)
+Key of the symbol in the project	Symbolin avain projektissa
+KiCad board file (.kicad_pcb) of the netlist: its outline gives the size of the part	Netlistaan kuuluva KiCad-piirilevytiedosto (.kicad_pcb): sen ääriviiva määrittää osan koon
+KiCad netlist (.net) or symbol library (.kicad_sym)	KiCad-netlista (.net) tai symbolikirjasto (.kicad_sym)
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
 LDT or IES file	LDT- tai IES-tiedosto
 Language of the export (a project language)	Viennin kieli (projektin kieli)
 Library file	Kirjastotiedosto
+Library folder of the shipped symbols; the file goes to <folder>/<standard>/symbol/	Toimitettujen symbolien kirjastokansio; tiedosto tallentuu polkuun <folder>/<standard>/symbol/
+Library the symbols are listed under (default: as the library is named in KiCad)	Kirjasto, jonka alle symbolit merkitään (oletus: kirjaston nimi KiCadissa)
 Lifecycle: Active, PhaseOut or Discontinued	Elinkaari: Active, PhaseOut tai Discontinued
 Lists the built-in structure templates	Luettelee sisäiset rakennemallit
 Lists the catalogs of the parts server with their number of parts	Luettelee osapalvelimen luettelot ja niiden osien määrän
@@ -156,34 +176,42 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Ladatut laajennukset (sisäiset ja valitsimen --plugins / muuttujan OPENECRAFT_PLUGINS laajennuskansioista) komentoineen, tarkistuksineen, raportteineen ja vienteineen; ottaa yhden käyttöön tai poistaa sen käytöstä tämän istunnon ajaksi
 Local file to put into the vault	Vaultiin tallennettava paikallinen tiedosto
 Local groups of the user, separated by commas	Käyttäjän paikalliset ryhmät pilkuilla erotettuina
-Location (+) of the generated pages	Luotujen sivujen sijainti (+)
 Macro library file (JSON, exported by the editor)	Makrokirjastotiedosto (JSON, editorin viemä)
 Macro library file (JSON; created if missing)	Makrokirjastotiedosto (JSON; luodaan, jos puuttuu)
 Macro {} is a page macro	Makro {} on sivumakro
 Macro {} is a window macro	Makro {} on ikkunamakro
+Makes a title block of the project from a DXF or DWG file (as title_block_from_dxf, which takes the content of a DXF file)	Luo projektille nimiön DXF- tai DWG-tiedostosta (kuten title_block_from_dxf, joka ottaa DXF-tiedoston sisällön)
+Manifest of the project folder (.oecproj; default: the open project)	Projektikansion manifesti (.oecproj; oletus: avoin projekti)
 Manufacturer (wildcards); default * (everything)	Valmistaja (yleismerkit); oletus * (kaikki)
 Manufacturer whose parts a manufacturer user maintains	Valmistaja, jonka osia valmistajakäyttäjä ylläpitää
 Maximum number of hits (default 50)	Osumien enimmäismäärä (oletus 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Yhdistää jaetun projektin tiedoston kaksi versiota tietue kerrallaan (gitin yhdistämisajuri): tulos korvaa tämän puolen tiedoston; missä puolet eroavat, sen arvot säilyvät ja komento epäonnistuu
 Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
+Name of the check scheme (default: the one the project uses)	Tarkistusskeeman nimi (oletus: projektin käyttämä skeema)
 Name of the copy and its file (one project only), without the characters file systems refuse	Kopion ja sen tiedoston nimi (vain yksi projekti) ilman merkkejä, joita tiedostojärjestelmät eivät hyväksy
+Name of the import: device_list, or a connector such as erp, pdm, plm, ecad or mcad (default: chosen by the extension, needed when several connectors share it)	Tuonnin nimi: device_list tai liitin, esim. erp, pdm, plm, ecad tai mcad (oletus: valitaan tiedostopäätteen mukaan, pakollinen, kun useampi liitin käyttää samaa päätettä)
 Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the pane	Ruudun nimi
+Name of the project on the project server	Projektin nimi projektipalvelimella
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Valittavan järjestelmän nimi; none = symbolien kirjaimet, tarkistamatta
 Name of the template (default: its template name, otherwise the project name)	Mallin nimi (oletus: sen mallinimi, muuten projektin nimi)
 Name of the workspace	Työtilan nimi
+Name the folder: no project folder is open	Anna kansion nimi: projektikansiota ei ole avoinna
+Name the project folder with path or open it first	Anna projektikansio parametrilla path tai avaa se ensin
 Names of the workspaces, separated by commas (default: all)	Työtilojen nimet pilkuilla erotettuina (oletus: kaikki)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Uudet tilit odottavat järjestelmänvalvojan hyväksyntää (true) tai kirjautuvat heti (false)
 New file name (save as)	Uusi tiedostonimi (tallenna nimellä)
-New pages for every value of the group column (default true)	Uudet sivut jokaiselle ryhmittelysarakkeen arvolle (oletus true)
-New part number	Uusi osanumero
-New report block {} needs a kind	Uusi raporttilohko {} tarvitsee raportin (kind)
 No grant of {} found	Kohteelle {} ei löytynyt myöntöä
+No import named {} (imports: {})	Ei tuontia nimeltä {} (tuonnit: {})
+No import reads {} (imports: {})	Mikään tuonti ei lue kohdetta {} (tuonnit: {})
 No importer named {} (importers: {})	Ei tuojaa nimeltä {} (tuojat: {})
 No importer reads {} (importers: {})	Mikään tuoja ei lue kohdetta {} (tuojat: {})
+No parts server chosen: changes are only sent to a server named with --server, OPENECRAFT_SERVER or parts_connect --url (nothing was sent to {})	Osapalvelinta ei ole valittu: muutoksia lähetetään vain palvelimelle, joka on määritetty valitsimella --server, muuttujalla OPENECRAFT_SERVER tai komennolla parts_connect --url (kohteeseen {} ei lähetetty mitään)
+No parts server chosen: sign-in data are only sent to a server named with --server, OPENECRAFT_SERVER or parts_connect --url (nothing was sent to {})	Osapalvelinta ei ole valittu: kirjautumistietoja lähetetään vain palvelimelle, joka on määritetty valitsimella --server, muuttujalla OPENECRAFT_SERVER tai komennolla parts_connect --url (kohteeseen {} ei lähetetty mitään)
 No profile named {}	Profiilia nimeltä {} ei ole
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Projektipalvelinta ei ole valittu: anna se valitsimella --project-server tai muuttujalla OPENECRAFT_PROJECT_SERVER
 No role {} defined	Roolia {} ei ole määritetty
 No simulation is running: simulation_step starts one	Simulaatio ei ole käynnissä: simulation_step käynnistää sen
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ei mallikansiota: anna --templates <kansio> tai aseta OPENECRAFT_TEMPLATES
@@ -194,10 +222,13 @@ Not connected to a vault: use vault_connect first	Ei yhteyttä Vaultiin: käytä
 Not in the canonical form ({}): {}	Ei kanonisessa muodossa ({}): {}
 Nothing to change: pass set, remove, replace or rename	Ei muutettavaa: anna set, remove, replace tai rename
 Number of hits to skip	Ohitettavien osumien määrä
+Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään
+Only the boxes of this macro (default: of every macro)	Vain tämän makron laatikot (oletus: kaikkien makrojen)
+Only the command line names another program for git to run	Vain komentorivi voi määrittää toisen ohjelman gitin suoritettavaksi
+Only the findings of this check: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash or stray	Vain tämän tarkistuksen havainnot: part, duplicate, number_case, current_power, read, file_name, canonical, beside, clash tai stray
 Only the pages of this report block; default all report pages	Vain tämän raporttilohkon sivut; oletuksena kaikki raporttisivut
 Only the projects that match these search terms	Vain näitä hakuehtoja vastaavat projektit
-Only this block	Vain tämä lohko
 Only this device	Vain tämä laite
 Only this further variant (default: the whole macro)	Vain tämä lisämuunnelma (oletus: koko makro)
 Only those whose file changed since it was read (default: false)	Vain ne, joiden tiedosto on muuttunut lukemisen jälkeen (oletus: false)
@@ -206,6 +237,7 @@ Open it with upgrade and save it, or convert it with convert_project	Avaa se val
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Avaa itse malli muuttaaksesi sitä: paikkamerkit, parametrit ja sivuehdot säilyvät (save_project_template tallentaa sen)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Avaa projektitiedoston tai arkiston (vanhemmassa tiedostomuodossa oleva tallennetaan vain valinnalla upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Avaa projektitiedoston tai arkiston Vaultista; vault_upload ilman kohdetta kirjaa siitä sisään uuden version
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Avaa projektipalvelimen projektin (--project-server, OPENECRAFT_PROJECT_SERVER) palvelimen antamilla oikeuksilla; muutoksia ei lähetetä takaisin, save_project polun kanssa kirjoittaa kopion
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Avaa toisen ohjelman, esim. Elektroplanungin (.epr), projektitiedoston uutena projektina; sillä ei ole tiedostoa ennen kuin save_project saa polun
 Order: Number, Manufacturer, Description, Price or Modified	Järjestys: Number, Manufacturer, Description, Price tai Modified
 Output file	Tulostiedosto
@@ -213,20 +245,27 @@ Output file (JSON)	Tulostetiedosto (JSON)
 Outputs report pages as fixed pages into another project file; pages output from this project before are replaced	Tulostaa raporttisivut kiinteinä sivuina toiseen projektitiedostoon; tästä projektista aiemmin tulostetut sivut korvataan
 PDF file with comments	PDF-tiedosto kommentteineen
 Page after which the copies are inserted (default: at the end)	Sivu, jonka jälkeen kopiot lisätään (oletus: loppuun)
+Page of a PDF file, from 1 (default 1)	PDF-tiedoston sivu, alkaen 1:stä (oletus 1)
 Page of the export	Viennin sivu
 Page {} has no embedded document	Sivulla {} ei ole upotettua dokumenttia
 Pages whose structure starts with this, e.g. =A1+CAB1	Sivut, joiden rakenne alkaa tällä, esim. =A1+CAB1
+Parameters of the import as name=value, separated by commas, e.g. system=erp	Tuonnin parametrit muodossa nimi=arvo pilkuilla erotettuina, esim. system=erp
 Parameters of the importer as name=value, separated by commas, e.g. fit=true	Tuojan parametrit muodossa nimi=arvo pilkuilla erotettuina, esim. fit=true
 Part number to add	Lisättävä osanumero
+Part number to import from a vendor folder	Valmistajakansiosta tuotava osanumero
+Part number to import from a vendor folder (without one: all macros of the folder); for a 3D macro, the project part that gets its model	Valmistajakansiosta tuotava osanumero (ilman sitä: kansion kaikki makrot); 3D-makrolle projektin osa, joka saa sen mallin
 Part number to remove	Poistettava osanumero
 Part {} has no version {}	Osalla {} ei ole versiota {}
+Parts folder or catalog file (JSON)	Osakansio tai luettelotiedosto (JSON)
 Pass either steps or a script	Anna steps tai skripti
 Pass files or a folder	Anna tiedostot tai kansio
 Password (needed for new users; empty keeps the current one)	Salasana (pakollinen uusille käyttäjille; tyhjä säilyttää nykyisen)
 Password of the Vault user	Vault-käyttäjän salasana
 Password of the user	Käyttäjän salasana
 Path of the file in the project (%P of git): its name says how it is merged	Tiedoston polku projektissa (gitin %P): sen nimi määrää, miten se yhdistetään
+Picture or PDF file	Kuva- tai PDF-tiedosto
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Toistaa askelia avoimen projektin simulaatiossa ja palauttaa niiden tulokset ja tilan niiden jälkeen. Ensimmäinen kutsu käynnistää simulaation lepotilasta, jokainen seuraava jatkaa siitä, mihin edellinen päättyi; projektin muutokset näkyvät, kun simulaatio käynnistyy uudelleen
+Plot style table file (CTB or STB)	Piirtotyylitaulukkotiedosto (CTB tai STB)
 Problems in the files of the project ({}):\n{}	Ongelmia projektin tiedostoissa ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Tuotteen pääryhmä: Electrical, Fluid, Mechanics tai Process
 Profile whose column mapping is used	Profiili, jonka sarakemääritystä käytetään
@@ -240,11 +279,14 @@ Project files, project folders, split projects or archives to copy, separated by
 Project files, separated by ';'	Projektitiedostot merkillä ';' erotettuina
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp): kaikki sen tiedostot
+Project folder, its .oecproj file or the index of a split project (.oecp): its schemas into its .cache/schemas/	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin indeksi (.oecp): sen skeemat kansioon .cache/schemas/
 Properties to remove, separated by ','	Poistettavat ominaisuudet merkillä ',' erotettuina
 Properties to rename (old name: new name)	Uudelleennimettävät ominaisuudet (vanha nimi: uusi nimi)
 Puts a DXF or DWG drawing of another trade under a page or a level as a reference drawing: linked to the file, kept as an embedded copy, placed by the drawing's origin at the page's scale	Sijoittaa toisen alan DXF- tai DWG-piirustuksen sivun tai kerroksen alle viitepiirustuksena: linkitetty tiedostoon, tallennettu upotettuna kopiona, sijoitettu piirustuksen origon mukaan sivun mittakaavassa
+Puts a floor plan on paper under a level of a building: a picture (PNG, JPEG, …) or a page of a PDF file (a scan or a drawing); its rooms are then found with detect_floor_plan and made with trace_floor_plan	Sijoittaa paperisen pohjapiirroksen rakennuksen kerroksen alle: kuva (PNG, JPEG, …) tai PDF-tiedoston sivu (skannaus tai piirustus); sen tilat tunnistetaan sen jälkeen komennolla detect_floor_plan ja luodaan komennolla trace_floor_plan
 Puts the project, an export, a connector export or a local file into the vault; a file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Tallentaa projektin, viennin, konnektoriviennin tai paikallisen tiedoston Vaultiin; kansiossa oleva samanniminen tiedosto saa uuden version (kirjataan ulos ja sisään), muuten tiedosto lisätään
 Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor tai Admin
+Reads a file of KiCad: the netlist of a board (.net) adds the board as a device (as import_kicad_board), a symbol library (.kicad_sym) adds its symbols to the project (as import_kicad_symbols)	Lukee KiCad-tiedoston: piirilevyn netlista (.net) lisää piirilevyn laitteena (kuten import_kicad_board), symbolikirjasto (.kicad_sym) lisää sen symbolit projektiin (kuten import_kicad_symbols)
 Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document) with a connector and lists the changes; with apply they are taken over (conflicts only with overwrite)	Lukee toisen järjestelmän tiedoston (CSV, JSON, KiCad-netlista tai FreeCAD-dokumentti) konnektorilla ja luettelee muutokset; valinnalla apply ne otetaan käyttöön (ristiriidat vain valinnalla overwrite)
 Reads the linked files of reference drawings again: their drawing is replaced, the placement and the layers switched stay	Lukee viitepiirustusten linkitetyt tiedostot uudelleen: niiden piirustus korvataan, sijoitus ja vaihdetut tasot säilyvät
 Reads the project files and archives of a folder (and its subfolders) into the project database	Lukee kansion (ja sen alikansioiden) projektitiedostot ja arkistot projektitietokantaan
@@ -262,29 +304,38 @@ Replace the file at path if it exists	Korvaa path-tiedosto, jos se on olemassa
 Replace the project parts by their newer server versions	Korvaa projektin osat niiden uudemmilla palvelinversioilla
 Replacement text	Korvaava teksti
 Replaces the content of the macro boxes whose macro changed in a macro library file	Korvaa niiden makrolaatikoiden sisällön, joiden makro on muuttunut makrokirjastotiedostossa
+Replaces the open project with the project the design specification of a file yields (JSON, CSV or an Excel workbook, as generate_from_specification); one step to undo	Korvaa avoimen projektin tiedoston suunnittelumäärittelyn tuottamalla projektilla (JSON, CSV tai Excel-työkirja, kuten generate_from_specification); kumottavissa yhdellä askeleella
 Replaces the pages generated before by the page macros of the rules whose condition holds	Korvaa aiemmin luodut sivut niiden sääntöjen sivumakroilla, joiden ehto täyttyy
-Report scheme; empty: the form of the report	Raporttimalli; tyhjä: raportin lomake
-Report the scheme belongs to	Raportti, johon malli kuuluu
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raportti, esim. terminal_diagram, terminal_lineup, cable_connections (pakollinen uudelle lohkolle)
 Return all part data instead of a summary	Palauta kaikki osan tiedot yhteenvedon sijaan
 Revision of the change; returns the part as it was	Muutoksen revisio; palauttaa osan sellaisena kuin se oli
+Rewrites every file of a project folder in the current layout after keeping a copy of the folder beside it, removes the files of pages and records the project no longer has, and checks the project data	Kirjoittaa projektikansion jokaisen tiedoston uudelleen nykyisessä rakenteessa säilyttäen kansiosta kopion sen vieressä, poistaa sellaisten sivujen ja tietueiden tiedostot, joita projektissa ei enää ole, ja tarkistaa projektin tiedot
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Oikeudet pilkuilla erotettuina: read, edit_parts, delete_parts, edit_catalogs, administer
 Role name	Roolin nimi
 Role of requests without sign-in; none: sign-in needed for reading	Pyyntöjen rooli ilman kirjautumista; none: lukeminen vaatii kirjautumisen
 Role: reader, manufacturer, editor, admin or a defined role	Rooli: reader, manufacturer, editor, admin tai määritetty rooli
+Runs the same steps on several projects one after another, unattended: opens each project, runs the steps on it and writes it back, with a result and a log for each project. A failed project stops the run unless on_error is continue; the command line then ends with a non-zero exit status	Suorittaa samat vaiheet valvomatta peräkkäin usealle projektille: avaa kunkin projektin, suorittaa vaiheet sille ja kirjoittaa sen takaisin, tuottaen tuloksen ja lokin jokaiselle projektille. Epäonnistunut projekti pysäyttää ajon, ellei on_error ole continue; komentorivi päättyy tällöin nollasta poikkeavaan paluukoodiin
+Save the open project first	Tallenna avoin projekti ensin
+Saves a symbol of the project as a shipped symbol file: the file a project folder writes for it, in the folder of its standard below the library folder of the shipped symbols (crates/openecraft-model/library of a checkout)	Tallentaa projektin symbolin toimitettuna symbolitiedostona: saman tiedoston, jonka projektikansio kirjoittaa sille, sen standardin kansioon toimitettujen symbolien kirjastokansion alle (kloonatun repon crates/openecraft-model/library)
 Saves a workspace in a workspace file (created if missing): a new one, or one of the file overwritten, in the arrangement of a built-in workspace as its template	Tallentaa työtilan työtilatiedostoon (luodaan, jos puuttuu): uuden tai tiedoston työtilan korvattuna, sisäänrakennetun työtilan järjestyksessä mallina
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Tallentaa sivun kohteet (ikkunamakro) tai koko sivun (sivumakro) niiden käyttämine projektitietoineen makrona tai makron muunnelmana makrokirjastotiedostoon
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Tallentaa projektin mallina mallikansioon parametreineen, kaavoineen ja sivuehtoineen; käyttäjän malli, jolla on mukana tulevan mallin nimi, korvaa sen
 Saves the project to its file or to a new path	Tallentaa projektin sen tiedostoon tai uuteen polkuun
 Scale drawings down that do not fit on the page (default: true)	Pienennä piirustukset, jotka eivät mahdu sivulle (oletus: true)
+Script file with the steps as JSON: a list of steps or an object with steps	Skriptitiedosto, jossa vaiheet ovat JSON-muodossa: vaiheiden luettelo tai objekti, jossa on kenttä steps
+Search only the parts of the project and the built-in catalog	Hae vain projektin osista ja sisäänrakennetusta luettelosta
 Search terms, e.g. company=ACME; customer~plant; conveyor	Hakuehdot, esim. company=ACME; customer~plant; conveyor
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Hakee Vaultin nimikkeitä (numero, otsikko, revisio, elinkaaren tila, osanumero)
+Searches the parts on the parts server (data portal) by text, groups, catalog, lifecycle and technical data; without a parts server, the parts of the project and the built-in catalog	Hakee osia osapalvelimelta (Data Portal) tekstin, ryhmien, luettelon, elinkaaren ja teknisten tietojen perusteella; ilman osapalvelinta hakee projektin osista ja sisäänrakennetusta luettelosta
 Segment path (default: all segments)	Segmentin polku (oletus: kaikki segmentit)
+Select a part number for folder import	Valitse osanumero kansiotuontia varten
 Server URL, e.g. http://127.0.0.1:8090	Palvelimen URL, esim. http://127.0.0.1:8090
 Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen, paitsi tämän tietokoneen asetuksissa
 Sets the parts server (URL and access token, or user and password) and shows its state	Asettaa osapalvelimen (URL ja käyttöoikeustokeni tai käyttäjä ja salasana) ja näyttää sen tilan
+Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, and long paths on Windows	Valmistelee projektikansion git-tietovaraston OpenECraftille: rekisteröi yhdistämisajurin (merge_project_file), jotta saman tiedoston eri tietueiden muutokset yhdistyvät ilman ristiriitoja, sekä pitkät polut Windowsissa
 Settings scheme file (JSON)	Asetusskeematiedosto (JSON)
+Several projects have the file name {}: the files the steps name after it are the same for them	Usealla projektilla on tiedostonimi {}: tiedostot, jotka vaiheet nimeävät sen mukaan, ovat niille samat
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Näyttää projektikansion tai jaetun projektin tiedoston ja jokaisen objektitunnuksen perässä sen nimen (laitteen ja kaapelin tunnus, sivun nimi, johdon numero, rakennetunnus)
+Shows all data of a part of the parts server, the project or the built-in catalog	Näyttää kaikki osan tiedot osapalvelimelta, projektista tai sisäänrakennetusta luettelosta
 Shows the changes of a part on the parts server, or the part as of one change	Näyttää osan muutokset osapalvelimella tai osan tietyn muutoksen mukaisena
 Shows the favorites of the signed in user, optionally adding or removing a part	Näyttää kirjautuneen käyttäjän suosikit ja valinnaisesti lisää tai poistaa osan
 Shows the manifest of a project archive	Näyttää projektiarkiston manifestin
@@ -293,11 +344,17 @@ Shows the system dictionary that all projects share: its file, number of entries
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Näyttää, voivatko käyttäjät rekisteröityä osapalvelimelle itse (lukijoina), ja valinnaisesti avaa tai sulkee rekisteröitymisen (vain järjestelmänvalvojat)
 Sign in in the web browser: {}	Kirjaudu verkkoselaimessa: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Kirjautuu Cloudflare Access-palvelun takana olevaan osapalvelimeen verkkoselaimessa (hallittu OAuth) ja tallentaa kirjautumisen tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä
+Standard of the drawing: iec, nfpa, ch or general (default: general)	Piirustuksen standardi: iec, nfpa, ch tai general (oletus: general)
 Start anew at rest before the steps	Aloita uudelleen lepotilasta ennen askelia
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Aloita projektimallista (list_project_templates: mukana tulevat, kuten Kone tai Moottorin suorakäynnistys, ja mallikansion mallit) tai mallitiedostosta
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Aloita projektimallista: sisäisestä (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) tai projektitiedostosta
 Start from an example project (names: list_examples)	Aloita esimerkkiprojektista (nimet: list_examples)
 Start from the demo project	Aloita esittelyprojektista
+Start from the project wizard for meter cabinets with these answers (see plan_meter_cabinet)	Aloita mittauskeskusten ohjatusta projektinluonnista näillä vastauksilla (katso plan_meter_cabinet)
+Step {} ({}): {}	Vaihe {} ({}): {}
+Step {}: a dry run writes no project, not with save_project either	Vaihe {}: koeajo ei kirjoita projektia, ei myöskään komennolla save_project
+Step {}: a script does not run run_script	Vaihe {}: skripti ei suorita komentoa run_script
+Step {}: args is an object	Vaihe {}: args on objekti
 Step {}: unknown command {}	Vaihe {}: tuntematon komento {}
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Tallentaa tiedoston (tietolehti, kuva, malli, makro …) osan yhteyteen osapalvelimelle
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Tallentaa projektin omat nimiöt, raporttimallit ja piirustuskehykset yrityksen lomakekirjastoksi osapalvelimelle (muokkaajat)
@@ -305,6 +362,7 @@ Subproject file (.oec)	Aliprojektitiedosto (.oec)
 Subproject file to write (.oec)	Kirjoitettava aliprojektitiedosto (.oec)
 Take the changes over (otherwise only a preview)	Ota muutokset käyttöön (muuten vain esikatselu)
 Take the rights of the role away instead	Poista sen sijaan roolin oikeudet
+Takes a plot style table (AutoCAD .ctb or .stb) for the PDF, SVG and HTML output of the project	Ottaa käyttöön piirtotyylitaulukon (AutoCAD .ctb tai .stb) projektin PDF-, SVG- ja HTML-tulostusta varten
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Irrottaa sivuja aliprojektitiedostoksi; ne pysyvät tässä lukittuina, kunnes aliprojekti liitetään takaisin
 Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Ottaa tarkistusskeematiedoston käytöstä poistetut tarkistukset ja ilmoitustasot projektin tarkistusskeemaan, jota projekti sitten käyttää
 Takes the settings a settings scheme file carries	Ottaa käyttöön asetusskeematiedoston sisältämät asetukset
@@ -315,30 +373,54 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Korvattava teksti
 Text to search for	Haettava teksti
 The catalog needs a name	Luettelo tarvitsee nimen
+The command line program git runs as the merge driver (default: this program)	Komentoriviohjelma, jota git käyttää yhdistämisajurina (oletus: tämä ohjelma)
+The commands in their order, tools such as check, export and save_project too: [{\"command\": \"set_project_info\", \"args\": {\"company\": \"ACME\"}}, …]; {project} in a value is the file name of the project without its extension	Komennot järjestyksessään, mukaan lukien työkalut kuten check, export ja save_project: [{\"command\": \"set_project_info\", \"args\": {\"company\": \"ACME\"}}, …]; {project} arvossa on projektin tiedostonimi ilman tiedostopäätettä
+The design specification: .json, .csv or .xlsx	Suunnittelumäärittely: .json, .csv tai .xlsx
+The file has {} pages	Tiedostossa on {} sivua
+The file name {} cannot name the files of the steps	Tiedostonimeä {} ei voi käyttää vaiheiden tiedostojen nimeämiseen
+The folder has no EPLAN window macros	Kansiossa ei ole EPLAN-ikkunamakroja
+The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
 The part number must not be empty	Osanumero ei saa olla tyhjä
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Osat on tarkoitettu OpenECraftin yhteisiin osiin: jokainen tarvitsee lisenssinsä
+The parts have {} errors:	Osissa on {} virhettä:
 The parts server has no form library yet	Osapalvelimella ei ole vielä lomakekirjastoa
+The parts server has no grid operator profiles yet	Osapalvelimella ei ole vielä verkkoyhtiöprofiileja
 The parts server is behind Cloudflare Access and refused the request: sign in with parts_sign_in_access. A token of the server itself does not pass Access.	Osapalvelin on Cloudflare Accessin takana ja hylkäsi pyynnön: kirjaudu sisään työkalulla parts_sign_in_access. Palvelimen oma tunnus ei pääse Accessin läpi.
+The project brings no grid operator profiles along	Projektin mukana ei ole verkkoyhtiöprofiileja
 The project has no file yet: pass a path	Projektilla ei ole vielä tiedostoa: anna polku
 The project has no title blocks, report schemes or plot frames of its own	Projektilla ei ole omia nimiöitä, raporttimalleja tai piirustuskehyksiä
 The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti
+The project is not in a project folder and has no library files.	Projekti ei sijaitse projektikansiossa eikä sillä ole kirjastotiedostoja.
+The project is not in a project folder and keeps no history of its operations.	Projekti ei sijaitse projektikansiossa eikä se pidä historiaa toiminnoistaan.
+The project server has no project {} for this user	Projektipalvelimella ei ole projektia {} tälle käyttäjälle
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Tietovarasto on matala, joten lähetettyjä objekteja ei voi tunnistaa: hae ensin sen historia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Käynnissä olevan simulaation tila: laitteet jännitteineen, virtoineen ja tehoineen, potentiaalit ja tähänastiset tilanmuutokset
+The steps are a list: [{\"command\": …, \"args\": {…}}, …]	Vaiheet ovat luettelo: [{\"command\": …, \"args\": {…}}, …]
 The table a pane of a plugin shows of the open project (the panes: plugins)	Taulukko, jonka laajennuksen ruutu näyttää avoimesta projektista (ruudut: plugins)
 The value; empty removes the value of the level	Arvo; tyhjä poistaa tason arvon
 This command needs a project: --project <file>	Tämä komento vaatii projektin: --project <tiedosto>
 This computer keeps no record of its working copies	Tämä tietokone ei pidä kirjaa työkopioistaan
+This project folder looks like a copy of another folder on this computer: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID	Tämä projektikansio näyttää olevan kopio toisesta kansiosta tällä tietokoneella: new_project_id antaa sille oman projekti-ID:n, new_project_id --keep säilyttää ID:n
+This project folder looks like a copy of {}: new_project_id gives it a project ID of its own, new_project_id --keep keeps the ID	Tämä projektikansio näyttää olevan kopio kohteesta {}: new_project_id antaa sille oman projekti-ID:n, new_project_id --keep säilyttää ID:n
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tämä projekti on ajalta ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat noin 11 % suurempina. upgrade_text_heights --mode scale säilyttää niiden tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lyhentää osapalvelimen kaikkien osien historiaa, poistaa tiedostot, joita mikään ei enää käytä, ja tiivistää tietokannan (vain järjestelmänvalvojat)
+Turn blocks into symbols and their attributes into device tag and properties (default: false)	Muunna lohkot symboleiksi ja niiden attribuutit laitetunnukseksi ja ominaisuuksiksi (oletus: false)
+Unknown category {} (categories: {})	Tuntematon luokka {} (luokat: {})
 Unknown command: {}. Run openecraft-cli help for a list.	Tuntematon komento: {}. Saat luettelon komennolla openecraft-cli help.
 Unknown example {}: see list_examples	Tuntematon esimerkki {}: katso list_examples
 Unknown format {}: give oec, oecp or oecz	Tuntematon muoto {}: anna oec, oecp tai oecz
+Unknown format {}: give oec, oecproj, oecp or oecz	Tuntematon muoto {}: anna oec, oecproj, oecp tai oecz
+Unknown function kind {} (kinds: {})	Tuntematon toimintolaji {} (lajit: {})
 Unknown letter code scheme: {}	Tuntematon kirjaintunnusskeema: {}
+Unknown library: {}	Tuntematon kirjasto: {}
 Unknown pane: {}	Tuntematon ruutu: {}
 Unknown plugin: {}	Tuntematon laajennus: {}
+Unknown role: {}	Tuntematon rooli: {}
 Unknown structure template: {}	Tuntematon rakennemalli: {}
 Unknown template {}: give a built-in one ({}) or a project file	Tuntematon malli {}: anna sisäänrakennettu malli ({}) tai projektitiedosto
 Unknown {}: {} (possible: {})	Tuntematon {}: {} (mahdolliset: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Päivitä vanhemman tiedostomuodon projekti nykyiseen muotoon; alkuperäinen säilyy nimellä <file>.format<N>.bak; OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Käyttö: openecraft-cli [--project <tiedosto>] [--server <url>] [--token <tokeni>] [--lang <koodi>] [--plugins <kansio>] <komento> [--<parametri> <arvo>]…\n\nopenecraft-cli mcp        käynnistää Model Context Protocol -palvelimen (stdin / stdout)\nopenecraft-cli <komento> --help   näyttää komennon parametrit\n\nKomennot:\n
 User name to sign in with	Kirjautumisessa käytettävä käyttäjänimi
 User or group name (wildcards; directory groups as directory:group)	Käyttäjän tai ryhmän nimi (yleismerkit; hakemistopalvelun ryhmät muodossa hakemisto:ryhmä)
@@ -347,13 +429,17 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Asetettavat arvot (nimi: arvo; tyhjä arvo poistaa ominaisuuden)
 Variant (default A): another variant of a macro of this name	Muunnelma (oletus A): toinen muunnelma samannimisestä makrosta
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
+What a failed project does to the run: stop (default; the projects after it are skipped) or continue	Miten epäonnistunut projekti vaikuttaa ajoon: stop (oletus; sitä seuraavat projektit ohitetaan) tai continue
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mitä kopio sisältää: full (oletus), without_reports, header (vain otsikkotiedot) tai interactive (otsikkotiedot ja interaktiiviset sivut)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecproj (projektikansio omassa kansiossaan), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 Who creates the project (Created by)	Kuka luo projektin (Luonut)
+With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it	Valitsimen --project kanssa --upgrade hyväksyy vanhemman tiedostomuodon projektin kirjoittamisen sen tarvitsemaan uudempaan muotoon; alkuperäinen säilyy sen vieressä
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Laskee projektimallin arvot annetuille parametreille (mitoitusvirta, asettelualueet, osat) aloittamatta projektia
 Workspace file (JSON, exported by the editor)	Työtilatiedosto (JSON, editorin viemä)
 Workspace file to take the workspaces of	Työtilatiedosto, jonka työtilat otetaan
+Write no project: the changes of the steps are dropped and listed for each object	Älä kirjoita projektia: vaiheiden muutokset hylätään ja luetellaan objekteittain
+Writes a JSON Schema (draft 2020-12) for each kind of file of a project folder or split project into a folder, <kind>.schema.json: the frame of the file with the records learnt from the demo and every example project, the property values with the built-in definitions. The agent skill set holds them in skill/schemas/. With project instead of path, the schemas of that project with its own property definitions too, in its .cache/schemas/, and a .vscode/settings.json that gives each file its schema if the folder has none	Kirjoittaa JSON-skeeman (draft 2020-12) jokaiselle projektikansion tai jaetun projektin tiedostotyypille kansioon muodossa <kind>.schema.json: tiedostokehyksen demo- ja esimerkkiprojekteista opituilla tietueilla sekä ominaisuusarvot sisäänrakennetuilla määrityksillä. Agentin taitopaketti säilyttää ne polussa skill/schemas/. Käyttämällä parametria project polun path sijaan kirjoitetaan kyseisen projektin skeemat myös sen omilla ominaisuusmäärityksillä kansioon .cache/schemas/ sekä tiedosto .vscode/settings.json, joka liittää kullekin tiedostolle sen skeeman, jos kansiossa ei vielä ole asetustiedostoa
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ei kirjoita mitään: luettelee tiedostot, jotka eivät ole kanonisessa muodossa, ja epäonnistuu, jos niitä on
 Writes the check scheme of the project (checks switched off, message levels) to a file	Kirjoittaa projektin tarkistusskeeman (käytöstä poistetut tarkistukset, ilmoitustasot) tiedostoon
 Writes the embedded file of a document page	Kirjoittaa dokumenttisivun upotetun tiedoston
@@ -366,27 +452,56 @@ Writes workspaces of a workspace file to another workspace file	Kirjoittaa työt
 csv (default) or eplan_xml	csv (oletus) tai eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad tai freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad tai exchange
+forms (default) or grid_operators: the grid operator profiles the project brings along	forms (oletus) tai grid_operators: projektin mukana tulevat verkkoyhtiöprofiilit
 git {} failed: {}	git {} epäonnistui: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach tarvitsee editorin osoitteen ja tokenin (tekoälyavustajan asetukset): --attach <url> --token <token> tai OPENECRAFT_EDITOR_URL ja OPENECRAFT_EDITOR_TOKEN
 on page {}	sivulla {}
 on_error is stop or continue, not {}	on_error on stop tai continue, ei {}
+openecraft-cli mcp --allow-plc <names>\n\nLets the agent simulate with these PLCs outside the simulation (comma separated names of list_plc_backends, * for all): they reach machines on the network.\n	openecraft-cli mcp --allow-plc <names>\n\nSallii agentin simuloida näillä logiikoilla (PLC) simulaation ulkopuolella (pilkulla erotetut nimet komennosta list_plc_backends, * kaikille): ne ottavat yhteyden verkon koneisiin.\n
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nVälittää viestit käynnissä olevan editorin MCP-palvelimelle (osoite ja tokeni sen tekoälyavustajan asetuksissa, myös OPENECRAFT_EDITOR_URL ja OPENECRAFT_EDITOR_TOKEN): agentti työskentelee editorissa avoinna olevan projektin parissa.\n
+openecraft-cli mcp\n\nRuns a Model Context Protocol server on stdin / stdout: the tools of this list for AI agents, with the project kept in memory (save_project writes it, undo / redo revert single tool calls). It offers the tools for schematics and reaches the others through find_tools, describe_tool and call_tool; OPENECRAFT_MCP_TOOLS chooses the tools offered (* for all), OPENECRAFT_MCP_ROOT the folder of the files.\n	openecraft-cli mcp\n\nKäynnistää Model Context Protocol -palvelimen stdin-/stdout-virroissa: tämän luettelon työkalut tekoälyagenteille projektin pysyessä muistissa (save_project kirjoittaa sen, undo / redo kumoavat yksittäisiä työkalukutsuja). Se tarjoaa piirikaavioiden työkalut ja tavoittaa muut työkalut komentojen find_tools, describe_tool ja call_tool kautta; OPENECRAFT_MCP_TOOLS valitsee tarjottavat työkalut (* kaikille), OPENECRAFT_MCP_ROOT tiedostojen kansion.\n
 openecraft-cli version\n\nShows the version of the command line (also --version or -V)\n	openecraft-cli version\n\nNäyttää komentorivin version (myös --version tai -V)\n
 section {}	osio {}
+the current '{}' is far above power over voltage (about {} A): an inrush current?	virta '{}' on selvästi suurempi kuin teho jaettuna jännitteellä (noin {} A): kytkentävirtasysäys?
+the current '{}' needs its unit, e.g. {}	virta '{}' tarvitsee yksikkönsä, esim. {}
+the datasheet '{}' is neither a web address nor a file of the part	tietolehti '{}' ei ole verkko-osoite eikä osan tiedosto
+the depth {} is not plausible	syvyys {} ei ole uskottava
+the description is missing	kuvaus puuttuu
+the height {} is not plausible	korkeus {} ei ole uskottava
+the licence or source is missing	lisenssi tai lähde puuttuu
+the manufacturer '{}' is spelled '{}' in the other parts	valmistaja '{}' on kirjoitettu muissa osissa muodossa '{}'
+the manufacturer is missing	valmistaja puuttuu
+the part number '{}' differs from '{}' only in case	osanumero '{}' eroaa osanumerosta '{}' vain kirjainkooltaan
+the part number '{}' is given twice	osanumero '{}' on annettu kahdesti
+the part number is missing	osanumero puuttuu
+the power '{}' needs its unit, e.g. {}	teho '{}' tarvitsee yksikkönsä, esim. {}
+the price {} is not plausible	hinta {} ei ole uskottava
+the voltage '{}' needs its unit, e.g. {}	jännite '{}' tarvitsee yksikkönsä, esim. {}
+the weight {} is not plausible	paino {} ei ole uskottava
+the width {} is not plausible	leveys {} ei ole uskottava
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo ja redo toimivat vain MCP-istunnossa: komentorivi avaa projektin uudelleen jokaista komentoa varten
 user or group	user tai group
 user, workstation or company	user, workstation tai company
 wire {} on page {}	johto {} sivulla {}
+{} error: {} ({})	{} virhe: {} ({})
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} on jaettu projekti: komentorivi ei lähetä muutoksia projektipalvelimelle, mitään ei muutettu. Muuta se editorissa
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} on arkisto eikä muutu: tallenna projekti projektitiedostona (save_project --path <file>.oec) tai muunna arkisto (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} on arkisto: anna polku tallentaaksesi projektin projektitiedostona
+{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)	{} on tiedostomuodossa {} eikä sitä kirjoiteta: projekti tarvitsee nyt tiedostomuodon {}, jota OpenECraftin aiemmat versiot eivät voi avata; anna upgrade kirjoittaaksesi sen (alkuperäinen säilyy sen vieressä)
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: muunna se ensin muotoon {} komennolla convert_project (alkuperäinen säilyy sen vieressä)
 {} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {} eikä sitä kirjoiteta: avaa tai tallenna se valinnalla upgrade kirjoittaaksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
 {} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)	{} on vanhemmassa tiedostomuodossa {}: anna upgrade korvataksesi sen muodossa {} (alkuperäinen säilyy sen vieressä)
+{} is no catalog: {}	{} ei ole luettelo: {}
+{} is no check of the parts; the checks are: {}	{} ei ole osien tarkistus; tarkistukset ovat: {}
 {} is no file of a project folder or split project	{} ei ole projektikansion tai jaetun projektin tiedosto
+{} is no parts folder: it has no folder parts/	{} ei ole osakansio: siinä ei ole kansiota parts/
+{} is no project folder (.oecproj)	{} ei ole projektikansio (.oecproj)
 {} is no project folder or split project	{} ei ole projektikansio eikä jaettu projekti
+{} is no script of steps as JSON: {}	{} ei ole JSON-muotoinen vaiheskripti: {}
 {} is not a device of the circuit	{} ei ole virtapiirin laite
+{} is not in a git work tree: run git init first	{} ei ole git-työhakemistossa: suorita ensin git init
 {} of {} projects failed	{}/{} projektia epäonnistui
-{} on page {}	{} sivulla {}
+{} warning: {} ({})	{} varoitus: {} ({})
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}

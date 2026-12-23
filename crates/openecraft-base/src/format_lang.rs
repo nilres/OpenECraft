@@ -3,7 +3,7 @@
 //! few functions, bounded by a step budget and computed with a portable math library.
 //! This module is the core: lexer, parser, syntax tree, printer, values and the tree
 //! evaluator. It knows no model: names and paths are asked of a [`Resolve`].
-//! `formula` is the template dialect on top of it.
+//! `formula` is the template dialect on top of it, `tag_format` the dialect of device tag formats.
 //!
 //! Syntax in short (`docs/architecture.md`):
 //!
@@ -60,6 +60,19 @@ pub fn names(expr: &Expr) -> Vec<String> {
     for segs in paths(expr) {
         if !out.contains(&segs[0].name) {
             out.push(segs[0].name.clone());
+        }
+    }
+    out
+}
+
+/// The format `source` with the name `from` read as `to`, everything else as it was written; a
+/// text that is no format stays as it is.
+pub fn renamed(source: &str, from: &str, to: &str) -> String {
+    let mut out = source.to_string();
+    for token in lex::lex_with(source, Dialect::Format).unwrap_or_default().iter().rev() {
+        let (before, after) = (source[..token.span.start].trim_end(), source[token.span.end..].trim_start());
+        if matches!(&token.tok, lex::Tok::Name(name) if name == from) && !before.ends_with('.') && !after.starts_with('(') {
+            out.replace_range(token.span.start..token.span.end, to);
         }
     }
     out

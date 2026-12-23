@@ -54,6 +54,29 @@ fn the_lines_after_the_folded_number_are_replayed_in_their_order() {
     assert_eq!(drop_replayed(&*fs, dir, &replayed.segments, 5), 1, "a segment with a later line stays");
     assert_eq!(drop_replayed(&*fs, dir, &replayed.segments, 6), 1);
     assert!(super::pending(&*fs, dir).unwrap().is_empty());
+    // Their lines are kept in the history of their session.
+    let history = crate::store::journal_history::read(&*fs, dir);
+    assert_eq!(history.iter().flat_map(|s| s.lines.iter().map(|l| l.seq)).max(), Some(6));
+    assert!(history.iter().all(|s| s.lines.iter().all(|l| l.session == "a1b2")));
+}
+
+#[test]
+fn discarded_segments_go_but_those_of_other_clients_and_folded_lines_stay() {
+    let (fs, manifest, prj) = folder();
+    let dir = manifest.parent().unwrap();
+    let (page, name) = (prj.pages[0].id, prj.pages[0].name.clone());
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    write_segment(&fs, dir, "1-2026-12-03-a1b2.jsonl", &rename(5, page, &name, "B"));
+    write_segment(&fs, dir, "1-2026-12-03-a1b2-1.jsonl", &(rename(4, page, "x", "y") + &rename(6, page, "B", "C")));
+    write_segment(&fs, dir, "2-2026-12-03-c3d4.jsonl", &rename(7, page, &name, "Theirs"));
+    write_segment(&fs, dir, "1-2026-12-03-e5f6.jsonl", &rename(8, page, "C", "D"));
+    let from_run = rename(10, page, "C", "D").replace(r#""front_end":"editor""#, r#""front_end":"cli""#);
+    write_segment(&fs, dir, "1-2026-12-03-e5f6-1.jsonl", &(rename(9, page, "B", "C") + &from_run));
+    let names = ["1-2026-12-03-a1b2.jsonl", "1-2026-12-03-a1b2-1.jsonl", "2-2026-12-03-c3d4.jsonl", "1-2026-12-03-e5f6-1.jsonl"].map(String::from);
+    assert_eq!(discard_replayed(&*fs, dir, &names, 1, &BTreeSet::new()), 1);
+    assert_eq!(fs.read(&dir.join(journal::DIR).join("1-2026-12-03-e5f6-1.jsonl")).unwrap(), from_run.as_bytes(), "the line of a command line run stays");
+    let left: Vec<String> = journal::segments(&*fs, dir).unwrap().segments.into_iter().map(|s| s.name).collect();
+    assert_eq!(left, ["1-2026-12-03-a1b2-1.jsonl", "1-2026-12-03-e5f6.jsonl", "1-2026-12-03-e5f6-1.jsonl", "2-2026-12-03-c3d4.jsonl"], "a folded line, a segment not replayed and another client");
 }
 
 #[test]
@@ -122,4 +145,48 @@ fn the_lines_of_a_running_session_are_left_to_it() {
     assert_eq!(drop_replayed(&fs, &dir, &replayed.segments, 7), 1);
     assert!(!dir.join(journal::DIR).join(journal::live_name(1, "dead")).exists(), "the lock file of the killed program goes with its segment");
     _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A line of version 1 that sets the row of the device `tag` (by its tag, as version 1 names it).
+fn device_line_v1(seq: u64, tag: &str, before: &crate::model::DeviceData, after: &crate::model::DeviceData) -> String {
+    let op = TypedOp::Device { tag: tag.into(), id: None, before: Some(Box::new(before.clone())), after: Some(Box::new(after.clone())) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, "set_device", 0, vec![Op::Typed(op)]);
+    let mut line: serde_json::Value = serde_json::from_str(&Line::at(seq, 1, "a1b2", &txn, 0).to_json()).unwrap();
+    line["v"] = 1.into();
+    line["ops"][0]["typed"]["device"]["tag"] = tag.into();
+    format!("{line}\n")
+}
+
+#[test]
+fn lines_of_version_1_pending_at_the_upgrade_of_a_folder_of_layout_8_are_replayed() {
+    let mem = MemoryFs::shared();
+    let fs: Fs = mem.clone();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let prj = crate::storage::with_keyed_maps(demo_project());
+    ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
+    let (tag, row) = prj.devices.iter().find(|(t, _)| prj.names.get(*t).is_some()).map(|(t, r)| (t.clone(), r.clone())).unwrap();
+    let mut changed = row.clone();
+    changed.description = "Replayed".into();
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    write_segment(&mem, dir, "1-2026-12-03-a1b2.jsonl", &device_line_v1(5, &tag, &row, &changed));
+    // Opened: the folder of the older layout, the line replayed on it.
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(store.pages_stale(&base).unwrap());
+    let mut replayed_prj = base.clone();
+    let replayed = pending(&*fs, dir).unwrap().replay(&mut replayed_prj, false);
+    assert!(replayed.errors.is_empty() && replayed.report.applied == 1, "{:?}", replayed.notes());
+    assert_eq!(replayed_prj.devices.get(&tag).unwrap().description, "Replayed");
+    // The fold upgrades the folder: the row of the device under its id.
+    let set = store.changes(Some(&base), &replayed_prj, true).unwrap();
+    store.commit(&set).unwrap();
+    let store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(!store.pages_stale(&read).unwrap());
+    assert_eq!(read.devices.get(&tag).unwrap().description, "Replayed");
+    let id = read.names.get(&tag).copied().unwrap();
+    let key = format!("\"~{id}\"");
+    assert!(mem.files().iter().any(|p| p.to_string_lossy().replace('\\', "/").contains("/data/devices/") && String::from_utf8(mem.read(p).unwrap()).unwrap().contains(&key)));
 }

@@ -13,7 +13,15 @@ impl App {
     /// (the welcome page), except those that need none (`Command::needs_project`), which run on
     /// the empty project behind the welcome page.
     pub(super) fn plugin_command_enabled(&self, c: &Command) -> bool {
-        !self.closed || !c.needs_project
+        (!self.closed || !c.needs_project) && self.plugins.missing_right(c).is_none()
+    }
+
+    /// Why a command of a plugin is greyed out.
+    pub(super) fn plugin_command_refusal(&self, c: &Command) -> String {
+        match self.plugins.missing_right(c) {
+            Some(right) if !self.closed => openecraft_core::collab::needs(right),
+            _ => tr("Open or create a project first").to_string(),
+        }
     }
 
     /// Opens the parameter form of a command (runs it at once when it has none).
@@ -22,7 +30,13 @@ impl App {
             return;
         }
         self.plugin_cmds.used(&c.name);
-        let texts = vec![String::new(); c.params.len()];
+        // Opened beside the page editor (from its ribbon or a tool pane such as Plugin commands):
+        // its page and selection fill in the parameters naming them.
+        let beside_page = matches!(self.active_doc, crate::dock::Pane::Page | crate::dock::Pane::PageView(_) | crate::dock::Pane::Tool(_));
+        let pg = self.session.prj.pages.get(self.session.page).filter(|_| beside_page);
+        let page = pg.map(openecraft_core::structure::page_full_name);
+        let selection: Vec<u64> = pg.map(|_| self.editor.selection.iter().copied().collect()).unwrap_or_default();
+        let texts = prefill(&c.params, page.as_deref(), &selection);
         self.plugins_ui.result = None;
         if c.params.is_empty() {
             self.run_plugin_command(&c, &[]);
@@ -31,7 +45,25 @@ impl App {
     }
 
     fn run_plugin_command(&mut self, c: &Command, texts: &[String]) {
-        let result = form_args(&c.params, texts).and_then(|args| self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args));
+        // A translator may call a service: the Languages pane runs it beside the window, never on its thread.
+        if c.name == openecraft_api::builtin::languages::MACHINE_TRANSLATE {
+            let result = form_args(&c.params, texts).map(|args| {
+                let text = |key: &str| args.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
+                self.languages_ui.asked = Some((text("language"), text("translator")));
+                self.languages_ui.open = true;
+                tr("The machine translation runs beside the window; the Languages pane shows when it is done").to_string()
+            });
+            self.plugins_ui.result = Some(result);
+            return;
+        }
+        let result = form_args(&c.params, texts).and_then(|args| {
+            let done = self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args)?;
+            // The user named this master here: it is read without asking.
+            if let (true, Some(folder)) = (c.name == "set_library_master", args.get("folder").and_then(|v| v.as_str())) {
+                self.library_masters.trust(folder);
+            }
+            Ok(done)
+        });
         if result.is_ok() {
             self.find_ui.clear_results();
             self.unplaced_cache = Default::default();
@@ -60,6 +92,29 @@ impl App {
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
+        self.script_trigger_window(ctx);
+    }
+
+    /// Asks for a stored script that was to run by itself after a change.
+    fn script_trigger_window(&mut self, ctx: &egui::Context) {
+        if self.closed {
+            return;
+        }
+        let Some(script) = trigger_to_allow(&self.plugins, &self.plugins_ui, &self.session.prj) else { return };
+        let Some(changes) = self.plugins.script_changes(&self.session.prj, &script.command()) else { return };
+        if let Some(allowed) = trigger_ask_window(&script, &changes, ctx) {
+            self.answer_script_trigger(&script, allowed);
+        }
+    }
+
+    fn answer_script_trigger(&mut self, script: &openecraft_core::model::scripts::Script, allowed: bool) {
+        let key = openecraft_api::trigger_key(script);
+        if allowed {
+            self.plugins.trust_trigger(key.clone());
+            self.plugins_ui.trusted.push(key);
+        } else {
+            self.plugins_ui.declined.push(key);
+        }
     }
 
     /// Manage plugins: the plugins with what they add, switched on and off.
@@ -171,7 +226,7 @@ impl App {
                                 }
                                 let enabled = self.plugin_command_enabled(c);
                                 let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
-                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(self.plugin_command_refusal(c)).clicked() {
                                     start = Some(c.clone());
                                 }
                                 ui.add(egui::Label::new(RichText::new(text(&c.help)).weak()).truncate());

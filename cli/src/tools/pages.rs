@@ -6,7 +6,7 @@ use crate::session::Session;
 use openecraft_dwg::dwg;
 use openecraft_pdf::pdf_comments;
 use openecraft_dxf::dxf_import;
-use openecraft_core::ref_drawing;
+use openecraft_core::{model::Project, ref_drawing};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -21,6 +21,7 @@ pub static TOOLS: &[Tool] = &[
             optional("fit", Kind::Bool, tr_const!("Scale drawings down that do not fit on the page (default: true)")),
             optional("symbols", Kind::Bool, tr_const!("Turn blocks into symbols and their attributes into device tag and properties (default: false)")),
             optional("attributes", Kind::Str, tr_const!("Attribute mapping for symbols, e.g. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (default: TAG/NAME to the tag, DESC to the function text, …)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only show what the import would add and change: page, symbols and devices (default: false)")),
         ],
         needs_project: true,
         run: import_drawing,
@@ -35,6 +36,7 @@ pub static TOOLS: &[Tool] = &[
             optional("fit", Kind::Bool, tr_const!("Scale drawings down that do not fit on the page (default: true)")),
             optional("symbols", Kind::Bool, tr_const!("Turn blocks into symbols and their attributes into device tag and properties (default: false)")),
             optional("attributes", Kind::Str, tr_const!("Attribute mapping for symbols, e.g. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (default: TAG/NAME to the tag, DESC to the function text, …)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only show what the import would add and change: page, symbols and devices (default: false)")),
         ],
         needs_project: true,
         run: import_drawing,
@@ -141,24 +143,33 @@ fn reload_reference_drawings(s: &mut Session, a: &Args) -> Result<Value, String>
 }
 
 /// `import_dxf` and `import_dwg`: the format is told apart by the content.
+/// With `dry_run` the rows of what the import would change (`interchange::Proposal`, applied as
+/// a whole), the project stays as it is.
 fn import_drawing(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
     let step = if dwg::is_dwg(&bytes) { "import_dwg" } else { "import_dxf" };
+    let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
+    let description = a.str("description").map(String::from).unwrap_or_else(|| file.rsplit_once('.').map(|x| x.0).unwrap_or(file).to_string());
+    let fit = a.0.get("fit").and_then(Value::as_bool).unwrap_or(true);
+    let symbols = match (a.0.get("symbols").and_then(Value::as_bool).unwrap_or(false), a.str("attributes")) {
+        (_, Some(map)) => Some(dxf_import::AttMap::parse(map)?),
+        (true, None) => Some(dxf_import::AttMap::default()),
+        (false, None) => None,
+    };
+    let opts = dxf_import::DxfOptions { fit, symbols };
+    let after = |prj: &Project| match a.str("after") {
+        Some(n) => page_index(prj, n),
+        None => Ok(prj.pages.len() - 1),
+    };
+    if a.flag("dry_run") {
+        let prj = s.project()?;
+        let p = dwg::propose_drawing(prj, &bytes, &description, after(prj)?, opts)?;
+        return serde_json::to_value(p).map_err(|e| e.to_string());
+    }
     edit_copy(s, step, |prj| {
-        let after = match a.str("after") {
-            Some(n) => page_index(prj, n)?,
-            None => prj.pages.len() - 1,
-        };
-        let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
-        let description = a.str("description").map(String::from).unwrap_or_else(|| file.rsplit_once('.').map(|x| x.0).unwrap_or(file).to_string());
-        let fit = a.0.get("fit").and_then(Value::as_bool).unwrap_or(true);
-        let symbols = match (a.0.get("symbols").and_then(Value::as_bool).unwrap_or(false), a.str("attributes")) {
-            (_, Some(map)) => Some(dxf_import::AttMap::parse(map)?),
-            (true, None) => Some(dxf_import::AttMap::default()),
-            (false, None) => None,
-        };
-        let r = dwg::import_drawing(prj, &bytes, &description, after, dxf_import::DxfOptions { fit, symbols })?;
+        let after = after(prj)?;
+        let r = dwg::import_drawing(prj, &bytes, &description, after, opts)?;
         let mut v = page_json(&prj.pages[r.page]);
         v["lines"] = json!(r.lines);
         v["shapes"] = json!(r.shapes);

@@ -1,35 +1,18 @@
 use super::*;
-use super::navigator::PageAction;
+use super::navigator::{PageAction, PageView};
+use openecraft_view::TreeNode;
 use super::page_dnd::{Dragged, Probe};
 use openecraft_core::sections;
 pub(crate) use openecraft_panes::app::sections_ui::*;
 
 impl App {
-    /// The pages of the top level, then the sections with their pages and subsections.
-    pub(super) fn section_tree(&self, ui: &mut egui::Ui, shown: &[usize], probe: &mut Probe) -> PageAction {
+    /// A section of the view of the pages with its pages and subsections; it is dragged to move it.
+    pub(super) fn section_node(&self, ui: &mut egui::Ui, view: &PageView, g: &TreeNode, probe: &mut Probe) -> PageAction {
         let prj = &self.session.prj;
-        let mut action = PageAction::None;
-        let pages: Vec<usize> = shown.iter().copied().filter(|&i| sections::of_page(prj, i) == 0).collect();
-        action = action.or(self.page_rows(ui, &pages, probe));
-        for id in sections::children(prj, 0) {
-            action = action.or(self.section_node(ui, id, shown, probe));
-        }
-        action
-    }
-
-    fn section_node(&self, ui: &mut egui::Ui, id: u64, shown: &[usize], probe: &mut Probe) -> PageAction {
-        let prj = &self.session.prj;
-        let title = RichText::new(sections::title(prj, id));
+        let id: u64 = g.id().parse().unwrap_or_default();
+        let title = RichText::new(&g.title);
         let title = if probe.dragged == Some(Dragged::Section(id)) { title.weak() } else { title.strong() };
-        let header = egui::CollapsingHeader::new(title).id_salt(("section", id)).default_open(true).show(ui, |ui| {
-            let mut action = PageAction::None;
-            let pages: Vec<usize> = shown.iter().copied().filter(|&i| sections::of_page(prj, i) == id).collect();
-            action = action.or(self.page_rows(ui, &pages, probe));
-            for c in sections::children(prj, id) {
-                action = action.or(self.section_node(ui, c, shown, probe));
-            }
-            action
-        });
+        let header = egui::CollapsingHeader::new(title).id_salt(("section", id)).default_open(true).show(ui, |ui| self.page_node(ui, view, g, probe));
         let mut action = header.body_returned.unwrap_or(PageAction::None);
         let r = header.header_response.interact(egui::Sense::drag());
         r.dnd_set_drag_payload(Dragged::Section(id));

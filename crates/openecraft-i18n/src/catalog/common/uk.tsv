@@ -1,7 +1,6 @@
 # English<TAB>Українська – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(усі)
 (no entries)	(немає записів)
-(no part)	(без виробу)
 (no structure)	(без структури)
 (none)	(немає)
 (optional)	(необов’язково)
@@ -30,6 +29,10 @@ Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
+Align bottom	Вирівняти вниз
+Align left	Вирівняти ліворуч
+Align right	Вирівняти праворуч
+Align top	Вирівняти вгору
 Aluminium	Алюміній
 Ambient temperature	Температура навколишнього середовища
 Angle	Кут
@@ -41,6 +44,7 @@ Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
 At rest	У спокої
+Author	Автор
 Automatic	Автоматично
 Automation	Автоматизація
 Aux	Доп.
@@ -81,13 +85,16 @@ Catalog id	Ідентифікатор каталогу
 Category	Категорія
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категорія; \" / \" розділяє її рівні, напр. Двигуни / Зірка-трикутник
 Centimetre	Сантиметр
+Centre horizontally	Центрувати по горизонталі
 Centre point	Центр
+Centre vertically	Центрувати по вертикалі
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
 Changing the data or the results afterwards takes the signature away.	Подальша зміна даних або результатів знімає підпис.
 Channel	Канал
 Characteristic	Характеристика
+Check	Перевірка
 Check settings	Параметри перевірки
 Check {} failed: {}	Помилка перевірки {}: {}
 Checking the project	Триває перевірка проєкту
@@ -103,6 +110,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Closed: nothing is routed along it	Закрита: по ній нічого не прокладається
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Code	Код
 Coding: {}	Кодування: {}
@@ -126,8 +134,10 @@ Connection class {} already exists	Клас з’єднання {} уже існ
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
+Connection points: {}	Точки підключення: {}
 Connections	З’єднання
 Connector	Роз’єм
+Contact image	Відображення контактів
 Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакти брязкотять під час замикання
@@ -176,7 +186,7 @@ Description (page macros: default the page description)	Опис (макроси
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
-Device connection box three-phase	Приєднувальна коробка приладу трифазна
+Device box	Блок пристрою
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -224,6 +234,7 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
 Export failed: {}	Помилка експорту: {}
@@ -233,13 +244,16 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Field cables	Польові кабелі
 Field wiring	Польовий монтаж
 File	Файл
 Files	Файли
 Fill level	Ступінь заповнення
 Filter	Фільтр
 Filter circuits…	Фільтр кіл…
+Filter connections…	Фільтрувати з’єднання…
 Filter devices…	Фільтрувати пристрої…
+Filter projects…	Фільтрувати проєкти…
 First fault current Id (A)	Струм першого замикання Id (А)
 Fit	Умістити
 Fits	Підходить до
@@ -265,6 +279,7 @@ Functional safety	Функціональна безпека
 Functions	Функції
 Fuse	Запобіжник
 General	Загальні
+Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
@@ -281,6 +296,7 @@ Harnesses	Джгути
 Heating	Обігрів
 Height	Висота
 Height above floor	Висота над підлогою
+Height above the mounting plate	Висота над монтажною панеллю
 Highest short-circuit current	Найбільший струм короткого замикання
 History	Журнал
 Hose no.	№ шланга
@@ -314,6 +330,8 @@ Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
 Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
+Invalid item number: {}	Неприпустимий номер елемента: {}
+Invalid segment name: {}	Недійсна назва сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	Ідентифікатори елементів (за замовчуванням: уся сторінка як макрос сторінки)
@@ -321,11 +339,10 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
-Junction box with terminals	Відгалужувальна коробка з клемами
-Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
+Label	Мітка
 Language	Мова
 Languages	Мови
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
@@ -335,13 +352,14 @@ Last changed	Остання зміна
 Last changed by	Останню зміну вніс
 Layer	Шар
 Layers	Шари
-Leave out stored baselines and wiring marks	Не включати базові версії та позначки монтажу проводів
+Leave out checkpoints, release projects and wiring marks	Не включати контрольні точки, проєкти затверджень та позначки монтажу проводів
 Left	Ліворуч
 Left side	Ліва сторона
 Legal and privacy	Правова інформація та конфіденційність
 Legal notice	Вихідні дані
 Legal notice of the operator, disclaimer and privacy notice	Вихідні дані оператора, відмова від відповідальності та повідомлення про конфіденційність
 Length	Довжина
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Довжина в мм, що враховується для проводів і шлангів між кабельними каналами (0: як накреслено)
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
@@ -368,6 +386,7 @@ Location (+)	Розташування (+)
 Locked	Заблокований
 Locked by {}	Заблоковано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Опір петлі Zs (Ом)
 Luminaires	Світильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Світильники без світлорозподілу та без світлового потоку залишаються темними: {}
@@ -391,6 +410,8 @@ Material	Матеріал
 Measured at the origin	Виміряно на вводі
 Median {} %	Медіана {} %
 Medium	Середовище
+Message	Повідомлення
+Messages	Повідомлення
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
 Metre	Метр
 Millimetre	Міліметр
@@ -415,17 +436,16 @@ NC contact	Розмикальний контакт
 NO contact	Замикальний контакт
 Name	Назва
 Name (default: the name of the file)	Назва (типово: назва файлу)
-Name of the block	Назва блоку
 Name of the copy	Назва копії
 Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр. кадастрова ділянка
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
-Name of the scheme	Назва схеми
 Name of the template	Назва шаблону
 Net	Мережа
 Never	Ніколи
 New group	Нова група
 New installation	Нова установка
 New name	Нова назва
+New part number	Новий номер виробу
 Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка
@@ -435,6 +455,8 @@ No cable {}	Немає кабелю {}
 No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
+No connection {}	Немає з’єднання {}
+No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
@@ -457,12 +479,15 @@ No parts found	Виробів не знайдено
 No planned device {}	Немає запланованого пристрою {}
 No plug {}	Немає штекера {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
+No projects found	Проєктів не знайдено
 No protection {}	Немає захисту {}
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
 No report block {}	Немає блоку звітів {}
+No revision {}	Немає ревізії {}
 No room named {}	Немає приміщення з назвою {}
 No routed wire {} – {}	Немає прокладеного проводу {} – {}
+No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No rule {}	Немає правила {}
 No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
@@ -507,13 +532,16 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Object	Об’єкт
 Off	Вимк.
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
+Opening	Проріз
 Operating pressure	Робочий тиск
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
@@ -521,6 +549,7 @@ Orientation	Орієнтація
 Other	Інше
 Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
+Outline	Контур
 Output	Вихід
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
@@ -609,6 +638,7 @@ Press	Прес
 Previous page	Попередня сторінка
 Price	Ціна
 Price unit	Одиниця ціни
+Printing failed: {}	Помилка друку: {}
 Privacy	Конфіденційність
 Problem	Проблема
 Problems	Проблеми
@@ -666,6 +696,7 @@ Reject	Відхилити
 Relative humidity	Відносна вологість
 Relay	Реле
 Relay, time relay, counter	Реле, реле часу, лічильник
+Release	Затвердити
 Released	Затверджено
 Released pages cannot be moved	Затверджені сторінки не можна переміщувати
 Remark	Примітка
@@ -688,6 +719,7 @@ Required	Потрібно
 Required illuminance	Потрібна освітленість
 Required uniformity	Потрібна рівномірність
 Reserve	Резерв
+Reset filter	Скинути фільтр
 Resistor	Резистор
 Resolution	Роздільна здатність
 Responsible for the content	Відповідальний за зміст
@@ -707,6 +739,7 @@ Rotation	Поворот
 Round	Круглий
 Route	Обхід
 Routing	Прокладання
+Routing rules	Правила прокладання
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
 Rule	Правило
 Rule set	Набір правил
@@ -727,6 +760,7 @@ Search parts	Пошук виробів
 Searching…	Пошук…
 Section	Розділ
 Segment	Ділянка
+Segment {} already exists	Сегмент {} уже існує
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
 Selection list	Список вибору
@@ -779,6 +813,7 @@ State	Стан
 Status	Стан
 Step {} of the batch ({}) failed, the batch was taken back: {}	Крок {} пакета ({}) не виконано, пакет скасовано: {}
 Stop	Стоп
+Stored scripts	Збережені скрипти
 String	Ланцюжок
 Strip	Клемник
 Structure	Структура
@@ -792,6 +827,7 @@ Supply system	Мережа живлення
 Swing frame	Поворотна рама
 Symbol	Символ
 Symbol key	Ключ символу
+Symbol: {}	Символ: {}
 Symbolic address	Символьна адреса
 Symbols	Символи
 System	Система
@@ -815,6 +851,7 @@ Test instrument	Вимірювальний прилад
 Test instruments (IEC 61557)	Вимірювальні прилади (IEC 61557)
 Tested by	Перевірив
 Text	Текст
+Text height in mm	Висота тексту в мм
 Text to find	Текст для пошуку
 Texts	Тексти
 The PLC plugin is switched off	Плагін ПЛК вимкнено
@@ -839,7 +876,6 @@ The reference drawing {} has no linked file	В опорного кресленн
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Опорна точка ділянки не має широти та довготи: сонце неможливо розмістити
 The required values are not reached	Потрібні значення не досягаються
 The required values are reached	Потрібні значення досягаються
-The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
@@ -875,15 +911,16 @@ Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
+Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу
+Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
 Unknown part: {}	Невідомий виріб: {}
 Unknown property: {}	Невідома властивість: {}
-Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report step: {}	Невідомий крок звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown scheme: {}	Невідома схема: {}
@@ -892,7 +929,9 @@ Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
+Unknown view: {}	Невідоме подання: {}
 Update	Оновити
+Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
 User	Користувач
@@ -915,6 +954,7 @@ Warning	Попередження
 Warnings	Попередження
 Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
+Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0
 Window	Вікно
@@ -931,6 +971,7 @@ Working plane	Робоча площина
 X position in mm (window macros)	Положення X у мм (макроси вікон)
 Y position in mm, downwards (window macros)	Положення Y у мм, донизу (макроси вікон)
 Yes	Так
+Yes / no	Так / ні
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ заборонено
 approved	погоджено
@@ -961,6 +1002,7 @@ yes	так
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну
+{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
@@ -973,7 +1015,9 @@ yes	так
 {} lx, uniformity {}	{} lx, рівномірність {}
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
+{} on page {}	{} на сторінці {}
 {} parts	Виробів: {}
+{} projects	Проєктів: {}
 {} symbols	Символів: {}
 {} users	Користувачів: {}
 {} wires	Проводів: {}

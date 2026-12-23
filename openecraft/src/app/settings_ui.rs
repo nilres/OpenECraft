@@ -95,6 +95,7 @@ impl App {
                         Node::Environment => self.environment_settings(ui),
                         Node::Paths => self.paths_settings(ui),
                         Node::Import => self.import_settings(ui),
+                        Node::PartsFolders => self.parts_folders_settings(ui),
                     }
                 });
             });
@@ -142,6 +143,7 @@ impl App {
                 }
             }
         });
+        self.pin_label_settings(ui);
         ui_kit::card(ui, |ui| {
             ui.weak(tr("These settings are edited in their panes:"));
             let mut run_cmd = None;
@@ -166,11 +168,67 @@ impl App {
         });
     }
 
+    /// Side and shift of the connection point designations of the project (#1544); a change is
+    /// a command of the registry, one undo step.
+    fn pin_label_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, PIN_LABEL_OFFSET_X, PIN_LABEL_OFFSET_Y, PIN_LABEL_SIDE};
+        let mut write: Vec<(&str, String)> = Vec::new();
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("Connection point designations"));
+            egui::Grid::new("pin_label_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+                for key in [PIN_LABEL_SIDE, PIN_LABEL_OFFSET_X, PIN_LABEL_OFFSET_Y] {
+                    let Some(def) = settings::def(key) else { continue };
+                    let (value, level) = settings::resolve(&self.session.prj, key);
+                    ui.label(def.title());
+                    if key == PIN_LABEL_SIDE {
+                        let title = |v: &str| if v.is_empty() { tr("Automatic").to_string() } else { def.choice_title(v) };
+                        egui::ComboBox::from_id_salt(key).selected_text(title(&value)).show_ui(ui, |ui| {
+                            for v in std::iter::once("").chain(def.choices.iter().map(String::as_str)) {
+                                if ui.selectable_label(v == value, title(v)).clicked() && v != value {
+                                    write.push((key, v.to_string()));
+                                }
+                            }
+                        });
+                    } else {
+                        // Applied when the editing ends: one undo step for a drag.
+                        let stored = value.parse::<f32>().unwrap_or(0.0);
+                        let mut n = self.settings.shifting.filter(|(k, _)| *k == key).map_or(stored, |(_, n)| n);
+                        let r = ui.add(egui::DragValue::new(&mut n).range(-50.0..=50.0).clamp_existing_to_range(false).speed(0.1).max_decimals(2).suffix(" mm").update_while_editing(false));
+                        if r.changed() {
+                            self.settings.shifting = Some((key, n));
+                        }
+                        if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                            if let Some((k, n)) = self.settings.shifting.take_if(|(k, _)| *k == key) {
+                                write.push((k, ((n * 100.0).round() / 100.0).to_string()));
+                            }
+                        }
+                    }
+                    ui.weak(origin_text(level));
+                    if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                        write.push((key, String::new()));
+                    }
+                    ui.end_row();
+                }
+            });
+            ui.weak(tr("For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is."));
+        });
+        for (key, value) in write {
+            if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+    }
+
     fn server_links(&mut self, ui: &mut egui::Ui) {
         ui_kit::card(ui, |ui| {
             ui_kit::card_header(ui, tr("Project server"));
             self.server_autosave_setting(ui);
             ui.weak(tr("The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server."));
+        });
+        ui_kit::card(ui, |ui| {
+            egui::CollapsingHeader::new(tr("Advanced")).id_salt("servers_advanced").default_open(!self.shell.require_encryption).show(ui, |ui| {
+                openecraft_ui::encryption::switch(ui, &mut self.shell.require_encryption);
+            });
         });
         ui_kit::card(ui, |ui| {
             ui.weak(tr("Addresses and sign-in of the servers are set in their panes:"));
@@ -267,7 +325,7 @@ impl App {
                 Target::File(path) => {
                     ui.label(tr("File"));
                     ui.horizontal_wrapped(|ui| {
-                        ui.add(egui::TextEdit::singleline(path).desired_width(320.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, path, 320.0));
                         let r = ui.add_enabled(!self.recent.is_empty(), egui::Button::new(tr("Recent projects")));
                         egui::Popup::menu(&r).show(|ui| {
                             for r in crate::recent::shown(&self.recent) {
@@ -281,11 +339,11 @@ impl App {
                 }
                 Target::Server(p) => {
                     ui.label(tr("Server"));
-                    ui.add(egui::TextEdit::singleline(&mut p.url).desired_width(320.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.url, 320.0));
                     ui.end_row();
                     ui.label(tr("Project"));
                     ui.horizontal_wrapped(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0).hint_text(tr("Name on the server")));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.name, 200.0).hint_text(tr("Name on the server")));
                         let r = ui.add_enabled(!self.remote.projects.is_empty(), egui::Button::new(tr("Projects on the server")));
                         egui::Popup::menu(&r).show(|ui| {
                             for s in &self.remote.projects {
@@ -347,7 +405,11 @@ impl App {
         ui_kit::card(ui, |ui| {
             egui::Grid::new("appearance_ui").num_columns(2).min_col_width(150.0).spacing([16.0, 8.0]).show(ui, |ui| {
                 ui.label(tr("Theme"));
-                ui.horizontal(|ui| self.cmd_menu(ui, Cmd::Theme));
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| self.cmd_menu(ui, Cmd::Theme));
+                    ui.checkbox(&mut self.shell.white_sheets, tr("Keep the sheets white in the dark theme"))
+                        .on_hover_text(tr("The pages, forms and the panel layout are drawn on white paper with black lines; off: dark sheets with light lines"));
+                });
                 ui.end_row();
                 ui.label(tr("UI scale"));
                 ui.horizontal_wrapped(|ui| {
@@ -735,7 +797,7 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Upload, tr("Export…")).clicked() {
                     let json = self.ribbon.custom.to_json();
-                    self.export(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json);
+                    self.save_bytes(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json.as_bytes());
                 }
                 if icons::text_button(ui, Icon::Download, tr("Import…")).clicked() {
                     self.io.open(&ctx, Purpose::Ribbon);
@@ -863,7 +925,7 @@ impl App {
             egui::Grid::new("general_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
                 ui.label(name(IDENTITY));
                 let mut text = self.settings.identity.clone().unwrap_or_else(|| settings::identity().unwrap_or_default());
-                let r = ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(self.remote.user.clone()));
+                let r = ui.add_enabled(can, openecraft_ui::ui_kit::text_field(ui, &mut text, 220.0).hint_text(self.remote.user.clone()));
                 if r.changed() {
                     self.settings.identity = Some(text);
                 }
@@ -1001,6 +1063,77 @@ impl App {
         }
     }
 
+    /// The parts folders the parts database is kept in (plan 3.10, decision 10).
+    fn parts_folders_settings(&mut self, ui: &mut egui::Ui) {
+        use crate::parts_folders::Folders;
+        ui.weak(tr("The parts database is kept in a parts folder: a file for each part, its picture and 3D model beside it. One folder of the list is the active one; a folder of a git checkout or a share can be added."));
+        ui.add_space(4.0);
+        let ctx = ui.ctx().clone();
+        let Some(folders) = self.autosave.parts_folders() else { return };
+        if !folders.in_folder() {
+            ui.weak(if folders.pending() { tr("The parts folder is being read.") } else { tr("The parts database is kept in the store of the app: its parts folder could not be used.") });
+            return;
+        }
+        let list = folders.folders.clone();
+        let (mut switch, mut remove, mut add) = (None, None, None);
+        egui::Grid::new("parts_folders").num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
+            for (at, path) in list.list.iter().enumerate() {
+                if ui.radio(at == list.active, Folders::name(path)).on_hover_text(tr("The active parts folder")).clicked() && at != list.active {
+                    switch = Some(at);
+                }
+                ui.weak(path.as_str());
+                if at != list.active && ui.button(tr("Remove from the list")).on_hover_text(tr("The folder and its files stay where they are")).clicked() {
+                    remove = Some(at);
+                }
+                ui.end_row();
+            }
+        });
+        ui.horizontal(|ui| {
+            if openecraft_ui::io::has_file_system() && ui.button(tr("Add folder…")).clicked() {
+                add = openecraft_ui::io::pick_folder();
+            }
+            if ui.button(tr("Reset parts database…")).on_hover_text(tr("Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder")).clicked() {
+                self.settings.confirm_parts_reset = true;
+            }
+        });
+        if self.settings.confirm_parts_reset {
+            let mut answer = None;
+            ui_kit::card(ui, |ui| {
+                ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", self.parts_db.len()));
+                ui.horizontal(|ui| {
+                    if ui.button(tr("Reset database")).clicked() {
+                        answer = Some(true);
+                    }
+                    if ui.button(tr("Cancel")).clicked() {
+                        answer = Some(false);
+                    }
+                });
+            });
+            if let Some(yes) = answer {
+                self.settings.confirm_parts_reset = false;
+                if yes {
+                    self.reset_parts_database(&ctx);
+                }
+            }
+        }
+        let Some(folders) = self.autosave.parts_folders() else { return };
+        if let Some(path) = add {
+            let at = folders.add(&path);
+            switch = switch.or(Some(at));
+        }
+        if let Some(at) = remove {
+            folders.folders.remove(at);
+        }
+        if let Some(at) = switch {
+            // A write of the autosave still under way goes into the folder before it is left.
+            self.autosave.finish();
+            let Some(folders) = self.autosave.parts_folders() else { return };
+            if let Err(why) = folders.switch(at, &self.parts_db) {
+                self.notify_failure(&ctx, tr("The parts folder could not be switched."), why);
+            }
+        }
+    }
+
     /// Paths, the category tree and the backup of the user (roadmap F27B.9): the folders
     /// the dialogs of projects, templates and libraries start in, the categories the part
     /// browser shows first and whether saving a project file keeps the older one; kept in
@@ -1027,7 +1160,7 @@ impl App {
                     let r = if key == PART_CATEGORIES {
                         ui.add_enabled(can, egui::TextEdit::multiline(&mut text).desired_width(320.0).desired_rows(4).hint_text(tr("One category a line, shown first in this order")))
                     } else {
-                        ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(260.0))
+                        ui.add_enabled(can, openecraft_ui::ui_kit::text_field(ui, &mut text, 260.0))
                     };
                     if r.changed() {
                         self.settings.typing = Some((key, text.clone()));
@@ -1114,9 +1247,28 @@ impl App {
             }
         });
         ui.add_space(4.0);
-        ui.weak(tr("The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points another axis up so that it stands on Z. They apply to the 3D models of parts and EDZ archives read from now on."));
+        ui.weak(tr("The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points Z or X up so that its height lies along Y, as the 3D views have it. They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP) read from now on."));
         if let Some((key, value)) = write {
             self.write_user_setting(ui.ctx(), key, &value);
+        }
+        if can {
+            self.master_data_setting(ui);
+        }
+    }
+
+    /// The folder of the EPLAN symbol library exports that imports of parts and macros take
+    /// the symbols from that the macros only name; the same as in the dialog of a parts import.
+    fn master_data_setting(&mut self, ui: &mut egui::Ui) {
+        let dir = self.master_data_dir();
+        let warning = crate::style::Level::Warning.color(ui.visuals().dark_mode, ui.visuals().text_color());
+        let mut chosen = parts_import_ui::Chosen::Nothing;
+        ui.add_space(4.0);
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("EPLAN symbol libraries"));
+            chosen = parts_import_ui::master_data(ui, dir.as_deref(), &Default::default(), warning);
+        });
+        if let parts_import_ui::Chosen::MasterData(choose) = chosen {
+            self.choose_master_data(choose);
         }
     }
 

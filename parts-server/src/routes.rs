@@ -15,17 +15,18 @@ use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
 use openecraft_auth::cloudflare::Verifier;
-use openecraft_auth::{AccessConfig, AccessFile, ClientIp, Directory, SignInError, Throttle, TrustedProxies};
+use openecraft_auth::{log_text, AccessConfig, AccessFile, ClientIp, Directory, SignInError, Throttle, TrustedProxies};
 use openecraft_parts::access::{groups_of, with_groups, Access, Grant, Group, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{
-    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportResult, Installed, Login, PartList,
+    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportFailure, ImportResult, Installed, Login, PartList,
     PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
 use openecraft_parts::portal::{
     catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, Submission, SubmissionKind, User,
 };
+use openecraft_core::store::parts_folder;
 use openecraft_parts::{import, quality, to_csv, Part};
 use serde::Deserialize;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -55,6 +56,9 @@ pub struct AppState {
     /// Dashboard shown or hidden by the start options (`--dashboard`); `None`: as the
     /// access settings say.
     pub dashboard: Option<bool>,
+    /// The server holds the shared parts of OpenECraft (`--shared-parts`): a part suggested or
+    /// imported as a catalog states its licence.
+    pub shared_parts: bool,
     /// The legal notice of the operator, shown by the web page.
     pub legal: Arc<openecraft_parts::legal::LegalNotice>,
     /// Checks the tokens of Cloudflare Access (`cloudflare_access` of the access settings).
@@ -63,6 +67,9 @@ pub struct AppState {
     pub trusted_proxies: TrustedProxies,
     /// Set while a compaction runs (`POST /compact`): only one at a time.
     pub compacting: Arc<std::sync::atomic::AtomicBool>,
+    /// EDZ archives uploaded through the web page and their imports; `None` without an
+    /// importer.
+    pub uploads: Option<Arc<crate::uploads::Uploads>>,
 }
 
 impl AppState {
@@ -80,11 +87,17 @@ impl AppState {
             registration: None,
             registrations: Arc::default(),
             dashboard: None,
+            shared_parts: false,
             compacting: Arc::default(),
             legal: Arc::default(),
             cloudflare,
             trusted_proxies: TrustedProxies::default(),
+            uploads: None,
         }
+    }
+
+    pub fn with_uploads(self, uploads: Arc<crate::uploads::Uploads>) -> AppState {
+        AppState { uploads: Some(uploads), ..self }
     }
 
     /// Checks the tokens of Cloudflare Access with this verifier (keys without network).
@@ -93,8 +106,8 @@ impl AppState {
         AppState { cloudflare: Some(Arc::new(verifier)), ..self }
     }
 
-    pub fn with_trusted_proxies(self, proxies: Vec<std::net::IpAddr>) -> AppState {
-        AppState { trusted_proxies: TrustedProxies(proxies), ..self }
+    pub fn with_trusted_proxies(self, trusted_proxies: TrustedProxies) -> AppState {
+        AppState { trusted_proxies, ..self }
     }
 
     pub fn with_registration(self, fixed: Option<bool>) -> AppState {
@@ -103,6 +116,10 @@ impl AppState {
 
     pub fn with_dashboard(self, fixed: Option<bool>) -> AppState {
         AppState { dashboard: fixed, ..self }
+    }
+
+    pub fn with_shared_parts(self, shared_parts: bool) -> AppState {
+        AppState { shared_parts, ..self }
     }
 
     /// True if users may register themselves now.
@@ -196,12 +213,14 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/parts/{number}/attachments/{id}"), delete(detach))
         .route(&api("/files/{id}"), get(file))
         .route(&api("/import"), post(import_parts))
+        .route(&api("/uploads"), get(uploads).post(upload).layer(DefaultBodyLimit::disable()))
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
         .route(&api("/compact"), post(compact).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/catalogs"), get(catalogs))
         .route(&api("/catalogs/{id}"), get(get_catalog).put(put_catalog).delete(delete_catalog))
+        .route(&api("/catalogs/{id}/parts.zip"), get(export_catalog_zip).post(import_catalog_zip))
         .route(&api("/catalogs/{id}/grants"), get(catalog_grants).put(set_catalog_grants))
         .route(&api("/catalogs/{id}/logo"), get(catalog_logo).put(put_catalog_logo).delete(delete_catalog_logo))
         .route(&api("/groups"), get(list_groups))
@@ -228,7 +247,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/bundled/{id}"), post(install_bundled))
         .route(&api("/access"), get(access).put(save_access))
         .layer(DefaultBodyLimit::max(openecraft_parts::api::MAX_BODY))
-        .layer(axum::middleware::from_fn_with_state(openecraft_parts::api::MAX_BODY, openecraft_auth::announced_size))
+        .layer(axum::middleware::from_fn_with_state(openecraft_parts::api::MAX_BODY, announced_size))
         .layer(axum::middleware::from_fn_with_state(state.clone(), signed_in_changes))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         .layer(axum::Extension(state.trusted_proxies.clone()))
@@ -398,6 +417,7 @@ async fn info(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<
         access,
         registration: state.registration_open(),
         dashboard: state.dashboard_shown(),
+        shared_parts: state.shared_parts,
     }))
 }
 
@@ -687,9 +707,214 @@ async fn import_parts(State(state): State<AppState>, headers: HeaderMap, body: S
             return Err(bad(format!("successor '{}' of part '{}' not found", p.successor, p.number)));
         }
     }
+    // The checks of the files of the gate (plan 3.10): a part whose files cannot be written as a
+    // parts folder is left out and named, the others are imported.
+    let mut failed = Vec::new();
+    let mut refused = std::collections::BTreeSet::new();
+    for (i, f) in parts_folder::check_unwritten(&parts).map_err(bad)? {
+        refused.insert(i);
+        failed.push(ImportFailure { number: f.number, file: String::new(), check: f.finding.check.into(), message: f.finding.message });
+    }
+    let parts: Vec<Part> = parts.into_iter().enumerate().filter(|(i, _)| !refused.contains(i)).map(|(_, p)| p).collect();
     let imported = store.put_parts(&user.name, parts)?.len();
-    log::info!("imported {imported} parts ({})", user.name);
-    Ok(Json(ImportResult { imported, revision: store.revision }))
+    log::info!("imported {imported} parts, {} refused ({})", failed.len(), user.name);
+    Ok(Json(ImportResult { imported, revision: store.revision, failed }))
+}
+
+/// The catalog `id` as a ZIP archive of its parts folder ([`crate::folder_zip::pack`]).
+async fn export_catalog_zip(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>) -> Result<impl IntoResponse> {
+    reader(&state, &headers)?;
+    let (catalog, parts, files) = {
+        let store = store(&state);
+        let catalog = store.catalog(&id)?.ok_or_else(|| not_found(format!("catalog '{id}' not found")))?;
+        let query = PartQuery { catalog: Some(catalog.id.clone()), ..Default::default() };
+        let parts = store.list(&query)?.1;
+        let mut files = std::collections::HashMap::new();
+        for a in parts.iter().flat_map(|p| &p.attachments) {
+            if !files.contains_key(&a.id) {
+                if let Some(f) = store.file(&a.id)? {
+                    files.insert(a.id.clone(), f.data);
+                }
+            }
+        }
+        (catalog, parts, files)
+    };
+    let date = openecraft_parts::date_from_unix(now());
+    let bytes = crate::folder_zip::pack(&catalog, parts, &|id| files.get(id).cloned(), &date).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?;
+    let name: String = catalog.id.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
+    Ok((export_headers("application/zip", &format!("{name}.zip")), bytes))
+}
+
+/// Imports a ZIP archive of a parts folder into the catalog `id` ([`crate::folder_zip::unpack`]):
+/// a missing catalog is created from the archive's `catalog.json`, a stored one keeps its
+/// settings. Every part goes into the catalog. A part the quality gate or the checks of the
+/// server refuse is listed in [`ImportResult::failed`]; the others are imported (plan 3.10, #1071).
+async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>, body: Bytes) -> Result<Json<ImportResult>> {
+    let (user, access) = user(&state, &headers)?;
+    if !access.anywhere(PartsRight::EditParts) {
+        return Err(forbidden(format!("user '{}' is not allowed to do this", user.name)));
+    }
+    if id.trim().is_empty() || id.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(bad("a catalog id must not be empty or contain blanks"));
+    }
+    // A part that names no licence has the one of its catalog (decision 7): that of the archive's
+    // catalog.json, else that of the stored catalog the part goes into.
+    let stored_licence = store(&state).catalog(&id)?.map(|c| c.licence).unwrap_or_default();
+    let unpacked = crate::folder_zip::unpack(&body, &stored_licence, state.shared_parts).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
+    let mut store = store(&state);
+    let catalog = match store.catalog(&id)? {
+        Some(catalog) => {
+            need_on(&user, &access, PartsRight::EditParts, &catalog.manufacturer, &catalog.id)?;
+            catalog
+        }
+        None => {
+            let mut catalog = Catalog { id: id.clone(), parts: 0, logo: None, ..unpacked.catalog.clone().unwrap_or_default() };
+            if catalog.name.trim().is_empty() {
+                catalog.name = id.clone();
+            }
+            openecraft_parts::check_links(&catalog.links).map_err(|e| bad(format!("catalog '{id}': {e}")))?;
+            need_on(&user, &access, PartsRight::EditCatalogs, &catalog.manufacturer, &id)?;
+            store.put_catalog(catalog)?
+        }
+    };
+    let licence = unpacked.catalog.as_ref().map(|c| c.licence.clone()).unwrap_or_default();
+    let mut failed = unpacked.failed;
+    let numbers: std::collections::BTreeSet<String> = unpacked.parts.iter().map(|(_, p)| p.number.clone()).collect();
+    let mut parts = Vec::new();
+    for (file, mut part) in unpacked.parts {
+        part.catalog = catalog.id.clone();
+        // The licence the gate checked it with, where the catalog does not give it.
+        if part.licence.trim().is_empty() && licence.trim() != catalog.licence.trim() {
+            part.licence = licence.clone();
+        }
+        let old = store.get(&part.number)?;
+        let checked = (|| -> Result<()> {
+            check_part(&part)?;
+            if part.successor == part.number {
+                return Err(bad(format!("part '{}' cannot be its own successor", part.number)));
+            }
+            if let Some(old) = &old {
+                need_on(&user, &access, PartsRight::EditParts, &old.manufacturer, &old.catalog)?;
+            }
+            need_on(&user, &access, PartsRight::EditParts, &part.manufacturer, &part.catalog)?;
+            check_new_number(&store, &part.number)?;
+            if !part.successor.is_empty() && !numbers.contains(&part.successor) && store.get(&part.successor)?.is_none() {
+                return Err(bad(format!("successor '{}' of part '{}' not found", part.successor, part.number)));
+            }
+            Ok(())
+        })();
+        match checked {
+            Ok(()) => {
+                // The kind of a file the archive does not hold (it is guessed from the name).
+                for a in &mut part.attachments {
+                    if let Some(known) = old.iter().flat_map(|o| &o.attachments).find(|o| o.id == a.id && o.name == a.name) {
+                        a.kind = known.kind;
+                    }
+                }
+                parts.push(part);
+            }
+            Err(e) => failed.push(ImportFailure { number: part.number, file, check: "server".into(), message: e.message }),
+        }
+    }
+    let imported = store.put_parts_with_files(&user.name, parts, unpacked.files)?.len();
+    log::info!("imported {imported} parts into catalog {}, {} refused ({})", catalog.id, failed.len(), user.name);
+    Ok(Json(ImportResult { imported, revision: store.revision, failed }))
+}
+
+/// [`openecraft_auth::announced_size`] for every request but uploads, which have their
+/// own limit ([`crate::uploads::Config::max_bytes`]).
+async fn announced_size(max: State<usize>, req: Request, next: Next) -> Response {
+    if req.uri().path().ends_with(&format!("{API_PREFIX}/uploads")) {
+        next.run(req).await
+    } else {
+        openecraft_auth::announced_size(max, req, next).await
+    }
+}
+
+#[derive(Deserialize)]
+struct UploadQuery {
+    name: String,
+}
+
+/// The uploads, for those who may import parts.
+fn uploads_of(state: &AppState, headers: &HeaderMap) -> Result<(User, Arc<crate::uploads::Uploads>)> {
+    let (user, access) = user(state, headers)?;
+    if !access.anywhere(PartsRight::EditParts) {
+        return Err(forbidden(format!("user '{}' is not allowed to do this", user.name)));
+    }
+    let uploads = state.uploads.clone().ok_or_else(|| AppError::new(StatusCode::SERVICE_UNAVAILABLE, "this server imports no uploaded files (no importer)".into()))?;
+    Ok((user, uploads))
+}
+
+/// The uploads and what the server takes.
+#[derive(serde::Serialize)]
+struct UploadList {
+    /// Largest upload in bytes.
+    max_bytes: u64,
+    /// Whether the imports take symbols from EPLAN master data.
+    master_data: bool,
+    jobs: Vec<crate::uploads::Job>,
+}
+
+async fn uploads(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<UploadList>> {
+    let (_, uploads) = uploads_of(&state, &headers)?;
+    let c = uploads.config();
+    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: c.master_data.is_some(), jobs: uploads.list() }))
+}
+
+/// Takes an EDZ archive (`?name=<file>`) of at most the configured size, written to disk
+/// as it arrives, and queues its import with the token of the request.
+async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::uploads::Job>> {
+    use http_body_util::BodyExt;
+    use tokio::io::AsyncWriteExt;
+    let (user, uploads) = uploads_of(&state, &headers)?;
+    let token = presented(&headers).ok_or_else(|| bad("uploading needs a sign-in with a user name and password or the access token"))?.to_string();
+    let name = crate::uploads::file_name(&q.name).map_err(bad)?;
+    let max = uploads.config().max_bytes;
+    let too_large = || AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20));
+    let announced = headers.get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
+    if announced.is_some_and(|n| n > max) {
+        return Err(too_large());
+    }
+    let (job, path) = uploads.begin(&name, &user.name);
+    // Removes the file and fails the job unless it is queued, also when the request is dropped.
+    let arriving = crate::uploads::Arriving::new(uploads.clone(), job.id, path.clone());
+    let result: Result<u64> = async {
+        let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(&path).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?);
+        let mut body = body;
+        let mut written = 0u64;
+        let mut noted = 0u64;
+        while let Some(frame) = body.frame().await {
+            let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
+            let Ok(data) = frame.into_data() else { continue };
+            written += data.len() as u64;
+            if written > max {
+                return Err(too_large());
+            }
+            file.write_all(&data).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+            if written - noted >= 16 << 20 {
+                uploads.received(job.id, written);
+                noted = written;
+            }
+        }
+        file.flush().await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+        Ok(written)
+    }
+    .await;
+    match result {
+        Ok(written) => {
+            uploads.received(job.id, written);
+            log::info!("upload {} ({name}, {written} bytes) by {} queued for import", job.id, user.name);
+            arriving.keep();
+            uploads.queue(job.id, path, token);
+            Ok(Json(uploads.job(job.id).unwrap_or(job)))
+        }
+        Err(e) => {
+            uploads.failed(job.id, &e.message);
+            drop(arriving);
+            Err(e)
+        }
+    }
 }
 
 /// Who writes an export: this server, its version and the revision of the database.
@@ -984,13 +1209,13 @@ async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(l
     let account = match local {
         Some(a) if password_matches(&login.password, Some(&a.password)).await => a,
         Some(_) => {
-            log::warn!("failed login of '{}'", login.name);
+            log::warn!("failed login of '{}'", log_text(&login.name));
             return Err(refused());
         }
         None if !directories => {
             // As long as a wrong password, so the answer does not tell which names exist.
             password_matches(&login.password, None).await;
-            log::warn!("failed login of '{}'", login.name);
+            log::warn!("failed login of '{}'", log_text(&login.name));
             return Err(refused());
         }
         None => {
@@ -999,7 +1224,7 @@ async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(l
                 Ok(identity) => identity,
                 Err(SignInError::Unavailable(e)) => return Err(AppError::new(StatusCode::SERVICE_UNAVAILABLE, e)),
                 Err(_) => {
-                    log::warn!("failed login of '{}'", login.name);
+                    log::warn!("failed login of '{}'", log_text(&login.name));
                     return Err(refused());
                 }
             };
@@ -1027,7 +1252,7 @@ async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(l
         None if !account.user.provider.is_empty() => account,
         _ => {
             drop(store);
-            log::warn!("failed login of '{}': the account changed meanwhile", login.name);
+            log::warn!("failed login of '{}': the account changed meanwhile", log_text(&login.name));
             return Err(refused());
         }
     };
@@ -1171,8 +1396,9 @@ fn suggested(part: Part) -> Part {
 }
 
 /// Whether the suggested `part` can be added: when it is suggested and again when it is
-/// approved, as the parts of the server change in between.
-fn check_suggestion(store: &Store, part: &Part) -> Result<()> {
+/// approved, as the parts of the server change in between. `shared`: the server holds the
+/// shared parts of OpenECraft, so the part needs a licence.
+fn check_suggestion(store: &Store, part: &Part, shared: bool) -> Result<()> {
     check_part(part)?;
     if store.get(&part.number)?.is_some() {
         return Err(AppError::new(StatusCode::CONFLICT, format!("part '{}' already exists", part.number)).code(error_codes::NAME_CONFLICT));
@@ -1184,7 +1410,14 @@ fn check_suggestion(store: &Store, part: &Part) -> Result<()> {
     if !part.successor.is_empty() && store.get(&part.successor)?.is_none() {
         return Err(bad(format!("successor '{}' not found", part.successor)));
     }
-    let problems = quality::problems(part, &store.manufacturers()?);
+    // A part that names no licence has the one of its catalog (plan 3.10, decision 7).
+    let licence = match part.catalog.trim() {
+        "" => String::new(),
+        id => store.catalog(id)?.map(|c| c.licence).unwrap_or_default(),
+    };
+    let gated = Part { licence: if part.licence.trim().is_empty() { licence } else { part.licence.clone() }, ..part.clone() };
+    let mut problems = quality::problems(&gated, &store.manufacturers()?, shared);
+    problems.extend(parts_folder::check_unwritten(std::slice::from_ref(part)).map_err(bad)?.into_iter().map(|(_, f)| f.finding.message));
     if !problems.is_empty() {
         return Err(bad(format!("part '{}': {}", part.number, problems.join("; "))));
     }
@@ -1215,11 +1448,11 @@ async fn add_submission(State(state): State<AppState>, headers: HeaderMap, Json(
     }
     match submission.kind {
         SubmissionKind::NewPart => {
-            if !submission.licence_confirmed {
+            if state.shared_parts && !submission.licence_confirmed {
                 return Err(bad("confirm that the data may be passed on under the stated licence"));
             }
             let part = suggested(std::mem::take(&mut submission.part));
-            check_suggestion(&store, &part)?;
+            check_suggestion(&store, &part, state.shared_parts)?;
             // Only the fields of a new part are kept.
             submission.number = part.number.clone();
             submission.reason.clear();
@@ -1260,7 +1493,7 @@ async fn approve_submission(State(state): State<AppState>, headers: HeaderMap, P
     match submission.kind {
         SubmissionKind::NewPart => {
             let part = submission.part.clone();
-            check_suggestion(&store, &part)?;
+            check_suggestion(&store, &part, state.shared_parts)?;
             check_catalog(&store, &admin, &access, &part, None)?;
             store.put_parts(&submission.user, vec![part])?;
         }

@@ -88,6 +88,7 @@ pot	1.150.10.10.1.0.8.A
 ground	1.150.10.10.1.0.9.A
 earth_electrode	1.30.10.110.1.0.1.A
 intr	1.150.10.20.1.0.1.A
+intr_compact	1.150.10.20.1.0.2.A
 res	1.80.10.10.2.0.1.A
 cap	1.80.10.30.2.0.1.A
 diode	1.90.10.10.2.0.1.A
@@ -512,6 +513,7 @@ inst_socket3	1.180.10.30.n.0.4.A
 inst_socket_switched	1.180.10.30.n.0.5.A
 inst_socket_ip44	1.180.10.30.n.0.6.A
 inst_socket_cee	1.180.10.30.n.0.7.A
+inst_socket_outlet	1.180.10.30.n.0.10.A
 inst_switch_inter	1.180.10.40.1.0.5.A
 inst_switch_series	1.180.10.40.1.0.6.A
 inst_switch_blind	1.180.10.40.1.0.7.A
@@ -575,3 +577,4 @@ rcbo1n	1.30.10.75.4.0.1.A
 rcbo2	1.30.10.75.4.0.2.A
 rcbo3n	1.30.10.75.8.0.1.A
 rcbo4	1.30.10.75.8.0.2.A
+nfpa_prox_nc	1.100.10.20.2.0.10.A

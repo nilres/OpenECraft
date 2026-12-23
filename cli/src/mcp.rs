@@ -89,7 +89,7 @@ pub fn root_from_env() -> Option<PathBuf> {
 }
 
 /// Parameters of the tools that name files or folders.
-const PATH_PARAMS: [&str; 13] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces"];
+const PATH_PARAMS: [&str; 14] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces", "master_data"];
 
 /// Parameters of one tool that name a file unless they hold its content (JSON, starting with `{`), where the
 /// same name is no file in other tools (the check scheme of `check`, the report scheme of `report`).
@@ -97,14 +97,14 @@ const TOOL_PATH_PARAMS: [(&str, &str); 2] = [("check", "scheme"), ("run_script",
 
 /// Parameters that name a file or folder in one tool only, where the name means something else in others
 /// (tool, parameter).
-const TOOL_PATHS: [(&str, &str); 1] = [("sync_library", "source")];
+const TOOL_PATHS: [(&str, &str); 2] = [("sync_library", "source"), ("file_schemas", "project")];
 
 /// Parameters of the tools that name several files, separated by `;`.
 const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).
-const NOT_PATHS: [(&str, &str); 5] = [("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
+const NOT_PATHS: [(&str, &str); 7] = [("branch_merge", "take"), ("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
@@ -185,10 +185,39 @@ fn confine(root: &Path, tool: &str, args: &Map<String, Value>) -> Result<(), Str
 }
 
 /// Relative file and folder parameters of a call of `tool` in `root` ([`anchor`]), files outside it refused
-/// ([`confine`]): for the steps of `batch` and `run_script`, which name their files as they would alone.
-pub(crate) fn confine_call(root: &Path, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+/// ([`confine`]): for a call and the steps of `batch` and `run_script`, which name their files as they would alone. The
+/// scheme of `check` that names a check scheme of the open project `prj` is a name, not a file, and stays as it is.
+pub(crate) fn confine_call(root: &Path, prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+    let named = project_scheme(prj, tool, args);
     anchor(root, tool, args);
-    confine(root, tool, args)
+    let confined = confine(root, tool, args);
+    args.extend(named);
+    confined
+}
+
+/// [`confine_call`] for a call of `name` and, for `batch`, for its steps, which name their files as they would alone. The
+/// parameters of a stored script name none: the commands it calls are looked at while it runs ([`step_guard`]).
+pub(crate) fn confine_files(session: &Session, root: &Path, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+    if tools::is_script(session, name) {
+        return Ok(());
+    }
+    confine_call(root, session.project().ok(), name, args)?;
+    if name == openecraft_api::output::BATCH.name {
+        for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
+            let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
+            if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
+                confine_files(session, root, &command, step_args)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+/// The `scheme` of a call of `check` that names a check scheme of the open project `prj`, taken out of `args`.
+fn project_scheme(prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Option<(String, Value)> {
+    let key = args.get("scheme").and_then(Value::as_str).map(str::trim).filter(|_| tool == "check")?;
+    prj?.check_settings.find(key)?;
+    args.remove_entry("scheme")
 }
 
 /// The offer of the session: restricted when `OPENECRAFT_MCP_TOOLS` named tools.
@@ -223,26 +252,38 @@ pub(crate) fn check_step(session: &Session, name: &str, args: &Map<String, Value
     Ok(())
 }
 
+/// The limits of this server for the commands of a stored script, whose arguments are known only while it runs: the
+/// restricted offer and the folder of the files hold for each as for a call of its own.
+fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
+    let offer = session.mcp_tools_restricted.then(|| offer_of(session));
+    let root = session.mcp_root.clone();
+    Some(std::sync::Arc::new(move |prj, name, args| {
+        if offer.as_ref().is_some_and(|o| !o.offers(name)) {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{name} is not among the tools this MCP server offers (OPENECRAFT_MCP_TOOLS)")));
+        }
+        root.as_ref().map_or(Ok(()), |root| confine_call(root, Some(prj), name, args))
+    }))
+}
+
+/// The help of a tool for the client. That of a stored script is text of the project, not of this server.
+fn described(entry: &tools::Entry) -> String {
+    match entry {
+        tools::Entry::Plugin(c) if c.script.is_some() => openecraft_assistant::host::script_help(c),
+        e => e.help().into(),
+    }
+}
+
 /// The tools of the session for the protocol: relative files are in the root folder,
 /// files outside it are refused.
 struct Cli<'a>(&'a mut Session);
 
 impl Cli<'_> {
     fn run(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        self.0.plugins.step_guard = step_guard(self.0);
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
         if let Some(root) = self.0.mcp_root.clone() {
-            anchor(&root, name, &mut args);
-            confine(&root, name, &args)?;
-            // The commands of a batch name their files as they would alone.
-            if name == openecraft_api::output::BATCH.name {
-                for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
-                    let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
-                    if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
-                        confine_call(&root, &command, step_args)?;
-                    }
-                }
-            }
+            confine_files(self.0, &root, name, &mut args)?;
         }
         // The steps of the composite tools stay inside a restricted offer.
         if matches!(name, "batch" | "run_script") {
@@ -254,7 +295,7 @@ impl Cli<'_> {
 
 impl Host for Cli<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        let info = |e: &tools::Entry| ToolInfo { name: e.name().into(), help: e.help().into(), params: e.params().to_vec(), effect: e.effect(), open_world: e.open_world(self.0) };
+        let info = |e: &tools::Entry| ToolInfo { name: e.name().into(), help: described(e), params: e.params().to_vec(), effect: e.effect(), open_world: e.open_world(self.0) };
         tools::entries(self.0).iter().map(info).collect()
     }
 
@@ -263,7 +304,7 @@ impl Host for Cli<'_> {
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
-        let result = self.run(name, args);
+        let result = keep_on_branch(self.0, name).and_then(|_| self.run(name, args));
         if let Err(e) = &result {
             crate::log_file::failed(name, e);
         }
@@ -287,30 +328,108 @@ impl Host for Cli<'_> {
     }
 }
 
-pub fn serve(session: &mut Session, mut input: impl BufRead, mut output: impl Write) -> Result<(), String> {
-    session.origin = openecraft_core::engine::Origin::Mcp;
-    while let Some(line) = next_line(&mut input)? {
-        let line = match line {
-            Ok(line) => line,
-            Err(e) => {
-                writeln!(output, "{}", mcp::error(Value::Null, -32700, &format!("parse error: {e}")))
-                    .and_then(|_| output.flush())
-                    .map_err(|e| e.to_string())?;
-                continue;
-            }
-        };
-        if line.trim().is_empty() {
-            continue;
-        }
-        let reply = match serde_json::from_str::<Value>(&line) {
-            Ok(msg) => handle(session, &msg),
-            Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
-        };
-        if let Some(reply) = reply {
-            writeln!(output, "{reply}").and_then(|_| output.flush()).map_err(|e| e.to_string())?;
-        }
+/// An agent kept on a branch (roadmap 3.12) works on it from its first tool on a project folder and cannot leave,
+/// merge or discard it, nor write the files of a project past it.
+pub(crate) fn keep_on_branch(session: &mut Session, name: &str) -> Result<(), String> {
+    let Some(branch) = session.mcp_branch.clone() else { return Ok(()) };
+    if tools::branches::LEAVE.contains(&name) {
+        return Err(only_branch(&branch));
+    }
+    if session.branch.is_none() && session.folder().is_some() {
+        tools::branches::switch(session, &branch, true)?;
     }
     Ok(())
+}
+
+/// Why an agent kept on `branch` does not get a tool or a file.
+pub(crate) fn only_branch(branch: &str) -> String {
+    openecraft_api::coded(openecraft_api::ErrorKind::Refused, openecraft_i18n::tr_fmt!("This agent works on the branch {} only (OPENECRAFT_MCP_BRANCH)", branch))
+}
+
+/// The branch from `OPENECRAFT_MCP_BRANCH`, if set.
+pub fn branch_from_env() -> Option<String> {
+    branch_of(std::env::var_os("OPENECRAFT_MCP_BRANCH"))
+}
+
+/// The branch a value of `OPENECRAFT_MCP_BRANCH` names; none for an empty one. One that is not UTF-8 stays a name, which
+/// is none of a branch: a boundary the user asked for fails closed.
+fn branch_of(value: Option<std::ffi::OsString>) -> Option<String> {
+    value.map(|b| b.to_string_lossy().trim().to_string()).filter(|b| !b.is_empty())
+}
+
+/// What the loop of the server hears: a message, the end of the input, or a request of
+/// another program to the project folder this server hosts.
+enum Heard {
+    /// A line, or why it is no message (too long, not UTF-8).
+    Line(Result<String, String>),
+    /// The input cannot be read.
+    Failed(String),
+    End,
+    Wake,
+}
+
+/// The longest wait of the loop for a message while nothing is due.
+const WAIT: std::time::Duration = std::time::Duration::from_secs(1);
+
+/// Answers the messages of `input` on `output` until the input ends. The input is read on a
+/// thread of its own, so that between the messages, while the agent thinks, the server hosts
+/// the project folder it opened for the other programs on this computer: it answers their
+/// requests and folds its journal into the files when it is time (`Session::between_calls`).
+/// A request that arrives during a tool call is answered after it. At the end the folder
+/// gets what it lacks and another program may take it over.
+pub fn serve(session: &mut Session, mut input: impl BufRead + Send + 'static, mut output: impl Write) -> Result<(), String> {
+    session.origin = openecraft_core::engine::Origin::Mcp;
+    session.hosts = true;
+    session.mcp_branch = session.mcp_branch.take().or_else(branch_from_env);
+    let (tx, heard) = std::sync::mpsc::channel();
+    let waker = tx.clone();
+    session.set_wake(std::sync::Arc::new(move || _ = waker.send(Heard::Wake)));
+    std::thread::Builder::new()
+        .name("mcp-input".into())
+        .spawn(move || {
+            loop {
+                let heard = match next_line(&mut input) {
+                    Ok(Some(line)) => Heard::Line(line),
+                    Ok(None) => Heard::End,
+                    Err(e) => Heard::Failed(e),
+                };
+                let last = !matches!(heard, Heard::Line(_));
+                if tx.send(heard).is_err() || last {
+                    return;
+                }
+            }
+        })
+        .map_err(|e| e.to_string())?;
+    let result = answer_messages(session, &heard, &mut output);
+    session.close_folder();
+    result
+}
+
+fn answer_messages(session: &mut Session, heard: &std::sync::mpsc::Receiver<Heard>, output: &mut impl Write) -> Result<(), String> {
+    loop {
+        let wait = session.fold_due_in().map_or(WAIT, |due| due.min(WAIT));
+        match heard.recv_timeout(wait) {
+            Ok(Heard::Line(line)) => {
+                let reply = match line {
+                    Ok(line) if line.trim().is_empty() => None,
+                    Ok(line) => match serde_json::from_str::<Value>(&line) {
+                        Ok(msg) => handle(session, &msg),
+                        Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
+                    },
+                    Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
+                };
+                if let Some(reply) = reply {
+                    writeln!(output, "{reply}").and_then(|_| output.flush()).map_err(|e| e.to_string())?;
+                }
+            }
+            Ok(Heard::Failed(e)) => return Err(e),
+            Ok(Heard::End) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => return Ok(()),
+            Ok(Heard::Wake) | Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
+        }
+        for note in session.between_calls() {
+            eprintln!("{note}");
+        }
+    }
 }
 
 /// Answer to one message; `None` for notifications and responses.
@@ -386,9 +505,10 @@ pub fn attach(
             .as_ref()
             .and_then(|v| v.pointer("/params/_meta/io.modelcontextprotocol~1protocolVersion").and_then(Value::as_str).map(str::to_string))
             .or_else(|| negotiated.clone());
-        let mut request = openecraft_client::ehttp::Request::post(url, line.into_bytes());
-        request.headers.insert("Content-Type", "application/json");
-        request.headers.insert("Accept", "application/json, text/event-stream");
+        // Not `Request::post`: `insert` would add to its default headers, and the
+        // endpoint refuses a repeated one.
+        let headers = &[("Content-Type", "application/json"), ("Accept", "application/json, text/event-stream")];
+        let mut request = openecraft_client::ehttp::Request::new(openecraft_client::ehttp::Method::POST, url, headers).with_body(line.into_bytes());
         request.headers.insert("Authorization", format!("Bearer {token}"));
         if let Some(version) = &version {
             request.headers.insert("MCP-Protocol-Version", version.clone());
@@ -416,11 +536,16 @@ pub fn attach(
             }
             Ok(r) if r.status == 202 => None,
             Ok(r) => id.map(|id| {
-                let body = String::from_utf8_lossy(&r.bytes).trim().to_string();
-                if body.starts_with('{') {
-                    body
-                } else {
-                    mcp::error(id, -32000, &format!("the editor answered {} {}", r.status, r.status_text)).to_string()
+                match serde_json::from_slice::<Value>(&r.bytes) {
+                    Ok(mut body) if body.is_object() => {
+                        // A request refused before its message was read: the agent
+                        // finds its request by the id.
+                        if body["id"].is_null() {
+                            body["id"] = id;
+                        }
+                        body.to_string()
+                    }
+                    _ => mcp::error(id, -32000, &format!("the editor answered {} {}", r.status, r.status_text)).to_string(),
                 }
             }),
             Err(e) => id.map(|id| mcp::error(id, -32000, &format!("the editor cannot be reached: {e}")).to_string()),

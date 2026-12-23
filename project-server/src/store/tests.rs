@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::{FORMAT, NEWEST_FORMAT, STANDARDS_FORMAT};
+use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
 
 fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-project-server-{name}-{}", std::process::id()));
@@ -197,20 +197,48 @@ fn old_state_files_have_unknown_metadata() {
 }
 
 #[test]
-fn a_saved_project_has_the_format_its_content_needs() {
+fn a_saved_project_has_the_format() {
     let dir = temp_dir("content-format");
     let mut store = Store::open(&dir).unwrap();
     store.create("Plant", Project::default(), "anna", 100, None).unwrap();
-    // Stamped with the older format by the client, the standards make it the newest.
     let mut prj = Project::default();
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
     assert_eq!(prj.format, FORMAT);
     assert_eq!(store.save("Plant", prj.clone(), "anna", 200).unwrap(), 2);
-    assert_eq!(store.get("Plant").unwrap().project.format, STANDARDS_FORMAT);
-    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, STANDARDS_FORMAT);
-    // Back to General alone: the older format again, which older versions open.
+    assert_eq!(store.get("Plant").unwrap().project.format, FORMAT);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, FORMAT);
     assert_eq!(store.save("Plant", Project::default(), "anna", 300).unwrap(), 3);
     assert_eq!(store.get("Plant").unwrap().project.format, FORMAT);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_folder_of_an_older_format_keeps_its_format_until_a_save_writes_it() {
+    let dir = temp_dir("older-folder");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    assert_eq!(store.get("Plant").unwrap().format, FORMAT);
+    let path = index(&dir, "Plant");
+    let older = openecraft_core::model::FileFormat::dated(2026, 12, 21);
+    let text = std::fs::read_to_string(&path).unwrap();
+    let written = format!("\"format\": {}", FORMAT.number());
+    assert!(text.contains(&written), "{text}");
+    std::fs::write(&path, text.replacen(&written, &format!("\"format\": {}", older.number()), 1)).unwrap();
+    let mut store = Store::open(&dir).unwrap();
+    let entry = store.get("Plant").unwrap();
+    assert_eq!((entry.format, entry.project.format), (older, FORMAT));
+    // A session opened takes ids: the files stay those of the older format, an unchanged save is no revision.
+    store.reserve_ids("Plant").unwrap();
+    assert!(std::fs::read_to_string(&path).unwrap().contains(&format!("\"format\": {}", older.number())));
+    let (revision, unchanged) = (store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.clone());
+    assert_eq!(store.save("Plant", unchanged, "anna", 150).unwrap(), revision);
+    assert_eq!(store.get("Plant").unwrap().format, older);
+    let entry = store.get("Plant").unwrap();
+    let mut prj = entry.project.clone();
+    prj.info.description = "Upgraded".into();
+    store.save("Plant", prj, "anna", 200).unwrap();
+    assert_eq!(store.get("Plant").unwrap().format, FORMAT);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().format, FORMAT);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -228,8 +256,8 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
     // Its sections are of a kind this version cannot read: the format is checked first.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", NEWEST_FORMAT + 1), 1);
-    assert!(text.contains(&format!("\"format\": {},", NEWEST_FORMAT + 1)));
+    let text = Project::default().to_json().replacen(&format!("\"format\": {},", FORMAT.number()), &format!("\"format\": {}, \"sections\": 7,", (NEWEST_FORMAT + 1).number()), 1);
+    assert!(text.contains(&format!("\"format\": {},", (NEWEST_FORMAT + 1).number())));
     assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();
@@ -253,5 +281,25 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
     assert_eq!(std::fs::read_to_string(&index).unwrap(), text);
     assert!(reopened.get("Newer").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_folders_are_kept_and_a_deleted_project_leaves_them() {
+    let dir = temp_dir("folders");
+    let mut store = Store::open(&dir).unwrap();
+    for name in ["Plant 1", "Plant 2"] {
+        store.create(name, Project::default(), "anna", 100, None).unwrap();
+    }
+    let mut folders = store.folders().clone();
+    folders.create("Customers/Customer A").unwrap();
+    folders.place("Plant 1", "Customers/Customer A").unwrap();
+    folders.place("Plant 2", "Customers").unwrap();
+    store.set_folders(folders).unwrap();
+    store.delete("Plant 2").unwrap();
+    let reloaded = Store::open(&dir).unwrap();
+    assert_eq!(reloaded.folders().list(), ["Customers", "Customers/Customer A"]);
+    assert_eq!(reloaded.folders().of("Plant 1"), "Customers/Customer A");
+    assert!(!reloaded.folders().projects.contains_key("Plant 2"));
     let _ = std::fs::remove_dir_all(&dir);
 }

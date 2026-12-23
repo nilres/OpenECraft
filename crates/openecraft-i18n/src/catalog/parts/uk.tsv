@@ -96,7 +96,6 @@ Compressed air filters	Фільтри стисненого повітря
 Compressors	Компресори
 Condensate drain	Конденсатовідвідник
 Connect to a parts server	Підключитися до сервера виробів
-Connection points: {}	Точки підключення: {}
 Connection splicer / line connector	Розгалужувач / з’єднувач ліній
 Contact block	Контактний блок
 Contact insert	Контактна вставка
@@ -114,7 +113,6 @@ Couplings	Муфти
 Cover plates	Кришки
 Create / update the part on the server (Ctrl+S)	Створити / оновити виріб на сервері (Ctrl+S)
 Create an account on this server	Створити обліковий запис на цьому сервері
-Created	Створено
 Crimp contact	Обтискний контакт
 Cross-connector	Поперечна перемичка
 Crusher	Подрібнювач
@@ -134,7 +132,6 @@ Delete part {}?	Видалити виріб {}?
 Delete parts	Видаляти вироби
 Delete user {}? Their open projects are closed.	Видалити користувача {}? Його відкриті проєкти буде закрито.
 Delete user {}? Their sessions and favorites are removed.	Видалити користувача {}? Його сеанси та вибране буде вилучено.
-Deleted	Видалено
 Device description (GSD, ESI)	Опис пристрою (GSD, ESI)
 Digital sensor, general	Цифровий датчик, загальний
 Directional control valves	Розподільники
@@ -167,7 +164,6 @@ Edit catalogs	Редагувати каталоги
 Edit directory {}	Змінити службу каталогів {}
 Edit group {}	Змінити групу {}
 Edit part {}	Змінити виріб {}
-Edit parts	Редагувати вироби
 Edit user {}	Редагувати користувача {}
 Electrical engineering - special items	Електротехніка – спеціальні вироби
 Electrically-operated mechanical devices	Механічні пристрої з електричним приводом
@@ -202,7 +198,6 @@ Field distribution device	Польовий розподільник
 Files and history ({} files)	Файли та журнал (файлів: {})
 Files larger than {} MB are not stored: {}	Файли, більші за {} МБ, не зберігаються: {}
 Filter fan	Фільтрувальний вентилятор
-Filter projects…	Фільтрувати проєкти…
 Filter sessions…	Фільтрувати сеанси…
 Filters	Фільтри
 Fixed displacement pumps	Насоси постійної подачі
@@ -315,7 +310,6 @@ No grants: the roles of the users apply	Немає призначень: дію�
 No grants: users have the rights of their role	Немає призначень: користувачі мають права своєї ролі
 No groups	Немає груп
 No open sessions	Немає відкритих сеансів
-No projects found	Проєктів не знайдено
 No settings file for the level {}	Немає файлу налаштувань для рівня {}
 No users	Немає користувачів
 Nobody works on a project	Ніхто не працює над проєктами
@@ -435,6 +429,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Повторіть пароль
 Replace the roles and grants with those of the file?	Замінити ролі та призначення даними з файлу?
 Replaced by {}	Замінено на {}
+Required accessories: {}	Обов'язкові аксесуари: {}
 Resistors	Резистори
 Restore from a file	Відновити з файлу
 Return flushing filters, all-autom.	Фільтри зворотного промивання, повністю автомат.
@@ -535,6 +530,7 @@ Terminators, filters	Кінцеві пристрої, фільтри
 Test	Перевірити
 Test accessories	Аксесуари для випробувань
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal пропонує лише пошук і читання виробів
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Макрос EPLAN {} виробу є у файлі, але це не макрос вікна, який може прочитати ця версія
 The EPLAN macro {} of the part is not in the file	Макросу EPLAN {} виробу немає у файлі
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-архів не є пакетом корпусу: у ньому немає специфікації (bill-of-material.csv)
 The access settings would leave nobody who manages users	З такими параметрами доступу ніхто не зможе керувати користувачами
@@ -672,7 +668,6 @@ you	ви
 {} has no checksum in SHA256SUMS	Для {} немає контрольної суми в SHA256SUMS
 {} parts in {} catalogs, revision {}	Виробів: {}, каталогів: {}, ревізія {}
 {} parts, {} catalogs, {}	Виробів: {}, каталогів: {}, {}
-{} projects	Проєктів: {}
 {} – save to upload it	{} – збережіть, щоб вивантажити
 {}: a logo has at most 512 kB	{}: логотип не більше 512 кБ
 {}: the catalog is no longer open	{}: каталог більше не відкрито

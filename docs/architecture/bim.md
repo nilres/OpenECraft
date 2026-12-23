@@ -3,6 +3,8 @@
 How OpenECraft works with BIM ([ADR 0019](../adr/0019-electrical-discipline-of-bim.md), proposed; roadmap
 [6.21](../roadmap/phase-6-beyond.md#6-21)).
 
+**When:** long term. Until 6.21 starts, BIM is the IFC 4.3 export of today and there is no IFCX work (maintainer, #1135).
+
 **In short:** BIM owns the building, OpenECraft owns the electrical logic and the inside of the cabinets. They are
 linked object by object by stable IFC ids and read each other's files instead of exporting and importing copies.
 Each program works alone when the other is not needed; linked, they are as integrated as the job needs. OpenECraft's
@@ -106,9 +108,10 @@ OpenECraft's model keeps the shape that makes it fast for circuits and wiring: E
 functions, definition points and connections. It is not reshaped to fit IFC. The link is a **mapping** beside the
 model: optional fields and tables that are empty in a project without BIM, cost nothing in editing, and are never
 needed to draw a circuit. Where IFC and the electrical model differ, the mapping translates; the model does not
-change. Each foundation item's plan leaves room for its part of the mapping:
+change. The mapping is built with [6.21](../roadmap/phase-6-beyond.md#6-21): earlier items reserve no fields for it. The
+table names what each of them has that the mapping starts from:
 
-| Item | Mapping it leaves room for | IFC counterpart |
+| Item | What the mapping adds later | IFC counterpart |
 | --- | --- | --- |
 | #1060 project identity | One project UUID, renewed on Save As | The base of every GlobalId |
 | [2.2](../roadmap/phase-2-object-model.md#2-2) structure identifiers | Location designations stay OpenECraft's own, made as in EPLAN; each may be mapped to a BIM spatial element by its GlobalId, many to one or one to many | `IfcSite`, `IfcBuilding`, `IfcBuildingStorey`, `IfcSpace`, `IfcZone` |
@@ -146,7 +149,7 @@ What OpenECraft proposes to the OpenAEC Foundation and the IFCX community, so th
 
 **The same technology helps.** OpenAEC builds in Rust with WebAssembly for the browser, as OpenECraft does, so the
 IFCX reader can be one shared crate instead of two, and either program can show a view of the other in the same
-window (WASM plugins, [ADR 0018](../adr/0018-extension-tiers.md)).
+window (WASM plugins, [ADR 0018](../adr/0018-extensions-and-code-mode.md)).
 
 ## Formats
 

@@ -65,7 +65,7 @@ pub static TOOLS: &[Tool] = &[
             optional("files", Kind::Str, tr_const!("Project files, separated by ';'")),
             optional("folder", Kind::Str, tr_const!("All project files of a folder")),
             optional("on_error", Kind::Str, tr_const!("What a failed project does to the run: stop (default; the projects after it are skipped) or continue")),
-            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped")),
+            optional("dry_run", Kind::Bool, tr_const!("Write no project: the changes of the steps are dropped and listed for each object")),
             super::project::UPGRADE,
             optional("output", Kind::Str, tr_const!("Folder for the log of each project (<project file>.log)")),
         ],
@@ -91,7 +91,8 @@ pub static TOOLS: &[Tool] = &[
             param("path", Kind::Str, tr_const!("Archive file (.oecz)")),
             optional("comment", Kind::Str, tr_const!("Comment stored in the archive")),
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
-            optional("compact", Kind::Bool, tr_const!("Leave out stored baselines and wiring marks")),
+            optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
+            optional("no_history", Kind::Bool, tr_const!("Leave out the history of the project folder (who changed what and when)")),
         ],
         needs_project: true,
         run: archive_project,
@@ -105,7 +106,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "convert_project",
-        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive"),
+        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"),
         params: &[
             param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")),
             optional("output", Kind::Str, tr_const!("Project file to write (default: the file itself; archives: next to it as .oec)")),
@@ -132,6 +133,16 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: merge_project_file,
+    },
+    Tool {
+        name: "setup_git",
+        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, and long paths on Windows"),
+        params: &[
+            optional("path", Kind::Str, tr_const!("Folder in the git work tree (default: the folder of the open project, on the command line the current folder)")),
+            optional("program", Kind::Str, tr_const!("The command line program git runs as the merge driver (default: this program)")),
+        ],
+        needs_project: false,
+        run: setup_git,
     },
     Tool {
         name: "resolve_client_clash",
@@ -281,7 +292,11 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
                 // A file of an older format is not rewritten: say how to upgrade it here.
                 let entry = Entry::load(&name, None);
                 if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
-                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                    item["upgrade"] = if entry.archive {
+                        json!(tr("Convert the archive with convert_project first"))
+                    } else {
+                        json!(format!("{}. {}", tr("Open it with upgrade and save it, or convert it with convert_project"), crate::session::older_versions()))
+                    };
                 }
                 out.push(item);
             }
@@ -326,12 +341,21 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         if name == "save_project" && a.flag("dry_run") {
             return Err(tr_fmt!("Step {}: a dry run writes no project, not with save_project either", i));
         }
-        let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
+        let entry = super::lookup(s, name);
+        // A stored script is one of the project the step runs on, which is not open yet: looked up and checked there.
+        let stored = name.starts_with(openecraft_core::model::scripts::COMMAND_PREFIX) && (entry.is_none() || super::is_script(s, name));
+        if entry.is_none() && !stored {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)));
+        }
         crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
+        let Some(entry) = entry.filter(|_| !stored) else {
+            out.push((name.to_string(), args));
+            continue;
+        };
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
-        // The steps name their files as they would alone.
-        if let Some(root) = &s.mcp_root {
-            crate::mcp::confine_call(root, name, &mut args)?;
+        // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
+        if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
+            crate::mcp::confine_call(root, None, name, &mut args)?;
         }
         out.push((name.to_string(), args));
     }
@@ -349,6 +373,11 @@ fn run_script(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     if files.is_empty() {
         return Err(tr("Pass files or a folder").into());
+    }
+    // The folder this MCP server hosts: the run would ask this server, busy with the run, to fold it, and files
+    // written beside the host would be lost to its next fold.
+    if let Some((file, _)) = files.iter().find(|(f, _)| s.hosts_path(f)) {
+        return Err(tr_fmt!("{} is the project folder open here: change it with the tools, or open another project first", file.display()));
     }
     let keep_going = match a.str("on_error").map(str::trim).filter(|v| !v.is_empty()).unwrap_or("stop") {
         "stop" => false,
@@ -420,20 +449,24 @@ fn run_files(folder: &Path) -> Result<Vec<(PathBuf, PathBuf)>, String> {
 fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool) -> Value {
     let (mut answers, mut log) = (Vec::new(), vec![format!("open {}", file.display())]);
     let project = file.file_stem().unwrap_or_default().to_string_lossy().to_string();
-    let mut step = Value::Null;
+    let (mut step, mut opened) = (Value::Null, None);
     let mut ran = || -> Result<(), String> {
         run.open_as(&file.display().to_string(), if upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+        // A dry run tells what the steps would change.
+        if run.dry_run {
+            opened = Some(run.project()?.clone());
+        }
         for (i, (name, step_args)) in steps.iter().enumerate() {
             step = json!(i);
-            let entry = super::lookup(run, name).ok_or_else(|| tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))?;
+            let entry = super::lookup(run, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name)))?;
             let mut args: Map<String, Value> = step_args.iter().map(|(k, v)| (k.clone(), with_project(v, &project))).collect();
             // A file name of dots would lead out of the folder a path names.
             if &args != step_args && (project.contains(['/', '\\']) || project.chars().all(|c| c == '.')) {
                 return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("The file name {} cannot name the files of the steps", project)));
             }
-            // The files named after the project stay in the folder of the MCP server too.
+            // The files named after the project and those of the steps of a batch stay in the folder of the MCP server too.
             if let Some(root) = run.mcp_root.clone() {
-                crate::mcp::confine_call(&root, name, &mut args)?;
+                crate::mcp::confine_files(run, &root, name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));
@@ -447,6 +480,9 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
     };
     let outcome = ran();
     let mut out = json!({ "file": file.display().to_string(), "ok": outcome.is_ok(), "results": answers });
+    if let (Ok(()), Some(before), Ok(after)) = (&outcome, &opened, run.project()) {
+        out["changes"] = openecraft_api::output::changes_json(before, after);
+    }
     if let Err(e) = outcome {
         let code = openecraft_api::kind_of(&e).code();
         let at = match &step {
@@ -509,6 +545,11 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     for file in files {
         // A project folder or split project by the folder it is in.
         let file = if file.is_dir() { projects::dropped_project(&file, |_| false).unwrap_or(file) } else { file };
+        // The folder this MCP server hosts is copied with the steps of its journal.
+        if let Err(e) = s.files_current(&file) {
+            out.push(json!({ "from": file.display().to_string(), "error": e }));
+            continue;
+        }
         let item = match project_copy::copy_into(&file, to, scope, name, &opts, &|p| s.plugins.reports_of(p)) {
             Ok(path) => json!({ "from": file.display().to_string(), "file": path.display().to_string(), "scope": scope.key() }),
             Err(e) => json!({ "from": file.display().to_string(), "error": e }),
@@ -519,7 +560,7 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact") };
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
     // A project folder is archived as the files of the folder.
@@ -528,6 +569,7 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => archive::archive_with(prj, &opts, reports)?,
     };
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;
     Ok(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }))
@@ -543,6 +585,8 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let format = a.str("format");
     // A project folder converted in place is saved over next; any other source is only read.
     let in_place = layout::is_manifest(path) && matches!(format, None | Some(layout::EXT)) && a.str("output").is_none_or(|o| Path::new(o) == path);
+    // The folder this MCP server hosts is read with the steps of its journal.
+    s.files_current(path)?;
     let (prj, conv, is_archive) = if in_place { crate::session::read_project_to_write(path)? } else { crate::session::read_project(path)? };
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
@@ -605,7 +649,7 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The open project read from that file no longer writes over an older format.
     s.converted_on_disk(&output);
-    Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
+    Ok(json!({ "from": conv.from.shown(), "to": prj.format.shown(), "steps": conv.steps, "output": output.display().to_string() }))
 }
 
 fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -621,6 +665,8 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
     }
     let open = s.path.as_deref().is_some_and(|p| crate::session::same_file(p, &path));
+    // The folder this MCP server hosts gets the steps of its journal first: they are read and kept in the copy.
+    s.files_current(&path)?;
     if open && s.unsaved() {
         return Err(tr("Save the open project first").into());
     }
@@ -630,7 +676,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if open {
         s.open(&path.display().to_string())?;
     }
-    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": loaded.project.file_format(), "files_changed": saved.changed, "check": check }))
+    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from.shown(), "to": loaded.project.file_format().shown(), "files_changed": saved.changed, "check": check }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
@@ -647,6 +693,103 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         Err(tr_fmt!("{}: {} conflicts, the values of this side were kept: {}", name, merged.conflicts.len(), merged.conflicts.join(", ")))
     }
+}
+
+/// The program git runs as the merge driver when this one, `exe`, set it up, and the word it needs before the command.
+/// An AppImage (`appimage`, mounted at `appdir`) runs from a folder that is gone when it ends: there the image itself.
+fn driver_program(exe: &Path, appimage: Option<&Path>, appdir: Option<&Path>) -> (String, &'static str) {
+    match (appimage, appdir) {
+        (Some(image), Some(mounted)) if image.is_absolute() && mounted.is_absolute() && exe.starts_with(mounted) => (image.display().to_string(), "cli "),
+        _ => (openecraft_core::fsys::display_path(exe), ""),
+    }
+}
+
+/// The settings `setup_git` gives the repository: the merge driver run as `program` (with `word` before the command),
+/// and long paths. git hands the driver to a shell, so the program is quoted for it.
+fn git_settings(program: &str, word: &str) -> [(&'static str, String); 3] {
+    let program = if cfg!(windows) { program.replace('\\', "/") } else { program.to_string() };
+    // git replaces %-placeholders in the whole line, also in the path of the program.
+    let program = program.replace('%', "%%").replace('\'', r"'\''");
+    [
+        ("merge.openecraft.name", "OpenECraft split project".to_string()),
+        ("merge.openecraft.driver", format!("'{program}' {word}merge_project_file --base %O --ours %A --theirs %B --name %P")),
+        ("core.longpaths", "true".to_string()),
+    ]
+}
+
+/// Runs git for the repository `dir` lies in, also when the environment names another one (a call from a git hook):
+/// whether it succeeded, and its output.
+fn repository_git(dir: &Path, args: &[&str]) -> Result<(bool, String), String> {
+    let mut git = std::process::Command::new("git");
+    for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG"] {
+        git.env_remove(name);
+    }
+    let out = git.arg("-C").arg(dir).args(args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    let text = if out.status.success() { out.stdout } else { out.stderr };
+    Ok((out.status.success(), String::from_utf8_lossy(&text).trim().to_string()))
+}
+
+fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let given = |name: &str| a.str(name).filter(|v| !v.trim().is_empty());
+    let agent = s.origin == openecraft_core::engine::Origin::Mcp;
+    let dir = match given("path").map(PathBuf::from).or_else(|| s.branch_manifest()?.parent().map(Path::to_path_buf)) {
+        Some(dir) => dir,
+        None if agent => return Err(tr("Name the folder: no project folder is open").into()),
+        // The command line opens no project for this tool: the folder it is called in, as git does.
+        None => std::env::current_dir().map_err(|e| openecraft_i18n::io_error(&e))?,
+    };
+    // git runs the program at every merge: only the user names another one than this.
+    if given("program").is_some() && agent {
+        return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr("Only the command line names another program for git to run").to_string()));
+    }
+    match repository_git(&dir, &["rev-parse", "--is-inside-work-tree"])? {
+        (true, inside) if inside == "true" => {}
+        // A repository of another user, which git refuses until this setting names it, or no folder at all.
+        (false, said) if said.contains("safe.directory") || !dir.is_dir() => return Err(tr_fmt!("git {} failed: {}", "rev-parse", said)),
+        _ => return Err(tr_fmt!("{} is not in a git work tree: run git init first", dir.display())),
+    }
+    // The repository can lie around the folder or elsewhere (a linked worktree, a submodule): an MCP server confined to
+    // a folder writes no settings outside it.
+    if let Some(root) = s.mcp_root.as_deref() {
+        let (found, common) = repository_git(&dir, &["rev-parse", "--git-common-dir"])?;
+        if !found {
+            return Err(tr_fmt!("git {} failed: {}", "rev-parse", common));
+        }
+        let config = crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config"));
+        if !config.starts_with(crate::mcp::resolve(root)) {
+            let config = openecraft_core::fsys::display_path(&config);
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{config} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", root.display())));
+        }
+    }
+    let (program, word) = match given("program") {
+        Some(p) => (p.to_string(), ""),
+        None => {
+            let env = |name: &str| std::env::var_os(name).map(PathBuf::from);
+            driver_program(&std::env::current_exe().map_err(|e| e.to_string())?, env("APPIMAGE").as_deref(), env("APPDIR").as_deref())
+        }
+    };
+    let (mut set, mut replaced) = (Map::new(), Map::new());
+    for (key, value) in git_settings(&program, word) {
+        match repository_git(&dir, &["config", "--local", "--get", key])? {
+            (true, old) if old == value => {}
+            (known, old) => {
+                let (done, message) = repository_git(&dir, &["config", "--local", "--replace-all", key, &value])?;
+                if !done {
+                    return Err(tr_fmt!("git {} failed: {}", format!("config {key}"), message));
+                }
+                if known {
+                    replaced.insert(key.to_string(), old.into());
+                }
+            }
+        }
+        set.insert(key.to_string(), value.into());
+    }
+    let mut out = json!({ "folder": dir.display().to_string(), "set": set });
+    // What the user had set before, to put it back by hand.
+    if !replaced.is_empty() {
+        out["replaced"] = replaced.into();
+    }
+    Ok(out)
 }
 
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -807,6 +950,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut edited = prj.clone();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     let json = sub.checked_json()?;
     // The step first: a refused one (a protected page) writes no file. A file that cannot be written fails the tool,
     // which takes the step back (`tools::call`).

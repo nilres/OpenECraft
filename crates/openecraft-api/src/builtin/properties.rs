@@ -158,7 +158,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
+        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -186,8 +186,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
-        params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
+        params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
         run: |c, a| c.edit(|prj| set_project_defaults(prj, a)),
+    },
+    CtxSpec {
+        name: "remove_disallowed_values",
+        help: tr_const!("Removes the property values kept at levels their definitions no longer allow, in one undo step (the check values_at_disallowed_levels lists them)"),
+        params: &[],
+        run: |c, _| c.edit(remove_disallowed_values),
     },
     CtxSpec {
         name: "list_function_definitions",
@@ -208,6 +214,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("scheme", Kind::Str, tr_const!("Placement scheme")),
             optional("through", Kind::Str, tr_const!("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none")),
             optional("pass_potential", Kind::Bool, tr_const!("The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it")),
+            optional("residual_release", Kind::Bool, tr_const!("A circuit breaker with a residual current release (RCBO); without it as the built-in definition of its symbol has it")),
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -236,6 +243,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Saves the properties placed at a symbol as a placement scheme"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), param("id", Kind::Int, tr_const!("Symbol id"))],
         run: |c, a| c.edit(|prj| save_scheme(prj, a)),
+    },
+    CtxSpec {
+        name: "rename_property_scheme",
+        help: tr_const!("Renames a placement scheme of the project; symbols, symbol variants and function definitions keep using it"),
+        params: &[param("name", Kind::Str, tr_const!("Name or ID of the scheme")), param("new_name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| c.edit(|prj| rename_scheme(prj, a)),
     },
     CtxSpec {
         name: "apply_property_scheme",
@@ -290,6 +303,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
         run: |c, a| on_symbol_page(c, a, remove_placed_property),
     },
+    CtxSpec {
+        name: "reset_placed_property",
+        help: tr_const!("Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
+        run: |c, a| on_symbol_page(c, a, reset_placed_property),
+    },
 ];
 
 const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
@@ -303,6 +322,7 @@ fn def_json(d: &PropDef) -> Value {
         "key": d.key,
         "name": d.title(),
         "id": d.id.0,
+        "id_text": d.id.to_string(),
         "class": d.class.key(),
         "kinds": d.kinds.iter().map(|k| k.key()).collect::<Vec<_>>(),
         "unit_group": d.unit_group,
@@ -355,7 +375,7 @@ fn kinds_of(text: &str) -> Result<Vec<ObjectClass>, String> {
 fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key").trim();
     if let Some(id) = a.int("id") {
-        let found = u32::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
+        let found = u64::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId::from_number(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
         match found {
             None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", id))),
             Some(k) if k != key => return Err(tr_fmt!("Property {} has the key {}: rename it with rename_property", id, k)),
@@ -493,9 +513,9 @@ fn check_format(prj: &Project, a: &Args) -> Result<Value, String> {
 fn rename_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let which = a.req("property").trim();
     let schema = Schema::of(prj);
-    let def = match which.parse::<u32>() {
-        Ok(id) => schema.by_id(PropId(id)),
-        Err(_) => schema.by_name(which),
+    let def = match PropId::parse(which) {
+        Some(id) => schema.by_id(id),
+        None => schema.by_name(which),
     };
     let id = def.map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", which)))?;
     let moved = schema::rename(prj, id, a.req("key").trim())?;
@@ -557,9 +577,14 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
                 "key": k,
                 "name": d.title_of(&k),
                 "value": properties::get(prj, &obj, &k),
+                // A quantity's value is in the SI unit named here (#1211).
+                "unit": d.unit_group().map(|g| g.base().symbol),
                 "display": properties::display(prj, &obj, &k),
                 "origin": origin_key(properties::origin(prj, &obj, &k)),
                 "overridden": properties::overridden(prj, &obj, &k),
+                "inherited": properties::inherited(prj, &obj, &k),
+                "unapplied": properties::unapplied(prj, &obj, &k),
+                "levels": OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).map(OverrideLevel::key).collect::<Vec<_>>(),
                 "editable": d.settable() && d.class != ObjectClass::Part,
                 "error": block_format::error(prj, &obj, &k),
             })
@@ -597,6 +622,12 @@ fn reset_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         reset.insert(k.to_string(), Value::String(properties::get(prj, &obj, k)));
     }
     Ok(json!({ "object": obj.title(prj), "values": reset }))
+}
+
+fn remove_disallowed_values(prj: &mut Project) -> Result<Value, String> {
+    let found: Vec<Value> = properties::disallowed_values(prj).into_iter().map(|(key, level, n)| json!({ "key": key, "level": level.key(), "count": n })).collect();
+    let removed = properties::remove_disallowed_values(prj);
+    Ok(json!({ "removed": removed, "values": found }))
 }
 
 fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -656,10 +687,15 @@ fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         properties::set_project_default(prj, k, &text)?;
     }
-    Ok(json!({ "defaults": prj.property_db.project_defaults, "skipped": skipped }))
+    Ok(json!({ "defaults": si_values(prj, &prj.property_db.project_defaults), "skipped": skipped }))
 }
 
-fn function_json(d: &FunctionDef, used: usize) -> Value {
+/// Values of a map as the API gives them: a built-in quantity in SI, though the map keeps it in its unit (#1211).
+fn si_values(prj: &Project, map: &std::collections::BTreeMap<String, String>) -> Map<String, Value> {
+    map.iter().map(|(k, v)| (k.clone(), Value::String(properties::def(prj, k).map_or_else(|| v.clone(), |d| properties::from_map(d, v).into_owned())))).collect()
+}
+
+fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
     json!({
         "key": d.key,
         "name": d.title(),
@@ -668,11 +704,13 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
         "letter": d.letter,
         "symbol": d.symbol,
         "pins": d.pins,
+        "number": if d.builtin { functions::number(&d.key) } else { Some(d.number.as_str()).filter(|n| !n.is_empty()) },
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
         "pass_potential": d.passes_potential(),
-        "defaults": d.defaults,
+        "residual_release": functions::may_release_residual(d.kind) && functions::releases_residual(prj, d, &d.symbol),
+        "defaults": si_values(prj, &d.defaults),
         "builtin": d.builtin,
         "used": used,
     })
@@ -683,7 +721,7 @@ fn list_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = functions::all(prj)
         .filter(|d| f.is_empty() || d.key.contains(&f) || d.title().to_lowercase().contains(&f))
-        .map(|d| function_json(d, usage.get(&d.key).copied().unwrap_or(0)));
+        .map(|d| function_json(prj, d, usage.get(&d.key).copied().unwrap_or(0)));
     Ok(Value::Array(list.collect()))
 }
 
@@ -694,6 +732,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
     let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
+    // A copy under another key does not take the item number of its base: two would have it.
+    if base.key != key {
+        d.number.clear();
+    }
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }
@@ -707,10 +749,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         d.pins = crate::builtin::common::words(v).join(" ");
     }
     if let Some(v) = a.str("scheme") {
-        if !v.is_empty() && props::scheme(prj, v).is_none() {
-            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", v)));
-        }
-        d.scheme = v.into();
+        d.scheme = match v.trim() {
+            "" => String::new(),
+            v => props::scheme(prj, v).map(|s| props::scheme_id(prj, s)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", v)))?,
+        };
     }
     if let Some(v) = a.value("pass_potential") {
         d.pass_potential = v.as_bool();
@@ -730,6 +772,12 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     } else if a.str("symbol").is_some() || a.str("pins").is_some() {
         d.through = functions::refit_through(&d, &functions::through_points(prj, &d)).unwrap_or(Some(String::new()));
     }
+    if let Some(v) = a.value("residual_release") {
+        if v.as_bool() == Some(true) && !functions::may_release_residual(d.kind) {
+            return Err(tr("Only circuit breakers have a residual current release of their own").into());
+        }
+        d.residual_release = v.as_bool();
+    }
     if let Some(v) = a.str("description") {
         d.description = v.into();
     }
@@ -744,12 +792,12 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
             if text.is_empty() {
                 d.defaults.remove(k);
             } else {
-                d.defaults.insert(k.clone(), text);
+                d.defaults.insert(k.clone(), properties::to_map(pd, &text));
             }
         }
     }
     functions::define(prj, d)?;
-    Ok(function_json(functions::get(prj, &key).unwrap(), 0))
+    Ok(function_json(prj, functions::get(prj, &key).unwrap(), 0))
 }
 
 fn remove_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -767,19 +815,32 @@ fn symbol_id(a: &Args) -> Result<u64, String> {
 
 fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = symbol_id(a)?;
+    if let Some(problem) = functions::assign_problem(prj, id, a.req("function")) {
+        return Err(problem);
+    }
     functions::assign(prj, id, a.req("function"))?;
     let (_, sym) = properties::find_symbol(prj, id).unwrap();
     let f = functions::of_symbol(prj, sym).map(|d| d.key.clone());
-    Ok(json!({ "id": id, "function": f, "pins": sym.pins, "scheme": sym.scheme }))
+    let scheme = props::scheme(prj, &sym.scheme).map(|s| s.name.clone());
+    Ok(json!({ "id": id, "function": f, "pins": sym.pins, "scheme": scheme, "scheme_id": sym.scheme }))
 }
 
-fn scheme_json(sc: &Scheme, used: usize) -> Value {
+fn scheme_json(prj: &Project, sc: &Scheme, used: usize) -> Value {
     let entries: Vec<Value> = sc.entries.iter().map(|e| json!({ "key": e.key, "dx": e.offset.x, "dy": e.offset.y, "size": e.size, "name": e.name, "settings": placement::settings_json(e) })).collect();
-    json!({ "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
+    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
 fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
-    Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(sc, 0)).collect()))
+    Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(prj, sc, 0)).collect()))
+}
+
+fn rename_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = props::scheme(prj, a.req("name").trim()).filter(|s| !s.builtin).map(|s| s.name.clone());
+    let name = name.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", a.req("name"))))?;
+    props::rename_scheme(prj, &name, a.req("new_name"))?;
+    let used = prj.scheme_usage();
+    let sc = props::scheme(prj, a.req("new_name").trim()).unwrap();
+    Ok(scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0)))
 }
 
 fn names_of(text: &str) -> Vec<String> {
@@ -888,8 +949,8 @@ fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
-    let used = |name: &str| prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.scheme == name).count();
-    Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(sc, used(&sc.name))).collect()))
+    let used = prj.scheme_usage();
+    Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0))).collect()))
 }
 
 fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -899,10 +960,12 @@ fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let scheme = props::capture(&symbols, sym, a.req("name"));
     let name = scheme.name.clone();
     props::define_scheme(prj, scheme)?;
+    let sid = prj.library_id(props::KIND, &name);
     if let Some(sym) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|x| x.id == id) {
-        sym.scheme = name.clone();
+        sym.scheme = sid;
+        props::forget_changes(sym);
     }
-    Ok(scheme_json(props::scheme(prj, &name).unwrap(), 1))
+    Ok(scheme_json(prj, props::scheme(prj, &name).unwrap(), 1))
 }
 
 fn apply_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -939,6 +1002,8 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     placement::apply(&mut pp, a)?;
+    // Changed at a symbol of a scheme: placing the scheme again keeps it.
+    pp.local = !sym.scheme.is_empty();
     if let Some(d) = &pp.position.dock {
         if d.to == pp.key || !sym.props.iter().any(|q| q.key == d.to) {
             return Err(tr_fmt!("Property {} is not placed at symbol {}", d.to, id));
@@ -978,6 +1043,20 @@ fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let before = sym.props.len();
     sym.props.retain(|pp| pp.key != key);
     Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
+}
+
+fn reset_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
+    let id = symbol_id(a)?;
+    let key = a.req("key").trim();
+    let (pi, si) = editable_symbol(prj, id)?;
+    let sym = &prj.pages[pi].symbols[si];
+    let scheme = props::scheme(prj, &sym.scheme).cloned().ok_or_else(|| tr_fmt!("Symbol {} uses no placement scheme", id))?;
+    if !props::reset_property(&symbols, &mut prj.pages[pi].symbols[si], &scheme, key) {
+        remove_placed_property(prj, a)?;
+    }
+    let sym = &prj.pages[pi].symbols[si];
+    Ok(json!({ "id": id, "key": key, "scheme": scheme.name, "placed": sym.props.len(), "user_defined": sym.props.iter().any(|pp| pp.local) }))
 }
 
 /// The page and the index of the symbol `id`, refused where it is missing or its page cannot change.

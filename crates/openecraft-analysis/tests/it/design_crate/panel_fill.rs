@@ -23,6 +23,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
         from: "-K1:13".into(),
         to: "-K2:14".into(),
         net: String::new(),
+        potential: String::new(),
         color: String::new(),
         cross_section: cross_section.into(),
         number: String::new(),
@@ -32,6 +33,8 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
             plate_length: 0.0,
             via_ducts: true,
             runs: runs.iter().map(|&(from, to)| DuctRun { duct: 7, from, to }).collect(),
+            space: Vec::new(),
+            looped: false,
         },
         length: 0.0,
         items: (1, 2),
@@ -42,6 +45,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
         axes: (None, None),
         legs: Vec::new(),
         link: false,
+        ruled: Default::default(),
     }
 }
 

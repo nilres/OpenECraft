@@ -96,7 +96,6 @@ Compressed air filters	Фильтры сжатого воздуха
 Compressors	Компрессоры
 Condensate drain	Конденсатоотводчик
 Connect to a parts server	Подключиться к серверу изделий
-Connection points: {}	Точки подключения: {}
 Connection splicer / line connector	Распределитель / соединитель линий
 Contact block	Контактный блок
 Contact insert	Контактная вставка
@@ -114,7 +113,6 @@ Couplings	Муфты
 Cover plates	Заглушающие плиты
 Create / update the part on the server (Ctrl+S)	Создать / обновить изделие на сервере (Ctrl+S)
 Create an account on this server	Создать учётную запись на этом сервере
-Created	Создано
 Crimp contact	Обжимной контакт
 Cross-connector	Поперечная перемычка
 Crusher	Дробилка
@@ -134,7 +132,6 @@ Delete part {}?	Удалить изделие {}?
 Delete parts	Удаление изделий
 Delete user {}? Their open projects are closed.	Удалить пользователя {}? Его открытые проекты будут закрыты.
 Delete user {}? Their sessions and favorites are removed.	Удалить пользователя {}? Его сеансы и избранное будут удалены.
-Deleted	Удалено
 Device description (GSD, ESI)	Описание устройства (GSD, ESI)
 Digital sensor, general	Дискретный датчик, общий
 Directional control valves	Распределители
@@ -167,7 +164,6 @@ Edit catalogs	Редактирование каталогов
 Edit directory {}	Изменить службу каталогов {}
 Edit group {}	Изменить группу {}
 Edit part {}	Изменить изделие {}
-Edit parts	Редактирование изделий
 Edit user {}	Изменить пользователя {}
 Electrical engineering - special items	Электротехника – специальные изделия
 Electrically-operated mechanical devices	Электрически управляемые механические устройства
@@ -202,7 +198,6 @@ Field distribution device	Полевой распределитель
 Files and history ({} files)	Файлы и история (файлов: {})
 Files larger than {} MB are not stored: {}	Файлы больше {} МБ не сохраняются: {}
 Filter fan	Фильтрующий вентилятор
-Filter projects…	Фильтр проектов…
 Filter sessions…	Фильтр сеансов…
 Filters	Фильтры
 Fixed displacement pumps	Нерегулируемые насосы
@@ -315,7 +310,6 @@ No grants: the roles of the users apply	Нет назначений: дейст�
 No grants: users have the rights of their role	Нет назначений: у пользователей права их роли
 No groups	Нет групп
 No open sessions	Нет открытых сеансов
-No projects found	Проекты не найдены
 No settings file for the level {}	Нет файла настроек для уровня {}
 No users	Нет пользователей
 Nobody works on a project	Никто не работает над проектами
@@ -435,6 +429,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Повторите пароль
 Replace the roles and grants with those of the file?	Заменить роли и назначения данными из файла?
 Replaced by {}	Заменено на {}
+Required accessories: {}	Обязательные принадлежности: {}
 Resistors	Резисторы
 Restore from a file	Восстановить из файла
 Return flushing filters, all-autom.	Фильтры с обратной промывкой, полностью автом.
@@ -535,6 +530,7 @@ Terminators, filters	Оконечные устройства, фильтры
 Test	Проверить
 Test accessories	Принадлежности для испытаний
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal позволяет только искать и читать изделия
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Макрос EPLAN {} изделия есть в файле, но это не макрос окна, который может прочитать эта версия
 The EPLAN macro {} of the part is not in the file	Макроса EPLAN {} изделия нет в файле
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-архив не является пакетом корпуса: в нём нет спецификации (bill-of-material.csv)
 The access settings would leave nobody who manages users	С такими настройками доступа никто не сможет управлять пользователями
@@ -672,7 +668,6 @@ you	вы
 {} has no checksum in SHA256SUMS	Для {} нет контрольной суммы в SHA256SUMS
 {} parts in {} catalogs, revision {}	Изделий: {}, каталогов: {}, ревизия {}
 {} parts, {} catalogs, {}	Изделий: {}, каталогов: {}, {}
-{} projects	Проектов: {}
 {} – save to upload it	{} – сохраните, чтобы выгрузить
 {}: a logo has at most 512 kB	{}: логотип не больше 512 кБ
 {}: the catalog is no longer open	{}: каталог больше не открыт

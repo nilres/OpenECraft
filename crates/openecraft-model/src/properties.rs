@@ -15,7 +15,7 @@ use crate::model::page_types::DeviceScope;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
-pub use crate::model::properties::{AcceptProperties, Binding, Bounds, DataType, FormatDef, Group, Library, ObjectClass, PropDef, PropId, Protection, Replacement, ReplacementTable, Values};
+pub use crate::model::properties::{AcceptProperties, Binding, Bounds, DataType, FormatDef, Group, Library, ObjectClass, PropDef, PropId, PageValues, PlcField, Protection, Replacement, ReplacementTable, SymbolValues, ValueMap, Values};
 
 mod builtin;
 pub use crate::model::prop_rows as rows;
@@ -353,7 +353,7 @@ impl PropDef {
         let bad = || tr_fmt!("{}: invalid value \"{}\" ({})", self.title(), v, self.ty.title());
         match self.ty {
             DataType::Quantity => match self.unit_group() {
-                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
+                Some(g) => crate::units::parse_in(v, g, g.base()).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
                 None => Ok(v.to_string()),
             },
             DataType::DateTime => value::date_time(v).ok_or_else(bad),
@@ -393,7 +393,7 @@ impl PropDef {
             DataType::Quantity if self.unit_group().is_some() => match self.parse_value(value) {
                 PropValue::Quantity { si, group } => {
                     let unit = group.unit(&self.unit).unwrap_or(group.base());
-                    format!("{} {}", value::shown(unit.from_si(si)), unit.symbol)
+                    format!("{} {}", value::shown(unit.from_si(si)), unit.display)
                 }
                 _ => value.into(),
             },
@@ -409,6 +409,15 @@ fn builtin_name(key: &str) -> Option<&'static str> {
 }
 
 /// The built-in property definitions.
+/// The unit group of a built-in number with a unit that is stored in the project: such a
+/// property is a quantity, stored in SI and shown in its unit (#1211). Computed values,
+/// fields of the model, settings and part data keep their text.
+fn stored_group(r: &builtin::Row) -> Option<crate::units::UnitGroup> {
+    let stored = !r.read_only && !r.field && !r.setting && r.class != ObjectClass::Part;
+    let number = matches!(r.ty, DataType::Real | DataType::Integer);
+    (stored && number && !r.unit.is_empty()).then(|| crate::units::UnitGroup::ALL.iter().copied().find(|g| g.unit(r.unit).is_some())).flatten()
+}
+
 pub fn builtin() -> &'static [PropDef] {
     static DEFS: OnceLock<Vec<PropDef>> = OnceLock::new();
     DEFS.get_or_init(|| {
@@ -416,12 +425,13 @@ pub fn builtin() -> &'static [PropDef] {
             .iter()
             .enumerate()
             .map(|(i, r)| PropDef {
-                id: PropId(i as u32 + 1),
+                id: PropId(i as u64 + 1),
                 key: r.key.into(),
                 name: r.name.into(),
                 class: r.class,
                 group: r.group,
-                ty: r.ty,
+                ty: if stored_group(r).is_some() { DataType::Quantity } else { r.ty },
+                unit_group: stored_group(r).map_or_else(String::new, |g| g.key().into()),
                 unit: r.unit.into(),
                 choices: r.choices.iter().map(|c| c.to_string()).collect(),
                 indices: r.indices,
@@ -471,24 +481,21 @@ impl Library {
         Library { project_defaults: Default::default(), project_replacements: Vec::new(), ..self.clone() }
     }
 
-    /// Gives every property without an id the next free one of `client`'s range, in
+    /// Gives every property without an id the next free one of `client` ([`PropId`]), in
     /// the order of the list (so converting a file twice gives the same ids).
     /// Returns the number of ids assigned.
     pub fn assign_ids(&mut self, client: u16) -> usize {
         self.assign_ids_above(client, 0)
     }
 
-    /// [`Library::assign_ids`] that skips the ids below `floor`: the rows of a removed
+    /// [`Library::assign_ids`] that skips the counters below `floor`: the rows of a removed
     /// definition must not come back as the values of another property.
-    pub fn assign_ids_above(&mut self, client: u16, floor: u32) -> usize {
-        if client == u16::MAX {
-            return 0; // its range would wrap into the built-in one
-        }
-        let base = (client as u32 + 1) << 16;
-        let next = self.properties.iter().map(|d| d.id.0).filter(|id| id >> 16 == base >> 16).max().map_or(base, |m| m + 1).max(floor);
+    pub fn assign_ids_above(&mut self, client: u16, floor: u64) -> usize {
+        let own = self.properties.iter().map(|d| d.id).filter(|id| !id.is_builtin() && !id.is_none() && id.client() == client);
+        let next = own.map(|id| id.counter() + 1).max().unwrap_or(0).max(floor).max(PropId::FIRST_CUSTOM);
         let mut n = 0;
         for d in self.properties.iter_mut().filter(|d| d.id.is_none()) {
-            d.id = PropId(next + n);
+            d.id = PropId::make(client, next + n);
             n += 1;
         }
         for d in self.properties.iter_mut().filter(|d| d.name.is_empty()) {
@@ -514,7 +521,7 @@ impl Library {
     }
 
     /// [`Library::merge`] with new ids from `floor` on ([`Library::assign_ids_above`]).
-    pub fn merge_above(&mut self, other: Library, client: u16, floor: u32) -> usize {
+    pub fn merge_above(&mut self, other: Library, client: u16, floor: u64) -> usize {
         let own = self.bound_formats();
         let bound = other.bound_formats();
         let n = self.merge_entries(other, client, floor);
@@ -555,7 +562,7 @@ impl Library {
         }
     }
 
-    fn merge_entries(&mut self, other: Library, client: u16, floor: u32) -> usize {
+    fn merge_entries(&mut self, other: Library, client: u16, floor: u64) -> usize {
         let mut n = 0;
         for d in other.properties {
             if builtin_def(&d.key).is_some() || check_user_key(&d.key).is_err() {
@@ -602,7 +609,9 @@ impl Library {
         // default: a library only fills the variants without one, and only with a scheme
         // that exists.
         for (symbol, scheme) in other.symbol_schemes {
-            let known = crate::props::builtin_scheme(&scheme).is_some() || self.schemes.iter().any(|x| x.name == scheme);
+            // By name, or by the ID derived from it (`props::claim_ids`): the library holds no other IDs.
+            let derived = |name: &str| Project::derived_library_id(crate::props::KIND, name) == scheme;
+            let known = crate::props::builtin_schemes().iter().chain(&self.schemes).any(|x| x.name == scheme || derived(&x.name));
             if known && !self.symbol_schemes.contains_key(&symbol) {
                 self.symbol_schemes.insert(symbol, scheme);
                 n += 1;
@@ -626,7 +635,7 @@ pub fn builtin_def(key: &str) -> Option<&'static PropDef> {
     crate::schema::builtin_by_name(key)
 }
 
-/// The scheme a new symbol of the variant `symbol` (library key) gets: the default
+/// The scheme a new symbol of the variant `symbol` (library key) gets, by ID or name: the default
 /// of the variant, else the one of the first project function definition of that
 /// symbol that names a scheme (built-in definitions have none).
 pub fn default_scheme<'a>(prj: &'a Project, symbol: &str) -> Option<&'a crate::props::Scheme> {
@@ -642,7 +651,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
         return false;
     }
     let Some(scheme) = default_scheme(prj, s.library_key()) else { return false };
-    crate::props::apply_scheme(&prj.symbol_table(), s, scheme);
+    crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     true
 }
 
@@ -650,7 +659,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
 /// are relative to the lower right corner.
 pub fn place_scheme_again(prj: &Project, s: &mut SymbolInst) {
     if let Some(scheme) = crate::props::scheme(prj, &s.scheme) {
-        crate::props::apply_scheme(&prj.symbol_table(), s, scheme);
+        crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     }
 }
 
@@ -764,7 +773,7 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
         Some(x) => *x = PropDef { id: x.id, ..d },
         None => prj.property_db.properties.push(PropDef { id: PropId(0), ..d }),
     }
-    let floor = prj.property_rows.next_prop_above((prj.client as u32 + 1) << 16);
+    let floor = prj.property_rows.next_prop_of(prj.client);
     prj.property_db.assign_ids_above(prj.client, floor);
     if !format_text.trim().is_empty() {
         let bound = def(prj, &d_key).map(|x| crate::block_format::bind(prj, x, &format_text, &kept)).transpose()?;
@@ -830,6 +839,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
+        f.settle_kind(&prj.symbol_table());
         // Pairs written right are normalised; others stay as written, marked where shown.
         if let Ok(t) = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)) {
             f.through = t;
@@ -846,9 +856,10 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
             d.id = PropId(0);
         }
     }
-    let floor = prj.property_rows.next_prop_above((prj.client as u32 + 1) << 16);
+    let floor = prj.property_rows.next_prop_of(prj.client);
     let client = prj.client;
     let n = prj.property_db.merge_above(lib, client, floor);
+    crate::props::claim_ids(prj);
     prj.property_db.rebind_formats(bound, false);
     for (i, f) in crate::block_format::refreshed(prj) {
         prj.property_db.properties[i].format = f;
@@ -889,7 +900,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
         || has(&prj.property_db.project_defaults)
         || prj.property_db.functions.iter().any(|f| has(&f.defaults))
         || has(&prj.info.properties)
-        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)) || pg.regions.iter().any(|r| has(&r.values)))
+        || prj.pages.iter().any(|pg| has(pg.values.rest()) || pg.symbols.iter().any(|s| has(s.values.rest())) || pg.regions.iter().any(|r| has(&r.values)))
         || prj.devices.values().any(|x| has(&x.values))
         || prj.cables.iter().any(|c| has(&c.values))
 }
@@ -897,7 +908,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
 impl Project {
     /// Moves the text values of custom and unit properties from the `values` maps of the
     /// project, pages, symbols, devices and cables into property rows (the upgrade to
-    /// file format 4). A value of an object that has a row already stays in its map, where
+    /// file format 4; built-in quantities since #1211, converted to SI by [`from_map`]). A value of an object that has a row already stays in its map, where
     /// the row hides it. Returns the number moved.
     pub fn move_values_to_rows(&mut self) -> usize {
         self.sync_device_ids();
@@ -910,14 +921,18 @@ impl Project {
             for (key, text) in values {
                 let (name, index) = split_key(key);
                 if let Some(d) = backed.get(name).filter(|_| !text.is_empty()) {
-                    found.push((object, d.id, index.unwrap_or(0), d.parse_value(text)));
+                    let text = from_map(d, text);
+                    // Text that would not come back the same (an unknown word, "007") stays text.
+                    let value = Some(d.parse_value(&text)).filter(|v| d.ty == DataType::Quantity || rows::text_of(v) == *text).unwrap_or_else(|| PropValue::Text(text.to_string()));
+                    found.push((object, d.id, index.unwrap_or(0), value));
                 }
             }
         };
         collect(0, &self.info.properties);
         for pg in &self.pages {
-            collect(pg.id, &pg.values);
-            pg.symbols.iter().for_each(|s| collect(s.id, &s.values));
+            // The keys of the fields of a page or a symbol are no rows.
+            collect(pg.id, pg.values.rest());
+            pg.symbols.iter().for_each(|s| collect(s.id, s.values.rest()));
         }
         for (tag, d) in &self.devices {
             if let Some(id) = self.names.get(tag) {
@@ -931,7 +946,7 @@ impl Project {
                 self.property_rows.set(object, prop, index, Some(value));
             }
         }
-        let gone = |k: &String| backed.contains_key(split_key(k).0);
+        let gone = |k: &str| backed.contains_key(split_key(k).0);
         self.info.properties.retain(|k, _| !gone(k));
         for pg in &mut self.pages {
             pg.values.retain(|k, _| !gone(k));
@@ -951,7 +966,8 @@ pub fn row_texts(prj: &Project, object: rows::ObjectId) -> Vec<(String, String)>
         .of_object(object)
         .filter_map(|(prop, index, value)| {
             let key = &schema.by_id(prop)?.key;
-            Some((if index > 0 { format!("{key}[{index}]") } else { key.clone() }, rows::text_of(value)))
+            let d = schema.by_id(prop)?;
+            Some((if index > 0 { format!("{key}[{index}]") } else { key.clone() }, to_map(d, &rows::text_of(value))))
         })
         .collect()
 }
@@ -969,15 +985,16 @@ fn merged_values(prj: &Project, object: rows::ObjectId, values: &Values) -> Valu
 /// its values in the maps, one of a newer file has them in its rows, and both look
 /// the same.
 pub fn pages_with_rows(prj: &Project) -> std::borrow::Cow<'_, [Page]> {
-    let has = |pg: &Page| prj.property_rows.has_object(pg.id) || pg.symbols.iter().any(|s| prj.property_rows.has_object(s.id));
+    let off = |pg: &Page| pg.switched_off.iter().flat_map(|s| s.item.symbols()).any(|s| prj.property_rows.has_object(s.id));
+    let has = |pg: &Page| prj.property_rows.has_object(pg.id) || pg.symbols.iter().any(|s| prj.property_rows.has_object(s.id)) || off(pg);
     if prj.property_rows.is_empty() || !prj.pages.iter().any(has) {
         return std::borrow::Cow::Borrowed(&prj.pages);
     }
     let mut pages = prj.pages.clone();
     for pg in pages.iter_mut().filter(|pg| has(pg)) {
-        pg.values = merged_values(prj, pg.id, &pg.values);
-        for s in &mut pg.symbols {
-            s.values = merged_values(prj, s.id, &s.values);
+        pg.values.extend(row_texts(prj, pg.id));
+        for s in pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut())) {
+            s.values.extend(row_texts(prj, s.id));
         }
     }
     std::borrow::Cow::Owned(pages)
@@ -1032,6 +1049,77 @@ pub fn remove_unknown_rows(prj: &mut Project) -> usize {
     prj.property_rows.remove_unknown(|id| known.contains(&id))
 }
 
+/// Values of user defined properties kept at a level their definition no longer allows (roadmap 2.14):
+/// key, level and number of values. The walk does not read them ([`provide`]); they apply again when the
+/// level is allowed again. Region values count as the object level, which they stand in for.
+pub fn disallowed_values(prj: &Project) -> Vec<(String, OverrideLevel, usize)> {
+    let narrowed: Vec<&PropDef> = prj.property_db.properties.iter().filter(|d| !d.override_levels.is_empty()).collect();
+    if narrowed.is_empty() {
+        return Vec::new();
+    }
+    // The slice of a check, read with every analysis: one walk per level for all definitions.
+    let mut counts: HashMap<(&str, &str), usize> = HashMap::new();
+    for level in OverrideLevel::ALL {
+        let keys: std::collections::BTreeSet<&str> = narrowed.iter().filter(|d| !d.allows(level)).map(|d| d.key.as_str()).collect();
+        if keys.is_empty() {
+            continue;
+        }
+        let mut count = |k: &str| {
+            if let Some(key) = keys.get(split_key(k).0) {
+                *counts.entry((*key, level.key())).or_default() += 1;
+            }
+        };
+        match level {
+            OverrideLevel::Project => prj.property_db.project_defaults.keys().for_each(|k| count(k)),
+            OverrideLevel::Function => prj.property_db.functions.iter().flat_map(|f| f.defaults.keys()).for_each(|k| count(k)),
+            OverrideLevel::Object => {
+                prj.info.properties.keys().for_each(|k| count(k));
+                for pg in &prj.pages {
+                    pg.values.iter().for_each(|(k, _)| count(k.as_ref()));
+                    pg.symbols.iter().flat_map(|s| s.values.iter()).for_each(|(k, _)| count(k.as_ref()));
+                    pg.regions.iter().flat_map(|r| r.values.keys()).for_each(|k| count(k));
+                }
+                prj.devices.values().flat_map(|x| x.values.keys()).for_each(|k| count(k));
+                prj.cables.iter().flat_map(|c| c.values.keys()).for_each(|k| count(k));
+                let ids: HashMap<PropId, &str> = narrowed.iter().filter(|d| keys.contains(d.key.as_str())).map(|d| (d.id, d.key.as_str())).collect();
+                for (id, n) in prj.property_rows.counts(|id| ids.contains_key(&id)) {
+                    *counts.entry((ids[&id], level.key())).or_default() += n;
+                }
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for d in &narrowed {
+        for level in OverrideLevel::ALL {
+            if let Some(n) = counts.get(&(d.key.as_str(), level.key())).filter(|n| **n > 0) {
+                out.push((d.key.clone(), level, *n));
+            }
+        }
+    }
+    out
+}
+
+/// Removes the values [`disallowed_values`] lists. Returns how many.
+pub fn remove_disallowed_values(prj: &mut Project) -> usize {
+    let found = disallowed_values(prj);
+    let at = |level: OverrideLevel| found.iter().filter(|(_, l, _)| *l == level).map(|(k, ..)| k.clone()).collect::<std::collections::BTreeSet<String>>();
+    let (project, function, object) = (at(OverrideLevel::Project), at(OverrideLevel::Function), at(OverrideLevel::Object));
+    prj.property_db.project_defaults.retain(|k, _| !project.contains(split_key(k).0));
+    prj.property_db.functions.iter_mut().for_each(|f| f.defaults.retain(|k, _| !function.contains(split_key(k).0)));
+    if !object.is_empty() {
+        let ids: std::collections::BTreeSet<PropId> = object.iter().filter_map(|k| def(prj, k)).map(|d| d.id).collect();
+        prj.property_rows.remove_props(|id| ids.contains(&id));
+        let purge = |v: &mut Values| v.retain(|k, _| !object.contains(split_key(k).0));
+        purge(&mut prj.info.properties);
+        prj.whole_pages_mut().for_each(|pg| pg.values.edit(purge));
+        prj.each_symbol_mut(&mut |s| s.values.edit(purge));
+        prj.whole_pages_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
+        prj.devices.values_mut().for_each(|d| purge(&mut d.values));
+        prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
+    }
+    found.iter().map(|(.., n)| n).sum()
+}
+
 /// Removes a user defined property and its values in the `values` maps. Its rows stay,
 /// hidden (their id is not given again, see [`define`]), so the values come back when
 /// the definition is restored from a library; so do the values of regions, which nothing
@@ -1052,13 +1140,11 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     };
     purge(&mut prj.info.properties);
     purge(&mut prj.property_db.project_defaults);
-    prj.pages.iter_mut().for_each(|pg| purge(&mut pg.values));
-    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| purge(&mut s.values));
+    prj.whole_pages_mut().for_each(|pg| pg.values.edit(&mut purge));
+    prj.each_symbol_mut(&mut |s| s.values.edit(&mut purge));
     prj.devices.values_mut().for_each(|d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
-    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()) {
-        s.props.retain(|pp| split_key(&pp.key).0 != key);
-    }
+    prj.each_symbol_mut(&mut |s| s.props.retain(|pp| split_key(&pp.key).0 != key));
     Ok(n + hidden)
 }
 
@@ -1082,7 +1168,15 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core): its kind and its index among the rows of one
+    /// A wire by its id; a view of the root `wire_unit` keys a numbering unit by its first wire. It
+    /// has no properties.
+    Wire(u64),
+    /// A message of the project check by the key of its finding (`Issue::finding_key`); a view of
+    /// the root `issue` keys its rows so. It has no properties and is known only to the check.
+    Issue(String),
+    /// A comment of the review by its id (root `comment` of a view). It has no properties.
+    Comment(u64),
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1106,6 +1200,22 @@ pub enum DerivedKind {
     ConnectionPoint,
     /// A connection on a core of a cable, or a core without one.
     CableCore,
+    /// A terminal strip.
+    TerminalStrip,
+    /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
+    StripElement,
+    /// A subsystem of a safety function, or the function itself after its subsystems.
+    Safety,
+    /// A rule of an active rule set.
+    RuleCheck,
+    /// A wire, cable or tube routed in 3D.
+    Route,
+    /// A bundle of the 3D routing.
+    Bundle,
+    /// A field cable planned through the route network.
+    FieldCable,
+    /// A bonding conductor or a bonding point.
+    Bonding,
 }
 
 impl DerivedKind {
@@ -1123,6 +1233,14 @@ impl DerivedKind {
             DerivedKind::PlugPin => "plug_pin",
             DerivedKind::ConnectionPoint => "connection_point",
             DerivedKind::CableCore => "cable_core",
+            DerivedKind::TerminalStrip => "terminal_strip",
+            DerivedKind::StripElement => "strip_element",
+            DerivedKind::Safety => "safety",
+            DerivedKind::RuleCheck => "rule_check",
+            DerivedKind::Route => "route",
+            DerivedKind::Bundle => "bundle",
+            DerivedKind::FieldCable => "field_cable",
+            DerivedKind::Bonding => "bonding",
         }
     }
 
@@ -1152,6 +1270,19 @@ impl DerivedKind {
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
+            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
+            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
+            DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
+            DerivedKind::Route => &[
+                "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
+                "bundles", "routed", "status",
+            ],
+            DerivedKind::Bundle => &["name", "items", "diameter", "diameter_text", "length", "length_text", "classes", "branches", "cable_ties", "contents"],
+            DerivedKind::FieldCable => &[
+                "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
+            ],
+            DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
         }
     }
 
@@ -1182,6 +1313,9 @@ impl Object {
             Object::Cable(tag) => tr_fmt!("Cable {}", tag),
             Object::Part(number) => tr_fmt!("Part {}", number),
             Object::Connection(key) => tr_fmt!("Connection {}", key),
+            Object::Wire(id) => tr_fmt!("Wire {}", id),
+            Object::Issue(key) => tr_fmt!("Message {}", key),
+            Object::Comment(id) => tr_fmt!("Comment {}", id),
             Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
             Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
             Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
@@ -1193,6 +1327,14 @@ impl Object {
             Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
             Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
+            Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
+            Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
+            Object::Derived(DerivedKind::Safety, i) => tr_fmt!("Safety row {}", i + 1),
+            Object::Derived(DerivedKind::RuleCheck, i) => tr_fmt!("Rule check {}", i + 1),
+            Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
+            Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
+            Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
+            Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
         }
     }
 
@@ -1201,14 +1343,23 @@ impl Object {
         match self {
             Object::Project => true,
             Object::Page(id) => prj.pages.iter().any(|p| p.id == *id),
-            Object::Device(tag) => !tag.is_empty() && (prj.devices.contains_key(tag) || prj.pages.iter().flat_map(|pg| pg.symbols.iter()).any(|s| s.tag == *tag)),
+            Object::Device(tag) => {
+                !tag.is_empty()
+                    && (prj.devices.contains_key(tag)
+                        || kept_symbols(prj, |k| k.places.contains_key(tag)).unwrap_or_else(|| {
+                            walked();
+                            prj.pages.iter().flat_map(|pg| pg.symbols.iter()).any(|s| s.tag == *tag)
+                        }))
+            }
             Object::Function(id) => find_symbol(prj, *id).is_some(),
             Object::Cable(tag) => prj.cable(tag).is_some(),
             Object::Part(number) => prj.parts.iter().any(|p| p.number == *number),
             // Both connection points are placed; whether they are connected is the analysis's
             // to say (`Analysis::connection`).
             Object::Connection(key) => key.ends().iter().all(|&(id, pin)| find_symbol(prj, id).is_some_and(|(_, s)| prj.symbol(&s.sym).is_some_and(|d| pin < d.pins.len()))),
-            Object::Derived(..) => false,
+            Object::Wire(id) => prj.pages.iter().any(|p| p.wires.iter().any(|w| w.id == *id)),
+            Object::Comment(id) => prj.review.live_comments().any(|c| c.id == *id),
+            Object::Issue(_) | Object::Derived(..) => false,
         }
     }
 
@@ -1228,14 +1379,14 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
-            Object::Connection(_) => Vec::new(),
+            Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) => Vec::new(),
             Object::Derived(..) => vec![],
         }
     }
 
     /// Parses `project`, `page:<name>`, `device:<tag>`, `function:<symbol id>`,
-    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`
-    /// (command line).
+    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`, `wire:<id>`,
+    /// `comment:<id>` (command line).
     pub fn parse(prj: &Project, text: &str) -> Result<Object, String> {
         let (kind, arg) = text.split_once(':').map(|(k, a)| (k.trim(), a.trim())).unwrap_or((text.trim(), ""));
         let obj = match kind {
@@ -1246,6 +1397,8 @@ impl Object {
             "cable" => Object::Cable(arg.into()),
             "part" => Object::Part(arg.into()),
             "connection" => Object::Connection(arg.parse().map_err(|()| tr_fmt!("No such object: {}", text))?),
+            "wire" => Object::Wire(arg.parse().map_err(|_| tr_fmt!("No such object: {}", text))?),
+            "comment" => Object::Comment(arg.parse().map_err(|_| tr_fmt!("No such object: {}", text))?),
             _ => return Err(tr_fmt!("Unknown object: {}", text)),
         };
         if !obj.exists(prj) {
@@ -1259,6 +1412,7 @@ pub fn find_symbol(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
     if let Some(place) = kept_symbols(prj, |k| k.by_id.get(&id).copied()) {
         return place.map(|(pi, i)| (pi, &prj.pages[pi].symbols[i]));
     }
+    walked();
     prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.id == id).map(|s| (pi, s)))
 }
 
@@ -1286,8 +1440,20 @@ fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Co
     }
 }
 
-/// The symbols of one project (page, position on it): of every device by tag, main functions first and without
-/// further placements, and by id;
+#[cfg(test)]
+thread_local! {
+    /// How often a read went through all symbols of a project on this thread.
+    static WALKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Counts a read that goes through all symbols of a project, for the tests.
+fn walked() {
+    #[cfg(test)]
+    WALKS.with(|n| n.set(n.get() + 1));
+}
+
+/// The symbols of one project (page, position on it): of every device by tag (an empty list for a
+/// tag with only further placements), main functions first and without further placements, and by id;
 /// the position of its parts by number.
 struct DeviceSymbols {
     project: *const Project,
@@ -1305,11 +1471,16 @@ thread_local! {
 #[must_use]
 pub struct KeptDeviceSymbols<'a> {
     before: Option<DeviceSymbols>,
+    /// Kept already when it was made: its drop leaves them.
+    again: bool,
     _project: std::marker::PhantomData<&'a Project>,
 }
 
 impl Drop for KeptDeviceSymbols<'_> {
     fn drop(&mut self) {
+        if self.again {
+            return;
+        }
         let before = self.before.take();
         DEVICE_SYMBOLS.with(|k| *k.borrow_mut() = before);
     }
@@ -1326,14 +1497,19 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
 /// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
 /// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
 /// pages or parts for each.
+/// Already kept for `prj`, it keeps them as they are.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
+    if kept_symbols(prj, |_| ()).is_some() {
+        return KeptDeviceSymbols { before: None, again: true, _project: std::marker::PhantomData };
+    }
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
     let mut by_id: HashMap<u64, (usize, usize)> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (i, s) in pg.symbols.iter().enumerate() {
+            let place = places.entry(s.tag.clone()).or_default();
             if !s.is_placement() {
-                places.entry(s.tag.clone()).or_default().push((pi, i));
+                place.push((pi, i));
             }
             by_id.entry(s.id).or_insert((pi, i));
         }
@@ -1349,7 +1525,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, parts };
-    KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
+    KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), again: false, _project: std::marker::PhantomData }
 }
 
 /// The symbols of a device in the order of the project, without further placements of its functions.
@@ -1358,6 +1534,7 @@ pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolI
         places.sort_unstable();
         return places.into_iter().map(|(pi, i)| &prj.pages[pi].symbols[i]).collect();
     }
+    walked();
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag && !s.is_placement()).collect()
 }
 
@@ -1366,6 +1543,7 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
     if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
+    walked();
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
     v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. })));
     v
@@ -1390,39 +1568,97 @@ pub fn object_at_symbol(prj: &Project, page_i: usize, s: &SymbolInst, class: Obj
         ObjectClass::Part => Object::Part(s.selected_part_number(prj)?.to_string()),
         ObjectClass::Function | ObjectClass::Terminal | ObjectClass::PlcPoint => Object::Function(s.id),
         ObjectClass::Cable => {
-            let tag=s.values.get("function.cable").filter(|tag|!tag.is_empty()).map(String::as_str).unwrap_or(&s.tag);
+            let tag=Some(s.values.cable()).filter(|tag|!tag.is_empty()).unwrap_or(&s.tag);
             prj.cable(tag)?;Object::Cable(tag.into())
         }
         _ => return None,
     })
 }
 
-fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
+fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a dyn ValueMap> {
     match obj {
         Object::Project => Some(&prj.info.properties),
-        Object::Page(id) => prj.pages.iter().find(|p| p.id == *id).map(|p| &p.values),
-        Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
-        Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
-        Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Page(id) => prj.pages.iter().find(|p| p.id == *id).map(|p| &p.values as &dyn ValueMap),
+        Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values as &dyn ValueMap),
+        Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values as &dyn ValueMap),
+        Object::Cable(tag) => prj.cable(tag).map(|c| &c.values as &dyn ValueMap),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
     }
 }
 
-fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> {
+fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn ValueMap> {
     match obj {
         Object::Project => Some(&mut prj.info.properties),
-        Object::Page(id) => prj.pages.iter_mut().find(|p| p.id == *id).map(|p| &mut p.values),
+        Object::Page(id) => prj.pages.iter_mut().find(|p| p.id == *id).map(|p| &mut p.values as &mut dyn ValueMap),
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
-        Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
-        Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values as &mut dyn ValueMap),
+        Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values as &mut dyn ValueMap),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
     }
 }
 
-/// Whether the values of a definition are rows ([`rows`]): custom properties and
-/// quantities. The built-in text values stay in the `values` maps.
-fn rows_backed(d: &PropDef) -> bool {
-    (!d.builtin || d.unit_group().is_some()) && !d.id.is_none()
+/// Built-in properties the model reads where it has no project (the wiring of a page, the
+/// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
+/// and the values the views of a PLC channel share (`plc_hw::bindings`): fields of the values
+/// of a page or a symbol ([`PageValues`], [`SymbolValues`]), written under `values` as before.
+pub const MODEL_KEYS: [&str; 10] = [
+    "page.explicit_wire_junctions",
+    "page.use_drawn_wire_targets",
+    "page.cable_per_connection",
+    "function.cable",
+    "function.connection_scope",
+    "function.unused_pins",
+    "function.plc_address",
+    "function.plc_symbol",
+    "function.plc_comment",
+    "function.plc_data_type",
+];
+
+/// Whether the values of a definition are rows ([`rows`]): every stored property. Fields of
+/// the model, computed and read-only values, block formats, settings, part data and
+/// [`MODEL_KEYS`] stay where they are.
+pub fn rows_backed(d: &PropDef) -> bool {
+    let kept = d.builtin && (d.field || d.read_only || d.setting || d.class == ObjectClass::Part || !d.format.is_empty() || MODEL_KEYS.contains(&d.key.as_str()));
+    !kept && !d.id.is_none()
+}
+
+/// The unit the `values` maps hold a built-in quantity in: its display unit. Older files
+/// wrote these values as numbers in that unit, and the maps that are no rows (regions,
+/// project defaults, function definitions, macros, page templates) keep them so; the rows
+/// hold SI (#1211). `None` for every other property: its text is the same in both.
+fn map_unit(d: &PropDef) -> Option<&'static crate::units::Unit> {
+    let group = d.unit_group().filter(|_| d.builtin && d.ty == DataType::Quantity)?;
+    group.unit(&d.unit)
+}
+
+/// The text of a `values` map as the stored text of the property (a built-in quantity
+/// in SI, [`map_unit`]); text that is no number stays.
+pub fn from_map<'a>(d: &PropDef, text: &'a str) -> std::borrow::Cow<'a, str> {
+    let Some(unit) = map_unit(d) else { return text.into() };
+    let plain = text.trim().replace(',', ".").parse::<f64>().ok();
+    match plain.or_else(|| crate::units::parse_in(text, unit.group, unit).ok().map(|si| unit.from_si(si))) {
+        Some(x) if x.is_finite() => value::number_text(unit.to_si(x)).into(),
+        _ => text.into(),
+    }
+}
+
+/// The stored text of a property as a `values` map holds it ([`from_map`] reversed).
+pub fn to_map(d: &PropDef, text: &str) -> String {
+    match (map_unit(d), text.trim().parse::<f64>()) {
+        (Some(unit), Ok(si)) => value::number_text(unit.from_si(si)),
+        _ => text.to_string(),
+    }
+}
+
+/// The number of a property of an object in its display unit (a built-in quantity is
+/// stored in SI): for code that computes with the unit the property was always given in.
+pub fn number_in_unit(prj: &Project, obj: &Object, key: &str) -> Option<f64> {
+    let text = stored(prj, obj, key)?;
+    let x = text.trim().replace(',', ".").parse::<f64>().ok()?;
+    Some(match def(prj, key).and_then(map_unit) {
+        Some(unit) => unit.from_si(x),
+        None => x,
+    })
 }
 
 /// The hidden id the rows of an object are keyed by; the project is 0, a part has none.
@@ -1432,7 +1668,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1449,10 +1685,74 @@ fn row_text(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<Strin
 /// else the text in the object's `values`.
 pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borrow::Cow<'a, str>> {
     let obj = &*data_object(prj, obj, key);
-    if let Some(text) = def(prj, key).and_then(|d| row_text(prj, obj, d, key)) {
+    let d = def(prj, key);
+    if let Some(text) = d.and_then(|d| row_text(prj, obj, d, key)) {
         return Some(text.into());
     }
-    values(prj, obj)?.get(key).map(String::as_str).filter(|v| !v.is_empty()).map(Into::into)
+    let text = values(prj, obj)?.text(key).map(String::as_str).filter(|v| !v.is_empty())?;
+    Some(d.map_or(text.into(), |d| from_map(d, text)))
+}
+
+/// The keys of the properties a device has values of its own for ([`stored`]): its text map and its rows.
+pub fn own_device_keys(prj: &Project, tag: &str) -> Vec<String> {
+    let mut keys: std::collections::BTreeSet<String> = prj.devices.get(tag).map(|d| d.values.keys().cloned().collect()).unwrap_or_default();
+    let schema = crate::schema::Schema::of(prj);
+    for (prop, index, _) in prj.device_id(tag).into_iter().flat_map(|id| prj.property_rows.of_object(id)) {
+        if let Some(d) = schema.by_id(prop) {
+            keys.insert(if d.indices > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() });
+        }
+    }
+    keys.into_iter().collect()
+}
+
+/// The own text of a property of an object of the project, without the chain and without a
+/// check: its row, else the text of its map (`values`, which an importer or a builder may still
+/// fill). `object` is the hidden id of the object whose map `values` is. Content outside the
+/// project (clipboard, macros, templates) has no rows: read its map.
+pub fn own<'a, V: ValueMap + ?Sized>(prj: &'a Project, object: rows::ObjectId, values: &'a V, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    if let Some(d) = def(prj, key).filter(|d| rows_backed(d)) {
+        if let Some(value) = prj.property_rows.get(object, d.id, split_key(key).1.unwrap_or(0)) {
+            return Some(rows::text_of(value).into()).filter(|t: &std::borrow::Cow<str>| !t.is_empty());
+        }
+    }
+    map_text(prj, values, key)
+}
+
+/// The text of a property in a `values` map as its stored text, the way [`stored`] reads it: a
+/// built-in quantity, which a map holds in the unit of the property, in SI ([`from_map`]).
+pub fn map_text<'a, V: ValueMap + ?Sized>(prj: &Project, values: &'a V, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    let text = values.text(key).filter(|t| !t.is_empty())?;
+    Some(def(prj, key).map_or(text.as_str().into(), |d| from_map(d, text)))
+}
+
+/// An empty map, for an object that has none.
+pub fn no_values() -> &'static Values {
+    static NONE: OnceLock<Values> = OnceLock::new();
+    NONE.get_or_init(Values::new)
+}
+
+/// Whether the own value of a yes / no property ([`own`]) is yes.
+pub fn own_flag<V: ValueMap + ?Sized>(prj: &Project, object: rows::ObjectId, values: &V, key: &str) -> bool {
+    own(prj, object, values, key).is_some_and(|v| v == "true")
+}
+
+/// Writes the own value of a property without the checks of [`set`], for the bookkeeping of
+/// renames and links; "" removes it. A property kept in the maps is written there.
+pub fn put(prj: &mut Project, obj: &Object, key: &str, value: &str) {
+    match def(prj, key).filter(|d| rows_backed(d)).cloned() {
+        Some(d) => {
+            set_row(prj, obj, &d, key, value);
+        }
+        None => {
+            if let Some(values) = values_mut(prj, obj) {
+                if value.is_empty() {
+                    values.take(key);
+                } else {
+                    values.put_text(key.to_string(), value.to_string());
+                }
+            }
+        }
+    }
 }
 
 /// The level of the resolution chain a value comes from.
@@ -1499,16 +1799,24 @@ fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     prj.pages[pi].regions_at(s.pos).into_iter().find_map(|r| r.values.get(key).filter(|v| !v.is_empty()).cloned())
 }
 
+/// A value is read only at a level its definition allows (roadmap 2.14): one stored before the
+/// definition was narrowed stays in the file, but no longer applies, until the level is allowed again.
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
+        Level::Own if !d.allows(OverrideLevel::Object) => None,
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
-        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
-        Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
-        Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
+        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key).map(|v| from_map(d, &v).into_owned()),
+        Level::Symbol if !d.allows(OverrideLevel::Function) => None,
+        // Only a project definition has defaults: without one for the key no symbol is looked for.
+        Level::Symbol if !prj.property_db.functions.iter().any(|f| f.defaults.contains_key(key)) => None,
+        Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
+        // Part data is text in the unit of the property (`part.power` "5.5" for kW).
+        Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()).map(|v| from_map(d, &v).into_owned()),
         // A setting of this computer has no project value, also not one stored by hand.
         Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
-        Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
+        Level::Project if !d.allows(OverrideLevel::Project) => None,
+        Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
         Level::Model | Level::Device | Level::Region | Level::Page | Level::Part | Level::Outer => None,
@@ -1519,17 +1827,7 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
 /// definition allows one at the object, the project's where it allows that (a value set at a
 /// level its definition allows is not lost). The levels between are not asked.
 fn block_override(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<(String, Level)> {
-    if d.allows(OverrideLevel::Object) {
-        if let Some(v) = provide(Level::Own, prj, obj, d, key) {
-            return Some((v, Level::Own));
-        }
-    }
-    if d.allows(OverrideLevel::Project) {
-        if let Some(v) = provide(Level::Project, prj, obj, d, key) {
-            return Some((v, Level::Project));
-        }
-    }
-    None
+    [Level::Own, Level::Project].into_iter().find_map(|l| Some((provide(l, prj, obj, d, key)?, l)))
 }
 
 /// The own value of a block property that wins over its format.
@@ -1540,10 +1838,12 @@ pub(crate) fn block_own(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> 
 /// A block property: a value that wins over the format, else the format's value (decision 13
 /// of `docs/roadmap/plans/2-7-format-language.md`); a format that fails shows `#ERR`.
 fn resolve_block(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> (String, Level) {
+    crate::block_format::queries::note(std::slice::from_ref(&crate::block_format::Dep::Own(obj.clone(), key.to_string())));
     if let Some(found) = block_override(prj, obj, d, key) {
         return found;
     }
     let computed = crate::block_format::compute(prj, obj, d, key);
+    crate::block_format::queries::note(&computed.deps);
     (crate::block_format::stored_text(d, &computed.value), Level::Model)
 }
 
@@ -1636,7 +1936,12 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
     if value.is_empty() {
         return (value, Origin::None);
     }
-    let origin = match level {
+    let origin = origin_of(key, level);
+    (value, origin)
+}
+
+fn origin_of(key: &str, level: Level) -> Origin {
+    match level {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
@@ -1651,8 +1956,7 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
             _ => Origin::User,
         },
         Level::Default => Origin::Default,
-    };
-    (value, origin)
+    }
 }
 
 /// Sets a property ("" removes the value).
@@ -1714,9 +2018,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     }
     let values = values_mut(prj, obj).ok_or(missing)?;
     if v.is_empty() {
-        values.remove(key);
+        values.take(key);
     } else {
-        values.insert(key.to_string(), v);
+        values.put_text(key.to_string(), v);
     }
     if let Object::Device(tag) = obj {
         if prj.devices.get(tag).is_some_and(|d| *d == DeviceData::default()) {
@@ -1753,6 +2057,14 @@ pub fn freeze(prj: &mut Project, obj: &Object, key: &str) -> Result<String, Stri
     Ok(text)
 }
 
+/// Whether a value for the whole project may be set for `key`: [`set_project_default`] refuses
+/// it for a read only property, a field, a property of parts, a binding of a PLC channel, a
+/// locked property and where the definition does not allow the project level.
+pub fn project_value_allowed(d: &PropDef, key: &str) -> bool {
+    let fixed = d.read_only || d.field || d.class == ObjectClass::Part || crate::model::plc_hw::bindings::property(key).is_some() || d.locked();
+    !fixed && d.allows(OverrideLevel::Project)
+}
+
 /// Sets the value of a property for the whole project ("" removes it): every object of the
 /// property's kinds shows it below the more specific levels. Refused where the definition
 /// does not allow the project level, for a read only property and a property of parts.
@@ -1777,7 +2089,7 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
     if v.is_empty() {
         prj.property_db.project_defaults.remove(key);
     } else {
-        prj.property_db.project_defaults.insert(key.to_string(), v);
+        prj.property_db.project_defaults.insert(key.to_string(), to_map(&d, &v));
     }
     Ok(())
 }
@@ -1795,15 +2107,34 @@ pub fn overridden(prj: &Project, obj: &Object, key: &str) -> bool {
 
 /// The value the object would show without a value of its own.
 pub fn inherited(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    inherited_origin(prj, obj, key).map(|(v, _)| v)
+}
+
+/// [`inherited`] with the level it comes from: the level an own value overrides.
+pub fn inherited_origin(prj: &Project, obj: &Object, key: &str) -> Option<(String, Origin)> {
     let d = def(prj, key)?;
     if d.read_only || d.field || d.class == ObjectClass::Part {
         return None;
     }
-    if !d.format.is_empty() {
-        let project = d.allows(OverrideLevel::Project).then(|| provide(Level::Project, prj, obj, d, key)).flatten();
-        return project.or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
+    let (value, level) = if !d.format.is_empty() {
+        match provide(Level::Project, prj, obj, d, key) {
+            Some(v) => (v, Level::Project),
+            None => (crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value), Level::Model),
+        }
+    } else {
+        CHAIN[1..].iter().find_map(|l| Some((provide(*l, prj, obj, d, key)?, *l)))?
+    };
+    Some((value, origin_of(key, level)))
+}
+
+/// The object's own value kept at a level its definition no longer allows (roadmap 2.14): it
+/// stays in the file but does not apply. `None` where there is none or where it applies.
+pub fn unapplied(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let d = def(prj, key)?;
+    if d.setting || d.field || d.read_only || d.class == ObjectClass::Part || d.allows(OverrideLevel::Object) {
+        return None;
     }
-    CHAIN[1..].iter().find_map(|l| provide(*l, prj, obj, d, key))
+    stored(prj, obj, key).map(|v| v.into_owned())
 }
 
 /// The id rows of an existing object are written under; a device without a place yet
@@ -1834,11 +2165,11 @@ fn set_row(prj: &mut Project, obj: &Object, d: &PropDef, key: &str, checked: &st
         _ => Some(row_object(prj, obj)?),
     };
     let text = match obj {
-        Object::Device(tag) => prj.devices.get_mut(tag).map(|d| &mut d.values),
+        Object::Device(tag) => prj.devices.get_mut(tag).map(|d| &mut d.values as &mut dyn ValueMap),
         _ => values_mut(prj, obj),
     };
     if let Some(text) = text {
-        text.remove(key);
+        text.take(key);
     }
     if let Some(id) = id {
         prj.property_rows.set(id, d.id, split_key(key).1.unwrap_or(0), value);
@@ -1895,19 +2226,19 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
     let obj = &*data_object(prj, obj, "");
-    values(prj, obj).map(|v| v.iter().filter(|(k, _)| valid_key(prj, k).is_none()).map(|(k, v)| (k.clone(), v.clone())).collect()).unwrap_or_default()
+    values(prj, obj).map(|v| v.entries().into_iter().filter(|(k, _)| valid_key(prj, k).is_none()).collect()).unwrap_or_default()
 }
 
 /// Copies all stored values of one object to others (of the same kind).
 pub fn copy_values(prj: &mut Project, from: &Object, to: &[Object]) -> usize {
     let from = &data_object(prj, from, "").into_owned();
     let to: Vec<Object> = to.iter().map(|o| data_object(prj, o, "").into_owned()).collect();
-    let src = values(prj, from).cloned().unwrap_or_default();
+    let src = values(prj, from).map(|v| v.entries()).unwrap_or_default();
     let src_rows: Vec<_> = object_id(prj, from).map(|id| prj.property_rows.of_object(id).map(|(p, i, v)| (p, i, v.clone())).collect()).unwrap_or_default();
     let mut n = 0;
     for obj in to.iter().filter(|o| *o != from) {
         if let Some(v) = values_mut(prj, obj) {
-            v.extend(src.clone());
+            src.iter().for_each(|(k, t)| v.put_text(k.clone(), t.clone()));
             n += 1;
             if let Some(id) = (!src_rows.is_empty()).then(|| row_object(prj, obj)).flatten() {
                 for (p, i, v) in &src_rows {
@@ -1961,12 +2292,18 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
-/// A part of the project by its number.
-fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+/// The part of the project with this number, found in the parts kept ([`keep_device_symbols`]).
+fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
     match kept_symbols(prj, |k| k.parts.get(number).copied()) {
         Some(i) => i.map(|i| &prj.parts[i]),
         None => crate::parts::lookup(prj, None, number),
     }
+}
+
+/// A part of the project by its number, a variant with the fields of its base (roadmap 2.22).
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    let part = find_part(prj, number)?;
+    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
 }
 
 /// Part data: of a part, the selected part of a function, or all parts of a device.
@@ -1979,7 +2316,7 @@ pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
-    let parts: Vec<&Part> = match obj {
+    let parts: Vec<std::borrow::Cow<Part>> = match obj {
         Object::Part(number) => project_part(prj, number).into_iter().collect(),
         Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
@@ -2087,7 +2424,12 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
-            let parts: Vec<(&Part, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
+            if key == "device.parts_power_loss" {
+                let part = |n: &str| project_part(prj, n).or_else(|| crate::parts::find_part(prj, None, n));
+                let losses = dev.into_iter().flat_map(|d| &d.parts).filter_map(|r| Some((part(&r.number)?.power_loss()? * r.quantity() as f32) as f64));
+                return Some(losses.reduce(|a, b| a + b).map(num).unwrap_or_default());
+            }
+            let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);
             Some(match key {
@@ -2130,7 +2472,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             // The data of the function; what is drawn here (symbol, place, pins, references) stays.
             let f = prj.function_of(s);
             Some(match key {
-                "terminal.number" => f.terminal_key(),
+                "terminal.number" => prj.terminal_key(f),
                 "function.label" | "plc.address" => f.label.clone(),
                 "function.function_text" => f.function_text.clone(),
                 "function.part_index" => match selected_part_number(prj, s) {
@@ -2167,7 +2509,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2311,16 +2653,20 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
         Object::Function(id) => {
             if key == "function.part_index" { return set_function_part_index(prj, *id, &v); }
             let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).and_then(|s| prj.symbol(&s.sym)).is_some_and(|d| d.func == Func::Terminal);
+            // The key a terminal shows: its designation alone on the block of another designation.
+            let key_shown = find_symbol(prj, *id).map(|(_, s)| prj.terminal_key(s));
             let s = find_symbol_mut(prj, *id).ok_or_else(missing)?;
             match key {
                 // What touches the level of a terminal goes through the checked step of the
                 // front ends (`set_properties`, the editor); here only what it shows already
                 // and a designation that leaves the level alone.
                 "terminal.number" | "function.label" if terminal => {
-                    let shown = if key == "terminal.number" { s.terminal_key() } else { s.label.clone() };
+                    let key_shown = key_shown.unwrap_or_else(|| s.terminal_key());
+                    let level_shown = key_shown != s.label;
+                    let shown = if key == "terminal.number" { key_shown } else { s.label.clone() };
                     match crate::model::parse_terminal_key(&v) {
                         _ if v == shown => {}
-                        (label, None) if s.own_level().is_none() => s.label = label.to_string(),
+                        (label, None) if !level_shown => s.label = label.to_string(),
                         _ => return Err(tr_fmt!("{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor", v)),
                     }
                 }
@@ -2335,7 +2681,11 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
             match key {
                 "cable.type" => c.cable_type = v.clone(),
                 "cable.description" => c.description = v.clone(),
-                "cable.cores" => c.cores = v.clone(),
+                "cable.cores" => {
+                    let old = c.core_list();
+                    c.cores = v.clone();
+                    c.rename_core_rows(&old);
+                }
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),
@@ -2343,7 +2693,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => return Err(missing()),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }
@@ -2359,8 +2709,8 @@ pub fn statistics(prj: &Project) -> BTreeMap<ObjectClass, usize> {
         }
     };
     count(&prj.info.properties);
-    prj.pages.iter().for_each(|p| count(&p.values));
-    prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values));
+    prj.pages.iter().for_each(|p| count(&p.values.to_map()));
+    prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values.to_map()));
     prj.pages.iter().flat_map(|p| p.regions.iter()).for_each(|r| count(&r.values));
     prj.devices.values().for_each(|d| count(&d.values));
     prj.cables.iter().for_each(|c| count(&c.values));
@@ -2372,3 +2722,6 @@ pub fn statistics(prj: &Project) -> BTreeMap<ObjectClass, usize> {
     }
     out
 }
+
+#[cfg(test)]
+mod tests;

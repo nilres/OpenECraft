@@ -96,7 +96,6 @@ Compressed air filters	Filtry sprężonego powietrza
 Compressors	Sprężarki
 Condensate drain	Odwadniacz kondensatu
 Connect to a parts server	Połącz z serwerem artykułów
-Connection points: {}	Punkty połączeń: {}
 Connection splicer / line connector	Rozdzielacz / łącznik przewodów
 Contact block	Blok styków
 Contact insert	Wkład stykowy
@@ -114,7 +113,6 @@ Couplings	Sprzęgła
 Cover plates	Płyty zaślepiające
 Create / update the part on the server (Ctrl+S)	Utwórz / zaktualizuj artykuł na serwerze (Ctrl+S)
 Create an account on this server	Utwórz konto na tym serwerze
-Created	Utworzono
 Crimp contact	Styk zaciskany
 Cross-connector	Mostek poprzeczny
 Crusher	Rozdrabniacz
@@ -134,7 +132,6 @@ Delete part {}?	Usunąć artykuł {}?
 Delete parts	Usuwanie artykułów
 Delete user {}? Their open projects are closed.	Usunąć użytkownika {}? Jego otwarte projekty zostaną zamknięte.
 Delete user {}? Their sessions and favorites are removed.	Usunąć użytkownika {}? Jego sesje i ulubione zostaną usunięte.
-Deleted	Usunięto
 Device description (GSD, ESI)	Opis urządzenia (GSD, ESI)
 Digital sensor, general	Czujnik cyfrowy, ogólny
 Directional control valves	Zawory rozdzielające
@@ -167,7 +164,6 @@ Edit catalogs	Edycja katalogów
 Edit directory {}	Edytuj usługę katalogową {}
 Edit group {}	Edytuj grupę {}
 Edit part {}	Edytuj artykuł {}
-Edit parts	Edycja artykułów
 Edit user {}	Edytuj użytkownika {}
 Electrical engineering - special items	Elektrotechnika – elementy specjalne
 Electrically-operated mechanical devices	Urządzenia mechaniczne z napędem elektrycznym
@@ -202,7 +198,6 @@ Field distribution device	Rozdzielnica obiektowa
 Files and history ({} files)	Pliki i historia (pliki: {})
 Files larger than {} MB are not stored: {}	Pliki większe niż {} MB nie są zapisywane: {}
 Filter fan	Wentylator filtrujący
-Filter projects…	Filtruj projekty…
 Filter sessions…	Filtruj sesje…
 Filters	Filtry
 Fixed displacement pumps	Pompy o stałej wydajności
@@ -315,7 +310,6 @@ No grants: the roles of the users apply	Brak przydziałów: obowiązują role u�
 No grants: users have the rights of their role	Brak przydziałów: użytkownicy mają prawa swojej roli
 No groups	Brak grup
 No open sessions	Brak otwartych sesji
-No projects found	Nie znaleziono projektów
 No settings file for the level {}	Brak pliku ustawień dla poziomu {}
 No users	Brak użytkowników
 Nobody works on a project	Nikt nie pracuje nad żadnym projektem
@@ -435,6 +429,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Powtórz hasło
 Replace the roles and grants with those of the file?	Zastąpić role i przydziały tymi z pliku?
 Replaced by {}	Zastąpiony przez {}
+Required accessories: {}	Wymagane akcesoria: {}
 Resistors	Rezystory
 Restore from a file	Przywróć z pliku
 Return flushing filters, all-autom.	Filtry płukane wstecznie, w pełni automatyczne
@@ -535,6 +530,7 @@ Terminators, filters	Terminatory, filtry
 Test	Testuj
 Test accessories	Akcesoria testowe
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal umożliwia tylko wyszukiwanie i odczyt artykułów
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Makro EPLAN {} artykułu jest w pliku, ale nie jest makrem okna, które ta wersja potrafi odczytać
 The EPLAN macro {} of the part is not in the file	Makra EPLAN {} artykułu nie ma w pliku
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Archiwum ZIP nie jest pakietem obudowy: nie zawiera zestawienia materiałów (bill-of-material.csv)
 The access settings would leave nobody who manages users	Przy tych ustawieniach dostępu nikt nie mógłby zarządzać użytkownikami
@@ -672,7 +668,6 @@ you	ty
 {} has no checksum in SHA256SUMS	{} nie ma sumy kontrolnej w SHA256SUMS
 {} parts in {} catalogs, revision {}	Artykuły: {} w katalogach: {}, rewizja {}
 {} parts, {} catalogs, {}	Artykuły: {}, katalogi: {}, {}
-{} projects	Projekty: {}
 {} – save to upload it	{} – zapisz, aby przesłać
 {}: a logo has at most 512 kB	{}: logo ma najwyżej 512 kB
 {}: the catalog is no longer open	{}: katalog nie jest już otwarty

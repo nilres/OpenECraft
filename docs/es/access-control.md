@@ -147,8 +147,13 @@ gestionado de Access, de modo que el servidor toma el usuario de ese token:
   `127.0.0.1`, para que nadie más le envíe tokens.
 - Detrás de cloudflared todas las peticiones proceden de `127.0.0.1`: inicie cada servidor
   con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de configuración) para
-  que los inicios de sesión fallidos se cuenten para el cliente de `CF-Connecting-IP` (o la
-  última dirección de `X-Forwarded-For`).
+  que los inicios de sesión fallidos se cuenten para el cliente, la última dirección de
+  `X-Forwarded-For`, que añade Cloudflare. Con otro proxy entre cloudflared y el servidor,
+  esa dirección es la de cloudflared: indique entonces la cabecera de Cloudflare con
+  `--client-ip-header CF-Connecting-IP` (`client_ip_header`), pero solo si todas las
+  peticiones pasan por Cloudflare. nginx y Caddy transmiten un `CF-Connecting-IP` tal como
+  lo envió el cliente, así que un cliente que llegue a ellos directamente podría elegir la
+  dirección para la que se le cuenta.
 - Las páginas web de otros sitios no pueden cambiar nada para un usuario de Access: sus
   peticiones (`Sec-Fetch-Site` u `Origin` de otro origen) se rechazan, para que la cookie
   de Access no actúe por el usuario. Un proxy que reescribe `Host` (`httpHostHeader` de
@@ -338,6 +343,39 @@ el servidor.
 Los derechos de todo el servidor (`administer`, y `read` en el servidor de artículos) solo
 proceden de asignaciones sobre `*`. El token del servidor (`--token`) conserva el acceso
 completo.
+
+## Derechos por operación
+
+El editor, la línea de comandos y MCP comprueban cada cambio frente a los derechos del usuario sobre el proyecto
+abierto, no solo las rutas del servidor: un cambio de una página necesita *Editar páginas*, un cambio de los datos del
+proyecto *Editar datos del proyecto*. Cinco derechos por función protegen los comandos de su área: *Editar la
+biblioteca* (`edit_library`: símbolos, macros, esquemas, cajetines), *Editar artículos* (`edit_parts`), *Generar*
+(`generate`: definiciones de informes, páginas generadas), *Liberar* (`release`: protección, marcado de revisiones, bloqueo de páginas, flujo de aprobación) y
+*Exportación* (`export`). Los lectores y los revisores tienen *Exportación*, los editores todos salvo *Liberar*, los
+jefes de proyecto y los administradores todos. Un cambio rechazado deja el proyecto como estaba y nombra el derecho
+que falta (tipo de error `refused`). Un proyecto abierto desde un archivo conserva todos los derechos; la línea de
+comandos y MCP toman los derechos de un rol con `--as-role viewer` (nunca añade derechos).
+
+Todo lo que sale del proyecto necesita *Exportación*: exportaciones, impresiones, vistas previas, informes escritos en un
+archivo, enlaces para compartir, copias y plantillas del proyecto, archivos puestos en el almacén y bibliotecas
+publicadas en el servidor de artículos, en el editor, en la línea de comandos y en MCP por igual. El editor atenúa los
+comandos cuyo derecho falta y nombra el derecho en su descripción emergente.
+
+La línea de comandos y MCP abren un proyecto compartido con los derechos que el servidor de proyectos concede sobre él:
+
+```bash
+openecraft-cli --project-server http://127.0.0.1:8091 --project-token <token> --project "Plant 1" list_pages
+```
+
+`OPENECRAFT_PROJECT_SERVER` y `OPENECRAFT_PROJECT_TOKEN` también indican el servidor y el token, igualmente para la
+herramienta MCP `open_shared_project`. `--as-role` solo quita de lo que concede el servidor. Los cambios no se devuelven
+al servidor: un comando que cambia el proyecto compartido falla, y `save_project` con una ruta escribe una copia.
+
+Estas comprobaciones avisan pronto al usuario; quien rechaza es el servidor de proyectos. Comprueba los derechos sobre el
+proyecto (ver, revisar, editar páginas, editar datos del proyecto) en cada petición, haga lo que haga el programa. No
+conoce los derechos por función: se deducen de los derechos sobre el proyecto (quien gestiona su acceso los tiene todos,
+quien edita sus páginas o datos los de un editor, todos los demás *Exportación*). Tampoco puede impedir lo que alguien
+haga con un proyecto que puede ver: una exportación, una impresión o una copia sale de la copia de su ordenador.
 
 ## El archivo de ajustes
 

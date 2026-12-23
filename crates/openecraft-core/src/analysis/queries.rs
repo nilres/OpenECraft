@@ -15,9 +15,11 @@
 //!   cross enclosures through the passages of a line-up only. It reads the enclosures of
 //!   the line-up and those the wires reach, so a move in another line-up does not run it.
 //!   `rerouted(k)` is its second pass, only run while a duct is overfull anywhere.
+//! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
+//!   line-up only.
 //! - `wiring`: the line-ups joined in the order of the connections ([`virtual_wiring`]).
-//! - `ends`, `field_plan`, `pending`: [`Ends::new`], [`field::plan`] and
-//!   [`revision::pending`]; the last two read nothing else without a field network or
+//! - `ends`, `field_plan`, `pending(revision)`: [`Ends::new`], [`field::plan`] and
+//!   [`revision::pending_since`]; the last two read nothing else without a field network or
 //!   a released revision.
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
 //!   cables running through them ([`PanelQueries::duct_fill`]).
@@ -32,9 +34,10 @@ use crate::field::{self, Field, Plan};
 use crate::model::panel::{Enclosure, ItemKind, PanelItem};
 use crate::model::{Page, Project, SymbolInst};
 use crate::netlist::Connection;
-use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, Wired};
+use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, WireRules, Wired};
 use crate::production::Ends;
-use crate::revision::{PageChanges, Revision, State};
+use crate::revision::{PageChanges, Revision};
+use crate::routing3d::RouteRule;
 use openecraft_query::{Db, Durability, Error, Query};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -47,12 +50,14 @@ type Host = Option<(Project, Vec<usize>, Vec<Connection>)>;
 const STUB: Query<u64, Enclosure> = Query { name: "enclosure_stub", run: stub };
 const PLACED: Query<(), Placed> = Query { name: "placed", run: placed };
 const LINEUPS: Query<(), Vec<Vec<usize>>> = Query { name: "lineups", run: lineups };
+const RULES_OF: Query<u64, Vec<RouteRule>> = Query { name: "rules_of", run: rules_of };
 const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), (Vec<RoutedWire>, Vec<OpenWire>)> = Query { name: "wiring", run: wiring };
 const ENDS: Query<(), Ends> = Query { name: "ends", run: ends };
 const FIELD: Query<(), Plan> = Query { name: "field_plan", run: field_plan };
-const PENDING: Query<(), Vec<PageChanges>> = Query { name: "pending", run: pending };
+/// Keyed by the index of the revision.
+const PENDING: Query<u64, Vec<PageChanges>> = Query { name: "pending", run: pending };
 const DUCT_FILL: Query<u64, Vec<DuctFill>> = Query { name: "duct_fill", run: duct_fill };
 const WEIGHT: Query<u64, Weight> = Query { name: "enclosure_weight", run: weight };
 
@@ -70,6 +75,7 @@ type Held = Arc<Enclosure>;
 fn bare(prj: &Project) -> Project {
     let mut rest = prj.without_pages();
     rest.layout.enclosures.clear();
+    rest.layout.route_rules.clear();
     rest.revisions.clear();
     rest.field = Default::default();
     rest.next_id = 0; // no query reads it, and every new object bumps it
@@ -131,13 +137,36 @@ fn group(lineups: &[Vec<usize>], first: Option<usize>) -> usize {
     first.and_then(|e| lineups.iter().position(|l| l.contains(&e))).unwrap_or(lineups.len())
 }
 
+/// The connections of line-up `k`, by their indices.
+fn conns_of(db: &Db, k: usize) -> Result<Vec<usize>, Error> {
+    let (lineups, placed) = (db.get(&LINEUPS, ())?, db.get(&PLACED, ())?);
+    Ok((0..placed.len()).filter(|&n| group(&lineups, placed[n].0) == k).collect())
+}
+
+fn rules_of(db: &Db, k: u64) -> Result<Vec<RouteRule>, Error> {
+    let rules = db.input::<(), Vec<RouteRule>>("route_rules", &())?;
+    if rules.is_empty() {
+        return Ok(Vec::new());
+    }
+    let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    let sub: Vec<Connection> = conns_of(db, k as usize)?.into_iter().map(|n| conns[n].clone()).collect();
+    let prj = project(db, &pages_of(&sub), None)?;
+    let end = |p| crate::netlist::pin_designation(&prj, p);
+    let wires: Vec<(String, String)> = sub.iter().map(|c| (end(c.a), end(c.b))).collect();
+    Ok(rules.iter().filter(|r| {
+        let one = WireRules::new(std::slice::from_ref(r));
+        wires.iter().any(|(a, b)| one.applies(a, b))
+    }).cloned().collect())
+}
+
 /// The project as the wiring of line-up `k` reads it and the connections of the line-up
 /// (their indices); none without connections.
 fn lineup_host(db: &Db, k: u64) -> Result<Host, Error> {
     let (lineups, placed) = (db.get(&LINEUPS, ())?, db.get(&PLACED, ())?);
     let conns = db.input::<(), Vec<Connection>>("conns", &())?;
+    let rules = db.get(&RULES_OF, k)?;
     let k = k as usize;
-    let at: Vec<usize> = (0..conns.len()).filter(|&n| group(&lineups, placed[n].0) == k).collect();
+    let at = conns_of(db, k)?;
     if at.is_empty() {
         return Ok(None);
     }
@@ -147,7 +176,8 @@ fn lineup_host(db: &Db, k: u64) -> Result<Host, Error> {
     if k < lineups.len() {
         real.extend(at.iter().flat_map(|&n| [placed[n].0, placed[n].1]).flatten());
     }
-    let prj = project(db, &pages_of(&sub), Some(&|ei| real.contains(&ei)))?;
+    let mut prj = project(db, &pages_of(&sub), Some(&|ei| real.contains(&ei)))?;
+    prj.layout.route_rules = (*rules).clone();
     Ok(Some((prj, at, sub)))
 }
 
@@ -156,10 +186,14 @@ fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
         return Ok(Raw { wired: Wired { routed: Vec::new(), ends: Vec::new(), routed_at: Vec::new(), open: Vec::new(), open_at: Vec::new() }, overfull: false });
     };
     let mut wired = panel::wire_connections(&prj, &sub);
+    crate::routing3d::manual::follow_doors(&prj, &sub, &mut wired);
     for n in wired.routed_at.iter_mut().chain(&mut wired.open_at) {
         *n = at[*n];
     }
     let overfull = panel::overfull(&prj, &wired.routed);
+    if !overfull {
+        crate::routing3d::manual::follow_ducts(&prj, &mut wired.routed, &wired.ends);
+    }
     Ok(Raw { wired, overfull })
 }
 
@@ -168,6 +202,7 @@ fn rerouted(db: &Db, k: u64) -> Result<Vec<RoutedWire>, Error> {
     let mut routed = raw.wired.routed.clone();
     if let Some((prj, ..)) = lineup_host(db, k)? {
         panel::reroute(&prj, &mut routed, &raw.wired.ends);
+        crate::routing3d::manual::follow_ducts(&prj, &mut routed, &raw.wired.ends);
     }
     Ok(routed)
 }
@@ -203,9 +238,9 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     Ok(field::plan(&prj, if f.is_empty() { &[] } else { &conns }))
 }
 
-fn pending(db: &Db, (): ()) -> Result<Vec<PageChanges>, Error> {
+fn pending(db: &Db, i: u64) -> Result<Vec<PageChanges>, Error> {
     let revisions = db.input::<(), Vec<Revision>>("revisions", &())?;
-    if !revisions.iter().any(|r| r.state == State::Released) {
+    if revisions.get(i as usize).is_none() {
         return Ok(Vec::new());
     }
     let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
@@ -213,7 +248,7 @@ fn pending(db: &Db, (): ()) -> Result<Vec<PageChanges>, Error> {
     for i in 0..count(db, "pages")? {
         prj.pages.push(Page::clone(&**db.input::<u64, Arc<Page>>("page", &(i as u64))?));
     }
-    Ok(crate::revision::pending(&prj))
+    Ok(crate::revision::pending_since(&prj, i as usize))
 }
 
 fn duct_fill(db: &Db, ei: u64) -> Result<Vec<DuctFill>, Error> {
@@ -263,6 +298,7 @@ impl PanelQueries {
         self.db.set_input("conns", &(), conns.to_vec(), low);
         if beyond {
             self.db.set_input("rest", &(), bare(prj), low);
+            self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
             self.db.set_input("revisions", &(), prj.revisions.clone(), low);
         }
@@ -283,8 +319,8 @@ impl PanelQueries {
                 .collect();
             self.db.set_input("symbols", &(i as u64), symbols, low);
         }
-        // The pages the revision changes are compared on matter with a released revision only.
-        if crate::revision::last_released(prj).is_some() {
+        // The pages the revision changes are compared on matter with a revision to mark them since only.
+        if crate::revision::marked_index(prj).is_some() {
             for (i, p) in prj.pages.iter().enumerate() {
                 if self.pages.get(i).is_some() && known.is_some_and(|c| !c.page_may_differ(p.id)) {
                     continue;
@@ -337,7 +373,7 @@ impl PanelQueries {
     pub fn wiring(&self, prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
         match self.db.get(&WIRING, ()) {
             Ok(w) => (*w).clone(),
-            Err(_) => panel::virtual_wiring(prj, conns),
+            Err(_) => crate::routing3d::manual::wiring(prj, conns),
         }
     }
 
@@ -359,9 +395,14 @@ impl PanelQueries {
 
     /// [`crate::revision::pending`] of the project last synced.
     pub fn changes(&self, prj: &Project) -> Vec<PageChanges> {
-        match self.db.get(&PENDING, ()) {
+        crate::revision::marked_index(prj).map(|i| self.changes_since(prj, i)).unwrap_or_default()
+    }
+
+    /// [`crate::revision::pending_since`] revision `i` of the project last synced.
+    pub fn changes_since(&self, prj: &Project, i: usize) -> Vec<PageChanges> {
+        match self.db.get(&PENDING, i as u64) {
             Ok(c) => (*c).clone(),
-            Err(_) => crate::revision::pending(prj),
+            Err(_) => crate::revision::pending_since(prj, i),
         }
     }
 

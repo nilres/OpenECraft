@@ -15,6 +15,9 @@ fn without_options_the_defaults_apply() {
     assert_eq!(s.data, PathBuf::from("parts-db.sqlite"));
     assert_eq!(s.storage, StorageKind::Sqlite);
     assert_eq!(s.access, PathBuf::from("parts-db.access.json"));
+    assert_eq!(s.parts, PathBuf::from("parts-db.parts"));
+    assert_eq!(s.parts_check, Some(Duration::from_secs(PARTS_CHECK_INTERVAL)));
+    assert!(!s.shared_parts, "a server of one's own needs no licences");
     assert_eq!(s.token, None, "an empty token is no token");
     assert!(s.install_catalogs.is_empty());
     assert_eq!(s.registration, None, "administrators decide");
@@ -28,6 +31,25 @@ fn the_history_retention_is_set_by_the_options() {
     let s = Settings::merge(args(&[]), file("history_keep = 0\n"));
     assert_eq!(s.history.keep, 1, "the newest entry always stays");
     assert!(Args::try_parse_from(["openecraft-parts-server", "--history-keep", "0"]).is_err());
+}
+
+#[test]
+fn the_look_for_outside_changes_is_set_by_the_options() {
+    use clap::CommandFactory;
+    let f = || file("parts_check_interval = 5\n");
+    assert_eq!(Settings::merge(args(&[]), f()).parts_check, Some(Duration::from_secs(5)));
+    assert_eq!(Settings::merge(args(&["--parts-check-interval", "90"]), f()).parts_check, Some(Duration::from_secs(90)), "the command line wins");
+    assert_eq!(Settings::merge(args(&["--parts-check-interval", "0"]), f()).parts_check, None, "only at startup");
+    let command = Args::command();
+    let env = |id: &str| command.get_arguments().find(|a| a.get_id() == id).and_then(|a| a.get_env()).and_then(|e| e.to_str().map(String::from));
+    assert_eq!(env("parts_check_interval").as_deref(), Some("OPENECRAFT_PARTS_CHECK_INTERVAL"));
+    assert_eq!(env("shared_parts").as_deref(), Some("OPENECRAFT_SHARED_PARTS"));
+}
+
+#[test]
+fn a_server_of_the_shared_parts_is_set_up_by_the_options() {
+    assert!(Settings::merge(args(&[]), file("shared_parts = true\n")).shared_parts);
+    assert!(!Settings::merge(args(&["--shared-parts", "off"]), file("shared_parts = true\n")).shared_parts, "the command line wins");
 }
 
 #[test]
@@ -58,10 +80,11 @@ fn paths_in_the_file_are_relative_to_it() {
     let dir = std::env::temp_dir().join(format!("openecraft-parts-settings-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let config = dir.join("parts-server.toml");
-    std::fs::write(&config, "data = \"db/parts.sqlite\"\naccess = \"access.json\"\n").unwrap();
+    std::fs::write(&config, "data = \"db/parts.sqlite\"\naccess = \"access.json\"\nparts = \"catalogs\"\n").unwrap();
     let s = Settings::new(args(&["--config", config.to_str().unwrap()])).unwrap();
     assert_eq!(s.data, dir.join("db/parts.sqlite"));
     assert_eq!(s.access, dir.join("access.json"));
+    assert_eq!(s.parts, dir.join("catalogs"));
     // Paths on the command line stay relative to the working directory.
     let s = Settings::new(args(&["--config", config.to_str().unwrap(), "--data", "here.sqlite"])).unwrap();
     assert_eq!(s.data, PathBuf::from("here.sqlite"));
@@ -109,6 +132,15 @@ fn the_file_holds_the_legal_notice_of_the_operator() {
 }
 
 #[test]
+fn the_client_ip_header_comes_from_the_options_or_the_file() {
+    let header = |cli: &[&str], text: &str| Settings::checked(args(cli), file(text)).map(|s| s.client_ip_header);
+    assert_eq!(header(&[], "").unwrap(), "x-forwarded-for");
+    assert_eq!(header(&[], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "cf-connecting-ip");
+    assert_eq!(header(&["--client-ip-header", "X-Real-IP"], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "x-real-ip");
+    assert!(header(&["--client-ip-header", "no header"], "").is_err());
+}
+
+#[test]
 fn trusted_proxies_come_from_the_options_or_the_file() {
     let local = || vec![IpAddr::from([127, 0, 0, 1])];
     assert!(Settings::merge(args(&[]), File::default()).trusted_proxies.is_empty());
@@ -131,4 +163,18 @@ fn the_search_index_is_kept_unless_switched_off() {
     assert!(Settings::merge(args(&[]), File::default()).search_index, "kept by default");
     assert!(!Settings::merge(args(&[]), file("search_index = false\n")).search_index);
     assert!(Settings::merge(args(&["--search-index", "true"]), file("search_index = false\n")).search_index, "the command line wins");
+}
+
+#[test]
+fn https_comes_from_the_options_or_the_file() {
+    let s = Settings::checked(args(&[]), File::default()).unwrap();
+    assert_eq!(s.tls, None, "plain HTTP without a TLS option");
+    let s = Settings::checked(args(&["--tls-self-signed"]), File::default()).unwrap();
+    assert_eq!(s.tls, Some(tls::Source::SelfSigned(PathBuf::from("parts-db.tls"))));
+    let f = file("tls_cert = \"/etc/oec/cert.pem\"\ntls_key = \"/etc/oec/key.pem\"\n");
+    let s = Settings::checked(args(&[]), f).unwrap();
+    assert_eq!(s.tls, Some(tls::Source::Files { cert: "/etc/oec/cert.pem".into(), key: "/etc/oec/key.pem".into() }));
+    let f = file("tls_self_signed = true\n");
+    assert_eq!(Settings::checked(args(&["--tls-self-signed", "false"]), f).unwrap().tls, None, "the command line wins");
+    assert!(Settings::checked(args(&["--tls-key", "key.pem"]), File::default()).unwrap_err().contains("--tls-cert"));
 }

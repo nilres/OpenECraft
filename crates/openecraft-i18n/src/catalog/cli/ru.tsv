@@ -11,15 +11,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Адрес сервера Vault, например https://vault.example.com
 Adds the definitions and schemes of a property library file to the project	Добавляет в проект определения и схемы из файла библиотеки свойств
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Добавляет рабочие пространства из другого файла рабочих пространств в файл рабочих пространств (создаётся, если отсутствует)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Согласиться на перезапись проекта устаревшего формата файла в текущем формате; оригинал сохраняется рядом
-Agree to write over a project of an older file format at path; the original is kept beside it	Согласиться на перезапись проекта устаревшего формата файла в path; оригинал сохраняется рядом
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Согласиться на перезапись проекта устаревшего формата файла в текущем формате; оригинал сохраняется рядом; более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Согласиться на перезапись проекта устаревшего формата файла в path; оригинал сохраняется рядом; более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект
 All project files of a folder	Все файлы проектов папки
 Also list the code of every object class	Также вывести код каждого класса объектов
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Также вернуть фасеты: значения групп, производителей, каталогов, жизненного цикла и технических данных с их количеством
 Also save the project in this local file	Также сохранить проект в этот локальный файл
 Also take over values changed on both sides since the last export	Также принимать значения, изменённые с обеих сторон после последнего экспорта
 Also verify each project (slower)	Также проверять каждый проект (медленнее)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Применяет CSV, экспортированный с помощью table_get (и изменённый в электронной таблице): изменённые ячейки записываются
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Применяет файл CSV или Excel (.xlsx), экспортированный с помощью table_get (и изменённый в электронной таблице): изменённые ячейки записываются
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Применяет шаблон структуры: аспекты листов, его идентификаторы и коды его аспектов листа (виды документов)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Одобряет пользователя, зарегистрировавшегося на сервере изделий, чтобы он мог войти (только администраторы)
 Archive file (.oecz)	Файл архива (.oecz)
@@ -39,7 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON или содержащие обе стороны конфликта слияния git, неверные или дважды использованные ID, ключи, записанные более одного раза, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть, и выводит их в виде JSON в последней строке
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON или содержащие обе стороны конфликта слияния git, неверные или дважды использованные ID, ключи, записанные более одного раза, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть, и выводит их в виде JSON в последней строке Также называет значения, которые схема их вида файла не допускает (skill/schemas/).
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Номер клиента {} взяли две рабочие копии, компьютеров {} и {}: прервите слияние, выполните resolve_client_clash в копии одной из этих двух веток и сделайте коммит, затем выполните слияние снова (слияние, а не rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоит только перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
@@ -48,16 +48,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Вместо этого экспорт коннектора: erp, pdm, plm, ecad, mcad, procurement, wiring_machine или exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Подключается к Autodesk Vault (Vault Data API, Vault Professional 2025.2 или новее): выполняет вход с учётной записью Vault или использует маркер доступа и показывает подключение
 Convert the archive with convert_project first	Сначала преобразуйте архив с помощью convert_project
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Преобразует проект в текущий формат файла или в другую форму хранения: файл проекта, разделённый проект (папка для системы контроля версий) или архив
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Преобразует проект в текущий формат файла или в другую форму хранения: файл проекта, разделённый проект (папка для системы контроля версий) или архив; более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект
 Copies a workspace of a workspace file under a new name	Копирует рабочее пространство из файла рабочих пространств под новым именем
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Копирует листы другого файла проекта в этот проект с новыми идентификаторами, отрисовывая их по стандарту этого проекта: символы, изделия, рамки, основные надписи, схемы отчётов и слои с тем же именем остаются этого проекта; копируются только недостающие. Листы компоновки шкафа и зданий, выбранные по структуре, пропускаются
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Копирует проекты в папку, весь проект или его часть (scope); без files копируется открытый проект
 Creates a new project (optionally the demo project) and saves it if a path is given	Создаёт новый проект (при желании – демонстрационный) и сохраняет его, если указан путь
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Создаёт или изменяет каталог на сервере изделий (ID, имя, производитель, версия, описание)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
 Creates or changes a user of the parts server (administrators only)	Создаёт или изменяет пользователя сервера изделий (только администраторы)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Создаёт или заменяет изделие на сервере изделий (тот же JSON, что и в parts_get; отсутствующие поля пусты)
-Creates or replaces a report scheme	Создаёт или заменяет схему отчёта
 DWG file	Файл DWG
 DXF file	Файл DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro или Other (по умолчанию: по имени файла)
@@ -104,12 +102,9 @@ Folder id (default root)	ID папки (по умолчанию root)
 Folder the copies go into	Папка, в которую помещаются копии
 Folder with project files	Папка с файлами проектов
 Folder with project files (instead of a database; default: the current folder)	Папка с файлами проектов (вместо базы данных; по умолчанию: текущая папка)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Функциональное назначение (=) создаваемых листов
 Further parameters of the export as name=value, separated by commas	Дополнительные параметры экспорта в виде имя=значение через запятую
 GSDML or ESI file	Файл GSDML или ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Создаёт лист схемы для каждого запланированного устройства, у которого есть макрос листа и которого ещё нет на схеме
-Generates the pages of the report blocks again (replacing the pages they generated before)	Заново создаёт листы блоков отчётов (заменяя ранее созданные ими листы)
 Git revision of the other side (default: the upstream branch of the current one)	Ревизия git другой стороны (по умолчанию: upstream-ветка текущей)
 Give a device tag	Укажите обозначение устройства
 Give either template or path	Укажите либо template, либо path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Укажите проект (path) 
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Назначает изделию проекта светораспределение его изготовителя из файла EULUMDAT (.ldt) или IES (.ies); расчёт освещения использует его для каждого светильника с этим изделием
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Задаёт участку год погоды из файла погоды (EPW) для дневного света помещений за год (calculate_daylight_year); задаёт дневной свет участка, как это делает set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Передаёт рабочее пространство из файла рабочих пространств редактору этого компьютера, который открывает его при следующем запуске и сохраняет как сохранённое рабочее пространство
 History entries kept per part (default: the setting of the server)	Число записей истории, сохраняемых для изделия (по умолчанию: настройка сервера)
 Id of a file (file_id of vault_browse) that gets a new version	ID файла (file_id из vault_browse), который получает новую версию
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Импортирует комментарии рецензента в PDF-экспорте проекта (заметки, текстовые поля, выделения, фигуры, ответы) в слой рецензирования; ранее импортированные комментарии пропускаются
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Вставляет макрос из файла библиотеки макросов: макрос окна — на лист как рамку макроса, макрос листа — как новый лист после него
 Inserts an edited subproject: its pages replace the pages taken out	Вставляет отредактированный подпроект: его листы заменяют вынесенные
-Invalid form: {}	Недопустимая форма: {}
 Keep the file checked out after the check-in	Оставить файл извлечённым после возврата
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер изделий) или Eplan (EPLAN Data Portal: только поиск и чтение, маркер – персональный маркер доступа учётной записи EPLAN)
 LDT or IES file	Файл LDT или IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Загруженные плагины (встроенные и из папок плагинов --plugins / OPENECRAFT_PLUGINS) с их командами, проверками, отчётами и экспортами; включает или отключает плагин для этого сеанса
 Local file to put into the vault	Локальный файл для помещения в хранилище
 Local groups of the user, separated by commas	Локальные группы пользователя через запятую
-Location (+) of the generated pages	Место установки (+) создаваемых листов
 Macro library file (JSON, exported by the editor)	Файл библиотеки макросов (JSON, экспортированный редактором)
 Macro library file (JSON; created if missing)	Файл библиотеки макросов (JSON; создаётся, если отсутствует)
 Macro {} is a page macro	Макрос {} — макрос листа
@@ -171,19 +163,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Имя импортёра (по умолчанию: выбирается по расширению)
 Name of the knowledge vault (default Vault)	Имя хранилища (по умолчанию Vault)
 Name of the pane	Имя панели
+Name of the project on the project server	Имя проекта на сервере проектов
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Имя выбираемой системы; none = буквы символов, без проверки
 Name of the template (default: its template name, otherwise the project name)	Имя шаблона (по умолчанию: его имя шаблона, иначе имя проекта)
 Name of the workspace	Имя рабочего пространства
 Names of the workspaces, separated by commas (default: all)	Имена рабочих пространств через запятую (по умолчанию: все)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Новые учётные записи ждут одобрения администратора (true) или входят сразу (false)
 New file name (save as)	Новое имя файла (сохранить как)
-New pages for every value of the group column (default true)	Новые листы для каждого значения столбца группировки (по умолчанию true)
-New part number	Новый номер изделия
-New report block {} needs a kind	Новому блоку отчёта {} нужен вид отчёта (kind)
 No grant of {} found	Назначение для {} не найдено
 No importer named {} (importers: {})	Нет импортёра с именем {} (импортёры: {})
 No importer reads {} (importers: {})	Ни один импортёр не читает {} (импортёры: {})
 No profile named {}	Нет профиля с именем {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Сервер проектов не выбран: укажите его в --project-server или OPENECRAFT_PROJECT_SERVER
 No role {} defined	Роль {} не определена
 No simulation is running: simulation_step starts one	Симуляция не запущена: simulation_step запускает её
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Нет папки шаблонов: укажите --templates <папка> или задайте OPENECRAFT_TEMPLATES
@@ -197,7 +188,6 @@ Number of hits to skip	Число пропускаемых результато�
 Only show the changes, write nothing	Только показать изменения, ничего не записывать
 Only the pages of this report block; default all report pages	Только листы этого блока отчёта; по умолчанию все листы отчётов
 Only the projects that match these search terms	Только проекты, соответствующие этим условиям поиска
-Only this block	Только этот блок
 Only this device	Только это устройство
 Only this further variant (default: the whole macro)	Только этот дополнительный вариант (по умолчанию: весь макрос)
 Only those whose file changed since it was read (default: false)	Только те, чей файл изменился с момента чтения (по умолчанию: false)
@@ -206,6 +196,7 @@ Open it with upgrade and save it, or convert it with convert_project	Откро�
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Открыть сам шаблон, чтобы изменить его: заполнители, параметры и условия листов сохраняются (save_project_template сохраняет его)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Открывает файл проекта или архив (файл устаревшего формата сохраняется только с upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Открывает файл проекта или архив из хранилища; vault_upload без цели возвращает его новую версию
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Открывает проект с сервера проектов (--project-server, OPENECRAFT_PROJECT_SERVER) с правами, которые даёт на него сервер; изменения не отправляются обратно, save_project с путём записывает копию
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Открывает файл проекта другой программы, например Elektroplanung (.epr), как новый проект; у него нет файла, пока save_project не получит путь
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price или Modified
 Output file	Выходной файл
@@ -263,9 +254,6 @@ Replace the project parts by their newer server versions	Заменить изд
 Replacement text	Текст замены
 Replaces the content of the macro boxes whose macro changed in a macro library file	Заменяет содержимое рамок макросов, макрос которых изменился в файле библиотеки макросов
 Replaces the pages generated before by the page macros of the rules whose condition holds	Заменяет ранее созданные листы макросами листов тех правил, условие которых выполнено
-Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
-Report the scheme belongs to	Отчёт, к которому относится схема
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
 Return all part data instead of a summary	Возвращать все данные изделия вместо сводки
 Revision of the change; returns the part as it was	Ревизия изменения; возвращает изделие в том состоянии
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Права через запятую: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +305,19 @@ Text to search for	Искомый текст
 The catalog needs a name	Для каталога требуется имя
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Изделия предназначены для общих изделий OpenECraft: каждому нужна лицензия
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм
 The project has no file yet: pass a path	У проекта ещё нет файла: укажите путь
 The project has no title blocks, report schemes or plot frames of its own	У проекта нет собственных основных надписей, схем отчётов или рамок
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
+The project server has no project {} for this user	На сервере проектов нет проекта {} для этого пользователя
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторий неглубокий, поэтому отправленные объекты не распознать: сначала загрузите историю (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Состояние запущенной симуляции: устройства с напряжением, током и мощностью, потенциалы и произошедшие изменения состояния
 The table a pane of a plugin shows of the open project (the panes: plugins)	Таблица, которую панель плагина показывает по открытому проекту (панели: plugins)
 The value; empty removes the value of the level	Значение; пустое удаляет значение уровня
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Этот проект создан до того, как размеры текстов стали высотами прописных букв (ISO 3098): его тексты печатаются примерно на 11 % крупнее. upgrade_text_heights --mode scale сохраняет их высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Сокращает историю всех изделий на сервере изделий, удаляет больше не используемые файлы и сжимает базу данных (только администраторы)
 Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная команда: {}. Список команд: openecraft-cli help.
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples
@@ -334,10 +325,11 @@ Unknown format {}: give oec, oecp or oecz	Неизвестный формат {}
 Unknown letter code scheme: {}	Неизвестная система буквенных кодов: {}
 Unknown pane: {}	Неизвестная панель: {}
 Unknown plugin: {}	Неизвестный плагин: {}
+Unknown role: {}	Неизвестная роль: {}
 Unknown structure template: {}	Неизвестный шаблон структуры: {}
 Unknown template {}: give a built-in one ({}) or a project file	Неизвестный шаблон {}: укажите встроенный ({}) или файл проекта
 Unknown {}: {} (possible: {})	Неизвестное значение {}: {} (допустимо: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Преобразовать проект устаревшего формата файла в текущий; оригинал сохраняется как <file>.format<N>.bak
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Преобразовать проект устаревшего формата файла в текущий; оригинал сохраняется как <file>.format<N>.bak; более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Использование: openecraft-cli [--project <файл>] [--server <url>] [--token <маркер>] [--lang <код>] [--plugins <папка>] <команда> [--<параметр> <значение>]…\n\nopenecraft-cli mcp        запускает сервер Model Context Protocol на stdin / stdout\nopenecraft-cli <команда> --help   показывает параметры команды\n\nКоманды:\n
 User name to sign in with	Имя пользователя для входа
 User or group name (wildcards; directory groups as directory:group)	Имя пользователя или группы (подстановочные знаки; группы службы каталогов в виде каталог:группа)
@@ -376,6 +368,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user или group
 user, workstation or company	user, workstation или company
 wire {} on page {}	провод {} на листе {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} – общий проект: командная строка не отправляет изменения на сервер проектов, ничего не изменено. Измените его в редакторе
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — это архив, он не изменяется: сохраните проект как файл проекта (save_project --path <file>.oec) или преобразуйте архив (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — это архив: укажите путь, чтобы сохранить проект как файл проекта
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} имеет устаревший формат файла {} и не записывается: сначала преобразуйте его в формат {} с помощью convert_project (оригинал сохраняется рядом)
@@ -385,7 +378,6 @@ wire {} on page {}	провод {} на листе {}
 {} is no project folder or split project	{} не является папкой проекта или разделённым проектом
 {} is not a device of the circuit	{} не является устройством схемы
 {} of {} projects failed	Не выполнено проектов: {} из {}
-{} on page {}	{} на листе {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записан более старой версией: откройте его в редакторе или командной строке, сохраните один раз, затем проверьте его файлы
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записан более старой версией: откройте его в редакторе или в командной строке и сохраните один раз, затем запустите fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}

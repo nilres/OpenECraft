@@ -91,6 +91,15 @@ fn the_base_path_comes_from_the_options_or_the_file() {
 }
 
 #[test]
+fn the_client_ip_header_comes_from_the_options_or_the_file() {
+    let header = |cli: &[&str], text: &str| Settings::checked(args(cli), file(text)).map(|s| s.client_ip_header);
+    assert_eq!(header(&[], "").unwrap(), "x-forwarded-for");
+    assert_eq!(header(&[], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "cf-connecting-ip");
+    assert_eq!(header(&["--client-ip-header", "X-Real-IP"], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "x-real-ip");
+    assert!(header(&["--client-ip-header", "no header"], "").is_err());
+}
+
+#[test]
 fn trusted_proxies_come_from_the_options_or_the_file() {
     let local = || vec![IpAddr::from([127, 0, 0, 1])];
     assert!(Settings::merge(args(&[]), File::default()).trusted_proxies.is_empty());
@@ -98,4 +107,19 @@ fn trusted_proxies_come_from_the_options_or_the_file() {
 ")).trusted_proxies, local());
     assert_eq!(Settings::merge(args(&["--trusted-proxy", "127.0.0.1"]), file("trusted_proxies = [\"10.0.0.1\"]
 ")).trusted_proxies, local());
+}
+
+#[test]
+fn https_comes_from_the_options_or_the_file() {
+    let s = Settings::checked(args(&[]), File::default()).unwrap();
+    assert_eq!(s.tls, None, "plain HTTP without a TLS option");
+    let s = Settings::checked(args(&["--tls-self-signed"]), File::default()).unwrap();
+    assert_eq!(s.tls, Some(tls::Source::SelfSigned(PathBuf::from("projects").join(".tls"))));
+    assert!(!openecraft_core::collab::stored_name(TLS_FOLDER), "no project takes the folder");
+    let f = file("tls_cert = \"/etc/oec/cert.pem\"\ntls_key = \"/etc/oec/key.pem\"\n");
+    let s = Settings::checked(args(&[]), f).unwrap();
+    assert_eq!(s.tls, Some(tls::Source::Files { cert: "/etc/oec/cert.pem".into(), key: "/etc/oec/key.pem".into() }));
+    let f = file("tls_self_signed = true\n");
+    assert_eq!(Settings::checked(args(&["--tls-self-signed", "false"]), f).unwrap().tls, None, "the command line wins");
+    assert!(Settings::checked(args(&["--tls-cert", "cert.pem"]), File::default()).unwrap_err().contains("--tls-key"));
 }

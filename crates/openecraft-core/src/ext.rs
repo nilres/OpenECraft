@@ -10,14 +10,17 @@ use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
+use crate::interchange::Proposal;
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
+use crate::simulation::plc::{PlcError, PlcLink, PlcProgram, PlcSetup};
 use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::any::Any;
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
@@ -48,8 +51,15 @@ pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
 /// Reads a file into records to import into the open project ([`Merger`]).
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
+/// What importing a file would change, compared by the merger itself ([`Merge::Own`]).
+pub type MergeProposeFn = dyn Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync;
+/// Makes the change of the rows chosen from a proposal of the same merger ([`Merge::Own`]).
+pub type MergeApplyFn = dyn Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
+/// Translates lines of the project texts from the source language into a target language ([`Translator`]):
+/// one answer per line, `None` for a line it cannot translate.
+pub type TranslateFn = dyn Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -157,6 +167,13 @@ pub struct Command {
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,
+    /// The right per function the command needs besides the right to change what it changes (roadmap 4.11): the
+    /// name of an `openecraft_core::collab::FunctionRight` (`edit_library`, `edit_parts`, `generate`, `release`,
+    /// `export`); `None`: none.
+    pub right: Option<String>,
+    /// The stored script the command runs (`openecraft_api::Plugins::script_commands`); its `run` only says that it needs the
+    /// plugins.
+    pub script: Option<Arc<crate::model::scripts::Script>>,
 }
 
 /// Adds its issues to the project check.
@@ -176,6 +193,12 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// What its messages mean and how to fix them (roadmap 6.10), shown beside each message.
+    pub explanation: Option<Text>,
+    /// The trade of the check (F15.2): `electrical`, `fluid`, `installation`, `process`, …; empty: every trade. A
+    /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
+    /// does not run it.
+    pub trade: String,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -311,6 +334,8 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -325,8 +350,36 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
+    }
+
+    /// Adds `read` to what a check of [`Check::reading`] is kept by: what its areas do not
+    /// hold (the settings of this computer). Its `run` reads the value itself.
+    pub fn comparing<V: PartialEq + Send + Sync + 'static>(mut self, read: impl Fn(&Project) -> V + Send + Sync + 'static) -> Check {
+        if let Reads::Declared(d) = &mut self.reads {
+            d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
+        }
+        self
+    }
+
+    /// Gives the check the explanation of its messages ([`Check::explanation`]).
+    pub fn explained(mut self, text: impl Into<Text>) -> Check {
+        self.explanation = Some(text.into());
+        self
+    }
+
+    /// Gives the check its trade ([`Check::trade`]).
+    pub fn of_trade(mut self, trade: &str) -> Check {
+        self.trade = trade.into();
+        self
+    }
+
+    /// The check runs on `prj`: switched on in its check scheme, and of a trade the scheme keeps.
+    pub fn runs(&self, prj: &Project) -> bool {
+        prj.check_settings.is_enabled(&self.name) && prj.check_settings.keeps_trade(&self.trade)
     }
 
     /// Marks the check as local.
@@ -435,10 +488,9 @@ impl Importer {
     }
 }
 
-/// Reads a file of another system into records that are imported into the open project
-/// (command line and MCP: `import_into`): it never writes; the records are matched to the
-/// objects of the project by foreign key, then by key, and shown as a proposal before they
-/// are applied (`crate::interchange`).
+/// Reads a file of another system that is imported into the open project (command line and
+/// MCP: `import_into`): what it would change is shown as a proposal (`crate::interchange`)
+/// before it is applied as one step.
 #[derive(Clone)]
 pub struct Merger {
     pub name: String,
@@ -446,7 +498,19 @@ pub struct Merger {
     /// File extensions without the dot, in lower case.
     pub extensions: Vec<String>,
     pub params: Vec<Param>,
-    pub run: Arc<MergeFn>,
+    pub run: Merge,
+}
+
+/// Who compares the file of a [`Merger`] with the project.
+#[derive(Clone)]
+pub enum Merge {
+    /// The merger only reads records; the host matches them to the devices of the project by
+    /// foreign key, then by key.
+    Records(Arc<MergeFn>),
+    /// The merger makes the proposal and applies the rows chosen from it, for objects other
+    /// than devices. A value marked as a conflict ([`crate::interchange::FieldChange`]) stays
+    /// as it is in the project; the host takes the mark away to overwrite it.
+    Own { propose: Arc<MergeProposeFn>, apply: Arc<MergeApplyFn> },
 }
 
 impl Merger {
@@ -508,14 +572,102 @@ pub struct ProjectEvent {
     pub areas: Vec<String>,
     /// The front end no longer knows what changed (a long history): anything may have.
     pub everything: bool,
+    /// The steps that made the change, oldest first, as far as the log still holds them.
+    pub steps: Vec<EventStep>,
+    /// The ids of the objects by kind of change (`created`, `changed`, `moved`, `deleted`) and kind of object
+    /// ([`crate::changes::OBJECT_KINDS`]). Not all when `everything` is set.
+    pub objects: BTreeMap<&'static str, BTreeMap<&'static str, Vec<u64>>>,
 }
 
-pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
+/// What an event handler is told of ([`ProjectEvent::only`]); empty for every change.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Subscription {
+    /// `pages`, `layout` or the name of a field of the project.
+    pub areas: Vec<String>,
+    /// Kinds of change of objects: `created`, `changed`, `moved`, `deleted`.
+    pub kinds: Vec<String>,
+    /// Kinds of objects ([`crate::changes::OBJECT_KINDS`]).
+    pub objects: Vec<String>,
+    /// Also the steps the handlers of the same plugin made ([`Registry::on_change_edit`]), which it is not told of otherwise.
+    pub own: bool,
+}
 
-/// A handler of a plugin called after the project changed: it reads the project and cannot change it.
+impl Subscription {
+    /// The changes of `areas`.
+    pub fn areas(areas: &[&str]) -> Subscription {
+        Subscription { areas: areas.iter().map(|a| a.to_string()).collect(), ..Default::default() }
+    }
+
+    /// The changes of the objects of the kinds `objects` (all when empty) by the kinds of change `kinds` (all when empty).
+    pub fn objects(kinds: &[&str], objects: &[&str]) -> Subscription {
+        let names = |l: &[&str]| l.iter().map(|a| a.to_string()).collect();
+        Subscription { kinds: names(kinds), objects: names(objects), ..Default::default() }
+    }
+
+    fn of_objects(&self) -> bool {
+        !self.kinds.is_empty() || !self.objects.is_empty()
+    }
+}
+
+/// A step of the log behind an event: a transaction done, undone or redone.
+#[derive(Clone, Debug, PartialEq)]
+pub struct EventStep {
+    /// Its number in the log, rising with every step (a cleared log starts again).
+    pub seq: u64,
+    pub kind: crate::engine::Kind,
+    pub origin: crate::engine::Origin,
+    /// The command that made it; empty for a direct edit.
+    pub command: String,
+    /// Set for a step an event handler or a stored script made.
+    pub cause: Option<crate::engine::Cause>,
+    /// Done here: not undone or redone, and not taken over from another program or user of the project.
+    pub made_here: bool,
+}
+
+impl ProjectEvent {
+    /// The part of the event that `of` subscribes to ([`EventHandler::of`]): of the areas, `pages` takes the page ids
+    /// and the list of pages, `layout` the enclosure ids and the layout, any other name that area; `kinds` and
+    /// `objects` take the ids of those objects. Without `kinds` and `objects` the objects stay whole; an empty
+    /// subscription takes it all. `None` when nothing of it is left; an event of `everything` is left whole.
+    pub fn only(&self, of: &Subscription) -> Option<ProjectEvent> {
+        if self.everything || (of.areas.is_empty() && !of.of_objects()) {
+            return Some(self.clone());
+        }
+        let has = |a: &str| of.areas.iter().any(|x| x == a);
+        let mut e = ProjectEvent { revision: self.revision, steps: self.steps.clone(), ..Default::default() };
+        if has("pages") {
+            e.pages = self.pages.clone();
+        }
+        if has("layout") {
+            e.enclosures = self.enclosures.clone();
+        }
+        e.areas = self.areas.iter().filter(|a| has(a)).cloned().collect();
+        let wanted = |l: &[String], name: &str| l.is_empty() || l.iter().any(|x| x == name);
+        e.objects = match of.of_objects() {
+            false => self.objects.clone(),
+            true => self
+                .objects
+                .iter()
+                .filter(|(change, _)| wanted(&of.kinds, change))
+                .map(|(change, by_kind)| (*change, by_kind.iter().filter(|(kind, _)| wanted(&of.objects, kind)).map(|(k, ids)| (*k, ids.clone())).collect::<BTreeMap<_, _>>()))
+                .filter(|(_, by_kind)| !by_kind.is_empty())
+                .collect(),
+        };
+        let objects = of.of_objects() && !e.objects.is_empty();
+        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty() || objects).then_some(e)
+    }
+}
+
+/// Answers the commands to run on the project, each as a step of `batch` (`{"command": name, "args": {…}}`).
+pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync;
+
+/// A handler of a plugin called after the project changed: it reads the project and changes it only by the commands
+/// it answers.
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
+    /// What it subscribes to ([`ProjectEvent::only`]).
+    pub of: Subscription,
     pub run: Arc<EventFn>,
 }
 
@@ -530,6 +682,29 @@ pub struct PluginPane {
     pub run: Arc<PaneFn>,
 }
 
+/// A machine translation of the project texts (roadmap 4.13): the lines without a translation go to it only on an
+/// explicit command (`machine_translate`, the Languages pane), and what it answers is filled as machine-made
+/// (`crate::translation::fill`). A service it calls keeps its address and key in the settings of its plugin.
+#[derive(Clone)]
+pub struct Translator {
+    pub name: String,
+    pub title: Text,
+    /// What it translates with, in the lists of translators.
+    pub help: Text,
+    pub run: Arc<TranslateFn>,
+}
+
+impl Translator {
+    /// The translations of `lines` from `source` into `target` by line; lines without one are left out.
+    pub fn translate(&self, lines: &[String], source: &str, target: &str) -> Result<BTreeMap<String, String>, String> {
+        let answers = (self.run)(lines, source, target)?;
+        if answers.len() != lines.len() {
+            return Err(openecraft_i18n::tr_fmt!("The translator {} gave {} answers for {} lines", self.name, answers.len(), lines.len()));
+        }
+        Ok(lines.iter().zip(answers).filter_map(|(l, t)| Some((l.clone(), t.filter(|t| !t.trim().is_empty())?))).collect())
+    }
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -538,6 +713,41 @@ pub struct RibbonButton {
     pub title: Text,
     /// The group the button is in; empty: the group named after the plugin.
     pub group: Text,
+}
+
+/// Makes the program of a PLC that runs in the simulation; none: the outputs are what is
+/// forced; an error stops the PLC with it.
+pub type PlcProgramFn = dyn Fn(&PlcSetup, &Args) -> Result<Option<Box<dyn PlcProgram>>, PlcError> + Send + Sync;
+/// Links a PLC outside the simulation; may wait (a process, the network), so it is called
+/// beside the window.
+pub type PlcLinkFn = dyn Fn(&PlcSetup, &Args) -> Result<Box<dyn PlcLink>, PlcError> + Send + Sync;
+
+/// What a PLC backend runs.
+#[derive(Clone)]
+pub enum PlcKind {
+    /// A program the simulation runs itself (the Structured Text interpreter).
+    Program(Arc<PlcProgramFn>),
+    /// A PLC outside the simulation (a PLC gateway).
+    Link(Arc<PlcLinkFn>),
+}
+
+/// A PLC the simulation can run with ([`Registry::plc_backend`]): the built-in program
+/// or a PLC gateway of a plugin.
+#[derive(Clone)]
+pub struct PlcBackend {
+    pub name: String,
+    pub title: Text,
+    /// Its settings (an AMS Net ID, an address): of the computer, not of the project.
+    pub params: Vec<Param>,
+    pub kind: PlcKind,
+    /// The program a link starts, with its folder: the user allows it before it first runs.
+    pub starts: Option<String>,
+}
+
+impl PlcBackend {
+    pub fn is_link(&self) -> bool {
+        matches!(self.kind, PlcKind::Link(_))
+    }
 }
 
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
@@ -564,6 +774,8 @@ pub struct Registry {
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// The PLCs the simulation can run with.
+    pub plc_backends: Vec<PlcBackend>,
     /// Buttons in the ribbon that start commands of the plugin.
     pub ribbon: Vec<RibbonButton>,
     pub panes: Vec<PluginPane>,
@@ -571,11 +783,13 @@ pub struct Registry {
     /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
     pub symbols: Vec<crate::model::symlib::UserSymbol>,
     pub events: Vec<EventHandler>,
+    /// Machine translations of the project texts.
+    pub translators: Vec<Translator>,
 }
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true, right: None, script: None });
         self
     }
 
@@ -593,6 +807,8 @@ impl Registry {
             run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
             ctx: Some(run),
             needs_project: true,
+            right: None,
+            script: None,
         });
         self
     }
@@ -606,6 +822,15 @@ impl Registry {
         self
     }
 
+    /// Says which right per function the command added last needs (roadmap 4.11); a name that is no right is refused
+    /// when the plugin is added.
+    pub fn right(&mut self, right: &str) -> &mut Self {
+        if let Some(c) = self.commands.last_mut() {
+            c.right = Some(right.into());
+        }
+        self
+    }
+
     /// Says what the command added last does.
     pub fn effect(&mut self, effect: Effect) -> &mut Self {
         if let Some(c) = self.commands.last_mut() {
@@ -615,7 +840,15 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new() });
+        self
+    }
+
+    /// Gives the check added last the explanation of its messages ([`Check::explanation`]).
+    pub fn explain(&mut self, text: impl Into<Text>) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.explanation = Some(text.into());
+        }
         self
     }
 
@@ -625,6 +858,14 @@ impl Registry {
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
             c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+        }
+        self
+    }
+
+    /// Gives the check added last its trade ([`Check::trade`]; every trade when not said).
+    pub fn check_trade(&mut self, trade: &str) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.trade = trade.into();
         }
         self
     }
@@ -788,9 +1029,29 @@ impl Registry {
         self
     }
 
+    /// A PLC the simulation can run with: a program of its own, or a PLC outside it.
+    pub fn plc_backend(&mut self, backend: PlcBackend) -> &mut Self {
+        self.plc_backends.push(backend);
+        self
+    }
+
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.events.push(EventHandler { name: name.into(), run: Arc::new(run) });
+        self.on_change_of(name, Subscription::default(), run)
+    }
+
+    /// [`Registry::on_change`] for the changes `of` only ([`ProjectEvent::only`]): the handler is called with
+    /// that part of an event, and not at all for an event without it.
+    pub fn on_change_of(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.on_change_edit(name, of, move |prj, event| run(prj, event).map(|()| Vec::new()))
+    }
+
+    /// [`Registry::on_change_of`] for a handler that edits: the commands it answers (as the steps of `batch`) run
+    /// after it as one undo step with the origin `Plugin`. They do not run when the event has no step made here (an undo,
+    /// a change of another user), or when something was undone meanwhile. The handler is not told of its own steps unless
+    /// `of.own` is set.
+    pub fn on_change_edit(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<Vec<serde_json::Value>, String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), of, run: Arc::new(run) });
         self
     }
 
@@ -822,7 +1083,34 @@ impl Registry {
         run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Records(Arc::new(run)) });
+        self
+    }
+
+    /// A merger that compares the file with the project itself ([`Merge::Own`]).
+    pub fn own_merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        propose: impl Fn(&Project, &Analysis, &[u8], &Args) -> Result<Proposal, String> + Send + Sync + 'static,
+        apply: impl Fn(&mut Project, &Analysis, &Proposal, &Args) -> Result<(), String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Merge::Own { propose: Arc::new(propose), apply: Arc::new(apply) } });
+        self
+    }
+
+    /// A machine translation of the project texts ([`Translator`]).
+    pub fn translator(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        help: impl Into<Text>,
+        run: impl Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.translators.push(Translator { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
         self
     }
 
@@ -840,7 +1128,9 @@ impl Registry {
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s)
+        let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
+        let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b)
     }
 }
 

@@ -92,7 +92,7 @@ pub(super) fn project() -> Project {
         page(&mut prj, reports, n, desc, PageKind::Report(kind.into()), "", "");
     }
 
-    let db = PartsDb { parts: crate::parts::bundled::default_parts() };
+    let db = PartsDb::new(crate::parts::bundled::default_parts());
     assign_parts(&mut prj, &db, DEVICES);
     for (tag, part, count) in COUNTED {
         crate::parts::add_to_device(&mut prj, &db, tag, part, *count);
@@ -549,19 +549,20 @@ fn coupling_switches(prj: &mut Project, section: u64) {
             cross_section(g, COUPLING);
         }
     };
-    // Coupling switch of the PV inverters on their busbar, on to their feeders.
-    fed(&mut g, 40.0, "-X30", true);
-    g.sym("cb4", 40.0, 80.0, 0, "-Q30", "", "Coupling PV\n4P 160 A").pins(&["1", "3", "5", "N", "2", "4", "6", "N'"]);
+    // Coupling switch of the PV inverters on their busbar, on to their feeders; right of the
+    // cross references of the busbars.
+    fed(&mut g, 44.0, "-X30", true);
+    g.sym("cb4", 44.0, 80.0, 0, "-Q30", "", "Coupling PV\n4P 160 A").pins(&["1", "3", "5", "N", "2", "4", "6", "N'"]);
     for (i, name) in ["L1", "L2", "L3", "N"].into_iter().enumerate() {
-        let x = 40.0 + 8.0 * i as f32;
+        let x = 44.0 + 8.0 * i as f32;
         g.w(x, 84.0, x, 236.0);
         if i == 3 {
             cross_section(&mut g, "16 mm²");
         }
         link(&mut g, x, 236.0, &format!("PV-{name}"));
     }
-    g.w(72.0, 56.0, 72.0, 236.0);
-    link(&mut g, 72.0, 236.0, "PV-PE");
+    g.w(76.0, 56.0, 76.0, 236.0);
+    link(&mut g, 76.0, 236.0, "PV-PE");
     // Coupling switch of the battery storage, its cable to the battery inverter.
     fed(&mut g, 100.0, "-X31", false);
     g.sym("cb4", 100.0, 80.0, 0, "-Q31", "", "Coupling\nbattery\n4P 160 A").pins(&["1", "3", "5", "N", "2", "4", "6", "N'"]);
@@ -600,9 +601,9 @@ fn na_control(prj: &mut Project, section: u64) {
     g.w(20.0, 24.0, 60.0, 24.0).w(60.0, 24.0, 60.0, 56.0);
     // Turned over: common at the top, NO below it, NC below left.
     g.sym("co", 60.0, 60.0, 2, "-K30", "", "Grid and system OK");
-    g.path(&[(56.0, 64.0), (56.0, 72.0), (44.0, 72.0), (44.0, 156.0)]);
-    g.sym("lamp", 44.0, 160.0, 0, "-P30", "", "NA protection tripped");
-    g.w(44.0, 164.0, 44.0, 236.0);
+    g.path(&[(56.0, 64.0), (56.0, 72.0), (48.0, 72.0), (48.0, 156.0)]);
+    g.sym("lamp", 48.0, 160.0, 0, "-P30", "", "NA protection tripped");
+    g.w(48.0, 164.0, 48.0, 236.0);
     g.w(60.0, 64.0, 60.0, 96.0).w(60.0, 96.0, 210.0, 96.0);
     for (x, tag) in [(100.0, "-Q30"), (150.0, "-Q31")] {
         g.w(x, 96.0, x, 156.0);

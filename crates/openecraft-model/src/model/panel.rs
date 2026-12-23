@@ -44,7 +44,7 @@ pub struct Layout {
     #[serde(skip_serializing_if = "is_on")]
     pub auto_glands: bool,
     /// 3D macros of the project (groups of items to insert again).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty", serialize_with = "super::device_ref::by_text")]
     pub macros: Vec<PanelMacro>,
     /// Rules of the 3D routing.
     #[serde(skip_serializing_if = "super::routing3d::RoutingRules::is_default")]
@@ -55,10 +55,13 @@ pub struct Layout {
     /// Control points cables and tubes are led through, by the key of their route.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub controls: Vec<super::routing3d::RouteControl>,
+    /// The routing rules, the first with the highest priority.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub route_rules: Vec<super::routing3d::RouteRule>,
     /// How single cables, wires and tubes are laid in rooms (by the key of their route),
     /// where not as the routing rules say ([`super::routing3d::RoutingRules::laying`]).
-    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
-    pub laying: std::collections::BTreeMap<String, super::routing3d::Laying>,
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty", serialize_with = "super::device_ref::keyed_by_id")]
+    pub laying: std::collections::BTreeMap<super::device_ref::RouteText, super::routing3d::Laying>,
     /// Cell temperatures the strings of the PV arrays are designed for.
     #[serde(skip_serializing_if = "PvDesign::is_default")]
     pub pv_design: PvDesign,
@@ -141,20 +144,31 @@ pub enum Termination {
 /// The termination of the wire ends at a connection point.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WireTermination {
-    /// Connection point (`-K1:13`), or a device (`-K1`: all its connection points).
-    pub at: String,
+    /// Connection point (`-K1:13`), or a device (`-K1`: all its connection points); bound to the device by id in memory.
+    pub at: super::device_ref::DeviceText,
     /// The other end of the wire (`-X1:3`): only that wire; empty: every wire at `at`.
-    #[serde(default, skip_serializing_if = "String::is_empty")]
-    pub to: String,
+    #[serde(default, skip_serializing_if = "str::is_empty")]
+    pub to: super::device_ref::DeviceText,
     pub kind: Termination,
+    /// Length of the metal sleeve of its ferrule as sold, mm (0: the one that fits the opening
+    /// of the connection point).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub sleeve: f32,
+    /// The ferrule is shortened: what is left of the metal sleeve, mm (0: all of it).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub cut: f32,
+}
+
+fn not_set(v: &f32) -> bool {
+    *v == 0.0
 }
 
 /// The source and the target of a connection, set by exchanging its ends: connection
-/// points (`-K1:13`, `-X1:3`) as `netlist::pin_designation` writes them.
+/// points (`-K1:13`, `-X1:3`) as `netlist::pin_designation` writes them, bound to their devices by id in memory.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ConnectionSource {
-    pub source: String,
-    pub target: String,
+    pub source: super::device_ref::DeviceText,
+    pub target: super::device_ref::DeviceText,
 }
 
 impl ConnectionSource {
@@ -320,13 +334,13 @@ pub struct Electrode {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
     /// Device (main earthing busbar) it is connected to, e.g. "=GRID+HR-X1".
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub busbar: String,
+    #[serde(skip_serializing_if = "str::is_empty")]
+    pub busbar: super::device_ref::DeviceText,
 }
 
 impl Default for Electrode {
     fn default() -> Self {
-        Electrode { id: 0, name: String::new(), kind: ElectrodeKind::Foundation, distance: 100.0, depth: 500.0, mesh: 20_000.0, x: 0.0, z: 0.0, length: 3000.0, material: None, diameter: 0.0, part: String::new(), busbar: String::new() }
+        Electrode { id: 0, name: String::new(), kind: ElectrodeKind::Foundation, distance: 100.0, depth: 500.0, mesh: 20_000.0, x: 0.0, z: 0.0, length: 3000.0, material: None, diameter: 0.0, part: String::new(), busbar: Default::default() }
     }
 }
 
@@ -573,17 +587,17 @@ pub struct PvArray {
     pub system: String,
     /// Device (PV generator) the modules belong to, e.g. "=PV+ROOF-G1"; its parts then
     /// count the modules in the bill of materials.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub device: String,
+    #[serde(skip_serializing_if = "str::is_empty")]
+    pub device: super::device_ref::DeviceText,
     /// Device the earthing conductor of its mounting runs to (an earthing or equipotential
     /// bonding busbar), e.g. "=PV-PE1"; the rails or mounting bases are bonded to it at
     /// their earthing points.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub earthing: String,
+    #[serde(skip_serializing_if = "str::is_empty")]
+    pub earthing: super::device_ref::DeviceText,
     /// Generator junction box (device) its strings run to, e.g. "=PV-U1"; from there a
     /// DC main cable runs to each inverter. Empty: the strings run to their inverters.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub combiner: String,
+    #[serde(skip_serializing_if = "str::is_empty")]
+    pub combiner: super::device_ref::DeviceText,
     /// The strings its modules are connected in.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub strings: Vec<PvString>,
@@ -615,14 +629,14 @@ pub struct PvString {
     /// Strings of this kind in parallel.
     pub parallel: u32,
     /// Device tag of the inverter or charge controller.
-    pub inverter: String,
+    pub inverter: super::device_ref::DeviceText,
     /// Its MPP tracker (input), from 1.
     pub mppt: u32,
 }
 
 impl Default for PvString {
     fn default() -> Self {
-        PvString { id: 0, name: String::new(), series: 1, parallel: 1, inverter: String::new(), mppt: 1 }
+        PvString { id: 0, name: String::new(), series: 1, parallel: 1, inverter: Default::default(), mppt: 1 }
     }
 }
 
@@ -671,9 +685,9 @@ impl Default for PvArray {
             span: 1200.0,
             ballast: 20.0,
             system: String::new(),
-            device: String::new(),
-            earthing: String::new(),
-            combiner: String::new(),
+            device: Default::default(),
+            earthing: Default::default(),
+            combiner: Default::default(),
             strings: Vec::new(),
         }
     }
@@ -817,17 +831,17 @@ pub struct SiteLink {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct Enclosure {
     pub id: u64,
     /// Location designation, e.g. "+CAB1".
     pub name: String,
     pub part: String,
     /// Device whose primary article is represented by this enclosure body.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub device_tag: String,
     /// Device accounting for this body as an additional article, not its mounting parent.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `device_tag` by id, in memory only (set the text with [`Enclosure::set_device_tag`]).
     #[serde(skip)]
@@ -923,6 +937,9 @@ pub struct Enclosure {
     /// Rooms: walls inside the room.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub inner_walls: Vec<InnerWall>,
+    /// Rooms: the texts of the floor plan that text mode moved, turned or formatted.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub plan_texts: Vec<RoomText>,
     /// Rooms: id of the level of a building the room is on, 0 for none; `site` is then
     /// measured in the building's floor plan and the room stands on the level's floor.
     #[serde(skip_serializing_if = "is_zero")]
@@ -931,6 +948,10 @@ pub struct Enclosure {
     /// (see `crate::panel::planes`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub planes: Vec<MountingPlane>,
+    /// Relations between points of the items that the user states (see
+    /// `crate::panel::constraints`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub constraints: Vec<Constraint>,
     /// Ratings of the assembly (IEC 61439): set on the left enclosure of a line-up,
     /// they hold for the whole line-up (see `crate::assembly`).
     #[serde(skip_serializing_if = "AssemblyRatings::is_default")]
@@ -941,6 +962,19 @@ pub struct Enclosure {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub separation: Option<Separation>,
 }
+
+super::device_ref::ref_pairs!(
+    Enclosure,
+    |e| [super::device_ref::pair::device(e.device, &e.device_tag), super::device_ref::pair::device(e.owner, &e.owner_device)],
+    |e, [device, owner]| {
+        if device != 0 {
+            e.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            e.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
 
 /// The ratings of a power switchgear and controlgear assembly (IEC 61439-1, 5;
 /// IEC 61439-2), as its manufacturer declares them. 0 or empty: not declared.
@@ -1030,11 +1064,12 @@ pub struct SitePlace {
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, remote = "Self")]
 pub struct PanelItem {
     pub id: u64,
     pub kind: ItemKind,
-    /// Device tag (devices only).
+    /// Device tag (devices only); the store form writes the id of the device.
+    #[serde(serialize_with = "super::device_ref::pair::first", deserialize_with = "super::device_ref::pair::read_first")]
     pub tag: String,
     /// One separately placed terminal of the strip; empty for the whole device.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -1043,7 +1078,7 @@ pub struct PanelItem {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub single_part: bool,
     /// Material ownership, independent of the physical mounting relationship.
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", serialize_with = "super::device_ref::pair::second", deserialize_with = "super::device_ref::pair::read_second")]
     pub owner_device: String,
     /// The device of `tag` by id, in memory only (set the text with [`PanelItem::set_tag`]).
     #[serde(skip)]
@@ -1081,6 +1116,10 @@ pub struct PanelItem {
     /// An explicit free placement must not acquire an inferred legacy rail parent.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub mounting_explicit: bool,
+    /// The points of the device and of its rail that lie on each other (roadmap 2.26,
+    /// `crate::panel::pairs`); empty for a device clipped on anywhere along its rail.
+    #[serde(skip_serializing_if = "MountPair::is_empty")]
+    pub pair: MountPair,
     /// Round cutout (diameter = width).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub round: bool,
@@ -1111,7 +1150,101 @@ pub struct PanelItem {
     /// while it is wired).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub uncovered: bool,
+    /// Place and look of the item's label (the tag of a device, the cross-section and cut
+    /// length of a rail, duct or busbar, the part number of an accessory) where the user set
+    /// them; by default the drawing places and sizes it.
+    #[serde(skip_serializing_if = "ItemLabel::is_auto")]
+    pub label: ItemLabel,
 }
+
+/// A handle of an item and the mounting point of its support ([`PanelItem::mounted_on`])
+/// it was put on, by their keys (`docs/architecture/layout-3d.md`, "Pairing").
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MountPair {
+    pub handle: String,
+    pub receiver: String,
+}
+
+impl MountPair {
+    pub fn is_empty(&self) -> bool {
+        self.handle.is_empty() && self.receiver.is_empty()
+    }
+}
+
+/// A text of the floor plan of a room as text mode left it: `label.offset` is the point the
+/// text is aligned at from its automatic place (mm of the room), `label.size` its height in mm
+/// of the room (unset: as high on the screen at every zoom as the floor plan draws it); it has
+/// no box width.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RoomText {
+    pub of: RoomTextOf,
+    #[serde(default)]
+    pub label: ItemLabel,
+}
+
+/// Which text of the floor plan of a room a [`RoomText`] is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum RoomTextOf {
+    /// Number and length of the wall with this index.
+    Wall(u16),
+    /// Number and length of the inner wall with this id.
+    Inner(u64),
+    /// The name of the cabinet (enclosure) with this id standing in the room.
+    Cabinet(u64),
+    /// The tag (or part number) of the item with this id standing on the floor.
+    Item(u64),
+}
+
+/// Place and look of the label of a panel item, as far as the user set them; what is not
+/// set the drawing chooses.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ItemLabel {
+    /// Middle of the label from the middle of the item, mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<P>,
+    /// Angle in degrees, counter-clockwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub angle: Option<f32>,
+    /// Text height in mm of the enclosure.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub size: Option<f32>,
+    /// Width of the text box in mm, at which the text wraps (0: as wide as the text).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub width: f32,
+    /// Bold, italic and the other settings of the letters.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub text: super::PropText,
+}
+
+impl ItemLabel {
+    /// Nothing set: the drawing places and sizes the label.
+    pub fn is_auto(&self) -> bool {
+        *self == ItemLabel::default()
+    }
+
+    /// The numbers are usable (a file may hold anything).
+    pub fn is_valid(&self) -> bool {
+        self.offset.is_none_or(|o| o.x.is_finite() && o.y.is_finite())
+            && self.angle.is_none_or(f32::is_finite)
+            && self.size.is_none_or(|s| s.is_finite() && s > 0.0)
+            && self.width.is_finite()
+    }
+}
+
+super::device_ref::ref_pairs!(
+    PanelItem,
+    |it| [super::device_ref::pair::device(it.device, &it.tag), super::device_ref::pair::device(it.owner, &it.owner_device)],
+    |it, [device, owner]| {
+        if device != 0 {
+            it.device = super::device_ref::DeviceRef(device);
+        }
+        if owner != 0 {
+            it.owner = super::device_ref::DeviceRef(owner);
+        }
+    }
+);
 
 impl PanelItem {
     /// Sets the device tag. The item is unbound until [`crate::Project::bind_devices`] (which every
@@ -1423,6 +1556,98 @@ pub enum Face {
     Plane(u64, u8),
 }
 
+/// A relation between points of panel items of one enclosure (ADR 0011): stored and checked,
+/// no item follows it. Whether it holds is computed (`crate::panel::constraints::evaluate`),
+/// never stored; one whose item is gone stays until it is deleted.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Constraint {
+    pub id: u64,
+    pub kind: ConstraintKind,
+    /// The points it relates: two, one for `fix`.
+    pub refs: Vec<ConstraintRef>,
+    /// `distance`, `offset`: mm; `angle`: degrees.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub value: f32,
+    /// The direction in the enclosure it is measured in; `distance` without one: the
+    /// straight line.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub axis: Option<Axis>,
+    /// `fix`: the place in the enclosure (x to the right, y down, z towards the door), mm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f32; 3]>,
+    /// It is to hold; otherwise it only measures and is not checked.
+    pub driving: bool,
+}
+
+impl Default for Constraint {
+    fn default() -> Self {
+        Constraint { id: 0, kind: ConstraintKind::Coincide, refs: Vec::new(), value: 0.0, axis: None, at: None, driving: true }
+    }
+}
+
+/// A point of a panel item by its key (`crate::panel::constraints::point`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConstraintRef {
+    pub item: u64,
+    pub point: String,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConstraintKind {
+    /// The points lie on each other.
+    #[default]
+    Coincide,
+    /// The points have the same coordinate on the axis.
+    Align,
+    /// The points are `value` mm apart.
+    Distance,
+    /// The second point lies `value` mm further along the axis than the first.
+    Offset,
+    /// The second item is turned by `value` degrees against the first on their face.
+    Angle,
+    /// The point stays where it is.
+    Fix,
+}
+
+impl ConstraintKind {
+    pub const ALL: [ConstraintKind; 6] = [Self::Coincide, Self::Align, Self::Distance, Self::Offset, Self::Angle, Self::Fix];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Coincide => "coincide",
+            Self::Align => "align",
+            Self::Distance => "distance",
+            Self::Offset => "offset",
+            Self::Angle => "angle",
+            Self::Fix => "fix",
+        }
+    }
+}
+
+/// A direction of an enclosure: x to the right, y down, z towards the door.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Axis {
+    X,
+    Y,
+    Z,
+}
+
+impl Axis {
+    pub const ALL: [Axis; 3] = [Axis::X, Axis::Y, Axis::Z];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Axis::X => "x",
+            Axis::Y => "y",
+            Axis::Z => "z",
+        }
+    }
+}
+
 /// A mounting plane inside a cabinet beside its own faces: a sheet parallel to one of
 /// them that carries devices, rails and cable ducts on both of its sides, e.g. a plate
 /// on stand-offs in front of the mounting plate, a partition between two walls or a
@@ -1659,6 +1884,7 @@ impl Default for Layout {
             routing: Default::default(),
             frozen: Vec::new(),
             controls: Vec::new(),
+            route_rules: Vec::new(),
             laying: Default::default(),
             pv_design: Default::default(),
             checks: PanelRules::default(),
@@ -1713,8 +1939,10 @@ impl Default for Enclosure {
             room: 0,
             outline: Vec::new(),
             inner_walls: Vec::new(),
+            plan_texts: Vec::new(),
             level: 0,
             planes: Vec::new(),
+            constraints: Vec::new(),
             ratings: Default::default(),
             separation: None,
         }
@@ -1800,9 +2028,23 @@ impl PanelItem {
     pub fn seated_on(&self, rail: &PanelItem) -> bool {
         let anchor = self.rail_anchor();
         self.kind == ItemKind::Device && rail.kind == ItemKind::Rail && self.rail_vertical!=rail.horizontal()
-            && self.face == rail.face && if rail.horizontal() {(rail.x..=rail.x+rail.w).contains(&anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
-            else {(rail.y..=rail.y+rail.h).contains(&anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
+            && self.face == rail.face && if rail.horizontal() {rail.spans(anchor.x) && (anchor.y-rail.center().y).abs()<0.01}
+            else {rail.spans(anchor.y) && (anchor.x-rail.center().x).abs()<0.01}
             && (self.z + self.rail_mount.clip_on - rail.z - rail.d).abs() < 0.01
+    }
+
+    /// Rails: whether the place `at` (x, or y on a rail that runs down) lies on its length. The ends
+    /// have a tolerance: a device mounted on one or moved with its rail is off by the last digits.
+    pub fn spans(&self, at: f32) -> bool {
+        let start = if self.horizontal() { self.x } else { self.y };
+        (start - 0.01..=start + self.length() + 0.01).contains(&at)
+    }
+
+    /// Forgets the mounting pair of an item without a support.
+    pub fn unpair_loose(&mut self) {
+        if self.mounted_on == 0 {
+            self.pair = MountPair::default();
+        }
     }
 
     pub fn seat_on(&mut self, rail: &PanelItem) {
@@ -2038,13 +2280,15 @@ impl FerruleCode {
     pub const ALL: [FerruleCode; 3] = [FerruleCode::Din, FerruleCode::French, FerruleCode::Special];
 
     /// Key in the project file and on the command line.
-    pub fn key(self) -> &'static str {
+    pub const fn key(self) -> &'static str {
         match self {
             FerruleCode::Din => "din",
             FerruleCode::French => "french",
             FerruleCode::Special => "special",
         }
     }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
 
     pub fn from_key(key: &str) -> Option<FerruleCode> {
         let key = key.trim().to_ascii_lowercase();
@@ -2484,7 +2728,7 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
         list(enclosures, &other.enclosures, one)
             && one(wire_reserve, &other.wire_reserve)
             && *ferrules == other.ferrules
@@ -2499,6 +2743,7 @@ impl Layout {
             && one(routing, &other.routing)
             && list(frozen, &other.frozen, one)
             && list(controls, &other.controls, one)
+            && route_rules == &other.route_rules
             && one(laying, &other.laying)
             && one(pv_design, &other.pv_design)
             && one(checks, &other.checks)

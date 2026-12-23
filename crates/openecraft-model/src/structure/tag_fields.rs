@@ -11,6 +11,16 @@
 //! Not visited: texts people typed, page codes (`&EFS`), revisions, baselines, the
 //! source records of importers, and names of enclosures and buildings (often a location,
 //! but free text), and the ends of field bonds (bonding points by name, not devices).
+//!
+//! Visited and bound to an id (roadmap 2.2b PR 3 and 4): the holders of [`crate::model::device_ref`]. Visited
+//! and kept as text, the named exceptions of plan 2.2: free-text property values (`device.material_owner`,
+//! `device.driven_by`, `cable.source`, `cable.target`, further designations, and a `function.cable` other than
+//! the tag of its cable symbol), field places (a device tag or a location), and the rows themselves (cables,
+//! harnesses, the tables by device). Connection points `tag:pin` (wiring marks, terminations, connection
+//! sources, harness connections) are bound by the device of their tag; their pin stays text, as a connection
+//! point id belongs to a symbol, not to a device. Route keys (frozen routes, control points, layings) are bound
+//! by the devices of their two ends or by their cable. Their written form stays text until the store form
+//! changes (plan 2.2b PR 5).
 
 use super::{Aspect, FURTHER_DESIGNATIONS};
 use crate::model::options::Item;
@@ -55,16 +65,14 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     // areas: the list of `Project::visit_levels`.
     prj.visit_levels(&mut |held, aspect, s| f(if held == Held::Level { Kind::Level(aspect) } else { Kind::Pattern(aspect) }, s));
     prj.pages.iter_mut().for_each(|pg| page(pg, f));
-    for p in prj.model_options.options.iter_mut().flat_map(|o| o.parked.iter_mut()) {
-        match &mut p.item {
-            Item::Page(pg) => page(pg, f),
-            Item::Symbol(s) => symbol(s, f),
-            Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
-            Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
-            Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
-            Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
-        }
-    }
+    prj.each_switched_off_mut(&mut |item| match item {
+        Item::Page(pg) => page(pg, f),
+        Item::Symbol(s) => symbol(s, f),
+        Item::Wire(w) => cable(f, &mut w.cable, &mut w.cable_ref),
+        Item::ConnDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+        Item::CableDef(c) => cable(f, &mut c.cable, &mut c.cable_ref),
+        Item::Text(_) | Item::Shape(_) | Item::Dimension(_) | Item::Image(_) | Item::Junction(_) => {}
+    });
     for c in &mut prj.cables {
         f(Kind::Cable, &mut c.tag);
         for key in ["cable.source", "cable.target"] {
@@ -84,6 +92,10 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         for e in &mut h.ends {
             f(Kind::Device, &mut e.device);
         }
+    }
+    // The same properties kept as rows.
+    for (key, kind) in [("cable.source", Kind::Device), ("cable.target", Kind::Device), ("device.material_owner", Kind::Device), ("device.driven_by", Kind::Device), (FURTHER_DESIGNATIONS, Kind::Designations)] {
+        prj.row_texts_mut(key).for_each(|v| f(kind, v));
     }
     rekey_rows(&mut prj.devices, Kind::Device, f);
     rekey_rows(&mut prj.strips, Kind::Device, f);
@@ -109,82 +121,85 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
         }
     }
     for pl in prj.layout.manufacturing.bars.iter_mut().filter_map(|b| b.place.as_mut()) {
-        f(Kind::Device, &mut pl.start_joint);
-        f(Kind::Device, &mut pl.end_joint);
+        f(Kind::Device, pl.start_joint.parts_mut().0);
+        f(Kind::Device, pl.end_joint.parts_mut().0);
     }
     for t in &mut prj.layout.terminations {
-        f(Kind::Pin, &mut t.at);
-        f(Kind::Pin, &mut t.to);
+        f(Kind::Pin, t.at.parts_mut().0);
+        f(Kind::Pin, t.to.parts_mut().0);
     }
     for c in &mut prj.layout.connection_sources {
-        f(Kind::Pin, &mut c.source);
-        f(Kind::Pin, &mut c.target);
+        f(Kind::Pin, c.source.parts_mut().0);
+        f(Kind::Pin, c.target.parts_mut().0);
     }
     for r in &mut prj.layout.frozen {
-        f(Kind::Route, &mut r.key);
+        f(Kind::Route, r.key.parts_mut().0);
     }
     for r in &mut prj.layout.controls {
-        f(Kind::Route, &mut r.key);
+        f(Kind::Route, r.key.parts_mut().0);
+        if let Some(t) = &mut r.follow {
+            f(Kind::Route, t.parts_mut().0);
+        }
+    }
+    for r in &mut prj.layout.route_rules {
+        f(Kind::Route, r.wire_mut().parts_mut().0);
     }
     rekey(&mut prj.layout.laying, Kind::Route, f, |_, _| {});
     prj.layout.plot.solar.iter_mut().for_each(|a| solar(a, f));
     for b in &mut prj.layout.buildings {
-        b.electrodes.iter_mut().for_each(|e| f(Kind::Device, &mut e.busbar));
+        b.electrodes.iter_mut().for_each(|e| f(Kind::Device, e.busbar.parts_mut().0));
         b.roofs.iter_mut().flat_map(|r| r.solar.iter_mut()).for_each(|a| solar(a, f));
     }
     for m in &mut prj.wiring_marks {
-        f(Kind::Pin, &mut m.from);
-        f(Kind::Pin, &mut m.to);
+        f(Kind::Pin, m.from.parts_mut().0);
+        f(Kind::Pin, m.to.parts_mut().0);
     }
     for r in &mut prj.inspection.results {
-        f(Kind::Device, &mut r.circuit);
+        f(Kind::Device, r.circuit.parts_mut().0);
     }
     for s in &mut prj.inspection.sources {
-        f(Kind::Device, &mut s.device);
+        f(Kind::Device, s.device.parts_mut().0);
     }
     for s in &mut prj.plc.stations {
-        f(Kind::Device, &mut s.tag);
+        f(Kind::Device, s.tag.parts_mut().0);
     }
-    for c in &mut prj.plc.connections {
-        f(Kind::Cable, &mut c.cable);
+    for p in &mut prj.plc.ports {
+        f(Kind::Device, p.device.parts_mut().0);
     }
-    for g in &mut prj.fluid.groups {
-        f(Kind::Device, &mut g.tag);
-        g.members.iter_mut().for_each(|t| f(Kind::Device, t));
+    for crate::model::plc_hw::BusConnection { cable, .. } in &mut prj.plc.connections {
+        cable_text(f, cable);
+    }
+    for crate::model::electrofluid::DeviceGroup { tag, members, .. } in &mut prj.fluid.groups {
+        std::iter::once(tag).chain(members).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     rekey(&mut prj.fluid.links, Kind::Device, f, |kept, moved| kept.extend(moved));
     for t in prj.fluid.links.values_mut().flatten() {
-        f(Kind::Device, t);
+        f(Kind::Device, t.parts_mut().0);
     }
     for m in &mut prj.simulation.motions {
-        m.forward.iter_mut().chain(&mut m.back).for_each(|t| f(Kind::Device, t));
-        m.switches.iter_mut().for_each(|c| f(Kind::Device, &mut c.device));
+        m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|c| &mut c.device)).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
-    for step in prj.simulation.scenarios.iter_mut().flat_map(|s| &mut s.steps) {
-        use crate::model::simulation::Step;
-        if let Step::Set { device, .. } | Step::Expect { device, .. } | Step::Fault { device, .. } = step {
-            f(Kind::Device, device);
-        }
+    for t in prj.simulation.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut) {
+        f(Kind::Device, t.parts_mut().0);
     }
     for p in &mut prj.field.places {
         f(Kind::Place, &mut p.tag);
     }
-    for a in &mut prj.field.accessories {
-        f(Kind::Cable, &mut a.cable);
-        f(Kind::Device, &mut a.at);
+    for crate::model::field::Accessory { cable, at, .. } in &mut prj.field.accessories {
+        cable_text(f, cable);
+        f(Kind::Device, at);
     }
-    for r in &mut prj.field.routes {
-        f(Kind::Cable, &mut r.cable);
+    for crate::model::field::RouteDef { cable, .. } in &mut prj.field.routes {
+        cable_text(f, cable);
     }
     for l in &mut prj.pct_loops {
-        l.devices.iter_mut().for_each(|t| f(Kind::Device, t));
+        l.devices.iter_mut().for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for s in prj.electrical.safety.iter_mut().flat_map(|x| x.subsystems.iter_mut()) {
-        s.devices.iter_mut().for_each(|t| f(Kind::Device, t));
-        s.channel2.iter_mut().for_each(|t| f(Kind::Device, t));
+        s.devices.iter_mut().chain(&mut s.channel2).for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for r in &mut prj.review.requests {
-        r.devices.iter_mut().for_each(|t| f(Kind::Device, t));
+        r.devices.iter_mut().for_each(|t| f(Kind::Device, t.parts_mut().0));
     }
     for b in &mut prj.report_blocks {
         f(Kind::Tags, &mut b.groups);
@@ -211,8 +226,14 @@ fn cable(f: &mut dyn FnMut(Kind, &mut String), text: &mut String, r: &mut crate:
     }
 }
 
+/// A [`cable`] text of a side table: a bus connection, a field route, a cable accessory.
+fn cable_text(f: &mut dyn FnMut(Kind, &mut String), t: &mut crate::model::device_ref::CableText) {
+    let (text, r) = t.parts_mut();
+    cable(f, text, r);
+}
+
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(Kind, &mut String)) {
-    let cable = s.values.get("function.cable").is_some_and(|v| *v == s.tag);
+    let cable = s.is_cable_symbol();
     if cable && s.cable_ref.id().is_some() {
         if changes(&mut s.tag, |t| f(Kind::Cable, t)) {
             s.cable_ref = Default::default();
@@ -240,31 +261,31 @@ pub fn changes(text: &mut String, edit: impl FnOnce(&mut String)) -> bool {
 }
 
 fn solar(a: &mut PvArray, f: &mut dyn FnMut(Kind, &mut String)) {
-    f(Kind::Device, &mut a.device);
-    f(Kind::Device, &mut a.earthing);
-    f(Kind::Device, &mut a.combiner);
-    a.strings.iter_mut().for_each(|s| f(Kind::Device, &mut s.inverter));
+    [&mut a.device, &mut a.earthing, &mut a.combiner].into_iter().chain(a.strings.iter_mut().map(|s| &mut s.inverter)).for_each(|t| f(Kind::Device, t.parts_mut().0));
 }
 
 /// Moves the entries of a map to the keys `f` changes. An entry that exists under the
 /// new key stays; `merge` joins the moved value into it.
-fn rekey<V>(map: &mut BTreeMap<String, V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String), merge: impl Fn(&mut V, V)) {
+/// A moved key is a new text, unbound until the project binds it.
+fn rekey<K: Ord + std::borrow::Borrow<str> + From<String>, V>(map: &mut BTreeMap<K, V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String), merge: impl Fn(&mut V, V)) {
     let mut renamed = Vec::new();
     // One buffer for all keys: a rename of many devices comes here for each of them.
     let mut to = String::new();
     for key in map.keys() {
-        to.clone_from(key);
+        let key: &str = key.borrow();
+        to.clear();
+        to.push_str(key);
         f(kind, &mut to);
-        if to != *key {
-            renamed.push((key.clone(), to.clone()));
+        if to != key {
+            renamed.push((key.to_string(), to.clone()));
         }
     }
-    let moved: Vec<(String, V)> = renamed.into_iter().filter_map(|(key, to)| Some((to, map.remove(&key)?))).collect();
+    let moved: Vec<(String, V)> = renamed.into_iter().filter_map(|(key, to)| Some((to, map.remove(key.as_str())?))).collect();
     for (to, v) in moved {
-        match map.get_mut(&to) {
+        match map.get_mut(to.as_str()) {
             Some(kept) => merge(kept, v),
             None => {
-                map.insert(to, v);
+                map.insert(to.into(), v);
             }
         }
     }

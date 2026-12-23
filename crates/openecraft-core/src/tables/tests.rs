@@ -344,7 +344,7 @@ fn the_terminal_table_shows_and_edits_the_key() {
     upper.level = Some(2);
     let id = upper.id;
     prj.pages[t.page].symbols.push(upper);
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("1@2".into(), 3);
+    crate::strips::set_jumper(&mut prj, "-X1", "1@2", 3);
     let row = table(&prj, TableKind::Terminals).into_iter().find(|r| r.key == id.to_string()).unwrap();
     assert_eq!(row.cells[1], "1@2");
     // A new designation takes the jumper along; a key with a level sets the level.
@@ -352,7 +352,7 @@ fn the_terminal_table_shows_and_edits_the_key() {
     assert!(set_cell(&mut prj, &open, TableKind::Terminals, &id.to_string(), 1, "7@3", &ViewUnits::new()).unwrap());
     let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap();
     assert_eq!((s.label.as_str(), s.level), ("7", Some(3)));
-    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("7@3", 3)]);
+    assert_eq!(crate::strips::jumper_numbers(&prj, "-X1").into_iter().collect::<Vec<_>>(), [("7@3".to_string(), 1)]);
     // A key with a level another terminal has is refused and changes nothing.
     let two = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     let before = prj.clone();
@@ -387,7 +387,7 @@ fn a_new_key_in_the_table_takes_the_jumper_to_that_key() {
     let two = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     let (_, open) = nets(&prj);
     assert!(set_cell(&mut prj, &open, TableKind::Terminals, &two.id.to_string(), 1, "3@2", &ViewUnits::new()).unwrap());
-    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("3@2", 5)]);
+    assert_eq!(crate::strips::jumper_numbers(&prj, "-X1").into_iter().collect::<Vec<_>>(), [("3@2".to_string(), 1)]);
 }
 
 #[test]
@@ -432,14 +432,15 @@ fn older_ways_of_renumbering_in_the_table_still_work() {
 
 #[test]
 fn swapping_through_a_csv_file_is_as_before() {
-    // p1: 1 (jumper 5) and 2 (level 2 by the strip) swap their numbers: the labels change,
-    // the jumper and the level of the strip stay with their designations.
+    // p1: 1 (jumper 5) and 2 (level 2 by the strip of an older file) swap their numbers:
+    // the labels change, the jumper (a link now) stays on its terminal.
     let mut prj = demo_project();
     let list = crate::strips::terminals(&prj, "-X1");
     let (a, b) = (list[0].clone(), list[1].clone());
     let data = prj.strips.entry("-X1".into()).or_default();
     data.jumpers.insert("1".into(), 5);
     data.levels.insert("2".into(), 2);
+    prj.normalize();
     let before = prj.strips["-X1"].clone();
     let (nl, open) = nets(&prj);
     let csv = format!("Key;Terminal\n{};2\n{};1\n", a.id, b.id);
@@ -482,7 +483,11 @@ fn the_terminal_table_moves_a_terminal_with_a_level_of_its_own_only_where_it_fit
     let mut prj = demo_project();
     let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     crate::strips::set_key(&mut prj, "-X1", t.id, "3@2").unwrap();
-    prj.strips.entry("-X2".into()).or_default().levels.insert("3".into(), 3);
+    // -X2 has a terminal 3@2 already.
+    let mut other = prj.pages[t.page].symbols[t.sym].clone();
+    other.id = prj.new_id();
+    other.tag = "-X2".into();
+    prj.pages[t.page].symbols.push(other);
     let (_, open) = nets(&prj);
     let before = prj.clone();
     assert!(set_cell(&mut prj, &open, TableKind::Terminals, &t.id.to_string(), 0, "-X2", &ViewUnits::new()).is_err());
@@ -828,4 +833,115 @@ fn text_filters_with_an_operator_character_stay_text() {
     }
     let all = rows_in(&prj, &nl, &open, TableKind::Devices, &ViewUnits::new());
     assert!(filter_rows(&prj, TableKind::Devices, &all, "230V~").unwrap().is_empty());
+}
+
+/// The sheet of an exported table, changed by `edit`, in a workbook with sheets `before` it.
+fn edited_workbook(prj: &Project, kind: TableKind, before: &[xlsx::Sheet], edit: impl Fn(&mut Vec<Vec<String>>)) -> Vec<u8> {
+    let mut sheets = xlsx::read(&to_xlsx(prj, kind, &table(prj, kind))).unwrap();
+    edit(&mut sheets[0].1);
+    xlsx::write_exact(&[before, &sheets].concat())
+}
+
+fn import(prj: &mut Project, kind: TableKind, bytes: &[u8]) -> Result<(usize, Vec<String>), String> {
+    let (nl, open) = nets(prj);
+    apply_file(prj, &nl, &open, kind, bytes)
+}
+
+#[test]
+fn an_unchanged_file_of_every_table_changes_nothing() {
+    let mut prj = demo_project();
+    prj.devices.get_mut("-K1").unwrap().description = " =1+1 \"a;b\"\r\nC:\\new\u{b} ".into();
+    prj.pages[0].description = "+5".into();
+    prj.cables[0].cross_section = "1.50".into();
+    prj.parts.push(crate::parts::Part { number: "007;1".into(), order_number: "00123456789012345678".into(), price: 0.1, ..Default::default() });
+    for kind in TableKind::ALL {
+        let rows = table(&prj, kind);
+        for file in [to_csv(&prj, kind, &rows).into_bytes(), to_xlsx(&prj, kind, &rows)] {
+            let mut read = prj.clone();
+            assert_eq!(import(&mut read, kind, &file).unwrap(), (0, vec![]), "{kind:?}");
+            assert!(read == prj, "{kind:?}");
+        }
+    }
+}
+
+#[test]
+fn a_changed_cell_of_a_workbook_changes_that_cell_wherever_the_sheet_is() {
+    let mut prj = demo_project();
+    let cables = xlsx::read(&to_xlsx(&prj, TableKind::Cables, &table(&prj, TableKind::Cables))).unwrap();
+    let before = [("Notes".to_string(), vec![vec!["Checked by".to_string()]]), ("Empty".into(), vec![]), cables[0].clone()];
+    let file = edited_workbook(&prj, TableKind::Devices, &before, |rows| {
+        let k1 = rows.iter_mut().find(|r| r[0] == "-K1").unwrap();
+        k1[3] = "=GEN+CAB".into();
+    });
+    let mut expected = prj.clone();
+    expected.devices.get_mut("-K1").unwrap().description = "=GEN+CAB".into();
+    assert_eq!(import(&mut prj, TableKind::Devices, &file).unwrap(), (1, vec![]));
+    assert!(prj == expected);
+}
+
+#[test]
+fn a_cell_emptied_at_the_end_of_a_workbook_row_is_cleared() {
+    let mut prj = demo_project();
+    let key = table(&prj, TableKind::Connections)[0].key.clone();
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Connections, &key, 9, "H07V-K", &ViewUnits::new()).unwrap());
+    let file = edited_workbook(&prj, TableKind::Connections, &[], |rows| drop(rows.iter_mut().find(|r| r[0] == key).unwrap().pop()));
+    assert_eq!(import(&mut prj, TableKind::Connections, &file).unwrap(), (1, vec![]));
+    assert_eq!(table(&prj, TableKind::Connections).iter().find(|r| r.key == key).unwrap().cells[9], "");
+    // A CSV row that ends early leaves the cells it does not have.
+    let (_, open) = nets(&prj);
+    set_cell(&mut prj, &open, TableKind::Connections, &key, 9, "H07V-K", &ViewUnits::new()).unwrap();
+    assert_eq!(import(&mut prj, TableKind::Connections, format!("Key;Colour;Wire type\n{key}\n").as_bytes()).unwrap(), (0, vec![]));
+}
+
+#[test]
+fn a_formula_without_a_value_is_a_problem_and_leaves_the_cell() {
+    let mut prj = demo_project();
+    prj.devices.get_mut("-K1").unwrap().description = "Main contactor".into();
+    let file = to_xlsx(&prj, TableKind::Devices, &table(&prj, TableKind::Devices));
+    let mut z = crate::zip::ZipWriter::new("2026-01-01");
+    for (name, data) in crate::zip::read_zip(&file).unwrap() {
+        let text = String::from_utf8(data).unwrap();
+        let cell = |t: &str| format!(" t=\"inlineStr\"><is><t xml:space=\"preserve\">{t}</t></is></c>");
+        z.add(&name, text.replace(&cell("Main contactor"), "><f>GEN+CAB</f><v/></c>").as_bytes());
+    }
+    let before = prj.clone();
+    let (changed, problems) = import(&mut prj, TableKind::Devices, &z.finish()).unwrap();
+    assert_eq!((changed, problems), (0, vec!["-K1: column Description holds a formula without a value: =GEN+CAB".to_string()]));
+    assert!(prj == before);
+}
+
+#[test]
+fn a_file_that_is_no_table_is_refused() {
+    let mut prj = demo_project();
+    let before = prj.clone();
+    let mut zip = crate::zip::ZipWriter::new("2026-01-01");
+    zip.add("readme.txt", b"Key;Description");
+    let mut refused = |bytes: &[u8]| import(&mut prj, TableKind::Devices, bytes).unwrap_err();
+    assert!(refused(&zip.finish()).contains("Not an Excel workbook"));
+    assert!(refused(b"PK\x03\x04").contains("damaged"));
+    assert!(refused(&xlsx::write(&[])).contains("no sheet"));
+    assert!(refused(&xlsx::write(&[("A".into(), vec![vec!["Tag".into()]])])).contains("must be Key"));
+    // An .xls file, and a CSV Excel saved in the encoding of Windows.
+    for bytes in [&b"\xd0\xcf\x11\xe0\xa1\xb1"[..], b"Key;Description\n-K1;Sch\xfctz\n"] {
+        assert!(refused(bytes).contains("Neither an Excel workbook"));
+    }
+    assert!(refused(b"").contains("empty"));
+    assert!(prj == before);
+}
+
+#[test]
+fn a_table_in_another_unit_reads_back_without_a_change() {
+    let mut prj = with_power();
+    let obj = crate::properties::Object::Device("-M1".into());
+    crate::properties::set(&mut prj, &obj, "user.drive_power", "1.2345 W").unwrap();
+    let units = ViewUnits::from([("user.drive_power".to_string(), "MW".to_string())]);
+    let (nl, open) = nets(&prj);
+    let rows = rows_in(&prj, &nl, &open, TableKind::Devices, &units);
+    let cell = rows.iter().find(|r| r.key == "-M1").unwrap().cells.last().unwrap().clone();
+    assert_eq!(cell, "0.000001 MW", "rounded for display");
+    let before = prj.clone();
+    let file = to_xlsx(&prj, TableKind::Devices, &rows);
+    assert_eq!(import(&mut prj, TableKind::Devices, &file).unwrap(), (0, vec![]));
+    assert!(prj == before);
 }

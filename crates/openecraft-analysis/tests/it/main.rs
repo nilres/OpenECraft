@@ -1,5 +1,11 @@
 //! Tests of core that need the built-in checks and reports.
 
+// The tests run on many threads at once, which the allocator of Windows serialises:
+// with mimalloc they run side by side.
+#[cfg(test)]
+#[global_allocator]
+static TEST_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 mod archive;
 mod assembly;
 mod bar_drawing;
@@ -9,6 +15,7 @@ mod check_queries;
 mod climate;
 mod cross_select_probe;
 mod design_crate;
+mod design_spec;
 mod device_boxes;
 mod drilling;
 mod dxf;
@@ -43,6 +50,7 @@ mod report_blocks;
 mod report_queries;
 mod routing3d;
 mod routing3d_controls;
+mod routing3d_manual;
 mod routing3d_room;
 mod routing;
 mod rules;

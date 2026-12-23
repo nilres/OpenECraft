@@ -54,6 +54,11 @@ pub struct FolderGraphics {
     /// [`Project::share_drawn_ids`]: crate::model::Project::share_drawn_ids
     /// [`Project::new_id`]: crate::model::Project::new_id
     ids: DrawnIds,
+    /// Those of the projects saved into the folder instead of read from it
+    /// ([`FolderGraphics::share_ids`]).
+    joined: Mutex<Vec<DrawnIds>>,
+    /// Its loads wait for the front end ([`FolderGraphics::defer_loads`]).
+    deferred: AtomicBool,
 }
 
 impl std::fmt::Debug for FolderGraphics {
@@ -86,7 +91,7 @@ impl ProjectFolder {
     /// A source of the folder that no other open shares.
     pub(super) fn new_graphics(&self) -> Arc<FolderGraphics> {
         let (fs, dir, key) = (self.fs.clone(), self.dir().to_path_buf(), self.key());
-        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), compared: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default(), stopped: AtomicBool::new(false) })
+        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), compared: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default(), joined: Mutex::default(), deferred: AtomicBool::new(false), stopped: AtomicBool::new(false) })
     }
 
     /// Puts the pages of `prj` whose graphics file is in `drawn` (by page: what the file
@@ -145,6 +150,24 @@ impl FolderGraphics {
             }
         }
         out
+    }
+
+    /// Its pages shown load between frames instead of in the frame (`Page::graphics_ready`,
+    /// `page_graphics::load_requested`): a folder of the browser (plan 3.27 PR 12).
+    pub fn defer_loads(&self, on: bool) {
+        self.deferred.store(on, Ordering::Relaxed);
+    }
+
+    /// From now on the drawn IDs of the files another program changed reach the counter of `prj`
+    /// (and of its clones) too, whose pages this folder holds without having put them on disk
+    /// itself: saved into it, or restored with unsaved changes. Nothing of `prj` changes, and the
+    /// IDs of the folder it came from still reach it.
+    pub fn share_ids(&self, prj: &Project) {
+        let ids = &prj.id_floor.1;
+        let mut joined = self.joined.lock().unwrap_or_else(|e| e.into_inner());
+        if !self.ids.is(ids) && !joined.iter().any(|known| known.is(ids)) {
+            joined.push(ids.clone());
+        }
     }
 
     /// How many times a graphics file was read for a page (done-when 3 of plan 3.27).
@@ -216,6 +239,7 @@ impl FolderGraphics {
     /// kept for undo) is loaded, so that the folder it came from may go. `from`: the folder the
     /// project was saved to before, whose drawings undo steps may hold when no page does.
     pub fn adopt(self: &Arc<Self>, prj: &Project, from: Option<&Arc<FolderGraphics>>) -> Adopted {
+        self.share_ids(prj);
         let me: Arc<dyn GraphicsSource> = self.clone();
         let others = sources_of(prj, from, Some(&me));
         let mut adopted = Adopted::default();
@@ -320,7 +344,11 @@ impl GraphicsSource for FolderGraphics {
             }
         };
         if now != hash {
-            self.ids.pass(drawing.graphics().summary().ids);
+            let ids = drawing.graphics().summary().ids;
+            for joined in self.joined.lock().unwrap_or_else(|e| e.into_inner()).iter() {
+                joined.pass(ids.iter().copied());
+            }
+            self.ids.pass(ids);
             self.seen(&rel, content.as_deref());
             let mut changed = self.changed.lock().unwrap_or_else(|e| e.into_inner());
             if !changed.contains(&rel) {
@@ -334,17 +362,26 @@ impl GraphicsSource for FolderGraphics {
         storage::graphics_file(g).ok().map(|file| stamps::hash(&file))
     }
 
-    // The folder's record of the file: what it last read or wrote of it.
+    // The folder's record of the file: what it last read or wrote of it. The host of the folder in
+    // another program may have removed the file since (a deleted page brought back by an undo here).
     fn holds(&self, page: u64, hash: &str) -> bool {
         if self.stopped.load(Ordering::SeqCst) {
             return false;
         }
-        let Ok(all) = SEEN.lock() else { return true };
-        let Some(seen) = all.get(&self.key) else { return true };
-        match seen.stamps.get(&graphics::path(page)) {
-            Some(stamp) => stamp.hash == hash,
+        let rel = graphics::path(page);
+        let stamp = {
+            let Ok(all) = SEEN.lock() else { return true };
+            let Some(seen) = all.get(&self.key) else { return true };
+            seen.stamps.get(&rel).map(|stamp| stamp.hash.clone())
+        };
+        match stamp {
+            Some(stamp) => stamp == hash && self.fs.is_file(&self.dir.join(rel)),
             None => hash.is_empty(),
         }
+    }
+
+    fn deferred(&self) -> bool {
+        self.deferred.load(Ordering::Relaxed)
     }
 
     fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {

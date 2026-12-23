@@ -2,7 +2,8 @@
 //! of the electrical calculations (voltage drop, disconnection times, minimum
 //! cross-sections, load reserve, selectivity, shielding) and adds checks of the form
 //! "every item of a scope that meets these conditions must meet this one", e.g.
-//! "connections of potential kind PE must be GNYE" or "parts must have a UL listing".
+//! "connections of potential kind PE must be GNYE", "parts must have a UL listing" or
+//! "meter cabinets of this grid operator take plug-in meters only".
 //! The built-in libraries are selected by id; customer rule sets are stored in the
 //! project and exchanged as JSON files.
 
@@ -58,7 +59,7 @@ pub fn library() -> Vec<RuleSet> {
             active: true,
             limits: LimitOverrides { load_reserve: Some(0.0), ..Default::default() },
             checks: vec![
-                Check::new(Scope::Part, &[("current", NotEmpty, "")], ("tech:Power loss", NotEmpty, ""), Level::Info, tr("Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)")),
+                Check::new(Scope::Part, &[("current", NotEmpty, "")], ("power_loss", NotEmpty, ""), Level::Info, tr("Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)")),
                 Check::new(Scope::Project, &[], ("company", NotEmpty, ""), Level::Warning, tr("The assembly manufacturer must be named (IEC 61439-1, 6.1)")),
             ],
         },
@@ -148,6 +149,13 @@ pub fn kind_code(k: PotentialKind) -> &'static str {
     }
 }
 
+/// The highest power loss set for the devices of a part, when every one of them has one (W).
+fn loss_set_at_devices(prj: &Project, part: &str) -> Option<f32> {
+    let users = prj.devices.iter().filter(|(_, d)| d.parts.iter().any(|r| r.number == part));
+    let losses: Option<Vec<f32>> = users.map(|(tag, _)| crate::climate::own_loss(prj, tag)).collect();
+    losses?.into_iter().reduce(f32::max)
+}
+
 /// The items of a scope.
 pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
     let mut out = Vec::new();
@@ -217,6 +225,14 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                         it.set(&format!("tech:{}", k.trim()), v.trim());
                     }
                 }
+                // The typed mounting data win over the lines of the technical data.
+                for k in openecraft_parts::MOUNTING_KEYS {
+                    if let Some(v) = p.mounting_data.get(k) {
+                        it.set(&format!("tech:{k}"), v);
+                    }
+                }
+                let loss = p.power_loss().or_else(|| loss_set_at_devices(prj, &p.number));
+                it.set("power_loss", loss.map(|l| l.to_string()).unwrap_or_default());
                 out.push(it);
             }
         }
@@ -239,8 +255,8 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                 let (from, to) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
                 let s = &prj.pages[c.a.page].symbols[c.a.sym];
                 let mut it = Item { label: format!("{from} – {to}"), target: Some((c.a.page, s.id)), ..Default::default() };
-                it.set("potential", c.net.clone());
-                it.set("kind", kind_code(net_kind(prj, &c.net)));
+                it.set("potential", c.potential.clone());
+                it.set("kind", kind_code(net_kind(prj, &c.potential)));
                 it.set("color", c.color.clone());
                 it.set("cross_section", c.cross_section.clone());
                 it.set("cable", c.cable.clone());
@@ -259,8 +275,46 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                 out.push(it);
             }
         }
+        Scope::Enclosure => out.extend(prj.layout.enclosures.iter().filter(|e| !e.is_room()).map(|e| enclosure_item(prj, e))),
     }
     out
+}
+
+/// An enclosure with its part and the field grid of its panels (summed; the
+/// mountings and network systems listed, the connection point zone if any panel has
+/// one, the highest room for additional devices) and the grid connection of the project.
+fn enclosure_item(prj: &Project, e: &crate::model::panel::Enclosure) -> Item {
+    use openecraft_parts::cabinet::{self, PanelData};
+    let mut it = Item { label: e.name.clone(), ..Default::default() };
+    let found = crate::parts::find_part(prj, None, &e.part);
+    let part = found.as_deref();
+    it.set("name", e.name.clone());
+    it.set("part", e.part.clone());
+    it.set("manufacturer", part.map(|p| p.manufacturer.clone()).unwrap_or_default());
+    for (k, v) in [("width", e.width), ("height", e.height), ("depth", e.depth)] {
+        it.set(k, format!("{v}"));
+    }
+    for l in part.map(|p| p.tech_data.lines()).into_iter().flatten() {
+        if let Some((k, v)) = l.split_once(':') {
+            it.set(&format!("tech:{}", k.trim()), v.trim());
+        }
+    }
+    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).and_then(|p| cabinet::panel(&p))).collect();
+    let sum = |f: fn(&PanelData) -> u32| panels.iter().map(f).sum::<u32>().to_string();
+    it.set("panels", panels.len().to_string());
+    it.set("meter_places", sum(|d| d.meter_places));
+    it.set("reserve_places", sum(|d| d.reserve_places));
+    it.set("control_places", sum(|d| d.control_places));
+    it.set("module_spaces", sum(|d| d.module_spaces));
+    let mountings: BTreeSet<&str> = panels.iter().filter(|d| d.meter_places > 0).filter_map(|d| d.mounting).map(|m| m.key()).collect();
+    it.set("mountings", mountings.into_iter().collect::<Vec<_>>().join(", "));
+    it.set("apz", if panels.iter().any(|d| d.apz) { "yes" } else { "no" });
+    it.set("rfz", format!("{}", panels.iter().map(|d| d.rfz).fold(0.0, f32::max)));
+    let networks: BTreeSet<&str> = panels.iter().flat_map(|d| d.networks.iter().map(String::as_str)).collect();
+    it.set("networks", networks.into_iter().collect::<Vec<_>>().join(", "));
+    it.set("grid_country", prj.grid.country.clone());
+    it.set("grid_operator", prj.grid.operator.clone());
+    it
 }
 
 /// Result of one check.
@@ -276,9 +330,14 @@ pub struct CheckResult {
 
 /// Verifies the project against the active rule sets.
 pub fn verify(prj: &Project, conns: &[Connection]) -> Vec<CheckResult> {
+    verify_sets(prj, conns, &active(prj))
+}
+
+/// Verifies the project against `sets`, whether active or not.
+pub fn verify_sets(prj: &Project, conns: &[Connection], sets: &[RuleSet]) -> Vec<CheckResult> {
     let mut cache: BTreeMap<u8, Vec<Item>> = BTreeMap::new();
     let mut out = Vec::new();
-    for set in active(prj) {
+    for set in sets {
         for check in &set.checks {
             let items = cache.entry(check.scope as u8).or_insert_with(|| items(prj, conns, check.scope));
             let applies: Vec<&Item> = items.iter().filter(|it| check.when.iter().all(|c| c.holds(it))).collect();
@@ -317,7 +376,14 @@ fn cross_section_problems(prj: &Project, nl: &Netlist, conns: &[Connection], l: 
 /// Check messages of the rule sets.
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
     let mut out = cross_section_problems(prj, nl, conns, &limits(prj));
-    for r in verify(prj, conns) {
+    out.extend(issues(&verify(prj, conns)));
+    out
+}
+
+/// A message for every item that fails a check.
+pub fn issues(results: &[CheckResult]) -> Vec<Issue> {
+    let mut out = Vec::new();
+    for r in results {
         for it in &r.failed {
             out.push(crate::issue!(r.check.level.severity(), it.target.filter(|t| t.1 != 0), "{}: {} ({})", it.label, r.check.message, r.set));
         }

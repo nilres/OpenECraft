@@ -147,9 +147,12 @@ fn an_index_of_a_newer_layout_is_not_merged() {
 #[test]
 fn an_index_of_a_newer_format_is_not_merged() {
     use crate::model::{FORMAT, NEWEST_FORMAT};
-    let index = |format: u32, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let named = |format: &str, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let index = |format: crate::model::FileFormat, name: &str| named(&format.number().to_string(), name);
     let (base, ours) = (index(FORMAT, "A"), index(FORMAT, "B"));
     let newer = index(NEWEST_FORMAT + 1, "C");
+    // A dated format, by number or as a text, and a text that names no format.
+    let (dated, as_text, unknown) = (named("20990115", "D"), named(r#""2099.01.15""#, "E"), named(r#""soon""#, "F"));
     // The index of a split project and `project.json` of a project folder.
     for file in ["p.oecp", "project.json"] {
         assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), ours.as_bytes()).is_ok(), "{file}");
@@ -157,6 +160,11 @@ fn an_index_of_a_newer_format_is_not_merged() {
             let err = merge_file(file, base.as_bytes(), o.as_bytes(), t.as_bytes()).unwrap_err();
             assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{file}: {err}");
         }
+        for theirs in [&dated, &as_text] {
+            let err = merge_file(file, base.as_bytes(), ours.as_bytes(), theirs.as_bytes()).unwrap_err();
+            assert!(err.contains("format 2099.01.15") && err.contains("release of 2099.01.15"), "{file}: {err}");
+        }
+        assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), unknown.as_bytes()).is_err(), "{file}");
     }
     // The other files do not name the format of the project.
     assert!(merge_file("pages/1.json", b"{}", br#"{"project":{"format":99}}"#, br#"{"project":{"format":99},"a":1}"#).is_ok());
@@ -302,7 +310,8 @@ fn a_new_identifier_in_a_keyed_level_does_not_make_a_later_move_conflict() {
 fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     use crate::strips::{move_before, terminals};
     let mut base = demo_project();
-    // Terminals 2 and 3 of -X1 make a strip -X2 of their own; both strips have a stored order.
+    // Terminals 2 and 3 of -X1 make a strip -X2 of their own; both strips have a stored order,
+    // as an older file has it, which the open turns into keys.
     for t in terminals(&base, "-X1").into_iter().filter(|t| t.label == "2" || t.label == "3") {
         base.pages[t.page].symbols[t.sym].tag = "-X2".into();
     }
@@ -313,12 +322,13 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
     move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
-    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation,
-    // right before the first listed number (`manual_rank`).
+    // They also draw a terminal 0 on -X1: it has no key and takes its place by designation,
+    // right before the first keyed number (`manual_rank`).
     let t = terminals(&theirs, "-X1")[0].clone();
     let mut new = theirs.pages[t.page].symbols[t.sym].clone();
     new.id = theirs.new_id();
     new.label = "0".into();
+    new.sort_key.clear();
     new.pos.x += 300.0;
     theirs.pages[t.page].symbols.push(new);
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
@@ -327,19 +337,19 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     assert_eq!(labels(&merged, "-X2"), ["3", "2"]);
 }
 
-/// The known limit: a move writes the whole order of its strip (or plug), so two sides
-/// that each move a terminal of one strip conflict in the merge driver (ours is kept).
+/// A move changes the key of the moved terminal alone (roadmap 2.21), so two sides that each
+/// move a terminal of one strip merge without a conflict, and both moves are kept.
 #[test]
-fn two_moves_in_one_strip_conflict() {
-    use crate::strips::move_before;
+fn two_moves_in_one_strip_merge_without_conflicts() {
+    use crate::strips::{move_before, set_order, terminals};
     let mut base = demo_project();
-    base.strips.entry("-X1".into()).or_default().order = vec!["1".into(), "2".into(), "3".into(), "PE".into()];
+    set_order(&mut base, "-X1", &["1", "2", "3", "PE"].map(String::from));
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "3", Some("1")).unwrap();
     move_before(&mut theirs, "-X1", "PE", Some("2")).unwrap();
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
-    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("order")), "{conflicts:?}");
-    assert_eq!(merged.strips["-X1"].order, ours.strips["-X1"].order, "ours is kept");
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(terminals(&merged, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>(), ["3", "1", "PE", "2"]);
 }
 
 /// A page of the demo as layout 2 wrote it: on one line, every value at its default spelled out.
@@ -471,10 +481,12 @@ fn revisions_templates_and_baselines_of_layout_2_merge_by_their_values() {
     // A baseline is read as one.
     let mut with = prj.clone();
     with.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(prj.clone().into()), ..Default::default() });
+    // Files before #1178 held them; they are written no more.
     let files = split(&with).unwrap();
-    let (path, content) = files.iter().find(|(path, _)| path.starts_with("data/baselines/")).unwrap();
+    assert!(!files.keys().any(|path| path.starts_with("data/baselines/")));
+    let (path, content) = (&"data/baselines/As built.json".to_string(), &serde_json::to_vec(&with.baselines[0]).unwrap());
     assert!(through_of(path).is_some());
-    assert!(merge_file(path, content, content, content).unwrap().content == *content);
+    assert!(merge_file(path, content, content, content).unwrap().conflicts.is_empty());
 }
 
 #[test]
@@ -1145,18 +1157,15 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
     }
 }
 
+/// Every project is written in [`crate::model::FORMAT`]: a merge of the files keeps it, also where the
+/// standards of the sides are a conflict.
 #[test]
-fn a_merged_index_takes_the_format_its_standards_need() {
-    use crate::model::{FORMAT, STANDARDS_FORMAT};
+fn a_merged_index_keeps_the_format() {
+    use crate::model::FORMAT;
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
-    // Without the points placed for wire numbers, which need a newer format on their own.
-    let mut plain = demo_project();
-    plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
-    plain.format = plain.file_format();
+    let plain = demo_project();
     let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
-    // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
-    // are a conflict that keeps ours, the format must not take their change alone.
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     ours.standards.libraries.entry("nfpa".into()).or_default().plot_frame.push(frame("B"));
     theirs.standards.libraries.clear();
@@ -1164,16 +1173,11 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert_eq!(conflicts, ["project.oecp: project.standards"]);
     let merged = join(&files).unwrap().0;
     assert!(merged.standards.libraries.contains_key("nfpa"));
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
-    // Both sides without standards: the older format stays.
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
     let mut renamed = plain.clone();
     renamed.info.name = "Renamed".into();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
-    // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
-    let numbered = demo_project();
-    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::NEWEST_FORMAT));
 }
 
 #[test]
@@ -1268,6 +1272,73 @@ fn two_branches_that_change_different_view_definitions_merge_cleanly() {
 }
 
 #[test]
+fn two_branches_that_change_different_import_schemes_merge_cleanly() {
+    use crate::model::integration::{ExportProfile, ImportScheme, Missing};
+    let scheme = |name: &str| ImportScheme { name: name.into(), ..ImportScheme::default() };
+    let mut base = demo_project();
+    base.integration.import_schemes = vec![scheme("a"), scheme("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.integration.import_schemes[0].missing = Missing::Mark;
+    theirs.integration.import_schemes[1].system = "erp".into();
+    // A scheme or a profile each side adds is a file of its own.
+    ours.integration.import_schemes.push(scheme("ours"));
+    ours.sync_library_ids(&base);
+    theirs.integration.export_profiles.push(ExportProfile { name: "theirs".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    theirs.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.integration.import_schemes.iter().map(|s| s.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours"]);
+    let of = |name: &str| merged.integration.import_schemes.iter().find(|s| s.name == name).unwrap();
+    assert_eq!((of("a").missing, of("b").system.as_str()), (Missing::Mark, "erp"));
+    assert_eq!(merged.integration.export_profiles.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["theirs"]);
+    // The same scheme changed on both sides is a conflict of its file.
+    theirs.integration.import_schemes[0].missing = Missing::Delete;
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/import_scheme/"), "{conflicts:?}");
+}
+
+fn revision_style(name: &str) -> crate::model::revision_style::RevisionStyle {
+    crate::model::revision_style::RevisionStyle { name: name.into(), ..crate::model::revision_style::RevisionStyle::builtin() }
+}
+
+#[test]
+fn two_branches_that_change_different_revision_styles_merge_cleanly() {
+    use crate::model::revision_style::{Deleted, PageMarker};
+    let mut base = demo_project();
+    base.revision_marking.styles = vec![revision_style("a"), revision_style("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.revision_marking.styles[0].deleted = Deleted::Outline;
+    theirs.revision_marking.styles[1].page_marker = PageMarker::Margin;
+    // A style each side adds is a file of its own; one side chooses a style by its ID.
+    ours.revision_marking.styles.push(revision_style("ours"));
+    ours.sync_library_ids(&base);
+    theirs.revision_marking.styles.push(revision_style("theirs"));
+    theirs.sync_library_ids(&base);
+    let b = theirs.library_id("revision_style", "b");
+    theirs.choose_revision_style(&b).unwrap();
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours", "theirs"]);
+    assert_eq!(merged.revision_marking.styles.iter().find(|s| s.name == "a").unwrap().deleted, Deleted::Outline);
+    assert_eq!(merged.revision_style().name, "b");
+    assert_eq!(merged.revision_style().page_marker, PageMarker::Margin);
+    // The same style changed on both sides is a conflict of its file.
+    theirs.revision_marking.styles[0].deleted = Deleted::StruckThrough;
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/revision_style/"), "{conflicts:?}");
+}
+
+#[test]
 fn a_branch_of_layout_12_that_added_a_report_definition_merges_with_a_branch_of_their_library_files() {
     let old = crate::storage::library::layout_12_files;
     let base = demo_project();
@@ -1282,4 +1353,167 @@ fn a_branch_of_layout_12_that_added_a_report_definition_merges_with_a_branch_of_
         let names: Vec<String> = join_folder(&out).forms.report_defs.into_iter().map(|d| d.name).collect();
         assert_eq!(names, ["ours", "theirs"]);
     }
+}
+
+/// A branch from before format 2026.12.21 writes the ids of properties as numbers; merged with
+/// one that writes them `"client.counter"`, a definition and its rows are the same record on both.
+#[test]
+fn property_ids_merge_across_the_formats_that_write_them() {
+    let old = |name: &str, extra: &str| format!(r#"{{ "properties": [ {{ "id": 196608, "key": "user.a", "name": "{name}" }}{extra} ] }}"#);
+    let base = old("A", "");
+    let ours = r#"{ "properties": [ { "id": "2.65536", "key": "user.a", "name": "A new" } ] }"#;
+    let theirs = old("A", r#", { "id": 196609, "key": "user.b", "name": "B", "format": { "text": "{user.a}", "bindings": [ { "start": 1, "end": 7, "id": 196608 } ] } }"#);
+    let (text, conflicts) = merged("data/property_db.json", &base, ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let lib: crate::properties::Library = serde_json::from_str(&text).unwrap();
+    let ids: Vec<String> = lib.properties.iter().map(|d| format!("{} {} {}", d.id, d.key, d.name)).collect();
+    assert_eq!(ids, ["2.65536 user.a A new", "2.65537 user.b B"]);
+    assert_eq!(lib.properties[1].format.bindings[0].id.to_string(), "2.65536");
+    assert!(!text.contains("196608"), "{text}");
+    // Rows by object, property and index, whichever form a side wrote.
+    let rows = |prop: &str, value: &str| format!(r#"{{ "format": 20261221, "property_rows": [ {{ "object": 5, "prop": {prop}, "value": {{ "text": "{value}" }} }} ] }}"#);
+    let (_, conflicts) = merged("data/rows.json", &rows("196608", "x"), &rows(r#""2.65536""#, "x"), &rows("196608", "y"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+}
+
+#[test]
+fn values_of_one_object_merge_by_property() {
+    use crate::model::prop_value::PropValue;
+    use crate::model::properties::PropId;
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("base".into())));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.property_rows.set(a, PropId(5), 0, Some(PropValue::Bool(true)));
+    theirs.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("theirs".into())));
+    theirs.property_rows.set(b, PropId(12), 0, Some(PropValue::Text("b".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(merged.property_rows.get(a, PropId(5), 0), Some(&PropValue::Bool(true)));
+    assert_eq!(merged.property_rows.get(b, PropId(12), 0), Some(&PropValue::Text("b".into())));
+    // The same value changed on both sides is a conflict that keeps ours.
+    ours.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("ours".into())));
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(merged.property_rows.get(a, PropId(12), 0), Some(&PropValue::Text("ours".into())));
+}
+
+#[test]
+fn values_given_to_one_object_on_both_sides_merge_by_property() {
+    // The object had no values in the base: both sides add its record.
+    let ours = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": true}}}}"#;
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.12": {"text": "x"}}}}"#;
+    for base in ["", "{}"] {
+        let (out, conflicts) = merged("data/property_rows/0.0-255.json", base, ours, theirs);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert!(out.contains("\"0.5\"") && out.contains("\"0.12\""), "{out}");
+    }
+    // The same value given on both sides is a conflict.
+    let theirs = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": false}}}}"#;
+    assert_eq!(merged("data/property_rows/0.0-255.json", "", ours, theirs).1.len(), 1);
+}
+
+/// Two branches that record different keys of one system merge without a conflict in the file of
+/// the system (layout 8); the same key given to two objects is a conflict that keeps ours.
+#[test]
+fn foreign_keys_of_one_system_merge_key_by_key() {
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.foreign_keys.put("eplan", "P0", Some(a));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.foreign_keys.put("eplan", "P1", Some(a));
+    theirs.foreign_keys.put("eplan", "P2", Some(b));
+    theirs.foreign_keys.put("erp", "4711", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((out.foreign_keys.object("eplan", "P0"), out.foreign_keys.object("eplan", "P1"), out.foreign_keys.object("eplan", "P2")), (Some(a), Some(a), Some(b)));
+    assert_eq!(out.foreign_keys.foreign("erp", b), Some("4711"));
+    theirs.foreign_keys.put("eplan", "P1", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(out.foreign_keys.object("eplan", "P1"), Some(a));
+}
+
+#[test]
+fn constraints_of_both_sides_are_kept() {
+    use crate::model::panel::{Constraint, ConstraintRef};
+    let mut base = demo_project();
+    let items: Vec<u64> = base.layout.enclosures[0].items.iter().take(2).map(|i| i.id).collect();
+    let add = |prj: &mut Project, client: u16, value: f32| {
+        let refs = items.iter().map(|item| ConstraintRef { item: *item, point: "origin".into() }).collect();
+        prj.layout.enclosures[0].constraints.push(Constraint { id: crate::objectid::make(client, 9000), refs, value, ..Default::default() });
+    };
+    add(&mut base, 0, 1.0);
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    add(&mut ours, 1, 2.0);
+    add(&mut theirs, 2, 3.0);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let mut values: Vec<f32> = merged.layout.enclosures[0].constraints.iter().map(|c| c.value).collect();
+    values.sort_by(f32::total_cmp);
+    assert_eq!(values, [1.0, 2.0, 3.0]);
+}
+
+/// A symbol of the device `tag` on page `page` of `prj`; its id.
+fn place(prj: &mut Project, page: usize, tag: &str) -> u64 {
+    let id = prj.new_id();
+    let symbol = crate::model::SymbolInst { id, tag: tag.into(), device: Default::default(), ..prj.pages[1].symbols[0].clone() };
+    prj.pages[page].symbols.push(symbol);
+    prj.sync_device_ids();
+    id
+}
+
+fn tag_of(prj: &Project, symbol: u64) -> &str {
+    &prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == symbol).unwrap().tag
+}
+
+#[test]
+fn a_tag_given_on_two_branches_is_one_device_and_every_symbol_shows_it() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    theirs.id_floor.0 = ours.peek_id().1 + 1000;
+    let (a, b) = (place(&mut ours, 0, "-K990"), place(&mut theirs, 1, "-K990"));
+    assert_ne!(ours.names["-K990"], theirs.names["-K990"]);
+    let (files, conflicts) = merge_files(&split(&base).unwrap(), &split(&ours).unwrap(), &split(&theirs).unwrap());
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join(&files).unwrap().0;
+    assert_eq!((tag_of(&merged, a), tag_of(&merged, b)), ("-K990", "-K990"));
+    assert_eq!(merged.names["-K990"], ours.names["-K990"].min(theirs.names["-K990"]));
+    // The page that names the other id is written again before its row goes.
+    assert!(crate::storage::pages_stale(Some(&files[INDEX]), files.get("data/structures.json").map(Vec::as_slice), &merged));
+}
+
+#[test]
+fn a_device_removed_on_one_branch_and_placed_again_on_the_other_keeps_its_tag() {
+    let mut base = demo_project();
+    let first = place(&mut base, 0, "-K990");
+    for swapped in [false, true] {
+        let (mut removes, mut places) = (base.clone(), base.clone());
+        removes.pages[0].symbols.retain(|s| s.id != first);
+        removes.sync_device_ids();
+        assert!(!removes.names.contains_key("-K990"));
+        let added = place(&mut places, 1, "-K990");
+        let (merged, conflicts) = if swapped { merge_projects(&base, &places, &removes) } else { merge_projects(&base, &removes, &places) };
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert_eq!((tag_of(&merged, added), merged.names.get("-K990")), ("-K990", base.names.get("-K990")));
+    }
+}
+
+#[test]
+fn texts_that_are_not_translated_survive_the_folder_and_two_branches_that_add_some_merge() {
+    let mut base = demo_project();
+    base.languages.targets = vec!["de".into()];
+    base.languages.add_keep("Siemens");
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.languages.add_keep("OEC-%0");
+    ours.languages.remove_keep("Siemens");
+    theirs.languages.add_keep("Phoenix");
+    assert_eq!(join_folder(&folder_files(&ours)).languages, ours.languages);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(join_folder(&out).languages.keep.keys().collect::<Vec<_>>(), ["OEC-%0", "Phoenix"]);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(merged.languages.keep.keys().collect::<Vec<_>>(), ["OEC-%0", "Phoenix"]);
 }

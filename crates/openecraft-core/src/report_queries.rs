@@ -58,6 +58,14 @@ pub enum Area {
     /// What a page is printed with besides its content, not part of [`Area::Rest`]: the layers
     /// (`Project::layers`, `Project::default_layers`) and the revisions (`Project::revisions`).
     Printing,
+    /// `Analysis::routing`: the wires, cables and tubes routed in 3D and their bundles.
+    Routing,
+    /// `Analysis::field`: the field cables planned through the route network.
+    Field,
+    /// `Analysis::wiring`: the virtual wiring of the panel layout.
+    Wiring,
+    /// `Analysis::open_wires`: the connections the virtual wiring could not route.
+    OpenWires,
 }
 
 /// The pages, the sections and the page types, one input.
@@ -68,13 +76,13 @@ fn rest(prj: &Project) -> Project {
     let mut r = prj.without_pages();
     r.sections.clear();
     r.page_types.clear();
+    r.scripts.clear();
     r.info = Default::default();
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
-    r.baselines.clear();
     r.workflow = Default::default();
     r.template = Default::default();
     r.page_templates.clear();
@@ -84,6 +92,7 @@ fn rest(prj: &Project) -> Project {
     r.subprojects = Default::default();
     r.import_sources.clear();
     r.check_settings = Default::default();
+    r.revision_marking = Default::default();
     r.next_id = 0;
     r
 }
@@ -166,8 +175,8 @@ impl<'a> Reader<'a> {
     /// one that reads the title blocks, the report forms or the parameters of the template declares
     /// [`Area::Forms`] or [`Area::Template`], one that reads the project information [`Area::Info`], one that
     /// prints the pages with their layers and revisions [`Area::Printing`]. The areas of
-    /// the analysis are read by [`Reader::netlist`], [`Reader::open`], [`Reader::connections`], [`Reader::index`]
-    /// and [`Reader::ends`].
+    /// the analysis are read by [`Reader::netlist`], [`Reader::open`], [`Reader::connections`], [`Reader::index`],
+    /// [`Reader::ends`], [`Reader::routing`], [`Reader::field`], [`Reader::wiring`] and [`Reader::open_wires`].
     pub fn view(&self, areas: &[Area]) -> Project {
         areas.iter().for_each(|a| self.read(*a));
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
@@ -180,7 +189,7 @@ impl<'a> Reader<'a> {
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
                 Area::Printing => (view.layers, view.default_layers, view.revisions) = (self.prj.layers.clone(), self.prj.default_layers.clone(), self.prj.revisions.clone()),
-                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends => {}
+                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring | Area::OpenWires => {}
             }
         }
         view
@@ -214,6 +223,30 @@ impl<'a> Reader<'a> {
     pub fn ends(&self) -> &'a Ends {
         self.read(Area::Ends);
         &self.an.ends
+    }
+
+    /// The 3D routing of the analysis.
+    pub fn routing(&self) -> &'a crate::routing3d::Routing {
+        self.read(Area::Routing);
+        &self.an.routing
+    }
+
+    /// The field plan of the analysis.
+    pub fn field(&self) -> &'a crate::field::Plan {
+        self.read(Area::Field);
+        &self.an.field
+    }
+
+    /// The virtual wiring of the panel layout.
+    pub fn wiring(&self) -> &'a [crate::panel::RoutedWire] {
+        self.read(Area::Wiring);
+        &self.an.wiring
+    }
+
+    /// The connections the virtual wiring could not route.
+    pub fn open_wires(&self) -> &'a [crate::panel::OpenWire] {
+        self.read(Area::OpenWires);
+        &self.an.open_wires
     }
 
     /// The part of the project a check made with [`crate::ext::Check::declared`] reads.
@@ -315,6 +348,10 @@ struct Copies {
     template: Option<Arc<TemplateDefinition>>,
     info: Option<Arc<ProjectInfo>>,
     printing: Option<Arc<Printing>>,
+    routing: Option<Arc<crate::routing3d::Routing>>,
+    field: Option<Arc<crate::field::Plan>>,
+    wiring: Option<Arc<Vec<crate::panel::RoutedWire>>>,
+    open_wires: Option<Arc<Vec<crate::panel::OpenWire>>>,
 }
 
 /// What [`Area::Printing`] holds: the layers, the default layers and the revisions.
@@ -380,6 +417,10 @@ impl Areas {
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
                 Area::Info => keep(&mut c.info, |i| *i == prj.info, || prj.info.clone()),
                 Area::Printing => keep(&mut c.printing, |(l, d, r)| *l == prj.layers && *d == prj.default_layers && *r == prj.revisions, || (prj.layers.clone(), prj.default_layers.clone(), prj.revisions.clone())),
+                Area::Routing => keep(&mut c.routing, |v| *v == an.routing, || an.routing.clone()),
+                Area::Field => keep(&mut c.field, |v| *v == an.field, || an.field.clone()),
+                Area::Wiring => keep(&mut c.wiring, |v| *v == an.wiring, || an.wiring.clone()),
+                Area::OpenWires => keep(&mut c.open_wires, |v| *v == an.open_wires, || an.open_wires.clone()),
             };
             if new {
                 *self.numbers.entry(*area).or_default() += 1;

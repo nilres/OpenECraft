@@ -139,8 +139,7 @@ impl App {
                 }
                 let room = ui.available_width();
                 if room > 420.0 && !self.closed {
-                    let dirty = if self.session.dirty() { " *" } else { "" };
-                    ui.add(egui::Label::new(RichText::new(format!("{}{}", self.session.prj.info.name, dirty)).weak()).truncate());
+                    ui.add(egui::Label::new(RichText::new(self.project_label(self.current)).weak()).truncate());
                     ui.separator();
                 }
                 let hint = tr_fmt!("Find a command ({})", self.editor.shortcuts.cmd_text(Cmd::CommandSearch));
@@ -409,6 +408,7 @@ impl App {
                 ui.weak(keys.clone());
             }
         });
+        let resp = self.refusal_tip(resp, cmd);
         if def.kind == Kind::Menu {
             if self.cmd_enabled(cmd) {
                 let popup = egui::Popup::menu(&resp);
@@ -429,6 +429,7 @@ impl App {
         let enabled = self.cmd_enabled(cmd);
         let on = self.cmd_checked(cmd).unwrap_or(false);
         let r = ui.add_enabled_ui(enabled, |ui| icons::toggle_button(ui, def.icon, &label, on)).inner;
+        let r = self.refusal_tip(r, cmd);
         if r.clicked() {
             let ctx = ui.ctx().clone();
             self.run(&ctx, cmd);
@@ -437,9 +438,12 @@ impl App {
 
     // ------------------------------------------------------------------ plugins
 
-    /// The plugins with commands: name and commands (built-in areas first).
+    /// The plugins with commands: name and commands (built-in areas first). The stored scripts of the project stand with
+    /// the commands that keep them.
     pub(super) fn plugin_groups(&self) -> Vec<(String, Vec<openecraft_api::Command>)> {
-        self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), l.registry.commands.clone())).collect()
+        let scripts = |id: &str| (id == openecraft_api::builtin::scripts::ID).then(|| self.plugins.script_commands(&self.session.prj)).into_iter().flatten();
+        let commands = |l: &openecraft_api::Loaded| l.registry.commands.iter().cloned().chain(scripts(&l.info.id)).collect();
+        self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), commands(l))).collect()
     }
 
     /// The ribbon buttons of the enabled plugins by group, in the order they were added: the title of each button and
@@ -475,14 +479,14 @@ impl App {
         let enabled = cmds.iter().any(|(_, c)| self.plugin_command_enabled(c));
         let r = self.large_widget(ui, Icon::Plugin, title, false, enabled, true);
         if !enabled {
-            r.on_hover_text(tr("Open or create a project first"));
+            r.on_hover_text(cmds.first().map(|(_, c)| self.plugin_command_refusal(c)).unwrap_or_default());
             return None;
         }
         let mut start = None;
         egui::Popup::menu(&r).show(|ui| {
             for (label, c) in cmds {
                 let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, label)).inner;
-                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(self.plugin_command_refusal(c)).clicked() {
                     start = Some(c.clone());
                     ui.close();
                 }
@@ -530,7 +534,7 @@ impl App {
                             ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
                             for (label, c) in chunk {
                                 let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, label)).inner;
-                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(self.plugin_command_refusal(c)).clicked() {
                                     start = Some(c.clone());
                                 }
                             }

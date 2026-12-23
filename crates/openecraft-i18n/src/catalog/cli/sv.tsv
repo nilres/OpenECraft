@@ -11,15 +11,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault-serverns adress, t.ex. https://vault.example.com
 Adds the definitions and schemes of a property library file to the project	Lägger till definitionerna och schemana från en egenskapsbiblioteksfil i projektet
 Adds the workspaces of another workspace file to a workspace file (created if missing)	Lägger till arbetsytorna i en annan fil med arbetsytor i en fil med arbetsytor (skapas om den saknas)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat skrivs över i det aktuella; originalet behålls bredvid
-Agree to write over a project of an older file format at path; the original is kept beside it	Godkänn att ett projekt i ett äldre filformat på path skrivs över; originalet behålls bredvid
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Godkänn att ett projekt i ett äldre filformat skrivs över i det aktuella; originalet behålls bredvid; äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Godkänn att ett projekt i ett äldre filformat på path skrivs över; originalet behålls bredvid; äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet
 All project files of a folder	Alla projektfiler i en mapp
 Also list the code of every object class	Lista även koden för varje objektklass
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnera även fasetterna: värden för grupper, tillverkare, kataloger, livscykel och tekniska data med deras antal
 Also save the project in this local file	Spara även projektet i den här lokala filen
 Also take over values changed on both sides since the last export	Överför även värden som ändrats på båda sidor sedan den senaste exporten
 Also verify each project (slower)	Verifiera även varje projekt (långsammare)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	Tillämpar en CSV som exporterats med table_get (och ändrats i ett kalkylprogram): de ändrade cellerna anges
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Tillämpar en CSV- eller Excel-fil (.xlsx) som exporterats med table_get (och ändrats i ett kalkylprogram): de ändrade cellerna anges
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Tillämpar en strukturmall: sidornas aspekter, dess beteckningar och koderna för dess sidaspekter (dokumentslag)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Godkänner en användare som har registrerat sig på artikelservern så att den kan logga in (endast administratörer)
 Archive file (.oecz)	Arkivfil (.oecz)
@@ -39,7 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ändrar numret för en artikel på artikelservern
 Check scheme file (JSON)	Kontrollschemafil (JSON)
 Check-in comment	Incheckningskommentar
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontrollerar filerna i en projektmapp eller ett delat projekt och nämner varje problem med fil och rad: filer som inte är giltig JSON eller innehåller båda sidorna av en sammanslagningskonflikt i git, ID:n som är felaktiga eller används två gånger, nycklar som står mer än en gång, referenser till objekt som filerna inte har, ID:n för ett klientnummer utan dess fil i data/clients/ och poster i en annan fil än den som deras nyckel eller ID anger. Misslyckas om det finns några, med problemen som JSON på sista raden
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	Kontrollerar filerna i en projektmapp eller ett delat projekt och nämner varje problem med fil och rad: filer som inte är giltig JSON eller innehåller båda sidorna av en sammanslagningskonflikt i git, ID:n som är felaktiga eller används två gånger, nycklar som står mer än en gång, referenser till objekt som filerna inte har, ID:n för ett klientnummer utan dess fil i data/clients/ och poster i en annan fil än den som deras nyckel eller ID anger. Misslyckas om det finns några, med problemen som JSON på sista raden Nämner även värden som schemat för deras filtyp inte tillåter (skill/schemas/).
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Klientnummer {} togs av två arbetskopior, på datorerna {} och {}: avbryt sammanslagningen, kör resolve_client_clash i en kopia av en av de två grenarna och checka in, slå sedan samman igen (en sammanslagning, inte en rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står bara framför en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolumnmappning {fältkod: kolumnnamn} (läggs till profilens)
@@ -48,16 +48,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	Anslutningsexport i stället: erp, pdm, plm, ecad, mcad, procurement, wiring_machine eller exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Ansluter till Autodesk Vault (Vault Data API, Vault Professional 2025.2 eller senare): loggar in med ett Vault-konto eller använder en åtkomsttoken och visar anslutningen
 Convert the archive with convert_project first	Konvertera arkivet med convert_project först
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konverterar ett projekt till det aktuella filformatet eller till en annan lagringsform: projektfil, delat projekt (en mapp för versionshantering) eller arkiv
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Konverterar ett projekt till det aktuella filformatet eller till en annan lagringsform: projektfil, delat projekt (en mapp för versionshantering) eller arkiv; äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet
 Copies a workspace of a workspace file under a new name	Kopierar en arbetsyta i en fil med arbetsytor under ett nytt namn
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopierar sidor från en annan projektfil till det här projektet med nya id:n, ritade enligt det här projektets standard: symboler, artiklar, plotramar, titelblock, rapportscheman och lager med samma namn förblir det här projektets; bara de som saknas kopieras. Sidor för skåplayout och byggnader som valts efter struktur hoppas över
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopierar projekt till en mapp, hela projektet eller en del av det (scope); utan files kopieras det öppna projektet
 Creates a new project (optionally the demo project) and saves it if a path is given	Skapar ett nytt projekt (valfritt demoprojektet) och sparar det om en sökväg anges
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Skapar eller ändrar en katalog på artikelservern (ID, namn, tillverkare, version, beskrivning)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Skapar eller ändrar ett rapportblock (rapportsidor som genereras tillsammans, t.ex. ett plintschema per plintrad)
 Creates or changes a user of the parts server (administrators only)	Skapar eller ändrar en användare på artikelservern (endast administratörer)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Skapar eller ersätter en artikel på artikelservern (samma JSON som parts_get; saknade fält är tomma)
-Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 DWG file	DWG-fil
 DXF file	DXF-fil
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnamn)
@@ -104,12 +102,9 @@ Folder id (default root)	Mapp-ID (standard root)
 Folder the copies go into	Mapp som kopiorna hamnar i
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funktion (=) för de genererade sidorna
 Further parameters of the export as name=value, separated by commas	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererar en schemasida för varje planerad apparat som har ett sidmakro och ännu inte finns i kretsschemat
-Generates the pages of the report blocks again (replacing the pages they generated before)	Genererar sidorna för rapportblocken på nytt (ersätter de sidor de genererade tidigare)
 Git revision of the other side (default: the upstream branch of the current one)	Git-revision för den andra sidan (standard: uppströmsgrenen för den aktuella)
 Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Ange projektet (path) eller dess fi
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Ger en artikel i projektet tillverkarens ljusfördelning från en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberäkningen använder den för varje armatur med denna artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Ger tomten väderåret i en väderfil (EPW) för rummens dagsljus över ett år (calculate_daylight_year); ger tomtens dagsljus som set_weather gör
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Lämnar en arbetsyta i en fil med arbetsytor till redigeraren på den här datorn, som öppnar den vid nästa start och behåller den som sparad arbetsyta
 History entries kept per part (default: the setting of the server)	Historikposter som behålls per artikel (standard: serverns inställning)
 Id of a file (file_id of vault_browse) that gets a new version	ID för en fil (file_id från vault_browse) som får en ny version
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importerar de kommentarer som en granskare gjort i en PDF-export av projektet (anteckningar, textrutor, markeringar, former, svar) till granskningslagret; kommentarer som importerats tidigare hoppas över
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Infogar ett makro från en makrobiblioteksfil: ett fönstermakro på en sida som makroruta, ett sidmakro som en ny sida efter den
 Inserts an edited subproject: its pages replace the pages taken out	Infogar ett redigerat delprojekt: dess sidor ersätter de utlyfta sidorna
-Invalid form: {}	Ogiltigt formulär: {}
 Keep the file checked out after the check-in	Behåll filen utcheckad efter incheckningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Typ av server: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: endast sökning och läsning, token är EPLAN-kontots personliga åtkomsttoken)
 LDT or IES file	LDT- eller IES-fil
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Inlästa plugins (inbyggda och från plugin-mapparna i --plugins / OPENECRAFT_PLUGINS) med deras kommandon, kontroller, rapporter och exporter; aktiverar eller inaktiverar en för den här sessionen
 Local file to put into the vault	Lokal fil som ska läggas i valvet
 Local groups of the user, separated by commas	Användarens lokala grupper, åtskilda med kommatecken
-Location (+) of the generated pages	Placering (+) för de genererade sidorna
 Macro library file (JSON, exported by the editor)	Makrobiblioteksfil (JSON, exporterad av redigeraren)
 Macro library file (JSON; created if missing)	Makrobiblioteksfil (JSON; skapas om den saknas)
 Macro {} is a page macro	Makro {} är ett sidmakro
@@ -171,19 +163,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	Importörens namn (standard: väljs efter filändelsen)
 Name of the knowledge vault (default Vault)	Namn på kunskapsvalvet (standard Vault)
 Name of the pane	Panelens namn
+Name of the project on the project server	Projektets namn på projektservern
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Namn på schemat som väljs; none = symbolernas bokstäver, okontrollerat
 Name of the template (default: its template name, otherwise the project name)	Mallens namn (standard: dess mallnamn, annars projektnamnet)
 Name of the workspace	Arbetsytans namn
 Names of the workspaces, separated by commas (default: all)	Arbetsytornas namn, åtskilda med kommatecken (standard: alla)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nya konton väntar på godkännande av en administratör (true) eller loggar in direkt (false)
 New file name (save as)	Nytt filnamn (spara som)
-New pages for every value of the group column (default true)	Nya sidor för varje värde i grupperingskolumnen (standard true)
-New part number	Nytt artikelnummer
-New report block {} needs a kind	Nytt rapportblock {} kräver en kind
 No grant of {} found	Ingen tilldelning för {} hittades
 No importer named {} (importers: {})	Ingen importör med namnet {} (importörer: {})
 No importer reads {} (importers: {})	Ingen importör läser {} (importörer: {})
 No profile named {}	Ingen profil med namnet {}
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	Ingen projektserver vald: ange den med --project-server eller OPENECRAFT_PROJECT_SERVER
 No role {} defined	Ingen roll {} har definierats
 No simulation is running: simulation_step starts one	Ingen simulering pågår: simulation_step startar en
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen mallmapp: ange --templates <mapp> eller sätt OPENECRAFT_TEMPLATES
@@ -197,7 +188,6 @@ Number of hits to skip	Antal träffar att hoppa över
 Only show the changes, write nothing	Visa bara ändringarna, skriv ingenting
 Only the pages of this report block; default all report pages	Endast sidorna i det här rapportblocket; standard alla rapportsidor
 Only the projects that match these search terms	Endast de projekt som matchar de här söktermerna
-Only this block	Endast det här blocket
 Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Only those whose file changed since it was read (default: false)	Bara de vars fil har ändrats sedan den lästes (standard: false)
@@ -206,6 +196,7 @@ Open it with upgrade and save it, or convert it with convert_project	Öppna det 
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	Öppnar en projektfil eller ett arkiv (ett i ett äldre filformat sparas bara med upgrade)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Öppnar en projektfil eller ett arkiv från valvet; vault_upload utan mål checkar in en ny version av den
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	Öppnar ett projekt på projektservern (--project-server, OPENECRAFT_PROJECT_SERVER) med de rättigheter servern ger; ändringar skickas inte tillbaka, save_project med en sökväg skriver en kopia
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Öppnar projektfilen från ett annat program, t.ex. Elektroplanung (.epr), som ett nytt projekt; det har ingen fil förrän save_project får en sökväg
 Order: Number, Manufacturer, Description, Price or Modified	Ordning: Number, Manufacturer, Description, Price eller Modified
 Output file	Utdatafil
@@ -263,9 +254,6 @@ Replace the project parts by their newer server versions	Ersätt projektartiklar
 Replacement text	Ersättningstext
 Replaces the content of the macro boxes whose macro changed in a macro library file	Ersätter innehållet i de makrorutor vars makro har ändrats i en makrobiblioteksfil
 Replaces the pages generated before by the page macros of the rules whose condition holds	Ersätter de tidigare genererade sidorna med sidmakrona från de regler vars villkor är uppfyllt
-Report scheme; empty: the form of the report	Rapportschema; tomt: rapportens formulär
-Report the scheme belongs to	Rapport som schemat hör till
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, t.ex. terminal_diagram, terminal_lineup, cable_connections (krävs för ett nytt block)
 Return all part data instead of a summary	Returnera alla artikeldata i stället för en sammanfattning
 Revision of the change; returns the part as it was	Ändringens revision; returnerar artikeln som den var då
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Behörigheter åtskilda med kommatecken: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -317,16 +305,19 @@ Text to search for	Text att söka efter
 The catalog needs a name	Katalogen behöver ett namn
 The open project has unsaved changes: save it first or pass discard	Det öppna projektet har osparade ändringar: spara det först eller ange discard
 The part number must not be empty	Artikelnumret får inte vara tomt
+The parts are meant for the shared parts of OpenECraft: each needs its licence	Delarna är avsedda för de gemensamma delarna i OpenECraft: varje del behöver sin licens
 The parts server has no form library yet	Artikelservern har inget formulärbibliotek än
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
+The project server has no project {} for this user	Projektservern har inget projekt {} för den här användaren
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Förrådet är grunt, så de pushade objekten kan inte avgöras: hämta först dess historik (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen som en panel i ett plugin visar för det öppna projektet (panelerna: plugins)
 The value; empty removes the value of the level	Värdet; tomt tar bort nivåns värde
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 This computer keeps no record of its working copies	Den här datorn för inget register över sina arbetskopior
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Det här projektet är från tiden innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs ut cirka 11 % större. upgrade_text_heights --mode scale behåller deras utskrivna höjd, scale_round avrundar den till 0,1 mm, keep lämnar talen
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Kortar historiken för alla artiklar på artikelservern, tar bort filer som inte längre används och komprimerar databasen (endast administratörer)
 Unknown command: {}. Run openecraft-cli help for a list.	Okänt kommando: {}. Kör openecraft-cli help för att få en lista.
 Unknown example {}: see list_examples	Okänt exempel {}: se list_examples
@@ -334,10 +325,11 @@ Unknown format {}: give oec, oecp or oecz	Okänt format {}: ange oec, oecp eller
 Unknown letter code scheme: {}	Okänt schema för bokstavskoder: {}
 Unknown pane: {}	Okänd panel: {}
 Unknown plugin: {}	Okänt plugin: {}
+Unknown role: {}	Okänd roll: {}
 Unknown structure template: {}	Okänd strukturmall: {}
 Unknown template {}: give a built-in one ({}) or a project file	Okänd mall {}: ange en inbyggd ({}) eller en projektfil
 Unknown {}: {} (possible: {})	Okänt värde för {}: {} (möjliga: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	Uppgradera ett projekt i ett äldre filformat till det aktuella; originalet behålls som <file>.format<N>.bak
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	Uppgradera ett projekt i ett äldre filformat till det aktuella; originalet behålls som <file>.format<N>.bak; äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	Användning: openecraft-cli [--project <fil>] [--server <url>] [--token <token>] [--lang <kod>] [--plugins <mapp>] <kommando> [--<parameter> <värde>]…\n\nopenecraft-cli mcp        kör en Model Context Protocol-server på stdin / stdout\nopenecraft-cli <kommando> --help   visar parametrarna för ett kommando\n\nKommandon:\n
 User name to sign in with	Användarnamn för inloggning
 User or group name (wildcards; directory groups as directory:group)	Användar- eller gruppnamn (jokertecken; grupper i en katalogtjänst som katalogtjänst:grupp)
@@ -376,6 +368,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user eller group
 user, workstation or company	user, workstation eller company
 wire {} on page {}	ledning {} på sida {}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} är ett delat projekt: kommandoraden skickar inga ändringar till projektservern, inget ändrades. Ändra det i redigeraren
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} har det äldre filformatet {} och skrivs inte: konvertera det först till format {} med convert_project (originalet behålls bredvid)
@@ -385,7 +378,6 @@ wire {} on page {}	ledning {} på sida {}
 {} is no project folder or split project	{} är ingen projektmapp och inget delat projekt
 {} is not a device of the circuit	{} är ingen apparat i kretsen
 {} of {} projects failed	{} av {} projekt misslyckades
-{} on page {}	{} på sida {}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} skrevs av en äldre version: öppna det med editorn eller kommandoraden, spara det en gång och kontrollera sedan dess filer
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} skrevs av en äldre version: öppna det med editorn eller kommandoraden och spara det en gång, kör sedan fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}

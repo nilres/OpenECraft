@@ -22,7 +22,20 @@ variant when inserting. **Macro boxes**: placed window macros remember their mac
 variant, placeholder values and items (dashed frame on screen, *View › Macro boxes*);
 *Macros › Macro boxes › Update changed macros* replaces the content of boxes whose
 macro changed in the library, a box edited on the page is saved back into the
-library (command `list_macro_boxes`, tool `update_macro_boxes`).
+library (command `list_macro_boxes`, tool `update_macro_boxes`). The button beside a
+changed box updates every placement of that macro alone; the command `update_macro`
+(macro or library JSON, `name`) and `update_macro_boxes` with `name` do the same as one
+undo step and answer with the pages touched (`pages`). Each placement keeps its device
+tags and placeholder values.
+
+**3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
+Saving a 3D macro again under its name (*Save as 3D macro…*)
+or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every
+assembly of it the macro's new items in the same undo step: each stays where it is on
+its face (also when moved by hand), and its items keep their ids and placed devices.
+The command `update_panel_macro` (`macro`) does the same and lists the enclosures;
+`save_panel_macro` with `update` and `sync_library` with `update_placements` too, and
+without them they give the placements to update (`placements`, `panel_macros`).
 
 **Command line and MCP**: `save_macro` saves items of a page (`ids`) or the whole page
 as a macro or a further `variant` of one in a macro library file, with the project data
@@ -52,7 +65,9 @@ rows; filter, edit cells in place, fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
 spreadsheet (rows by key, only changed cells are applied); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
-The round trip also works with **Excel** files (`.xlsx`: export, change, import);
+The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
+without the editor: `table_get --table devices --path devices.xlsx` writes a table,
+`table_import` applies the changed file (CSV or Excel, told apart by its content);
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

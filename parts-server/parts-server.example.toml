@@ -10,6 +10,24 @@ bind = "0.0.0.0:8090"
 # Database file; created with the example and the bundled catalogs if missing.
 data = "parts-db.sqlite"
 
+# Folder of the parts and catalogs (or OPENECRAFT_PARTS): one parts folder per catalog
+# with one JSON file per part, as the editor and the bundled catalogs keep them; the
+# database keeps users, history, files and the rest. The parts of an existing database are
+# copied there once at startup. Default: <data>.parts.
+# parts = "parts-db.parts"
+
+# Seconds between two looks at that folder for changes other programs made: a part file
+# edited, added or removed (an editor, a git pull), a file dropped beside a part or replaced
+# (or OPENECRAFT_PARTS_CHECK_INTERVAL, --parts-check-interval). Only the times and sizes of the
+# files are listed; a changed file is read once it stayed the same for two seconds. 0 looks
+# only at startup. Raise it for a folder on a slow network share.
+# parts_check_interval = 60
+
+# true on a server that holds the shared parts of OpenECraft (or OPENECRAFT_SHARED_PARTS,
+# --shared-parts true|false): a part suggested on the web page or imported with a catalog
+# archive must state its licence. A server of your own needs no licences.
+# shared_parts = false
+
 # Storage backend: "sqlite" or "json". Default: from the extension of the data file.
 # storage = "sqlite"
 
@@ -44,11 +62,19 @@ data = "parts-db.sqlite"
 # search reads all parts (seconds to minutes for large catalogs).
 # search_index = false
 
-# Reverse proxies whose CF-Connecting-IP or X-Forwarded-For header names the client, so
-# that failed sign-ins are counted per client (or --trusted-proxy). For cloudflared on
+# Reverse proxies whose client_ip_header names the client, so that failed sign-ins are
+# counted per client (or --trusted-proxy). For nginx, Caddy or cloudflared on
 # this machine: ["127.0.0.1"]. Sign-in through Cloudflare Access itself is set up in the
 # access settings (cloudflare_access, see docs/access-control.md).
 # trusted_proxies = ["127.0.0.1"]
+
+# The header a trusted proxy names the client in (or --client-ip-header); its last address
+# counts, other headers are ignored. The default suits nginx, Caddy and cloudflared
+# directly in front of the server. "CF-Connecting-IP" is for another proxy between
+# cloudflared and the server, and only if every request comes through Cloudflare: other
+# proxies pass this header on as the client sent it, so a client could choose its address
+# and guess passwords without being slowed down.
+# client_ip_header = "X-Forwarded-For"
 
 # Path the server is also reached under behind a reverse proxy that sends the whole
 # address on (or --base-path, OPENECRAFT_BASE_PATH), e.g. a Cloudflare Tunnel with
@@ -65,6 +91,28 @@ data = "parts-db.sqlite"
 # parts_compact).
 # history_keep = 20
 # history_max_age_days = 365
+
+# EDZ files uploaded on the web page (Administration > Import parts) are written to the
+# folder <data>.uploads while they arrive and imported one after the other by the command
+# line program (--importer, OPENECRAFT_IMPORTER; default: openecraft-cli beside the
+# server, without it nothing can be uploaded) with the token of the user who uploaded
+# them. master_data is a folder of EPLAN symbol library exports (.esl) for the symbols
+# the macros only name (--master-data, OPENECRAFT_MASTER_DATA). A reverse proxy in front
+# of the server must let requests of this size through.
+# importer = "/usr/local/bin/openecraft-cli"
+# master_data = "/data/eplan-master-data"
+# max_upload_gb = 10
+
+# HTTPS without a reverse proxy (or --tls-cert / --tls-key, OPENECRAFT_TLS_CERT /
+# OPENECRAFT_TLS_KEY): a certificate chain and its private key as PEM files. Or
+# tls_self_signed = true (--tls-self-signed): a self-signed certificate made at the first
+# start and kept in the folder <data>.tls beside the database; the server prints its
+# fingerprint at every start, for the users to compare. The files are read at the start:
+# restart the server after renewing them. Without either the server speaks plain HTTP,
+# e.g. behind a reverse proxy that encrypts.
+# tls_cert = "/etc/openecraft/cert.pem"
+# tls_key = "/etc/openecraft/key.pem"
+# tls_self_signed = true
 
 # The legal notice of who runs the server, shown by the web page (in Germany the
 # Impressum): a link "Legal notice" below the page when a name is set. Lines of the

@@ -159,6 +159,27 @@ fn a_scheme_reads_columns_of_other_names_with_their_conversion() {
 }
 
 #[test]
+fn a_wrong_conversion_is_reported_in_the_column_status_not_applied() {
+    let csv = "Kennzeichen;Materialnr;Bezeichnung;Artikel\nK1;100;Main contactor;3rt\nF1;101;Breaker;5sy\n";
+    let file = device_csv(csv, "csv").unwrap();
+    let mut s = scheme(Missing::Leave);
+    s.key.convert = "\"-\" & upper(value)".into();
+    s.fields[0].from.convert = "upper(value".into();
+    s.fields[1].from.convert = "if value = \"5sy\" { error(\"no part 5sy\") } else { upper(value) }".into();
+    let p = propose_with(&Project::default(), &file, Some(&s)).unwrap();
+    assert_eq!(p.rows.iter().map(|r| r.key.as_str()).collect::<Vec<_>>(), ["-K1", "-F1"]);
+    assert!(p.rows.iter().all(|r| r.changes.is_empty()), "neither field is applied: {:?}", p.rows);
+    let status = |c: &str| p.columns.iter().find(|s| s.column == c).map(|s| (s.status, s.error.clone())).unwrap();
+    assert_eq!(status("Kennzeichen"), (Status::Found, String::new()));
+    let (description, why) = status("Bezeichnung");
+    assert!(description == Status::Invalid && !why.is_empty(), "an expression that cannot be read: {why}");
+    assert_eq!(status("Artikel"), (Status::Invalid, "no part 5sy".to_string()), "one that fails on a value");
+    s.key.convert = "upper(name)".into();
+    assert!(propose_with(&Project::default(), &file, Some(&s)).unwrap_err().contains("Kennzeichen"), "a tag that cannot be converted stops the import");
+    assert!(check_scheme(&s).is_err(), "and the scheme is not saved");
+}
+
+#[test]
 fn conversions_and_schemes_are_checked() {
     assert_eq!(convert(" k1 ", "upper|prefix:-").unwrap(), "-K1");
     assert_eq!(convert("-K1", "prefix:-").unwrap(), "-K1", "a prefix it has already");
@@ -275,4 +296,37 @@ fn a_device_list_edited_elsewhere_comes_back_by_the_ids_of_the_project() {
     // A project of an older version has no ID: its list has no own IDs to take back.
     prj.info.id.clear();
     assert!(device_list_csv(&prj, "").contains("\n-K1;;Main contactor 24 V;"));
+}
+
+#[test]
+fn a_record_that_is_no_device_is_listed_and_makes_none() {
+    let mut prj = Project::default();
+    prj.devices.entry("-K1".into()).or_default();
+    prj.sync_device_ids();
+    // As a plugin sends them: parts beside devices, one named like a device of the project.
+    let file: Incoming = serde_json::from_value(serde_json::json!({ "system": "erp", "records": [
+        { "kind": "part", "foreign": "1", "key": "3RT2015", "fields": { "price": "12", "description": "Contactor" } },
+        { "kind": "part", "key": "-K1", "fields": { "description": "Contactor" } },
+        { "key": "-K1", "fields": { "description": "Main contactor" } },
+    ] }))
+    .unwrap();
+    let p = propose(&prj, &file).unwrap();
+    assert_eq!(p.rows.iter().map(|r| (r.kind, r.action)).collect::<Vec<_>>(), [(Kind::Part, Action::Ambiguous), (Kind::Part, Action::Ambiguous), (Kind::Device, Action::Change)]);
+    assert!(p.rows[0].reason.contains("only takes devices"), "{}", p.rows[0].reason);
+    assert!(p.ignored.is_empty(), "the fields of a part are no unknown fields of a device");
+    apply(&mut prj, &p);
+    assert_eq!(prj.devices.keys().collect::<Vec<_>>(), ["-K1"], "no device named like the part");
+    assert_eq!(prj.devices["-K1"].description, "Main contactor");
+    assert!(prj.foreign_keys.is_empty());
+}
+
+#[test]
+fn a_row_with_nothing_but_conflicts_changes_nothing_until_they_are_overwritten() {
+    let change = |conflict| FieldChange { field: "price".into(), old: "1".into(), new: "2".into(), conflict };
+    let row = |changes| Row { kind: Kind::Part, key: "P".into(), foreign: String::new(), action: Action::Change, object: None, matched: Some(Matched::Key), changes, reason: String::new(), records_key: false };
+    let mut p = Proposal { rows: vec![row(vec![change(true)])], ..Default::default() };
+    assert!(!p.changes_anything() && p.conflicts() == 1);
+    assert!(row(vec![change(true), change(false)]).changes_anything());
+    p.overwrite_conflicts();
+    assert!(p.changes_anything() && p.conflicts() == 0);
 }

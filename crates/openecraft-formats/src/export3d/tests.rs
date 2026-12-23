@@ -102,6 +102,7 @@ fn ifc_strings_and_guids() {
     assert_eq!(ifc::guid(u128::MAX), "3$$$$$$$$$$$$$$$$$$$$$");
     assert_eq!(ifc::text("It's -K1"), "'It''s -K1'");
     assert_eq!(ifc::text("Größe"), "'Gr\\X2\\00F6\\X0\\\\X2\\00DF\\X0\\e'");
+    assert_eq!(ifc::text("𠮷"), "'\\X4\\00020BB7\\X0\\'");
 }
 
 /// Directory entry: type, form, parameter pointer.
@@ -270,7 +271,7 @@ fn a_part_models_colours_are_exported_to_gltf() {
     let (grey, green) = ([128, 128, 128], [0, 160, 60]);
     let mut prj = demo_project();
     let it = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Device && !i.part.is_empty() && !i.tag.is_empty() && panel::device_mesh(&prj, i).is_some()).unwrap().clone();
-    let mut part = panel::part_by_number(&prj, &it.part).cloned().unwrap_or_default();
+    let mut part = panel::part_by_number(&prj, &it.part).map(std::borrow::Cow::into_owned).unwrap_or_default();
     part.number = it.part.clone();
     let mut mesh = openecraft_core::parts::Mesh3d::default();
     for (color, tris) in [(grey, box_triangles([0.0, 0.0, 0.0], [10.0, 10.0, 8.0])), (green, box_triangles([2.0, 2.0, 8.0], [8.0, 8.0, 10.0]))] {
@@ -342,4 +343,180 @@ fn placed_copper_bars_are_solids_of_the_exports() {
     assert_references_defined(&text);
     assert!(ifc(&prj, "panel.ifc").contains("'Copper bar L1'"));
     assert!(gltf(&prj).contains("\"Copper bar L1\""));
+}
+
+/// The entities of an IFC with a GlobalId: type, GlobalId and the arguments after it.
+fn rooted(text: &str) -> Vec<(&str, &str, &str)> {
+    text.lines()
+        .filter_map(|l| {
+            let (kind, args) = l.split_once('=')?.1.split_once("('")?;
+            Some((kind, args.get(..22).filter(|_| args[22..].starts_with("',"))?, &args[24..]))
+        })
+        .collect()
+}
+
+fn global_ids(text: &str) -> HashSet<&str> {
+    let all = rooted(text);
+    let ids: HashSet<&str> = all.iter().map(|(_, id, _)| *id).collect();
+    assert_eq!(ids.len(), all.len(), "GlobalIds twice");
+    assert!(ids.iter().all(|id| ('0'..='3').contains(&id.chars().next().unwrap())), "more than 128 bits");
+    ids
+}
+
+/// The GlobalId an object of the project has by its GUID in the other exchange files.
+fn global_id(prj: &Project, id: u64) -> String {
+    ifc::guid(u128::from_str_radix(&prj.guid(id).replace('-', ""), 16).unwrap())
+}
+
+/// The demo project as a file has it: with an ID.
+fn demo_with_id() -> Project {
+    let mut prj = demo_project();
+    prj.info.id = "01a2a1fa-7ef7-72e7-bd7c-6c51e5019d02".into();
+    prj
+}
+
+#[test]
+fn ifc_ids_stay_when_devices_are_added_moved_renamed_and_removed() {
+    let mut prj = demo_with_id();
+    let first = ifc(&prj, "x.ifc");
+    let before = global_ids(&first);
+    let k1 = prj.layout.enclosures[0].items.iter().position(|i| i.tag == "-K1").unwrap();
+    let named = |text: &str, name: &str| rooted(text).iter().filter(|(_, _, rest)| rest.starts_with(&format!("$,'{name}',"))).map(|(_, id, _)| id.to_string()).collect::<Vec<_>>();
+    // An element is the panel item, a board the enclosure.
+    let (item, board) = (prj.layout.enclosures[0].items[k1].id, prj.layout.enclosures[0].id);
+    assert_eq!(named(&first, "-K1"), [global_id(&prj, item)]);
+    assert_eq!(named(&first, &prj.layout.enclosures[0].name), [global_id(&prj, board)]);
+
+    // The same device once more in front of all others: one new element, the rest as before.
+    let mut again = prj.layout.enclosures[0].items[k1].clone();
+    again.id = prj.new_id();
+    prj.layout.enclosures[0].items.insert(0, again.clone());
+    let text = ifc(&prj, "x.ifc");
+    let after = global_ids(&text);
+    let new: Vec<_> = rooted(&text).into_iter().filter(|(kind, id, _)| *kind == "IFCBUILDINGELEMENTPROXY" && !before.contains(id)).map(|(_, id, _)| id).collect();
+    assert_eq!(new, [global_id(&prj, again.id)]);
+    assert!(before.is_subset(&after));
+
+    // Moved and renamed, and the enclosure and the project with it: the same ids.
+    prj.layout.enclosures[0].items[k1 + 1].x += 25.0;
+    openecraft_core::ops::rename_device(&mut prj, "-K1", "-K7");
+    prj.layout.enclosures[0].name = "+OTHER".into();
+    prj.info.name = "Another name".into();
+    let text = ifc(&prj, "x.ifc");
+    assert_eq!(global_ids(&text), after);
+    assert_eq!(named(&text, "-K7"), [global_id(&prj, again.id), global_id(&prj, item)]);
+
+    // Without the item its id is gone, no other.
+    prj.layout.enclosures[0].items.remove(0);
+    assert_eq!(global_ids(&ifc(&prj, "x.ifc")), before);
+}
+
+#[test]
+fn ifc_ids_are_unique_for_items_of_several_solids_and_in_damaged_files() {
+    use openecraft_core::panel::PanelItem;
+    let mut prj = demo_with_id();
+    let busbar = prj.new_id();
+    let e = &mut prj.layout.enclosures[0];
+    let board = e.id;
+    e.items.push(PanelItem { id: busbar, kind: ItemKind::Busbar, x: 50.0, y: 50.0, w: 400.0, h: 150.0, d: 40.0, ..Default::default() });
+    let text = ifc(&prj, "x.ifc");
+    global_ids(&text);
+    let of = |name: &str| rooted(&text).iter().find(|(_, _, rest)| rest.starts_with(&format!("$,'{name}',"))).map(|(_, id, _)| id.to_string());
+    assert_eq!(of("Busbar"), Some(global_id(&prj, busbar)));
+    assert!(of("Busbar holder").is_some_and(|id| id != global_id(&prj, busbar)));
+    // Two items with one id, one with that of its enclosure and one without.
+    for (it, id) in prj.layout.enclosures[0].items.iter_mut().zip([busbar, board, 0]) {
+        it.id = id;
+    }
+    global_ids(&ifc(&prj, "x.ifc"));
+}
+
+#[test]
+fn ifc_ids_of_another_project_differ_and_a_project_without_an_id_keeps_its_own() {
+    let prj = demo_with_id();
+    let (a, mut copy) = (ifc(&prj, "x.ifc"), prj.clone());
+    copy.renew_id();
+    assert!(global_ids(&a).is_disjoint(&global_ids(&ifc(&copy, "x.ifc"))));
+    // As written before the ids of the project were used: by the number of the line.
+    copy.info.id.clear();
+    let text = ifc(&copy, "x.ifc");
+    global_ids(&text);
+    for line in ["#8=IFCPROJECT('02UZ1pwOrza1p_v$LZgjTO',$,", "#19=IFCELECTRICDISTRIBUTIONBOARD('1r_kbwyrqdVFgQ_N7V2CX6',$,", "#170=IFCBUILDINGELEMENTPROXY('17AMCKTKUt0fjANTjmyZ9h',$,'-K1',"] {
+        assert!(text.contains(line), "{line}");
+    }
+}
+
+/// The properties of the element or board with the GlobalId `id`: name, value and unit as written.
+fn properties(text: &str, id: &str) -> Vec<(String, String)> {
+    let entities: HashMap<&str, &str> = text.lines().filter_map(|l| l.split_once('=')).collect();
+    let (element, _) = entities.iter().find(|(_, e)| e.contains(&format!("('{id}',"))).unwrap();
+    let sets: Vec<&str> = entities.values().filter(|e| e.starts_with("IFCRELDEFINESBYPROPERTIES(") && e.contains(&format!(",({element}),"))).filter_map(|e| e.trim_end_matches(");").rsplit(',').next()).collect();
+    assert!(sets.len() <= 1, "one set an element: {sets:?}");
+    let Some(set) = sets.first() else { return Vec::new() };
+    let list = entities[set].split_once(",'OpenECraft_Part',$,(").unwrap().1.trim_end_matches("));");
+    list.split(',').map(|p| entities[p].trim_start_matches("IFCPROPERTYSINGLEVALUE('").trim_end_matches(");").split_once("',$,").unwrap()).map(|(name, value)| (name.to_string(), value.to_string())).collect()
+}
+
+#[test]
+fn ifc_devices_rails_and_enclosures_have_their_part_data() {
+    use openecraft_core::panel::PanelItem;
+    let mut prj = demo_with_id();
+    let part = |number: &str| openecraft_core::parts::Part { number: number.into(), ..Default::default() };
+    prj.parts.push(openecraft_core::parts::Part { manufacturer: "Müller & Söhne".into(), type_number: "T'1".into(), description: "Schütz 4 kW".into(), weight: 0.35, ..part("X.FULL") });
+    prj.parts.push(openecraft_core::parts::Part { weight: 12.0, ..part("X.HEAVY") });
+    let ids: Vec<u64> = (0..6).map(|_| prj.new_id()).collect();
+    let item = |k: usize, kind, tag: &str, part: &str| PanelItem { id: ids[k], kind, tag: tag.into(), part: part.into(), x: 50.0, y: 50.0, w: 40.0, h: 60.0, d: 40.0, ..Default::default() };
+    let e = &mut prj.layout.enclosures[0];
+    e.items = vec![
+        item(0, ItemKind::Device, "-K1Ω", "X.FULL"),
+        PanelItem { w: 500.0, ..item(1, ItemKind::Rail, "", "X.HEAVY") },
+        item(2, ItemKind::Duct, "", ""),
+        item(3, ItemKind::Device, "-K2", "NOT.THERE"),
+        PanelItem { w: 250.0, ..item(4, ItemKind::Busbar, "", "X.HEAVY") },
+        item(5, ItemKind::Device, "-K9", ""),
+    ];
+    (e.part, e.device_tag) = ("X.HEAVY".into(), "-U1".into());
+    let board = e.id;
+    let text = ifc(&prj, "x.ifc");
+    assert_references_defined(&text);
+    global_ids(&text);
+    let kg = text.lines().find(|l| l.contains("IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.)")).unwrap().split('=').next().unwrap();
+    let of = |id: u64| properties(&text, &global_id(&prj, id));
+    let set = |values: &[(&str, &str)]| values.iter().map(|(n, v)| (n.to_string(), v.replace("kg", kg))).collect::<Vec<_>>();
+    assert_eq!(
+        of(ids[0]),
+        set(&[
+            ("DeviceTag", "IFCIDENTIFIER('-K1\\X2\\03A9\\X0\\'),$"),
+            ("PartNumber", "IFCIDENTIFIER('X.FULL'),$"),
+            ("Manufacturer", "IFCLABEL('M\\X2\\00FC\\X0\\ller & S\\X2\\00F6\\X0\\hne'),$"),
+            ("TypeNumber", "IFCLABEL('T''1'),$"),
+            ("Description", "IFCTEXT('Sch\\X2\\00FC\\X0\\tz 4 kW'),$"),
+            ("Weight", "IFCMASSMEASURE(0.35),kg"),
+        ])
+    );
+    // 12 kg a metre: a rail and a busbar weigh what their cut length does.
+    let heavy = |weight: &str| set(&[("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", weight)]);
+    assert_eq!(of(ids[1]), heavy("IFCMASSMEASURE(6.),kg"));
+    assert_eq!(of(ids[2]), [], "a duct without a part");
+    assert_eq!(of(ids[3]), set(&[("DeviceTag", "IFCIDENTIFIER('-K2'),$"), ("PartNumber", "IFCIDENTIFIER('NOT.THERE'),$")]));
+    assert_eq!(of(ids[5]), set(&[("DeviceTag", "IFCIDENTIFIER('-K9'),$")]));
+    assert_eq!(of(board), set(&[("DeviceTag", "IFCIDENTIFIER('-U1'),$"), ("PartNumber", "IFCIDENTIFIER('X.HEAVY'),$"), ("Weight", "IFCMASSMEASURE(12.),kg")]));
+    // The bars of the busbar have its data, its holders not: the weight counts once.
+    assert_eq!(of(ids[4]), heavy("IFCMASSMEASURE(3.),kg"));
+    assert_eq!(text.matches("'Weight',").count(), 4);
+}
+
+#[test]
+fn ifc_part_data_of_variants_and_of_devices_placed_without_a_part() {
+    let mut prj = demo_with_id();
+    let base = openecraft_core::parts::Part { number: "X.BASE".into(), manufacturer: "Maker".into(), type_number: "B".into(), weight: 0.5, ..Default::default() };
+    let variant = openecraft_core::parts::Part { number: "X.BASE.24V".into(), variant_of: "X.BASE".into(), type_number: "B24".into(), ..Default::default() };
+    prj.parts.extend([base, variant]);
+    let (id, tag) = { let it = prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap(); it.part.clear(); (it.id, it.tag.clone()) };
+    prj.devices.get_mut(&tag).unwrap().parts[0].number = "X.BASE.24V".into();
+    let text = ifc(&prj, "x.ifc");
+    let found = properties(&text, &global_id(&prj, id));
+    let value = |name: &str| found.iter().find(|(n, _)| n == name).map(|(_, v)| v.as_str());
+    assert_eq!([value("PartNumber"), value("Manufacturer"), value("TypeNumber")], [Some("IFCIDENTIFIER('X.BASE.24V'),$"), Some("IFCLABEL('Maker'),$"), Some("IFCLABEL('B24'),$")]);
+    assert!(value("Weight").is_some_and(|w| w.starts_with("IFCMASSMEASURE(0.5),#")), "{found:?}");
 }

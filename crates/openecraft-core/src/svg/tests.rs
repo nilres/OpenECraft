@@ -125,8 +125,8 @@ fn designations_on_the_preferred_side_are_written_where_the_editor_draws_them() 
     let x = [0.0, 5.0, 10.0, 15.0];
     prj.symbols.push(UserSymbol {
         key: "user:four_pole".into(),
-        prims: x.iter().map(|x| Prim::Line { a: p(*x, 0.0), b: p(*x, 5.0), dashed: false }).collect(),
-        pins: x.iter().enumerate().map(|(k, x)| UserPin { pos: p(*x, 0.0), label: (2 * k + 1).to_string(), internal: false }).collect(),
+        prims: x.iter().map(|x| Prim::Line { a: p(*x, 0.0), b: p(*x, 5.0), dashed: false, color: None, width: 0.0 }).collect(),
+        pins: x.iter().enumerate().map(|(k, x)| UserPin { pos: p(*x, 0.0), label: (2 * k + 1).to_string(), internal: false, ..Default::default() }).collect(),
         pin_label_sides: (0..4).map(|i| (i, LabelSide::Right)).collect(),
         ..Default::default()
     });
@@ -141,4 +141,39 @@ fn designations_on_the_preferred_side_are_written_where_the_editor_draws_them() 
         let at = format!("<text x=\"{:.2}\" y=\"{:.2}\"", l.pos.x, l.pos.y + crate::render::SMALL_SIZE * crate::render::baseline(l.v));
         assert!(svg.lines().any(|line| line.starts_with(&at) && line.ends_with(&format!(">{}</text>", l.text))), "{at} {}", l.text);
     }
+}
+
+#[test]
+fn the_builtin_revision_style_draws_the_marks_as_before_byte_for_byte() {
+    use crate::analysis::Analysis;
+    use crate::model::revision_style::RevisionStyle;
+    let mut prj = crate::sample::demo_project();
+    crate::revision::create(&mut prj, "A", "2026-10-20", "NS", "first release", false);
+    let pg = &mut prj.pages[1];
+    pg.symbols[0].function_text = "changed".into();
+    pg.wires.remove(0);
+    pg.texts.push(TextItem { id: 9999, text: "note".into(), pos: p(40.0, 40.0), ..Default::default() });
+    let svg = |prj: &Project| page_svg_with(prj, &Analysis::build(prj), 1);
+    // The project as it was before revision styles: no style, no choice.
+    let before = svg(&prj);
+    let an = Analysis::build(&prj);
+    let unmarked = page_svg_drawn(&prj, &an, 1, &crate::render::Opts { hide_revision_marks: true, ..Default::default() }, &|_| {});
+    assert_ne!(before, unmarked, "the page has revision marks");
+    assert!(before.contains(">B</text>"), "the marks name the next revision");
+    // Styles stored, none chosen; a copy of the built-in style chosen by its ID, after a save and a reload.
+    let was = prj.clone();
+    prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), ..RevisionStyle::default() });
+    prj.revision_marking.styles.push(RevisionStyle { name: "Copy".into(), ..RevisionStyle::builtin() });
+    prj.sync_library_ids(&was);
+    assert_eq!(svg(&prj), before);
+    let id = prj.library_id("revision_style", "Copy");
+    prj.choose_revision_style(&id).unwrap();
+    let read = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap().0;
+    assert_eq!(read.revision_marking.style, id);
+    assert_eq!(*read.revision_style(), RevisionStyle { name: "Copy".into(), ..RevisionStyle::builtin() });
+    assert_eq!(svg(&read), before);
+    // The built-in style chosen again.
+    prj.choose_revision_style("").unwrap();
+    assert_eq!(*prj.revision_style(), RevisionStyle::builtin());
+    assert_eq!(svg(&prj), before);
 }

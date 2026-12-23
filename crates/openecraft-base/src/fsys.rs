@@ -8,6 +8,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
+use std::ops::Bound;
 use std::io::{self, ErrorKind};
 use std::path::{Component, Path, PathBuf};
 use std::hash::{BuildHasher, Hasher};
@@ -102,6 +103,11 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         Ok(Box::new(()))
     }
 
+    /// Like [`FileSystem::hold`] without waiting: none when another holder has the lock now.
+    fn try_hold(&self, path: &Path) -> io::Result<Option<Box<dyn Send>>> {
+        self.hold(path).map(Some)
+    }
+
     /// Whether another holder has the lock of the operating system on the file `path`
     /// ([`FileSystem::hold`]) now; false for a file that is missing. Asks without waiting
     /// and makes nothing; a file that cannot be opened counts as held. In memory there is
@@ -179,6 +185,25 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.write(&tmp, bytes)?;
         self.rename(&tmp, path)
     }
+}
+
+/// Writes `path` beside its place (`<path>.tmp`), flushes it, renames it into place and flushes its folder, made if
+/// missing: after a power cut the file has its old or its new content. A folder that cannot be flushed costs only the
+/// durability of the name.
+pub fn write_durable(fs: &dyn FileSystem, path: &Path, bytes: &[u8]) -> io::Result<()> {
+    if let Some(parent) = path.parent() {
+        fs.create_dir_all(parent)?;
+    }
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".tmp");
+    let tmp = PathBuf::from(tmp);
+    fs.write(&tmp, bytes)?;
+    fs.flush(&tmp)?;
+    fs.rename(&tmp, path)?;
+    if let Some(parent) = path.parent() {
+        let _ = fs.flush(parent);
+    }
+    Ok(())
 }
 
 /// The file a write of `path` changes: the target of a link, followed through links, so
@@ -335,9 +360,19 @@ impl FileSystem for Native {
         Ok(Box::new(file))
     }
 
+    fn try_hold(&self, path: &Path) -> io::Result<Option<Box<dyn Send>>> {
+        let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
+        match file.try_lock() {
+            Ok(()) => Ok(Some(Box::new(file))),
+            Err(std::fs::TryLockError::WouldBlock) => Ok(None),
+            Err(std::fs::TryLockError::Error(e)) => Err(e),
+        }
+    }
+
+    /// Asks with a shared lock: two programs that ask at once do not take each other for the holder.
     fn is_held(&self, path: &Path) -> bool {
         match std::fs::File::open(path) {
-            Ok(file) => file.try_lock().is_err(),
+            Ok(file) => file.try_lock_shared().is_err(),
             Err(e) => e.kind() != ErrorKind::NotFound,
         }
     }
@@ -520,6 +555,12 @@ fn resolve(nodes: &BTreeMap<PathBuf, Node>, path: &Path) -> Option<PathBuf> {
     None
 }
 
+/// The nodes inside `dir`, at any depth: they follow it in the order of paths, which compares
+/// component by component, so a range finds them without going through the others.
+fn under<'a>(nodes: &'a BTreeMap<PathBuf, Node>, dir: &'a Path) -> impl Iterator<Item = (&'a PathBuf, &'a Node)> {
+    nodes.range::<Path, _>((Bound::Excluded(dir), Bound::Unbounded)).take_while(move |(p, _)| p.starts_with(dir))
+}
+
 fn dir_exists(nodes: &BTreeMap<PathBuf, Node>, dir: &Path) -> bool {
     is_root(dir) && !nodes.contains_key(dir) || matches!(nodes.get(dir), Some(Node::Dir))
 }
@@ -570,6 +611,23 @@ impl FileSystem for MemoryFs {
         self.with(|nodes, clock| put(nodes, clock, self.step, path, bytes))
     }
 
+    /// Extends the file in place: the file is not read and written whole for each piece.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.writes.fetch_add(1, Ordering::Relaxed);
+        self.with(|nodes, clock| {
+            let at = resolve(nodes, path).ok_or_else(|| not_found(path))?;
+            match nodes.get_mut(&at) {
+                Some(Node::File { bytes: old, modified }) => {
+                    *clock += 1;
+                    Arc::make_mut(old).extend_from_slice(bytes);
+                    *modified = Some(time_of(*clock, self.step));
+                    Ok(())
+                }
+                _ => put(nodes, clock, self.step, path, bytes),
+            }
+        })
+    }
+
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         self.with(|nodes, clock| {
             if nodes.contains_key(path) {
@@ -595,7 +653,7 @@ impl FileSystem for MemoryFs {
             if to.starts_with(from) {
                 return Err(io::Error::new(ErrorKind::InvalidInput, format!("{}: is inside {}", to.display(), from.display())));
             }
-            let moved: Vec<PathBuf> = nodes.keys().filter(|p| p.starts_with(from)).cloned().collect();
+            let moved: Vec<PathBuf> = nodes.get_key_value(from).into_iter().chain(under(nodes, from)).map(|(p, _)| p.clone()).collect();
             for old in moved {
                 let node = nodes.remove(&old).expect("listed");
                 let rest = old.strip_prefix(from).expect("under from");
@@ -622,7 +680,7 @@ impl FileSystem for MemoryFs {
             if !matches!(nodes.get(path), Some(Node::Dir)) {
                 return Err(not_found(path));
             }
-            if nodes.keys().any(|p| p != path && p.starts_with(path)) {
+            if under(nodes, path).next().is_some() {
                 return Err(io::Error::other(format!("{}: folder not empty", path.display())));
             }
             nodes.remove(path);
@@ -652,8 +710,7 @@ impl FileSystem for MemoryFs {
             if !dir_exists(nodes, dir) {
                 return Err(not_found(dir));
             }
-            Ok(nodes
-                .iter()
+            Ok(under(nodes, dir)
                 .filter(|(p, _)| p.parent() == Some(dir))
                 .map(|(p, n)| Entry { name: p.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default(), path: p.clone(), stat: stat_node(n) })
                 .collect())

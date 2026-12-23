@@ -11,7 +11,7 @@ pub(super) struct TracedPaths {
     pub wire_routes: Vec<Vec<(usize,u64)>>,
 }
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 struct Site {
     page: usize,
     symbol: Option<u64>,
@@ -34,11 +34,13 @@ impl Site {
     }
 }
 
+#[derive(PartialEq)]
 pub(super) struct Paths {
     nets: HashMap<usize, Vec<Site>>,
     attachments: HashMap<usize,Vec<Attachment>>,
 }
 
+#[derive(PartialEq)]
 struct Attachment {
     page: usize,
     point: P,
@@ -60,7 +62,7 @@ impl Paths {
         let symbols=prj.symbol_table();
         for pg in &prj.pages {
             for w in &pg.wires {
-                if all || pg.values.get("page.use_drawn_wire_targets").is_some_and(|v|v=="true") || w.explicit_junctions==Some(true) {
+                if all || pg.values.use_drawn_wire_targets() || w.explicit_junctions==Some(true) {
                     if let Some(&id)=open.wire_net.get(&w.id).filter(|id|!open.nets[**id].fluid) {nets.entry(id).or_default();}
                 }
             }

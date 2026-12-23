@@ -72,11 +72,11 @@ fn templates_by_name_in_any_case_and_properties_of_any_scalar() {
     let err = run(&mut s, "new_project", json!({ "template": "nosuch", "discard": true })).unwrap_err();
     assert!(err.contains("give a built-in one (") && err.contains("Machine"), "{err}");
     let info = run(&mut s, "set_project_info", json!({ "properties": { "Customer": 5, "Rated": true, "Line": "3" } })).unwrap();
-    assert_eq!(info["properties"], json!({ "Customer": "5", "Line": "3", "Rated": "true" }));
+    assert_eq!(info["properties"], json!({ "Customer": "5", "Line": "3", "Rated": "true", "project.iso_text_heights": "true" }));
     let info = run(&mut s, "set_project_info", json!({ "properties": { "Customer": null, "Line": "" } })).unwrap();
-    assert_eq!(info["properties"], json!({ "Rated": "true" }));
+    assert_eq!(info["properties"], json!({ "Rated": "true", "project.iso_text_heights": "true" }));
     assert!(run(&mut s, "set_project_info", json!({ "properties": { "List": [1] } })).is_err());
-    assert_eq!(s.project().unwrap().info.properties.len(), 1, "nothing is changed by a refused call");
+    assert_eq!(s.project().unwrap().info.properties.len(), 2, "nothing is changed by a refused call");
 }
 
 /// The smallest project of Elektroplanung: a project chunk with a name and its end.
@@ -149,6 +149,25 @@ fn new_project_from_the_wizard() {
     assert_eq!(s.project().unwrap().grid.operator, "de-stromnetz-berlin");
     assert_eq!(s.project().unwrap().layout.enclosures.len(), 1);
     assert!(run(&mut s, "new_project", json!({ "wizard": { "units": "many" }, "discard": true })).unwrap_err().contains("wizard"));
+}
+
+/// Roadmap 6.3 PR 2: a grid operator profile with a rule-set check, imported from a file,
+/// flags the meter cabinet only while its operator is the project's.
+#[test]
+fn the_checks_of_a_grid_operator_profile_flag_the_cabinet_of_its_operator_only() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "wizard": { "building": "single_family", "mounting": "three_point", "general": true, "operator": "de-avacon" } })).unwrap();
+    let message = "Plug-in meters (eHZ) only";
+    let check = json!({ "scope": "Enclosure", "when": [{ "field": "meter_places", "op": "AtLeast", "value": "1" }], "require": { "field": "mountings", "op": "NotContains", "value": "three_point" }, "level": "Error", "message": message });
+    let file = json!({ "id": "de-local", "name": "Local grid", "country": "DE", "checks": [check] });
+    run(&mut s, "import_grid_profiles", json!({ "json": file.to_string() })).unwrap();
+    let flagged = |s: &mut crate::session::Session| run(s, "check", json!({})).unwrap().to_string().contains(&format!("{message} (Local grid)"));
+    assert!(!flagged(&mut s), "the profile of another operator");
+    run(&mut s, "grid_settings", json!({ "operator": "de-local" })).unwrap();
+    assert!(flagged(&mut s));
+    assert_eq!(run(&mut s, "grid_requirements", json!({})).unwrap()["checks"][0]["check"]["message"], message);
+    run(&mut s, "grid_settings", json!({ "operator": "de-avacon" })).unwrap();
+    assert!(!flagged(&mut s));
 }
 
 /// Answers of the wizard too large for the project are refused as by generate_meter_cabinet; the open project stays.
@@ -228,13 +247,37 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     let id = out["project_id"].as_str().unwrap();
     assert_ne!(id, before);
     assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
-    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    assert_eq!(s.project().unwrap().info.id, id, "the exchange GUIDs follow the new ID");
+    let mut after = s.project().unwrap().clone();
+    after.info.id = before.clone();
+    assert_eq!(after.to_json(), project, "the project stays as it is");
     let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert!(reopened.get("copy_of").is_none(), "{reopened}");
     assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
     // A project file has no project ID.
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}
+
+#[test]
+fn save_as_gives_the_project_an_id_of_its_own() {
+    let dir = temp_dir("project-save-as-id");
+    let (first, folder) = (dir.join("a.oec"), dir.join("b").join("b.oecproj"));
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": first.to_str().unwrap() })).unwrap();
+    let id = s.project().unwrap().info.id.clone();
+    assert!(!id.is_empty());
+    // Saved again in place: the same project.
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().info.id, id);
+    // Saved as a folder: a project of its own, whose folder has the project's ID.
+    run(&mut s, "save_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    let new = s.project().unwrap().info.id.clone();
+    assert_ne!(new, id);
+    assert_eq!(openecraft_core::store::layout::project_key(&folder), Some(new.clone()));
+    assert_eq!(run(&mut s, "open_project", json!({ "path": first.to_str().unwrap() })).map(|_| s.project().unwrap().info.id.clone()).unwrap(), id);
+    run(&mut s, "open_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    assert_eq!(s.project().unwrap().info.id, new);
 }
 
 #[test]
@@ -330,7 +373,7 @@ fn a_project_folder_of_an_older_format_is_read_freely_and_written_only_with_upgr
     let backup = dir.join(format!("plant.format{}.bak", FORMAT - 1));
     let mut s = session();
     let out = run(&mut s, "open_project", json!({ "path": path })).unwrap();
-    assert_eq!(out["format"].as_u64(), Some(u64::from(FORMAT - 1)));
+    assert_eq!(out["format"], (FORMAT - 1).shown());
     // A change is not written into the folder without consent, and the answer says so.
     let out = run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
     assert!(out["warning"].as_str().unwrap().contains("upgrade"), "{out}");
@@ -489,7 +532,7 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     let mut s = session();
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no tag column without a scheme");
-    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper" }], "missing": "delete" });
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper(value)" }], "missing": "delete" });
     run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
     let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
     assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(2), Some("erp")), "{done}");
@@ -502,6 +545,127 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     let named = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "only": "-F91", "dry_run": false })).unwrap();
     assert_eq!(named["deleted"].as_u64(), Some(1));
     assert!(s.project().unwrap().devices.get("-F91").is_none());
+}
+
+/// A project folder whose journal holds, from a program that ended before its fold, renames of
+/// pages 0 and 1 from a name they no longer have and of a page that is gone; returns its manifest.
+fn folder_with_replay_conflicts(name: &str) -> std::path::PathBuf {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, PropRef, Txn, TypedOp, Value as V, PROJECT};
+    use openecraft_core::store::journal;
+    let dir = temp_dir(name);
+    let manifest = dir.join("plant.oecproj");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() })).unwrap();
+    let ids: Vec<u64> = s.project().unwrap().pages.iter().map(|p| p.id).collect();
+    let rename = |object: u64, after: &str| TypedOp::SetProp { object, page: PROJECT, prop: PropRef::PageName, before: V::Text("Before".into()), after: V::Text(after.into()) };
+    let ops = vec![rename(ids[0], "Ours 0"), rename(ids[1], "Ours 1"), rename(999_999, "Gone")];
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, ops.into_iter().map(Op::Typed).collect());
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    std::fs::write(dir.join(journal::DIR).join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+    manifest
+}
+
+#[test]
+fn replay_conflicts_lists_the_conflicts_of_the_opening_and_take_replayed_takes_the_picked_ones() {
+    let manifest = folder_with_replay_conflicts("project-replay-conflicts");
+    let mut s = session();
+    let opened = run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    assert_eq!(opened["replay_conflicts"], 3, "{opened}");
+    let kept = s.project().unwrap().pages[0].name.clone();
+    let listed = run(&mut s, "replay_conflicts", json!({})).unwrap();
+    let rows = listed["conflicts"].as_array().unwrap();
+    assert_eq!(rows.len(), 3);
+    assert_eq!((rows[0]["index"].clone(), rows[0]["files"].clone(), rows[0]["journal"].clone(), rows[0]["takes"].clone()), (json!(0), json!(kept), json!("Ours 0"), json!(true)));
+    assert_eq!((rows[2]["files"].clone(), rows[2]["takes"].clone()), (Value::Null, json!(false)));
+    // A conflict without an op, or one that is not there, is refused.
+    assert!(refused(&mut s, "take_replayed", json!({ "take": "2" })).contains('2'));
+    assert!(refused(&mut s, "take_replayed", json!({ "take": "7" })).contains('7'));
+    let taken = one_step(&mut s, "take_replayed", json!({ "take": "1" }), "replay_conflicts");
+    assert_eq!(taken, json!({ "taken": 1, "kept": 2 }));
+    assert_eq!((s.project().unwrap().pages[0].name.as_str(), s.project().unwrap().pages[1].name.as_str()), (kept.as_str(), "Ours 1"));
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap()["conflicts"], json!([]));
+}
+
+#[test]
+fn take_replayed_without_a_pick_keeps_the_files_values() {
+    let manifest = folder_with_replay_conflicts("project-replay-keep");
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let before = s.project().unwrap().clone();
+    assert_eq!(run(&mut s, "take_replayed", json!({})).unwrap(), json!({ "taken": 0, "kept": 3 }));
+    assert!(*s.project().unwrap() == before);
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap()["conflicts"], json!([]));
+}
+
+#[test]
+fn take_replayed_without_a_pick_is_kept_when_the_folder_is_opened_again() {
+    let manifest = folder_with_replay_conflicts("project-replay-durable");
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    run(&mut s, "take_replayed", json!({})).unwrap();
+    drop(s);
+    let mut s = session();
+    let opened = run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    assert!(opened.get("replay_conflicts").is_none(), "{opened}");
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap()["conflicts"], json!([]));
+}
+
+#[test]
+fn undecided_conflicts_wait_with_the_project_while_the_tools_work_on_a_branch() {
+    let manifest = folder_with_replay_conflicts("project-replay-branch");
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let listed = run(&mut s, "replay_conflicts", json!({})).unwrap();
+    run(&mut s, "branch_create", json!({ "name": "agent" })).unwrap();
+    run(&mut s, "branch_switch", json!({ "name": "agent" })).unwrap();
+    let branch = s.project().unwrap().clone();
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap()["conflicts"], json!([]));
+    assert!(refused(&mut s, "take_replayed", json!({ "take": "0" })).contains("agent"));
+    assert!(refused(&mut s, "take_replayed", json!({})).contains("agent"));
+    assert!(*s.project().unwrap() == branch);
+    run(&mut s, "branch_switch", json!({})).unwrap();
+    assert_eq!(run(&mut s, "replay_conflicts", json!({})).unwrap(), listed);
+    assert_eq!(run(&mut s, "take_replayed", json!({ "take": "0" })).unwrap(), json!({ "taken": 1, "kept": 2 }));
+    s.commit();
+    // The step is the project's: no undo or redo of it on the branch.
+    run(&mut s, "branch_switch", json!({ "name": "agent" })).unwrap();
+    assert!(!s.can_undo() && !s.can_redo());
+    run(&mut s, "branch_switch", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours 0");
+}
+
+#[test]
+fn take_replayed_takes_an_index_given_twice_once() {
+    let manifest = folder_with_replay_conflicts("project-replay-twice");
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    assert_eq!(run(&mut s, "take_replayed", json!({ "take": "1,1" })).unwrap(), json!({ "taken": 1, "kept": 2 }));
+    assert_eq!(s.project().unwrap().pages[1].name, "Ours 1");
+}
+
+#[test]
+fn an_import_scheme_of_the_company_library_is_used_in_another_project() {
+    let dir = temp_dir("project-import-company-scheme");
+    let company = dir.join("company");
+    std::fs::create_dir_all(&company).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    run(&mut s, "save_project", json!({ "path": company.join("company.oecproj").to_str().unwrap() })).unwrap();
+    assert_eq!(std::fs::read_dir(company.join("library/general/import_scheme")).unwrap().count(), 1, "the scheme is a library file");
+
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP" })).is_err(), "no master library: no scheme");
+    run(&mut s, "set_library_master", json!({ "folder": company.to_str().unwrap() })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(1), Some("erp")), "{done}");
+    assert!(s.project().unwrap().devices.get("-K91").is_some());
+    assert!(s.project().unwrap().integration.import_schemes.is_empty(), "the scheme stays in the company library");
 }
 
 #[test]
@@ -550,4 +714,110 @@ fn a_batch_with_a_failing_command_changes_nothing_and_names_it() {
     assert!(e.contains("Step 2 ") && e.contains("add_text"), "{e}");
     assert!(*s.project().unwrap() == before);
     assert_eq!((s.can_undo(), s.can_redo()), (can_undo, false));
+}
+
+#[test]
+fn a_project_from_before_iso_text_heights_names_the_command_that_takes_its_sizes_over() {
+    let dir = temp_dir("project-text-heights");
+    let file = dir.join("p.oec");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": file.to_str().unwrap() })).unwrap();
+    let opened = run(&mut s, "open_project", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert!(opened.get("text_heights").is_none(), "a new project is marked: {opened}");
+    let old = dir.join("old.oec");
+    std::fs::write(&old, r#"{ "format": 8, "info": { "name": "Old" }, "pages": [{ "id": 1, "name": "1", "texts": [{ "id": 2, "text": "A", "size": 2.0 }] }], "next_id": 3 }"#).unwrap();
+    let opened = run(&mut s, "open_project", json!({ "path": old.to_str().unwrap() })).unwrap();
+    assert!(opened["text_heights"].as_str().unwrap().contains("upgrade_text_heights"), "{opened}");
+    run(&mut s, "upgrade_text_heights", json!({ "mode": "scale" })).unwrap();
+    let size = s.project().unwrap().pages[0].texts[0].size;
+    assert!((size - 1.795).abs() < 1e-4, "{size}");
+    assert!(openecraft_core::text_sizes::is_iso(s.project().unwrap()));
+}
+
+#[test]
+fn a_dry_run_batch_answers_with_the_changes_and_changes_nothing() {
+    let dir = temp_dir("project-dry-batch");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    run(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() })).unwrap();
+    let page = s.project().unwrap().pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let (before, state, files) = (s.project().unwrap().clone(), s.state(), folder_bytes(&dir.join("plant")));
+    let steps = json!([
+        { "command": "add_text", "args": { "page": page, "x": 20, "y": 20, "text": "dry" } },
+        { "command": "set_page", "args": { "page": page, "description": "Dry run" } },
+    ]);
+    let out = run(&mut s, "batch", json!({ "steps": steps, "dry_run": true })).unwrap();
+    assert_eq!((out["dry_run"].clone(), out["steps"].clone()), (json!(true), json!(2)), "{out}");
+    assert!(*s.project().unwrap() == before, "the project stays");
+    assert_eq!(s.state(), state, "the history stays");
+    assert_eq!(folder_bytes(&dir.join("plant")), files, "the folder stays");
+    assert_eq!(run(&mut s, "project_info", json!({})).unwrap()["unsaved"], false);
+    let changes = out["changes"]["changes"].as_array().unwrap();
+    assert!(changes.iter().any(|c| c["kind"] == "added" && c["object"] == "Text"), "{out}");
+    assert!(changes.iter().any(|c| c["kind"] == "changed" && c["object"] == "Page" && c["new"] == "Dry run"), "{out}");
+    // The same steps without dry_run make exactly these changes.
+    run(&mut s, "batch", json!({ "steps": steps })).unwrap();
+    assert_eq!(openecraft_api::output::changes_json(&before, s.project().unwrap()), out["changes"]);
+}
+
+#[test]
+fn a_file_of_a_plm_system_is_imported_into_the_open_project_as_one_step() {
+    let dir = temp_dir("project-import-plm");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Demo", "demo": true })).unwrap();
+    run(&mut s, "integration_export", json!({ "connector": "plm" })).unwrap();
+    let part = s.project().unwrap().parts[0].number.clone();
+    let write = |name: &str, content: &str| {
+        let file = dir.join(name);
+        std::fs::write(&file, content).unwrap();
+        file.to_str().unwrap().to_string()
+    };
+    let path = write("bom.json", &json!([{ "part_number": part, "item_id": "ITEM-1", "revision": "B" }, { "part_number": "NOT-HERE", "item_id": "ITEM-2" }]).to_string());
+
+    // Several connectors read JSON: none is guessed, all are named.
+    let e = refused(&mut s, "import_into", json!({ "path": path }));
+    assert!(e.contains("plm") && e.contains("pdm") && !e.contains("device_list"), "{e}");
+    let tool = run(&mut s, "integration_import", json!({ "connector": "plm", "path": path })).unwrap();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
+    let dry = run(&mut s, "import_into", json!({ "path": path, "merger": "plm" })).unwrap();
+    assert_eq!(dry["rows"], tool["rows"], "the changes of the import tool");
+    assert_eq!((&dry["changed"], &dry["ambiguous"], &dry["applied"]), (&json!(1), &json!(1), &json!(false)));
+    assert!(*s.project().unwrap() == before && s.steps().len() == steps, "a dry run changes nothing, the baseline neither");
+    let args = json!({ "path": path, "merger": "plm", "options": "date=2026-12-23", "dry_run": false });
+    let done = one_step(&mut s, "import_into", args.clone(), "import_into");
+    assert_eq!(done["applied"], true);
+    let integ = &s.project().unwrap().integration;
+    assert_eq!((integ.items[&part].item_id.as_str(), integ.items[&part].revision.as_str()), ("ITEM-1", "B"));
+    assert_eq!((integ.log.last().unwrap().connector.as_str(), integ.log.last().unwrap().date.as_str(), integ.log.last().unwrap().count), ("plm", "2026-12-23", 2));
+    assert_eq!(run(&mut s, "import_into", args.clone()).unwrap()["applied"], false, "imported again it changes nothing");
+
+    // Changed here since: the value stays unless it is overwritten.
+    let newer = write("newer.json", &json!([{ "part_number": part, "revision": "D" }]).to_string());
+    run(&mut s, "integration_export", json!({ "connector": "plm" })).unwrap();
+    let mine = write("mine.csv", &format!("part_number;revision\n{part};C\n"));
+    crate::tools::edit_copy(&mut s, "test", |prj| {
+        prj.integration.items.get_mut(&part).unwrap().revision = "C".into();
+        Ok(())
+    })
+    .unwrap();
+    let steps = s.steps().len();
+    let kept = run(&mut s, "import_into", json!({ "path": newer, "merger": "plm", "dry_run": false })).unwrap();
+    assert_eq!((&kept["conflicts"], &kept["applied"]), (&json!(1), &json!(false)));
+    assert_eq!(s.steps().len(), steps);
+    let taken = one_step(&mut s, "import_into", json!({ "path": newer, "merger": "plm", "overwrite": true, "dry_run": false }), "import_into");
+    assert_eq!(taken["applied"], true);
+    assert_eq!(s.project().unwrap().integration.items[&part].revision, "D");
+
+    // A CSV file is a device list unless an import is named.
+    assert!(refused(&mut s, "import_into", json!({ "path": mine })).contains("tag"));
+    assert_eq!(run(&mut s, "import_into", json!({ "path": mine, "merger": "plm" })).unwrap()["changed"], 1);
+    assert!(refused(&mut s, "import_into", json!({ "path": mine, "merger": "plm", "scheme": "ERP" })).contains("no import scheme"));
+    // Damaged files say so, a plugin switched off imports nothing.
+    let damaged = write("damaged.json", "[{ \"part_number\": ");
+    refused(&mut s, "import_into", json!({ "path": damaged, "merger": "plm" }));
+    let document = write("broken.FCStd", "PK Document.xml");
+    refused(&mut s, "import_into", json!({ "path": document }));
+    s.plugins.set_enabled("integration", false);
+    assert!(refused(&mut s, "import_into", json!({ "path": path, "merger": "plm" })).contains("plm"));
+    std::fs::remove_dir_all(dir).ok();
 }

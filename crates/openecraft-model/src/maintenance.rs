@@ -51,15 +51,17 @@ pub struct Plan {
 
 /// What [`compress`] would remove, without changing the project.
 pub fn plan(prj: &Project, opts: &Opts) -> Plan {
-    // The pages of the revisions as a project of their own: what they use stays. Baselines hold a whole project of their own.
+    // The pages of the revisions as a project of their own: what they use stays. The projects the revisions keep are their own.
     let shown = Project { pages: prj.revisions.iter().flat_map(|r| r.pages.0.iter().cloned()).collect(), ..Default::default() };
+    // What an inactive option holds is used too: it is needed when the option is active again.
+    let whole = prj.whole_project();
     let mut p = Plan::default();
     if opts.parts {
         (p.remove.parts, p.kept.parts) = parts::unused_and_shown(prj);
     }
     if opts.structure {
         let in_revisions: BTreeSet<(Aspect, String)> = structure::overview(&shown).into_iter().filter(|u| u.pages > 0 || u.devices > 0).map(|u| (u.aspect, u.id)).collect();
-        let overview = structure::overview(prj);
+        let overview = structure::overview(&whole);
         let held = |aspect: Aspect| -> BTreeSet<String> {
             // Used directly, or named by report blocks, planning segments and page templates.
             let mut ids: BTreeSet<String> = overview.iter().filter(|u| u.aspect == aspect && (u.pages > 0 || u.devices > 0)).map(|u| u.id.clone()).collect();
@@ -93,7 +95,7 @@ pub fn plan(prj: &Project, opts: &Opts) -> Plan {
             }
         }
         let codes_in_revisions: BTreeSet<(&str, String)> = structure::code_overview(&shown).into_iter().filter(|u| u.pages > 0).map(|u| (u.kind.key, u.id)).collect();
-        for u in structure::code_overview(prj).into_iter().filter(|u| u.defined && u.pages == 0) {
+        for u in structure::code_overview(&whole).into_iter().filter(|u| u.defined && u.pages == 0) {
             let name = format!("{}{}", u.kind.prefix, u.id);
             if codes_in_revisions.contains(&(u.kind.key, u.id.clone())) {
                 p.kept.structure.push(name);
@@ -104,14 +106,16 @@ pub fn plan(prj: &Project, opts: &Opts) -> Plan {
         }
     }
     if opts.translations {
-        let (lines, in_revisions) = (translation::source_lines(prj), translation::source_lines(&shown));
-        for line in prj.languages.dictionary.keys().filter(|l| !lines.contains(*l)) {
+        let dict = &prj.languages.dictionary;
+        let used = |p: &Project| translation::used_entries(dict, &translation::source_lines(p));
+        let (lines, in_revisions) = (used(&whole), used(&shown));
+        for line in dict.keys().filter(|l| !lines.contains(*l)) {
             if in_revisions.contains(line) { &mut p.kept.translations } else { &mut p.remove.translations }.push(line.clone());
         }
     }
     if opts.schemes {
         let in_revisions = shown.scheme_usage();
-        for s in props::unused_schemes(prj) {
+        for s in props::unused_schemes(&whole) {
             if in_revisions.contains_key(&s.name) { &mut p.kept.schemes } else { &mut p.remove.schemes }.push(s.name.clone());
         }
     }
@@ -134,6 +138,7 @@ pub fn compress(prj: &mut Project, opts: &Opts) -> Plan {
         prj.structures.remove_code(kind.key, id);
     }
     prj.languages.dictionary.retain(|line, _| !p.remove.translations.contains(line));
+    prj.languages.machine.retain(|line, _| !p.remove.translations.contains(line));
     for name in &p.remove.schemes {
         props::remove_scheme(prj, name);
     }

@@ -50,7 +50,7 @@ never stated from memory.
 | [0006](0006-standards-as-library-items.md) | Standards as library items | Accepted 2026-11-30 | [0.13](../roadmap/phase-0-decisions.md#0-13) |
 | [0007](0007-format-language.md) | The format language of block properties | Accepted 2026-11-30 | [0.14](../roadmap/phase-0-decisions.md#0-14) |
 | [0008](0008-network-share-collaboration.md) | Collaboration on network shares | Accepted 2026-11-30; amended 2026-12-03 | [0.15](../roadmap/phase-0-decisions.md#0-15) |
-| [0009](0009-connections-on-definition-points.md) | Connections with data on definition points | Accepted 2026-11-30 | [D-AG02](../roadmap/decisions.md#d-ag02) |
+| [0009](0009-connections-on-definition-points.md) | Connections with data on definition points | Accepted 2026-11-30; amendment proposed 2026-12-19 (drawn wires, class by id) | [D-AG02](../roadmap/decisions.md#d-ag02) |
 | [0010](0010-configuration-layer.md) | Configuration layer in scope | Accepted 2026-11-30 | [D-AG06](../roadmap/decisions.md#d-ag06) |
 | [0011](0011-3d-snap-pairs-then-constraints.md) | 3D snap pairs, then constraints | Accepted 2026-11-30 | [D-AG08](../roadmap/decisions.md#d-ag08) |
 | [0012](0012-sections-as-saved-filters.md) | Sections as saved filters | Accepted 2026-11-30 | [D-AG21](../roadmap/decisions.md#d-ag21) |
@@ -58,5 +58,7 @@ never stated from memory.
 | [0014](0014-store-capabilities.md) | JSON and SQLite projects, with store capabilities | Superseded by 0015 (2026-12-03) | [0.17](../roadmap/phase-0-decisions.md#0-17) |
 | [0015](0015-json-project-store.md) | JSON files are the one project store | Accepted 2026-12-03 | [0.18](../roadmap/phase-0-decisions.md#0-18) |
 | [0016](0016-object-locks.md) | Object locks in shared sessions | Accepted 2026-12-03 | [0.19](../roadmap/phase-0-decisions.md#0-19) |
-| [0017](0017-macros-as-component-classes.md) | Macros are component classes; symbols are their drawings | Proposed | [D-AG05](../roadmap/decisions.md#d-ag05) |
+| [0017](0017-macros-as-component-classes.md) | Macros are component classes; symbols are their drawings | Accepted 2026-12-22 | [D-AG05](../roadmap/decisions.md#d-ag05) |
+| [0018](0018-extensions-and-code-mode.md) | Three extension tiers and code mode on the command registry | Proposed | [2.50](../roadmap/phase-2-object-model.md#2-50) |
 | [0019](0019-electrical-discipline-of-bim.md) | OpenECraft is the electrical discipline of BIM, linked by ids, reading each other's files | Proposed | [D-C4](../roadmap/decisions.md#d-c4) |
+| [0020](0020-text-size-iso-3098.md) | Text sizes are ISO 3098 capital heights | Proposed 2026-12-19 (merged in #1140) | [D-T1](../roadmap/decisions.md#d-t1) |

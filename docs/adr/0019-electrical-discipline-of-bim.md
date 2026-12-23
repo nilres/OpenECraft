@@ -59,6 +59,8 @@ EPLAN couples to one BIM tool through its pre-planning interface by exchanging p
   ([drawing-output.md](../architecture/drawing-output.md#graphic-objects-specified-after-ifccad)), so drawings publish
   to IFCCAD without a second drawing model.
 - The alpha status of IFCX and IFCCAD is a risk; IFC 4.3 works first and stays.
+- Nothing is built before [6.21](../roadmap/phase-6-beyond.md#6-21) starts: until then BIM stays the IFC 4.3 export, and earlier
+  items reserve no fields for the link (maintainer, #1135).
 
 ## Alternatives considered
 

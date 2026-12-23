@@ -13,11 +13,13 @@
 //! [`ProjectFolder::changed_since_fold`]: crate::store::ProjectFolder::changed_since_fold
 
 use super::journal::{self, segments};
-use crate::engine::journal::Line;
+use crate::engine::journal::{Line, LineOp};
 use crate::engine::replay::{self, Report};
+use crate::engine::{self, ClientId, Origin, Txn, TypedOp};
 use crate::fsys::FileSystem;
 use crate::model::Project;
 use openecraft_i18n::{io_error, tr, tr_fmt};
+use std::collections::BTreeSet;
 use std::io;
 use std::path::Path;
 
@@ -33,6 +35,10 @@ pub struct Pending {
     /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
     live: Option<u64>,
 }
+
+/// The command of a line that holds the conflicts the user had not decided when the project was
+/// closed: no step of the history ([`crate::store::journal_history::past`]).
+pub const UNDECIDED: &str = "undecided_conflicts";
 
 /// What [`Pending::replay`] did.
 #[derive(Clone, Debug, Default)]
@@ -89,13 +95,36 @@ impl Pending {
         self.live.is_some()
     }
 
-    /// Replays the lines over `prj`, the project of the files; `foreign`: the files changed
-    /// since the last fold.
-    pub fn replay(self, prj: &mut Project, foreign: bool) -> Replayed {
+    /// The highest number of the lines to replay; 0 without one.
+    pub fn max_seq(&self) -> u64 {
+        self.lines.iter().map(|l| l.seq).max().unwrap_or(0)
+    }
+
+    /// The lines to replay, by number.
+    pub fn lines(&self) -> &[Line] {
+        &self.lines
+    }
+
+    /// The numbers of the lines to replay.
+    pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
+        self.lines.iter().map(|l| l.seq)
+    }
+
+    /// Replays the lines over `prj` and keeps them: for every state of an undo history (a
+    /// takeover, `History::rebase`), [`Pending::replay`] for the report.
+    pub fn replay_over(&self, prj: &mut Project) -> Report {
         let mut report = Report::default();
         for line in &self.lines {
             replay::replay(prj, line, &mut report);
         }
+        report
+    }
+
+    /// Replays the lines over `prj`, the project of the files; `foreign`: the files changed
+    /// since the last fold.
+    pub fn replay(self, prj: &mut Project, foreign: bool) -> Replayed {
+        let mut report = self.replay_over(prj);
+        report.settle(prj);
         // Never a number at or above a line of a running session: a fold that records it would count that line as folded.
         let seq = self.lines.iter().map(|l| l.seq).max().unwrap_or(0).min(self.live.map_or(u64::MAX, |first| first - 1));
         Replayed { report, seq, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
@@ -114,7 +143,7 @@ impl Replayed {
             });
         }
         if !r.conflicts.is_empty() {
-            notes.push(tr_fmt!("{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values", r.conflicts.len()));
+            notes.push(conflicts_note(r.conflicts.len()));
         }
         if r.lost > 0 {
             notes.push(tr_fmt!("{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values", r.lost));
@@ -127,20 +156,79 @@ impl Replayed {
     }
 }
 
+/// What was changed between `before` and `now` made again over `files`: a host whose fold met
+/// files another program changed reads the project again from them (`files`), and `before` is its
+/// project at the last fold that kept no such file. Gives the project with both changes and what
+/// the replay did; where both changed one value the files keep theirs, a conflict of the line
+/// `seq`. The counter of the ids and the client number are of the working copy: they go on from
+/// `now` and conflict with nothing.
+pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Project, Report) {
+    let counts = |op: &TypedOp| matches!(op, TypedOp::SetField { after, .. } if matches!(after.name(), "next_id" | "client"));
+    // The ops themselves, also those of whole fields, which a line of the journal only names.
+    let ops = engine::diff(before, now).into_iter().filter(|op| !counts(op)).map(LineOp::Typed).collect();
+    let line = Line { ops, ..Line::at(seq, 0, "", &Txn::new(ClientId(0), Origin::Editor, "foreign_files", 0, Vec::new()), 0) };
+    let mut next = files.clone();
+    next.next_id = if next.client == now.client { next.next_id.max(now.next_id) } else { now.next_id };
+    next.client = now.client;
+    next.id_floor.0 = next.id_floor.0.max(now.id_floor.0);
+    if let Some(own) = now.clients.get(now.client).filter(|_| next.clients.get(now.client).is_none()) {
+        next.clients.add(own.clone());
+    }
+    let mut report = Report::default();
+    replay::replay(&mut next, &line, &mut report);
+    report.settle(&next);
+    (next, report)
+}
+
+/// The note that the project was read again with `files` files of another program ([`redo`]).
+pub fn redone_note(files: usize) -> String {
+    tr_fmt!("Another program changed files of the project meanwhile ({}): the project was read again with them and the changes made here were made on it again", files)
+}
+
+/// The note of `n` conflicts the files' values won.
+pub fn conflicts_note(n: usize) -> String {
+    tr_fmt!("{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values", n)
+}
+
 /// Removes the segments `names` of the journal of `project_dir` once a fold recorded `seq`
-/// or a higher number: those whose lines all have such a number. Returns how many went.
+/// or a higher number: those whose lines all have such a number. Their lines go to the
+/// history first ([`crate::store::journal_history::keep`]). Returns how many went.
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
-    let folded = |name: &String| fs.read(&dir.join(name)).is_ok_and(|bytes| crate::engine::journal::max_seq(&bytes) <= seq);
-    let dropped = |name: &&String| folded(name) && fs.remove_file(&dir.join(name)).is_ok();
-    let gone: Vec<&String> = names.iter().filter(dropped).collect();
+    let read = |name: &String| Some((name.clone(), fs.read(&dir.join(name)).ok()?));
+    let folded: Vec<(String, Vec<u8>)> = names.iter().filter_map(read).filter(|(_, bytes)| crate::engine::journal::max_seq(bytes) <= seq).collect();
+    if journal::remove_kept(fs, project_dir, &folded) == 0 {
+        return 0;
+    }
+    let gone: Vec<&String> = folded.iter().map(|(name, _)| name).filter(|name| !fs.exists(&dir.join(name))).collect();
     for name in &gone {
-        // The lock file a killed program left: no other holder has it.
-        let (other, client, _, session, _, _) = journal::segment_key(name);
-        let live = dir.join(journal::live_name(client, &session));
-        if !other && !fs.is_held(&live) {
-            _ = fs.remove_file(&live);
-        }
+        drop_lock(fs, &dir, name);
+    }
+    gone.len()
+}
+
+/// Removes the lock file a killed program left with the segment `name`: no other holder has it.
+fn drop_lock(fs: &dyn FileSystem, dir: &Path, name: &str) {
+    let (other, client, _, session, _, _) = journal::segment_key(name);
+    let live = dir.join(journal::live_name(client, &session));
+    if !other && !fs.is_held(&live) {
+        _ = fs.remove_file(&live);
+    }
+}
+
+/// Removes those of the replayed segments `names` that `client` wrote and no fold holds: the
+/// user discarded what they brought ([`journal::discard`]). The segments of other clients, the
+/// lines of command line runs and agents the session had taken and those numbered `kept` (of a
+/// host it took over from) stay and are replayed again. Returns how many segments went.
+pub fn discard_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], client: u16, kept: &BTreeSet<u64>) -> usize {
+    let Ok(folded) = journal::folded_seq(fs, project_dir) else { return 0 };
+    let own = |name: &str| {
+        let (other, number, ..) = journal::segment_key(name);
+        !other && number == client
+    };
+    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name), |l| matches!(l.front_end, Origin::Cli | Origin::Mcp) || kept.contains(&l.seq));
+    for name in &gone {
+        drop_lock(fs, &project_dir.join(journal::DIR), name);
     }
     gone.len()
 }

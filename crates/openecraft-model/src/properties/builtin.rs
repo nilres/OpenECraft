@@ -61,7 +61,10 @@ impl Row {
 const AC_DC: &[&str] = &["AC", "DC", "AC/DC"];
 const IP: &[&str] = &["IP00", "IP20", "IP40", "IP44", "IP54", "IP55", "IP65", "IP66", "IP67", "IP68", "IP69K"];
 const POLLUTION: &[&str] = &["1", "2", "3", "4"];
-const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface"];
+const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
+/// Sides of the lead; beside a horizontal one left is above it and right below it.
+const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
+const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
     // ------------------------------------------------------------------ project
@@ -198,7 +201,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.breaking_capacity", tr_const!("Rated short-circuit breaking capacity"), Device, Electrical, Real, "kA"),
     r("device.conditional_current", tr_const!("Rated conditional short-circuit current"), Device, Electrical, Real, "kA"),
     r("device.utilization", tr_const!("Utilization category"), Device, Electrical, Choice, "").of(&["AC-1", "AC-3", "AC-4", "AC-15", "DC-1", "DC-3", "DC-13"]),
-    r("device.power_loss", tr_const!("Power loss"), Device, Electrical, Real, "W"),
+    r("device.power_loss", tr_const!("Power loss"), Device, Electrical, Real, "W").or("device.parts_power_loss"),
     r("device.inrush_current", tr_const!("Inrush current"), Device, Electrical, Real, "A"),
     r("device.leakage_current", tr_const!("Leakage current"), Device, Electrical, Real, "mA"),
     r("device.overvoltage_category", tr_const!("Overvoltage category"), Device, Electrical, Choice, "").of(&["I", "II", "III", "IV"]),
@@ -602,4 +605,23 @@ pub(super) const ROWS: &[Row] = &[
     r("project.import_unit", tr_const!("Unit of length of imported 3D models that name none"), Project, General, Choice, "").of(openecraft_parts::import3d::ModelUnit::KEYS).setting(),
     r("project.import_bodies", tr_const!("Bodies kept of imported 3D models with several"), Project, General, Choice, "").of(openecraft_parts::import3d::Bodies::KEYS).setting(),
     r("project.import_up_axis", tr_const!("Axis of imported 3D models that points up"), Project, General, Choice, "").of(openecraft_parts::import3d::UpAxis::KEYS).setting(),
+    r("project.min_text_height", tr_const!("Minimum height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.text_clearance", tr_const!("Clearance between the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.min_text_height_floor", tr_const!("Least height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.iso_text_heights", tr_const!("Text sizes are heights of the capitals (ISO 3098)"), Project, General, Bool, "").ro(),
+    // Where a new terminal or a function without a tag of its own looks for the strip or tag it adopts (F08.10, F04.4).
+    r("project.search_direction", tr_const!("Search direction of strip and tag adoption"), Project, General, Choice, "").of(SEARCH_DIRECTIONS).setting(),
+    r("page.search_direction", tr_const!("Search direction of strip and tag adoption"), Page, General, Choice, "").of(SEARCH_DIRECTIONS),
+    r("project.skip_required_accessories", tr_const!("Do not add the required accessories of a part selected for a device"), Project, General, Bool, "").setting(),
+    r("project.max_planning_level", tr_const!("Highest level of detail of a planning object"), Project, General, Integer, "").setting(),
+    r("project.units", tr_const!("Units of measurement"), Project, Documentation, Choice, "").of(&["mm", "in"]),
+    r("page.cover_layout", tr_const!("Cover sheet layout"), Page, General, Choice, "").of(&["built_in", "own"]),
+    r("device.parts_power_loss", tr_const!("Power loss of the parts"), Device, Electrical, Real, "W").ro(),
+    // Where the connection point designations placed automatically stand (#1544).
+    r("project.pin_label_side", tr_const!("Side of the connection point designations"), Project, General, Choice, "").of(PIN_LABEL_SIDES).setting(),
+    r("project.pin_label_offset_x", tr_const!("Rightward shift of the connection point designations"), Project, General, Real, "mm").setting(),
+    r("project.pin_label_offset_y", tr_const!("Downward shift of the connection point designations"), Project, General, Real, "mm").setting(),
+    r("page.pin_label_side", tr_const!("Side of the connection point designations"), Page, General, Choice, "").of(PIN_LABEL_SIDES),
+    r("page.pin_label_offset_x", tr_const!("Rightward shift of the connection point designations"), Page, General, Real, "mm"),
+    r("page.pin_label_offset_y", tr_const!("Downward shift of the connection point designations"), Page, General, Real, "mm"),
 ];

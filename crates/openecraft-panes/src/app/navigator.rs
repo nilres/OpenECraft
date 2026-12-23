@@ -7,6 +7,8 @@ use super::*;
 pub enum PageAction {
     None,
     Goto(usize),
+    /// Shows the switched-off page of this id in a window.
+    SwitchedOff(u64),
     Properties(usize),
     Lock(openecraft_core::collab::Target, bool),
     Table,
@@ -25,19 +27,6 @@ impl PageAction {
             PageAction::None => other,
             a => a,
         }
-    }
-}
-
-/// The devices of the levels of the structure tree, each with the levels below it.
-pub fn device_nodes(ui: &mut egui::Ui, nodes: &[openecraft_view::Node<&String>], device: &mut dyn FnMut(&mut egui::Ui, &String)) {
-    for node in nodes {
-        let title = if node.structure.is_empty() { tr("(no structure)").to_string() } else { node.title.clone() };
-        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).strong()).default_open(true), ("structure", node.structure.as_str()), |ui| {
-            for tag in &node.items {
-                device(ui, tag);
-            }
-            device_nodes(ui, &node.children, device);
-        });
     }
 }
 

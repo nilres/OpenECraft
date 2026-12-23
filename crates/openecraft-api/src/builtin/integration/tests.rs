@@ -1,5 +1,8 @@
 use crate::builtin::testing::*;
+use crate::Args;
+use openecraft_integration::integration::{self, Profile};
 use serde_json::json;
+use std::collections::BTreeMap;
 
 const NETLIST: &str = r#"(export (version "E")
   (design (source "io-board.kicad_sch") (tool "Eeschema 8.0.6"))
@@ -159,11 +162,12 @@ fn import_schemes_are_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_import_scheme", json!({ "scheme": scheme }), true, &[]);
     let s = &prj.integration.import_schemes[0];
     assert_eq!((s.key.column.as_str(), s.fields[0].from.column.as_str()), ("Kennzeichen", "Artikel"));
+    assert_eq!(s.key.convert, "if starts_with(value, \"-\") { value } else { \"-\" & value }", "the steps of older versions become an expression");
     let mut work = prj.clone();
     let list = p.command("list_import_schemes").unwrap().clone();
     assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["schemes"][0]["missing"], "mark");
     let set = p.command("set_import_scheme").unwrap().clone();
-    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
+    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A", "convert": "upper(value" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
         assert!(p.run(&set, &mut work, json!({ "scheme": bad }).as_object().unwrap()).is_err(), "{bad}");
     }
     let prj = step(&p, &prj, "remove_import_scheme", json!({ "name": "ERP" }), true, &[]);
@@ -187,4 +191,144 @@ fn export_profiles_are_typed_steps_that_undo() {
     }
     let prj = step(&p, &prj, "remove_export_profile", json!({ "name": "S7" }), true, &[]);
     assert!(prj.integration.export_profiles.is_empty());
+}
+
+/// A company library on `fs` at `/company`: the library files of a project with the import scheme
+/// `ERP` and the export profile `Devices`.
+fn company_library(fs: &openecraft_core::fsys::MemoryFs) -> std::path::PathBuf {
+    use openecraft_core::fsys::FileSystem;
+    use openecraft_core::model::integration::{ColumnMap, ExportProfile, ImportScheme};
+    use openecraft_core::storage::library;
+    let mut company = openecraft_core::model::Project::default();
+    company.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: ColumnMap { column: "Kennzeichen".into(), convert: String::new() }, ..ImportScheme::default() });
+    company.integration.export_profiles.push(ExportProfile { name: "Devices".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    company.sync_library_ids(&openecraft_core::model::Project::default());
+    let dir = std::path::PathBuf::from("/company");
+    for (rel, content) in library::files(&company).unwrap().into_iter().filter(|(rel, _)| library::is_file(rel)) {
+        let path = dir.join(&rel);
+        fs.create_dir_all(path.parent().unwrap()).unwrap();
+        fs.write(&path, &content).unwrap();
+    }
+    dir
+}
+
+#[test]
+fn a_scheme_and_a_profile_of_the_company_library_are_found_when_the_project_has_none_of_the_name() {
+    use super::{export_profile, import_scheme};
+    let fs = openecraft_core::fsys::MemoryFs::default();
+    let dir = company_library(&fs);
+    let mut prj = openecraft_core::model::Project::default();
+    assert!(import_scheme(&fs, &prj, "ERP").is_err(), "no master library: the project's own only");
+    prj.standards.masters.insert("general".into(), dir.to_string_lossy().into_owned());
+    let scheme = import_scheme(&fs, &prj, "ERP").unwrap();
+    assert_eq!((scheme.system.as_str(), scheme.key.column.as_str()), ("erp", "Kennzeichen"));
+    assert_eq!(export_profile(&fs, &prj, "Devices").unwrap().exporter, "device_list");
+    assert!(import_scheme(&fs, &prj, "PLM").is_err() && export_profile(&fs, &prj, "Other").is_err());
+    // The project's own of the same name wins.
+    prj.integration.import_schemes.push(openecraft_core::model::integration::ImportScheme { name: "ERP".into(), system: "own".into(), ..Default::default() });
+    assert_eq!(import_scheme(&fs, &prj, "ERP").unwrap().system, "own");
+}
+
+#[test]
+fn an_export_takes_a_profile_of_the_company_library() {
+    let fs = openecraft_core::fsys::MemoryFs::default();
+    let dir = company_library(&fs);
+    let (p, mut prj) = crate::builtin::step_testing::setup();
+    prj.standards.masters.insert("general".into(), dir.to_string_lossy().into_owned());
+    let args = json!({ "profile": "Devices" }).as_object().unwrap().clone();
+    let out = crate::output::export_content(&p, Some(&fs), &prj, &crate::params::Args(&args), None).unwrap();
+    let text = out.text().unwrap();
+    assert!(text.lines().next().unwrap().contains("tag"), "{text}");
+    let none = json!({ "profile": "Missing" }).as_object().unwrap().clone();
+    assert!(crate::output::export_content(&p, Some(&fs), &prj, &crate::params::Args(&none), None).is_err());
+}
+
+/// The editor runs `export` without files: it reads no master library (the editor asks its user
+/// before it reads one), only the project's own profiles count.
+#[test]
+fn an_export_without_files_reads_no_master_library() {
+    let (p, mut prj) = crate::builtin::step_testing::setup();
+    prj.standards.masters.insert("general".into(), "/nowhere/company".into());
+    let args = json!({ "profile": "Devices" }).as_object().unwrap().clone();
+    let export = crate::output::find("export").unwrap();
+    let error = (export.run)(&p, Some(&mut prj), &crate::params::Args(&args), &mut crate::output::NoFiles).unwrap_err();
+    assert!(error.contains("Devices") && !error.contains("nowhere"), "{error}");
+}
+
+/// A file for the connector `id` that changes objects of the demo project.
+fn changed_file(prj: &openecraft_core::model::Project, an: &openecraft_core::analysis::Analysis, id: &str) -> String {
+    let part = &prj.parts[0].number;
+    let placed = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| i.kind == openecraft_core::panel::ItemKind::Device && !i.tag.is_empty()).unwrap();
+    let wire = &an.wiring[0];
+    let page = openecraft_core::structure::page_full_name(&prj.pages[0]);
+    let tag = prj.devices.keys().next().unwrap();
+    match id {
+        "erp" => json!([{ "part_number": part, "erp_number": "100-200", "price": "12,5" }, { "part_number": "NOT-HERE", "price": "1" }]),
+        "procurement" => json!([{ "part_number": part, "order_status": "confirmed", "ordered": 4 }]),
+        "plm" => json!([{ "part_number": part, "item_id": "ITEM-1", "lifecycle": "Released" }]),
+        "pdm" => json!({ "project": { "document_number": "DOC-1" }, "documents": [{ "document": page, "document_number": "DOC-2", "state": "Released" }] }),
+        "ecad" | "kicad" => json!([{ "tag": tag, "part_number": "GEN.NEW", "description": "From the board" }]),
+        "mcad" | "freecad" => json!([{ "tag": placed.tag, "x": placed.x + 25.0 }]),
+        "wiring_machine" => json!([{ "from": wire.from, "to": wire.to, "status": "OK" }]),
+        id => panic!("no file for the connector {id}"),
+    }
+    .to_string()
+}
+
+#[test]
+fn every_connector_imports_through_its_merger_what_the_import_tool_does() {
+    use openecraft_core::interchange::Row;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let args = json!({ "date": "2026-12-23" }).as_object().unwrap().clone();
+    for c in integration::CONNECTORS {
+        let mut prj = openecraft_core::sample::demo_project();
+        let an = openecraft_analysis::builtin_analysis(&prj);
+        // The export leaves the baseline the import compares with.
+        integration::export(&mut prj, &an, c, "2026-12-01");
+        assert!(!prj.integration.baseline[c.id].is_empty(), "{}", c.id);
+        let file = changed_file(&prj, &an, c.id);
+        let merger = p.merger(c.id).unwrap_or_else(|| panic!("no import {}", c.id));
+        let crate::Merge::Own { propose, apply } = &merger.run else { panic!("{} makes its own proposal", c.id) };
+
+        let preview = integration::import(&prj, &an, c, &file, &BTreeMap::new()).unwrap();
+        let before = prj.clone();
+        let proposal = propose(&prj, &an, file.as_bytes(), &Args(&args)).unwrap();
+        assert!(prj == before, "{}: a proposal leaves the project and its baseline", c.id);
+        let rows: Vec<Row> = integration::proposal(c, &preview).rows;
+        assert!(proposal.changes_anything(), "{}: {proposal:?}", c.id);
+        assert_eq!(proposal.rows, rows, "{}", c.id);
+
+        let mut expected = prj.clone();
+        assert!(integration::apply(&mut expected, &an, c, &preview.changes, false, "2026-12-23") > 0);
+        apply(&mut prj, &an, &proposal, &Args(&args)).unwrap();
+        assert!(prj == expected, "{}: values, baseline and log as the import tool leaves them", c.id);
+        assert!(prj != before && prj.integration.log.len() == 2, "{}", c.id);
+    }
+}
+
+#[test]
+fn a_value_changed_on_both_sides_stays_unless_the_host_overwrites_it() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let crate::Merge::Own { propose, apply } = p.merger("erp").unwrap().run.clone() else { panic!("erp makes its own proposal") };
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.integration.profiles.push(Profile { name: "SAP".into(), connector: "erp".into(), mapping: BTreeMap::from([("erp_number".to_string(), "MATNR".to_string())]) });
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    integration::export(&mut prj, &an, integration::connector("erp").unwrap(), "");
+    // A part of the bill of materials: the export knows its price.
+    let part = integration::bom(&prj, &an).into_iter().map(|l| l.part).find(|n| prj.parts.iter().any(|p| p.number == *n)).unwrap();
+    let price = |prj: &openecraft_core::model::Project| prj.parts.iter().find(|p| p.number == part).unwrap().price;
+    prj.parts.iter_mut().find(|p| p.number == part).unwrap().price = 77.0;
+    let file = format!("Material;MATNR;price\n{part};100-200;88\n");
+    let args = json!({ "profile": "SAP" }).as_object().unwrap().clone();
+    let mut proposal = propose(&prj, &an, file.as_bytes(), &Args(&args)).unwrap();
+    assert_eq!((proposal.rows.len(), proposal.conflicts()), (1, 1), "{proposal:?}");
+    let mut kept = prj.clone();
+    apply(&mut kept, &an, &proposal, &Args(&args)).unwrap();
+    assert_eq!((price(&kept), kept.integration.items[&part].erp_number.as_str()), (77.0, "100-200"));
+    assert_eq!(kept.integration.log.last().unwrap().conflicts, 1);
+    proposal.overwrite_conflicts();
+    apply(&mut prj, &an, &proposal, &Args(&args)).unwrap();
+    assert_eq!(price(&prj), 88.0);
+    let unknown = json!({ "profile": "Nope" }).as_object().unwrap().clone();
+    assert!(propose(&prj, &an, file.as_bytes(), &Args(&unknown)).unwrap_err().contains("Nope"));
 }

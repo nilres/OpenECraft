@@ -129,14 +129,9 @@ pub fn report_form<'a>(prj: &'a Project, kind: impl Into<ReportId>, scheme: &str
 }
 
 /// The places that choose a scheme of the report `kind` by name: its report blocks and report pages (also those
-/// parked in model options).
+/// of inactive options).
 fn scheme_refs(prj: &mut Project, kind: ReportId) -> impl Iterator<Item = &mut String> {
-    use crate::model::options::Item;
-    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
-        Item::Page(pg) => Some(&mut **pg),
-        _ => None,
-    });
-    let pages = prj.pages.iter_mut().chain(parked).filter(move |p| p.kind == PageKind::Report(kind)).filter_map(|p| p.report.as_mut().map(|r| &mut r.scheme));
+    let pages = prj.pages.iter_mut().chain(prj.model_options.switched_off_pages_mut()).filter(move |p| p.kind == PageKind::Report(kind)).filter_map(|p| p.report.as_mut().map(|r| &mut r.scheme));
     prj.report_blocks.iter_mut().filter(move |b| b.kind == kind).map(|b| &mut b.scheme).chain(pages)
 }
 
@@ -167,15 +162,10 @@ pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -
     true
 }
 
-/// The places that choose a title block by name: pages (also those parked in model options), page
+/// The places that choose a title block by name: pages (also those of inactive options), page
 /// templates and plot frames (also those of the standards), page types and the project default.
 fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
-    use crate::model::options::Item;
-    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
-        Item::Page(pg) => Some(&mut pg.title_block),
-        _ => None,
-    });
-    let pages = prj.pages.iter_mut().map(|pg| &mut pg.title_block).chain(parked);
+    let pages = prj.pages.iter_mut().chain(prj.model_options.switched_off_pages_mut()).map(|pg| &mut pg.title_block);
     let templates = prj.page_templates.iter_mut().map(|t| &mut t.title_block);
     let frames = prj.forms.frames.iter_mut().map(|f| &mut f.title_block);
     let types = prj.forms.page_type_title_blocks.values_mut();
@@ -393,8 +383,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "frame" => crate::frame::display_name(crate::frame::page_frame_name(prj, page_i)),
         "frame.paper" => crate::frame::of_page(prj, page_i).paper.name().into(),
         "frame.size" => crate::frame::of_page(prj, page_i).summary(),
-        "frame.columns" => crate::frame::of_page(prj, page_i).columns.to_string(),
-        "frame.rows" => crate::frame::of_page(prj, page_i).rows.to_string(),
+        "frame.columns" => crate::frame::of_page(prj, page_i).column_count().to_string(),
+        "frame.rows" => crate::frame::of_page(prj, page_i).row_count().to_string(),
         "frame.column.first" => crate::frame::column_range(prj, page_i).0,
         "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
@@ -469,7 +459,7 @@ pub fn stamp_text(prj: &Project) -> Option<&str> {
         Some(Status::Draft) => &s.draft,
         Some(Status::InReview | Status::Rejected) => &s.review,
         Some(Status::Approved) => &s.approved,
-        Some(Status::Released) => &s.released,
+        Some(Status::Released | Status::Checkpoint) => &s.released,
         None if crate::revision::last_released(prj).is_some() => &s.released,
         None => &s.draft,
     };
@@ -487,7 +477,7 @@ pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
     // Fitted: the longest line along 70 % of the page's diagonal at the angle.
     let (sin, cos) = s.angle.to_radians().sin_cos();
     let reach = (area.width() / cos.abs().max(0.01)).min(area.height() / sin.abs().max(0.01)) * 0.7;
-    let size = if s.size > 0.0 { s.size } else { (reach / (longest * 0.62)).clamp(5.0, 80.0) };
+    let size = if s.size > 0.0 { s.size } else { (reach / (longest * crate::text::LETTER)).clamp(5.0, 80.0) };
     let style = crate::render::TextStyle { angle: s.angle, bold: true, ..crate::render::TextStyle::plain(size, Anchor::Center, VAnchor::Middle) };
     let c = area.center();
     for (i, l) in text.lines().enumerate() {

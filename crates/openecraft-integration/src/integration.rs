@@ -14,6 +14,7 @@ use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal,
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, HashMap};
 pub use openecraft_core::cross_select::{bom, number, BomLine};
 
@@ -82,6 +83,18 @@ impl Target {
             Target::Project => tr("Project"),
         }
     }
+
+    /// What the rows of a proposal call it.
+    fn kind(self) -> Kind {
+        match self {
+            Target::Part => Kind::Part,
+            Target::Device => Kind::Device,
+            Target::Placement => Kind::Placement,
+            Target::Wire => Kind::Wire,
+            Target::Document => Kind::Document,
+            Target::Project => Kind::Project,
+        }
+    }
 }
 
 /// A connector: the file format of one kind of system, in both directions.
@@ -92,6 +105,8 @@ pub struct Connector {
     pub help: &'static str,
     /// File extension of the export.
     pub extension: &'static str,
+    /// Extensions of the files its imports read, in lower case.
+    pub reads: &'static [&'static str],
     /// What imports change and which fields they take over (in this order).
     pub target: Target,
     pub accepts: &'static [Field],
@@ -122,6 +137,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("ERP item master and bill of materials (CSV)"),
         help: tr_const!("Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times"),
         extension: "csv",
+        reads: &["csv", "json"],
         target: Target::Part,
         accepts: &[Field::ErpNumber, Field::Description, Field::Price, Field::Currency, Field::Stock, Field::LeadTime],
         export: connectors::erp,
@@ -134,6 +150,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("PDM documents and metadata (JSON)"),
         help: tr_const!("Exports the project and page metadata with the revisions; imports document numbers, revisions and states"),
         extension: "json",
+        reads: &["csv", "json"],
         target: Target::Document,
         accepts: &[Field::DocumentNumber, Field::Revision, Field::State],
         export: connectors::pdm,
@@ -146,6 +163,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("PLM engineering BOM (JSON)"),
         help: tr_const!("Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states"),
         extension: "json",
+        reads: &["csv", "json"],
         target: Target::Part,
         accepts: &[Field::ItemId, Field::Revision, Field::Lifecycle],
         export: connectors::plm,
@@ -158,6 +176,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("ECAD components and netlist (JSON)"),
         help: tr_const!("Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components"),
         extension: "json",
+        reads: &["csv", "json"],
         target: Target::Device,
         accepts: &[Field::PartNumber, Field::Description],
         export: connectors::ecad,
@@ -170,6 +189,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("MCAD device placement (CSV)"),
         help: tr_const!("Exports the positions and sizes of the devices in the panel layout; imports positions changed in the MCAD system"),
         extension: "csv",
+        reads: &["csv", "json"],
         target: Target::Placement,
         accepts: &[Field::X, Field::Y, Field::Z],
         export: connectors::mcad,
@@ -182,6 +202,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("Procurement order list (CSV)"),
         help: tr_const!("Exports the order list per supplier (required quantity less stock, rounded to packs); imports order confirmations"),
         extension: "csv",
+        reads: &["csv", "json"],
         target: Target::Part,
         accepts: &[Field::OrderStatus, Field::Ordered, Field::Delivery, Field::Stock, Field::Price],
         export: connectors::procurement,
@@ -194,6 +215,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("Wiring machine job list (CSV)"),
         help: tr_const!("Exports the wires with cut length, stripping and ferrules for wire processing machines; imports the processing feedback as wiring marks"),
         extension: "csv",
+        reads: &["csv", "json"],
         target: Target::Wire,
         accepts: &[Field::Status, Field::Note],
         export: connectors::wiring_machine,
@@ -206,6 +228,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("KiCad netlist (.net)"),
         help: tr_const!("Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)"),
         extension: "net",
+        reads: &["csv", "json", "net"],
         target: Target::Device,
         accepts: &[Field::PartNumber, Field::Description],
         export: crate::kicad::net::export,
@@ -218,6 +241,7 @@ pub static CONNECTORS: &[Connector] = &[
         title: tr_const!("FreeCAD panel layout (macro, .FCStd)"),
         help: tr_const!("Exports the panel layout as a FreeCAD macro that builds it with named solids; imports the positions of devices moved in the saved FreeCAD document (.FCStd)"),
         extension: "FCMacro",
+        reads: &["csv", "json", "fcstd", "fcmacro"],
         target: Target::Placement,
         accepts: &[Field::X, Field::Y, Field::Z],
         export: connectors::freecad,
@@ -388,7 +412,7 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
     let link = || prj.integration.items.get(key).cloned().unwrap_or_default();
     Some(match target {
         Target::Part => {
-            let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == key)?;
+            let part = crate::parts::find_part(prj, None, key)?;
             match field {
                 Field::ErpNumber => link().erp_number,
                 Field::ItemId => link().item_id,
@@ -610,6 +634,8 @@ fn record_key(prj: &Project, an: &Analysis, target: Target, r: &Record) -> Optio
 /// Value of an imported field in the form the project stores.
 fn imported_value(field: Field, text: &str) -> Option<String> {
     let t = text.trim();
+    // A number too large to be stored is none.
+    let number = |t: &str| number(t).filter(|n| n.is_finite());
     match field {
         Field::Price | Field::Stock | Field::Ordered | Field::X | Field::Y | Field::Z => {
             if t.is_empty() {
@@ -649,12 +675,24 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
     let links = if documents { prj.integration.links_of_pages(&prj.pages) } else { Vec::new() };
     let mut out = Preview { records: recs.len(), ..Default::default() };
     for r in &recs {
-        let Some(key) = record_key(prj, an, c.target, r) else { continue };
+        // The object the GUID of the record names in this project: found also when it was renamed since.
+        let by_guid = r.get(&Field::Guid).and_then(|g| openecraft_core::objectid::object_of_guid(&prj.info.id, g));
+        let page_by_guid = by_guid.filter(|_| documents).and_then(|id| prj.pages.iter().position(|p| p.id == id));
+        let tag_by_guid = by_guid.filter(|_| matches!(c.target, Target::Device | Target::Placement)).and_then(|id| prj.names.tag_of(id)).map(str::to_string);
+        let by_key = record_key(prj, an, c.target, r);
+        let Some(key) = by_key.or_else(|| tag_by_guid.clone()).or_else(|| page_by_guid.map(|i| crate::structure::page_full_name(&prj.pages[i]))) else { continue };
         let target = if documents { document_target(&key) } else { c.target };
-        // The page of a document: by name, otherwise the page the key named at the export,
+        // The object the changes are made to: by GUID, else by the key of the file; the baseline
+        // keeps the values under the key of the export, which the file names.
+        let object = match &tag_by_guid {
+            Some(tag) if c.accepts.iter().any(|&f| current(prj, an, target, tag, f).is_some()) => tag.clone(),
+            _ => key.clone(),
+        };
+        // The page of a document: by GUID, by name, otherwise the page the key named at the export,
         // otherwise the page that has the document number as its foreign key (renamed since).
         let page = index.as_ref().filter(|_| target == Target::Document).and_then(|ix| {
-            ix.find(&key)
+            page_by_guid
+                .or_else(|| ix.find(&key))
                 .or_else(|| {
                     let id: u64 = base?.get(&page_id_key(&key))?.parse().ok()?;
                     prj.pages.iter().position(|p| p.id == id)
@@ -668,12 +706,12 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
         let value = |f: Field| match (target, page) {
             (Target::Document, Some(i)) => doc_field(links[i], f),
             (Target::Document, None) => None,
-            _ => current(prj, an, target, &key, f),
+            _ => current(prj, an, target, &object, f),
         };
-        // Changes name the page as it is called now.
+        // Changes name the object as it is called now.
         let changed = match page {
             Some(i) => crate::structure::page_full_name(&prj.pages[i]),
-            None => key.clone(),
+            None => object.clone(),
         };
         let mut matched = false;
         for &f in c.accepts {
@@ -744,7 +782,7 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change) -> bool {
             match ch.field {
                 Field::PartNumber => match d.parts.first_mut() {
                     Some(r) => r.number = ch.new.clone(),
-                    None => d.parts.push(PartRef { number: ch.new.clone(), count: 1, total:false }),
+                    None => d.parts.push(PartRef { number: ch.new.clone(), count: 1, total:false, ..Default::default() }),
                 },
                 Field::Description => d.description = ch.new.clone(),
                 _ => return false,
@@ -824,26 +862,62 @@ fn remember_documents(prj: &mut Project, c: &Connector, pages: &[usize]) {
 /// object with its changed fields, conflicts marked, and a row for each record that
 /// matches nothing in the project. Applied by [`apply`].
 pub fn proposal(c: &Connector, preview: &Preview) -> Proposal {
-    let kind = |t: Target| match t {
-        Target::Part => Kind::Part,
-        Target::Device => Kind::Device,
-        Target::Placement => Kind::Placement,
-        Target::Wire => Kind::Wire,
-        Target::Document => Kind::Document,
-        Target::Project => Kind::Project,
-    };
+    let mut rows: HashMap<(Target, &str), usize> = HashMap::new();
     let mut out = Proposal { system: c.id.to_string(), ..Default::default() };
     for ch in &preview.changes {
         let change = FieldChange { field: ch.field.code().to_string(), old: ch.old.clone(), new: ch.new.clone(), conflict: ch.conflict };
-        match out.rows.iter_mut().find(|r| r.kind == kind(ch.target) && r.key == ch.key) {
-            Some(r) => r.changes.push(change),
-            None => out.rows.push(Row { kind: kind(ch.target), key: ch.key.clone(), foreign: String::new(), action: Action::Change, object: None, matched: Some(Matched::Key), changes: vec![change], reason: String::new(), records_key: false }),
+        match rows.entry((ch.target, &ch.key)) {
+            Entry::Occupied(at) => out.rows[*at.get()].changes.push(change),
+            Entry::Vacant(at) => {
+                at.insert(out.rows.len());
+                out.rows.push(Row { kind: ch.target.kind(), key: ch.key.clone(), foreign: String::new(), action: Action::Change, object: None, matched: Some(Matched::Key), changes: vec![change], reason: String::new(), records_key: false });
+            }
         }
     }
     for key in &preview.unmatched {
-        out.rows.push(Row { kind: kind(c.target), key: key.clone(), foreign: String::new(), action: Action::Ambiguous, object: None, matched: None, changes: Vec::new(), reason: tr("Matches nothing in the project").to_string(), records_key: false });
+        out.rows.push(Row { kind: c.target.kind(), key: key.clone(), foreign: String::new(), action: Action::Ambiguous, object: None, matched: None, changes: Vec::new(), reason: tr("Matches nothing in the project").to_string(), records_key: false });
     }
     out
+}
+
+/// What importing the file `bytes` with a connector would change, as the proposal of a merger.
+/// A value several records of the file name is one change to the last of them, as [`apply`]
+/// leaves it.
+pub fn propose(prj: &Project, an: &Analysis, c: &Connector, bytes: &[u8], mapping: &BTreeMap<String, String>) -> Result<Proposal, String> {
+    let mut preview = import(prj, an, c, &decode(c, bytes)?, mapping)?;
+    let mut at = HashMap::new();
+    let mut changes: Vec<Change> = Vec::new();
+    for ch in std::mem::take(&mut preview.changes) {
+        match at.entry((ch.target, ch.key.clone(), ch.field)) {
+            Entry::Occupied(i) => changes[*i.get()] = ch,
+            Entry::Vacant(i) => {
+                i.insert(changes.len());
+                changes.push(ch);
+            }
+        }
+    }
+    preview.changes = changes;
+    let mut out = proposal(c, &preview);
+    if out.rows.is_empty() {
+        out.notes.push(tr_fmt!("The file has {} records; none of them changes the project", preview.records));
+    }
+    Ok(out)
+}
+
+/// Applies the rows chosen from a proposal of [`propose`] ([`apply`]): a value still marked as a
+/// conflict stays and is counted in the log.
+pub fn apply_proposal(prj: &mut Project, an: &Analysis, c: &Connector, proposal: &Proposal, date: &str) -> usize {
+    let target = |kind: Kind| [c.target, Target::Project].into_iter().find(|t| t.kind() == kind);
+    let changes: Vec<Change> = proposal
+        .rows
+        .iter()
+        .filter(|r| r.action == Action::Change)
+        .filter_map(|r| Some((r, target(r.kind)?)))
+        .flat_map(|(r, target)| {
+            r.changes.iter().filter_map(move |ch| Some(Change { target, key: r.key.clone(), field: Field::from_code(&ch.field)?, old: ch.old.clone(), new: ch.new.clone(), conflict: ch.conflict }))
+        })
+        .collect();
+    apply(prj, an, c, &changes, false, date)
 }
 
 /// Applies the changes of an import (conflicts only with `overwrite`), logs the

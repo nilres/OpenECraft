@@ -80,8 +80,9 @@ fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("a(b)\\"), "a\\(b\\)\\\\");
     assert_eq!(pdf_string("1.5 mm² – x"), "1.5 mm\\262 \\226 x");
     assert_eq!(pdf_string("Ω"), "?");
-    // Helvetica at 1.25 times the size, other WinAnsi letters as wide as a digit.
-    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 6.67).abs() < 0.01);
+    // Helvetica with capitals as high as the size (8 / 0.718 em), other WinAnsi letters as
+    // wide as a digit.
+    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 7.43).abs() < 0.01);
     assert!((openecraft_core::text::drawn_width("1.5 mm² – x", 8.0, false) - openecraft_core::text::drawn_width("1.5 mm0 0 x", 8.0, false)).abs() < 1e-4);
     // Text strings (bookmarks, title, file names): literals for ASCII, else UTF-16BE.
     assert_eq!(text_string("=A1/1 (Main)"), "(=A1/1 \\(Main\\))");
@@ -343,7 +344,7 @@ fn with_document(pdfa: bool) -> String {
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    openecraft_core::revision::add_checkpoint(&mut prj, "B", "", "", "").unwrap();
     export(&prj, Options { pdfa, layers: false, ..Default::default() })
 }
 
@@ -550,9 +551,9 @@ fn bold_texts_are_aligned_by_the_widths_of_the_bold_font() {
         let td = ops.iter().position(|o| *o == "Td").unwrap();
         ops[td - 2].parse::<f32>().unwrap() / K
     };
-    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2.5 mm.
-    assert!((start(true) - (100.0 - 5.14)).abs() < 0.01, "{}", start(true));
-    assert!((start(false) - (100.0 - 4.445)).abs() < 0.01, "{}", start(false));
+    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2 / 0.718 = 2.79 mm.
+    assert!((start(true) - (100.0 - 5.727)).abs() < 0.01, "{}", start(true));
+    assert!((start(false) - (100.0 - 4.952)).abs() < 0.01, "{}", start(false));
 }
 
 #[test]
@@ -575,9 +576,9 @@ fn linked_reports() -> Project {
     let mut prj = openecraft_core::sample::example("lamp_circuit").unwrap();
     let id = prj.new_id();
     prj.pages[1].symbols.push(SymbolInst { id, sym: "term".into(), pos: p(300.0, 200.0), tag: "-X1".into(), label: "1".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
-    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false }], ..Default::default() };
+    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false, ..Default::default() }], ..Default::default() };
     prj.devices.insert("-X1".into(), part("GEN.LMP-RD-24"));
-    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true }], ..Default::default() });
+    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true, ..Default::default() }], ..Default::default() });
     let mut list = prj.pages[2].clone();
     list.id = prj.new_id();
     list.kind = PageKind::Report(ReportKind::DeviceList.into());
@@ -638,7 +639,7 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     use openecraft_core::model::PartRef;
     let mut prj = linked_reports();
     // -P2, -S1 and -X1 share a part: one cell lists the three.
-    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false });
+    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false, ..Default::default() });
     let an = openecraft_analysis::checked_analysis(&prj);
     let pdf = plain(&document_pages(&prj, &an, &[1, 2]));
     let shown = pdf.split(" Tj").filter_map(|s| s.rsplit_once(" Td (")).find(|(_, t)| t.contains("-S1") && t.starts_with('-') && !t.starts_with("-S1")).expect("a cell with -S1 after another tag");
@@ -646,8 +647,8 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     let words: Vec<&str> = op.rsplit("BT ").next().unwrap().split(' ').collect();
     let (fs, x0): (f32, f32) = (words[words.len() - 4].parse().unwrap(), words[words.len() - 2].parse().unwrap());
     let prefix = &text[..text.find("-S1").unwrap()];
-    // Helvetica: the drawn width at 1.25 times the size.
-    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs / 1.25, false);
+    // Helvetica: the font size is the size over the height of its capitals.
+    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs * openecraft_core::text_height::HELVETICA_CAP, false);
     let at = an.index.devices["-S1"].mains[0].pos;
     assert!((link_x(&pdf, &prj, at) - expected).abs() < 0.1, "{} != {expected} for {text}", link_x(&pdf, &prj, at));
 }
@@ -682,4 +683,144 @@ fn free_drawings_are_pages_with_their_size_and_bookmark() {
     // No page: a document without pages and bookmarks.
     let none = drawings("Lighting", &[]);
     assert!(none.contains("/Type /Pages /Kids [] /Count 0") && none.contains("/Type /Outlines /Count 0"));
+}
+
+/// The demo project (A3 landscape) with its second page in A4 portrait.
+fn mixed() -> Project {
+    let mut prj = demo_project();
+    prj.pages[1].frame = "A4 portrait".into();
+    let sizes = [0, 1].map(|i| openecraft_core::frame::of_page(&prj, i).size());
+    assert_eq!(sizes, [(420.0, 297.0), (210.0, 297.0)]);
+    prj
+}
+
+fn on(paper: Paper, margin: f32) -> Options {
+    Options { paper: Some(OnPaper::new(paper, margin).unwrap()), ..Default::default() }
+}
+
+/// The page objects of a PDF.
+fn page_objects(pdf: &str) -> Vec<&str> {
+    pdf.lines().filter(|l| l.starts_with("<< /Type /Page ")).collect()
+}
+
+/// The numbers in the brackets after `key`.
+fn numbers(text: &str, key: &str) -> Vec<f32> {
+    let after = &text[text.find(key).unwrap() + key.len()..];
+    after[after.find('[').unwrap() + 1..after.find(']').unwrap()].split_whitespace().filter_map(|n| n.parse().ok()).collect()
+}
+
+#[test]
+fn every_page_gets_the_paper_with_the_drawing_inside_the_margin() {
+    let pdf = plain(&export(&mixed(), on(Paper::A4, 10.0)));
+    let pages = page_objects(&pdf);
+    // Turned as the drawing is: A3 landscape on A4 landscape, A4 portrait on A4 portrait.
+    assert_eq!(numbers(pages[0], "/MediaBox"), [0.0, 0.0, 841.89, 595.28]);
+    assert_eq!(numbers(pages[1], "/MediaBox"), [0.0, 0.0, 595.28, 841.89]);
+    assert!(pages.iter().all(|p| p.contains("841.89") && p.contains("595.28")), "every page is A4");
+    let margin = 10.0 * K;
+    for (page, (w, h)) in pages.iter().zip([(420.0, 297.0), (210.0, 297.0)]) {
+        let (sheet, fit) = (numbers(page, "/MediaBox"), numbers(page, FIT_KEY));
+        let (scale, left, bottom) = (fit[0], fit[1], fit[2]);
+        let (right, top) = (sheet[2] - left - w * K * scale, sheet[3] - bottom - h * K * scale);
+        assert!((left - right).abs() < 0.05 && (top - bottom).abs() < 0.05, "in the middle: {left} {right} {top} {bottom}");
+        assert!((left.min(bottom) - margin).abs() < 0.05, "as large as the margin allows: {left} {bottom}");
+        // The drawing is cut at its own sheet, which lies inside the margin.
+        assert!(pdf.contains(&format!("q {scale:.6} 0 0 {scale:.6} {left:.2} {bottom:.2} cm 0 0 {:.2} {:.2} re W n\n", w * K, h * K)));
+    }
+}
+
+#[test]
+fn links_lie_on_their_texts_and_lead_to_the_scaled_place() {
+    let prj = mixed();
+    let links = |pdf: &str| -> Vec<(Vec<f32>, Option<Vec<f32>>)> {
+        let place = |l: &str| l.split("/XYZ ").nth(1).map(|at| at.split_whitespace().take(2).map(|n| n.parse().unwrap()).collect());
+        pdf.lines().filter(|l| l.contains("/Subtype /Link") && l.contains("/Dest")).map(|l| (numbers(l, "/Rect"), place(l))).collect()
+    };
+    // One paper for all pages of one format, so that every link has the same fit.
+    let prj_a3 = demo_project();
+    let (full, small) = (links(&export(&prj_a3, Options::default())), links(&export(&prj_a3, on(Paper::A4, 10.0))));
+    let pdf = export(&prj_a3, on(Paper::A4, 10.0));
+    let fit = numbers(page_objects(&pdf)[0], FIT_KEY);
+    let moved = |v: &[f32]| -> Vec<f32> { v.iter().enumerate().map(|(i, n)| fit[1 + i % 2] + n * fit[0]).collect() };
+    let near = |a: &[f32], b: &[f32]| a.len() == b.len() && a.iter().zip(b).all(|(a, b)| (a - b).abs() < 0.03);
+    assert!(full.len() > 10 && full.len() == small.len());
+    assert!(full.iter().any(|l| l.1.is_some()), "links to a place");
+    for (a, b) in full.iter().zip(&small) {
+        assert!(near(&moved(&a.0), &b.0), "{a:?} {b:?}");
+        assert!(a.1.is_some() == b.1.is_some() && a.1.iter().zip(&b.1).all(|(a, b)| near(&moved(a), b)), "{a:?} {b:?}");
+    }
+    // Between pages of different scales no target leaves its sheet.
+    for (_, at) in links(&export(&prj, on(Paper::A4, 10.0))) {
+        assert!(at.is_none_or(|at| at[0] <= 842.0 && at[1] <= 842.0));
+    }
+}
+
+#[test]
+fn a_margin_leaves_room_for_the_drawing() {
+    assert_eq!(OnPaper::new(Paper::A4, 100.0).unwrap_err(), "A margin of 100 mm leaves no room on A4");
+    for margin in [-1.0, f32::NAN, f32::INFINITY] {
+        assert!(OnPaper::new(Paper::A4, margin).is_err(), "{margin}");
+    }
+    assert!(OnPaper::new(Paper::A4, 0.0).is_ok() && OnPaper::new(Paper::A4, 95.0).is_ok());
+    assert!(OnPaper::new(Paper::Custom, 10.0).is_err());
+}
+
+#[test]
+fn the_icon_of_an_attached_file_is_scaled_with_its_page() {
+    let mut prj = Project::default();
+    openecraft_core::ops::add_document_page(&mut prj, 0, "manual.pdf", b"%PDF-1.4 test");
+    let rect = |options: Options| {
+        let pdf = export(&prj, options);
+        let fit = pdf.contains(FIT_KEY).then(|| page_objects(&pdf).iter().find(|p| p.contains("/Annots [") && !p.contains("/Annots []")).map(|p| numbers(p, FIT_KEY)).unwrap());
+        (numbers(pdf.lines().find(|l| l.contains("/Subtype /FileAttachment")).unwrap(), "/Rect"), fit)
+    };
+    let ((full, _), (small, fit)) = (rect(Options::default()), rect(on(Paper::A4, 10.0)));
+    let fit = fit.unwrap();
+    assert!(full.iter().zip(&small).enumerate().all(|(i, (a, b))| (fit[1 + i % 2] + a * fit[0] - b).abs() < 0.03), "{full:?} {small:?}");
+}
+
+#[test]
+fn comments_on_a_scaled_page_are_read_at_their_place_in_the_drawing() {
+    let mut prj = demo_project();
+    for (options, scale, left, bottom) in [
+        (Options::default(), 1.0, 0.0, 0.0),
+        // 420 x 297 mm on 277 x 190 mm: 190 / 297, 297 - 420 * 190 / 297 halved.
+        (on(Paper::A4, 10.0), 190.0 / 297.0, 14.158, 10.0),
+    ] {
+        let pdf = export(&prj, options);
+        // A viewer puts a note on the drawing, 100 mm from its left and 50 mm from its top.
+        let at = |x: f32, y: f32| ((left + x * scale) * 72.0 / 25.4, (bottom + (297.0 - y) * scale) * 72.0 / 25.4);
+        let ((l, t), (r, b)) = (at(100.0, 50.0), at(110.0, 60.0));
+        let note = format!("/Annots [<< /Type /Annot /Subtype /Square /Rect [{l:.3} {b:.3} {r:.3} {t:.3}] /Contents (Check) /T (Anna) >> ");
+        let read = crate::pdf_comments::read(pdf.replacen("/Annots [", &note, 1).as_bytes()).unwrap();
+        let note = read.iter().find(|a| a.text == "Check").unwrap();
+        assert!(note.rect.iter().zip([100.0, 50.0, 110.0, 60.0]).all(|(a, b)| (a - b).abs() < 0.05), "{:?}", note.rect);
+        // The same note on both sheets is one comment.
+        let done = crate::pdf_comments::import(&mut prj, pdf.replacen("/Annots [", &format!("/Annots [<< /Type /Annot /Subtype /Text /Rect [{l:.3} {b:.3} {r:.3} {t:.3}] /Contents (Once) /T (Anna) >> "), 1).as_bytes(), "me", &[], "2026-12-22").unwrap();
+        assert_eq!(done.comments + done.skipped, 1);
+    }
+    assert_eq!(prj.review.live_comments().filter(|c| c.text == "Once").count(), 1);
+}
+
+#[test]
+fn links_beyond_the_sheet_do_not_reach_the_margin() {
+    let mut prj = openecraft_core::sample::example("star_delta_starter").unwrap();
+    // An A3 drawing in an A4 frame: a part of it, links and all, lies beyond the sheet.
+    let page = 1;
+    prj.pages[page].frame = "A4 landscape".into();
+    prj.pages[page].texts.push(openecraft_core::model::TextItem { id: 99_999, pos: p(350.0, 100.0), text: "https://example.com".into(), size: 5.0, ..Default::default() });
+    let rects = |pdf: &str| -> Vec<Vec<f32>> {
+        let list = pdf.lines().filter(|l| l.starts_with("<< /Type /Page ")).nth(page).unwrap();
+        let refs = &list[list.find("/Annots [").unwrap() + 9..];
+        let objects: Vec<&str> = refs[..refs.find(']').unwrap()].split(" 0 R").map(str::trim).filter(|n| !n.is_empty()).collect();
+        objects.iter().map(|n| numbers(&pdf[pdf.find(&format!("\n{n} 0 obj\n")).unwrap()..], "/Rect")).collect()
+    };
+    let (full, small) = (export(&prj, Options::default()), export(&prj, on(Paper::Legal, 10.0)));
+    let sheet = (297.0 * K, 210.0 * K);
+    assert!(rects(&full).iter().any(|r| r[0] > sheet.0), "a link beyond the sheet");
+    let fit = numbers(page_objects(&small)[page], FIT_KEY);
+    let (left, bottom, right, top) = (fit[1], fit[2], fit[1] + sheet.0 * fit[0], fit[2] + sheet.1 * fit[0]);
+    let kept = rects(&small);
+    assert!(!kept.is_empty() && kept.len() < rects(&full).len());
+    assert!(kept.iter().all(|r| r[0] >= left - 0.02 && r[1] >= bottom - 0.02 && r[2] <= right + 0.02 && r[3] <= top + 0.02), "{kept:?}");
 }

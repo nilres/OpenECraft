@@ -69,21 +69,62 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `<name>.state.json` (revisión, contador de identificadores, quién creó y modificó por
   última vez el proyecto) en el directorio de datos. Un guardado escribe solo los archivos que han cambiado. Los archivos de proyecto de versiones anteriores (`<name>.oec`) se convierten en el
   primer inicio y se conservan como `<name>.oec.bak`.
+- **Proyectos de un formato de archivo anterior:** el servidor lee un proyecto así tal como
+  está y lo escribe en el formato actual en el primer guardado que lo modifica. Desde
+  entonces las versiones anteriores de OpenECraft, en el servidor y en cada equipo, no
+  pueden abrir el proyecto. Justo antes de ese guardado el servidor conserva una vez el
+  proyecto tal como estaba, en `.backups/<name>/format<N>/` en el directorio de datos
+  (`<N>` es el formato anterior; `format<N>.1` cuando ese nombre contiene otro estado), e
+  indica el lugar en su registro. Si no se puede hacer la copia (disco lleno, sin permisos),
+  el guardado se rechaza y el proyecto queda como estaba. Las copias no son proyectos del
+  servidor: ninguna lista, página o petición las muestra, solo llega a ellas quien puede
+  leer el directorio de datos. Al eliminar un proyecto se eliminan también sus copias. Un
+  administrador puede eliminar una copia que ya nadie necesite.
+- **Restaurar una copia así:** detenga el servidor, saque `<name>` y `<name>.state.json` del
+  directorio de datos, copie la carpeta `<name>` y el archivo `<name>.state.json` (si
+  existe) de `.backups/<name>/format<N>/` al directorio de datos e inicie la versión del
+  servidor que usaba antes. Faltarán entonces todos los cambios hechos desde la copia. La
+  versión actual también abre el proyecto restaurado y lo convierte de nuevo en el siguiente
+  cambio.
 - Con `--token` (u `OPENECRAFT_PROJECT_TOKEN`) cada petición necesita
   `Authorization: Bearer <token>`; sin él, sin cuentas de usuario y sin directorios, todo
   el que llega al servidor puede modificar sus proyectos, pero solo los clientes de la
   propia máquina del servidor pueden crear usuarios y cambiar los ajustes de acceso (para
   que nadie más se apodere del servidor creando el primer administrador).
-- El servidor habla HTTP sin cifrar, de modo que los tokens y las contraseñas cruzan la red
-  sin cifrar. Manténgalo en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea
-  accesible desde otras máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene
-  el certificado: `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`.
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
+  `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` en el archivo de configuración) sirve HTTPS con
+  un certificado y su clave privada (PEM, p. ej. de Let's Encrypt); los lee al iniciar, así que
+  reinícielo después de renovarlos. `--tls-self-signed` (`tls_self_signed = true`) crea en el primer inicio un
+  certificado autofirmado y lo guarda en la carpeta `.tls` del directorio de datos; el servidor escribe su
+  huella en el registro en cada inicio (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`)
+  para que los usuarios la comparen. Sin opción TLS el servidor habla HTTP sin cifrar,
+  de modo que los tokens y las contraseñas cruzan la red sin cifrar: manténgalo entonces
+  en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea accesible desde otras
+  máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene el certificado:
+  `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`.
   El editor usa entonces `https://projects.example.com`.
+- **Exigir cifrado**: el editor, el gestor de artículos y la línea de comandos envían
+  `http://` sin cifrar solo a este equipo (`localhost`, `127.0.0.1`, `::1`) y lo rechazan
+  hacia otros servidores con un mensaje. Se desactiva para pruebas y redes de laboratorio
+  cerradas en *Ajustes › Servidores › Avanzado* (gestor de artículos: *Avanzado* junto a
+  *Conectar*; línea de comandos: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Los programas
+  de escritorio comprueban el certificado frente a las autoridades de certificación
+  públicas: todavía no confían ni en un certificado autofirmado ni en el de la autoridad
+  propia de una empresa. Un navegador confía en lo que confía su equipo, y en un
+  certificado autofirmado tras su aviso. El editor web también sigue el ajuste, aunque él
+  mismo se abra por `http://`.
 - Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
   `https://example.com/projects`, inicie el servidor con `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` en el archivo de configuración): responde
   bajo la ruta y también en la raíz; el editor usa entonces
   `https://example.com/projects`.
+- Detrás de un proxy inverso todas las peticiones proceden de la dirección del proxy:
+  indíquela con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de
+  configuración), para que los inicios de sesión fallidos se cuenten por cliente. El cliente
+  es la última dirección de `X-Forwarded-For`, que añaden nginx (con
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy y un Cloudflare
+  Tunnel; `--client-ip-header` (`client_ip_header`) indica otra cabecera, que el proxy tiene
+  que definir por sí mismo ([Cloudflare](access-control.md#cloudflare-access-servidor-de-artículos)).
 - **Cuentas de usuario** (`users.json` en el directorio de datos, hashes de contraseña
   Argon2): los lectores abren los proyectos en solo lectura, los revisores además guardan
   comentarios, marcado y aprobaciones, los editores bloquean, modifican, guardan y crean
@@ -198,8 +239,8 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   sesiones, los bloqueos de páginas y los derechos de acceso no se copian: la copia se abre
   en una sesión nueva y un usuario con sesión iniciada la gestiona como cualquier proyecto
   que crea. Los comentarios, el marcado, las aprobaciones (con sus firmas), las solicitudes
-  de cambio, las revisiones liberadas y las líneas base se dejan fuera salvo que se marque
-  *Copiar también revisiones, líneas base y notas de revisión*; los aprobadores del flujo
+  de cambio, las revisiones liberadas y los puntos de control se dejan fuera salvo que se marque
+  *Copiar también revisiones, puntos de control y notas de revisión*; los aprobadores del flujo
   de liberación se mantienen como todos los ajustes. El servidor registra quién creó la
   copia, cuándo, y a partir de qué proyecto y revisión.
 - *Archivo › Ajustes › Al iniciar* decide lo que abre el editor cuando se inicia: la página
@@ -228,6 +269,20 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   proyecto, un diálogo ofrece reintentar, iniciar sesión, elegir otro proyecto o seguir con
   la copia local; los cambios sin guardar de la copia se guardan o se descartan primero,
   nunca se sobrescriben en silencio.
+- **Carpetas**: los proyectos del servidor se ordenan en carpetas y subcarpetas que
+  comparten todos los usuarios y clientes (`folders.json` en el directorio de datos). En
+  el panel *Servidor de proyectos*, *Nueva carpeta…* crea una carpeta en el nivel
+  superior y el menú de una carpeta crea una dentro (*Nueva carpeta dentro…*), la
+  renombra (*Renombrar carpeta…*, que también la mueve con su contenido) o la elimina
+  (*Eliminar carpeta*, solo cuando no queda ningún proyecto en ella ni en sus
+  subcarpetas). Un proyecto se mueve arrastrándolo a una carpeta o a *Nivel superior*, o
+  con *Mover a* en su menú; una carpeta se arrastra igual. Las carpetas se abren y se
+  cierran con un clic, y el campo de búsqueda busca en todas las carpetas (también sus
+  nombres). La página de inicio y la página web también muestran las carpetas. Cambiar
+  las carpetas requiere el derecho de crear proyectos en todo el servidor, mover un
+  proyecto el derecho de editar sus datos de proyecto; los derechos de acceso de los
+  proyectos quedan como están, y una copia queda junto a su original. Los proyectos de
+  versiones anteriores están en el nivel superior.
 - API REST (`/api/v1`): `GET /info` (nombre, versión y número de proyectos que puede ver el
   llamante; se responde también sin token), `GET|POST /projects` (`POST` necesita el
   `project`), `GET|PUT|DELETE /projects/{name}`,
@@ -240,6 +295,10 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `revision` que el origen debe tener todavía – `412` en caso contrario –, su `info` y
   `records`; necesita el derecho a ver el origen y a crear el nombre nuevo, responde como
   al abrir un proyecto),
+  `PUT /projects/{name}/folder` (`folder`: mueve el proyecto, vacío para el nivel
+  superior), `GET|POST /folders`, `POST /folders/rename` (`from`, `to`), `POST
+  /folders/delete` (`path`; `POST /folders` toma el `path` de la carpeta nueva, carpetas
+  separadas por `/`; todas responden con las `folders` del servidor, `FolderList`),
   `GET|PUT /projects/{name}/inspection?lang=de` (el informe de inspección y ensayo tal como
   está guardado: los datos del informe, la inspección visual, los circuitos con los datos
   del esquema, sus límites, resultados y veredictos, y el veredicto del informe,

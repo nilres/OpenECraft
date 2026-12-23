@@ -56,8 +56,8 @@ pub fn in_layout(prj: &Project, an: &Analysis, page_i: usize, sel: &BTreeSet<u64
     let mut pick = LayoutPick::default();
     let Some(page) = prj.pages.get(page_i) else { return pick };
     for s in page.symbols.iter().filter(|s| sel.contains(&s.id)) {
-        if let Some(tag) = s.values.get("function.cable").filter(|t| !t.is_empty()) {
-            push(&mut pick.cables, tag.clone());
+        if let Some(tag) = Some(s.values.cable()).filter(|t| !t.is_empty()) {
+            push(&mut pick.cables, tag.to_string());
         }
         if s.tag.is_empty() {
             continue;
@@ -153,7 +153,7 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
                     }
                 }
             }
-            for &w in &c.wires {
+            for &w in c.wires.iter() {
                 push(&mut found, w);
             }
         }
@@ -275,7 +275,9 @@ fn delete(prj: &mut Project, tags: &BTreeSet<String>, mut items: BTreeSet<(usize
         }
     }
     for tag in tags {
-        let used = prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == tag) || prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|it| &it.tag == tag);
+        // A function an inactive option holds needs the data when the option is active again.
+        let switched_off = prj.switched_off().flat_map(|item| item.symbols()).any(|s| &s.tag == tag);
+        let used = switched_off || prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == tag) || prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|it| &it.tag == tag);
         if !used {
             prj.devices.remove(tag);
         }

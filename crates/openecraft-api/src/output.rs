@@ -9,7 +9,8 @@ use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::forms::ViewDef;
+use openecraft_core::forms::{ReportRoot, ViewDef};
+use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
 use openecraft_core::netlist::Netlist;
@@ -25,6 +26,13 @@ pub trait Files {
     /// A file a tool reads (the check scheme of a run); a front end without files has none.
     fn read(&mut self, _path: &str) -> Result<Vec<u8>, String> {
         Err(tr("Files cannot be read here: give the content instead").to_string())
+    }
+
+    /// The file system a tool reads the company library of the project from (`export` with a
+    /// profile the project lacks); a front end without files, or one that reads a master library
+    /// only when its user trusts it (the editor), has none.
+    fn file_system(&self) -> Option<&dyn FileSystem> {
+        None
     }
 }
 
@@ -61,7 +69,8 @@ pub static TOOLS: &[Tool] = &[
             optional("ids", Kind::Ids, tr_const!("Only these objects (ids of page items)")),
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
-            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: a check scheme file, or its JSON")),
+            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
+            optional("fail_on", Kind::Str, tr_const!("error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -142,7 +151,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file"),
         params: &[
             optional("format", Kind::Str, tr_const!("Export name as shown by list_exports (default: the export of the profile)")),
-            optional("profile", Kind::Str, tr_const!("Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
+            optional("profile", Kind::Str, tr_const!("Export profile of the project, else of its master library (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
             optional("language", Kind::Str, tr_const!("Language of the project texts and reports (a project language, default the source language)")),
             optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
             optional("page", Kind::Str, tr_const!("Page (svg: required, dxf, dwg: default all pages)")),
@@ -190,7 +199,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "table_get",
         help: tr_const!("Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it"),
-        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table as CSV to this file")),
+        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV")),
             optional("units", Kind::Object, tr_const!("Units of the quantity columns of defined properties, e.g. {\"user.drive_power\": \"W\"}")),
         ],
         needs_project: true,
@@ -220,7 +229,12 @@ pub struct Hosted {
     pub effect: Effect,
 }
 
-pub const UNDO: Hosted = Hosted { name: "undo", help: tr_const!("Undoes the last change"), params: &[], effect: Effect::Change };
+pub const UNDO: Hosted = Hosted {
+    name: "undo",
+    help: tr_const!("Undoes the last change"),
+    params: &[optional("rest", Kind::Bool, tr_const!("When others changed a part of the last change since: undo what they left as it was"))],
+    effect: Effect::Change,
+};
 pub const REDO: Hosted = Hosted { name: "redo", help: tr_const!("Redoes the last undone change"), params: &[], effect: Effect::Change };
 pub const PROJECT_INFO: Hosted = Hosted { name: "project_info", help: tr_const!("Shows the project properties, file, number of pages and devices and the check result"), params: &[], effect: Effect::Read };
 pub const SET_PROJECT_INFO: Hosted = Hosted {
@@ -266,18 +280,69 @@ pub const ADD_TITLE_BLOCK_IMAGE: Hosted = Hosted {
 pub const BATCH: Hosted = Hosted {
     name: "batch",
     help: tr_const!("Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page"),
-    params: &[param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]"))],
+    params: &[
+        param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]")),
+        optional("dry_run", Kind::Bool, tr_const!("Change nothing: run the commands on a copy and answer with the changes they would make to each object")),
+    ],
     effect: Effect::Change,
 };
 
-/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
-pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
-    plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
+pub const RUN_CODE: Hosted = Hosted {
+    name: "run_code",
+    help: tr_const!("Preferred tool for AI agents running multi-step edits, loops, bulk updates or read-then-decide logic: executes one synchronous JavaScript program (no await) calling oec.<command>(args) on the command registry as a single batch and one undo step, keeping project data inside the engine. Use dry_run: true to preview the structured diff without applying. Every call is checked against the caller's rights and tool allowlist"),
+    params: &[
+        param("code", Kind::Str, tr_const!("Synchronous JavaScript program calling oec.<command>(args); the final expression is returned as JSON")),
+        optional("dry_run", Kind::Bool, tr_const!("Preview changes as a structured diff without applying them (default: false)")),
+    ],
+    effect: Effect::Change,
+};
+
+/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]), with the stored scripts of `prj`.
+pub fn batch_steps(plugins: &Plugins, prj: Option<&Project>, args: &Map<String, Value>) -> Result<crate::Batch, String> {
+    plugins.batch_of(prj, args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
 }
 
 /// The answer of [`BATCH`]: the answers of its commands.
 pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
+}
+
+/// Most changes and ops a [`preview_batch`] lists one by one; beyond it the answer has their counts only.
+pub const PREVIEW_LIMIT: usize = 1000;
+
+/// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`)
+/// and the typed ops of the step the batch would record (`ops`, as the operation journal writes them). Beyond
+/// [`PREVIEW_LIMIT`] changes or ops the list is left out (`changes_limited`, `ops_limited`) and only the counts are kept.
+pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
+    let mut copy = prj.clone();
+    let mut history = openecraft_core::history::History::new(&copy);
+    let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
+    let mut out = batch_json(results);
+    out["dry_run"] = json!(true);
+    let mut changes = changes_json(prj, &copy);
+    let limited = changes["changes"].as_array().is_some_and(|l| l.len() > PREVIEW_LIMIT);
+    if limited {
+        changes["changes"] = json!([]);
+    }
+    out["changes"] = changes;
+    out["changes_limited"] = json!(limited);
+    let ops = history.next_undo().map_or(&[][..], |t| t.ops.as_slice());
+    out["op_count"] = json!(ops.len());
+    out["ops"] = if ops.len() > PREVIEW_LIMIT { json!([]) } else { ops_json(ops) };
+    out["ops_limited"] = json!(ops.len() > PREVIEW_LIMIT);
+    Ok(out)
+}
+
+/// `ops` as the lines of the operation journal write them (`engine::journal::LineOp`): typed ops with their values,
+/// whole fields by their names.
+pub fn ops_json(ops: &[openecraft_core::engine::Op]) -> Value {
+    Value::Array(ops.iter().map(|op| serde_json::to_value(openecraft_core::engine::journal::LineOp::of(op)).unwrap_or(Value::Null)).collect())
+}
+
+/// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
+pub fn changes_json(before: &Project, after: &Project) -> Value {
+    crate::builtin::management::changes_json(after, before, &openecraft_core::compare::changes::changes(before, after))
 }
 
 /// The item of the `steps` of [`BATCH`] as JSON schema.
@@ -291,7 +356,7 @@ pub fn batch_step_schema() -> Value {
 }
 
 /// The tools of [`Hosted`].
-pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH];
+pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH, RUN_CODE];
 
 /// The project of `project_info` with the counts of `issues` (its check); the front end
 /// adds its file and undo history.
@@ -357,6 +422,12 @@ pub fn set_project_info(prj: &mut Project, a: &Args, logo: Option<Option<openecr
                 openecraft_core::settings::set(prj, &k, &v)?;
                 continue;
             }
+            // A property of the project is checked and kept as a row like every value of the API (a quantity in SI, #1211).
+            if let Some(d) = openecraft_core::properties::valid_key(prj, &k) {
+                let checked = if v.trim().is_empty() { String::new() } else { d.check(&v)? };
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Project, &k, &checked);
+                continue;
+            }
             let info = &mut prj.info;
             match v.trim() {
                 "" => info.properties.remove(&k),
@@ -384,6 +455,20 @@ pub fn effect_of(tool: &Tool, args: &Map<String, Value>) -> Effect {
     }
 }
 
+/// Whether a call puts the project, or a part of it, outside: an export, a picture of a page, or a file.
+fn exports(tool: &Tool, args: &Map<String, Value>) -> bool {
+    matches!(tool.name, "export" | "preview") || args.get("path").and_then(Value::as_str).is_some_and(|p| !p.trim().is_empty())
+}
+
+/// Runs `tool` for a front end under the rights of the user (roadmap 4.11): what leaves the project needs the right to
+/// export; what a tool changes is checked with the step it makes.
+pub fn run(tool: &Tool, plugins: &Plugins, prj: Option<&mut Project>, args: &Args, files: &mut dyn Files) -> Result<Value, String> {
+    if exports(tool, args.0) {
+        plugins.may_export()?;
+    }
+    (tool.run)(plugins, prj, args, files)
+}
+
 fn need(prj: Option<&mut Project>) -> Result<&mut Project, String> {
     prj.ok_or_else(|| tr("No project is open: use open_project or new_project first").to_string())
 }
@@ -403,11 +488,14 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "check": i.check,
                 "code": i.code(),
                 "fingerprint": i.finding_key(),
+                "content": i.content_key(),
                 "accepted": i.accepted,
                 "key": i.key(),
                 "args": i.args(),
                 "page": i.target.map(|(pg, _)| prj.pages[pg].name.clone()),
                 "id": i.target.map(|(_, id)| id).filter(|id| *id != 0),
+                "fix": i.fix.as_ref().map(|f| json!({ "title": f.title(), "command": f.command, "args": f.args })),
+                "explanation": plugins.explanation(i),
             })
         })
         .collect();
@@ -429,7 +517,7 @@ pub fn resolved<'a>(plugins: &Plugins, prj: &'a Project, run: &CheckRun, issues:
     let ran = |id: &str| {
         let check = crate::accepted_check(id);
         let code = id.split(':').next().unwrap_or_default();
-        plugins.checks().any(|c| c.name == check) && openecraft_core::checks::is_enabled(prj, check) && !failed.contains(check) && prj.check_settings.level(code) != Some(Level::Off)
+        plugins.checks().any(|c| c.name == check && c.runs(prj)) && !failed.contains(check) && prj.check_settings.level(code) != Some(Level::Off)
     };
     let objects = |id: &str| openecraft_core::issue::parse_key(id).map(|(_, _, ids)| ids).unwrap_or_default();
     let scope = run.object_ids(prj);
@@ -507,25 +595,50 @@ fn in_structure_node(page: &structure::Dt, node: &str) -> bool {
 }
 
 fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let prj = need(prj)?;
+    let fail_on = match a.str("fail_on").map(str::trim).filter(|s| !s.is_empty()) {
+        None => None,
+        Some("error") => Some(false),
+        Some("warning") => Some(true),
+        Some(other) => return Err(tr_fmt!("Unknown severity {}: give error or warning", other)),
+    };
+    let v = check_scheme(plugins, need(prj)?, a, files)?;
+    let count = |key: &str| v[key].as_u64().unwrap_or(0);
+    let (errors, warnings) = (count("errors"), count("warnings"));
+    match fail_on {
+        Some(with_warnings) if errors > 0 || (with_warnings && warnings > 0) => Err(format!("{}\n{v}", tr_fmt!("The check found {} errors and {} warnings", errors, warnings))),
+        _ => Ok(v),
+    }
+}
+
+/// [`check`] without `fail_on`.
+fn check_scheme(plugins: &Plugins, prj: &mut Project, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let run = check_run_of(prj, a)?;
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));
     };
+    // The scheme applies to this run only: the project keeps its own.
+    let mut with_scheme = prj.clone();
+    let named = (!scheme.starts_with('{')).then(|| prj.check_settings.find(scheme)).flatten();
+    if let Some(named) = named {
+        // Checks switched off by a file of an earlier version stay with the scheme the project uses.
+        with_scheme.check_settings.upgrade();
+        with_scheme.check_settings.scheme_id = named.id.clone();
+        return Ok(check_run_json(plugins, &with_scheme, &run));
+    }
     let text = if scheme.starts_with('{') {
         scheme.to_string()
     } else {
-        String::from_utf8(files.read(scheme)?).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
+        // A name no scheme of the project has is a file.
+        let bytes = files.read(scheme).map_err(|e| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no check scheme {}, and it cannot be read as a file: {}", scheme, e)))?;
+        String::from_utf8(bytes).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
     };
-    // The scheme applies to this run only: the project keeps its own.
-    let mut with_scheme = prj.clone();
     openecraft_core::checks::apply_scheme(&mut with_scheme, &text)?;
     Ok(check_run_json(plugins, &with_scheme, &run))
 }
 
 fn list_checks(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
+    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "explanation": c.explanation.as_ref().map(text), "trade": c.trade, "enabled": c.runs(prj) })).collect();
     Ok(Value::Array(list))
 }
 
@@ -594,11 +707,23 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let found = openecraft_view::rows(prj, &idx, &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    });
+    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;
     let below = |c: &openecraft_view::TreeNode| json!({ "path": path.iter().chain([&c.key]).collect::<Vec<_>>(), "title": c.title, "count": c.count });
+    // The titles and the cells of the rows read their properties without a walk through the pages.
+    let _kept = (!def.columns.is_empty() || !def.leaf.trim().is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
     let row = |&i: &usize| {
         let r = &found.rows[i];
         let target = openecraft_view::target(&idx, r);
@@ -686,7 +811,9 @@ fn table_get(_: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn F
     let all = tables::rows_in(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), kind, &units);
     let rows: Vec<tables::Row> = tables::filter_rows(prj, kind, &all, a.str("filter").unwrap_or(""))?.into_iter().cloned().collect();
     if let Some(path) = a.str("path").filter(|p| !p.trim().is_empty()) {
-        files.write(path, tables::to_csv(prj, kind, &rows).as_bytes())?;
+        let workbook = path.trim_end().to_ascii_lowercase().ends_with(".xlsx");
+        let bytes = if workbook { tables::to_xlsx(prj, kind, &rows) } else { tables::to_csv(prj, kind, &rows).into_bytes() };
+        files.write(path, &bytes)?;
         return Ok(json!({ "path": path, "rows": rows.len() }));
     }
     let columns = kind.columns();
@@ -759,7 +886,7 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let out = export_content(plugins, need(prj)?, a, a.str("path"))?;
+    let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
     match a.str("path") {
         Some(path) => {
@@ -776,13 +903,16 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 }
 
 /// Runs the exporter `format` with `language`, `page` and `options` of `a`, or those of
-/// the export profile `profile` (the others given win); `file` is the name of the file it
-/// goes to.
-pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
-    let profile = match a.str("profile") {
-        Some(p) => Some(interchange::profile(prj, p)?),
-        None => None,
+/// the export profile `profile` (the others given win): the project's, else that of its company
+/// library on `fs` (none: the project's only); `file` is the name of the file it goes to.
+pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+    plugins.may_export()?;
+    let profile = match (a.str("profile"), fs) {
+        (Some(p), Some(fs)) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
+        (Some(p), None) => Some(interchange::profile(prj, p)?.clone()),
+        (None, _) => None,
     };
+    let profile = profile.as_ref();
     let name = a.str("format").or(profile.map(|p| p.exporter.as_str())).ok_or_else(|| tr_fmt!("Missing parameter: {}", "format"))?;
     let e = plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
     let language = a.str("language").or(profile.map(|p| p.language.as_str()).filter(|l| !l.is_empty()));
@@ -867,16 +997,14 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             codes.push((kind, structure::check_code(kind, v)?));
         }
     }
-    if let Some(name) = a.str("name").map(str::trim) {
-        if name.is_empty() {
-            return Err(tr("A page needs a name").into());
+    let name = match a.str("name") {
+        Some(name) => {
+            let mut like = Page::default();
+            like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
+            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
         }
-        let mut like = Page::default();
-        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
-            return Err(tr_fmt!("A page named {} already exists", name));
-        }
-    }
+        None => None,
+    };
     let mut i = match template {
         Some(mut t) => {
             t.kind = kind;
@@ -897,8 +1025,8 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(f) = a.str("frame") {
         pg.frame = f.into();
     }
-    if let Some(name) = a.str("name") {
-        pg.name = name.into();
+    if let Some(name) = name {
+        pg.name = name;
     }
     if let Some(d) = a.str("description") {
         pg.description = d.into();

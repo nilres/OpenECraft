@@ -1,0 +1,89 @@
+{
+  "id": "1c9bebd96d8f6343b68fe636920c86f1",
+  "name": "PE terminal",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "term_pe",
+  "item": {
+    "name": "PE terminal",
+    "key": "term_pe",
+    "library": "",
+    "letter": "X",
+    "class": "terminal",
+    "func": "Terminal",
+    "domain": "Electrical",
+    "default_label": "PE",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 1,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.6, "y": -1.6},
+          "b": {"x": -0.7, "y": -0.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.6, "y": 1.6},
+          "b": {"x": -0.7, "y": 0.7},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": -2.2, "y": 0},
+          "size": 2,
+          "anchor": "Right"
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 1.6, "y": 0},
+          "size": 2.2,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [
+      [0, 1]
+    ],
+    "category": "terminals",
+    "function_kind": "Terminal"
+  }
+}

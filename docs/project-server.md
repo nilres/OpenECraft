@@ -66,21 +66,59 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   (revision, id counter, who created and last changed the project) in the data
   directory. A save writes only the files that changed. Project files of earlier versions (`<name>.oec`) are converted at the
   first start and kept as `<name>.oec.bak`.
+- **Projects of an older file format:** the server reads such a project as it is and writes
+  it in the current format at the first save that changes it. From then on older versions of
+  OpenECraft, on the server and on every computer, cannot open the project. Right before
+  that save the server keeps the project as it was, once, in `.backups/<name>/format<N>/` in the
+  data directory (`<N>` is the old format; `format<N>.1` when that name holds another
+  state) and names the place in its log. When the copy cannot be made (disk full, no
+  rights), the save is refused and the project stays as it was. The copies are no projects
+  of the server: no list, page or request shows them, only who can read the data directory
+  reaches them. Deleting a project deletes its copies too. An administrator may delete a
+  copy once nobody needs it.
+- **Restoring such a copy:** stop the server, move `<name>` and `<name>.state.json` out of the
+  data directory, copy the folder `<name>` and the file `<name>.state.json` (if there is one)
+  from `.backups/<name>/format<N>/` into the data directory and start the server version you used
+  before. All changes since the copy are missing then. The current version opens the
+  restored project too and upgrades it again at the next change.
 - With `--token` (or `OPENECRAFT_PROJECT_TOKEN`) every request needs
   `Authorization: Bearer <token>`; without it, user accounts and directories everyone
   who reaches the server can change its projects, but only clients on the server's own
   machine may create users and change the access settings (so nobody else takes the
   server over by creating the first administrator).
-- The server speaks plain HTTP, so tokens and passwords cross the network unencrypted.
-  Keep it on `127.0.0.1` behind a TLS reverse proxy when it is reachable from other
-  machines, e.g. with [Caddy](https://caddyserver.com/), which fetches the certificate:
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
+  `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` in the configuration file) serves HTTPS with
+  a certificate and its private key (PEM, e.g. from Let's Encrypt); it reads them at the start, so restart it after renewing them.
+  `--tls-self-signed` (`tls_self_signed = true`) makes a self-signed certificate at the
+  first start and keeps it in the folder `.tls` of the data directory; the server logs its fingerprint at
+  every start (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) for the users to compare.
+  Without a TLS option the server speaks plain HTTP, so tokens and passwords cross the
+  network unencrypted: keep it on `127.0.0.1` behind a TLS reverse proxy when it is
+  reachable from other machines, e.g. with [Caddy](https://caddyserver.com/), which
+  fetches the certificate:
   `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`. The editor
   then uses `https://projects.example.com`.
+- **Require encryption**: the editor, the parts manager and the command line send plain
+  `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
+  other servers with a message. It is switched off for tests and closed lab networks in
+  *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
+  check the certificate against the public certificate authorities: they trust neither a
+  self-signed certificate nor one of a company's own authority yet. A browser trusts what
+  its computer trusts, and a self-signed certificate after its warning. The web editor
+  follows the setting too, also when it is opened over `http://` itself.
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/projects`, start the server with `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers
   under the path and still at the root; the editor then uses
   `https://example.com/projects`.
+- Behind a reverse proxy every request comes from the proxy's address: name it with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file), so that
+  failed sign-ins are counted per client. The client is the last address of
+  `X-Forwarded-For`, which nginx (with
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy and a Cloudflare
+  Tunnel add; `--client-ip-header` (`client_ip_header`) names another header, which the
+  proxy has to set itself ([Cloudflare](access-control.md#cloudflare-access-parts-server)).
 - **User accounts** (`users.json` in the data directory, Argon2 password hashes):
   viewers open projects read-only, reviewers also save comments, markup and approvals,
   editors lock, change, save and create projects, project managers also delete
@@ -183,7 +221,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   made until confirmed again. Sessions, page locks and access rights are not copied:
   the copy is opened in a new session and a signed-in user manages it like any project
   they create. Comments, markup, approvals (with their signatures), change requests,
-  released revisions and baselines are left out unless *Also copy revisions, baselines
+  released revisions and checkpoints are left out unless *Also copy revisions, checkpoints
   and review records* is ticked; the approvers of the release workflow stay like all
   settings. The server records who created the copy, when, and from which project and
   revision.
@@ -210,6 +248,19 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   the project, a dialog offers to retry, to
   sign in, to choose another project or to go on with the local copy; unsaved changes
   of the copy are saved or discarded first, never overwritten silently.
+- **Folders**: the projects of the server are sorted in folders and subfolders that
+  all users and clients share (`folders.json` in the data directory). In the
+  *Project server* pane, *New folder…* makes a folder at the top level and the menu of a
+  folder makes one in it (*New folder in it…*), renames it (*Rename folder…*, which
+  also moves it with what it holds) or deletes it (*Delete folder*, only once no project
+  is left in it or its subfolders). A project is moved by dragging it onto a folder or
+  onto *Top level*, or with *Move to* in its menu; a folder is dragged the same way.
+  Folders open and close with a click, and the search field searches all folders
+  (folder names included). The welcome page and the web page show the folders too.
+  Changing the folders needs the right to create projects on the whole server, moving
+  a project the right to edit its project data; the access rights of the projects stay
+  as they are, and a copy lies beside its original. Projects of earlier versions are at
+  the top level.
 - REST API (`/api/v1`): `GET /info` (name, version and the number of projects the
   caller may see; answered without token too), `GET|POST /projects` (`POST` needs the
   `project`), `GET|PUT|DELETE /projects/{name}`,
@@ -222,6 +273,10 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `revision` the source must still have – `412` otherwise –, its `info` and `records`;
   needs the right to view the source and to create the new name, answers like opening
   a project),
+  `PUT /projects/{name}/folder` (`folder`: moves the project, empty for the top level),
+  `GET|POST /folders`, `POST /folders/rename` (`from`, `to`), `POST /folders/delete`
+  (`path`; `POST /folders` takes the `path` of the new folder, folders separated by `/`;
+  all answer with the `folders` of the server, `FolderList`),
   `GET|PUT /projects/{name}/inspection?lang=de` (the inspection and test report as
   saved: the data of the report, the visual inspection, the circuits with the data of
   the schematic, their limits, results and verdicts, and the verdict of the report,

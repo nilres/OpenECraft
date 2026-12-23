@@ -21,6 +21,18 @@ pub enum Origin {
     Import,
 }
 
+/// What made a step that is no direct edit: an event handler of a plugin that answered another step, or a stored script.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Cause {
+    /// The plugin whose handler answered, or the command of the script (`script_<name>`).
+    pub plugin: String,
+    /// The last step of the event it answered, by its number in the log; 0 for a script that was called.
+    pub seq: u64,
+    /// How many answers led here one after another, this one included; 0 for a script that was called.
+    pub depth: u32,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Txn {
@@ -30,12 +42,19 @@ pub struct Txn {
     pub command: String,
     /// Supplied by the caller: the core has no clock on wasm.
     pub time_ms: u64,
+    /// Set for an edit of an event handler and of a stored script.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cause: Option<Cause>,
+    /// Not for the event handlers here to answer: taken over from another program, whose own handlers answer it, or
+    /// following from the step before. Only of the running program.
+    #[serde(skip)]
+    pub told_only: bool,
     pub ops: Vec<Op>,
 }
 
 impl Txn {
     pub fn new(client: ClientId, origin: Origin, command: &str, time_ms: u64, ops: Vec<Op>) -> Txn {
-        Txn { client, origin, command: command.to_string(), time_ms, ops }
+        Txn { client, origin, command: command.to_string(), time_ms, cause: None, told_only: false, ops }
     }
 
     /// Takes this transaction back: the inverse ops in reverse order.
@@ -64,7 +83,7 @@ fn library_differs(before: &FieldValue, after: &FieldValue) -> bool {
         (FieldValue::electrical(a), FieldValue::electrical(b)) => a.rule_sets != b.rule_sets,
         (FieldValue::languages(a), FieldValue::languages(b)) => a.dictionary != b.dictionary,
         (FieldValue::marking(a), FieldValue::marking(b)) => a.schemes != b.schemes,
-        _ => matches!(after.name(), "parts" | "symbols" | "forms" | "property_db" | "page_templates" | "layers" | "plot_table" | "page_types"),
+        _ => matches!(after.name(), "parts" | "symbols" | "forms" | "property_db" | "page_templates" | "layers" | "plot_table" | "page_types" | "scripts"),
     }
 }
 

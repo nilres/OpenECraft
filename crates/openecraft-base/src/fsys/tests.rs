@@ -129,6 +129,19 @@ fn a_held_file_waits_for_its_holder() {
 }
 
 #[test]
+fn a_try_to_hold_a_held_file_gives_none_without_waiting() {
+    let dir = disk_folder("native-try-hold");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join(".lock");
+    let held = Native.try_hold(&path).unwrap().expect("nobody holds it");
+    assert!(Native.try_hold(&path).unwrap().is_none(), "held by the first");
+    drop(held);
+    assert!(Native.try_hold(&path).unwrap().is_some(), "free again");
+    let _ = std::fs::remove_dir_all(dir);
+    assert!(MemoryFs::new().try_hold(Path::new("/mem/.lock")).unwrap().is_some());
+}
+
+#[test]
 fn every_memory_file_system_has_an_id_of_its_own() {
     let (a, b) = (MemoryFs::new(), MemoryFs::new());
     assert!(a.id() != 0 && b.id() != 0 && a.id() != b.id());
@@ -256,6 +269,50 @@ fn a_coarse_memory_file_system_steps_its_times_by_two_seconds() {
     assert_eq!(later.duration_since(UNIX_EPOCH).unwrap().subsec_nanos(), 0);
 }
 
+/// #1020: an append extends the file where it is, without reading it: the cache appends its
+/// sections one by one, which copied the whole file for each before.
+#[test]
+fn a_memory_append_extends_the_file_without_reading_it() {
+    let fs = MemoryFs::new();
+    let file = Path::new("/mem/append/file.bin");
+    fs.create_dir_all(file.parent().unwrap()).unwrap();
+    fs.append(file, b"one").unwrap();
+    let first = fs.stat(file).unwrap().modified.unwrap();
+    let (reads, writes) = (fs.reads(), fs.writes());
+    fs.append(file, b" two").unwrap();
+    assert_eq!((fs.reads(), fs.writes()), (reads, writes + 1), "a write, no read");
+    assert_eq!(fs.read(file).unwrap(), b"one two");
+    assert!(fs.stat(file).unwrap().modified.unwrap() > first, "dated by the clock like a write");
+    // Through a link to its target, as a write; never into a folder.
+    let link = Path::new("/mem/append/link.bin");
+    fs.link(link, file).unwrap();
+    fs.append(link, b" three").unwrap();
+    assert_eq!(fs.read(file).unwrap(), b"one two three");
+    assert_eq!(fs.append(file.parent().unwrap(), b"x").unwrap_err().kind(), ErrorKind::IsADirectory);
+    assert_eq!(fs.append(Path::new("/none/file.bin"), b"x").unwrap_err().kind(), ErrorKind::NotFound);
+}
+
+/// #1020: listing, renaming and removing a folder find what lies in it by the order of the paths,
+/// not by going through every file: folders whose names begin alike stay apart.
+#[test]
+fn memory_folders_are_listed_moved_and_removed_apart_from_folders_named_alike() {
+    let fs = MemoryFs::new();
+    for file in ["/m/a/1", "/m/a/sub/2", "/m/a b/3", "/m/a-b/4", "/m/ab/5", "/m/a.b/6"] {
+        fs.create_dir_all(Path::new(file).parent().unwrap()).unwrap();
+        fs.write(Path::new(file), file.as_bytes()).unwrap();
+    }
+    let names = |dir: &str| fs.list(Path::new(dir)).unwrap().into_iter().map(|e| e.name).collect::<Vec<_>>();
+    assert_eq!(names("/m/a"), ["1", "sub"]);
+    assert_eq!(names("/m"), ["a", "a b", "a-b", "a.b", "ab"]);
+    assert_eq!(fs.remove_dir(Path::new("/m/a/sub")).unwrap_err().to_string(), format!("{}: folder not empty", Path::new("/m/a/sub").display()));
+    fs.rename(Path::new("/m/a"), Path::new("/m/z")).unwrap();
+    assert_eq!(fs.files(), ["/m/a b/3", "/m/a-b/4", "/m/a.b/6", "/m/ab/5", "/m/z/1", "/m/z/sub/2"].map(PathBuf::from));
+    assert_eq!(fs.read(Path::new("/m/z/sub/2")).unwrap(), b"/m/a/sub/2");
+    fs.remove_file(Path::new("/m/z/sub/2")).unwrap();
+    fs.remove_dir(Path::new("/m/z/sub")).unwrap();
+    assert_eq!(names("/m/z"), ["1"]);
+}
+
 #[test]
 fn memory_links_lead_to_their_target_and_are_listed_as_links() {
     let fs = MemoryFs::new();
@@ -340,4 +397,21 @@ fn a_flush_the_file_system_does_not_offer_is_told_apart() {
     assert!(flush_unsupported(&io::Error::from(ErrorKind::InvalidInput)), "EINVAL of a folder");
     assert!(!flush_unsupported(&io::Error::from(ErrorKind::StorageFull)));
     assert!(!flush_unsupported(&io::Error::from(ErrorKind::TimedOut)));
+}
+
+#[test]
+fn a_program_that_asks_whether_a_file_is_held_is_no_holder_to_another() {
+    let dir = disk_folder("native-is-held");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join(".lock");
+    assert!(!Native.is_held(&path), "missing");
+    let held = Native.try_hold(&path).unwrap().expect("nobody holds it");
+    assert!(Native.is_held(&path));
+    drop(held);
+    // Another program asks at this moment.
+    let asking = std::fs::File::open(&path).unwrap();
+    asking.try_lock_shared().unwrap();
+    assert!(!Native.is_held(&path));
+    drop(asking);
+    let _ = std::fs::remove_dir_all(dir);
 }

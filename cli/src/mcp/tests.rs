@@ -109,7 +109,7 @@ fn serves_one_message_per_line() {
     ]
     .join("\n");
     let mut out = Vec::new();
-    serve(&mut s, input.as_bytes(), &mut out).unwrap();
+    serve(&mut s, std::io::Cursor::new(input.into_bytes()), &mut out).unwrap();
     let replies: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     assert_eq!(replies.len(), 4);
     assert_eq!(replies[1]["error"]["code"], -32700);
@@ -196,6 +196,12 @@ fn files_stay_in_the_root_folder() {
     let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!((r["isError"].as_bool(), report["failed"].as_u64(), report["results"][0]["ok"].as_bool()), (Some(false), Some(0), Some(true)), "{r}");
     assert!(s.project().is_ok());
+    // A batch among the steps names its files as it would alone.
+    let master = json!({ "command": "set_library_master", "args": { "folder": std::env::temp_dir().join("oec-elsewhere").display().to_string() } });
+    let r = call_tool(&mut s, "run_script", json!({ "files": "plan.oec", "steps": [{ "command": "batch", "args": { "steps": [master] } }] }));
+    let report: serde_json::Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!((report["results"][0]["ok"].as_bool(), report["results"][0]["code"].as_str()), (Some(false), Some("refused")), "{r}");
+    assert!(report["results"][0]["error"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
     // A project whose file name is only dots does not lead the files named after it out of the folder.
     let dots = root.join("...oec");
     std::fs::copy(&inside, &dots).unwrap();
@@ -234,7 +240,7 @@ fn listed_project_files_and_macro_libraries_stay_in_the_root_folder() {
 #[test]
 fn every_file_parameter_is_confined() {
     // Parameters whose help speaks of files but that hold content, ids or names.
-    const NO_FILES: [&str; 9] = ["csv", "text", "content", "file", "id", "version", "kind", "name", "part"];
+    const NO_FILES: [&str; 10] = ["csv", "text", "content", "file", "id", "version", "kind", "name", "part", "take"];
     let s = session();
     for tool in tools::entries(&s) {
         for p in tool.params().iter().filter(|p| p.kind == openecraft_api::Kind::Str) {
@@ -398,6 +404,8 @@ fn tools_have_a_title_and_annotations() {
     assert_eq!(hints("list_pages"), ("List pages".to_string(), true, false, false));
     assert_eq!(hints("check"), ("Check".to_string(), true, false, false));
     assert_eq!(hints("delete_items"), ("Delete items".to_string(), false, true, false));
+    assert_eq!(hints("replay_conflicts"), ("Replay conflicts".to_string(), true, false, false));
+    assert_eq!(hints("take_replayed"), ("Take replayed".to_string(), false, true, false));
     // A report can be written to a file.
     assert_eq!(hints("report"), ("Report".to_string(), false, true, false));
     // The parts server is beyond the project and its files.
@@ -445,6 +453,66 @@ fn attach_passes_the_messages_on_to_the_editor() {
     assert_eq!(lines[0]["id"], 1);
     assert_eq!((lines[1]["id"].clone(), lines[1]["error"]["code"].clone()), (json!(2), json!(-32000)));
     assert!(editor_from(Some("http://127.0.0.1:9/mcp"), Some("t")).is_ok());
+}
+
+/// The request of `attach` over real HTTP: the endpoint refuses a repeated header (#1580).
+#[test]
+fn attach_reaches_the_endpoint_of_the_editor() {
+    let endpoint = openecraft_assistant::endpoint::Endpoint::start(0, "tok".into(), std::sync::Arc::new(|| {})).unwrap();
+    let url = endpoint.url();
+    let input = [
+        request(1, "initialize", json!({ "protocolVersion": mcp::PROTOCOL_VERSION })),
+        json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
+        // Larger than the buffers of the connection.
+        request(2, "tools/call", json!({ "name": "check", "arguments": { "text": "x".repeat(200 << 10) } })),
+    ]
+    .map(|m| m.to_string())
+    .join("\n");
+    let attached = std::thread::spawn(move || {
+        let mut out = Vec::new();
+        attach(&url, "tok", input.as_bytes(), &mut out, |r| {
+            let mut names: Vec<String> = r.headers.headers.iter().map(|(k, _)| k.to_ascii_lowercase()).collect();
+            names.sort();
+            assert!(names.windows(2).all(|w| w[0] != w[1]), "{names:?}");
+            crate::parts_server::Transport::fetch(&crate::parts_server::Http, &r)
+        })
+        .unwrap();
+        String::from_utf8(out).unwrap()
+    });
+    let mut methods = Vec::new();
+    while !attached.is_finished() {
+        for incoming in endpoint.poll() {
+            methods.push(mcp::method(&incoming.message).unwrap_or_default().to_string());
+            let reply = incoming
+                .message
+                .get("id")
+                .map(|id| json!({ "jsonrpc": "2.0", "id": id, "result": { "protocolVersion": mcp::PROTOCOL_VERSION } }));
+            incoming.answer(reply);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    let lines: Vec<Value> = attached.join().unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(methods, ["initialize", "notifications/initialized", "tools/call"]);
+    assert_eq!(lines.len(), 2, "{lines:?}");
+    for (line, id) in lines.iter().zip([1, 2]) {
+        assert_eq!((&line["id"], line["result"].is_object()), (&json!(id), true), "{line}");
+    }
+}
+
+#[test]
+fn attach_gives_a_refusal_without_an_id_the_id_of_the_request() {
+    let input = [request(1, "ping", json!({})), json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }), request(2, "ping", json!({}))]
+        .map(|m| m.to_string())
+        .join("\n");
+    let mut out = Vec::new();
+    attach("http://127.0.0.1:9/mcp", "tok", input.as_bytes(), &mut out, |r| {
+        let msg: Value = serde_json::from_slice(&r.body).unwrap();
+        let id = if msg["id"] == 2 { json!(2) } else { Value::Null };
+        Ok(response(400, mcp::error(id, -32600, "refused")))
+    })
+    .unwrap();
+    let lines: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(lines, [mcp::error(json!(1), -32600, "refused"), mcp::error(json!(2), -32600, "refused")]);
 }
 
 #[test]
@@ -512,6 +580,26 @@ fn the_check_scheme_file_is_confined() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// A check scheme of the open project is a name, not a file of the root folder (F15.2).
+#[test]
+fn a_check_scheme_of_the_project_is_no_file() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-named-scheme-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    assert_eq!(call_tool(&mut s, "new_project", json!({ "demo": true }))["isError"], false);
+    assert_eq!(call_tool(&mut s, "define_check_scheme", json!({ "name": "strict" }))["isError"], false);
+    let mut named = json!({ "scheme": "strict" }).as_object().unwrap().clone();
+    confine_call(&root, s.project().ok(), "check", &mut named).unwrap();
+    assert_eq!(named["scheme"], "strict", "not anchored in the root folder");
+    let r = call_tool(&mut s, "check", json!({ "scheme": "strict" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let r = call_tool(&mut s, "check", json!({ "scheme": "lax" }));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("lax"), "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[test]
 fn bad_lines_do_not_kill_the_stdio_server() {
     let mut s = session();
@@ -522,10 +610,187 @@ fn bad_lines_do_not_kill_the_stdio_server() {
     input.extend_from_slice(request(9, "ping", json!({})).to_string().as_bytes());
     input.push(b'\n');
     let mut out = Vec::new();
-    serve(&mut s, &input[..], &mut out).unwrap();
+    serve(&mut s, std::io::Cursor::new(input), &mut out).unwrap();
     let replies: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     assert_eq!(replies.len(), 3, "{replies:?}");
     assert_eq!(replies[0]["error"]["code"], -32700);
     assert_eq!(replies[1]["error"]["code"], -32700);
     assert_eq!(replies[2]["id"], 9);
+}
+
+#[test]
+fn describe_tool_includes_typescript_signature_with_enum_values() {
+    let mut s = session();
+    s.mcp_tools = vec!["core".into()];
+    let r = call_tool(&mut s, "describe_tool", json!({ "name": "set_jumper_kind" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let sig = r["structuredContent"]["tsSignature"].as_str().expect("tsSignature present");
+    assert!(sig.contains(r#"kind: "plug_in" | "saddle" | "wire" | "busbar";"#), "{sig}");
+}
+
+#[test]
+fn mcp_run_code_applies_dry_runs_and_enforces_allowlist() {
+    let mut s = session();
+    let r = call_tool(&mut s, "new_project", json!({ "name": "CodeMode" }));
+    assert_eq!(r["isError"], false, "{r}");
+
+    let dry = call_tool(
+        &mut s,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); oec.add_spare_terminal({ strip: '-X1' }); ({ ok: true })",
+            "dry_run": true
+        }),
+    );
+    assert_eq!(dry["isError"], false, "{dry}");
+    assert_eq!(dry["structuredContent"]["dry_run"], true);
+    assert_eq!(dry["structuredContent"]["applied"], false);
+    assert!(dry["structuredContent"]["changes_count"].as_u64().unwrap() > 0);
+    let strips_after_dry = call_tool(&mut s, "list_strips", json!({}));
+    assert_eq!(strips_after_dry["structuredContent"]["result"].as_array().unwrap().len(), 0);
+
+    let applied = call_tool(
+        &mut s,
+        "run_code",
+        json!({
+            "code": "oec.add_strip({ strip: '-X1' }); for (let i = 0; i < 5; i++) oec.add_spare_terminal({ strip: '-X1' }); oec.get_strip({ strip: '-X1' }).terminals.length"
+        }),
+    );
+    assert_eq!(applied["isError"], false, "{applied}");
+    assert_eq!(applied["structuredContent"]["applied"], true);
+    assert_eq!(applied["structuredContent"]["result"], 5);
+
+    let undone = call_tool(&mut s, "undo", json!({}));
+    assert_eq!(undone["isError"], false, "{undone}");
+    let strips_after_undo = call_tool(&mut s, "list_strips", json!({}));
+    assert_eq!(strips_after_undo["structuredContent"]["result"].as_array().unwrap().len(), 0);
+
+    s.mcp_tools = vec!["run_code".into(), "add_strip".into()];
+    s.mcp_tools_restricted = true;
+    let refused = call_tool(
+        &mut s,
+        "run_code",
+        json!({ "code": "oec.add_strip({ strip: '-X2' }); oec.add_spare_terminal({ strip: '-X2' });" }),
+    );
+    assert_eq!(refused["isError"], true, "{refused}");
+    assert_eq!(refused["structuredContent"]["code"], "refused", "{refused}");
+}
+
+/// Inside `run_code` a check scheme of the open project is a name as well, not a file of the root folder.
+#[test]
+fn run_code_takes_a_check_scheme_of_the_project_as_a_name() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-code-scheme-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    assert_eq!(call_tool(&mut s, "new_project", json!({ "demo": true }))["isError"], false);
+    assert_eq!(call_tool(&mut s, "define_check_scheme", json!({ "name": "strict" }))["isError"], false);
+    let r = call_tool(&mut s, "run_code", json!({ "code": "oec.check({ scheme: 'strict' }); 1" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// The boundary of `OPENECRAFT_MCP_BRANCH` holds for the calls of a client, not only for the function behind it.
+#[test]
+fn the_calls_of_an_agent_kept_on_a_branch_never_reach_the_project() {
+    let mut s = session();
+    let manifest = crate::testing::temp_dir("mcp-branch").join("plant").join("plant.oecproj");
+    let r = call_tool(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() }));
+    assert_eq!(r["isError"], false, "{r}");
+    let stored = || crate::session::read_project(&manifest).unwrap().0;
+    let before = stored();
+    s.mcp_branch = Some("agent".into());
+    let r = call_tool(&mut s, "set_page", json!({ "page": before.pages[0].name, "description": "Agent" }));
+    assert_eq!(r["isError"], false, "{r}");
+    assert!(stored() == before, "the edit went to the branch");
+    let branches = openecraft_core::branch::Branches::new(openecraft_core::fsys::native(), manifest.parent().unwrap());
+    assert_eq!(branches.open("agent").unwrap().branch.project().unwrap().pages[0].description, "Agent");
+    for (tool, args) in [
+        ("branch_merge", json!({ "name": "agent" })),
+        ("branch_switch", json!({})),
+        ("branch_discard", json!({ "name": "agent" })),
+        ("run_script", json!({ "steps": [{ "command": "branch_merge", "args": { "name": "agent" } }] })),
+        ("call_tool", json!({ "name": "branch_merge", "arguments": { "name": "agent" } })),
+    ] {
+        // The core tools listed, the others only through `call_tool`; else every tool is called by its name.
+        s.mcp_tools = if tool == "call_tool" { vec!["core".into()] } else { Vec::new() };
+        let r = call_tool(&mut s, tool, args);
+        assert_eq!(r["isError"], true, "{tool}: {r}");
+        assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_BRANCH"), "{tool}: {r}");
+    }
+    assert!(stored() == before && branches.exists("agent"));
+}
+
+#[test]
+fn the_branch_of_an_agent_comes_from_the_variable() {
+    let of = |v: &str| branch_of(Some(v.into()));
+    assert_eq!((of(" agent "), of("agent")), (Some("agent".into()), Some("agent".into())));
+    assert_eq!((of(""), of("  "), branch_of(None)), (None, None, None));
+    // A value that is not UTF-8 is no valid name, but it does not leave the agent on the project.
+    #[cfg(windows)]
+    let broken: std::ffi::OsString = std::os::windows::ffi::OsStringExt::from_wide(&[0x61, 0xD800]);
+    #[cfg(not(windows))]
+    let broken: std::ffi::OsString = std::os::unix::ffi::OsStringExt::from_vec(vec![0x61, 0xFF]);
+    assert!(branch_of(Some(broken)).is_some_and(|b| !openecraft_core::branch::valid_name(&b)));
+}
+
+/// What a stored script calls is known only while it runs: the folder and the tools of the server hold for its commands.
+#[test]
+fn a_stored_script_stays_inside_the_limits_of_the_server() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    let define = |name: &str, step: Value| json!({ "definition": { "name": name, "params": [{ "name": "at", "kind": "str", "help": "" }], "steps": [step] } });
+    assert_eq!(call_tool(&mut s, "new_project", json!({}))["isError"], false);
+    let r = call_tool(&mut s, "define_script", define("master", json!({ "command": "set_library_master", "args": { "folder": { "=": "at" } } })));
+    assert_eq!(r["isError"], false, "{r}");
+    assert!(names(&mut s).contains(&"script_master".to_string()));
+    // A relative folder is in the root folder, as for a call of the command itself.
+    let r = call_tool(&mut s, "script_master", json!({ "at": "library" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let kept = s.project().unwrap().standards.masters.clone();
+    assert!(format!("{kept:?}").contains(&format!("oec-mcp-script-{}", std::process::id())), "{kept:?}");
+    let outside = root.parent().unwrap().join("elsewhere").display().to_string();
+    let r = call_tool(&mut s, "script_master", json!({ "at": outside }));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    let r = call_tool(&mut s, "batch", json!({ "steps": [{ "command": "script_master", "args": { "at": outside } }] }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    // A restricted offer with the script but not its command.
+    s.mcp_tools = vec!["script_master".into()];
+    s.mcp_tools_restricted = true;
+    let r = call_tool(&mut s, "script_master", json!({ "at": "inside" }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("set_library_master is not among the tools"), "{r}");
+    std::fs::remove_dir_all(&root).ok();
+}
+
+/// The author of a script names its parameters: `target` is a file of other tools, not here.
+#[test]
+fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-names-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    call_tool(&mut s, "new_project", json!({}));
+    let page = s.project().unwrap().pages[0].name.clone();
+    let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "target" } } });
+    let def = json!({ "name": "note", "params": [{ "name": "target", "kind": "str", "help": "" }], "steps": [step] });
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    let described = |s: &mut Session| all_tools(s).into_iter().find(|t| t["name"] == "script_note").unwrap()["description"].as_str().unwrap().to_string();
+    assert!(described(&mut s).contains("without a description"));
+    let mut def = def;
+    def["help"] = json!("Writes a note");
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    assert!(described(&mut s).contains("its author describes it as: Writes a note"), "the words of the project are told apart from those of the server");
+    for (tool, args) in [
+        ("script_note", json!({ "target": "../-K1" })),
+        ("batch", json!({ "steps": [{ "command": "script_note", "args": { "target": "../-K1" } }] })),
+    ] {
+        call_tool(&mut s, "set_page", json!({ "page": page, "description": "" }));
+        let r = call_tool(&mut s, tool, args);
+        assert_eq!(r["isError"], false, "{r}");
+        assert_eq!(s.project().unwrap().pages[0].description, "../-K1");
+    }
+    std::fs::remove_dir_all(&root).ok();
 }

@@ -9,15 +9,15 @@ Access token of a Vault session or an Autodesk account instead of user and passw
 Address of the Vault server, e.g. https://vault.example.com	Vault サーバーのアドレス (例: https://vault.example.com)
 Adds the definitions and schemes of a property library file to the project	プロパティライブラリファイルの定義とスキームをプロジェクトに追加します
 Adds the workspaces of another workspace file to a workspace file (created if missing)	別のワークスペースのファイルのワークスペースをワークスペースのファイルに追加します (ない場合は作成)
-Agree that a project of an older file format is written over in the current one; the original is kept beside it	古いファイル形式のプロジェクトを現在の形式で上書きすることに同意。元のファイルは横に保持
-Agree to write over a project of an older file format at path; the original is kept beside it	path にある古いファイル形式のプロジェクトの上書きに同意。元のファイルは横に保持
+Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	古いファイル形式のプロジェクトを現在の形式で上書きすることに同意。元のファイルは横に保持。以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません
+Agree to write over a project of an older file format at path; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	path にある古いファイル形式のプロジェクトの上書きに同意。元のファイルは横に保持。以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません
 All project files of a folder	フォルダー内のすべてのプロジェクトファイル
 Also list the code of every object class	各オブジェクトクラスのコードも一覧表示
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	ファセット (グループ、メーカー、カタログ、ライフサイクル、技術データの値とその件数) も返す
 Also save the project in this local file	プロジェクトをこのローカルファイルにも保存
 Also take over values changed on both sides since the last export	前回のエクスポート以降に両側で変更された値も反映
 Also verify each project (slower)	各プロジェクトも検証する (低速)
-Applies a CSV exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get でエクスポートし (スプレッドシートで変更した) CSV を適用します: 変更されたセルが設定されます
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get でエクスポートし (スプレッドシートで変更した) CSV または Excel ファイル (.xlsx) を適用します: 変更されたセルが設定されます
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	構造テンプレートを適用します: ページのアスペクト、テンプレートの識別子、ページアスペクトのコード (文書種別)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	部品サーバーに登録したユーザーを承認し、サインインできるようにします (管理者のみ)
 Archive file (.oecz)	アーカイブファイル (.oecz)
@@ -34,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/, records in another file than the one their key or ID names and values the schema of their kind of file does not allow (skill/schemas/). Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します。ファイルの種類のスキーマが許可しない値も示します (skill/schemas/)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
@@ -42,16 +42,14 @@ Compares the project parts with the parts server: newer versions, phase-out, dis
 Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine or exchange	代わりにコネクターのエクスポートを使用: erp、pdm、plm、ecad、mcad、procurement、wiring_machine または exchange
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault (Vault Data API、Vault Professional 2025.2 以降) に接続します: Vault アカウントでサインインするかアクセストークンを使用し、接続を表示します
 Convert the archive with convert_project first	先に convert_project でアーカイブを変換してください
-Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	プロジェクトを現在のファイル形式、または別の保存形式に変換します: プロジェクトファイル、分割プロジェクト（バージョン管理用のフォルダー）、アーカイブ
+Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	プロジェクトを現在のファイル形式、または別の保存形式に変換します: プロジェクトファイル、分割プロジェクト（バージョン管理用のフォルダー）、アーカイブ。以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません
 Copies a workspace of a workspace file under a new name	ワークスペースのファイルのワークスペースを新しい名前でコピーします
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	別のプロジェクト ファイルのページを新しい ID でこのプロジェクトへコピーし、このプロジェクトの規格で描画します。同じ名前のシンボル、部品、図枠、表題欄、レポート スキーム、レイヤーはこのプロジェクトのものが使われ、不足しているものだけがコピーされます。構造で選んだ盤レイアウトと建物のページはスキップされます
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	プロジェクトをフォルダーにコピーします。プロジェクト全体またはその一部 (scope)。files を指定しない場合は開いているプロジェクトをコピーします
 Creates a new project (optionally the demo project) and saves it if a path is given	新しいプロジェクト (またはデモプロジェクト) を作成し、パスが指定されている場合は保存します
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	部品サーバー上のカタログ (ID、名前、メーカー、バージョン、説明) を作成または変更します
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	レポートブロック (まとめて生成されるレポートページ、例: 端子台ごとに 1 つの端子図) を作成または変更します
 Creates or changes a user of the parts server (administrators only)	部品サーバーのユーザーを作成または変更します (管理者のみ)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	部品サーバー上の部品を作成または置換します (parts_get と同じ JSON。不足しているフィールドは空になります)
-Creates or replaces a report scheme	レポートスキームを作成または置換します
 DWG file	DWG ファイル
 DXF file	DXF ファイル
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Photometry、Macro または Other (既定: ファイル名から判断)
@@ -95,12 +93,9 @@ Folder id (default root)	フォルダー ID (既定 root)
 Folder the copies go into	コピーの保存先フォルダー
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	生成されるページの機能 (=)
 Further parameters of the export as name=value, separated by commas	エクスポートの追加パラメーター (名前=値、カンマ区切り)
 GSDML or ESI file	GSDML または ESI ファイル
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	ページマクロを持ち、まだ回路図にない計画済みデバイスごとに回路図ページを生成します
-Generates the pages of the report blocks again (replacing the pages they generated before)	レポートブロックのページを再生成します (以前に生成されたページを置き換えます)
 Give a device tag	デバイスタグを指定してください
 Give either template or path	template または path のいずれかを指定してください
 Give the folder the copies go into	コピーの保存先フォルダーを指定してください
@@ -108,7 +103,6 @@ Give the project (path) or its files (files)	プロジェクト (path) または
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルからメーカーの配光を与えます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	部屋の年間の昼光(calculate_daylight_year)のため、気象ファイル(EPW)の年間気象を敷地に与えます。敷地の昼光は set_weather と同様に与えられます
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	ワークスペースのファイルのワークスペースをこのコンピューターのエディターに渡します。エディターは次回の起動時にそれを開き、保存したワークスペースとして保持します
 History entries kept per part (default: the setting of the server)	部品ごとに保持する履歴の件数 (既定: サーバーの設定)
 Id of a file (file_id of vault_browse) that gets a new version	新しいバージョンにするファイルの ID (vault_browse の file_id)
@@ -125,7 +119,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	レビュー担当者がプロジェクトの PDF エクスポートに付けたコメント (注釈、テキストボックス、ハイライト、図形、返信) をレビューレイヤーにインポートします。インポート済みのコメントはスキップされます
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	マクロライブラリファイルのマクロを挿入します。ウィンドウマクロはページ上にマクロボックスとして、ページマクロはその後の新しいページとして挿入されます
 Inserts an edited subproject: its pages replace the pages taken out	編集済みのサブプロジェクトを挿入します。そのページで切り出されたページが置き換えられます
-Invalid form: {}	無効なフォーム: {}
 Keep the file checked out after the check-in	チェックイン後もファイルをチェックアウトしたままにする
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	サーバーの種類: OpenECraft (部品サーバー) または Eplan (EPLAN Data Portal: 検索と読み取りのみ。トークンは EPLAN アカウントの個人用アクセストークン)
 LDT or IES file	LDT または IES ファイル
@@ -146,7 +139,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	読み込まれたプラグイン (組み込み、および --plugins / OPENECRAFT_PLUGINS のプラグインフォルダーから) とそのコマンド、チェック、レポート、エクスポート。このセッションでプラグインを有効化または無効化します
 Local file to put into the vault	Vault に格納するローカルファイル
 Local groups of the user, separated by commas	ユーザーのローカルグループ (カンマ区切り)
-Location (+) of the generated pages	生成されるページの取付場所 (+)
 Macro library file (JSON, exported by the editor)	マクロライブラリファイル (JSON、エディターでエクスポート)
 Macro library file (JSON; created if missing)	マクロライブラリファイル (JSON、存在しない場合は作成)
 Macro {} is a page macro	マクロ {} はページマクロです
@@ -160,19 +152,18 @@ Name of the copy and its file (one project only), without the characters file sy
 Name of the importer (default: chosen by the extension)	インポーターの名前 (既定: 拡張子で選択)
 Name of the knowledge vault (default Vault)	ナレッジ Vault の名前 (既定 Vault)
 Name of the pane	ペインの名前
+Name of the project on the project server	プロジェクトサーバー上のプロジェクトの名前
 Name of the scheme to choose; none = the letters of the symbols, unchecked	選択する方式の名前。none = シンボルの英字（チェックなし）
 Name of the template (default: its template name, otherwise the project name)	テンプレートの名前 (既定: テンプレート名、なければプロジェクト名)
 Name of the workspace	ワークスペースの名前
 Names of the workspaces, separated by commas (default: all)	ワークスペースの名前、カンマ区切り (既定: すべて)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新しいアカウントは管理者の承認を待つ (true) か、そのままサインインする (false)
 New file name (save as)	新しいファイル名 (名前を付けて保存)
-New pages for every value of the group column (default true)	グループ列の値ごとに新しいページ (既定値 true)
-New part number	新しい部品番号
-New report block {} needs a kind	新しいレポートブロック {} には kind が必要です
 No grant of {} found	{} の付与が見つかりません
 No importer named {} (importers: {})	{} という名前のインポーターはありません (インポーター: {})
 No importer reads {} (importers: {})	{} を読み取れるインポーターがありません (インポーター: {})
 No profile named {}	{} という名前のプロファイルはありません
+No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SERVER	プロジェクトサーバーが選択されていません: --project-server または OPENECRAFT_PROJECT_SERVER で指定してください
 No role {} defined	ロール {} は定義されていません
 No simulation is running: simulation_step starts one	実行中のシミュレーションがありません: simulation_step で開始します
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	テンプレートフォルダーがありません: --templates <フォルダー> を指定するか OPENECRAFT_TEMPLATES を設定してください
@@ -185,7 +176,6 @@ Number of hits to skip	スキップするヒット数
 Only show the changes, write nothing	変更内容を表示するだけで書き込まない
 Only the pages of this report block; default all report pages	このレポートブロックのページのみ。既定はすべてのレポートページ
 Only the projects that match these search terms	これらの検索条件に一致するプロジェクトのみ
-Only this block	このブロックのみ
 Only this device	このデバイスのみ
 Only this further variant (default: the whole macro)	この追加バリアントのみ (既定: マクロ全体)
 Only those whose file changed since it was read (default: false)	読み込み後にファイルが変更されたものだけ（既定：false）
@@ -194,6 +184,7 @@ Open it with upgrade and save it, or convert it with convert_project	upgrade を
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
 Opens a project file or archive (one of an older file format is saved only with upgrade)	プロジェクトファイルまたはアーカイブを開きます (古いファイル形式のものは upgrade を指定した場合のみ保存)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Vault からプロジェクトファイルまたはアーカイブを開きます。ターゲットを指定しない vault_upload では、その新しいバージョンがチェックインされます
+Opens a project of the project server (--project-server, OPENECRAFT_PROJECT_SERVER) with the rights the server grants on it; changes are not sent back, save_project with a path writes a copy	プロジェクトサーバーのプロジェクト (--project-server, OPENECRAFT_PROJECT_SERVER) を、サーバーが与える権限で開きます。変更は送り返されません。save_project にパスを指定するとコピーを書き込みます
 Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Elektroplanung (.epr) など他のプログラムのプロジェクトファイルを新しいプロジェクトとして開きます。save_project がパスを受け取るまでファイルはありません
 Order: Number, Manufacturer, Description, Price or Modified	並び順: Number、Manufacturer、Description、Price または Modified
 Output file	出力ファイル
@@ -248,9 +239,6 @@ Replace the project parts by their newer server versions	プロジェクト部�
 Replacement text	置換後のテキスト
 Replaces the content of the macro boxes whose macro changed in a macro library file	マクロライブラリファイル内でマクロが変更されたマクロボックスの内容を置き換えます
 Replaces the pages generated before by the page macros of the rules whose condition holds	以前に生成されたページを、条件が満たされたルールのページマクロで置き換えます
-Report scheme; empty: the form of the report	レポートスキーム。空: レポートのフォーム
-Report the scheme belongs to	スキームが属するレポート
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	レポート (例: terminal_diagram、terminal_lineup、cable_connections。新しいブロックには必須)
 Return all part data instead of a summary	概要ではなくすべての部品データを返す
 Revision of the change; returns the part as it was	変更のリビジョン。その時点の部品を返します
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	権限 (カンマ区切り): read、edit_parts、delete_parts、edit_catalogs、administer
@@ -304,10 +292,12 @@ The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
+The project server has no project {} for this user	プロジェクトサーバーにこのユーザーのプロジェクト {} はありません
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
 The table a pane of a plugin shows of the open project (the panes: plugins)	プラグインのペインが開いているプロジェクトについて表示する表（ペイン: plugins）
 The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前のものです。そのテキストは約 11 % 大きく印刷されます。upgrade_text_heights --mode scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	部品サーバーのすべての部品の履歴を削減し、使われなくなったファイルを削除して、データベースを圧縮します (管理者のみ)
 Unknown command: {}. Run openecraft-cli help for a list.	不明なコマンド: {}。一覧は openecraft-cli help で表示できます。
 Unknown example {}: see list_examples	不明なサンプル {}：list_examples を参照
@@ -315,10 +305,11 @@ Unknown format {}: give oec, oecp or oecz	不明な形式 {}: oec、oecp、oecz 
 Unknown letter code scheme: {}	不明な英字コードスキーム: {}
 Unknown pane: {}	不明なペイン: {}
 Unknown plugin: {}	不明なプラグイン: {}
+Unknown role: {}	不明なロール: {}
 Unknown structure template: {}	不明な構造テンプレート: {}
 Unknown template {}: give a built-in one ({}) or a project file	不明なテンプレート {}: 組み込みのもの ({}) かプロジェクトファイルを指定してください
 Unknown {}: {} (possible: {})	不明な {}: {} (使用可能: {})
-Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak	古いファイル形式のプロジェクトを現在の形式にアップグレード。元のファイルは <file>.format<N>.bak として保持
+Upgrade a project of an older file format to the current one; the original is kept as <file>.format<N>.bak; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project	古いファイル形式のプロジェクトを現在の形式にアップグレード。元のファイルは <file>.format<N>.bak として保持。以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません
 Usage: openecraft-cli [--project <file>] [--server <url>] [--token <token>] [--lang <code>] [--plugins <folder>] <command> [--<parameter> <value>]…\n\nopenecraft-cli mcp        runs a Model Context Protocol server on stdin / stdout\nopenecraft-cli <command> --help   shows the parameters of a command\n\nCommands:\n	使い方: openecraft-cli [--project <ファイル>] [--server <URL>] [--token <トークン>] [--lang <コード>] [--plugins <フォルダー>] <コマンド> [--<パラメーター> <値>]…\n\nopenecraft-cli mcp        stdin / stdout で Model Context Protocol サーバーを実行します\nopenecraft-cli <コマンド> --help   コマンドのパラメーターを表示します\n\nコマンド:\n
 User name to sign in with	サインインに使用するユーザー名
 User or group name (wildcards; directory groups as directory:group)	ユーザー名またはグループ名 (ワイルドカード可。ディレクトリのグループは ディレクトリ:グループ)
@@ -355,6 +346,7 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user または group
 user, workstation or company	user、workstation または company
 wire {} on page {}	ページ {1} 上の電線 {0}
+{} is a shared project: the command line does not send changes to the project server, nothing was changed. Change it in the editor	{} は共有プロジェクトです: コマンドラインは変更をプロジェクトサーバーに送信しません。何も変更されていません。エディターで変更してください
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください
 {} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)	{} は古いファイル形式 {} のため書き込まれません: 先に convert_project で形式 {} に変換してください (元のファイルは横に保持されます)
@@ -363,6 +355,5 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} is no file of a project folder or split project	{} はプロジェクトフォルダーまたは分割プロジェクトのファイルではありません
 {} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
-{} on page {}	ページ {1} 上の {0}
 {} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

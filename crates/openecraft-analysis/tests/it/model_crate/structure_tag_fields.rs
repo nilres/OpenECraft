@@ -23,12 +23,15 @@ use serde_json::Value;
 const NOT_VISITED: &[(&str, &str)] = &[
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
+    ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
     ("PlcCard.device", "description of the module, not a device tag"),
     ("Station.device", "description of the head, not a device tag"),
+    ("PortRef.device_name", "names a bus port that does not exist, as the file wrote it; one that exists is referred to by its ID"),
     ("Dock.to", "property key of a placed text"),
     ("ClassRule.a", "name of a collision class"),
     ("ClassRule.b", "name of a collision class"),
     ("Clip.devices", "the clipboard, not the project"),
+    ("Rowless.devices", "tags of ids without a row, only while a file is read, never in memory"),
     ("UserSymbol.letter", "letters of new tags, not a tag"),
     ("Feedback.item", "record of the workshop as it came in"),
     ("PageTable.tag_pages", "pages of the devices a report graphic names, made again with the report and never stored"),
@@ -46,6 +49,7 @@ const VISITED: &[&str] = &[
     "Project.strips",
     "Project.plugs",
     "Project.plc_cards",
+    "BusPort.device",
     "Project.names",
     "FluidSettings.links",
     "SymbolInst.tag",
@@ -383,7 +387,7 @@ fn candidates() -> Vec<(String, String)> {
             } else if let Some(rest) = line.strip_prefix("pub ") {
                 let Some((name, ty)) = rest.split_once(':') else { continue };
                 let speaks = comment.split(|c: char| !c.is_alphanumeric()).any(|w| w == "tag" || w == "tags") || comment.contains("Device (");
-                if (ty.contains("String") || ty.contains("DeviceText") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
+                if (ty.contains("String") || ty.contains("DeviceText") || ty.contains("CableText") || ty.contains("ByDevice") || ty.contains("NameTable")) && !name.contains('(') && (WATCHED.contains(&name) || speaks) {
                     found.push((file.rsplit(['/', '\\']).next().unwrap().to_string(), format!("{current}.{name}")));
                 }
             }

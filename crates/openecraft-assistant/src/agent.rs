@@ -75,6 +75,11 @@ impl Call {
     }
 }
 
+/// What an approval of a call of `tool` covers in the project of `host` as it is now.
+fn needs(host: &dyn Host, tool: &str, args: &Map<String, Value>) -> Vec<String> {
+    host::approval_names(tool, args, |n, a| host.effect(n, a), |n| host.script_changes(n))
+}
+
 enum Assembler {
     Anthropic(anthropic::Stream),
     OpenAi(openai::Stream),
@@ -313,7 +318,7 @@ impl Agent {
         }
         let (tool, args) = host::target(name, args)?;
         let effect = host.effect(&tool, &args).ok_or_else(|| format!("unknown tool: {tool}"))?;
-        let needs = host::approval_names(&tool, &args, |n, a| host.effect(n, a));
+        let needs = needs(host, &tool, &args);
         Ok(Call { id: id.into(), tool, args, effect, needs })
     }
 
@@ -331,15 +336,25 @@ impl Agent {
 
     /// The answer of the user to the change waiting for it.
     pub fn decide(&mut self, allow: Allow, host: &mut dyn Host, offer: &Offer, approvals: &mut Approvals) -> bool {
-        let Some(call) = self.waiting.take() else { return false };
+        let Some(mut call) = self.waiting.take() else { return false };
+        // As its card shows them: a script may have been defined anew while the call waited.
+        call.needs = needs(&*host, &call.tool, &call.args);
         match allow {
             Allow::Skip => {
                 let content = "The user did not allow this call.".to_string();
                 self.results.push(Block::ToolResult { id: call.id, content, is_error: true });
                 return false;
             }
-            Allow::Chat => self.allowed.extend(call.needs.iter().cloned()),
-            Allow::Always => approvals.always.extend(call.needs.iter().cloned()),
+            Allow::Chat => {
+                if call.tool != openecraft_api::output::RUN_CODE.name {
+                    self.allowed.extend(call.needs.iter().cloned());
+                }
+            }
+            Allow::Always => {
+                if call.tool != openecraft_api::output::RUN_CODE.name {
+                    approvals.always.extend(call.needs.iter().cloned());
+                }
+            }
             Allow::Once => {}
         }
         self.run(host, offer, call);

@@ -25,7 +25,7 @@ pub static TOOLS: &[Tool] = &[
 ];
 
 fn export_library(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let content = s.project()?.property_db.for_export().to_json();
+    let content = openecraft_core::props::library_for_export(s.project()?).to_json();
     match a.str("path") {
         Some(path) => {
             std::fs::write(path, &content).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
@@ -38,9 +38,12 @@ fn export_library(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn import_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let lib = Library::from_json(&text)?;
+    let mut lib = Library::from_json(&text)?;
+    // The project's newer revisions of items stay (3.13).
+    let folder = s.folder();
+    let older = openecraft_api::builtin::library::properties_without_older(&openecraft_core::fsys::Native, folder.as_deref(), s.project()?, &mut lib)?;
     let n = edit_copy(s, "import_property_library", |prj| Ok(properties::merge_library(prj, lib)))?;
-    Ok(json!({ "path": path, "imported": n }))
+    Ok(json!({ "path": path, "imported": n, "older": older }))
 }
 
 #[cfg(test)]

@@ -262,7 +262,7 @@ pub fn protection(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shap
     use FnKind as K;
     let kind = main_kind(prj, s, def)?;
     match kind {
-        K::Disconnector3 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => Shape::new(kind, poles(def, true), Drive::Protection),
+        K::Disconnector3 | K::Disconnector4 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => Shape::new(kind, poles(def, true), Drive::Protection),
         K::Overload => Shape::new(kind, links(def), Drive::Overload),
         _ => return None,
     }
@@ -295,14 +295,16 @@ pub fn sources(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> 
 }
 
 /// Diodes and LEDs.
-pub fn semiconductors(_: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
+pub fn semiconductors(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
     if def.pins.len() != 2 {
         return None;
     }
-    match symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
-        "diode" => Some(Shape::new(FnKind::Generic, vec![Path::Diode { anode: 0, cathode: 1 }], Drive::None)),
+    // By the symbol or by the function definition (a copy of the symbol in the project).
+    let function = crate::functions::of_symbol(prj, s).map_or("", |d| d.key.as_str());
+    match (symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym), function) {
+        ("diode", _) | (_, "fn.diode") => Some(Shape::new(FnKind::Generic, vec![Path::Diode { anode: 0, cathode: 1 }], Drive::None)),
         // About 20 mA.
-        "led" => Some(Shape { power: Some(0.5), ..Shape::new(FnKind::Signal, vec![Path::Led { anode: 0, cathode: 1 }], Drive::None) }),
+        ("led", _) | (_, "fn.led") => Some(Shape { power: Some(0.5), ..Shape::new(FnKind::Signal, vec![Path::Led { anode: 0, cathode: 1 }], Drive::None) }),
         _ => None,
     }
 }

@@ -12,7 +12,7 @@ fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
     Ok(format!("{}\n", serde_json::to_string(value).map_err(unwritable)?).into_bytes())
 }
 
-/// The demo with a document page, an image, pictures and a baseline of all of it.
+/// The demo with a document page, an image, pictures and a checkpoint of all of it.
 fn project_with_files() -> Project {
     let mut prj = demo_project();
     let id = prj.new_id();
@@ -25,8 +25,7 @@ fn project_with_files() -> Project {
     prj.info.logo = Some(picture.clone());
     let item = FormItem::Image { a: Default::default(), b: Default::default(), picture: Some(picture), show: Default::default() };
     prj.forms.title_blocks.push(Form { items: vec![item], ..Default::default() });
-    let stored = prj.clone();
-    prj.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "As built", "", "", "").unwrap();
     prj
 }
 
@@ -49,9 +48,11 @@ fn sample_projects_round_trip() {
 fn pages_and_records_are_canonical_files() {
     let prj = demo_project();
     let files = split(&prj).unwrap();
-    for pg in &prj.pages {
+    let joined = join(&files).unwrap().0;
+    for (pg, back) in prj.pages.iter().zip(&joined.pages) {
+        // A page read alone names its devices by id until the project names them.
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert!(graphics::engineering_eq(&page, pg) && !page.has_graphics(), "{}", pg.id);
+        assert!(graphics::engineering_eq(back, pg) && !page.has_graphics(), "{}", pg.id);
         assert_eq!(files.contains_key(&graphics::path(pg.id)), pg.has_graphics());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
@@ -72,9 +73,11 @@ fn pages_and_records_are_canonical_files() {
 
     // One file per device and part, a part in the folder of its prefix; the order of the parts is a file of its own.
     assert_eq!(records(&files, "data/devices").count(), prj.devices.len());
+    // A row is named by the id of its device (layout 9).
     let tag = prj.devices.keys().next().unwrap();
-    let device = text(&files, &record_path("data/devices", &file_stem(tag), true));
-    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(tag).unwrap())), "{device}");
+    let key = crate::model::device_ref::id_key(prj.complete().names.get(tag).copied().unwrap(), None);
+    let device = text(&files, &record_path("data/devices", &file_stem(&key), true));
+    assert!(device.starts_with(&format!("{{\n  {}: {{\n    \"", serde_json::to_string(&key).unwrap())), "{device}");
     assert_eq!(records(&files, "data/parts").count(), prj.parts.len());
     let order: Vec<String> = serde_json::from_slice(&files["data/parts/order.json"]).unwrap();
     assert_eq!(order, prj.parts.iter().map(|p| part_file::stem(&p.number)).collect::<Vec<_>>());
@@ -196,7 +199,7 @@ fn embedded_files_are_plain_files_stored_once() {
 
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.pages.last().unwrap().graphics().document().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
-    assert_eq!(back.baselines[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
+    assert_eq!(back.revisions[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
 
     let mut broken = files.clone();
     broken.remove(pdf.0);
@@ -240,6 +243,8 @@ fn empty_data_has_no_files() {
 fn without_points() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     prj.format = prj.file_format();
     prj
 }
@@ -262,13 +267,13 @@ fn the_standards_of_a_project_are_kept_in_the_index() {
     // format older builds read).
     let plain = split(&without_points()).unwrap();
     assert!(!plain.values().any(|f| String::from_utf8_lossy(f).contains("\"standards\"")));
-    assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT)));
+    assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT.number())));
     let prj = with_standards();
     let files = split(&prj).unwrap();
     // In the index (no new layout), in the format older builds refuse: they would draw
     // General's items instead.
     assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
-    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
+    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT.number())));
     let (back, _) = join(&files).unwrap();
     assert!(back == prj);
     assert_eq!(back.resolve("plot_frame", "Client").unwrap().standard, "general");
@@ -371,6 +376,27 @@ fn the_rules_belong_to_the_layout() {
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The property values of an object in a record of its own.
+        (
+            7,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // The foreign keys of each system in a file of their own.
+        (
+            8,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
+             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // The rules of 8; the maps keyed by device or route by the ids of the devices and cables.
+        (
+            9,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
+             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -458,7 +484,7 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, demo_project().file_format()));
+    assert_eq!((conv.from, prj.format), (1.into(), demo_project().file_format()));
     assert!(conv.converted());
 }
 
@@ -538,8 +564,9 @@ fn default_objects() -> Project {
     let id = prj.new_id();
     prj.harnesses.push(harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
     prj.sync_device_ids();
-    let stored = prj.clone();
-    prj.baselines.push(compare::Baseline { name: "Default".into(), project: compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "Default", "", "", "").unwrap();
+    // A checkpoint is written in the newest format.
+    prj.format = prj.file_format();
     prj
 }
 
@@ -564,15 +591,17 @@ fn default_objects_write_only_their_keys() {
     }
     let symbol = page.symbols[0].id;
     assert!(text(&files, &format!("pages/{}.json", page.id)).contains(&format!("  \"symbols\": [\n    {{\n      \"id\": {symbol}\n    }}\n  ],\n")));
+    let names = prj.complete().names.clone();
     for (folder, tag) in [("devices", "-K1"), ("strips", "-X1"), ("plugs", "-XS1"), ("plc_cards", "-A1")] {
-        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(tag), true)), format!("{{\n  \"{tag}\": {{}}\n}}\n"));
+        let key = names.get(tag).map_or(tag.to_string(), |id| crate::model::device_ref::id_key(*id, None));
+        assert_eq!(text(&files, &record_path(&format!("data/{folder}"), &file_stem(&key), true)), format!("{{\n  \"{key}\": {{}}\n}}\n"));
     }
     for (folder, id, tag) in [("cables", prj.cables[0].id, "-W1"), ("harnesses", prj.harnesses[0].id, "-WH1")] {
         let key = id_key(id);
         assert_eq!(text(&files, &group_path(&format!("data/{folder}"), id)), format!("{{\n  \"{key}\": {{\n    \"id\": {id},\n    \"tag\": \"{tag}\"\n  }}\n}}\n"));
     }
-    // A baseline leaves them out too.
-    let baseline = text(&files, &record_path("data/baselines", &file_stem("Default"), true));
+    // A checkpoint leaves them out too.
+    let baseline = text(&files, "data/revisions.json");
     for default in ["\"mirror\"", "\"rot\"", "\"color\"", "\"cross_section\"", "\"variant\""] {
         assert!(!baseline.contains(default), "{default}: {baseline}");
     }
@@ -634,7 +663,7 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
 #[test]
 fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
     let files = split(&demo_project()).unwrap();
-    let with = |layout: u32, format: u32| {
+    let with = |layout: u32, format: crate::model::FileFormat| {
         let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
         index["layout"] = layout.into();
         index["project"]["format"] = format.into();
@@ -1099,7 +1128,9 @@ fn old_part_files_of_layout_5_are_converted_on_load() {
     // Also through a store, which then reads only the new files.
     use crate::store::ProjectStore;
     let mut store = crate::store::MemoryStore::new(&prj).unwrap();
-    let new: BTreeSet<String> = files.keys().filter(|path| path.starts_with("data/parts/") && !path.ends_with("/order.json")).cloned().collect();
+    // The files of this layout the files of layout 5 name otherwise: the parts, the rows by device (by tag before layout 9).
+    let by_device = |path: &str| BY_DEVICE.iter().any(|field| path.starts_with(&format!("data/{field}/")));
+    let new: BTreeSet<String> = files.keys().filter(|path| (path.starts_with("data/parts/") && !path.ends_with("/order.json")) || by_device(path) && !old.contains_key(*path)).cloned().collect();
     let records: Files = old.iter().filter(|(path, _)| path.starts_with("data/") || *path == INDEX).map(|(path, content)| (path.clone(), content.clone())).collect();
     store.commit(&crate::store::Changeset { records, removed: new, ..Default::default() }).unwrap();
     let loaded = store.load().unwrap().project;
@@ -1120,15 +1151,165 @@ fn a_client_file_with_conflict_markers_names_the_clash_command() {
     assert!(err.contains(&client) && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
 }
 
+/// The foreign keys of each system are a file of their own (layout 8), not part of the index; an
+/// index of layout 7 that holds them is read as before, also beside the files of a merge.
 #[test]
-fn foreign_keys_are_kept_in_the_index() {
-    assert!(!text(&split(&demo_project()).unwrap(), INDEX).contains("foreign_keys"), "nothing is written without keys");
+fn foreign_keys_are_a_file_per_system() {
+    assert!(!split(&demo_project()).unwrap().keys().any(|name| name.contains("foreign_keys")), "nothing is written without keys");
     let mut prj = demo_project();
     let page = prj.pages[0].id;
     prj.foreign_keys.put("eplan", "P1", Some(page));
+    prj.foreign_keys.put("eplan", "P2", Some(prj.pages[1].id));
     prj.foreign_keys.put("erp", "4711", Some(page));
     let files = split(&prj).unwrap();
-    assert!(text(&files, INDEX).contains("\"foreign_keys\""));
+    assert!(!text(&files, INDEX).contains("foreign_keys"));
+    let (eplan, erp) = (record_path("data/foreign_keys", &file_stem("eplan"), true), record_path("data/foreign_keys", &file_stem("erp"), true));
+    assert_eq!(files.keys().filter(|name| name.starts_with("data/foreign_keys/")).collect::<Vec<_>>(), [&eplan, &erp].into_iter().collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>());
+    assert!(text(&files, &eplan).contains("\"P2\"") && !text(&files, &eplan).contains("4711"));
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
+    // A key whose object is gone is no finding of the files.
+    let mut gone = prj.clone();
+    gone.foreign_keys.put("erp", "gone", Some(999_999));
+    let gone = split(&gone).unwrap();
+    let findings = file_check::check(&gone, || Some(join(&gone).map(|(p, _)| p)));
+    assert!(findings.is_empty(), "{findings:?}");
+    // A key of another system leaves the file of the first as it is.
+    let mut edited = prj.clone();
+    edited.foreign_keys.put("erp", "4712", Some(prj.pages[1].id));
+    let again = split(&edited).unwrap();
+    assert_eq!(again[&eplan], files[&eplan]);
+    assert_ne!(again[&erp], files[&erp]);
+    assert_eq!(again[INDEX], files[INDEX], "the index does not change with a key");
+    // Written by layout 7: the keys in the index.
+    let mut old = files.clone();
+    old.retain(|name, _| !name.starts_with("data/foreign_keys/"));
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 7.into();
+    index["project"]["foreign_keys"] = serde_json::to_value(&prj.foreign_keys).unwrap();
+    old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    assert_eq!(join(&old).unwrap().0.foreign_keys, prj.foreign_keys);
+    assert!(!only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&files[INDEX]), INDEX));
+    // A merge with a side of layout 7: the keys of its index and the files both count, the files first.
+    let mut both = files.clone();
+    index["project"]["foreign_keys"] = serde_json::json!({ "eplan": { "P1": 1, "P9": 9 }, "plm": { "x": 3 } });
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.foreign_keys;
+    assert_eq!((joined.object("eplan", "P1"), joined.object("eplan", "P2"), joined.object("eplan", "P9")), (Some(page), Some(prj.pages[1].id), Some(9)));
+    assert_eq!((joined.object("plm", "x"), joined.object("erp", "4711")), (Some(3), Some(page)));
+}
+
+/// The property values of an object are one JSON object keyed by property id, in its record of a
+/// group file by its id (layout 7); the index keeps none. An index of layout 6 that holds the rows
+/// is read as before, and a row this version cannot place stays in the index as it was.
+#[test]
+fn property_values_are_written_per_object_in_group_files() {
+    use crate::model::prop_value::PropValue;
+    use crate::model::properties::PropId;
+    let mut prj = demo_project();
+    let (a, b) = (prj.pages.iter().flat_map(|p| &p.symbols).next().unwrap().id, prj.pages[1].id);
+    let custom = PropId::make(3, PropId::FIRST_CUSTOM);
+    prj.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("x".into())));
+    prj.property_rows.set(a, custom, 2, Some(PropValue::Int(7)));
+    prj.property_rows.set(b, PropId(5), 0, Some(PropValue::Bool(true)));
+    let mut with_rest: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    with_rest["property_rows"].as_array_mut().unwrap().push(serde_json::json!({ "object": a, "prop": "0.13", "value": { "tensor": [1] }, "unit_display": "mm" }));
+    let prj = Project::from_json(&with_rest.to_string()).unwrap();
+    let files = split(&prj).unwrap();
+    assert_eq!(text(&files, INDEX).matches("\"object\"").count(), 1, "the index keeps only the row it cannot place");
+    assert!(text(&files, INDEX).contains("property_rows_rest") && text(&files, INDEX).contains("unit_display"));
+    let group = text(&files, &group_path("data/property_rows", a));
+    let key = format!("\"{}\": {{\n    \"id\": {a},\n    \"values\": {{\n      \"0.12\": {{\n        \"text\": \"x\"\n      }},\n      \"3.65536[2]\": {{\n        \"int\": 7\n      }}\n    }}", id_key(a));
+    assert!(group.contains(&key), "{group}");
+    assert!(!files.contains_key("data/property_rows/order.json"));
+    // A save that keeps the files of the values writes the index with the rest again.
+    assert!(prj.property_rows.any_raw_or(|_| false) && !prj.property_rows.extract(|o| o != a).any_raw_or(|_| false));
+    let mut edited = prj.clone();
+    edited.pages[1].description = "Changed".into();
+    let (since, kept) = split_since(&edited, Some(&prj)).unwrap();
+    assert!(kept.covers(&group_path("data/property_rows", a)) && !since.contains_key(&group_path("data/property_rows", a)));
+    assert_eq!(text(&since, INDEX), text(&split(&edited).unwrap(), INDEX));
+    let (back, _) = join(&files).unwrap();
+    assert_eq!(back.property_rows, prj.property_rows);
+    // Written by layout 6: the rows in the index.
+    let mut old = files.clone();
+    old.retain(|name, _| !name.starts_with("data/property_rows/"));
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 6.into();
+    index["project"].as_object_mut().unwrap().remove("property_rows_rest");
+    index["project"]["property_rows"] = with_rest["property_rows"].clone();
+    old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    assert_eq!(join(&old).unwrap().0.property_rows, prj.property_rows);
+    assert!(!only_reformed(Some(&old[INDEX]), &group_path("data/property_rows", a)) && !only_reformed(Some(&old[INDEX]), INDEX));
+    // A merge with a side of layout 6: the rows of its index and the group files both count.
+    let mut both = files.clone();
+    index["project"]["property_rows"] = serde_json::json!([{ "object": b, "prop": "0.7", "value": { "text": "theirs" } }]);
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.property_rows;
+    assert_eq!(joined.get(b, PropId(7), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
+}
+
+/// The store form names the device of a holder by its id (roadmap 2.2b PR 5c): a tag that took
+/// another id (the device deleted and made again) leaves no page or field of holders as the save
+/// before wrote it, whose id is gone; a save without that keeps them.
+#[test]
+fn the_files_of_holders_are_written_again_when_an_id_they_name_is_gone() {
+    let last = demo_project();
+    let bound = last.pages.iter().flat_map(|pg| pg.symbols.iter().map(move |s| (pg.id, s))).find(|(_, s)| s.device.id().is_some()).map(|(pg, s)| (pg, s.tag.clone()));
+    let (page, tag) = bound.unwrap();
+    let mut prj = last.clone();
+    prj.info.name = "Renamed".into();
+    let (_, kept) = split_since(&prj, Some(&last)).unwrap();
+    assert!(kept.covers(&format!("{PAGES}/{page}.json")) && kept.fields.contains(&"layout"));
+    prj.names.insert(tag.clone(), 999_999);
+    prj.adopt_device_ids();
+    prj.bind_devices();
+    let (files, kept) = split_since(&prj, Some(&last)).unwrap();
+    let name = format!("{PAGES}/{page}.json");
+    assert!(!kept.covers(&name) && !kept.fields.contains(&"layout"));
+    assert!(text(&files, &name).contains("\"id\": 999999"), "{}", text(&files, &name));
+}
+
+/// The files of the tables by device: their names by field.
+fn by_device_files(files: &Files) -> Vec<&String> {
+    files.keys().filter(|name| BY_DEVICE.iter().any(|f| name.starts_with(&format!("data/{f}/")))).collect()
+}
+
+#[test]
+fn the_files_of_layout_8_are_read_as_before_and_written_with_the_maps_by_id() {
+    let prj = with_keyed_maps(demo_project());
+    let old = layout_8_files(&prj);
+    assert_eq!(is_current(&old[INDEX]), Ok(false));
+    assert!(older(Some(&old[INDEX])) && form_only(Some(&old[INDEX]), old.get("data/structures.json").map(Vec::as_slice), &prj));
+    let (read, conv) = join(&old).unwrap();
+    assert!(!conv.converted());
+    assert!(read.devices == prj.devices && read.strips == prj.strips && read.plugs == prj.plugs && read.plc_cards == prj.plc_cards);
+    assert!(read.layout.laying == prj.layout.laying && read.fluid.links == prj.fluid.links);
+    assert!(read.layout.laying.keys().all(|k| k.id().is_some()) && read.fluid.links.keys().all(|k| k.id().is_some()));
+    // Written again: every table by device in files named by the ids, none left under a tag.
+    let new = split(&read).unwrap();
+    assert!(new == split(&prj).unwrap());
+    let (before, after) = (by_device_files(&old), by_device_files(&new));
+    assert!(!after.is_empty() && after.iter().all(|name| !before.contains(name)), "{after:?}");
+    assert!(after.iter().all(|name| name.rsplit('/').next().unwrap().starts_with('_')), "{after:?}");
+    // Read as they are, the files of layout 8 are another form of those written now.
+    assert!(only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&old[INDEX]), "data/layout.json"));
+}
+
+#[test]
+fn a_device_whose_id_changed_gets_its_row_written_again() {
+    let prj = with_keyed_maps(demo_project());
+    let tag = prj.devices.iter().map(|(t, _)| t.clone()).find(|t| prj.names.get(t).is_some()).unwrap();
+    // Deleted and made again with the same tag and row: another id, the rows equal by tag.
+    let mut again = prj.clone();
+    let id = again.names.remove(&tag).unwrap();
+    let new_id = again.new_id();
+    assert_ne!(id, new_id);
+    again.names.insert(tag.clone(), new_id);
+    again.sync_device_ids();
+    assert!(again.devices == prj.devices);
+    let (files, _) = split_since(&again, Some(&prj)).unwrap();
+    let key = format!("~{new_id}");
+    assert!(files.iter().any(|(name, content)| name.starts_with("data/devices/") && String::from_utf8_lossy(content).contains(&key)), "the row of {tag} is written under its new id");
 }

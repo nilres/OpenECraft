@@ -8,11 +8,14 @@ use openecraft_api::output::{self, Hosted, NoFiles};
 use openecraft_api::params::{self, optional, param, Args, Kind, Param};
 use openecraft_api::{coded, Batch, Command, Effect, ErrorKind, Origin, Plugins};
 use openecraft_api::builtin::devices;
+use openecraft_api::builtin::history as history_tools;
+use openecraft_api::builtin::languages::MACHINE_TRANSLATE;
 use openecraft_api::builtin::library::{self as library_tools, FolderTool};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::{self, Synced};
+use openecraft_core::store::library_watch::LibraryFiles;
 use serde_json::{json, Map, Value};
 use std::path::PathBuf;
 
@@ -25,8 +28,11 @@ between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and repor
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
 across wires, which become cores of the cable it names (created when new); apply_cable_part takes type and cores \
 from a cable part, set_cable sets length and description. Parts come from the project, the built-in catalog or the \
-parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). batch \
-runs many commands as one change: one undo step, checked once at the end."
+parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). For any \
+multi-step edit, loop, bulk update (tens or hundreds of items), or read-then-branch workflow, prefer run_code: write \
+one short synchronous JavaScript program calling oec.<command>(args) (no await) so project data stays in the engine, \
+commits as one undo step, and can be previewed with dry_run: true; describe_tool shows each tool's tsSignature. Use \
+single tool calls for simple one-off actions or external connectors, and batch only for static step lists without logic."
     };
 }
 
@@ -41,15 +47,16 @@ pub const EDITOR_INSTRUCTIONS: &str = concat!(
     "You are the AI assistant of OpenECraft, an electrical CAE (schematic) editor. The user has a project open in \
 the editor and sees every change of the tools at once; get_selection tells which page the user looks at and what is \
 selected there, show_items shows pages and items to the user, open_page opens a page by name, device or position, \
-set_selection selects items or a device on it and preview draws it as SVG (by default in colour, the whole page, \
-without the layers that are not printed and with cross references; options change each). ",
+close_page closes page tabs, set_selection selects items or a device on it and preview draws it as SVG (by default in \
+colour, the whole page, without the layers that are not printed and with cross references; options change each). \
+save_project saves the project to its file once the user allows it. ",
     drawing!()
 );
 
 /// The tools offered by default: what an agent needs to draw, check and export
 /// schematics. The others stay reachable through the meta tools.
 pub const CORE: &[&str] = &[
-    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo", "batch",
+    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo", "batch", "run_code",
     "list_pages", "get_page", "add_page", "set_page", "renumber_pages",
     "list_symbols", "place_symbol", "place_part", "update_symbol", "move_items", "delete_items",
     "add_wire", "connect", "route", "update_wire", "add_text", "list_potentials", "set_wire_colors", "set_wire_numbering", "renumber_wires",
@@ -133,6 +140,11 @@ pub trait Host {
     /// What a call does; by default what its tool may do.
     fn effect(&self, name: &str, _args: &Map<String, Value>) -> Option<Effect> {
         self.tools().into_iter().find(|t| t.name == name).map(|t| t.effect)
+    }
+
+    /// The commands of a stored script of the project that change it (`Plugins::script_changes`); `None` for another tool.
+    fn script_changes(&self, _name: &str) -> Option<Vec<String>> {
+        None
     }
 
     /// Tools the host leaves to another server: names or prefixes ending in `*`, each
@@ -300,7 +312,18 @@ pub fn meta(host: &dyn Host, offer: &Offer, name: &str, args: &Map<String, Value
                 host.tools()
                     .into_iter()
                     .find(|t| t.name == tool)
-                    .map(|t| t.describe())
+                    .map(|t| {
+                        let mut desc = t.describe();
+                        if !openecraft_codemode::is_forbidden(&t.name) {
+                            let spec = openecraft_codemode::CommandSpec {
+                                name: t.name.clone(),
+                                help: t.help.clone(),
+                                params: t.params.clone(),
+                            };
+                            desc["tsSignature"] = json!(openecraft_codemode::render_command_ts(&spec));
+                        }
+                        desc
+                    })
                     .ok_or_else(|| missing(host, &tool)),
             )
         }
@@ -329,8 +352,9 @@ pub fn elsewhere(list: &[(&str, &'static str)], name: &str) -> Option<&'static s
     list.iter().find(|(n, _)| n.strip_suffix('*').map_or(*n == name, |prefix| name.starts_with(prefix))).map(|(_, why)| *why)
 }
 
-const PROJECT_FILES: &str = "the editor opens, creates and saves its project itself (the user does it in the File menu), so that no agent \
-closes the open project or writes over a file; the headless server works on project files";
+const PROJECT_FILES: &str = "the editor opens and creates its project itself (the user does it in the File menu), so that no agent \
+closes the open project or writes over another file; the editor's save_project saves the open project to its own file; the headless \
+server works on project files";
 const MACHINE: &str = "it reads or writes files of the computer or needs the session of the command line, which the editor's MCP \
 server does not give agents; the headless server runs it on a project file";
 const PARTS_SERVER: &str = "it works on the parts server, which the editor's MCP server does not reach for agents; assign_part takes \
@@ -339,29 +363,31 @@ const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server d
 
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
-    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("import_project", PROJECT_FILES), ("save_project", PROJECT_FILES),
+    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
     ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
-    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES),
+    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES),
+    ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
+    ("branch_*", PROJECT_FILES),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
     ("update_macro_boxes", MACHINE), ("save_macro", MACHINE), ("list_macros", MACHINE), ("delete_macro", MACHINE), ("insert_library_macro", MACHINE),
-    ("import_preplanning", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("show_file", MACHINE),
+    ("import_preplanning", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("file_schemas", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
     ("find_device", MACHINE), ("integration_connectors", MACHINE), ("integration_export", MACHINE), ("integration_import", MACHINE),
     ("import_kicad", MACHINE), ("import_dictionary", MACHINE), ("index_projects", MACHINE), ("search_projects", MACHINE),
     ("batch_project_properties", MACHINE), ("run_script", MACHINE), ("archive_info", MACHINE), ("extract_subproject", MACHINE), ("insert_subproject", MACHINE),
     ("copy_pages_from_project", MACHINE), ("import_dxf", MACHINE), ("import_dwg", MACHINE), ("add_reference_drawing", MACHINE),
     ("reload_reference_drawings", MACHINE), ("import_pdf_comments", MACHINE), ("enclosure_systems", MACHINE), ("import_floor_plan", MACHINE),
     ("import_eplan_symbols", MACHINE), ("import_device_descriptions", MACHINE), ("import_aml", MACHINE), ("plugins", MACHINE),
-    ("export_property_library", MACHINE), ("import_property_library", MACHINE), ("set_report_block", MACHINE), ("generate_report_blocks", MACHINE),
-    ("set_report_scheme", MACHINE), ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
+    ("export_property_library", MACHINE), ("import_property_library", MACHINE),
+    ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
     ("title_block_from_file", MACHINE), ("simulation_step", MACHINE), ("get_simulation_state", MACHINE), ("stop_simulation", MACHINE),
     ("letter_schemes", MACHINE), ("list_structure_templates", MACHINE), ("apply_structure_template", MACHINE), ("export_structure_template", MACHINE),
     ("table_import", MACHINE), ("list_project_templates", MACHINE), ("template_values", MACHINE), ("save_project_template", MACHINE),
     ("delete_project_template", MACHINE), ("import_photometry", MACHINE), ("import_weather", MACHINE), ("list_workspaces", MACHINE),
     ("workspace_save", MACHINE), ("workspace_open", MACHINE), ("copy_workspace", MACHINE), ("delete_workspace", MACHINE),
     ("import_workspaces", MACHINE), ("export_workspaces", MACHINE), ("import_system_dictionary", MACHINE), ("system_dictionary", MACHINE),
-    ("plugin_pane", MACHINE),
+    ("plugin_pane", MACHINE), ("export_symbol_file", MACHINE), ("generate_from_specification_file", MACHINE),
 ];
 
 /// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a
@@ -379,11 +405,16 @@ pub trait Workspace {
     /// Runs the commands of `batch` as one change (`batch`, [`Plugins::run_batch`]); when one fails nothing changed.
     fn run_batch(&mut self, plugins: &Plugins, batch: &Batch) -> Result<Vec<Value>, String>;
 
+    /// Runs a sandboxed JavaScript program (`run_code`) as one dynamic batch; `dry_run` returns the diff without applying.
+    fn run_code(&mut self, _plugins: &Plugins, _code: &str, _dry_run: bool, _offer: &Offer, _read_only: bool) -> Result<Value, String> {
+        Err(coded(ErrorKind::Refused, "run_code is not supported by this workspace".to_string()))
+    }
+
     /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
 
     /// The project folder of the open project and its file system, for the tools on the folder
-    /// (`library_history`, `sync_library`); none for a project that is not in one.
+    /// (`library_history`, `sync_library`, `project_history`); none for a project that is not in one.
     fn folder(&self) -> Option<(Fs, PathBuf)> {
         None
     }
@@ -398,8 +429,15 @@ pub trait Workspace {
     /// (`Writer::note_sync`) before the take is made: the save of the take records them.
     fn note_sync(&mut self, _notes: Vec<Synced>) {}
 
-    /// Takes back the last step of the undo history: `undo` with whether there was one.
-    fn undo(&mut self) -> Result<Value, String> {
+    /// Reads the library files of the project folder another program changed, added or removed
+    /// back into the project as one undo step (`apply_library_files`, roadmap 3.5 PR 3).
+    fn library_files(&mut self) -> Result<LibraryFiles, String> {
+        Err(coded(ErrorKind::Refused, "apply_library_files is not supported by this workspace".to_string()))
+    }
+
+    /// Takes back the last step of the undo history: `undo` with whether there was one; with
+    /// `rest` what of it no other user changed since.
+    fn undo(&mut self, _rest: bool) -> Result<Value, String> {
         Err(NO_HISTORY.into())
     }
 
@@ -418,9 +456,17 @@ pub trait Workspace {
     fn editing(&self) -> bool {
         false
     }
+
+    /// Whether `save_project` of the editor may save the project, which its application does after the call: the
+    /// answer tells the file it goes to. An error when the project has no file of its own to go to.
+    fn saving(&self) -> Result<Value, String> {
+        Err(NO_FILE.into())
+    }
 }
 
 const NO_HISTORY: &str = "This project has no undo history";
+/// Why `save_project` of the editor saves no project without a file.
+pub const NO_FILE: &str = "The project has no file yet: the user saves it the first time with File > Save as, which asks where (an agent writes over no file)";
 const EDITING: &str = "The user is editing in the editor right now: try again once the edit is done";
 
 impl Workspace for Project {
@@ -443,6 +489,17 @@ impl Workspace for Project {
             *self = before;
             openecraft_api::coded(openecraft_api::kind_of(&e), openecraft_i18n::tr_fmt!("Step {} of the batch ({}) failed, the batch was taken back: {}", i, command.name, e))
         })
+    }
+
+    fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &Offer, read_only: bool) -> Result<Value, String> {
+        let tools = project_tools(plugins);
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+            if names_file(name, args) {
+                return Err(coded(ErrorKind::Refused, format!("{name} reads and writes no files here")));
+            }
+            Ok(())
+        };
+        crate::codemode::run_on_project(code, dry_run, plugins, &tools, offer, self, read_only, &mut no_files, &|| false)
     }
 
     fn change(&mut self, _: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
@@ -478,7 +535,7 @@ impl<'a> ProjectHost<'a> {
         let a = Args(args);
         let result = match tool.name {
             "undo" | "redo" => {
-                let result = if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
+                let result = if tool.name == "undo" { self.work.undo(a.flag("rest")) } else { self.work.redo() };
                 self.undone |= result.is_ok();
                 result
             }
@@ -497,8 +554,19 @@ impl<'a> ProjectHost<'a> {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
             }
             "batch" => {
-                let batch = output::batch_steps(self.plugins, args)?;
+                let batch = output::batch_steps(self.plugins, Some(self.work.project()), args)?;
+                if a.flag("dry_run") {
+                    return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
+                }
                 self.work.run_batch(self.plugins, &batch).map(output::batch_json)
+            }
+            "run_code" => {
+                let dry_run = a.flag("dry_run");
+                let res = self.work.run_code(self.plugins, a.req("code"), dry_run, &Offer::core(), false);
+                if dry_run {
+                    return res;
+                }
+                res
             }
             other => Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {other}"))),
         };
@@ -526,6 +594,20 @@ pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     outputs.chain(hosted).chain(commands).collect()
 }
 
+/// The help of a stored script for an agent: text of the project, not of the program that offers the tools.
+pub fn script_help(script: &Command) -> String {
+    match script.help.trim() {
+        "" => "Stored script of the open project, without a description".into(),
+        help => format!("Stored script of the open project; its author describes it as: {help}"),
+    }
+}
+
+/// `tools` with the stored scripts of `prj`, each a tool of its own.
+fn with_scripts(mut tools: Vec<ToolInfo>, plugins: &Plugins, prj: &Project) -> Vec<ToolInfo> {
+    tools.extend(plugins.script_commands(prj).map(|c| ToolInfo { open_world: plugins.runs_external(&c), help: script_help(&c), name: c.name, params: c.params, effect: c.effect }));
+    tools
+}
+
 /// The help of a tool of [`output::HOSTED`] as this host runs it.
 fn hosted_help(tool: &Hosted) -> &'static str {
     match tool.name {
@@ -541,68 +623,84 @@ fn host_params(tool: &str, params: &[Param]) -> Vec<Param> {
         ("set_project_info", "logo") => Some("Only empty, which removes the project logo: files are read by the headless server only"),
         ("add_title_block_image", "path") => Some("Leave out: the image is the project logo (files are read by the headless server only)"),
         (_, "path") if output::find(tool).is_some() => Some("Leave out: files are written by the headless server only"),
-        ("check", "scheme") => Some("The JSON of a check scheme: files are read by the headless server only"),
+        ("check", "scheme") => Some("A check scheme of the project by its name or ID, or the JSON of a check scheme: files are read by the headless server only"),
         _ => None,
     };
     params.iter().map(|p| Param { help: help(&p.name).map_or_else(|| p.help.clone(), Into::into), ..p.clone() }).collect()
 }
 
 /// A call that names a file, which a host without files refuses (and so changes nothing): the `path` of a tool of
-/// [`output::TOOLS`] that writes it, a picture of a tool of [`output::HOSTED`], a check scheme that is no JSON. An empty
-/// logo removes the logo.
+/// [`output::TOOLS`] that writes it, a picture of a tool of [`output::HOSTED`]. An empty logo removes the logo; the
+/// check scheme of `check` is one of the project or JSON, a name of neither fails in the tool.
 pub fn names_file(name: &str, args: &Map<String, Value>) -> bool {
     let given = |key: &str| args.get(key).and_then(Value::as_str).is_some_and(|v| !v.is_empty());
     match name {
         "set_project_info" => given("logo"),
         "add_title_block_image" => given("path"),
-        // A check scheme as JSON is content; anything else names a file.
-        "check" => args.get("scheme").and_then(Value::as_str).is_some_and(|v| !v.trim().is_empty() && !v.trim_start().starts_with('{')),
         _ => output::find(name).is_some_and(|t| t.params.iter().any(|p| p.name == "path")) && given("path"),
     }
 }
 
 /// The names an approval of a call of `tool` covers, `effect` telling what a tool does: the tool itself, or for
 /// `batch` the commands of its steps that change the project, so that allowing one batch never allows another with
-/// other commands. `batch` itself is never one of them; none: nothing to allow.
-pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&str, &Map<String, Value>) -> Option<Effect>) -> Vec<String> {
+/// other commands. `batch` itself is never one of them; none: nothing to allow. A stored script stands for its commands
+/// too (`script`, [`Host::script_changes`]): its name says nothing of what it does once it is defined anew.
+pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&str, &Map<String, Value>) -> Option<Effect>, script: impl Fn(&str) -> Option<Vec<String>>) -> Vec<String> {
     if tool != output::BATCH.name {
-        return vec![tool.to_string()];
+        return script(tool).unwrap_or_else(|| vec![tool.to_string()]);
+    }
+    // A dry run changes nothing.
+    if args.get("dry_run").and_then(Value::as_bool) == Some(true) {
+        return Vec::new();
     }
     let mut names: Vec<String> = Vec::new();
     for step in args.get("steps").and_then(Value::as_array).into_iter().flatten() {
         let name = step.get("command").and_then(Value::as_str).unwrap_or_default();
         let step_args = step.get("args").and_then(Value::as_object).cloned().unwrap_or_default();
-        if name != tool && effect(name, &step_args) != Some(Effect::Read) && !names.iter().any(|n| n == name) {
-            names.push(name.to_string());
+        if name == tool || effect(name, &step_args) == Some(Effect::Read) {
+            continue;
+        }
+        for name in script(name).unwrap_or_else(|| vec![name.to_string()]) {
+            if !names.contains(&name) {
+                names.push(name);
+            }
         }
     }
     names
 }
 
-/// What a call of a tool of [`project_tools`] does.
-pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+/// What a call of a tool of [`project_tools`] or of a stored script of `prj` does.
+pub fn project_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<String, Value>) -> Option<Effect> {
     // Refused at once without changing anything: nothing for the user to allow.
     if names_file(name, args) {
         return Some(Effect::Read);
     }
     // A batch reads when all its commands read.
     if name == output::BATCH.name {
-        let changes = !approval_names(name, args, |n, a| project_effect(plugins, n, a)).is_empty();
+        let changes = !approval_names(name, args, |n, a| project_effect(plugins, prj, n, a), |n| plugins.script_changes(prj, n)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
+    }
+    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
+    if name == output::RUN_CODE.name {
+        return Some(Effect::Change);
     }
     match output::find(name) {
         Some(t) => Some(output::effect_of(t, args)),
-        None => output::HOSTED.iter().find(|t| t.name == name).map(|t| t.effect).or_else(|| plugins.command(name).map(|c| c.effect)),
+        None => output::HOSTED.iter().find(|t| t.name == name).map(|t| t.effect).or_else(|| plugins.command_of(prj, name).map(|c| c.effect)),
     }
 }
 
 impl Host for ProjectHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        project_tools(self.plugins)
+        with_scripts(project_tools(self.plugins), self.plugins, self.work.project())
+    }
+
+    fn script_changes(&self, name: &str) -> Option<Vec<String>> {
+        self.plugins.script_changes(self.work.project(), name)
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        project_effect(self.plugins, name, args)
+        project_effect(self.plugins, self.work.project(), name, args)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
@@ -613,7 +711,7 @@ impl Host for ProjectHost<'_> {
         }
         if let Some(t) = output::find(name) {
             params::check(t.params, args)?;
-            let mut run = |prj: &mut Project| (t.run)(plugins, Some(prj), &Args(args), &mut NoFiles);
+            let mut run = |prj: &mut Project| output::run(t, plugins, Some(prj), &Args(args), &mut NoFiles);
             if output::effect_of(t, args) == Effect::Read {
                 return self.work.read(&mut run);
             }
@@ -624,7 +722,7 @@ impl Host for ProjectHost<'_> {
         if let Some(t) = output::HOSTED.iter().find(|t| t.name == name) {
             return self.hosted(t, args);
         }
-        let command = plugins.command(name).ok_or_else(|| format!("unknown tool: {name}"))?;
+        let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
             return plugins.run_read(command, self.work.project(), args);
         }
@@ -643,7 +741,7 @@ impl Host for ProjectHost<'_> {
 }
 
 /// Tools of the editor around those of the project: what the user looks at.
-const EDITOR_TOOLS: [(&str, &str, &[Param]); 4] = [
+const EDITOR_TOOLS: [(&str, &str, &[Param]); 5] = [
     ("get_selection", "The page the user looks at in the editor and the items selected on it (ids, symbols, device tags)", &[]),
     (
         "show_items",
@@ -660,23 +758,40 @@ const EDITOR_TOOLS: [(&str, &str, &[Param]); 4] = [
         ],
     ),
     (
+        "close_page",
+        "Closes the tab of a page in the editor (by default the page shown), or with others every page tab but it; when the page \
+shown closes, the next tab is shown. The last tab stays open",
+        &[
+            optional("page", Kind::Str, "Page as list_pages names it (full name or name); default: the page shown"),
+            optional("others", Kind::Bool, "Close every other page tab instead and keep this one open (default: false)"),
+        ],
+    ),
+    (
         "set_selection",
         "Replaces the selection on the page open in the editor: by ids, or every function of a device there; without either it clears the selection",
         &[optional("ids", Kind::Ids, "Items to select (ids of get_page)"), optional("tag", Kind::Str, "Device tag (e.g. -K1)")],
     ),
 ];
 
+/// `save_project` of the editor: saves the open project to its file, as the user's Save does; no other file.
+const SAVE_PROJECT: (&str, &str) = (
+    "save_project",
+    "Saves the project open in the editor to its file, as File > Save does (a project folder takes every change at once and is \
+written once more); the editor saves it after the call, project_info tells whether changes are left unsaved. A project without a \
+file is saved the first time by the user (File > Save as)",
+);
+
 /// Tools of the editor on the project folder, offered when the open project is in one.
-const FOLDER_TOOLS: [&FolderTool; 2] = [&library_tools::HISTORY, &library_tools::SYNC];
+const FOLDER_TOOLS: [&FolderTool; 4] = [&library_tools::HISTORY, &library_tools::SYNC, &library_tools::FILES, &history_tools::QUERY];
 
 /// The tools offered by the assistant of the editor.
 pub fn editor_offer() -> Offer {
-    Offer::listing(["core", "get_selection", "show_items", "open_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name].map(String::from).to_vec())
+    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name, library_tools::FILES.name, history_tools::QUERY.name].map(String::from).to_vec())
 }
 
 /// A tool on the project folder as a host offers it.
 fn folder_info(t: &FolderTool) -> ToolInfo {
-    let effect = if t.name == library_tools::SYNC.name { Effect::Change } else { Effect::Read };
+    let effect = if t.name == library_tools::SYNC.name || t.name == library_tools::FILES.name { Effect::Change } else { Effect::Read };
     ToolInfo { name: t.name.to_string(), help: t.help.to_string(), params: t.params.to_vec(), effect, open_world: false }
 }
 
@@ -689,11 +804,61 @@ pub struct EditorHost<'a> {
     pub selection: Vec<u64>,
     /// Page and items to show and select.
     pub show: Option<(usize, Vec<u64>)>,
+    /// The ids of the pages open as tabs, in the order of their tabs; `close_page` takes them out.
+    pub tabs: Vec<u64>,
+    /// The ids of the page tabs `close_page` closed, for the editor to close.
+    pub closed: Vec<u64>,
+    /// `save_project` asked the editor to save the project.
+    pub save: bool,
 }
 
 impl<'a> EditorHost<'a> {
     pub fn new(plugins: &'a Plugins, work: &'a mut dyn Workspace, page: usize, selection: Vec<u64>) -> EditorHost<'a> {
-        EditorHost { project: ProjectHost::new(plugins, work), page, selection, show: None }
+        EditorHost { project: ProjectHost::new(plugins, work), page, selection, show: None, tabs: Vec::new(), closed: Vec::new(), save: false }
+    }
+
+    /// The pages open as tabs in the editor (their ids, in the order of the tabs).
+    pub fn with_tabs(mut self, tabs: Vec<u64>) -> Self {
+        self.tabs = tabs;
+        self
+    }
+
+    /// `close_page`: closes the tab of the page named (or shown), or with `others` the other tabs; the next tab is shown
+    /// when the page shown closes. Refused while the user is in the middle of an edit, as showing a page is.
+    fn close_page(&mut self, a: &Args) -> Result<Value, String> {
+        if self.project.work.editing() {
+            return Err(EDITING.into());
+        }
+        let prj = self.project.work.project();
+        let page = match a.str("page") {
+            Some(name) => openecraft_api::builtin::common::page_index(prj, name)?,
+            None if self.page < prj.pages.len() => self.page,
+            None => return Err(coded(ErrorKind::NotFound, "No page is open".into())),
+        };
+        let id = prj.pages[page].id;
+        let name = |id: &u64| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name);
+        if !self.tabs.contains(&id) {
+            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+        }
+        let close: Vec<u64> = if a.flag("others") { self.tabs.iter().copied().filter(|t| *t != id).collect() } else { vec![id] };
+        if close.is_empty() || close.len() == self.tabs.len() {
+            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+        }
+        let closed: Vec<String> = close.iter().filter_map(name).collect();
+        let shown = prj.pages.get(self.page).map(|p| p.id).filter(|s| close.contains(s));
+        let at = shown.and_then(|s| self.tabs.iter().position(|t| *t == s));
+        self.tabs.retain(|t| !close.contains(t));
+        self.closed.extend(close);
+        if let Some(at) = at {
+            let next = self.tabs[at.min(self.tabs.len() - 1)];
+            if let Some(next) = self.project.work.project().pages.iter().position(|p| p.id == next) {
+                self.show(next, Vec::new())?;
+            }
+        }
+        let prj = self.project.work.project();
+        let open: Vec<String> = self.tabs.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name)).collect();
+        let page = prj.pages.get(self.page).map(openecraft_core::structure::page_full_name);
+        Ok(json!({ "closed": closed, "open": open, "page": page }))
     }
 
     /// Shows `page` with `ids` selected; the next calls see them. Refused while the user is in
@@ -759,19 +924,35 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
 /// of a project folder ([`FOLDER_TOOLS`]) are among them, offered while the project is in one.
 pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     let editor = EDITOR_TOOLS.iter().map(|(name, help, params)| ToolInfo { name: name.to_string(), help: help.to_string(), params: params.to_vec(), effect: Effect::Read, open_world: false });
-    project_tools(plugins).into_iter().chain(editor).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
+    let save = ToolInfo { name: SAVE_PROJECT.0.to_string(), help: SAVE_PROJECT.1.to_string(), params: Vec::new(), effect: Effect::Change, open_world: false };
+    project_tools(plugins).into_iter().filter(|t| t.name != MACHINE_TRANSLATE).chain(editor).chain([save]).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
 }
 
-/// What a call of a tool of [`editor_tools`] does; it needs no project.
-pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) || name == library_tools::HISTORY.name {
+/// What a call of a tool of [`editor_tools`] or of a stored script of `prj` does.
+pub fn editor_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) || name == library_tools::HISTORY.name || name == history_tools::QUERY.name {
         return Some(Effect::Read);
+    }
+    // It writes the file of the project: allowed by the user as a change is.
+    if name == SAVE_PROJECT.0 || name == library_tools::FILES.name {
+        return Some(Effect::Change);
     }
     if name == library_tools::SYNC.name {
         let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
         return Some(if dry { Effect::Read } else { Effect::Change });
     }
-    project_effect(plugins, name, args)
+    project_effect(plugins, prj, name, args)
+}
+
+const TRANSLATOR_IN_THE_EDITOR: &str = "machine_translate waits for the translation service of a plugin, which the editor does not \
+do on its window's thread: the user starts it in the Languages pane (Machine translation), or translate the lines of missing_words \
+yourself and fill them in with fill_translations";
+
+/// Whether a call runs a translator of a plugin (`machine_translate`), also as a step of a batch.
+fn runs_a_translator(name: &str, args: &Map<String, Value>) -> bool {
+    name == MACHINE_TRANSLATE
+        || (name == output::BATCH.name
+            && args.get("steps").and_then(Value::as_array).into_iter().flatten().any(|s| s.get("command").and_then(Value::as_str) == Some(MACHINE_TRANSLATE)))
 }
 
 /// The page `page` and the items `ids` on it, as the model reads them.
@@ -792,11 +973,15 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
 impl Host for EditorHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
         let in_folder = self.project.work.folder().is_some();
-        editor_tools(self.project.plugins).into_iter().filter(|t| in_folder || !FOLDER_TOOLS.iter().any(|f| f.name == t.name)).collect()
+        with_scripts(editor_tools(self.project.plugins), self.project.plugins, self.project.work.project()).into_iter().filter(|t| in_folder || !FOLDER_TOOLS.iter().any(|f| f.name == t.name)).collect()
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        editor_effect(self.project.plugins, name, args)
+        editor_effect(self.project.plugins, self.project.work.project(), name, args)
+    }
+
+    fn script_changes(&self, name: &str) -> Option<Vec<String>> {
+        self.project.script_changes(name)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
@@ -806,8 +991,16 @@ impl Host for EditorHost<'_> {
             let a = Args(args);
             let work = &mut *self.project.work;
             work.fold()?;
+            if tool.name == history_tools::QUERY.name {
+                return history_tools::query(&*fs, &dir, &a);
+            }
             if tool.name == library_tools::HISTORY.name {
                 return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
+            }
+            if tool.name == library_tools::FILES.name {
+                let looked = work.library_files()?;
+                self.project.changed |= !looked.applied.is_empty();
+                return Ok(library_tools::files_answer(&looked));
             }
             let outcome = library_tools::sync(&*fs, work.project(), Some(&dir), &a)?;
             if let Some((next, notes)) = outcome.taken {
@@ -838,6 +1031,16 @@ impl Host for EditorHost<'_> {
                 let page = page_to_open(self.project.work.project(), &Args(args))?;
                 self.show(page, Vec::new())
             }
+            "close_page" => {
+                params::check(editor_params(name), args)?;
+                self.close_page(&Args(args))
+            }
+            "save_project" => {
+                params::check(&[], args)?;
+                let answer = self.project.work.saving()?;
+                self.save = true;
+                Ok(answer)
+            }
             "set_selection" => {
                 params::check(editor_params(name), args)?;
                 let ids = items_to_select(self.project.work.project(), self.page, &Args(args))?;
@@ -847,6 +1050,7 @@ impl Host for EditorHost<'_> {
             "preview" => {
                 let tool = output::find(name).ok_or_else(|| missing(self, name))?;
                 params::check(tool.params, args)?;
+                self.project.plugins.may_export()?;
                 let prj = self.project.work.project();
                 let page = match given(args, "page") {
                     Some(p) => openecraft_api::builtin::common::page_index(prj, p.as_str().unwrap_or_default())?,
@@ -859,6 +1063,7 @@ impl Host for EditorHost<'_> {
                 }
                 Ok(output::preview_page(self.project.plugins, prj, page, &Args(&args)))
             }
+            _ if runs_a_translator(name, args) => Err(coded(ErrorKind::Refused, TRANSLATOR_IN_THE_EDITOR.into())),
             _ if !self.tools().iter().any(|t| t.name == name) => Err(missing(self, name)),
             _ => self.project.call(name, args),
         }
