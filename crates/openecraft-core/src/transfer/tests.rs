@@ -803,6 +803,9 @@ fn duplicated_pages_get_free_names_and_new_tags_that_refer_to_each_other() {
     assert_eq!(cables.len(), 1);
     assert!(!cables.contains(&"-W1".to_string()));
     assert!(prj.cables.iter().any(|c| cables.contains(&c.tag) && c.cores == "BN BK"));
+    // Both tags are marked as given automatically (#1476).
+    let given: Vec<&String> = prj.numbering.given.iter().map(|g| &g.value).collect();
+    assert!(given.contains(&coil) && cables.iter().all(|c| given.contains(c)), "{given:?}");
     // The device of the copies keeps its part.
     assert_eq!(prj.devices[coil].parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), vec![part]);
     let ids = prj.object_ids();

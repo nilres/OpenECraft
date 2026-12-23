@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Úplný název stránky (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
+Function definition {} does not fit the symbol {}: it is for another kind of function	Definice funkce {} se nehodí k symbolu {}: je pro jiný druh funkce
 Function definition {} has the item number {} of the built-in definition {}	Definice funkce {} má číslo položky {} dodávané definice {}
+Function definition {} has {} connection points, the symbol {} only {}	Definice funkce {} má {} připojovacích bodů, symbol {} jen {}
 Function definitions {} and {} have the same item number {}	Definice funkcí {} a {} mají stejné číslo položky {}
 Function of the page	Funkce stránky
 Function text shown	Zobrazený text funkce
@@ -1875,6 +1877,8 @@ Routing list (3D)	Seznam vedení (3D)
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}
+Rule check {}	Kontrola pravidla {}
+Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
 Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: {}	Pravidlo {}: {}
@@ -1897,6 +1901,7 @@ Safety integrity level (SIL)	Úroveň integrity bezpečnosti (SIL)
 Safety relay	Bezpečnostní relé
 Safety relays need their performance level (ISO 13849-1, 6.3)	Bezpečnostní relé potřebují svou úroveň vlastností PL (ISO 13849-1, 6.3)
 Safety relevant	Relevantní pro bezpečnost
+Safety row {}	Bezpečnostní řádek {}
 Safety-related parts of control systems: reliability data of the safety devices	Bezpečnostní části řídicích systémů: údaje o spolehlivosti bezpečnostních přístrojů
 Sales area	Prodejní plocha
 Salinity meter	Měřič salinity
@@ -2690,7 +2695,9 @@ yellow	žlutá
 {} (routed)	{} (vedeno)
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} a {} jsou svorkovnice, konektor nebo karta PLC a nelze je sloučit
 {} and {} are not selective	{} a {} nejsou selektivní
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} a {} mají výsledky v revizní zprávě; nejprve vymažte výsledky jednoho z nich
 {} and {} join more than one connection	{} a {} spojují více než jedno spojení
 {} busbar systems have no short-circuit withstand data	{} přípojnicových systémů nemá údaje o zkratové odolnosti
 {} cannot be changed	{} nelze změnit
@@ -2732,6 +2739,7 @@ yellow	žlutá
 {} is a built-in property	{} je vestavěná vlastnost
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
+{} is a cable or a harness and cannot be merged with a device	{} je kabel nebo kabelový svazek a nelze ho sloučit s přístrojem
 {} is a colour code of IEC 60757	{} je barevný kód podle IEC 60757
 {} is a further placement of a function with another device tag	{} je další umístění funkce s jiným označením přístroje
 {} is a further placement of a placement, not of a function	{} je další umístění jiného umístění, ne funkce

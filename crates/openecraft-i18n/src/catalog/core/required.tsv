@@ -962,7 +962,9 @@ Fullest stretch (mm)	Vollster Abschnitt (mm)	Tronçon le plus rempli (mm)	Tramo 
 Function and device	Funktion und Gerät	Fonction et appareil	Función y equipo
 Function and location	Funktion und Ort	Fonction et emplacement	Función y ubicación
 Function category	Funktionskategorie	Catégorie de fonction	Categoría de función
+Function definition {} does not fit the symbol {}: it is for another kind of function	Funktionsdefinition {} passt nicht zum Symbol {}: sie ist für eine andere Art von Funktion	La définition de fonction {} ne convient pas au symbole {} : elle est destinée à un autre type de fonction	La definición de función {} no es adecuada para el símbolo {}: es para otro tipo de función
 Function definition {} has the item number {} of the built-in definition {}	Die Funktionsdefinition {} hat die Elementnummer {} der mitgelieferten Definition {}	La définition de fonction {} a le numéro d'élément {} de la définition intégrée {}	La definición de función {} tiene el número de elemento {} de la definición integrada {}
+Function definition {} has {} connection points, the symbol {} only {}	Funktionsdefinition {} hat {} Anschlüsse, das Symbol {} nur {}	La définition de fonction {} a {} points de connexion, le symbole {} seulement {}	La definición de función {} tiene {} puntos de conexión, el símbolo {} solo {}
 Function definitions {} and {} have the same item number {}	Die Funktionsdefinitionen {} und {} haben dieselbe Elementnummer {}	Les définitions de fonction {} et {} ont le même numéro d'élément {}	Las definiciones de función {} y {} tienen el mismo número de elemento {}
 Function designation	Funktionskennzeichen	Désignation de fonction	Designación de función
 Function of the page	Funktion der Seite	Fonction de la page	Función de la página
@@ -2303,6 +2305,8 @@ Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
+Rule check {}	Regelprüfung {}	Contrôle de règle {}	Comprobación de regla {}
+Rule checks	Regelprüfungen	Contrôles de règles	Comprobaciones de reglas
 Rule set verification	Prüfung gegen Regelwerke	Vérification des règles	Verificación de reglas
 Rule {}: no macro {}	Regel {}: kein Makro {}	Règle {} : aucune macro {}	Regla {}: no hay macro {}
 Rule {}: {}	Regel {}: {}	Règle {} : {}	Regla {}: {}
@@ -2325,6 +2329,7 @@ Safety integrity level (SIL)	Sicherheits-Integritätslevel (SIL)	Niveau d'intég
 Safety relay	Sicherheitsrelais	Relais de sécurité	Relé de seguridad
 Safety relays need their performance level (ISO 13849-1, 6.3)	Sicherheitsrelais brauchen ihren Performance Level (ISO 13849-1, 6.3)	Les relais de sécurité ont besoin de leur niveau de performance (ISO 13849-1, 6.3)	Los relés de seguridad necesitan su nivel de prestaciones (ISO 13849-1, 6.3)
 Safety relevant	Sicherheitsrelevant	Relatif à la sécurité	Relevante para la seguridad
+Safety row {}	Sicherheitszeile {}	Ligne de sécurité {}	Fila de seguridad {}
 Safety-related parts of control systems: reliability data of the safety devices	Sicherheitsbezogene Teile von Steuerungen: Zuverlässigkeitsdaten der Sicherheitsgeräte	Parties des systèmes de commande relatives à la sécurité : données de fiabilité des appareils de sécurité	Partes de los sistemas de mando relativas a la seguridad: datos de fiabilidad de los dispositivos de seguridad
 Sales area	Verkaufsfläche	Surface de vente	Zona de ventas
 Salinity meter	Salzgehaltmesser	Salinomètre	Salinómetro
@@ -3388,7 +3393,9 @@ yellow	gelb	jaune	amarillo
 {} Visio geometry rows of an unknown kind were left out	{} Visio-Geometriezeilen unbekannter Art wurden ausgelassen	{} lignes de géométrie Visio d'un type inconnu ont été ignorées	Se omitieron {} filas de geometría de Visio de un tipo desconocido
 {} already has a value that wins over its format	{} hat schon einen Wert, der Vorrang vor seinem Format hat	{} a déjà une valeur qui l'emporte sur son format	{} ya tiene un valor que prevalece sobre su formato
 {} already has values	{} hat bereits Werte	{} a déjà des valeurs	{} ya tiene valores
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} und {} sind beide eine Klemmleiste, ein Stecker oder eine SPS-Karte und können nicht zusammengeführt werden	{} et {} sont tous deux un bornier, un connecteur ou une carte API et ne peuvent pas être fusionnés	{} y {} son ambos un regletero, un conector o una tarjeta PLC y no se pueden unir
 {} and {} are not selective	{} und {} sind nicht selektiv	{} et {} ne sont pas sélectifs	{} y {} no son selectivos
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} und {} haben beide Ergebnisse im Prüfprotokoll; löschen Sie zuerst die eines der beiden	{} et {} ont tous deux des résultats dans le rapport de vérification ; effacez d'abord ceux de l'un des deux	{} y {} tienen ambos resultados en el informe de inspección y ensayo; borre primero los de uno de los dos
 {} and {} have the same prefix {}: {} would read as either	{} und {} haben dasselbe Präfix {}: {} wäre beides	{} et {} ont le même préfixe {} : {} se lirait comme l'un ou l'autre	{} y {} tienen el mismo prefijo {}: {} se leería como cualquiera de los dos
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} und {} enthalten verschiedene Werte von {}: die Zusammenführung einer Seitendatei einer früheren Version. Entfernen Sie ihn aus einer der beiden Dateien und öffnen Sie das Projekt dann erneut	{} et {} contiennent des valeurs différentes de {} : la fusion d'un fichier de page d'une version antérieure. Retirez-la de l'un des deux fichiers, puis ouvrez de nouveau le projet	{} y {} contienen valores distintos de {}: la fusión de un archivo de página de una versión anterior. Quítelo de uno de los dos archivos y vuelva a abrir el proyecto
 {} and {} join more than one connection	{} und {} verbinden mehr als eine Verbindung	{} et {} relient plus d'une liaison	{} y {} unen más de una conexión
@@ -3460,6 +3467,7 @@ yellow	gelb	jaune	amarillo
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
 {} is a built-in scheme	{} ist ein eingebautes Schema	{} est un schéma intégré	{} es un esquema integrado
 {} is a busbar machine and makes no sheets	{} ist eine Schienenbearbeitungsmaschine und fertigt keine Bleche	{} est une machine à barres et ne fabrique pas de tôles	{} es una máquina de pletinas y no fabrica chapas
+{} is a cable or a harness and cannot be merged with a device	{} ist ein Kabel oder Kabelbaum und kann nicht mit einem Betriebsmittel zusammengeführt werden	{} est un câble ou un faisceau et ne peut pas être fusionné avec un appareil	{} es un cable o un mazo de cables y no se puede unir con un equipo
 {} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a further placement of a function with another device tag	{} ist eine weitere Platzierung einer Funktion mit anderem Betriebsmittelkennzeichen	{} est un placement supplémentaire d'une fonction ayant un autre repère d'appareil	{} es una colocación adicional de una función con otra designación de dispositivo
 {} is a further placement of a placement, not of a function	{} ist eine weitere Platzierung einer Platzierung, nicht einer Funktion	{} est un placement supplémentaire d'un placement, pas d'une fonction	{} es una colocación adicional de una colocación, no de una función

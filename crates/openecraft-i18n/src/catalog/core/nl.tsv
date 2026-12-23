@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Volledige paginanaam (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Volste gedeelte (mm)
 Function and location	Functie en locatie
 Function category	Functiecategorie
+Function definition {} does not fit the symbol {}: it is for another kind of function	Functiedefinitie {} past niet bij het symbool {}: ze is voor een ander soort functie
 Function definition {} has the item number {} of the built-in definition {}	Functiedefinitie {} heeft het itemnummer {} van de meegeleverde definitie {}
+Function definition {} has {} connection points, the symbol {} only {}	Functiedefinitie {} heeft {} aansluitpunten, het symbool {} slechts {}
 Function definitions {} and {} have the same item number {}	Functiedefinities {} en {} hebben hetzelfde itemnummer {}
 Function of the page	Functie van de pagina
 Function text shown	Getoonde functietekst
@@ -1877,6 +1879,8 @@ Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Rule check {}	Regelcontrole {}
+Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
 Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
@@ -1899,6 +1903,7 @@ Safety integrity level (SIL)	Safety integrity level (SIL)
 Safety relay	Veiligheidsrelais
 Safety relays need their performance level (ISO 13849-1, 6.3)	Veiligheidsrelais hebben hun performance level nodig (ISO 13849-1, 6.3)
 Safety relevant	Veiligheidsrelevant
+Safety row {}	Veiligheidsrij {}
 Safety-related parts of control systems: reliability data of the safety devices	Veiligheidsgerelateerde delen van besturingssystemen: betrouwbaarheidsgegevens van de veiligheidsapparaten
 Sales area	Verkoopruimte
 Salinity meter	Zoutgehaltemeter
@@ -2692,7 +2697,9 @@ yellow	geel
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
 {} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
@@ -2734,6 +2741,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a cable or a harness and cannot be merged with a device	{} is een kabel of kabelboom en kan niet met een apparaat worden samengevoegd
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
 {} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie

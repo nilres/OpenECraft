@@ -929,7 +929,9 @@ Fullest stretch (mm)	Eniten täytetty osuus (mm)
 Function and device	Toiminto ja laite
 Function and location	Toiminto ja sijainti
 Function category	Toimintoluokka
+Function definition {} does not fit the symbol {}: it is for another kind of function	Toimintomääritys {} ei sovi symboliin {}: se on toisenlaiselle toiminnolle
 Function definition {} has the item number {} of the built-in definition {}	Toimintomäärityksellä {0} on toimitetun määrityksen {2} nimikenumero {1}
+Function definition {} has {} connection points, the symbol {} only {}	Toimintomäärityksessä {} on {} liitäntäpistettä, symbolissa {} vain {}
 Function definitions {} and {} have the same item number {}	Toimintomäärityksillä {} ja {} on sama nimikenumero {}
 Function designation	Toimintotunnus
 Function of the page	Sivun toiminto
@@ -2220,6 +2222,8 @@ Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
 Rows of the device tables are not kept under the ids of their device names	Laitetaulukoiden rivejä ei säilytetä niiden laitenimien ID:iden alla
 Rows of the device tables moved under the ids of their device names	Laitetaulukoiden rivit siirretty niiden laitenimien ID:iden alle
+Rule check {}	Sääntötarkastus {}
+Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
 Rule {}: no macro {}	Sääntö {}: ei makroa {}
 Rule {}: {}	Sääntö {}: {}
@@ -2242,6 +2246,7 @@ Safety integrity level (SIL)	Turvallisuuden eheystaso (SIL)
 Safety relay	Turvarele
 Safety relays need their performance level (ISO 13849-1, 6.3)	Turvareleet tarvitsevat suorituskykytasonsa (ISO 13849-1, 6.3)
 Safety relevant	Turvallisuuden kannalta merkittävä
+Safety row {}	Turvallisuusrivi {}
 Safety-related parts of control systems: reliability data of the safety devices	Ohjausjärjestelmien turvallisuuteen liittyvät osat: turvalaitteiden luotettavuustiedot
 Sales area	Myymälä
 Salinity meter	Suolapitoisuusmittari
@@ -3255,7 +3260,9 @@ yellow	keltainen
 {} Visio geometry rows of an unknown kind were left out	{} tuntemattoman tyyppistä Visio-geometriariviä jätettiin pois
 {} already has a value that wins over its format	Kohteella {} on jo arvo, joka ohittaa sen muotoilun
 {} already has values	Kohteella {} on jo arvoja
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ja {} ovat molemmat riviliitinryhmä, pistoke tai PLC-kortti eikä niitä voi yhdistää
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
+{} and {} both have results in the inspection and test report; clear those of one of them first	Sekä {} että {} sisältävät tuloksia tarkastus- ja testauspöytäkirjassa; tyhjennä ensin toisen tulokset
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
@@ -3325,6 +3332,7 @@ yellow	keltainen
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
+{} is a cable or a harness and cannot be merged with a device	{} on kaapeli tai johtosarja eikä sitä voi yhdistää laitteeseen
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a further placement of a function with another device tag	{} on lisäsijoitus toiminnolle, jolla on toinen laitetunnus
 {} is a further placement of a placement, not of a function	{} on sijoituksen lisäsijoitus, ei toiminnon

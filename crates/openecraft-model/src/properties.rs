@@ -1177,7 +1177,7 @@ pub enum Object {
     Issue(String),
     /// A comment of the review by its id (root `comment` of a view). It has no properties.
     Comment(u64),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1205,6 +1205,10 @@ pub enum DerivedKind {
     TerminalStrip,
     /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
     StripElement,
+    /// A subsystem of a safety function, or the function itself after its subsystems.
+    Safety,
+    /// A rule of an active rule set.
+    RuleCheck,
     /// A wire, cable or tube routed in 3D.
     Route,
     /// A bundle of the 3D routing.
@@ -1232,6 +1236,8 @@ impl DerivedKind {
             DerivedKind::CableCore => "cable_core",
             DerivedKind::TerminalStrip => "terminal_strip",
             DerivedKind::StripElement => "strip_element",
+            DerivedKind::Safety => "safety",
+            DerivedKind::RuleCheck => "rule_check",
             DerivedKind::Route => "route",
             DerivedKind::Bundle => "bundle",
             DerivedKind::FieldCable => "field_cable",
@@ -1267,6 +1273,8 @@ impl DerivedKind {
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
+            DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             DerivedKind::Route => &[
                 "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
                 "bundles", "routed", "status",
@@ -1322,6 +1330,8 @@ impl Object {
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
             Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
             Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
+            Object::Derived(DerivedKind::Safety, i) => tr_fmt!("Safety row {}", i + 1),
+            Object::Derived(DerivedKind::RuleCheck, i) => tr_fmt!("Rule check {}", i + 1),
             Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
             Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
             Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
@@ -1650,6 +1660,18 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
     }
     let text = values(prj, obj)?.text(key).map(String::as_str).filter(|v| !v.is_empty())?;
     Some(d.map_or(text.into(), |d| from_map(d, text)))
+}
+
+/// The keys of the properties a device has values of its own for ([`stored`]): its text map and its rows.
+pub fn own_device_keys(prj: &Project, tag: &str) -> Vec<String> {
+    let mut keys: std::collections::BTreeSet<String> = prj.devices.get(tag).map(|d| d.values.keys().cloned().collect()).unwrap_or_default();
+    let schema = crate::schema::Schema::of(prj);
+    for (prop, index, _) in prj.device_id(tag).into_iter().flat_map(|id| prj.property_rows.of_object(id)) {
+        if let Some(d) = schema.by_id(prop) {
+            keys.insert(if d.indices > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() });
+        }
+    }
+    keys.into_iter().collect()
 }
 
 /// The own text of a property of an object of the project, without the chain and without a

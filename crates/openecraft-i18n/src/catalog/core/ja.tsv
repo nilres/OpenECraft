@@ -750,6 +750,8 @@ Full page name (=A1+CAB1&EFS/3)	完全なページ名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最大充填区間 (mm)
 Function and location	機能と取付場所
 Function category	機能カテゴリ
+Function definition {} does not fit the symbol {}: it is for another kind of function	機能定義 {} はシンボル {} に適合しません：別の種類の機能用です
+Function definition {} has {} connection points, the symbol {} only {}	機能定義 {} の接続点は {} 個ですが、シンボル {} は {} 個だけです
 Function of the page	ページの機能
 Function text shown	表示される機能テキスト
 Function, installation site and location	機能、設置場所、取付場所
@@ -1812,6 +1814,8 @@ Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
+Rule check {}	ルールチェック {}
+Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
 Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: {}	ルール {}: {}
@@ -1834,6 +1838,7 @@ Safety integrity level (SIL)	安全度水準 (SIL)
 Safety relay	安全リレー
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全リレーにはパフォーマンスレベルが必要です (ISO 13849-1、6.3)
 Safety relevant	安全関連
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	制御システムの安全関連部: 安全機器の信頼性データ
 Sales area	売り場
 Salinity meter	塩分計
@@ -2604,7 +2609,9 @@ yellow	黄
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
 {} and {} join more than one connection	{} と {} は複数の接続を結んでいます
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません
@@ -2638,6 +2645,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a cable or a harness and cannot be merged with a device	{} はケーブルまたはハーネスのため、デバイスと結合できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
 {} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です

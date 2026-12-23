@@ -4,14 +4,18 @@
 //! inside temperature, with the air flow corrected for the altitude; the heater keeps
 //! the lowest inside temperature and the dew point of the ambient air. Power losses
 //! come from the property `device.power_loss`: set at the device, otherwise the sum of
-//! its parts (mounting data or tech data `Power loss: 7.5 W`). An open mounting
+//! its parts (mounting data or tech data `Power loss: 7.5 W`), the one of a terminal
+//! part for each terminal. An open mounting
 //! assembly has no walls and no inside air: its devices give off their heat to the
 //! room air, so it needs neither cooling nor heating.
 
 use openecraft_i18n::tr_fmt;
 use crate::model::Project;
-use crate::panel::{Enclosure, ItemKind};
+use crate::panel::{part_by_number, Enclosure, ItemKind};
+use crate::parts::Part;
 use crate::properties::{self, Object, Origin};
+use crate::strips;
+use std::borrow::Cow;
 pub mod rise;
 pub use crate::model::climate::{Climate, Installation, Material};
 
@@ -90,24 +94,59 @@ pub(crate) fn keep_symbols(prj: &Project) -> Option<properties::KeptDeviceSymbol
     prj.property_db.functions.iter().any(|f| f.defaults.contains_key(POWER_LOSS)).then(|| properties::keep_device_symbols(prj))
 }
 
-/// Power loss of the devices placed in an enclosure and the devices that have parts
-/// without power loss data. A device placed several times counts once.
-pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
+/// Power loss of a device in one enclosure.
+pub(crate) struct PlacedLoss<'a> {
+    pub tag: &'a str,
+    /// `None` without data.
+    pub loss: Option<(f32, Origin)>,
+    /// Its parts in the enclosure and how many of each.
+    pub parts: Vec<(Cow<'a, Part>, f32)>,
+}
+
+/// The devices placed in an enclosure with their power loss there, which every calculation of its heat uses. A device
+/// placed several times counts once, a terminal strip with the terminals it has in the enclosure ([`strips::parts_in`]).
+pub(crate) fn placed_losses<'a>(prj: &'a Project, e: &'a Enclosure) -> Vec<PlacedLoss<'a>> {
     let _kept = keep_symbols(prj);
-    let mut loss = 0.0;
-    let mut without = Vec::new();
     let mut seen = std::collections::BTreeSet::new();
-    for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-        if !seen.insert(it.tag.as_str()) {
-            continue;
-        }
-        match device_loss(prj, &it.tag) {
-            Some((l, _)) => loss += l,
-            None if prj.devices.get(&it.tag).is_some_and(|d| !d.parts.is_empty()) => without.push(it.tag.clone()),
-            None => {}
+    let mut devices: Vec<PlacedLoss<'a>> = e
+        .items
+        .iter()
+        .filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty() && seen.insert(i.tag.as_str()))
+        .map(|i| {
+            let tag = i.tag.as_str();
+            let refs = prj.devices.get(tag).map_or(&[][..], |d| d.parts.as_slice());
+            let parts = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
+            PlacedLoss { tag, loss: device_loss(prj, tag), parts }
+        })
+        .collect();
+    // A strip is laid out only for a loss to share: that reads the pages, once for all strips of the enclosure.
+    let mut tags = std::collections::BTreeSet::new();
+    for d in &devices {
+        if d.loss.is_some_and(|(l, _)| l > 0.0) && d.parts.iter().any(|(p, _)| strips::is_terminal_part(p)) {
+            tags.insert(d.tag);
         }
     }
-    (loss, without)
+    if tags.is_empty() {
+        return devices;
+    }
+    let _strips = strips::keep_strips(prj, &tags);
+    for d in &mut devices {
+        let Some((l, origin)) = d.loss.filter(|_| tags.contains(d.tag) && strips::counts_terminals(prj, d.tag)) else { continue };
+        let (here, share) = strips::parts_in(prj, e, d.tag);
+        d.parts = here.iter().filter_map(|(n, q)| Some((part_by_number(prj, n)?, *q))).collect();
+        let loss: f32 = if origin == Origin::Part { d.parts.iter().map(|(p, n)| p.power_loss().unwrap_or(0.0) * n).sum() } else { l * share };
+        d.loss = Some((loss, origin));
+    }
+    devices
+}
+
+/// Power loss of the devices placed in an enclosure and the devices that have parts
+/// without power loss data.
+pub fn enclosure_loss(prj: &Project, e: &Enclosure) -> (f32, Vec<String>) {
+    let devices = placed_losses(prj, e);
+    let has_parts = |tag: &str| prj.devices.get(tag).is_some_and(|d| !d.parts.is_empty());
+    let without = devices.iter().filter(|d| d.loss.is_none() && has_parts(d.tag)).map(|d| d.tag.to_string()).collect();
+    (devices.iter().filter_map(|d| d.loss).map(|(l, _)| l).sum(), without)
 }
 
 /// Climate calculation of an enclosure.
