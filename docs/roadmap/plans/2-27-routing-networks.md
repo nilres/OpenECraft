@@ -107,7 +107,7 @@ cabinet again.
 
 ## Speed
 
-The case is one cabinet with 2,000 items, 100 ducts and 500 wires, on the desktop build. Targets: the wiring of the
+The case is one cabinet with 2,000 items, 100 ducts and 500 wires, in an optimised build. Targets: the wiring of the
 line-up after an edit of a path in 200 ms, the duct fill in 20 ms, and nothing for the other line-ups while no duct is
 overfull.
 
