@@ -1667,7 +1667,7 @@ impl ProjectFolder {
     /// The archive (`.oecz`, version 3) of this folder with `prj` as its project: the
     /// files the folder would hold after a save (the manifest with the project's name,
     /// `project.json`, `pages/`, `data/`, `documents/`) and the `models/`, `library/` and
-    /// `history/` files of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
+    /// `history/` files (not with `no_history`) of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
     /// The PDF is drawn with the reports of a registry (built-in and of plugins), as
     /// `archive::archive_with`.
     pub fn archive_with(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
@@ -1708,7 +1708,7 @@ impl ProjectFolder {
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
         entries.extend([(".gitattributes".to_string(), ATTRIBUTES.as_bytes().to_vec()), (".gitignore".to_string(), IGNORE.as_bytes().to_vec())]);
-        entries.extend(beside.0);
+        entries.extend(beside.0.into_iter().filter(|(rel, _)| !opts.no_history || !rel.starts_with("history/")));
         let mut zip = ZipWriter::new(&opts.date);
         for (name, content) in &entries {
             zip.add(name, content);

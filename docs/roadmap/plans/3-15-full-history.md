@@ -69,6 +69,7 @@ history queries answer on CLI and MCP, and an export carries no history.
 5. **Exports without history.** `ArchiveOptions::history` (default true) and `archive_project --no_history`, a check
    box in the editor's archive dialog; `.oecz` archives carry `history/` by default. *Done when:* an archive made
    without history holds no `history/` file and opens, and one made by default holds all of it, in tests.
+   Built: the option is `ArchiveOptions::no_history` (default false), so that every other caller keeps the history.
 
 Each PR adds its texts in four languages, the tools' docs in `docs/command-line.md` and its translations, and a
 `changelog.d` fragment.

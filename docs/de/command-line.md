@@ -332,6 +332,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   für alle), `matched` wie viele passten. `broken` nennt die Segmente, die fehlen, nach
   dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
   `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
+  Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
+  Beispiel für einen Kunden.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,

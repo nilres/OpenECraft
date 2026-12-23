@@ -54,7 +54,7 @@ impl App {
             Some(Action::OpenArchive) => self.io.open(ctx, Purpose::Project),
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
-                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact };
+                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact, no_history: st.no_history };
                 self.start_archive(ctx, opts);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
@@ -557,6 +557,7 @@ impl App {
             });
             ui.checkbox(&mut st.pdf, tr("Add a PDF of all pages"));
             ui.checkbox(&mut st.compact, tr("Leave out checkpoints, release projects and wiring marks"));
+            ui.checkbox(&mut st.no_history, tr("Leave out the history of the project folder (who changed what and when)"));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("Archive project…")).clicked() {
                     action = Some(Action::Archive);
