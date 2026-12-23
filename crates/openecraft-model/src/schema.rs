@@ -112,13 +112,14 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     }
     let maps: Vec<&Values> = std::iter::once(&prj.info.properties)
         // A user defined key is never a field of a page or a symbol.
-        .chain(prj.pages.iter().map(|pg| pg.values.rest()))
+        .chain(prj.whole_pages().map(|pg| pg.values.rest()))
         .chain(prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.values.rest()))
+        .chain(prj.switched_off().flat_map(|item| item.symbols()).map(|s| s.values.rest()))
         .chain(prj.devices.values().map(|d| &d.values))
         .chain(prj.cables.iter().map(|c| &c.values))
         .chain(prj.property_db.functions.iter().map(|f| &f.defaults))
         .chain(std::iter::once(&prj.property_db.project_defaults))
-        .chain(prj.pages.iter().flat_map(|pg| pg.regions.iter()).map(|r| &r.values))
+        .chain(prj.whole_pages().flat_map(|pg| pg.regions.iter()).map(|r| &r.values))
         .collect();
     if maps.iter().any(|v| v.keys().any(|k| split_key(k).0 == new_key)) {
         return Err(tr_fmt!("{} already has values", new_key));
@@ -162,19 +163,20 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
         }
     };
     values(&mut prj.info.properties);
-    prj.pages.iter_mut().for_each(|pg| pg.values.edit(&mut values));
-    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(&mut values));
+    prj.whole_pages_mut().for_each(|pg| pg.values.edit(&mut values));
+    prj.each_symbol_mut(&mut |s| s.values.edit(&mut values));
     prj.devices.values_mut().for_each(|d| values(&mut d.values));
     prj.cables.iter_mut().for_each(|c| values(&mut c.values));
     prj.property_db.functions.iter_mut().for_each(|f| values(&mut f.defaults));
     values(&mut prj.property_db.project_defaults);
-    prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| values(&mut r.values));
-    let placed = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).flat_map(|s| s.props.iter_mut());
-    for pp in placed.chain(prj.property_db.schemes.iter_mut().flat_map(|s| s.entries.iter_mut())) {
+    prj.whole_pages_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| values(&mut r.values));
+    let rekey = |pp: &mut crate::model::PlacedProp| {
         if let Some(k) = moved(&pp.key) {
             pp.key = k;
         }
-    }
+    };
+    prj.each_symbol_mut(&mut |s| s.props.iter_mut().for_each(rekey));
+    prj.property_db.schemes.iter_mut().flat_map(|s| s.entries.iter_mut()).for_each(rekey);
     for (i, f) in renamed {
         prj.property_db.properties[i].format = f;
     }

@@ -2,6 +2,7 @@
 //! Electrical items (symbols, wires) are on no layer.
 
 use crate::geom::{dist_to_segment, p, P, R};
+use crate::model::options::Item;
 use crate::model::*;
 pub use crate::model::graphics::{DefaultLayers, Layer, LineType, LineTypeDef, Projection};
 
@@ -176,7 +177,7 @@ pub fn define_line_type(prj: &mut Project, def: LineTypeDef) -> Result<(), Strin
     for l in prj.layers.iter_mut().filter(|l| l.line_type_name == def.name) {
         l.line_type = if solid { LineType::Solid } else { LineType::Dashed };
     }
-    for pg in &mut prj.pages {
+    for pg in prj.whole_pages_mut() {
         if !pg.graphics().shapes().iter().any(|s| s.line_type == def.name) {
             continue;
         }
@@ -184,6 +185,10 @@ pub fn define_line_type(prj: &mut Project, def: LineTypeDef) -> Result<(), Strin
             s.dashed = !solid;
         }
     }
+    prj.each_switched_off_mut(&mut |item| match item {
+        Item::Shape(s) if s.line_type == def.name => s.dashed = !solid,
+        _ => {}
+    });
     match prj.line_types.iter_mut().find(|t| t.name == def.name) {
         Some(t) => *t = def,
         None => prj.line_types.push(def),
@@ -219,7 +224,7 @@ pub fn remove_line_type(prj: &mut Project, name: &str) -> Result<usize, String> 
         l.line_type_name.clear();
         users += 1;
     }
-    for pg in &mut prj.pages {
+    for pg in prj.whole_pages_mut() {
         if !pg.graphics().shapes().iter().any(|s| s.line_type == name) {
             continue;
         }
@@ -228,6 +233,13 @@ pub fn remove_line_type(prj: &mut Project, name: &str) -> Result<usize, String> 
             users += 1;
         }
     }
+    prj.each_switched_off_mut(&mut |item| match item {
+        Item::Shape(s) if s.line_type == name => {
+            s.line_type.clear();
+            users += 1;
+        }
+        _ => {}
+    });
     Ok(users)
 }
 
@@ -383,7 +395,7 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
 }
 
 fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
-    for pg in &mut prj.pages {
+    for pg in prj.whole_pages_mut() {
         pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
         // The drawn lists are read first: only a page whose layers change takes its drawing
         // for the edit (a page on disk is not copied and written again for nothing).
@@ -400,6 +412,13 @@ fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
         pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
         pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
     }
+    prj.each_switched_off_mut(&mut |item| match item {
+        Item::Text(t) => f(&mut t.layer),
+        Item::Shape(s) => f(&mut s.layer),
+        Item::Dimension(d) => f(&mut d.layer),
+        Item::Image(i) => f(&mut i.layer),
+        _ => {}
+    });
 }
 
 /// Why the layer `old` cannot be renamed to `new` (None: it can, or nothing changes);

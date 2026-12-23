@@ -1906,12 +1906,15 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 28] = [
+    const READERS: [(&str, &str); 41] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
+        ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
+        ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/project_copy.rs", "a copy without pages has no switched-off ones"),
+        ("crates/openecraft-core/src/report_blocks.rs", "the pages of a renamed report block"),
         ("crates/openecraft-core/src/revision.rs", "a release covers what is switched off"),
         ("crates/openecraft-core/src/storage.rs", "the files of a project"),
         ("crates/openecraft-core/src/subproject.rs", "a section with switched-off content is refused"),
@@ -1921,19 +1924,29 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-design/src/ops.rs", "names and references follow a rename"),
         ("crates/openecraft-design/src/strips.rs", "a jumper to a terminal that is switched off is no loose end"),
         ("crates/openecraft-model/src/changes.rs", "what an edit touched"),
+        ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
+        ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
         ("crates/openecraft-model/src/identity.rs", "ids in use"),
+        ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
         ("crates/openecraft-model/src/model.rs", "the field of a page"),
         ("crates/openecraft-model/src/model/jumper_links.rs", "the upgrade of older files"),
         ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
         ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),
+        ("crates/openecraft-model/src/model/potentials.rs", "connection classes follow a rename"),
         ("crates/openecraft-model/src/model/structure_levels.rs", "the levels of all identifiers"),
         ("crates/openecraft-model/src/model/structure_refs.rs", "the rows of all identifiers"),
         ("crates/openecraft-model/src/options.rs", "the filter"),
         ("crates/openecraft-model/src/placements.rs", "a function that is switched off is not gone"),
         ("crates/openecraft-model/src/properties.rs", "the property values of all symbols"),
+        ("crates/openecraft-model/src/props.rs", "the property arrangement of all symbols"),
+        ("crates/openecraft-model/src/schema.rs", "a renamed property of all symbols"),
+        ("crates/openecraft-model/src/sections.rs", "page names follow the number of their section"),
+        ("crates/openecraft-model/src/structure.rs", "page codes follow a rename, those in use stay"),
         ("crates/openecraft-model/src/structure/segments.rs", "the identifiers in use"),
         ("crates/openecraft-model/src/structure/tag_fields.rs", "the tags of all symbols"),
+        ("crates/openecraft-model/src/symlib.rs", "a symbol in use on switched-off content is in use"),
         ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
+        ("crates/openecraft-model/src/translation.rs", "the texts in use"),
         ("crates/openecraft-model/src/working_copy.rs", "new ids for all objects"),
     ];
     let reads = |text: &str| text.lines().any(|l| reads_switched_off(&code_of(l)));
@@ -1949,7 +1962,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 17] = [
+    const NAMES: [&str; 19] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -1960,12 +1973,14 @@ fn reads_switched_off(code: &str) -> bool {
         "switched_off_ids",
         "switched_off_in",
         "each_switched_off_mut",
+        "each_symbol_mut",
         "switched_off_members",
         "carry_switched_off",
         "drop_switched_off_pages",
         "holds_switched_off",
         "whole_pages",
         "whole_pages_mut",
+        "whole_project",
         "lost_content",
     ];
     let word = |c: char| c.is_alphanumeric() || c == '_';

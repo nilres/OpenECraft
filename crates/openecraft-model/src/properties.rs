@@ -1111,9 +1111,9 @@ pub fn remove_disallowed_values(prj: &mut Project) -> usize {
         prj.property_rows.remove_props(|id| ids.contains(&id));
         let purge = |v: &mut Values| v.retain(|k, _| !object.contains(split_key(k).0));
         purge(&mut prj.info.properties);
-        prj.pages.iter_mut().for_each(|pg| pg.values.edit(purge));
-        prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(purge));
-        prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
+        prj.whole_pages_mut().for_each(|pg| pg.values.edit(purge));
+        prj.each_symbol_mut(&mut |s| s.values.edit(purge));
+        prj.whole_pages_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
         prj.devices.values_mut().for_each(|d| purge(&mut d.values));
         prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     }
@@ -1140,13 +1140,11 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     };
     purge(&mut prj.info.properties);
     purge(&mut prj.property_db.project_defaults);
-    prj.pages.iter_mut().for_each(|pg| pg.values.edit(&mut purge));
-    prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| s.values.edit(&mut purge));
+    prj.whole_pages_mut().for_each(|pg| pg.values.edit(&mut purge));
+    prj.each_symbol_mut(&mut |s| s.values.edit(&mut purge));
     prj.devices.values_mut().for_each(|d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
-    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()) {
-        s.props.retain(|pp| split_key(&pp.key).0 != key);
-    }
+    prj.each_symbol_mut(&mut |s| s.props.retain(|pp| split_key(&pp.key).0 != key));
     Ok(n + hidden)
 }
 

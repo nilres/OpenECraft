@@ -723,10 +723,12 @@ pub fn derive(prj: &Project, from: &FunctionDef) -> FunctionDef {
 pub fn remove(prj: &mut Project, key: &str) -> usize {
     prj.property_db.functions.retain(|d| d.key != key);
     let mut n = 0;
-    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.function_def == key) {
-        s.function_def.clear();
-        n += 1;
-    }
+    prj.each_symbol_mut(&mut |s| {
+        if s.function_def == key {
+            s.function_def.clear();
+            n += 1;
+        }
+    });
     n
 }
 

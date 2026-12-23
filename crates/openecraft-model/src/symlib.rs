@@ -585,16 +585,21 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
     }
 }
 
+/// The placed symbols, those of inactive options too: they need their definition when the option is active again.
+fn placed(prj: &Project) -> impl Iterator<Item = &crate::model::SymbolInst> {
+    prj.pages.iter().flat_map(|pg| pg.symbols.iter()).chain(prj.switched_off().flat_map(|item| item.symbols()))
+}
+
 /// Number of placed instances of a symbol, at any scale.
 pub fn usage(prj: &Project, key: &str) -> usize {
-    prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| scale_of(&s.sym).0 == key).count()
+    placed(prj).filter(|s| scale_of(&s.sym).0 == key).count()
 }
 
 /// The number of placed instances of every symbol the pages use, at any scale ([`usage`] of all of them in one
 /// pass): the keys of user and built-in symbols alike.
 pub fn usage_counts(prj: &Project) -> HashMap<String, usize> {
     let mut counts = HashMap::new();
-    for s in prj.pages.iter().flat_map(|pg| pg.symbols.iter()) {
+    for s in placed(prj) {
         *counts.entry(scale_of(&s.sym).0.to_string()).or_insert(0) += 1;
     }
     counts
