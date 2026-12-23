@@ -1308,12 +1308,15 @@ pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String>
             _ => {}
         }
     }
+    let marks = prj.numbering.given.len();
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"));
     if let Some(tag) = tag.filter(|_| def.func.has_tag()) {
         if def.func == Func::Connection && sym.tag != tag {
             sym.pins = vec![openecraft_core::device_boxes::next_designation(prj, tag)];
         }
         sym.set_tag(tag);
+        // A typed tag carries no mark of an automatic one, also when it is the next free one.
+        prj.numbering.given.truncate(marks);
     }
     let terminal = def.func == Func::Terminal;
     apply_symbol_params(&mut sym, a)?;
@@ -1653,9 +1656,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(tag) = tag {
         ctx.last_plc.insert(def.key.into(), tag.into());
     }
+    let marks = prj.numbering.given.len();
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, rot, a.flag("mirror"));
     if let Some(tag) = tag {
         sym.set_tag(tag);
+        prj.numbering.given.truncate(marks);
     }
     if pins.len() == sym.pins.len() {
         sym.pins = pins;
