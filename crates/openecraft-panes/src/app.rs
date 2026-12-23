@@ -31,6 +31,7 @@ pub mod replace_symbol;
 pub mod bulk_replace;
 pub mod format_ui;
 pub mod released_ui;
+pub mod switched_off_ui;
 pub mod bug_report_ui;
 pub mod parts_import_ui;
 pub mod check_ui;
@@ -175,6 +176,8 @@ pub struct ShellState {
     pub xref_page: openecraft_core::model::XrefPage,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
+    /// What switched-off options keep on the pages is hidden, not drawn faint (View › Switched-off options).
+    pub hide_switched_off: bool,
     /// The dark theme draws the sheets white, as on paper (`openecraft_canvas::env::dark_sheets`).
     pub white_sheets: bool,
     /// Cross-select mode: the schematic and the panel layout select the same.
@@ -250,6 +253,7 @@ impl Default for ShellState {
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
             full_crosshair: false,
+            hide_switched_off: false,
             white_sheets: true,
             cross_select: false,
             highlight_device: true,

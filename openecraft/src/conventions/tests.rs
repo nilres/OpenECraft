@@ -1906,12 +1906,14 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 28] = [
+    const READERS: [(&str, &str); 32] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
+        ("crates/openecraft-canvas/src/editor.rs", "the page shown draws it faint"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/project_copy.rs", "a copy without pages has no switched-off ones"),
+        ("crates/openecraft-core/src/render/switched_off.rs", "the faint drawing, for the editor alone"),
         ("crates/openecraft-core/src/revision.rs", "a release covers what is switched off"),
         ("crates/openecraft-core/src/storage.rs", "the files of a project"),
         ("crates/openecraft-core/src/subproject.rs", "a section with switched-off content is refused"),
@@ -1935,6 +1937,8 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/structure/tag_fields.rs", "the tags of all symbols"),
         ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
         ("crates/openecraft-model/src/working_copy.rs", "new ids for all objects"),
+        ("crates/openecraft-panes/src/app/switched_off_ui.rs", "the faint pages of the page list and their window"),
+        ("openecraft/src/app/switched_off_ui.rs", "the option of a faint item or page"),
     ];
     let reads = |text: &str| text.lines().any(|l| reads_switched_off(&code_of(l)));
     let problems: Vec<String> = all_rust_files()
@@ -1949,7 +1953,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 17] = [
+    const NAMES: [&str; 22] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -1964,6 +1968,11 @@ fn reads_switched_off(code: &str) -> bool {
         "carry_switched_off",
         "drop_switched_off_pages",
         "holds_switched_off",
+        "SwitchedOff::of",
+        "switched_off_alone",
+        "switched_off_by",
+        "switched_off_page_alone",
+        "switched_off_places",
         "whole_pages",
         "whole_pages_mut",
         "lost_content",
