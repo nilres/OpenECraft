@@ -184,8 +184,9 @@ fn branch_merge(s: &mut Session, a: &Args) -> Result<Value, String> {
                 *prj = merged;
                 Ok(())
             })?;
-            // A mark that cannot be written fails the tool, which takes the step back (`tools::call`).
-            if !s.dry_run {
+            // A mark that cannot be written fails the tool, which takes the step back (`tools::call`). A branch without
+            // changes brought nothing: what is done on it later is merged without `again`.
+            if !s.dry_run && !b.ops.is_empty() {
                 branches(s)?.mark_merged(&b, true)?;
             }
             Ok(json!({ "branch": name, "merged": true }))

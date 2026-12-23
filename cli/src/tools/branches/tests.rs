@@ -228,6 +228,8 @@ fn a_branch_merged_before_is_merged_again_only_when_asked() {
     let (mut s, page) = folder("branch-again");
     let main = description(&s);
     run(&mut s, "branch_create", json!({ "name": "b" })).unwrap();
+    // Without changes it brings nothing, so this is no merge to ask about later.
+    run(&mut s, "branch_merge", json!({ "name": "b" })).unwrap();
     run(&mut s, "branch_switch", json!({ "name": "b" })).unwrap();
     run(&mut s, "set_page", json!({ "page": page, "description": "Branch" })).unwrap();
     run(&mut s, "branch_switch", json!({})).unwrap();

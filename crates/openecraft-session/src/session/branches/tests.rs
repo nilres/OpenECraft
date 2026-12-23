@@ -41,6 +41,18 @@ fn a_branch_shows_its_own_project_and_writes_its_steps() {
 }
 
 #[test]
+fn a_branch_merged_without_changes_does_not_count_as_merged() {
+    let mut s = folder("merge-empty");
+    s.create_branch("b").unwrap();
+    s.merge_branch("b", &BTreeMap::new(), false).unwrap();
+    s.enter_branch("b").unwrap();
+    describe(&mut s, "Branch");
+    s.leave_branch().unwrap();
+    s.merge_branch("b", &BTreeMap::new(), false).unwrap();
+    assert_eq!(s.prj.pages[0].description, "Branch");
+}
+
+#[test]
 fn merging_a_branch_is_one_undo_step_and_a_conflict_needs_a_side() {
     let mut s = folder("merge");
     s.create_branch("b").unwrap();

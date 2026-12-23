@@ -215,9 +215,12 @@ impl Session {
             branch.first_merge().map_err(one)?;
         }
         let merged = branch.merge(&self.prj.project, take)?;
-        // Marked first: a merge that cannot be marked is not made, one that is refused takes the mark back.
+        // Marked first: a merge that cannot be marked is not made, one that is refused takes the mark back. A branch
+        // without changes brought nothing: what is done on it later is merged without a question.
         let branches = self.branches().map_err(one)?;
-        branches.mark_merged(&branch, true).map_err(one)?;
+        if !branch.ops.is_empty() {
+            branches.mark_merged(&branch, true).map_err(one)?;
+        }
         self.edit_typed(openecraft_core::engine::Origin::Editor, "branch_merge", |prj| Ok(openecraft_core::engine::diff(prj, &merged)))
             .inspect_err(|_| _ = branches.mark_merged(&branch, branch.merged))
             .map_err(one)?;
