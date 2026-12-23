@@ -234,12 +234,26 @@ pub(crate) fn check_step(session: &Session, name: &str, args: &Map<String, Value
     Ok(())
 }
 
+/// The limits of this server for the commands of a stored script, whose arguments are known only while it runs: the
+/// restricted offer and the folder of the files hold for each as for a call of its own.
+fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
+    let offer = session.mcp_tools_restricted.then(|| offer_of(session));
+    let root = session.mcp_root.clone();
+    Some(std::sync::Arc::new(move |prj, name, args| {
+        if offer.as_ref().is_some_and(|o| !o.offers(name)) {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{name} is not among the tools this MCP server offers (OPENECRAFT_MCP_TOOLS)")));
+        }
+        root.as_ref().map_or(Ok(()), |root| confine_call(root, Some(prj), name, args))
+    }))
+}
+
 /// The tools of the session for the protocol: relative files are in the root folder,
 /// files outside it are refused.
 struct Cli<'a>(&'a mut Session);
 
 impl Cli<'_> {
     fn run(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        self.0.plugins.step_guard = step_guard(self.0);
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
         if let Some(root) = self.0.mcp_root.clone() {

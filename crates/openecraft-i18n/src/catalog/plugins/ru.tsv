@@ -1228,6 +1228,7 @@ Selective up to this short-circuit current in kA (0: not given)	Селектив
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективность и резервная защита пар устройств по таблицам производителей, по номеру изделия; добавляет, заменяет или удаляет запись
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Перемещает символы, тексты, изображения и фигуры на задний план относительно других того же вида
 Separator: semicolon, comma or tab	Разделитель: semicolon, comma или tab
+Sequences of commands kept in the project, each a command of its own	Последовательности команд, хранящиеся в проекте, каждая — отдельная команда
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Задаёт настройку для проекта; уровень проекта важнее уровней пользователя, рабочего места и компании (кроме настроек этого компьютера, например project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Задаёт способ отображения перекрёстных ссылок (только указанные настройки) и показывает настройки
 Sets how the terminals of a jumper are bridged	Задаёт способ соединения клемм перемычки

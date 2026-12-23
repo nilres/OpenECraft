@@ -1229,6 +1229,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selektywny do te
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektywność i ochrona wsteczna par urządzeń z tabel producentów, według numeru artykułu; dodaje, zastępuje lub usuwa wpis
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Przenosi symbole, teksty, obrazy i kształty pod spód innych tego samego rodzaju
 Separator: semicolon, comma or tab	Separator: semicolon, comma lub tab
+Sequences of commands kept in the project, each a command of its own	Sekwencje poleceń przechowywane w projekcie, każda jako osobne polecenie
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Ustawia ustawienie dla projektu; poziom projektu ma pierwszeństwo przed użytkownikiem, stanowiskiem i firmą (z wyjątkiem ustawień tego komputera, takich jak project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Ustawia sposób wyświetlania odsyłaczy (tylko podane ustawienia) i wyświetla ustawienia
 Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zacisków mostka

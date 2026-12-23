@@ -1243,7 +1243,7 @@ The symbols and function definitions of the project keep an item number of their
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
@@ -1283,6 +1283,33 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Stored scripts
+
+A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor keeps the scripts of a project but does not offer them yet.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- An argument is a literal or an expression of the format language, written as `{"=": "…"}`. Expressions read the parameters, the element of a `for_each` (`item`, or the name in `as`) and the answers kept by `result`; lists count from 1.
+- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands.
+- A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
+- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, and not `machine_translate`.
 
 ### Page types
 

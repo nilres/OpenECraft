@@ -546,7 +546,8 @@ impl<'a> ProjectHost<'a> {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
             }
             "batch" => {
-                let batch = output::batch_steps(self.plugins, args)?;
+                // The approvals of the editor name commands, not what a stored script calls: none here yet.
+                let batch = output::batch_steps(self.plugins, None, args)?;
                 if a.flag("dry_run") {
                     return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
                 }

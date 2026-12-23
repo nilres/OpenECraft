@@ -1334,7 +1334,7 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
@@ -1379,6 +1379,33 @@ change pas.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Scripts enregistrés
+
+Un projet conserve des scripts : des suites de commandes qui s'exécutent comme une seule modification avec une seule étape d'annulation. `define_script` (`definition`) en enregistre un après l'avoir vérifié, `list_scripts` les liste et `delete_script` (`name`) en supprime un. Chaque script est une commande à part entière, `script_<name>`, avec les paramètres qu'il déclare : la ligne de commande, le serveur MCP et `batch` la proposent comme toute autre commande, et `batch` avec `dry_run` montre ce qu'elle modifierait. L'éditeur conserve les scripts d'un projet mais ne les propose pas encore.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- Un argument est une valeur fixe ou une expression du langage de format, écrite `{"=": "…"}`. Les expressions lisent les paramètres, l'élément d'un `for_each` (`item`, ou le nom dans `as`) et les réponses conservées par `result` ; les listes se comptent à partir de 1.
+- `for_each` nomme une liste d'un paramètre ou d'une réponse précédente, `if` omet une exécution dont l'expression n'est pas vraie. Une exécution d'un script appelle au plus 10 000 commandes.
+- Une étape qui échoue annule tout le script. Chaque commande est vérifiée comme si elle était appelée seule : les droits de l'utilisateur, ainsi que le dossier et les outils auxquels un serveur MCP est limité.
+- Un script n'appelle que des commandes de plugins : aucun autre script, aucun outil de la session comme `save_project`, ni `machine_translate`.
 
 ### Types de page
 

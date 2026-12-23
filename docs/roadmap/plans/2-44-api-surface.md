@@ -65,6 +65,12 @@ Out of scope: the before-removal check and operation kinds of plugins (2.47), co
 
 PR 1 is merged (#1176), PR 2 too (#1225). PR 3 puts `interval` on an `events` entry (1 to 3,600 s): a timer thread per plugin sends the gathered events as one `events` request; a failed request keeps them for the next with the same `since`; more than `MAX_STEPS` waiting become one event of `everything`; a dropped plugin sends what it gathered. PR 2 checks the names of `kinds` and `objects` of an external plugin; it has no cap on the object lists: a batch lists all of its ids.
 
+PR 5 is split. 5a has the library kind, its check, the commands on the command line, in MCP and in `batch`; 5b offers them
+in the editor, the website and its assistant, whose remembered approvals have to name the commands of a script, and lets
+code mode call them. The command is `script_<name>`, not `script.<key>`: command names are snake_case, code mode calls
+them as `oec.<command>()`, and AI services refuse a dot in a tool name. `for_each` runs over a list a command or a
+parameter gives, not over an object set of its own.
+
 ## Order
 
 1, then 2 and 5 in parallel, then 3 and 4, then 6. PR 1 is small and changes no stored data. PR 5 adds a library kind and a storage layout number; it needs no events. PR 6 needs 4 and 5.

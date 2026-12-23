@@ -110,7 +110,7 @@ A **script** is a library item (`scripts/`): a sequence of registered commands r
 - **Content.** Typed parameters (the kinds of `openecraft_api::params`); steps, each a command name and its
   parameters as literals or format expressions over the script's parameters and earlier results; `if` on a format
   expression; `for_each` over an object set (always bounded by the project).
-- **Registered as a command.** Saving a valid script adds `script.<key>` to the registry, so the ribbon, the command
+- **Registered as a command.** Saving a valid script adds the command `script_<name>`, so the ribbon, the command
   line and MCP get it with its parameters and help, with no front-end code. Validation at save checks that every
   command exists, parameters fit and expressions compile.
 - **Runs as one batch:** one recompute, one undo step, a dry-run diff on request, the rights of the invoker (a script

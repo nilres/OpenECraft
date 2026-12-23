@@ -273,6 +273,11 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   (`data/preplanning.json`, `definitions`). No earlier version knew them: the first save or commit of a folder of
   layout 23 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
   layout 24 by its layout and an archive of it by the archive version 17.
+- Tenth slice (folder layout 25): the stored scripts (`Project::scripts`, roadmap 2.44) are the kind `script`, keyed
+  by their name, taken out of the index (`scripts`). No earlier version knew them: the first save or commit of a folder
+  of layout 24 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
+  layout 25 by its layout and an archive of it by the archive version 18; a project with scripts is written in the
+  newest file format.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own

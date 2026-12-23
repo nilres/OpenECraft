@@ -292,9 +292,9 @@ pub const RUN_CODE: Hosted = Hosted {
     effect: Effect::Change,
 };
 
-/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
-pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
-    plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
+/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]), with the stored scripts of `prj`.
+pub fn batch_steps(plugins: &Plugins, prj: Option<&Project>, args: &Map<String, Value>) -> Result<crate::Batch, String> {
+    plugins.batch_of(prj, args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
 }
 
 /// The answer of [`BATCH`]: the answers of its commands.

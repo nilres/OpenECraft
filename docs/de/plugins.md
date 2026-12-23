@@ -1330,7 +1330,7 @@ Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnumm
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
@@ -1376,6 +1376,33 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Gespeicherte Skripte
+
+Ein Projekt speichert Skripte: Folgen von Befehlen, die als eine Änderung mit einem Rückgängig-Schritt laufen. `define_script` (`definition`) speichert eines, nachdem es geprüft wurde, `list_scripts` listet sie auf und `delete_script` (`name`) entfernt eines. Jedes Skript ist ein eigener Befehl, `script_<name>`, mit den Parametern, die es angibt: Die Kommandozeile, der MCP-Server und `batch` bieten es wie jeden anderen Befehl an, und `batch` mit `dry_run` zeigt, was es ändern würde. Der Editor behält die Skripte eines Projekts, bietet sie aber noch nicht an.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- Ein Argument ist ein fester Wert oder ein Ausdruck der Formatsprache, geschrieben als `{"=": "…"}`. Ausdrücke lesen die Parameter, das Element eines `for_each` (`item` oder den Namen in `as`) und die mit `result` behaltenen Antworten; Listen zählen ab 1.
+- `for_each` nennt eine Liste eines Parameters oder einer früheren Antwort, `if` lässt einen Lauf aus, dessen Ausdruck nicht wahr ist. Ein Lauf eines Skripts ruft höchstens 10.000 Befehle auf.
+- Ein Schritt, der fehlschlägt, nimmt das ganze Skript zurück. Jeder Befehl wird geprüft, als würde er allein aufgerufen: die Rechte des Benutzers sowie der Ordner und die Werkzeuge, auf die ein MCP-Server beschränkt ist.
+- Ein Skript ruft nur Befehle von Plugins auf: kein anderes Skript, kein Werkzeug der Sitzung wie `save_project` und nicht `machine_translate`.
 
 ### Seitentypen
 

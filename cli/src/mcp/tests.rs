@@ -621,3 +621,34 @@ fn run_code_takes_a_check_scheme_of_the_project_as_a_name() {
     assert_eq!(r["isError"], false, "{r}");
     let _ = std::fs::remove_dir_all(&root);
 }
+
+/// What a stored script calls is known only while it runs: the folder and the tools of the server hold for its commands.
+#[test]
+fn a_stored_script_stays_inside_the_limits_of_the_server() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    let define = |name: &str, step: Value| json!({ "definition": { "name": name, "params": [{ "name": "at", "kind": "str", "help": "" }], "steps": [step] } });
+    assert_eq!(call_tool(&mut s, "new_project", json!({}))["isError"], false);
+    let r = call_tool(&mut s, "define_script", define("master", json!({ "command": "set_library_master", "args": { "folder": { "=": "at" } } })));
+    assert_eq!(r["isError"], false, "{r}");
+    assert!(names(&mut s).contains(&"script_master".to_string()));
+    // A relative folder is in the root folder, as for a call of the command itself.
+    let r = call_tool(&mut s, "script_master", json!({ "at": "library" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let kept = s.project().unwrap().standards.masters.clone();
+    assert!(format!("{kept:?}").contains(&format!("oec-mcp-script-{}", std::process::id())), "{kept:?}");
+    let outside = root.parent().unwrap().join("elsewhere").display().to_string();
+    let r = call_tool(&mut s, "script_master", json!({ "at": outside }));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    let r = call_tool(&mut s, "batch", json!({ "steps": [{ "command": "script_master", "args": { "at": outside } }] }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{r}");
+    // A restricted offer with the script but not its command.
+    s.mcp_tools = vec!["script_master".into()];
+    s.mcp_tools_restricted = true;
+    let r = call_tool(&mut s, "script_master", json!({ "at": "inside" }));
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("set_library_master is not among the tools"), "{r}");
+    std::fs::remove_dir_all(&root).ok();
+}

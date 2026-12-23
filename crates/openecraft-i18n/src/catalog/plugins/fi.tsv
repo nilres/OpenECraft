@@ -1920,6 +1920,7 @@ Selective up to this short-circuit current in kA (0: not given)	Selektiivinen t�
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lis채채, korvaa tai poistaa merkinn채n
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Vie symbolit, tekstit, kuvat ja muodot muiden samanlaisten taakse
 Separator: semicolon, comma or tab	Erotin: semicolon, comma tai tab
+Sequences of commands kept in the project, each a command of its own	Projektiin tallennetut komentosarjat, jokainen oma komentonsa
 Set section_axis first	Aseta ensin section_axis
 Sets PLC card hardware; preserves channel addresses unless address parameters or readdress are supplied	Asettaa PLC-kortin laitteiston; s채ilytt채채 kanavaosoitteet, ellei osoiteparametreja tai readdress-valintaa anneta
 Sets a logic attribute of a connection point of a symbol's function; it keeps it when the symbol is replaced	Asettaa symbolin toiminnon liit채nt채pisteen logiikka-attribuutin; se s채ilyy, kun symboli korvataan

@@ -874,6 +874,7 @@ State	Tila
 Status	Tila
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
+Stored scripts	Tallennetut skriptit
 String	Merkkijono
 Strip	Riviliitin
 Structure	Rakenne
@@ -983,10 +984,12 @@ Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko
+Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown page: {}	Tuntematon sivu: {}
 Unknown parameter: {}	Tuntematon parametri: {}
+Unknown parameter: {} (known: {})	Tuntematon parametri: {} (tunnetut: {})
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}

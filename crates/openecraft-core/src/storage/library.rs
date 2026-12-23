@@ -3,7 +3,7 @@
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer, the form of a report kind, a rule set, the plot style
 //! table, the dictionary, a labeling scheme, a page type, a report definition, a check scheme, a view definition, a revision style, an
-//! import scheme, an export profile, a numbering scheme of the revision index, a segment definition) in a minimal envelope (format version, ID, kind, standard, key,
+//! import scheme, an export profile, a numbering scheme of the revision index, a segment definition, a stored script) in a minimal envelope (format version, ID, kind, standard, key,
 //! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
 //! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
 //! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`); a
@@ -15,7 +15,8 @@
 //! `integration/export_profiles`, plan 3.22 follow-ups PR 2); a numbering
 //! scheme of the revision index, keyed by its name, out of the revision marking of the index
 //! (`revision_marking/index_schemes`); a segment definition, keyed by its key, out of the
-//! pre-planning (`data/preplanning.json`, `definitions`, roadmap 2.28). The
+//! pre-planning (`data/preplanning.json`, `definitions`, roadmap 2.28); a stored script, keyed by its name,
+//! out of the index (`scripts`, roadmap 2.44). The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -61,9 +62,9 @@ pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
-/// definitions are files; none before. Layouts 15 to 24 kept 2: no version wrote its view definitions,
-/// its revision styles, its import schemes, its export profiles, its numbering schemes of the revision index or its
-/// segment definitions into a record of a folder. Reading takes a record item
+/// definitions are files; none before. Layouts 15 to 25 kept 2: no version wrote its view definitions,
+/// its revision styles, its import schemes, its export profiles, its numbering schemes of the revision index, its
+/// segment definitions or its stored scripts into a record of a folder. Reading takes a record item
 /// that differs from the file of its key for a conflict only beside an index of the version the kind is
 /// in files from ([`filed_from`]): beside an older one the record is that of an upgrade save that
 /// stopped after the library files, and the files win.
@@ -125,7 +126,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 26] = [
+const KINDS: [Kind; 27] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -152,6 +153,7 @@ const KINDS: [Kind; 26] = [
     Kind { name: "export_profile", source: Source::Whole { file: INDEX, field: "integration/export_profiles", key: "name" }, read: Some(read::<crate::model::integration::ExportProfile> as Read), traced: false },
     Kind { name: "revision_index_scheme", source: Source::Whole { file: INDEX, field: "revision_marking/index_schemes", key: "name" }, read: Some(read::<crate::model::revision_index::IndexScheme> as Read), traced: false },
     Kind { name: "segment_definition", source: Source::Whole { file: "data/preplanning.json", field: "definitions", key: "key" }, read: Some(read::<crate::model::preplanning::SegmentDefinition> as Read), traced: false },
+    Kind { name: "script", source: Source::Whole { file: INDEX, field: "scripts", key: "name" }, read: Some(read::<crate::model::scripts::Script> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -1125,6 +1127,7 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "export_profile" => out.integration.export_profiles = from.integration.export_profiles.clone(),
         "revision_index_scheme" => out.revision_marking.index_schemes = from.revision_marking.index_schemes.clone(),
         "segment_definition" => out.preplanning.definitions = from.preplanning.definitions.clone(),
+        "script" => out.scripts = from.scripts.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;
