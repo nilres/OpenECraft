@@ -1438,6 +1438,13 @@ fn is_whole(i: &crate::model::panel::PanelItem) -> bool {
     i.terminal.is_empty() && !i.single_part
 }
 
+/// Whether the terminals of `tag` are counted: it is a terminal strip, or one without a terminal in the schematic whose
+/// terminals are placed one by one in the panel layout.
+pub fn counts_terminals(prj: &Project, tag: &str) -> bool {
+    let by_itself = |i: &crate::model::panel::PanelItem| i.kind == crate::model::panel::ItemKind::Device && i.tag == tag && !i.terminal.is_empty();
+    is_strip(prj, tag) || (prj.layout.enclosures.iter().flat_map(|e| &e.items).any(by_itself) && terminals(prj, tag).is_empty())
+}
+
 /// The parts of terminal strip `tag` that are in enclosure `e`, as [`device_parts`] counts them, and the share of its
 /// terminals there. Each terminal counts once: where it is placed by itself, otherwise where the strip is placed as a whole.
 pub fn parts_in(prj: &Project, e: &crate::model::panel::Enclosure, tag: &str) -> (Vec<(String, f32)>, f32) {
@@ -1464,6 +1471,12 @@ pub fn parts_in(prj: &Project, e: &crate::model::panel::Enclosure, tag: &str) ->
             Some(b) => blocks[b].2 = Some(*here),
             None if blocks.iter().any(named) => {}
             None => blocks.push((&i.part, vec![&i.terminal], Some(*here))),
+        }
+    }
+    // An unnumbered terminal placed by itself is one of the blocks of its part.
+    for (here, i) in items.iter().filter(|(_, i)| i.terminal.is_empty() && i.single_part) {
+        if let Some(b) = blocks.iter_mut().find(|b| b.2.is_none() && b.0 == i.part) {
+            b.2 = Some(*here);
         }
     }
     let whole = items.iter().any(|(_, i)| is_whole(i));

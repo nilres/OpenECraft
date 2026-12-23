@@ -568,4 +568,14 @@ fn terminals_lose_their_power_once_and_a_device_is_placed_once() {
     let whole = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.tag == "-X1" && i.terminal.is_empty()).unwrap().id;
     s.project_mut().unwrap().layout.enclosures[0].items.retain(|i| i.id != whole);
     assert_eq!(loss(&mut s, "+CAB1"), (without + 1.0, without + 1.0));
+    // An unnumbered terminal block, and terminals of a strip the schematic does not have.
+    run(&mut s, "add_enclosure", json!({ "name": "+CAB8" })).unwrap();
+    run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "-X1", "part": part, "single_part": true, "width": 5.2, "height": 48.6 })).unwrap();
+    assert_eq!(loss(&mut s, "+CAB8"), (1.0, 1.0));
+    let r = openecraft_core::parts::PartRef { number: part.clone(), ..Default::default() };
+    s.project_mut().unwrap().devices.entry("-X99".into()).or_default().parts.push(r);
+    for t in ["1", "2"] {
+        run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB8", "tag": "-X99", "terminal": t, "part": part, "width": 5.2, "height": 48.6 })).unwrap();
+    }
+    assert_eq!(loss(&mut s, "+CAB8"), (3.0, 3.0));
 }

@@ -117,7 +117,7 @@ pub(crate) fn placed_losses<'a>(prj: &'a Project, e: &'a Enclosure) -> Vec<Place
             let mut parts: Vec<_> = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
             let mut loss = device_loss(prj, tag);
             // The strip is laid out only for a loss to share: that walks the pages.
-            if let Some((l, origin)) = loss.filter(|(l, _)| *l > 0.0 && parts.iter().any(|(p, _)| strips::is_terminal_part(p)) && strips::is_strip(prj, tag)) {
+            if let Some((l, origin)) = loss.filter(|(l, _)| *l > 0.0 && parts.iter().any(|(p, _)| strips::is_terminal_part(p)) && strips::counts_terminals(prj, tag)) {
                 let (here, share) = strips::parts_in(prj, e, tag);
                 parts = here.iter().filter_map(|(n, q)| Some((part_by_number(prj, n)?, *q))).collect();
                 let sum = || parts.iter().map(|(p, n)| p.power_loss().unwrap_or(0.0) * n).sum();
