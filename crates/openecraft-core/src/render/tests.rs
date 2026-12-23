@@ -2751,3 +2751,44 @@ fn a_layer_line_type_of_the_table_draws_its_dots_and_its_colour_index() {
     draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
     assert!(draw.polys.iter().filter(|(q, _, _)| q[0].y == 10.0).all(|(_, ink, _)| *ink == Ink::Color([0, 0, 255])));
 }
+
+/// Property texts and connection point designations take the text style and the transparency of their layer, by the
+/// rules of the free texts (roadmap 1.23): height replaced, bold and italic added, colour mixed with the paper.
+#[test]
+fn symbol_texts_follow_the_text_style_of_their_layer() {
+    use crate::model::{arrangement::ArrangedText, graphics::Layer};
+    let mut kit = crate::testkit::Kit::new();
+    let id = kit.sym("coil", 100.0, 100.0, "-K1", "");
+    let mut prj = kit.prj;
+    prj.layers.push(Layer { name: "L".into(), visible: true, print: true, text_size: 4.0, text_italic: true, transparency: 50, ..Default::default() });
+    let s = prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap();
+    s.pins = vec!["A1".into(), "A2".into()];
+    let mut prop = PlacedProp { key: "device.tag".into(), offset: p(0.0, 20.0), size: 2.0, ..Default::default() };
+    prop.text.layer = "L".into();
+    s.props.push(prop);
+    let mut pins = ArrangedText::default();
+    pins.text.layer = "L".into();
+    s.pin_text = Some(pins);
+    let drawn = |prj: &Project, screen: bool| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts { screen, show_pins: true, ..Opts::default() });
+        d
+    };
+    let paper = drawn(&prj, false);
+    for text in ["-K1", "A1"] {
+        let i = paper.styled.iter().position(|(_, t, st)| t == text && st.size == 4.0).unwrap_or_else(|| panic!("{text}: {:?}", paper.styled));
+        assert!(paper.styled[i].2.italic && !paper.styled[i].2.bold);
+        assert_eq!(paper.text_inks.iter().find(|(t, ink)| t == text && *ink != Ink::Text).map(|x| x.1), Some(Ink::Color([127, 127, 127])), "{text}");
+    }
+    // On screen a text without a colour keeps the ink of the theme.
+    assert!(drawn(&prj, true).text_inks.iter().filter(|(t, _)| t == "A1").all(|(_, ink)| *ink == Ink::Text));
+    // The area the editor picks is that of the text as drawn.
+    let area = |prj: &Project| {
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+        props_bounds(prj, 0, s, prj.symbol(&s.sym).as_deref())[0]
+    };
+    let large = area(&prj);
+    prj.layers[0].text_size = 0.0;
+    assert!((large.height() / area(&prj).height() - 2.0).abs() < 0.01);
+}

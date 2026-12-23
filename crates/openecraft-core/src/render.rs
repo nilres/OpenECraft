@@ -369,6 +369,21 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     }
 }
 
+/// The ink of a text of a symbol or a wire on `layer`: its own colour, else that of the layer, as it shows through the
+/// transparency of the layer (`export`: on paper, where a text without a colour is black). Another ink than that of
+/// texts (selected, grey) stays.
+fn text_ink_on(prj: &Project, layer: &str, own: Option<[u8; 3]>, ink: Ink, export: bool) -> Ink {
+    if ink != Ink::Text {
+        return ink;
+    }
+    let look = graphics::Look::of(prj, layer);
+    match own.or_else(|| graphics::color(prj, layer)) {
+        Some(c) => Ink::Color(look.blend(c)),
+        None if export && look.transparent() => Ink::Color(look.blend([0, 0, 0])),
+        None => ink,
+    }
+}
+
 /// The colour of the colour index of a line type, for the lines without a colour of their
 /// own; before the colour of the layer.
 pub fn line_type_color(lt: &graphics::LineTypeDef) -> Option<[u8; 3]> {
@@ -1874,8 +1889,7 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
     }
     let layer = Some(pp.text.layer.as_str()).filter(|l| !l.is_empty());
     d.layer(layer);
-    let own = if ink == Ink::Text { pp.text.color.or_else(|| layer.and_then(|l| graphics::color(prj, l))) } else { None };
-    let ink = own.map_or(ink, Ink::Color);
+    let ink = text_ink_on(prj, &pp.text.layer, pp.text.color, ink, export);
     if pp.text_box.fill {
         d.poly(&pl.corners, true, 0.0, Ink::Paper, true);
     }
@@ -1894,10 +1908,10 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
 }
 
 /// How the connection point designations of `s` are drawn (as [`arranged_text`] does).
-pub fn pin_text_style(s: &SymbolInst, h: Anchor, v: VAnchor) -> TextStyle {
+pub fn pin_text_style(prj: &Project, s: &SymbolInst, h: Anchor, v: VAnchor) -> TextStyle {
     match &s.pin_text {
         None => TextStyle::plain(SMALL_SIZE, h, v),
-        Some(at) => TextStyle {
+        Some(at) => graphics::Look::of(prj, &at.text.layer).text_style(TextStyle {
             size: at.height(SMALL_SIZE),
             h,
             v,
@@ -1907,7 +1921,7 @@ pub fn pin_text_style(s: &SymbolInst, h: Anchor, v: VAnchor) -> TextStyle {
             underline: at.text.underline,
             width: at.text.factor(),
             font: at.text.font,
-        },
+        }),
     }
 }
 
@@ -1921,7 +1935,6 @@ fn arranged_text(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Arra
     }
     let layer = Some(at.text.layer.as_str()).filter(|l| !l.is_empty());
     d.layer(layer);
-    let own = if ink == Ink::Text { at.text.color.or_else(|| layer.and_then(|l| graphics::color(prj, l))) } else { None };
     let style = crate::text::TextStyle {
         size: at.height(size),
         h,
@@ -1933,7 +1946,8 @@ fn arranged_text(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Arra
         width: at.text.factor(),
         font: at.text.font,
     };
-    d.styled_text(pos, text, &style, own.map_or(ink, Ink::Color));
+    let style = graphics::Look::of(prj, &at.text.layer).text_style(style);
+    d.styled_text(pos, text, &style, text_ink_on(prj, &at.text.layer, at.text.color, ink, export));
     d.layer(None);
 }
 
@@ -2108,7 +2122,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
     let upright = at.map(|a| ArrangedText { angle: 0.0, ..a.clone() });
     let at = upright.as_ref();
     let layer = at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty());
-    let size = at.map_or(SMALL_SIZE, |a| a.height(SMALL_SIZE));
+    let size = at.map_or(SMALL_SIZE, |a| graphics::Look::of(prj, &a.text.layer).text_size(a.height(SMALL_SIZE)));
     let pitch = CONTACT_ROW * (size / SMALL_SIZE).max(1.0);
     let shift = at.map_or_else(P::default, |a| a.offset);
     if image.form == ContactImageForm::Cross {
