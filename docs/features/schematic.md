@@ -522,6 +522,14 @@ turns and mirrors with the symbol and never moves the connection point. Command:
 `place_pin_label`. The designation of a symbol with a single connection point (such as a
 device connection point) is dragged freely and keeps its alignment.
 
+*File › Settings › Further project settings › Connection point designations* moves the
+automatically placed designations of the whole project: *Side* tries them to the left of
+the leads (above horizontal ones) or to the right (below horizontal ones) first, and the
+two shifts move them in mm to the right and downwards (negative: to the left and
+upwards). A page takes values of its own among its properties (`page.pin_label_side`,
+`page.pin_label_offset_x`, `page.pin_label_offset_y`). A designation placed by hand, or
+one whose symbol has a shift of its own for them, stays where it is.
+
 A symbol of your own can name the side each designation is tried on first: select a
 connection point in the symbol editor and choose *Designation side*. Give the upper
 connection points of a four-pole breaker the same side, and 1, 3, 5 and 7 stay in one

@@ -92,6 +92,7 @@ pub static TOOLS: &[Tool] = &[
             optional("comment", Kind::Str, tr_const!("Comment stored in the archive")),
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
             optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
+            optional("no_history", Kind::Bool, tr_const!("Leave out the history of the project folder (who changed what and when)")),
         ],
         needs_project: true,
         run: archive_project,
@@ -105,7 +106,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "convert_project",
-        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive"),
+        help: tr_const!("Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"),
         params: &[
             param("path", Kind::Str, tr_const!("Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)")),
             optional("output", Kind::Str, tr_const!("Project file to write (default: the file itself; archives: next to it as .oec)")),
@@ -291,7 +292,11 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
                 // A file of an older format is not rewritten: say how to upgrade it here.
                 let entry = Entry::load(&name, None);
                 if entry.error.is_empty() && entry.format < openecraft_core::model::FORMAT {
-                    item["upgrade"] = json!(if entry.archive { tr("Convert the archive with convert_project first") } else { tr("Open it with upgrade and save it, or convert it with convert_project") });
+                    item["upgrade"] = if entry.archive {
+                        json!(tr("Convert the archive with convert_project first"))
+                    } else {
+                        json!(format!("{}. {}", tr("Open it with upgrade and save it, or convert it with convert_project"), crate::session::older_versions()))
+                    };
                 }
                 out.push(item);
             }
@@ -555,7 +560,7 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact") };
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
     // A project folder is archived as the files of the folder.
@@ -564,6 +569,7 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => archive::archive_with(prj, &opts, reports)?,
     };
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;
     Ok(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }))
@@ -944,6 +950,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut edited = prj.clone();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
+    s.may_replace(path)?;
     let json = sub.checked_json()?;
     // The step first: a refused one (a protected page) writes no file. A file that cannot be written fails the tool,
     // which takes the step back (`tools::call`).

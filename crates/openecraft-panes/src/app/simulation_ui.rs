@@ -483,7 +483,7 @@ pub fn simulation_timing_pane(st: &mut SimulationUi, ui: &mut egui::Ui) {
         let width = ui.available_width().max(200.0);
         let size = egui::vec2(width, trace::height(rec.traces.len()) * DIAGRAM_ZOOM);
         let (resp, painter) = ui.allocate_painter(size, egui::Sense::click());
-        let pal = crate::editor::Palette::new(ui.visuals().dark_mode);
+        let pal = crate::editor::Palette::on_ui(ui.visuals().dark_mode);
         let mut d = crate::editor::EguiDraw { painter: &painter, origin: resp.rect.min, zoom: DIAGRAM_ZOOM, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
         trace::draw(&mut d, &rec, from, to, width / DIAGRAM_ZOOM);
         // The name of a probe takes it away.

@@ -552,6 +552,7 @@ Door leaf {}	도어 날개 {}
 Door leaf {} (front view)	도어 날개 {}(정면도)
 Double socket outlet with PE	접지극 2구 콘센트
 Downstream	하위
+Downward shift of the connection point designations	연결 지점 명칭을 아래로 이동
 Drag chain	케이블 체인
 Drawing number	도면 번호
 Drill	드릴
@@ -1070,6 +1071,7 @@ Main contacts 4-pole	주접점 4극
 Main distribution board	주 분전반
 Main function	주 기능
 Main function with contact image	접점 이미지가 있는 주 기능
+Main functions	주 기능
 Main switch	주 스위치
 Main switch 1-pole	주 스위치 1극
 Main switch 2-pole	주 스위치 2극
@@ -1763,6 +1765,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	오른쪽 도어 날개
 Right door leaf (front view)	오른쪽 도어 날개(정면도)
 Right side panel	오른쪽 측면 패널
+Rightward shift of the connection point designations	연결 지점 명칭을 오른쪽으로 이동
 Ring earth electrode	환상 접지극
 Ring terminal	링 단자
 Rivet nut	리벳 너트
@@ -1910,6 +1913,7 @@ Short circuit between potentials {}	전위 간 단락: {}
 Short circuit between {} and {}	{}와(과) {} 사이가 단락되었습니다
 Short circuit between {} and {} through {}	{}와(과) {} 사이가 {}을(를) 통해 단락되었습니다
 Shut-off valve	차단 밸브
+Side of the connection point designations	연결 지점 명칭의 쪽
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	신호
 Signal and operating devices	신호 및 조작 장치
@@ -2795,6 +2799,7 @@ yellow	노랑
 {}: linked to several fluid devices ({})	{}: 여러 유체 장치에 연결됨({})
 {}: load {} A above the usable {} A	{0}: 부하 {1} A가 사용 가능한 {2} A를 초과함
 {}: load {} A above the usable {} A of the power supply	{0}: 부하 {1} A가 전원 공급 장치의 사용 가능한 {2} A를 초과함
+{}: main function not placed	{}: 주 기능이 배치되지 않음
 {}: main function placed {} times	{}: 주 기능이 {}번 배치됨
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 투입 용량 {} kA가 최대 단락 전류 {} kA보다 낮습니다
 {}: member of several device groups ({})	{}: 여러 장치 그룹의 구성원({})

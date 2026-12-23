@@ -9,7 +9,7 @@ use openecraft_core::fsys::Fs;
 use openecraft_core::store::history::Writer;
 use openecraft_core::store::{cache, fold, layout, replay, ProjectFolderStore, ProjectStore};
 use openecraft_core::engine::replay::Conflict;
-use openecraft_api::{Check, Plugins, Report, ReportList, Told};
+use openecraft_api::{Answer, Check, Heard, Plugins, Report, ReportList, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
@@ -266,8 +266,12 @@ pub struct Session {
     views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
     told: Told,
-    /// The event handlers running beside the window, one round at a time under the one key `()`: their errors.
-    telling: Slots<(), Vec<String>>,
+    /// The event handlers running beside the window, one round at a time under the one key `()`, with the count of
+    /// projects opened (`openings`) they were started at.
+    telling: Slots<(), (u64, Heard)>,
+    openings: u64,
+    /// The edits the event handlers ask for, run by the next refresh without an edit under way.
+    answers: Vec<Answer>,
     index_writes: Option<u64>,
     /// The count of writes at the last commit: a commit without a write since compares nothing.
     committed_writes: u64,
@@ -680,6 +684,8 @@ impl Session {
             views: Default::default(),
             told,
             telling: Slots::default(),
+            openings: 0,
+            answers: Vec::new(),
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
@@ -877,6 +883,8 @@ impl Session {
         self.history.replace(&self.prj, command);
         self.writer.log_restarted();
         self.told = Told::at(&self.history);
+        self.openings += 1;
+        self.answers.clear();
     }
 
     /// The undo steps of this client in earlier sessions of its project folder, from the history and
@@ -885,6 +893,7 @@ impl Session {
         let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
         let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
         self.history.resume(past);
+        self.history.set_cleaned(openecraft_core::store::journal_history::cleaned(&*self.file_system(), dir, self.prj.client));
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker
@@ -1025,7 +1034,7 @@ impl Session {
     fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>) {
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
-        self.drawings = folder.as_deref().and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(folder.as_deref());
         // The folder holds the project as it is now, without the last steps of the guests
         // of the host before: the next fold writes them.
         let mut base = folder.as_ref().map(|_| self.prj.clone());
@@ -1046,6 +1055,23 @@ impl Session {
         if self.stored.is_some() && self.history.rev != rev {
             self.unfolded_since = Some(0);
         }
+    }
+
+    /// The drawings of the folder of `manifest` on the session's file system. On one of its own
+    /// (the browser's) the pages shown load between frames, never in the frame that draws them
+    /// ([`Session::drawings_wanted`], plan 3.27 PR 12).
+    fn folder_drawings(&self, manifest: Option<&std::path::Path>) -> Option<Arc<layout::FolderGraphics>> {
+        let drawings = manifest.and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        if let Some(drawings) = &drawings {
+            drawings.defer_loads(self.fs.is_some());
+        }
+        drawings
+    }
+
+    /// Drawings of pages shown wait for their load ([`Session::refresh`] loads them): the
+    /// front end draws again.
+    pub fn drawings_wanted(&self) -> bool {
+        openecraft_core::model::page_graphics::loads_requested()
     }
 
     /// The folder is not written (another tab of the browser edits it): the project is shown
@@ -1217,7 +1243,10 @@ impl Session {
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
         self.leave_host();
-        self.drawings = self.file_name.as_deref().and_then(|f| self.folder(std::path::Path::new(f)).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(self.file_name.as_deref().map(std::path::Path::new));
+        if let Some(drawings) = &self.drawings {
+            drawings.share_ids(&self.prj);
+        }
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
@@ -1884,7 +1913,7 @@ impl Session {
 
     /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
     pub fn can_undo(&self) -> bool {
-        self.history.can_undo() || self.has_open_ops()
+        self.history.undo_answers() || self.has_open_ops()
     }
 
     /// Commits an edit still open, then applies the ops `build` makes from the committed project as one undo step named
@@ -2155,8 +2184,15 @@ impl Session {
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
         self.keep_shown_drawings();
+        self.hear_plugins();
+        self.run_answers(plugins, editing);
         self.refresh_analysis(plugins);
         self.tell_plugins(plugins);
+        // Without a runner the handlers have answered already, and no frame comes for it (at most `MAX_CHAIN` rounds).
+        while self.runner.is_none() && self.run_answers(plugins, editing) {
+            self.refresh_analysis(plugins);
+            self.tell_plugins(plugins);
+        }
         self.refresh_index(editing);
     }
 
@@ -2202,6 +2238,8 @@ impl Session {
     /// history and the copy of the folder (`stored`, which shares the pages' cells). A page shown
     /// anew whose drawing could not be read is tried again in all three.
     fn keep_shown_drawings(&mut self) {
+        // The drawings the last frame asked for (the browser): drawn in this one.
+        openecraft_core::model::page_graphics::load_requested();
         let Some(id) = self.prj.pages.get(self.page).map(|pg| pg.id) else { return };
         let Some(drawings) = self.drawings.clone() else { return };
         if self.shown_pages.last() != Some(id) && self.prj.retry_graphics(id) {
@@ -2252,28 +2290,67 @@ impl Session {
     /// is a runner ([`Session::set_runner`]), since a plugin program may take long. While they run the next event
     /// waits and gathers what changes, so that events keep their order and none is lost.
     fn tell_plugins(&mut self, plugins: &Plugins) {
-        for (_, outcome) in self.telling.finished() {
-            match outcome {
-                Outcome::Done(errors) => self.refused.extend(errors),
-                Outcome::Failed(e) => self.refused.push(e),
-                Outcome::Cancelled => {}
-            }
-        }
-        if !self.telling.is_empty() {
+        self.hear_plugins();
+        // An edit that waits comes first: the next event tells of it too.
+        if !self.telling.is_empty() || !self.answers.is_empty() {
             return;
         }
         let event = plugins.change_event(&self.history, self.told);
         self.told = Told::at(&self.history);
         let Some(event) = event else { return };
-        let handlers = plugins.event_handlers();
+        let handlers = plugins.event_handlers(self.history.committed());
         // The committed project: the open one may hold a drag.
         let Some(runner) = self.runner.clone() else {
-            self.refused.extend(openecraft_api::tell(&handlers, self.history.committed(), &event));
+            let heard = openecraft_api::tell(&handlers, self.history.committed(), &event);
+            self.take_heard(heard);
             return;
         };
+        let opening = self.openings;
         let (prj, lang) = (self.history.committed().clone(), openecraft_i18n::lang());
-        let job = move |_: &Ctx| openecraft_i18n::with_lang(lang, || openecraft_api::tell(&handlers, &prj, &event));
+        let job = move |_: &Ctx| openecraft_i18n::with_lang(lang, || (opening, openecraft_api::tell(&handlers, &prj, &event)));
         self.telling.start(&runner, (), openecraft_i18n::tr("Plugins"), job);
+    }
+
+    /// Takes what the event handlers that finished beside the window gave; the edits only for the project they were told of.
+    fn hear_plugins(&mut self) {
+        for (_, outcome) in self.telling.finished() {
+            match outcome {
+                Outcome::Done((opening, heard)) if opening == self.openings => self.take_heard(heard),
+                Outcome::Done((_, heard)) => self.refused.extend(heard.errors),
+                Outcome::Failed(e) => self.refused.push(e),
+                Outcome::Cancelled => {}
+            }
+        }
+    }
+
+    fn take_heard(&mut self, heard: Heard) {
+        self.refused.extend(heard.errors);
+        self.answers.extend(heard.answers);
+    }
+
+    /// Runs the edits the event handlers asked for, each as one undo step on the project as it is now. While the user is
+    /// `editing` they wait. Gives whether there were any.
+    fn run_answers(&mut self, plugins: &Plugins, editing: bool) -> bool {
+        if self.answers.is_empty() || editing || self.has_open_ops() {
+            return false;
+        }
+        // What is written but not committed yet is the user's.
+        self.commit(true);
+        for answer in std::mem::take(&mut self.answers) {
+            let ran = plugins.answered(&answer, &self.history, &self.prj).and_then(|batch| {
+                let Some(batch) = batch else { return Ok(()) };
+                self.history.cause = Some(answer.cause.clone());
+                let origin = openecraft_core::engine::Origin::Plugin;
+                let ran = match batch.as_slice() {
+                    [(command, args)] => self.run_command(plugins, command, origin, args).map(|_| ()),
+                    _ => self.run_batch(plugins, &batch, origin).map(|_| ()),
+                };
+                self.history.cause = None;
+                ran.map_err(|e| openecraft_api::handler_error(&answer.cause.plugin, e))
+            });
+            self.refused.extend(ran.err());
+        }
+        true
     }
 
     /// Rebuilds the analysis like [`Session::refresh`], but not the device index: a
@@ -2637,12 +2714,20 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_report_blocks") {
+        match self.track_following(ops, "follow_report_blocks") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             // No step holds the pages: they are taken back, the project stays as committed.
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
         }
+    }
+
+    /// A step that follows from the one before and joins it: the event handlers answer that one only.
+    fn track_following(&mut self, ops: Vec<Op>, command: &str) -> Result<bool, openecraft_core::engine::EngineError> {
+        self.history.told_only = true;
+        let done = self.history.try_track_ops(&self.prj, ops, command);
+        self.history.told_only = false;
+        done
     }
 
     /// Accepted messages stored by the key their finding had before its check named its objects
@@ -2679,7 +2764,7 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_former_keys") {
+        match self.track_following(ops, "follow_former_keys") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
@@ -3191,6 +3276,22 @@ impl Session {
             self.refused.extend(self.history.undo(&mut self.prj.project));
         }
         self.clamp_page();
+    }
+
+    /// Takes back what of the last step no other client changed since ([`History::undo_rest`], roadmap 3.15): the choice after
+    /// an undo refused for their changes.
+    pub fn undo_rest(&mut self) {
+        if !self.can_undo_rest() {
+            return;
+        }
+        self.prj.changed();
+        self.refused.extend(self.history.undo_rest(&mut self.prj.project));
+        self.clamp_page();
+    }
+
+    /// Whether [`Self::undo_rest`] has something to take back: no edit is open and others changed a part of the last step.
+    pub fn can_undo_rest(&self) -> bool {
+        !self.has_open_ops() && self.history.can_undo_rest()
     }
 
     /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):

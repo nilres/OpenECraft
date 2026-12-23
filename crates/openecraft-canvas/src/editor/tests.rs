@@ -1159,6 +1159,38 @@ fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
     assert!(!crate::env::dark_sheets(), "white sheets are the default");
 }
 
+/// The colours of the lines `symbol_icon` draws.
+fn icon_lines(theme: egui::Theme) -> Vec<Color32> {
+    fn lines(shape: &egui::Shape, out: &mut Vec<Color32>) {
+        match shape {
+            egui::Shape::Vec(v) => v.iter().for_each(|s| lines(s, out)),
+            egui::Shape::LineSegment { stroke, .. } => out.push(stroke.color),
+            _ => {}
+        }
+    }
+    let ctx = egui::Context::default();
+    ctx.set_theme(theme);
+    let prj = Project::default();
+    let mut out = Vec::new();
+    let full = ctx.run_ui(egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(200.0, 200.0))), ..Default::default() }, |ui| {
+        symbol_icon(ui, &prj, "coil", vec2(64.0, 48.0));
+    });
+    full.shapes.iter().for_each(|s| lines(&s.shape, &mut out));
+    full.drop_without_applying_deltas();
+    out
+}
+
+/// #1536, #1539: the previews stand on the pane, not on a sheet.
+#[test]
+fn symbol_previews_are_light_on_the_dark_theme_with_white_sheets() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    let brightness = |c: Color32| u32::from(c.r()) + u32::from(c.g()) + u32::from(c.b());
+    let dark = icon_lines(egui::Theme::Dark);
+    assert!(!dark.is_empty() && dark.iter().all(|c| brightness(*c) > 450), "{dark:?}");
+    let light = icon_lines(egui::Theme::Light);
+    assert!(!light.is_empty() && light.iter().all(|c| brightness(*c) < 300), "{light:?}");
+}
+
 #[test]
 fn the_junction_tool_takes_its_direction_from_the_wires() {
     let mut prj = Project::default();
@@ -3028,6 +3060,44 @@ fn a_filled_spline_takes_the_points_its_zoom_needs() {
     let (near, far) = (vertices(40.0), vertices(1.0));
     assert!(far >= 40 && far * 2 < every_half, "{far} of {every_half}");
     assert!(near > far, "finer when zoomed in: {near} {far}");
+}
+
+/// A source whose loads wait for the front end (the browser), with a rectangle on every page.
+#[derive(Default)]
+struct Deferred {
+    loads: std::sync::atomic::AtomicUsize,
+}
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Deferred {
+    fn load(&self, _page: u64, hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let shapes = vec![Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() }];
+        Ok((openecraft_core::model::page_graphics::Drawing { shapes, ..Default::default() }, hash.to_string()))
+    }
+
+    fn deferred(&self) -> bool {
+        true
+    }
+}
+
+/// Plan 3.27 PR 12: the hover hit and the snap of a frame index a page whose drawing loads
+/// without it and never load it; once loaded between frames, its items are hit.
+#[test]
+fn the_hover_of_a_page_whose_drawing_loads_loads_nothing() {
+    use openecraft_core::model::page_graphics;
+    let source = std::sync::Arc::new(Deferred::default());
+    let mut prj = Project::default();
+    prj.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let mut ed = Editor { zoom: 8., ..Default::default() };
+    for analysis in [None, Some(1)] {
+        ed.index_analysis = analysis;
+        assert_eq!(ed.hit(&prj, 0, p(10., 15.)), None, "not hit while it loads");
+        assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 0, "the frame loads nothing");
+    }
+    assert!(page_graphics::loads_requested());
+    assert_eq!(page_graphics::load_requested(), 1);
+    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "hit in the next frame");
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 1);
 }
 
 #[test]

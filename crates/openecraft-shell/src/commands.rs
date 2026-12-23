@@ -72,6 +72,7 @@ pub enum Cmd {
     SavePageAsTemplate,
     Undo,
     Redo,
+    UndoRest,
     Delete,
     DeleteCompletely,
     Rotate,
@@ -195,6 +196,7 @@ pub enum Cmd {
     ImportWorkspaces,
     ExportWorkspaces,
     ResetLayout,
+    PaneInWindow,
     View3dInWindow,
     PageInWindow,
     PageToMainWindow,
@@ -702,6 +704,7 @@ pub static ALL: &[Def] = &[
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
+    d(C::UndoRest, "undo_rest", tr_const!("Undo the rest"), I::Undo).tip(tr_const!("When another user changed a part of the last step: takes back what nobody else changed")),
     d(C::Delete, "delete", tr_const!("Delete"), I::Delete).keys("Delete|Backspace").canvas(),
     d(C::DeleteCompletely, "delete_completely", tr_const!("Delete completely"), I::Delete)
         .keys("Ctrl+Delete")
@@ -884,6 +887,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Adds the workspaces of a file exported on this or another computer; a name in use gets a number")),
     d(C::ExportWorkspaces, "workspace_export", tr_const!("Export workspaces…"), I::Upload).tip(tr_const!("Writes the saved workspaces to a file for another computer")),
     d(C::ResetLayout, "reset_layout", tr_const!("Reset pane layout"), I::Panes).tip(tr_const!("Puts the panes of this workspace back at their default places and closes its floating panes")),
+    d(C::PaneInWindow, "pane_in_window", tr_const!("Pane in new window"), I::Float)
+        .tip(tr_const!("Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same")),
     d(C::View3dInWindow, "view_3d_in_window", tr_const!("3D view in new window"), I::Float)
         .tip(tr_const!("Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize")),
     d(C::PageInWindow, "page_in_window", tr_const!("Page in new window"), I::Float)

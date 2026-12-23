@@ -580,6 +580,15 @@ con el símbolo y nunca mueve el punto de conexión. Comando:
 `place_pin_label`. La designación de un símbolo con un único punto de conexión (como un
 punto de conexión del dispositivo) se arrastra libremente y conserva su alineación.
 
+*Archivo › Ajustes › Más ajustes del proyecto › Designaciones de conexión* mueve las
+designaciones colocadas automáticamente de todo el proyecto: el *Lado* las prueba primero a
+la izquierda de los trazos (encima de los horizontales) o a la derecha (debajo de los
+horizontales), y los dos desplazamientos las mueven en mm hacia la derecha y hacia abajo
+(negativo: hacia la izquierda y hacia arriba). Una página toma valores propios entre sus
+propiedades (`page.pin_label_side`, `page.pin_label_offset_x`, `page.pin_label_offset_y`).
+Una designación colocada a mano, o cuyo símbolo tiene un desplazamiento propio para ellas,
+se queda donde está.
+
 Un símbolo propio puede indicar el lado en que se prueba primero cada designación:
 seleccione un punto de conexión en el editor de símbolos y elija *Lado de la designación*.
 Dé el mismo lado a los puntos de conexión superiores de un interruptor tetrapolar, y 1, 3, 5
