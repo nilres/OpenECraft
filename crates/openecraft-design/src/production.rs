@@ -789,15 +789,19 @@ fn awg_gauge(s: &str) -> Option<f32> {
 pub struct Ferrule {
     pub cross_section: f32,
     pub color: &'static str,
-    /// Sleeve length = stripping length.
+    /// Length of its metal sleeve = stripping length: `whole`, or what is left where it is
+    /// shortened.
     pub length: f32,
+    /// Length of its metal sleeve as sold.
+    pub whole: f32,
+    /// Part number of the ferrule of the size, of the length for an opening of unknown depth.
     pub part: &'static str,
     /// Part number of the twin ferrule of the size; empty where there is none.
     pub twin: &'static str,
 }
 
 const fn fer(cross_section: f32, color: &'static str, length: f32, part: &'static str, twin: &'static str) -> Ferrule {
-    Ferrule { cross_section, color, length, part, twin }
+    Ferrule { cross_section, color, length, whole: length, part, twin }
 }
 
 /// The ferrules of DIN 46228-4 (0.14 to 0.34 mm² not in the standard).
@@ -879,6 +883,23 @@ impl Ferrule {
             "olive" => [120, 125, 45],
             _ => [128, 128, 128],
         }
+    }
+
+    /// The lengths of metal sleeve it is sold in; a twin ferrule in one.
+    pub fn lengths(&self, twin: bool) -> Vec<f32> {
+        if twin { vec![self.whole] } else { crate::parts::ferrule_lengths(self.cross_section).iter().map(|l| *l as f32).collect() }
+    }
+
+    /// The length of ferrule for an opening `depth` mm deep (0: not known): the longest one
+    /// that goes in, otherwise the shortest there is.
+    pub fn fitting(&self, twin: bool, depth: f32) -> f32 {
+        let (lengths, depth) = (self.lengths(twin), crate::parts::opening_depth(depth));
+        lengths.iter().copied().filter(|l| *l <= depth + 0.05).reduce(f32::max).or_else(|| lengths.iter().copied().reduce(f32::min)).unwrap_or(self.whole)
+    }
+
+    /// It is shortened.
+    pub fn cut(&self) -> bool {
+        self.length < self.whole
     }
 
     /// Length of its plastic collar over the insulation (DIN 46228-4).
@@ -1028,7 +1049,8 @@ impl EndTreatment {
     pub fn part(&self) -> String {
         match (self.kind, self.ferrule, self.crimp) {
             (Termination::TwinFerrule, Some(f), _) => f.twin.to_string(),
-            (_, Some(f), _) => f.part.to_string(),
+            (_, Some(f), _) if f.whole == f.fitting(false, 0.0) => f.part.to_string(),
+            (_, Some(f), _) => format!("{}-{}", f.part, f.whole),
             (_, _, Some(c)) => c.part(),
             _ => String::new(),
         }
@@ -1037,13 +1059,33 @@ impl EndTreatment {
     /// What the end gets, translated: "Ferrule 1.5 mm² black", "Ring terminal red", …
     pub fn describe(&self) -> String {
         match (self.kind, self.ferrule, self.crimp) {
+            (Termination::TwinFerrule, Some(f), _) if f.cut() => tr_fmt!("Twin ferrule {} mm² {}, {} mm, shortened to {} mm", f.cross_section, tr(f.color), f.whole, f.length),
+            (_, Some(f), _) if f.cut() => tr_fmt!("Ferrule {} mm² {}, {} mm, shortened to {} mm", f.cross_section, tr(f.color), f.whole, f.length),
             (Termination::TwinFerrule, Some(f), _) => tr_fmt!("Twin ferrule {} mm² {}", f.cross_section, tr(f.color)),
+            (_, Some(f), _) if f.whole != f.fitting(false, 0.0) => tr_fmt!("Ferrule {} mm² {}, {} mm", f.cross_section, tr(f.color), f.whole),
             (_, Some(f), _) => tr_fmt!("Ferrule {} mm² {}", f.cross_section, tr(f.color)),
             (_, _, Some(c)) if c.band == Band::Uninsulated => self.kind.title().to_string(),
             (_, _, Some(c)) => format!("{} {}", self.kind.title(), tr(c.color())),
             (Termination::Bare, ..) => self.kind.title().to_string(),
             _ => tr_fmt!("{}: none for this cross-section", self.kind.title()),
         }
+    }
+
+    /// With the ferrule for an opening `depth` mm deep (0: not known), or the length `chosen`
+    /// for this end, shortened where that says so. The wire is stripped as long.
+    fn for_opening(self, depth: f32, chosen: Option<&WireTermination>) -> EndTreatment {
+        let Some(f) = self.ferrule else { return self };
+        let twin = self.kind == Termination::TwinFerrule;
+        let (sleeve, cut) = chosen.map_or((0.0, 0.0), |t| (t.sleeve, t.cut));
+        let whole = if f.lengths(twin).contains(&sleeve) { sleeve } else { f.fitting(twin, depth) };
+        let length = if cut > 0.0 { cut.min(whole) } else { whole };
+        EndTreatment { strip: length, ferrule: Some(Ferrule { length, whole, ..f }), ..self }
+    }
+
+    /// How far the metal sleeve of the ferrule looks out of an opening `depth` mm deep
+    /// (0: not known, [`crate::parts::opening_depth`]).
+    pub fn looks_out(&self, depth: f32) -> f32 {
+        self.ferrule.map_or(0.0, |f| (f.length - crate::parts::opening_depth(depth)).max(0.0))
     }
 
     /// It should have a ferrule or terminal but none fits its cross-section.
@@ -1212,6 +1254,10 @@ pub fn treatment(cross_section: &str, kind: Termination, code: FerruleCode) -> O
 /// The termination chosen for the end `at` of the wire from `at` to `to`: for that
 /// wire, for every wire at `at`, at the terminal of a point such as `-X1:3:a`, or at its device.
 pub fn termination_of(prj: &Project, at: &str, to: &str) -> Option<Termination> {
+    chosen_for(prj, at, to).map(|t| t.kind)
+}
+
+fn chosen_for<'a>(prj: &'a Project, at: &str, to: &str) -> Option<&'a WireTermination> {
     let chosen = &prj.layout.terminations;
     chosen
         .iter()
@@ -1221,7 +1267,6 @@ pub fn termination_of(prj: &Project, at: &str, to: &str) -> Option<Termination> 
             let mut wider = std::iter::successors(at.rsplit_once(':'), |(d, _)| d.rsplit_once(':')).map(|(d, _)| d);
             wider.find_map(|d| chosen.iter().find(|t| t.at == d && t.to.is_empty()))
         })
-        .map(|t| t.kind)
 }
 
 /// End treatment of the end `at` of the wire of `cross_section` from `at` to `to`: as
@@ -1230,7 +1275,7 @@ pub fn termination_of(prj: &Project, at: &str, to: &str) -> Option<Termination> 
 pub fn end_at(prj: &Project, at: &str, to: &str, cross_section: &str) -> Option<EndTreatment> {
     let code = prj.layout.ferrule_code;
     match termination_of(prj, at, to) {
-        Some(kind) => treatment(cross_section, kind, code),
+        Some(kind) => treatment(cross_section, kind, code).map(|e| e.for_opening(0.0, chosen_for(prj, at, to))),
         None => end_treatment(cross_section, prj.layout.ferrules, code),
     }
 }
@@ -1241,9 +1286,43 @@ pub fn set_termination(prj: &mut Project, at: &str, to: &str, kind: Option<Termi
     let (at, to) = (at.trim(), to.trim());
     prj.layout.terminations.retain(|t| !(t.at == at && t.to == to));
     if let Some(kind) = kind {
-        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind });
+        prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve: 0.0, cut: 0.0 });
     }
 }
+
+/// Chooses the length of the ferrule at the end `at` of the wire of `cross_section` to `to`,
+/// for both wires of a twin ferrule: `sleeve` mm of metal as sold (0: the one that fits the
+/// opening), shortened to `cut` mm (0: whole).
+pub fn set_sleeve(prj: &mut Project, ends: &Ends, at: &str, to: &str, cross_section: &str, sleeve: f32, cut: f32) -> Result<(), String> {
+    let kind = ends.kind(prj, at, to);
+    let twin = kind == Termination::TwinFerrule;
+    let Some(now) = ends.end(prj, at, to, cross_section).and_then(|e| e.ferrule) else {
+        return Err(tr_fmt!("{} has no ferrule", at));
+    };
+    let lengths = now.lengths(twin);
+    if sleeve != 0.0 && !lengths.contains(&sleeve) {
+        let there = lengths.iter().map(f32::to_string).collect::<Vec<_>>().join(", ");
+        return Err(tr_fmt!("No ferrule of {} mm for {} mm²; there are: {}", sleeve, now.cross_section, there));
+    }
+    if !cut.is_finite() || (cut != 0.0 && cut < SHORTEST_SLEEVE) {
+        return Err(tr_fmt!("A ferrule keeps at least {} mm of its sleeve", SHORTEST_SLEEVE));
+    }
+    // What is shortened is a ferrule of a certain length.
+    let whole = if sleeve > 0.0 { sleeve } else { now.fitting(twin, ends.depth(at)) };
+    let cut = if cut < whole { cut } else { 0.0 };
+    let sleeve = if cut > 0.0 { whole } else { sleeve };
+    let other = ends.twin(prj, at, to).filter(|_| twin);
+    for to in [Some(to.to_string()), other.map(|t| t.with)].into_iter().flatten() {
+        set_termination(prj, at, &to, None);
+        if sleeve > 0.0 || ends.kind(prj, at, &to) != kind {
+            prj.layout.terminations.push(WireTermination { at: at.into(), to: to.into(), kind, sleeve, cut });
+        }
+    }
+    Ok(())
+}
+
+/// The least of its metal sleeve a shortened ferrule keeps, mm.
+pub const SHORTEST_SLEEVE: f32 = 3.0;
 
 /// A twin ferrule the wire end shares with another wire at its connection point
 /// ([`Ends::twin`]).
@@ -1264,6 +1343,9 @@ pub struct Twin {
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,
+    /// Depth of the openings of the connection points where known, mm
+    /// ([`crate::panel::opening_depths`]).
+    depths: HashMap<String, f32>,
 }
 
 impl Ends {
@@ -1280,12 +1362,18 @@ impl Ends {
         for v in at.values_mut() {
             v.sort_by(|a, b| natural_cmp(&a.0, &b.0));
         }
-        Ends { at }
+        Ends { at, depths: HashMap::new() }
     }
 
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
-        Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())))
+        let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
+        Ends { depths: crate::panel::opening_depths(prj, conns), ..ends }
+    }
+
+    /// Depth of the opening of the connection point `at`, mm (0: not known).
+    pub fn depth(&self, at: &str) -> f32 {
+        self.depths.get(at).copied().unwrap_or(0.0)
     }
 
     /// The far ends and cross-sections of the wires at the connection point `at`.
@@ -1337,10 +1425,11 @@ impl Ends {
         let kind = self.kind(prj, at, to);
         let twin = if kind == Termination::TwinFerrule { self.twin(prj, at, to) } else { None };
         let code = prj.layout.ferrule_code;
-        let Some(t) = twin else { return treatment(cross_section, kind, code) };
+        let fitted = |e: EndTreatment| e.for_opening(self.depth(at), chosen_for(prj, at, to));
+        let Some(t) = twin else { return treatment(cross_section, kind, code).map(fitted) };
         let mm2 = |cs: &str| cross_section_mm2(cs).unwrap_or(0.0);
         let larger = if mm2(&t.cross_section) > mm2(cross_section) { t.cross_section.as_str() } else { cross_section };
-        treatment(larger, kind, code).map(|e| EndTreatment { shared: !t.first, ..e })
+        treatment(larger, kind, code).map(|e| EndTreatment { shared: !t.first, ..fitted(e) })
     }
 }
 
@@ -1504,6 +1593,12 @@ impl FerruleCodeExt for FerruleCode {
     }
 
     fn of_part(part: &str) -> Option<(FerruleCode, Ferrule)> {
-        FerruleCode::ALL.into_iter().find_map(|c| c.ferrules().iter().find(|f| f.part == part || f.twin == part).map(|f| (c, *f)))
+        FerruleCode::ALL.into_iter().find_map(|c| c.ferrules().iter().find_map(|f| {
+            if f.part == part || f.twin == part {
+                return Some((c, *f));
+            }
+            let length: f32 = part.strip_prefix(f.part)?.strip_prefix('-')?.parse().ok()?;
+            f.lengths(false).contains(&length).then_some((c, Ferrule { length, whole: length, ..*f }))
+        }))
     }
 }
