@@ -578,6 +578,7 @@ impl App {
             dock = storage.get_string(crate::dock::STORAGE_KEY).and_then(|s| crate::dock::from_json(&s));
             recent = crate::recent::load(stored::get(storage, crate::recent::KEY), stored::get(storage, RECENT_KEY));
             shell = stored::get(storage, UI_KEY).unwrap_or_default();
+            openecraft_client::encryption::set_required(shell.require_encryption);
             if let Some(c) = storage.get_string(crate::ribbon::STORAGE_KEY).and_then(|s| crate::ribbon::Custom::from_json(&s).ok()) {
                 ribbon.custom = c;
             }

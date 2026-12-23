@@ -108,6 +108,7 @@ pub mod report_blocks_ui;
 pub mod report_designer_ui;
 pub mod report_page_ui;
 pub mod symbol_editor;
+pub mod symbol_inputs_ui;
 pub mod update_ui;
 pub mod vault_ui;
 pub mod whats_new;
@@ -221,6 +222,8 @@ pub struct ShellState {
     pub seen_version: String,
     /// Automatic saving of shared projects to the project server.
     pub server_autosave: crate::server_save::Settings,
+    /// Plain http:// only to this computer (Settings › Servers › Advanced).
+    pub require_encryption: bool,
 }
 
 impl Default for ShellState {
@@ -270,6 +273,7 @@ impl Default for ShellState {
             startup_chosen: false,
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
+            require_encryption: true,
         }
     }
 }

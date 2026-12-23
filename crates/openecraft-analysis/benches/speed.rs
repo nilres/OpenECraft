@@ -59,6 +59,7 @@ const FOLDER_HIT: Budget = Budget { name: "open folder from its cache", target_m
 const FOLDER_SHOW: Budget = Budget { name: "open from cache, page shown", target_ms: Some(1000.0), limit_ms: [30_000.0, 300_000.0] };
 const FOLDER_SAVE: Budget = Budget { name: "save folder, cache written", target_ms: None, limit_ms: [180_000.0, 1_800_000.0] };
 const EDIT: Budget = Budget { name: "edit + analysis refresh", target_ms: Some(100.0), limit_ms: [30_000.0, 200_000.0] };
+const EDIT_PARTS: Budget = Budget { name: "parts edit + analysis refresh", target_ms: Some(100.0), limit_ms: [30_000.0, 200_000.0] };
 const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker", target_ms: Some(100.0), limit_ms: [30_000.0, 200_000.0] };
 const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", target_ms: None, limit_ms: [60_000.0, 400_000.0] };
 const SNAPSHOT: Budget = Budget { name: "snapshot (project + queries)", target_ms: Some(10.0), limit_ms: [5_000.0, 50_000.0] };
@@ -692,6 +693,14 @@ fn main() {
             moved += 2.0;
             prj.pages[page].symbols[3].pos.x += moved;
             // The way the session refreshes after an edit: the routing of the state before stands in.
+            an = cache.analyse_kept(&prj, &an.routing);
+        }));
+
+        // A device that gets one more of its part: the queries find that it moves nothing in the panel layout (this project
+        // has none) and compute no connections again (2.4 E4).
+        let tag = prj.devices.iter().find(|(_, d)| !d.parts.is_empty()).map(|(tag, _)| tag.clone()).expect("a device with parts");
+        ok &= report(pages, size, &EDIT_PARTS, median_ms(runs(5), || {
+            prj.devices.get_mut(tag.as_str()).expect("device").parts[0].count += 1;
             an = cache.analyse_kept(&prj, &an.routing);
         }));
 
