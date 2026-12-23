@@ -453,7 +453,7 @@ pub fn format_of(prj: &Project, page_i: usize, owner: u64, key: FieldKey) -> For
                 italic: Some(t.text.italic),
                 anchor: Some(t.anchor.unwrap_or_else(|| render::usual_tag_anchor(s))),
                 angle: Some(t.angle),
-                layer: None,
+                layer: Some(t.text.layer.clone()),
                 width: Some(t.width),
             }
         }
@@ -537,7 +537,6 @@ pub fn set_format(prj: &mut Project, page_i: usize, owner: u64, key: FieldKey, f
         }
         FieldKey::Tag => edit_tag_text(prj, page_i, owner, |t| {
             set(&mut t.text);
-            t.text.layer.clear();
             if let Some(v) = f.size {
                 t.size = v.max(0.5);
             }

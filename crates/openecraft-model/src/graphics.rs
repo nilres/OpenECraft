@@ -393,9 +393,27 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
     v
 }
 
+/// The layers of the texts of a symbol that have one: its tag block, placed properties, connection point designations and
+/// contact image.
+pub fn symbol_text_layers(s: &SymbolInst) -> impl Iterator<Item = &String> {
+    let arranged = s.pin_text.iter().chain(&s.contact_text).map(|t| &t.text.layer);
+    s.tag_text.iter().map(|t| &t.text.layer).chain(s.props.iter().map(|p| &p.text.layer)).chain(arranged)
+}
+
+/// The layers of the labels of a wire.
+pub fn wire_text_layers(w: &Wire) -> impl Iterator<Item = &String> {
+    w.labels.iter().map(|l| &l.text.layer)
+}
+
 fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
     for pg in &mut prj.pages {
         pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
+        for s in &mut pg.symbols {
+            s.tag_text.iter_mut().for_each(|t| f(&mut t.text.layer));
+            s.props.iter_mut().for_each(|p| f(&mut p.text.layer));
+            s.pin_text.iter_mut().chain(&mut s.contact_text).for_each(|t| f(&mut t.text.layer));
+        }
+        pg.wires.iter_mut().flat_map(|w| &mut w.labels).for_each(|l| f(&mut l.text.layer));
         // The drawn lists are read first: only a page whose layers change takes its drawing
         // for the edit (a page on disk is not copied and written again for nothing).
         // The layers are known without loading (`Page::drawn_layers`).
@@ -410,6 +428,10 @@ fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
         pg.graphics_mut().shapes_mut().iter_mut().for_each(|s| f(&mut s.layer));
         pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
         pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
+    }
+    for s in &mut prj.property_db.schemes {
+        s.entries.iter_mut().for_each(|p| f(&mut p.text.layer));
+        s.pin_labels.iter_mut().chain(&mut s.contact_image).for_each(|t| f(&mut t.text.layer));
     }
 }
 
