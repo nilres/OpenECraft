@@ -856,3 +856,17 @@ fn an_appimage_registers_itself_and_not_its_mount() {
     assert_eq!(driver_program(&exe, None, None).1, "");
     assert!(git_settings("/x/O.AppImage", "cli ")[1].1.starts_with("'/x/O.AppImage' cli merge_project_file --base %O"));
 }
+
+#[test]
+fn a_project_folder_is_archived_with_or_without_its_history() {
+    let dir = temp_dir("mgmt-archive-history");
+    let mut s = demo_session();
+    let made = run(&mut s, "new_project", json!({ "name": "Plant", "path": dir.join("plant").display().to_string(), "discard": true })).unwrap();
+    let folder = std::path::PathBuf::from(made["file"].as_str().unwrap()).parent().unwrap().to_path_buf();
+    std::fs::create_dir_all(folder.join("history/a")).unwrap();
+    std::fs::write(folder.join("history/a/2026-12-01-s.jsonl"), "{}\n").unwrap();
+    let mut kept = |args: Value| run(&mut s, "archive_project", args).unwrap()["files"].as_array().unwrap().iter().any(|f| f.as_str().unwrap().starts_with("history/"));
+    let path = dir.join("plant.oecz").display().to_string();
+    assert!(kept(json!({ "path": path })));
+    assert!(!kept(json!({ "path": path, "no_history": true })));
+}
