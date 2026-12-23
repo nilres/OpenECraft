@@ -239,7 +239,7 @@ Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `is
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
 und die Liste des Bereichs Kommentare. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
-löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
+löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
 `list_views` listet sie auf, und `run_view` zeigt eine Gruppe einer Ansicht: die Gruppen
 darunter, jede mit ihrem `path` und der Anzahl ihrer Objekte, und die Objekte direkt darin

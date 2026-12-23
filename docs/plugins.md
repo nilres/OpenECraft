@@ -248,7 +248,7 @@ check, each the object `issue:<key>` of its finding; names `issue.severity`, `is
 the comments of the review, `comment:<id>`; names `comment.number`, `comment.status`, `comment.page`,
 `comment.author`, `comment.date`, `comment.text`, `comment.done`) are what the Messages pane and the list of the
 Review pane show. A project keeps views of its own (`forms.view_defs`), which `define_view`
-stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
+stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
 it, each with its `path` and its number of objects, and the objects directly in it (from
