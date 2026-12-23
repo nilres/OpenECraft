@@ -131,19 +131,34 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[optional("remove_unused", Kind::Bool, tr_const!("Also remove entries the project no longer uses"))],
         run: collect_texts,
     },
+    CtxSpec {
+        name: "list_do_not_translate",
+        help: tr_const!("Lists the texts that are not translated"),
+        params: &[],
+        run: |c, _| Ok(json!(c.project().languages.keep.keys().collect::<Vec<_>>())),
+    },
+    CtxSpec {
+        name: "add_do_not_translate",
+        help: tr_const!("Leaves a line of the project texts, such as a product name, as it is in every language: it is no missing word and is not sent to a translator"),
+        params: &[param("text", Kind::Str, KEPT_TEXT)],
+        run: |c, a| keep(c, "added", |l| l.add_keep(a.req("text"))),
+    },
+    CtxSpec {
+        name: "remove_do_not_translate",
+        help: tr_const!("Takes a line off the list of the texts that are not translated"),
+        params: &[param("text", Kind::Str, KEPT_TEXT)],
+        run: |c, a| keep(c, "removed", |l| l.remove_keep(a.req("text"))),
+    },
 ];
+
+const KEPT_TEXT: &str = tr_const!("Line in the source language; %0 to %99 stand for numbers");
 
 fn code(raw: &str) -> Result<String, String> {
     normalize_code(raw).ok_or_else(|| tr_fmt!("Not a language code: {}", raw))
 }
 
 pub fn list(prj: &Project) -> Result<Value, String> {
-    let targets: Vec<Value> = prj
-        .languages
-        .targets
-        .iter()
-        .map(|l| json!({ "code": l, "untranslated": translation::missing(prj, l).len() }))
-        .collect();
+    let targets: Vec<Value> = translation::missing_counts(prj).into_iter().map(|(l, n)| json!({ "code": l, "untranslated": n })).collect();
     Ok(json!({ "source": prj.languages.source, "targets": targets, "dictionary_entries": prj.languages.dictionary.len() }))
 }
 
@@ -279,6 +294,16 @@ fn machine_translate(ctx: &mut Ctx, a: &Args, list: &[Translator]) -> Result<Val
     let mut v = fill(ctx, &lang, &made)?;
     v["translator"] = t.name.clone().into();
     Ok(v)
+}
+
+/// Changes the list of the texts that are not translated by `f`: the answer of `list` with the count `f` gives as `key`.
+fn keep(ctx: &mut Ctx, key: &str, f: impl FnOnce(&mut translation::Languages) -> usize) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let n = f(&mut prj.languages);
+        let mut v = list(prj)?;
+        v[key] = n.into();
+        Ok(v)
+    })
 }
 
 fn collect_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

@@ -258,9 +258,10 @@ fn ops_serialise_by_name_and_read_back() {
         TypedOp::PartRow { at: 0, before: None, after: Some(Box::default()) },
         TypedOp::SetField { before: std::sync::Arc::new(FieldValue::wire_colors(false)), after: std::sync::Arc::new(FieldValue::wire_colors(true)) },
         TypedOp::RenameSegment { id: 17, before: "A1".into(), after: "B1".into() },
+        TypedOp::SwitchOption { option: "Heating".into(), before: true, after: false },
     ];
     let names: Vec<String> = ops.iter().map(|o| serde_json::to_value(o).unwrap().as_object().unwrap().keys().next().unwrap().clone()).collect();
-    assert_eq!(names, ["create", "delete", "set_prop", "move", "reorder", "update", "device", "device_id", "rename_device", "part_row", "set_field", "rename_segment"]);
+    assert_eq!(names, ["create", "delete", "set_prop", "move", "reorder", "update", "device", "device_id", "rename_device", "part_row", "set_field", "rename_segment", "switch_option"]);
     let json = serde_json::to_value(&ops[2]).unwrap();
     assert_eq!(json["set_prop"]["prop"], "symbol_pos");
     assert!(json["set_prop"]["before"].get("pos").is_some());

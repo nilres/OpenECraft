@@ -275,10 +275,13 @@ fn cable_assignments_are_checked() {
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|p| p.name == "2").unwrap();
     let cabled: Vec<usize> = prj.pages[page].wires.iter().enumerate().filter(|(_, w)| w.cable == "-W1").map(|(i, _)| i).collect();
-    // Same core on two connections, a core the cable does not have, an unknown cable.
+    // Same core on two connections, a core the cable does not have, an unknown cable; the core
+    // rows follow as after an edit step (the check reads the cores through them).
+    let before = prj.clone();
     prj.pages[page].wires[cabled[1]].core = "BN".into();
     prj.pages[page].wires[cabled[2]].core = "RD".into();
     prj.pages[page].wires[cabled[3]].cable = "-W7".into();
+    openecraft_core::line::follow(&mut prj, &before, None);
     let msgs = messages(&prj);
     assert!(find(&msgs, "-W1: core BN used for 2 connections").is_some(), "{msgs:#?}");
     assert!(find(&msgs, "core RD is not a core of the cable").is_some(), "{msgs:#?}");

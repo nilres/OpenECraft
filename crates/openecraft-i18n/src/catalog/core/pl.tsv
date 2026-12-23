@@ -1342,7 +1342,6 @@ No report block at or below {}	Brak bloku raportów na poziomie {} lub poniżej
 No revision style with the ID {}	Brak stylu rewizji o identyfikatorze {}
 No revision style {}	Brak stylu rewizji {}
 No room has luminaires or asks for light	Żadne pomieszczenie nie ma opraw ani nie wymaga światła
-No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No segment template named {}	Brak szablonu segmentu o nazwie {}
 No subproject {}	Brak podprojektu {}
 No such page or level	Brak takiej strony lub takiego poziomu
@@ -2807,7 +2806,6 @@ yellow	żółty
 {} is not a column of the scheme	{} nie jest kolumną wzorca
 {} is not a connection point, e.g. -K1:13	{} nie jest punktem przyłączenia, np. -K1:13
 {} is not a name	{} nie jest nazwą
-{} is not a number	{} nie jest liczbą
 {} is not a property of {}	{} nie jest właściwością {}
 {} is not a time	{} nie jest czasem
 {} is not a variable for whole numbers	{} nie jest zmienną dla liczb całkowitych

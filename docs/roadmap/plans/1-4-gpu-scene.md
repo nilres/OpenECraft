@@ -11,6 +11,12 @@ Cited code is `master` at `d7ec8a225` and the egui crates of
 per item and forwarded by `Clip`, `Scaled` (scaled) and `PlotDraw` with `item` and the symbol hooks. Circles are
 expanded by the twin as egui tessellates them without its prepared discs (the coverage of the fragment shader's
 distance); texts and pictures are drawn by the painter in both pictures until PR 3.
+PR 4 (GL renderer) built: `crates/openecraft-canvas/src/scene2d/gpu.rs`, drawn by `Editor::ui` when `gpu_pages` is on
+(`OEC_GPU_PAGES=1` and `frame.gl()`). Circles are quads finished by the fragment shader's distance, dashes cut by the
+distance along the line (`flag::DASHED`, the distance in `radius`); texts and pictures between the ranges stay the
+painter's, so a page is as many callbacks as runs between them. Still open of PR 4: the GL test in both contexts
+(EGL, Mesa in the Linux job) and the GPU time in `frame_stats`; nothing records only on change yet (the scene is
+recorded every frame, its unchanged chunks keep their geometry and send nothing).
 
 ## Goal and done-when
 

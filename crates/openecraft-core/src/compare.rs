@@ -79,13 +79,14 @@ pub enum Section {
     PageTemplates,
     PageTypes,
     Scripts,
+    Records,
     Layers,
     Workflow,
     Standards,
 }
 
 impl Section {
-    const ALL: [Section; 20] = [
+    const ALL: [Section; 21] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -103,6 +104,7 @@ impl Section {
         Section::PageTemplates,
         Section::PageTypes,
         Section::Scripts,
+        Section::Records,
         Section::Layers,
         Section::Workflow,
         Section::Standards,
@@ -127,6 +129,7 @@ impl Section {
             Section::PageTemplates => tr("Page templates"),
             Section::PageTypes => tr("Page types"),
             Section::Scripts => tr("Stored scripts"),
+            Section::Records => tr("Records of plugins"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
             Section::Standards => tr("Standards"),
@@ -153,6 +156,7 @@ impl Section {
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::PageTypes => a.page_types == b.page_types,
             Section::Scripts => a.scripts == b.scripts,
+            Section::Records => a.record_kinds == b.record_kinds && a.records == b.records,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
@@ -202,6 +206,12 @@ impl Section {
                         id => id,
                     };
                 }
+                for p in &mut hw.ports {
+                    p.id = match to.plc.port_of(&p.device, &p.name) {
+                        Some(old) => old.id,
+                        None => to.new_id(),
+                    };
+                }
                 hw.resolve_own_names();
                 // The cards of `to` stay on the stations of their names.
                 to.plc_cards = to.plc.cards_named(&to.plc_cards);
@@ -246,6 +256,20 @@ impl Section {
             Section::PageTemplates => to.page_templates = from.page_templates.clone(),
             Section::PageTypes => to.page_types = from.page_types.clone(),
             Section::Scripts => to.scripts = from.scripts.clone(),
+            Section::Records => {
+                to.record_kinds = from.record_kinds.clone();
+                // `from` may be another project, whose ids name other objects here.
+                let here = std::mem::take(&mut to.records);
+                let used: BTreeSet<u64> = to.object_ids().into_iter().collect();
+                for (id, record) in &from.records {
+                    let mut new = *id;
+                    // A new ID may be that of another record of `from`, which would take this one's place.
+                    while used.contains(&new) && !here.contains_key(&new) || new != *id && from.records.contains_key(&new) {
+                        new = to.new_id();
+                    }
+                    to.records.insert(new, record.clone());
+                }
+            }
             Section::Layers => {
                 to.layers = from.layers.clone();
                 to.line_types = from.line_types.clone();

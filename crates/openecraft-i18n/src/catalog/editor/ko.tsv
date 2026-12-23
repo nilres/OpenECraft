@@ -1909,7 +1909,6 @@ OpenECraft {} is up to date	OpenECraft {}은(는) 최신 버전입니다
 Opened {}	{} 열림
 Opened {} from Vault (version {})	Vault에서 {}을(를) 열었습니다(버전 {})
 Opened {} from the project server	프로젝트 서버에서 {} 열림
-Opening	개구부
 Opening angle of the door in the 3D view	3D 보기에서 문이 열리는 각도
 Opening in the mounting plate / door: click two corners (round: in the properties)	장착 플레이트 / 도어의 개구부: 두 모서리를 클릭하세요(원형: 속성에서)
 Opening {}…	{} 여는 중…
@@ -1924,6 +1923,7 @@ Open…	열기…
 Operate	조작
 Operations / year	동작 횟수 / 년
 Option	옵션
+Option {}	옵션 {}
 Optional	선택 사항
 Options	옵션
 Orbit direction	회전 방향
@@ -2411,7 +2411,6 @@ Routing around symbols	심볼 우회 경로 설정
 Routing path	배선 경로
 Routing path {} mm – double-click or Enter to finish	배선 경로 {} mm – 두 번 클릭하거나 Enter로 완료
 Routing paths	배선 경로
-Routing rules	배선 경로 규칙
 Routing the cables and wires again… the routes shown are from before the last change	케이블과 전선을 다시 배선하는 중… 표시된 경로는 마지막 변경 이전의 것입니다
 Row	행
 Row distance	열 간격

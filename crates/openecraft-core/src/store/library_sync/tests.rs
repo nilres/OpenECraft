@@ -590,6 +590,9 @@ fn a_dictionary_that_names_a_placeholder_its_line_lacks_is_not_taken() {
     let e = sync(&*p.fs, &prj, p.original.parent(), c_dir, false, &[]).unwrap_err();
     assert!(e.contains("%1"), "{e}");
     commit(&p.fs, &p.copy, &with("Motor %0", "Motor %1"), &with("Motor %0", "Antrieb %0"), &mut w);
+    let mut prj = prj;
+    prj.languages.add_keep("Motor 4");
     let (_, taken) = sync_and_save(&p.fs, &p.original, &prj, c_dir, &[], &mut w);
     assert_eq!(taken.languages.lookup("Motor 3", "de").as_deref(), Some("Antrieb 3"));
+    assert_eq!(taken.languages.lookup("Motor 4", "de").as_deref(), Some("Motor 4"), "the project's own list of texts that are not translated stays");
 }

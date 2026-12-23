@@ -237,7 +237,7 @@ fn ferrule_colour_code_is_set() {
 }
 
 /// The wiring commands that change the project through typed ops.
-const TYPED_HERE: [&str; 10] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+const TYPED_HERE: [&str; 11] = ["set_ferrule_length", "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
 
 #[test]
 fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
@@ -264,6 +264,7 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
         ("set_marking_scheme", json!({ "name": "Mine", "columns": "Text,Count", "select": true }), "marking"),
         ("mark_mounted", json!({ "item": item, "state": "mounted" }), "mounting_marks"),
         ("set_termination", json!({ "at": from, "to": to, "kind": "ring" }), "any"),
+        ("set_ferrule_length", json!({ "at": to, "to": from, "shorten_to": 5 }), "any"),
         ("set_ferrules", json!({ "twin_ferrules": true }), "any"),
     ];
     // The demo is numbered already: a new prefix gives the wires new numbers.
@@ -453,8 +454,8 @@ fn the_source_rule_and_a_preset_turn_the_route_of_the_wire_round() {
     }
     let id = prj.new_id();
     prj.pages[0].wires.push(Wire { id, a: p(60.0, 66.0), b: p(140.0, 66.0), ..Default::default() });
-    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0] };
-    prj.layout.controls.push(RouteControl { key: "-K2:A1|-K1:A1".into(), points: vec![point(1.0), point(2.0)] });
+    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0], ..Default::default() };
+    prj.layout.controls.push(RouteControl { key: "-K2:A1|-K1:A1".into(), points: vec![point(1.0), point(2.0)], ..Default::default() });
     prj.layout.laying.insert("-K2:A1|-K1:A1".into(), Laying::Wall);
     let k1 = prj.pages[0].symbols[1].id;
     let mut s = with_project(prj);
@@ -470,4 +471,19 @@ fn the_source_rule_and_a_preset_turn_the_route_of_the_wire_round() {
     // Renamed -K3, the device comes second by tag order.
     run(&mut s, "rename_device", json!({ "tag": "-K1", "new_tag": "-K3" })).unwrap();
     assert_eq!(keys(&s), (vec![("-K2:A1|-K3:A1".to_string(), 1.0)], vec!["-K2:A1|-K3:A1".to_string()]));
+}
+
+#[test]
+fn a_ferrule_is_shortened_and_made_whole_again() {
+    let mut s = demo();
+    let list = run(&mut s, "wiring_list", json!({})).unwrap();
+    let w = &list["wires"][0];
+    let (from, to) = (w["from"].as_str().unwrap(), w["to"].as_str().unwrap());
+    let r = run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "shorten_to": 6 })).unwrap();
+    assert_eq!((r["shortened_to_mm"].as_f64(), r["strip_mm"].as_f64(), r["looks_out_mm"].as_f64()), (Some(6.0), Some(6.0), Some(0.0)), "{r}");
+    assert_eq!(run(&mut s, "terminations", json!({})).unwrap()["chosen"][0]["shortened_to_mm"], 6.0);
+    let r = run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to })).unwrap();
+    assert!(r["shortened_to_mm"].is_null() && r["ferrule_mm"].is_number(), "{r}");
+    assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
+    assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
 }

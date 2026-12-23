@@ -35,6 +35,8 @@ pub(super) fn routes(prj: &Project, r: &Routing) -> DerivedRows {
         .items
         .iter()
         .enumerate()
+        // The cores of a stripped cable are cut with it.
+        .filter(|(_, it)| it.core.is_none())
         .map(|(i, it)| {
             let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
             let routed = it.routed();
