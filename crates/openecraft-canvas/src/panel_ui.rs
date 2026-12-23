@@ -4778,6 +4778,13 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         painter.rect_filled(rect, 0.0, pal.canvas);
         let origin = rect.min + self.offset;
+        // The face with what stands over its edges; mirrored it takes the same room.
+        let sheet = e.items.iter().filter(|i| i.face == self.face).fold(Rect::from_min_size(Pos2::ZERO, vec2(ew, eh)), |r, i| {
+            let (a, b) = (egui::pos2(i.x + fm.x, i.y + fm.y), egui::pos2(i.x + i.w + fm.x, i.y + i.h + fm.y));
+            r.union(Rect::from_two_pos(a, b))
+        });
+        let sheet = mirror.map_or(sheet, |m| Rect::from_min_max(egui::pos2(m - sheet.max.x, sheet.min.y), egui::pos2(m - sheet.min.x, sheet.max.y)));
+        pal.lay_sheet(&painter, Rect::from_min_max(origin + sheet.min.to_vec2() * self.zoom, origin + sheet.max.to_vec2() * self.zoom).expand(16.0));
         let problems = panel::problems_of(&self.findings(prj, an, ei));
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror, textures: None, links: Vec::new() };
         render::draw_enclosure(&mut d, e, self.face, self.door_inside, p(0.0, 0.0), 1.0, &self.selection, &problems, prj);
@@ -4802,7 +4809,7 @@ impl PanelUi {
             let label = tr_fmt!("{} °C (max.)", format!("{:.0}", map.max));
             painter.text(hot + vec2(9.0, 0.0), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(12.0), heat_color(1.0));
             let range = tr_fmt!("Air temperature {} … {} °C", format!("{:.0}", map.min), format!("{:.0}", map.max));
-            painter.text(rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, range, egui::FontId::proportional(12.0), pal.line);
+            crate::editor::canvas_note(&painter, rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, &range, Palette::on_ui(ui.visuals().dark_mode).text);
         }
         // Cable ducts coloured by their fill level.
         if self.show_fill {
@@ -4895,7 +4902,7 @@ impl PanelUi {
         // Connection points of the selected device.
         if let [id] = self.selection.iter().copied().collect::<Vec<_>>()[..] {
             if let Some(it) = e.item(id).filter(|it| it.kind == ItemKind::Device && it.face == self.face) {
-                let ink = ui.visuals().text_color();
+                let ink = pal.text;
                 for pt in panel::device_points(prj, it) {
                     let c = to_screen(p(pt.pos[0], pt.pos[1]));
                     let dir = match pt.exit {

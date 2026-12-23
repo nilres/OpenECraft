@@ -107,6 +107,7 @@ Clearance top	顶部间距
 Clearances	间距
 Client	客户
 Close	关闭
+Closed: nothing is routed along it	已关闭：不沿此路径布线
 Code	代码
 Coding: {}	编码：{}
 Coil voltage	线圈电压
@@ -290,6 +291,7 @@ Harnesses	线束
 Heating	加热
 Height	高度
 Height above floor	离地高度
+Height above the mounting plate	安装板以上高度
 Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
@@ -351,6 +353,7 @@ Legal and privacy	法定信息与隐私
 Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	线槽之间的导线和软管所计的长度，单位 mm（0：按绘制）
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
@@ -524,6 +527,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	对象
 Off	关
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接

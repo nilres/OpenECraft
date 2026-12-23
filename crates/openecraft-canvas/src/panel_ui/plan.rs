@@ -239,6 +239,7 @@ impl PanelUi {
     #[allow(clippy::too_many_lines)]
     pub(super) fn plan_view(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize) {
         let pal = Palette::new(ui.visuals().dark_mode);
+        let note = Palette::on_ui(ui.visuals().dark_mode).text;
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         crate::editor::take_keys(ui, &resp);
         let rect = resp.rect;
@@ -585,6 +586,11 @@ impl PanelUi {
         let (off, zoom) = (self.offset, self.zoom);
         let to_screen = |x: f32, z: f32| rect.min + off + vec2(x, z) * zoom;
         painter.rect_filled(rect, 0.0, pal.canvas);
+        // Under this room, those around it and the plan on paper, with room for the lengths.
+        let drawn = outline.iter().chain(others.iter().flat_map(|n| &n.outline)).copied();
+        let drawn: Vec<[f32; 2]> = drawn.chain(paper_in_plan(prj, ei).filter(|_| self.show_paper).into_iter().flat_map(|p| p.1)).collect();
+        let (from, to) = panel::bounds(&drawn);
+        pal.lay_sheet(&painter, Rect::from_two_pos(to_screen(from[0], from[1]), to_screen(to[0], to[1])).expand(400.0 * zoom + 12.0));
         // Grid of metres (or ten metres when zoomed out).
         let step = if zoom * 1000.0 < 12.0 { 10000.0 } else { 1000.0 };
         let (a, b) = (self.s2w(rect, rect.min), self.s2w(rect, rect.max));
@@ -906,10 +912,10 @@ impl PanelUi {
             ends.draw(&painter, (pal.selected, pal.canvas), drag_of(false).or(hover_end), None);
         }
         // Wrapped to the view, on a backing so that it stays readable over the plan.
-        let galley = painter.layout(hint.to_string(), egui::FontId::proportional(12.0), pal.text, (rect.width() - 16.0).max(80.0));
+        let galley = painter.layout(hint.to_string(), egui::FontId::proportional(12.0), note, (rect.width() - 16.0).max(80.0));
         let at = rect.left_top() + vec2(8.0, 8.0);
         painter.rect_filled(Rect::from_min_size(at, galley.size()).expand(3.0), 3.0, pal.canvas.gamma_multiply(0.85));
-        painter.galley(at, galley, pal.text);
+        painter.galley(at, galley, note);
         if let Some(tip) = hover_tip.or(wall_tip) {
             resp.clone().on_hover_text_at_pointer(tip);
         }
@@ -922,7 +928,7 @@ impl PanelUi {
                 _ => q,
             };
             let at = tr_fmt!("x {} mm, z {} mm", format!("{:.0}", q.x), format!("{:.0}", q.y));
-            painter.text(rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, at, egui::FontId::proportional(12.0), pal.text);
+            crate::editor::canvas_note(&painter, rect.left_bottom() + vec2(8.0, -8.0), egui::Align2::LEFT_BOTTOM, &at, note);
         }
     }
 }
