@@ -81,7 +81,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..7], ["svg", "png", "png_zip", "html", "pdf", "dxf", "dwg"]);
+    assert_eq!(&names[..9], ["svg", "png", "png_zip", "html", "pdf", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -220,6 +220,39 @@ fn pages_are_exported_as_pictures() {
     let files = openecraft_core::zip::read_zip(&run("png_zip", json!({ "pages": "1-2", "width": 640 })).unwrap()).unwrap();
     assert_eq!(files.len(), 2);
     assert_eq!(files[0].1, one);
+}
+
+#[test]
+fn chosen_pages_are_exported_as_a_drawing_each() {
+    let mut prj = demo_project();
+    prj.structures.page_tree = vec!["=".into(), "+".into()];
+    for (i, page) in prj.pages.iter_mut().enumerate() {
+        page.designation.clear();
+        (page.function, page.location, page.name) = ("A1".into(), format!("CAB{}", i % 2), (i + 1).to_string());
+    }
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a).unwrap();
+        (e.run)(&prj, &an, &Args(&a)).unwrap().content.into_bytes()
+    };
+    // What a program sees of a drawing: its import as a page.
+    let shapes = |drawing: &[u8]| {
+        let mut read = Project::default();
+        openecraft_core::ops::add_page(&mut read, openecraft_core::model::PageKind::Schematic, 0);
+        let imported = openecraft_dwg::dwg::import_drawing(&mut read, drawing, "", 0, Default::default()).unwrap();
+        imported.shapes + imported.texts
+    };
+    for (kind, folders, explode) in [("dxf", true, false), ("dwg", true, true), ("dxf", false, true), ("dwg", false, false)] {
+        let files = openecraft_core::zip::read_zip(&run(&format!("{kind}_zip"), json!({ "pages": "1-3", "folders": folders, "explode": explode }))).unwrap();
+        let expected = if folders { ["=A1/+CAB0/1", "=A1/+CAB1/2", "=A1/+CAB0/3"] } else { ["=A1+CAB0_1", "=A1+CAB1_2", "=A1+CAB0_3"] };
+        assert_eq!(files.iter().map(|f| f.0.clone()).collect::<Vec<_>>(), expected.map(|n| format!("{n}.{kind}")));
+        for (i, (name, drawing)) in files.iter().enumerate() {
+            assert!(*drawing == run(kind, json!({ "page": (i + 1).to_string(), "explode": explode })), "{name} is not the export of its page");
+            assert!(shapes(drawing) > 20, "{name}");
+        }
+    }
 }
 
 #[test]

@@ -51,6 +51,7 @@ A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Kangas päästää läpi 0–1 valosta, ja sen aukot ovat korkeintaan yhtä suuret
 A fax image of the PDF file cannot be read	PDF-tiedoston faksikuvaa ei voi lukea
 A filler needs a minimum width	Täytemerkki tarvitsee vähimmäisleveyden
+A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it	Kansio sivupuun jokaiselle rakennetunnukselle, esim. =A1 ja siinä +CAB1
 A function of {} is protected: remove its protection to change or delete it	Kohteen {} toiminto on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
 A global replacement table has no next level to fall back to	Yleisellä korvaustaulukolla ei ole seuraavaa tasoa, johon siirtyä
 A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
@@ -1898,6 +1899,8 @@ Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olema
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
 Page {}: pages of the panel layout and of buildings stay in their project	Sivu {}: kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
+Pages as DWG drawings (ZIP)	Sivut DWG-piirustuksina (ZIP)
+Pages as DXF drawings (ZIP)	Sivut DXF-piirustuksina (ZIP)
 Pages as PNG pictures (ZIP)	Sivut PNG-kuvina (ZIP)
 Pages by section	Sivut osioittain
 Pages by structure	Sivut rakenteittain

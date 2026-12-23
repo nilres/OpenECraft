@@ -1,5 +1,7 @@
 use super::*;
 use openecraft_core::sample::demo_project;
+use openecraft_core::zip;
+use std::collections::HashSet;
 
 /// Width, height and RGB pixels of a PNG file.
 fn decoded(bytes: &[u8]) -> (u32, u32, Vec<[u8; 3]>) {

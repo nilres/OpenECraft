@@ -13,7 +13,9 @@ and copyable, **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
-paper size, in a DXF or DWG of AutoCAD 2004; every symbol is a block reference with its device
+paper size, in a DXF or DWG of AutoCAD 2004, or the chosen pages as a file each in a ZIP archive
+(`dxf_zip`, `dwg_zip`), named after the page, on request in a folder per structure
+identifier of the page tree (`folders`); every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option
 *Explode*, `explode`: single lines and texts instead), SVG per page, pages as **PNG** pictures (`png` one page, `png_zip` a file per page named after it; 100 to 10000
 pixels wide, in colour, grey or black and white), the pages as a **Visio** drawing (`vsdx`, a page of the drawing per page, every symbol a group named after its device, repeated ones placed from a shared master; `explode`: single shapes; *File › Import* reads `.vsdx` and `.vdx` drawings with their masters (stencils) as schematic pages, `visio`), printable HTML, production wire list (CSV with wire numbers,

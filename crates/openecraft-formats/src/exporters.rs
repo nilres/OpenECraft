@@ -2,6 +2,7 @@
 //! and the harnesses in 3D, SolidCraft among them) as registry entries ([`Exporter`]). [`builtin`] is the whole list of
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
+use crate::page_files;
 use crate::page_image::{self, DEFAULT_WIDTH, WIDTHS};
 use openecraft_core::exporters::{marked, output, page_index, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
 use openecraft_core::charset::{Changed, Charset};
@@ -15,6 +16,7 @@ const FILE: Param = optional("file", Kind::Str, tr_const!("File name written int
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
 const SHEETS: Param = optional("sheets", Kind::Bool, tr_const!("A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space"));
 const EXPLODE: Param = optional("explode", Kind::Bool, tr_const!("Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes"));
+const FOLDERS: Param = optional("folders", Kind::Bool, tr_const!("A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it"));
 const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
@@ -54,6 +56,18 @@ fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
     a.str("file").filter(|f| !f.trim().is_empty()).unwrap_or(default)
 }
 
+/// The pages in a DXF file as the arguments `sheets` and `explode` say.
+fn dxf(prj: &openecraft_core::model::Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], a: &Args) -> Result<String, String> {
+    let blocks = !a.flag("explode");
+    if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, pages, blocks) }
+}
+
+/// The pages in a DWG file as the arguments `sheets` and `explode` say.
+fn dwg(prj: &openecraft_core::model::Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], a: &Args) -> Result<Vec<u8>, String> {
+    let blocks = !a.flag("explode");
+    if a.flag("sheets") { crate::dwg::sheets_dwg(prj, an, pages, blocks) } else { crate::dwg::pages_dwg_with(prj, an, pages, blocks) }
+}
+
 fn width(a: &Args) -> i64 {
     a.int("width").unwrap_or(DEFAULT_WIDTH)
 }
@@ -72,8 +86,10 @@ const PLACES: &[(&str, &str)] = &[
     ("png_zip", "png"),
     ("pdf", "html"),
     ("dxf", "pdf"),
-    ("dwg", "dxf"),
-    ("vsdx", "dwg"),
+    ("dxf_zip", "dxf"),
+    ("dwg", "dxf_zip"),
+    ("dwg_zip", "dwg"),
+    ("vsdx", "dwg_zip"),
     ("lighting_report_pdf", "lighting_report"),
     ("lighting_ifc", "lighting_stf"),
     ("harness_gltf", "wire_rittal"),
@@ -134,9 +150,13 @@ fn entries() -> Vec<Exporter> {
             if let Some((page, id)) = reference {
                 return crate::dwg::ascii_dxf(&crate::dwg::reference_drawing(prj, an, page, id, a.flag("with_reference"), blocks)?);
             }
-            if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, &pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, &pages, blocks) }
+            dxf(prj, an, &pages, a)
         })
     }))
+    .exporter_with("dxf_zip", tr_const!("Pages as DXF drawings (ZIP)"), "zip", true, vec![PAGES, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dxf", a.flag("folders"), |page| dxf(prj, an, &[page], a).map(String::into_bytes)).map(Export::Binary))
+    })
     .exporter_with("dwg", tr_const!("DWG drawing"), "dwg", true, vec![PAGE_OPT, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
         let reference = in_reference(prj, a)?;
@@ -144,8 +164,12 @@ fn entries() -> Vec<Exporter> {
             if let Some((page, id)) = reference {
                 return crate::dwg::reference_dwg(prj, an, page, id, a.flag("with_reference"), blocks).map(Export::Binary);
             }
-            if a.flag("sheets") { crate::dwg::sheets_dwg(prj, an, &pages, blocks) } else { crate::dwg::pages_dwg_with(prj, an, &pages, blocks) }.map(Export::Binary)
+            dwg(prj, an, &pages, a).map(Export::Binary)
         })
+    })
+    .exporter_with("dwg_zip", tr_const!("Pages as DWG drawings (ZIP)"), "zip", true, vec![PAGES, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dwg", a.flag("folders"), |page| dwg(prj, an, &[page], a)).map(Export::Binary))
     })
     .exporter_with("vsdx", tr_const!("Visio drawing (.vsdx)"), "vsdx", true, vec![PAGES, EXPLODE, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let mode = output(a)?;

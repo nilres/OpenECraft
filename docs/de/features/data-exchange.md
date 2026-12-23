@@ -13,7 +13,9 @@ geschrieben, durchsuchbar und kopierbar, **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
-Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004; jedes Symbol
+Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, oder die gewählten Seiten als je eine Datei in
+einem ZIP-Archiv (`dxf_zip`, `dwg_zip`), nach der Seite benannt, auf Wunsch in einem Ordner
+je Strukturkennzeichen des Seitenbaums (`folders`); jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
 Linien und Texte stattdessen), SVG je Seite, Seiten als **PNG**-Bilder (`png` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen; 100 bis 10000

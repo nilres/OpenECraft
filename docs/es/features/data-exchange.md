@@ -14,7 +14,10 @@ Ubuntu, de modo que se pueden buscar y copiar, **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
-página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004;
+página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004,
+o las páginas elegidas como un archivo cada una en un archivo ZIP (`dxf_zip`, `dwg_zip`), con el
+nombre de la página, a petición en una carpeta por identificador de estructura del árbol de
+páginas (`folders`);
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
 función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
 `explode`: líneas y textos sueltos en su lugar), SVG por página, páginas como imágenes **PNG** (`png` una página, `png_zip` un archivo por página con su nombre; de 100 a

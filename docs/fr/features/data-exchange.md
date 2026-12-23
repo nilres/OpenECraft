@@ -16,7 +16,9 @@ un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibl
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
 présentation de l'espace papier par page, nommée d'après la page, avec son format de
-papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
+papier, dans un DXF ou un DWG d'AutoCAD 2004, ou les pages choisies en un fichier chacune dans une
+archive ZIP (`dxf_zip`, `dwg_zip`), nommé d'après la page, sur demande dans un dossier par
+identifiant de structure de l'arborescence des pages (`folders`) ; chaque symbole est une référence de bloc
 avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
 attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
 place), SVG par page, pages en images **PNG** (`png` une page, `png_zip` un fichier par page à son nom ; de 100 à 10000
