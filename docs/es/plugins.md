@@ -713,7 +713,7 @@ los informes siguen disponibles. El panel de propiedades del hilo y el comando
 `update_wire` pueden restaurar las etiquetas automáticas; los hilos nuevos muestran las
 etiquetas por defecto.
 
-Hay un ejemplo completo en [`examples/plugins/page_notes`](../../examples/plugins/page_notes).
+Hay un ejemplo completo en [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) guarda registros propios, añade una operación y rechaza una eliminación.
 
 ### Coordenadas de los dibujos CAD
 

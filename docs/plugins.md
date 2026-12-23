@@ -685,7 +685,7 @@ are already drawn as separate annotations. Electrical properties and reports sta
 available. The wire properties panel and `update_wire` command can restore the
 automatic labels; new wires show labels by default.
 
-A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes).
+A complete example is in [`examples/plugins/page_notes`](../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../examples/plugins/measuring_points) keeps records of its own, adds an operation and refuses a deletion.
 
 ### CAD drawing coordinates
 

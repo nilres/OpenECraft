@@ -711,7 +711,7 @@ Eigenschaften und Berichte bleiben verfügbar. Das Feld der Leitereigenschaften 
 Befehl `update_wire` können die automatischen Beschriftungen wiederherstellen; neue
 Leiter zeigen standardmäßig Beschriftungen.
 
-Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes).
+Ein vollständiges Beispiel liegt in [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) führt eigene Datensätze, fügt eine Operation hinzu und lehnt eine Löschung ab.
 
 ### CAD-Zeichnungskoordinaten
 

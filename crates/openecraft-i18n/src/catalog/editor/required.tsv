@@ -5182,3 +5182,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+New record	Neuer Datensatz	Nouvel enregistrement	Nuevo registro
+Records: {}	Datensätze: {}	Enregistrements : {}	Registros: {}
+No device or object {}	Kein Betriebsmittel oder Objekt {}	Aucun appareil ni objet {}	Ningún aparato ni objeto {}
+The plugin of these records is missing or switched off: they can be read only.	Das Plugin dieser Datensätze fehlt oder ist ausgeschaltet: Sie können nur gelesen werden.	Le plugin de ces enregistrements manque ou est désactivé : ils sont en lecture seule.	El complemento de estos registros falta o está desactivado: solo se pueden leer.

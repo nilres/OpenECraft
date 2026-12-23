@@ -717,7 +717,7 @@ les rapports restent disponibles. Le panneau des propriétés du fil et la comma
 `update_wire` peuvent rétablir les étiquettes automatiques ; les nouveaux fils affichent
 les étiquettes par défaut.
 
-Un exemple complet se trouve dans [`examples/plugins/page_notes`](../../examples/plugins/page_notes).
+Un exemple complet se trouve dans [`examples/plugins/page_notes`](../../examples/plugins/page_notes). [`examples/plugins/measuring_points`](../../examples/plugins/measuring_points) garde ses propres enregistrements, ajoute une opération et refuse une suppression.
 
 ### Coordonnées des dessins CAO
 

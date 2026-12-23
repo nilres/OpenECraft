@@ -82,11 +82,13 @@ Each pull request is buildable and tested, in the editor, the command line and M
 2. **PR 2 (M). Record kinds of plugins.** `Registry::record_kind`, `record_kinds` in `describe`, the definition written
    on first use, commands `list_records`, `set_record`, `delete_record`, `docs/plugins.md` in four languages.
 3. **PR 3 (M). Operation kinds.** `Registry::operation_kind`, `operations` in `describe`, the request `apply`, kind and
-   parameters in the transaction, the journal and the history; front ends offer them as commands.
+   parameters in the transaction, the journal and the history; front ends offer them as commands. Built: a changed project or records in the answer of `apply`, held to the
+   `changes` the kind declares.
 4. **PR 4 (S). Before removal.** The check in the host, `before_removal` for external plugins, the notice in the editor
    and as an error on the command line.
 5. **PR 5 (M). Editor and sample.** A pane with the records of a kind as a table to edit, the hooks still missing, and
-   the sample external plugin that runs the whole done-when.
+   the sample external plugin that runs the whole done-when. Built: the records in the pane Plugin panes, and
+   `examples/plugins/measuring_points`.
 
 PR 2 and PR 4 need PR 1 and nothing of each other. PR 3 needs PR 2, PR 5 all of them.
 

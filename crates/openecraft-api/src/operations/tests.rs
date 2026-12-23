@@ -19,7 +19,7 @@ fn meter(changes: Value, answer: Value) -> (External, Arc<Mutex<Vec<Value>>>) {
         if request["method"] == "describe" {
             return Ok(json!({
                 "record_kinds": [{ "name": "point", "title": "Measuring point", "version": 1, "fields": { "label": { "type": "text" } } }],
-                "operations": [{ "name": "add_point", "title": "Add a point", "help": "Adds a measuring point", "params": [{ "name": "label", "kind": "string", "required": true, "help": "Its label" }], "changes": changes.clone() }]
+                "operations": [{ "name": "add_point", "title": "Add a point", "help": "Adds a measuring point", "params": [{ "name": "label", "kind": "str", "required": true, "help": "Its label" }], "changes": changes.clone() }]
             }));
         }
         seen.lock().unwrap().push(request.clone());

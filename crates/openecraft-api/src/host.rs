@@ -812,6 +812,11 @@ impl Plugins {
     }
 
     /// The machine translations of the project texts, the built-in ones first.
+    /// The record kinds of the enabled plugins by their key `<plugin>.<name>`.
+    pub fn record_kinds(&self) -> std::collections::BTreeMap<String, openecraft_core::model::records::RecordKind> {
+        self.record_kinds.read().map(|kinds| kinds.clone()).unwrap_or_default()
+    }
+
     pub fn removal_checks(&self) -> impl Iterator<Item = &crate::RemovalCheck> {
         self.enabled().flat_map(|r| &r.removal_checks)
     }
