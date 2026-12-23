@@ -239,7 +239,7 @@ async fn main() {
     }
     let (stop, mut stopped) = tokio::sync::watch::channel(false);
     let shutdown = async move {
-        tokio::signal::ctrl_c().await.ok();
+        openecraft_auth::stop_requested().await;
         log::info!("shutting down");
         stop.send(true).ok();
     };

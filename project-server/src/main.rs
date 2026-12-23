@@ -132,7 +132,7 @@ async fn main() {
         log::info!("certificate {} (SHA-256 {})", openecraft_auth::tls::short_code(&c.fingerprint), c.fingerprint);
     }
     let shutdown = async {
-        tokio::signal::ctrl_c().await.ok();
+        openecraft_auth::stop_requested().await;
         log::info!("shutting down");
     };
     let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
