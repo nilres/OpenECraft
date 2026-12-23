@@ -239,7 +239,7 @@ Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `is
 `comment.page`, `comment.author`, `comment.date`, `comment.text`, `comment.done`) zeigen der Bereich Meldungen
 und die Liste des Bereichs Kommentare. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
-löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
+löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
 `list_views` listet sie auf, und `run_view` zeigt eine Gruppe einer Ansicht: die Gruppen
 darunter, jede mit ihrem `path` und der Anzahl ihrer Objekte, und die Objekte direkt darin
@@ -434,6 +434,8 @@ Editor und im MCP-Server.
 
 Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. `API_VERSION` bleibt gleich.
 
+Betriebsmittel und Kabel sind in dem Projekt, das ein Plugin bekommt, durch ihre Kennzeichen benannt: Ein Symbol, eine Leitung, eine Verbindungs- oder Kabeldefinition, ein Gehäuse, ein Aufbauteil, ein Kabelbaumende, ein Kabelzubehör oder eine Nebentabelle hält das Kennzeichen seines Betriebsmittels oder Kabels (ein Anschluss `tag:pin`), und die Tabellen `devices`, `strips`, `plugs` und `plc_cards`, die Verlegungen der Trassen und die Fluidverbindungen sind nach Kennzeichen geschlüsselt. Die ID-Form, in der Projektdateien sie seit dem Format 2026.12.22 speichern (`{"id": 17}`, `~17`), erreicht nie ein Plugin; die versteckten IDs bleiben in `device_ids`. Der Host bindet die Texte des Projekts, mit dem ein Befehl antwortet, an die Betriebsmittel und Kabel dieser Kennzeichen. `API_VERSION` bleibt gleich.
+
 Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_defs[].number` (und `fixed`), der Quelle. Für früher geschriebene Plugins setzt der Host sie im gesendeten Projekt auch an jede Leitung der Verbindung, `wires[].number` (und `number_fixed: true`, wo sie von Hand gesetzt ist): ein Spiegel, der nicht mit dem Projekt gespeichert wird. Eine Leitungsnummer, die ein Befehl so zurückgibt, wie er sie bekam, ändert nichts; eine geänderte wird die Nummer ihrer Verbindung, gleich an welcher ihrer Leitungen sie steht (von mehreren geänderten Leitungen einer Verbindung die letzte); eine leere nimmt keine Nummer weg. `API_VERSION` bleibt gleich.
 
 Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2. Die Etage einer Klemme eines Mehrstockklemmenblocks ist `pages[].symbols[].level` (2 bis 9; fehlt: 1), und `block` die versteckte ID der Klemme, auf deren Block sie steht (fehlt: keiner); `strips[].levels` gibt es ebenfalls nicht mehr und wird auf dieselbe Weise in Etagen und Blöcke umgewandelt.
@@ -498,11 +500,11 @@ Revision zu beginnen, freizugeben oder zu entfernen (auch mit `start_revision`) 
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):
 seine Anfragen erhalten `project` dann in der Engineering-Form, jede Seite ohne diese fünf Felder, auch die Seiten von
-`revisions` und ihres `project` und die von `model_options` geparkten, sodass ein Projektordner, der die Zeichnung einer
+`revisions` und ihres `project` und die abgeschalteten von `model_options`, sodass ein Projektordner, der die Zeichnung einer
 Seite erst liest, wenn sie gebraucht wird, für ihn keine liest. `"graphics": false` in `plugin.json` ist die Vorgabe
 jedes Eintrags des Plugins, auch seiner Bereiche, Berichtsschritte und Berichtsquelle, die kein eigenes `graphics`
 haben; ohne beides erhält ein Eintrag wie bisher das ganze Projekt. Eine Seite des Projekts, mit
-dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (geparkt oder nicht); eine unter
+dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (abgeschaltet oder nicht); eine unter
 einer neuen `id` geantwortete Seite ist eine neue Seite und behält keine, während die Seite der alten `id` mit ihrer
 Zeichnung gelöscht wird. Eine geantwortete Revision steht für die mit ihrem `name` gesendete (in ihrer
 Reihenfolge, wo Namen sich wiederholen), sonst, wenn umbenannt, für die nächste gesendete, die kein Name genommen hat;
@@ -515,6 +517,11 @@ hinzufügt; ein Befehl, der auf vorhandene Seiten zeichnet, sagt `"graphics": tr
 behält eine Seite die gesendete Zeichnung, wo ihre Zeichnung diese ist, verglichen über den Hash ihrer Grafikdatei,
 und eine für eine Seite geantwortete Zeichnung ersetzt die gesendete. Ein Befehl, der ein Feld einer Seite eines
 Projektordners ändert, schreibt eine Seitendatei. `API_VERSION` bleibt gleich.
+
+Die Listen einer Seite (`symbols`, `wires`, …) und `pages` enthalten, was gilt. Die Elemente einer abgeschalteten Option
+von `model_options` stehen in `switched_off` ihrer Seite, jedes mit seinem `index` in der vollen Liste und dem `item`, und
+abgeschaltete Seiten in `switched_off_pages` von `model_options`. Ein Plugin, das nicht mit Optionen arbeitet, gibt
+beides so zurück, wie es sie bekommen hat.
 
 Jeder eingebaute Befehl mit der Wirkung `change` hat den Parameter `start_revision` (`openecraft_api::START_REVISION`, in der
 Beschreibung des Befehls): Würde die Änderung freigegebene Seiten bearbeiten, startet der Host die nächste Revision genau
@@ -615,6 +622,16 @@ Ausrichtung des Symbols), die die automatische Platzierung für die Bezeichnung 
 Anschlusspunkts zuerst versucht; ist sie belegt, folgen die anderen Seiten.
 `set_pin_designation_side` nimmt `symbol`, `pin` und `side` an (eine davon oder `auto`);
 der Symboleditor stellt dieselben Seiten bereit.
+Benutzersymbole können `inputs` deklarieren, eine Liste von Parametern mit `name`, `kind` (`bool`,
+`number` oder `text`), `default` und `values` (die Werte, die sie nehmen; leer: alle). Ein Anschluss
+mit `when` und eine Grafik in der Form `{"When": {"when": "outlets >= 2", "draw": {…}}}` sind nur da,
+solange diese Bedingung der Formatsprache für die Werte des platzierten Symbols gilt, die Teil seines
+Schlüssels sind: `user:socket?outlets=3&usb=true`. Eine Bedingung, die sich nicht entscheiden lässt,
+zeigt ihr Element. `set_symbol_inputs` (`id`, `values`: `{"outlets": 3, "usb": null}`) setzt Werte
+eines platzierten Symbols, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) die Eingaben
+und Bedingungen eines Benutzersymbols; beide lehnen es ab, einen Anschluss mit einer Leitung
+wegzunehmen. Die Prüfung `symbol_inputs` meldet fehlende und falsche Werte und Bedingungen, die nicht
+funktionieren.
 Die Seiteneigenschaft `page.explicit_wire_junctions` macht Kreuzungen von Endpunkt zu
 Leiterinnerem nichtleitend, sofern kein Verbindungsknoten sie verbindet, und Anschlüsse
 von Betriebsmitteln verbinden nur mit gezeichneten Leiterendpunkten. Interne
@@ -826,7 +843,13 @@ Das Merkmal `explicit_panel_mounts` unterstützt `EnclosureKind::Assembly`, eine
 
 Verwenden Sie `add_enclosure` / `set_enclosure` mit `assembly:true`, `place_mounting_plate` und `set_panel_item` mit `mounted_on`, Abmessungen, `rail_offset`, `clip_on`, `rail_vertical` und `rail_mount_override`. Verschiebungen und Tiefenänderungen des Trägers nehmen Nachkommen einmal mit, einschließlich verschachtelter Träger. Explizit gelöste Elemente behalten ihre Position. Elementlisten geben die Montagefelder aus. Portable Kopien und Musterkopien ordnen interne Montageverweise neu zu; das Löschen eines Trägers löst überlebende Kinder. Sowohl waagerechte als auch senkrechte Schienen unterstützen Fangen und Anordnen. Ursprüngliche Projektdaten ohne diese optionalen Felder behalten das Verhalten alter Art.
 
-Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
+`list_mounting_points` listet die Montagepunkte der Schienen (`line`, `start`, `center`, `end`) und die Anfasspunkte der Betriebsmittel (`start`, `center`, `end`, an der Rastung) mit ihrer Lage auf der Fläche. `mount_panel_item` legt einen Anfasspunkt (`handle`) auf einen Montagepunkt (`receiver`) einer Schiene (`rail`, standardmäßig die nächste) oder auf ihre Linie (`line`) im Abstand `offset` in mm. Das Element behält das Paar (`handle`, `receiver`), wenn seine Schiene verschoben wird, und verliert es, wenn es selbst vom Punkt weg verschoben wird; `holds` sagt, ob die beiden Punkte noch aufeinander liegen.
+
+`add_constraint` legt fest, wie Punkte zweier Elemente eines Gehäuses zueinander liegen: `coincide`, `align`, `distance`, `offset`, `angle` oder `fix` für ein Element, das bleibt, wo es ist. Ein `point` ist `origin` (die linke obere Ecke auf der Montagefläche) oder `start`, `center` oder `end` einer Schiene oder einer Schienenrastung; eine `axis` ist eine Richtung im Gehäuse. Ohne `value` gilt der jetzige Wert. `list_constraints` gibt den gemessenen Wert und den Zustand `state` (`satisfied`, `broken`). Kein Element folgt einer Bedingung: Die Prüfung `layout_constraints` warnt vor einer nicht erfüllten, außer `driving` ist false, und vor einer, deren Element gelöscht wurde. `edit_constraint` und `delete_constraint` ändern und entfernen sie.
+
+Ein Element eines Betriebsmittels im Schaltschrankaufbau steht in `list_placements` zweimal (Roadmap 2.26), als `panel_2d` und als `layout_3d`, beide mit derselben `id`: Es ist ein Element, und eine Änderung daran zeigt sich in beiden. Die Zeile `layout_3d` hat zusätzlich seine Lage `pose` im Gehäuse, seine Größe `size` entlang der eigenen Achsen, `support` mit der `id` der Schiene, der Platte oder des Betriebsmittels, worauf es montiert ist, und der Lage dazu, und `room` mit dem Namen `name` des Raums, in dem das Gehäuse steht, und der Lage darin; `support` und `room` sind sonst `null`. Eine Lage ist ein Ort `at` in mm und eine Drehung `rotation` als Quaternion `[x, y, z, w]`, in den Koordinaten der 3D-Ansicht: x nach rechts, y vom Boden des Gehäuses nach oben, z nach vorne. Die eigenen Achsen beginnen an der linken unteren hinteren Ecke; bei einer Schiene läuft x an ihr entlang. Ein Client, der Elemente zählt, zählt jede `id` einmal.
+
+Das Merkmal `individual_panel_terminals` fügt `PanelItem.terminal` hinzu: Eine nicht leere Bezeichnung bindet eine Grundfläche und ihren eigenen Artikel an eine Klemme einer Leiste. Leer behält das Layout der ganzen Leiste. Physische Punkte, 3D-Netze, virtuelle Verdrahtung und 3D-Kabelendpunkte lösen jede Klemme getrennt auf; mehrdeutige wiederholte Platzierungen wählen kein beliebiges Element. Funktionsspezifisch gewählte Artikel bestimmen auch das Layout der Klemmenleiste. `place_panel_device` erstellt ein explizit bemaßtes Betriebsmittel oder eine Klemme; `set_panel_item` kann seine Klemmenbezeichnung bearbeiten. `place_panel_device` weist ein ganzes Betriebsmittel oder eine Klemme ab, die bereits platziert sind; Grundflächen mit `single_part` oder ohne Kennzeichen dürfen sich wiederholen. `get_panel_points` gibt erzeugte oder exakte physische Punkte über die gemeinsame API aus.
 
 Das Merkmal `explicit_panel_geometry` behält `PanelItem.single_part`: Die Grundfläche stellt nur ihren eigenen Katalogartikel dar, auch ohne Klemmenbezeichnung. Fehlende Katalogabmessungen können mit der Grundfläche der Instanz nicht exakte Anschlusspunkte erzeugen, ohne den Katalog umzuschreiben. Mehrere physische Ansichten werden nur dann über den gewählten Artikel aufgelöst, wenn er eindeutig ist. `Enclosure.no_implicit_plate` unterdrückt die Standardplatte, während `mounting_origin: [x,y,z]` einen expliziten Bezugspunkt der Montagefläche in Gehäusekoordinaten angibt. Offene Baugruppen haben standardmäßig den Bezugspunkt null und die volle Ausdehnung der Fläche; ihre Verlegeräume haben keine Schaltschrankwände. Die Befehle zum Hinzufügen/Setzen von Gehäusen stellen `implicit_plate`, `mounting_origin` (Objekt mit x/y/z; leer setzt zurück), `mounting_size` (Objekt mit width/height für eine Platte, die nicht zentriert ist; leer setzt zurück) und `door_hinge` (`left` oder `right`, die Kante, an der die Tür von vorn gesehen angeschlagen ist) bereit, und die Befehle zum Platzieren/Bearbeiten von Betriebsmitteln stellen `single_part` bereit. Explizite Platten tragen ihren eigenen Artikel zur Materialliste bei.
 
@@ -1126,7 +1149,12 @@ umbenannt und behält seine ID. Der Beitritt zu einem vorhandenen Betriebsmittel
 Rückgängig-Schritt, und die Prüfungen melden, was nicht passt (zwei Hauptfunktionen,
 Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` benennen
 das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
-Kabelende folgt ihm.
+Kabelende folgt ihm. `rename_device` mit `merge` führt es mit dem Betriebsmittel zusammen, das
+das neue Kennzeichen schon hat: dieses behält ID, Hauptartikel, Beschreibung und Werte, das andere
+füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Zwei Klemmleisten, Stecker,
+SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso wenig zwei
+Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
+Kennzeichen abgelehnt.
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine
@@ -1303,9 +1331,13 @@ Maschinelle Übersetzung (Roadmap 4.13): Der Befehl `fill_translations` von `lan
 
 Übersetzer (Roadmap 4.13): `reg.translator(name, title, help, |lines, source, target| …)` fügt eine maschinelle Übersetzung der Projekttexte hinzu, die je Zeile eine Übersetzung antwortet (`None`: keine); ein externes Plugin listet sie unter `translators` von `describe` und beantwortet die Anfrage `translate`. Der Befehl `machine_translate` von `languages` (`language`, optional `translator`: leer der erste) sendet ihr die Zeilen ohne Übersetzung in diese Sprache und füllt ihre Antworten wie `fill_translations` ein, als ein Rückgängig-Schritt (`filled`, `skipped`, `translator`). Der Bereich Sprachen des Editors hat für jede Zielsprache eine Schaltfläche *Maschinelle Übersetzung*, wenn ein Plugin einen Übersetzer anbietet, und führt ihn neben dem Fenster aus. Ein Übersetzer bekommt nur die Zeilen und die Sprachcodes und läuft nur auf einen solchen Befehl oder Klick; ein Dienst, den er aufruft, hält seine Adresse und seinen Schlüssel in den Einstellungen seines Plugins, nie im Projekt. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
+Platzhalter im Wörterbuch (Roadmap F22.1): `%0` bis `%99` in einer Quellzeile stehen für je eine ganze Folge der Ziffern 0 bis 9, und die Übersetzung setzt sie dort ein, wo sie sie nennt: `Motor %0` übersetzt „Motor 1“, und „1.3kw“ ist `%0.%1kw`. Dieselbe Nummer zweimal steht für dieselben Ziffern; `%05`, `%100` und ein Prozentzeichen ohne Ziffern sind Text. Der Eintrag der Zeile selbst gewinnt, dann der mit den wenigsten Platzhaltern, dann der mit den wenigsten verschiedenen. `set_translation`, `fill_translations`, `import_dictionary`, `import_system_dictionary` und `sync_library` lehnen eine neue Übersetzung ab, die einen Platzhalter nennt, den ihre Zeile nicht hat; `machine_translate` zählt sie als `skipped`. `missing_words` lässt die Zeilen weg, die ein solcher Eintrag übersetzt, `collect_texts` die, die in jede Zielsprache übersetzt sind, `take_system_translations` kopiert den Eintrag selbst, und `suggest_translations` bietet ihn für einen getippten Text an, auf den er passt. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 Vorschläge beim Tippen (Roadmap 4.13): Der Befehl `suggest_translations` von `languages` (`text`, optional `limit`, ohne Angabe 10) listet die Zeilen des Projekt- und des Systemwörterbuchs, die den Text enthalten, ohne Beachtung der Groß- und Kleinschreibung, und eine Übersetzung in eine Zielsprache haben: die, die mit ihm beginnen, zuerst. Jede hat `text`, `translations` (Sprachcode zu Übersetzung, die des Projekts vor der des Systems) und `system` (wahr für eine Zeile, die nur das Systemwörterbuch hat). Der Funktionstext, die Seitenbeschreibung und die freien Texte des Editors bieten sie beim Tippen in einem Popup unter dem Feld an; die Wahl eines Vorschlags setzt den Text und kopiert die Übersetzungen, die das Projektwörterbuch nicht hat, hinein, als ein Rückgängig-Schritt. Nur die Wörterbücher werden gelesen: Beim Tippen verlässt nichts den Computer. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 Platzierte Eigenschaftstexte: Der Befehl `remove_placed_property` (`id`, `key`) des eingebauten Plugins `properties` entfernt den Text des Schlüssels, jede Kopie davon, und antwortet mit `removed` und `placed`; ein Schlüssel, der am Symbol nicht platziert ist, und ein Schlüssel, an den ein anderer Text des Symbols angedockt ist, werden abgelehnt. `get_page` listet die `placed_properties` jedes Symbols: `key`, `dx`, `dy`, `size`, `hidden` und `dock_to`. `place_property` und `remove_placed_property` ignorieren Leerzeichen um `key`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Lokale Änderungen an Platzierungsschemas: Ein Text, der an einem Symbol mit Schema geändert wird (`place_property` oder im Textmodus des Editors verschoben oder formatiert), wird als benutzerdefiniert markiert, und erneutes Platzieren des Schemas (`apply_property_scheme` ohne `ids`, `edit_property_schemes`) behält ihn. `apply_property_scheme` mit `ids` ersetzt jeden Text. Der Befehl `reset_placed_property` (`id`, `key`) übernimmt den Text des Schlüssels wieder aus dem Schema; ein Schlüssel, den das Schema nicht platziert, wird wie mit `remove_placed_property` entfernt. Er antwortet mit `scheme`, `placed` und `user_defined`. `get_page` gibt jedem Symbol mit Schema `scheme` und `user_defined` und jedem Eintrag von `placed_properties` `user_defined`. Ein Projekt mit einem solchen Text wird im Format 2026.12.21 geschrieben. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 Weitere Platzierungen: ein Symbol, das eine anderswo gezeichnete Funktion zeigt (Roadmap 2.19), hat in `get_page` `placement_of`, die Element-ID des Symbols dieser Funktion; `label` und `function_text` sind die der Funktion. `update_symbol` mit `label` oder `function_text` und die Befehle für Eigenschaften ändern die Funktion und werden abgelehnt, wo sie auf einer freigegebenen Seite gezeichnet ist.
 
@@ -1317,7 +1349,7 @@ Gegenstecker (Roadmap 2.21): eine Zeile von `project.plugs` kann `mate` haben, d
 
 ### Geordnete Normen
 
-Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template` und `plot_style_table`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, eines ohne im Format 8. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
+Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template` und `plot_style_table`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthielten, wurde im Dateiformat 9 geschrieben, eines ohne im Format 8; seit dem Format 2026.12.22 wird jedes Projekt im neuesten Format geschrieben. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
 
 Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_library_follow` (`mode`: `offer` oder `apply`; `followed` von `list_standards`) legt fest, wie das Projekt dieser Stammbibliothek folgt: Mit `apply` übernimmt der Editor die in der Stammbibliothek neueren Elemente ohne Rückfrage als ein Rückgängig-Schritt, wenn das Projekt geöffnet wird und bei *Bibliothek abgleichen…*, und bietet nur den Rest an (nie ein neues Element, ein auf beiden Seiten geändertes, eine neuere Kopie des Projekts oder ein angeheftetes Element); ohne Stammbibliothek abgelehnt, und das Zurücknehmen der Stammbibliothek nimmt den Modus mit. `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
@@ -1330,7 +1362,7 @@ Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnumm
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
@@ -1376,6 +1408,34 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Gespeicherte Skripte
+
+Ein Projekt speichert Skripte: Folgen von Befehlen, die als eine Änderung mit einem Rückgängig-Schritt laufen. `define_script` (`definition`) speichert eines, nachdem es geprüft wurde, `list_scripts` listet sie auf und `delete_script` (`name`) entfernt eines. Jedes Skript ist ein eigener Befehl, `script_<name>`, mit den Parametern, die es angibt: Die Kommandozeile, der MCP-Server und `batch` bieten es wie jeden anderen Befehl an, und `batch` mit `dry_run` zeigt, was es ändern würde. Der Editor behält die Skripte eines Projekts, bietet sie aber noch nicht an.
+
+```json
+{
+  "name": "describe_pages",
+  "help": "Describes the pages of a list",
+  "params": [{ "name": "prefix", "kind": "str", "help": "Text before the page name" }],
+  "steps": [
+    { "command": "list_pages", "result": "pages" },
+    {
+      "command": "set_page",
+      "for_each": "pages",
+      "as": "page",
+      "if": "page.symbols > 0",
+      "args": { "page": { "=": "page.name" }, "description": { "=": "prefix & \" \" & page.name" } }
+    }
+  ]
+}
+```
+
+- Ein Argument ist ein fester Wert oder ein Ausdruck der Formatsprache, geschrieben als `{"=": "…"}`. Ausdrücke lesen die Parameter, das Element eines `for_each` (`item` oder den Namen in `as`) und die mit `result` behaltenen Antworten; Listen zählen ab 1, und ein Objekt einer Liste wird mit seiner Position genannt (`pages[1].name`), nicht mit einem Filter. Ein Feld, das eine Antwort nicht hat, ist leer.
+- Ein Parameter mit einem `default` kann beim Aufruf wegfallen.
+- `for_each` nennt eine Liste eines Parameters oder einer früheren Antwort, `if` lässt einen Lauf aus, dessen Ausdruck nicht wahr ist. Ein Lauf eines Skripts ruft höchstens 10.000 Befehle auf, geht höchstens 100.000 Elemente seiner Listen durch und behält höchstens 32 MB an Antworten.
+- Ein Schritt, der fehlschlägt, nimmt das ganze Skript zurück. Jeder Befehl wird geprüft, als würde er allein aufgerufen: die Rechte des Benutzers sowie der Ordner und die Werkzeuge, auf die ein MCP-Server beschränkt ist.
+- Ein Skript ruft nur Befehle von Plugins auf: kein anderes Skript, kein Werkzeug der Sitzung wie `save_project`, nicht `machine_translate` und kein `simulate` mit einer SPS außerhalb der Simulation.
 
 ### Seitentypen
 

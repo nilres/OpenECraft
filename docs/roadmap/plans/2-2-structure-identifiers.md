@@ -195,7 +195,9 @@ every store; paste and macro into another project; a snapshot keeps its texts. D
 pages and boxes and the bench holds.
 
 **PR 4 (S). Other holders, the operations.** Report blocks, pre-planning segments, `RenameSegment` and `MergeSegment`
-(with A), used by `structure::rename`. The device part stays, so the command `rename_structure` is not `TYPED` yet. Next
+(with A), used by `structure::rename`. The device part stayed, so the command `rename_structure` was not `TYPED` then; it is listed in
+`builtin::TYPED` since and renames the devices of a level by ID (`RenameDevice { id }`, tested by
+`the_devices_that_follow_a_structure_change_are_renamed_by_id`). Next
 `FORMAT` unless it merges in one train with PR 3. Tests: op and inverse; the structure part of a rename is one op. Done
 when: both tests pass for all structure holders.
 
@@ -227,12 +229,22 @@ named exception: free-text property values (`device.material_owner`, `device.dri
 device tag or a location). A `tag:pin` is bound by the device of its tag; the pin stays text, because a connection
 point ID (2.43) belongs to a symbol, not to a device, and the netlist names ends by designation (with 2.19). Route keys
 `a|b` and `hose:a|b` are bound by the devices of both ends, a cable route key by its cable; maps keyed by them
-(`layout.laying`, `fluid.links`) are built again when a key changes. All of them are still written as text: PR 5.
+(`layout.laying`, `fluid.links`) are built again when a key changes. All of them were written as text until PR 5.
 
 **PR 5 (M). Switch the store form.** Next `FORMAT`; record keys change from tag to ID, so also the next `storage::LAYOUT`
-(the ID-keyed groups of [plan 3.25](3-25-readable-files.md) PR 5 build on it) (no step in a SQLite conversion: [D-R10](../decisions.md#d-r10)). `TypedOp::Device` is keyed by ID and `rename_structure` becomes
-`TYPED` (with A). Tests: both done-when tests, upgrades from every format, a kill during an upgrade. Docs:
+(the ID-keyed groups of [plan 3.25](3-25-readable-files.md) PR 5 build on it) (no step in a SQLite conversion: [D-R10](../decisions.md#d-r10)). `TypedOp::Device` is keyed by ID in the journal and the device
+renames of `rename_structure`, `TYPED` already, are ops by ID (with A). Tests: both done-when tests, upgrades from every format, a kill during an upgrade. Docs:
 `docs/architecture.md`, `docs/plugins.md` in four languages, changelog fragment. Done when: 2.2 is done.
+
+**State 2026-12-23: done in five parts** (#1366). 5a (#1372) read the ID forms (`{"id": 17}`, `{"id": 17, "pin": "A1"}`, keys
+`~17`, `~17:A1|~23:B2`; a structure identifier may not start with `~`) and journal lines of version 2, 5b (#1413) wrote
+the device ops of the journal by ID, 5c (#1430) wrote every device and cable reference of a holder by ID in format
+2026.12.22, 5d (#1537) keyed the tables by device, the layings and the fluid links by ID (split layout 9, folder layout
+26) with a backup and a resumable upgrade of older folders, and 5e brought the documents and the ratchets up to date. The
+done-when test `no_device_or_cable_tag_is_stored_as_text_in_any_example` walks the store form of every example; its
+named exceptions are the rows of `names`, the own tags of cables and harnesses, the free texts of pages and
+property rows and the revisions (snapshots keep the texts of their time). The exchange form (clips, macros,
+templates, snapshots, plugins) keeps the texts, so `API_VERSION` stayed the same.
 
 ## Order and what waits
 
@@ -264,7 +276,7 @@ The recommended option is first; the work goes on with it until answered.
 1. "No tag stored as text": the persisted forms, with readable text derived in memory (keeps about 1,000 read sites), or
    also no text field in memory (much more work, and 2.19 changes the same readers again)?
 2. Older versions: no text copy, so they open the file read-only without structure, or a copy for them, which breaks the
-   done-when? Related: the open `BASE_FORMAT` question.
+   done-when? Related: the open `BASE_FORMAT` question. **Answered (2026-12-23):** no copy.
 3. Page codes such as `&EFS`: text until 4.6, as they are no part of a device tag, or segments now?
 4. 2.2b: a step of its own right after 2.3, or part of 2.19, with tags as text until then?
 5. Roadmap: 2.2 stays for 2.2a (M) and 2.2b gets an item of its own (L), or one row with size L? This plan changes no row.

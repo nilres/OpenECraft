@@ -57,7 +57,7 @@ fn the_missing_words_name_what_the_system_dictionary_has_and_take_system_copies_
         assert_eq!(de.iter().map(|m| (m.text.as_str(), m.system.as_deref())).collect::<Vec<_>>(), [("Keep dry", None), ("Pump 1", Some("Pumpe 1"))], "a line stays missing until the project has it");
         assert_eq!(take_system(&mut prj), 2, "Pump 1 into German, Keep dry into French");
         assert_eq!(missing(&prj, "de"), ["Keep dry"]);
-        assert_eq!(prj.languages.lookup("Keep dry", "fr"), Some("Garder au sec"));
+        assert_eq!(prj.languages.lookup("Keep dry", "fr").as_deref(), Some("Garder au sec"));
     });
     assert!(missing_words(&prj, "de")[0].system.is_none(), "without the dictionary installed there is none");
     assert_eq!(dictionary_from_csv(&dictionary_to_csv(&system, "en")).unwrap(), system);
@@ -74,8 +74,8 @@ fn the_system_dictionary_keeps_the_language_of_its_lines_and_serves_only_that_so
     let unnamed = dictionary_from_csv("source;fr\nGift;Cadeau\n").unwrap();
     assert_eq!(suggestion(&unnamed, "Gift", "en", "fr").as_deref(), Some("Cadeau"), "a file without the language of its lines serves every one");
     let mut dict = Dictionary::new();
-    assert_eq!(merge(&mut dict, system), 2, "lines, not columns");
-    assert_eq!(merge(&mut dict, dictionary_from_csv("en;de\nPump;\n").unwrap()), 0);
+    assert_eq!(merge(&mut dict, system), Ok(2), "lines, not columns");
+    assert_eq!(merge(&mut dict, dictionary_from_csv("en;de\nPump;\n").unwrap()), Ok(0));
     assert!(!dict.contains_key("Pump"), "a line without a translation is left out");
 }
 
@@ -85,7 +85,7 @@ fn a_fill_takes_only_missing_lines_marks_them_machine_made_and_a_person_clears_t
     set(&mut prj, "Motor", "de", "Motor");
     let made = BTreeMap::from([("Motor".to_string(), "Maschine".to_string()), ("Pump 1".to_string(), "Pumpe 1".to_string()), ("Keep dry".to_string(), " ".to_string())]);
     assert_eq!(fill(&mut prj, "de", &made), (1, 2), "a translation of a person and an empty one are skipped");
-    assert_eq!(prj.languages.lookup("Motor", "de"), Some("Motor"));
+    assert_eq!(prj.languages.lookup("Motor", "de").as_deref(), Some("Motor"));
     assert!(prj.languages.is_machine("Pump 1", "de") && !prj.languages.is_machine("Motor", "de"));
     let json = serde_json::to_value(&prj.languages).unwrap();
     assert_eq!(json["machine"], serde_json::json!({ "Pump 1": ["de"] }));
@@ -115,7 +115,7 @@ fn suggestions_match_the_typed_text_in_both_dictionaries_beginnings_first() {
         assert!(suggestions(&prj, "  ", 10).is_empty());
         let mut taken = prj.languages.clone();
         assert_eq!(take(&mut taken, &all[0]), 1, "only the French one is new");
-        assert_eq!(taken.lookup("Motor", "fr"), Some("Moteur"));
+        assert_eq!(taken.lookup("Motor", "fr").as_deref(), Some("Moteur"));
         assert_eq!(take(&mut taken, &all[0]), 0);
     });
 }
@@ -135,4 +135,100 @@ fn a_longer_typed_text_is_matched_among_the_lines_the_shorter_one_found() {
         assert_eq!(fewer, ["Motor cover"]);
         assert!(suggestions_within(&prj, "pump", 10, Some(lines.as_slice())).0.is_empty(), "only the lines given are read");
     });
+}
+
+/// A project with the function texts `lines`, German and French as its targets.
+fn texts(lines: &str) -> Project {
+    let mut prj = Project { pages: vec![Page::new(7, "1", "", PageKind::Schematic)], ..Project::default() };
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj.pages[0].symbols.push(SymbolInst { id: 3, function_text: lines.into(), ..Default::default() });
+    prj
+}
+
+#[test]
+fn one_entry_with_a_placeholder_translates_every_numbered_text_and_none_of_them_is_missing() {
+    let mut prj = texts("Motor 1\nMotor 40\nMotor A");
+    set(&mut prj, "Motor %0", "de", "Antrieb %0");
+    assert_eq!(translated(&prj, "de").pages[0].symbols[0].function_text, "Antrieb 1\nAntrieb 40\nMotor A");
+    assert_eq!(missing(&prj, "de"), ["Motor A"]);
+    assert_eq!(missing_words(&prj, "de").len(), 1);
+    assert_eq!(missing(&prj, "fr").len(), 3);
+    assert_eq!(collect(&mut prj), 3, "French is open");
+    prj.languages.dictionary.retain(|line, _| line == "Motor %0");
+    set(&mut prj, "Motor %0", "fr", "Moteur %0");
+    assert_eq!(collect(&mut prj), 1, "only Motor A needs an entry");
+    set(&mut prj, "Pump %0", "de", "Pumpe %0");
+    assert_eq!(remove_unused(&mut prj), 1);
+    assert_eq!(prj.languages.dictionary.keys().collect::<Vec<_>>(), ["Motor %0", "Motor A"]);
+    let mut other = texts("Motor 1");
+    from_csv(&mut other, &to_csv(&prj)).unwrap();
+    assert_eq!(other.languages.dictionary["Motor %0"], prj.languages.dictionary["Motor %0"]);
+}
+
+#[test]
+fn a_csv_with_a_placeholder_its_line_lacks_is_refused_whole_but_one_of_today_is_read() {
+    let mut prj = texts("Motor 1");
+    let before = prj.languages.clone();
+    let e = from_csv(&mut prj, "en;es\nPump;Bomba\nMotor %0;Motor %1\n").unwrap_err();
+    assert!(e.contains("%1") && e.contains("Motor %0"), "{e}");
+    assert_eq!(prj.languages, before);
+    prj.languages.dictionary.insert("Load".into(), BTreeMap::from([("de".to_string(), "Last 100 %5".to_string())]));
+    let csv = to_csv(&prj);
+    assert_eq!(from_csv(&mut prj, &csv), Ok(1), "what the project has already is not refused");
+    let mut system = dictionary_from_csv("en;de\nLoad;Last %5\nMotor %0;Motor %1\n").unwrap();
+    assert_eq!(system.len(), 2, "the file of the system dictionary is read as it is");
+    assert_eq!(suggestion(&system, "Load", "en", "de"), None);
+    assert_eq!(suggestion(&system, "Motor 1", "en", "de"), None);
+    let old = system.clone();
+    assert!(merge(&mut system, dictionary_from_csv("en;de\nPump;Pumpe\nFan;L\u{fc}fter %0\n").unwrap()).is_err());
+    assert_eq!(system, old);
+}
+
+#[test]
+fn a_machine_fill_skips_a_placeholder_the_line_lacks_and_marks_the_entry_with_one() {
+    let mut prj = texts("Motor 1\nPump 1");
+    let made = BTreeMap::from([("Motor %0".to_string(), "Antrieb %0".to_string()), ("Pump 1".to_string(), "Pumpe %0".to_string())]);
+    assert_eq!(fill(&mut prj, "de", &made), (1, 1));
+    assert!(prj.languages.is_machine("Motor %0", "de"));
+    assert_eq!(fill(&mut prj, "de", &BTreeMap::from([("Motor 1".to_string(), "x".to_string())])), (0, 1), "it has a translation");
+    remove_unused(&mut prj);
+    assert!(prj.languages.is_machine("Motor %0", "de"), "the mark stays with the entry in use");
+    set(&mut prj, "Motor %0", "de", "Antrieb %0");
+    assert!(prj.languages.machine.is_empty());
+}
+
+#[test]
+fn the_system_dictionary_gives_its_entry_with_placeholders_once() {
+    let mut prj = texts("Motor 1\nMotor 2\n1.3kw");
+    prj.languages.targets = vec!["de".into()];
+    let system = dictionary_from_csv("en;de-de\nMotor %0;Antrieb %0\n%0.%1kw;%0,%1 kW\n").unwrap();
+    with_system_dictionary(system, || {
+        let words: Vec<_> = missing_words(&prj, "de").into_iter().map(|m| m.system.unwrap()).collect();
+        assert_eq!(words, ["1,3 kW", "Antrieb 1", "Antrieb 2"]);
+        assert!(suggestions(&prj, "mot", 10).is_empty(), "an entry with placeholders is no text for a project");
+        let typed = suggestions(&prj, "Motor 3", 10);
+        assert_eq!(typed, [Suggestion { text: "Motor 3".into(), translations: BTreeMap::from([("de".to_string(), "Antrieb 3".to_string())]), system: true }]);
+        let mut taken = prj.languages.clone();
+        assert_eq!(take(&mut taken, &typed[0]), 1);
+        assert_eq!(taken.dictionary.keys().collect::<Vec<_>>(), ["Motor %0"]);
+        assert_eq!(take_system(&mut prj), 2);
+    });
+    assert_eq!(prj.languages.dictionary.keys().collect::<Vec<_>>(), ["%0.%1kw", "Motor %0"]);
+    assert!(missing(&prj, "de").is_empty());
+}
+
+#[test]
+fn an_entry_with_a_placeholder_is_told_from_a_literal_one() {
+    let with = |line: &str| {
+        let mut prj = texts("Motor 1");
+        set(&mut prj, line, "de", "Antrieb");
+        prj.languages.holds_newest()
+    };
+    for line in ["Motor 1", "Load 50 %", "Load %05", "Load %100"] {
+        assert!(!with(line), "{line}");
+    }
+    // Also an entry of an older version that has "%0" as plain text.
+    for line in ["Motor %0", "Load 100%0"] {
+        assert!(with(line), "{line}");
+    }
 }

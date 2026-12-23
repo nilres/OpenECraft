@@ -1,4 +1,5 @@
 use super::*;
+use crate::interchange::{Action, Kind, Matched, Proposal};
 use crate::sample::demo_project;
 
 /// A DXF file from `code value` pairs (one per line, separated by a blank).
@@ -457,4 +458,139 @@ fn a_text_keeps_the_height_of_its_capitals_through_export_and_import() {
         before[h + 4..].lines().next().unwrap().trim().parse::<f32>().unwrap()
     };
     assert!((height(&prj) - 2.5).abs() < 1e-3, "{}", height(&prj));
+}
+
+/// Two references of a block with the tags -M1 (with data) and -M2.
+fn tagged() -> String {
+    dxf("", BLOCKS, INSERTS)
+}
+
+fn as_symbols() -> DxfOptions {
+    DxfOptions { fit: false, symbols: Some(AttMap::default()) }
+}
+
+fn rows(p: &Proposal, kind: Kind) -> Vec<(&str, Action)> {
+    p.rows.iter().filter(|r| r.kind == kind).map(|r| (r.key.as_str(), r.action)).collect()
+}
+
+fn device<'a>(p: &'a Proposal, tag: &str) -> &'a crate::interchange::Row {
+    p.rows.iter().find(|r| r.kind == Kind::Device && r.key == tag).unwrap()
+}
+
+/// The changes of a device as field, old and new value.
+fn changes<'a>(p: &'a Proposal, tag: &str) -> Vec<(&'a str, &'a str, &'a str)> {
+    device(p, tag).changes.iter().map(|c| (c.field.as_str(), c.old.as_str(), c.new.as_str())).collect()
+}
+
+#[test]
+fn a_drawing_is_proposed_without_changing_the_project() {
+    let prj = Project::default();
+    let p = propose(&prj, &tagged(), "Old drawing", 0, as_symbols()).unwrap();
+    assert!(p.whole && prj == Project::default());
+    let mut done = prj.clone();
+    let r = import_page(&mut done, &tagged(), "Old drawing", 0, as_symbols()).unwrap();
+    assert_eq!(rows(&p, Kind::Document), [(done.pages[r.page].name.as_str(), Action::Add)]);
+    assert_eq!(rows(&p, Kind::Symbol), [("MOTOR", Action::Add)]);
+    assert_eq!(rows(&p, Kind::Device), [("-M1", Action::Add), ("-M2", Action::Add)]);
+    assert_eq!(changes(&p, "-M1"), [("device.technical", "", "5.5 kW")]);
+    assert_eq!((device(&p, "-M1").object, device(&p, "-M1").matched), (None, None));
+}
+
+#[test]
+fn a_second_import_finds_the_devices_by_their_tag() {
+    let mut prj = Project::default();
+    import_page(&mut prj, &tagged(), "Old drawing", 0, as_symbols()).unwrap();
+    // Without IDs, as in a project of an older version; -M2 is a symbol without data of its own.
+    prj.devices.remove("-M2");
+    assert_eq!(prj.device_id("-M1"), None);
+    let p = propose(&prj, &tagged(), "Old drawing", 1, as_symbols()).unwrap();
+    assert_eq!(rows(&p, Kind::Symbol), [("MOTOR", Action::Unchanged)]);
+    assert_eq!(rows(&p, Kind::Device), [("-M1", Action::Unchanged), ("-M2", Action::Unchanged)]);
+    assert_eq!((device(&p, "-M2").object, device(&p, "-M2").matched), (None, Some(Matched::Key)));
+
+    // With them the row names the device; its data are rows of the project now.
+    prj.move_values_to_rows();
+    let p = propose(&prj, &tagged(), "Old drawing", 1, as_symbols()).unwrap();
+    assert_eq!(rows(&p, Kind::Device), [("-M1", Action::Unchanged), ("-M2", Action::Unchanged)]);
+    assert!(prj.device_id("-M1").is_some());
+    assert_eq!((device(&p, "-M1").object, device(&p, "-M1").matched), (prj.device_id("-M1"), Some(Matched::Key)));
+
+    // Another value of the drawing does not replace the one of the project; a new part is added.
+    let other = tagged().replace("5.5 kW", "7.5 kW").replace("\n2\nCOLOR", "\n2\nPART");
+    let p = propose(&prj, &other, "Old drawing", 1, as_symbols()).unwrap();
+    assert_eq!(device(&p, "-M1").action, Action::Change);
+    assert_eq!(changes(&p, "-M1"), [("part", "", "red")]);
+}
+
+#[test]
+fn a_block_drawn_otherwise_becomes_another_symbol_and_says_so() {
+    let mut prj = Project::default();
+    import_page(&mut prj, &tagged(), "Old drawing", 0, as_symbols()).unwrap();
+    let wider = dxf("", &BLOCKS.replace("40 5\n", "40 6\n"), INSERTS);
+    let p = propose(&prj, &wider, "Old drawing", 1, as_symbols()).unwrap();
+    assert_eq!(rows(&p, Kind::Symbol), [("MOTOR", Action::Add)]);
+    assert!(p.rows.iter().find(|r| r.kind == Kind::Symbol).unwrap().reason.contains("another symbol of this name"));
+}
+
+#[test]
+fn a_tag_of_several_blocks_is_one_device() {
+    let p = propose(&Project::default(), &tagged().replace("-M2", "-M1"), "Old drawing", 0, as_symbols()).unwrap();
+    assert_eq!(rows(&p, Kind::Device), [("-M1", Action::Add)]);
+    assert!(device(&p, "-M1").reason.starts_with("2 blocks"), "{p:?}");
+}
+
+#[test]
+fn only_blocks_with_a_tag_are_offered_as_symbols() {
+    assert!(tagged_blocks(&tagged()));
+    assert!(!tagged_blocks(&tagged().replace("\n2\nTAG", "\n2\nCOLOR").replace("\n2\nname", "\n2\nCOLOR")));
+    assert!(!tagged_blocks(&dxf("", "", "0 LINE\n10 0\n20 0\n11 100\n21 0")));
+    assert!(!tagged_blocks("no drawing"));
+    // Without the option the drawing is graphics alone.
+    let p = propose(&Project::default(), &tagged(), "x", 0, DxfOptions { fit: false, symbols: None }).unwrap();
+    assert!(rows(&p, Kind::Symbol).is_empty() && rows(&p, Kind::Device).is_empty());
+    assert!(propose(&Project::default(), "no drawing", "x", 0, as_symbols()).is_err());
+}
+
+#[test]
+fn logic_blocks_are_not_symbols_of_the_page_import() {
+    let blocks = "0 BLOCK\n2 OEC_PIN\n10 0\n20 0\n0 ENDBLK\n0 BLOCK\n2 OEC_BRIDGE\n10 0\n20 0\n0 ENDBLK";
+    let inserts = "0 INSERT\n2 OEC_PIN\n8 OEC_LOGIC\n10 1\n20 1\n0 INSERT\n2 OEC_BRIDGE\n8 OEC_LOGIC\n10 2\n20 2\n0 LINE\n10 0\n20 0\n11 5\n21 0";
+    let mut prj = Project::default();
+    let r = import_page(&mut prj, &dxf("", blocks, inserts), "Old drawing", 0, DxfOptions { fit: false, symbols: None }).unwrap();
+    assert_eq!(r.symbols, 0);
+    assert!(prj.symbols.is_empty());
+    assert_eq!(r.lines, 1, "the ordinary line is still imported");
+}
+
+#[test]
+fn the_drawing_of_a_symbol_opened_as_a_page_is_its_graphics_only() {
+    use crate::symbols::{Anchor, FieldKind, Prim};
+    let u = crate::model::symlib::UserSymbol {
+        key: "motor".into(),
+        name: "Motor".into(),
+        letter: "M".into(),
+        prims: vec![
+            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false },
+            Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: true, color: None },
+            Prim::Field { kind: FieldKind::Tag, pos: p(1.0, 1.0), size: 2.0, anchor: Anchor::Left, angle: None },
+            Prim::Image { name: "logo.png".into(), data: "QUJD".to_string().into(), corners: [p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0), p(0.0, 4.0)] },
+        ],
+        pins: vec![crate::model::symlib::UserPin { pos: p(0.0, 0.0), label: "1".into(), ..Default::default() }],
+        ..Default::default()
+    };
+    for symbols in [None, Some(AttMap::default())] {
+        let mut prj = Project::default();
+        let r = import_page(&mut prj, &crate::dxf::symbol_dxf(&u), "x", 0, DxfOptions { fit: false, symbols }).unwrap();
+        assert_eq!((r.symbols, prj.symbols.len(), prj.devices.len()), (0, 0, 0), "the name of the symbol is no device");
+        assert_eq!((r.lines, r.texts), (1, 0), "neither markers nor settings");
+        assert!(r.shapes > 1, "the filled circle");
+    }
+}
+
+#[test]
+fn a_turned_text_of_a_block_keeps_its_direction() {
+    let text = dxf("", "0 BLOCK\n2 SIGN\n10 0\n20 0\n0 TEXT\n10 0\n20 0\n40 2.5\n1 UP\n50 90\n0 ENDBLK", "0 INSERT\n2 SIGN\n10 0\n20 0");
+    let mut prj = Project::default();
+    import_page(&mut prj, &text, "x", 0, DxfOptions { fit: false, symbols: Some(AttMap::default()) }).unwrap();
+    assert!(matches!(prj.symbols[0].prims[0], crate::symbols::Prim::Text { angle: Some(a), .. } if a == 90.0), "{:?}", prj.symbols[0].prims);
 }

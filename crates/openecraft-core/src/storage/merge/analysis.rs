@@ -94,12 +94,13 @@ fn versions(file: &str, ours: &Files, theirs: &Files, findings: &mut Vec<Finding
 type Tags = BTreeMap<(Named, u64), String>;
 
 /// The tags of devices, cables and harnesses by id, as the index names them. None of a project
-/// written before the index held them.
-fn tags_of(index: &str, files: &Files) -> Tags {
+/// written before the index held them. `removed`: also the names only one side of an earlier merge had, or the
+/// merge of these sides keeps for what refers to them ([`ObjectName::removed`]).
+fn tags_of(index: &str, files: &Files, removed: bool) -> Tags {
     let names = files.get(index).and_then(|bytes| index_fields(bytes).ok()).and_then(|fields| serde_json::from_str::<Vec<ObjectName>>(fields.get("names")?.get()).ok()).unwrap_or_default();
     let structures: Structures = files.get(STRUCTURES).and_then(|bytes| serde_json::from_slice(bytes).ok()).unwrap_or_default();
     let texts = Texts::of(&structures);
-    names.into_iter().map(|name| ((name.kind, name.id), name.tag(&texts))).collect()
+    names.into_iter().filter(|name| removed || !name.removed).map(|name| ((name.kind, name.id), name.tag(&texts))).collect()
 }
 
 fn by_tag(tags: &Tags) -> BTreeMap<(Named, &str), Vec<u64>> {
@@ -111,7 +112,7 @@ fn by_tag(tags: &Tags) -> BTreeMap<(Named, &str), Vec<u64>> {
 }
 
 fn tags(index: &str, base: &Files, ours: &Files, theirs: &Files, merged: &Files, findings: &mut Vec<Finding>) {
-    let [b, o, t, m] = [base, ours, theirs, merged].map(|side| tags_of(index, side));
+    let [b, o, t, m] = [base, ours, theirs, merged].map(|side| tags_of(index, side, false));
     let [b_ids, o_ids, t_ids, m_ids] = [&b, &o, &t, &m].map(by_tag);
     let ids_of = |key| [&b_ids, &o_ids, &t_ids, &m_ids].map(|side| side.get(&key).map(Vec::as_slice).unwrap_or_default());
     // The tags that are not on the same objects everywhere.
@@ -120,7 +121,7 @@ fn tags(index: &str, base: &Files, ours: &Files, theirs: &Files, merged: &Files,
         return;
     }
     let wanted: BTreeSet<&str> = keys.iter().map(|(_, tag)| *tag).collect();
-    let on = [base, ours, theirs].map(|side| placed(side, &wanted));
+    let on = [base, ours, theirs].map(|side| placed(side, &tags_of(index, side, true), &wanted));
     let has = |side: &Tags, kind: Named, id: u64, tag: &str| side.get(&(kind, id)).is_some_and(|other| other == tag);
     for (kind, tag) in keys {
         let [in_base, in_ours, in_theirs, ids] = ids_of((kind, tag));
@@ -157,15 +158,19 @@ fn tags(index: &str, base: &Files, ours: &Files, theirs: &Files, merged: &Files,
 /// A symbol or cable line: its page file and what that holds of it.
 type Placed = (String, Value);
 
-/// The symbols and cable lines with one of the tags `wanted`, by tag.
-fn placed(files: &Files, wanted: &BTreeSet<&str>) -> BTreeMap<String, Vec<Placed>> {
+/// The symbols and cable lines with one of the tags `wanted`, by tag. A page names a device or cable by its id
+/// (`names`), since format 2026.12.22, or by its tag: here each has its tag.
+fn placed(files: &Files, names: &Tags, wanted: &BTreeSet<&str>) -> BTreeMap<String, Vec<Placed>> {
     let mut out: BTreeMap<String, Vec<Placed>> = BTreeMap::new();
     for (name, bytes) in files.iter().filter(|(name, _)| name.starts_with("pages/")) {
         let page: Value = serde_json::from_slice(bytes).unwrap_or_default();
-        for (list, field) in [("symbols", "tag"), ("cable_defs", "cable")] {
+        for (list, field, kind) in [("symbols", "tag", Named::Device), ("cable_defs", "cable", Named::Cable)] {
             for item in page[list].as_array().into_iter().flatten() {
-                if let Some(tag) = item[field].as_str().filter(|tag| wanted.contains(tag)) {
-                    out.entry(tag.into()).or_default().push((name.clone(), item.clone()));
+                let by_id = || names.get(&(kind, item[field]["id"].as_u64()?)).map(String::as_str);
+                if let Some(tag) = item[field].as_str().or_else(by_id).filter(|tag| wanted.contains(tag)) {
+                    let mut item = item.clone();
+                    item[field] = tag.into();
+                    out.entry(tag.into()).or_default().push((name.clone(), item));
                 }
             }
         }
