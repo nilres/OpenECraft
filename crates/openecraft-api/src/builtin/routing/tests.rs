@@ -175,10 +175,29 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("add_routing_reservation", json!({ "enclosure": "+CAB1", "x": 300, "y": 600, "w": 200, "h": 100, "mode": "power" }));
     let id = c.prepare("list_routing", json!({}))["paths"][0]["id"].as_u64().unwrap();
     c.step("remove_routing_object", json!({ "enclosure": "+CAB1", "id": id }));
+    let an = Analysis::build(&c.prj);
+    let wire = an.wiring.iter().find(|w| w.cable.is_empty()).map(routing3d::wire_key).unwrap();
+    let ducts: Vec<String> = c.prj.layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct).map(|i| i.id.to_string()).collect();
+    c.step("add_route_rule", json!({ "wire": wire, "through": ducts[0] }));
+    c.step("add_route_rule", json!({ "wire": wire, "avoid": ducts[1], "position": 1 }));
+    let id = c.prepare("list_route_rules", json!({}))["rules"][0]["id"].as_u64().unwrap();
+    c.step("edit_route_rule", json!({ "id": id, "through": ducts[1], "avoid": ducts[2] }));
+    c.step("move_route_rule", json!({ "id": id, "position": 2 }));
+    c.step("remove_route_rule", json!({ "id": id }));
     c.step("freeze_routes", json!({ "keys": "-W1" }));
     c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "x": 200, "y": 200, "z": 50 }));
     c.step("move_control_point", json!({ "key": "-W1", "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220, "z": 50 }));
+    c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "face": "plate", "x": 300, "y": 690 }));
+    c.step("move_control_point", json!({ "key": "-W1", "index": 2, "enclosure": "+CAB1", "face": "plate", "x": 280, "y": 690 }));
+    c.step("set_route_slant", json!({ "key": "-W1", "index": 2 }));
     c.step("remove_control_point", json!({ "key": "-W1" }));
+    c.step("lay_route", json!({ "key": "-Q1:2|-K1:1", "points": [{ "x": 300, "y": 460 }] }));
+    c.step("remove_control_point", json!({ "key": "-Q1:2|-K1:1" }));
+    c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "bottom" }));
+    c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "automatic" }));
+    c.step("follow_route", json!({ "key": "-Q1:4|-K1:3", "leader": "-Q1:2|-K1:1" }));
+    c.step("strip_cable", json!({ "key": "-W1", "end": 1, "point": { "x": 115, "y": 712.5, "z": 37.5 } }));
+    c.step("remove_control_point", json!({ "key": "-Q1:4|-K1:3" }));
     c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
     c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
     c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
@@ -288,6 +307,302 @@ fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
     assert_eq!(row(&after, &carried[1]), row(&prj, &carried[1]));
 }
 
+#[test]
+fn control_points_on_surfaces_and_following_routes_by_command() {
+    let mut s = demo();
+    let (l, f) = ("-Q1:2|-K1:1", "-Q1:4|-K1:3");
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == 250.0).unwrap().id;
+    // In the middle of the slot nearest to the place given, on the face where given.
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": duct, "x": 120, "y": 30 })).unwrap();
+    assert_eq!((out["control_points"][0]["duct"].clone(), out["control_points"][0]["side"].clone()), (json!(duct), json!(1)));
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "plate", "x": 130, "y": 310, "slant": true })).unwrap();
+    assert_eq!(out["index"], json!(2));
+    assert_eq!((out["control_points"][1]["face"].clone(), out["control_points"][1]["slant"].clone()), (json!("plate"), json!(true)));
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "plate", "x": 130, "y": 230, "before": 1 })).unwrap();
+    assert_eq!(out["index"], json!(1));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "wall 7", "x": 1, "y": 1 })).unwrap_err().contains("Unknown face"));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": 99999, "x": 1, "y": 1 })).unwrap_err().contains("No cable duct"));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": duct, "face": "plate", "x": 1, "y": 1 })).unwrap_err().contains("not both"));
+    assert!(run(&mut s, "set_route_slant", json!({ "key": l, "index": 9 })).is_err());
+    // The other one runs beside it; two cannot follow each other.
+    run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    assert!(run(&mut s, "follow_route", json!({ "key": l, "leader": f })).unwrap_err().contains("cannot follow each other"));
+    let listed = run(&mut s, "list_routing", json!({})).unwrap();
+    let item = listed["items"].as_array().unwrap().iter().find(|i| i["key"] == json!(f)).unwrap().clone();
+    assert_eq!(item["follows"], json!(l));
+    // It stops following and keeps its way.
+    let out = run(&mut s, "follow_route", json!({ "key": f })).unwrap();
+    assert!(!out["control_points"].as_array().unwrap().is_empty() && out["follows"].is_null());
+    run(&mut s, "remove_control_point", json!({ "key": f })).unwrap();
+    assert!(s.project().unwrap().layout.controls.iter().all(|c| c.key != f));
+}
+
+#[test]
+fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
+    let mut s = demo();
+    let (l, f) = ("-K1:2|-X1:1", "-K1:4|-X1:2");
+    let shown = run(&mut s, "show_route", json!({ "key": l })).unwrap();
+    assert!(shown["way"].as_array().unwrap().len() > 1 && shown["control_points"] == json!([]));
+    assert!(shown["surfaces"][0]["faces"].as_array().unwrap().iter().any(|f| f["face"] == json!("plate")));
+    assert!(!shown["surfaces"][0]["ducts"].as_array().unwrap().is_empty());
+    // On the grid of 2 mm, on the mounting plate where no face is named.
+    let points = json!([{ "x": 300.7, "y": 460 }, { "face": "plate", "x": 300, "y": 560 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points, "followers": [f] })).unwrap();
+    assert_eq!(out["control_points"][0], json!({ "enclosure": "+CAB1", "face": "plate", "at": [301.0, 461.0, 0.0] }));
+    let route = &out["route"];
+    assert_eq!((&route["missed_points"], &route["automatic_stretches"], &route["problem"]), (&json!([]), &json!([]), &Value::Null), "{route}");
+    assert_eq!((&route["followers"], &out["not_beside"]), (&json!([f]), &json!([])));
+    // What it answers with can be given back.
+    let again = run(&mut s, "lay_route", json!({ "key": l, "points": out["control_points"] })).unwrap();
+    assert_eq!((&again["control_points"], &again["route"]["length_mm"]), (&out["control_points"], &route["length_mm"]));
+    let exact = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300.5, "y": 460 }], "exact": true })).unwrap();
+    assert_eq!(exact["control_points"][0]["at"], json!([300.5, 460.0, 0.0]));
+    let by_hand = run(&mut s, "list_routing", json!({ "by_hand": true })).unwrap();
+    assert_eq!(by_hand["items"].as_array().unwrap().len(), 2);
+    // Nothing changes where something is wrong.
+    let before = s.project().unwrap().layout.controls.clone();
+    for (args, says) in [
+        (json!({ "key": l, "points": [] }), "at least one point"),
+        (json!({ "key": l, "points": [{ "x": 1 }] }), "Point 1"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1 }, { "x": 1, "y": 1, "colour": 3 }] }), "Point 2"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1 }], "followers": ["-X9:9|-X9:8"] }), "-X9"),
+        (json!({ "key": "nothing", "points": [{ "x": 1, "y": 1 }] }), "nothing"),
+        (json!({ "key": l, "points": [{ "x": 1e39, "y": 1 }] }), "too large"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1, "face": 5 }] }), "face"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1, "slant": "yes" }] }), "slant"),
+    ] {
+        let e = run(&mut s, "lay_route", args).unwrap_err();
+        assert!(e.contains(says), "{e}");
+    }
+    assert_eq!(s.project().unwrap().layout.controls, before);
+}
+
+#[test]
+fn routes_are_stacked_in_the_cable_ducts() {
+    let mut s = demo();
+    let (a, b) = ("-Q1:2|-K1:1", "-Q1:4|-K1:3");
+    let ways = |s: &mut Session, key: &str| run(s, "show_route", json!({ "key": key })).unwrap();
+    let before = ways(&mut s, a);
+    assert_eq!(before["layer"], 0);
+    let out = run(&mut s, "stack_route", json!({ "key": a, "place": "bottom" })).unwrap();
+    assert_eq!((&out["layer"], &out["route"]["layer"], &out["route"]["way"]), (&json!(-1), &json!(-1), &before["way"]));
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "under", "other": a })).unwrap()["layer"], -2);
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "over", "other": a })).unwrap()["layer"], 0);
+    assert_eq!(run(&mut s, "stack_route", json!({ "key": b, "place": "top" })).unwrap()["layer"], 1);
+    // It is no route laid by hand, and stays stacked when its control points go.
+    assert!(run(&mut s, "list_routing", json!({ "by_hand": true })).unwrap()["items"].as_array().unwrap().is_empty());
+    run(&mut s, "lay_route", json!({ "key": a, "points": [{ "x": 300, "y": 460 }] })).unwrap();
+    run(&mut s, "remove_control_point", json!({ "key": a })).unwrap();
+    assert_eq!(ways(&mut s, a)["layer"], -1);
+    for args in [json!({ "key": a, "place": "under", "other": a }), json!({ "key": a, "place": "under" }), json!({ "key": a, "place": "beside" }), json!({ "key": "-X9:1|-X9:2", "place": "top" })] {
+        assert!(run(&mut s, "stack_route", args.clone()).is_err(), "{args}");
+    }
+    for key in [a, b] {
+        run(&mut s, "stack_route", json!({ "key": key, "place": "automatic" })).unwrap();
+    }
+    assert!(s.project().unwrap().layout.controls.is_empty());
+}
+
+#[test]
+fn a_wire_to_the_door_is_laid_through_points_on_the_door_and_the_plate() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let w = an.wiring.iter().find(|w| w.door.0.is_some() != w.door.1.is_some() && w.legs.is_empty()).unwrap();
+    let (key, first) = (routing3d::wire_key(w), w.door.0.is_some());
+    let mut points = vec![json!({ "face": "door", "x": 250, "y": 640 }), json!({ "face": "door", "x": 90, "y": 600 }), json!({ "face": "plate", "x": 60, "y": 560 })];
+    if !first {
+        points.reverse();
+    }
+    let out = run(&mut s, "lay_route", json!({ "key": key, "points": points, "enclosure": "+CAB1" })).unwrap();
+    let route = &out["route"];
+    assert_eq!((route["missed_points"].clone(), route["problem"].clone()), (json!([]), Value::Null), "{route}");
+    // Along the door to the hinge at the height of the last point there.
+    let way = route["on_door"][0]["way"].as_array().unwrap();
+    assert_eq!(way.last().unwrap(), &json!([panel::HINGE_RADIUS, 600.0]), "{way:?}");
+    let shown = run(&mut s, "show_route", json!({ "key": key })).unwrap();
+    assert!(shown["surfaces"][0]["faces"].as_array().unwrap().iter().any(|f| f["face"] == json!("door")));
+}
+
+#[test]
+fn wires_to_the_door_follow_each_other_along_the_door_and_in_the_cabinet() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let to_door: Vec<_> = an.wiring.iter().filter(|w| w.door.0.is_some() != w.door.1.is_some() && w.legs.is_empty() && an.routing.item(&routing3d::wire_key(w)).is_some()).collect();
+    let lead = to_door[0];
+    let follower = to_door[1..].iter().find(|w| w.door.0.is_some() == lead.door.0.is_some()).unwrap();
+    let (l, f, first) = (routing3d::wire_key(lead), routing3d::wire_key(follower), lead.door.0.is_some());
+    let mut points = vec![json!({ "face": "door", "x": 250, "y": 640 }), json!({ "face": "door", "x": 90, "y": 600 }), json!({ "face": "plate", "x": 60, "y": 560 }), json!({ "face": "plate", "x": 60, "y": 460 })];
+    if !first {
+        points.reverse();
+    }
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points, "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(out["route"]["problem"], Value::Null, "{}", out["route"]);
+    let hinge = |route: &Value| route["on_door"][0]["way"].as_array().unwrap().last().unwrap().clone();
+    // All its way: beside it over the hinge and in the cabinet.
+    let out = run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    let route = &out["route"];
+    assert_eq!((&route["follows"], &route["problem"]), (&json!(l), &Value::Null), "{route}");
+    let at = hinge(route);
+    let off = (at[1].as_f64().unwrap() - 600.0).abs();
+    assert!(off > 1.0 && off < 8.0 && at[0] == json!(panel::HINGE_RADIUS), "{at}");
+    // On the door only: in the cabinet it is laid as if nothing were set for it.
+    let end = if first { "to" } else { "from" };
+    let out = run(&mut s, "follow_route", json!({ "key": f, end: { "face": "door", "x": 150, "y": 600, "enclosure": "+CAB1" } })).unwrap();
+    let route = &out["route"];
+    assert_eq!((&out["follows"], &out["control_points"][0]["follows"], &route["problem"]), (&json!(l), &json!(end), &Value::Null), "{route}");
+    let status = Analysis::build(s.project().unwrap());
+    let w = status.wiring.iter().find(|w| routing3d::wire_key(w) == f).unwrap();
+    assert!(!routing3d::door_to_plane(&s.project().unwrap().layout, w));
+    // All its way again, and it stops.
+    let out = run(&mut s, "follow_route", json!({ "key": f, end: {} })).unwrap();
+    assert_eq!((&out["control_points"], &out["follows"]), (&json!([]), &json!(l)));
+    assert_eq!(run(&mut s, "follow_route", json!({ "key": f })).unwrap()["follows"], Value::Null);
+    assert!(run(&mut s, "follow_route", json!({ "key": f, "from": { "x": 1, "y": 1 } })).unwrap_err().contains("follows no other route"));
+}
+
+#[test]
+fn the_routing_commands_take_either_end_first_and_refuse_what_lies_nowhere() {
+    let mut s = demo();
+    let (l, back) = ("-K1:2|-X1:1", "-X1:1|-K1:2");
+    let shown = run(&mut s, "show_route", json!({ "key": back })).unwrap();
+    assert_eq!(shown["key"], l);
+    let duct = shown["surfaces"][0]["ducts"][0].clone();
+    assert!(run(&mut s, "show_route", json!({ "key": l, "surfaces": false })).unwrap().get("surfaces").is_none());
+    let out = run(&mut s, "lay_route", json!({ "key": back, "points": [{ "x": 300, "y": 460 }], "followers": ["-X1:2|-K1:4"] })).unwrap();
+    assert_eq!((&out["key"], &out["not_beside"], &out["route"]["in_front"]), (&json!(l), &json!([]), &json!([])));
+    let length = duct["width"].as_f64().unwrap().max(duct["height"].as_f64().unwrap());
+    for (point, says) in [(json!({ "duct": duct["duct"], "x": length + 20.0 }), "beyond its end"), (json!({ "duct": 999_999, "x": 10 }), "No cable duct 999999")] {
+        let e = run(&mut s, "lay_route", json!({ "key": l, "points": [point] })).unwrap_err();
+        assert!(e.contains(says), "{e}");
+    }
+    // Null is left out: the point lies on the mounting plate.
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300, "y": 460, "z": null, "face": null }] })).unwrap();
+    assert_eq!(out["control_points"][0]["face"], "plate");
+    // Without a face, a duct or z it would lie behind the plate.
+    let e = run(&mut s, "move_control_point", json!({ "key": l, "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220 })).unwrap_err();
+    assert!(e.contains("z / face / duct"), "{e}");
+    assert!(run(&mut s, "follow_route", json!({ "key": "nonsense" })).unwrap_err().contains("nonsense"));
+    let e = run(&mut s, "stack_route", json!({ "key": l, "place": "bottom" })).unwrap_err();
+    assert!(e.contains("laid by hand"), "{e}");
+    let listed = run(&mut s, "list_routing", json!({ "by_hand": true, "ways": true })).unwrap();
+    assert!(listed["items"].as_array().unwrap().iter().all(|i| i["way"].as_array().unwrap().len() > 1));
+    // On the plate where a device stands: in front of it, and told.
+    let prj = s.project().unwrap();
+    let k1 = prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-T1").unwrap().clone();
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": k1.x + k1.w / 2.0, "y": k1.y + k1.h / 2.0 }] })).unwrap();
+    assert_eq!((&out["route"]["in_front"][0]["point"], &out["route"]["in_front"][0]["device"]), (&json!(1), &json!("-T1")), "{}", out["route"]);
+}
+
+#[test]
+fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
+    let mut s = demo();
+    let l = "-K1:2|-X1:1";
+    let shown = run(&mut s, "show_route", json!({ "key": l })).unwrap();
+    // Its ends lie at the connection points, in space.
+    let way = shown["way"].as_array().unwrap();
+    assert!([&way[0], way.last().unwrap()].iter().all(|w| w.get("face").is_none() && w["at"] == w["in_enclosure"]), "{way:?}");
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let duct = e.items.iter().filter(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).min_by(|a, b| a.y.total_cmp(&b.y)).unwrap().clone();
+    let points = json!([{ "duct": duct.id, "side": 1, "x": 80 }, { "duct": duct.id, "side": 1, "x": 280 }]);
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": points })).unwrap();
+    let route = &out["route"];
+    assert_eq!(route["missed_points"], json!([]), "{route}");
+    let o = s.project().unwrap().layout.enclosures[0].plate_point(openecraft_core::geom::p(duct.x, duct.y), 0.0);
+    let inside = route["way"].as_array().unwrap().windows(2).any(|w| {
+        let y = |k: usize| w[k]["in_enclosure"][1].as_f64().unwrap() as f32;
+        let x = |k: usize| w[k]["in_enclosure"][0].as_f64().unwrap() as f32;
+        (x(0) - x(1)).abs() > 100.0 && [0, 1].iter().all(|&k| y(k) > o[1] + 2.0 && y(k) < o[1] + duct.h - 2.0)
+    });
+    assert!(inside, "{} {route}", o[1]);
+}
+
+#[test]
+fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
+    let mut s = demo();
+    let shown = run(&mut s, "show_route", json!({ "key": "-W1", "surfaces": false })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    let it = an.routing.item("-W1").unwrap();
+    let end = it.ends.iter().position(|e| e.cores.len() > 1).unwrap();
+    // On the way it takes.
+    let way = shown["way"].as_array().unwrap();
+    let point = |k: usize| json!({ "enclosure": way[k]["enclosure"], "x": way[k]["in_enclosure"][0], "y": way[k]["in_enclosure"][1], "z": way[k]["in_enclosure"][2] });
+    let e = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1, "point": point(1), "exact": true })).unwrap_err();
+    assert!(e.contains("need"), "too near the device: {e}");
+    // Farther from it.
+    let point = point(3);
+    let out = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1, "point": point, "exact": true })).unwrap();
+    let route = &out["route"];
+    let cores = route["cores"].as_array().unwrap();
+    assert_eq!(cores.len(), it.ends[end].cores.len(), "{route}");
+    assert!(cores.iter().all(|c| c["end"] == json!(end + 1) && c["length_mm"].as_f64().unwrap() > 100.0), "{cores:?}");
+    // In whole centimetres, as long as the longest core.
+    let stripped = route["stripped_mm"][end].as_f64().unwrap();
+    let longest = cores.iter().map(|c| c["length_mm"].as_f64().unwrap()).fold(0.0, f64::max);
+    assert!(stripped % 10.0 == 0.0 && stripped >= longest - 0.5 && stripped < longest + 10.5, "{stripped} {longest}");
+    // A core is laid by hand like a wire.
+    let key = cores[0]["key"].clone();
+    let core = run(&mut s, "show_route", json!({ "key": key, "surfaces": false })).unwrap();
+    assert_eq!((&core["core_of"], &core["kind"]), (&json!("-W1"), &json!("wire")));
+    let followed = run(&mut s, "follow_route", json!({ "key": cores[1]["key"], "leader": key })).unwrap();
+    assert_eq!(followed["route"]["follows"], key);
+    // Where the cores run through a duct they fill it.
+    let an = Analysis::build(s.project().unwrap());
+    let mut in_duct = an.routing.clone();
+    let way = in_duct.item("-K1:2|-X1:1").unwrap().points.clone();
+    for i in in_duct.items.iter_mut().filter(|i| i.core.is_some()) {
+        (i.points, i.legs) = (way.clone(), Vec::new());
+    }
+    let filled = |r: &openecraft_core::routing3d::Routing| openecraft_core::routing3d::duct_contents(s.project().unwrap(), r).len();
+    assert_eq!(filled(&in_duct), filled(&an.routing) + cores.len());
+    // Frozen, what is stripped is counted once.
+    let mut frozen = s.project().unwrap().clone();
+    openecraft_core::routing3d::freeze(&mut frozen, &an.routing, &[]);
+    let still = Analysis::build(&frozen);
+    let lengths = |an: &Analysis| an.routing.item("-W1").map(|i| (i.length.round(), i.stripped)).unwrap();
+    assert_eq!(lengths(&still), lengths(&an));
+    assert!(still.routing.changes.iter().all(|c| c.key != "-W1"), "{:?}", still.routing.changes);
+    // Taken back it is as before.
+    let back = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1 })).unwrap();
+    assert_eq!((&back["route"]["way"], &back["route"]["length_mm"], &back["route"]["cores"]), (&shown["way"], &shown["length_mm"], &json!([])));
+    assert!(s.project().unwrap().layout.controls.is_empty());
+    for args in [json!({ "key": "-W1", "end": 3 }), json!({ "key": "-K1:2|-X1:1", "end": 1, "point": point })] {
+        assert!(run(&mut s, "strip_cable", args).is_err());
+    }
+}
+
+#[test]
+fn a_route_that_follows_from_a_place_on_keeps_its_points_before_it() {
+    let mut s = demo();
+    let (l, f) = ("-K1:2|-X1:1", "-K1:4|-X1:2");
+    run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300, "y": 460 }, { "x": 300, "y": 560 }] })).unwrap();
+    let own = run(&mut s, "lay_route", json!({ "key": f, "points": [{ "x": 160, "y": 440 }, { "x": 240, "y": 440 }, { "x": 320, "y": 510 }, { "x": 340, "y": 600 }] })).unwrap()["control_points"].clone();
+    let joints = |out: &Value| out["control_points"].as_array().unwrap().iter().map(|p| p["follows"].clone()).collect::<Vec<_>>();
+    // Between two places: those of its own before and after them stay.
+    let out = run(&mut s, "follow_route", json!({ "key": f, "leader": l, "from": { "x": 300, "y": 470 }, "to": { "x": 300, "y": 550 } })).unwrap();
+    assert_eq!(joints(&out), [Value::Null, Value::Null, json!("from"), json!("to"), Value::Null], "{out}");
+    let points = &out["control_points"];
+    assert_eq!((&points[0], &points[1], &points[4]), (&own[0], &own[1], &own[3]));
+    // All its way beside it: led by none of its own.
+    let all = run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    assert!(joints(&all).iter().all(Value::is_null) && all["follows"] == json!(l));
+}
+
+#[test]
+fn the_cores_of_a_stripped_cable_take_no_long_way_round() {
+    for z in [30, 75] {
+        let mut s = demo();
+        run(&mut s, "routing_rules", json!({ "bend_wire": 5 })).unwrap();
+        let out = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": 1, "point": { "enclosure": "+CAB1", "x": 125, "y": 755, "z": z } })).unwrap();
+        let cores = out["route"]["cores"].as_array().unwrap().clone();
+        assert!(cores.len() == 4 && cores.iter().all(|c| (100.0..300.0).contains(&c["length_mm"].as_f64().unwrap())), "{cores:?}");
+        // A slot as high as its connection point, wherever the sheath ends.
+        let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == 710.0).unwrap().id;
+        let laid = run(&mut s, "lay_route", json!({ "key": cores[0]["key"], "points": [{ "enclosure": "+CAB1", "duct": duct, "x": 107 }] })).unwrap();
+        let height = laid["control_points"][0]["at"][1].as_f64().unwrap();
+        assert!((20.0..32.0).contains(&height), "{height}");
+    }
+}
+
 /// Roadmap 2.27: the network is the ducts and the drawn paths; routes and duct fill follow every edit of it.
 #[test]
 fn a_drawn_path_joins_ducts_and_routes_and_fill_follow_its_edits() {
@@ -363,4 +678,131 @@ fn a_routing_path_is_edited_by_what_is_given() {
     assert!(edit(json!({ "points": [[1, 1]] })).unwrap_err().contains("2 points"));
     assert!(edit(json!({ "length": -1 })).is_err());
     assert!(edit(json!({ "id": 0 })).unwrap_err().contains("No routing path 0"));
+}
+
+/// Roadmap 2.27 PR 3: a wire takes the longer duct by a rule, the fill follows, and deleting the duct lays it the
+/// short way and reports the rule.
+#[test]
+fn a_rule_leads_a_wire_and_a_deleted_duct_is_reported() {
+    use crate::builtin::step_testing::Chain;
+    let mut prj = demo().project().unwrap().clone();
+    prj.layout.duct_fill_limit = 1000.0;
+    let start = Analysis::build(&prj);
+    let runs = |an: &Analysis, key: &str| an.wiring.iter().find(|w| routing3d::wire_key(w) == key).map(|w| (w.route.runs.iter().map(|r| r.duct).collect::<Vec<_>>(), w.length)).unwrap();
+    // A single wire on the plate, and a duct off its way that it can be led through.
+    let e = &prj.layout.enclosures[0];
+    let ducts: Vec<u64> = e.items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect();
+    let (key, duct) = start
+        .wiring
+        .iter()
+        .filter(|w| w.enclosure == 0 && w.legs.is_empty() && w.cable.is_empty() && w.route.via_ducts && w.door == (None, None))
+        .flat_map(|w| ducts.iter().map(move |&d| (w, d)))
+        .filter(|(w, d)| w.route.runs.iter().all(|r| r.duct != *d))
+        .find_map(|(w, d)| {
+            let mut led = prj.clone();
+            let applies_to = RuleTarget::Wire(routing3d::wire_key(w).into());
+            led.layout.route_rules.push(RouteRule { id: 1, applies_to, steps: vec![RouteStep { take: Take::Through, object: d }] });
+            let key = routing3d::wire_key(w);
+            Analysis::build(&led).wiring.iter().any(|x| routing3d::wire_key(x) == key && x.ruled.led).then_some((key, d))
+        })
+        .expect("a wire that can be led through another duct");
+    let problems = |prj: &Project| openecraft_core::panel::route_rules::problems(prj, &Analysis::build(prj).wiring).iter().map(|i| i.message()).collect::<Vec<_>>();
+    let wires_in = |an: &Analysis, duct: u64| an.duct_fill.iter().find(|f| f.duct == duct).map_or(0, |f| f.total_wires);
+    let (short, length) = runs(&start, &key);
+    let mut c = Chain::new(prj);
+
+    c.step("add_route_rule", json!({ "wire": key, "through": duct.to_string() }));
+    let led = Analysis::build(&c.prj);
+    let (way, longer) = runs(&led, &key);
+    assert!(way.contains(&duct) && longer > length, "{short:?} {length}, then {way:?} {longer}");
+    assert_eq!(wires_in(&led, duct), wires_in(&start, duct) + 1, "the fill follows");
+    assert_eq!(led.routing.item(&key).map(|i| i.length.round()), Some(longer.round()), "the 3D routing lays it there too");
+    assert_eq!(problems(&c.prj), Vec::<String>::new());
+
+    // A rule for the same wire that disagrees: the higher one wins.
+    c.step("add_route_rule", json!({ "wire": key, "avoid": duct.to_string() }));
+    let lower = c.prj.layout.route_rules[1].id;
+    assert_eq!(runs(&Analysis::build(&c.prj), &key), (way.clone(), longer));
+    assert_eq!(problems(&c.prj), ["Routing rule 2: step 1 is overruled by routing rule 1"]);
+    c.step("move_route_rule", json!({ "id": lower, "position": 1 }));
+    assert_eq!(runs(&Analysis::build(&c.prj), &key), (short.clone(), length));
+    c.step("remove_route_rule", json!({ "id": lower }));
+
+    // Stored: read again, as a folder and as one file, it leads the same way.
+    let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&c.prj).unwrap()).unwrap();
+    let (file, _) = openecraft_core::archive::read_project(c.prj.to_json().as_bytes()).unwrap();
+    for read in [folder, file] {
+        assert_eq!(read.layout, c.prj.layout);
+        assert_eq!(runs(&Analysis::build(&read), &key), (way.clone(), longer));
+    }
+
+    c.prj.layout.enclosures[0].items.retain(|i| i.id != duct);
+    let gone = Analysis::build(&c.prj);
+    assert!(!runs(&gone, &key).0.contains(&duct));
+    assert_eq!(c.prj.layout.route_rules.len(), 1, "the rule stays");
+    assert_eq!(problems(&c.prj), ["Routing rule 1: the cable duct or routing path of step 1 is gone, the step is skipped"]);
+}
+
+#[test]
+fn a_rule_is_refused_when_it_names_no_wire_or_duct() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let single = an.wiring.iter().find(|w| w.cable.is_empty()).map(routing3d::wire_key).unwrap();
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct).unwrap().id;
+    let mut refused = |args: Value, text: &str| {
+        let e = run(&mut s, "add_route_rule", args).unwrap_err();
+        assert!(e.contains(text), "{e}");
+    };
+    refused(json!({ "wire": "-K99:1|-K99:2", "through": duct.to_string() }), "No wire");
+    refused(json!({ "wire": single, "through": "999999" }), "No cable duct or routing path 999999");
+    refused(json!({ "wire": single }), "needs a cable duct");
+    refused(json!({ "wire": single, "through": duct.to_string(), "avoid": duct.to_string() }), "twice");
+    refused(json!({ "wire": single, "through": duct.to_string(), "position": 0 }), "No place 0");
+    if let Some(w) = an.wiring.iter().find(|w| !w.cable.is_empty()) {
+        refused(json!({ "wire": routing3d::wire_key(w), "through": duct.to_string() }), "core of the cable");
+    }
+    assert!(run(&mut s, "remove_route_rule", json!({ "id": 5 })).unwrap_err().contains("No routing rule 5"));
+    assert!(s.project().unwrap().layout.route_rules.is_empty());
+}
+
+#[test]
+fn a_rule_follows_a_renamed_device() {
+    let mut s = demo();
+    let an = Analysis::build(s.project().unwrap());
+    let w = an.wiring.iter().find(|w| w.cable.is_empty() && w.from.starts_with('-') && w.from.contains(':')).unwrap();
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct).unwrap().id;
+    let made = run(&mut s, "add_route_rule", json!({ "wire": format!("{}|{}", w.to, w.from), "through": duct.to_string() })).unwrap();
+    let id = made["id"].as_u64().unwrap();
+    let r = run(&mut s, "edit_route_rule", json!({ "id": id, "wire": routing3d::wire_key(w), "through": "", "avoid": duct.to_string() })).unwrap();
+    assert_eq!((r["wire"].as_str(), r["steps"][0]["take"].as_str(), r["steps"][0]["object"].as_u64()), (Some(routing3d::wire_key(w).as_str()), Some("avoid"), Some(duct)));
+    let tag = w.from.split(':').next().unwrap();
+    run(&mut s, "rename_device", json!({ "tag": tag, "new_tag": "-Z9" })).unwrap();
+    let list = run(&mut s, "list_route_rules", json!({})).unwrap();
+    let wire = list["rules"][0]["wire"].as_str().unwrap();
+    assert!(wire.starts_with("-Z9:"), "{wire}");
+    assert!(!list["problems"].to_string().contains("not in the panel wiring"), "{list}");
+}
+
+/// A wire led by a routing rule keeps to it, whatever is set for it by hand.
+#[test]
+fn a_routing_rule_comes_before_what_is_set_by_hand() {
+    let mut s = demo();
+    let (l, f) = ("-Q1:2|-K1:1", "-Q1:4|-K1:3");
+    // The duct below the contactor: no way the wire or the one it follows takes by itself.
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct).nth(5).unwrap().id;
+    let through = |s: &Session| {
+        let an = Analysis::build(s.project().unwrap());
+        let w = an.wiring.iter().find(|w| routing3d::wire_key(w) == f).unwrap();
+        w.route.runs.iter().any(|r| r.duct == duct) && !routing3d::wire_in_3d(&s.project().unwrap().layout, w)
+    };
+    run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    assert!(!through(&s));
+    run(&mut s, "add_route_rule", json!({ "wire": f, "through": duct.to_string() })).unwrap();
+    assert!(through(&s), "not along the ducts of the wire it follows");
+    let layout = &mut s.project_mut().unwrap().layout;
+    let point = routing3d::ControlPoint { enclosure: layout.enclosures[0].id, at: [130.0, 310.0, 50.0], ..Default::default() };
+    layout.controls = vec![routing3d::RouteControl { key: f.into(), points: vec![point], ..Default::default() }];
+    assert!(through(&s), "not through its control point");
+    let listed = run(&mut s, "list_route_rules", json!({})).unwrap();
+    assert!(listed["problems"][0].as_str().unwrap().contains("control points are not used"), "{listed}");
 }

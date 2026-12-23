@@ -487,6 +487,7 @@ No report block {}	{} rapor bloğu yok
 No revision {}	Revizyon yok: {}
 No room named {}	{} adında oda yok
 No routed wire {} – {}	Yönlendirilmiş tel yok {} – {}
+No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No rule {}	{} kuralı yok
 No scenario named {}	{} adlı senaryo yok
 No segment {}	{} segmenti yok
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
+Opening	Açıklık
 Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
@@ -737,6 +739,7 @@ Rotation	Dönüş
 Round	Yuvarlak
 Route	Yönlendir
 Routing	Yönlendirme
+Routing rules	Yönlendirme kuralları
 Rows of modules (east-west: rows of pairs)	Modül sıraları (doğu-batı: çift sıraları)
 Rule	Kural
 Rule set	Kural seti

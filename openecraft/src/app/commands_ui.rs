@@ -69,6 +69,7 @@ impl App {
         }
         match cmd {
             Cmd::Undo => self.session.can_undo(),
+            Cmd::UndoRest => self.session.can_undo_rest(),
             Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
@@ -90,7 +91,7 @@ impl App {
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_held_by_other(page)),
             Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
             Cmd::PastePages => self.page_clip.is_some(),
-            Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy(),
+            Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
@@ -146,6 +147,8 @@ impl App {
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
             Cmd::LayoutBusbar | Cmd::LayoutCutout | Cmd::LayoutRoutingPath | Cmd::LayoutReservation | Cmd::LayoutHeat | Cmd::LayoutNcData => !self.panel_ui.in_room,
             Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutBarrier | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
+            Cmd::LayoutRouteAutomatically => self.panel_ui.route_selected() && self.panel_ui.view != crate::panel_ui::View::Plan,
+            Cmd::LayoutSlantRoute => self.panel_ui.view != crate::panel_ui::View::Plan,
             Cmd::LayoutWallPart | Cmd::LayoutInstallation | Cmd::LayoutFloorPart | Cmd::LayoutPipeRun | Cmd::LayoutDrawWalls | Cmd::LayoutInnerWalls | Cmd::LayoutRoomDoor | Cmd::LayoutRoomWindow | Cmd::LayoutRoomPenetration | Cmd::LayoutRoomEntry => self.panel_ui.in_room,
             Cmd::LayoutFloorPlan => self.panel_ui.in_room || self.panel_ui.site,
             Cmd::LayoutRackPart => self.session.prj.layout.enclosures.get(self.panel_ui.enclosure).is_some_and(openecraft_core::panel::is_rack),
@@ -306,6 +309,9 @@ impl App {
             Cmd::LayoutSwingFrame => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame),
             Cmd::LayoutRoutingPath => self.panel_ui.tool == crate::panel_ui::Tool::RoutingPath,
             Cmd::LayoutReservation => self.panel_ui.tool == crate::panel_ui::Tool::Reservation,
+            Cmd::LayoutRouteByHand => self.panel_ui.tool == crate::panel_ui::Tool::RouteByHand,
+            Cmd::LayoutFollowRoute => self.panel_ui.tool == crate::panel_ui::Tool::FollowRoute,
+            Cmd::LayoutSlantRoute => self.panel_ui.slanting(),
             Cmd::LayoutPipeRun => self.panel_ui.tool == crate::panel_ui::Tool::PipeRun,
             Cmd::LayoutFront => self.panel_ui.view == View::Front && self.panel_ui.face == openecraft_core::panel::Face::Plate,
             Cmd::LayoutDoor => self.panel_ui.view == View::Front && self.panel_ui.face == openecraft_core::panel::Face::Door && !self.panel_ui.door_inside,
@@ -639,6 +645,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::UndoRest => {
+                self.editor.cancel();
+                self.session.undo_rest();
+                self.session.refresh_analysis(&self.plugins);
+            }
             Cmd::Delete if self.active_doc == Pane::LightingView => {
                 if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
                     self.notify_error(ctx, e);
@@ -991,6 +1002,10 @@ impl App {
             Cmd::LayoutSwingFrame => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame)),
             Cmd::LayoutRoutingPath => self.panel_ui.choose_tool(crate::panel_ui::Tool::RoutingPath),
             Cmd::LayoutReservation => self.panel_ui.choose_tool(crate::panel_ui::Tool::Reservation),
+            Cmd::LayoutRouteByHand => self.panel_ui.choose_tool(crate::panel_ui::Tool::RouteByHand),
+            Cmd::LayoutFollowRoute => self.panel_ui.choose_tool(crate::panel_ui::Tool::FollowRoute),
+            Cmd::LayoutSlantRoute => self.panel_ui.slant_route(),
+            Cmd::LayoutRouteAutomatically => self.panel_ui.route_automatically(),
             Cmd::LayoutPipeRun => self.panel_ui.choose_tool(crate::panel_ui::Tool::PipeRun),
             Cmd::LayoutFront => self.panel_ui.front_face(openecraft_core::panel::Face::Plate, false),
             Cmd::LayoutDoor => self.panel_ui.front_face(openecraft_core::panel::Face::Door, false),

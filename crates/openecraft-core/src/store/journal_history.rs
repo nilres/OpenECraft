@@ -18,9 +18,13 @@
 //!
 //! [`query`] answers the tool `project_history` (roadmap 3.15): the lines in that order,
 //! filtered by object, client, session, front end, command and time, with what [`check`] finds.
+//! [`clean`] drops the lines before a day and leaves a segment that names what went, so that the
+//! chain of the segments after it holds (`clean_history`, roadmap 3.15).
 //! [`past`] gives undo after a reopen the steps of earlier sessions (roadmap 3.15, D-R4).
 //! shortcut: a new segment reads the headers of all segments of its client; a record of the
 //! heads in `journal/` when that is seen to cost (plan 3.26 PR 6)
+
+pub mod arrivals;
 
 use super::journal;
 use crate::engine::journal::{Line, LineOp};
@@ -44,6 +48,24 @@ pub const RUN_SESSION: &str = "cli";
 struct Header {
     history: u32,
     follows: Vec<Follow>,
+    /// The day a clean-up ([`clean`]) dropped the segments before (`YYYY-MM-DD`), and what it dropped: a segment
+    /// that follows one of them follows what is gone on purpose. Empty but in the segment a clean-up writes.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    cleaned: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    replaced: Vec<Follow>,
+}
+
+/// What a clean-up of the history dropped, or would drop ([`clean`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+pub struct Cleaned {
+    /// The segments (`client/name`).
+    pub segments: Vec<String>,
+    /// The lines in them and their size.
+    pub lines: usize,
+    pub bytes: u64,
+    /// Segments before the day that stay: the journal still holds lines of them.
+    pub waiting: Vec<String>,
 }
 
 /// A segment a segment follows: its name in the folder of the client, the length of what it
@@ -63,6 +85,8 @@ pub struct Segment {
     /// The name of the file in the folder of the client.
     pub name: String,
     pub follows: Vec<Follow>,
+    /// The day before which a clean-up dropped the segments, when this is what it wrote.
+    pub cleaned: String,
     pub lines: Vec<Line>,
     /// The end of each line in the file (after its newline), for the lengths of [`Follow`].
     ends: Vec<u64>,
@@ -113,6 +137,7 @@ pub fn keep(fs: &dyn FileSystem, project_dir: &Path, lines: &[Line]) -> io::Resu
         lines.sort_by_key(|l| l.seq);
         lines.dedup_by_key(|l| l.seq);
         added += append(fs, project_dir, &rel, &lines)?;
+        arrivals::written_here(fs, project_dir, &rel);
     }
     Ok(added)
 }
@@ -143,7 +168,7 @@ fn append(fs: &dyn FileSystem, project_dir: &Path, rel: &str, lines: &[&Line]) -
         None => {
             fs.create_dir_all(&folder)?;
             let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-            let header = Header { history: VERSION, follows: heads(fs, &folder, &name) };
+            let header = Header { history: VERSION, follows: heads(fs, &folder, &name), ..Header::default() };
             let header = serde_json::to_string(&header).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))? + "\n";
             fs.write_atomic(&path, (header + &text).as_bytes())?;
             flush_folder(fs, &folder);
@@ -235,7 +260,7 @@ fn parse(client: &str, name: &str, bytes: &[u8]) -> Segment {
         let text = text.strip_suffix(b"\r").unwrap_or(text);
         if n == 0 {
             match header_of(piece) {
-                Some(header) => segment.follows = header.follows,
+                Some(header) => (segment.follows, segment.cleaned) = (header.follows, header.cleaned),
                 // The revision lines of the library items (`store::history`, plan 3.13) have a segment of their own, read there.
                 None if is_library_line(text) => return segment,
                 None => segment.error = Some((1, "no header".to_string())),
@@ -277,9 +302,19 @@ impl Segment {
     }
 }
 
-/// What is wrong with the history of `project_dir`: segments that are missing or were
-/// changed after another followed them, headers and lines that cannot be read. Empty for a
-/// sound history (or none).
+/// Whether a clean-up dropped what `follow` names, as far as it can tell: with the hash it saw
+/// then, or as the shorter beginning of what was there (a branch followed it before the clean-up).
+fn dropped(replaced: &[Follow], follow: &Follow) -> bool {
+    let of: Vec<&Follow> = replaced.iter().filter(|r| r.segment == follow.segment).collect();
+    match of.iter().find(|r| r.bytes == follow.bytes) {
+        Some(same) => same.blake3 == follow.blake3,
+        None => of.iter().any(|r| r.bytes > follow.bytes),
+    }
+}
+
+/// What is wrong with the history of `project_dir`: segments that are missing (but for those a
+/// clean-up dropped, [`clean`]) or were changed after another followed them, headers and lines
+/// that cannot be read. Empty for a sound history (or none).
 pub fn check(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Broken> {
     let mut broken = Vec::new();
     let mut clients: Vec<String> = fs.list(&project_dir.join(DIR)).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir).map(|e| e.name).collect();
@@ -287,6 +322,7 @@ pub fn check(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Broken> {
     for client in clients {
         let folder = project_dir.join(DIR).join(&client);
         let files: BTreeMap<String, io::Result<Vec<u8>>> = segment_files(fs, &folder).into_iter().collect();
+        let replaced: Vec<Follow> = files.values().filter_map(|b| header_of(b.as_ref().ok()?)).flat_map(|h| h.replaced).collect();
         for (name, bytes) in &files {
             let id = format!("{client}/{name}");
             let Ok(bytes) = bytes else { continue };
@@ -300,6 +336,7 @@ pub fn check(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Broken> {
                 let followed = format!("{client}/{}", follow.segment);
                 let held = files.get(&follow.segment).and_then(|b| b.as_ref().ok());
                 match held {
+                    None if dropped(&replaced, follow) => {}
                     None => broken.push(Broken::Missing { segment: followed, by: id.clone() }),
                     Some(other) => {
                         let prefix = usize::try_from(follow.bytes).ok().and_then(|n| other.get(..n));
@@ -314,11 +351,98 @@ pub fn check(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Broken> {
     broken
 }
 
+/// Drops the segments of the days before `before` (`YYYY-MM-DD`) from the history of `project_dir`
+/// (roadmap 3.15, `clean_history`). Per client a new segment without lines takes their place: it names each
+/// of them with the hash of what it held, so that [`check`] accepts the segments that follow them.
+/// It is written before any goes, so a clean-up that ends halfway leaves a sound history and is finished by the
+/// next one. The segments of the library items stay (their revisions are a chain of their own), and those the
+/// journal still holds lines of, which a fold would write again. With `dry_run` nothing is written.
+/// An error for a history [`check`] finds something wrong with: dropping it would hide that.
+pub fn clean(fs: &dyn FileSystem, project_dir: &Path, before: &str, dry_run: bool) -> io::Result<Cleaned> {
+    if let Some(broken) = check(fs, project_dir).first() {
+        let why = openecraft_i18n::tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", broken.segment());
+        return Err(io::Error::new(io::ErrorKind::InvalidData, why));
+    }
+    let journal = journal::segments(fs, project_dir)?;
+    if let Some((name, e)) = journal.unreadable.first() {
+        return Err(io::Error::new(e.kind(), format!("{name}: {e}")));
+    }
+    let waiting: HashSet<String> = journal.segments.iter().flat_map(|s| &s.lines).map(|l| segment_path(&l.client, l.date(), &l.session)).collect();
+    let mut out = Cleaned::default();
+    let root = project_dir.join(DIR);
+    let entries = if fs.is_dir(&root) { fs.list(&root)? } else { Vec::new() };
+    let mut clients: Vec<String> = entries.into_iter().filter(|e| e.stat.is_dir).map(|e| e.name).collect();
+    clients.sort();
+    for client in clients {
+        let folder = root.join(&client);
+        let mut files: Vec<(String, Vec<u8>, Header)> = Vec::new();
+        for (name, bytes) in segment_files(fs, &folder) {
+            let bytes = bytes.map_err(|e| io::Error::new(e.kind(), format!("{client}/{name}: {e}")))?;
+            // Without a header: a segment of the library items (the check found no other).
+            if let Some(header) = header_of(&bytes) {
+                files.push((name, bytes, header));
+            }
+        }
+        let old = |name: &str| name.get(..10).is_some_and(|day| is_day(day) && day < before);
+        let (goes, stays): (Vec<_>, Vec<_>) = files.iter().filter(|(n, ..)| old(n)).partition(|(n, ..)| !waiting.contains(&format!("{DIR}/{client}/{n}")));
+        out.waiting.extend(stays.iter().map(|(n, ..)| format!("{client}/{n}")));
+        // What an earlier clean-up wrote alone is no gain.
+        if goes.iter().all(|(_, _, h)| !h.cleaned.is_empty()) {
+            continue;
+        }
+        let gone: HashSet<&str> = goes.iter().map(|(n, ..)| n.as_str()).collect();
+        let whole = |bytes: &[u8]| (complete_len(bytes) as u64, blake3::hash(&bytes[..complete_len(bytes)]).to_hex().to_string());
+        let mut replaced: Vec<Follow> = goes.iter().map(|(n, b, _)| (n, whole(b))).map(|(n, (bytes, blake3))| Follow { segment: n.clone(), bytes, blake3 }).collect();
+        // What earlier clean-ups dropped, and the beginnings of the segments others followed.
+        replaced.extend(goes.iter().flat_map(|(_, _, h)| h.replaced.iter().cloned()));
+        replaced.extend(files.iter().flat_map(|(_, _, h)| &h.follows).filter(|f| gone.contains(f.segment.as_str())).cloned());
+        replaced.sort_by(|a, b| (&a.segment, a.bytes, &a.blake3).cmp(&(&b.segment, b.bytes, &b.blake3)));
+        replaced.dedup();
+        out.lines += goes.iter().map(|(n, b, _)| parse(&client, n, b).lines.len()).sum::<usize>();
+        out.bytes += goes.iter().map(|(_, b, _)| b.len() as u64).sum::<u64>();
+        out.segments.extend(goes.iter().map(|(n, ..)| format!("{client}/{n}")));
+        if dry_run {
+            continue;
+        }
+        let day = goes.iter().filter_map(|(n, ..)| n.get(..10)).max().unwrap_or(before);
+        // An earlier clean-up whose place this one takes may have reached further.
+        let until = goes.iter().map(|(_, _, h)| h.cleaned.as_str()).chain([before]).max().unwrap_or(before);
+        let header = Header { history: VERSION, cleaned: until.to_string(), replaced, ..Header::default() };
+        let text = serde_json::to_string(&header).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))? + "\n";
+        // Named by its content: the clean-ups of two branches are two files.
+        let path = folder.join(format!("{day}-cleaned-{}.{}", &blake3::hash(text.as_bytes()).to_hex()[..8], journal::SEGMENT_EXT));
+        fs.write_atomic(&path, text.as_bytes())?;
+        fs.flush(&path)?;
+        flush_folder(fs, &folder);
+        for (name, ..) in &goes {
+            fs.remove_file(&folder.join(name))?;
+        }
+    }
+    Ok(out)
+}
+
+/// Whether `text` is a day as the segments name it (`YYYY-MM-DD`).
+pub fn is_day(text: &str) -> bool {
+    text.len() == 10 && text.is_ascii() && super::history::parse_time(&format!("{text}T00:00:00Z")).is_some()
+}
+
+/// The day before which clean-ups ([`clean`]) dropped the lines of `client`; none without one.
+pub fn cleaned(fs: &dyn FileSystem, project_dir: &Path, client: u16) -> Option<String> {
+    let entries = fs.list(&project_dir.join(DIR).join(client.to_string())).unwrap_or_default();
+    let headers = entries.into_iter().filter(|e| e.name.contains("-cleaned-")).filter_map(|e| header_of(&fs.read(&e.path).ok()?));
+    headers.map(|h| h.cleaned).filter(|day| !day.is_empty()).max()
+}
+
 /// The lines of `segments` in the order they were made: a segment's lines after the lines of
 /// the segments it follows that it saw, and lines of segments that do not follow each other
 /// (two clients, two branches) in the order of their numbers. One writer gives all clients of
 /// a session their numbers, so their lines come in the order the writer took them.
 pub fn ordered(segments: &[Segment]) -> Vec<&Line> {
+    order(segments).into_iter().map(|(i, n)| &segments[i].lines[n]).collect()
+}
+
+/// [`ordered`] as the places of the lines: the segment and the line in it.
+fn order(segments: &[Segment]) -> Vec<(usize, usize)> {
     let index: HashMap<(&str, &str), usize> = segments.iter().enumerate().map(|(i, s)| ((s.client.as_str(), s.name.as_str()), i)).collect();
     // Per segment: the segments it follows and how many of their lines it saw.
     let needs: Vec<Vec<(usize, usize)>> = segments
@@ -337,7 +461,7 @@ pub fn ordered(segments: &[Segment]) -> Vec<&Line> {
         let ready = (0..segments.len()).filter(open).filter(|&i| needs[i].iter().all(|&(j, seen)| next[j] >= seen.min(segments[j].lines.len()))).min_by_key(key);
         // A cycle (never written so): the lowest number goes on.
         let Some(i) = ready.or_else(|| (0..segments.len()).filter(open).min_by_key(key)) else { break };
-        out.push(&segments[i].lines[next[i]]);
+        out.push((i, next[i]));
         next[i] += 1;
     }
     out
@@ -419,11 +543,17 @@ const RECENT_LINES: usize = 2 * crate::engine::MAX_STEPS;
 /// read ([`recent`]): undo reaches no further back. The lines of a session that runs now (another
 /// window of this computer) are another client's: its steps are its own to undo. `own` is the
 /// client number of the session, `me` its id in the engine.
+/// Lines of other clients that came with a git merge or pull ([`arrivals`]) are placed after the own steps made
+/// before it: a property both sides changed is not undone across the merge.
 /// shortcut: reads the lines of the newest days; the index of the open cache (3.27) when long days are seen
 pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> Vec<Past> {
+    let arrived = arrivals::look(fs, project_dir);
     let own = own.to_string();
     let (segments, cut) = recent(fs, project_dir, &own, RECENT_LINES);
-    let kept = ordered(&segments);
+    let places = order(&segments);
+    let kept: Vec<&Line> = places.iter().map(|&(i, n)| &segments[i].lines[n]).collect();
+    // The own lines are the own steps, also those a branch of this folder brings back.
+    let came: Vec<Option<u64>> = places.iter().map(|&(i, n)| if segments[i].client == own { None } else { arrived.before(&segments[i].id(), segments[i].ends[n]) }).collect();
     let seen: HashSet<(&str, &str, u64)> = kept.iter().map(|l| (l.client.as_str(), l.session.as_str(), l.seq)).collect();
     // A journal line older than the lines read may be one of them left out (a segment the fold kept but did not remove).
     let floor = if cut { kept.iter().map(|l| l.seq).min().unwrap_or(0) } else { 0 };
@@ -438,8 +568,23 @@ pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> 
     waiting.sort_by_key(|l| l.seq);
     let running = running(fs, project_dir);
     let live = |l: &Line| running.iter().any(|(client, session)| *client == l.client && *session == l.session);
-    let steps = kept.into_iter().chain(waiting).filter(|l| l.command != super::replay::UNDECIDED);
+    let steps = across_merges(kept.into_iter().zip(came).chain(waiting.into_iter().map(|l| (l, None))).collect(), &own);
+    let steps = steps.into_iter().filter(|l| l.command != super::replay::UNDECIDED);
     steps.map(|l| past_of(l, &own, live(l), me)).collect()
+}
+
+/// `lines` in their order, each with the number of the last line of this folder before a git merge brought it (none:
+/// made in this folder, or there from the beginning), those a merge brought moved behind the lines of `own` made before it.
+fn across_merges<'a>(lines: Vec<(&'a Line, Option<u64>)>, own: &str) -> Vec<&'a Line> {
+    let (came, here): (Vec<_>, Vec<_>) = lines.into_iter().enumerate().partition(|(_, (_, came))| came.is_some());
+    // The place of each: after the last own line numbered up to the merge, not before where it was.
+    let mut out: Vec<(usize, usize, &Line)> = here.iter().map(|&(at, (l, _))| (at, 0, l)).collect();
+    for (at, (line, seq)) in came {
+        let last = here.iter().rev().find(|(_, (l, _))| l.client == own && Some(l.seq) <= seq).map_or(at, |(own_at, _)| *own_at);
+        out.push((last.max(at), 1 + at, line));
+    }
+    out.sort_by_key(|&(at, then, _)| (at, then));
+    out.into_iter().map(|(_, _, l)| l).collect()
 }
 
 /// The lines numbered above `after` in the newest days of the history of `client`: what the
@@ -620,8 +765,8 @@ fn op_json(op: &LineOp, device: Option<u64>) -> serde_json::Value {
 }
 
 /// The answer of the tool `project_history` on the history of `project_dir`: the lines that
-/// match `q` in the order they were made ([`ordered`]), how many matched, and what [`check`]
-/// finds wrong with the segments.
+/// match `q` in the order they were made ([`ordered`]), how many matched, what [`check`]
+/// finds wrong with the segments, and the day before which a clean-up dropped lines (null without one).
 pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::Value {
     let segments = read(fs, project_dir);
     let mut ids = HashMap::new();
@@ -644,7 +789,8 @@ pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::
             })
         })
         .collect();
-    serde_json::json!({ "lines": lines, "matched": matched.len(), "broken": check(fs, project_dir) })
+    let cleaned = segments.iter().map(|s| s.cleaned.as_str()).filter(|day| !day.is_empty()).max();
+    serde_json::json!({ "lines": lines, "matched": matched.len(), "broken": check(fs, project_dir), "cleaned_before": cleaned })
 }
 
 #[cfg(test)]

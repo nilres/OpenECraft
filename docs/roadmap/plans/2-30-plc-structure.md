@@ -110,6 +110,11 @@ to IDs one table at a time, then add the rows AG-12 has that the code lacks.
   terminals, converters (E-10-141). A connection end is a port by ID.
 - Done when: a drive without station joins a PROFINET bus through its port, is shown in `get_plc_hardware` and is
   checked like a station.
+- Built: `Hardware::ports` (`BusPort`: device by its ID, designation, kind, bus system, address). The order of the list
+  is the order shown, without a sort key, as `plc` is merged as a whole. A connection end (`PortRef`) names such a port
+  by `device_port`; the ports of stations stay names of their description. `set_bus_port` and `remove_bus_port` edit
+  them, `connect_ports` takes `device:port`, the PLC pane lists them and draws them in the topology. AutomationML
+  leaves them out and keeps them on import. Copying a device does not take its ports along.
 
 ## Order and parallelism
 

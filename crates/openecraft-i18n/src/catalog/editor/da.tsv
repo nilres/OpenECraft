@@ -1968,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} er opdateret
 Opened {}	{} er åbnet
 Opened {} from Vault (version {})	{} er åbnet fra Vault (version {})
 Opened {} from the project server	{} er åbnet fra projektserveren
-Opening	Åbning
 Opening angle of the door in the 3D view	Dørens åbningsvinkel i 3D-visningen
 Opening in the mounting plate / door: click two corners (round: in the properties)	Åbning i monteringsplade / dør: Klik på to hjørner (rund: i egenskaberne)
 Opening {}…	Åbner {}…
@@ -2489,7 +2488,6 @@ Routing around symbols	Føring uden om symboler
 Routing path	Føringsvej
 Routing path {} mm – double-click or Enter to finish	Føringsvej {} mm – dobbeltklik eller tryk på Enter for at afslutte
 Routing paths	Føringsveje
-Routing rules	Føringsregler
 Routing the cables and wires again… the routes shown are from before the last change	Kabler og ledninger føres igen… de viste føringer er fra før den seneste ændring
 Row	Række
 Row distance	Rækkeafstand

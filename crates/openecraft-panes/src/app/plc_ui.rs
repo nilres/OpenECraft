@@ -24,6 +24,9 @@ pub struct PlcUi {
     pub new_a: PortRef,
     pub new_b: PortRef,
     pub new_cable: String,
+    /// The device and the designation of a new bus port.
+    pub port_device: String,
+    pub port_name: String,
     /// The automatic configuration creates no bus cables.
     pub no_cables: bool,
 }
@@ -46,6 +49,10 @@ pub enum Action {
     RemoveRack(String, String),
     AddNetwork,
     RemoveNetwork(String),
+    /// A bus port for a device that is no station: its tag and the designation.
+    AddPort(String, String),
+    /// The ID of a bus port to remove.
+    RemovePort(u64),
     Connect,
     Disconnect(usize),
     CreateCables,
