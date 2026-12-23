@@ -1159,6 +1159,38 @@ fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
     assert!(!crate::env::dark_sheets(), "white sheets are the default");
 }
 
+/// The colours of the lines `symbol_icon` draws.
+fn icon_lines(theme: egui::Theme) -> Vec<Color32> {
+    fn lines(shape: &egui::Shape, out: &mut Vec<Color32>) {
+        match shape {
+            egui::Shape::Vec(v) => v.iter().for_each(|s| lines(s, out)),
+            egui::Shape::LineSegment { stroke, .. } => out.push(stroke.color),
+            _ => {}
+        }
+    }
+    let ctx = egui::Context::default();
+    ctx.set_theme(theme);
+    let prj = Project::default();
+    let mut out = Vec::new();
+    let full = ctx.run_ui(egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(200.0, 200.0))), ..Default::default() }, |ui| {
+        symbol_icon(ui, &prj, "coil", vec2(64.0, 48.0));
+    });
+    full.shapes.iter().for_each(|s| lines(&s.shape, &mut out));
+    full.drop_without_applying_deltas();
+    out
+}
+
+/// #1536, #1539: the previews stand on the pane, not on a sheet.
+#[test]
+fn symbol_previews_are_light_on_the_dark_theme_with_white_sheets() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    let brightness = |c: Color32| u32::from(c.r()) + u32::from(c.g()) + u32::from(c.b());
+    let dark = icon_lines(egui::Theme::Dark);
+    assert!(!dark.is_empty() && dark.iter().all(|c| brightness(*c) > 450), "{dark:?}");
+    let light = icon_lines(egui::Theme::Light);
+    assert!(!light.is_empty() && light.iter().all(|c| brightness(*c) < 300), "{light:?}");
+}
+
 #[test]
 fn the_junction_tool_takes_its_direction_from_the_wires() {
     let mut prj = Project::default();

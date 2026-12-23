@@ -5341,3 +5341,156 @@ fn a_change_to_a_page_another_program_removed_brings_its_file_back() {
         assert!(files.pages.iter().any(|pg| pg.id == id && pg.name == "Ours"), "listed: {listed}, {:?}", files.pages.iter().map(|p| &p.name).collect::<Vec<_>>());
     }
 }
+
+type Asked = std::sync::Arc<std::sync::Mutex<Vec<openecraft_api::ProjectEvent>>>;
+
+/// Describes the first page after every change, each time in other words; told of its own steps when `own`.
+struct Describer(Asked, bool);
+
+impl openecraft_api::Plugin for Describer {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "describer".into(), name: openecraft_api::Text::Borrowed("Describer"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let asked = self.0.clone();
+        reg.on_change_edit("describe", openecraft_api::Subscription { own: self.1, ..Default::default() }, move |prj, event| {
+            asked.lock().unwrap().push(event.clone());
+            let text = format!("After {} of {}", event.revision, prj.info.name);
+            Ok(vec![serde_json::json!({ "command": "set_page", "args": { "page": prj.pages[0].name, "description": text } })])
+        });
+        Ok(())
+    }
+}
+
+fn describer(own: bool) -> (Plugins, Asked) {
+    let asked = Asked::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Describer(asked.clone(), own), openecraft_api::Origin::BuiltIn).unwrap();
+    (plugins, asked)
+}
+
+#[test]
+fn an_edit_of_an_event_handler_is_a_step_of_its_own_with_its_cause() {
+    let (plugins, asked) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    let before = s.prj.pages[0].description.clone();
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of First"), "{}", s.prj.pages[0].description);
+    let entries = s.history.log().entries();
+    let (edit, answer) = (&entries[entries.len() - 2], &entries[entries.len() - 1]);
+    assert_eq!((answer.txn.origin, answer.txn.command.as_str()), (openecraft_core::engine::Origin::Plugin, "set_page"));
+    assert_eq!(answer.txn.cause, Some(openecraft_core::engine::Cause { plugin: "describer".into(), seq: edit.seq, depth: 1 }));
+    assert_eq!(edit.txn.cause, None);
+    s.refresh(&plugins, false);
+    assert_eq!(asked.lock().unwrap().len(), 1, "once per edit, and not of its own step");
+    // Its step undoes alone, and neither an undo nor a redo is answered: the redo steps stay.
+    s.undo();
+    s.refresh(&plugins, false);
+    assert_eq!((s.prj.pages[0].description.as_str(), s.prj.info.name.as_str()), (before.as_str(), "First"));
+    s.undo();
+    s.refresh(&plugins, false);
+    assert_ne!(s.prj.info.name, "First");
+    s.redo();
+    s.refresh(&plugins, false);
+    s.redo();
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "First" && s.prj.pages[0].description.ends_with("of First"));
+    assert!(s.take_notes().is_empty());
+}
+
+#[test]
+fn handlers_that_answer_their_own_edits_stop_after_eight() {
+    let (plugins, asked) = describer(true);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    let depths: Vec<u32> = s.history.log().entries().iter().filter_map(|e| e.txn.cause.as_ref()).map(|c| c.depth).collect();
+    assert_eq!(depths, (1..=openecraft_api::MAX_CHAIN).collect::<Vec<_>>());
+    assert_eq!(asked.lock().unwrap().len(), depths.len() + 1);
+    let notes = s.take_notes();
+    assert!(notes.len() == 1 && notes[0].contains("describer") && notes[0].contains('8'), "{notes:?}");
+    // The next edit starts anew.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of Second"));
+}
+
+#[test]
+fn an_edit_of_an_event_handler_waits_for_the_user_and_is_dropped_after_an_undo() {
+    let (plugins, _) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    s.refresh(&plugins, true);
+    assert!(!s.prj.pages[0].description.ends_with("of First"), "a gesture is not interrupted");
+    // Another edit meanwhile: the answer runs on the project as it is now.
+    rename(&mut s, "Second");
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "Second" && s.prj.pages[0].description.ends_with("of First"));
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert!(s.prj.pages[0].description.ends_with("of Second"));
+    // The edit answered is undone before the answer is there.
+    rename(&mut s, "Third");
+    s.refresh(&plugins, false);
+    s.undo();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert!(s.prj.info.name == "Second" && s.prj.pages[0].description.ends_with("of Second"), "{}", s.prj.pages[0].description);
+    // Another project opened meanwhile gets no edit.
+    rename(&mut s, "Fourth");
+    s.refresh(&plugins, false);
+    s.replace(demo_project(), None, None);
+    let steps = s.history.undo_steps();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(s.history.undo_steps(), steps);
+}
+
+/// An undo of a later edit leaves steps to redo, which an answer would drop.
+#[test]
+fn an_edit_of_an_event_handler_keeps_the_steps_to_redo() {
+    let (plugins, _) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    rename(&mut s, "Second");
+    s.undo();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(s.prj.info.name, "First");
+    s.redo();
+    assert_eq!(s.prj.info.name, "Second");
+}
+
+/// Every user of a shared project may have the plugin: only the one who edits lets it answer.
+#[test]
+fn an_edit_of_another_user_is_told_but_not_answered() {
+    let (plugins, asked) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    let before = s.prj.pages[0].description.clone();
+    s.rebase(|p| {
+        let mut p = p.clone();
+        p.info.name = "Theirs".into();
+        p
+    });
+    s.refresh(&plugins, false);
+    assert_eq!(asked.lock().unwrap().len(), 1);
+    assert_eq!((s.prj.info.name.as_str(), s.prj.pages[0].description.as_str()), ("Theirs", before.as_str()));
+}

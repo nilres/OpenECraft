@@ -135,6 +135,8 @@ pub struct Opts {
     /// drawn without it and the front end draws again (the editor's canvas, which never waits
     /// on the disk, plan 3.27 PR 12).
     pub drawing_ready: bool,
+    /// Width in mm no line of an SVG is thinner than (0: that of the lines themselves).
+    pub min_line: f32,
 }
 
 /// The drawn fields of `page` as `opts` draws them, kept loaded: loaded at once, or only once
