@@ -6,5 +6,6 @@
   segments now decide instead of the order in the project, so cables on such ways, and the
   fill there, can change once. All other routes, lengths and fill stay as they were: the
   demo and the example projects have no plant network, and with one laid under each of them
-  for the comparison the results are the same as before. Versions up to 0.1.7 refuse a
+  for the comparison the results are the same as before. Wires, hoses and duct fill in
+  cabinets are the same in all of them too. Versions up to 0.1.7 refuse a
   project with a closed segment.
