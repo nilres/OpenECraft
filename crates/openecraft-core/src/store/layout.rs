@@ -1667,20 +1667,20 @@ impl ProjectFolder {
     /// The archive (`.oecz`, version 3) of this folder with `prj` as its project: the
     /// files the folder would hold after a save (the manifest with the project's name,
     /// `project.json`, `pages/`, `data/`, `documents/`) and the `models/`, `library/` and
-    /// `history/` files of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
+    /// `history/` files (not with `no_history`) of the disk, never locks, temporary files, journals, `.cache/` or `output/`. The `manifest.json` and the optional PDF are those of other archives.
     /// The PDF is drawn with the reports of a registry (built-in and of plugins), as
     /// `archive::archive_with`.
     pub fn archive_with(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
-        let beside = self.beside_project()?;
+        let beside = self.beside_project(opts)?;
         self.archive_beside(prj, opts, reports, beside)
     }
 
-    /// The `models/`, `library/` and `history/` files of the disk an archive of this folder takes
-    /// ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
+    /// The `models/`, `library/` and (not with `no_history`) `history/` files of the disk an archive
+    /// of this folder takes ([`ProjectFolder::archive_with`]), read at once: an archive written beside the window (a job)
     /// takes them as they were when it started, while the window's saves go on.
-    pub fn beside_project(&self) -> Result<Beside, String> {
+    pub fn beside_project(&self, opts: &ArchiveOptions) -> Result<Beside, String> {
         let mut files = Vec::new();
-        for top in [MODELS, LIBRARY, "history"] {
+        for top in [MODELS, LIBRARY].into_iter().chain((!opts.no_history).then_some("history")) {
             for path in walk(&*self.fs, &self.dir().join(top)) {
                 let rel = rel_path(self.dir(), &path);
                 if !volatile(&rel) && !library::is_file(&rel) {
@@ -1691,7 +1691,7 @@ impl ProjectFolder {
         Ok(Beside(files))
     }
 
-    /// [`ProjectFolder::archive_with`] with the files `beside` read before.
+    /// [`ProjectFolder::archive_with`] with the files `beside` read before with the same options.
     pub fn archive_beside(&self, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports, beside: Beside) -> Result<Vec<u8>, String> {
         let mut prj = prj.clone();
         prj.sync_device_ids();
