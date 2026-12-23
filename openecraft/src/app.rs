@@ -585,6 +585,7 @@ impl App {
             recent = crate::recent::load(stored::get(storage, crate::recent::KEY), stored::get(storage, RECENT_KEY));
             shell = stored::get(storage, UI_KEY).unwrap_or_default();
             openecraft_client::encryption::set_required(shell.require_encryption);
+            openecraft_client::pins::set_all(shell.trusted_certificates.clone());
             if let Some(c) = storage.get_string(crate::ribbon::STORAGE_KEY).and_then(|s| crate::ribbon::Custom::from_json(&s).ok()) {
                 ribbon.custom = c;
             }
@@ -2205,6 +2206,7 @@ impl eframe::App for App {
         self.poll_update(&ctx);
         self.autosave.poll(&mut self.session, &mut self.parts_db);
         self.tell_refused_copy(&ctx);
+        openecraft_ui::encryption::trust_dialog(&ctx);
         if self.autosave.take_moved() {
             self.notify_ok(&ctx, tr("The project of the last session is now kept in the browser's file system."));
         }
@@ -2390,6 +2392,7 @@ impl eframe::App for App {
         stored::set(storage, RECENT_KEY, &crate::recent::plain_paths(&self.recent));
         stored::set(storage, crate::recent::TEMPLATES_KEY, &self.templates_ui.recent);
         let mut shell = self.shell.clone();
+        shell.trusted_certificates = openecraft_client::pins::all();
         shell.update_check = shell.updates.looks_at_start();
         shell.dirty = self.session.dirty();
         shell.closed = self.closed;

@@ -228,6 +228,9 @@ pub struct ShellState {
     pub server_autosave: crate::server_save::Settings,
     /// Plain http:// only to this computer (Settings › Servers › Advanced).
     pub require_encryption: bool,
+    /// Certificates trusted on first use: address → SHA-256 fingerprint
+    /// (`openecraft_client::pins`, Settings › Servers › Advanced).
+    pub trusted_certificates: std::collections::BTreeMap<String, String>,
 }
 
 impl Default for ShellState {
@@ -279,6 +282,7 @@ impl Default for ShellState {
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
             require_encryption: true,
+            trusted_certificates: Default::default(),
         }
     }
 }

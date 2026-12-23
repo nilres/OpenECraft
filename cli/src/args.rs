@@ -26,6 +26,8 @@ pub struct Options {
     pub project_server: Option<String>,
     /// `--project-token <token>`: the token of the project server.
     pub project_token: Option<String>,
+    /// `--trust <code>`: the certificate with this code is trusted for its server (pinned).
+    pub trust: Option<String>,
     /// `--upgrade`: a project of an older file format may be written over.
     pub upgrade: bool,
     pub help: bool,
@@ -114,6 +116,7 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
             "json" => &mut inv.options.json,
             "project-server" => &mut inv.options.project_server,
             "project-token" => &mut inv.options.project_token,
+            "trust" => &mut inv.options.trust,
             "as-role" | "as_role" => &mut inv.options.role,
             _ => {
                 inv.params.push((name.replace('-', "_"), value));

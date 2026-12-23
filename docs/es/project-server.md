@@ -90,12 +90,22 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `http://` sin cifrar solo a este equipo (`localhost`, `127.0.0.1`, `::1`) y lo rechazan
   hacia otros servidores con un mensaje. Se desactiva para pruebas y redes de laboratorio
   cerradas en *Ajustes › Servidores › Avanzado* (gestor de artículos: *Avanzado* junto a
-  *Conectar*; línea de comandos: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Los programas
-  de escritorio comprueban el certificado frente a las autoridades de certificación
-  públicas: todavía no confían ni en un certificado autofirmado ni en el de la autoridad
-  propia de una empresa. Un navegador confía en lo que confía su equipo, y en un
-  certificado autofirmado tras su aviso. El editor web también sigue el ajuste, aunque él
-  mismo se abra por `http://`.
+  *Conectar*; línea de comandos: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). El editor web
+  también sigue el ajuste, aunque él mismo se abra por `http://`.
+- **Certificados**: los programas de escritorio y la línea de comandos aceptan los
+  certificados de las autoridades de certificación públicas. En la primera conexión con un
+  servidor que tiene otro, autofirmado o de la autoridad propia de una empresa, el editor y
+  el gestor de artículos muestran su código (*Primera conexión con … Código del certificado
+  AB12-CD34-EF56-7890*): compárelo con el código del registro del servidor y elija
+  *Confiar*. La línea de comandos lo rechaza indicando el código y acepta `--trust <code>`
+  (o `OPENECRAFT_TRUST`). Después se confía en este certificado, no en la autoridad que lo
+  emitió, para esa dirección (fijado), sea cual sea el nombre para el que se emitió, hasta
+  que caduque. Un certificado cambiado que no avala ninguna autoridad pública, también uno
+  renovado de la autoridad de una empresa, se rechaza con el código antiguo y el nuevo:
+  quite la fijación en *Ajustes › Servidores › Avanzado › Certificados de confianza* (gestor
+  de artículos: *Avanzado*) y vuelva a conectarse, o dé el código nuevo a la línea de
+  comandos. Un navegador, y el editor web en él, confía en lo que confía su equipo, y en un
+  certificado autofirmado tras su aviso.
 - Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
   `https://example.com/projects`, inicie el servidor con `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` en el archivo de configuración): responde

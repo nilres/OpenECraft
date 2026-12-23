@@ -4134,15 +4134,23 @@ dependencies = [
 name = "openecraft-client"
 version = "0.1.7"
 dependencies = [
+ "axum",
  "ehttp",
+ "openecraft-auth",
+ "openecraft-client",
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-parts",
+ "rcgen",
+ "rustls",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "tokio",
+ "ureq",
  "url",
+ "webpki-roots",
  "windows-sys 0.61.2",
  "zeroize",
 ]

@@ -102,15 +102,10 @@ fn names(host: Option<&str>) -> Vec<String> {
 /// The SHA-256 fingerprint of a certificate: 32 bytes as upper case hex pairs joined by
 /// colons, as browsers show it.
 pub fn fingerprint(cert: &[u8]) -> String {
-    Sha256::digest(cert).iter().map(|b| format!("{b:02X}")).collect::<Vec<_>>().join(":")
+    openecraft_parts::certificate::fingerprint(&Sha256::digest(cert))
 }
 
-/// The first 8 bytes of a [`fingerprint`] in four groups (`AB12-CD34-EF56-7890`): short
-/// enough to read out on the phone, long enough to tell certificates apart.
-pub fn short_code(fingerprint: &str) -> String {
-    let hex: String = fingerprint.chars().filter(|c| c.is_ascii_hexdigit()).take(16).collect();
-    hex.as_bytes().chunks(4).map(|c| String::from_utf8_lossy(c).into_owned()).collect::<Vec<_>>().join("-")
-}
+pub use openecraft_parts::certificate::short_code;
 
 /// Connections that finished the TLS handshake, for `axum::serve`; slow or failed
 /// handshakes do not hold up the others.

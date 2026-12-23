@@ -556,6 +556,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`localhost`, `127.0.0.1`, `::1`); every other server is reached over `https://`.
   `OPENECRAFT_REQUIRE_ENCRYPTION=false` allows `http://` for tests and closed lab
   networks ([project server](project-server.md)).
+- Certificates: a server whose certificate no public authority signed (self-signed, or
+  of a company's own authority) is refused at the first connection with its code; compare
+  it with the code the server logged and run again with `--trust <code>` (or
+  `OPENECRAFT_TRUST=<code>`). The certificate is then trusted for that address (pinned, in
+  `trusted-certificates.json` of the data folder); a changed certificate is refused with
+  the old and the new code.
 - Parts server: `--server` / `--token`, the `OPENECRAFT_SERVER` / `OPENECRAFT_TOKEN`
   environment variables or the `parts_connect` tool (also with `user` / `password`);
   default the public parts server `https://parts-server.openecraft.org`

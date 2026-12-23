@@ -87,11 +87,21 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
   other servers with a message. It is switched off for tests and closed lab networks in
   *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
-  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
-  check the certificate against the public certificate authorities: they trust neither a
-  self-signed certificate nor one of a company's own authority yet. A browser trusts what
-  its computer trusts, and a self-signed certificate after its warning. The web editor
-  follows the setting too, also when it is opened over `http://` itself.
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The web editor follows the setting too,
+  also when it is opened over `http://` itself.
+- **Certificates**: the desktop programs and the command line take the certificates of
+  the public certificate authorities. At the first connection to a server with another
+  one, a self-signed certificate or one of a company's own authority, the editor and the
+  parts manager show its code (*First connection to … Certificate code
+  AB12-CD34-EF56-7890*): compare it with the code the server logged and choose *Trust*.
+  The command line refuses with the code and takes `--trust <code>` (or
+  `OPENECRAFT_TRUST`). This certificate, not the authority behind it, is then trusted for
+  that address (pinned), whatever name it is made out for, until it expires. A changed
+  certificate that no public authority vouches for, also a renewed one of a company's
+  authority, is refused with the old and the new code: remove the pin under *Settings ›
+  Servers › Advanced › Trusted certificates* (parts manager: *Advanced*) and connect
+  again, or give the command line the new code. A browser, and the web editor in it,
+  trusts what its computer trusts, and a self-signed certificate after its warning.
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/projects`, start the server with `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers

@@ -15,6 +15,20 @@ openecraft-parts = { path = "../openecraft-parts" }
 openecraft-core = { path = "../openecraft-core" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-integration = { path = "../openecraft-integration" }
+# `pinning`: the native transport of https:// requests with pinned certificates.
+ureq = { version = "3", optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"], optional = true }
+webpki-roots = { version = "1", optional = true }
+
+[dev-dependencies]
+openecraft-auth = { path = "../openecraft-auth" }
+openecraft-client = { path = ".", features = ["pinning"] }
+axum = "0.8"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net"] }
+
+[features]
+pinning = ["dep:ureq", "dep:rustls", "dep:webpki-roots"]
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_System_Threading"] }

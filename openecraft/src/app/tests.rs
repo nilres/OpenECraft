@@ -275,6 +275,15 @@ fn encryption_is_required_unless_switched_off() {
 }
 
 #[test]
+fn trusted_certificates_are_stored() {
+    let shell = ShellState { trusted_certificates: [("https://parts.lan:8090".to_string(), "AB:12".to_string())].into(), ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.trusted_certificates, shell.trusted_certificates);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert!(old.trusted_certificates.is_empty());
+}
+
+#[test]
 fn the_discord_button_is_shown_until_hidden() {
     let shell = ShellState { discord_button: false, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();

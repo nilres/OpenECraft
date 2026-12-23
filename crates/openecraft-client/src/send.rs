@@ -20,12 +20,16 @@ pub fn prepared(mut request: ehttp::Request) -> ehttp::Request {
 }
 
 /// Sends a request in the background (`ehttp::fetch`), prepared. A request Require
-/// encryption refuses ([`crate::encryption`]) fails without being sent.
+/// encryption refuses ([`crate::encryption`]) fails without being sent. With the feature
+/// `pinning` (the native applications) the certificate is checked by [`crate::pinned`].
 pub fn fetch(request: ehttp::Request, on_done: impl 'static + Send + FnOnce(ehttp::Result<ehttp::Response>)) {
     match crate::encryption::refused(&request.url) {
         // An address ehttp cannot send to fails like any request: later, off the caller's
         // stack, so that callers holding a lock the answer takes do not deadlock.
         Some(why) => ehttp::fetch(ehttp::Request::get("refused:"), move |_| on_done(Err(why))),
+        #[cfg(feature = "pinning")]
+        None => crate::pinned::fetch(prepared(request), on_done),
+        #[cfg(not(feature = "pinning"))]
         None => ehttp::fetch(prepared(request), move |answer| on_done(crate::encryption::checked(answer))),
     }
 }

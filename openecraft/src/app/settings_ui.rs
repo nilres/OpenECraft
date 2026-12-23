@@ -176,6 +176,7 @@ impl App {
         ui_kit::card(ui, |ui| {
             egui::CollapsingHeader::new(tr("Advanced")).id_salt("servers_advanced").default_open(!self.shell.require_encryption).show(ui, |ui| {
                 openecraft_ui::encryption::switch(ui, &mut self.shell.require_encryption);
+                openecraft_ui::encryption::trusted_list(ui);
             });
         });
         ui_kit::card(ui, |ui| {

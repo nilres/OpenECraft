@@ -25,6 +25,9 @@ pub fn run(argv: &[String]) -> Result<String, String> {
 /// [`run`]; `name` is the command, once it is known.
 fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, String> {
     let mut inv = args::parse(argv)?;
+    if let Some(code) = &inv.options.trust {
+        openecraft_client::pins::accept(code);
+    }
     let lang = inv.options.lang.clone();
     let lang = lang.as_deref();
     if let Some(code) = lang {

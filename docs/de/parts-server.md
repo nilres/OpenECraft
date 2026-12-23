@@ -366,12 +366,23 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   und lehnen es zu anderen Servern mit einer Meldung ab. Für Tests und geschlossene
   Labornetze wird es in *Einstellungen › Server › Erweitert* ausgeschaltet
   (Artikelmanager: *Erweitert* neben *Verbinden*; Kommandozeile:
-  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Die Desktop-Programme prüfen das Zertifikat
-  gegen die öffentlichen Zertifizierungsstellen: Weder einem selbstsignierten Zertifikat
-  noch einem der eigenen Zertifizierungsstelle eines Unternehmens vertrauen sie bisher.
-  Ein Browser vertraut dem, was sein Computer vertraut, und einem selbstsignierten
-  Zertifikat nach seiner Warnung. Auch der Webeditor folgt der Einstellung, selbst wenn er
-  über `http://` geöffnet ist.
+  `OPENECRAFT_REQUIRE_ENCRYPTION=false`). Auch der Webeditor folgt der Einstellung, selbst
+  wenn er über `http://` geöffnet ist.
+- **Zertifikate**: Die Desktop-Programme und die Kommandozeile nehmen die Zertifikate der
+  öffentlichen Zertifizierungsstellen. Bei der ersten Verbindung zu einem Server mit einem
+  anderen, einem selbstsignierten Zertifikat oder einem der eigenen Zertifizierungsstelle
+  eines Unternehmens, zeigen Editor und Artikelmanager seinen Code (*Erste Verbindung zu …
+  Zertifikatscode AB12-CD34-EF56-7890*): Vergleichen Sie ihn mit dem Code im Log des
+  Servers und wählen Sie *Vertrauen*. Die Kommandozeile lehnt mit dem Code ab und nimmt
+  `--trust <code>` (oder `OPENECRAFT_TRUST`). Danach wird diesem Zertifikat, nicht der
+  Zertifizierungsstelle dahinter, für diese Adresse vertraut (gepinnt), gleich auf welchen
+  Namen es ausgestellt ist, bis es abläuft. Ein geändertes Zertifikat, für das keine
+  öffentliche Zertifizierungsstelle bürgt, auch ein erneuertes der Zertifizierungsstelle
+  eines Unternehmens, wird mit altem und neuem Code abgelehnt: Entfernen Sie den Pin unter
+  *Einstellungen › Server › Erweitert › Vertrauenswürdige Zertifikate* (Artikelmanager:
+  *Erweitert*) und verbinden Sie sich erneut, oder geben Sie der Kommandozeile den neuen
+  Code. Ein Browser, und der Webeditor in ihm, vertraut dem, was sein Computer vertraut,
+  und einem selbstsignierten Zertifikat nach seiner Warnung.
 - Hinter einem Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare
   Tunnel mit `https://example.com/parts`, starten Sie den Server mit `--base-path /parts`
   (`OPENECRAFT_BASE_PATH`, `base_path` in der Konfigurationsdatei): Er antwortet unter

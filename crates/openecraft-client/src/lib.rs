@@ -16,6 +16,9 @@ pub mod encryption;
 pub mod project_credentials;
 pub mod eplan;
 pub mod places;
+pub mod pins;
+#[cfg(feature = "pinning")]
+pub mod pinned;
 pub mod workspaces;
 mod endpoint;
 mod projects;
