@@ -147,6 +147,22 @@ fn project_folders_open_and_save_through_their_manifest() {
     assert!(ProjectFolder::open(&file).is_ok(), "the manifest is still a manifest");
 }
 
+/// Plan 2.29, PR 2: a project folder written before the core rows gets them from its wires when the command line opens it.
+#[test]
+fn a_project_folder_without_core_rows_gets_them_when_it_is_opened() {
+    let dir = temp_dir("session-core-rows");
+    let carried = |p: &Project| -> std::collections::BTreeSet<(String, String)> { p.cables.iter().flat_map(|c| c.core_rows.iter().filter(|r| r.connection.is_some()).map(move |r| (c.tag.clone(), r.name.clone()))).collect() };
+    let mut prj = openecraft_core::sample::demo_project();
+    let synced = carried(&prj);
+    assert!(!synced.is_empty());
+    prj.cables.iter_mut().for_each(|c| c.core_rows.clear());
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(carried(s.project().unwrap()), synced);
+}
+
 #[test]
 fn saving_to_a_new_manifest_makes_a_project_folder() {
     let dir = temp_dir("session-new-oecproj");
@@ -320,7 +336,8 @@ fn a_command_on_a_project_folder_writes_a_revision_line_of_the_library_items_it_
         let mut found = Vec::new();
         for client in std::fs::read_dir(dir.join("plant/history")).into_iter().flatten().flatten() {
             for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
-                for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+                // The lines of the operation journal's history (`journal_history`) share the folder.
+                for text in std::fs::read_to_string(segment.path()).unwrap().lines().filter(|text| serde_json::from_str::<serde_json::Value>(text).is_ok_and(|v| v.get("library").is_some())) {
                     found.push((segment.file_name().to_string_lossy().into_owned(), serde_json::from_str(text).unwrap()));
                 }
             }
@@ -433,12 +450,16 @@ fn a_run_replays_the_journal_the_folder_lacks_and_writes_it_with_its_next_change
     assert_eq!(s.project().unwrap().pages[0].name, "Replayed");
     assert_eq!(s.take_warnings().len(), 1, "the replay is told");
     assert!(s.unsaved(), "the folder lacks it");
-    s.edit("", |p| p.info.name = "Changed".into()).unwrap();
+    s.edit("rename", |prj| prj.info.name = "Changed".into()).unwrap();
     s.write_back().unwrap();
+    // The replayed line in the history of its session, the run's change in the run's segment after it.
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, &dir.join("plant"));
+    let kept: Vec<(String, u64, String)> = history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.seq, l.command.clone()))).collect();
+    assert_eq!(kept, [("a1b2".to_string(), 1, "rename_page".to_string()), ("cli".to_string(), 2, "rename".to_string())]);
     let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
     assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("Replayed", "Changed"));
     assert!(!journal.join("0-2026-12-03-a1b2.jsonl").exists(), "the replayed segment goes");
-    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 1);
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 2, "the run's line is folded too");
     // Opened again: nothing to replay.
     let mut again = session();
     again.open(file.to_str().unwrap()).unwrap();
@@ -473,6 +494,59 @@ fn a_run_leaves_the_journal_of_a_running_editor_to_it() {
     let mut again = session();
     again.open(file.to_str().unwrap()).unwrap();
     assert_eq!(again.project().unwrap().pages[0].name, "Running");
+}
+
+/// The project folder of the demo project in `dir`/plant and its manifest.
+fn demo_folder(dir: &Path) -> PathBuf {
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()
+}
+
+/// The sessions and commands of the history of the project folder `plant`.
+fn kept_history(plant: &Path) -> Vec<(String, String)> {
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, plant);
+    history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.command.clone()))).collect()
+}
+
+#[test]
+fn a_save_that_keeps_files_another_program_changed_keeps_the_runs_steps_in_the_history() {
+    let dir = temp_dir("session-history-foreign");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // Another program (git) changes a page file while the run has the folder open.
+    let page = std::fs::read_dir(plant.join("pages")).unwrap().flatten().map(|e| e.path()).find(|p| p.extension().is_some_and(|e| e == "json")).unwrap();
+    let theirs = format!("{}\n", std::fs::read_to_string(&page).unwrap());
+    std::fs::write(&page, &theirs).unwrap();
+    s.edit("rename", |prj| prj.info.name = "Mine".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), theirs, "kept");
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Mine");
+    assert_eq!(kept_history(&plant), [("cli".to_string(), "rename".to_string())]);
+}
+
+#[test]
+fn steps_the_history_could_not_keep_are_kept_with_the_next_write() {
+    let dir = temp_dir("session-history-retry");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // The folded number cannot be read for a while.
+    let seq = plant.join(journal::DIR).join(journal::SEQ_FILE);
+    std::fs::create_dir_all(seq.parent().unwrap()).unwrap();
+    std::fs::write(&seq, "not json").unwrap();
+    s.edit("first", |prj| prj.info.name = "First".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(s.take_warnings().len(), 1, "the history cannot be written");
+    assert!(kept_history(&plant).is_empty());
+    std::fs::remove_file(&seq).unwrap();
+    s.edit("second", |prj| prj.info.name = "Second".into()).unwrap();
+    s.write_back().unwrap();
+    assert!(s.take_warnings().is_empty());
+    let commands: Vec<String> = kept_history(&plant).into_iter().map(|(_, c)| c).collect();
+    assert_eq!(commands, ["first", "second"]);
 }
 
 #[test]
@@ -571,7 +645,7 @@ fn further_placements_follow_the_edits_of_the_tools() {
 
 #[test]
 fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
-    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::{SymbolInst, DATED_FORMAT, FORMAT};
     let dir = temp_dir("session-raise");
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
@@ -596,11 +670,11 @@ fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
     other.agree_upgrade();
     other.save(None).unwrap();
     assert_eq!(std::fs::read(&backup).unwrap(), original);
-    assert_eq!(on_disk(), NEWEST_FORMAT);
+    assert_eq!(on_disk(), DATED_FORMAT);
     // The session that wrote the file first is asked nothing.
     std::fs::write(&file, &original).unwrap();
     std::fs::remove_file(&backup).unwrap();
     raise(&mut s);
     s.save(None).unwrap();
-    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+    assert!(on_disk() == DATED_FORMAT && !backup.exists());
 }

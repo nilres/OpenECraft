@@ -1,0 +1,45 @@
+{
+  "id": "d5011c5349848f22501f7f265a277e29",
+  "name": "WAGO.221-615",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WAGO.221-615",
+  "item": {
+    "number": "WAGO.221-615",
+    "type_number": "221-615",
+    "order_number": "221-615",
+    "manufacturer": "WAGO",
+    "supplier": "",
+    "description": "Splicing connector 221-615 with lever actuation, 5 conductors, 0.5 - 6 mm², 41 A, 450 V, transparent housing",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Splicing connector",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "450 V",
+    "current": "41 A",
+    "power": "",
+    "tech_data": "Conductors: 5\nCross-section: 0.5 - 6 mm²\nActuation: lever\nRated current: 41 A",
+    "certificates": "",
+    "datasheet": "",
+    "width": 37.4,
+    "height": 24.9,
+    "depth": 10.3,
+    "weight": 0.0075,
+    "mounting": "Junction box",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

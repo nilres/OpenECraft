@@ -134,8 +134,35 @@ fn an_rcbo_protects_its_own_circuit() {
     assert_eq!(by("-F2").residual, Some(100.0));
     assert_eq!(by("-Q1").residual, None);
     assert_eq!(by("-F3").residual, None);
-    assert!(openecraft_core::parts::residual_release("rcbo1n") && openecraft_core::parts::residual_release("rcd4"));
-    assert!(!openecraft_core::parts::residual_release("cb4_tm"));
+}
+
+/// A symbol of the user is what its function definition says, not what its key is: without one
+/// it is no protective device, with that of a breaker a breaker, with that of an RCBO (or one
+/// of the project derived from it) the residual current device of its circuit.
+#[test]
+fn a_user_symbol_with_the_rcbo_definition_is_an_rcbo() {
+    let mut k = Kit::new();
+    let own = openecraft_core::symlib::from_def(&k.prj.symbol("rcbo2").unwrap(), &k.prj.symbols);
+    let key = own.key.clone();
+    k.prj.symbols.extend([own]);
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym(&key, 100.0, 80.0, "-F1", "");
+    let f2 = k.sym("cb1", 100.0, 120.0, "-F2", "");
+    k.wire((l1, ""), (f1, "1"));
+    k.wire((f1, "2"), (f2, "1"));
+    k.part("-F1", FnKind::Breaker2, "1 3 2 4", |p| {
+        p.current = "16 A".into();
+        p.tech_data = "Rated residual current: 100 mA".into();
+    });
+    k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "10 A".into());
+    let residual = |prj: &Project| circuits(prj, &Netlist::build(prj, true)).into_iter().map(|c| (c.device, c.residual)).collect::<Vec<_>>();
+    assert!(residual(&k.prj).is_empty());
+    let d = openecraft_core::functions::derive(&k.prj, openecraft_core::functions::builtin_def("fn.rcbo2").unwrap());
+    openecraft_core::functions::define(&mut k.prj, d).unwrap();
+    for (def, ma) in [("fn.cb2", None), ("fn.rcbo2", Some(100.0)), ("user.rcbo2", Some(100.0))] {
+        openecraft_core::functions::assign(&mut k.prj, f1, def).unwrap();
+        assert_eq!(residual(&k.prj), [("-F1".to_string(), ma), ("-F2".to_string(), ma)], "{def}");
+    }
 }
 
 /// A fuse feeding a breaker directly and another through a residual current device:

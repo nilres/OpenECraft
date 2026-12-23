@@ -28,6 +28,7 @@ pub fn state_color(s: State) -> Color32 {
         State::Planned => crate::style::neutral(),
         State::Engineered => crate::style::ok(),
         State::PartDiffers => crate::style::warning(),
+        State::Gone => crate::style::error(),
     }
 }
 
@@ -372,17 +373,22 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
                     s.location = unsigned(&t);
                 }
                 ui.end_row();
+                ui.label(tr("Level of detail"));
+                ui.label(s.level.to_string());
+                ui.end_row();
             });
         });
         ui.add_space(6.0);
         openecraft_ui::ui_kit::card(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("pp_devices").auto_shrink([false, true]).show(ui, |ui| {
-                egui::Grid::new("pp_dev").striped(true).num_columns(9).spacing([6.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
+                egui::Grid::new("pp_dev").striped(true).num_columns(11).spacing([6.0, 3.0]).show(ui, |ui| {
+                    for h in [tr("Planning object"), tr("Level of detail"), tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
                     for (i, d) in s.devices.iter_mut().enumerate() {
+                        ui.label(pp::kind_title(d.object));
+                        ui.label(d.level.to_string());
                         for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
                             if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
                                 *field = trimmed(&t);
@@ -433,7 +439,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
                 if ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
                     actions.push(Action::ApplyTemplate(id, st.template.clone()));
                 }
-                ui.add(egui::TextEdit::singleline(&mut st.template).desired_width(120.0).hint_text(tr("name")));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
                 if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
                     actions.push(Action::SaveTemplate(id, st.template.clone()));
                 }

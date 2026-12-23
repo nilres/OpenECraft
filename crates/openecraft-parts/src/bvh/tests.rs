@@ -88,6 +88,23 @@ fn cull_keeps_every_visible_box() {
     assert!(boxes.iter().zip(&seen).all(|(b, &s)| s || !(b.0[2] > 10.0 && b.0[0].abs() < b.0[2] * 0.5 && b.0[1].abs() < b.0[2] * 0.5)));
 }
 
+#[test]
+fn inside_lists_what_cull_keeps() {
+    let mut rng = Rng(12);
+    let boxes: Vec<Aabb> = scene(&mut rng, 2000, 3000.0).into_iter().map(|(lo, hi)| ([lo[0] - 1500.0, lo[1] - 150.0, lo[2]], [hi[0] - 1500.0, hi[1] - 150.0, hi[2]])).collect();
+    let bvh = Bvh::build(&boxes);
+    let (mut seen, mut out) = (Vec::new(), vec![7]);
+    for half in [0.01, 0.1, 0.5] {
+        bvh.cull(&view(half), &mut seen);
+        bvh.inside(&view(half), &mut out);
+        let kept: Vec<usize> = (0..boxes.len()).filter(|&i| seen[i]).collect();
+        assert_eq!(out, kept, "half {half}");
+    }
+    assert!(!out.is_empty());
+    Bvh::build(&[]).inside(&view(0.5), &mut out);
+    assert!(out.is_empty());
+}
+
 /// Real numbers of picking and culling in a large layout (200 000 boxes); run with
 /// `cargo test --release -p openecraft-parts bench_pick -- --ignored --nocapture`.
 #[test]
@@ -121,4 +138,56 @@ fn bench_pick() {
     let cull = t.elapsed() / 100;
     println!("200000 boxes: build {build:?}, pick {pick:?} mean / {worst:?} worst (brute force {brute_time:?}), cull {cull:?}");
     assert!(worst.as_micros() < 1000, "picking takes {worst:?}");
+}
+
+#[test]
+fn overlapping_boxes_equal_brute_force() {
+    let mut rng = Rng(11);
+    let boxes = scene(&mut rng, 3000, 20_000.0);
+    let bvh = Bvh::build(&boxes);
+    let mut out = Vec::new();
+    for _ in 0..300 {
+        let lo = rng.v3(20_000.0);
+        let query = (lo, [lo[0] + rng.next() * 900.0, lo[1] + rng.next() * 900.0, lo[2] + rng.next() * 900.0]);
+        bvh.overlapping(&query, &mut out);
+        let expect: Vec<usize> = (0..boxes.len()).filter(|&i| (0..3).all(|k| boxes[i].0[k] <= query.1[k] && boxes[i].1[k] >= query.0[k])).collect();
+        assert_eq!(out, expect);
+    }
+    // A box touching the query only at a face counts.
+    let touching = Bvh::build(&[([0.0; 3], [1.0; 3]), ([2.0, 0.0, 0.0], [3.0, 1.0, 1.0])]);
+    touching.overlapping(&([1.0, 0.5, 0.5], [1.5, 0.5, 0.5]), &mut out);
+    assert_eq!(out, vec![0]);
+    Bvh::default().overlapping(&([0.0; 3], [1.0; 3]), &mut out);
+    assert!(out.is_empty());
+}
+
+#[test]
+fn ray_each_visits_what_the_ray_enters_before_the_limit() {
+    let mut rng = Rng(5);
+    let boxes = scene(&mut rng, 2000, 10_000.0);
+    let bvh = Bvh::build(&boxes);
+    for _ in 0..200 {
+        let origin = [rng.next() * 10_000.0, 500.0 + rng.next() * 1000.0, -2000.0];
+        let dir = [rng.next() - 0.5, -0.2 * rng.next(), 1.0];
+        // A fixed limit: every box entered before it, once.
+        let limit = 3000.0 + rng.next() * 6000.0;
+        let mut seen = Vec::new();
+        bvh.ray_each(origin, dir, limit, |i, t| {
+            assert_eq!(ray_box(origin, dir, &boxes[i]), Some(t));
+            seen.push(i);
+            limit
+        });
+        seen.sort_unstable();
+        let expect: Vec<usize> = (0..boxes.len()).filter(|&i| ray_box(origin, dir, &boxes[i]).is_some_and(|t| t < limit)).collect();
+        assert_eq!(seen, expect);
+        // The limit lowered to each hit: the nearest box, as `ray` finds it.
+        let mut nearest: Option<(usize, f32)> = None;
+        bvh.ray_each(origin, dir, f32::INFINITY, |i, t| {
+            if nearest.is_none_or(|b| t < b.1 || (t == b.1 && i < b.0)) {
+                nearest = Some((i, t));
+            }
+            nearest.map_or(f32::INFINITY, |b| b.1)
+        });
+        assert_eq!(nearest.map(|b| b.1), bvh.ray(origin, dir, |_| true).map(|b| b.1));
+    }
 }

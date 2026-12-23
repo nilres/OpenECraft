@@ -27,7 +27,7 @@ pub(super) fn project() -> Project {
     prj.structures.define(crate::structure::Aspect::Location, "AT1", "Attic");
     prj.structures.define(crate::structure::Aspect::Function, "PV", "Photovoltaics");
     prj.structures.define(crate::structure::Aspect::Function, "PE", "Earthing");
-    let db = PartsDb { parts: crate::parts::bundled::default_parts() };
+    let db = PartsDb::new(crate::parts::bundled::default_parts());
 
     // The office building beside the plant: two levels, a room of 8 × 6 m on each.
     let b3 = bld::add_building(&mut prj, "+B3").expect("house");
@@ -73,20 +73,20 @@ pub(super) fn project() -> Project {
     // All ten in series on the first MPP tracker of a 10 kW inverter.
     crate::parts::ensure_in_project(&mut prj, &db, "GEN.INV-PV-10KW");
     let mut inverter = crate::model::DeviceData::default();
-    inverter.parts.push(crate::parts::PartRef { number: "GEN.INV-PV-10KW".into(), count: 1, total: false });
+    inverter.parts.push(crate::parts::PartRef { number: "GEN.INV-PV-10KW".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=PV-T1".into(), inverter);
     solar::strings::add_string(&mut prj, solar::ArrayRef { roof: Some((b3, 0)), index: 0 }).expect("house");
     // The rails bonded to an equipotential bonding busbar under the inverter.
     crate::parts::ensure_in_project(&mut prj, &db, "GEN.MET-BAR-10");
     let mut bar = crate::model::DeviceData::default();
-    bar.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false });
+    bar.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=PV-PE1".into(), bar);
     prj.layout.buildings[b3].roofs[0].solar[0].earthing = "=PV-PE1".into();
     // The strings run to a generator junction box, from there the DC main cable to the
     // inverter.
     crate::parts::ensure_in_project(&mut prj, &db, "GEN.GAK-2S");
     let mut gak = crate::model::DeviceData::default();
-    gak.parts.push(crate::parts::PartRef { number: "GEN.GAK-2S".into(), count: 1, total: false });
+    gak.parts.push(crate::parts::PartRef { number: "GEN.GAK-2S".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=PV-U1".into(), gak);
     prj.layout.buildings[b3].roofs[0].solar[0].combiner = "=PV-U1".into();
 
@@ -122,7 +122,7 @@ pub(super) fn project() -> Project {
     // a ring earth electrode for the lightning protection (class III) whose down
     // conductors end on it, an air-termination rod on the ridge beside the PV array.
     let mut bar = crate::model::DeviceData::default();
-    bar.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false });
+    bar.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=PE-X1".into(), bar);
     let h = prj.layout.enclosures[office].height;
     panel::place_device_on(&mut prj, office, "=PE-X1", p(600.0, h - 600.0), Face::Wall(3)).expect("house");

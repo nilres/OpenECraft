@@ -1,0 +1,127 @@
+{
+  "id": "b94c7d45c1ec2ba8c08139385397c65f",
+  "name": "Preset counter, 1 stage",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "counter_1stage",
+  "item": {
+    "name": "Preset counter, 1 stage",
+    "key": "counter_1stage",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -4},
+            {"x": 36, "y": -4},
+            {"x": 36, "y": 4},
+            {"x": -4, "y": 4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 0},
+          "text": "n",
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -8},
+          "b": {"x": 8, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -8},
+          "b": {"x": 16, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 4},
+          "b": {"x": 16, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 4},
+          "b": {"x": 24, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 32, "y": 4},
+          "b": {"x": 32, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 8, "y": -8},
+        "label": "B1"
+      },
+      {
+        "pos": {"x": 16, "y": -8},
+        "label": "R"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "A2"
+      },
+      {
+        "pos": {"x": 16, "y": 8},
+        "label": "15"
+      },
+      {
+        "pos": {"x": 24, "y": 8},
+        "label": "16"
+      },
+      {
+        "pos": {"x": 32, "y": 8},
+        "label": "18"
+      }
+    ],
+    "bridges": [],
+    "category": "coils"
+  }
+}

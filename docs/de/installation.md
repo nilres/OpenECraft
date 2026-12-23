@@ -60,6 +60,12 @@ sind sie unsigniert und SmartScreen fragt beim ersten Start nach einer Bestätig
 `installer/icon.py` zeichnet das Anwendungssymbol (`assets/icon.png`, `assets/icon.ico`,
 `assets/icon.icns`, `assets/icon.svg`).
 
+Das Skript packt dieselben Programme außerdem ohne Setup in
+`OpenECraft-<version>-windows-x64-portable.zip`: an beliebiger Stelle entpacken und
+`openecraft.exe` starten. Bei Windows wird nichts eingetragen, und der Editor
+aktualisiert sich dort nicht selbst; Launcher wie ArtCraft Launcher installieren diese
+Datei.
+
 ## Linux-Pakete
 
 `installer/linux/build.sh` baut die Pakete für die Architektur der Build-Maschine nach
@@ -81,6 +87,17 @@ bash installer/linux/build.sh flatpak snap           # sandboxed packages
 | Jede Distribution | `OpenECraft-<version>-x86_64.flatpak` | `flatpak install --user OpenECraft-*.flatpak` | `flatpak-builder` |
 | Jede Distribution | `openecraft_<version>_amd64.snap` | `sudo snap install --dangerous openecraft_*.snap` | `snapcraft` |
 | Jede Distribution | `OpenECraft-<version>-linux-x86_64.tar.gz` | `./install.sh` (nach `~/.local`) | `tar` |
+
+Das Snap gibt es auch im [Snap Store](https://snapcraft.io/openecraft), der neue Versionen
+selbst installiert; die Datei der Tabelle ist für ein heruntergeladenes oder selbst gebautes
+Snap:
+
+```bash
+sudo snap install openecraft
+```
+
+Projekte auf USB-Sticks und anderen Wechseldatenträgern brauchen einmal
+`sudo snap connect openecraft:removable-media`.
 
 Die Programme heißen `openecraft`, `openecraft-parts-manager`, `openecraft-cli`,
 `openecraft-parts-server` und `openecraft-project-server`. Im AppImage werden sie mit

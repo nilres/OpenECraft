@@ -1,0 +1,62 @@
+{
+  "id": "03f75ce47df7cf54ecf331855ea7f619",
+  "name": "DEH.952400",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.952400",
+  "item": {
+    "number": "DEH.952400",
+    "type_number": "DG M TNS 275",
+    "order_number": "952400",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNguard M DG M TNS 275, TN-S system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "275 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 2 (T2)\nNominal discharge current In: 20 kA\nMax. discharge current Imax: 40 kA\nVoltage protection level Up: 1.5 kV\nCircuit: 4+0",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.48,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "DEH.952010"
+    ]
+  }
+}

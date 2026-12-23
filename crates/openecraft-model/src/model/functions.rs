@@ -24,6 +24,10 @@ pub struct FunctionDef {
     pub pins: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+    /// Item number given in the project (roadmap 3.7); empty: none, a built-in definition's is
+    /// derived (`crate::functions::number`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub number: String,
     /// Default property values of objects with this definition.
     #[serde(skip_serializing_if = "Values::is_empty")]
     pub defaults: Values,
@@ -46,8 +50,34 @@ pub struct FunctionDef {
     /// cross-section. `None`: as the kind has it (`functions::passes_potential_by_default`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pass_potential: Option<bool>,
+    /// A circuit breaker with a residual current release (RCBO): the residual current device of
+    /// its own circuit (`functions::residual_release`). `None`: as the built-in definition of
+    /// its symbol has it, also in a definition stored before the field.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub residual_release: Option<bool>,
     #[serde(skip)]
     pub builtin: bool,
+}
+
+impl FunctionDef {
+    /// Tells a 4-pole main switch from a 3-pole one by the connection points of the definition,
+    /// else of its symbol: both are stored under one name ([`FnKind::for_points`]).
+    pub fn settle_kind(&mut self, symbols: &crate::symlib::Symbols) {
+        self.kind = self.settled_kind(symbols);
+    }
+
+    /// The kind [`FunctionDef::settle_kind`] gives, also for a definition of a project read
+    /// without [`crate::model::Project::normalize`] (the checks of a web page's worker).
+    pub fn settled_kind(&self, symbols: &crate::symlib::Symbols) -> FnKind {
+        if self.kind != FnKind::Disconnector3 {
+            return self.kind;
+        }
+        let symbol = if self.pins.trim().is_empty() { symbols.get(&self.symbol) } else { None };
+        match symbol {
+            Some(sym) => self.kind.for_points(sym.pins.iter().map(|p| p.label)),
+            None => self.kind.for_points(self.pins.split_whitespace()),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]

@@ -17,7 +17,7 @@ use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry,
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::Area;
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
 use openecraft_i18n::tr_fmt;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -25,6 +25,8 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
+
+pub mod gateway;
 
 pub const MANIFEST: &str = "plugin.json";
 
@@ -36,7 +38,7 @@ const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
-    if request["method"] == "event" { longest.min(EVENT_TIMEOUT) } else { longest }
+    if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
 
 /// Sends a request to the plugin and returns its answer.
@@ -86,9 +88,132 @@ struct Description {
     /// Data only: user symbols as a project file stores them.
     symbols: Vec<openecraft_core::model::symlib::UserSymbol>,
     /// The events the plugin is told of with an `event` request: `changed`.
-    events: Vec<String>,
+    events: Vec<EventDesc>,
     /// Code steps of report definitions: answered by `report_step` with the table.
     report_steps: Vec<StepDesc>,
+    /// Machine translations of the project texts: answered by `translate` with one translation per line.
+    translators: Vec<PaneDesc>,
+    /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
+    plc_gateways: Vec<gateway::GatewayDesc>,
+}
+
+/// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum EventDesc {
+    Name(String),
+    Of {
+        event: String,
+        #[serde(default)]
+        areas: Vec<String>,
+        #[serde(default)]
+        kinds: Vec<String>,
+        #[serde(default)]
+        objects: Vec<String>,
+        /// Seconds: the events are gathered and sent as one `events` request at most once in this time ([`Outbox`]).
+        #[serde(default)]
+        interval: Option<f64>,
+    },
+}
+
+/// The fields of an `event` request, and of an event of an `events` request.
+fn event_value(ev: &crate::ProjectEvent) -> Value {
+    let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "seq": s.seq, "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
+    json!({ "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })
+}
+
+/// Most events an [`Outbox`] keeps; more become one of `everything`, as the log keeps no more steps.
+const MAX_PENDING: usize = openecraft_core::history::MAX_STEPS;
+
+/// The events of a plugin with an `interval`: gathered and sent in order as one `events` request once
+/// the interval has passed since the first of them. A request that fails is sent again with the next
+/// events; its error is the answer of the next event. Sent at once when the plugin is dropped.
+struct Outbox {
+    transport: Transport,
+    interval: Duration,
+    queue: std::sync::Mutex<Queue>,
+    /// Held while a request is sent, so that requests go one after the other.
+    sending: std::sync::Mutex<()>,
+}
+
+#[derive(Default)]
+struct Queue {
+    events: Vec<crate::ProjectEvent>,
+    /// The last step the plugin was sent; `since` of the next request.
+    since: u64,
+    /// The last step of `events`.
+    upto: u64,
+    /// A send is waiting for the interval.
+    waiting: bool,
+    error: Option<String>,
+}
+
+impl Queue {
+    /// More than [`MAX_PENDING`] events become one of `everything`.
+    fn bound(&mut self) {
+        if self.events.len() > MAX_PENDING {
+            let revision = self.events.last().map_or(0, |e| e.revision);
+            self.events = vec![crate::ProjectEvent { revision, everything: true, ..Default::default() }];
+        }
+    }
+}
+
+impl Outbox {
+    fn new(transport: Transport, interval: Duration) -> Arc<Outbox> {
+        Arc::new(Outbox { transport, interval, queue: Default::default(), sending: Default::default() })
+    }
+
+    fn push(self: &Arc<Self>, ev: &crate::ProjectEvent) -> Result<(), String> {
+        let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+        // The last step, not the highest: the log numbers its steps anew when it is cleared.
+        if let Some(step) = ev.steps.last() {
+            q.upto = step.seq;
+        }
+        q.events.push(ev.clone());
+        q.bound();
+        if !q.waiting {
+            q.waiting = true;
+            let (me, wait) = (Arc::downgrade(self), self.interval);
+            std::thread::spawn(move || {
+                std::thread::sleep(wait);
+                if let Some(me) = me.upgrade() {
+                    me.flush();
+                }
+            });
+        }
+        q.error.take().map_or(Ok(()), Err)
+    }
+
+    /// Sends what is gathered.
+    fn flush(&self) {
+        let _sending = self.sending.lock().unwrap_or_else(|e| e.into_inner());
+        let (events, since, upto) = {
+            let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+            q.waiting = false;
+            (std::mem::take(&mut q.events), q.since, q.upto)
+        };
+        if events.is_empty() {
+            return;
+        }
+        let values: Vec<Value> = events.iter().map(event_value).collect();
+        let sent = ask(&self.transport, json!({ "method": "events", "event": "changed", "since": since, "events": values }));
+        let mut q = self.queue.lock().unwrap_or_else(|e| e.into_inner());
+        match sent {
+            Ok(_) => q.since = upto,
+            Err(e) => {
+                let newer = std::mem::replace(&mut q.events, events);
+                q.events.extend(newer);
+                q.bound();
+                q.error = Some(e);
+            }
+        }
+    }
+}
+
+impl Drop for Outbox {
+    fn drop(&mut self) {
+        self.flush();
+    }
 }
 
 #[derive(Deserialize)]
@@ -261,6 +386,9 @@ struct CommandDesc {
     /// project is open.
     #[serde(default = "yes")]
     needs_project: bool,
+    /// The right per function the command needs (roadmap 4.11), e.g. `edit_library`.
+    #[serde(default)]
+    right: Option<String>,
 }
 
 fn yes() -> bool {
@@ -275,6 +403,9 @@ struct CheckDesc {
     graphics: Option<bool>,
     #[serde(default)]
     title: String,
+    /// What its messages mean and how to fix them, shown beside each message.
+    #[serde(default)]
+    explanation: Option<String>,
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
     #[serde(default)]
     scope: openecraft_core::ext::Scope,
@@ -285,6 +416,9 @@ struct CheckDesc {
     /// The parts of the project the check reads, as those of a report ([`ReportDesc::reads`]).
     #[serde(default)]
     reads: Vec<String>,
+    /// The trade of the check (`electrical`, `fluid`, …; empty: every trade), see `openecraft_core::ext::Check::trade`.
+    #[serde(default)]
+    trade: String,
 }
 
 /// The issues of a `check` answer.
@@ -328,11 +462,13 @@ pub struct External {
     transport: Transport,
     /// Whether its entries read drawings unless they say otherwise (`"graphics"` of the manifest).
     graphics: bool,
+    /// Its folder, where its PLC gateways start.
+    dir: PathBuf,
 }
 
 impl External {
     pub fn new(info: Info, transport: Transport) -> External {
-        External { info, transport, graphics: true }
+        External { info, transport, graphics: true, dir: PathBuf::from(".") }
     }
 
     /// The plugin in folder `dir`.
@@ -346,7 +482,7 @@ impl External {
         if m.run.is_empty() {
             return Err(tr_fmt!("{}: the program to run is missing", path.display()));
         }
-        Ok(External { graphics: m.graphics, ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
+        Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
     }
 }
 
@@ -636,6 +772,16 @@ struct IssueDesc {
     #[serde(default)]
     objects: Vec<u64>,
     discriminator: Option<String>,
+    /// A command of the plugins that removes the finding.
+    fix: Option<FixDesc>,
+}
+
+#[derive(Deserialize)]
+struct FixDesc {
+    title: String,
+    command: String,
+    #[serde(default)]
+    args: Value,
 }
 
 /// An issue of the plugin; `page` alone points at the page (item 0), a page the
@@ -643,7 +789,8 @@ struct IssueDesc {
 fn issue(d: IssueDesc, pages: usize) -> Issue {
     let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
-    let found = Issue::plain(severity, d.message, target).about(d.objects);
+    let mut found = Issue::plain(severity, d.message, target).about(d.objects);
+    found.fix = d.fix.map(|f| Box::new(Fix { text: IssueText::Plain(f.title), command: f.command, args: f.args }));
     match d.discriminator {
         Some(by) => found.discriminated(by),
         None => found,
@@ -675,11 +822,18 @@ impl Plugin for External {
             if !c.needs_project {
                 reg.without_project();
             }
+            if let Some(right) = &c.right {
+                reg.right(right);
+            }
         }
         for c in desc.checks {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
             reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g)? }))?, prj.pages.len()))
-                .scope(c.scope);
+                .scope(c.scope)
+                .check_trade(&c.trade);
+            if let Some(explanation) = c.explanation.filter(|e| !e.trim().is_empty()) {
+                reg.explain(explanation);
+            }
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {
@@ -782,14 +936,33 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
+            let (e, of, interval) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default(), None),
+                EventDesc::Of { event, areas, kinds, objects, interval } => (event, crate::Subscription { areas, kinds, objects }, interval),
+            };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
             }
+            let changes = openecraft_core::changes::ObjectChange::ALL.map(|c| c.name());
+            let unknown = of.kinds.iter().find(|k| !changes.contains(&k.as_str())).or_else(|| of.objects.iter().find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())));
+            if let Some(name) = unknown {
+                return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
+            }
             let t = self.transport.clone();
             // The ids of what changed, not the project: an event comes with every change.
-            reg.on_change(e, move |_, ev| {
-                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything })).map(|_| ())
-            });
+            match interval {
+                Some(secs) => {
+                    let outbox = Outbox::new(t, Duration::from_secs_f64(secs.clamp(1.0, 3600.0)));
+                    reg.on_change_of(e, of, move |_, ev| outbox.push(ev));
+                }
+                None => {
+                    reg.on_change_of(e, of, move |_, ev| {
+                        let mut request = event_value(ev);
+                        request["method"] = "event".into();
+                        ask(&t, request).map(|_| ())
+                    });
+                }
+            }
         }
         for s in desc.symbols {
             reg.symbol(s);
@@ -810,6 +983,20 @@ impl Plugin for External {
                 let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj, g)? }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
             });
+        }
+        for d in desc.translators {
+            let (t, name) = (self.transport.clone(), d.name.clone());
+            reg.translator(d.name.clone(), text(d.title, &d.name), Text::Owned(d.help), move |lines, source, target| {
+                #[derive(Deserialize)]
+                struct Answer {
+                    translations: Vec<Option<String>>,
+                }
+                let a: Answer = decode(ask(&t, json!({ "method": "translate", "name": name, "lines": lines, "source": source, "target": target }))?)?;
+                Ok(a.translations)
+            });
+        }
+        for g in desc.plc_gateways {
+            reg.plc_backend(gateway::backend(&self.dir, g));
         }
         Ok(())
     }

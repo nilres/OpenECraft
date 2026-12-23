@@ -45,7 +45,7 @@ fn targets(d: &mut dyn Draw, t: &PageTable, pos: P, text: &str, h: Anchor) {
     let left = match h { Anchor::Left => pos.x, Anchor::Center => pos.x - total / 2.0, Anchor::Right => pos.x - total };
     for (at, s, pg) in pages {
         if let Some(pg) = pg {
-            let x = left + at as f32 * SIZE * 0.62;
+            let x = left + at as f32 * SIZE * crate::text::LETTER;
             d.link(p(x, pos.y - SIZE * 0.7), p(x + text_width(s, SIZE), pos.y + SIZE * 0.7), pg);
         }
     }

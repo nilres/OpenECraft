@@ -1,0 +1,72 @@
+{
+  "id": "66b489704695a230eb4af8d9b73d454b",
+  "name": "BECK.EK1100",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EK1100",
+  "item": {
+    "number": "BECK.EK1100",
+    "type_number": "EK1100",
+    "order_number": "EK1100",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "EtherCAT coupler for EtherCAT terminals (E-bus)",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Bus coupler",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: EtherCAT\nSupply: 24 V DC",
+    "certificates": "",
+    "datasheet": "",
+    "width": 44,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "Us 0Vs Up 0Vp PE",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "Us",
+        "pos": [30.8, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "0Vs",
+        "pos": [37.4, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "Up",
+        "pos": [30.8, 46, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "0Vp",
+        "pos": [37.4, 46, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "PE",
+        "pos": [30.8, 74, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

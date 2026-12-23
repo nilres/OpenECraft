@@ -12,7 +12,7 @@ fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
     Ok(format!("{}\n", serde_json::to_string(value).map_err(unwritable)?).into_bytes())
 }
 
-/// The demo with a document page, an image, pictures and a baseline of all of it.
+/// The demo with a document page, an image, pictures and a checkpoint of all of it.
 fn project_with_files() -> Project {
     let mut prj = demo_project();
     let id = prj.new_id();
@@ -25,8 +25,7 @@ fn project_with_files() -> Project {
     prj.info.logo = Some(picture.clone());
     let item = FormItem::Image { a: Default::default(), b: Default::default(), picture: Some(picture), show: Default::default() };
     prj.forms.title_blocks.push(Form { items: vec![item], ..Default::default() });
-    let stored = prj.clone();
-    prj.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "As built", "", "", "").unwrap();
     prj
 }
 
@@ -196,7 +195,7 @@ fn embedded_files_are_plain_files_stored_once() {
 
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.pages.last().unwrap().graphics().document().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
-    assert_eq!(back.baselines[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
+    assert_eq!(back.revisions[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
 
     let mut broken = files.clone();
     broken.remove(pdf.0);
@@ -240,6 +239,8 @@ fn empty_data_has_no_files() {
 fn without_points() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     prj.format = prj.file_format();
     prj
 }
@@ -371,6 +372,20 @@ fn the_rules_belong_to_the_layout() {
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The property values of an object in a record of its own.
+        (
+            7,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
+        // The foreign keys of each system in a file of their own.
+        (
+            8,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
+             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -458,7 +473,7 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, demo_project().file_format()));
+    assert_eq!((conv.from, prj.format), (1.into(), demo_project().file_format()));
     assert!(conv.converted());
 }
 
@@ -538,8 +553,9 @@ fn default_objects() -> Project {
     let id = prj.new_id();
     prj.harnesses.push(harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
     prj.sync_device_ids();
-    let stored = prj.clone();
-    prj.baselines.push(compare::Baseline { name: "Default".into(), project: compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "Default", "", "", "").unwrap();
+    // A checkpoint is written in the newest format.
+    prj.format = prj.file_format();
     prj
 }
 
@@ -571,8 +587,8 @@ fn default_objects_write_only_their_keys() {
         let key = id_key(id);
         assert_eq!(text(&files, &group_path(&format!("data/{folder}"), id)), format!("{{\n  \"{key}\": {{\n    \"id\": {id},\n    \"tag\": \"{tag}\"\n  }}\n}}\n"));
     }
-    // A baseline leaves them out too.
-    let baseline = text(&files, &record_path("data/baselines", &file_stem("Default"), true));
+    // A checkpoint leaves them out too.
+    let baseline = text(&files, "data/revisions.json");
     for default in ["\"mirror\"", "\"rot\"", "\"color\"", "\"cross_section\"", "\"variant\""] {
         assert!(!baseline.contains(default), "{default}: {baseline}");
     }
@@ -634,7 +650,7 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
 #[test]
 fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
     let files = split(&demo_project()).unwrap();
-    let with = |layout: u32, format: u32| {
+    let with = |layout: u32, format: crate::model::FileFormat| {
         let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
         index["layout"] = layout.into();
         index["project"]["format"] = format.into();
@@ -1120,15 +1136,101 @@ fn a_client_file_with_conflict_markers_names_the_clash_command() {
     assert!(err.contains(&client) && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
 }
 
+/// The foreign keys of each system are a file of their own (layout 8), not part of the index; an
+/// index of layout 7 that holds them is read as before, also beside the files of a merge.
 #[test]
-fn foreign_keys_are_kept_in_the_index() {
-    assert!(!text(&split(&demo_project()).unwrap(), INDEX).contains("foreign_keys"), "nothing is written without keys");
+fn foreign_keys_are_a_file_per_system() {
+    assert!(!split(&demo_project()).unwrap().keys().any(|name| name.contains("foreign_keys")), "nothing is written without keys");
     let mut prj = demo_project();
     let page = prj.pages[0].id;
     prj.foreign_keys.put("eplan", "P1", Some(page));
+    prj.foreign_keys.put("eplan", "P2", Some(prj.pages[1].id));
     prj.foreign_keys.put("erp", "4711", Some(page));
     let files = split(&prj).unwrap();
-    assert!(text(&files, INDEX).contains("\"foreign_keys\""));
+    assert!(!text(&files, INDEX).contains("foreign_keys"));
+    let (eplan, erp) = (record_path("data/foreign_keys", &file_stem("eplan"), true), record_path("data/foreign_keys", &file_stem("erp"), true));
+    assert_eq!(files.keys().filter(|name| name.starts_with("data/foreign_keys/")).collect::<Vec<_>>(), [&eplan, &erp].into_iter().collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>());
+    assert!(text(&files, &eplan).contains("\"P2\"") && !text(&files, &eplan).contains("4711"));
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
+    // A key whose object is gone is no finding of the files.
+    let mut gone = prj.clone();
+    gone.foreign_keys.put("erp", "gone", Some(999_999));
+    let gone = split(&gone).unwrap();
+    let findings = file_check::check(&gone, || Some(join(&gone).map(|(p, _)| p)));
+    assert!(findings.is_empty(), "{findings:?}");
+    // A key of another system leaves the file of the first as it is.
+    let mut edited = prj.clone();
+    edited.foreign_keys.put("erp", "4712", Some(prj.pages[1].id));
+    let again = split(&edited).unwrap();
+    assert_eq!(again[&eplan], files[&eplan]);
+    assert_ne!(again[&erp], files[&erp]);
+    assert_eq!(again[INDEX], files[INDEX], "the index does not change with a key");
+    // Written by layout 7: the keys in the index.
+    let mut old = files.clone();
+    old.retain(|name, _| !name.starts_with("data/foreign_keys/"));
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 7.into();
+    index["project"]["foreign_keys"] = serde_json::to_value(&prj.foreign_keys).unwrap();
+    old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    assert_eq!(join(&old).unwrap().0.foreign_keys, prj.foreign_keys);
+    assert!(!only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&files[INDEX]), INDEX));
+    // A merge with a side of layout 7: the keys of its index and the files both count, the files first.
+    let mut both = files.clone();
+    index["project"]["foreign_keys"] = serde_json::json!({ "eplan": { "P1": 1, "P9": 9 }, "plm": { "x": 3 } });
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.foreign_keys;
+    assert_eq!((joined.object("eplan", "P1"), joined.object("eplan", "P2"), joined.object("eplan", "P9")), (Some(page), Some(prj.pages[1].id), Some(9)));
+    assert_eq!((joined.object("plm", "x"), joined.object("erp", "4711")), (Some(3), Some(page)));
+}
+
+/// The property values of an object are one JSON object keyed by property id, in its record of a
+/// group file by its id (layout 7); the index keeps none. An index of layout 6 that holds the rows
+/// is read as before, and a row this version cannot place stays in the index as it was.
+#[test]
+fn property_values_are_written_per_object_in_group_files() {
+    use crate::model::prop_value::PropValue;
+    use crate::model::properties::PropId;
+    let mut prj = demo_project();
+    let (a, b) = (prj.pages.iter().flat_map(|p| &p.symbols).next().unwrap().id, prj.pages[1].id);
+    let custom = PropId::make(3, PropId::FIRST_CUSTOM);
+    prj.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("x".into())));
+    prj.property_rows.set(a, custom, 2, Some(PropValue::Int(7)));
+    prj.property_rows.set(b, PropId(5), 0, Some(PropValue::Bool(true)));
+    let mut with_rest: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    with_rest["property_rows"].as_array_mut().unwrap().push(serde_json::json!({ "object": a, "prop": "0.13", "value": { "tensor": [1] }, "unit_display": "mm" }));
+    let prj = Project::from_json(&with_rest.to_string()).unwrap();
+    let files = split(&prj).unwrap();
+    assert_eq!(text(&files, INDEX).matches("\"object\"").count(), 1, "the index keeps only the row it cannot place");
+    assert!(text(&files, INDEX).contains("property_rows_rest") && text(&files, INDEX).contains("unit_display"));
+    let group = text(&files, &group_path("data/property_rows", a));
+    let key = format!("\"{}\": {{\n    \"id\": {a},\n    \"values\": {{\n      \"0.12\": {{\n        \"text\": \"x\"\n      }},\n      \"3.65536[2]\": {{\n        \"int\": 7\n      }}\n    }}", id_key(a));
+    assert!(group.contains(&key), "{group}");
+    assert!(!files.contains_key("data/property_rows/order.json"));
+    // A save that keeps the files of the values writes the index with the rest again.
+    assert!(prj.property_rows.any_raw_or(|_| false) && !prj.property_rows.extract(|o| o != a).any_raw_or(|_| false));
+    let mut edited = prj.clone();
+    edited.pages[1].description = "Changed".into();
+    let (since, kept) = split_since(&edited, Some(&prj)).unwrap();
+    assert!(kept.covers(&group_path("data/property_rows", a)) && !since.contains_key(&group_path("data/property_rows", a)));
+    assert_eq!(text(&since, INDEX), text(&split(&edited).unwrap(), INDEX));
+    let (back, _) = join(&files).unwrap();
+    assert_eq!(back.property_rows, prj.property_rows);
+    // Written by layout 6: the rows in the index.
+    let mut old = files.clone();
+    old.retain(|name, _| !name.starts_with("data/property_rows/"));
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 6.into();
+    index["project"].as_object_mut().unwrap().remove("property_rows_rest");
+    index["project"]["property_rows"] = with_rest["property_rows"].clone();
+    old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    assert_eq!(join(&old).unwrap().0.property_rows, prj.property_rows);
+    assert!(!only_reformed(Some(&old[INDEX]), &group_path("data/property_rows", a)) && !only_reformed(Some(&old[INDEX]), INDEX));
+    // A merge with a side of layout 6: the rows of its index and the group files both count.
+    let mut both = files.clone();
+    index["project"]["property_rows"] = serde_json::json!([{ "object": b, "prop": "0.7", "value": { "text": "theirs" } }]);
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.property_rows;
+    assert_eq!(joined.get(b, PropId(7), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
 }

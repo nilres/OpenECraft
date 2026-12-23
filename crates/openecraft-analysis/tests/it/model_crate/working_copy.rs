@@ -700,13 +700,13 @@ fn custom_properties_defined_under_the_clashing_number_are_renumbered() {
     };
     let (mine, theirs) = (define(&mut a, "Mine"), define(&mut b, "Theirs"));
     assert_eq!(mine, theirs, "the same id on both sides");
-    assert_eq!(mine.0 >> 16, u32::from(number) + 1);
+    assert_eq!((mine.client(), mine.counter()), (number, PropId::FIRST_CUSTOM));
     let page = add(&mut a, "A", 0)[0];
     a.property_rows.set(page, mine, 0, Some(PropValue::Text("x".into())));
     add(&mut b, "B", 0);
     let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
-    let moved = PropId(done.props[&mine.0]);
-    assert_eq!(moved.0 >> 16, u32::from(done.to) + 1);
+    let moved = done.props[&mine];
+    assert_eq!(moved.client(), done.to);
     let def = a.property_db.properties.iter().find(|d| d.key == "Mine").unwrap();
     assert_eq!(def.id, moved);
     assert_eq!(a.property_rows.get(done.ids[&page], moved, 0), Some(&PropValue::Text("x".into())));
@@ -719,7 +719,7 @@ fn custom_properties_defined_under_the_clashing_number_are_renumbered() {
     theirs_now.clients.0.retain(|c| c.number != pushed.client);
     theirs_now.clients.add(Client { number: pushed.client, name: NAME.into(), computer: "other".into() });
     let again = resolve(&mut pushed.clone(), &theirs_now, Some(&pushed), &computer(1)).unwrap().unwrap();
-    assert!(!again.props.contains_key(&shared.0));
+    assert!(!again.props.contains_key(&shared));
 }
 
 #[test]
@@ -815,4 +815,23 @@ fn a_planned_connection_follows_its_symbols_when_a_clash_is_resolved() {
     let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
     let pg = a.pages.iter().find(|p| p.id == done.ids[&page]).unwrap();
     assert_eq!(pg.conn_defs[0].planned(), Some((PinKey(done.ids[&ends[0]], 0), PinKey(done.ids[&ends[1]], 1))));
+}
+
+/// Regression: the connection a cable core carries is kept as text and follows its symbols too.
+#[test]
+fn a_cable_core_follows_its_symbols_when_a_clash_is_resolved() {
+    use openecraft_core::model::connection::ConnectionKey;
+    let (base, mut a, mut b) = same_number(100);
+    add(&mut b, "B", 4);
+    let page = add(&mut a, "A", 0)[0];
+    let ends = [a.new_id(), a.new_id()];
+    let (cable, row) = (a.new_id(), a.new_id());
+    let pg = a.pages.iter_mut().find(|p| p.id == page).unwrap();
+    pg.symbols.extend(ends.map(|id| SymbolInst { id, sym: "lamp".into(), ..Default::default() }));
+    a.cables.push(openecraft_core::model::Cable { id: cable, tag: "-W9".into(), cores: "1 2".into(), ..Default::default() });
+    a.cables.last_mut().unwrap().core_row_mut("1", || row).unwrap().connection = Some(ConnectionKey::new((ends[0], 0), (ends[1], 1)));
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
+    let core = a.cable("-W9").unwrap().core_row("1").unwrap();
+    assert_eq!(core.connection, Some(ConnectionKey::new((done.ids[&ends[0]], 0), (done.ids[&ends[1]], 1))));
+    assert_eq!(core.id, done.ids[&row], "the row is renumbered with the other objects");
 }

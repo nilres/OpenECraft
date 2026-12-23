@@ -27,6 +27,7 @@ the same powers as the editor.
   - the steps an agent follows: read the context, edit, run the validation, and only then hand the file over.
   CI runs every script against the engine and every example in the context files, so the skills cannot drift from
   the software.
+  The skill set is `skill/` ([plan 3.21](../roadmap/plans/3-21-agent-skill-set.md)).
 - **Side by side with people.** When a project is open in the editor, the editor hosts a session, as on a network
   share, and the command line or MCP server of an agent joins it as a guest instead of opening the files a second
   time. Agent and person then work in the same project at the same time without taking focus from each other: the
@@ -73,16 +74,16 @@ is derived from the operation log, so there is no second source of truth.
 
 ## Extension tiers
 
-Code that is not part of OpenECraft runs in one of three tiers ([ADR 0018](../adr/0018-extension-tiers.md), proposed).
-All three call the command registry, so a command written once is available to every tier and to the editor, the
-command line and MCP, with typed operations, undo and the caller's rights checked per command. General features go
-into OpenECraft itself; the tiers are for what does not belong upstream.
+Code that is not part of OpenECraft runs in one of three tiers
+([ADR 0018](../adr/0018-extensions-and-code-mode.md), proposed). All three call the command registry, so a command
+written once is available to every tier. General features go into OpenECraft itself; the tiers are for what does not
+belong upstream.
 
 | Tier | For | Runs on | Trust |
 | --- | --- | --- | --- |
-| Process plugin (exists, [plugins.md](../plugins.md)) | Integrations that need the machine: other programs over .NET or COM, databases, ERP clients, vendor SDKs; existing scripts in any language | Desktop, command line, servers | The rights of the user |
-| WASM plugin ([2.51](../roadmap/phase-2-object-model.md#2-51)) | Rust mods and shared extensions, report code steps, plugins in the web editor | Desktop and browser, one file | Sandboxed: the commands and permissions granted |
-| Code mode script ([2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs agents or users write and run at once | Desktop and browser | Sandboxed, step budget |
+| Process plugin (exists, [plugins.md](../plugins.md#external-plugins)) | Integrations that need the machine: other programs over .NET or COM, databases, ERP clients, vendor SDKs; existing tools in any language | Desktop, command line, MCP | The rights of the user |
+| WASM plugin ([2.13](../roadmap/phase-2-object-model.md#2-13)) | Mods and shared extensions, report code steps, plugins in the web editor | Desktop and browser | Sandboxed: the capabilities it declares, no files or network |
+| Code mode ([2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs written and run at once, as one batch | Desktop, command line, MCP and browser | Sandboxed: the commands its caller may use, within budgets |
 
 Formats stay declarative ([ADR 0007](../adr/0007-format-language.md)): a report that needs code names a registered step
 of a process or WASM plugin, never inline script.
@@ -119,16 +120,20 @@ is updated with every change, and the new `events`, `call` and `when` items need
 
 ## Distribution, rollout, trust and compatibility
 
-What every plugin tier gets ([2.52](../roadmap/phase-2-object-model.md#2-52), [2.53](../roadmap/phase-2-object-model.md#2-53)):
+What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-51),
+[2.52](../roadmap/phase-2-object-model.md#2-52), not built yet). A code mode program is shared as a
+[stored script](#stored-scripts) through the library instead.
 
 - **Distribution.** Install from a folder, a URL or a Git repository (`openecraft plugin install <repo>[/folder]`), with
   a version, an update check and uninstall, in the editor and on the command line. An index of public plugins can follow.
 - **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
   workstation loads, so a team gets the same tools without installing them one by one.
-- **Trust.** Before a plugin first loads, the editor shows its author and what it may do; plugins of the company set,
-  or signed by a key the company trusts, load without the question.
-- **Compatibility.** `plugin.json` names the supported range of `API_VERSION`; a plugin outside it is refused at load
-  with a message, not at its first call (see **Versions** above).
+- **Trust.** Before a plugin first loads, the editor shows its author and what it may do: a process plugin everything
+  the user may, a WASM plugin the capabilities it declares. Plugins of the company set, or signed by a key the company
+  trusts, load without the question.
+- **Compatibility.** `plugin.json` names the highest `API_VERSION` the plugin supports beside the lowest (`api`, see
+  **Versions** above). A plugin outside the range is refused at load with a message, not at its first call; today only
+  the lowest is checked.
 
 ## Stored scripts
 

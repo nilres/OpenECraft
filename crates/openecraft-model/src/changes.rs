@@ -1,13 +1,13 @@
 //! What a transaction changed, as a set of inputs of the query engine
 //! (`openecraft-query`, roadmap 2.4): pages and enclosures by their hidden id, the other
-//! top-level fields of the project as coarse areas. Found from the patch of the
-//! transaction, the one diff of the engine; no analysis reads it yet.
+//! top-level fields of the project as coarse areas, the rows of the device table by their tag
+//! beside their area. Found from the patch of the transaction, the one diff of the engine.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use openecraft_query::Key;
+use openecraft_query::{Key, StableKey};
 
-use crate::engine::{Change, FieldValue, Object, Op, Patch, TypedOp, PROJECT};
+use crate::engine::{Change, FieldValue, Object, ObjectKind, Op, Patch, PropRef, TypedOp, PROJECT};
 use crate::model::options::Item;
 use crate::model::structure::{Aspect, Dt};
 use crate::model::structure_levels::at_or_below;
@@ -26,6 +26,9 @@ pub enum Input {
     Layout,
     /// Any other top-level field of the project, by its name (library, settings, side tables).
     Area(&'static str),
+    /// A row of the device table, by the hash of its tag ([`Input::device`]), always beside
+    /// `Area("devices")`; 0: any row (a change that names none).
+    Device(u64),
     /// Everything: the history no longer knows the changes.
     All,
 }
@@ -39,8 +42,16 @@ impl Input {
             Input::Enclosure(id) => Key::new("enclosure", id),
             Input::Layout => Key::new("layout", &()),
             Input::Area(name) => Key::new("area", *name),
+            Input::Device(hash) => Key::new("device", hash),
             Input::All => Key::new("all", &()),
         }
+    }
+
+    /// The input of the device row `tag`: the stable hash of the tag, never 0.
+    pub fn device(tag: &str) -> Input {
+        let mut h = openecraft_query::Fnv::new();
+        tag.feed(&mut h);
+        Input::Device(h.finish().max(1))
     }
 }
 
@@ -60,6 +71,16 @@ impl ChangeSet {
             match (&*c.before, &*c.after) {
                 (FieldValue::pages(a), FieldValue::pages(b)) => by_id(a, b, |p: &Page| p.id, Input::Page, Input::Pages, &mut out),
                 (FieldValue::layout(a), FieldValue::layout(b)) => layout(a, b, &mut out),
+                (FieldValue::devices(a), FieldValue::devices(b)) => {
+                    let mut rows: BTreeSet<Input> = a.iter().filter(|(tag, row)| b.get(tag.as_str()) != Some(*row)).map(|(tag, _)| Input::device(tag)).collect();
+                    rows.extend(b.keys().filter(|tag| a.get(tag.as_str()).is_none()).map(|tag| Input::device(tag)));
+                    // The field differs beyond its rows (their ids): no row named, any may differ.
+                    if rows.is_empty() {
+                        rows.insert(Input::Device(0));
+                    }
+                    out.insert(Input::Area("devices"));
+                    out.extend(rows);
+                }
                 _ => {
                     out.insert(Input::Area(c.field()));
                 }
@@ -137,11 +158,14 @@ impl ChangeSet {
                 page(self, from.parent);
                 page(self, to.parent);
             }
-            TypedOp::Device { .. } => {
-                self.0.insert(Input::Area("devices"));
+            TypedOp::Device { tag, .. } => {
+                self.0.extend([Input::Area("devices"), Input::device(tag)]);
             }
-            TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } => {
-                self.0.extend([Input::Area("devices"), Input::Area("names")]);
+            TypedOp::DeviceId { tag, .. } => {
+                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(tag)]);
+            }
+            TypedOp::RenameDevice { before, after, .. } => {
+                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(before), Input::device(after)]);
             }
             TypedOp::PartRow { .. } => {
                 self.0.insert(Input::Area("parts"));
@@ -198,11 +222,26 @@ impl ChangeSet {
         for input in self.iter() {
             match input {
                 Input::Page(id) => pages.push(id),
-                Input::Pages | Input::All | Input::Area("devices" | "names" | "parts" | "pages") => return None,
+                Input::Pages | Input::All | Input::Device(_) | Input::Area("devices" | "names" | "parts" | "pages") => return None,
                 Input::Enclosure(_) | Input::Layout | Input::Area(_) => {}
             }
         }
         Some(pages)
+    }
+
+    /// The device rows that may differ, by the hashes of their tags ([`Input::device`]); `None`: any.
+    pub fn devices(&self) -> Option<BTreeSet<u64>> {
+        let mut out = BTreeSet::new();
+        for input in self.iter() {
+            match input {
+                Input::All | Input::Device(0) => return None,
+                Input::Device(hash) => {
+                    out.insert(hash);
+                }
+                _ => {}
+            }
+        }
+        Some(out)
     }
 
     pub fn iter(&self) -> impl Iterator<Item = Input> + '_ {
@@ -246,4 +285,156 @@ fn layout(a: &Layout, b: &Layout, out: &mut BTreeSet<Input>) {
     if rest != *b {
         out.insert(Input::Layout);
     }
+}
+
+/// What a step did to an object ([`Objects`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum ObjectChange {
+    Created,
+    Changed,
+    /// A symbol placed elsewhere on its page, or an object moved to another page.
+    Moved,
+    Deleted,
+}
+
+impl ObjectChange {
+    pub const ALL: [ObjectChange; 4] = [ObjectChange::Created, ObjectChange::Changed, ObjectChange::Moved, ObjectChange::Deleted];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            ObjectChange::Created => "created",
+            ObjectChange::Changed => "changed",
+            ObjectChange::Moved => "moved",
+            ObjectChange::Deleted => "deleted",
+        }
+    }
+}
+
+/// The names of the kinds of objects in [`Objects`]: the objects of the pages and the devices.
+pub const OBJECT_KINDS: [&str; 15] = [
+    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device",
+];
+
+/// The name of an object kind in [`OBJECT_KINDS`].
+pub fn kind_name(kind: ObjectKind) -> &'static str {
+    match kind {
+        ObjectKind::Page => "page",
+        ObjectKind::Symbol => "symbol",
+        ObjectKind::Wire => "wire",
+        ObjectKind::Text => "text",
+        ObjectKind::Shape => "shape",
+        ObjectKind::Dimension => "dimension",
+        ObjectKind::Image => "image",
+        ObjectKind::RefDrawing => "ref_drawing",
+        ObjectKind::ConnDef => "conn_def",
+        ObjectKind::CableDef => "cable_def",
+        ObjectKind::Junction => "junction",
+        ObjectKind::StructureBox => "structure_box",
+        ObjectKind::MacroBox => "macro_box",
+        ObjectKind::Region => "region",
+    }
+}
+
+/// The ids of the objects that steps created, changed, moved or deleted, by the kind of change and the kind of
+/// object ([`OBJECT_KINDS`]); ids only, never values. Found from the typed ops beside the [`ChangeSet`] of a step.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Objects {
+    pub ids: BTreeMap<(ObjectChange, &'static str), BTreeSet<u64>>,
+    /// Objects changed that the ops do not name (a field set whole, a level renamed, a project opened): the ids are not all.
+    pub partial: bool,
+}
+
+impl Objects {
+    /// Everything may have changed.
+    pub fn unknown() -> Objects {
+        Objects { partial: true, ..Default::default() }
+    }
+
+    /// The objects of applied `ops`: `prj` is the project after them, which gives the ids of device rows and the
+    /// kind of an object an op names by its id only.
+    pub fn of_ops_in(ops: &[Op], prj: &Project) -> Objects {
+        let mut o = Objects::default();
+        // The devices created or deleted with their id: their row is part of that.
+        let with_id: BTreeSet<&str> = ops.iter().filter_map(|op| match op {
+            Op::Typed(TypedOp::DeviceId { tag, .. }) => Some(tag.as_str()),
+            _ => None,
+        }).collect();
+        for op in ops {
+            match op {
+                Op::Rebase(p) => o.partial |= p.changes.iter().any(|c| holds_objects(c.field())),
+                Op::ReplaceProject => o.partial = true,
+                Op::Typed(t) => o.of_typed(t, prj, &with_id),
+            }
+        }
+        o
+    }
+
+    fn add(&mut self, change: ObjectChange, kind: &'static str, id: u64) {
+        self.ids.entry((change, kind)).or_default().insert(id);
+    }
+
+    /// The objects `object` brings or takes away: a page with what is on it.
+    fn add_object(&mut self, change: ObjectChange, object: &Object) {
+        self.add(change, kind_name(object.kind()), object.id());
+        if let Object::Page(pg) = object {
+            let all = crate::engine::objects_on(pg, |kind, id| self.add(change, kind_name(kind), id));
+            self.partial |= !all;
+        }
+    }
+
+    fn of_typed(&mut self, op: &TypedOp, prj: &Project, with_id: &BTreeSet<&str>) {
+        // Looked up on the page the op names, not in the whole project: a batch has many of them.
+        let kind_of = |page: u64, id: u64| prj.pages.iter().find(|pg| pg.id == page).and_then(|pg| crate::engine::kind_on(pg, id)).map(kind_name);
+        match op {
+            TypedOp::Create { object, .. } => self.add_object(ObjectChange::Created, object),
+            TypedOp::Delete { object, .. } => self.add_object(ObjectChange::Deleted, object),
+            TypedOp::SetProp { object, prop, .. } => {
+                let change = if *prop == PropRef::SymbolPos { ObjectChange::Moved } else { ObjectChange::Changed };
+                self.add(change, kind_name(prop.kind()), *object);
+            }
+            TypedOp::Update { object, before, .. } => self.add(ObjectChange::Changed, kind_name(before.kind()), *object),
+            TypedOp::Move { object, to, .. } => match kind_of(to.parent, *object) {
+                Some(kind) => self.add(ObjectChange::Moved, kind, *object),
+                None => self.partial = true,
+            },
+            TypedOp::Reorder { object, parent, .. } => match if *parent == PROJECT { Some("page") } else { kind_of(*parent, *object) } {
+                Some(kind) => self.add(ObjectChange::Changed, kind, *object),
+                None => self.partial = true,
+            },
+            // The row of a device that stays (a first part assigned, the last value cleared) changes the device; one
+            // created or deleted has its id from a `DeviceId` op beside this one.
+            TypedOp::Device { tag, .. } => {
+                if let Some(id) = prj.names.get(tag.as_str()).filter(|_| !with_id.contains(tag.as_str())) {
+                    self.add(ObjectChange::Changed, "device", *id);
+                }
+            }
+            TypedOp::DeviceId { before, after, .. } => match (before, after) {
+                (None, Some(id)) => self.add(ObjectChange::Created, "device", *id),
+                (Some(id), None) => self.add(ObjectChange::Deleted, "device", *id),
+                (Some(_), Some(id)) => self.add(ObjectChange::Changed, "device", *id),
+                (None, None) => {}
+            },
+            TypedOp::RenameDevice { id, .. } => self.add(ObjectChange::Changed, "device", *id),
+            // The texts of every holder of the level change, unnamed.
+            TypedOp::RenameSegment { .. } => self.partial = true,
+            TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
+            TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
+        }
+    }
+
+    pub fn extend(&mut self, other: &Objects) {
+        for (key, ids) in &other.ids {
+            self.ids.entry(*key).or_default().extend(ids);
+        }
+        self.partial |= other.partial;
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.ids.is_empty() && !self.partial
+    }
+}
+
+/// Whether a field of the project holds the objects of [`Objects`].
+fn holds_objects(field: &str) -> bool {
+    matches!(field, "pages" | "devices" | "names")
 }

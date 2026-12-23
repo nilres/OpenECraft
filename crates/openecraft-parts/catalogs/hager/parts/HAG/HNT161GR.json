@@ -1,0 +1,52 @@
+{
+  "id": "9871b7ed4d2fe66cbacc9f9403dc8130",
+  "name": "HAG.HNT161GR",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HNT161GR",
+  "item": {
+    "number": "HAG.HNT161GR",
+    "type_number": "HNT161GR",
+    "order_number": "HNT161GR",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Circuit breaker h3+ P250, electronic trip unit LSnI, 4P, 160 A, 40 kA",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "160 A",
+    "power": "",
+    "tech_data": "Frame: h3+ P250\nTrip unit: LSnI (electronic)\nBreaking capacity: 40 kA\nPoles: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 140,
+    "height": 165,
+    "depth": 105,
+    "weight": 2.4,
+    "mounting": "Mounting plate",
+    "mounting_data": {
+      "power_loss": 25
+    },
+    "functions": [
+      {
+        "kind": "Breaker4",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "HAG.HXT041H",
+      "HAG.HXA011H",
+      "HAG.HXA021H"
+    ]
+  }
+}

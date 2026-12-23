@@ -1,7 +1,6 @@
 # English<TAB>Русский – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(все)
 (no entries)	(нет записей)
-(no part)	(без изделия)
 (no structure)	(без структуры)
 (none)	(нет)
 (optional)	(необязательно)
@@ -30,6 +29,10 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+Align bottom	Выровнять по нижнему краю
+Align left	Выровнять по левому краю
+Align right	Выровнять по правому краю
+Align top	Выровнять по верхнему краю
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
 Angle	Угол
@@ -41,6 +44,7 @@ Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
+Author	Автор
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
@@ -81,13 +85,16 @@ Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
 Centimetre	Сантиметр
+Centre horizontally	Центрировать по горизонтали
 Centre point	Центр
+Centre vertically	Центрировать по вертикали
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
 Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
 Channel	Канал
 Characteristic	Характеристика
+Check	Проверка
 Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
 Checking the project	Идёт проверка проекта
@@ -126,8 +133,10 @@ Connection class {} already exists	Класс соединения {} уже с�
 Connection point	Точка подключения
 Connection point {}	Точка подключения {}
 Connection points	Точки подключения
+Connection points: {}	Точки подключения: {}
 Connections	Соединения
 Connector	Разъём
+Contact image	Зеркало контактов
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакты дребезжат при замыкании
@@ -176,7 +185,7 @@ Description (page macros: default the page description)	Описание (мак
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
-Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
+Device box	Блок устройства
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -224,6 +233,7 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
 Export failed: {}	Ошибка экспорта: {}
@@ -233,13 +243,16 @@ Face	Поверхность
 Failed	Сбой
 Fastening	Крепление
 Favorites	Избранное
+Field cables	Полевые кабели
 Field wiring	Полевой монтаж
 File	Файл
 Files	Файлы
 Fill level	Степень заполнения
 Filter	Фильтр
 Filter circuits…	Фильтр цепей…
+Filter connections…	Фильтр соединений…
 Filter devices…	Фильтр устройств…
+Filter projects…	Фильтр проектов…
 First fault current Id (A)	Ток первого замыкания Id (А)
 Fit	Вписать
 Fits	Подходит к
@@ -265,6 +278,7 @@ Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
 General	Общие
+Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
@@ -314,6 +328,8 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid item number: {}	Недопустимый номер элемента: {}
+Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
@@ -321,11 +337,10 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
-Junction box with terminals	Распределительная коробка с клеммами
-Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
+Label	Надпись
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -335,7 +350,7 @@ Last changed	Последнее изменение
 Last changed by	Последнее изменение внёс
 Layer	Слой
 Layers	Слои
-Leave out stored baselines and wiring marks	Не включать сохранённые базовые версии и отметки проводки
+Leave out checkpoints, release projects and wiring marks	Не включать контрольные точки, проекты выпусков и отметки проводки
 Left	Слева
 Left side	Левая сторона
 Legal and privacy	Правовая информация и конфиденциальность
@@ -368,6 +383,7 @@ Location (+)	Место установки (+)
 Locked	Заблокирован
 Locked by {}	Заблокировано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Сопротивление петли Zs (Ом)
 Luminaires	Светильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Светильники без светораспределения и без светового потока остаются тёмными: {}
@@ -391,6 +407,8 @@ Material	Материал
 Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
+Message	Сообщение
+Messages	Сообщения
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
 Metre	Метр
 Millimetre	Миллиметр
@@ -415,17 +433,16 @@ NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
 Name (default: the name of the file)	Имя (по умолчанию: имя файла)
-Name of the block	Имя блока
 Name of the copy	Имя копии
 Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
-Name of the scheme	Имя схемы
 Name of the template	Имя шаблона
 Net	Цепь
 Never	Никогда
 New group	Новая группа
 New installation	Новая установка
 New name	Новое имя
+New part number	Новый номер изделия
 Next	Далее
 Next inspection	Следующая проверка
 Next page	Следующий лист
@@ -435,6 +452,8 @@ No cable {}	Нет кабеля {}
 No circuit {}	Нет цепи {}
 No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
+No connection {}	Нет соединения {}
+No core {} on cable {}	Нет жилы {} в кабеле {}
 No device {}	Нет устройства {}
 No enclosure {}	Нет корпуса {}
 No escape route {}	Нет эвакуационного пути {}
@@ -457,10 +476,12 @@ No parts found	Изделия не найдены
 No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
+No projects found	Проекты не найдены
 No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No report block {}	Нет блока отчёта {}
+No revision {}	Нет ревизии {}
 No room named {}	Нет помещения с именем {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
 No rule {}	Нет правила {}
@@ -507,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Числ
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
 OK	OK
+Object	Объект
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
@@ -521,6 +543,7 @@ Orientation	Ориентация
 Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
+Outline	Контур
 Output	Выход
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
@@ -609,6 +632,7 @@ Press	Пресс
 Previous page	Предыдущий лист
 Price	Цена
 Price unit	Единица цены
+Printing failed: {}	Сбой печати: {}
 Privacy	Конфиденциальность
 Problem	Проблема
 Problems	Проблемы
@@ -666,6 +690,7 @@ Reject	Отклонить
 Relative humidity	Относительная влажность
 Relay	Реле
 Relay, time relay, counter	Реле, реле времени, счётчик
+Release	Выпустить
 Released	Выпущено
 Released pages cannot be moved	Выпущенные листы нельзя перемещать
 Remark	Примечание
@@ -688,6 +713,7 @@ Required	Требуется
 Required illuminance	Требуемая освещённость
 Required uniformity	Требуемая равномерность
 Reserve	Резерв
+Reset filter	Сбросить фильтр
 Resistor	Резистор
 Resolution	Разрешение
 Responsible for the content	Ответственный за содержание
@@ -727,6 +753,7 @@ Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
 Segment	Участок
+Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
 Selection list	Список выбора
@@ -792,6 +819,7 @@ Supply system	Питающая сеть
 Swing frame	Поворотная рама
 Symbol	Символ
 Symbol key	Ключ символа
+Symbol: {}	Символ: {}
 Symbolic address	Символьный адрес
 Symbols	Символы
 System	Система
@@ -815,6 +843,7 @@ Test instrument	Измерительный прибор
 Test instruments (IEC 61557)	Измерительные приборы (IEC 61557)
 Tested by	Проверил
 Text	Текст
+Text height in mm	Высота текста в мм
 Text to find	Искомый текст
 Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
@@ -839,7 +868,6 @@ The reference drawing {} has no linked file	У опорного чертежа {
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	У опорной точки участка нет широты и долготы: солнце нельзя разместить
 The required values are not reached	Требуемые значения не достигнуты
 The required values are reached	Требуемые значения достигнуты
-The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The scheme needs a name	Для схемы требуется имя
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
@@ -875,6 +903,7 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
@@ -883,7 +912,6 @@ Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
 Unknown property: {}	Неизвестное свойство: {}
-Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
@@ -892,7 +920,9 @@ Unknown segment: {}	Неизвестный участок: {}
 Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
+Unknown view: {}	Неизвестное представление: {}
 Update	Обновить
+Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
 User	Пользователь
@@ -915,6 +945,7 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
+Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
 Window	Окно
@@ -974,6 +1005,7 @@ yes	да
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
 {} parts	Изделий: {}
+{} projects	Проектов: {}
 {} symbols	Символов: {}
 {} users	Пользователей: {}
 {} wires	Проводов: {}

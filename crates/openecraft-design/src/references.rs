@@ -20,8 +20,9 @@ pub const DIRECTION_PROPERTY: &str = "function.interruption_direction";
 
 /// The direction an interruption point is given by [`DIRECTION_PROPERTY`]: `Some(true)`
 /// outgoing, `Some(false)` incoming, `None` from its arrow.
-pub fn chain_direction(symbol: &SymbolInst) -> Option<bool> {
-    let value = symbol.values.get(DIRECTION_PROPERTY)?.trim();
+pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {
+    let value = symbol.own(prj, DIRECTION_PROPERTY)?;
+    let value = value.trim();
     if value.eq_ignore_ascii_case("outgoing") {
         Some(true)
     } else if value.eq_ignore_ascii_case("incoming") {
@@ -75,10 +76,11 @@ impl Display {
 pub fn display(prj: &Project, symbol: &SymbolInst) -> Display {
     let defaults = &prj.property_db.project_defaults;
     let code = |v: Option<&String>| v.and_then(|v| Display::from_code(v));
-    code(symbol.values.get(DISPLAY_PROPERTY))
+    let own = |v: Option<std::borrow::Cow<str>>| v.and_then(|v| Display::from_code(&v));
+    own(symbol.own(prj, DISPLAY_PROPERTY))
         .or_else(|| crate::functions::of_symbol(prj, symbol).and_then(|f| code(f.defaults.get(DISPLAY_PROPERTY))))
         .or_else(|| code(defaults.get(DISPLAY_PROPERTY)))
-        .or_else(|| code(prj.devices.get(&symbol.tag).and_then(|d| d.values.get(DEVICE_DISPLAY_PROPERTY))))
+        .or_else(|| own(prj.device_own(&symbol.tag, DEVICE_DISPLAY_PROPERTY)))
         .or_else(|| code(defaults.get(DEVICE_DISPLAY_PROPERTY)))
         .unwrap_or_default()
 }
@@ -117,6 +119,20 @@ pub fn aux_order(prj: &Project, tag: &str, auxs: &[Loc]) -> Vec<Loc> {
     order.into_iter().map(|i| auxs[i]).collect()
 }
 
+/// The auxiliary functions of `device` its main function refers to and shows in its contact image, in [`aux_order`]:
+/// one shown by a pair cross-reference is left out, its references go to that one (EPLAN).
+pub fn main_auxs(prj: &Project, tag: &str, device: &DeviceEntry) -> Vec<Loc> {
+    let mut auxs = aux_order(prj, tag, &device.auxs);
+    auxs.retain(|l| pairs(prj, device, l.sym_id).is_empty());
+    auxs
+}
+
+/// The pair cross-references of the function `function` of `device` ([`representation::pair_cross_reference`]).
+pub fn pairs<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<&'a Loc> {
+    let pair = |l: &&Loc| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && s.function == function && representation::placed_type(prj, l.page, s).key == "pair_cross_reference");
+    device.overviews.iter().filter(pair).collect()
+}
+
 /// The place in the device definition of each of the auxiliary functions `symbols`, if it
 /// has one.
 fn definition_places(prj: &Project, tag: &str, symbols: &[Option<&SymbolInst>]) -> Vec<Option<usize>> {
@@ -125,11 +141,12 @@ fn definition_places(prj: &Project, tag: &str, symbols: &[Option<&SymbolInst>]) 
     // The contacts the function templates of its parts define, as often as each part is
     // there, but no more often than there are functions to match.
     let most = u32::try_from(symbols.len()).unwrap_or(u32::MAX);
-    let templates: Vec<(ContactKind, Vec<String>)> = device
-        .parts
+    // A variant defines the contacts of its base (roadmap 2.22), which the project holds with it.
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let parts: Vec<_> = device.parts.iter().filter_map(|r| find(&r.number).map(|p| (openecraft_parts::variant::resolve(p, &find), r.quantity().min(most)))).collect();
+    let templates: Vec<(ContactKind, Vec<String>)> = parts
         .iter()
-        .filter_map(|r| prj.parts.iter().find(|p| p.number == r.number).map(|p| (p, r.quantity().min(most))))
-        .flat_map(|(p, n)| (0..n).flat_map(move |_| p.functions.iter()))
+        .flat_map(|(p, n)| (0..*n).flat_map(move |_| p.functions.iter()))
         .filter_map(|f| Some((template_contact(f.kind)?, f.pin_list())))
         .take(symbols.len().saturating_mul(64))
         .collect();
@@ -204,7 +221,7 @@ pub fn placed<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<
         .flat_map(|page| prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement() && s.function == function).map(move |s| (page, s)))
         .filter_map(|(page, s)| {
             let loc = device.overviews.iter().find(|loc| loc.page == page && loc.sym_id == s.id)?;
-            let ty = representation::symbol_type(prj, page, &s.sym);
+            let ty = representation::placed_type(prj, page, s);
             let at = representation::TYPES.iter().position(|t| t.key == ty.key)?;
             ty.counts_for_cross_reference.then_some((at, loc))
         })
@@ -255,6 +272,8 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
     }
     let device = idx.devices.get(&symbol.tag).filter(|_| !symbol.tag.is_empty());
     match symbol.func(def) {
+        // A contact shown by a pair cross-reference refers to it alone, below.
+        Func::Aux(_) | Func::Auxiliary if device.is_some_and(|d| !pairs(prj, d, symbol.id).is_empty()) => {}
         Func::Aux(_) | Func::Auxiliary => {
             if let Some(device) = device.filter(|d| !d.mains.is_empty()) {
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
@@ -268,7 +287,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         }
         Func::Main { .. } => {
             if let Some(device) = device {
-                for loc in &aux_order(prj, &symbol.tag, &device.auxs) {
+                for loc in &main_auxs(prj, &symbol.tag, device) {
                     if contacts || !image_shows(prj, loc) {
                         add(loc);
                     }
@@ -313,10 +332,10 @@ pub fn text(refs: &[Reference]) -> String {
 
 /// Linked devices of the other discipline, shared with electro-fluid annotations.
 pub fn fluid(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<(String, Option<usize>)> {
-    let forward = prj.fluid.links.get(tag).into_iter().flatten();
-    let reverse = prj.fluid.links.iter().filter(|(_, tags)| tags.iter().any(|t| t == tag)).map(|(t, _)| t);
+    let forward = prj.fluid.links.get(tag).into_iter().flatten().map(|t| t.as_str());
+    let reverse = prj.fluid.links.iter().filter(|(_, tags)| tags.iter().any(|t| t == tag)).map(|(t, _)| t.as_str());
     forward.chain(reverse).map(|other| {
-        let rel = crate::structure::relative(&prj.pages[page_i], other);
+        let rel = prj.structures.notation.show(&crate::structure::relative(&prj.pages[page_i], other));
         match idx.devices.get(other).and_then(|d| d.mains.first()) {
             Some(m) => (format!("{rel} {}", m.reference_from(prj, page_i)), Some(m.page)),
             None => (format!("{rel} ?"), None),
@@ -325,9 +344,9 @@ pub fn fluid(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<(Strin
 }
 
 /// The cross reference text of an interruption point: its own or the project's.
-pub fn interruption_pattern<'a>(prj: &'a Project, symbol: &'a SymbolInst) -> &'a str {
+pub fn interruption_pattern<'a>(prj: &'a Project, symbol: &'a SymbolInst) -> std::borrow::Cow<'a, str> {
     let project = Some(prj.xref.interruption_text.as_str()).filter(|t| !t.trim().is_empty()).unwrap_or(DEFAULT_INTERRUPTION_TEXT);
-    symbol.values.get(TEXT_PROPERTY).map(String::as_str).filter(|t| !t.trim().is_empty()).unwrap_or(project)
+    symbol.own(prj, TEXT_PROPERTY).filter(|t| !t.trim().is_empty()).unwrap_or(project.into())
 }
 
 /// The cross reference of an interruption point to one of its counterparts, as its
@@ -346,14 +365,14 @@ pub fn interruption_text(prj: &Project, idx: &Index, page_i: usize, symbol: &Sym
         let s = &prj.pages[pin.page].symbols[pin.sym];
         Some(if s.tag.is_empty() { String::new() } else { crate::structure::complete_at(&prj.pages[pin.page], s.pos, &s.tag) })
     };
-    let text = fill(interruption_pattern(prj, symbol), |name| {
+    let text = fill(&interruption_pattern(prj, symbol), |name| {
         Some(match name {
             "ref" => reference(),
             "page" => prj.pages[loc.page].name.clone(),
             "column" => crate::frame::column_at(prj, loc.page, loc.pos).unwrap_or_default(),
             "label" => prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id).map(|s| s.label.clone()).unwrap_or_default(),
-            "device" => device().unwrap_or_default(),
-            "device.short" => device().map(|tag| crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag)).unwrap_or_default(),
+            "device" => device().map(|tag| prj.structures.notation.show(&tag)).unwrap_or_default(),
+            "device.short" => device().map(|tag| prj.structures.notation.show(&crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag))).unwrap_or_default(),
             "pin" => landed().map(|pin| pin_text(prj, pin)).unwrap_or_default(),
             _ => return None,
         })
@@ -377,7 +396,7 @@ fn pin_text(prj: &Project, pin: PinRef) -> String {
     let s = &prj.pages[pin.page].symbols[pin.sym];
     let designation = s.pins.get(pin.pin).map(String::as_str).unwrap_or("");
     let point = match prj.symbol(&s.sym).map(|d| (s.func(&d), d.plc_channel.is_none() && d.plc_channels.is_empty())) {
-        Some((Func::Terminal, _)) => s.terminal_key(),
+        Some((Func::Terminal, _)) => prj.terminal_key(s),
         Some((Func::Plug(_), _)) | Some((Func::Plc, true)) => s.label.clone(),
         _ => return designation.to_string(),
     };

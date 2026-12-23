@@ -20,6 +20,7 @@ pub(in crate::format_lang) const FUNCTIONS: &[Function] = &[
     function("pad", 2, Some(3), scan, |a| pad(a, '0', true)),
     function("pad_left", 2, Some(3), scan, |a| pad(a, ' ', true)),
     function("pad_right", 2, Some(3), scan, |a| pad(a, ' ', false)),
+    function("pad_digits", 2, Some(2), scan, pad_digits),
     function("repeat", 2, Some(2), scan, repeat),
     function("starts_with", 2, Some(2), scan, |a| Ok(Value::Bool(a[0].text().starts_with(&a[1].text())))),
     function("ends_with", 2, Some(2), scan, |a| Ok(Value::Bool(a[0].text().ends_with(&a[1].text())))),
@@ -102,6 +103,21 @@ fn pad(a: &[Value], default: char, left: bool) -> Result<Value, String> {
         }
     }
     Ok(Value::Text(if left { filler + &text } else { text + &filler }))
+}
+
+/// `pad_digits(value, width)`: the digits a text starts with filled with zeros up to `width` (`3.a` → `03.a`); a
+/// text that starts with no digit stays as it is.
+fn pad_digits(a: &[Value]) -> Result<Value, String> {
+    let text = a[0].text();
+    let width = count(&a[1])?;
+    let digits = text.bytes().take_while(u8::is_ascii_digit).count();
+    if digits == 0 || digits >= width {
+        return Ok(Value::Text(text));
+    }
+    if text.len().saturating_add(width - digits) > MAX_SIZE {
+        return Err(too_long());
+    }
+    Ok(Value::Text(format!("{}{text}", "0".repeat(width - digits))))
 }
 
 fn repeat(a: &[Value]) -> Result<Value, String> {

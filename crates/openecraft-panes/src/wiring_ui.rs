@@ -503,8 +503,8 @@ impl WiringUi {
                     }
                 }
                 metric_chip(ui, w.routing(), false);
-                if w.net != w.number && !w.net.is_empty() {
-                    metric_chip(ui, &tr_fmt!("Potential {}", w.net), false);
+                if w.potential != w.number && !w.potential.is_empty() {
+                    metric_chip(ui, &tr_fmt!("Potential {}", w.potential), false);
                 }
             });
             if status == Status::Changed {

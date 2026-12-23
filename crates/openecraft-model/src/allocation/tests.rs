@@ -69,17 +69,88 @@ fn two_allocations_never_collide() {
 
 #[test]
 fn formats_are_read_with_their_widths_and_refused_with_a_reason() {
-    let f = TagFormat::parse("{letter}{page:2}.{column}{row}").unwrap();
+    let f = TagFormat::parse("letter & pad_digits(page, 2) & \".\" & column & row").unwrap();
     assert!(f.by_place() && !f.has(Field::N));
     assert_eq!(f.fill("Q", "9", "2", "B"), Filled { head: "Q09.2B".into(), counter: None });
     assert_eq!(f.fill("Q", "135", "2", "B").head, "Q135.2B");
     assert_eq!(f.fill("Q", "3.a", "2", "B").head, "Q03.a.2B");
-    let f = TagFormat::parse("{page}{column}{letter}{n:2}x").unwrap();
+    let f = TagFormat::parse("page & column & letter & pad(n, 2) & \"x\"").unwrap();
     assert_eq!(f.fill("K", "3", "4", ""), Filled { head: "34K".into(), counter: Some((2, "x".into())) });
-    assert!(!TagFormat::parse("{letter}{n}").unwrap().by_place());
+    assert!(!TagFormat::parse(PLAIN).unwrap().by_place());
+    for bad in ["page & \".\" & n", "letter & lettr", "letter & n & n", "letter & (page", "letter & \"-\" & n", "letter & \" \" & n", "letter & pad(n, 0)", "letter & pad(n, x)"] {
+        assert!(TagFormat::parse(bad).is_err(), "{bad}");
+    }
+    // The syntax of #952 is still read, as the expression that gives the same tags.
+    assert_eq!(TagFormat::parse("{letter}{page:2}.{column}{row}").unwrap(), TagFormat::parse("letter & pad_digits(page, 2) & \".\" & column & row").unwrap());
     for bad in ["{page}.{n}", "{letter}{lettr}", "{letter}{n}{n}", "{letter}{page", "{letter}}", "{letter}-{n}", "{letter} {n}", "{letter}{n:0}", "{letter}{n:x}"] {
         assert!(TagFormat::parse(bad).is_err(), "{bad}");
     }
+}
+
+#[test]
+fn settings_of_the_old_syntax_are_converted_when_read() {
+    // The default of #952 converts into the default: projects that did not store the settings still do not.
+    assert_eq!(upgrade("{letter}{page}.{column}{row}").as_deref(), Some(BY_PLACE));
+    assert_eq!(upgrade("{letter}{n}").as_deref(), Some(PLAIN));
+    let mut prj = project("9");
+    prj.device_tags = DeviceTags { by_format: true, ..DeviceTags::default() };
+    let mut file: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    file["device_tags"]["format"] = "{letter}{page:2}.{column}{row}".into();
+    file["device_tags"]["letters"] = serde_json::json!({ "K": "{letter}{n:3}", "M": "letter & row" });
+    let read = Project::from_json(&file.to_string()).unwrap();
+    assert_eq!(read.device_tags.format, "letter & pad_digits(page, 2) & \".\" & column & row");
+    assert_eq!(read.device_tags.letters, BTreeMap::from([("K".to_string(), "letter & pad(n, 3)".to_string()), ("M".to_string(), "letter & row".to_string())]));
+    let mut read = read;
+    let at = Some((0, cell(&read, 2, 2)));
+    assert_eq!(read.allocate_device_tag(at, "", "Q"), "-Q09.2B");
+    assert_eq!(read.allocate_device_tag(at, "", "K"), "-K001");
+    // An op of a journal or history written with the old syntax is converted too, so it is not stale.
+    let mut old = prj.clone();
+    old.device_tags.format = "{letter}{page:2}.{column}{row}".into();
+    let op = TypedOp::set_field(crate::engine::FieldValue::device_tags(old.device_tags.clone()), crate::engine::FieldValue::device_tags(DeviceTags::default()));
+    let op: TypedOp = serde_json::from_str(&serde_json::to_string(&op).unwrap()).unwrap();
+    let mut target = prj.clone();
+    target.device_tags.format = "letter & pad_digits(page, 2) & \".\" & column & row".into();
+    op.apply(&mut target).unwrap();
+    assert!(target.device_tags.is_default());
+}
+
+#[test]
+fn settings_of_their_own_need_the_newest_file_format() {
+    let mut prj = project("1");
+    let plain = prj.file_format();
+    assert!(plain < crate::model::DATED_FORMAT);
+    prj.device_tags.by_format = true;
+    // The builds before read the formats in the syntax of #952 only.
+    assert_eq!(prj.file_format(), crate::model::DATED_FORMAT);
+    prj.device_tags = DeviceTags::default();
+    assert_eq!(prj.file_format(), plain);
+}
+
+#[test]
+fn a_counter_of_a_format_survives_a_rename_of_the_structure() {
+    use crate::model::structure::Aspect;
+    let mut prj = project("35");
+    prj.pages[0].function = "A1".into();
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & pad(n, 2)".into(), ..DeviceTags::default() };
+    let at = Some((0, cell(&prj, 1, 1)));
+    for _ in 0..3 {
+        let tag = prj.allocate_device_tag(at, "=A1", "K");
+        place(&mut prj, &tag);
+    }
+    prj.numbering.given.clear();
+    prj.sync_device_ids();
+    let a1 = row(&prj, Aspect::Function, "A1");
+    // The last one is deleted and `=A1` renamed `=PUMP`: the next is `-K35.04`, never `-K35.03` again.
+    prj.pages[0].symbols.retain(|s| s.tag != "=A1-K35.03");
+    prj.rename_level(a1, "A1", "PUMP").unwrap();
+    prj.pages[0].function = "PUMP".into();
+    for s in &mut prj.pages[0].symbols {
+        let tag = s.tag.replace("=A1-", "=PUMP-");
+        s.set_tag(&tag);
+    }
+    prj.sync_device_ids();
+    assert_eq!(prj.allocate_device_tag(at, "=PUMP", "K"), "=PUMP-K35.04");
 }
 
 #[test]
@@ -88,13 +159,13 @@ fn settings_are_checked_and_default_to_letters_and_counter() {
     assert!(s.is_default() && s.check().is_ok());
     assert_eq!(s.format_of("Q"), PLAIN);
     s.by_format = true;
-    s.letters.insert("Q".into(), "{letter}{page:2}.{column}{row}".into());
-    assert_eq!(s.format_of("q"), "{letter}{page:2}.{column}{row}");
+    s.letters.insert("Q".into(), "letter & pad_digits(page, 2) & \".\" & column & row".into());
+    assert_eq!(s.format_of("q"), "letter & pad_digits(page, 2) & \".\" & column & row");
     assert_eq!(s.format_of("K"), s.format);
-    s.letters.insert("K".into(), "{page}".into());
+    s.letters.insert("K".into(), "page".into());
     assert!(s.check().is_err());
     s.letters.remove("K");
-    s.letters.insert("1".into(), "{letter}{n}".into());
+    s.letters.insert("1".into(), PLAIN.into());
     assert!(s.check().is_err());
     s.letters.remove("1");
     s.step = 0;
@@ -105,7 +176,7 @@ fn settings_are_checked_and_default_to_letters_and_counter() {
 fn a_device_placed_by_format_is_tagged_by_page_column_and_row() {
     let mut prj = project("9");
     prj.device_tags.by_format = true;
-    prj.device_tags.letters.insert("Q".into(), "{letter}{page:2}.{column}{row}".into());
+    prj.device_tags.letters.insert("Q".into(), "letter & pad_digits(page, 2) & \".\" & column & row".into());
     let at = Some((0, cell(&prj, 2, 2)));
     assert_eq!(prj.preview_device_tag(at, "", "Q", &BTreeSet::new()), "-Q09.2B");
     let q = prj.allocate_device_tag(at, "", "Q");
@@ -125,7 +196,7 @@ fn a_device_placed_by_format_is_tagged_by_page_column_and_row() {
 #[test]
 fn a_format_with_a_counter_counts_per_place() {
     let mut prj = project("35");
-    prj.device_tags = DeviceTags { by_format: true, format: "{letter}{page}.{n:2}".into(), ..DeviceTags::default() };
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & pad(n, 2)".into(), ..DeviceTags::default() };
     let at = Some((0, cell(&prj, 1, 1)));
     let a = prj.allocate_device_tag(at, "", "A");
     place(&mut prj, &a);
@@ -143,7 +214,7 @@ fn without_the_format_tags_are_letters_and_counter_as_before() {
     assert_eq!(prj.allocate_device_tag(at, "", "K"), "-K3");
     assert_eq!(prj.next_tag("", "K"), "-K4");
     // Cables are counted by letters alone, whatever the format of devices.
-    prj.device_tags = DeviceTags { by_format: true, format: "{letter}{n:3}".into(), ..DeviceTags::default() };
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & pad(n, 3)".into(), ..DeviceTags::default() };
     assert_eq!(prj.allocate_tag("", "W"), "-W1");
     assert_eq!(prj.allocate_device_tag(at, "", "K"), "-K004");
 }

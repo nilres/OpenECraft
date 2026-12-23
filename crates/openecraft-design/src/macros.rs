@@ -404,7 +404,8 @@ impl Macro {
         set.into_iter().collect()
     }
 
-    /// The macro's items with the placeholders filled in (unknown ones stay).
+    /// The macro's items with the placeholders filled in (unknown ones stay); also in the
+    /// orders by designation of an older macro, which the paste turns into keys.
     pub fn resolve(&self, values: &BTreeMap<String, String>) -> Clip {
         let mut clip = self.clip.clone();
         for t in texts_mut(&mut clip) {
@@ -419,7 +420,7 @@ impl Macro {
             levels: s.levels.into_iter().map(|(l, n)| (fill(&l, values), n)).collect(),
             ..s
         })).collect();
-        clip.plugs = clip.plugs.into_iter().map(|(tag, p)| (fill(&tag, values), crate::model::plugs::PlugData { order: labels(p.order) })).collect();
+        clip.plugs = clip.plugs.into_iter().map(|(tag, p)| (fill(&tag, values), crate::model::plugs::PlugData { order: labels(p.order), mate: None })).collect();
         clip.plc_cards = clip.plc_cards.into_iter().map(|(tag, card)| (fill(&tag, values), card)).collect();
         clip.device_part_additions=clip.device_part_additions.into_iter().map(|(tag,numbers)|(fill(&tag,values),numbers.into_iter().map(|number|fill(&number,values)).collect())).collect();
         clip
@@ -497,7 +498,8 @@ impl Macro {
             .flat_map(|clip| {
                 clip.symbols
                     .iter()
-                    .flat_map(|s| s.values.keys())
+                    // The keys of the fields of a symbol are built in.
+                    .flat_map(|s| s.values.rest().keys())
                     .chain(clip.devices.values().flat_map(|d| d.values.keys()))
                     .chain(clip.cables.iter().flat_map(|c| c.values.keys()))
                     .chain(clip.regions.iter().flat_map(|r| r.values.keys()))

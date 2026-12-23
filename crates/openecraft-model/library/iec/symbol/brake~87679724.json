@@ -1,0 +1,87 @@
+{
+  "id": "45295682208ed343aab7c272f96b7606",
+  "name": "Brake (electromagnetic)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "brake",
+  "item": {
+    "name": "Brake (electromagnetic)",
+    "key": "brake",
+    "library": "",
+    "letter": "Q",
+    "class": "brake",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": -2},
+          "b": {"x": -6, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -2},
+          "b": {"x": -5, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": -3, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "BD1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "BD2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Brake"
+  }
+}

@@ -196,5 +196,18 @@ impl Names {
     }
 }
 
+/// Windows-1252 characters of the bytes 0x80 to 0x9F.
+const WINDOWS_1252_HIGH: [u16; 32] = [
+    0x20AC, 0x81, 0x201A, 0x192, 0x201E, 0x2026, 0x2020, 0x2021, 0x2C6, 0x2030, 0x160, 0x2039, 0x152, 0x8D, 0x17D, 0x8F, 0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022,
+    0x2013, 0x2014, 0x2DC, 0x2122, 0x161, 0x203A, 0x153, 0x9D, 0x17E, 0x178,
+];
+
+/// Text of bytes in Windows-1252 (Latin-1 with its additions), the code page of older
+/// Windows programs.
+pub fn windows_1252(bytes: &[u8]) -> String {
+    let high = |b: u8| char::from_u32(WINDOWS_1252_HIGH[(b - 0x80) as usize] as u32).unwrap_or('?');
+    bytes.iter().map(|&b| if (0x80..0xA0).contains(&b) { high(b) } else { b as char }).collect()
+}
+
 #[cfg(test)]
 mod tests;

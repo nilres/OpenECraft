@@ -12,7 +12,6 @@ not (
     test(=panel_ui::tests::cable_cores_are_drawn_with_their_cable)
   | test(=panel_ui::tests::cores_part_from_their_cable_without_lying_in_each_other)
   | test(=panel_ui::tests::nothing_drawn_in_3d_clips_anything)
-  | test(=panel_ui::tests::parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen)
   | test(=panel_ui::tests::wires_and_cables_laid_side_by_side_keep_in_front_of_the_plate)
   | test(=panel_ui::tests::wires_pass_in_front_of_the_busbars)
   | test(=panel_ui::view3d::tests::a_device_clicked_in_another_cabinet_shows_that_cabinet_fitted)
@@ -22,9 +21,6 @@ not (
   | test(=building_services::building_services_route_from_room_to_room)
   | test(=sample::tests::examples_are_consistent)
   | test(=by_device::reports_and_exports_keep_their_order_in_the_other_examples_too)
-  | test(=storage::tests::libraries_are_stored_by_name)
   | test(=builtin::simulation::tests::every_declared_report_gives_the_table_of_its_function_on_the_examples_the_demo_and_a_project_with_frames)
-  | test(=store::layout::drawn::tests::showing_one_page_of_five_thousand_loads_one_drawing)
-  | test(=store::layout::drawn::tests::five_thousand_pages_open_from_the_cache_and_showing_one_loads_one_drawing)
 )
 """
