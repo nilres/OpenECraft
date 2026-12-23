@@ -151,6 +151,7 @@ fn a_renamed_input_keeps_its_conditions_and_values() {
 fn a_renamed_input_keeps_the_values_of_a_switched_off_symbol() {
     use openecraft_model::options;
     let mut prj = project();
+    prj.pages[0].id = 100; // the symbol has the number 1 of the page
     set_symbol_inputs(&mut prj, 0, 1, &set(&[("usb", Some("true"))])).unwrap();
     options::define(&mut prj, "Off", "", "").unwrap();
     options::assign(&mut prj, "Off", &[1]).unwrap();
