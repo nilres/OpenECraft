@@ -1131,6 +1131,7 @@ Main contacts 4-pole	Contatos principais 4 polos
 Main distribution board	Quadro de distribuição principal
 Main function	Função principal
 Main function with contact image	Função principal com imagem de contatos
+Main functions	Funções principais
 Main switch	Chave geral
 Main switch 1-pole	Chave geral unipolar
 Main switch 2-pole	Chave geral bipolar
@@ -2926,6 +2927,7 @@ yellow	amarelo
 {}: linked to several fluid devices ({})	{}: vinculado a vários dispositivos de fluido ({})
 {}: load {} A above the usable {} A	{}: carga {} A acima dos {} A utilizáveis
 {}: load {} A above the usable {} A of the power supply	{}: carga {} A acima dos {} A utilizáveis da fonte de alimentação
+{}: main function not placed	{}: função principal não posicionada
 {}: main function placed {} times	{}: função principal posicionada {} vezes
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: capacidade de estabelecimento {} kA abaixo da corrente de curto-circuito de pico {} kA
 {}: member of several device groups ({})	{}: membro de vários grupos de dispositivos ({})

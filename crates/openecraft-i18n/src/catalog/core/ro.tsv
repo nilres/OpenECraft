@@ -1131,6 +1131,7 @@ Main contacts 4-pole	Contacte principale tetrapolare
 Main distribution board	Tablou principal de distribuție
 Main function	Funcție principală
 Main function with contact image	Funcție principală cu imaginea contactelor
+Main functions	Funcții principale
 Main switch	Întrerupător principal
 Main switch 1-pole	Întrerupător principal monopolar
 Main switch 2-pole	Întrerupător principal bipolar
@@ -2925,6 +2926,7 @@ yellow	galben
 {}: linked to several fluid devices ({})	{}: legat de mai multe dispozitive de fluid ({})
 {}: load {} A above the usable {} A	{}: sarcină {} A peste cei {} A utilizabili
 {}: load {} A above the usable {} A of the power supply	{}: sarcină {} A peste cei {} A utilizabili ai sursei de alimentare
+{}: main function not placed	{}: funcția principală nu este plasată
 {}: main function placed {} times	{}: funcția principală este plasată de {} ori
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: capacitatea de închidere {} kA este sub curentul de scurtcircuit de vârf {} kA
 {}: member of several device groups ({})	{}: membru al mai multor grupuri de dispozitive ({})

@@ -1130,6 +1130,7 @@ Main contacts 4-pole	Ana kontaklar 4 kutuplu
 Main distribution board	Ana dağıtım panosu
 Main function	Ana fonksiyon
 Main function with contact image	Kontak görüntülü ana fonksiyon
+Main functions	Ana fonksiyonlar
 Main switch	Ana şalter
 Main switch 1-pole	Ana şalter 1 kutuplu
 Main switch 2-pole	Ana şalter 2 kutuplu
@@ -2922,6 +2923,7 @@ yellow	sarı
 {}: linked to several fluid devices ({})	{}: birden fazla akışkan cihazıyla ilişkilendirilmiş ({})
 {}: load {} A above the usable {} A	{}: {} A yük, kullanılabilir {} A değerinin üzerinde
 {}: load {} A above the usable {} A of the power supply	{}: {} A yük, güç kaynağının kullanılabilir {} A değerinin üzerinde
+{}: main function not placed	{}: ana fonksiyon yerleştirilmemiş
 {}: main function placed {} times	{}: ana fonksiyon {} kez yerleştirildi
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: kapama kapasitesi {} kA, tepe kısa devre akımı {} kA'nın altında
 {}: member of several device groups ({})	{}: birden fazla cihaz grubunun üyesi ({})

@@ -1195,7 +1195,6 @@ Heating elements, heating circuit manifolds and control boxes	발열체, 난방 
 Height (mm)	높이(mm)
 Height above sea level	해발 고도
 Height above the floor	바닥으로부터의 높이
-Height above the mounting plate	장착 플레이트 위 높이
 Height above the plate	플레이트 위 높이
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	아래쪽 가장자리의 바닥에서의 높이: 벽의 선반, 매달린 캐비닛
 Height of the eyes	눈의 높이
@@ -2570,6 +2569,7 @@ Servers	서버
 Service space in front	전면 서비스 공간
 Set base point	기준점 설정
 Set by hand	수동으로 설정
+Set length	지정 길이
 Set the cable lengths to the planned cut lengths	케이블 길이를 계획된 절단 길이로 설정
 Set value	값 설정
 Sets the aspects of the pages and adds the template's identifiers	페이지의 측면을 설정하고 템플릿의 식별자를 추가합니다
