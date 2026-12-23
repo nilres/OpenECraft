@@ -1177,7 +1177,7 @@ pub enum Object {
     Issue(String),
     /// A comment of the review by its id (root `comment` of a view). It has no properties.
     Comment(u64),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1205,6 +1205,10 @@ pub enum DerivedKind {
     TerminalStrip,
     /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
     StripElement,
+    /// A subsystem of a safety function, or the function itself after its subsystems.
+    Safety,
+    /// A rule of an active rule set.
+    RuleCheck,
     /// A wire, cable or tube routed in 3D.
     Route,
     /// A bundle of the 3D routing.
@@ -1232,6 +1236,8 @@ impl DerivedKind {
             DerivedKind::CableCore => "cable_core",
             DerivedKind::TerminalStrip => "terminal_strip",
             DerivedKind::StripElement => "strip_element",
+            DerivedKind::Safety => "safety",
+            DerivedKind::RuleCheck => "rule_check",
             DerivedKind::Route => "route",
             DerivedKind::Bundle => "bundle",
             DerivedKind::FieldCable => "field_cable",
@@ -1267,6 +1273,8 @@ impl DerivedKind {
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
+            DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             DerivedKind::Route => &[
                 "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
                 "bundles", "routed", "status",
@@ -1322,6 +1330,8 @@ impl Object {
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
             Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
             Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
+            Object::Derived(DerivedKind::Safety, i) => tr_fmt!("Safety row {}", i + 1),
+            Object::Derived(DerivedKind::RuleCheck, i) => tr_fmt!("Rule check {}", i + 1),
             Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
             Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
             Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
@@ -1652,6 +1662,18 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
     Some(d.map_or(text.into(), |d| from_map(d, text)))
 }
 
+/// The keys of the properties a device has values of its own for ([`stored`]): its text map and its rows.
+pub fn own_device_keys(prj: &Project, tag: &str) -> Vec<String> {
+    let mut keys: std::collections::BTreeSet<String> = prj.devices.get(tag).map(|d| d.values.keys().cloned().collect()).unwrap_or_default();
+    let schema = crate::schema::Schema::of(prj);
+    for (prop, index, _) in prj.device_id(tag).into_iter().flat_map(|id| prj.property_rows.of_object(id)) {
+        if let Some(d) = schema.by_id(prop) {
+            keys.insert(if d.indices > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() });
+        }
+    }
+    keys.into_iter().collect()
+}
+
 /// The own text of a property of an object of the project, without the chain and without a
 /// check: its row, else the text of its map (`values`, which an importer or a builder may still
 /// fill). `object` is the hidden id of the object whose map `values` is. Content outside the
@@ -1755,6 +1777,8 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key).map(|v| from_map(d, &v).into_owned()),
         Level::Symbol if !d.allows(OverrideLevel::Function) => None,
+        // Only a project definition has defaults: without one for the key no symbol is looked for.
+        Level::Symbol if !prj.property_db.functions.iter().any(|f| f.defaults.contains_key(key)) => None,
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
         // Part data is text in the unit of the property (`part.power` "5.5" for kW).
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()).map(|v| from_map(d, &v).into_owned()),
@@ -2364,6 +2388,11 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Device(tag) => {
             let dev = prj.devices.get(tag);
+            if key == "device.parts_power_loss" {
+                let part = |n: &str| project_part(prj, n).or_else(|| crate::parts::find_part(prj, None, n));
+                let losses = dev.into_iter().flat_map(|d| &d.parts).filter_map(|r| Some((part(&r.number)?.power_loss()? * r.quantity() as f32) as f64));
+                return Some(losses.reduce(|a, b| a + b).map(num).unwrap_or_default());
+            }
             let parts: Vec<(std::borrow::Cow<Part>, u32)> = dev.map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number).map(|p| (p, r.count))).collect()).unwrap_or_default();
             let syms = device_symbols(prj, tag);
             let dt = crate::structure::Dt::parse(tag);

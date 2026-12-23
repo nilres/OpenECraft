@@ -281,6 +281,7 @@ Ask again before this change	Bu değişiklikten önce yeniden sor
 Ask or tell the assistant… # names a page or device, / a prompt	Asistana sorun veya bir görev verin… # bir sayfayı veya cihazı belirtir, / bir istemi
 Ask the AI assistant	Yapay zeka asistanına sor
 Ask the AI assistant about the selection	Yapay zeka asistanına seçim hakkında sor
+Asks before the two devices are joined	İki cihaz birleştirilmeden önce sorar
 Aspects of the pages	Sayfaların yönleri
 Aspects, identifiers and work areas as a file for other projects	Diğer projeler için dosya olarak yönler, tanımlayıcılar ve çalışma alanları
 Assembly {}	Montaj grubu {}
@@ -805,6 +806,7 @@ Device numbering…	Cihaz numaralandırma…
 Device properties	Cihaz özellikleri
 Device selection	Cihaz seçimi
 Device tags, separated by commas	Virgülle ayrılmış cihaz etiketleri
+Device {} exists: {} joins it with its functions, parts and places.	{} cihazı var: {} fonksiyonları, parçaları ve yerleriyle ona katılır.
 Device, terminal, wire and cable markers for marking software	İşaretleme yazılımı için cihaz, klemens, tel ve kablo işaretleri
 Devices ({})	Cihazlar ({})
 Devices are not copied: a device is placed once.	Cihazlar kopyalanmaz: bir cihaz bir kez yerleştirilir.
@@ -1603,6 +1605,7 @@ Measured	Ölçülen
 Measures against common cause failure (at least 65 points)	Ortak nedenli arızalara karşı önlemler (en az 65 puan)
 Median illuminance outside	Dış aydınlık şiddetinin medyanı
 Merge a symbol library file	Bir sembol kütüphanesi dosyasını birleştir
+Merge devices	Cihazları birleştir
 Merged with the parts already known: {}	Zaten bilinen parçalarla birleştirildi: {}
 Messages ({})	Mesajlar ({})
 Messages of this session	Bu oturumun mesajları
@@ -2984,6 +2987,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Odaların arsanın hava durumu yılı boyunca gün ışığı: yalnızca onun gerekli aydınlık şiddetine ulaştığı kullanım saatlerinin payı, çok karanlık ve çok parlak saatler, güneş saatleri ve seçilen odanın yılının her saati
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Günler soldan sağa, her birinin saatleri aşağıdan yukarıya, çalışma düzlemi üzerindeki ortalama aydınlık şiddetinin renkleriyle; çizgiler kullanım saatlerini işaretler
 The definition was changed meanwhile: Save replaces that version	Tanım bu arada değişti: Kaydet o sürümün yerini alır
+The description and the values of the existing device stay; only missing ones are filled in.	Mevcut cihazın açıklaması ve değerleri kalır; yalnızca eksik olanlar tamamlanır.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Bir sonraki cihazın kablosunun geldiği devrenin cihazı veya buatı: devre orada dallanır
 The devices do not fit onto the rail	Cihazlar raya sığmıyor
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simülasyonun cihazları durum, gerilim ve akımlarıyla birlikte ve projenin senaryoları

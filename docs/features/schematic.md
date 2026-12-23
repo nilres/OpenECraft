@@ -425,7 +425,9 @@ scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
 bold / italic, transparency and plot style name; new items land on the default layer of their kind;
 DXF / DWG export per layer. *Move up* and *Move down* change the order of the list (command
 `move_layer`; renaming and deleting are `rename_layer` and `remove_layer`); the order is for
-display only and does not change what draws on top.
+display only and does not change what draws on top. The texts of symbols and wires (device tag,
+placed properties, connection point designations, contact image, wire labels) can be put on a layer in the
+text mode and take its colour, text style, transparency and visibility.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 

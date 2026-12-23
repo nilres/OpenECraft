@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Teljes oldalnév (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Legtelibb szakasz (mm)
 Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
+Function definition {} does not fit the symbol {}: it is for another kind of function	A(z) {} funkciódefiníció nem illik a(z) {} szimbólumhoz: másfajta funkcióhoz való
 Function definition {} has the item number {} of the built-in definition {}	A(z) {} funkciódefiníció tételszáma {}, a(z) {} beépített definícióé
+Function definition {} has {} connection points, the symbol {} only {}	A(z) {} funkciódefiníciónak {} csatlakozási pontja van, a(z) {} szimbólumnak csak {}
 Function definitions {} and {} have the same item number {}	A(z) {} és {} funkciódefiníciónak azonos a tételszáma: {}
 Function of the page	Az oldal funkciója
 Function text shown	Megjelenített funkciószöveg
@@ -1645,6 +1647,7 @@ Power factor	Teljesítménytényező
 Power factor cos phi	Teljesítménytényező cos phi
 Power factor meter	Teljesítménytényező-mérő
 Power loss (W)	Veszteségi teljesítmény (W)
+Power loss of the parts	Az alkatrészek veszteségi teljesítménye
 Power module	Tápmodul
 Power per area (W/m²)	Teljesítmény területenként (W/m²)
 Power supplies, transformers	Tápegységek, transzformátorok
@@ -1873,6 +1876,8 @@ Routing list (3D)	Nyomvonallista (3D)
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
+Rule check {}	{}. szabályellenőrzés
+Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
 Rule {}: no macro {}	{}. szabály: nincs {} makró
 Rule {}: {}	{}. szabály: {}
@@ -1895,6 +1900,7 @@ Safety integrity level (SIL)	Biztonsági integritási szint (SIL)
 Safety relay	Biztonsági relé
 Safety relays need their performance level (ISO 13849-1, 6.3)	A biztonsági reléknél meg kell adni a teljesítményszintet (PL) (ISO 13849-1, 6.3)
 Safety relevant	Biztonsági szempontból releváns
+Safety row {}	{}. biztonsági sor
 Safety-related parts of control systems: reliability data of the safety devices	Vezérlések biztonsági vonatkozású részei: a biztonsági készülékek megbízhatósági adatai
 Sales area	Értékesítési tér
 Salinity meter	Sótartalommérő
@@ -2690,7 +2696,9 @@ yellow	sárga
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
 {} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
 {} cannot be changed	{} nem módosítható
@@ -2732,6 +2740,7 @@ yellow	sárga
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
+{} is a cable or a harness and cannot be merged with a device	{} kábel vagy kábelköteg, ezért nem vonható össze készülékkel
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a further placement of a function with another device tag	{} egy másik készülékazonosítójú funkció további elhelyezése
 {} is a further placement of a placement, not of a function	{} egy elhelyezés további elhelyezése, nem egy funkcióé
