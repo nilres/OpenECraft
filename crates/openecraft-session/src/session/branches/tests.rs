@@ -77,6 +77,16 @@ fn branches_need_a_folder_and_valid_names() {
 }
 
 #[test]
+fn who_may_not_edit_the_project_makes_and_removes_no_branch() {
+    let mut s = folder("rights");
+    s.create_branch("a").unwrap();
+    s.rights = openecraft_core::collab::Rights::of_role(openecraft_core::collab::ProjectRole::Viewer);
+    assert!(s.create_branch("b").is_err());
+    assert!(s.discard_branch("a").is_err());
+    assert_eq!(s.branch_names(), ["a"]);
+}
+
+#[test]
 fn a_branch_shown_has_nothing_to_save_and_another_project_leaves_it() {
     let mut s = folder("dirty");
     s.create_branch("b").unwrap();

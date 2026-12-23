@@ -1470,10 +1470,17 @@ impl App {
         self.close_format(self.current);
         self.views_reset();
         self.find_ui.clear_results();
+        self.editor.cancel();
         match name {
-            Some(name) => self.session.enter_branch(name),
-            None => self.session.leave_branch().map(|_| ()),
+            Some(name) => self.session.enter_branch(name)?,
+            None => _ = self.session.leave_branch()?,
         }
+        self.bulk_replace = Default::default();
+        self.editor.selection.clear();
+        self.editor.project_replaced();
+        self.simulation_follows_project();
+        self.lighting.clear();
+        Ok(())
     }
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {

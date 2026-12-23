@@ -396,13 +396,12 @@ impl App {
                 }
                 // The review compares the branch shown with its start.
                 if let Some(name) = out.review {
-                    let shown = self.session.branch_name() == Some(name.as_str()) || self.switch_branch(Some(&name)).is_ok();
-                    match self.session.read_branch(&name) {
-                        Ok(b) if shown => {
+                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(Some(&name)) };
+                    match shown.and_then(|()| self.session.read_branch(&name)) {
+                        Ok(b) => {
                             self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
                             self.show_pane(Pane::Tool(T::Compare));
                         }
-                        Ok(_) => {}
                         Err(e) => self.notify_error(&ctx, e),
                     }
                 }

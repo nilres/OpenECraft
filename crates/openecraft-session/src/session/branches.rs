@@ -24,7 +24,7 @@ pub struct OnBranch {
 impl Session {
     /// The manifest of the project folder, also while a branch of it is shown; none for a project that is not saved
     /// to a folder.
-    fn branches_manifest(&self) -> Option<PathBuf> {
+    pub fn branches_manifest(&self) -> Option<PathBuf> {
         match &self.on_branch {
             Some(on) => Some(on.manifest.clone()),
             None => self.stored.as_ref().and_then(|_| self.stored_at.clone()),
@@ -60,6 +60,12 @@ impl Session {
         }
     }
 
+    /// Making and discarding a branch needs the right to edit the project, as on the command line.
+    fn may_edit(&self) -> Result<(), String> {
+        let right = openecraft_core::collab::ProjectRight::EditProject;
+        if self.rights.may(right) { Ok(()) } else { Err(openecraft_core::collab::refusal(right.title())) }
+    }
+
     /// The folder has the project as it is shown: a branch starts from it, and it is read from there again.
     fn folder_written(&mut self) -> Result<(), String> {
         self.commit(true);
@@ -73,6 +79,7 @@ impl Session {
     /// Makes the branch `name` of the project shown (not of a branch) and stores it.
     pub fn create_branch(&mut self, name: &str) -> Result<(), String> {
         self.not_shown()?;
+        self.may_edit()?;
         let branches = self.branches()?;
         self.folder_written()?;
         // Only the floor of the ids changes, which is never compared.
@@ -174,6 +181,7 @@ impl Session {
         if self.branch_name() == Some(name) {
             return self.not_shown();
         }
+        self.may_edit()?;
         self.branches()?.discard(name)
     }
 }
