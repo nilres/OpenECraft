@@ -213,3 +213,20 @@ fn a_wire_of_connections_on_different_cores_is_left_out() {
     assert_eq!(held.len(), 2, "{held:?}");
     assert_eq!(crate::netlist::wire_cores(&cored).get(&second), None);
 }
+
+/// Plan 2.29, PR 3b: the net a pre-planned point is drawn by is among the cored ones, so the point
+/// is no connection of its own there.
+#[test]
+fn a_drawn_pre_planned_point_is_no_cored_connection_of_its_own() {
+    let mut prj = project();
+    prj.pages[0].wires[1].cable.clear();
+    prj.pages[0].wires[1].core.clear();
+    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[0].symbols[1].id);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 1)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = crate::netlist::connections(&prj, &nl, &open);
+    let cored = crate::netlist::cored(&prj, &nl, &open);
+    assert_eq!(cored.len(), 2);
+    assert!(cored.iter().all(|c| all.contains(c)));
+}

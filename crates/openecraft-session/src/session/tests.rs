@@ -5027,7 +5027,7 @@ fn values_read_through_the_session_equal_a_full_computation_on_the_demo_and_the_
             }
             let (nl, open) = (&s.analysis.netlist, &s.analysis.open);
             for kind in [TableKind::Devices, TableKind::Cables] {
-                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
+                assert_eq!(tables::rows_with(&s.prj, &|o, k| values.get(o, k), nl, open, &s.analysis.connections, kind, &Default::default()), tables::rows_in(&s.prj, nl, open, kind, &Default::default()), "{what}: {kind:?}");
             }
         };
         same("opened");

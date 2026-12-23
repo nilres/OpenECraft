@@ -5,7 +5,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::index::Index;
 use crate::model::*;
-use crate::netlist::{pin_designation, Net, Netlist};
+use crate::netlist::{pin_designation, Connection, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
 
@@ -234,8 +234,20 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
-#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
+    rows_of(prj, nl, open, &cored_for(prj, nl, open, kind), kind)
+}
+
+/// The connections [`rows_of`] needs for a table of `kind`: those of the cable cores for the
+/// connection table ([`crate::netlist::cored`]), none for the others.
+pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Connection> {
+    if kind == TableKind::Connections { crate::netlist::cored(prj, nl, open) } else { Vec::new() }
+}
+
+/// [`rows`] with the connections of the cable cores at least (an analysis' connections, or
+/// [`cored_for`]): the connection table reads the cable and core of a wire through them.
+#[allow(clippy::too_many_lines)]
+pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
         TableKind::Devices => {
@@ -261,8 +273,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
         }
         TableKind::Connections => {
             let points = crate::model::connection::Index::all(prj);
-            let cored = crate::netlist::cored(prj, nl, open);
-            let cores = crate::netlist::wire_cores(&cored);
+            let cores = crate::netlist::wire_cores(connections);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
                 // `wirenum::wires_of` with the page of each wire.
                 let mut on: Vec<(usize, &Wire)> = net.wires.iter().filter_map(|&(pi, id)| Some((pi, prj.pages[pi].wires.iter().find(|w| w.id == id)?))).collect();
@@ -563,6 +574,27 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 return Err(tr_fmt!("Unknown cable {}", value));
             }
             let mut changed = false;
+            // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
+            // that carry the connections of the net are freed and the wires take the cable they showed,
+            // so that the edit step syncs the rows from the wires (`line::follow`).
+            if matches!(column, 6 | 7) {
+                let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                let mut shown = None;
+                for c in &mut prj.cables {
+                    for r in c.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| k.ends().iter().all(|e| pins.contains(e)))) {
+                        r.connection = None;
+                        shown.get_or_insert_with(|| c.tag.clone());
+                        changed = true;
+                    }
+                }
+                if let Some(cable) = shown.filter(|_| column == 7) {
+                    for &(pi, id) in &net.wires {
+                        if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == id && w.cable.is_empty()) {
+                            w.set_cable(&cable);
+                        }
+                    }
+                }
+            }
             // The points placed by hand on the lines that give the value give the new one; the
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {

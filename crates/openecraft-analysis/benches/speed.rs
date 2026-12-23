@@ -603,7 +603,7 @@ fn block_table_budgets() -> bool {
     let plain = |s: &Session| tables::rows_in(&s.prj, &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
     let kept = |s: &Session| {
         let values = s.values();
-        tables::rows_with(&s.prj, &|o, k| values.get(o, k), &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units)
+        tables::rows_with(&s.prj, &|o, k| values.get(o, k), &s.analysis.netlist, &s.analysis.open, &s.analysis.connections, TableKind::Devices, &units)
     };
     assert_eq!(kept(&s), plain(&s));
     let (mut a, mut b) = (Vec::new(), Vec::new());

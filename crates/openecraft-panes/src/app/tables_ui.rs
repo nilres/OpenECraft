@@ -76,7 +76,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
     let kind = st.kind;
     let all = {
         let values = session.values();
-        tables::rows_with(&session.prj, &|o, k| values.get(o, k), &session.analysis.netlist, &session.analysis.open, kind, &st.units)
+        tables::rows_with(&session.prj, &|o, k| values.get(o, k), &session.analysis.netlist, &session.analysis.open, &session.analysis.connections, kind, &st.units)
     };
     let (rows, filter_error) = tables::filter_rows(&session.prj, kind, &all, &st.filter).map_or_else(|e| (Vec::new(), Some(e)), |rows| (rows, None));
     let columns = kind.columns();

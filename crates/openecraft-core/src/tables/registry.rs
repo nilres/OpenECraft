@@ -114,12 +114,13 @@ pub fn property_cell_with(prj: &Project, value: &dyn Fn(&Object, &str) -> String
 /// The rows with the property columns after the cells of the table, quantities in the
 /// units of `units` (key of the property → unit symbol).
 pub fn rows_in(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind, units: &ViewUnits) -> Vec<Row> {
-    rows_with(prj, &|o, k| properties::get(prj, o, k), nl, open, kind, units)
+    rows_with(prj, &|o, k| properties::get(prj, o, k), nl, open, &cored_for(prj, nl, open, kind), kind, units)
 }
 
-/// [`rows_in`] with the property columns read by `value` (a session's kept block values).
-pub fn rows_with(prj: &Project, value: &dyn Fn(&Object, &str) -> String, nl: &Netlist, open: &Netlist, kind: TableKind, units: &ViewUnits) -> Vec<Row> {
-    let mut out = rows(prj, nl, open, kind);
+/// [`rows_in`] with the property columns read by `value` (a session's kept block values) and the
+/// connections of the cable cores at least ([`rows_of`]).
+pub fn rows_with(prj: &Project, value: &dyn Fn(&Object, &str) -> String, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind, units: &ViewUnits) -> Vec<Row> {
+    let mut out = rows_of(prj, nl, open, connections, kind);
     let cols = property_columns(prj, kind, units);
     if !cols.is_empty() {
         let _kept = (kind == TableKind::Devices).then(|| properties::keep_device_symbols(prj));

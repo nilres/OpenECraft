@@ -106,6 +106,24 @@ fn a_side_shows_the_core_of_the_row_that_carries_its_connection() {
     assert_eq!((po.pins[0].pin.core.as_str(), po.pins[0].socket.core.as_str()), ("-W1:2", ""));
 }
 
+/// Plan 2.29, PR 3b: a core of a flat cable on the wrong pin is found where only its row names it.
+#[test]
+fn a_flat_cable_core_carried_by_its_row_on_the_wrong_pin_is_reported() {
+    let mut prj = Project::default();
+    pairs(&mut prj, "-X20", &["1"]);
+    sym(&mut prj, "coil", 100.0, 124.0, "-K1", "");
+    assign(&mut prj, "-X20", "GEN.CON-IDC-10F");
+    let part = crate::parts::catalog().iter().find(|p| p.number == "GEN.CBL-FLAT-10").unwrap();
+    prj.cables.push(Cable { id: 900, tag: "-W20".into(), cores: part.tech_value("Cores").unwrap().into(), part: part.number.clone(), ..Default::default() });
+    let wrong = "-X20: core 5 of flat cable -W20 lands on pin 1".to_string();
+    assert!(!found(&prj).iter().any(|i| i.message() == wrong));
+    let (nl, open) = nets(&prj);
+    let key = crate::netlist::connections(&prj, &nl, &open)[0].key;
+    prj.cables[0].core_row_mut("5", || 901).unwrap().connection = Some(key);
+    let msgs: Vec<String> = found(&prj).iter().map(|i| i.message()).collect();
+    assert!(msgs.contains(&wrong), "{msgs:?}");
+}
+
 #[test]
 fn a_flat_cable_connected_to_an_idc_connector_puts_core_n_on_pin_n() {
     let mut prj = Project::default();

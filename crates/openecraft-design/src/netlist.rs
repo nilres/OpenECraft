@@ -693,7 +693,9 @@ pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
 pub fn cored(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
     let wires = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty()).filter_map(|w| open.wire_net.get(&w.id));
     let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).filter_map(|end| open.pin_net.get(&end));
-    let nets: HashSet<usize> = wires.chain(rows).copied().collect();
+    // A pre-planned point drawn by a net left out would be a connection of its own.
+    let planned = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).filter_map(|(from, _)| open.pin_net.get(&(from.0, from.1)));
+    let nets: HashSet<usize> = wires.chain(rows).chain(planned).copied().collect();
     let mut out = connections_of(prj, nl, open, |i| nets.contains(&i));
     by_core_rows(prj, &mut out);
     out

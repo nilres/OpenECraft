@@ -850,4 +850,18 @@ fn connections_show_the_core_of_the_row_that_carries_them() {
     assert!(cored(&prj).is_empty());
     prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(key);
     assert_eq!(cored(&prj), ["2"]);
+    // Edited as a step does: the rows follow the wires, which take the cable the cells showed.
+    let row = table(&prj, TableKind::Connections).into_iter().find(|r| r.cells[6] == "-W90").unwrap().key;
+    let edit = |prj: &mut Project, column: usize, value: &str| {
+        let (before, (_, open)) = (prj.clone(), nets(prj));
+        assert!(set_cell(prj, &open, TableKind::Connections, &row, column, value, &ViewUnits::new()).unwrap());
+        crate::line::follow(prj, &before, None);
+        table(prj, TableKind::Connections).into_iter().find(|r| r.key == row).map(|r| (r.cells[6].clone(), r.cells[7].clone())).unwrap()
+    };
+    assert_eq!(edit(&mut prj, 7, "1"), ("-W90".into(), "1".into()));
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: "-W5".into(), cores: "1 2".into(), ..Default::default() });
+    assert_eq!(edit(&mut prj, 6, "-W5"), ("-W5".into(), "1".into()));
+    assert_eq!(edit(&mut prj, 6, ""), (String::new(), String::new()));
+    assert!(prj.cables.iter().flat_map(|c| &c.core_rows).all(|r| r.connection != Some(key)));
 }
