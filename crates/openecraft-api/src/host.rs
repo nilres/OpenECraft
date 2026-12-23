@@ -95,6 +95,11 @@ impl Heard {
     }
 }
 
+/// What a script is remembered by that may run by itself ([`Plugins::trust_trigger`]): all of its definition.
+pub fn trigger_key(script: &Script) -> String {
+    serde_json::to_string(script).unwrap_or_default()
+}
+
 /// The error `e` of the event handler of `id`: a plugin, or a stored script by its command.
 pub fn handler_error(id: &str, e: impl std::fmt::Display) -> String {
     match id.strip_prefix(COMMAND_PREFIX) {
@@ -291,6 +296,10 @@ pub struct Plugins {
     pub step_guard: Option<StepGuard>,
     /// The stored scripts that may run by themselves ([`Plugins::allow_triggers`]).
     triggers: Vec<String>,
+    /// Those allowed as they are defined ([`Plugins::trust_trigger`]).
+    trusted: Vec<String>,
+    /// The front end asks the user for the scripts of [`Plugins::held_back`]: no message says that they did not run.
+    pub asks_for_triggers: bool,
     /// Those the user was told of that they may not, once each as they are defined.
     held_back: std::sync::Arc<std::sync::Mutex<Vec<Script>>>,
 }
@@ -562,15 +571,28 @@ impl Plugins {
         self.triggers = names.iter().map(|n| n.to_string()).collect();
     }
 
+    /// Lets a script run by itself as it is defined now ([`trigger_key`]), in every project that has it: one changed
+    /// since is another one.
+    pub fn trust_trigger(&mut self, key: String) {
+        if !self.trusted.contains(&key) {
+            self.trusted.push(key);
+        }
+    }
+
+    /// The scripts that were to run by themselves and may not, each once as it is defined.
+    pub fn held_back(&self) -> Vec<Script> {
+        self.held_back.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
     fn trigger_allowed(&self, script: &Script) -> bool {
-        self.triggers.iter().any(|t| t == "*" || *t == script.name)
+        self.triggers.iter().any(|t| t == "*" || *t == script.name) || (!self.trusted.is_empty() && self.trusted.contains(&trigger_key(script)))
     }
 
     /// The event handler of a script with a trigger: it answers its own command. One that is not allowed says so once.
     fn trigger(&self, script: std::sync::Arc<Script>) -> Option<EventHandler> {
         let on = script.on.as_ref()?;
         let of = crate::Subscription { areas: on.areas.clone(), kinds: on.kinds.clone(), objects: on.objects.clone(), own: false };
-        let (allowed, held_back) = (self.trigger_allowed(&script), self.held_back.clone());
+        let (allowed, held_back, asks) = (self.trigger_allowed(&script), self.held_back.clone(), self.asks_for_triggers);
         let run = move |_: &Project, event: &crate::ProjectEvent| {
             if !event.steps.iter().any(|s| s.made_here) {
                 return Ok(Vec::new());
@@ -581,6 +603,9 @@ impl Plugins {
                     return Ok(Vec::new());
                 }
                 told.push((*script).clone());
+                if asks {
+                    return Ok(Vec::new());
+                }
                 return Err(openecraft_i18n::tr("it is to run by itself after this change, which is not allowed here (OPENECRAFT_SCRIPT_TRIGGERS of the command line)").to_string());
             }
             Ok(vec![serde_json::json!({ "command": script.command(), "args": crate::scripts::event_args(&script, event) })])

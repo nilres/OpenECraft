@@ -78,7 +78,7 @@ answers and not that of everyone. The cause is in the log of the session; the hi
 
 PR 6 is split. 6a has a script's `on`, its arguments from the event and its runs through PR 4. A script comes with the
 project, so it runs by itself only where the user allows it (open question 2): on the command line and in MCP by
-`OPENECRAFT_SCRIPT_TRIGGERS`. 6b lets the editor ask, and keeps the answer on the computer for the script as it is.
+`OPENECRAFT_SCRIPT_TRIGGERS`. 6b lets the editor ask the first time, and keeps the answer on the computer for the script as it is defined then.
 
 ## Order
 

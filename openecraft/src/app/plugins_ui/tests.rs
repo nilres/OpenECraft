@@ -157,3 +157,41 @@ fn the_stored_scripts_of_the_project_are_commands_of_the_editor() {
     app.plugins.set_enabled(openecraft_api::builtin::scripts::ID, false);
     assert!(find(&app).is_none());
 }
+
+/// A script that comes with a project runs by itself only after the user let it, and as it was then.
+#[test]
+fn the_editor_asks_before_a_script_runs_by_itself() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let step = json!({ "command": "set_page", "args": { "page": prj.pages[0].name, "description": "By itself" } });
+    prj.scripts.push(serde_json::from_value(json!({ "name": "tidy", "on": {}, "steps": [step] })).unwrap());
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let change = |app: &mut App, name: &str| {
+        app.session.edit(openecraft_core::engine::Origin::Editor, "rename_project", |p| p.info.name = name.into());
+        app.session.refresh(&app.plugins, false);
+    };
+    let ran = |app: &App| app.session.prj.pages[0].description == "By itself";
+    let asked = |app: &App| trigger_to_allow(&app.plugins, &app.plugins_ui, &app.session.prj);
+    app.session.refresh(&app.plugins, false);
+    assert!(asked(&app).is_none(), "opening the project asks nothing");
+    change(&mut app, "First");
+    let script = asked(&app).expect("the user is asked");
+    assert!(!ran(&app) && app.session.take_notes().is_empty());
+    app.answer_script_trigger(&script, false);
+    change(&mut app, "Second");
+    assert!(asked(&app).is_none() && !ran(&app), "not asked again in this session");
+    app.plugins_ui.declined.clear();
+    app.answer_script_trigger(&script, true);
+    change(&mut app, "Third");
+    assert!(asked(&app).is_none() && ran(&app));
+    assert_eq!(app.plugins_ui.trusted, [openecraft_api::trigger_key(&script)]);
+    // Defined anew under its name it is another script.
+    app.session.edit(openecraft_core::engine::Origin::Editor, "define_script", |p| {
+        p.scripts[0].help = "Another".into();
+        p.pages[0].description.clear();
+    });
+    app.session.refresh(&app.plugins, false);
+    assert!(!ran(&app) && asked(&app).is_some_and(|s| s.help == "Another"));
+}

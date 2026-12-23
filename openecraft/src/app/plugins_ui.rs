@@ -92,6 +92,29 @@ impl App {
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
+        self.script_trigger_window(ctx);
+    }
+
+    /// Asks for a stored script that was to run by itself after a change.
+    fn script_trigger_window(&mut self, ctx: &egui::Context) {
+        if self.closed {
+            return;
+        }
+        let Some(script) = trigger_to_allow(&self.plugins, &self.plugins_ui, &self.session.prj) else { return };
+        let changes = self.plugins.script_changes(&self.session.prj, &script.command()).unwrap_or_default();
+        if let Some(allowed) = trigger_ask_window(&script, &changes, ctx) {
+            self.answer_script_trigger(&script, allowed);
+        }
+    }
+
+    fn answer_script_trigger(&mut self, script: &openecraft_core::model::scripts::Script, allowed: bool) {
+        let key = openecraft_api::trigger_key(script);
+        if allowed {
+            self.plugins.trust_trigger(key.clone());
+            self.plugins_ui.trusted.push(key);
+        } else {
+            self.plugins_ui.declined.push(key);
+        }
     }
 
     /// Manage plugins: the plugins with what they add, switched on and off.
