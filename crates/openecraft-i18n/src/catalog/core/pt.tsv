@@ -1315,6 +1315,7 @@ No light	Sem luz
 No luminaire of the room shines	Nenhuma luminária da sala brilha
 No luminaire {}	Nenhuma luminária {}
 No luminaires	Sem luminárias
+No option content is kept without a page under the id {}	Nenhum conteúdo de opções é mantido sem página com o id {}
 No option {}	Nenhuma opção {}
 No page or page item with id {}	Nenhuma página ou item de página com o ID {}
 No pin {} on plug {}	Nenhum pino {} no plugue {}
@@ -1516,6 +1517,7 @@ Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page types	Tipos de página
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
+Page {} is no schematic, overview or graphics page: it takes no objects	A página {} não é uma página de esquema elétrico, de visão geral ou de gráficos: não aceita objetos
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
 Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos

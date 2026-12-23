@@ -1314,6 +1314,7 @@ No light	Нет света
 No luminaire of the room shines	Ни один светильник помещения не светит
 No luminaire {}	Нет светильника {}
 No luminaires	Нет светильников
+No option content is kept without a page under the id {}	Под id {} нет содержимого опций, сохранённого без листа
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
 No pin {} on plug {}	Нет контакта {} на штекере {}
@@ -1515,6 +1516,7 @@ Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
+Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства

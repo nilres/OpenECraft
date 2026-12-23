@@ -1326,6 +1326,7 @@ No light	Brak światła
 No luminaire of the room shines	Żadna oprawa pomieszczenia nie świeci
 No luminaire {}	Brak oprawy {}
 No luminaires	Brak opraw
+No option content is kept without a page under the id {}	Pod id {} nie ma zawartości opcji zachowanej bez strony
 No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
 No pin {} on plug {}	Brak pinu {} we wtyku {}
@@ -1528,6 +1529,7 @@ Page types	Typy stron
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
+Page {} is no schematic, overview or graphics page: it takes no objects	Strona {} nie jest stroną schematu, przeglądu ani grafiki: nie przyjmuje obiektów
 Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
 Page {} is released: it cannot be changed	Strona {} jest wydana: nie można jej zmienić
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń

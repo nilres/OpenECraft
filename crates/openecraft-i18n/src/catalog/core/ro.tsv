@@ -1315,6 +1315,7 @@ No light	Fără lumină
 No luminaire of the room shines	Niciun corp de iluminat al încăperii nu luminează
 No luminaire {}	Niciun corp de iluminat {}
 No luminaires	Fără corpuri de iluminat
+No option content is kept without a page under the id {}	Niciun conținut de opțiuni nu este păstrat fără pagină sub id-ul {}
 No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
@@ -1515,6 +1516,7 @@ Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page types	Tipuri de pagină
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
+Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele

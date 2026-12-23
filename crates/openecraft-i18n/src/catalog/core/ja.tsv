@@ -1265,6 +1265,7 @@ No light	光なし
 No luminaire of the room shines	部屋の照明器具は点灯していません
 No luminaire {}	照明器具 {} はありません
 No luminaires	照明器具なし
+No option content is kept without a page under the id {}	id {} には、ページなしで保持されているオプションの内容がありません
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No pin {} on plug {}	プラグ {1} にピン {0} がありません
@@ -1456,6 +1457,7 @@ Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
+Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください

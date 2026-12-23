@@ -1314,6 +1314,7 @@ No light	Geen licht
 No luminaire of the room shines	Geen armatuur van de ruimte brandt
 No luminaire {}	Geen armatuur {}
 No luminaires	Geen armaturen
+No option content is kept without a page under the id {}	Onder id {} is geen optie-inhoud zonder pagina bewaard
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
@@ -1517,6 +1518,7 @@ Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page types	Paginatypen
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
+Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} is geen schema-, overzichts- of grafische pagina: er kunnen geen objecten op
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen

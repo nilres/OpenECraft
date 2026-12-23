@@ -72,6 +72,7 @@ Also remove entries the project no longer uses	프로젝트에서 더 이상 사
 Also renumber terminal strips, plugs and PLC cards	단자대, 플러그 및 PLC 카드의 번호도 다시 매기기
 Also renumber wires with a fixed number	고정 번호가 있는 전선도 번호 다시 지정
 Also the items of layers that are not printed	인쇄되지 않는 레이어의 항목도
+Also what inactive project options switch off; these hits name their option	비활성 프로젝트 옵션이 끈 내용도 포함합니다. 이러한 결과에는 해당 옵션이 표시됩니다
 Altitude of the site in m	설치 장소의 고도(m)
 Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
 An object without a value of its own takes the value of the innermost region that contains it and has one	자체 값이 없는 개체는 그것을 포함하고 값이 있는 가장 안쪽 영역의 값을 받습니다
@@ -517,6 +518,7 @@ Identifier, e.g. A1 or CAB1	식별자(예: A1 또는 CAB1)
 Ids of interruption points	중단점 ID
 Ids of page items	페이지 항목의 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	기호와 연결 기호의 id (기본: 페이지의 모든 기호)
+Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: 전체)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	필드가 도달해야 하는 작업면의 조도(lx); 없으면: 방이 요구하는 값
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	한 해 주광 시간의 절반이 도달하는 바깥 조도(lx); 0: 알 수 없음
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	탁 트인 흐린 하늘 아래의 조도(lx), 0 초과 (기본값 10000)
@@ -654,6 +656,7 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	플롯 프레임(용지 형식, 방향, 열 및 행)과 프로젝트 기본값을 나열합니다
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	사용된 핀 수, 부품의 핀 수 및 부품과 함께 플러그를 나열합니다
 Lists the potential definitions and the wire default of nets without a defined potential	전위 정의와 정의된 전위가 없는 네트의 전선 기본값을 나열합니다
+Lists the project options that show or hide model content, each with its pages and page items (content: id, kind and page; without a page: kept content, see restore_lost_content)	모델 내용을 표시하거나 숨기는 프로젝트 옵션을 각각의 페이지 및 페이지 개체와 함께 나열합니다(content: id, kind, page. page가 없으면 보관된 내용, restore_lost_content 참조)
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	플러그인의 지시문 목록: 매개변수가 있는 AI 어시스턴트용 작업
 Lists the properties of an object with their values and where they come from	개체의 속성을 값 및 출처와 함께 나열합니다
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	속성 정의(기본 제공 및 사용자 정의)를 개체 클래스, 그룹, 유형 및 단위와 함께 나열합니다
@@ -781,6 +784,7 @@ Name of the main earthing terminal	주 접지 단자의 이름
 Name of the motion	모션 이름
 Name of the mounting plane	장착면의 이름
 Name of the page	페이지 이름
+Name of the page that takes the content	내용을 배치할 페이지 이름
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자리 표시자 이름(예: {POWER_KW}의 경우 POWER_KW): 문자, 숫자 및 _
 Name of the prompt	지시문 이름
 Name of the region	영역의 이름
@@ -837,6 +841,7 @@ No identifier {} in the project	프로젝트에 식별자 {}이(가) 없습니�
 No kind of blind is \"{}\": fabric or slats	\"{}\"은(는) 블라인드 종류가 아닙니다: fabric 또는 slats
 No luminaire is item {}	항목 {}인 조명기구가 없습니다
 No motion named {}	이름이 {}인 모션 없음
+No option content is kept without a page	페이지 없이 보관된 옵션 내용이 없습니다
 No page belongs to the structure node {}	구조 노드 {}에 속한 페이지가 없습니다
 No page item with id {}	ID가 {}인 페이지 항목이 없습니다
 No page template named {}	이름이 {}인 페이지 템플릿 없음
@@ -1092,6 +1097,7 @@ Puts a drawing of another trade, given as DXF text, under a page or a level as a
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	조명 계산을 위해 방에 가구를 놓습니다: 빛을 가리고 반사하는 상자(책상, 선반, 칸막이, 기계)이며, 다른 크기를 지정하지 않으면 해당 종류의 크기를 따릅니다. list_lighting이 방의 가구를 보여 줍니다
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	보호 장치용 콘센트, 스위치, 조명, 발열체, 정션 박스 또는 기기 연결 박스를 설비의 한 지점에서 방에 배치하고(천장 조명은 그곳 천장에, 나머지는 설치 높이에서 가장 가까운 벽에, 방 밖에서는 가장 가까운 벽의 바깥쪽에) 회로도에도 추가합니다: 회로의 설비 페이지에 앞의 장치 또는 지정한 장치에서 오는 케이블과 함께 새 장치를 만듭니다. 보호 장치 없이는 방에만 배치합니다(데이터 및 안테나 콘센트, 연기 감지기)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	관찰자를 방에 놓습니다: 조명기구의 눈부심(UGR)을 평가하는 사람으로, 위치, 눈의 높이, 시선 방향을 가집니다. 관찰자가 없는 방은 방의 두 축을 바라보는 그리드상의 가정한 좌석에서 평가됩니다
+Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	페이지 없이 보관된 프로젝트 옵션 내용(check_project_data가 표시)을 페이지에 배치하고, 보관된 페이지는 그 다음에 배치합니다. 비활성 옵션의 내용은 그곳에서도 꺼진 상태로 유지됩니다
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	요구 조도에 도달하는 부품의 가장 작은 규칙적 조명기구 배열(estimate_luminaires 참조)을 방 천장에, 그곳에 매달린 조명기구를 대신해 놓습니다. 배열과 배치된 항목을 제공합니다
 Quantity (default 1)	수량(기본값 1)
 Quantity per end (default 1)	끝당 수량(기본값 1)
