@@ -225,6 +225,19 @@ El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `wor
 Páginas dibuja las vistas integradas `pages` y `pages_by_structure`, que agrupan las páginas por `section`,
 `page_tree` y `panel_layout`; los paneles Conexiones y Cables dibujan las vistas `connections` y `cables`, el panel Mensajes y
 la lista del panel Comentarios las vistas `messages` y `comments`.
+**Secciones de trabajo**: una parte del proyecto con nombre, como filtro guardado. `define_working_section` guarda una
+con un nombre (`name`, snake_case), un título (`title`), lo que selecciona (`objects`: `page`, `device` o `cable`) y un filtro en el
+lenguaje de formatos (`filter`, `page.location = "+CAB1"`; vacío: todos), y cambia los valores indicados de una existente;
+`delete_working_section` elimina una. No guarda ninguna lista de objetos: el filtro se evalúa en cada uso.
+`list_working_sections` las lista con el número de sus objetos, sus páginas y las secciones con las que se solapan. Las
+exportaciones de páginas (PDF, HTML, SVG, imágenes, DXF, DWG, Visio) aceptan una como `working_section`, en la línea de comandos, por
+MCP, en un perfil de exportación y en la ventana de *Archivo › Exportar*: escriben las páginas de la sección, o
+aquellas en las que están dibujados sus dispositivos o cables. La herramienta `report` también acepta una, igual que la
+ventana *Informes* para sus archivos CSV y Excel: el informe conserva las filas que llevan a una página, un dispositivo
+o un cable de la sección, sin sus filas de totales. La lista de materiales y los totales de cables suman solo los
+dispositivos y cables de la sección, sin el material del armario, del campo, de los mazos y del marcado. Un informe
+cuyas filas no llevan todas a un objeto así se rechaza. Las secciones de trabajo no son las secciones numeradas de las
+páginas.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas

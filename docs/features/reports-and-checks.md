@@ -198,6 +198,18 @@ the objects directly in it. The `path` of a group, given as `group`, shows that 
 narrow the view. The Pages pane draws the built-in views `pages` and `pages_by_structure`, which group the
 pages by `section`, `page_tree` and `panel_layout`; the Connections and Cables panes draw the views `connections`
 and `cables`, the Messages pane and the list of the Review pane the views `messages` and `comments`.
+**Working sections**: a named part of the project as a saved filter. `define_working_section` stores one with a
+`name` (snake_case), a `title`, what it selects (`objects`: `page`, `device` or `cable`) and a `filter` in the format
+language (`page.location = "+CAB1"`; empty: all of them), and changes the values given of one that exists;
+`delete_working_section` deletes one. It holds no list of members: the filter is evaluated whenever the section is
+used. `list_working_sections` lists them with the number of their objects, their pages and the sections they overlap.
+The page exports (PDF, HTML, SVG, pictures, DXF, DWG, Visio) take one as `working_section`, on the command line, over MCP, in an export
+profile and in the window of *File › Export*: they write the pages of the section, or those its devices or cables are
+drawn on. The `report` tool takes one too, and the *Reports* window for its CSV and Excel files: the report keeps the
+rows that lead to a page, device or cable of the section, without its total rows. The bill of materials and the cable
+totals add up the devices and cables of the section alone, without the material of the panel layout, the field, the
+harnesses and the marking. A report whose rows do not each lead to such an object is refused. Working sections are not
+the numbered sections of the pages.
 **Graphical forms**: a report form of the terminal, cable or plug diagram or the PLC
 assignment can switch to its graphical form – the strip drawn with a box per terminal (levels marked), end
 brackets and end plates, jumper bridges and the external and internal targets with

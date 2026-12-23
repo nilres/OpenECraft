@@ -651,6 +651,12 @@ impl App {
                         ui.end_row();
                         continue;
                     }
+                    if p.name == "working_section" {
+                        ui.label(tr("Working section")).on_hover_text(text(&p.help));
+                        section_combo(ui, &self.session.prj, t);
+                        ui.end_row();
+                        continue;
+                    }
                     let name = super::ribbon_ui::humanize(&p.name);
                     let name = if p.required { format!("{name} *") } else { name };
                     ui.label(name).on_hover_text(text(&p.help));
@@ -1855,6 +1861,18 @@ fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec
         "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
         _ => None,
     }
+}
+
+/// The choice of a working section by its name: empty for the whole project.
+pub(super) fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) {
+    let title = |d: &openecraft_core::forms::ViewDef| if d.title.is_empty() { d.name.clone() } else { d.title.to_string() };
+    let shown = openecraft_core::working_sections::find(prj, name).map_or_else(|_| tr("Entire project").to_string(), title);
+    egui::ComboBox::from_id_salt("working_section").selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(name, String::new(), tr("Entire project"));
+        for d in openecraft_core::working_sections::all(prj) {
+            ui.selectable_value(name, d.name.clone(), title(d));
+        }
+    });
 }
 
 /// Whether the export `e` takes a revision marking of its own (`style` and `since`).

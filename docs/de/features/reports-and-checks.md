@@ -234,6 +234,19 @@ zeichnet die eingebauten Ansichten `pages` und `pages_by_structure`, die die Sei
 `page_tree` und `panel_layout` gruppieren; die Bereiche Verbindungen und Kabel zeichnen die Ansichten
 `connections` und `cables`, der Bereich Meldungen und die Liste des Bereichs Kommentare die Ansichten `messages` und
 `comments`.
+**Arbeitsabschnitte**: ein benannter Teil des Projekts als gespeicherter Filter. `define_working_section` speichert
+einen mit einem Namen (`name`, snake_case), einem Titel (`title`), dem, was er auswählt (`objects`: `page`, `device` oder `cable`), und
+einem Filter in der Formatsprache (`filter`, `page.location = "+CAB1"`; leer: alle) und ändert die angegebenen Werte eines
+vorhandenen; `delete_working_section` löscht einen. Er hält keine Liste seiner Objekte: der Filter wird bei jeder
+Verwendung ausgewertet. `list_working_sections` listet sie mit der Anzahl ihrer Objekte, ihren Seiten und den
+Abschnitten, mit denen sie sich überschneiden. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
+`working_section`, auf der Kommandozeile, über MCP, in einem Exportprofil und im Fenster von *Datei › Export*: sie
+schreiben die Seiten des Abschnitts oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind. Auch das
+Werkzeug `report` nimmt einen, ebenso das Fenster *Berichte* für seine CSV- und Excel-Dateien: der Bericht behält die
+Zeilen, die zu einer Seite, einem Betriebsmittel oder einem Kabel des Abschnitts führen, ohne seine Summenzeilen. Die
+Stückliste und die Kabelsummen zählen nur die Betriebsmittel und Kabel des Abschnitts zusammen, ohne das Material des
+Schaltschrankaufbaus, des Felds, der Kabelbäume und der Beschriftung. Ein Bericht, dessen Zeilen nicht alle zu einem
+solchen Objekt führen, wird abgelehnt. Arbeitsabschnitte sind nicht die nummerierten Abschnitte der Seiten.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern
