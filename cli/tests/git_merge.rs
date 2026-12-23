@@ -43,6 +43,18 @@ fn change(dir: &Path, from: &str, name: &str, edit: impl FnOnce(&mut Project)) {
     done(dir, &["commit", "-q", "-m", name]);
 }
 
+/// Runs the command line on the project of the folder `dir`, as on a computer of its own that keeps its data in the
+/// folder `computer`; its answer.
+fn cli(dir: &Path, computer: &Path, args: &[&str]) -> serde_json::Value {
+    let mut cli = Command::new(env!("CARGO_BIN_EXE_openecraft-cli"));
+    for home in ["LOCALAPPDATA", "APPDATA", "XDG_DATA_HOME", "HOME"] {
+        cli.env(home, computer);
+    }
+    let out = cli.arg(args[0]).arg("--project").arg(manifest(dir)).args(&args[1..]).output().unwrap();
+    assert!(out.status.success(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
+    serde_json::from_slice(&out.stdout).unwrap()
+}
+
 #[test]
 fn git_branches_merge_through_the_driver_that_setup_git_registers() {
     if let Err(e) = Command::new("git").arg("--version").output() {
@@ -93,5 +105,26 @@ fn git_branches_merge_through_the_driver_that_setup_git_registers() {
     assert!(!clean && said.contains("CONFLICT"), "{said}");
     assert!(said.contains("description"), "the driver names the place: {said}");
     assert_eq!(load(&dir).pages[1].description, "D", "the file is whole and keeps the value of the current branch");
+
+    done(&dir, &["merge", "--abort"]);
+
+    // A contactor placed on two branches with the same automatic tag: the merge is clean, the fix makes them two.
+    for (branch, page, x) in [("e", 1, "300"), ("f", 2, "300")] {
+        done(&dir, &["checkout", "-q", "-b", branch, "start"]);
+        cli(&dir, &root.join(branch), &["place_symbol", "--page", &start.pages[page].name, "--symbol", "coil", "--x", x, "--y", "20"]);
+        done(&dir, &["add", "-A"]);
+        done(&dir, &["commit", "-q", "-m", branch]);
+    }
+    done(&dir, &["merge", "-q", "--no-edit", "e"]);
+    let new = |p: &Project| p.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| start.pages.iter().all(|pg| pg.symbols.iter().all(|old| old.id != s.id))).map(|s| s.tag.clone()).collect::<Vec<_>>();
+    let joined = new(&load(&dir));
+    assert!(joined.len() == 2 && joined[0] == joined[1], "{joined:?}");
+    let dry = cli(&dir, &root.join("f"), &["merge_renumber", "--dry_run", "true"]);
+    assert_eq!(new(&load(&dir)), joined);
+    let made = cli(&dir, &root.join("f"), &["merge_renumber"]);
+    assert_eq!((&made["changed"], &made["left"]), (&dry["changed"], &serde_json::json!([])), "{made}");
+    let apart = new(&load(&dir));
+    // The branch `f` is ours, on the later page.
+    assert!(apart[1] == joined[1] && made["changed"][0]["to"] == apart[0].as_str() && apart[0] != apart[1], "{apart:?} {made}");
     let _ = std::fs::remove_dir_all(&root);
 }

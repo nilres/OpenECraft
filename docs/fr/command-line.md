@@ -452,6 +452,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   restent tels quels. Pendant une fusion en cours dans le dossier, ou après un enregistrement interrompu du projet, elle a
   besoin de `--ours`. Un fichier illisible d'un côté est listé comme `refused`, et aucun numéro n'est alors comparé
   (`numbers_compared`).
+- **Redonner les valeurs automatiques après une fusion** : `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (aussi par MCP) trouve les repères et numéros de fil que les deux côtés de la dernière fusion git ont donnés à des
+  objets différents, et donne à ceux du côté entrant qui ont été donnés automatiquement la prochaine valeur libre : `-K5`
+  des deux branches devient `-K5` et `-K6`. `--dry_run true` liste d'abord les nouvelles valeurs ; la modification est
+  une seule étape d'annulation. `changed` contient les nouvelles valeurs, `left` ce qui reste, avec la raison
+  (`reason`) : valeurs saisies du côté entrant, numéros de page (rien n'indique si l'un d'eux a été donné
+  automatiquement) et objets sur des pages validées. `--merge` nomme un autre commit de fusion que le dernier de la
+  branche. À exécuter avant d'enregistrer d'autres modifications du projet fusionné : deux appareils d'un même repère
+  sont lus comme un seul, et après un enregistrement plus rien ne les distingue.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

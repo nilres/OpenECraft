@@ -454,6 +454,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Index von git und die Zweige bleiben, wie sie sind. Während im Ordner ein Merge im Gange ist
   oder nach einem abgebrochenen Speichern des Projekts braucht er `--ours`. Eine Datei, die auf einer Seite nicht gelesen
   werden kann, steht als `refused` in der Liste, und dann werden keine Nummern verglichen (`numbers_compared`).
+- **Automatische Werte nach einem Merge neu vergeben**: `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (auch über MCP) findet die Betriebsmittelkennzeichen und Drahtnummern, die beide Seiten des letzten git-Merges
+  verschiedenen Objekten gegeben haben, und gibt denen der hereinkommenden Seite, die automatisch vergeben wurden, den
+  nächsten freien Wert: Aus `-K5` beider Zweige werden `-K5` und `-K6`. `--dry_run true` listet zuerst die neuen Werte;
+  die Änderung ist ein Schritt zum Rückgängigmachen. `changed` enthält die neuen Werte, `left` das, was bleibt, mit dem
+  Grund (`reason`): auf der hereinkommenden Seite eingegebene Werte, Seitennummern (nichts sagt, ob eine automatisch
+  vergeben wurde) und Objekte auf freigegebenen Seiten. `--merge` nennt einen anderen Merge-Commit als den letzten des
+  Zweigs. Vor dem Speichern anderer Änderungen am zusammengeführten Projekt ausführen: Zwei Betriebsmittel mit einem
+  Kennzeichen werden als eines gelesen, und nach dem Speichern unterscheidet sie nichts mehr.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

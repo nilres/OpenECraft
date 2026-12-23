@@ -444,6 +444,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, o tras un guardado interrumpido del
   proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
   comparan números (`numbers_compared`).
+- **Volver a dar los valores automáticos tras una fusión**: `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (también por MCP) encuentra las designaciones y los números de hilo que ambos lados de la última fusión de git dieron a
+  objetos distintos, y da a los del lado entrante que se dieron automáticamente el siguiente valor libre: `-K5` de ambas
+  ramas pasa a ser `-K5` y `-K6`. `--dry_run true` lista primero los valores nuevos; el cambio es un solo paso de
+  deshacer. `changed` contiene los valores nuevos, `left` lo que se queda, con el motivo (`reason`): valores escritos en
+  el lado entrante, números de página (nada indica si uno se dio automáticamente) y objetos en páginas liberadas.
+  `--merge` nombra otro commit de fusión que el último de la rama. Ejecútelo antes de guardar otros cambios del proyecto
+  fusionado: dos dispositivos con una misma designación se leen como uno, y tras guardar ya nada los distingue.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos
