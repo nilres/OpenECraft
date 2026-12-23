@@ -319,6 +319,17 @@ impl<'a> Look<'a> {
         }
     }
 
+    /// The text height on the layer for a text of the height `own`.
+    pub fn text_size(&self, own: f32) -> f32 {
+        self.0.map(|l| l.text_size).filter(|s| *s > 0.0).unwrap_or(own)
+    }
+
+    /// [`Look::text`] for the style of a text of a symbol or a wire.
+    pub fn text_style(&self, style: crate::text::TextStyle) -> crate::text::TextStyle {
+        let (bold, italic) = self.0.map_or((false, false), |l| (l.text_bold, l.text_italic));
+        crate::text::TextStyle { size: self.text_size(style.size), bold: style.bold || bold, italic: style.italic || italic, ..style }
+    }
+
     /// The colour `rgb` as it shows through the transparency of the layer: mixed with
     /// the paper (white), so that every back end draws the same.
     pub fn blend(&self, rgb: [u8; 3]) -> [u8; 3] {

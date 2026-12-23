@@ -171,7 +171,7 @@ fn symbol_fields(prj: &Project, idx: &Index, page_i: usize, s: &SymbolInst, def:
     }
     for l in render::pin_label_places(prj, idx, page_i, def, s) {
         let key = if def.pins.len() == 1 { FieldKey::OnlyPin } else { FieldKey::Pin(l.pin) };
-        let style = render::pin_text_style(s, l.anchor, l.v);
+        let style = render::pin_text_style(prj, s, l.anchor, l.v);
         // The letters as the exports draw them; an empty designation its estimated place.
         let corners = if l.text.is_empty() { rect_corners(l.bounds) } else { render::readability::text_corners(l.pos, &l.text, &style) };
         out.push(field(s.id, key, tr_fmt!("Connection point {}", l.text), l.text.clone(), corners, l.text.is_empty(), baseline_of(l.pos, &style)));

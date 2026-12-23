@@ -279,6 +279,7 @@ Ask again before this change	Снова спрашивать перед этим
 Ask or tell the assistant… # names a page or device, / a prompt	Спросите помощника или дайте ему задание… # называет лист или устройство, / промпт
 Ask the AI assistant	Спросить ИИ-помощника
 Ask the AI assistant about the selection	Спросить ИИ-помощника о выделенном
+Asks before the two devices are joined	Спрашивает перед объединением двух устройств
 Aspects of the pages	Аспекты листов
 Aspects, identifiers and work areas as a file for other projects	Аспекты, идентификаторы и рабочие области в виде файла для других проектов
 Assembly {}	Сборка {}
@@ -797,6 +798,7 @@ Device numbering…	Нумерация устройств…
 Device properties	Свойства устройства
 Device selection	Выбор устройства
 Device tags, separated by commas	Обозначения устройств через запятую
+Device {} exists: {} joins it with its functions, parts and places.	Устройство {} существует: {} объединяется с ним вместе с функциями, изделиями и местами.
 Device, terminal, wire and cable markers for marking software	Маркировка устройств, клемм, проводов и кабелей для программ маркировки
 Devices ({})	Устройства ({})
 Devices are not copied: a device is placed once.	Устройства не копируются: устройство размещается один раз.
@@ -1313,6 +1315,7 @@ Import workspaces…	Импорт рабочих пространств…
 Imported	Импортировано
 Imported {}	Импортировано: {}
 Imported {} entries of the property library	Импортировано записей библиотеки свойств: {}
+Imported {} entries of the property library; kept the project's newer revisions of {}	Импортировано записей библиотеки свойств: {}; сохранены более новые ревизии проекта: {}
 Imported {} into the parts database	Импортировано в базу изделий: {}
 Imported {} macros	Импортировано макросов: {}
 Imported {} page templates	Импортировано шаблонов листов: {}
@@ -1592,6 +1595,7 @@ Measured	Измерено
 Measures against common cause failure (at least 65 points)	Меры против отказов по общей причине (не менее 65 баллов)
 Median illuminance outside	Медианная освещённость снаружи
 Merge a symbol library file	Объединить с файлом библиотеки символов
+Merge devices	Объединить устройства
 Merged with the parts already known: {}	Объединено с уже известными изделиями: {}
 Messages ({})	Сообщения ({})
 Messages of this session	Сообщения этого сеанса
@@ -1843,6 +1847,7 @@ Not declared	Не указана
 Not every setting of the settings files of this computer could be read	Не все настройки из файлов настроек этого компьютера удалось прочитать
 Not found: {}	Не найдено: {}
 Not imported, as a standard of the project has them: {}	Не импортировано, так как они есть в стандарте проекта: {}
+Not imported, as the project has newer revisions of them: {}	Не импортировано, так как в проекте есть их более новые ревизии: {}
 Not in the project parts – synchronize in parts management	Нет в изделиях проекта – синхронизируйте в управлении изделиями
 Not known until the project is checked again	Неизвестно, пока проект не будет проверен снова
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения
@@ -2969,6 +2974,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Дневной свет помещений за год погоды участка: доля часов использования, в которые он один достигает требуемой освещённости, слишком тёмные и слишком яркие часы, часы солнца и каждый час года выбранного помещения
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дни слева направо, часы каждого снизу вверх, в цветах освещённости в среднем по рабочей плоскости; линии отмечают часы использования
 The definition was changed meanwhile: Save replaces that version	Определение тем временем изменилось: «Сохранить» заменит эту версию
+The description and the values of the existing device stay; only missing ones are filled in.	Описание и значения существующего устройства сохраняются; дополняются только недостающие.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Устройство или распределительная коробка цепи, от которой идёт кабель следующего устройства: там цепь разветвляется
 The devices do not fit onto the rail	Устройства не помещаются на рейку
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта

@@ -778,7 +778,9 @@ Full page name (=A1+CAB1&EFS/3)	Nome completo da página (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	Trecho mais cheio (mm)
 Function and location	Função e localização
 Function category	Categoria de função
+Function definition {} does not fit the symbol {}: it is for another kind of function	A definição de função {} não serve para o símbolo {}: é para outro tipo de função
 Function definition {} has the item number {} of the built-in definition {}	A definição de função {} tem o número de item {} da definição integrada {}
+Function definition {} has {} connection points, the symbol {} only {}	A definição de função {} tem {} pontos de conexão, o símbolo {} apenas {}
 Function definitions {} and {} have the same item number {}	As definições de função {} e {} têm o mesmo número de item {}
 Function of the page	Função da página
 Function text shown	Texto de função exibido
@@ -1649,6 +1651,7 @@ Power factor	Fator de potência
 Power factor cos phi	Fator de potência cos phi
 Power factor meter	Medidor de fator de potência
 Power loss (W)	Perda de potência (W)
+Power loss of the parts	Perda de potência das peças
 Power module	Módulo de alimentação
 Power per area (W/m²)	Potência por área (W/m²)
 Power supplies, transformers	Fontes de alimentação, transformadores
@@ -1877,6 +1880,8 @@ Routing list (3D)	Lista de roteamento (3D)
 Row {} not found	Linha {} não encontrada
 Row {}: no job	Linha {}: nenhuma ordem
 Row {}: unknown status {}	Linha {}: status desconhecido {}
+Rule check {}	Verificação de regra {}
+Rule checks	Verificações de regras
 Rule set verification	Verificação de conjuntos de regras
 Rule {}: no macro {}	Regra {}: nenhuma macro {}
 Rule {}: {}	Regra {}: {}
@@ -1899,6 +1904,7 @@ Safety integrity level (SIL)	Nível de integridade de segurança (SIL)
 Safety relay	Relé de segurança
 Safety relays need their performance level (ISO 13849-1, 6.3)	Os relés de segurança precisam de seu nível de desempenho (ISO 13849-1, 6.3)
 Safety relevant	Relevante para a segurança
+Safety row {}	Linha de segurança {}
 Safety-related parts of control systems: reliability data of the safety devices	Partes de sistemas de comando relacionadas à segurança: dados de confiabilidade dos dispositivos de segurança
 Sales area	Área de vendas
 Salinity meter	Salinômetro
@@ -2692,7 +2698,9 @@ yellow	amarelo
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
 {} ({}) is not connected to the equipotential bonding	{} ({}) não está conectado à equipotencialização
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} são ambos uma régua de bornes, um conector ou um cartão de CLP e não podem ser unidos
 {} and {} are not selective	{} e {} não são seletivos
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} têm ambos resultados no relatório de inspeção e ensaio; apague primeiro os de um deles
 {} and {} join more than one connection	{} e {} unem mais de uma conexão
 {} busbar systems have no short-circuit withstand data	{} sistemas de barramento não têm dados de suportabilidade a curto-circuito
 {} cannot be changed	{} não pode ser alterado
@@ -2734,6 +2742,7 @@ yellow	amarelo
 {} is a built-in property	{} é uma propriedade integrada
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
+{} is a cable or a harness and cannot be merged with a device	{} é um cabo ou chicote e não pode ser unido a um dispositivo
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a further placement of a function with another device tag	{} é um posicionamento adicional de uma função com outro identificador de dispositivo
 {} is a further placement of a placement, not of a function	{} é um posicionamento adicional de um posicionamento, não de uma função
