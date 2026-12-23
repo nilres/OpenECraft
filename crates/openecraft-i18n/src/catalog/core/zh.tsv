@@ -82,7 +82,6 @@ Accumulator	蓄能器
 Accuracy	精度
 Accuracy class	精度等级
 Activate option {} first: it hides content of these pages	请先激活选项 {}：它会隐藏这些页的内容
-Activate option {} in the subproject first	请先在子项目中激活选项 {}
 Activate option {} in the target project first	请先在目标项目中激活选项 {}
 Active representation types	启用的表示类型
 Actuated by	驱动元件
@@ -1246,6 +1245,7 @@ No light	无光
 No luminaire of the room shines	房间的灯具均不发光
 No luminaire {}	没有灯具 {}
 No luminaires	无灯具
+No option content is kept without a page under the id {}	id {} 下没有不带页而保留的选项内容
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
 No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
@@ -1439,6 +1439,7 @@ Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page types	页类型
 Page {} has no single-line symbols	页 {} 没有单线符号
 Page {} is locked	页 {} 已锁定
+Page {} is no schematic, overview or graphics page: it takes no objects	页 {} 不是原理图页、概览页或图形页：不能放置对象
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
 Page {} is released: it cannot be changed	页 {} 已发布：无法更改
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备

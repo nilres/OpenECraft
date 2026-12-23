@@ -88,7 +88,6 @@ Accumulator	Гідроакумулятор
 Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
-Activate option {} in the subproject first	Спочатку активуйте опцію {} у підпроєкті
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
@@ -1318,6 +1317,7 @@ No light	Немає світла
 No luminaire of the room shines	Жоден світильник приміщення не світить
 No luminaire {}	Немає світильника {}
 No luminaires	Немає світильників
+No option content is kept without a page under the id {}	Під id {} немає вмісту опцій, збереженого без сторінки
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No pin {} on plug {}	Немає контакту {} на штекері {}
@@ -1520,6 +1520,7 @@ Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} is locked	Сторінку {} заблоковано
+Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої

@@ -143,7 +143,6 @@ Accumulator	Hydrospeicher	Accumulateur	Acumulador
 Accuracy	Genauigkeit	Précision	Precisión
 Accuracy class	Genauigkeitsklasse	Classe de précision	Clase de precisión
 Activate option {} first: it hides content of these pages	Aktivieren Sie zuerst die Option {}: Sie blendet Inhalt dieser Seiten aus	Activez d'abord l'option {} : elle masque du contenu de ces pages	Active primero la opción {}: oculta contenido de estas páginas
-Activate option {} in the subproject first	Aktivieren Sie zuerst die Option {} im Teilprojekt	Activez d'abord l'option {} dans le sous-projet	Active primero la opción {} en el subproyecto
 Activate option {} in the target project first	Aktivieren Sie zuerst die Option {} im Zielprojekt	Activez d'abord l'option {} dans le projet cible	Active primero la opción {} en el proyecto de destino
 Active representation types	Aktive Darstellungsarten	Types de représentation actifs	Tipos de representación activos
 Actuated by	Betätigt durch	Actionné par	Accionado por
@@ -1632,6 +1631,7 @@ No meter cabinet fits the plan	Kein Zählerschrank passt zur Planung	Aucune armo
 No national rules are known for the country {}	Für das Land {} sind keine nationalen Regeln bekannt	Aucune règle nationale n'est connue pour le pays {}	No se conocen reglas nacionales para el país {}
 No numbering scheme of the revision index with the ID {}	Kein Nummernschema des Revisionsindex mit der ID {}	Aucun schéma de numérotation de l'indice de révision avec l'ID {}	Ningún esquema de numeración del índice de revisión con el ID {}
 No object of the project uses this property arrangement. Fix: assign it where it is needed, or delete it from the project.	Kein Objekt des Projekts verwendet diese Eigenschaftsanordnung. Behebung: Sie zuweisen, wo sie gebraucht wird, oder aus dem Projekt löschen.	Aucun objet du projet n'utilise cette disposition de propriétés. Correction : l'attribuer là où elle est nécessaire, ou la supprimer du projet.	Ningún objeto del proyecto usa esta disposición de propiedades. Corrección: asignarla donde se necesite o borrarla del proyecto.
+No option content is kept without a page under the id {}	Unter der ID {} ist kein Optionsinhalt ohne Seite aufbewahrt	Aucun contenu d'option n'est conservé sans page sous l'identifiant {}	No hay contenido de opciones conservado sin página con el ID {}
 No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
 No page or page item with id {}	Keine Seite und kein Seitenelement mit der ID {}	Aucune page ni élément de page avec l'ID {}	No hay ninguna página ni elemento de página con el ID {}
 No page template {}	Keine Seitenvorlage {}	Aucun modèle de page {}	No hay plantilla de página {}
@@ -1898,6 +1898,7 @@ Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
 Page {} is no cover sheet	Seite {} ist kein Deckblatt	La page {} n'est pas une page de garde	La página {} no es una portada
+Page {} is no schematic, overview or graphics page: it takes no objects	Seite {} ist keine Schaltplan-, Übersichts- oder Grafikseite: Sie nimmt keine Objekte auf	La page {} n'est pas une page de schéma, de vue d'ensemble ou graphique : elle n'accepte aucun objet	La página {} no es una página de esquema, de vista general o gráfica: no admite objetos
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
 Page {} is protected: remove its protection to change or delete it	Seite {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	La page {} est protégée : retirez sa protection pour la modifier ou la supprimer	La página {} está protegida: quite su protección para cambiarla o borrarla
 Page {} is released: it cannot be changed	Seite {} ist freigegeben: sie kann nicht geändert werden	La page {} est validée : elle ne peut pas être modifiée	La página {} está liberada: no se puede modificar

@@ -88,7 +88,6 @@ Accumulator	Hydraulackumulator
 Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
-Activate option {} in the subproject first	Aktivera alternativet {} i delprojektet först
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
 Active representation types	Aktiva representationstyper
 Actuated by	Manövreras av
@@ -1319,6 +1318,7 @@ No light	Inget ljus
 No luminaire of the room shines	Ingen armatur i rummet lyser
 No luminaire {}	Ingen armatur {}
 No luminaires	Inga armaturer
+No option content is kept without a page under the id {}	Inget alternativinnehåll är bevarat utan sida under id {}
 No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
@@ -1521,6 +1521,7 @@ Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page types	Sidtyper
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
+Page {} is no schematic, overview or graphics page: it takes no objects	Sida {} är ingen schema-, översikts- eller grafiksida: den tar inte emot objekt
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
 Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater

@@ -587,6 +587,228 @@ fn joined_projects_follow_the_options_they_get() {
     assert!(page_of(&merged, id) == page_of(&on, id));
 }
 
+/// Every id of the project is there once.
+fn assert_ids_once(prj: &Project, what: &str) {
+    let mut seen = BTreeSet::new();
+    let doubled: Vec<u64> = prj.object_ids().into_iter().filter(|id| !seen.insert(*id)).collect();
+    assert!(doubled.is_empty(), "{what}: doubled {doubled:?}");
+}
+
+#[test]
+fn a_page_that_is_switched_off_and_taken_from_a_revision_doubles_no_id_and_loses_nothing() {
+    use openecraft_core::compare::{diff, take, Item as Change};
+    // The page itself is off, and so are items on it.
+    let (mut on, id) = mixed();
+    define(&mut on, "Page", "", "").unwrap();
+    assign(&mut on, "Page", &[id]).unwrap();
+    on.normalize();
+    let mut items_off = on.clone();
+    set_active(&mut items_off, "Off", false).unwrap();
+    for (what, old) in [("all on", &on), ("items off", &items_off)] {
+        for also in [false, true] {
+            let mut prj = on.clone();
+            if also {
+                set_active(&mut prj, "Off", false).unwrap();
+            }
+            set_active(&mut prj, "Page", false).unwrap();
+            prj.normalize();
+            let what = format!("{what}, items off now {also}");
+            assert_ids_once(&prj, &what);
+            let held = page_of(&prj, id).clone();
+            assert!(diff(&prj, old).iter().any(|d| d.item == Change::Page(id)), "{what}: offered");
+            let mut now = prj.clone();
+            take(&mut now, old, &Change::Page(id));
+            settle(&mut now);
+            now.normalize();
+            assert_eq!(now.pages.len(), prj.pages.len() + 1, "{what}: added once");
+            let copy = now.pages.iter().find(|pg| !prj.pages.iter().any(|p| p.id == pg.id)).unwrap();
+            let kept: BTreeSet<u64> = prj.object_ids().into_iter().collect();
+            assert!(!kept.contains(&copy.id) && item_ids(copy).iter().all(|x| !kept.contains(x)), "{what}: new ids");
+            let revision = page_of(old, id);
+            // All of the revision's page that the options of now have in effect; what they switch off stays with the page that is off.
+            let whole = revision.symbols.len() + revision.switched_off_items().iter().filter(|s| matches!(s.item, Item::Symbol(_))).count();
+            let expected = whole - page_of(&prj, id).switched_off_items().iter().filter(|s| matches!(s.item, Item::Symbol(_))).count();
+            assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (expected, 0), "{what}: the content of the revision");
+            assert_ids_once(&now, &what);
+            assert!(page_of(&now, id) == &held, "{what}: the switched-off page is as it was");
+            assert!(Project::from_json(&now.to_json()).unwrap() == now, "{what}: read back");
+            set_active(&mut now, "Page", true).unwrap();
+            set_active(&mut now, "Off", true).unwrap();
+            now.normalize();
+            assert_ids_once(&now, &what);
+            assert!(page_of(&now, id) == page_of(&on, id), "{what}: switched on again");
+            assert!(now.lost_content().next().is_none(), "{what}");
+        }
+    }
+}
+
+/// [`mixed`] as an older file whose page with the options' items is gone: five objects kept without a page.
+fn with_lost() -> Project {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let mut old = parked_form(&prj);
+    old["pages"].as_array_mut().unwrap().retain(|p| p["id"] != id);
+    Project::from_json(&old.to_string()).unwrap()
+}
+
+#[test]
+fn lost_content_comes_back_on_another_page() {
+    let mut prj = with_lost();
+    let lost: BTreeSet<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    let wire = prj.lost_content().find_map(|(item, _)| matches!(item, Item::Wire(_)).then(|| item.id())).unwrap();
+    let before = prj.clone();
+    let target = prj.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap().id;
+    assert!(restore_lost(&mut prj, 99_999, &[]).is_err() && restore_lost(&mut prj, target, &[target]).is_err());
+    let (at, cover) = (prj.pages.iter().position(|pg| pg.id == target).unwrap(), prj.pages.iter().find(|pg| !pg.kind.is_drawing()).unwrap().id);
+    assert!(restore_lost(&mut prj, cover, &[]).is_err());
+    prj.pages[at].locked = true;
+    assert!(restore_lost(&mut prj, target, &[]).is_err(), "released");
+    prj.pages[at].locked = false;
+    assert!(prj == before, "a refusal changes nothing");
+    // The wire with the point of its number; its option is off, so it is switched off there.
+    assert_eq!(restore_lost(&mut prj, target, &[wire]), Ok(1));
+    assert_eq!((prj.lost_content().count(), page_of(&prj, target).switched_off_items().len()), (3, 2));
+    assert_eq!(restore_lost(&mut prj, target, &[]), Ok(3));
+    assert_eq!(prj.lost_content().count(), 0);
+    let held: BTreeSet<u64> = page_of(&prj, target).switched_off_items().iter().map(|s| s.item.id()).collect();
+    assert_eq!(held, lost);
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
+    set_active(&mut prj, "Off", true).unwrap();
+    let page = page_of(&prj, target);
+    assert!(page.texts.iter().any(|t| t.text == "Off") && page.wires.iter().any(|w| w.id == wire));
+    assert!(page.conn_defs.iter().any(|c| c.line == wire && c.number == "W99"), "the number came with its wire");
+    assert_ids_once(&prj, "restored");
+}
+
+#[test]
+fn a_kept_page_comes_back_after_the_page_named() {
+    let (mut prj, id) = mixed();
+    let page = page_of(&prj, id).clone();
+    // Another state of the page, as a merge brings it: kept with new ids.
+    let mut other = page.clone();
+    other.description = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(other)), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept = prj.lost_content().next().unwrap().0.id();
+    assert_ne!(kept, id);
+    let first = prj.pages[0].id;
+    assert_eq!(restore_lost(&mut prj, first, &[]), Ok(1), "a page goes beside any page");
+    assert_eq!((prj.pages[1].id, prj.pages[1].name.clone()), (kept, format!("{}.2", page.name)));
+    assert_ids_once(&prj, "a kept page");
+}
+
+#[test]
+fn another_state_of_switched_off_content_comes_back_switched_off() {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+        Item::Symbol(s) => Some(s.clone()),
+        _ => None,
+    });
+    let mut symbol = symbols.last().unwrap();
+    symbol.function_text = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept: Vec<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    assert_eq!(kept.len(), 1);
+    assert!(prj.option_content().get(&kept[0]).is_some_and(|(kind, page)| *kind == "symbol" && page.is_none()), "listed with its option");
+    let symbols = page_of(&prj, id).symbols.len();
+    assert_eq!(restore_lost(&mut prj, id, &[]), Ok(1));
+    let page = page_of(&prj, id);
+    assert_eq!((page.symbols.len(), page.switched_off_items().len()), (symbols, 6));
+    assert_ids_once(&prj, "another state");
+}
+
+#[test]
+fn the_content_of_options_is_listed_with_its_kind_and_page() {
+    let (mut on, id) = mixed();
+    let listed = |prj: &Project| prj.option_content().into_iter().map(|(id, (kind, pg))| (id, kind, pg.map(|p| p.id))).collect::<Vec<_>>();
+    let all = listed(&on);
+    assert_eq!(all.iter().map(|x| x.1).collect::<BTreeSet<_>>(), BTreeSet::from(["page", "shape", "symbol", "text", "wire"]));
+    assert!(all.iter().all(|(own, kind, pg)| *pg == Some(if *kind == "page" { *own } else { id })));
+    set_active(&mut on, "Off", false).unwrap();
+    assert_eq!(listed(&on), all, "the same while it is switched off");
+    assert!(listed(&with_lost()).iter().any(|x| x.2.is_none()));
+}
+
+#[test]
+fn a_subproject_takes_switched_off_content_along_and_brings_it_back() {
+    use openecraft_core::subproject::{extract, insert};
+    let (mut whole, id) = mixed();
+    // Only the switched-off symbol names its device.
+    let symbol = whole.model_options.get("Off").unwrap().members.iter().copied().find(|m| page_of(&whole, id).symbols.iter().any(|s| s.id == *m)).unwrap();
+    for pg in &mut whole.pages {
+        pg.symbols.iter_mut().filter(|s| s.id == symbol).for_each(|s| s.tag = "-Q99".into());
+    }
+    whole.devices.insert("-Q99".into(), DeviceData { description: "Heater".into(), ..Default::default() });
+    whole.normalize();
+    let mut prj = whole.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    prj.normalize();
+    let before = prj.clone();
+    let mut sub = extract(&mut prj, "Part", "", &[id], "2026-12-22").unwrap();
+    assert_eq!(page_of(&sub, id).switched_off_items().len(), 5);
+    assert!(sub.devices.contains_key("-Q99") && !sub.model_options.get("Off").unwrap().active);
+    assert_eq!(sub.pages.len(), 1);
+    // Edited there: a new option that is off, and the content of the other one shown for the work.
+    let text = sub.new_id();
+    sub.pages[0].texts.push(TextItem { id: text, text: "Cooling".into(), ..Default::default() });
+    define(&mut sub, "New", "", "").unwrap();
+    assign(&mut sub, "New", &[text]).unwrap();
+    set_active(&mut sub, "New", false).unwrap();
+    set_active(&mut sub, "Off", true).unwrap();
+    insert(&mut prj, &sub, "2026-12-23").unwrap();
+    assert!(!prj.model_options.get("Off").unwrap().active && !prj.model_options.get("New").unwrap().active);
+    let page = page_of(&prj, id);
+    assert_eq!((page.switched_off_items().len(), page.symbols.len()), (6, page_of(&before, id).symbols.len()));
+    assert!(prj.devices.contains_key("-Q99"));
+    assert_ids_once(&prj, "inserted");
+    set_active(&mut prj, "Off", true).unwrap();
+    assert!(page_of(&prj, id).symbols == page_of(&whole, id).symbols && page_of(&prj, id).wires == page_of(&whole, id).wires);
+}
+
+#[test]
+fn a_page_switched_off_while_its_subproject_is_out_is_replaced_too() {
+    use openecraft_core::subproject::{extract, insert};
+    let (mut prj, id) = mixed();
+    define(&mut prj, "Page", "", "").unwrap();
+    assign(&mut prj, "Page", &[id]).unwrap();
+    let count = prj.whole_pages().count();
+    let sub = extract(&mut prj, "Part", "", &[id], "").unwrap();
+    set_active(&mut prj, "Page", false).unwrap();
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!((prj.whole_pages().count(), prj.pages.iter().any(|pg| pg.id == id)), (count, false));
+    assert_ids_once(&prj, "inserted");
+}
+
+#[test]
+fn a_copied_page_takes_its_switched_off_content_along() {
+    let (on, id) = mixed();
+    let mut prj = on.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    prj.normalize();
+    let at = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let before = page_of(&prj, id).clone();
+    // Within the project.
+    let mut twice = prj.clone();
+    let copied = openecraft_core::transfer::duplicate_pages(&mut twice, &[at], None).unwrap();
+    let copy = page_of(&twice, copied.pages[0]);
+    // Without the point of the number W99, which the switched-off wire copied from keeps.
+    assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (before.symbols.len(), 4));
+    assert!(page_of(&twice, id) == &before);
+    assert_ids_once(&twice, "duplicated");
+    set_active(&mut twice, "Off", true).unwrap();
+    let copy = page_of(&twice, copied.pages[0]);
+    let point = copy.conn_defs.iter().filter(|c| c.hidden).all(|c| copy.wires.iter().any(|w| w.id == c.line));
+    assert!(copy.switched_off_items().is_empty() && point);
+    // Into another project, which gets the option as it is.
+    let mut to = Project::new_default();
+    let copied = openecraft_core::transfer::copy_pages_between(&prj, &[id], &mut to, 1, Default::default()).unwrap();
+    assert!(!to.model_options.get("Off").unwrap().active);
+    assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
+    assert_ids_once(&to, "transferred");
+}
+
 /// A project whose option is off and holds a symbol, a wire and a text of the first page and the second page,
 /// each with a name of the project nothing else uses.
 fn used_while_off() -> Project {

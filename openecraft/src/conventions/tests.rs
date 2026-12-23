@@ -1927,18 +1927,23 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
 /// netlist, checks, reports and exports cannot take it for part of the project.
 #[test]
 fn switched_off_content_is_read_by_the_listed_files_alone() {
-    const READERS: [(&str, &str); 42] = [
+    const READERS: [(&str, &str); 49] = [
         ("crates/openecraft-api/src/builtin/management.rs", "the commands of the options"),
         ("crates/openecraft-api/src/builtin/pages.rs", "pages of a removed page type"),
+        ("crates/openecraft-api/src/builtin/tables.rs", "the command find, when it is asked for"),
+        ("crates/openecraft-canvas/src/editor.rs", "the page shown draws it faint"),
         ("crates/openecraft-core/src/collab.rs", "the locks and the merge of a page cover all it holds"),
         ("crates/openecraft-core/src/compare.rs", "a page taken over keeps its switched-off content"),
         ("crates/openecraft-core/src/cross_select.rs", "the data of a device with a switched-off function stays"),
         ("crates/openecraft-core/src/forms.rs", "a form in use on a switched-off page is in use"),
         ("crates/openecraft-core/src/project_copy.rs", "a copy without pages has no switched-off ones"),
+        ("crates/openecraft-core/src/render/switched_off.rs", "the faint drawing, for the editor alone"),
         ("crates/openecraft-core/src/report_blocks.rs", "the pages of a renamed report block"),
         ("crates/openecraft-core/src/revision.rs", "a release covers what is switched off"),
+        ("crates/openecraft-core/src/search.rs", "the search finds it when it is asked for"),
         ("crates/openecraft-core/src/storage.rs", "the files of a project"),
-        ("crates/openecraft-core/src/subproject.rs", "a section with switched-off content is refused"),
+        ("crates/openecraft-core/src/subproject.rs", "a subproject takes it along"),
+        ("crates/openecraft-core/src/transfer.rs", "a copied page takes it along"),
         ("crates/openecraft-core/src/verify.rs", "the integrity of all data"),
         ("crates/openecraft-design/src/conndef.rs", "an end that is switched off is no orphan"),
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),
@@ -1970,6 +1975,8 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/text_sizes.rs", "the upgrade of older files"),
         ("crates/openecraft-model/src/translation.rs", "the texts in use"),
         ("crates/openecraft-model/src/working_copy.rs", "new ids for all objects"),
+        ("crates/openecraft-panes/src/app/switched_off_ui.rs", "the faint pages of the page list and their window"),
+        ("openecraft/src/app/switched_off_ui.rs", "the option of a faint item or page"),
     ];
     let reads = |text: &str| text.lines().any(|l| reads_switched_off(&code_of(l)));
     let problems: Vec<String> = all_rust_files()
@@ -1984,7 +1991,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
 
 /// Whether a line of code reaches switched-off content ([`switched_off_content_is_read_by_the_listed_files_alone`]).
 fn reads_switched_off(code: &str) -> bool {
-    const NAMES: [&str; 19] = [
+    const NAMES: [&str; 30] = [
         ".switched_off",
         "switched_off_items",
         "take_switched_off_items",
@@ -2000,6 +2007,17 @@ fn reads_switched_off(code: &str) -> bool {
         "carry_switched_off",
         "drop_switched_off_pages",
         "holds_switched_off",
+        "SwitchedOff::of",
+        "switched_off_alone",
+        "switched_off_by",
+        "switched_off_page_alone",
+        "switched_off_places",
+        "switched_off_apart",
+        "find_switched_off",
+        "switch_all_on",
+        "switch_all_options_on",
+        "with_all_options",
+        "option_content",
         "whole_pages",
         "whole_pages_mut",
         "whole_project",

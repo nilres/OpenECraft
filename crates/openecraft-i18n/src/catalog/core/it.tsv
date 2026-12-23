@@ -88,7 +88,6 @@ Accumulator	Accumulatore idraulico
 Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
-Activate option {} in the subproject first	Attiva prima l'opzione {} nel sottoprogetto
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
 Active representation types	Tipi di rappresentazione attivi
 Actuated by	Azionato da
@@ -1319,6 +1318,7 @@ No light	Nessuna luce
 No luminaire of the room shines	Nessun apparecchio di illuminazione del locale è acceso
 No luminaire {}	Nessun apparecchio di illuminazione {}
 No luminaires	Nessun apparecchio di illuminazione
+No option content is kept without a page under the id {}	Nessun contenuto di opzioni è conservato senza pagina con l'id {}
 No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No pin {} on plug {}	Nessun pin {} sul connettore {}
@@ -1522,6 +1522,7 @@ Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page types	Tipi di pagina
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
+Page {} is no schematic, overview or graphics page: it takes no objects	La pagina {} non è una pagina di schema, di panoramica o di grafica: non accetta oggetti
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Page {} is released: it cannot be changed	La pagina {} è rilasciata: non può essere modificata
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
