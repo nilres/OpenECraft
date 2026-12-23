@@ -707,7 +707,7 @@ identificador, dirección y designaciones. Comando:
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), su
 posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
 colocado en ninguna parte tiene una lista vacía.
 

@@ -194,3 +194,57 @@ fn a_project_with_a_pair_reloads_as_it_was_and_only_it_needs_the_newest_format()
     m = crate::panel::macro_from_items(&read.layout.enclosures[0], &[3], "Device").unwrap();
     assert!(m.items[0].pair.is_empty());
 }
+
+#[test]
+fn the_points_in_reach_come_nearest_first_and_are_ones_a_device_can_be_mounted_on() {
+    let e = plate();
+    let item = e.item(3).unwrap().clone();
+    // Near the right end of the rail across (450 / 117.5), by the right edge.
+    let found = candidate_receivers(&e, &item, END, [440.0, 120.5], 50.0);
+    assert_eq!(found.iter().map(|c| (c.rail, c.receiver)).collect::<Vec<_>>(), [(1, END), (1, LINE)]);
+    assert_eq!((found[0].at, found[0].offset, found[0].place), ([450.0, 117.5, 7.5], None, [410.0, 67.5, 5.5]));
+    assert!((found[0].distance - 10f32.hypot(3.0)).abs() < 1e-3);
+    assert_eq!((found[1].at, found[1].offset, found[1].distance), ([440.0, 117.5, 7.5], Some(390.0), 3.0));
+    // A handle the device would hang off the rail by is not offered; on the line it stops before.
+    let start = candidate_receivers(&e, &item, START, [450.0, 117.5], 50.0);
+    assert_eq!(start.iter().map(|c| (c.receiver, c.offset)).collect::<Vec<_>>(), [(LINE, Some(380.0))]);
+    assert!(candidate_receivers(&e, &item, START, [450.0, 117.5], 19.0).is_empty());
+    // Every one is mounted as said, over the whole plate.
+    let mut kinds = std::collections::BTreeSet::new();
+    for (handle, x, y) in HANDLES.into_iter().flat_map(|h| (0..12).flat_map(move |x| (0..14).map(move |y| (h, x as f32 * 50.0, y as f32 * 50.0)))) {
+        let all = candidate_receivers(&e, &item, handle, [x, y], 120.0);
+        let (points, lines): (Vec<_>, Vec<_>) = all.iter().partition(|c| c.offset.is_none());
+        assert!(all.iter().take(points.len()).all(|c| c.offset.is_none()));
+        assert!([points, lines].iter().all(|l| l.windows(2).all(|w| w[0].distance <= w[1].distance)));
+        for c in all {
+            assert!(c.distance <= 120.0 && ((c.at[0] - x).hypot(c.at[1] - y) - c.distance).abs() < 0.01, "{c:?}");
+            let mut done = e.clone();
+            mount(&mut done, 3, Some(c.rail), handle, c.receiver, c.offset).unwrap();
+            let it = done.item(3).unwrap();
+            assert_eq!([it.x, it.y, it.z], c.place, "{c:?}");
+            assert_eq!(point(handles(it, c.rail == 2), handle), c.at, "{c:?}");
+            kinds.insert((c.rail, c.receiver));
+        }
+    }
+    assert_eq!(kinds.len(), 8, "{kinds:?}");
+}
+
+#[test]
+fn no_point_is_offered_that_a_device_cannot_take() {
+    let mut e = plate();
+    let near = |e: &Enclosure, item: &PanelItem, handle: &str| candidate_receivers(e, item, handle, [250.0, 117.5], 30.0).len();
+    let item = e.item(3).unwrap().clone();
+    assert_eq!(near(&e, &item, CENTER), 2);
+    // A device not placed yet.
+    assert_eq!(near(&e, &PanelItem { id: 0, ..item.clone() }, CENTER), 2);
+    // An unknown handle, another item, another face, a face without devices on rails.
+    assert_eq!(near(&e, &item, "top"), 0);
+    assert_eq!(near(&e, &e.item(2).unwrap().clone(), CENTER), 0);
+    assert_eq!(near(&e, &PanelItem { face: Face::Left, ..item.clone() }, CENTER), 0);
+    let mut side = e.clone();
+    side.items.iter_mut().for_each(|i| i.face = Face::Left);
+    assert_eq!(near(&side, &PanelItem { face: Face::Left, ..item.clone() }, CENTER), 0);
+    // A rail that is mounted on the device.
+    e.items[0].mounted_on = 3;
+    assert_eq!(near(&e, &item, CENTER), 0);
+}
