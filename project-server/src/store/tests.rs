@@ -227,6 +227,13 @@ fn a_folder_of_an_older_format_keeps_its_format_until_a_save_writes_it() {
     let mut store = Store::open(&dir).unwrap();
     let entry = store.get("Plant").unwrap();
     assert_eq!((entry.format, entry.project.format), (older, FORMAT));
+    // A session opened takes ids: the files stay those of the older format, an unchanged save is no revision.
+    store.reserve_ids("Plant").unwrap();
+    assert!(std::fs::read_to_string(&path).unwrap().contains(&format!("\"format\": {}", older.number())));
+    let (revision, unchanged) = (store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.clone());
+    assert_eq!(store.save("Plant", unchanged, "anna", 150).unwrap(), revision);
+    assert_eq!(store.get("Plant").unwrap().format, older);
+    let entry = store.get("Plant").unwrap();
     let mut prj = entry.project.clone();
     prj.info.description = "Upgraded".into();
     store.save("Plant", prj, "anna", 200).unwrap();

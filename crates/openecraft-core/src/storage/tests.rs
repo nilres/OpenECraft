@@ -1128,7 +1128,9 @@ fn old_part_files_of_layout_5_are_converted_on_load() {
     // Also through a store, which then reads only the new files.
     use crate::store::ProjectStore;
     let mut store = crate::store::MemoryStore::new(&prj).unwrap();
-    let new: BTreeSet<String> = files.keys().filter(|path| path.starts_with("data/parts/") && !path.ends_with("/order.json")).cloned().collect();
+    // The files of this layout the files of layout 5 name otherwise: the parts, the rows by device (by tag before layout 9).
+    let by_device = |path: &str| BY_DEVICE.iter().any(|field| path.starts_with(&format!("data/{field}/")));
+    let new: BTreeSet<String> = files.keys().filter(|path| (path.starts_with("data/parts/") && !path.ends_with("/order.json")) || by_device(path) && !old.contains_key(*path)).cloned().collect();
     let records: Files = old.iter().filter(|(path, _)| path.starts_with("data/") || *path == INDEX).map(|(path, content)| (path.clone(), content.clone())).collect();
     store.commit(&crate::store::Changeset { records, removed: new, ..Default::default() }).unwrap();
     let loaded = store.load().unwrap().project;

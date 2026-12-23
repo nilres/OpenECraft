@@ -302,6 +302,7 @@ impl Store {
         let mut entry = old.clone();
         let first = entry.next_id;
         entry.next_id += ID_BLOCK;
+        entry.project.next_id = entry.next_id;
         // The files of an older format stay as they are until a save upgrades them (`routes::save`
         // waits for the other sessions): the state file holds the counter.
         if entry.format < entry.project.file_format() {

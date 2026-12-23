@@ -503,6 +503,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
         };
         old.insert(path.clone(), content);
     }
+    text_keys(&mut old, prj);
     old
 }
 
@@ -583,34 +584,52 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
 /// files of the project folder too (`store::layout::as_layout_8`).
 #[cfg(test)]
 pub(crate) fn to_layout_8(files: &mut Files, prj: &Project) {
-    let text = |key: String| crate::model::device_ref::key_id(&key).and_then(|(id, _)| prj.names.tag_of(id)).map_or(key.clone(), str::to_string);
+    text_keys(files, prj);
+    let mut index: canonical::Node = serde_json::from_slice(&files[INDEX]).unwrap();
+    if let canonical::Node::Map(fields) = &mut index {
+        fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(8.into()));
+    }
+    files.insert(INDEX.into(), canonical::written(&index));
+}
+
+/// Keys the maps by device or route in `files`, written by this version for `prj`, by their texts as
+/// the layouts before 9 did: the rows of the tables by device in files named by their tags, the
+/// layings, frozen routes, control points and fluid links by their texts. Each file keeps its form
+/// (one line as layouts 1 and 2 wrote it, or canonical).
+#[cfg(test)]
+pub(crate) fn text_keys(files: &mut Files, prj: &Project) {
+    let names = prj.complete().names.clone();
+    let text = |key: String| crate::model::device_ref::key_id(&key).and_then(|(id, _)| names.tag_of(id)).map_or(key.clone(), str::to_string);
+    let written = |old: &[u8], value: &serde_json::Value| if old.iter().filter(|b| **b == b'\n').count() <= 1 { format!("{value}\n").into_bytes() } else { canonical(value).unwrap() };
     for field in BY_DEVICE {
         let folder = format!("data/{field}");
         let paths: Vec<String> = records(files, &folder).cloned().collect();
         for path in paths {
-            let rows: BTreeMap<String, serde_json::Value> = serde_json::from_slice(&files.remove(&path).unwrap()).unwrap();
+            let old = files.remove(&path).unwrap();
+            let rows: BTreeMap<String, serde_json::Value> = serde_json::from_slice(&old).unwrap();
             for (key, row) in rows {
                 let tag = text(key);
-                files.insert(record_path(&folder, &file_stem(&tag), true), canonical(&BTreeMap::from([(tag, row)])).unwrap());
+                assert!(!tag.starts_with(crate::model::device_ref::ID_MARK), "{tag} names no device of the project");
+                files.insert(record_path(&folder, &file_stem(&tag), true), written(&old, &serde_json::json!({ tag: row })));
             }
         }
     }
     let exchange = serde_json::to_value(prj).unwrap();
-    if let Some(layout) = files.get("data/layout.json") {
-        let mut node: serde_json::Value = serde_json::from_slice(layout).unwrap();
+    if let Some(old) = files.get("data/layout.json").cloned() {
+        let mut node: serde_json::Value = serde_json::from_slice(&old).unwrap();
         for key in ["laying", "frozen", "controls"] {
             if node.get(key).is_some() {
                 node[key] = exchange["layout"][key].clone();
             }
         }
-        files.insert("data/layout.json".into(), canonical(&node).unwrap());
+        files.insert("data/layout.json".into(), written(&old, &node));
     }
-    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
-    index["layout"] = 8.into();
+    let old = files[INDEX].clone();
+    let mut index: serde_json::Value = serde_json::from_slice(&old).unwrap();
     if index["project"]["fluid"].get("links").is_some() {
         index["project"]["fluid"]["links"] = exchange["fluid"]["links"].clone();
+        files.insert(INDEX.into(), written(&old, &index));
     }
-    files.insert(INDEX.into(), canonical(&index).unwrap());
 }
 
 /// The files of the project as layout 5 wrote them: the part files by their older names.
@@ -623,6 +642,7 @@ pub(crate) fn layout_5_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(5.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, prj);
     files
 }
 
@@ -636,6 +656,7 @@ pub(crate) fn layout_4_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(4.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, prj);
     files
 }
 
@@ -661,6 +682,7 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(3.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, &prj);
     files
 }
 
@@ -1702,6 +1724,9 @@ pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> B
         let tables: [(&str, Vec<&String>); 4] = [("devices", prj.devices.keys().collect()), ("strips", prj.strips.keys().collect()), ("plugs", prj.plugs.keys().collect()), ("plc_cards", prj.plc_cards.keys().collect())];
         for (field, tags) in tables {
             let folder = format!("data/{field}");
+            if kept.covers(&format!("{folder}/{ORDER}.json")) {
+                continue;
+            }
             out.extend(tags.into_iter().map(|tag| record_path(&folder, &file_stem(tag), true)).filter(|path| !files.contains_key(path) && !kept.covers(path)));
         }
         let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));

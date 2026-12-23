@@ -1139,8 +1139,9 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     let mut old = storage::layout_2_files(prj);
     library::extract(&mut old).unwrap();
     // The records of the grouped kinds were one file each before layout 5, the part files had
-    // other names before layout 6.
-    let older = |rel: &str| storage::group_kind(rel).is_some() || rel.starts_with(PART_FILES);
+    // other names before layout 6, the rows of the tables by device were named by their tags
+    // before layout 9.
+    let older = |rel: &str| storage::group_kind(rel).is_some() || rel.starts_with(PART_FILES) || by_device(rel);
     for rel in canonical.keys().filter(|rel| older(rel)) {
         std::fs::remove_file(dir.join(rel)).unwrap();
     }
@@ -1164,6 +1165,11 @@ fn to_layout_2(dir: &Path, manifest: &Path, prj: &Project) -> BTreeMap<String, V
     }
     std::fs::write(manifest, r#"{"layout": 2}"#).unwrap();
     canonical
+}
+
+/// Whether `rel` is a file of a table by device.
+fn by_device(rel: &str) -> bool {
+    storage::BY_DEVICE.iter().any(|field| rel.starts_with(&format!("data/{field}/")))
 }
 
 /// The JSON files of the project and its library in a folder.
@@ -1191,6 +1197,8 @@ fn a_folder_of_one_line_files_of_layout_2_loads_and_is_written_canonically() {
     for (rel, content) in json_files(&canonical) {
         assert!(again.get(rel) == Some(content), "{rel}");
     }
+    // The rows named by their tags are gone.
+    assert!(again.keys().filter(|rel| by_device(rel)).all(|rel| canonical.contains_key(rel)));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
