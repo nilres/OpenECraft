@@ -326,6 +326,8 @@ openecraft-cli plugin uninstall my_plugin
 
 Las herramientas también se llaman `plugin_install`, `plugin_list`, `plugin_update` y `plugin_uninstall`.
 
+El panel Plugins del editor hace lo mismo: escriba el origen y elija Instalar, Buscar actualizaciones muestra un botón para cada versión más reciente, y Desinstalar quita un plugin. Un plugin recién instalado se inicia con Cargar plugin o en el próximo inicio; la actualización de un plugin cargado carga enseguida la nueva versión.
+
 ### Versiones de la API
 
 `api` en `plugin.json` es la versión de la API más baja con la que funciona el plugin, `api_max` (opcional) la más alta
