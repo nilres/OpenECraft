@@ -1287,8 +1287,8 @@ compile minutes longer.
 
 The speed benchmark (`cargo bench -p openecraft-analysis --bench speed`, `-- 5000`) writes the benchmark plant as a
 project folder in the temporary folder and opens it as the published builds do (`folder_budgets`). Measured on
-Windows 11 (release, 24 threads, NTFS, 2026-12-14), the median of 3 runs at 1,000 pages and one run at 5,000; Linux
-was not run:
+Windows 11 (release, 24 threads, NTFS, 2026-12-14), the median of 3 runs at 1,000 pages and one run at 5,000 (Linux:
+below the table):
 
 | Step | 1,000 pages | 5,000 pages |
 | --- | --- | --- |
@@ -1314,7 +1314,11 @@ was not run:
   page shown holds 2.6 MB (1,000 pages) and 12 MB (5,000 pages) more than the open of the files: one drawing loaded
   and what the open from the cache keeps of the drawings on disk; not yet broken down.
 - The CI limits of these steps are the time above plus half, times 4 for the four cores of the Linux runners, rounded
-  up (`speed.rs`). Not measured yet: a folder on a share (SMB), and Linux.
+  up (`speed.rs`). Not measured yet: a folder on a share (SMB).
+- On Linux (ext4, 16 cores, no other build running, 2026-12-23), 1,000 pages, the median of 3 runs of the benchmark: open
+  from the files with the cache written 499 ms, with the write handed on 462 ms, open from the cache 191 ms, one page
+  shown 203 ms, save 520 ms; open project 49.9 MB from the files, 50.1 MB from the cache. The files are the slow part on
+  NTFS only: the cache opens 2.4 times faster than they do here, against 43 times on Windows.
 - Run again on 2026-12-22 after the merge of master, the median of 3 runs at 1,000 pages on the same computer while four other
   builds ran: from the cache 1.3 s, one page shown 1.7 s, the open project 49.3 MB from the files and 49.4 MB from the
   cache (51.9 MB with one page shown); the open and save of the files took 586 s, 831 s and 126 s, the disk shared
