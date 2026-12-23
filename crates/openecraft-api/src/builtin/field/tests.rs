@@ -65,6 +65,27 @@ fn route_definition_rules_and_removal() {
 }
 
 #[test]
+fn a_closed_segment_is_left_out_until_it_is_opened_again() {
+    let mut s = plant();
+    run(&mut s, "field_add_segment", json!({ "a": "CAB", "b": "J1", "name": "L1", "kind": "ladder", "length": 30, "classes": "power" })).unwrap();
+    let way = |s: &mut Session| run(s, "field_plan", json!({})).unwrap()["cables"][0]["segments"].clone();
+    assert_eq!(way(&mut s), json!(["T1", "F1"]));
+    let t = run(&mut s, "field_edit_segment", json!({ "segment": "T1", "closed": true })).unwrap();
+    assert_eq!((t["closed"].as_bool(), t["width"].as_f64(), t["part"].as_str(), t["length_m"].as_f64()), (Some(true), Some(200.0), Some("TRAY-200"), Some(20.0)), "the rest stays");
+    assert_eq!(way(&mut s), json!(["L1", "F1"]));
+    run(&mut s, "field_edit_segment", json!({ "segment": "L1", "closed": true })).unwrap();
+    let p = run(&mut s, "field_plan", json!({})).unwrap();
+    assert_eq!((p["cables"][0]["routed"].as_bool(), p["islands"].as_u64()), (Some(false), Some(2)));
+    // Opened again: the ladder for all classes, the tray longer than it.
+    run(&mut s, "field_edit_segment", json!({ "segment": "L1", "closed": false, "classes": "", "name": "L9" })).unwrap();
+    assert_eq!(s.project().unwrap().field.segments[2].classes, 0);
+    run(&mut s, "field_edit_segment", json!({ "segment": "T1", "closed": false, "length": 40 })).unwrap();
+    assert_eq!(way(&mut s), json!(["L9", "F1"]));
+    assert!(run(&mut s, "field_edit_segment", json!({ "segment": "T1", "a": "J1" })).unwrap_err().contains("two different"));
+    assert!(run(&mut s, "field_edit_segment", json!({ "segment": "T7" })).unwrap_err().contains("Unknown segment"));
+}
+
+#[test]
 fn bonding_outlines_and_accessories() {
     let mut s = plant();
     assert!(run(&mut s, "field_add_outline", json!({ "name": "+M1", "points": [[18, -2], [22, -2]] })).unwrap_err().contains("3 points"));
@@ -104,6 +125,8 @@ fn the_field_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "field_add_segment", json!({ "a": "J1", "b": "M", "name": "F1", "kind": "free" }), true, &[]);
     let prj = step(&p, &prj, "field_add_segment", json!({ "a": "CAB", "b": "D", "name": "L1", "kind": "ladder" }), true, &[]);
     let prj = step(&p, &prj, "field_add_segment", json!({ "a": "D", "b": "J1", "name": "L2", "kind": "ladder" }), true, &[]);
+    let prj = step(&p, &prj, "field_edit_segment", json!({ "segment": "L2", "closed": true }), true, &[]);
+    let prj = step(&p, &prj, "field_edit_segment", json!({ "segment": "L2", "closed": false, "length": 12 }), true, &[]);
     let prj = step(&p, &prj, "field_place", json!({ "tag": "+CAB1", "node": "CAB" }), true, &[]);
     let prj = step(&p, &prj, "field_place", json!({ "tag": "-M1", "node": "M", "drop": 1 }), true, &[]);
     let prj = step(&p, &prj, "field_route", json!({ "cable": "-W1", "avoid": "T1" }), true, &[]);
