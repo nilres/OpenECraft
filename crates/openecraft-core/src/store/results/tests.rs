@@ -39,7 +39,7 @@ fn results_are_read_back_by_the_user_and_the_build_that_wrote_them_only() {
     let fs = folder();
     let mine = place(&fs, "me", "build 1");
     assert_eq!(mine.read(), Results::new(), "no cache yet");
-    assert_eq!(mine.write(results()).run(&|| false), Ok(true));
+    assert_eq!(mine.write(|| Some(results())).run(&|| false), Ok(true));
     assert_eq!(mine.read(), results());
     assert_eq!(place(&fs, "me", "build 1").read(), results());
     assert_eq!(place(&fs, "me", "build 2").read(), Results::new(), "another build");
@@ -47,7 +47,7 @@ fn results_are_read_back_by_the_user_and_the_build_that_wrote_them_only() {
     assert_ne!(other.file(), mine.file());
     assert_eq!(other.read(), Results::new());
     // The file of another user under the own name: its hash has another key.
-    assert_eq!(other.write(Results::new()).run(&|| false), Ok(true));
+    assert_eq!(other.write(|| Some(Results::new())).run(&|| false), Ok(true));
     fs.write(&path(&mine), &fs.read(&path(&other)).unwrap()).unwrap();
     assert_eq!(mine.read(), Results::new());
 }
@@ -56,7 +56,7 @@ fn results_are_read_back_by_the_user_and_the_build_that_wrote_them_only() {
 fn a_damaged_or_foreign_cache_is_a_miss() {
     let fs = folder();
     let place = place(&fs, "me", "build");
-    place.write(results()).run(&|| false).unwrap();
+    place.write(|| Some(results())).run(&|| false).unwrap();
     let good = fs.read(&path(&place)).unwrap();
     let mut flipped = good.clone();
     *flipped.last_mut().unwrap() ^= 1;
@@ -66,7 +66,7 @@ fn a_damaged_or_foreign_cache_is_a_miss() {
         fs.write(&path(&place), &bytes).unwrap();
         assert_eq!(place.read(), Results::new());
     }
-    place.write(results()).run(&|| false).unwrap();
+    place.write(|| Some(results())).run(&|| false).unwrap();
     assert_eq!(place.read(), results(), "written anew");
 }
 
@@ -77,8 +77,8 @@ fn the_newest_write_of_the_results_wins_beside_the_open_cache() {
     let fs = folder();
     let place = place(&fs, "me", "build");
     let open = Write::new(&*fs, Path::new(MANIFEST).parent().unwrap(), |stop| Ok(!stop()));
-    let old = place.write(Results::new());
-    let new = place.write(results());
+    let old = place.write(|| Some(Results::new()));
+    let new = place.write(|| Some(results()));
     assert_eq!(open.run(&|| false), Ok(true));
     assert_eq!(new.run(&|| false), Ok(true));
     assert_eq!(old.run(&|| false), Err(cache::STOPPED.into()));

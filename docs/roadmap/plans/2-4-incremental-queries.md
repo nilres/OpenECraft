@@ -224,8 +224,8 @@ misses a changed part), the engine version and the language; a reopen recomputes
 from the cached page results. Tests: reopening an unchanged 2,000-page project computes no page; changing a part's rated voltage and reopening recomputes the pages that use the part.
 
 **State of E6 (#1494).** Built: `store::results` (the file, with the header, keyed hash and writer of the open cache),
-`Db::seed`, the page scans by page and the findings of the built-in checks by the whole project, taken and written by the
-open of a session ([storage.md](../../architecture/storage.md#the-results-cache-roadmap-211)). Different from the plan:
+`Db::seed`, the page scans by page and the findings of the built-in checks by the whole project, taken by the open
+of a session and written by it and, after edits, by the close ([storage.md](../../architecture/storage.md#the-results-cache-roadmap-211)). Different from the plan:
 the findings are not kept per page, since even the local checks read across pages (the readability check places the
 wire numbers of nets that span pages), and a changed part therefore runs every check again; the index entries
 are not kept, since hashing a page costs what building its entries does. Open: findings by the areas a check declares (a

@@ -3979,6 +3979,105 @@ fn a_reopened_folder_shows_the_results_kept_in_it() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Refreshes until the checks of the project as it is now are done, on its searched 3D routing.
+fn checked(s: &mut Session, plugins: &Plugins) {
+    s.wait_opened(plugins);
+    for _ in 0..12_000 {
+        s.refresh(plugins, false);
+        if s.analysis_current() && s.issues_current() && !s.checking() && !s.routing() && !s.analysis.routes_pending {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    panic!("the checks do not end");
+}
+
+/// Roadmap 2.11: the close keeps the results of the project as the session left it, so the first
+/// open after an edit computes none of them, whichever way the checks ran and the project closed.
+#[test]
+fn a_project_reopened_after_an_edited_session_takes_the_results_of_its_close() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let plugins = Plugins::new(Vec::<String>::new());
+    for beside in [false, true] {
+        let (dir, manifest) = project_folder(if beside { "results-close-beside" } else { "results-close" });
+        layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+            let mut s = open_folder(&manifest);
+            s.set_runner(beside.then(|| Runner::new(|work| drop(std::thread::spawn(work)), || {})));
+            checked(&mut s, &plugins);
+            assert!(s.results_write().is_none(), "the open wrote its own");
+            // A wire goes and a drawing changes: it is in memory until its file is read again.
+            let page = s.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+            let id = s.prj.test_edit().new_id();
+            s.prj.test_edit().pages[page].wires.pop();
+            s.prj.test_edit().pages[page].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+            s.commit(true);
+            assert!(s.results_write().is_none(), "not checked yet");
+            checked(&mut s, &plugins);
+            if beside {
+                s.close_cache();
+            } else {
+                assert_eq!(s.closing_cache_write().unwrap().run(&|| false), Ok(true));
+            }
+            let left = s.analysis.issues.clone();
+            drop(s);
+
+            let mut again = open_folder(&manifest);
+            let writer = Writer::held();
+            again.cache_writer = Some(writer.clone());
+            again.wait_opened(&plugins);
+            let unstored = plugins.checks().filter(|c| !c.stored && c.runs(&again.prj) && matches!(c.reads, openecraft_core::ext::Reads::Declared(_))).count();
+            assert_eq!((again.cache.recomputed("page_scan"), again.cache.checks_mut().recomputed()), (0, unstored), "beside: {beside}");
+            assert!(writer.take_held().is_empty(), "every stored check was taken, those that read everything too");
+            assert_eq!(again.analysis.issues, left);
+            let mut whole = Session::new(again.prj.clone(), None);
+            whole.wait_opened(&plugins);
+            assert_eq!(again.analysis.issues, whole.analysis.issues);
+        });
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// What the checks found on an edit not committed, or beside other settings, is not kept.
+#[test]
+fn findings_of_an_open_edit_or_of_other_settings_are_not_kept_at_the_close() {
+    use openecraft_core::settings::{with_levels, Levels};
+    use openecraft_core::store::cache::Context;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let (dir, manifest) = project_folder("results-close-not");
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut s = open_folder(&manifest);
+        checked(&mut s, &plugins);
+        let edit = |s: &mut Session| {
+            s.prj.test_edit().info.name.push('x');
+            s.commit(true);
+        };
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_some());
+        let page = s.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+        s.prj.test_edit().pages[page].wires.pop();
+        s.invalidate();
+        checked(&mut s, &plugins);
+        s.drop_open();
+        assert!(s.results_write().is_none(), "found with the edit still open");
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_some());
+        let mut levels = Levels::default();
+        levels.user.insert("project.min_text_height".into(), "3".into());
+        with_levels(levels, || {
+            edit(&mut s);
+            checked(&mut s, &plugins);
+            assert!(s.results_write().is_none());
+        });
+        // The queries may hold what they found meanwhile.
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_none());
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn a_session_without_a_commit_writes_no_cache_at_the_close() {
     let (dir, manifest) = project_folder("no-commit-cache");

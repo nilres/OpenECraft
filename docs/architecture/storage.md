@@ -1083,9 +1083,14 @@ open does not compute them again:
   known to be all a check read; any change runs the checks again. Stored are the list of `openecraft_analysis::checks`,
   the panel layout check and the lighting checks. The checks of the simulation are not (they read the models plugins
   register), and that of an external plugin never is: its code may read anything.
-- The session takes and writes results only when it opens a project (`openecraft_session`, module `results`). They
-  become results of the query databases as if they had been computed, so an edit afterwards recomputes what it would
-  have.
+- The session takes results when it opens a project (`openecraft_session`, module `results`). They become results of
+  the query databases as if they had been computed, so an edit afterwards recomputes what it would have.
+- The session writes results after the open, and after edits when the project is closed or another replaces it
+  (`results_write`), so the first open after an edited session takes them too. Written is only what is known to be of
+  the project in the folder: the checks of the last commit are done, on its own 3D routing and without an open edit,
+  and the commit is folded into the files. Otherwise, and after a crash, the results before stay and the next open runs
+  the checks again. A session keeps nothing more until its next open once the settings, the system dictionary or the
+  language changed, or another program changed a drawing: its queries may hold findings from before.
 
 Measured with the generated 2,000-page project (release build, a shared machine), from the project read to its
 analysis and findings: 84 s without the results, 4.8 s with them, and 87 s with one page changed, whose scan is then the

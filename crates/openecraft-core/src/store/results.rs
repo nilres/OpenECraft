@@ -51,11 +51,16 @@ impl Place {
         }
     }
 
-    /// The write of `results` in place of those kept, for `cache::submit_to`.
-    pub fn write(&self, results: Results) -> Write {
+    /// The write of what `results` gives (none: nothing is written) in place of those kept, for
+    /// `cache::submit_to`. They are made where the write runs.
+    pub fn write(&self, results: impl FnOnce() -> Option<Results> + Send + 'static) -> Write {
         let place = self.clone();
         // Numbered apart from the writes of the open cache, which it must not stop.
         Write::new(&*self.fs, &self.dir.join(DIR).join("results"), move |stop| {
+            if stop() {
+                return Err(cache::STOPPED.into());
+            }
+            let Some(results) = results() else { return Ok(false) };
             let parts: Vec<(&str, &[u8])> = results.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
             cache::write_container(&*place.fs, &place.dir, &place.ctx, FOLDER_LAYOUT, &place.file(), MAGIC, CODEC, &parts, stop)?;
             Ok(true)

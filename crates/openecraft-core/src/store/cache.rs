@@ -530,7 +530,17 @@ impl Write {
         Write { key, generation, work: Box::new(work) }
     }
 
-    /// The folder whose cache this writes.
+    /// This write, then `other`: two caches of one folder as one write (the close).
+    pub fn and(self, other: Write) -> Write {
+        let Write { key, generation, work } = self;
+        let both = move |stop: &dyn Fn() -> bool| {
+            let (first, second) = (work(stop), other.run(stop));
+            Ok(first? | second?)
+        };
+        Write { key, generation, work: Box::new(both) }
+    }
+
+    /// The folder whose cache this writes (its `.cache/results/` for a write of the results alone).
     pub fn folder(&self) -> &Path {
         &self.key.1
     }

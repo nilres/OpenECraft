@@ -290,8 +290,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp, with
    the changed files read alone into their sections when they can be (`ProjectFolder::patched`), and written anew
    otherwise, never an error; `store/results` is the results cache beside it, `.cache/results/results-<key>.bin`
-   (roadmap 2.11): page scans and check findings named by the hash of what they were made of, taken and kept by the
-   session's module `results` when it opens a project; `store/parts_index` is the search index of the part files of a project folder in
+   (roadmap 2.11): page scans and check findings named by the hash of what they were made of, taken by the
+   session's module `results` when it opens a project, kept then and at the close; `store/parts_index` is the search index of the part files of a project folder in
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/parts_folder` is a parts folder (the part files of a

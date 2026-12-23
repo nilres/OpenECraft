@@ -8,14 +8,19 @@
 //!   change of the project runs them again.
 //!
 //! The language, the settings and the dictionary of this computer are part of both names; the
-//! cache itself fits one build only. The page index is not kept: hashing the page costs what
-//! building its entries does. The connections, the wiring and the routing are not kept either.
+//! cache itself fits one build only. The open writes them, and the close those of the project as
+//! the session left it in its folder ([`Later`]). The page index is not kept: hashing the page
+//! costs what building its entries does. The connections, the wiring and the routing are not kept
+//! either.
 
 use crate::worker::{read_issues, write_issues};
-use openecraft_core::analysis::QueryDb;
+use openecraft_core::analysis::{Issue, QueryDb};
 use openecraft_core::model::Project;
 use openecraft_core::store::cache::Write;
+use openecraft_core::store::layout::FolderGraphics;
 use openecraft_core::store::results::{Keys, Place, Results};
+use std::collections::BTreeMap;
+use std::sync::Arc;
 
 /// The results of a project adopted from its folder, until the analysis is built.
 pub(crate) struct Adopted {
@@ -26,7 +31,7 @@ pub(crate) struct Adopted {
 }
 
 /// What the results read besides the project.
-fn around() -> String {
+pub(crate) fn around() -> String {
     openecraft_core::translation::with_system(|dictionary| format!("{:?}", (openecraft_i18n::lang().code(), openecraft_core::settings::installed(), dictionary)))
 }
 
@@ -67,16 +72,94 @@ impl Adopted {
             // Everything was taken from the cache.
             return None;
         }
-        let mut results = Results::new();
-        for (page, bytes) in self.keys.pages.iter().zip(cache.net_queries_mut().scans()) {
-            results.extend(bytes.map(|bytes| (scan(page), bytes)));
+        let results = collect(&self.keys, cache, texts(&found));
+        (results != self.kept).then(|| self.place.write(move || Some(results)))
+    }
+}
+
+/// The findings of each check as they are kept. Only what reads back as it was found: a text that
+/// is not in the catalog does not.
+fn texts(found: &BTreeMap<String, Vec<Issue>>) -> Vec<(String, Vec<u8>)> {
+    let written = |issues: &Vec<Issue>| write_issues(issues).ok().filter(|text| read_issues(text).is_ok_and(|read| read == *issues));
+    found.iter().filter_map(|(check, issues)| Some((check.clone(), written(issues)?.into_bytes()))).collect()
+}
+
+/// The results of the project of `keys`, the one `cache` was last asked about.
+fn collect(keys: &Keys, cache: &mut QueryDb, found: Vec<(String, Vec<u8>)>) -> Results {
+    let prefix = checks(&keys.project);
+    let scans = keys.pages.iter().zip(cache.net_queries_mut().scans()).filter_map(|(page, bytes)| Some((scan(page), bytes?)));
+    scans.chain(found.into_iter().map(|(check, text)| (format!("{prefix}{check}"), text))).collect()
+}
+
+/// What a session keeps to write the results of its project when it leaves the folder: the
+/// findings of the last run of its checks.
+#[derive(Default)]
+pub(crate) struct Later {
+    /// [`around`] as it was in every run of the checks since the open; none once it changed: the
+    /// queries may hold a finding made before, which must not get the name of the settings of now.
+    around: Option<String>,
+    /// What the checks found in the committed project of a history revision.
+    found: Option<(u64, BTreeMap<String, Vec<Issue>>)>,
+}
+
+/// A run of the checks that notes what it finds ([`watch`]).
+pub(crate) struct Watch(String);
+
+/// What a run of the checks found, for [`Later::checked`].
+pub(crate) struct Noted {
+    around: Option<String>,
+    found: Option<BTreeMap<String, Vec<Issue>>>,
+}
+
+/// Has the next run of the checks on `cache` note what it finds.
+pub(crate) fn watch(cache: &mut QueryDb) -> Watch {
+    cache.checks_mut().adopt(BTreeMap::new());
+    Watch(around())
+}
+
+impl Watch {
+    /// The run is over. `whole`: it was on the committed project and the analysis a reopen
+    /// builds, not on an edit still open or with the 3D routing of an earlier state.
+    pub(crate) fn end(self, cache: &mut QueryDb, whole: bool) -> Noted {
+        let found = cache.checks_mut().take_found();
+        let same = self.0 == around();
+        Noted { around: same.then_some(self.0), found: (same && whole).then_some(found) }
+    }
+}
+
+impl Later {
+    /// A project was opened and analysed with `around` (none: it changed meanwhile).
+    pub(crate) fn opened(around: Option<String>) -> Later {
+        Later { around, found: None }
+    }
+
+    /// The analysis is built anew: the findings are of the one before.
+    pub(crate) fn rebuilt(&mut self) {
+        self.found = None;
+    }
+
+    pub(crate) fn checked(&mut self, rev: u64, run: Noted) {
+        if run.around != self.around {
+            self.around = None;
         }
-        for (check, issues) in found {
-            // Only what reads back as it was found: a text that is not in the catalog does not.
-            let written = write_issues(&issues).ok().filter(|text| read_issues(text).is_ok_and(|read| read == issues));
-            results.extend(written.map(|text| (format!("{prefix}{check}"), text.into_bytes())));
-        }
-        (results != self.kept).then(|| self.place.write(results))
+        self.found = run.found.filter(|_| self.around.is_some()).map(|found| (rev, found));
+    }
+
+    /// The findings are those of the revision `rev`.
+    pub(crate) fn holds(&self, rev: u64) -> bool {
+        self.found.as_ref().is_some_and(|(of, _)| *of == rev)
+    }
+
+    /// The write of the results of `prj`, the committed project of the findings, which the folder
+    /// of `place` and `drawings` holds; `cache` was last asked about it. None without findings.
+    pub(crate) fn write(&self, place: Place, mut prj: Project, mut cache: QueryDb, drawings: Arc<FolderGraphics>) -> Option<Write> {
+        let around = self.around.clone()?;
+        let found = texts(&self.found.as_ref()?.1);
+        Some(place.write(move || {
+            // An edited drawing is still in memory: named by its file, as the next open reads it.
+            prj.bind_graphics(&drawings.binder(&|_| true));
+            Some(collect(&Keys::of(&prj, &around)?, &mut cache, found))
+        }))
     }
 }
 

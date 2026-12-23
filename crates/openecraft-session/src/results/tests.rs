@@ -213,7 +213,7 @@ fn results_that_do_not_read_are_computed() {
     folder.open(&prj);
     let place = folder.place("build");
     let spoilt: Results = place.read().into_keys().map(|name| (name, b"{}".to_vec())).collect();
-    assert_eq!(place.write(spoilt).run(&|| false), Ok(true));
+    assert_eq!(place.write(|| Some(spoilt)).run(&|| false), Ok(true));
     let open = folder.open(&prj);
     assert_eq!((open.scanned, open.ran), (2 * schematics(&prj), CHECKS));
 }
