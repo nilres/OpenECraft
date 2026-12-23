@@ -414,9 +414,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the incoming side that were given automatically the next free value: `-K5` of both branches becomes `-K5` and `-K6`.
   `--dry_run true` lists the new values first; the change is one undo step. `changed` holds the new values, `left` what
   stays, with the `reason`: values typed on the incoming side, page numbers (nothing says whether one was given
-  automatically) and objects on released pages. `--merge` names another merge commit than the last one of the branch.
+  automatically), and what is released or protected. `--merge` names another merge commit than the last one of the branch.
   Run it before other changes are saved to the merged project: two devices with one tag are read as one, and after a
-  save nothing tells them apart any more.
+  save nothing tells them apart any more. An MCP server that has the project open opens it again after the merge first.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

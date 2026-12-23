@@ -7,7 +7,7 @@ use super::wires;
 use crate::engine::{self, Op};
 use crate::model::names::Kind;
 use crate::model::released::Refusal;
-use crate::model::Project;
+use crate::model::{protection, Project};
 use crate::netlist::Netlist;
 use crate::placements::main_candidates;
 use crate::storage::merge::analysis::{is_index, tags_of};
@@ -102,10 +102,36 @@ fn mark_cable(value: &mut Value, id: u64, tag: &str) {
     }
 }
 
+/// Gives values to `all` with `give` in `prj`; where a protection refuses the change, to those alone that it leaves free.
+fn give_free<T: Clone>(prj: &mut Project, all: &[T], give: impl Fn(&mut Project, &[T]) -> Result<Vec<Again>, String>) -> Result<Vec<Again>, String> {
+    let attempt = |some: &[T]| -> Result<_, String> {
+        let mut next = prj.clone();
+        let again = give(&mut next, some)?;
+        Ok(protection::refused(prj, &next, "merge_renumber").is_none().then_some((next, again)))
+    };
+    let mut made = attempt(all)?;
+    if made.is_none() {
+        let mut free = Vec::new();
+        for one in all {
+            if attempt(std::slice::from_ref(one))?.is_some() {
+                free.push(one.clone());
+            }
+        }
+        made = attempt(&free)?;
+    }
+    let Some((next, again)) = made else { return Ok(Vec::new()) };
+    *prj = next;
+    Ok(again)
+}
+
 /// Gives each of `incoming` the next free tag of its letters and structure in the open project `prj`, which was read
 /// from the merged `files` of the manifest or index `entry`. `theirs` is the incoming side: its counters count too.
-/// Those on released pages keep their tag and are not in the answer.
+/// Those on released pages and those a protection keeps as they are keep their tag and are not in the answer.
 pub fn tags_again(prj: &mut Project, entry: &str, files: &Files, theirs: &Project, incoming: &[Incoming]) -> Result<Vec<Again>, String> {
+    give_free(prj, incoming, |prj, some| give_tags(prj, entry, files, theirs, some))
+}
+
+fn give_tags(prj: &mut Project, entry: &str, files: &Files, theirs: &Project, incoming: &[Incoming]) -> Result<Vec<Again>, String> {
     let mut incoming: Vec<&Incoming> = incoming.iter().collect();
     let merged = loop {
         if incoming.is_empty() {
@@ -153,18 +179,28 @@ pub fn tags_again(prj: &mut Project, entry: &str, files: &Files, theirs: &Projec
 }
 
 /// Gives the connections of the incoming side `theirs` whose automatic number is also on a connection of `ours` the next
-/// free number of the settings; those on released pages keep theirs.
-pub fn wires_again(prj: &mut Project, ours: &Project, theirs: &Project) -> Vec<Again> {
+/// free number of the settings; those with a wire on a released page, also behind a feed-through terminal that passes
+/// the number on, and those a protection keeps as they are keep theirs.
+pub fn wires_again(prj: &mut Project, ours: &Project, theirs: &Project) -> Result<Vec<Again>, String> {
     let (open, bridged) = (Netlist::build(prj, false), Netlist::build(prj, true));
-    let released = |wire: u64| wirenum::unit_of_wire(prj, &open, wire).is_none_or(|unit| !Refusal::of(prj, unit.wires.iter().map(|w| prj.pages[w.0].id)).is_empty());
+    let units = wirenum::units(prj, &open);
+    let joined = wirenum::through(prj, &units);
+    let released = |wire: u64| {
+        units.iter().position(|unit| unit.wires.iter().any(|w| w.1 == wire)).is_none_or(|unit| {
+            let group = joined.iter().find(|t| t.units.contains(&unit)).map_or_else(|| vec![unit], |t| t.units.clone());
+            !Refusal::of(prj, group.iter().flat_map(|u| &units[*u].wires).map(|w| prj.pages[w.0].id)).is_empty()
+        })
+    };
     let clashes = wires(prj, ours, theirs);
     let found: Vec<(u64, String)> = clashes.iter().filter(|c| c.automatic[1]).flat_map(|c| c.clash.theirs.iter().map(|id| (*id, c.clash.number.clone()))).filter(|(id, _)| !released(*id)).collect();
-    if found.is_empty() {
-        return Vec::new();
-    }
-    wirenum::renumber_only(prj, &open, &bridged, &found.iter().map(|(id, _)| *id).collect::<HashSet<u64>>());
-    let numbers = wirenum::wire_numbers(prj, &open, None);
-    found.into_iter().filter_map(|(id, from)| Some(Again { id, to: numbers.get(&id).filter(|to| **to != from)?.clone(), from })).collect()
+    give_free(prj, &found, |prj, some| {
+        if some.is_empty() {
+            return Ok(Vec::new());
+        }
+        wirenum::renumber_only(prj, &open, &bridged, &some.iter().map(|(id, _)| *id).collect::<HashSet<u64>>());
+        let numbers = wirenum::wire_numbers(prj, &open, None);
+        Ok(some.iter().filter_map(|(id, from)| Some(Again { id: *id, to: numbers.get(id).filter(|to| *to != from)?.clone(), from: from.clone() })).collect())
+    })
 }
 
 #[cfg(test)]

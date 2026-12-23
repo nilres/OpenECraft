@@ -50,6 +50,12 @@ reported and not changed, and the check before the merge lists every conflict th
   but a later merge of the incoming branch would then put its new contacts of `-K5` on the wrong device.
 - **Only the incoming side gives way.** Its automatic value is given again also when our side typed the same one; a value
   the incoming side typed stays, also when ours is automatic.
+- **Cables are told apart the same way.** Two cables of one tag are joined on reading as devices are, so `op::rebinds`
+  covers wires, definition points, cable lines, cable symbols and switched-off content too, and the replay of the
+  journal binds them as the step did.
+- **What is released or protected stays**, and the other clashes are fixed all the same. A connection that goes on
+  through feed-through terminals counts as a whole.
+- **The open project must be what its files hold**: a server that had it open before the merge has to open it again.
 - **Page numbers stay reported clashes.** They have no mark of an automatic value. A mark needs a new field of the page,
   written by every way to add a page and cleared by every rename, in the file format: that is no small addition.
 
@@ -91,6 +97,8 @@ belongs to [3.29](../phase-3-project-file.md#3-29).
 - Page numbers have no mark of an automatic value, so a clash of them is reported and never changed.
 - Reading a merged project joins two devices of one tag, and the first save writes them as one: `merge_renumber` has to run
   before it, and then lists such a clash as left. A typed clash is joined by that save too. PR 4 runs the check earlier.
+- A protected device of either side whose joined id it has keeps the clash: taking the other device away from it counts as
+  removing a function. The protection has to go on its branch before the merge.
 - Two objects that both sides made under one id (a project without working copies) are not told apart by `merge_renumber`.
 - An object is compared within one file: a symbol that one side moved and whose property values the other side changed
   is not listed.

@@ -460,9 +460,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   nächsten freien Wert: Aus `-K5` beider Zweige werden `-K5` und `-K6`. `--dry_run true` listet zuerst die neuen Werte;
   die Änderung ist ein Schritt zum Rückgängigmachen. `changed` enthält die neuen Werte, `left` das, was bleibt, mit dem
   Grund (`reason`): auf der hereinkommenden Seite eingegebene Werte, Seitennummern (nichts sagt, ob eine automatisch
-  vergeben wurde) und Objekte auf freigegebenen Seiten. `--merge` nennt einen anderen Merge-Commit als den letzten des
+  vergeben wurde) und was freigegeben oder geschützt ist. `--merge` nennt einen anderen Merge-Commit als den letzten des
   Zweigs. Vor dem Speichern anderer Änderungen am zusammengeführten Projekt ausführen: Zwei Betriebsmittel mit einem
-  Kennzeichen werden als eines gelesen, und nach dem Speichern unterscheidet sie nichts mehr.
+  Kennzeichen werden als eines gelesen, und nach dem Speichern unterscheidet sie nichts mehr. Ein MCP-Server, der das
+  Projekt geöffnet hat, öffnet es nach dem Merge zuerst erneut.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

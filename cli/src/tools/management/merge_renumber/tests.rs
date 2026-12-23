@@ -115,3 +115,64 @@ fn a_typed_tag_page_numbers_and_joined_devices_are_left_with_the_reason() {
         assert!(out["left"][0]["reason"].as_str().unwrap().contains("joined"), "{out}");
     });
 }
+
+#[test]
+fn a_server_that_had_the_project_open_before_the_merge_opens_it_again_first() {
+    let Some(repo) = Repo::new("merge-renumber-open") else { return };
+    repo.branch("a", 1, |s| place(s, 0, 300.0, None));
+    repo.branch("b", 2, |s| place(s, 1, 300.0, None));
+    repo.git(&["checkout", "-q", "a"]);
+    let manifest = repo.manifest.display().to_string();
+    let mut s = session();
+    s.hosts = true;
+    s.open_as(&manifest, crate::session::Upgrade::Agreed).unwrap();
+    merge(&repo, "a", "b");
+    let e = run(&mut s, "merge_renumber", json!({ "dry_run": true })).unwrap_err();
+    assert!(e.contains("open it again"), "{e}");
+    s.open_as(&manifest, crate::session::Upgrade::Agreed).unwrap();
+    let out = run(&mut s, "merge_renumber", json!({})).unwrap();
+    assert_eq!((out["changed"].as_array().unwrap().len(), &out["left"]), (1, &json!([])), "{out}");
+    assert_eq!(tags(&s), APART);
+}
+
+#[test]
+fn a_device_on_a_protected_page_is_left_in_the_dry_run_and_the_real_one() {
+    let Some(repo) = Repo::new("merge-renumber-protected") else { return };
+    let two = |s: &mut Session| [0, 1].into_iter().for_each(|page| place(s, page, 300.0, None));
+    repo.branch("a", 1, two);
+    repo.branch("b", 2, |s| {
+        two(s);
+        let page = s.project().unwrap().pages[1].id;
+        run(s, "set_protection", json!({ "object": format!("page:{page}") })).unwrap();
+    });
+    merge(&repo, "a", "b");
+    repo.work(|s| {
+        let dry = run(s, "merge_renumber", json!({ "dry_run": true })).unwrap();
+        let out = run(s, "merge_renumber", json!({})).unwrap();
+        for out in [&dry, &out] {
+            assert!(out["changed"].as_array().unwrap().len() == 1 && out["changed"][0]["from"].as_str().unwrap().ends_with("-K5"), "{out}");
+            assert!(out["left"].as_array().unwrap().len() == 1 && out["left"][0]["reason"].as_str().unwrap().contains("protected"), "{out}");
+        }
+    });
+}
+
+#[test]
+fn the_files_of_a_split_project_are_compared_with_the_open_one() {
+    let dir = crate::testing::temp_dir("merge-renumber-split");
+    let mut prj = openecraft_core::sample::demo_project();
+    let write = |prj: &openecraft_core::model::Project| {
+        for (name, content) in openecraft_core::storage::split(prj).unwrap() {
+            let path = dir.join(name);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, content).unwrap();
+        }
+    };
+    write(&prj);
+    let index = dir.join(openecraft_core::storage::INDEX);
+    let mut s = session();
+    s.open(&index.display().to_string()).unwrap();
+    assert!(s.files_as_left(&index, false).unwrap());
+    prj.pages[0].description = "of the merge".into();
+    write(&prj);
+    assert!(!s.files_as_left(&index, false).unwrap());
+}

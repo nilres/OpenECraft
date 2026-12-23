@@ -60,7 +60,6 @@ fn left(mut finding: Value, reason: &str) -> Value {
 
 fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = s.path.clone().filter(|p| layout::is_manifest(p) || is_split_index(p)).ok_or_else(|| tr("The project is not a project folder or split project"))?;
-    // The open project has to be what its files hold: they tell apart what reading them joined.
     s.files_current(&path)?;
     if s.unsaved() {
         return Err(tr("Save the open project first").into());
@@ -69,6 +68,10 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let entry = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     in_work_tree(dir)?;
     let [ours_at, theirs_at] = sides_of(dir, a.str("merge").map(str::trim).filter(|v| !v.is_empty()))?;
+    // The open project has to be what its files hold: they tell apart what reading them joined.
+    if !s.files_as_left(&path, false)? {
+        return Err(tr("The files of the project changed since it was opened (a git merge, another program): open it again first").into());
+    }
     let base_at = merge_bases(dir, &ours_at, &theirs_at)?.into_iter().next().ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
     let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR]);
     let missing = || tr_fmt!("{} is missing at this revision", entry);
@@ -94,10 +97,10 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let mut next = s.project()?.clone();
     let tags = values::tags_again(&mut next, &entry, &files, &theirs_project, &incoming)?;
-    let released = tr("It is on a released page");
-    kept.extend(open.into_iter().filter(|(ids, _)| !ids.iter().all(|id| tags.iter().any(|t| t.id == *id))).map(|(_, listed)| left(listed, released)));
-    let wires = values::wires_again(&mut next, &ours_project, &theirs_project);
-    kept.extend(merge_check::wires(&next, &ours_project, &theirs_project).iter().map(|c| left(number("wire_number", &c.clash, Some(c.automatic), &maps), if c.automatic[1] { released } else { tr("The incoming side typed it") })));
+    let fixed = tr("It is on a released or protected page, or one of the two objects is protected");
+    kept.extend(open.into_iter().filter(|(ids, _)| !ids.iter().all(|id| tags.iter().any(|t| t.id == *id))).map(|(_, listed)| left(listed, fixed)));
+    let wires = values::wires_again(&mut next, &ours_project, &theirs_project)?;
+    kept.extend(merge_check::wires(&next, &ours_project, &theirs_project).iter().map(|c| left(number("wire_number", &c.clash, Some(c.automatic), &maps), if c.automatic[1] { fixed } else { tr("The incoming side typed it") })));
     kept.extend(merge_check::pages(&next, &ours_project, &theirs_project).iter().map(|c| left(number("page_number", c, None, &maps), tr("Nothing tells whether a page number was given automatically: rename one of the pages"))));
 
     let dry_run = a.flag("dry_run");

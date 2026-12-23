@@ -118,17 +118,48 @@ fn a_cable_and_a_harness_of_the_incoming_side_get_the_next_tag_too() {
         prj.bind_devices();
         ids.push([prj.cables[0].id, id, wire]);
     }
-    let [ours, theirs] = &sides;
-    let files = merged(&base, ours, theirs);
-    let mut prj = open(&files);
-    let incoming = [(Kind::Cable, ids[1][0], "-W1"), (Kind::Harness, ids[1][1], "-WH1")].map(|(kind, id, tag)| Incoming { kind, id, tag: tag.into() });
-    let again = tags_again(&mut prj, ENTRY, &files, theirs, &incoming).unwrap();
-    assert_eq!(again.iter().map(|a| a.to.as_str()).collect::<Vec<_>>(), ["-W2", "-WH2"]);
-    for (side, [cable, harness]) in [["-W1", "-WH1"], ["-W2", "-WH2"]].into_iter().enumerate() {
-        assert_eq!(prj.cables.iter().find(|c| c.id == ids[side][0]).unwrap().tag, cable);
-        assert_eq!(prj.harnesses.iter().find(|h| h.id == ids[side][1]).unwrap().tag, harness);
-        assert_eq!(prj.pages[side].wires.iter().find(|w| w.id == ids[side][2]).unwrap().cable, cable);
+    // The tag names the cable of the lower id on reading, which is once ours and once theirs.
+    for [mine, other] in [[0, 1], [1, 0]] {
+        let (ours, theirs) = (&sides[mine], &sides[other]);
+        let files = merged(&base, ours, theirs);
+        let before = open(&files);
+        let mut prj = before.clone();
+        let incoming = [(Kind::Cable, ids[other][0], "-W1"), (Kind::Harness, ids[other][1], "-WH1")].map(|(kind, id, tag)| Incoming { kind, id, tag: tag.into() });
+        let again = tags_again(&mut prj, ENTRY, &files, theirs, &incoming).unwrap();
+        assert_eq!(again.iter().map(|a| a.to.as_str()).collect::<Vec<_>>(), ["-W2", "-WH2"]);
+        for (side, [cable, harness]) in [(mine, ["-W1", "-WH1"]), (other, ["-W2", "-WH2"])] {
+            assert_eq!(prj.cables.iter().find(|c| c.id == ids[side][0]).unwrap().tag, cable);
+            assert_eq!(prj.harnesses.iter().find(|h| h.id == ids[side][1]).unwrap().tag, harness);
+            let wire = prj.pages[side].wires.iter().find(|w| w.id == ids[side][2]).unwrap();
+            assert_eq!((wire.cable.as_str(), wire.cable_ref.id()), (cable, Some(ids[side][0])));
+        }
+        let mut undone = prj.clone();
+        undone.apply_step(&engine::diff(&before, &prj).into_iter().rev().map(|op| Op::Typed(op.inverse())).collect::<Vec<_>>()).unwrap();
+        assert!(undone == before && undone.refs_agree() == (true, true, true, true));
     }
+}
+
+#[test]
+fn what_is_protected_keeps_its_value_and_the_others_get_theirs() {
+    use crate::model::protection::Source;
+    let mut base = Project::new_default();
+    // Theirs places a coil on each page and connects two on each; the second page is protected.
+    let [mut ours, mut theirs] = branches(&mut base);
+    connect(&mut ours, 0, 40.0, None);
+    let first = connect(&mut ours, 0, 200.0, None);
+    let open_wire = connect(&mut theirs, 0, 400.0, None);
+    let kept_wire = connect(&mut theirs, 1, 400.0, None);
+    assert_eq!([number(&ours, first), number(&theirs, kept_wire)], ["2", "2"]);
+    theirs.protection.objects.insert(theirs.pages[1].id, Source::Manual);
+    let files = merged(&base, &ours, &theirs);
+    let mut prj = open(&files);
+    let before = prj.clone();
+    let incoming: Vec<Incoming> = (1..=4).map(|n| format!("-K{n}")).map(|tag| Incoming { kind: Kind::Device, id: theirs.device_id(&tag).unwrap(), tag }).collect();
+    let again = tags_again(&mut prj, ENTRY, &files, &theirs, &incoming).unwrap();
+    assert_eq!(again.iter().map(|a| [a.from.as_str(), a.to.as_str()]).collect::<Vec<_>>(), [["-K1", "-K5"], ["-K2", "-K6"]]);
+    let again = wires_again(&mut prj, &ours, &theirs).unwrap();
+    assert_eq!(again, [Again { id: open_wire, from: "1".into(), to: "3".into() }]);
+    assert_eq!(protection::refused(&before, &prj, "merge_renumber"), None);
 }
 
 #[test]
@@ -168,9 +199,46 @@ fn only_automatic_wire_numbers_of_the_incoming_side_are_given_again() {
         let other = connect(&mut theirs, 1, 200.0, typed[1].then_some("2"));
         theirs.pages[1].locked = released;
         let mut prj = open(&merged(&base, &ours, &theirs));
-        let again = wires_again(&mut prj, &ours, &theirs);
+        let again = wires_again(&mut prj, &ours, &theirs).unwrap();
         assert_eq!(again.len(), usize::from(new == "3"), "{typed:?} {released}");
         assert_eq!([first, mine, other].map(|wire| number(&prj, wire)), ["1", "2", new], "{typed:?} {released}");
         assert_eq!(wires(&prj, &ours, &theirs).is_empty(), new == "3");
+    }
+}
+
+#[test]
+fn a_connection_that_goes_on_through_a_terminal_to_a_released_page_keeps_its_number() {
+    for released in [false, true] {
+        let mut base = Project::new_default();
+        base.strips.entry("-X1".into()).or_default().same_number = true;
+        let [mut ours, mut theirs] = branches(&mut base);
+        connect(&mut ours, 0, 40.0, None);
+        // From a coil through a terminal of the first page to a coil of the second one.
+        let [a, b] = [0, 1].map(|page| place(&mut theirs, page, 300.0));
+        let mut symbol = |page: usize, sym: &str, tag: &str, label: &str, pin: usize| {
+            let (id, pos) = (theirs.new_id(), p(400.0, 100.0 + 40.0 * f32::from(u8::from(sym == "intr"))));
+            theirs.pages[page].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), label: label.into(), pos, ..Default::default() });
+            theirs.symbol(sym).unwrap().pin_world(pin, pos, 0, false)
+        };
+        let ends = [symbol(0, "term", "-X1", "1", 0), symbol(0, "intr", "", "A", 0), symbol(1, "intr", "", "A", 0)];
+        let below = theirs.symbol("term").unwrap().pin_world(1, p(400.0, 100.0), 0, false);
+        let wires: Vec<u64> = [(0, a, ends[0]), (0, below, ends[1]), (1, ends[2], b)]
+            .map(|(page, a, b)| {
+                let id = theirs.new_id();
+                theirs.pages[page].wires.push(Wire { id, a, b, ..Default::default() });
+                id
+            })
+            .into();
+        theirs.sync_device_ids();
+        let (net, bridged) = (Netlist::build(&theirs, false), Netlist::build(&theirs, true));
+        wirenum::renumber(&mut theirs, &net, &bridged, false);
+        assert_eq!([0, 1, 2].map(|i| number(&theirs, wires[i])), ["1", "1", "1"]);
+        assert_ne!(net.net_of_wire(wires[0]).unwrap().wires, net.net_of_wire(wires[1]).unwrap().wires, "two connections");
+        theirs.pages[1].locked = released;
+        let mut prj = open(&merged(&base, &ours, &theirs));
+        let again = wires_again(&mut prj, &ours, &theirs).unwrap();
+        assert_eq!(again.len(), usize::from(!released));
+        let new = if released { "1" } else { "2" };
+        assert_eq!([0, 1, 2].map(|i| number(&prj, wires[i])), [new; 3]);
     }
 }

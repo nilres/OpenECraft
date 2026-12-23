@@ -458,9 +458,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   des deux branches devient `-K5` et `-K6`. `--dry_run true` liste d'abord les nouvelles valeurs ; la modification est
   une seule étape d'annulation. `changed` contient les nouvelles valeurs, `left` ce qui reste, avec la raison
   (`reason`) : valeurs saisies du côté entrant, numéros de page (rien n'indique si l'un d'eux a été donné
-  automatiquement) et objets sur des pages validées. `--merge` nomme un autre commit de fusion que le dernier de la
+  automatiquement) et ce qui est validé ou protégé. `--merge` nomme un autre commit de fusion que le dernier de la
   branche. À exécuter avant d'enregistrer d'autres modifications du projet fusionné : deux appareils d'un même repère
-  sont lus comme un seul, et après un enregistrement plus rien ne les distingue.
+  sont lus comme un seul, et après un enregistrement plus rien ne les distingue. Un serveur MCP qui a le projet ouvert
+  le rouvre d'abord après la fusion.
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
