@@ -523,7 +523,9 @@ fn a_page_whose_tag_is_another_device_now_is_written_again() {
     assert_eq!(tags(&storage::join(&files).unwrap().0), tags(&new));
     let touched = Changeset::touched_in(&old, &new, &set, &storage::nothing_present).unwrap();
     assert!(touched == Changeset::between(Some(&old), &new).unwrap());
-    // The row of the device is in the file of its new id alone.
-    let row = |id: u64| storage::record_path("data/devices", &storage::file_stem(&crate::model::device_ref::id_key(id, None)), true);
-    assert!(touched.removed.contains(&row(id)) && touched.records.contains_key(&row(new.names.get(&tag).copied().unwrap())), "{:?}", touched.removed);
+    // The row of the device is in the group file of its new id alone.
+    let group = |id: u64| storage::group_path("data/devices", id);
+    let holds = |id: u64| touched.records.get(&group(id)).is_some_and(|c| String::from_utf8_lossy(c).contains(&format!("\"{}\"", storage::id_key(id))));
+    assert!(holds(new.names.get(&tag).copied().unwrap()) && !holds(id), "{:?}", touched.records.keys());
+    assert!(touched.removed.contains(&group(id)) || touched.records.contains_key(&group(id)), "{:?}", touched.removed);
 }

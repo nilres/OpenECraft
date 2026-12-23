@@ -341,9 +341,11 @@ fn name_devices(conflicts: &mut [Conflict], sides: [&Files; 2], projects: [&Proj
         if !field.is_some_and(|field| storage::BY_DEVICE.contains(&field)) {
             continue;
         }
-        let row = |files: &Files| serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(files.get(&c.file)?).ok()?.into_keys().next();
-        let Some(key) = sides.into_iter().find_map(row) else { continue };
-        let Some((id, _)) = crate::model::device_ref::key_id(&key) else { continue };
+        let keys: Vec<String> = sides.into_iter().filter_map(|files| serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(files.get(&c.file)?).ok()).flat_map(BTreeMap::into_keys).collect();
+        // A group file holds the rows of several devices (`0.17`): the one the place starts with.
+        let named = keys.iter().find(|key| c.place.strip_prefix(key.as_str()).is_some_and(|rest| rest.is_empty() || rest.starts_with(['.', '['])));
+        let Some(key) = named.or(keys.first()).cloned() else { continue };
+        let Some(id) = crate::model::device_ref::key_id(&key).map(|(id, _)| id).or_else(|| storage::parse_id_key(&key)) else { continue };
         let Some(tag) = projects.iter().find_map(|prj| prj.names.tag_of(id)) else { continue };
         c.place = if c.place.contains(&key) { c.place.replacen(&key, tag, 1) } else { format!("{tag}: {}", c.place) };
     }
