@@ -7,6 +7,7 @@
 //! symbols are block references with their fields as attributes, unless exploded.
 
 use openecraft_dxf::dxf_import::{self, DxfImport, DxfOptions};
+use openecraft_core::interchange::Proposal;
 use openecraft_core::model::Project;
 use acadrust::io::dwg::{checksum::magic_sequence, crc::crc32};
 use acadrust::io::dxf::code_page::{self, LegacyEncoding};
@@ -358,6 +359,11 @@ pub fn read_linked(path: &std::path::Path) -> Result<(String, u64, u64), String>
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
     let (modified, size) = file_stamp(path);
     Ok((drawing_dxf(&bytes)?, modified, size))
+}
+
+/// What [`import_drawing`] would change ([`dxf_import::propose`]).
+pub fn propose_drawing(prj: &Project, bytes: &[u8], description: &str, after: usize, opts: DxfOptions) -> Result<Proposal, String> {
+    dxf_import::propose(prj, &drawing_dxf(bytes)?, description, after, opts)
 }
 
 /// Imports a DXF or DWG drawing, told apart by the content.

@@ -113,8 +113,7 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     let maps: Vec<&Values> = std::iter::once(&prj.info.properties)
         // A user defined key is never a field of a page or a symbol.
         .chain(prj.whole_pages().map(|pg| pg.values.rest()))
-        .chain(prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.values.rest()))
-        .chain(prj.switched_off().flat_map(|item| item.symbols()).map(|s| s.values.rest()))
+        .chain(prj.pages.iter().flat_map(|pg| pg.symbols.iter()).chain(prj.switched_off().flat_map(|item| item.symbols())).map(|s| s.values.rest()))
         .chain(prj.devices.values().map(|d| &d.values))
         .chain(prj.cables.iter().map(|c| &c.values))
         .chain(prj.property_db.functions.iter().map(|f| &f.defaults))

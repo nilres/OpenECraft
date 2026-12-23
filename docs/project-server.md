@@ -107,6 +107,13 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers
   under the path and still at the root; the editor then uses
   `https://example.com/projects`.
+- Behind a reverse proxy every request comes from the proxy's address: name it with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file), so that
+  failed sign-ins are counted per client. The client is the last address of
+  `X-Forwarded-For`, which nginx (with
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy and a Cloudflare
+  Tunnel add; `--client-ip-header` (`client_ip_header`) names another header, which the
+  proxy has to set itself ([Cloudflare](access-control.md#cloudflare-access-parts-server)).
 - **User accounts** (`users.json` in the data directory, Argon2 password hashes):
   viewers open projects read-only, reviewers also save comments, markup and approvals,
   editors lock, change, save and create projects, project managers also delete

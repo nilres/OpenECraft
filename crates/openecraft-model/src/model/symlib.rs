@@ -282,5 +282,22 @@ impl super::Project {
     }
 }
 
+/// What the DXF drawing of a symbol says in its field `PROPERTIES`: the settings with no field of their own.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SymbolProperties {
+    pub default_values: BTreeMap<String, String>,
+    pub auto_number: bool,
+    pub plc_point: Option<crate::symbols::PlcPoint>,
+    pub plc_channel: Option<crate::symbols::PlcChannel>,
+    pub plc_channels: Vec<crate::symbols::PlcChannelDef>,
+    pub based_on: String,
+    pub ema_revision: Option<String>,
+    pub source_data: Option<Shared<serde_json::Value>>,
+    pub inputs: Vec<SymbolInput>,
+    /// The bridges, drawn as lines too: they tell connection points in the same place apart.
+    pub bridges: Vec<(usize, usize)>,
+}
+
 #[cfg(test)]
 mod tests;

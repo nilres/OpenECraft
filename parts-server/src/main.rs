@@ -180,7 +180,7 @@ async fn main() {
         }
     }
     for p in &args.trusted_proxies {
-        log::info!("client addresses of requests from {p} are taken from CF-Connecting-IP / X-Forwarded-For");
+        log::info!("client addresses of requests from {p} are taken from {}", args.client_ip_header);
     }
     adopt_groups(&mut store, &mut access);
     let token = args.token;
@@ -197,7 +197,7 @@ async fn main() {
     if let Some(shown) = args.dashboard {
         log::info!("dashboard {} (start options)", if shown { "shown" } else { "hidden" });
     }
-    let mut state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_shared_parts(args.shared_parts).with_legal(args.legal).with_trusted_proxies(args.trusted_proxies);
+    let mut state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_shared_parts(args.shared_parts).with_legal(args.legal).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: args.trusted_proxies, client_header: args.client_ip_header });
     let importer = args.importer.clone().unwrap_or_else(uploads::default_importer);
     let mut own = None;
     if importer.is_file() {
@@ -239,7 +239,7 @@ async fn main() {
     }
     let (stop, mut stopped) = tokio::sync::watch::channel(false);
     let shutdown = async move {
-        tokio::signal::ctrl_c().await.ok();
+        openecraft_auth::stop_requested().await;
         log::info!("shutting down");
         stop.send(true).ok();
     };

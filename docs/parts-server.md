@@ -356,6 +356,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   path and still at the root, for clients on the network; the clients use
   `https://example.com/parts`. One hostname can so carry the parts server, the project
   server (`/projects`) and the web editor (`/editor/`).
+- Behind a reverse proxy every request comes from the proxy's address: name it with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file), so that
+  failed sign-ins are counted per client. The client is the last address of
+  `X-Forwarded-For`, which nginx (with
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy and a Cloudflare
+  Tunnel add; `--client-ip-header` (`client_ip_header`) names another header, which the
+  proxy has to set itself ([Cloudflare](access-control.md#cloudflare-access-parts-server)).
 
 ## Public parts server
 

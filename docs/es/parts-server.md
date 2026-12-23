@@ -387,6 +387,13 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   ruta y también en la raíz, para los clientes de la red; los clientes usan
   `https://example.com/parts`. Así un nombre de host puede llevar el servidor de
   artículos, el servidor de proyectos (`/projects`) y el editor web (`/editor/`).
+- Detrás de un proxy inverso todas las peticiones proceden de la dirección del proxy:
+  indíquela con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de
+  configuración), para que los inicios de sesión fallidos se cuenten por cliente. El cliente
+  es la última dirección de `X-Forwarded-For`, que añaden nginx (con
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy y un Cloudflare
+  Tunnel; `--client-ip-header` (`client_ip_header`) indica otra cabecera, que el proxy tiene
+  que definir por sí mismo ([Cloudflare](access-control.md#cloudflare-access-servidor-de-artículos)).
 
 ## Servidor de artículos público
 

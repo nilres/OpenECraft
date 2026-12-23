@@ -116,6 +116,13 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` dans le fichier de configuration) : il
   répond sous ce chemin et toujours à la racine ; l'éditeur utilise alors
   `https://example.com/projects`.
+- Derrière un proxy inverse, chaque requête vient de l'adresse du proxy : nommez-la avec
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration), pour
+  que les connexions échouées soient comptées par client. Le client est la dernière adresse
+  de `X-Forwarded-For`, qu'ajoutent nginx (avec
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy et un Cloudflare
+  Tunnel ; `--client-ip-header` (`client_ip_header`) nomme un autre en-tête, que le proxy
+  doit définir lui-même ([Cloudflare](access-control.md#cloudflare-access-serveur-darticles)).
 - **Comptes d'utilisateurs** (`users.json` dans le répertoire de données, hachages de mots
   de passe Argon2) : les lecteurs ouvrent les projets en lecture seule, les réviseurs
   enregistrent aussi des commentaires, des annotations et des approbations, les éditeurs

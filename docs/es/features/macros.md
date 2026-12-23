@@ -77,7 +77,9 @@ cambios en una hoja de cálculo (filas por clave, solo se aplican las celdas cam
 las filas de páginas liberadas quedan sin cambios. Renombrar un dispositivo se lleva
 consigo sus datos de regleta, de conector y de tarjeta de PLC.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
-cambiar, importar); las tablas de informe se exportan como libros de Excel desde la
+cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
+escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por
+su contenido); las tablas de informe se exportan como libros de Excel desde la
 ventana Informes y con `report --format xlsx --path …` (negrita, fila de encabezado
 inmovilizada con filtro, los números como números, los códigos como `007` conservados
 como texto).
