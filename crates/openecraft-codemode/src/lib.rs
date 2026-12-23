@@ -31,6 +31,11 @@ pub const FORBIDDEN_COMMANDS: &[&str] = &[
     "save_project",
     "import_project",
     "convert_project",
+    // Decisions of a person: who enters a shared folder, and what of a branch reaches the project.
+    "share_approve",
+    "share_deny",
+    "share_confirm_host",
+    "branch_merge",
 ];
 
 /// Returns `true` when `name` is barred from being called inside a `run_code` program.
