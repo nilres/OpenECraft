@@ -2786,7 +2786,6 @@ yellow	жёлтый
 {} is not a column of the scheme	{} не является столбцом схемы
 {} is not a connection point, e.g. -K1:13	{} не является точкой подключения, например -K1:13
 {} is not a name	{} не является именем
-{} is not a number	{} не является числом
 {} is not a property of {}	{} не является свойством {}
 {} is not a time	{} не является значением времени
 {} is not a variable for whole numbers	{} не является целочисленной переменной

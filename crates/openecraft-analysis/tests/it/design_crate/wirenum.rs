@@ -306,7 +306,7 @@ fn feed_through_terminals_pass_the_number_on() {
     let total = renumber(&mut prj, &open, &bridged, false);
     assert_ne!(number_at(&prj, terminal, 0), number_at(&prj, terminal, 1));
     let warned = |prj: &Project| {
-        openecraft_analysis::checks::check_wires(prj, &bridged, &open).iter().filter(|i| i.message().contains("through the terminals of")).count()
+        openecraft_analysis::checks::check_wires(prj, &bridged, &open, &[]).iter().filter(|i| i.message().contains("through the terminals of")).count()
     };
     assert_eq!(warned(&prj), 0);
 

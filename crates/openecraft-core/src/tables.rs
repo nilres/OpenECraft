@@ -6,7 +6,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::index::Index;
 use crate::model::*;
-use crate::netlist::{pin_designation, Net, Netlist};
+use crate::netlist::{pin_designation, Connection, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
 use crate::xlsx::{self, Cell};
@@ -237,8 +237,20 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
-#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
+    rows_of(prj, nl, open, &cored_for(prj, nl, open, kind), kind)
+}
+
+/// The connections [`rows_of`] needs for a table of `kind`: those of the cable cores for the
+/// connection table ([`crate::netlist::cored`]), none for the others.
+pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Connection> {
+    if kind == TableKind::Connections { crate::netlist::cored(prj, nl, open) } else { Vec::new() }
+}
+
+/// [`rows`] with the connections of the cable cores at least (an analysis' connections, or
+/// [`cored_for`]): the connection table reads the cable and core of a wire through them.
+#[allow(clippy::too_many_lines)]
+pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
         TableKind::Devices => {
@@ -264,8 +276,12 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
         }
         TableKind::Connections => {
             let points = crate::model::connection::Index::all(prj);
+            let cores = crate::netlist::wire_cores(connections);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
-                let wires = crate::wirenum::wires_of(prj, net);
+                // `wirenum::wires_of` with the page of each wire.
+                let mut on: Vec<(usize, &Wire)> = net.wires.iter().filter_map(|&(pi, id)| Some((pi, prj.pages[pi].wires.iter().find(|w| w.id == id)?))).collect();
+                on.sort_by_key(|(_, w)| w.id);
+                let wires: Vec<&Wire> = on.iter().map(|&(_, w)| w).collect();
                 let mut ends: Vec<String> = net
                     .pins
                     .iter()
@@ -275,6 +291,11 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                 ends.sort_by(|a, b| natural_cmp(a, b));
                 ends.dedup();
                 let first = |f: fn(&Wire) -> &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
+                // The cable and core as the connections read them from the core rows.
+                let cable_core = |i: usize| {
+                    let read = on.iter().map(|&(pi, w)| cores.get(&(pi, w.id)).copied().unwrap_or((&w.cable, &w.core)));
+                    read.map(|(cable, core)| [cable, core][i]).find(|v| !v.is_empty()).unwrap_or_default().to_string()
+                };
                 let potential = crate::potentials::potential_of(prj, nl, net);
                 let page = net.wires.iter().map(|w| w.0).min().unwrap_or(0);
                 out.push(Row {
@@ -286,8 +307,8 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
-                        first(|w| &w.cable),
-                        first(|w| &w.core),
+                        cable_core(0),
+                        cable_core(1),
                         pages_text(prj, net.wires.iter().map(|w| w.0)),
                         first(|w| &w.wire_type),
                     ],
@@ -556,6 +577,44 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 return Err(tr_fmt!("Unknown cable {}", value));
             }
             let mut changed = false;
+            // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
+            // that carry the connections of the net on another value are freed, and wires without a cable
+            // take what the rows showed, so that the edit step syncs the rows from the wires
+            // (`line::follow`). A row that has the value stays: no wire changes then, and nothing would sync it.
+            if matches!(column, 6 | 7) {
+                let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                let mut shown: Vec<(String, String)> = Vec::new();
+                for c in &mut prj.cables {
+                    for r in c.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| k.ends().iter().all(|e| pins.contains(e)))) {
+                        shown.push((c.tag.clone(), r.name.clone()));
+                        let held = if column == 6 { &c.tag } else { &r.name };
+                        if held != value {
+                            r.connection = None;
+                            changed = true;
+                        }
+                    }
+                }
+                if let Some((cable, core)) = shown.first() {
+                    // The core only where the net is the one connection of the row.
+                    let core = if shown.len() == 1 && net.pins.len() == 2 { core.as_str() } else { "" };
+                    for &(pi, id) in &net.wires {
+                        let pg = &mut prj.pages[pi];
+                        let Some(w) = pg.wires.iter_mut().find(|w| w.id == id && w.cable.is_empty()) else { continue };
+                        // The points placed by hand too: theirs go onto the wire again.
+                        for p in pg.conn_defs.iter_mut().filter(|p| p.line == id && !p.hidden && p.cable.is_empty() && p.lies_on(w)) {
+                            p.set_cable(cable);
+                            if p.core.is_empty() {
+                                p.core = core.to_string();
+                            }
+                        }
+                        w.set_cable(cable);
+                        if w.core.is_empty() {
+                            w.core = core.to_string();
+                        }
+                        changed = true;
+                    }
+                }
+            }
             // The points placed by hand on the lines that give the value give the new one; the
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
