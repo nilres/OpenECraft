@@ -578,23 +578,40 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             }
             let mut changed = false;
             // The cable and core shown may be those of the core rows alone (plan 2.29, PR 3b): the rows
-            // that carry the connections of the net are freed and the wires take the cable they showed,
-            // so that the edit step syncs the rows from the wires (`line::follow`).
+            // that carry the connections of the net on another value are freed, and wires without a cable
+            // take what the rows showed, so that the edit step syncs the rows from the wires
+            // (`line::follow`). A row that has the value stays: no wire changes then, and nothing would sync it.
             if matches!(column, 6 | 7) {
                 let pins: std::collections::HashSet<(u64, usize)> = net.pins.iter().map(|p| (prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
-                let mut shown = None;
+                let mut shown: Vec<(String, String)> = Vec::new();
                 for c in &mut prj.cables {
                     for r in c.core_rows.iter_mut().filter(|r| r.connection.is_some_and(|k| k.ends().iter().all(|e| pins.contains(e)))) {
-                        r.connection = None;
-                        shown.get_or_insert_with(|| c.tag.clone());
-                        changed = true;
+                        shown.push((c.tag.clone(), r.name.clone()));
+                        let held = if column == 6 { &c.tag } else { &r.name };
+                        if held != value {
+                            r.connection = None;
+                            changed = true;
+                        }
                     }
                 }
-                if let Some(cable) = shown.filter(|_| column == 7) {
+                if let Some((cable, core)) = shown.first() {
+                    // The core only where the net is the one connection of the row.
+                    let core = if shown.len() == 1 && net.pins.len() == 2 { core.as_str() } else { "" };
                     for &(pi, id) in &net.wires {
-                        if let Some(w) = prj.pages[pi].wires.iter_mut().find(|w| w.id == id && w.cable.is_empty()) {
-                            w.set_cable(&cable);
+                        let pg = &mut prj.pages[pi];
+                        let Some(w) = pg.wires.iter_mut().find(|w| w.id == id && w.cable.is_empty()) else { continue };
+                        // The points placed by hand too: theirs go onto the wire again.
+                        for p in pg.conn_defs.iter_mut().filter(|p| p.line == id && !p.hidden && p.cable.is_empty() && p.lies_on(w)) {
+                            p.set_cable(cable);
+                            if p.core.is_empty() {
+                                p.core = core.to_string();
+                            }
                         }
+                        w.set_cable(cable);
+                        if w.core.is_empty() {
+                            w.core = core.to_string();
+                        }
+                        changed = true;
                     }
                 }
             }

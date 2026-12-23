@@ -866,6 +866,37 @@ fn connections_show_the_core_of_the_row_that_carries_them() {
     assert!(prj.cables.iter().flat_map(|c| &c.core_rows).all(|r| r.connection != Some(key)));
 }
 
+/// Plan 2.29, PR 3b: a cell set to what it shows keeps the row of its core (no wire changes, so nothing would
+/// sync the row again), and a connection only its row names keeps the core on another cable.
+#[test]
+fn a_core_row_stays_with_the_value_it_has_and_its_core_goes_to_another_cable() {
+    let mut prj = demo_project();
+    let (nl, open) = nets(&prj);
+    let all = crate::netlist::connections(&prj, &nl, &open);
+    let two_ends = |c: &crate::netlist::Connection| open.nets.iter().any(|n| n.pins.len() == 2 && n.wires.iter().any(|w| c.wires.contains(w)));
+    let key = all.iter().find(|c| c.cable.is_empty() && !c.wires.is_empty() && two_ends(c)).unwrap().key;
+    for tag in ["-W90", "-W91"] {
+        let id = prj.new_id();
+        prj.cables.push(Cable { id, tag: tag.into(), cores: "1 2".into(), ..Default::default() });
+    }
+    let id = prj.new_id();
+    prj.cables.iter_mut().find(|c| c.tag == "-W90").unwrap().core_row_mut("2", || id).unwrap().connection = Some(key);
+    let row = table(&prj, TableKind::Connections).into_iter().find(|r| r.cells[6] == "-W90").unwrap().key;
+    let edit = |prj: &mut Project, column: usize, value: &str| {
+        let (before, (_, open)) = (prj.clone(), nets(prj));
+        let changed = set_cell(prj, &open, TableKind::Connections, &row, column, value, &ViewUnits::new()).unwrap();
+        crate::line::follow(prj, &before, None);
+        changed
+    };
+    let carried = |prj: &Project| prj.cables.iter().flat_map(|c| c.core_rows.iter().filter(|r| r.connection == Some(key)).map(|r| (c.tag.clone(), r.name.clone()))).collect::<Vec<_>>();
+    assert!(edit(&mut prj, 6, "-W91"));
+    assert_eq!(carried(&prj), [("-W91".to_string(), "2".to_string())]);
+    for (column, value) in [(6, "-W91"), (7, "2")] {
+        assert!(!edit(&mut prj, column, value), "column {column}");
+        assert_eq!(carried(&prj), [("-W91".to_string(), "2".to_string())], "column {column}");
+    }
+}
+
 /// The sheet of an exported table, changed by `edit`, in a workbook with sheets `before` it.
 fn edited_workbook(prj: &Project, kind: TableKind, before: &[xlsx::Sheet], edit: impl Fn(&mut Vec<Vec<String>>)) -> Vec<u8> {
     let mut sheets = xlsx::read(&to_xlsx(prj, kind, &table(prj, kind))).unwrap();
