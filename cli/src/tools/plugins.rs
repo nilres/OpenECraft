@@ -102,7 +102,7 @@ fn plugin_list(s: &mut Session, a: &Args) -> Result<Value, String> {
             v["error"] = e.into();
         }
         // A source that does not answer does not hide the others.
-        if a.bool("check").unwrap_or(false) {
+        if a.flag("check") {
             match installer.newer(&plugin.id) {
                 Ok(newer) => v["newer"] = json!(newer),
                 Err(e) => v["check_error"] = e.into(),

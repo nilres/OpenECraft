@@ -22,7 +22,7 @@ mod pages;
 mod panel;
 mod parts;
 mod plc;
-mod plugins;
+pub(crate) mod plugins;
 mod reports;
 pub(crate) mod project;
 mod properties;

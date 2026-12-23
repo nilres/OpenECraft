@@ -232,7 +232,7 @@ impl<'a> Installer<'a> {
             return Err(coded(ErrorKind::NotFound, tr_fmt!("{} has no {} in the folder {}", name, external::MANIFEST, if folder.as_os_str().is_empty() { ".".to_string() } else { slashes(folder) })));
         }
         if matches!(source, Source::Folder(_)) && self.dir.canonicalize().is_ok_and(|d| d.starts_with(&from)) {
-            return Err(refused(tr_fmt!("{} holds the folder of the installed plugins", from.display())));
+            return Err(refused(tr_fmt!("{} holds the folder of the installed plugins", openecraft_core::fsys::display_path(&from))));
         }
         let new = staging.0.join("new");
         copy(&from, &new)?;
