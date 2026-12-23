@@ -362,12 +362,15 @@ fn finish_staged(fs: &dyn FileSystem, dir: &Path, from: &Path, entry: &Entry, re
     Ok(kept)
 }
 
+/// See [`left_to_do`]: the places in `write` and in `remove`, the files that stay.
+type LeftToDo = (Vec<usize>, Vec<usize>, Vec<String>);
+
 /// What a repair of the step `entry` has left to do: the places in `write` and in `remove`, as
 /// far as each file is still the one the step was made for and the new file (`staged`, by its
 /// place in the step and its path) is whole, and the files that stay as they are. The graphics
 /// of a page stay with its page. When files of the project stay, so do those of the journal
 /// (the folded number, the record of the hashes): its lines are not all in the files.
-fn left_to_do(fs: &dyn FileSystem, dir: &Path, entry: &Entry, staged: impl Fn(usize, &Path) -> PathBuf) -> Result<(Vec<usize>, Vec<usize>, Vec<String>), String> {
+fn left_to_do(fs: &dyn FileSystem, dir: &Path, entry: &Entry, staged: impl Fn(usize, &Path) -> PathBuf) -> Result<LeftToDo, String> {
     let of_journal = |rel: &str| rel.strip_prefix(super::journal::DIR).is_some_and(|rest| rest.starts_with('/'));
     let (mut writes, mut kept): (Vec<usize>, Vec<String>) = (Vec::new(), Vec::new());
     for (i, ((rel, new), before)) in entry.write.iter().zip(&entry.blake3).zip(&entry.before).enumerate() {
