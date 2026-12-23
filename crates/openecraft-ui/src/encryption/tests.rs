@@ -39,6 +39,8 @@ fn a_double_click_does_not_trust_the_next_question_unread() {
     press(2.1);
     assert!(pins::get(one).is_some(), "the first question is answered");
     assert_eq!(pins::pending().map(|q| q.origin).as_deref(), Some(two));
+    // The next question is drawn before the second click comes.
+    (0..5).for_each(|n| drop(frame(&ctx, 2.2 + 0.02 * n as f64, Vec::new())));
     press(2.3);
     assert_eq!(pins::get(two), None, "the second click of a double click");
     frame(&ctx, 2.5, Vec::new());
