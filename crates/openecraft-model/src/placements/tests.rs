@@ -206,3 +206,23 @@ fn the_jumpers_of_renumbered_terminals_follow_them() {
     renumbered(&mut prj, &BTreeMap::from([(301, 400)]));
     assert_eq!(prj.strips["-X1"].links, [link(300, 400)]);
 }
+
+#[test]
+fn a_function_in_single_line_is_the_main_one_also_on_a_page_that_is_not_analysed() {
+    use crate::model::page_types::PageType;
+    let mut prj = project();
+    prj.pages[0].symbols.clear();
+    prj.pages[1].symbols[0] = SymbolInst { sym: "sl_cb".into(), ..symbol(200, "-Q1", 0, "") };
+    assert_eq!(main_candidates(&prj, "-Q1"), [200]);
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[1].type_key = "draft".into();
+    assert_eq!(main_candidates(&prj, "-Q1"), [200]);
+    // Its multi-line symbol goes first.
+    prj.pages[0].symbols.push(symbol(100, "-Q1", 0, ""));
+    assert_eq!(main_candidates(&prj, "-Q1"), [100]);
+    // Graphics are no functions.
+    prj.pages[0].symbols.clear();
+    prj.pages[1].kind = PageKind::Graphic;
+    prj.pages[1].type_key.clear();
+    assert!(main_candidates(&prj, "-Q1").is_empty());
+}

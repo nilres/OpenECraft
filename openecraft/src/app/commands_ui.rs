@@ -112,6 +112,7 @@ impl App {
             Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
+            Cmd::PaneInWindow => self.own_windows && !self.closed && self.pane_for_window().is_some(),
             Cmd::PageInWindow => {
                 self.own_windows
                     && match self.shell.windows.main_window() {
@@ -907,6 +908,11 @@ impl App {
                 }
                 self.panel_ui.view = crate::panel_ui::View::ThreeD;
                 self.open_in_window(Pane::LayoutView);
+            }
+            Cmd::PaneInWindow => {
+                if let Some(p) = self.pane_for_window() {
+                    self.open_in_window(p);
+                }
             }
             Cmd::PageInWindow => self.open_in_window(Pane::Page),
             Cmd::OpenInNewWindow => self.project_in_new_window(ctx, true),
@@ -1710,7 +1716,7 @@ impl App {
     /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
     /// for the main one): the pane in use, else (none in use, or it closed) the document
     /// worked in. A floating pane or one hidden to an edge has no tabs.
-    fn tab_group_pane(&self) -> Option<(Pane, u32)> {
+    pub(super) fn tab_group_pane(&self) -> Option<(Pane, u32)> {
         let place = |p: Pane| match self.shell.windows.find(p) {
             Some(id) => Some((p, id)),
             None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
@@ -1723,7 +1729,7 @@ impl App {
     }
 
     /// The tree of the main window or of a window of panes.
-    fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
+    pub(super) fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
         if window == crate::pane_windows::MAIN_WINDOW {
             Some(&self.dock)
         } else {
