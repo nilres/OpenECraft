@@ -93,7 +93,13 @@ pub const TRIGGER_ASK_WAIT: f64 = 1.0;
 pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Context) -> Option<bool> {
     let mut answer = None;
     let now = ctx.input(|i| i.time);
-    let opened = ctx.data_mut(|d| *d.get_temp_mut_or_insert_with(egui::Id::unique(("trigger_ask", openecraft_api::trigger_key(script))), || now));
+    // When it opened and the last frame it was in: after a frame without it (another project shown) it opens anew.
+    let (id, frame) = (egui::Id::unique(("trigger_ask", ctx.viewport_id(), openecraft_api::trigger_key(script))), ctx.cumulative_frame_nr());
+    let opened = ctx.data_mut(|d| {
+        let opened = d.get_temp::<(f64, u64)>(id).filter(|(_, seen)| seen + 1 >= frame).map_or(now, |(opened, _)| opened);
+        d.insert_temp(id, (opened, frame));
+        opened
+    });
     let wait = opened + TRIGGER_ASK_WAIT - now;
     if wait > 0.0 {
         ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));

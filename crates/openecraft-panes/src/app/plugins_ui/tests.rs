@@ -172,4 +172,8 @@ fn a_click_right_after_the_question_of_a_script_opened_answers_nothing() {
     let at = frame(5.1, vec![]).1.expect("the button is drawn");
     assert_eq!(click(5.2, at), None);
     assert_eq!(click(5.0 + TRIGGER_ASK_WAIT + 0.1, at), Some(true));
+    // Gone for a frame (another project shown) and back: the wait starts over.
+    ctx.run_ui(egui::RawInput { screen_rect, time: Some(8.0), ..Default::default() }, |_| {}).textures_delta.clear();
+    frame(8.1, vec![]);
+    assert_eq!(click(8.2, at), None);
 }
