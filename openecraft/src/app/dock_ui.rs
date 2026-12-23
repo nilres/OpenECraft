@@ -52,8 +52,8 @@ impl App {
 
     /// The docking aids while a tab is dragged (`tree_ui`): the marker cross over the tabs
     /// under the pointer, where the pane docks when let go on a marker, and with Ctrl
-    /// held the pane undocked into a window of its own (floating in the editor without
-    /// windows of their own). egui_tiles drops the pane first; a drop of the aids moves
+    /// held, or let go outside the window, the pane undocked into a window of its own
+    /// (with Ctrl floating in the editor without windows of their own). egui_tiles drops the pane first; a drop of the aids moves
     /// it on from there.
     pub(super) fn drop_aids(&mut self, ctx: &egui::Context, tree: &mut egui_tiles::Tree<Pane>, host: Option<u32>) -> Option<PaneRequest> {
         let key = tree.id().with(OWN_DROP);
@@ -70,7 +70,9 @@ impl App {
         let pane = tree.tiles.get_pane(&dragged).copied();
         let mut own = false;
         let mut request = None;
-        if let Some(undock) = pane.filter(|_| ctrl).and_then(|p| self.undock_request(ctx, tree, p, host)) {
+        // Dragged out of the window it leaves it, onto another monitor for example.
+        let outside = self.own_windows && !ctx.content_rect().contains(pos);
+        if let Some(undock) = pane.filter(|_| ctrl || outside).and_then(|p| self.undock_request(ctx, tree, p, host)) {
             // Where the window opens: its title bar under the pointer.
             own = true;
             let size = match undock {
@@ -120,15 +122,21 @@ impl App {
     /// where it was let go, else floating in the editor (the main window); `None` where
     /// the pane menu offers neither.
     pub(super) fn undock_request(&self, ctx: &egui::Context, tree: &egui_tiles::Tree<Pane>, pane: Pane, host: Option<u32>) -> Option<PaneRequest> {
-        let closable = host.is_some() || dock::can_close(tree, pane);
-        if self.own_windows && (closable || pane == Pane::Page) && !matches!(pane, Pane::Project(_)) {
-            // A window that holds only this pane stays as it is.
-            if host.is_some() && dock::panes(tree).len() == 1 {
-                return None;
-            }
-            return Some(PaneRequest::Undock(pane, undock_place(ctx, pane)));
+        if self.own_windows && !matches!(pane, Pane::Project(_)) && (host.is_some() || pane == Pane::Page || dock::can_close(tree, pane)) {
+            return can_undock(tree, pane, host).then(|| PaneRequest::Undock(pane, undock_place(ctx, pane)));
         }
-        (host.is_none() && closable).then_some(PaneRequest::Float(pane))
+        (host.is_none() && dock::can_close(tree, pane)).then_some(PaneRequest::Float(pane))
+    }
+
+    /// The pane in use that *Pane in new window* takes out of its window, `None` while there
+    /// is none that may leave it.
+    pub(super) fn pane_for_window(&self) -> Option<Pane> {
+        if let Some(p) = self.active_pane.filter(|p| self.floating.contains(p)) {
+            return Some(p);
+        }
+        let (pane, window) = self.tab_group_pane()?;
+        let host = (window != crate::pane_windows::MAIN_WINDOW).then_some(window);
+        self.pane_tree(window).is_some_and(|tree| can_undock(tree, pane, host)).then_some(pane)
     }
 
     /// Does what the pane menu of the main window (`host` `None`) or of a window of
@@ -1024,6 +1032,12 @@ impl App {
     }
 }
 
+
+/// Whether `pane` may leave `tree` for a window of its own: not the window of a project, the
+/// last document of the main window except the page, or what is alone in its window already.
+fn can_undock(tree: &egui_tiles::Tree<Pane>, pane: Pane, host: Option<u32>) -> bool {
+    !matches!(pane, Pane::Project(_)) && if host.is_some() { dock::panes(tree).len() > 1 } else { pane == Pane::Page || dock::can_close(tree, pane) }
+}
 
 /// The place of a window of its own for `pane` with its title bar under the pointer.
 fn undock_place(ctx: &egui::Context, pane: Pane) -> crate::pane_windows::Geometry {

@@ -130,6 +130,8 @@ pub struct Opts {
     /// Leave out the drawing of the page (pictures, shapes, dimensions): a page on disk loads
     /// none (what a check draws, plan 3.25: no check reads the graphics).
     pub hide_drawing: bool,
+    /// Width in mm no line of an SVG is thinner than (0: that of the lines themselves).
+    pub min_line: f32,
 }
 
 /// Draws a complete page including frame and title block. An export of pages: a drawing on

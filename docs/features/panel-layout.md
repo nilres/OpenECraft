@@ -1257,6 +1257,15 @@ until they become invalid.
 A routing path or reservation selected in its list shows grips in the front view of the
 mounting plate: the corners of a path, the corners and edge middles of a reservation.
 
+A routing path joins the cable ducts of the mounting plate that it lies in or comes within
+5 mm of (in height too), and other paths it meets. Ducts and paths then form one network:
+the wires and hoses that run in ducts take a path from one duct to the next, where its kind
+and classes allow them, and wire lengths and duct fill follow every change. They still leave
+their devices into a duct, not into a path. A path can be *closed*: nothing is routed along
+it, cables in 3D included. A *set length* counts for the wires and hoses instead of the
+length drawn; cables routed in 3D keep the length drawn. The command `edit_routing_path`
+changes a path.
+
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
 without cable ducts, and in a room, there is nothing to lay them in: every wire is
