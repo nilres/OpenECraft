@@ -439,9 +439,12 @@ impl App {
 
     // ------------------------------------------------------------------ plugins
 
-    /// The plugins with commands: name and commands (built-in areas first).
+    /// The plugins with commands: name and commands (built-in areas first). The stored scripts of the project stand with
+    /// the commands that keep them.
     pub(super) fn plugin_groups(&self) -> Vec<(String, Vec<openecraft_api::Command>)> {
-        self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), l.registry.commands.clone())).collect()
+        let scripts = |id: &str| (id == openecraft_api::builtin::scripts::ID).then(|| self.plugins.script_commands(&self.session.prj)).into_iter().flatten();
+        let commands = |l: &openecraft_api::Loaded| l.registry.commands.iter().cloned().chain(scripts(&l.info.id)).collect();
+        self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), commands(l))).collect()
     }
 
     /// The ribbon buttons of the enabled plugins by group, in the order they were added: the title of each button and

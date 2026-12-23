@@ -110,6 +110,7 @@ Clearance top	Üst mesafe
 Clearances	Mesafeler
 Client	Müşteri
 Close	Kapat
+Closed: nothing is routed along it	Kapalı: üzerinden hiçbir şey döşenmez
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Code	Kod
 Coding: {}	Kodlama: {}
@@ -295,6 +296,7 @@ Harnesses	Kablo demetleri
 Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik
+Height above the mounting plate	Montaj plakası üzerindeki yükseklik
 Highest short-circuit current	En yüksek kısa devre akımı
 History	Geçmiş
 Hose no.	Hortum no.
@@ -357,6 +359,7 @@ Legal and privacy	Yasal bilgiler ve gizlilik
 Legal notice	Künye
 Legal notice of the operator, disclaimer and privacy notice	İşletmecinin künyesi, sorumluluk reddi ve gizlilik bildirimi
 Length	Uzunluk
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Kablo kanalları arasındaki teller ve hortumlar için sayılan uzunluk, mm (0: çizildiği gibi)
 Letter-code class	Harf kodu sınıfı
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A ile Z arasındaki harfler, kabul edilen diğer kodlar | işaretinden sonra (QA|FC); boş: sembollerin harfleri
 Level	Seviye
@@ -530,6 +533,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	Tamam
 Object	Nesne
 Off	Kapalı
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir

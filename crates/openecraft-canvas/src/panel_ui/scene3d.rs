@@ -2304,7 +2304,7 @@ impl PanelUi {
                             // Out of its own devices at the height of its connection points,
                             // over what stands in its way along the plate (but its own devices);
                             // from a passage down to the plate before the first duct.
-                            let mut along: Vec<V3> = route.points.iter().map(|q| to3(q.x, q.y, z)).collect();
+                            let mut along: Vec<V3> = route.in_space(z).iter().map(|q| to3(q[0], q[1], q[2])).collect();
                             if let (Some(q), Some(first)) = (entry, along.first().copied()) {
                                 let at = through(q, 1.0)[1];
                                 along.insert(0, [at[0], at[1], first[2]]);

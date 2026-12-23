@@ -381,7 +381,10 @@ impl Session {
             let changed = report.changed();
             found = report.conflicts.len();
             self.replay_conflicts = openecraft_session::conflicts::join(waiting, report.conflicts, &now, &next);
-            if changed && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files")) {
+            h.told_only = true;
+            let tracked = changed && with_origin(h, self.origin, |h| h.track_ops(&next, engine::diff(prj, &next).into_iter().map(Op::Typed).collect(), "foreign_files"));
+            h.told_only = false;
+            if tracked {
                 *prj = next;
             }
         } else {
@@ -472,10 +475,13 @@ impl Session {
         if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
             return local::Answer::Refused(reason);
         }
+        // The handlers of the program that made it answer it.
+        (h.told_only, h.cause) = (true, txn.cause.clone());
         let done = with_origin(h, txn.origin, |h| {
             h.set_known(true);
             h.track_ops(&next, txn.ops.clone(), command)
         });
+        (h.told_only, h.cause) = (false, None);
         if !done {
             return local::Answer::Refused(tr("The change could not be made an undo step and was not made").to_string());
         }
