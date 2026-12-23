@@ -350,6 +350,7 @@ Compressed air	Aria compressa
 Compressed air supply	Alimentazione aria compressa
 Compressor	Compressore
 Condition '{}' needs OPTION=value	La condizione '{}' richiede OPTION=valore
+Condition {}: {}	Condizione {}: {}
 Conductor class	Classe del conduttore
 Conductors selected for current-carrying capacity and voltage drop	Conduttori scelti per portata e caduta di tensione
 Conduit	Tubo protettivo
@@ -2030,6 +2031,7 @@ Smoke alarm	Rilevatore di fumo
 Smoke detector	Rilevatore di fumo
 Socket outlet	Presa
 Socket outlet three-phase	Presa trifase
+Socket outlet, 1 to 4 outlets	Presa, da 1 a 4 posti
 Socket outlets and power	Prese e forza motrice
 Socket side (female)	Lato prese (femmina)
 Soft starter	Avviatore statico
@@ -2251,6 +2253,8 @@ The function shown by {} is not in the project	La funzione mostrata da {} non è
 The glare from the windows at the seat with the most: DGP {}, {}	L'abbagliamento dalle finestre nel posto con il valore più alto: DGP {}, {}
 The illuminance outside is above 0	L'illuminamento esterno è superiore a 0
 The index of the project names no file layout: it was not written by OpenECraft	L'indice del progetto non indica alcuna struttura dei file: non è stato scritto da OpenECraft
+The input {} has no value	L'ingresso {} non ha un valore
+The input {} is there twice	L'ingresso {} è presente due volte
 The inputs of a view need names of their own	Gli input di una vista devono avere nomi propri
 The item is no frame in an opening of a side wall	L'elemento non è un telaio in un'apertura di una parete laterale
 The key {} is no ID of the form client.counter	La chiave {} non è un ID della forma client.counter
@@ -2330,6 +2334,7 @@ The separator of join stays its first argument	Il separatore di join resta il su
 The slanted walls of {} rooms: they got corners at right angles	Le pareti oblique di {} locali: hanno ricevuto angoli retti
 The subproject needs a name	Il sottoprogetto richiede un nome
 The symbol has no connection points.	Il simbolo non ha punti di connessione.
+The symbol has no inputs	Il simbolo non ha ingressi
 The symbol has no name.	Il simbolo non ha un nome.
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
@@ -2579,7 +2584,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Numero di valori errato per {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione
-Yes / no	Sì / no
 Zener diode	Diodo Zener
 above	sopra
 accepted	accettato
@@ -2758,7 +2762,9 @@ yellow	giallo
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}
 {} is no ID: an ID is a whole number of a client and a counter	{} non è un ID: un ID è un numero intero formato da un client e un contatore
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
+{} is no input of the symbol	{} non è un ingresso del simbolo
 {} is no luminaire for the ceiling	{} non è un apparecchio di illuminazione per soffitto
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} non è un nome di ingresso: lettere minuscole, cifre e _, non una parola del linguaggio di formato
 {} is no valid library item of the kind {}: it was not applied	{} non è un elemento di libreria valido del tipo {}: non è stato applicato
 {} is no valid name: letters, digits and _, not starting with a digit	{} non è un nome valido: lettere, cifre e _, senza iniziare con una cifra
 {} is not a busbar machine	{} non è una macchina per la lavorazione delle barre
@@ -2815,6 +2821,7 @@ yellow	giallo
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
 {} takes a colour written #rrggbb, not {}	{} accetta un colore scritto #rrggbb, non {}
+{} takes a number	{} accetta un numero
 {} takes a number from {} to {}	{} accetta un numero da {} a {}
 {} takes a whole number from {} to {}	{} accetta un numero intero da {} a {}
 {} takes {} values	{} accetta {} valori

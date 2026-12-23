@@ -211,11 +211,11 @@ impl Session {
     }
 
     /// Whether this session writes the project folder of the manifest `file`, as its host or
-    /// a guest. A front end opens such a folder in this session's window instead of in a
+    /// a guest, or shows a branch of it (it goes back to the folder then). A front end opens such a folder in this session's window instead of in a
     /// second session of the same program, which would follow this one as a guest.
     pub fn has_folder_of(&self, file: &Path) -> bool {
         let folder = |manifest: &Path| manifest.parent().map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
-        self.stored.is_some() && layout::is_manifest(file) && self.stored_at.as_deref().is_some_and(|own| folder(own) == folder(file))
+        layout::is_manifest(file) && self.branches_manifest().is_some_and(|own| folder(&own) == folder(file))
     }
 
     /// Whether this session follows another program that hosts its folder.

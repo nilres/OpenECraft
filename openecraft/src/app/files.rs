@@ -65,6 +65,10 @@ impl App {
         }
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
+        // A branch is written as it is edited; the project waits beside it (Save as writes the branch as a project).
+        if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
+            return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
+        }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
@@ -315,6 +319,10 @@ impl App {
         // its files and then follow it.
         if self.project_with_folder(&path, Some(self.current)).is_some() || self.folder_being_read_for_another(&path, Some(self.current)) {
             return Err(tr_fmt!("{} is open in another window: close it there or choose another place.", io::short_name(&path)));
+        }
+        // The folder waits for its merge, and another program may host it meanwhile.
+        if let Some(name) = self.session.branch_name().filter(|_| self.session.has_folder_of(std::path::Path::new(&path))) {
+            return Err(tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
         }
         // Chosen again as the place to save to: the original is kept as Save does.
         if self.session.file_name.as_deref() == Some(path.as_str()) {
@@ -1660,10 +1668,8 @@ impl App {
                 let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
                 // The database before, taken back when the project refuses the parts: both keep the same parts.
                 let old = self.parts_db.clone();
-                for p in &list {
-                    self.parts_db.upsert(p.clone());
-                }
-                self.parts_db.sort();
+                // A variant of the file keeps its values, whatever its part was before.
+                self.parts_db.merge(list.clone());
                 // A part the project has already takes what the import brings, as one undo step.
                 let db = &self.parts_db;
                 let refreshed = step(&mut self.session, "import_parts", |prj| {

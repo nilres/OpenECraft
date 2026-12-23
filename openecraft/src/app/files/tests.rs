@@ -769,6 +769,28 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
 }
 
 #[test]
+fn a_branch_is_not_saved_over_the_project_folder_it_belongs_to() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-save-branch-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    app.file_loaded(&ctx, load(&manifest, Purpose::Project));
+    app.finish_reading(&ctx);
+    app.session.create_branch("b").unwrap();
+    app.switch_branch(Some("b")).unwrap();
+    assert!(!app.session.is_host() && app.session.has_folder_of(&manifest), "the window goes back to the folder");
+    let result = app.write_project_as(manifest.display().to_string());
+    assert!(result.as_ref().is_err_and(|e| e.contains("go back to the project")), "{result:?}");
+    assert_eq!(app.session.branch_name(), Some("b"));
+    app.switch_branch(None).unwrap();
+    assert!(app.session.is_host());
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn save_as_onto_the_project_folder_of_another_window_is_refused() {
     use openecraft_core::store::{layout, ProjectFolder};
     let dir = std::env::temp_dir().join(format!("openecraft-app-save-as-taken-{}", std::process::id()));

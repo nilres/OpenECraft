@@ -696,7 +696,7 @@ fn designation_of_poles_on_one_point_is_dragged_together() {
     prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
         prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false }],
-        pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false }).collect(),
+        pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "user:poles".into(), pos: p(100.0, 100.0), tag: "-Q1".into(), pins: (1..=6).map(|i| i.to_string()).collect(), ..Default::default() });

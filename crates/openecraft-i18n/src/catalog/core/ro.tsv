@@ -350,6 +350,7 @@ Compressed air	Aer comprimat
 Compressed air supply	Alimentare cu aer comprimat
 Compressor	Compresor
 Condition '{}' needs OPTION=value	Condiția '{}' necesită OPTION=valoare
+Condition {}: {}	Condiția {}: {}
 Conductor class	Clasa conductorului
 Conductors selected for current-carrying capacity and voltage drop	Conductoare alese după curentul admisibil și căderea de tensiune
 Conduit	Tub de protecție
@@ -2029,6 +2030,7 @@ Smoke alarm	Detector de fum
 Smoke detector	Detector de fum
 Socket outlet	Priză
 Socket outlet three-phase	Priză trifazată
+Socket outlet, 1 to 4 outlets	Priză, 1 până la 4 posturi
 Socket outlets and power	Prize și forță
 Socket side (female)	Partea mufelor (mamă)
 Soft starter	Demaror progresiv
@@ -2250,6 +2252,8 @@ The function shown by {} is not in the project	Funcția afișată de {} nu este 
 The glare from the windows at the seat with the most: DGP {}, {}	Orbirea provocată de ferestre la locul cu valoarea cea mai mare: DGP {}, {}
 The illuminance outside is above 0	Iluminarea exterioară este peste 0
 The index of the project names no file layout: it was not written by OpenECraft	Indexul proiectului nu indică nicio structură a fișierelor: nu a fost scris de OpenECraft
+The input {} has no value	Intrarea {} nu are valoare
+The input {} is there twice	Intrarea {} există de două ori
 The inputs of a view need names of their own	Intrările unei vizualizări au nevoie de nume proprii
 The item is no frame in an opening of a side wall	Elementul nu este un cadru într-o deschidere a unui perete lateral
 The key {} is no ID of the form client.counter	Cheia {} nu este un ID de forma client.counter
@@ -2329,6 +2333,7 @@ The separator of join stays its first argument	Separatorul lui join rămâne pri
 The slanted walls of {} rooms: they got corners at right angles	Pereții oblici ai {} încăperi: au primit colțuri în unghi drept
 The subproject needs a name	Subproiectul necesită un nume
 The symbol has no connection points.	Simbolul nu are puncte de conexiune.
+The symbol has no inputs	Simbolul nu are intrări
 The symbol has no name.	Simbolul nu are nume.
 The time of day is 0 to 24 hours	Ora zilei este între 0 și 24 de ore
 The time zone is -12 to 14 hours from UTC	Fusul orar este de la -12 la 14 ore față de UTC
@@ -2578,7 +2583,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
-Yes / no	Da / nu
 Zener diode	Diodă Zener
 above	sus
 accepted	acceptat
@@ -2757,7 +2761,9 @@ yellow	galben
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
+{} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
 {} is no valid library item of the kind {}: it was not applied	{} nu este un element de bibliotecă valid de tipul {}: nu a fost aplicat
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
@@ -2814,6 +2820,7 @@ yellow	galben
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
 {} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
+{} takes a number	{} acceptă un număr
 {} takes a number from {} to {}	{} acceptă un număr de la {} la {}
 {} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori

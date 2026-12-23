@@ -349,6 +349,7 @@ Compressed air	Стиснене повітря
 Compressed air supply	Подача стисненого повітря
 Compressor	Компресор
 Condition '{}' needs OPTION=value	Умова '{}' потребує OPTION=значення
+Condition {}: {}	Умова {}: {}
 Conductor class	Клас провідника
 Conductors selected for current-carrying capacity and voltage drop	Провідники вибрані за допустимим струмом і спадом напруги
 Conduit	Монтажна труба
@@ -2027,6 +2028,7 @@ Smoke alarm	Димовий сповіщувач
 Smoke detector	Димовий сповіщувач
 Socket outlet	Штепсельна розетка
 Socket outlet three-phase	Штепсельна розетка трифазна
+Socket outlet, 1 to 4 outlets	Розетка, від 1 до 4 місць
 Socket outlets and power	Розетки та силова мережа
 Socket side (female)	Бік гнізд (розетка)
 Soft starter	Пристрій плавного пуску
@@ -2248,6 +2250,8 @@ The function shown by {} is not in the project	Функції, показано�
 The glare from the windows at the seat with the most: DGP {}, {}	Засліплення від вікон на місці з найбільшим значенням: DGP {}, {}
 The illuminance outside is above 0	Зовнішня освітленість більша за 0
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
+The input {} has no value	Вхід {} не має значення
+The input {} is there twice	Вхід {} вказано двічі
 The inputs of a view need names of their own	Полям введення подання потрібні власні назви
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
 The key {} is no ID of the form client.counter	Ключ {} не є ID вигляду client.counter
@@ -2327,6 +2331,7 @@ The separator of join stays its first argument	Роздільник join зал�
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
+The symbol has no inputs	Символ не має входів
 The symbol has no name.	Символ не має назви.
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
@@ -2576,7 +2581,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
-Yes / no	Так / ні
 Zener diode	Стабілітрон
 above	зверху
 accepted	прийнято
@@ -2755,7 +2759,9 @@ yellow	жовтий
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
+{} is no input of the symbol	{} не є входом символу
 {} is no luminaire for the ceiling	{} не є стельовим світильником
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів
 {} is no valid library item of the kind {}: it was not applied	{} не є дійсним елементом бібліотеки виду {}: його не застосовано
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
@@ -2812,6 +2818,7 @@ yellow	жовтий
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
 {} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
+{} takes a number	{} приймає число
 {} takes a number from {} to {}	{} приймає число від {} до {}
 {} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
