@@ -165,3 +165,61 @@ fn a_run_without_end_is_stopped() {
     let e = call(&p, &mut prj, &mut h, "script_many", json!({ "list": list })).unwrap_err();
     assert!(e.contains("10000"), "{e}");
 }
+
+#[test]
+fn a_batch_runs_the_script_as_an_earlier_step_left_it() {
+    let (p, mut prj, mut h) = setup(json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "old" } }] }));
+    let new = json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "new" } }] });
+    let steps = [json!({ "command": "define_script", "args": { "definition": new } }), json!({ "command": "script_note" })];
+    let batch = p.batch_of(Some(&prj), &steps).unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap();
+    assert_eq!(prj.pages[1].description, "new");
+    let before = prj.clone();
+    let steps = [json!({ "command": "delete_script", "args": { "name": "note" } }), json!({ "command": "script_note" })];
+    let batch = p.batch_of(Some(&prj), &steps).unwrap();
+    let e = p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap_err();
+    assert!(e.contains("Step 1 of the batch") && kind_of(&e) == ErrorKind::NotFound, "{e}");
+    assert!(prj == before);
+}
+
+#[test]
+fn a_script_in_a_batch_is_one_undo_step_in_the_shortest_history() {
+    let set = |page: &str, text: &str| json!({ "command": "set_page", "args": { "page": page, "description": text } });
+    let (p, mut prj, mut h) = setup(json!({ "name": "both", "steps": [set("11", "s1"), set("12", "s2"), set("12", "s3")] }));
+    h.set_limit(1);
+    let first = prj.pages[0].name.clone();
+    let before = prj.clone();
+    let mut steps = vec![set(&first, "a"), json!({ "command": "script_both" })];
+    let batch = p.batch_of(Some(&prj), &steps).unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap();
+    assert!(prj.pages[0].description == "a" && prj.pages[2].description == "s3");
+    h.undo(&mut prj);
+    assert_eq!(prj.pages, before.pages, "undo takes the whole batch back");
+    assert!(h.next_undo().is_none());
+    // So does a step that fails after the script.
+    steps.push(set("no such page", "x"));
+    let batch = p.batch_of(Some(&prj), &steps).unwrap();
+    p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap_err();
+    assert_eq!(prj.pages, before.pages);
+}
+
+#[test]
+fn a_filter_and_an_object_as_a_value_are_refused() {
+    let with = |e: &str| json!({ "name": "pick", "params": [{ "name": "name", "kind": "str", "help": "" }, { "name": "yes", "kind": "bool", "help": "", "default": true }],
+        "steps": [{ "command": "list_pages", "result": "all" }, { "command": "set_page", "args": { "page": "11", "description": { "=": e } } }] });
+    let p = Plugins::new(Vec::<String>::new());
+    let find = |n: &str| p.command(n).map(|c| c.params.clone());
+    for e in ["all[name = \"12\"].name", "filter(all, name = \"12\")"] {
+        let e = validate(&script(with(e)), &find).unwrap_err();
+        assert!(e.contains("by its position"), "{e}");
+    }
+    // What only shows when it runs. The default of `yes` lets the call leave it out.
+    for e in ["all[yes].name", "first(all)"] {
+        let (p, mut prj, mut h) = setup(with(e));
+        let e = call(&p, &mut prj, &mut h, "script_pick", json!({ "name": "12" })).unwrap_err();
+        assert!(e.contains("by its position"), "{e}");
+    }
+    let (p, mut prj, mut h) = setup(with("\"\" & count(all)"));
+    call(&p, &mut prj, &mut h, "script_pick", json!({ "name": "12" })).unwrap();
+    assert_eq!(prj.pages[1].description, prj.pages.len().to_string());
+}

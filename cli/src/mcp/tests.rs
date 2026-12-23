@@ -652,3 +652,27 @@ fn a_stored_script_stays_inside_the_limits_of_the_server() {
     assert!(r["content"][0]["text"].as_str().unwrap().contains("set_library_master is not among the tools"), "{r}");
     std::fs::remove_dir_all(&root).ok();
 }
+
+/// The author of a script names its parameters: `target` is a file of other tools, not here.
+#[test]
+fn a_parameter_of_a_stored_script_is_no_file_by_its_name() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-script-names-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    call_tool(&mut s, "new_project", json!({}));
+    let page = s.project().unwrap().pages[0].name.clone();
+    let step = json!({ "command": "set_page", "args": { "page": page, "description": { "=": "target" } } });
+    let def = json!({ "name": "note", "params": [{ "name": "target", "kind": "str", "help": "" }], "steps": [step] });
+    assert_eq!(call_tool(&mut s, "define_script", json!({ "definition": def }))["isError"], false);
+    for (tool, args) in [
+        ("script_note", json!({ "target": "../-K1" })),
+        ("batch", json!({ "steps": [{ "command": "script_note", "args": { "target": "../-K1" } }] })),
+    ] {
+        call_tool(&mut s, "set_page", json!({ "page": page, "description": "" }));
+        let r = call_tool(&mut s, tool, args);
+        assert_eq!(r["isError"], false, "{r}");
+        assert_eq!(s.project().unwrap().pages[0].description, "../-K1");
+    }
+    std::fs::remove_dir_all(&root).ok();
+}

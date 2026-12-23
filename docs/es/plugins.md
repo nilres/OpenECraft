@@ -1406,7 +1406,8 @@ Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo 
 }
 ```
 
-- Un argumento es un valor fijo o una expresión del lenguaje de formatos, escrita como `{"=": "…"}`. Las expresiones leen los parámetros, el elemento de un `for_each` (`item`, o el nombre en `as`) y las respuestas guardadas con `result`; las listas cuentan desde 1.
+- Un argumento es un valor fijo o una expresión del lenguaje de formatos, escrita como `{"=": "…"}`. Las expresiones leen los parámetros, el elemento de un `for_each` (`item`, o el nombre en `as`) y las respuestas guardadas con `result`; las listas cuentan desde 1, y un objeto de una lista se nombra por su posición (`pages[1].name`), no con un filtro. Un campo que una respuesta no tiene está vacío.
+- Un parámetro con un `default` puede omitirse en una llamada.
 - `for_each` nombra una lista de un parámetro o de una respuesta anterior, `if` omite una ejecución cuya expresión no es verdadera. Una ejecución de un script llama como máximo a 10.000 comandos.
 - Un paso que falla deshace todo el script. Cada comando se comprueba como si se llamara solo: los derechos del usuario, y la carpeta y las herramientas a las que está limitado un servidor MCP.
 - Un script solo llama a comandos de plugins: ningún otro script, ninguna herramienta de la sesión como `save_project`, ni `machine_translate`.

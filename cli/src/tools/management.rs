@@ -336,8 +336,17 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         if name == "save_project" && a.flag("dry_run") {
             return Err(tr_fmt!("Step {}: a dry run writes no project, not with save_project either", i));
         }
-        let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
+        let entry = super::lookup(s, name);
+        // A stored script is one of the project the step runs on, which is not open yet: looked up and checked there.
+        let stored = name.starts_with(openecraft_core::model::scripts::COMMAND_PREFIX) && (entry.is_none() || super::is_script(s, name));
+        if entry.is_none() && !stored {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)));
+        }
         crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
+        let Some(entry) = entry.filter(|_| !stored) else {
+            out.push((name.to_string(), args));
+            continue;
+        };
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         // The steps name their files as they would alone; the scheme of `check` when the project it may name is open.
         if let Some(root) = s.mcp_root.as_ref().filter(|_| name != "check") {
@@ -439,14 +448,14 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
         }
         for (i, (name, step_args)) in steps.iter().enumerate() {
             step = json!(i);
-            let entry = super::lookup(run, name).ok_or_else(|| tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))?;
+            let entry = super::lookup(run, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name)))?;
             let mut args: Map<String, Value> = step_args.iter().map(|(k, v)| (k.clone(), with_project(v, &project))).collect();
             // A file name of dots would lead out of the folder a path names.
             if &args != step_args && (project.contains(['/', '\\']) || project.chars().all(|c| c == '.')) {
                 return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("The file name {} cannot name the files of the steps", project)));
             }
             // The files named after the project stay in the folder of the MCP server too.
-            if let Some(root) = run.mcp_root.clone() {
+            if let Some(root) = run.mcp_root.clone().filter(|_| !super::is_script(run, name)) {
                 crate::mcp::confine_call(&root, run.project().ok(), name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);

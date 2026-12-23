@@ -6,7 +6,7 @@ use crate::params::{self, Param};
 use crate::{coded, is_snake_case, kind_of, DynamicBatch, ErrorKind, Plugins};
 use openecraft_core::format_lang::{self, Expr, Kind, Options, Resolve, ResolveError, Seg};
 use openecraft_core::model::scripts::{Script, Step, EXPRESSION};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{Map, Value};
 
 /// The most commands one run of a script calls.
@@ -85,8 +85,18 @@ pub fn validate(script: &Script, find: &dyn Fn(&str) -> Option<Vec<Param>>) -> R
     Ok(())
 }
 
-/// Every name `expr` reads is one of `known` (or a constant).
+/// What stands for an object in a list of the format language, followed by its position.
+const OBJECT: &str = "\u{0}object ";
+
+fn single() -> String {
+    tr("An expression of a script reads single values: name an element of a list by its position, as in pages[1].name").to_string()
+}
+
+/// Every name `expr` reads is one of `known` (or a constant), and it reads no names of the elements of a list, as a filter does.
 fn uses(expr: &Expr, known: &[&str]) -> Result<(), String> {
+    if !format_lang::scoped_paths(expr).is_empty() {
+        return Err(single());
+    }
     match format_lang::names(expr).into_iter().find(|n| !known.contains(&n.as_str()) && n != "pi" && n != "e") {
         Some(n) => Err(coded(ErrorKind::NotFound, tr_fmt!("Unknown name {} in the formula", n))),
         None => Ok(()),
@@ -131,7 +141,7 @@ impl Scope {
                 (None, v) => v,
                 // Counted from 1, as in the sets of the format language.
                 (Some(i), Value::Array(l)) => {
-                    let i = i.num().map_err(ResolveError::Message)?;
+                    let format_lang::Value::Num(i) = *i else { return Err(ResolveError::Message(single())) };
                     if i >= 1.0 && i.fract() == 0.0 { l.get(i as usize - 1).unwrap_or(&Value::Null) } else { &Value::Null }
                 }
                 (Some(_), Value::Null) => &Value::Null,
@@ -144,6 +154,7 @@ impl Scope {
     fn evaluate(&mut self, expr: &Expr) -> Result<format_lang::Value, String> {
         match format_lang::evaluate(expr, self, &Options::default()).value {
             format_lang::Value::Error(e) => Err(e),
+            v if holds_object(&v) => Err(single()),
             v => Ok(v),
         }
     }
@@ -194,17 +205,25 @@ impl Resolve for Scope {
     }
 }
 
-/// A JSON value in the format language; `None` for an object, which it does not have. An object in a list is only counted: it
-/// stands there as `{}`, so that a long list of answers stays small.
+/// A JSON value in the format language; `None` for an object, which it does not have. An object in a list is only counted: its
+/// position stands for it ([`OBJECT`]), so that a long list of answers stays small.
 fn from_json(v: &Value) -> Option<format_lang::Value> {
     Some(match v {
         Value::Null => format_lang::Value::Empty,
         Value::Bool(b) => format_lang::Value::Bool(*b),
         Value::Number(n) => format_lang::Value::Num(n.as_f64()?),
         Value::String(s) => format_lang::Value::Text(s.clone()),
-        Value::Array(l) => format_lang::Value::List(l.iter().map(|v| from_json(v).unwrap_or_else(|| format_lang::Value::Text("{}".into()))).collect()),
+        Value::Array(l) => format_lang::Value::List(l.iter().enumerate().map(|(i, v)| from_json(v).unwrap_or_else(|| format_lang::Value::Text(format!("{OBJECT}{i}")))).collect()),
         Value::Object(_) => return None,
     })
+}
+
+fn holds_object(v: &format_lang::Value) -> bool {
+    match v {
+        format_lang::Value::Text(t) => t.contains(OBJECT),
+        format_lang::Value::List(l) => l.iter().any(holds_object),
+        _ => false,
+    }
 }
 
 fn to_json(v: format_lang::Value) -> Value {

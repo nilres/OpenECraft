@@ -174,6 +174,12 @@ pub fn entries(session: &Session) -> Vec<Entry> {
     all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(Entry::Plugin)).collect()
 }
 
+/// Whether `name` is a stored script of the open project: its parameters are named by its author, so none is a file by its
+/// name, and the commands it calls are held to the limits of the MCP server one by one (`Plugins::step_guard`).
+pub fn is_script(session: &Session, name: &str) -> bool {
+    matches!(lookup(session, name), Some(Entry::Plugin(c)) if c.script.is_some())
+}
+
 pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
     find(name)
         .map(Entry::Tool)

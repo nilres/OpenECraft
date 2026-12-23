@@ -417,7 +417,8 @@ impl Plugins {
             Command {
                 name: s.command(),
                 help: s.help.clone().into(),
-                params: s.params.clone(),
+                // A parameter with a default can be left out.
+                params: s.params.iter().map(|p| params::Param { required: p.required && p.default.is_none(), ..p.clone() }).collect(),
                 effect: if reads { crate::Effect::Read } else { crate::Effect::Change },
                 run: std::sync::Arc::new(|_, _| Err(openecraft_i18n::tr("A stored script runs only with the plugins of the program").to_string())),
                 ctx: None,
@@ -764,15 +765,22 @@ impl Plugins {
         params::check(&command.params, &args)?;
         self.allowed(command)?;
         // The commands of a stored script are steps of one transaction, each run as if it were called alone.
-        if let Some(script) = &command.script {
+        if command.script.is_some() {
+            // As the project has it now: an earlier step of a batch may have replaced or deleted it.
+            let now = self.command_of(prj, &command.name);
+            let (params, script) = now.and_then(|c| Some((c.params, c.script?))).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
+            params::check(&params, &args)?;
+            history.nest(true);
             let mut batch = DynamicBatch::begin(history, prj, origin, sync_ids, false);
-            return match crate::scripts::run(self, script, &mut batch, &args) {
+            let ran = match crate::scripts::run(self, &script, &mut batch, &args) {
                 Ok(value) => Ok((value, batch.commit(&command.name))),
                 Err(e) => {
                     batch.rollback();
                     Err(e)
                 }
             };
+            history.nest(false);
+            return ran;
         }
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
