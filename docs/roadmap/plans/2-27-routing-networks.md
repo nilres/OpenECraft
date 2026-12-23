@@ -191,6 +191,8 @@ the graph built once (2.1 s before, 0.31 s with the new search and the graph bui
   component of the plant network. The present function is the oracle of its tests.
 - Done when: the plan of every example is equal to the present one, except for ties if an example has one, and an edit in
   one hall does not compute the cables of another.
+- Compared when built: neither the demo nor an example has a plant network, so their plans are empty before and after. The
+  test therefore lays a network under each of them and compares routes, lengths, fill and problems with the search before.
 
 ### PR 5: The network in the editor (M)
 

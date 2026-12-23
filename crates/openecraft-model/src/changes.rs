@@ -108,7 +108,8 @@ impl ChangeSet {
     }
 
     /// [`ChangeSet::of_ops`] for ops that were applied: `prj` is the project after them, which names the
-    /// pages a [`TypedOp::RenameSegment`] or a [`TypedOp::SwitchOption`] changed (the op alone cannot).
+    /// pages a [`TypedOp::RenameSegment`] or a [`TypedOp::SwitchOption`] changed (the op alone cannot) and the
+    /// page that holds an object changed, which may have moved off the page its op names.
     pub fn of_ops_in(ops: &[Op], prj: &Project) -> ChangeSet {
         let mut set = ChangeSet::default();
         for op in ops {
@@ -121,6 +122,11 @@ impl ChangeSet {
                     let held = prj.devices.id_of(tag.as_str()).filter(|id| !crate::model::by_device::is_pending(*id)).or_else(|| prj.names.get(tag.as_str()).copied());
                     set.0.extend([Input::Area("devices"), Input::device(tag), Input::Record("devices", held.or(*id).unwrap_or(0))]);
                     set.0.extend(id.map(|id| Input::Record("devices", id)));
+                }
+                // An op applies wherever its object is, whatever page it names.
+                Op::Typed(op @ (TypedOp::SetProp { object, page, .. } | TypedOp::Update { object, page, .. })) => {
+                    set.of_typed(op);
+                    set.0.extend(page_with(prj, *object, *page).map(Input::Page));
                 }
                 op => set.extend(&ChangeSet::of_ops(std::slice::from_ref(op))),
             }
@@ -309,6 +315,13 @@ impl ChangeSet {
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
+}
+
+/// The id of the page that is or holds `object`: `named` is looked at first, the others when it is not there.
+fn page_with(prj: &Project, object: u64, named: u64) -> Option<u64> {
+    let holds = |pg: &&Page| crate::engine::kind_on(pg, object).is_some();
+    let page = |id: u64| prj.pages.iter().find(|pg| pg.id == id);
+    page(named).filter(holds).or_else(|| page(object)).or_else(|| prj.pages.iter().find(holds)).map(|pg| pg.id)
 }
 
 /// Objects of `a` and `b` that exist on one side only or differ, by id; `order` when the ids
