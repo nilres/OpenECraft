@@ -655,7 +655,7 @@ impl Hardware {
     }
 
     /// Connects two ports; replaces connections already on them. The port of a device without bus system
-    /// joins the one of the connection.
+    /// joins the one of the connection and takes its kind, as it does when the bus system is chosen.
     pub fn connect(&mut self, a: PortRef, b: PortRef, cable: &str) -> Result<(), String> {
         for p in [&a, &b] {
             if !self.has_port(p) {
@@ -669,8 +669,11 @@ impl Hardware {
             return Err(tr("A port cannot be connected to itself").into());
         }
         let bus = if self.port_bus(&a) == 0 { self.port_bus(&b) } else { self.port_bus(&a) };
-        for p in self.ports.iter_mut().filter(|p| p.bus == 0 && [a.device_port, b.device_port].contains(&p.id)) {
-            p.bus = bus;
+        if let Some(kind) = self.bus(bus).map(|n| n.kind) {
+            for p in self.ports.iter_mut().filter(|p| p.bus == 0 && [a.device_port, b.device_port].contains(&p.id)) {
+                (p.bus, p.kind) = (bus, kind);
+                p.network_name.clear();
+            }
         }
         self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
         // A full port gives up its oldest cable.

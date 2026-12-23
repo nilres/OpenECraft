@@ -66,3 +66,13 @@ fn bus_ports_go_to_another_project_by_name() {
     let old = r#"{"station_id":12,"port":"X1 P1"}"#;
     assert_eq!(serde_json::to_string(&serde_json::from_str::<PortRef>(old).unwrap()).unwrap(), old);
 }
+
+#[test]
+fn a_port_that_joins_a_bus_system_takes_its_kind() {
+    let mut hw = with_bus_port();
+    hw.remove_network("PN");
+    hw.networks.push(BusSystem { id: 4, name: "EC".into(), kind: BusKind::EtherCat, ..Default::default() });
+    hw.stations[0].bus = 4;
+    hw.connect(PortRef::new(2, "X1 P1"), PortRef::of_device(3), "").unwrap();
+    assert_eq!((hw.ports[0].bus, hw.ports[0].kind), (4, BusKind::EtherCat));
+}

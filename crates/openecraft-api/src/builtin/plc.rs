@@ -567,6 +567,8 @@ fn set_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("address") {
             p.address = v.trim().to_string();
         }
+        // A connection that names this port, which did not exist then, is on it now.
+        prj.plc.resolve_own_names();
         Ok(hardware_json(prj))
     })
 }
