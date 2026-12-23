@@ -11,9 +11,14 @@ use super::object::TypedOp;
 use super::op::Op;
 use super::txn::{Origin, Txn};
 
-/// The version of the line format (`v`). A line of a newer version is refused (an error
-/// when read); there is no older version yet.
-pub const VERSION: u32 = 1;
+/// The version of the line format (`v`) this version writes. Version 2 gives a device row op the
+/// id of its device beside the tag (roadmap 2.2b PR 5, `TypedOp::Device`); version 1 has the tag only.
+pub const VERSION: u32 = 2;
+
+/// The newest version of the line format this version reads; a line of a newer one is refused
+/// (an error when read). Version 2 may also name a device by its id where version 1 has its tag
+/// (`object::device_key`).
+pub const READ_VERSION: u32 = 2;
 
 /// One transaction of the journal.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -147,7 +152,7 @@ pub fn lines(bytes: &[u8]) -> Read {
         let message = match serde_json::from_slice::<Line>(text) {
             Ok(line) => {
                 read.max_seq = read.max_seq.max(line.seq);
-                if line.v <= VERSION {
+                if line.v <= READ_VERSION {
                     read.lines.push(line);
                     continue;
                 }
@@ -156,7 +161,7 @@ pub fn lines(bytes: &[u8]) -> Read {
             Err(e) => match serde_json::from_slice::<Head>(text) {
                 Ok(head) => {
                     read.max_seq = read.max_seq.max(head.seq.unwrap_or(0));
-                    head.v.filter(|v| *v > VERSION).map_or_else(|| e.to_string(), newer)
+                    head.v.filter(|v| *v > READ_VERSION).map_or_else(|| e.to_string(), newer)
                 }
                 Err(_) if is_last && serde_json::from_slice::<IgnoredAny>(text).is_err() => break,
                 Err(_) => e.to_string(),
@@ -182,7 +187,7 @@ struct Head {
 }
 
 fn newer(v: u32) -> String {
-    format!("line format {v} is newer than {VERSION}")
+    format!("line format {v} is newer than {READ_VERSION}")
 }
 
 /// The lines of a segment that are not empty and have their newline: number (from 1), text

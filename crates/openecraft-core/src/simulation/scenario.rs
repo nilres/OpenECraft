@@ -305,18 +305,19 @@ fn parse_step(line: &str) -> Option<Step> {
     // The words of the language in lower case, the tags as written.
     let keys: Vec<&str> = lower.split_whitespace().collect();
     let device = || words.get(1).map(|w| w.to_string());
+    let tag = || words.get(1).map(|w| crate::model::device_ref::DeviceText::from(*w));
     Some(match keys[..] {
-        ["press", _] => Step::Set { device: device()?, on: true },
-        ["release", _] => Step::Set { device: device()?, on: false },
-        ["set", _, "on"] => Step::Set { device: device()?, on: true },
-        ["set", _, "off"] => Step::Set { device: device()?, on: false },
+        ["press", _] => Step::Set { device: tag()?, on: true },
+        ["release", _] => Step::Set { device: tag()?, on: false },
+        ["set", _, "on"] => Step::Set { device: tag()?, on: true },
+        ["set", _, "off"] => Step::Set { device: tag()?, on: false },
         ["set", _, value] => Step::Value { variable: device()?, value: number(value)? },
         ["free", _] => Step::Free(device()?),
-        ["fault", _, kind] => Step::Fault { device: device()?, fault: Some(FAULTS.iter().find(|(name, _)| *name == kind)?.1) },
-        ["repair", _] => Step::Fault { device: device()?, fault: None },
+        ["fault", _, kind] => Step::Fault { device: tag()?, fault: Some(FAULTS.iter().find(|(name, _)| *name == kind)?.1) },
+        ["repair", _] => Step::Fault { device: tag()?, fault: None },
         ["wait", time] => Step::Wait(seconds(time)?),
         ["wait", value, unit @ ("s" | "ms")] => Step::Wait(seconds(&format!("{value}{unit}"))?),
-        ["expect", _, ..] => Step::Expect { device: device()?, state: expected(&keys[2..])? },
+        ["expect", _, ..] => Step::Expect { device: tag()?, state: expected(&keys[2..])? },
         _ => return None,
     })
 }
