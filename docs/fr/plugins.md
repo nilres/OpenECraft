@@ -621,6 +621,16 @@ l'orientation propre du symbole) que le placement automatique essaie en premier 
 désignation de ce point de connexion ; les autres côtés suivent s'il est occupé.
 `set_pin_designation_side` accepte `symbol`, `pin` et `side` (l'un d'eux ou `auto`) ;
 l'éditeur de symboles expose les mêmes côtés.
+Les symboles utilisateur peuvent déclarer des `inputs`, une liste de paramètres avec `name`, `kind`
+(`bool`, `number` ou `text`), `default` et `values` (les valeurs acceptées ; vide : toutes). Un point de
+connexion avec `when` et un graphique de la forme `{"When": {"when": "outlets >= 2", "draw": {…}}}` ne
+sont présents que tant que cette condition du langage de format est vraie pour les valeurs du symbole
+placé, qui font partie de sa clé : `user:socket?outlets=3&usb=true`. Une condition indécidable montre
+son élément. `set_symbol_inputs` (`id`, `values` : `{"outlets": 3, "usb": null}`) définit des valeurs
+d'un symbole placé, `define_symbol_inputs` (`symbol`, `inputs`, `pins`, `graphics`) les entrées et
+conditions d'un symbole utilisateur ; les deux refusent de retirer un point de connexion qui a un fil.
+La vérification `symbol_inputs` signale les valeurs manquantes ou fausses et les conditions qui ne
+fonctionnent pas.
 La propriété de page `page.explicit_wire_junctions` rend non conducteurs les croisements
 d'une extrémité avec l'intérieur d'un fil, sauf si une jonction les relie, et les ports
 d'appareil ne se connectent qu'aux extrémités de fil dessinées. Les rattachements internes

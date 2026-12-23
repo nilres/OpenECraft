@@ -279,6 +279,7 @@ Ask again before this change	Знову запитувати перед цією
 Ask or tell the assistant… # names a page or device, / a prompt	Запитайте помічника або дайте йому завдання… # називає сторінку або пристрій, / промпт
 Ask the AI assistant	Запитати ШІ-помічника
 Ask the AI assistant about the selection	Запитати ШІ-помічника про виділене
+Asks before the two devices are joined	Запитує перед об'єднанням двох пристроїв
 Aspects of the pages	Аспекти сторінок
 Aspects, identifiers and work areas as a file for other projects	Аспекти, позначення та робочі області як файл для інших проєктів
 Assembly {}	Збірка {}
@@ -797,6 +798,7 @@ Device numbering…	Нумерація пристроїв…
 Device properties	Властивості пристрою
 Device selection	Вибір пристрою
 Device tags, separated by commas	Позначення пристроїв через кому
+Device {} exists: {} joins it with its functions, parts and places.	Пристрій {} існує: {} об'єднується з ним разом із функціями, виробами й місцями.
 Device, terminal, wire and cable markers for marking software	Маркери пристроїв, клем, проводів і кабелів для програм маркування
 Devices ({})	Пристрої ({})
 Devices are not copied: a device is placed once.	Пристрої не копіюються: пристрій розміщується один раз.
@@ -1593,6 +1595,7 @@ Measured	Виміряно
 Measures against common cause failure (at least 65 points)	Заходи проти відмов зі спільної причини (щонайменше 65 балів)
 Median illuminance outside	Медіана зовнішньої освітленості
 Merge a symbol library file	Об’єднати файл бібліотеки символів
+Merge devices	Об'єднати пристрої
 Merged with the parts already known: {}	Об'єднано з уже відомими виробами: {}
 Messages ({})	Повідомлення ({})
 Messages of this session	Повідомлення цього сеансу
@@ -2971,6 +2974,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Денне світло приміщень протягом року погоди ділянки: частка годин використання, у які воно одне досягає потрібної освітленості, занадто темні та занадто яскраві години, години сонця та кожна година року вибраного приміщення
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дні зліва направо, години кожного знизу догори, у кольорах середньої освітленості на робочій площині; лінії позначають години використання
 The definition was changed meanwhile: Save replaces that version	Визначення тим часом змінилося: «Зберегти» замінить цю версію
+The description and the values of the existing device stay; only missing ones are filled in.	Опис і значення наявного пристрою залишаються; доповнюються лише відсутні.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Пристрій або відгалужувальна коробка кола, від якої йде кабель наступного пристрою: там коло розгалужується
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту

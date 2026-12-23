@@ -1187,8 +1187,9 @@ fn import_parts(
         matches.push(k);
     }
     // The numbers of a family that share one macro one after the other: it is read and
-    // decoded once for them.
-    groups.sort_by_cached_key(|(_, indices)| parts[indices[0]].eplan_macro.to_lowercase());
+    // decoded once for them. Variants come after the parts they belong to: the server lets a stored variant
+    // follow a part that is uploaded later.
+    groups.sort_by_cached_key(|(_, indices)| (parts[indices[0]].is_variant(), parts[indices[0]].eplan_macro.to_lowercase()));
     let numbers = |n: &str| renamed.iter().find(|(from, _)| from == n).map_or(n.to_string(), |(_, to)| to.clone());
     // A shipped catalog the server does not have (an administrator removed it) is not
     // named: the server refuses parts of a catalog it lacks.
