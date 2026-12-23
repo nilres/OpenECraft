@@ -153,6 +153,30 @@ fn what_git_stopped_in_is_named() {
     assert_eq!(repo.status().under_way, Some(UnderWay::SquashMerge));
 }
 
+/// The user commits the resolved first commit of several by hand: the others are still to do.
+#[test]
+fn a_cherry_pick_or_revert_is_under_way_between_its_commits() {
+    let Some(repo) = Repo::new("sequencer") else { return };
+    repo.write("file", "1");
+    repo.commit("first");
+    repo.git(&["checkout", "-q", "-b", "other"]);
+    repo.write("file", "2");
+    let a = repo.commit("a");
+    repo.write("more", "1");
+    let b = repo.commit("b");
+    repo.git(&["checkout", "-q", "start"]);
+    repo.write("file", "3");
+    repo.commit("ours");
+    for (command, what) in [("cherry-pick", UnderWay::CherryPick), ("revert", UnderWay::Revert)] {
+        assert!(git(&repo.0, &[command, &a, &b], None).is_err(), "{command} stops with a conflict");
+        repo.write("file", command);
+        repo.commit("resolved");
+        assert_eq!((repo.status().under_way, repo.files()), (Some(what), vec![]), "{command}");
+        repo.git(&[command, "--quit"]);
+        assert_eq!(repo.status().under_way, None);
+    }
+}
+
 /// A repository someone else made: neither its file system monitor nor its hooks run, and nothing is written.
 #[test]
 fn the_state_is_read_without_running_what_the_repository_names() {
@@ -191,9 +215,9 @@ fn the_project_is_compared_with_its_commit() {
     let manifest = std::fs::read_dir(repo.folder()).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
     let entry = manifest.file_name().unwrap().to_str().unwrap();
     let states = || states(&repo.folder(), entry, &repo.status());
-    assert!(states().unwrap().0.is_none(), "in no commit yet");
+    assert!(states().unwrap().before.is_none(), "in no commit yet");
     repo.commit("first");
-    let (before, after) = states().unwrap();
+    let States { before, after, .. } = states().unwrap();
     assert_eq!(changes(&before.unwrap(), &after), []);
 
     let change = |edit: &dyn Fn(&mut Project)| {
@@ -208,7 +232,7 @@ fn the_project_is_compared_with_its_commit() {
         p.pages[1].symbols[0].pos.x += 10.0;
         p.pages.retain(|page| page.id != last);
     });
-    let (before, after) = states().unwrap();
+    let States { before, after, .. } = states().unwrap();
     let found = changes(&before.unwrap(), &after);
     let has = |kind, object: &str, id| found.iter().any(|c| c.kind == kind && c.object == object && c.id == Some(id) && !c.name.is_empty());
     assert!(has(Kind::Changed, "Symbol", moved) && has(Kind::Removed, "Page", last), "{found:?}");
@@ -217,14 +241,60 @@ fn the_project_is_compared_with_its_commit() {
 
     // Another file of the same name and size in a document page.
     change(&|p| *p.pages[0].graphics_mut().document_mut() = Some(Document::new("datasheet.pdf", b"two")));
-    let (before, after) = states().unwrap();
+    let States { before, after, .. } = states().unwrap();
     let found = changes(&before.unwrap(), &after);
     assert!(found.iter().any(|c| c.kind == Kind::Changed && c.id == Some(demo.pages[0].id)), "{found:?}");
 
     // A save that was stopped.
     std::fs::create_dir_all(repo.folder().join(".save")).unwrap();
     std::fs::write(repo.folder().join(fold::JOURNAL), "{}").unwrap();
-    assert!(states().unwrap_err().contains("stopped"));
+    assert!(states().err().unwrap().contains("stopped"));
+}
+
+/// Only the page file changes: both documents are in the project before and after.
+#[test]
+fn a_page_that_shows_another_document_of_the_project_is_changed() {
+    let Some(repo) = Repo::new("document") else { return };
+    let mut demo = demo_project();
+    for (page, bytes) in [(0, b"one"), (1, b"two"), (2, b"one")] {
+        demo.pages[page].kind = PageKind::Document;
+        *demo.pages[page].graphics_mut().document_mut() = Some(Document::new("datasheet.pdf", bytes));
+    }
+    let folder = ProjectFolder::create(&repo.folder(), &demo).unwrap();
+    repo.commit("first");
+    *demo.pages[2].graphics_mut().document_mut() = Some(Document::new("datasheet.pdf", b"two"));
+    folder.save(&demo).unwrap();
+    let status = repo.status();
+    assert!(!status.files.keys().any(|path| path.starts_with("documents/")), "{status:?}");
+    let entry = std::fs::read_dir(repo.folder()).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let States { before, after, .. } = states(&repo.folder(), entry.file_name().unwrap().to_str().unwrap(), &status).unwrap();
+    let found = changes(&before.unwrap(), &after);
+    assert_eq!(found.iter().map(|c| (c.kind, c.id, c.property.as_str())).collect::<Vec<_>>(), [(Kind::Changed, Some(demo.pages[2].id), "Document")], "{found:?}");
+}
+
+/// The manifest or the whole folder has another name than in the commit; a copy beside its original is a new project.
+#[test]
+fn a_renamed_project_is_compared_with_its_old_place() {
+    let Some(repo) = Repo::new("renamed") else { return };
+    let demo = demo_project();
+    ProjectFolder::create(&repo.folder(), &demo).unwrap();
+    let manifest = std::fs::read_dir(repo.folder()).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let old = format!("a plant/{}", manifest.file_name().unwrap().to_str().unwrap());
+    repo.commit("first");
+    let compare = |dir: &Path, entry: &str| states(dir, entry, &status(dir).unwrap()).unwrap();
+
+    std::fs::rename(&manifest, repo.folder().join("New.oecproj")).unwrap();
+    let found = compare(&repo.folder(), "New.oecproj");
+    assert_eq!((found.moved_from.as_ref(), changes(&found.before.unwrap(), &found.after)), (Some(&old), vec![]));
+
+    let moved = repo.0.join("moved");
+    std::fs::rename(repo.folder(), &moved).unwrap();
+    let found = compare(&moved, "New.oecproj");
+    assert_eq!((found.moved_from.as_ref(), changes(&found.before.unwrap(), &found.after)), (Some(&old), vec![]));
+
+    repo.git(&["checkout", "-q", "--", "."]);
+    let found = compare(&moved, "New.oecproj");
+    assert!(found.before.is_none() && found.moved_from.is_none());
 }
 
 #[test]

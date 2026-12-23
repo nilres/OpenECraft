@@ -311,6 +311,7 @@ The project has no title blocks, report schemes or plot frames of its own	Про
 The project is in no commit yet	Проєкту ще немає в жодному коміті
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
 The project server has no project {} for this user	На сервері проєктів немає проєкту {} для цього користувача
+The project was renamed or moved since the last commit, which has it as {}	Проєкт було перейменовано або переміщено після останнього коміту, там він записаний як {}
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторій неглибокий, тож надіслані об'єкти не розпізнати: спершу завантажте історію (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
 The table a pane of a plugin shows of the open project (the panes: plugins)	Таблиця, яку панель плагіна показує для відкритого проєкту (панелі: plugins)

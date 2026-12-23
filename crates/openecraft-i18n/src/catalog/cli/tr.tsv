@@ -311,6 +311,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projen
 The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project server has no project {} for this user	Proje sunucusunda bu kullanıcı için {} projesi yok
+The project was renamed or moved since the last commit, which has it as {}	Proje son commit'ten sonra yeniden adlandırıldı veya taşındı, orada {} olarak yer alıyor
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depo sığ olduğundan gönderilen nesneler ayırt edilemiyor: önce geçmişini getirin (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
 The table a pane of a plugin shows of the open project (the panes: plugins)	Bir eklenti panelinin açık projeden gösterdiği tablo (paneller: plugins)

@@ -5,11 +5,11 @@
 use crate::repo::{files_at, folder_files, git, git_path, git_status, in_work_tree, project_paths};
 use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::Project;
-use openecraft_core::storage::snapshots;
-use openecraft_core::store::{fold, journal_history, layout, split_stopped_save};
+use openecraft_core::storage::{snapshots, Files, EMBEDDED};
+use openecraft_core::store::{fold, is_split_index, journal_history, layout, split_stopped_save};
 use openecraft_i18n::tr;
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Status {
@@ -136,6 +136,13 @@ fn under_way(dir: &Path) -> Result<Option<UnderWay>, String> {
             return Ok(Some(what));
         }
     }
+    // Between two commits of a cherry-pick or revert of several only the list of those to do is left.
+    let to_do = std::fs::read_to_string(git_path(dir, "sequencer/todo")?).unwrap_or_default();
+    match to_do.split_whitespace().next() {
+        Some("pick" | "p") => return Ok(Some(UnderWay::CherryPick)),
+        Some("revert") => return Ok(Some(UnderWay::Revert)),
+        _ => {}
+    }
     Ok(git_path(dir, "SQUASH_MSG")?.exists().then_some(UnderWay::SquashMerge))
 }
 
@@ -145,22 +152,69 @@ pub fn of_project(entry: &str, path: &str) -> bool {
     path.eq_ignore_ascii_case(entry) || project_paths(entry).iter().any(|p| below(p)) || below(journal_history::DIR) || below(snapshots::DIR)
 }
 
-/// The project of the manifest or index `entry` in `dir` as HEAD has it, none when it is in no commit yet, and as its
-/// files are now: `openecraft_core::compare::changes` of the two names what is not committed. `status`: that of `dir`.
-pub fn states(dir: &Path, entry: &str, status: &Status) -> Result<(Option<Project>, Project), String> {
+/// The two projects whose difference (`openecraft_core::compare::changes`) names what is not committed.
+pub struct States {
+    /// The project as HEAD has it; none when it is in no commit yet.
+    pub before: Option<Project>,
+    /// The project as its files are now.
+    pub after: Project,
+    /// The manifest or index of `before` in the repository, where the project was renamed or moved since HEAD.
+    pub moved_from: Option<String>,
+}
+
+/// The [`States`] of the project of the manifest or index `entry` in `dir`. `status`: that of `dir`.
+pub fn states(dir: &Path, entry: &str, status: &Status) -> Result<States, String> {
     // Some files are of the state before that save, some of the one after it.
     if split_stopped_save(&dir.join(entry)).is_some() || fsys::Native.exists(&dir.join(fold::JOURNAL)) {
         return Err(tr("A save of the project was stopped: open the project once, which finishes it").into());
     }
     // The content of a document or model counts only where git found it changed.
     let changed = |path: &str| status.files.contains_key(path);
-    let before = match &status.commit {
-        Some(head) => files_at(dir, head, entry, &[], &changed)?.map(|files| layout::read_files(entry, &files)).transpose()?,
-        None => None,
-    };
+    let (mut before, mut moved_from) = (None, None);
+    if let Some(head) = &status.commit {
+        if let Some(files) = files_at(dir, head, entry, &[], &changed)? {
+            before = Some(read(entry, files)?);
+        } else if let Some((path, files)) = at_old_place(dir, head, entry, &changed)? {
+            before = Some(read(path.rsplit('/').next().unwrap_or(&path), files)?);
+            moved_from = Some(path);
+        }
+    }
     let mut files = folder_files(dir, entry, &changed)?;
     files.retain(|path, _| !path.starts_with(&format!("{}/", journal_history::DIR)));
-    Ok((before, layout::read_files(entry, &files)?))
+    Ok(States { before, after: read(entry, files)?, moved_from })
+}
+
+/// The project of `files`. An embedded file that was not read holds its path, which names its content: a page that
+/// shows another one of the project differs.
+fn read(entry: &str, mut files: Files) -> Result<Project, String> {
+    for (path, content) in &mut files {
+        if content.is_empty() && (path.starts_with("documents/") || path.starts_with(EMBEDDED)) {
+            *content = path.clone().into_bytes();
+        }
+    }
+    layout::read_files(entry, &files)
+}
+
+/// The project of `entry` in `dir` where the commit `head` has it under another name or in another folder: its
+/// manifest or index there, by its path in the repository, and its files. That file is gone from the work tree and
+/// has the same project ID; the index of a split project, which has none, is looked for in `dir` only.
+fn at_old_place(dir: &Path, head: &str, entry: &str, whole: &dyn Fn(&str) -> bool) -> Result<Option<(String, Files)>, String> {
+    let line = |what| git(dir, &["rev-parse", what], None).map(|out| String::from_utf8_lossy(&out).trim_end_matches(['\r', '\n']).to_string());
+    let (top, prefix) = (PathBuf::from(line("--show-toplevel")?), line("--show-prefix")?);
+    let manifest = layout::is_manifest(Path::new(entry));
+    let id = fsys::Native.read(&dir.join(entry)).ok().and_then(|content| layout::id_in(&content));
+    let listing = git(&top, &["ls-tree", "-r", "-z", "--name-only", head], None)?;
+    for path in String::from_utf8_lossy(&listing).split('\0') {
+        let (folder, name) = path.rsplit_once('/').unwrap_or(("", path));
+        let candidate = if manifest { id.is_some() && layout::is_manifest(Path::new(name)) } else { folder == prefix.trim_end_matches('/') && is_split_index(Path::new(name)) };
+        if !candidate || top.join(path).exists() || manifest && layout::id_in(&git(&top, &["cat-file", "blob", &format!("{head}:{path}")], None)?) != id {
+            continue;
+        }
+        if let Some(files) = files_at(&top, &format!("{head}:{folder}"), name, &[], whole)? {
+            return Ok(Some((path.to_string(), files)));
+        }
+    }
+    Ok(None)
 }
 
 #[cfg(test)]

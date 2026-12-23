@@ -5,8 +5,11 @@ use super::files::OnDisk;
 use super::{optional, Args, Kind, Tool};
 use crate::session::{same_file, Session};
 use openecraft_api::output::{changes_json, PREVIEW_LIMIT};
+use openecraft_core::compare::changes::unlisted;
+use openecraft_core::fsys;
 use openecraft_core::model::Project;
-use openecraft_git::status::{of_project, states, status, FileChange};
+use openecraft_core::store::replay;
+use openecraft_git::status::{of_project, states, status, FileChange, States};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -27,35 +30,48 @@ fn git_status(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let entry = on.opener.file_name().unwrap_or_default().to_string_lossy();
     let found = status(&on.dir)?;
+    let of_project = |path: &str| of_project(&entry, path);
     // Without a changed file of the project there is nothing to read.
-    let compared = if found.files.keys().any(|path| of_project(&entry, path)) { states(&on.dir, &entry, &found) } else { Ok((Some(Project::default()), Project::default())) };
+    let compared = if found.files.keys().any(|path| of_project(path)) { states(&on.dir, &entry, &found) } else { Ok(States { before: Some(Project::default()), after: Project::default(), moved_from: None }) };
     let (ahead, behind) = found.ahead_behind.unzip();
     let mut out = json!({ "branch": found.branch, "commit": found.commit, "upstream": found.upstream, "ahead": ahead, "behind": behind, "under_way": found.under_way.map(|u| u.key()), "changed_files": found.files.len() });
-    let mut note = None;
+    let mut notes = Vec::new();
+    match replay::pending(&fsys::Native, &on.dir) {
+        Ok(pending) => notes.extend(pending.waiting().map(str::to_string)),
+        Err(e) => notes.push(tr_fmt!("The operation journal cannot be read: {}", openecraft_i18n::io_error(&e))),
+    }
+    // Whether the changes name what the files of the project hold.
+    let mut named = false;
     match &compared {
-        Ok((before, after)) => {
+        Ok(States { before, after, moved_from }) => {
             if before.is_none() {
-                note = Some(tr("The project is in no commit yet").to_string());
+                notes.push(tr("The project is in no commit yet").to_string());
             }
-            let mut changes = changes_json(before.as_ref().unwrap_or(&Project::default()), after);
-            let limited = changes["changes"].as_array().is_some_and(|l| l.len() > PREVIEW_LIMIT);
-            if limited {
+            if let Some(path) = moved_from {
+                notes.push(tr_fmt!("The project was renamed or moved since the last commit, which has it as {}", path));
+            }
+            let blank = Project::default();
+            let before = before.as_ref().unwrap_or(&blank);
+            let mut changes = changes_json(before, after);
+            let count = changes["changes"].as_array().map_or(0, Vec::len);
+            let other = unlisted(before, after);
+            named = count > 0 || !other.is_empty();
+            if count > PREVIEW_LIMIT {
                 changes["changes"] = json!([]);
             }
             out["changes"] = changes;
-            out["changes_limited"] = limited.into();
+            out["changes_limited"] = (count > PREVIEW_LIMIT).into();
+            out["other_data"] = json!(other);
         }
         Err(e) => {
-            note = Some(tr_fmt!("The changes are listed as files only: {}", e));
+            notes.push(tr_fmt!("The changes are listed as files only: {}", e));
             out["changes"] = Value::Null;
         }
     }
-    // What the changes of the project do not show: other files, those git left unmerged and, unread, all of them.
-    let files = found.files.iter().filter(|(path, change)| compared.is_err() || **change == FileChange::Conflict || !of_project(&entry, path));
+    // What nothing above names: other files, those git left unmerged and, where no change is named, all of them.
+    let files = found.files.iter().filter(|(path, change)| !named || **change == FileChange::Conflict || !of_project(path));
     out["files"] = files.take(PREVIEW_LIMIT).map(|(path, change)| json!({ "file": path, "change": change.key() })).collect();
-    if let Some(note) = note {
-        out["note"] = note.into();
-    }
+    out["notes"] = json!(notes);
     Ok(out)
 }
 

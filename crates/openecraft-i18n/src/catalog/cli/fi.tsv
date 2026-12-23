@@ -394,6 +394,7 @@ The project is not a project folder or split project	Projekti ei ole projektikan
 The project is not in a project folder and has no library files.	Projekti ei sijaitse projektikansiossa eikä sillä ole kirjastotiedostoja.
 The project is not in a project folder and keeps no history of its operations.	Projekti ei sijaitse projektikansiossa eikä se pidä historiaa toiminnoistaan.
 The project server has no project {} for this user	Projektipalvelimella ei ole projektia {} tälle käyttäjälle
+The project was renamed or moved since the last commit, which has it as {}	Projekti on nimetty uudelleen tai siirretty edellisen commitin jälkeen, jossa se on nimellä {}
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Tietovarasto on matala, joten lähetettyjä objekteja ei voi tunnistaa: hae ensin sen historia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Käynnissä olevan simulaation tila: laitteet jännitteineen, virtoineen ja tehoineen, potentiaalit ja tähänastiset tilanmuutokset
 The steps are a list: [{\"command\": …, \"args\": {…}}, …]	Vaiheet ovat luettelo: [{\"command\": …, \"args\": {…}}, …]

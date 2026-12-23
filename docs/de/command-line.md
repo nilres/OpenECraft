@@ -489,9 +489,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   er vor (`ahead`) und hinter (`behind`) seinem Upstream-Branch liegt (Stand des letzten `git fetch`), was im Gange ist
   (`under_way`: `merge`, `squash_merge`, `rebase`, `cherry_pick` oder `revert`), und die nicht committeten Änderungen
   (`changes`): Seiten, Betriebsmittel und andere Objekte mit Namen und ihren geänderten Eigenschaften, wie
-  `compare_projects` sie auflistet. Über 1.000 Änderungen werden nur gezählt (`changes_limited`). `files` listet, wofür
-  kein Objekt steht: andere Dateien im Ordner, Dateien, die git nicht zusammengeführt hat, und jede geänderte Datei, wenn
-  das Projekt nicht gelesen werden kann. Der Befehl liest nur.
+  `compare_projects` sie auflistet. Über 1.000 Änderungen werden nur gezählt (`changes_limited`). `other_data`
+  nennt die abweichenden Daten des Projekts ohne eine solche Liste mit ihren Namen in den Dateien (`review`, `revisions`,
+  `clients`, `check_settings`, ...). `files` listet, was sonst nirgends genannt ist: andere Dateien im Ordner, Dateien,
+  die git nicht zusammengeführt hat, und jede geänderte Datei, wenn das Projekt nicht gelesen werden kann oder sich nur
+  in der Form seiner Dateien unterscheidet. `notes` sagt, wenn dem Vergleich etwas fehlt: Änderungen, die im
+  Operationsjournal warten, ein Projekt, das noch in keinem Commit ist, oder eines, das seit dem letzten Commit
+  umbenannt oder verschoben wurde. Der Befehl liest nur.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

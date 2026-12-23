@@ -95,6 +95,15 @@ impl Pending {
         self.live.is_some()
     }
 
+    /// Why the files do not hold the whole project; none when nothing waits for a fold.
+    pub fn waiting(&self) -> Option<&'static str> {
+        if self.has_live() {
+            Some(tr("Another program that has the project open has changes that are not in the files yet"))
+        } else {
+            (!self.is_empty()).then(|| tr("The operation journal holds changes of a program that ended before they reached the files"))
+        }
+    }
+
     /// The highest number of the lines to replay; 0 without one.
     pub fn max_seq(&self) -> u64 {
         self.lines.iter().map(|l| l.seq).max().unwrap_or(0)

@@ -37,8 +37,13 @@ property and sent as a pull request from the editor against a test repository, i
 - **Changes are the difference of two projects.** The project at HEAD and the one in the folder are read and compared
   with `compare::changes`, as the Compare pane does. A list made from the files alone would have to know the layout of
   each file, and would show a change of form as a change of the project.
-- **Files are shown only where no object can stand for them:** files that are not of the project, files git left
-  unmerged, and all of them when the project cannot be read.
+- **No change goes unnamed.** `compare::changes` has no record for some data (the review, revisions, client numbers,
+  check settings and more). `compare::changes::unlisted` names these by their field, and a new field of the project does
+  not compile until it is in that list or left out of it on purpose.
+- **Files are shown only where nothing else names them:** files that are not of the project, files git left unmerged,
+  and all of them when the project cannot be read or no change of it is named.
+- **A renamed project is found by its project ID**, so a new name of the manifest or the folder is no new project. The
+  original must be gone from the work tree: a copy beside it is a project in no commit yet.
 - **Reading never writes.** `git_status` takes no lock and leaves the index alone. It never fetches, so ahead and behind
   are as of the last fetch.
 - **Steps that write or send are the user's.** Commit, pull, push, switch and pull request are commands of the editor.
@@ -46,8 +51,9 @@ property and sent as a pull request from the editor against a test repository, i
   ours that changes the history or sends work away.
 - **Pull merges, never rebases.** A rebase replays commits from before a client number was given again, so a clash of
   numbers comes back (`resolve_client_clash`).
-- **The journal is folded before git reads or changes the folder**, and the editor writes no file while a git command
-  that changes the folder runs. What git changed is then read as a change from outside, which is no undo step: the way
+- **The journal is folded before git reads or changes the folder** in the editor. `git_status` of another program folds
+  nothing, and says so when changes wait in the journal. The editor writes no file while a git command that
+  changes the folder runs. What git changed is then read as a change from outside, which is no undo step: the way
   back is git's.
 - **Long commands are jobs** (`openecraft-jobs`) beside the window, with a cancel that ends the git process.
 - **Pull requests go through GitHub's own command line program `gh`** when it is installed and signed in. Without it the
@@ -81,7 +87,7 @@ property and sent as a pull request from the editor against a test repository, i
 were, and `status`: the branch, the upstream branch, ahead and behind, a merge, squash merge, rebase, cherry-pick or
 revert under way, the changed files and the two projects to compare. The tool `git_status` (command line and MCP). Tests on
 real repositories: a branch without a commit, a detached HEAD, a lost upstream branch, each operation under way, a file
-taken out of the index, a changed document, a stopped save, a repository whose settings name programs.
+taken out of the index, a changed document, a renamed project, changes waiting in the journal, a stopped save, a repository whose settings name programs.
 
 **PR 2 (M). The Git pane, reading only.** A command and a pane with the state, the changes by page and object, a click
 that goes to the object, and the changes of a property in the Compare pane. The state is read in a job after a fold and
@@ -125,7 +131,10 @@ that brought them. Last, the test of the done-when: the whole way against a repo
   changed file, also for `git_status`. They cannot be switched off without wrong results; PR 3 asks about foreign ones.
 - In a partial clone git fetches a missing object when it is read, so `git_status` can use the network there.
 - A change of the settings is named by its section, not by its property, as in the Compare pane.
-- Files of the history and of the snapshots of revisions are counted and not named: they follow from the other changes.
+- Files of the history and of the snapshots of revisions are counted and not named beside other changes: they follow from
+  them. The same holds for a new order of the parts or cables, and for a mere change of form.
+- A project renamed since HEAD is compared with its old place when its manifest has a project ID; a split project has
+  none and is found in its own folder only.
 - `git am` under way is named as a rebase: git keeps both in one folder.
 - Other hosts than GitHub get everything but the pull request.
 - The browser, phones and tablets start no programs: there a git project is worked on through the project server.
