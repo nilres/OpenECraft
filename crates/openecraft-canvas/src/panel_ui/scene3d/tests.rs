@@ -158,14 +158,22 @@ fn ways_to_the_door_turn_with_it_and_bend_over_the_hinge() {
     let door: Vec<DoorPoint> = at.iter().zip([1.0, 1.0, 0.0, 0.0]).map(|(&at, share)| DoorPoint { at, share, hinge: [0.0; 3], axis: [0.0, -1.0, 0.0] }).collect();
     // Closed: the part on the door where the closed door has it, the part inside stays.
     let closed = with_door(&at, &door, -DOOR_OPEN_ANGLE);
-    for (q, want) in closed.iter().zip([[300.0, 500.0, -15.0], [20.0, 500.0, -15.0], at[2], at[3]]) {
+    let n = closed.len();
+    for (q, want) in [closed[0], closed[1], closed[n - 2], closed[n - 1]].iter().zip([[300.0, 500.0, -15.0], [20.0, 500.0, -15.0], at[2], at[3]]) {
         assert!(vec3::dist(*q, want) < 1e-3, "{q:?} {want:?}");
+    }
+    // Round the hinge between them, however far the door is open: not much nearer to its axis
+    // than its ends are, and in front of the cabinet, not through its side.
+    for open in [0.0, DOOR_OPEN_ANGLE, std::f32::consts::PI] {
+        let round = with_door(&at, &door, open - DOOR_OPEN_ANGLE);
+        let round = &round[1..round.len() - 1];
+        assert!(round.iter().all(|q| q[0].hypot(q[2]) > 20.0 && q[0].hypot(q[2]) < 49.3), "{round:?}");
+        assert!(round.iter().all(|q| q[0] > 0.0 || q[2] > 0.0), "{round:?}");
     }
     // Over the hinge loop it turns part of the way.
     let mid = vec3::scale(vec3::add(at[1], at[2]), 0.5);
     let bent = with_door(&[mid], &door, -DOOR_OPEN_ANGLE)[0];
-    let half = door_swing_dir(&left, -DOOR_OPEN_ANGLE / 2.0, mid);
-    assert!(vec3::dist(bent, half) < 1e-3, "{bent:?} {half:?}");
+    assert!((bent[0].hypot(bent[2]) - (25.0 + 2425.0_f32.sqrt()) / 2.0).abs() < 1e-2 && (bent[1] - 450.0).abs() < 1e-3, "{bent:?}");
     // Right hinge: mirrored.
     let q = door_swing_dir(&right, 0.5, [-100.0, 0.0, -10.0]);
     let m = door_swing_dir(&left, 0.5, [100.0, 0.0, -10.0]);

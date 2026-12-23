@@ -2223,19 +2223,18 @@ pub fn door_jumper_path(e: &Enclosure, a: V3, b: V3, axes: (Option<V3>, Option<V
 
 /// The wires of a door cross over to the cabinet in a loop round its hinge: from `from` on
 /// the door (enclosure coordinates, door closed) as far from the axis of the hinge to as
-/// near to the side wall as they are to the door. Each point with how far it turns with
-/// the door: 1 on the door, 0 in the cabinet.
-pub fn hinge_loop(e: &Enclosure, leaf: &DoorLeaf, from: V3) -> Vec<(V3, f32)> {
-    const STEPS: usize = 8;
-    let (turn, r) = hinge_turn(e, leaf, from);
+/// near to the side wall as they are to the door. Where it ends there.
+pub fn hinge_loop(e: &Enclosure, leaf: &DoorLeaf, from: V3) -> V3 {
+    let ((_, angle), (_, r)) = hinge_turn(e, leaf, from);
     let inward = if leaf.hinge == DoorHinge::Right { -1.0 } else { 1.0 };
-    (0..=STEPS)
-        .map(|k| {
-            let s = k as f32 / STEPS as f32;
-            let (angle, r) = (turn.0 + (turn.1 - turn.0) * s, r.0 + (r.1 - r.0) * s);
-            ([leaf.hinge_x() + inward * r * angle.cos(), from[1], e.depth - r * angle.sin()], 1.0 - s)
-        })
-        .collect()
+    [leaf.hinge_x() + inward * r * angle.cos(), from[1], e.depth - r * angle.sin()]
+}
+
+/// Where the loop of a wire from the connection point `at` on the door, along the door on
+/// `route`, ends in the cabinet.
+pub fn loop_end(e: &Enclosure, at: V3, route: &Route) -> Option<V3> {
+    let hinge = route.points.last()?;
+    Some(hinge_loop(e, &doors::leaf_at(e, at[0]), [hinge.x, hinge.y, door_bundle(e, route.via_ducts)]))
 }
 
 /// Where the loop of [`hinge_loop`] starts and ends, seen along the axis of the hinge:
@@ -2266,11 +2265,10 @@ pub fn door_path(e: &Enclosure, at: V3, axis: Option<V3>, route: &Route, plate: 
     pts.extend(route.points.iter().map(|q| [q.x, q.y, bundle]));
     let hinge = pts.last().copied().unwrap_or(at);
     let mut out: Vec<(V3, f32)> = pts.into_iter().map(|q| (q, 1.0)).collect();
-    out.extend(hinge_loop(e, &doors::leaf_at(e, at[0]), hinge).into_iter().skip(1));
+    let side = hinge_loop(e, &doors::leaf_at(e, at[0]), hinge);
     // Down beside the hinge, clear of the cable duct along the plate's edge, then
     // straight into the duct through its wall.
-    let side = out[out.len() - 1].0;
-    out.extend([[side[0], plate[1], side[2]], [side[0], plate[1], plate[2]], plate].map(|q| (q, 0.0)));
+    out.extend([side, [side[0], plate[1], side[2]], [side[0], plate[1], plate[2]], plate].map(|q| (q, 0.0)));
     out
 }
 
@@ -2313,8 +2311,7 @@ fn wiring_end_through(e: &Enclosure, it: &PanelItem, point: Option<&PlacedPoint>
             };
             let hinge = r.points.last().copied().unwrap_or(from);
             let over = [hinge.x, hinge.y, door_bundle(e, r.via_ducts)];
-            let round = hinge_loop(e, &leaf, over);
-            let down = round.last().map_or(0.0, |q| q.0[2] - e.mounting_z());
+            let down = hinge_loop(e, &leaf, over)[2] - e.mounting_z();
             let length = r.plate_length + out.map_or(0.0, |_| DOOR_OUT) + height + hinge_loop_length(e, &leaf, over) + down;
             let plate_x = if leaf.hinge_x() > e.width / 2.0 { pw } else { 0.0 };
             (WireEnd::at(p(plate_x, (hinge.y - e.face_offset(Face::Plate).y).clamp(0.0, ph))), length, Some(r))

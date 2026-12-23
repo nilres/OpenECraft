@@ -122,12 +122,12 @@ fn turn_about(q: V3, at: V3, axis: V3, angle: f32) -> V3 {
 /// The way `points` of a wire to a door, laid out with the door open, with the door
 /// turned by `delta` from there: each point turns as far as the nearest stretch of the
 /// way as routed (`door`), so that the part on the door turns with it, the part inside
-/// stays and the short piece over the hinge loop bends between them.
+/// stays and the piece between them runs in a loop round the hinge ([`round_hinge`]).
 fn with_door(points: &[V3], door: &[DoorPoint], delta: f32) -> Vec<V3> {
-    if door.is_empty() || delta == 0.0 {
+    if door.is_empty() {
         return points.to_vec();
     }
-    points
+    let turns: Vec<(V3, f32, DoorPoint)> = points
         .iter()
         .map(|&q| {
             let mut best = (f32::INFINITY, door[0].share, door[0]);
@@ -140,10 +140,61 @@ fn with_door(points: &[V3], door: &[DoorPoint], delta: f32) -> Vec<V3> {
                     best = (d, a.share + (b.share - a.share) * t, if b.share > a.share { *b } else { *a });
                 }
             }
-            let (_, share, at) = best;
-            if share > 0.0 { turn_about(q, at.hinge, at.axis, share * delta) } else { q }
+            (q, best.1, best.2)
         })
-        .collect()
+        .collect();
+    let over = door.windows(2).find(|w| (w[0].share - w[1].share).abs() > 0.5).map(|w| if w[0].share > w[1].share { (w[0], w[1]) } else { (w[1], w[0]) });
+    let place = |q: V3, share: f32, at: &DoorPoint| {
+        let q = if share > 0.0 { turn_about(q, at.hinge, at.axis, share * delta) } else { q };
+        match &over {
+            Some((a, b)) if share > 0.0 && share < 1.0 => add(q, round_hinge(a, b, share, delta)),
+            _ => q,
+        }
+    };
+    let mut out = Vec::with_capacity(points.len());
+    for (i, &(q, share, at)) in turns.iter().enumerate() {
+        out.push(place(q, share, &at));
+        if let Some(&(next, to, _)) = turns.get(i + 1) {
+            let steps = ((to - share).abs() * 16.0).ceil() as usize;
+            out.extend((1..steps).map(|k| {
+                let s = k as f32 / steps as f32;
+                place(add(q, vec3::scale(sub(next, q), s)), share + (to - share) * s, &at)
+            }));
+        }
+    }
+    out
+}
+
+/// How far the loop round the hinge from `a` on the door to `b` in the cabinet lies beside
+/// the straight way between them that the wires are laid out along, where it turns with the
+/// door as far as `share`, with the door turned by `delta` from there: the loop is as far
+/// from the axis of the hinge as the two are. All wires of a loop are moved alike and stay
+/// beside each other; it leaves both ends the way it was laid out.
+fn round_hinge(a: &DoorPoint, b: &DoorPoint, share: f32, delta: f32) -> V3 {
+    // The part of the loop at each end over which it goes over from the straight way: at its
+    // ends the wires lie closest to others that are not moved.
+    const EASE: f32 = 0.35;
+    let split = |q: V3| {
+        let v = sub(q, a.hinge);
+        let up = dot(v, a.axis);
+        (sub(v, vec3::scale(a.axis, up)), up)
+    };
+    // With the door closed the two lie a part of a turn apart.
+    let ((from, up), (to, up_to)) = (split(turn_about(a.at, a.hinge, a.axis, -DOOR_OPEN_ANGLE)), split(b.at));
+    let (r, r_to) = (vec3::length(from), vec3::length(to));
+    if r < 1e-3 || r_to < 1e-3 {
+        return [0.0; 3];
+    }
+    let x = norm(from);
+    let y = cross(a.axis, x);
+    let turn = dot(to, y).atan2(dot(to, x));
+    let mix = |a: f32, b: f32| a * share + b * (1.0 - share);
+    let ((sin, cos), r) = (mix(0.0, turn).sin_cos(), mix(r, r_to));
+    let v = add(add(vec3::scale(x, r * cos), vec3::scale(y, r * sin)), vec3::scale(a.axis, mix(up, up_to)));
+    let round = turn_about(add(a.hinge, v), a.hinge, a.axis, share * (DOOR_OPEN_ANGLE + delta));
+    let straight = turn_about(add(b.at, vec3::scale(sub(a.at, b.at), share)), a.hinge, a.axis, share * delta);
+    let t = (share.min(1.0 - share) / EASE).min(1.0);
+    vec3::scale(sub(round, straight), t * t * (3.0 - 2.0 * t))
 }
 
 /// How the end of a wire or core at its connection point looks: the pieces of the
@@ -2324,15 +2375,26 @@ impl PanelUi {
                             // Along the door and over its hinge to the mounting plate, then
                             // as routed to the plane (or the other way round).
                             if let Some(space) = &in_space {
+                                // Led by hand it starts where its loop round the hinge ends,
+                                // not on the plate (the last three points of its way there).
+                                let from_loop = openecraft_core::routing3d::loop_end(&prj.layout, wire).is_some();
+                                let door_end = |at, axis, look: &EndLook, route: &Option<panel::Route>, plate| {
+                                    let (mut path, mut shares) = door_end(at, axis, look, route, plate, 5.0);
+                                    if from_loop {
+                                        path.truncate(path.len().saturating_sub(3));
+                                        shares.truncate(path.len());
+                                    }
+                                    (path, shares)
+                                };
                                 let (mut v, mut shares) = match a {
-                                    Some(a) => door_end(a, wire.axes.0, &end[0], &wire.door_routes.0, route.points.first(), 5.0),
+                                    Some(a) => door_end(a, wire.axes.0, &end[0], &wire.door_routes.0, route.points.first()),
                                     None => (Vec::new(), Vec::new()),
                                 };
                                 match (a, b) {
                                     (Some(_), _) => v.extend(space.iter().skip(1).copied()),
                                     (None, Some(b)) => {
                                         v.extend(space.iter().take(space.len() - 1).copied());
-                                        let (end, end_shares) = door_end(b, wire.axes.1, &end[1], &wire.door_routes.1, route.points.last(), 5.0);
+                                        let (end, end_shares) = door_end(b, wire.axes.1, &end[1], &wire.door_routes.1, route.points.last());
                                         shares.resize(v.len(), (0.0, 0));
                                         v.extend(end.into_iter().rev());
                                         shares.extend(end_shares.into_iter().rev());

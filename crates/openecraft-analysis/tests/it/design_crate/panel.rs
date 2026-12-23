@@ -584,12 +584,11 @@ fn door_wires_run_over_the_hinge() {
     assert_eq!((path[0].0, path.last().unwrap().0, on_door), (at, plate, route.points.len() + 1));
     let duct_z = e.depth - 15.0;
     assert!(path[1..on_door].iter().all(|(q, _)| (q[2] - duct_z).abs() < 0.01), "{path:?}");
-    // Round the hinge as far from its axis all the way, turning less and less with the door.
-    let round = hinge_loop(e, &leaf, path[on_door - 1].0);
+    // Round the hinge to as far from its axis in the cabinet.
+    let (from, to) = (path[on_door - 1].0, hinge_loop(e, &leaf, path[on_door - 1].0));
     let r = |q: [f32; 3]| (q[0] - leaf.hinge_x()).hypot(e.depth - q[2]);
-    assert!(round.iter().all(|(q, _)| (r(*q) - r(round[0].0)).abs() < 0.01), "{round:?}");
-    assert!(round.windows(2).all(|s| s[1].1 < s[0].1 && s[1].0[2] < s[0].0[2]));
-    assert!((round[0].1, round.last().unwrap().1) == (1.0, 0.0));
+    assert!((r(from) - r(to)).abs() < 0.01 && to[2] < from[2] && to[1] == from[1], "{from:?} {to:?}");
+    assert_eq!(path[on_door], (to, 0.0));
     // The door ducts get fill levels; the 2D door view finds the wire on the door.
     assert!(an.duct_fill.iter().any(|f| door_ducts.contains(&f.duct) && f.total_wires > 0));
     let mid = route.points[route.points.len() / 2];

@@ -346,10 +346,20 @@ pub fn between_points(layout: &Layout, w: &RoutedWire) -> bool {
 /// A wire from a device on the door to one on a mounting plane of the same cabinet: it
 /// runs along the door and over its hinge like every wire of the door, and from where
 /// it comes onto the mounting plate through the space to the plane, like the other
-/// wires of the plane ([`on_plane`]); one with control points in the cabinet likewise
-/// through them. Its route in the routing is that second part.
+/// wires of the plane ([`on_plane`]); one with control points in the cabinet through them
+/// from where its loop round the hinge ends ([`loop_end`]). Its route in the routing is that second part.
 pub fn door_to_plane(layout: &Layout, w: &RoutedWire) -> bool {
     w.legs.is_empty() && (w.door.0.is_some() != w.door.1.is_some()) && (on_plane(layout, w) || has_controls(layout, w))
+}
+
+/// Where the loop round the hinge of a wire from the door ends that is led through control
+/// points in the cabinet (enclosure coordinates): there its route in the cabinet starts.
+pub fn loop_end(layout: &Layout, w: &RoutedWire) -> Option<V3> {
+    if !door_to_plane(layout, w) || !has_controls(layout, w) {
+        return None;
+    }
+    let (at, route) = if w.door.0.is_some() { (w.door.0, &w.door_routes.0) } else { (w.door.1, &w.door_routes.1) };
+    panel::loop_end(layout.enclosures.get(w.enclosure)?, at?, route.as_ref()?)
 }
 
 /// What a wire from the door to a mounting plane ([`door_to_plane`]) is longer than its
@@ -1132,10 +1142,13 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         let device = |p: &PinRef| device_end(prj, &pos, &prj.pages[p.page].symbols[p.sym].tag, std::slice::from_ref(p));
         let mut ends = match (from_door, direct, conn) {
             (Some(c), ..) => {
-                let (door, on_plate) = match w.door.0 {
+                let (door, mut on_plate) = match w.door.0 {
                     Some(_) => (w.items.0, end(&w.from, w.enclosure, w.items.0, w.route.points.first())),
                     None => (w.items.1, end(&w.to, w.last_enclosure(), w.items.1, last.points.last())),
                 };
+                if let Some(q) = loop_end(&prj.layout, w) {
+                    on_plate.point = Some(add(q, pos[w.enclosure]));
+                }
                 let [a, b] = [c.a, c.b].map(|p| device(&p));
                 let inside = if a.item == Some(door) { b } else { a };
                 if w.door.0.is_some() { [on_plate, inside] } else { [inside, on_plate] }
@@ -1143,7 +1156,9 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             (None, true, Some(c)) => [c.a, c.b].map(|p| device(&p)),
             _ => [end(&w.from, w.enclosure, w.items.0, w.route.points.first()), end(&w.to, w.last_enclosure(), w.items.1, last.points.last())],
         };
-        let door_side = from_door.map(|_| door_side(prj, w));
+        // The way from its loop to the plate is part of the route that is laid.
+        let down = loop_end(&prj.layout, w).map_or(0.0, |q| q[2] - prj.layout.enclosures[w.enclosure].mounting_z());
+        let door_side = from_door.map(|_| door_side(prj, w) - down);
         let fixed = (!free).then(|| wire_points(&prj.layout, &pos, w));
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);

@@ -105,7 +105,8 @@ fn a_wire_to_the_door_is_led_through_points_on_the_door_and_in_the_cabinet() {
     assert!(it.points.windows(2).any(|s| grid::dist_to_segment(at, s[0], s[1]) < it.bend_radius), "{at:?} {:?}", it.points);
     let hinge_end = if from_door { it.points[0] } else { *it.points.last().unwrap() };
     let pos = openecraft_core::panel::positions(&prj.layout)[ei];
-    assert!((hinge_end[1] - pos[1] - door[1].at[1]).abs() < 1.0, "{hinge_end:?}");
+    let end = openecraft_core::routing3d::loop_end(&prj.layout, &w).unwrap();
+    assert!((end[1] - door[1].at[1]).abs() < 0.1 && dist(hinge_end, [end[0] + pos[0], end[1] + pos[1], end[2] + pos[2]]) < 0.1, "{hinge_end:?} {end:?}");
     // A point on the door is none for a wire that stays in the cabinet.
     let (inside, _) = duct_wire(&an);
     manual::lay(&mut prj, &an.routing, &inside, vec![door[0]], false).unwrap();
