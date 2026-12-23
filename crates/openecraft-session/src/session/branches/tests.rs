@@ -259,7 +259,7 @@ fn undecided_conflicts_of_the_journal_wait_with_the_project_a_branch_left() {
 
 #[test]
 fn a_value_of_the_journal_taken_is_not_undone_or_redone_on_a_branch() {
-    let mut s = folder_with_conflicts("undo");
+    let mut s = folder_with_conflicts("undo-taken");
     let files = s.prj.pages[0].name.clone();
     s.create_branch("b").unwrap();
     s.take_replayed(&[0]).unwrap();
