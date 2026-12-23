@@ -56,7 +56,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 138: `open_shared_project` asks the project server for a project and the rights on it (roadmap 4.11).
     // 139: `setup_git` writes the git settings of a project folder's repository (roadmap 3.12).
     // 140: `repair_project` repairs the files of a project folder from its backup on disk (roadmap 3.17).
-    assert!(all().count() <= 140, "the project commands are plugin commands: {}", all().count());
+    // 141: `changed_pages` reads another state of a project folder from git (roadmap 3.17).
+    assert!(all().count() <= 141, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
