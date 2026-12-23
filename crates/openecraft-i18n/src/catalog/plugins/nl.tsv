@@ -308,6 +308,7 @@ Device tag, e.g. -K1; missing structure identifiers come from the page or a stru
 Device tag: the accessories that can still be added to its parts	Apparaataanduiding: het toebehoren dat nog aan zijn artikelen kan worden toegevoegd
 Device tags (text)	Apparaataanduidingen (tekst)
 Device tags of the members in slot order, separated by commas or blanks	Apparaataanduidingen van de leden in plaatsvolgorde, gescheiden door komma's of spaties
+Device {} already exists; with merge, {} joins it	Apparaat {} bestaat al; met merge wordt {} ermee samengevoegd
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparaten met artikelen die uitlopen of niet meer leverbaar zijn, en hun omzetting naar de opvolgers
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparaten, draden, potentialen, kabels, klemmenstroken, PLC, kast, fluïdtechniek, elektrische berekeningen, structuur en vertalingen
 Diameter in mm	Diameter in mm
@@ -561,6 +562,7 @@ Item numbers	Itemnummers
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Element {} staat in de kastopbouw: wijzig het met set_panel_item of place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Geselecteerd getekende elementen, die centre_view toont (in de editor: standaard de selectie)
 Its name	Zijn naam
+Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Samenvoegen met het apparaat van de nieuwe codering als dat bestaat: functies, artikelen en gegevens gaan daarheen (standaard uit)
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
@@ -1750,6 +1752,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is a built-in title block; give the title block a new name	{} is een ingebouwd titelblok; geef het titelblok een nieuwe naam
 {} is a room already	{} is al een ruimte
 {} is a room: use mount_on_wall	{} is een ruimte: gebruik mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} is al geplaatst in behuizing {}: wijzig de positie met set_panel_item
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
 {} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project
