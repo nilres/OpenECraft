@@ -663,7 +663,8 @@ session sets it for a folder on a file system of its own (`Session::replace_in` 
 `keep_shown_drawings`), and `Session::drawings_wanted` makes the editor draw again after a frame that asked (main
 window and the panes of other projects). The canvas drew through `graphics_ready` already (PR 7) except `render`,
 which loaded with `graphics()`: `render::Opts::drawing_ready` (set by the canvas only) draws the drawing, the
-reference drawings and a document page's document only once ready; SVG, PDF, print and page pictures still load.
+reference drawings and a document page's document only once ready, for the clouds of the revision marks too; SVG, PDF,
+print and page pictures still load, and so does the page of a revision whose deleted items are drawn.
 The spatial index of the hover hit and the snap (`spatial::PageIndex::of_page_with`, the editor's `page_index`)
 indexes the drawn items of what `graphics_ready` gives, so a pointer over the page loads nothing either
 (`editor::tests::the_hover_of_a_page_whose_drawing_loads_loads_nothing`).

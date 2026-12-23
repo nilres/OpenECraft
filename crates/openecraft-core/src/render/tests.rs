@@ -2707,6 +2707,32 @@ fn a_drawing_drawn_when_ready_waits_for_no_load() {
     assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 2);
 }
 
+/// The clouds of a revision style draw the sheet once more to find the changed items: in a frame
+/// that does not load the drawing either.
+#[test]
+fn the_revision_clouds_of_a_page_whose_drawing_loads_load_nothing() {
+    use crate::model::revision_style::{Change, RevisionStyle};
+    use std::sync::atomic::Ordering;
+    let mut prj = crate::sample::demo_project();
+    crate::revision::create(&mut prj, "A", "2026-10-20", "NS", "first release", false);
+    prj.pages[1].symbols[0].function_text = "changed".into();
+    let was = prj.clone();
+    let mut style = RevisionStyle::builtin();
+    style.name = "Clouds".into();
+    style.rules.get_mut(&Change::Changed).unwrap().mark.cloud = Some(true);
+    prj.revision_marking.styles.push(style);
+    prj.sync_library_ids(&was);
+    let id = prj.library_id("revision_style", "Clouds");
+    prj.choose_revision_style(&id).unwrap();
+    let an = Analysis::build(&prj);
+    let source = std::sync::Arc::new(Deferred::default());
+    prj.pages[1].put_on_disk(source.clone(), "h".into(), crate::model::page_graphics::Summary::default());
+    draw_page(&mut Rec::default(), &prj, &an.index, &an, 1, &Opts { drawing_ready: true, ..Default::default() });
+    assert_eq!(source.loads.load(Ordering::SeqCst), 0, "the frame loads nothing");
+    draw_page(&mut Rec::default(), &prj, &an.index, &an, 1, &Opts::default());
+    assert!(source.loads.load(Ordering::SeqCst) >= 2, "an export reads it for the page and for the clouds");
+}
+
 /// The lengths of the strokes a recorder took as polylines.
 fn stroke_lengths(draw: &Rec) -> Vec<f32> {
     draw.polys.iter().map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>()).collect()
