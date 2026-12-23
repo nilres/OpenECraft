@@ -478,7 +478,7 @@ pub fn used_entries(dict: &Dictionary, lines: &BTreeSet<String>) -> BTreeSet<Str
 
 /// Removes dictionary entries the project no longer uses. Returns how many.
 pub fn remove_unused(prj: &mut Project) -> usize {
-    let lines = used_entries(&prj.languages.dictionary, &source_lines(prj));
+    let lines = used_entries(&prj.languages.dictionary, &source_lines(&prj.whole_project()));
     let before = prj.languages.dictionary.len();
     prj.languages.dictionary.retain(|k, _| lines.contains(k));
     prj.languages.machine.retain(|k, _| lines.contains(k));
