@@ -659,6 +659,14 @@ with `language`) puts out the documentation per language – project texts from 
 dictionary, reports and title blocks in that language (English, German, French,
 Spanish; other languages get English report headings).
 
+One entry covers all texts that differ only in their numbers: in the source line and its
+translation, `%0` to `%99` each stand for one run of digits. `Motor %0` translates
+"Motor 1" and "Motor 40", and "1.3kw" is `%0.%1kw`, a decimal number being two, so that the
+German text can be `%0,%1 kW`. The translation may name them in another order or more than
+once. The entry of the text itself wins, then the one with the fewest placeholders. A
+translation that names a placeholder its line does not have is refused. Such entries come
+into the dictionary by CSV or the command `set_translation`.
+
 ## Project templates
 
 **Project templates** (in the spirit of EPLAN's basic projects): *File › New › New project

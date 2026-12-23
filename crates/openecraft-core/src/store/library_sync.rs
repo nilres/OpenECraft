@@ -294,6 +294,7 @@ pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen:
         }
         Ok(())
     })?;
+    next.languages.check_new(&prj.languages)?;
     // An ID derived from the key is no entry of `library_ids`: named there, the front end's fix-up
     // of the IDs (`Project::follow_library_ids`) keeps it instead of giving the new key a new one.
     for row in rows.iter().filter(|r| r.case != Case::RemovedInSource && !Project::ONE_ITEM_KINDS.contains(&r.kind.as_str())) {

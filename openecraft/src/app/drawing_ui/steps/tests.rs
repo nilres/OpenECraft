@@ -547,7 +547,7 @@ fn a_suggestion_chosen_for_a_free_text_sets_it_and_takes_its_translations_in_one
     let after = TextItem { text: "Main switch".into(), ..before.clone() };
     let chosen = openecraft_core::translation::Suggestion { text: "Main switch".into(), translations: [("de".to_string(), "Hauptschalter".to_string())].into(), system: true };
     one_step(&mut session, "take_translation_suggestion", |s| run(s, Step::Suggestion { page, before: Object::Text(Box::new(before.clone())), after: Object::Text(Box::new(after.clone())), chosen: chosen.clone() }));
-    assert_eq!(session.prj.languages.lookup("Main switch", "de"), Some("Hauptschalter"));
+    assert_eq!(session.prj.languages.lookup("Main switch", "de").as_deref(), Some("Hauptschalter"));
     assert_eq!(session.prj.pages[page].texts.iter().find(|t| t.id == 777_002).unwrap().text, "Main switch");
     refused(&mut session, Step::Suggestion { page, before: Object::Text(Box::new(before)), after: Object::Text(Box::new(after)), chosen });
 }

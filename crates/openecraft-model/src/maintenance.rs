@@ -104,8 +104,10 @@ pub fn plan(prj: &Project, opts: &Opts) -> Plan {
         }
     }
     if opts.translations {
-        let (lines, in_revisions) = (translation::source_lines(prj), translation::source_lines(&shown));
-        for line in prj.languages.dictionary.keys().filter(|l| !lines.contains(*l)) {
+        let dict = &prj.languages.dictionary;
+        let used = |prj| translation::used_entries(dict, &translation::source_lines(prj));
+        let (lines, in_revisions) = (used(prj), used(&shown));
+        for line in dict.keys().filter(|l| !lines.contains(*l)) {
             if in_revisions.contains(line) { &mut p.kept.translations } else { &mut p.remove.translations }.push(line.clone());
         }
     }

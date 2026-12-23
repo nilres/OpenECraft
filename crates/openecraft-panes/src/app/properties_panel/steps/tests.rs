@@ -616,7 +616,7 @@ fn a_chosen_suggestion_sets_the_text_and_takes_its_new_translations_in_one_step(
     };
     one_step(&mut session, "take_translation_suggestion", |s| step(s, Step::Suggestion { text: Open::FunctionText { page, symbols: vec![id], text: "Main motor".into() }, chosen: chosen.clone() })).unwrap();
     let langs = &session.prj.languages;
-    assert_eq!((langs.lookup("Main motor", "de"), langs.lookup("Main motor", "fr")), (Some("Hauptmotor"), Some("Moteur principal")), "the project's own stays");
+    assert_eq!((langs.lookup("Main motor", "de").as_deref(), langs.lookup("Main motor", "fr").as_deref()), (Some("Hauptmotor"), Some("Moteur principal")), "the project's own stays");
     assert_eq!(SymbolFields::shown(&session.prj, find_symbol(&session, page, id)).function_text, "Main motor");
     refused(&mut session, |s| step(s, Step::Suggestion { text: Open::FunctionText { page: GONE, symbols: vec![id], text: "x".into() }, chosen }));
 }

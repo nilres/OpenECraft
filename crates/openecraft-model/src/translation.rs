@@ -1,7 +1,8 @@
 //! Project texts in several languages (in the spirit of EPLAN's multi-language
 //! texts): the texts of the project (function texts, page descriptions, free texts,
 //! device and cable descriptions …) are written in the source language; a
-//! translation dictionary of the project maps each line to the target languages.
+//! translation dictionary of the project maps each line to the target languages, an
+//! entry with [`placeholders`] every line that differs from it only in its numbers.
 //! Documentation is put out per language: [`with_language`] translates the project
 //! texts and generates the reports, title blocks and check messages in that
 //! language, too, if the UI knows it.
@@ -9,10 +10,13 @@
 use openecraft_i18n::{tr, Lang};
 use crate::model::prop_value::PropValue;
 use crate::model::Project;
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::RwLock;
 pub use crate::model::translation::Languages;
+
+pub mod placeholders;
 
 impl Default for Languages {
     fn default() -> Self {
@@ -46,8 +50,14 @@ impl Languages {
         }
     }
 
-    pub fn lookup(&self, line: &str, lang: &str) -> Option<&str> {
-        self.dictionary.get(line.trim())?.get(lang).map(String::as_str).filter(|t| !t.trim().is_empty())
+    /// The translation of `line` into `lang`, from its own entry or one with placeholders ([`placeholders::find`]).
+    pub fn lookup(&self, line: &str, lang: &str) -> Option<Cow<'_, str>> {
+        Some(placeholders::find(&self.dictionary, line, |_, tr| tr.get(lang).map(String::as_str).filter(|t| !t.trim().is_empty()))?.text)
+    }
+
+    /// Refuses a translation `before` does not have that names a placeholder its line lacks ([`placeholders::check`]).
+    pub fn check_new(&self, before: &Languages) -> Result<(), String> {
+        placeholders::check_new(&before.dictionary, &self.dictionary)
     }
 
     /// A text in `lang`: every line with a translation is replaced, the others stay.
@@ -294,15 +304,20 @@ pub fn with_system_dictionary<R>(dict: Dictionary, f: impl FnOnce() -> R) -> R {
 /// other languages and not of `source` (the language of the first column of its CSV) has none: its line is a
 /// word of another language spelt alike.
 pub fn suggestion(dict: &Dictionary, line: &str, source: &str, lang: &str) -> Option<String> {
-    let line = line.trim();
-    let entry = dict.get(line)?;
+    Some(shared(dict, line, source, lang)?.text.into_owned())
+}
+
+/// [`suggestion`] with its entry; none that names a placeholder its entry lacks.
+fn shared<'d>(dict: &'d Dictionary, line: &str, source: &str, lang: &str) -> Option<placeholders::Found<'d>> {
     let primary = |c: &str| c.split('-').next().unwrap_or(c).to_string();
-    let of_line: Vec<&String> = entry.iter().filter(|(_, t)| t.trim() == line).map(|(c, _)| c).collect();
-    if !of_line.is_empty() && !of_line.iter().any(|c| primary(c) == primary(source)) {
-        return None;
-    }
-    let usable = |t: &&String| !t.trim().is_empty();
-    entry.get(lang).filter(usable).or_else(|| entry.iter().find(|(c, t)| primary(c) == primary(lang) && usable(t)).map(|(_, t)| t)).cloned()
+    placeholders::find(dict, line, |line, entry| {
+        let of_line: Vec<&String> = entry.iter().filter(|(_, t)| t.trim() == line).map(|(c, _)| c).collect();
+        if !of_line.is_empty() && !of_line.iter().any(|c| primary(c) == primary(source)) {
+            return None;
+        }
+        let usable = |t: &&String| !t.trim().is_empty() && placeholders::check(line, t).is_ok();
+        entry.get(lang).filter(usable).or_else(|| entry.iter().find(|(c, t)| primary(c) == primary(lang) && usable(t)).map(|(_, t)| t)).map(String::as_str)
+    })
 }
 
 /// A line of a dictionary offered while a text is typed, with its translations into the target languages.
@@ -316,7 +331,8 @@ pub struct Suggestion {
 
 /// The lines of the project and system dictionaries that match `typed` (case ignored) and have a translation into a
 /// target language: those that begin with it first, then those that contain it, each sorted. At most `limit`. A
-/// line both have gets the translations of both, the project's winning.
+/// line both have gets the translations of both, the project's winning. An entry with placeholders is no text for a
+/// project: it is offered as the typed text itself once it fits.
 pub fn suggestions(prj: &Project, typed: &str, limit: usize) -> Vec<Suggestion> {
     suggestions_within(prj, typed, limit, None).0
 }
@@ -325,75 +341,75 @@ pub fn suggestions(prj: &Project, typed: &str, limit: usize) -> Vec<Suggestion> 
 /// matched, so that a longer text does not read the whole dictionaries again. Also gives the lines of both
 /// dictionaries that match `typed`, for the next call.
 pub fn suggestions_within(prj: &Project, typed: &str, limit: usize, within: Option<&[String]>) -> (Vec<Suggestion>, Vec<String>) {
-    let typed = typed.trim().to_lowercase();
+    let text = typed.trim();
+    let typed = text.to_lowercase();
     if typed.is_empty() {
         return (Vec::new(), Vec::new());
     }
-    let matches = |l: &&String| l.to_lowercase().contains(&typed);
+    let matches = |l: &&String| l.to_lowercase().contains(&typed) && !placeholders::has(l);
     let langs = &prj.languages;
-    let mut lines: Vec<String> = Vec::new();
-    let mut found: BTreeMap<String, Suggestion> = BTreeMap::new();
-    let project: Vec<&String> = match within {
-        Some(w) => w.iter().filter(|l| langs.dictionary.contains_key(l.as_str())).collect(),
-        None => langs.dictionary.keys().collect(),
-    };
-    for line in project.into_iter().filter(matches) {
-        lines.push(line.clone());
-        let translations: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), langs.lookup(line, t)?.to_string()))).collect();
-        if !translations.is_empty() {
-            found.insert(line.clone(), Suggestion { text: line.clone(), translations, system: false });
-        }
-    }
     with_system(|dict| {
-        let system: Vec<&String> = match within {
-            Some(w) => w.iter().filter(|l| dict.contains_key(l.as_str())).collect(),
-            None => dict.keys().collect(),
+        let mut lines: Vec<String> = match within {
+            Some(w) => w.iter().filter(|l| langs.dictionary.contains_key(l.as_str()) || dict.contains_key(l.as_str())).filter(matches).cloned().collect(),
+            None => langs.dictionary.keys().chain(dict.keys()).filter(matches).cloned().collect(),
         };
-        for line in system.into_iter().filter(matches) {
-            lines.push(line.clone());
-            let more: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), suggestion(dict, line, &langs.source, t)?))).collect();
-            if more.is_empty() {
-                continue;
+        lines.sort();
+        lines.dedup();
+        let texts: BTreeSet<&str> = lines.iter().map(|l| l.trim()).chain([text]).collect();
+        let found = texts.into_iter().filter_map(|line| {
+            let mut translations: BTreeMap<String, String> = langs.targets.iter().filter_map(|t| Some((t.clone(), langs.lookup(line, t)?.into_owned()))).collect();
+            let system = translations.is_empty();
+            for lang in &langs.targets {
+                if !translations.contains_key(lang) {
+                    translations.extend(suggestion(dict, line, &langs.source, lang).map(|t| (lang.clone(), t)));
+                }
             }
-            let s = found.entry(line.trim().to_string()).or_insert_with(|| Suggestion { text: line.trim().to_string(), translations: BTreeMap::new(), system: true });
-            for (lang, t) in more {
-                s.translations.entry(lang).or_insert(t);
-            }
-        }
-    });
-    lines.sort();
-    lines.dedup();
-    let (mut out, contains): (Vec<Suggestion>, Vec<Suggestion>) = found.into_values().partition(|s| s.text.to_lowercase().starts_with(&typed));
-    out.extend(contains);
-    out.truncate(limit);
-    (out, lines)
+            (!translations.is_empty()).then(|| Suggestion { text: line.to_string(), translations, system })
+        });
+        let (mut out, contains): (Vec<Suggestion>, Vec<Suggestion>) = found.partition(|s| s.text.to_lowercase().starts_with(&typed));
+        out.extend(contains);
+        out.truncate(limit);
+        (out, lines)
+    })
 }
 
 /// Puts the translations of a chosen [`Suggestion`] into the project dictionary where the line has none in that
-/// language; a translation of the project stays. Returns how many.
+/// language, as the entries of the system dictionary they come from; a translation of the project stays. Returns how
+/// many.
 pub fn take(langs: &mut Languages, s: &Suggestion) -> usize {
-    let new: Vec<(&String, &String)> = s.translations.iter().filter(|(lang, _)| langs.lookup(&s.text, lang).is_none()).collect();
-    for (lang, t) in &new {
-        langs.set(&s.text, lang, t);
+    let mut n = 0;
+    for (lang, t) in &s.translations {
+        if langs.lookup(&s.text, lang).is_none() {
+            let entry = with_system(|dict| shared(dict, &s.text, &langs.source, lang).map(|f| (f.entry.to_string(), f.translation.to_string())));
+            let (line, t) = entry.unwrap_or_else(|| (s.text.clone(), t.clone()));
+            langs.set(&line, lang, &t);
+            n += 1;
+        }
     }
-    new.len()
+    n
 }
 
-/// Copies the translations of the system dictionary into the project dictionary for the lines of the project
-/// texts that miss one in a target language. Returns how many.
+/// Copies the entries of the system dictionary that translate the lines of the project texts without a translation
+/// into a target language into the project dictionary. Returns how many translations.
 pub fn take_system(prj: &mut Project) -> usize {
-    let mut found = Vec::new();
-    for lang in prj.languages.targets.clone() {
-        found.extend(missing_words(prj, &lang).into_iter().filter_map(|m| Some((m.text, lang.clone(), m.system?))));
+    let mut found = BTreeMap::new();
+    for lang in &prj.languages.targets {
+        let missing = missing(prj, lang);
+        with_system(|dict| found.extend(missing.iter().filter_map(|line| {
+            let f = shared(dict, line, &prj.languages.source, lang)?;
+            Some(((f.entry.to_string(), lang.clone()), f.translation.to_string()))
+        })));
     }
-    for (line, lang, t) in &found {
+    for ((line, lang), t) in &found {
         set(prj, line, lang, t);
     }
     found.len()
 }
 
-/// Puts the non-empty translations of `other` into `dict` (they win). Returns the number of lines that had one.
-pub fn merge(dict: &mut Dictionary, other: Dictionary) -> usize {
+/// Puts the non-empty translations of `other` into `dict` (they win). Returns the number of lines that had one. A new
+/// one that names a placeholder its line lacks refuses all of them.
+pub fn merge(dict: &mut Dictionary, other: Dictionary) -> Result<usize, String> {
+    placeholders::check_new(dict, &other)?;
     let mut n = 0;
     for (line, tr) in other {
         let tr: Vec<(String, String)> = tr.into_iter().filter(|(_, t)| !t.trim().is_empty()).collect();
@@ -406,7 +422,7 @@ pub fn merge(dict: &mut Dictionary, other: Dictionary) -> usize {
         }
         n += 1;
     }
-    n
+    Ok(n)
 }
 
 /// A dictionary read from the CSV of [`from_csv`] (the first column the source line, one column per language
@@ -416,7 +432,7 @@ pub fn merge(dict: &mut Dictionary, other: Dictionary) -> usize {
 pub fn dictionary_from_csv(text: &str) -> Result<Dictionary, String> {
     let mut prj = Project { pages: Vec::new(), ..Project::default() };
     prj.languages.source = String::new();
-    from_csv(&mut prj, text)?;
+    read_csv(&mut prj, text)?;
     let mut dict = prj.languages.dictionary;
     let first = text.lines().find(|l| !l.trim().is_empty()).and_then(|l| csv_fields(l).into_iter().next());
     if let Some(source) = first.and_then(|h| normalize_code(h.trim_start_matches('\u{feff}'))) {
@@ -438,10 +454,15 @@ pub fn dictionary_to_csv(dict: &Dictionary, source: &str) -> String {
     to_csv(&prj)
 }
 
-/// Adds the lines of the project texts to the dictionary. Returns how many are new.
+/// Adds the lines of the project texts to the dictionary, but those that entries with placeholders translate into every
+/// target language. Returns how many are new.
 pub fn collect(prj: &mut Project) -> usize {
     let mut n = 0;
     for line in source_lines(prj) {
+        let mut targets = prj.languages.targets.iter().filter(|l| **l != prj.languages.source).peekable();
+        if targets.peek().is_some() && targets.all(|l| prj.languages.lookup(&line, l).is_some()) {
+            continue;
+        }
         if let std::collections::btree_map::Entry::Vacant(e) = prj.languages.dictionary.entry(line) {
             e.insert(BTreeMap::new());
             n += 1;
@@ -450,9 +471,14 @@ pub fn collect(prj: &mut Project) -> usize {
     n
 }
 
+/// The entries of the dictionary that fit one of `lines`.
+pub fn used_entries(dict: &Dictionary, lines: &BTreeSet<String>) -> BTreeSet<String> {
+    lines.iter().flat_map(|l| placeholders::entries(dict, l)).map(String::from).collect()
+}
+
 /// Removes dictionary entries the project no longer uses. Returns how many.
 pub fn remove_unused(prj: &mut Project) -> usize {
-    let lines = source_lines(prj);
+    let lines = used_entries(&prj.languages.dictionary, &source_lines(prj));
     let before = prj.languages.dictionary.len();
     prj.languages.dictionary.retain(|k, _| lines.contains(k));
     prj.languages.machine.retain(|k, _| lines.contains(k));
@@ -476,12 +502,12 @@ pub fn unmark(machine: &mut BTreeMap<String, BTreeSet<String>>, line: &str, lang
 }
 
 /// Fills the lines without a translation into `lang` with the translations of a machine (source line → translation)
-/// and marks them machine-made. A line that has a translation already, or an empty one, is skipped. Returns how many
-/// were filled and how many skipped.
+/// and marks them machine-made. A line that has a translation already, or an empty one, or one that names a placeholder
+/// the line lacks, is skipped. Returns how many were filled and how many skipped.
 pub fn fill(prj: &mut Project, lang: &str, translations: &BTreeMap<String, String>) -> (usize, usize) {
     let mut filled = 0;
     for (line, t) in translations {
-        if t.trim().is_empty() || line.trim().is_empty() || prj.languages.lookup(line, lang).is_some() {
+        if t.trim().is_empty() || line.trim().is_empty() || placeholders::check(line, t).is_err() || prj.languages.lookup(line, lang).is_some() {
             continue;
         }
         set(prj, line, lang, t);
@@ -529,8 +555,17 @@ fn csv_fields(line: &str) -> Vec<String> {
 
 /// Reads a dictionary CSV (first column the source text, one column per language
 /// code); non-empty translations are taken over, new languages are added as targets.
-/// Returns the number of translations read.
+/// Returns the number of translations read. A new translation that names a placeholder its line lacks refuses the file.
 pub fn from_csv(prj: &mut Project, text: &str) -> Result<usize, String> {
+    let before = prj.languages.clone();
+    let read = read_csv(prj, text).and_then(|n| prj.languages.check_new(&before).map(|()| n));
+    if read.is_err() {
+        prj.languages = before;
+    }
+    read
+}
+
+fn read_csv(prj: &mut Project, text: &str) -> Result<usize, String> {
     let mut lines = text.lines().filter(|l| !l.trim().is_empty());
     let header = csv_fields(lines.next().ok_or_else(|| tr("The file is empty").to_string())?);
     let mut codes = Vec::new();
