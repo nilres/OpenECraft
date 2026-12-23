@@ -31,7 +31,6 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("ClassRule.a", "name of a collision class"),
     ("ClassRule.b", "name of a collision class"),
     ("Clip.devices", "the clipboard, not the project"),
-    ("Rowless.devices", "tags of ids without a row, only while a file is read, never in memory"),
     ("UserSymbol.letter", "letters of new tags, not a tag"),
     ("Feedback.item", "record of the workshop as it came in"),
     ("PageTable.tag_pages", "pages of the devices a report graphic names, made again with the report and never stored"),

@@ -102,7 +102,8 @@ Split by reader area (claimed on #1187):
   cables pane read `netlist::wire_cores` (the core of each wire as the connections that hold it read it; a wire of
   connections on different cores keeps its own), of `netlist::cored` (the connections of the nets a core can be on,
   without the cost of the whole project). An edit of the cable or core cells of the connection table frees the rows
-  of the net's connections and gives the wires the cable shown, so the step syncs the rows from them.
+  of the net's connections that have another value and gives wires without a cable the cable and core of the row, so the
+  step syncs the rows from them.
 - **3b-2**: the writers drop the wire fields and the ratchet (`core_text.txt`, writes only) counts down. Below the
   funnel the wire fields are still read and must move first: `line::sync` / `follow` (the rows are written from
   them), `connections_of` (the cable of a net and of a pair: `net_core`, `pair_cables`), `paths/core_routes.rs`

@@ -661,7 +661,7 @@ fn past_of(line: &Line, own: &str, live: bool, me: ClientId) -> Past {
     match line.command.as_str() {
         "undo" => ops().map_or(Past::Barrier, |ops| Past::Undo(by, ops)),
         "redo" => ops().map_or(Past::Barrier, |ops| Past::Redo(by, ops, who)),
-        command => ops().map_or(Past::Barrier, |ops| Past::Do(Txn::new(by, line.front_end, command, 0, ops), who)),
+        command => ops().map_or(Past::Barrier, |ops| Past::Do(Txn { operation: line.operation.clone(), ..Txn::new(by, line.front_end, command, 0, ops) }, who)),
     }
 }
 
@@ -743,6 +743,7 @@ fn touches(op: &LineOp, id: u64) -> bool {
     match t {
         TypedOp::RenameDevice { id: device, .. } => *device == id,
         TypedOp::DeviceId { before, after, .. } | TypedOp::ForeignKey { before, after, .. } => [before, after].contains(&&Some(id)),
+        TypedOp::Record { id: record, .. } => *record == id,
         t => t.objects().contains(&id),
     }
 }

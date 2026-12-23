@@ -1477,3 +1477,16 @@ fn a_wire_whose_connection_a_core_row_carries_has_a_core() {
     prj.cables.last_mut().unwrap().core_row_mut("2", || id + 1).unwrap().connection = Some(key);
     assert_eq!(without(&prj), 0);
 }
+
+#[test]
+fn a_record_that_names_a_deleted_object_is_reported() {
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    prj.record_kinds.insert("probe.point".into(), serde_json::from_value(serde_json::json!({ "title": "Measuring point", "fields": { "page": { "type": "object" }, "count": { "type": "number" } } })).unwrap());
+    prj.records.insert(77, serde_json::from_value(serde_json::json!({ "kind": "probe.point", "fields": { "page": page, "count": 987_654 } })).unwrap());
+    assert!(records_without_object(&prj).is_empty());
+    prj.pages.remove(0);
+    let issues = check_record_references(&records_without_object(&prj));
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].message().contains("Measuring point"), "{}", issues[0].message());
+}

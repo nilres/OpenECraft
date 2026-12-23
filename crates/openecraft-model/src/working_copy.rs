@@ -606,7 +606,7 @@ fn prop_ids(prj: &Project) -> BTreeSet<PropId> {
 const VALUE_FIELDS: [&str; 7] = ["text", "int", "real", "bool", "date", "datetime", "quantity"];
 
 /// The maps of a project file keyed by the id of an object.
-const ID_KEYED: [&str; 1] = ["page_links"];
+const ID_KEYED: [&str; 2] = ["page_links", "records"];
 
 /// The end of the keys of the export baseline that hold the id of a page as text
 /// (`integration::baseline`, written by `openecraft-integration`).
