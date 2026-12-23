@@ -83,7 +83,7 @@ belong upstream.
 | --- | --- | --- | --- |
 | Process plugin (exists, [plugins.md](../plugins.md#external-plugins)) | Integrations that need the machine: other programs over .NET or COM, databases, ERP clients, vendor SDKs; existing tools in any language | Desktop, command line, MCP | The rights of the user |
 | WASM plugin ([2.13](../roadmap/phase-2-object-model.md#2-13)) | Mods and shared extensions, report code steps, plugins in the web editor | Desktop and browser | Sandboxed: the capabilities it declares, no files or network |
-| Code mode ([2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs written and run at once, as one batch | Desktop, command line, MCP and browser | Sandboxed: the commands its caller may use, within budgets |
+| Code mode (exists as `run_code`, [2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs written and run at once, as one batch | Desktop, command line, MCP and browser | Sandboxed: the commands its caller may use, within budgets |
 
 Formats stay declarative ([ADR 0007](../adr/0007-format-language.md)): a report that needs code names a registered step
 of a process or WASM plugin, never inline script.
@@ -124,8 +124,10 @@ What process and WASM plugins get ([2.51](../roadmap/phase-2-object-model.md#2-5
 [2.52](../roadmap/phase-2-object-model.md#2-52), not built yet). A code mode program is shared as a
 [stored script](#stored-scripts) through the library instead.
 
-- **Distribution.** Install from a folder, a URL or a Git repository (`openecraft plugin install <repo>[/folder]`), with
-  a version, an update check and uninstall, in the editor and on the command line. An index of public plugins can follow.
+- **Distribution.** Install from a folder, a URL or a Git repository (for example
+  `openecraft-cli plugin install <repo>[/folder]`), with a version, an update check and uninstall, in the editor and on
+  the command line. An index of public plugins can follow. Today a process plugin is loaded from a folder on the computer, without a question
+  ([plugins.md](../plugins.md#external-plugins)).
 - **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
   workstation loads, so a team gets the same tools without installing them one by one.
 - **Trust.** Before a plugin first loads, the editor shows its author and what it may do: a process plugin everything
