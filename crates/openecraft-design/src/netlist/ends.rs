@@ -84,27 +84,32 @@ pub fn exchange(prj: &mut Project, a: &str, b: &str) -> Result<[String; 2], Stri
         return Err(openecraft_i18n::tr_fmt!("{} and {} join more than one connection", a, b));
     }
     prj.layout.connection_sources.retain(|c| !c.joins(a, b) && all.iter().any(|[s, t]| c.joins(s, t)));
+    // The routes of the cores of a stripped cable are keyed by their end, whichever is the source.
+    let cabled = connections(prj, &nl, &open).iter().any(|c| !c.cable.is_empty() && pin_designation(prj, c.a) == source && pin_designation(prj, c.b) == target);
     let (before, after) = (format!("{source}|{target}"), format!("{target}|{source}"));
     let wanted = [target, source];
     if !ends(prj).contains(&wanted) {
         let [source, target] = wanted.clone();
         prj.layout.connection_sources.push(ConnectionSource { source: source.into(), target: target.into() });
     }
-    turn_route(&mut prj.layout, &before, &after);
+    if !cabled {
+        turn_route(&mut prj.layout, &before, &after);
+    }
     Ok(wanted)
 }
 
 /// Keeps the panel layout data of every connection that turned round by another edit (the
 /// source rule, a preset, a renamed device): data keyed `target|source` (see
 /// `routing3d::wire_key`) moves to the key `source|target` of the connection now, its
-/// points turned round. Data already under the key of the connection stays.
+/// points turned round. Data already under the key of the connection stays, and so does that of the
+/// cores of a stripped cable: their keys end at the device the core runs to.
 pub fn align_routes(prj: &mut Project) {
     let l = &prj.layout;
     if l.frozen.is_empty() && l.controls.is_empty() && l.laying.is_empty() {
         return;
     }
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-    let keys: Vec<[String; 2]> = connections(prj, &nl, &open).iter().map(|c| {
+    let keys: Vec<[String; 2]> = connections(prj, &nl, &open).iter().filter(|c| c.cable.is_empty()).map(|c| {
         let (s, t) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
         [format!("{s}|{t}"), format!("{t}|{s}")]
     }).collect();

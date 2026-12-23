@@ -1495,7 +1495,7 @@ keeps its way as control points. A wire to the door can follow another one along
 in the cabinet or both; from and to where is set by command.
 
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
-point is lifted off it) or `duct` and `side`, `before` and `slant`; `set_route_slant`
+point is lifted off it) or `duct` and `side`, `add_control_point` also `before` and `slant`; `set_route_slant`
 changes a stretch, `follow_route` lays a route beside its `leader`, all its way or `from` and
 `to` a point (its own control points before and after stay), and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
 ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,

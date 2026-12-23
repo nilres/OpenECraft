@@ -1783,11 +1783,19 @@ pub fn follow(prj: &mut Project, routing: &Routing, wiring: &[RoutedWire], key: 
     }
     let along_ducts = |i: &RoutedItem| wire(i).is_some_and(|w| !super::wire_in_3d(&prj.layout, w) && !super::door_to_plane(&prj.layout, w));
     // What leads it where the route it follows is gone.
-    let (points, slant_end) = match control(&prj.layout, leader).filter(|c| !c.points.is_empty()) {
+    let (mut points, slant_end) = match control(&prj.layout, leader).filter(|c| !c.points.is_empty()) {
         Some(c) => (c.points.clone(), c.slant_end),
         None if it.kind == RouteKind::Wire && along_ducts(lead) => Default::default(),
         None => points_along(prj, lead),
     };
+    // A straight one has no corners: the middle of it, so that the wire leaves the cable ducts.
+    if points.is_empty() && it.kind == RouteKind::Wire && !along_ducts(lead) {
+        let middle = grid::length(&lead.points) / 2.0;
+        if let (Some(q), Some(first)) = (between(&lead.points, middle, middle).first().copied(), lead.enclosures.first().copied()) {
+            let k = super::controls::enclosure_at(prj, &panel::positions(&prj.layout), first, q);
+            points.push(point_at(prj, k, q, lead.diameter / 2.0, 0.0));
+        }
+    }
     let c = record(prj, key);
     (c.points, c.slant_end, c.follow) = (without_joints(points), slant_end, Some(leader.into()));
     prj.layout.frozen.retain(|f| f.key != key);
@@ -1856,11 +1864,10 @@ pub fn shown_at(prj: &Project, p: &ControlPoint, half: f32) -> Option<V3> {
     Some(add(q, panel::positions(&prj.layout)[k]))
 }
 
-/// The control point of the route `it` on the surface at `q` (layout coordinates), on the
-/// grid: not lifted off it.
-pub fn surface_point(prj: &Project, it: &RoutedItem, q: V3) -> ControlPoint {
-    let k = super::controls::enclosure_at(prj, &panel::positions(&prj.layout), it.enclosures.first().copied().unwrap_or(0), q);
-    on_grid(prj, point_at(prj, k, q, it.diameter / 2.0, f32::INFINITY), [true; 2])
+/// The control point of a route (its half thickness `half`) on the surface of the enclosure `k`
+/// at `q` (layout coordinates), on the grid: not lifted off it.
+pub fn surface_point(prj: &Project, k: usize, half: f32, q: V3) -> ControlPoint {
+    on_grid(prj, point_at(prj, k, q, half, f32::INFINITY), [true; 2])
 }
 
 /// The control point at `x`, `y` of the face shown of the enclosure `k` or of its

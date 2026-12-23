@@ -855,6 +855,9 @@ impl PanelUi {
 
     /// Selects a cable or tube: the properties show it, the status its length.
     pub(super) fn select_route(&mut self, an: &Analysis, key: &str) {
+        if self.selected_route.as_deref() != Some(key) {
+            self.hand.marker = None;
+        }
         self.status = an.routing.item(key).map(|i| format!("{} {}  {:.0} mm", i.kind.title(), i.label, i.length)).unwrap_or_default();
         self.selected_route = Some(key.to_string());
         self.selected_wire = None;
@@ -1156,6 +1159,7 @@ impl PanelUi {
                 }
             });
             if let Some(key) = pick {
+                self.hand.marker = None;
                 self.selected_route = key;
                 self.selected_wire = None;
             }

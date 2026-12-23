@@ -1735,7 +1735,7 @@ fil vers la porte peut en suivre un autre sur la porte, dans l'armoire ou les de
 partir d'où et jusqu'où se règle par commande.
 
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
-combien le point en est écarté) ou `duct` et `side`, `before` et `slant` ;
+combien le point en est écarté) ou `duct` et `side`, `add_control_point` aussi `before` et `slant` ;
 `set_route_slant` change un tronçon, `follow_route` pose un parcours à côté de son
 `leader`, sur tout son chemin ou de `from` à `to` (ses propres points de passage avant et après restent), et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
 parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`

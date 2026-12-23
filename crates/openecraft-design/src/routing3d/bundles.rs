@@ -816,6 +816,8 @@ fn over_one_another(ways: &mut [Laid], half: &[f32], channels: &[Channel]) {
         corners: std::ops::Range<usize>,
         floor: V3,
         line: Vec<V3>,
+        /// The box round its line.
+        bounds: (V3, V3),
         height: f32,
     }
     let mut bridges: Vec<Bridge> = Vec::new();
@@ -839,18 +841,24 @@ fn over_one_another(ways: &mut [Laid], half: &[f32], channels: &[Channel]) {
             line.extend_from_slice(&points[i..end]);
             line.push(part(end - 1, end));
             let height = (i..end).filter_map(|k| passages[k]).map(|p| dot(p.top, floor)).fold(f32::NEG_INFINITY, f32::max);
-            bridges.push(Bridge { way, corners: i..end, floor, line, height });
+            let bounds = line.iter().fold((line[0], line[0]), |(lo, hi): (V3, V3), q| (std::array::from_fn(|k| lo[k].min(q[k])), std::array::from_fn(|k| hi[k].max(q[k]))));
+            bridges.push(Bridge { way, corners: i..end, floor, line, bounds, height });
             i = end;
         }
     }
     // (By their undersides: the thicker of two in one row over the thinner one.)
     bridges.sort_by(|a, b| (a.height - half[a.way]).total_cmp(&(b.height - half[b.way])).then(half[a.way].total_cmp(&half[b.way])).then(a.way.cmp(&b.way)));
+    // Only those whose boxes meet can cross, seen along the floor's axis: heights do not count.
+    let near = |a: &Bridge, b: &Bridge| {
+        let up = (0..3).max_by(|&i, &j| b.floor[i].abs().total_cmp(&b.floor[j].abs())).unwrap_or(2);
+        (0..3).all(|k| k == up || (a.bounds.0[k] <= b.bounds.1[k] && b.bounds.0[k] <= a.bounds.1[k]))
+    };
     for k in 1..bridges.len() {
         let (below, rest) = bridges.split_at_mut(k);
         let own = &mut rest[0];
         let mut under: Vec<(f32, f32)> = below
             .iter()
-            .filter(|b| b.way != own.way && dot(b.floor, own.floor) > 0.99 && crossing(&b.line, &own.line, own.floor))
+            .filter(|b| b.way != own.way && dot(b.floor, own.floor) > 0.99 && near(b, own) && crossing(&b.line, &own.line, own.floor))
             .map(|b| (b.height - half[b.way], b.height + half[b.way]))
             .collect();
         under.sort_by(|a, b| a.0.total_cmp(&b.0));

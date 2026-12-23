@@ -13,7 +13,7 @@ use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, Face};
+use openecraft_core::panel::{self, Face, SitePose};
 use openecraft_core::parts::vec3::{dist, dot, sub, V3};
 use openecraft_core::routing3d::{self, manual, RoutedItem, RouteKind};
 use openecraft_i18n::{tr, tr_fmt};
@@ -58,8 +58,13 @@ pub(super) struct Hand {
 /// What a frame of the 3D view gives the tools: how view coordinates come from layout
 /// coordinates and the screen from those.
 pub(super) struct Space3d<'a> {
-    /// Layout to view coordinates, for the room of a control point.
+    /// Layout to view coordinates, through the enclosure of the control point the rays go out
+    /// from.
     pub to_view: &'a dyn Fn(V3) -> V3,
+    /// The same through an enclosure, or (`None`) the one shown that the point lies in.
+    pub through: &'a dyn Fn(Option<usize>, V3) -> V3,
+    /// The enclosures shown and where they stand in the view.
+    pub shown: &'a [(usize, SitePose)],
     pub screen: &'a dyn Fn(V3) -> Option<(Pos2, f32)>,
     pub eye: V3,
     /// The direction the pointer looks in.
@@ -67,14 +72,27 @@ pub(super) struct Space3d<'a> {
 }
 
 impl Space3d<'_> {
-    /// Back from view to layout coordinates.
-    pub fn to_layout(&self, v: V3) -> V3 {
-        let base = (self.to_view)([0.0; 3]);
-        std::array::from_fn(|k| {
-            let mut e = [0.0; 3];
-            e[k] = 1.0;
-            dot(sub(v, base), sub((self.to_view)(e), base))
-        })
+    /// The enclosure the view point `v` lies in, of those the route `it` runs through and
+    /// their line-ups (a cabinet before the room it stands in, otherwise the nearest one),
+    /// and the point in layout coordinates.
+    pub fn hit(&self, prj: &Project, it: &RoutedItem, v: V3) -> Option<(usize, V3)> {
+        let near: Vec<usize> = it.enclosures.iter().flat_map(|&k| panel::lineup_of(&prj.layout, k).into_iter().chain([k])).collect();
+        let of = self.shown.iter().filter(|s| near.contains(&s.0)).map(|&(k, pose)| {
+            let (e, l) = (&prj.layout.enclosures[k], pose.local(v));
+            let size = [e.width, e.height, e.depth];
+            let out: f32 = (0..3).map(|a| (-l[a]).max(l[a] - size[a]).max(0.0)).sum();
+            // On its outside is in it.
+            (if out < 1.0 { 0.0 } else { out }, e.is_room(), k, l)
+        });
+        let (_, _, k, l) = of.min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)))?;
+        let at = panel::positions(&prj.layout)[k];
+        Some((k, [at[0] + l[0], at[1] + prj.layout.enclosures[k].height - l[1], at[2] + l[2]]))
+    }
+
+    /// The control point of the route `it` on the surface at the view point `v`.
+    fn surface(&self, prj: &Project, it: &RoutedItem, v: V3) -> Option<ControlPoint> {
+        let (k, q) = self.hit(prj, it, v)?;
+        Some(manual::surface_point(prj, k, it.diameter / 2.0, q))
     }
 
     /// The ray along `axis` from `from` as drawn: as far to both sides as it is in front of
@@ -193,6 +211,11 @@ impl PanelUi {
         self.hand.ask = Some(Ask::Automatic);
     }
 
+    /// The ribbon asked for a change that the next frame of the view makes.
+    pub fn hand_asks(&self) -> bool {
+        self.hand.ask.is_some()
+    }
+
     /// The next stretches laid by hand run slanted.
     pub fn slanting(&self) -> bool {
         self.hand.slant
@@ -292,7 +315,7 @@ impl PanelUi {
 
     /// Where the rays of the control point selected go out from: the point and its
     /// enclosure.
-    fn ray_origin(&self, prj: &Project, an: &Analysis) -> Option<Handle> {
+    pub(super) fn ray_origin(&self, prj: &Project, an: &Analysis) -> Option<Handle> {
         let n = self.control_drag.as_ref().map(|d| d.index).or(self.hand.marker)?;
         self.control_handles(prj, an).into_iter().find(|h| h.index == n)
     }
@@ -311,7 +334,8 @@ impl PanelUi {
                 None => self.hand.slant = !self.hand.slant,
             },
             Some(Ask::Automatic) => {
-                if let Some(key) = self.control_key(an) {
+                // (Also a wire to the door: it can follow another one.)
+                if let Some(key) = self.follow_key(an) {
                     self.lay_automatically(prj.write(), an, &key);
                 }
             }
@@ -628,7 +652,7 @@ impl PanelUi {
                 (Some(at), Some(_), ..) => (d.at, d.point) = (at, Some(manual::moved_to(prj, &old, at, half))),
                 (Some(at), None, ..) => d.at = at,
                 (None, None, _, Some(at)) => d.at = (0..3).fold(at, |q, axis| manual::axis_grid(prj, k, q, axis)),
-                (None, Some(_), Some(v), _) => d.point = Some(manual::surface_point(prj, it, space.to_layout(v))),
+                (None, Some(_), Some(v), _) => d.point = space.surface(prj, it, v),
                 _ => {}
             }
             if let Some(at) = d.point.and_then(|p| manual::shown_at(prj, &p, half)) {
@@ -648,7 +672,7 @@ impl PanelUi {
         let on_ray = self.ray_origin(prj, an).and_then(|h| space.caught(h.at, ptr).map(|(axis, at)| (manual::axis_grid(prj, h.enclosure, at, axis), h)));
         let point = match on_ray {
             Some((at, h)) => manual::point_at(prj, h.enclosure, at, half, manual::ON_SURFACE),
-            None => manual::surface_point(prj, it, space.to_layout(under?)),
+            None => space.surface(prj, it, under?)?,
         };
         Some((point, manual::shown_at(prj, &point, half)?))
     }
@@ -696,28 +720,29 @@ impl PanelUi {
     pub(super) fn draw_hand_3d(&self, painter: &Painter, prj: &Project, an: &Analysis, space: &Space3d, hover: Option<Pos2>, under: Option<V3>) {
         for way in self.automatic_ways(an) {
             for s in way.windows(2) {
-                if let (Some(a), Some(b)) = ((space.screen)((space.to_view)(s[0])), (space.screen)((space.to_view)(s[1]))) {
+                if let (Some(a), Some(b)) = ((space.screen)((space.through)(None, s[0])), (space.screen)((space.through)(None, s[1]))) {
                     painter.line_segment([a.0, b.0], Stroke::new(3.0, crate::style::warning()));
                 }
             }
         }
         let laying = self.tool == Tool::RouteByHand && self.control_drag.is_none();
         let Some(from) = self.control_drag.as_ref().map(|d| d.from).or_else(|| self.ray_origin(prj, an).map(|h| h.at)) else {
-            if let Some((_, at)) = hover.filter(|_| laying).and_then(|s| self.aimed_3d(prj, an, space, s, under)) {
-                self.draw_aim(painter, space, None, at);
+            if let Some(aim) = hover.filter(|_| laying).and_then(|s| self.aimed_3d(prj, an, space, s, under)) {
+                self.draw_aim(painter, prj, space, None, aim);
             }
             return;
         };
         let active = laying || self.control_drag.is_some();
         let caught = hover.filter(|_| active).and_then(|s| space.caught(from, s)).map(|c| c.0);
         space.draw(painter, from, caught, if active { RAY } else { 60.0 });
-        if let Some((_, at)) = hover.filter(|_| laying).and_then(|s| self.aimed_3d(prj, an, space, s, under)) {
-            self.draw_aim(painter, space, Some(from), at);
+        if let Some(aim) = hover.filter(|_| laying).and_then(|s| self.aimed_3d(prj, an, space, s, under)) {
+            self.draw_aim(painter, prj, space, Some(from), aim);
         }
     }
 
-    fn draw_aim(&self, painter: &Painter, space: &Space3d, from: Option<V3>, at: V3) {
-        let Some((s, _)) = (space.screen)((space.to_view)(at)) else { return };
+    fn draw_aim(&self, painter: &Painter, prj: &Project, space: &Space3d, from: Option<V3>, (point, at): (ControlPoint, V3)) {
+        let k = prj.layout.enclosures.iter().position(|e| e.id == point.enclosure);
+        let Some((s, _)) = (space.screen)((space.through)(k, at)) else { return };
         let color = super::wire_highlight();
         if let Some((o, _)) = from.and_then(|q| (space.screen)((space.to_view)(q))) {
             painter.extend(Shape::dashed_line(&[o, s], Stroke::new(1.5, color), 5.0, 4.0));

@@ -242,13 +242,41 @@ fn a_ray_catches_the_pointer_near_it() {
     // Seen straight from the front, one mm a pixel.
     let to_view = |q: V3| q;
     let screen = |v: V3| Some((pos2(v[0], v[1]), 1000.0 - v[2]));
-    let space = |x: f32, y: f32| Space3d { to_view: &to_view, screen: &screen, eye: [x, y, 1000.0], toward: [0.0, 0.0, -1.0] };
+    let through = |_: Option<usize>, q: V3| q;
+    let space = |x: f32, y: f32| Space3d { to_view: &to_view, through: &through, shown: &[], screen: &screen, eye: [x, y, 1000.0], toward: [0.0, 0.0, -1.0] };
     let from = [100.0, 100.0, 20.0];
     assert_eq!(space(203.0, 105.0).caught(from, pos2(203.0, 105.0)), Some((0, [203.0, 100.0, 20.0])));
     assert_eq!(space(96.0, 300.0).caught(from, pos2(96.0, 300.0)), Some((1, [100.0, 300.0, 20.0])));
     assert_eq!(space(200.0, 200.0).caught(from, pos2(200.0, 200.0)), None);
     // At the control point itself none is chosen yet.
     assert_eq!(space(105.0, 100.0).caught(from, pos2(105.0, 100.0)), None);
-    assert_eq!(space(0.0, 0.0).to_layout([1.0, 2.0, 3.0]), [1.0, 2.0, 3.0]);
     assert_eq!((caught_2d(pos2(0.0, 0.0), pos2(50.0, 5.0)), caught_2d(pos2(0.0, 0.0), pos2(3.0, -50.0)), caught_2d(pos2(0.0, 0.0), pos2(40.0, 40.0))), (Some(0), Some(1), None));
+}
+
+#[test]
+fn a_point_of_the_view_is_found_in_the_turned_enclosure_it_lies_in() {
+    let b = Bench::new(View::ThreeD);
+    let it = b.an.routing.item(CABLE).unwrap();
+    let k = it.enclosures[0];
+    let pose = SitePose { at: [3000.0, 0.0, 500.0], angle: std::f32::consts::FRAC_PI_2 };
+    let shown = [(k, pose)];
+    let (to_view, through, screen) = (|q: V3| q, |_: Option<usize>, q: V3| q, |_: V3| None);
+    let space = Space3d { to_view: &to_view, through: &through, shown: &shown, screen: &screen, eye: [0.0; 3], toward: [0.0, 0.0, -1.0] };
+    let (hit, q) = space.hit(&b.prj, it, pose.apply([100.0, 200.0, 30.0])).unwrap();
+    let at = panel::positions(&b.prj.layout)[k];
+    assert_eq!(hit, k);
+    assert!(dist(q, [at[0] + 100.0, at[1] + b.prj.layout.enclosures[k].height - 200.0, at[2] + 30.0]) < 0.1, "{q:?}");
+    // Nothing of the route is shown: no point.
+    assert!(Space3d { shown: &[], ..space }.hit(&b.prj, it, [0.0; 3]).is_none());
+}
+
+#[test]
+fn the_control_point_selected_is_not_carried_over_to_another_route() {
+    let mut b = Bench::new(View::Front);
+    b.ui.select_route(&b.an, CABLE);
+    b.ui.hand.marker = Some(1);
+    b.ui.select_route(&b.an, CABLE);
+    assert_eq!(b.ui.hand.marker, Some(1));
+    b.ui.select_route(&b.an, "-W2");
+    assert_eq!(b.ui.hand.marker, None);
 }

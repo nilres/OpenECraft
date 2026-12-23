@@ -224,6 +224,22 @@ fn a_rename_under_tag_order_keeps_the_route_of_the_wire() {
     turned(&prj, "-K2:A1|-K3:A1", 1.0);
 }
 
+/// The cores of a stripped cable are routes of their own, keyed by the end they run to: both
+/// directions of one connection are in use and neither moves when the source changes.
+#[test]
+fn the_cores_of_a_cable_keep_their_ends_when_the_connection_turns_round() {
+    let mut prj = routed();
+    (prj.pages[0].wires[0].cable, prj.pages[0].wires[0].core) = ("-W1".into(), "1".into());
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert_eq!(connections(&prj, &nl, &open)[0].cable, "-W1");
+    let before = prj.layout.controls.clone();
+    prj.wire_settings.source_by = SourceBy::TagOrder;
+    align_routes(&mut prj);
+    assert_eq!(prj.layout.controls, before);
+    exchange(&mut prj, "-K1:A1", "-K2:A1").unwrap();
+    assert_eq!(prj.layout.controls, before);
+}
+
 #[test]
 fn an_exchange_needs_connection_points_of_one_connection() {
     let mut prj = two(["-K1", "-K2"], SourceBy::Placement);

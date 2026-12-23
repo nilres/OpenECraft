@@ -139,6 +139,17 @@ pub fn components(prj: &Project, jobs: &[Job]) -> (Vec<u64>, Vec<u64>) {
             join(&mut parent, a, b);
         }
     }
+    // One that follows a route that is gone may follow another one in its place.
+    if layout.controls.iter().any(|c| c.follow.is_some()) {
+        let first: HashMap<&str, usize> = jobs.iter().filter_map(|j| Some((j.key.as_str(), ends(j).first().copied()?))).collect();
+        let known: BTreeSet<&str> = jobs.iter().map(|j| j.key.as_str()).collect();
+        for (key, hand) in super::manual::hands(layout, &|k| known.contains(k)) {
+            let leader = hand.leader.as_deref().and_then(|l| first.get(l));
+            if let (Some(&a), Some(&b)) = (first.get(key.as_str()), leader) {
+                join(&mut parent, a, b);
+            }
+        }
+    }
     let of_job = jobs.iter().map(|j| ends(j).first().map_or(UNPLACED, |&e| find(&mut parent, e) as u64)).collect();
     let of_enclosure = (0..parent.len()).map(|e| find(&mut parent, e) as u64).collect();
     (of_job, of_enclosure)

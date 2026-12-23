@@ -1690,7 +1690,7 @@ seguir a otro en la puerta, en el armario o en ambos; desde dónde y hasta dónd
 comando.
 
 Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
-separado el punto de ella) o `duct` y `side`, `before` y `slant`; `set_route_slant`
+separado el punto de ella) o `duct` y `side`, `add_control_point` también `before` y `slant`; `set_route_slant`
 cambia un tramo, `follow_route` tiende un recorrido junto a su `leader`, en todo su
 camino o de `from` a `to` (sus propios puntos de paso de antes y después se conservan), y sin estos datos lo suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
 canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una

@@ -358,6 +358,9 @@ fn a_route_is_laid_in_one_step_and_tells_how_it_came_out() {
         (json!({ "key": l, "points": [{ "x": 1, "y": 1 }, { "x": 1, "y": 1, "colour": 3 }] }), "Point 2"),
         (json!({ "key": l, "points": [{ "x": 1, "y": 1 }], "followers": ["-X9:9|-X9:8"] }), "-X9"),
         (json!({ "key": "nothing", "points": [{ "x": 1, "y": 1 }] }), "nothing"),
+        (json!({ "key": l, "points": [{ "x": 1e39, "y": 1 }] }), "too large"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1, "face": 5 }] }), "face"),
+        (json!({ "key": l, "points": [{ "x": 1, "y": 1, "slant": "yes" }] }), "slant"),
     ] {
         let e = run(&mut s, "lay_route", args).unwrap_err();
         assert!(e.contains(says), "{e}");
@@ -463,6 +466,13 @@ fn the_routing_commands_take_either_end_first_and_refuse_what_lies_nowhere() {
         let e = run(&mut s, "lay_route", json!({ "key": l, "points": [point] })).unwrap_err();
         assert!(e.contains(says), "{e}");
     }
+    // Null is left out: the point lies on the mounting plate.
+    let out = run(&mut s, "lay_route", json!({ "key": l, "points": [{ "x": 300, "y": 460, "z": null, "face": null }] })).unwrap();
+    assert_eq!(out["control_points"][0]["face"], "plate");
+    // Without a face, a duct or z it would lie behind the plate.
+    let e = run(&mut s, "move_control_point", json!({ "key": l, "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220 })).unwrap_err();
+    assert!(e.contains("z / face / duct"), "{e}");
+    assert!(run(&mut s, "follow_route", json!({ "key": "nonsense" })).unwrap_err().contains("nonsense"));
     let e = run(&mut s, "stack_route", json!({ "key": l, "place": "bottom" })).unwrap_err();
     assert!(e.contains("laid by hand"), "{e}");
     let listed = run(&mut s, "list_routing", json!({ "by_hand": true, "ways": true })).unwrap();
@@ -541,6 +551,7 @@ fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
     let still = Analysis::build(&frozen);
     let lengths = |an: &Analysis| an.routing.item("-W1").map(|i| (i.length.round(), i.stripped)).unwrap();
     assert_eq!(lengths(&still), lengths(&an));
+    assert!(still.routing.changes.iter().all(|c| c.key != "-W1"), "{:?}", still.routing.changes);
     // Taken back it is as before.
     let back = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1 })).unwrap();
     assert_eq!((&back["route"]["way"], &back["route"]["length_mm"], &back["route"]["cores"]), (&shown["way"], &shown["length_mm"], &json!([])));

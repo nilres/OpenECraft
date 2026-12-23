@@ -1690,7 +1690,7 @@ anderen auf der Tür folgen, im Schrank oder beides; ab und bis wo, wird per Bef
 festgelegt.
 
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
-der Punkt von ihr abgehoben ist) oder `duct` und `side`, `before` und `slant`;
+der Punkt von ihr abgehoben ist) oder `duct` und `side`, `add_control_point` auch `before` und `slant`;
 `set_route_slant` ändert ein Teilstück, `follow_route` legt eine Verlegung neben ihren
 `leader`, auf dem ganzen Weg oder ab `from` und bis `to` (eigene Stützpunkte davor und danach bleiben), und löst sie ohne diese Angaben. `show_route` zeigt Ecke für Ecke, wie eine Verlegung
 läuft, dazu die Flächen und Kabelkanäle, auf denen ihre Punkte liegen können;

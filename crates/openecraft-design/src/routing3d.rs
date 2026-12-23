@@ -2125,7 +2125,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
     }
     let mut changes = Vec::new();
     for f in &prj.layout.frozen {
-        let after = items.iter().find(|i| i.key == f.key && i.routed()).map(|i| i.length);
+        // (Frozen without what is stripped of a cable, see `freeze`.)
+        let after = items.iter().find(|i| i.key == f.key && i.routed()).map(|i| i.length - i.stripped[0] - i.stripped[1]);
         if after.is_none_or(|a| (a - f.length).abs() > 1.0) {
             let label = items.iter().find(|i| i.key == f.key).map(|i| i.label.clone()).unwrap_or_else(|| f.key.to_string());
             changes.push(Change { key: f.key.to_string(), label, before: f.length, after });

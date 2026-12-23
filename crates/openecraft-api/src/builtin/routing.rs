@@ -749,6 +749,7 @@ fn key_of(an: &Analysis, given: &str) -> Result<String, String> {
         return Ok(k);
     }
     let mut wires: Vec<String> = an.wiring.iter().filter(|w| !given.is_empty() && w.number == given).filter_map(|w| there(&routing3d::wire_key(w))).collect();
+    wires.sort();
     wires.dedup();
     match wires.len() {
         0 => Err(no_route(given)),
@@ -802,7 +803,13 @@ fn relay(ctx: &mut Ctx, a: &Args, f: impl Fn(&mut Project, &Analysis, &str) -> R
     ctx.edit(|prj| {
         let mut db = QueryDb::default();
         let before = db.analyse(prj);
-        let key = &key_of(&before, a.req("key")).unwrap_or_else(|_| a.req("key").to_string());
+        let given = a.req("key");
+        let key = &match key_of(&before, given) {
+            Ok(key) => key,
+            // Of a route that is gone: what is set for it can still be changed and removed.
+            Err(_) if routing3d::manual::control(&prj.layout, given).is_some() => given.to_string(),
+            Err(e) => return Err(e),
+        };
         let mut out = f(prj, &before, key)?;
         let after = db.analyse_kept(prj, &before.routing);
         let laid = !after.routes_pending || after.routing.rerouted.iter().any(|k| k == key);
@@ -851,6 +858,24 @@ fn show_route(prj: &Project, a: &Args) -> Result<Value, String> {
 /// The fields of a point of `lay_route`.
 const POINT_FIELDS: [&str; 11] = ["enclosure", "x", "y", "z", "at", "face", "duct", "side", "slant", "in_enclosure", "follows"];
 
+/// The types of those a caller gives.
+const POINT_TYPES: [Param; 9] = [
+    optional("enclosure", Kind::Str, ""),
+    optional("x", Kind::Num, ""),
+    optional("y", Kind::Num, ""),
+    optional("z", Kind::Num, ""),
+    optional("at", Kind::List, ""),
+    optional("face", Kind::Str, ""),
+    optional("duct", Kind::Int, ""),
+    optional("side", Kind::Int, ""),
+    optional("slant", Kind::Bool, ""),
+];
+
+/// The coordinate `name` of a point, 0 where it is left out.
+fn coordinate(a: &Args, name: &str) -> Result<f32, String> {
+    Ok(num_in(a, name, -NO_MAX, NO_MAX)?.unwrap_or(0.0))
+}
+
 /// The point `v` of `lay_route`, in the enclosure `home` where it names none; one in the slot
 /// of a duct without `y` as high as the nearer one of the `ends` of the route.
 fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool) -> Result<ControlPoint, String> {
@@ -858,6 +883,10 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
     if let Some(k) = m.keys().find(|k| !POINT_FIELDS.contains(&k.as_str())) {
         return Err(tr_fmt!("a point has no field {}", k));
     }
+    // As for the parameters of a command, null is left out.
+    m.retain(|_, v| !v.is_null());
+    let typed = m.iter().filter(|(k, _)| POINT_TYPES.iter().any(|p| p.name == k.as_str())).map(|(k, v)| (k.clone(), v.clone())).collect();
+    crate::params::check(&POINT_TYPES, &typed)?;
     // As the commands show it.
     if let Some(at) = m.remove("at") {
         for (name, v) in ["x", "y", "z"].into_iter().zip(at.as_array().into_iter().flatten()) {
@@ -894,10 +923,13 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
         m.insert("face".into(), json!(e.face_key(routing3d::manual::faces(e)[0])));
     }
     let args = Args(&m);
-    let point = control_on(prj, &args)?.unwrap_or_else(|| {
-        let at = ["x", "y", "z"].map(|k| args.num(k).unwrap_or(0.0));
-        ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), joint: None }
-    });
+    let point = match control_on(prj, &args)? {
+        Some(point) => point,
+        None => {
+            let at = [coordinate(&args, "x")?, coordinate(&args, "y")?, coordinate(&args, "z")?];
+            ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), joint: None }
+        }
+    };
     if exact {
         return Ok(point);
     }
@@ -948,18 +980,22 @@ fn lay_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-/// The point of `enclosure`, `x`, `y`, `z` in layout coordinates.
+/// The point of `enclosure`, `x`, `y`, `z` in layout coordinates, free in space: `z` has to be
+/// given, 0 would be the rear wall behind the mounting plate.
 fn control_at(prj: &Project, a: &Args) -> Result<[f32; 3], String> {
+    if a.num("z").is_none() {
+        return Err(tr_fmt!("Missing parameter: {}", "z / face / duct"));
+    }
     let ei = enclosure_index(prj, a.req("enclosure"))?;
     let o = panel::positions(&prj.layout)[ei];
-    Ok([o[0] + a.num("x").unwrap_or(0.0), o[1] + a.num("y").unwrap_or(0.0), o[2] + a.num("z").unwrap_or(0.0)])
+    Ok([o[0] + coordinate(a, "x")?, o[1] + coordinate(a, "y")?, o[2] + coordinate(a, "z")?])
 }
 
 /// The control point of `enclosure`, `x`, `y`, `z` on the `face` or the `duct` given;
 /// `None`: free in space.
 fn control_on(prj: &Project, a: &Args) -> Result<Option<ControlPoint>, String> {
     let e = &prj.layout.enclosures[enclosure_index(prj, a.req("enclosure"))?];
-    let (x, y, z) = (a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0), a.num("z").unwrap_or(0.0));
+    let (x, y, z) = (coordinate(a, "x")?, coordinate(a, "y")?, coordinate(a, "z")?);
     let on = match (a.str("face"), a.int("duct")) {
         (Some(_), Some(_)) => return Err(tr("Give a face or a cable duct, not both").to_string()),
         (Some(f), None) => {
