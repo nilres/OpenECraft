@@ -24,7 +24,9 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
     first
 }
 
-/// The definition a built-in report runs from, none for one that keeps its function. The
+/// The definition a built-in report runs from. One whose table formats do not give, or not as fast,
+/// has only a code step, its function ([`crate::reports::steps`], [`ReportDef::is_step`]): the
+/// diagrams, the results of calculations and the reports below. The
 /// potential list keeps its function: a long `connection_points` value would exceed the
 /// formula's value limit (`MAX_SIZE`). So does the connection list: its definition takes
 /// more than twice as long, as do those of the copper bars, the panel legend and the hose
@@ -39,7 +41,7 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// of contents), and the distribution board overview: a tree. The PV strings and the rack elevation read the layout and
 /// the parts alone; every definition reads the pages and the project information too, which would compute them again
 /// with each edit of a page.
-pub fn shipped(k: ReportKind) -> Option<ReportDef> {
+pub fn shipped(k: ReportKind) -> ReportDef {
     let (root, filter, columns) = match k {
         ReportKind::PlcAssignment => (
             ReportRoot::PlcChannel,
@@ -279,7 +281,7 @@ pub fn shipped(k: ReportKind) -> Option<ReportDef> {
                 col(tr_const!("ip (kA)"), "ip_text", 0.5),
             ],
         ),
-        _ => return None,
+        _ => return ReportDef { name: k.name().into(), code: k.name().into(), ..ReportDef::default() },
     };
-    Some(ReportDef { name: k.name().into(), root, filter: filter.into(), columns, ..ReportDef::default() })
+    ReportDef { name: k.name().into(), root, filter: filter.into(), columns, ..ReportDef::default() }
 }
