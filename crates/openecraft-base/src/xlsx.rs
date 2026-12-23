@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::fmt::Write;
 
 /// A sheet: name and rows of cells (the first row is the header).
-pub type Sheet = (String, Vec<Vec<String>>);
+pub type Sheet<C = String> = (String, Vec<Vec<C>>);
 
 /// A cell as it is read.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -294,7 +294,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Sheet>, String> {
 }
 
 /// [`read`], with the cells that have no value told apart.
-pub fn read_cells(bytes: &[u8]) -> Result<Vec<(String, Vec<Vec<Cell>>)>, String> {
+pub fn read_cells(bytes: &[u8]) -> Result<Vec<Sheet<Cell>>, String> {
     let files: HashMap<String, Vec<u8>> = read_zip(bytes)?.into_iter().collect();
     let text = |name: &str| files.get(name).map(|b| String::from_utf8_lossy(b).into_owned());
     let not_xlsx = || tr("Not an Excel workbook (.xlsx)").to_string();

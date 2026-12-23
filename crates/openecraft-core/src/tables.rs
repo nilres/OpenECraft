@@ -837,7 +837,7 @@ fn is_key(cell: Option<&Cell>) -> bool {
 
 /// The rows of the sheet that holds the table `kind`, whichever place it has in the workbook:
 /// it starts with the key column and has the most columns of the table.
-fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<(String, Vec<Vec<Cell>>)>) -> Result<Vec<Vec<Cell>>, String> {
+fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -> Result<Vec<Vec<Cell>>, String> {
     if sheets.is_empty() {
         return Err(tr("The workbook has no sheet").to_string());
     }
