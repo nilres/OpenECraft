@@ -1009,6 +1009,7 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not a number	{} nu este un număr
 {} is not defined	{} nu este definit
 {} is used by: {}	{} este folosit de: {}
 {} lx	{} lx
