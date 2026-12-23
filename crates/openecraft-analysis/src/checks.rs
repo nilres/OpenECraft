@@ -446,8 +446,6 @@ fn foreign_keys_without_object(prj: &Project) -> Vec<(String, String, u64)> {
     prj.foreign_keys.iter().filter(|k| !ids.contains(&k.object)).map(|k| (k.system.to_string(), k.foreign.to_string(), k.object)).collect()
 }
 
-/// A key without its object is kept, so that the next import from the system knows the
-/// object was deleted here; the check says so.
 fn check_record_references(fields: &[(String, u64, String)]) -> Vec<Issue> {
     fields.iter().map(|(kind, id, field)| openecraft_core::issue!(Severity::Warning, None, "Record {} ({}): the object of the field {} does not exist", id, kind, field)).collect()
 }
@@ -473,6 +471,8 @@ fn records_without_object(prj: &Project) -> Vec<(String, u64, String)> {
     found
 }
 
+/// A key without its object is kept, so that the next import from the system knows the
+/// object was deleted here; the check says so.
 fn check_foreign_keys(keys: &[(String, String, u64)]) -> Vec<Issue> {
     keys.iter().map(|(system, foreign, _)| openecraft_core::issue!(Severity::Info, None, "The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it", foreign, system)).collect()
 }

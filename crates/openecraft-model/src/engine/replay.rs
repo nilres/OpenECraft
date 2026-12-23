@@ -670,21 +670,27 @@ fn replay_record(p: &mut Project, id: u64, before: Option<&Record>, after: Optio
     let (Some(b), Some(a), Some(n)) = (before, after, now.as_ref()) else {
         return if now.as_ref() == before { put(p, &op(after), &target) } else { Outcome::Conflict(target, String::new(), Some(op(after))) };
     };
-    let (mut merged, mut ours, mut differ) = (n.clone(), n.clone(), Vec::new());
+    let (mut merged, mut differ) = (n.clone(), Vec::new());
     for field in b.changed(a) {
         let (old, new, here) = (b.fields.get(field), a.fields.get(field), n.fields.get(field));
-        ours.put(field, new);
         if here == old {
             merged.put(field, new);
         } else if here != new {
             match a.merge.get(field).copied().unwrap_or_default().merge(old, here, new) {
                 Some(v) => merged.put(field, Some(&v)),
-                None => differ.push(path_key(field)),
+                None => {
+                    differ.push(path_key(field));
+                    // What the op of the conflict sets; the other fields keep what their rule gives.
+                    merged.put(field, new);
+                }
             }
         }
     }
+    if b.merge != a.merge {
+        merged.merge.clone_from(&a.merge);
+    }
     if !differ.is_empty() {
-        return Outcome::Conflict(target, differ.join(","), Some(op(Some(&ours))));
+        return Outcome::Conflict(target, differ.join(","), Some(op(Some(&merged))));
     }
     if merged == *n { Outcome::Already } else { put(p, &op(Some(&merged)), &target) }
 }
