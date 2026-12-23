@@ -122,6 +122,7 @@ fn property_title(c: &Conflict) -> String {
         "tag" => tr("Device tag").to_string(),
         "identifier" => tr("Identifier").to_string(),
         "object" => tr("Object").to_string(),
+        "active" => tr("Active").to_string(),
         "id" => tr("Device ID").to_string(),
         "" => match c.line {
             TypedOp::Delete { .. } => tr("Deleted").to_string(),
@@ -158,6 +159,7 @@ fn subject(p: &Project, c: &Conflict) -> String {
             tr_fmt!("Structure identifier {}", name)
         }
         "foreign_key" => tr_fmt!("ID of another system {}", rest),
+        "option" => tr_fmt!("Option {}", rest),
         _ => target.to_string(),
     }
 }

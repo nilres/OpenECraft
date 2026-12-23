@@ -5089,8 +5089,10 @@ fn a_switched_option_is_one_op_of_the_journal_that_a_kill_keeps_and_the_next_ses
     s.redo();
     s.redo();
     assert!(s.prj.pages == off.pages && s.prj.model_options == off.model_options);
-    s.set_fold_times(FoldTimes { idle: std::time::Duration::ZERO, longest: std::time::Duration::ZERO });
-    s.commit(true);
+    // Switched-off content needs the newest file format: the files wait for the user's answer.
+    s.agree_raise();
+    s.fold_now();
+    assert!(!s.dirty());
     drop(s);
     let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!(stored.switched_off_by(symbol).map(|o| o.name.as_str()), Some("Heating"));
