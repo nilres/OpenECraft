@@ -1,0 +1,9 @@
+{
+  "id": "measuring_points",
+  "name": "Measuring points",
+  "version": "1.0",
+  "description": "Example: records of its own, an operation on them and a check before pages are deleted",
+  "api": 2,
+  "run": ["python3", "main.py"],
+  "graphics": false
+}

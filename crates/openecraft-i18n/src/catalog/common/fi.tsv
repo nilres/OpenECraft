@@ -547,6 +547,7 @@ No report block {}	Ei raporttilohkoa {}
 No revision {}	Ei revisiota {}
 No room named {}	Ei tilaa nimeltä {}
 No routed wire {} – {}	Ei reititettyä johtoa {} – {}
+No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment definition {}	Segmenttimääritystä {} ei löydy
@@ -606,6 +607,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja s�
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft toimitetaan ilman takuuta. Sen laskelmat ja tarkistukset tukevat suunnittelua; pätevän henkilön on varmistettava tulokset sovellettavien standardien ja määräysten mukaan.
+Opening	Aukko
 Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
@@ -811,6 +813,7 @@ Rotation	Kierto
 Round	Pyöreä
 Route	Reititä
 Routing	Reititys
+Routing rules	Reitityssäännöt
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
 Rule	Sääntö
 Rule set	Sääntökokoelma
@@ -1110,6 +1113,7 @@ yes	kyllä
 {} is missing at this revision	{} puuttuu tästä revisiosta
 {} is no 19-inch rack	{} ei ole 19 tuuman räkki
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
+{} is not a number	{} ei ole luku
 {} is not a room	{} ei ole huone
 {} is not defined	{} ei ole määritetty
 {} is used by: {}	Kohdetta {} käyttää: {}

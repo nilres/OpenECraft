@@ -50,23 +50,34 @@ A layer manager as in AutoCAD decides how objects look, and plot styles decide h
 ## Graphic objects specified after IFCCAD
 
 The free graphics of a page (shapes, texts, dimensions, pictures, and what [F02.17](../roadmap/phase-4-parity/02-pages.md#f02-17)
-adds to them) follow the [IFCCAD](https://open-aec.com/ifccad/) profile of the OpenAEC Foundation as their
-specification: an open CAD drawing model on IFCX, written in Rust, whose DWG / DXF mapping goes through `acadrust`
-like `openecraft-dwg`.
+adds to them) are specified from three sources, in this order:
 
-- **Specification, not storage.** Before a new kind of graphic object or pen property is built (hatches, splines,
-  line patterns, ByBlock, multi-line texts, leaders, tables, paper layouts with viewports), its fields, defaults and
-  edge cases are taken from the IFCCAD schema (`schemas/ifccad` of
-  [OpenAEC-Foundation/ifccad](https://github.com/OpenAEC-Foundation/ifccad)). A difference is a decision, written
-  down here with its reason.
+1. **EPLAN's behaviour** decides which kinds of object and pen property exist and how they act on a page, so EPLAN
+   users find what they expect and EPLAN projects import without loss.
+2. **The DXF / DWG entities and the [IFCCAD](https://open-aec.com/ifccad/) profile** of the OpenAEC Foundation together
+   give the fields, defaults and edge cases. DXF / DWG is what every CAD tool meets at and what `openecraft-dxf` and
+   `openecraft-dwg` read and write; IFCCAD is the open drawing model on IFCX, in Rust, whose DWG / DXF mapping goes
+   through `acadrust` like `openecraft-dwg`, and the way drawings reach BIM ([bim.md](bim.md)). Where the two differ,
+   the choice is a decision written down here with its reason.
+3. **IFCCAD is an alpha** (release 2026.50.0, profile 0.14.0, MPL-2.0) without file compatibility between releases,
+   so every comparison names the profile version it was made against. Its code is not copied into our crates
+   (MPL-2.0 is per-file copyleft; the workspace is MIT or Apache-2.0).
+
 - **The project keeps its own format.** Graphics stay in `pages/<n>.graphics.json` as our JSON: one object per line,
-  defaults left out, unknown fields kept, our IDs, edited by typed operations. No IFCCAD file is stored in a project:
-  a second format beside the engineering data would add a reader, a writer and a conversion on every open, and
-  IFCX's namespaced node graph is larger and slower to read than the flat files the speed budgets
-  ([speed.md](speed.md)) are measured on.
-- **Why IFCCAD.** It has already worked out how DWG and DXF objects map to an open model, so following it saves that
-  design work, keeps our DWG / DXF import and export close to lossless, and makes an IFCCAD exporter cheap should one
-  be wanted.
-- **Its status.** IFCCAD is an alpha (release 2026.50.0, profile 0.14.0, MPL-2.0) without file compatibility between
-  releases, so a comparison names the profile version it was made against. Its code is not copied into our crates
-  (MPL-2.0 is per-file copyleft; the workspace is MIT or Apache-2.0).
+  defaults left out, unknown fields kept, our IDs, edited by typed operations. No IFCCAD file is stored in a project;
+  drawings are published to IFCCAD beside it for BIM ([6.21](../roadmap/phase-6-beyond.md#6-21)). A second stored
+  format would add a reader, a writer and a conversion on every open, and IFCX's namespaced node graph is larger and
+  slower to read than the flat files the speed budgets ([speed.md](speed.md)) are measured on.
+- **No paper layouts.** A scaled view of a cabinet or a building on a sheet is a model view placed on a page, as in
+  EPLAN ([F16.9](../roadmap/phase-4-parity/16-panel-layout.md#f16-9)), not a paper layout with viewports.
+- **Symbol graphics state how they inherit.** Each graphic inside a symbol says, per property (layer, colour, line
+  type, line weight), how it gets its value:
+
+  | Mode | Meaning | Example | DWG |
+  | --- | --- | --- | --- |
+  | Fixed | Stays as drawn | The arrow of a motor symbol is always continuous, 0.25 mm | Explicit values |
+  | From the symbol | Takes the layer and pen of the placed symbol | A coil's outline turns red when the placed coil is on layer "Safety" | `ByBlock` |
+  | From the object layer | Takes the default layer of its object kind ([layers](#layers-and-plot-styles)), as in EPLAN | Connection point dots always draw on "Connection points" | That layer |
+
+  This is finer than AutoCAD's single `ByBlock` switch and keeps EPLAN's layer behaviour, so DWG and EPLAN round
+  trips both keep it.

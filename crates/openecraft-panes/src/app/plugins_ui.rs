@@ -33,6 +33,8 @@ pub struct PluginsUi {
     pub report: Option<(String, String, Result<Table, String>)>,
     /// Pane chosen in Plugin panes.
     pub pane: String,
+    /// The cell of a record that is typed in.
+    cell: crate::app::records_ui::Cell,
     /// The tables of the panes shown, and the jobs making them.
     pane_tables: HashMap<PaneKey, (MadeOf, Result<Table, String>)>,
     pane_jobs: HashMap<PaneKey, (MadeOf, Job<Result<Table, String>>)>,
@@ -222,22 +224,37 @@ fn refresh_pane(ctx: &egui::Context, st: &mut PluginsUi, pane: &PluginPane, key:
     false
 }
 
+/// What was clicked or typed in Plugin panes.
+pub enum PaneAnswer {
+    /// The page and item a row leads to.
+    Goto(usize, u64),
+    /// A command that changes a record, with its arguments; an error is of the value typed.
+    Record(Result<(&'static str, Value), String>),
+}
+
 /// Plugin panes: the table of the chosen pane of a plugin, made again when the `generation` of the project in the
-/// window `project` changes; the earlier one is shown meanwhile. Answers the row link clicked.
-pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_api::Plugins, project: u32, prj: &Project, generation: u64) -> Option<(usize, u64)> {
+/// window `project` changes; the earlier one is shown meanwhile. The kinds of records are panes too, by their key,
+/// which has a dot and so is no name of a pane.
+pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_api::Plugins, project: u32, prj: &Project, generation: u64) -> Option<PaneAnswer> {
+    use crate::app::records_ui;
+    let kinds = records_ui::kinds(plugins, prj);
     let panes: Vec<&PluginPane> = plugins.panes().collect();
-    let Some(first) = panes.first() else {
+    let Some(first) = panes.first().map(|p| &p.name).or_else(|| kinds.keys().next()) else {
         ui.weak(tr("No plugin adds a pane."));
         return None;
     };
-    if !panes.iter().any(|p| p.name == st.pane) {
-        st.pane = first.name.clone();
+    if !panes.iter().any(|p| p.name == st.pane) && !kinds.contains_key(&st.pane) {
+        st.pane = first.clone();
     }
-    let shown = panes.iter().find(|p| p.name == st.pane)?;
+    let records_of = |key: &str, kind: &openecraft_core::model::records::RecordKind| tr_fmt!("Records: {}", records_ui::title(key, kind));
+    let shown = panes.iter().find(|p| p.name == st.pane).map(|p| openecraft_api::params::text(&p.title).to_string()).or_else(|| kinds.get(&st.pane).map(|(kind, _)| records_of(&st.pane, kind)))?;
     let current = ui.horizontal(|ui| {
-        egui::ComboBox::from_id_salt("plugin_pane").selected_text(openecraft_api::params::text(&shown.title)).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt("plugin_pane").selected_text(shown).show_ui(ui, |ui| {
             for p in &panes {
                 ui.selectable_value(&mut st.pane, p.name.clone(), openecraft_api::params::text(&p.title)).on_hover_text(openecraft_api::params::text(&p.help));
+            }
+            for (key, (kind, _)) in &kinds {
+                ui.selectable_value(&mut st.pane, key.clone(), records_of(key, kind));
             }
         });
         let pane = panes.iter().find(|p| p.name == st.pane)?;
@@ -247,6 +264,14 @@ pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_
         }
         Some(current)
     });
+    if let Some((kind, there)) = kinds.get(&st.pane) {
+        ui.separator();
+        if !there {
+            ui.weak(tr("The plugin of these records is missing or switched off: they can be read only."));
+        }
+        let may = plugins.command("set_record").is_some_and(|c| plugins.missing_right(c).is_none());
+        return records_ui::table(ui, &mut st.cell, prj, &st.pane, kind, *there && may).map(PaneAnswer::Record);
+    }
     let current = current.inner?;
     ui.separator();
     let mut jump = None;
@@ -262,7 +287,7 @@ pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_
         }
     }
     // The rows of an earlier state of the project may lead to other pages by now.
-    jump.filter(|_| current)
+    jump.filter(|_| current).map(|(page, item)| PaneAnswer::Goto(page, item))
 }
 
 

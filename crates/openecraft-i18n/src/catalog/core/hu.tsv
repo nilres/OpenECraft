@@ -1332,7 +1332,6 @@ No report block at or below {}	Nincs kimutatásblokk a(z) {} szinten vagy alatta
 No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
 No revision style {}	Nincs {} revízióstílus
 No room has luminaires or asks for light	Egyetlen helyiségnek sincs lámpatestje, és egyik sem kér fényt
-No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
 No subproject {}	Nincs ilyen alprojekt: {}
 No such page or level	Nincs ilyen oldal vagy szint
@@ -2789,7 +2788,6 @@ yellow	sárga
 {} is not a column of the scheme	{} nem oszlopa a sémának
 {} is not a connection point, e.g. -K1:13	{} nem csatlakozási pont, pl. -K1:13
 {} is not a name	{} nem név
-{} is not a number	A(z) {} nem szám
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
 {} is not a time	A(z) {} nem időérték
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó

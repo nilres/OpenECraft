@@ -1906,7 +1906,6 @@ OpenECraft {} is up to date	OpenECraft {} 已是最新版本
 Opened {}	已打开 {}
 Opened {} from Vault (version {})	已从 Vault 打开 {}（版本 {}）
 Opened {} from the project server	已从项目服务器打开 {}
-Opening	开口
 Opening angle of the door in the 3D view	3D 视图中门的打开角度
 Opening in the mounting plate / door: click two corners (round: in the properties)	安装板 / 柜门中的开口：单击两个角点（圆形：在属性中设置）
 Opening {}…	正在打开 {}…
@@ -1921,6 +1920,7 @@ Open…	打开…
 Operate	操作
 Operations / year	操作次数 / 年
 Option	选项
+Option {}	选项 {}
 Optional	可选
 Options	选项
 Orbit direction	旋转方向
@@ -2409,7 +2409,6 @@ Routing around symbols	绕开符号布线
 Routing path	布线路径
 Routing path {} mm – double-click or Enter to finish	布线路径 {} mm – 双击或按 Enter 完成
 Routing paths	布线路径
-Routing rules	布线规则
 Routing the cables and wires again… the routes shown are from before the last change	正在重新布置电缆和导线…显示的路径是上次更改之前的
 Row	行
 Row distance	行距

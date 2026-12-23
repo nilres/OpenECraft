@@ -1333,7 +1333,6 @@ No report block at or below {}	Žádný blok výkazů na úrovni {} ani pod ní
 No revision style with the ID {}	Žádný styl revize s ID {}
 No revision style {}	Žádný styl revize {}
 No room has luminaires or asks for light	Žádná místnost nemá svítidla ani nepožaduje světlo
-No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
 No subproject {}	Žádný podprojekt {}
 No such page or level	Taková stránka ani hladina neexistuje
@@ -2791,7 +2790,6 @@ yellow	žlutá
 {} is not a column of the scheme	{} není sloupec schématu
 {} is not a connection point, e.g. -K1:13	{} není přípojný bod, např. -K1:13
 {} is not a name	{} není název
-{} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}
 {} is not a time	{} není čas
 {} is not a variable for whole numbers	{} není proměnná pro celá čísla

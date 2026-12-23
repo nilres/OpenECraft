@@ -13,7 +13,7 @@
 //! mode of the flat views other than the schematic.
 //! [`lighting_ui`] is the lighting view: the rooms of a level with the calculated light
 //! as a map. [`scene2d`] records a page into the retained scene the graphics card is to draw
-//! (roadmap 1.4), not used by the editor yet.
+//! (roadmap 1.4) and draws it with OpenGL, used by the editor only with `OEC_GPU_PAGES=1`.
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 

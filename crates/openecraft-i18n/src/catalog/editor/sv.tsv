@@ -1968,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} är aktuell
 Opened {}	{} öppnad
 Opened {} from Vault (version {})	{} öppnad från Vault (version {})
 Opened {} from the project server	{} öppnad från projektservern
-Opening	Öppning
 Opening angle of the door in the 3D view	Dörrens öppningsvinkel i 3D-vyn
 Opening in the mounting plate / door: click two corners (round: in the properties)	Öppning i monteringsplåten / dörren: klicka på två hörn (rund: i egenskaperna)
 Opening {}…	Öppnar {}…
@@ -1983,6 +1982,7 @@ Open…	Öppna…
 Operate	Manövrera
 Operations / year	Manövrer / år
 Option	Alternativ
+Option {}	Alternativ {}
 Optional	Valfri
 Options	Alternativ
 Orbit direction	Rotationsriktning
@@ -2489,7 +2489,6 @@ Routing around symbols	Dragning runt symboler
 Routing path	Dragningsväg
 Routing path {} mm – double-click or Enter to finish	Dragningsväg {} mm – dubbelklicka eller tryck på Enter för att avsluta
 Routing paths	Dragningsvägar
-Routing rules	Dragningsregler
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
 Row distance	Radavstånd

@@ -27,7 +27,7 @@ pub use tables::table_ops;
 pub use object::{copy_objects, find, id_count, kind_on, objects_on, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};
 pub use op::{Change, EngineError, FieldValue, Op, Patch};
-pub use txn::{Cause, ClientId, Origin, Txn};
+pub use txn::{Cause, ClientId, Operation, Origin, Txn};
 pub use resume::{Past, Who};
 pub use writes::{Conflict, Writers};
 
@@ -195,6 +195,7 @@ impl Engine {
     pub fn name_last(&mut self, client: ClientId, command: &str) {
         if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
             t.command = command.into();
+            t.operation = None;
         }
     }
 

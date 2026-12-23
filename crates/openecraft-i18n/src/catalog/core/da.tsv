@@ -1333,7 +1333,6 @@ No report block at or below {}	Ingen rapportblok på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
-No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
 No subproject {}	Intet delprojekt {}
 No such page or level	Ingen sådan side eller etage
@@ -2790,7 +2789,6 @@ yellow	gul
 {} is not a column of the scheme	{} er ikke en kolonne i skemaet
 {} is not a connection point, e.g. -K1:13	{} er ikke et tilslutningspunkt, f.eks. -K1:13
 {} is not a name	{} er ikke et navn
-{} is not a number	{} er ikke et tal
 {} is not a property of {}	{} er ikke en egenskab for {}
 {} is not a time	{} er ikke en tid
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal

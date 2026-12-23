@@ -573,7 +573,7 @@ fn two_numbers_placed_by_hand_are_reported_once() {
     point(&mut prj, p(40.0, 60.0), "W2");
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     assert_eq!(conndef::conflicts(&prj, &open).len(), 1);
-    let issues = openecraft_analysis::checks::check_wires(&prj, &nl, &open);
+    let issues = openecraft_analysis::checks::check_wires(&prj, &nl, &open, &[]);
     assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")));
 }
 

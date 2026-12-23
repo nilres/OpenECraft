@@ -487,6 +487,7 @@ No report block {}	Немає блоку звітів {}
 No revision {}	Немає ревізії {}
 No room named {}	Немає приміщення з назвою {}
 No routed wire {} – {}	Немає прокладеного проводу {} – {}
+No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No rule {}	Немає правила {}
 No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Посилання
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
+Opening	Проріз
 Operating pressure	Робочий тиск
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
@@ -737,6 +739,7 @@ Rotation	Поворот
 Round	Круглий
 Route	Обхід
 Routing	Прокладання
+Routing rules	Правила прокладання
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
 Rule	Правило
 Rule set	Набір правил
@@ -1007,6 +1010,7 @@ yes	так
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
+{} is not a number	{} не є числом
 {} is not defined	{} не визначено
 {} is used by: {}	{} використовується для: {}
 {} lx	{} lx
