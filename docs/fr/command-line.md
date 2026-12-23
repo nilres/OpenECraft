@@ -83,7 +83,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`not_written`), et une modification non écrite d'un dossier de projet le dit aussi
   (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
   (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
-  projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
+  projet ou un projet fractionné) puis écrit le format actuel ; les versions antérieures
+  d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet
+  converti. `--project` le lit mais
   refuse de l'écrire sans `--upgrade` (`run_script` aussi) : passez cette option ou
   convertissez-le avec `convert_project`, qui conserve l'original de
   la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
@@ -232,7 +234,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   les limites de la vérification `readability` en mm (de 0 à 20) : la hauteur la plus petite
   des majuscules (1 sans valeur, en dessous une erreur), la hauteur minimale (1,8 sans valeur,
   en dessous un avertissement) et l'espace entre les textes de deux éléments (0) ;
-  `check_settings` les montre.
+  `check_settings` les montre. `project.pin_label_side` (`Left` ou `Right`),
+  `project.pin_label_offset_x` et `project.pin_label_offset_y` (mm, de -50 à 50) déplacent les
+  désignations de connexion placées automatiquement ; les propriétés de page du même nom l'emportent.
   `upgrade_text_heights` reprend les tailles des textes d'un projet créé avant qu'elles
   soient des hauteurs des majuscules (`open_project` le dit). `project.active_representation_types` liste les types de représentation
   que le projet utilise, leurs clés séparées par des virgules (`multi_line,single_line` ;
@@ -729,7 +733,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Marques de révision par export** : `export --format pdf --options "since=A"` marque
   les modifications depuis la révision A dans ce seul fichier, `style=Red` les dessine
   dans ce style de révision du projet ; une valeur vide (`since=`, `style=`) prend la
-  dernière révision diffusée ou le style intégré. Les exports PDF, SVG, PNG, HTML, DXF et DWG
+  dernière révision diffusée ou le style intégré. Les exports PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF et DWG
   prennent les deux ; sans eux, un export suit le choix du projet
   (`set_revision_marking`), qui reste tel quel
   ([révisions](features/revisions-and-review.md)).

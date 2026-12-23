@@ -614,11 +614,12 @@ impl Session {
             return self.raised_from(path).map(|from| not_raised(path, from, self.raised_to()));
         };
         let name = o.path.display();
-        match o.upgrade {
-            Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Convert => Some(tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT)),
-            Upgrade::Agreed => None,
-        }
+        let why = match o.upgrade {
+            Upgrade::Ask => tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT),
+            Upgrade::Convert => tr_fmt!("{} is in the older file format {} and is not written: convert it with convert_project to format {} first (the original is kept beside it)", name, o.conv.from, FORMAT),
+            Upgrade::Agreed => return None,
+        };
+        Some(format!("{why}. {}", older_versions()))
     }
 
     /// The changes of a project folder that [`Session::commit`] could not write for want of
@@ -1553,7 +1554,13 @@ impl Session {
                     self.warnings.push(e);
                 }
             }
+            // An answer the host refuses is no failure of the tool that was answered.
+            let before = self.refused.take();
             self.write_folder();
+            match before {
+                Some(e) => self.refused = Some(e),
+                None => self.warnings.extend(self.refused.take()),
+            }
         }
     }
 
@@ -1660,6 +1667,11 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
 /// Why the project at `path`, of the format `from`, is not written in the format `to`.
 fn not_raised(path: &Path, from: openecraft_core::model::FileFormat, to: openecraft_core::model::FileFormat) -> String {
     tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, to)
+}
+
+/// What an upgrade means for others: told wherever consent to it is asked for.
+pub fn older_versions() -> &'static str {
+    tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.")
 }
 
 fn no_project() -> String {

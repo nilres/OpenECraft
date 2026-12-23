@@ -414,7 +414,7 @@ eingeschlossen. Sie laufen nach der Änderung als ein Rückgängig-Schritt mit d
 Projekt, wie es dann ist; ihre `steps` nennen die Ursache `cause`: das `plugin` und die `seq` des
 beantworteten Schritts. Ohne `edits` hat eine Antwort keine Wirkung. Die Befehle laufen nicht, wenn das
 Ereignis nur rückgängig gemachte oder wiederholte Schritte oder die Änderungen eines anderen Benutzers
-enthält (die dessen eigenes Plugin beantwortet), und nicht, wenn inzwischen etwas rückgängig gemacht wurde. Der Editor
+oder Programms enthält (die dessen eigenes Plugin beantwortet), und nicht, wenn inzwischen etwas rückgängig gemacht wurde. Der Editor
 wartet damit, bis ein Ziehen endet. Für sie gelten die Rechte des Benutzers und die Grenzen eines gespeicherten
 Skripts; schlägt einer fehl, wird die ganze Antwort zurückgenommen und der Fehler angezeigt. Von Schritten, die es so
 gemacht hat, erfährt das Plugin nur, wenn der Eintrag `"own": true` angibt; nach acht Antworten
@@ -1371,6 +1371,8 @@ Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standar
 ### Elementnummern des Projekts
 
 Die Symbole und Funktionsdefinitionen des Projekts haben eine eigene Elementnummer (Roadmap 3.7) nach dem Nummerierungsschema ihrer Art (`list_numbering_schemes`): `number` eines Symbols und einer Funktionsdefinition in der Projektdatei, weggelassen, wenn leer (ein Projekt mit einer solchen Nummer wird im Format 2026.12.21 geschrieben). `set_item_number` (Plugin `numbering`; `kind` `symbol` oder `function_definition`, `key`, `number`, leer nimmt sie zurück) vergibt sie in einem Rückgängig-Schritt und lehnt eine Nummer ab, die nicht zum Schema passt, die ein anderes Element der Art hat (bei einer Funktionsdefinition auch ein mitgeliefertes) oder deren Segment der Anschlusspunkte (das fünfte; `n` für eine beliebige Zahl) von den Anschlusspunkten des Elements abweicht; `list_item_numbers` (`kind`, optional) listet die Elemente mit ihrer `number` (`null`: keine). `list_function_definitions` und `define_function` zeigen `number` (eine mitgelieferte Definition ihre abgeleitete); eine Kopie unter einem anderen Schlüssel (`from`) übernimmt die Nummer ihrer Vorlage nicht. Die Prüfung `item_numbers` meldet solche Nummern, die von Hand in die Dateien geschrieben wurden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Der Befehl `edit_routing_path` (Plugin `routing`; `enclosure`, `id` und wahlweise `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) ändert einen Verlegeweg in einem Rückgängig-Schritt (Roadmap 2.27); was nicht angegeben ist, bleibt, leere `classes` erlauben alle. `closed` und `length` sind neue Felder eines Wegs in der Projektdatei, weggelassen, wenn sie nichts sagen (sie brauchen das Format 2026.12.22, in dem jedes Projekt geschrieben wird). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Hashes der Bibliothekselemente
 

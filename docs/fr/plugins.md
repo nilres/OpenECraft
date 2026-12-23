@@ -415,7 +415,7 @@ enregistrés compris. Elles s'exécutent après la modification en une seule ét
 sur le projet tel qu'il est alors ; leurs `steps` nomment la cause, `cause` : le `plugin` et le `seq` de l'étape à
 laquelle il a répondu. Sans `edits`, une réponse n'a aucun effet. Les commandes ne s'exécutent pas quand
 l'événement ne contient que des étapes annulées ou rétablies ou les modifications d'un autre utilisateur
-(auxquelles répond son propre plugin), ni quand quelque chose a été annulé entre-temps. L'éditeur attend la
+ou programme (auxquelles répond son propre plugin), ni quand quelque chose a été annulé entre-temps. L'éditeur attend la
 fin d'un glissement. Elles sont soumises aux droits de l'utilisateur et aux limites d'un script enregistré ; si l'une
 échoue, toute la réponse est annulée et l'erreur affichée. Le plugin n'est pas informé des étapes qu'il a faites ainsi, sauf si
 l'entrée indique `"own": true` ; après huit réponses successives les unes aux autres, les plugins sont
@@ -1374,6 +1374,8 @@ Le plugin intégré `standards` a les commandes `list_standards`, `set_standards
 ### Numéros d'élément du projet
 
 Les symboles et définitions de fonction du projet gardent un numéro d'élément propre (feuille de route 3.7), selon le schéma de numérotation de leur type (`list_numbering_schemes`) : `number` d'un symbole et d'une définition de fonction dans le fichier de projet, omis quand il est vide (un projet qui en contient un est écrit au format 2026.12.21). `set_item_number` (plugin `numbering` ; `kind` `symbol` ou `function_definition`, `key`, `number`, vide le retire) le donne en une étape d'annulation et refuse un numéro qui ne correspond pas au schéma, qu'un autre élément du type possède (pour une définition de fonction aussi un élément livré), ou dont le segment des points de connexion (le cinquième ; `n` pour un nombre quelconque) diffère des points de connexion de l'élément ; `list_item_numbers` (`kind`, facultatif) liste les éléments avec leur `number` (`null` : aucun). `list_function_definitions` et `define_function` affichent `number` (une définition livrée son numéro dérivé) ; une copie sous une autre clé (`from`) ne reprend pas le numéro de sa base. Le contrôle `item_numbers` signale de tels numéros écrits à la main dans les fichiers. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
+La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Empreintes des éléments de bibliothèque
 

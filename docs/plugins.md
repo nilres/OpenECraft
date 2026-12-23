@@ -413,7 +413,7 @@ An `events` entry with `"edits": true` lets the plugin answer an `event` with ch
 the change as one undo step with the origin `plugin`, on the project as it is by then; their `steps`
 name the `cause`: the `plugin` and the `seq` of the step it answered. Without `edits` an answer has no
 effect. The commands do not run when the event has only undone or redone steps or the changes of another
-user (whose own plugin answers them), and not when something was undone in the meantime. The editor
+user or program (whose own plugin answers them), and not when something was undone in the meantime. The editor
 waits with them until a drag ends. They are held to the rights of the user and the limits of a stored script; one that
 fails takes back the whole answer and is shown. The plugin is not told of steps it made this way unless
 the entry says `"own": true`; after eight answers to one another the plugins are stopped with a
@@ -1280,6 +1280,8 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 ### Item numbers of the project
 
 The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Library item hashes
 

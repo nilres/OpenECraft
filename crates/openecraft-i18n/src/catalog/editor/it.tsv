@@ -947,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Ogni esemp
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
-Earlier versions of OpenECraft cannot open the upgraded project.	Le versioni precedenti di OpenECraft non possono aprire il progetto convertito.
 Earth electrodes	Dispersori
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Dispersori di un edificio (di fondazione e ad anello, picchetti posizionati con un clic nella planimetria) e la sua protezione contro i fulmini con le aste di captazione posizionate con un clic sui tetti
 Earth fault	Guasto a terra
@@ -1110,6 +1109,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Per articoli senza Stock length; i profili più lunghi devono essere giuntati
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Per articoli senza dati di temperatura (Max temperature, Operating temperature); 0: non verificato
 For the daylight at a moment; the daylight factor is calculated without them	Per la luce diurna in un momento; il fattore di luce diurna è calcolato senza di esse
+For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is.	Per le designazioni posizionate automaticamente: Sinistra è sopra e Destra sotto un tratto orizzontale. Una pagina può avere valori propri tra le sue proprietà; una designazione posizionata a mano o spostata sul suo simbolo resta dov'è.
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Per l'importazione nella gestione articoli di EPLAN (attributi P_ARTICLE_*, testi in en_US)
 For the pages of all sections: . gives C.1, nothing C1	Per le pagine di tutte le sezioni: . dà C.1, niente dà C1
 Form	Forma
@@ -1228,7 +1228,6 @@ Heating elements, heating circuit manifolds and control boxes	Elementi riscaldan
 Height (mm)	Altezza (mm)
 Height above sea level	Quota sul livello del mare
 Height above the floor	Altezza dal pavimento
-Height above the mounting plate	Altezza sopra la piastra di montaggio
 Height above the plate	Altezza sopra la piastra
 Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Altezza del suo bordo inferiore dal pavimento: una mensola a parete, un pensile
 Height of the eyes	Altezza degli occhi
@@ -2067,6 +2066,7 @@ Pages, panel layout and plans	Pagine, layout del quadro e piante
 Pairs in schematic order (1-2, 3-4 …)	Coppie nell'ordine dello schema (1-2, 3-4 …)
 Pan the 3D view	Spostare la vista 3D
 Pan the page, the panel layout and the plans	Spostare la vista di pagina, layout del quadro e piante
+Pane in new window	Pannello in una nuova finestra
 Pane menu	Menu del riquadro
 Panel wiring report	Report cablatura quadro
 Panes	Riquadri
@@ -2652,6 +2652,7 @@ Servers	Server
 Service space in front	Spazio di servizio anteriore
 Set base point	Imposta punto base
 Set by hand	Imposta a mano
+Set length	Lunghezza impostata
 Set the cable lengths to the planned cut lengths	Imposta le lunghezze dei cavi sulle lunghezze di taglio pianificate
 Set value	Imposta valore
 Sets the aspects of the pages and adds the template's identifiers	Imposta gli aspetti delle pagine e aggiunge gli identificatori del modello
@@ -2734,6 +2735,7 @@ Shows the observer in the lighting view	Mostra l'osservatore nella vista illumin
 Shows the page and the 3D view side by side in this workspace	Mostra la pagina e la vista 3D affiancate in questo spazio di lavoro
 Shows the page as a second page in a window of its own, to move to another monitor	Mostra la pagina come seconda pagina in una finestra propria, da spostare su un altro monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Mostra la pagina in una finestra propria con la barra multifunzione, da spostare su un altro monitor; le modifiche restano allineate con la finestra principale
+Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Mostra l'ultimo pannello cliccato (proprietà, un navigatore, uno strumento, …) in una finestra propria, da spostare su un altro monitor; trascinare la sua scheda fuori dalla finestra fa lo stesso
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Mostra le proprietà salvate sul server di progetto; le modifichi qui se ne hai il diritto e se nessuno ha bloccato i dati del progetto
 Shows the room in the lighting view	Mostra il locale nella vista illuminazione
 Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Mostra i locali di giorno nel momento del lotto, con gli apparecchi di illuminazione spenti: l'illuminamento sui loro piani di lavoro con il sole nella posizione di quel momento e il cielo di quell'ora, con le macchie di sole su pavimenti e pareti

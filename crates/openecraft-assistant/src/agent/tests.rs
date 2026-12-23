@@ -327,3 +327,30 @@ fn a_batch_does_not_run_a_script_it_defines_anew() {
     assert!(e.contains("was changed meanwhile"), "{e}");
     assert!(prj == before);
 }
+
+/// What the user allows are the commands the script has when they decide, not those it had when the call began to wait.
+#[test]
+fn a_script_defined_anew_while_its_call_waits_is_allowed_by_its_new_commands() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages[0].name.clone();
+    let define = |prj: &mut Project, step: Value| {
+        prj.scripts = vec![serde_json::from_value(json!({ "name": "tidy", "steps": [step] })).unwrap()];
+    };
+    let provider = Provider::new(Kind::Anthropic, "a");
+    let offer = Offer::core();
+    let mut approvals = Approvals::default();
+    let mut agent = Agent::new(Mode::Agent);
+    define(&mut prj, json!({ "command": "delete_items", "args": { "page": page, "ids": [1] } }));
+    {
+        let mut host = ProjectHost::new(&plugins, &mut prj);
+        agent.ask(None, "Tidy up".into());
+        round(&mut agent, &provider, &mut host, &offer, &answer("", &[("t1", "call_tool", json!({ "name": "script_tidy", "arguments": {} }))]));
+        agent.advance(&mut host, &offer, &approvals);
+        assert_eq!(agent.waiting().unwrap().needs, ["delete_items"]);
+    }
+    define(&mut prj, json!({ "command": "set_page", "args": { "page": page, "description": "Power" } }));
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    assert!(agent.decide(Allow::Always, &mut host, &offer, &mut approvals));
+    assert_eq!(approvals.always.iter().map(String::as_str).collect::<Vec<_>>(), ["set_page"]);
+}

@@ -170,6 +170,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("set_laying", json!({ "item": "-W1", "laying": "floor" }));
     c.step("installation_zones", json!({ "name": "ZX", "kind": "above_floor", "from": 600, "to": 800 }));
     c.step("add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, 50], [300, 700]], "kind": "cables", "classes": "signal, control", "width": 40 }));
+    let id = c.prj.layout.enclosures[0].paths[0].id;
+    c.step("edit_routing_path", json!({ "enclosure": "+CAB1", "id": id, "closed": true, "width": 60 }));
     c.step("add_routing_reservation", json!({ "enclosure": "+CAB1", "x": 300, "y": 600, "w": 200, "h": 100, "mode": "power" }));
     let id = c.prepare("list_routing", json!({}))["paths"][0]["id"].as_u64().unwrap();
     c.step("remove_routing_object", json!({ "enclosure": "+CAB1", "id": id }));
@@ -284,4 +286,81 @@ fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
     let row = |p: &Project, core: &str| p.cable("-W1").unwrap().core_row(core).and_then(|r| r.connection);
     assert_eq!(row(&after, &carried[0]), None);
     assert_eq!(row(&after, &carried[1]), row(&prj, &carried[1]));
+}
+
+/// Roadmap 2.27: the network is the ducts and the drawn paths; routes and duct fill follow every edit of it.
+#[test]
+fn a_drawn_path_joins_ducts_and_routes_and_fill_follow_its_edits() {
+    use crate::builtin::step_testing::Chain;
+    use openecraft_core::panel::{Face, ItemKind};
+    let mut prj = demo().project().unwrap().clone();
+    // The ducts across the plate alone: no way from one to the next.
+    let e = &mut prj.layout.enclosures[0];
+    e.items.retain(|i| i.kind != ItemKind::Duct || i.face != Face::Plate || i.horizontal());
+    let ducts: Vec<_> = e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Plate).map(|i| (i.y + i.h / 2.0, i.id)).collect();
+    assert!(ducts.len() > 2, "{ducts:?}");
+    let (top, bottom) = (ducts.iter().map(|d| d.0).fold(f32::INFINITY, f32::min), ducts.iter().map(|d| d.0).fold(0.0, f32::max));
+    let state = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let wires: Vec<_> = an.wiring.iter().map(|w| (w.route.via_ducts, w.route.points.clone(), w.length)).collect();
+        (wires, an.duct_fill.iter().map(|f| (f.duct, f.total_wires, f.percent)).collect::<Vec<_>>())
+    };
+    let through = |wires: &[(bool, Vec<openecraft_core::geom::P>, f32)]| wires.iter().filter(|w| w.0).count();
+    let mut c = Chain::new(prj);
+    let apart = state(&c.prj);
+
+    c.step("add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, top], [300, bottom]] }));
+    let id = c.prj.layout.enclosures[0].paths[0].id;
+    let joined = state(&c.prj);
+    assert!(through(&joined.0) > through(&apart.0), "{} wires in the ducts, then {}", through(&apart.0), through(&joined.0));
+    let more = joined.1.iter().filter(|f| apart.1.iter().find(|x| x.0 == f.0).is_none_or(|x| x.1 < f.1)).count();
+    let load = |prj: &Project| Analysis::build(prj).routing.paths.iter().find(|u| u.path == id).map(|u| u.items);
+    assert!(load(&c.prj).is_some_and(|n| n > 0), "the wires count in the path");
+    assert!(more >= 2, "ducts with more wires: {more}, {:?} then {:?}", apart.1, joined.1);
+
+    c.step("edit_routing_path", json!({ "enclosure": "+CAB1", "id": id, "closed": true }));
+    assert_eq!(state(&c.prj), apart, "closed");
+    assert_eq!(load(&c.prj), Some(0), "still listed");
+    c.step("edit_routing_path", json!({ "enclosure": "+CAB1", "id": id, "closed": false }));
+    assert_eq!(state(&c.prj), joined, "open again");
+    c.step("edit_routing_path", json!({ "enclosure": "+CAB1", "id": id, "points": [[60, top], [60, bottom]] }));
+    let moved = state(&c.prj);
+    assert!(moved != joined && moved != apart);
+    c.step("edit_routing_path", json!({ "enclosure": "+CAB1", "id": id, "length": 900 }));
+    assert!(state(&c.prj) != moved, "a set length");
+
+    // The network is stored: the project read again gives the same routes, as a folder and as one file.
+    let last = state(&c.prj);
+    assert_eq!(c.prj.file_format(), openecraft_core::model::NEWEST_FORMAT, "0.1.7 would drop the set length on a save");
+    let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&c.prj).unwrap()).unwrap();
+    let (file, _) = openecraft_core::archive::read_project(c.prj.to_json().as_bytes()).unwrap();
+    for (read, name) in [(folder, "folder"), (file, "file")] {
+        assert_eq!(read.layout, c.prj.layout, "{name}");
+        assert_eq!(state(&read), last, "{name}");
+    }
+    c.step("remove_routing_object", json!({ "enclosure": "+CAB1", "id": id }));
+    assert_eq!(state(&c.prj), apart, "removed");
+}
+
+#[test]
+fn a_routing_path_is_edited_by_what_is_given() {
+    let mut s = demo();
+    let p = run(&mut s, "add_routing_path", json!({ "enclosure": "+CAB1", "points": [[300, 50], [300, 700]], "height": 30, "classes": "signal", "name": "A" })).unwrap();
+    assert!(p.get("closed").is_none() && p.get("length").is_none(), "left out while they say nothing: {p}");
+    let mut edit = |args: Value| {
+        let mut all = json!({ "enclosure": "+CAB1", "id": p["id"] });
+        all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(&mut s, "edit_routing_path", all)
+    };
+    let q = edit(json!({ "width": 20, "kind": "wires", "name": "B" })).unwrap();
+    assert_eq!((&q["points"], &q["classes"], q["width"].as_f64(), &q["kind"], &q["name"]), (&p["points"], &p["classes"], Some(20.0), &json!("Wires"), &json!("B")));
+    // New corners keep the height, a new height the corners.
+    let q = edit(json!({ "points": [[100, 50], [100, 700], [200, 700]] })).unwrap();
+    assert_eq!((q["points"].as_array().unwrap().len(), &q["points"][2][2]), (3, &p["points"][0][2]));
+    let r = edit(json!({ "height": 50, "classes": "" })).unwrap();
+    assert_eq!((r["points"][2][0].as_f64(), r["points"][2][2].as_f64()), (q["points"][2][0].as_f64(), Some(70.0)));
+    assert!(r.get("classes").is_none(), "all classes");
+    assert!(edit(json!({ "points": [[1, 1]] })).unwrap_err().contains("2 points"));
+    assert!(edit(json!({ "length": -1 })).is_err());
+    assert!(edit(json!({ "id": 0 })).unwrap_err().contains("No routing path 0"));
 }

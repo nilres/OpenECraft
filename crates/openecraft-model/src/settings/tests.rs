@@ -528,3 +528,22 @@ fn the_highest_planning_level_takes_a_whole_number_in_its_range() {
     assert_eq!(max_planning_level(&prj), 1);
     assert!(set(&mut prj, MAX_PLANNING_LEVEL, "100").is_err());
 }
+
+#[test]
+fn the_placing_of_the_designations_is_the_pages_else_the_projects() {
+    let mut prj = Project::default();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing::default());
+    set(&mut prj, PIN_LABEL_SIDE, "Right").unwrap();
+    set(&mut prj, "pin_label_offset_x", "1,5").unwrap();
+    set(&mut prj, "pin_label_offset_y", "-2").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing { right: Some(true), offset: [1.5, -2.0] });
+    for (key, value) in [(PIN_LABEL_OFFSET_X, "51"), (PIN_LABEL_OFFSET_Y, "far"), (PIN_LABEL_SIDE, "Middle")] {
+        assert!(set(&mut prj, key, value).is_err(), "{key} {value}");
+    }
+    // Each value of the page wins alone, a zero too.
+    let page = Object::Page(prj.pages[0].id);
+    properties::set(&mut prj, &page, "page.pin_label_offset_x", "0").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0), PinLabelPlacing { right: Some(true), offset: [0.0, -2.0] });
+    properties::set(&mut prj, &page, "page.pin_label_side", "Left").unwrap();
+    assert_eq!(pin_label_placing(&prj, 0).right, Some(false));
+}

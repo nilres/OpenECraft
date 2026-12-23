@@ -411,7 +411,7 @@ Una entrada de `events` con `"edits": true` permite al plugin responder a un `ev
 guardados. Se ejecutan después del cambio como un solo paso de deshacer con el origen `plugin`, sobre el proyecto tal
 como está entonces; sus `steps` nombran la causa, `cause`: el `plugin` y el `seq` del paso al que respondió.
 Sin `edits`, una respuesta no tiene efecto. Los comandos no se ejecutan cuando el evento solo tiene pasos
-deshechos o rehechos o los cambios de otro usuario (a los que responde su propio plugin), ni cuando algo se
+deshechos o rehechos o los cambios de otro usuario o programa (a los que responde su propio plugin), ni cuando algo se
 deshizo entretanto. El editor espera a que termine un arrastre. Se rigen por los derechos del usuario y los
 límites de un script guardado; si uno falla, se retira toda la respuesta y se muestra el error. El plugin no se entera de los
 pasos que hizo así, salvo que la entrada indique `"own": true`; tras ocho respuestas encadenadas, los
@@ -1378,6 +1378,8 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 ### Números de elemento del proyecto
 
 Los símbolos y definiciones de función del proyecto guardan un número de elemento propio (hoja de ruta 3.7), según el esquema de numeración de su tipo (`list_numbering_schemes`): `number` de un símbolo y de una definición de función en el archivo de proyecto, omitido cuando está vacío (un proyecto que contiene uno se escribe en el formato 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` o `function_definition`, `key`, `number`, vacío lo retira) lo asigna en un paso de deshacer y rechaza un número que no se ajusta al esquema, que tiene otro elemento del tipo (para una definición de función también uno suministrado) o cuyo segmento de puntos de conexión (el quinto; `n` para cualquier cantidad) difiere de los puntos de conexión del elemento; `list_item_numbers` (`kind`, opcional) lista los elementos con su `number` (`null`: ninguno). `list_function_definitions` y `define_function` muestran `number` (una definición suministrada su número derivado); una copia bajo otra clave (`from`) no toma el número de su base. La comprobación `item_numbers` informa de esos números escritos a mano en los archivos. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+El comando `edit_routing_path` (plugin `routing`; `enclosure`, `id` y, opcionalmente, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) cambia una ruta de tendido en un solo paso de deshacer (hoja de ruta 2.27); lo que no se indica se queda, unas `classes` vacías las permiten todas. `closed` y `length` son campos nuevos de una ruta en el archivo del proyecto, omitidos cuando no dicen nada (necesitan el formato 2026.12.22, en el que se escribe todo proyecto). Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Hashes de los elementos de biblioteca
 

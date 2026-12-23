@@ -68,7 +68,7 @@ fn last_seq(history: &History) -> u64 {
 fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
     let from = if last_seq(history) < told.seq { 0 } else { told.seq };
     let entries = history.log().entries().iter().filter(|e| e.seq > from);
-    let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
+    let made_here = |e: &openecraft_core::engine::Entry| e.kind == openecraft_core::engine::Kind::Do && e.txn.client == history.client && !e.txn.told_only && !e.txn.ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Rebase(_)));
     entries.map(|e| crate::EventStep { seq: e.seq, kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone(), cause: e.txn.cause.clone(), made_here: made_here(e) }).collect()
 }
 
@@ -108,21 +108,24 @@ pub fn handler_error(id: &str, e: impl std::fmt::Display) -> String {
 /// alone, unless it asks for it.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Heard {
     let mut heard = Heard::default();
-    let made_here = event.steps.iter().any(|s| s.made_here);
     let seq = event.steps.last().map_or(0, |s| s.seq);
-    let depth = 1 + event.steps.iter().filter_map(|s| s.cause.as_ref()).map(|c| c.depth).max().unwrap_or(0);
     for (id, h) in handlers {
-        // Also the script called by hand is not run again after its own change.
-        let own = |s: &crate::EventStep| s.cause.as_ref().is_some_and(|c| c.plugin == *id);
+        // An undo of its step, or a step of the same plugin in another program, is none of its own; that of a script
+        // called by hand is, so that it does not run again after its own change.
+        let own = |s: &crate::EventStep| s.made_here && s.cause.as_ref().is_some_and(|c| c.plugin == *id);
         if !h.of.own && !event.steps.is_empty() && event.steps.iter().all(own) {
             continue;
         }
         let Some(part) = event.only(&h.of) else { continue };
+        // Only a step made here that it is told of for its own sake is answered. A direct edit among them starts anew:
+        // someone who goes on editing does not make the chain longer.
+        let answerable = event.steps.iter().filter(|s| s.made_here && (h.of.own || !own(s)));
+        let depth = answerable.map(|s| 1 + s.cause.as_ref().map_or(0, |c| c.depth)).min();
         match (h.run)(prj, &part) {
             Err(e) => heard.errors.push(handler_error(id, e)),
-            Ok(steps) if steps.is_empty() || !made_here => {}
-            Ok(_) if depth > MAX_CHAIN => heard.errors.push(handler_error(id, tr_fmt!("its edits were stopped, {} event handlers answered one another", MAX_CHAIN))),
-            Ok(steps) => heard.answers.push(Answer { steps, cause: Cause { plugin: id.clone(), seq, depth } }),
+            Ok(steps) if steps.is_empty() || depth.is_none() => {}
+            Ok(_) if depth > Some(MAX_CHAIN) => heard.errors.push(handler_error(id, tr_fmt!("its edits were stopped, {} event handlers answered one another", MAX_CHAIN))),
+            Ok(steps) => heard.answers.push(Answer { steps, cause: Cause { plugin: id.clone(), seq, depth: depth.unwrap_or(1) } }),
         }
     }
     heard
@@ -613,12 +616,12 @@ impl Plugins {
         let since = history.log().entries().iter().filter(|e| e.seq > seq);
         let kept = since.map(|e| e.kind == openecraft_core::engine::Kind::Undo).try_fold(0usize, |made, undo| if undo { made.checked_sub(1) } else { Some(made + 1) });
         let id = &answer.cause.plugin;
-        // The script as it is now: one defined anew meanwhile runs only when it is allowed as well.
-        let on = || match id.starts_with(COMMAND_PREFIX) {
-            true => self.command_of(prj, id).and_then(|c| c.script).is_some_and(|s| s.on.is_some() && self.trigger_allowed(&s)),
-            false => self.loaded.iter().any(|l| l.enabled && l.info.id == *id),
-        };
-        if last_seq(history) < seq || kept.is_none() || !on() {
+        // A plugin may have an id like the command of a script. The script as it is now: one defined anew meanwhile runs
+        // only when it is allowed as well.
+        let script = || self.command_of(prj, id).and_then(|c| c.script).is_some_and(|s| s.on.is_some() && self.trigger_allowed(&s));
+        let on = || self.loaded.iter().any(|l| l.enabled && l.info.id == *id) || (id.starts_with(COMMAND_PREFIX) && script());
+        // Steps to redo: one after the edit was undone, and an answer would drop them.
+        if last_seq(history) < seq || history.can_redo() || kept.is_none() || !on() {
             return Ok(None);
         }
         let named = |e: String| error_kind::coded(error_kind::kind_of(&e), handler_error(id, e));
