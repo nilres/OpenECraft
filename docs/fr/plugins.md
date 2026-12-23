@@ -1430,9 +1430,9 @@ Un projet conserve des scripts : des suites de commandes qui s'exécutent comme 
 
 - Un argument est une valeur fixe ou une expression du langage de format, écrite `{"=": "…"}`. Les expressions lisent les paramètres, l'élément d'un `for_each` (`item`, ou le nom dans `as`) et les réponses conservées par `result` ; les listes se comptent à partir de 1, et un objet d'une liste est nommé par sa position (`pages[1].name`), pas par un filtre. Un champ qu'une réponse n'a pas est vide.
 - Un paramètre avec un `default` peut être omis lors d'un appel.
-- `for_each` nomme une liste d'un paramètre ou d'une réponse précédente, `if` omet une exécution dont l'expression n'est pas vraie. Une exécution d'un script appelle au plus 10 000 commandes.
+- `for_each` nomme une liste d'un paramètre ou d'une réponse précédente, `if` omet une exécution dont l'expression n'est pas vraie. Une exécution d'un script appelle au plus 10 000 commandes, parcourt au plus 100 000 éléments de ses listes et conserve au plus 32 Mo de réponses.
 - Une étape qui échoue annule tout le script. Chaque commande est vérifiée comme si elle était appelée seule : les droits de l'utilisateur, ainsi que le dossier et les outils auxquels un serveur MCP est limité.
-- Un script n'appelle que des commandes de plugins : aucun autre script, aucun outil de la session comme `save_project`, ni `machine_translate`.
+- Un script n'appelle que des commandes de plugins : aucun autre script, aucun outil de la session comme `save_project`, ni `machine_translate`, ni `simulate` avec un automate hors de la simulation.
 
 ### Types de page
 

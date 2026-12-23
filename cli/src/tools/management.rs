@@ -459,9 +459,9 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
             if &args != step_args && (project.contains(['/', '\\']) || project.chars().all(|c| c == '.')) {
                 return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("The file name {} cannot name the files of the steps", project)));
             }
-            // The files named after the project stay in the folder of the MCP server too.
-            if let Some(root) = run.mcp_root.clone().filter(|_| !super::is_script(run, name)) {
-                crate::mcp::confine_call(&root, run.project().ok(), name, &mut args)?;
+            // The files named after the project and those of the steps of a batch stay in the folder of the MCP server too.
+            if let Some(root) = run.mcp_root.clone() {
+                crate::mcp::confine_files(run, &root, name, &mut args)?;
             }
             answers.push(super::call(run, entry, &args)?);
             log.push(format!("{name}: ok"));

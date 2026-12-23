@@ -1427,9 +1427,9 @@ Ein Projekt speichert Skripte: Folgen von Befehlen, die als eine Änderung mit e
 
 - Ein Argument ist ein fester Wert oder ein Ausdruck der Formatsprache, geschrieben als `{"=": "…"}`. Ausdrücke lesen die Parameter, das Element eines `for_each` (`item` oder den Namen in `as`) und die mit `result` behaltenen Antworten; Listen zählen ab 1, und ein Objekt einer Liste wird mit seiner Position genannt (`pages[1].name`), nicht mit einem Filter. Ein Feld, das eine Antwort nicht hat, ist leer.
 - Ein Parameter mit einem `default` kann beim Aufruf wegfallen.
-- `for_each` nennt eine Liste eines Parameters oder einer früheren Antwort, `if` lässt einen Lauf aus, dessen Ausdruck nicht wahr ist. Ein Lauf eines Skripts ruft höchstens 10.000 Befehle auf.
+- `for_each` nennt eine Liste eines Parameters oder einer früheren Antwort, `if` lässt einen Lauf aus, dessen Ausdruck nicht wahr ist. Ein Lauf eines Skripts ruft höchstens 10.000 Befehle auf, geht höchstens 100.000 Elemente seiner Listen durch und behält höchstens 32 MB an Antworten.
 - Ein Schritt, der fehlschlägt, nimmt das ganze Skript zurück. Jeder Befehl wird geprüft, als würde er allein aufgerufen: die Rechte des Benutzers sowie der Ordner und die Werkzeuge, auf die ein MCP-Server beschränkt ist.
-- Ein Skript ruft nur Befehle von Plugins auf: kein anderes Skript, kein Werkzeug der Sitzung wie `save_project` und nicht `machine_translate`.
+- Ein Skript ruft nur Befehle von Plugins auf: kein anderes Skript, kein Werkzeug der Sitzung wie `save_project`, nicht `machine_translate` und kein `simulate` mit einer SPS außerhalb der Simulation.
 
 ### Seitentypen
 

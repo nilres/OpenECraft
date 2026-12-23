@@ -1332,9 +1332,9 @@ A project keeps scripts: sequences of commands that run as one change with one u
 
 - An argument is a literal or an expression of the format language, written as `{"=": "…"}`. Expressions read the parameters, the element of a `for_each` (`item`, or the name in `as`) and the answers kept by `result`; lists count from 1, and an object in a list is named by its position (`pages[1].name`), not by a filter. A field an answer does not have is empty.
 - A parameter with a `default` can be left out of a call.
-- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands.
+- `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
 - A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
-- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, and not `machine_translate`.
+- A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
 
 ### Page types
 
