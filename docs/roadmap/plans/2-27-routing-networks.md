@@ -6,7 +6,7 @@ Roadmap item [2.27](../phase-2-object-model.md#2-27) (M, needs [2.20](../phase-2
 and fill are results. Tables: [queries.md](../../architecture/queries.md#routing); its section
 [Today's records](../../architecture/queries.md#todays-records) says which record holds which table.
 
-Written by lane A. Cited code is `master` at `2b060bb00`.
+Written by lane A. Cited code is `master` at `6786d2402`, with 2.26 up to its PR 3 merged.
 
 ## Done-when
 
@@ -15,7 +15,7 @@ gives this for the mounting plate of a cabinet, PR 2 to PR 4 for the rest.
 
 ## What exists today
 
-Networks are stored already, in three places, and each has a search of its own.
+Networks are stored already, and each kind has a search of its own.
 
 - **Ducts of a cabinet.** `route_weighted` (`openecraft-design`, `panel.rs`) makes a graph of the cable ducts on the
   mounting plate: their centre lines, a junction where two ducts touch, and for each end of a wire an entry into the
@@ -23,20 +23,27 @@ Networks are stored already, in three places, and each has a search of its own.
   ducts on a door. The graph is built anew for every wire.
 - **Duct fill.** `duct_fill` adds up the wires in every stretch of a duct. When a duct is overfull, `reroute` lays the
   wires a second time, the thickest first, and counts full stretches ten times as long.
-- **Drawn paths.** `RoutingPath` (`Enclosure::paths`) has an ID, a name, corners, a width, a reserve and the classes it
-  admits. Only the 3D router reads it, for cables, tubes and wires routed in 3D.
+- **Drawn paths.** `RoutingPath` (`Enclosure::paths`) has an ID, a name, a kind (`PathKind`: any, wires, cables, tubes),
+  corners, a width, a reserve and the classes it admits; a pipe run in a room is one with a `face`. Only the 3D router
+  routes by it, for cables, tubes and wires routed in 3D.
 - **The network of the plant.** `Field` has nodes, segments (tray, conduit, ...) with an optional length, places of the
-  devices and, per cable, the segments to pass and to avoid (`RouteDef`). `field::plan` gives routes, lengths and fill.
+  devices and, per cable, the nodes to pass in order and the segments to avoid (`RouteDef`). `field::plan` gives routes,
+  lengths and fill.
+- **Ways between buildings.** `Layout::site_links`, each with an optional length. The 3D router passes them from room to
+  room. This item leaves them as they are.
 - **What a user fixed.** Control points of a route (`Layout::controls`), routes frozen for production (`frozen`), the way
-  a line is laid (`laying`).
-- **Harnesses.** Nodes and segments with string IDs, and a third search in `harness/topology.rs`.
+  a line is laid (`laying`). A wire with control points leaves the graph of the ducts and is routed in 3D
+  (`has_controls`).
+- **Harnesses.** Nodes and segments with string IDs, and a search in `harness/topology.rs`.
 - **Updates.** `wiring_of(lineup)`, `rerouted`, `duct_fill(enclosure)`, `field_plan` and the component queries of the 3D
-  router are queries (2.4), so an edit computes its line-up again and not the others.
+  router are queries (2.4), so an edit of an enclosure computes its line-up again and not the others. There are two
+  exceptions: a change of the connections, or of the layout beside its enclosures, computes every line-up; and an overfull
+  duct in one line-up lays the wires of all of them a second time (`rerouted`). Hoses (`fluid::hoses`) are no query.
 
 **The gaps.** Two groups of ducts that do not touch cannot be joined: a drawn path between them is not used by a wire
-that runs in ducts, and the wire goes straight across the plate instead. No path can be closed or
-given a length. No command changes a path. A wire cannot be told which duct to take. A path edited in one cabinet
-computes the 3D routes of every cabinet again.
+that runs in ducts, and the wire goes straight across the plate instead. No path can be closed or given a length. `add_routing_path`
+and `remove_routing_object` make and delete a path, but no command changes one; only the editor does. A wire in the ducts
+cannot be told which duct to take. A path edited in one cabinet computes the 3D routes of every cabinet again.
 
 ## Design decisions
 
@@ -53,12 +60,15 @@ computes the 3D routes of every cabinet again.
 4. **Wires still enter at ducts.** A path links; it does not collect wires from connection points. So a path drawn past a
    row of devices for a cable does not draw their wires out of the duct above them.
 5. **A path keeps its rules.** Its classes admit or refuse a wire (`class_of_net`), a tube never takes a path for wires, a
-   closed path is never used, and a set length replaces the drawn one in the search and in the length of the wire.
+   closed path is never used, and a set length replaces the drawn one in the search and in the length of the wire. A set
+   length is an input of the network, as `Segment::length` is; the length of a route stays derived, which the note on BIM
+   in row [2.27](../phase-2-object-model.md#2-27) asks for.
 6. **Derived and cached, never stored**: the graph of an enclosure, the route of a connection, the fill. They are in the
-   queries that exist. The graph is built once for each enclosure and pass, not for each wire.
+   queries that exist; hoses are computed where they are read, as today. The graph is built once for each enclosure and
+   pass, not for each wire.
 7. **Same result everywhere.** The order of ducts and paths in the record decides between ways of equal length today.
-   PR 1 keeps this, so existing projects get the same routes. PR 4 breaks ties by ID for the plant network, where the
-   search is replaced anyway.
+   PR 1 keeps this, so existing projects get the same routes. PR 4 breaks ties by ID for the plant network, as queries.md
+   has it, where the search is replaced anyway.
 8. **A pin names stored objects**: ducts, paths and segments by ID, never a derived node. A pin that no longer fits is
    ignored and reported, and stays in the file until it is removed, so undo and merges lose nothing silently.
 9. **Pins keep their present key until [2.43](../phase-2-object-model.md#2-43).** Control points and frozen routes name a
@@ -72,10 +82,11 @@ computes the 3D routes of every cabinet again.
 
 | Edit | Computed again |
 | --- | --- |
-| A path or duct moved, closed, added or deleted | The wiring of its line-up, the fill of the enclosures whose routes changed, the 3D routes of its component |
+| A path or duct moved, closed, added or deleted | The wiring of its line-up, the fill of the enclosures whose routes changed, the 3D routes of its component; when a first duct gets overfull, the second pass of the other line-ups too |
 | A segment of the plant | The cables of its component of the network (PR 4; today all cables) |
-| A pin | The wiring of the line-up of its connection |
-| Anything on a page that leaves the connections equal | Nothing |
+| A pin | The wiring of the line-up of its connection (with an input of its own, PR 3) |
+| A connection made, changed or deleted | The wiring of every line-up, as today |
+| Symbols moved or graphics drawn on a page, with the connections equal | Nothing |
 
 ## Older projects
 
@@ -84,16 +95,21 @@ computes the 3D routes of every cabinet again.
   that run in ducts may now take it. Their length and the duct fill then change. The changelog says so, and
   closing the path for wires gives the old result. A project without such a path gives the same routes, lengths and
   fill; PR 1 compares them for the demo and every example project.
-- A project that holds a closed path, a set length or, later, a pin is written in `NEWEST_FORMAT`
-  (`Project::holds_newest`). Every other project keeps its format.
-- The records stay in `data/layout.json` and the file of the plant network. Lists merge by `id`.
+- **PR 4 can change a tie.** Between two ways of equal length in the plant network the order in the record decides today,
+  then the segment ID. The cables on such ways, and the fill there, can then change. The changelog of PR 4 says so.
+- A project that holds a closed path or a set length (PR 1), a closed duct or a preferred duct or path (PR 2), a pin (PR 3)
+  or a closed segment (PR 4) is written in `NEWEST_FORMAT` (`Project::holds_newest`), also when only a panel macro holds
+  such a duct, or a revision or baseline such a record. Every other project keeps its format.
+- The records stay in `data/layout.json` and `data/field.json`. The merge driver merges paths, ducts and segments by `id`
+  and field by field, so one branch can close a path that another moves. `RouteControl`, `FrozenRoute` and `RouteDef`
+  have no `id`: two branches that each add one conflict in the whole list. A pin (PR 3) therefore has an `id`.
 
 ## Speed
 
-Measured at 2,000 items in one cabinet, on the desktop build, with 100 ducts and 500 wires. Targets: the wiring of the
-line-up after an edit of a path in 200 ms, the duct fill in 20 ms, and nothing for the other line-ups. Building the
-graph once removes the comparison of all pairs of ducts for every wire. PR 1 holds the time with a test
-(`openecraft_base::timing::limit`).
+Not measured yet. The case is one cabinet with 2,000 items, 100 ducts and 500 wires, on the desktop build. Targets: the
+wiring of the line-up after an edit of a path in 200 ms, the duct fill in 20 ms, and nothing for the other line-ups while
+no duct is overfull. Building the graph once removes the comparison of all pairs of ducts for every wire. PR 1 holds the
+time with a test (`openecraft_base::timing::limit`).
 
 ## Pull requests
 
@@ -111,17 +127,20 @@ graph once removes the comparison of all pairs of ducts for every wire. PR 1 hol
 ### PR 2: Closed and preferred ways, doors and planes (M)
 
 - Ducts can be closed too. A duct or path can be preferred: its length counts for less in the search, never in the
-  length of the wire.
+  length of the wire. `route_weighted` never counts a stretch below its length today, so this limit goes.
 - The network goes on over the hinge onto the door and through the passages of a line-up, and holds the ducts and paths
   on mounting planes and side walls.
 - A set length counts for cables routed in 3D too.
-- Done when: a wire from the plate to a device on the door runs in the ducts of both, and a closed duct is not used on
-  either.
+- Done when: a wire from the plate to a device on the door runs in the ducts of both, as it does today; a closed duct is
+  not used on either, and a path on the door joins two ducts there.
 
 ### PR 3: Wires led by hand (M)
 
-- A pin for a connection: ducts and paths to pass, in order, and those to avoid, as `RouteDef` has them for cables of the
-  plant. Commands to set, list and clear it.
+- A pin for a connection: ducts and paths to pass, in order, and those to avoid, in the manner of `RouteDef` for cables of
+  the plant (which passes nodes; a duct has no stored node). It has an `id`. Commands to set, list and clear it.
+- The pins of a line-up are an input of their own. As a part of `Layout` beside `controls` they would be in the input that
+  every line-up reads.
+- `check_files` accepts a pin whose duct or path is gone (decision 8), as it does for the constraints of 2.26.
 - The check `routing_pins`: a warning for a pin that leads to an object that is gone, closed or not reachable.
 - Done when: a pinned wire takes the longer duct, the fill follows, and deleting that duct lays the wire the short way
   and reports the pin.
@@ -130,8 +149,8 @@ graph once removes the comparison of all pairs of ducts for every wire. PR 1 hol
 
 - `field::plan` uses the search of PR 1, with segments that can be closed, ties by segment ID and a query for each
   component of the plant network. The present function is the oracle of its tests.
-- Done when: the plan of every example is equal to the present one, and an edit in one hall does not compute the cables
-  of another.
+- Done when: the plan of every example is equal to the present one, except for ties if an example has one, and an edit in
+  one hall does not compute the cables of another.
 
 ### PR 5: The network in the editor (M)
 
