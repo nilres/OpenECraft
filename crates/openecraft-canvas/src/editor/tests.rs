@@ -81,7 +81,7 @@ fn electrical_items_remain_selectable_inside_page_graphics() {
     let mut prj = Project::default();
     prj.symbols.push(UserSymbol {
         key: "user:frame".into(), func: Func::Graphic,
-        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: false }],
+        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: false, color: None, width: 0.0 }],
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:frame".into(), ..Default::default() });
@@ -695,7 +695,7 @@ fn designation_of_poles_on_one_point_is_dragged_together() {
     let (top, bottom) = (p(0.0, -4.0), p(0.0, 4.0));
     prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
-        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false }],
+        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false, color: None, width: 0.0 }],
         pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
@@ -3060,6 +3060,44 @@ fn a_filled_spline_takes_the_points_its_zoom_needs() {
     let (near, far) = (vertices(40.0), vertices(1.0));
     assert!(far >= 40 && far * 2 < every_half, "{far} of {every_half}");
     assert!(near > far, "finer when zoomed in: {near} {far}");
+}
+
+/// A source whose loads wait for the front end (the browser), with a rectangle on every page.
+#[derive(Default)]
+struct Deferred {
+    loads: std::sync::atomic::AtomicUsize,
+}
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Deferred {
+    fn load(&self, _page: u64, hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let shapes = vec![Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() }];
+        Ok((openecraft_core::model::page_graphics::Drawing { shapes, ..Default::default() }, hash.to_string()))
+    }
+
+    fn deferred(&self) -> bool {
+        true
+    }
+}
+
+/// Plan 3.27 PR 12: the hover hit and the snap of a frame index a page whose drawing loads
+/// without it and never load it; once loaded between frames, its items are hit.
+#[test]
+fn the_hover_of_a_page_whose_drawing_loads_loads_nothing() {
+    use openecraft_core::model::page_graphics;
+    let source = std::sync::Arc::new(Deferred::default());
+    let mut prj = Project::default();
+    prj.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let mut ed = Editor { zoom: 8., ..Default::default() };
+    for analysis in [None, Some(1)] {
+        ed.index_analysis = analysis;
+        assert_eq!(ed.hit(&prj, 0, p(10., 15.)), None, "not hit while it loads");
+        assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 0, "the frame loads nothing");
+    }
+    assert!(page_graphics::loads_requested());
+    assert_eq!(page_graphics::load_requested(), 1);
+    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "hit in the next frame");
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 1);
 }
 
 #[test]

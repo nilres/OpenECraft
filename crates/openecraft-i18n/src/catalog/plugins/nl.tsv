@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Voegt een kabelwartel van zijn maat toe voor elke kabel die een kast verlaat en geen vrije wartel vindt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Voegt een kabeldoorvoer naar de rechterbuur toe: ronde uitsparingen tegenover elkaar in beide zijwanden; draden tussen de behuizingen lopen erdoorheen
 Adds a configurator rule: insert a page macro when the condition holds	Voegt een configuratorregel toe: een paginamacro invoegen als aan de voorwaarde is voldaan
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Voegt een steunpunt toe aan de route van een draad, kabel of buis waar die het dichtst bij het opgegeven punt loopt: de route loopt via zijn steunpunten, houdt zijn buigradius en blijft vrij van alles
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Voegt een montagevlak toe aan een kast: een plaat op afstandsbouten, een scheidingswand, een afscherming of een zwenkframe dat aan beide zijden apparaten, rails en kabelgoten draagt (vlakken plane1a, plane1b, ...); scheidingswanden en afschermingen delen haar in compartimenten
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
@@ -1157,7 +1156,6 @@ Remove the scheme from the project	Het schema uit het project verwijderen
 Remove the type: its pages take the built-in type of their kind	Het type verwijderen: de pagina's krijgen het ingebouwde type van hun soort
 Remove unused definitions (default: false)	Ongebruikte definities verwijderen (standaard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Verwijdert een verbindingsklasse; de draden en verbindingsdefinitiepunten ervan verliezen de klasse en nemen hun waarden weer over van de potentiaal of de projectstandaard
-Removes a control point of the route of a wire, cable or tube, or all of them	Verwijdert een steunpunt van de route van een draad, kabel of buis, of alle
 Removes a copper bar	Verwijdert een koperrail
 Removes a layer; its items move to the default layer	Verwijdert een laag; de elementen ervan gaan naar de standaardlaag
 Removes a library item from a standard other than General	Verwijdert een bibliotheekitem uit een andere norm dan General
@@ -1684,7 +1682,6 @@ X of the point in mm from the left of the enclosure	X van het punt in mm vanaf l
 X position in mm	X-positie in mm
 Y of the point in mm from the top of the enclosure	Y van het punt in mm vanaf boven in de behuizing
 Y position in mm (downwards)	Y-positie in mm (naar beneden)
-Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm vanaf de achterwand van de behuizing
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)

@@ -66,7 +66,6 @@ Adds a cable passage to the right neighbour: round cutouts facing each other in 
 Adds a cable to the project; assign wires to it with add_cable_definition	Lisää kaapelin projektiin; liitä johtimet siihen komennolla add_cable_definition
 Adds a check scheme or changes its description; a new one may start as a copy of another	Lisää tarkistuskaavion tai muuttaa sen kuvausta; uusi voi alkaa toisen kopiona
 Adds a configurator rule: insert a page macro when the condition holds	Lisää konfiguraattorin säännön: lisää sivumakro, kun ehto täyttyy
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lisää ohjauspisteen johdon, kaapelin tai putken reittiin kohtaan, jossa se kulkee lähimpänä annettua pistettä: reitti kulkee ohjauspisteidensä kautta, säilyttää taivutussäteensä ja pysyy vapaana kaikesta
 Adds a door, a window, a wall penetration or a building entry to a wall of a room; a door stands on the floor and swings into the room, the check keeps its swing free of cabinets; cables, tubes and pipes pass through a wall penetration into the room behind the wall; cables and pipes from outside the building come in through a building entry	Lisää huoneen seinään oven, ikkunan, seinäläpiviennin tai rakennusläpiviennin; ovi on lattialla ja avautuu huoneeseen, tarkistus pitää sen avautumisalueen vapaana keskuskaapeista; kaapelit, letkut ja putket kulkevat seinäläpiviennin kautta seinän takaiseen huoneeseen; kaapelit ja putket rakennuksen ulkopuolelta tulevat sisään rakennusläpiviennin kautta
 Adds a level to a building: by default on top of the highest one, 3000 mm high; a negative elevation makes a basement	Lisää kerroksen rakennukseen: oletuksena ylimmän päälle, korkeus 3000 mm; negatiivinen korkeus luo kellarikerroksen
 Adds a line type to the line-type table of the project, or changes the one of the name	Lisää viivatyypin projektin viivatyyppitaulukkoon tai muuttaa samannimistä viivatyyppiä
@@ -1893,7 +1892,6 @@ Remove the type: its pages take the built-in type of their kind	Poista tyyppi: s
 Remove the zone	Poista vyöhyke
 Remove unused definitions (default: false)	Poista käyttämättömät määritykset (oletus: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Poistaa yhteysluokan; sen johdot ja yhteyden määrityspisteet menettävät luokan ja saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
-Removes a control point of the route of a wire, cable or tube, or all of them	Poistaa johdon, kaapelin tai putken reitin ohjauspisteen tai kaikki
 Removes a copper bar	Poistaa kuparikiskon
 Removes a layer; its items move to the default layer	Poistaa tason; sen kohteet siirtyvät oletustasolle
 Removes a library item from a standard other than General	Poistaa kirjaston kohteen muusta standardista kuin General
@@ -2723,7 +2721,6 @@ Y of the point in mm from the top of the enclosure	Pisteen Y millimetreinä kote
 Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
 Y position of the first point in mm (downwards)	Ensimmäisen pisteen Y-sijainti millimetreinä (alaspäin)
 Y position of the top left corner in mm (downwards)	Vasemman yläkulman Y-sijainti millimetreinä (alaspäin)
-Z of the point in mm from the rear wall of the enclosure	Pisteen Z millimetreinä kotelon takaseinästä
 Zero quantity requires total counting mode	Nollamäärä vaatii kokonaismäärän laskentatavan
 Zero-based PLC channel index	Nollapohjainen PLC-kanavaindeksi
 Zero-based connection point index	Nollapohjainen liitäntäpisteindeksi

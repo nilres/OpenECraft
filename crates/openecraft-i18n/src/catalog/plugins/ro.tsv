@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Adaugă o presetupă de mărimea potrivită pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Adaugă o trecere de cabluri spre vecinul din dreapta: decupaje rotunde față în față în ambii pereți laterali; conductoarele dintre carcase trec prin ea
 Adds a configurator rule: insert a page macro when the condition holds	Adaugă o regulă de configurator: inserează un macro de pagină când condiția este îndeplinită
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Adaugă un punct de trecere la traseul unui conductor, cablu sau tub acolo unde trece cel mai aproape de punctul dat: traseul trece prin punctele sale de trecere, își păstrează raza de curbură și rămâne liber de orice
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Adaugă un plan de montaj la un dulap: o placă pe distanțiere, un perete despărțitor, o barieră sau un cadru rabatabil care poartă aparate, șine și canale de cablu pe ambele părți (fețe plane1a, plane1b, ...); pereții despărțitori și barierele îl împart în compartimente
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Adaugă un nod al rețelei de trasee (ramificație, trecere, punctul în care se ajunge la o carcasă sau un dispozitiv)
 Adds a page	Adaugă o pagină
@@ -1157,7 +1156,6 @@ Remove the scheme from the project	Eliminarea schemei din proiect
 Remove the type: its pages take the built-in type of their kind	Elimină tipul: paginile lui primesc tipul încorporat al felului lor
 Remove unused definitions (default: false)	Eliminare definiții neutilizate (implicit: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Elimină o clasă de conexiune; conductoarele și punctele de definire a conexiunii ei pierd clasa și preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
-Removes a control point of the route of a wire, cable or tube, or all of them	Elimină un punct de trecere al traseului unui conductor, cablu sau tub, sau pe toate
 Removes a copper bar	Elimină o bară de cupru
 Removes a layer; its items move to the default layer	Elimină un strat; elementele sale se mută pe stratul implicit
 Removes a library item from a standard other than General	Elimină un element de bibliotecă dintr-un standard diferit de General
@@ -1684,7 +1682,6 @@ X of the point in mm from the left of the enclosure	X al punctului în mm de la 
 X position in mm	Poziția X în mm
 Y of the point in mm from the top of the enclosure	Y al punctului în mm de la partea de sus a carcasei
 Y position in mm (downwards)	Poziția Y în mm (în jos)
-Z of the point in mm from the rear wall of the enclosure	Z al punctului în mm de la peretele din spate al carcasei
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) sau document (&)

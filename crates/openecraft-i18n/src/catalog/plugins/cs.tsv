@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Přidá kabelovou vývodku příslušné velikosti pro každý kabel, který opouští skříň a nenajde volnou vývodku: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Přidá kabelovou průchodku k pravému sousedovi: kruhové výřezy proti sobě v obou bočních stěnách; vodiče mezi skříněmi jí procházejí
 Adds a configurator rule: insert a page macro when the condition holds	Přidá pravidlo konfigurátoru: vložit makro stránky, je-li splněna podmínka
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Přidá průchozí bod do trasy vodiče, kabelu nebo trubky tam, kde vede nejblíže k zadanému bodu: trasa vede přes průchozí body, drží poloměr ohybu a vyhýbá se všemu
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Přidá do rozváděče montážní rovinu: desku na distančních sloupcích, přepážku, kryt nebo výklopný rám, který na obou stranách nese přístroje, lišty a kabelové žlaby (plochy plane1a, plane1b, ...); přepážky a kryty jej dělí na oddíly
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Přidá uzel sítě tras v poli (odbočení, průchodka, místo, kde trasa dosáhne skříně nebo přístroje)
 Adds a page	Přidá stránku
@@ -1157,7 +1156,6 @@ Remove the scheme from the project	Odebrat schéma z projektu
 Remove the type: its pages take the built-in type of their kind	Odebrat typ: jeho stránky dostanou vestavěný typ svého druhu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Odstraní třídu spojení; její vodiče a body definice spojení třídu ztratí a převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
-Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
 Removes a layer; its items move to the default layer	Odstraní vrstvu; její objekty se přesunou do výchozí vrstvy
 Removes a library item from a standard other than General	Odebere položku knihovny z jiné normy než General
@@ -1684,7 +1682,6 @@ X of the point in mm from the left of the enclosure	X bodu v mm od levé strany 
 X position in mm	Poloha X v mm
 Y of the point in mm from the top of the enclosure	Y bodu v mm od horní strany skříně
 Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
-Z of the point in mm from the rear wall of the enclosure	Z bodu v mm od zadní stěny skříně
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)

@@ -32,7 +32,6 @@ Adds a bent and drilled copper bar (or replaces the one of the same name in the 
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルごとに、そのサイズのケーブルグランドを追加します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	右隣へのケーブル貫通口を追加します: 両側板に向かい合う円形の切り欠き。エンクロージャー間の電線はここを通ります
 Adds a configurator rule: insert a page macro when the condition holds	コンフィギュレータールールを追加します: 条件が満たされたときにページマクロを挿入
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	電線、ケーブル、チューブのルートが指定した点に最も近く通る位置に経由点を追加します: ルートは経由点を通り、曲げ半径を保ち、何にも触れません
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
 Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
@@ -1142,7 +1141,6 @@ Remove the scheme from the project	スキームをプロジェクトから削除
 Remove the type: its pages take the built-in type of their kind	タイプを削除：そのページは種類の組み込みタイプになります
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	接続クラスを削除します。その電線と接続定義ポイントはクラスを失い、再び電位またはプロジェクトの既定値から値を引き継ぎます
-Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
 Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移ります
 Removes a library item from a standard other than General	General 以外の規格からライブラリ項目を削除します
@@ -1663,7 +1661,6 @@ X of the point in mm from the left of the enclosure	エンクロージャー左�
 X position in mm	X 位置 (mm)
 Y of the point in mm from the top of the enclosure	エンクロージャー上端からの点の Y (mm)
 Y position in mm (downwards)	Y 位置 (mm、下向き)
-Z of the point in mm from the rear wall of the enclosure	エンクロージャー背面壁からの点の Z (mm)
 along needs the side auto	along には側 auto が必要です
 any, wires, cables or tubes	any、wires、cables、または tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-)、または document (&)

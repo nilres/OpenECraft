@@ -32,7 +32,6 @@ Adds a bent and drilled copper bar (or replaces the one of the same name in the 
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 각 케이블에 크기에 맞는 케이블 글랜드를 추가합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a page macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 페이지 매크로 삽입
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	전선, 케이블 또는 튜브의 경로가 지정한 점에 가장 가깝게 지나는 곳에 경유점을 추가: 경로는 경유점을 지나며 굽힘 반경을 유지하고 모든 것을 피합니다
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -1142,7 +1141,6 @@ Remove the scheme from the project	프로젝트에서 스키마 제거
 Remove the type: its pages take the built-in type of their kind	유형 제거: 그 페이지는 종류의 기본 제공 유형을 갖습니다
 Remove unused definitions (default: false)	사용하지 않는 정의 제거(기본값: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	연결 클래스를 제거합니다. 해당 전선과 연결 정의점에서 클래스가 없어지고 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
-Removes a control point of the route of a wire, cable or tube, or all of them	전선, 케이블 또는 튜브 경로의 경유점 하나 또는 전부를 제거
 Removes a copper bar	동바를 제거합니다
 Removes a layer; its items move to the default layer	레이어를 제거합니다. 레이어의 항목은 기본 레이어로 이동합니다
 Removes a library item from a standard other than General	General이 아닌 표준에서 라이브러리 항목을 제거합니다
@@ -1663,7 +1661,6 @@ X of the point in mm from the left of the enclosure	외함 왼쪽부터 점의 X
 X position in mm	X 위치(mm)
 Y of the point in mm from the top of the enclosure	외함 위쪽부터 점의 Y(mm)
 Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
-Z of the point in mm from the rear wall of the enclosure	외함 후면 벽부터 점의 Z(mm)
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
