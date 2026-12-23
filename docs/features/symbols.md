@@ -55,6 +55,15 @@ IEC terminals in strips, numbering and reports. Own symbols are drawn in the sym
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
 
+A symbol can have **inputs**: parameters such as the number of outlets or USB, each with a
+kind (yes / no, number, text), a default and the values it takes. In the symbol editor
+connection points and graphics get a condition over them (`usb`, `outlets >= 2`): they are
+there while it holds, and a preview shows any combination. The properties of a placed
+symbol show its inputs as fields (command `set_symbol_inputs`). A change keeps the tag and
+the wires; one that would take away a connection point with a wire is refused and names the
+wire. The installation symbol *Socket outlet, 1 to 4 outlets* draws single to quadruple with
+and without USB and IP44 this way. The check *Inputs of symbols* lists inputs without a value.
+
 The project's list of standards decides how the shipped symbols are drawn (command
 `set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every
 terminal is drawn square, with `nfpa` the coils, contacts, push buttons, switches,
@@ -97,6 +106,13 @@ the top left corner, y downwards, on the 4 mm grid, each with a name and a point
 own); it answers with what the symbol still lacks. Filled shapes of a drawing stay
 filled only when they are black or nearly so; lighter ones become outlines. A picture
 file may hold up to 4 MiB.
+**DXF:** *Export… › The selected symbol as DXF drawing* writes the whole symbol: lines,
+outlines, circles and texts as such, everything else (fills, colours, conditions, fields,
+pictures) as blocks that carry it, the connection points as blocks `OEC_PIN` with fields
+and the bridges as lines of the layer `OEC_BRIDGE`. *Import…* reads such a drawing back,
+also after it was changed in a CAD program, and the drawing of any other program as the
+graphics of a new symbol; when the open symbol has objects, the editor asks whether to
+append the drawing to it. A drawing may have up to 5 MB and 50,000 objects.
 A selected element shows **grips** like the shapes of a page: the corners and edge
 middles of rectangles, the corners of images (the aspect ratio is kept), the ends and
 corner points of lines and polylines, four points on a circle for its radius. Its round
@@ -134,6 +150,21 @@ device boxes and symbols whose own library symbol is missing are not exchanged.
 that symbol type in the project instead (a scale factor is passed over), each
 keeping its scale, in one undo step (`replace_symbol_for_all`); placements on released pages and on pages
 locked by other users stay as they are.
+Without selecting anything on the pages, the pane **Bulk replace symbols** (ribbon
+**Master data**, group **Symbols**, or **View › Panes**) lists every symbol placed in the
+project with the number of its placements (`list_symbol_types`). Choosing one lists its
+placements by page with their device tags and function texts, all checked: **None**,
+**All**, **Current page only** and the box of a page change that, **Show** turns to a
+placement. The symbols that fit all of them are offered as in the picker, and
+**Replace N symbols** draws the checked placements with the chosen one in one undo step;
+placements on released and generated pages and on pages locked by other users are
+counted and stay as they are.
+**Place in another representation** (right-click menu of a selected symbol of a device, or
+the ribbon beside **Replace symbol…**) draws its function once more: the next click on a
+page places the single-line symbol of a multi-line one (or the other way round), on an
+overview page the function's own symbol. The new symbol shows the data of the function
+(`place_function`); a refusal (a type drawn already, a page that does not allow it) is
+shown.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of

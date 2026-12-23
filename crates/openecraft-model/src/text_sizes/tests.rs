@@ -1,6 +1,6 @@
 use super::*;
 use crate::geom::P;
-use crate::model::arrangement::{ArrangedText, TagText};
+use crate::model::arrangement::{ArrangedText, TagText, TextSettings, UserDefined};
 use crate::model::forms::{Form, FormLayout, ReportForm, Show};
 use crate::model::options::{ModelOption, Parked};
 use crate::model::report_blocks::{PageTable, ReportPart};
@@ -24,6 +24,7 @@ fn every_kind() -> Project {
         pin_text: Some(ArrangedText::default()),
         contact_text: Some(ArrangedText::default()),
         tag_text: Some(TagText { size: 2.5, ..Default::default() }),
+        user_defined: UserDefined { texts: BTreeMap::from([("LABEL".to_string(), TextSettings { size: Some(2.5), ..Default::default() })]) },
         ..Default::default()
     });
     let label = crate::model::panel::ItemLabel { size: Some(3.0), ..Default::default() };
@@ -39,10 +40,8 @@ fn every_kind() -> Project {
     let mut parked_page = Page::default();
     parked_page.texts.push(TextItem::default());
     let parked = |item| Parked { page: 0, index: 0, item, order: Vec::new() };
-    prj.model_options.options.push(ModelOption {
-        parked: vec![parked(Item::Page(Box::new(parked_page))), parked(Item::Text(TextItem::default())), parked(Item::Symbol(Box::new(SymbolInst { props: vec![PlacedProp::default()], ..Default::default() }))), parked(Item::Wire(Box::new(Wire { labels: vec![WireLabel::default()], ..Default::default() })))],
-        ..Default::default()
-    });
+    prj.model_options.options.push(ModelOption::default());
+    prj.model_options.hold(vec![parked(Item::Page(Box::new(parked_page))), parked(Item::Text(TextItem::default())), parked(Item::Symbol(Box::new(SymbolInst { props: vec![PlacedProp::default()], ..Default::default() }))), parked(Item::Wire(Box::new(Wire { labels: vec![WireLabel::default()], ..Default::default() })))]);
     let block = PropertyBlock { rows: Vec::new(), pos: P::default(), step: P::default(), size: 1.0, anchor: Anchor::Left, angle: 0.0, align: BlockAlign::Start, color: None };
     let text = Prim::Text { pos: P::default(), text: "I>".into(), size: 1.0, anchor: Anchor::Left, angle: None, color: None };
     let field = Prim::Field { kind: FieldKind::Tag, pos: P::default(), size: 1.0, anchor: Anchor::Left, angle: None };
@@ -70,7 +69,7 @@ fn every_kind() -> Project {
     let lib = crate::model::standards::Library { plot_frame: vec![crate::frame::PlotFrame { artwork: vec![text.clone()], ..Default::default() }], page_template: vec![template], ..Default::default() };
     prj.standards.libraries.insert("acme".into(), lib);
     each(&mut prj, &mut |s| *s = 2.0);
-    if let Item::Text(t) = &mut prj.model_options.options[0].parked[1].item {
+    if let Item::Text(t) = &mut prj.model_options.lost[0].item {
         t.size = 0.0;
     }
     prj.info.properties.remove(ISO_TEXT_HEIGHTS);
@@ -91,8 +90,8 @@ fn every_kind_of_text_size_is_visited() {
     // label, symbol definition; placement scheme: entry, pin labels, contact image; standard:
     // frame, page template (4); tag block of the page symbol; label of a panel item; text of the
     // floor plan of a room; name of a segment of the plant layout (the tag of a place left as
-    // drawn is none).
-    assert_eq!(sizes(&mut every_kind()).len(), 37);
+    // drawn is none); user defined text of the page symbol.
+    assert_eq!(sizes(&mut every_kind()).len(), 38);
 }
 
 #[test]
@@ -138,7 +137,7 @@ fn a_new_project_is_marked_and_a_file_without_the_mark_is_not() {
 fn every_size_of_the_model_is_known() {
     let expected: BTreeMap<&str, usize> = [
         ("model.rs", 5),                   // installation plan tag, room, legend: font sizes in pt; PlacedProp, TextItem
-        ("model/arrangement.rs", 2),       // ArrangedText, TagText
+        ("model/arrangement.rs", 3),       // ArrangedText, TagText, TextSettings
         ("model/panel.rs", 1),             // ItemLabel
         ("model/field.rs", 1),             // FieldText
         ("model/forms.rs", 4),             // Stamp, ReportForm::text_size, FormItem::Text; FormItem::Qr is no text

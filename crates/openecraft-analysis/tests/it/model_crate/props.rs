@@ -167,6 +167,32 @@ fn schemes_are_captured_applied_and_updated() {
     assert!(apply_to(&mut prj, "Mine", &[51]).is_err());
 }
 
+#[test]
+fn a_text_changed_at_a_symbol_is_kept_on_a_save_until_its_scheme_is_removed() {
+    use openecraft_core::model::options::{Item, Parked};
+    let read = |prj: &Project| Project::from_json(&prj.to_json()).unwrap();
+    let mut prj = Project::default();
+    define_scheme(&mut prj, Scheme { name: "Mine".into(), entries: vec![placed("device.description")], ..Default::default() }).unwrap();
+    prj.pages[0].symbols.push(SymbolInst { id: 51, sym: "coil".into(), ..Default::default() });
+    assert_eq!(apply_to(&mut prj, "Mine", &[51]).unwrap(), 1);
+    assert!(!read(&prj).pages[0].symbols[0].props[0].local);
+    prj.pages[0].symbols[0].props[0].local = true;
+    assert!(read(&prj).pages[0].symbols[0].props[0].local);
+    // Also where it is kept beside the pages.
+    let page = prj.pages[0].clone();
+    let mut off = Project::default();
+    off.model_options.hold(vec![Parked { page: page.id, index: 0, item: Item::Symbol(Box::new(page.symbols[0].clone())), order: Vec::new() }]);
+    let kept = |prj: &Project| prj.switched_off().any(|item| item.symbols().iter().any(|s| s.props[0].local));
+    assert!(kept(&off) && kept(&Project::read_json(&off.to_json()).unwrap()));
+    let mut revision = Project::default();
+    revision.revisions.push(openecraft_core::revision::Revision { pages: openecraft_core::revision::Snapshot(std::sync::Arc::new(vec![page])), ..Default::default() });
+    assert!(read(&revision).revisions[0].pages.0[0].symbols[0].props[0].local);
+    // Without its scheme there is nothing to keep the text from.
+    remove_scheme(&mut prj, "Mine");
+    let s = &prj.pages[0].symbols[0];
+    assert!(s.scheme.is_empty() && s.props.len() == 1 && !s.props[0].local);
+}
+
 fn scheme_of(prj: &Project, name: &str) -> Scheme {
     scheme(prj, name).cloned().unwrap()
 }

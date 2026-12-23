@@ -292,11 +292,15 @@ fn answer(success: bool, out: &str, last_error: &str) -> Result<Value, String> {
     }
 }
 
-/// The name of an uploaded EDZ file without folders; other files are refused.
+/// The name of an uploaded EDZ file without folders; other files are refused, and names
+/// with control characters, which could forge lines of the log.
 pub fn file_name(name: &str) -> Result<String, String> {
     let name = name.rsplit(['/', '\\']).next().unwrap_or("").trim();
     if name.len() <= 4 || !name.to_ascii_lowercase().ends_with(".edz") {
         return Err("only EDZ files (.edz) can be uploaded".into());
+    }
+    if name.chars().any(char::is_control) {
+        return Err("the file name contains control characters".into());
     }
     Ok(name.to_string())
 }
@@ -305,6 +309,13 @@ pub fn file_name(name: &str) -> Result<String, String> {
 pub fn default_importer() -> PathBuf {
     let dir = std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf)).unwrap_or_default();
     dir.join(format!("openecraft-cli{}", std::env::consts::EXE_SUFFIX))
+}
+
+/// Whether the importer needs a listener of its own on this machine (plain HTTP on
+/// 127.0.0.1): the certificate of an HTTPS server is not made out for this machine's
+/// address, and plain HTTP to an address of the network is refused (Require encryption).
+pub fn needs_own_listener(bind: std::net::SocketAddr, tls: bool) -> bool {
+    tls || !(bind.ip().is_loopback() || bind.ip().is_unspecified())
 }
 
 /// The address the importer reaches a server listening on `bind` at.

@@ -57,7 +57,7 @@ impl Namer {
             return verbatim();
         }
         match self.part(structure_prefix(tag)) {
-            Some((ids, structure)) if tag.starts_with(structure.as_str()) => ObjectName { id, kind, structure: ids.clone(), name: tag[structure.len()..].to_string(), verbatim: String::new() },
+            Some((ids, structure)) if tag.starts_with(structure.as_str()) => ObjectName { id, kind, structure: ids.clone(), name: tag[structure.len()..].to_string(), ..Default::default() },
             _ => verbatim(),
         }
     }

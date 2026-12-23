@@ -3,8 +3,9 @@
 //! keys, see `parts-server.example.toml`), the file over the defaults.
 
 use crate::storage::StorageKind;
+use axum::http::HeaderName;
 use clap::Parser;
-use openecraft_auth::server_config;
+use openecraft_auth::{server_config, tls};
 use openecraft_parts::api::{HistoryRetention, DEFAULT_PORT, HISTORY_KEEP};
 use openecraft_parts::legal::LegalNotice;
 use serde::Deserialize;
@@ -79,11 +80,27 @@ pub struct Args {
     /// afterwards (`false`: less memory at rest, slower searches) [default: true].
     #[arg(long, env = "OPENECRAFT_SEARCH_INDEX", value_parser = clap::builder::BoolishValueParser::new())]
     search_index: Option<bool>,
-    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
-    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
-    /// machine; repeatable.
+    /// Reverse proxy whose `--client-ip-header` names the client (counted for failed
+    /// sign-ins), e.g. `127.0.0.1` for nginx or cloudflared on this machine; repeatable.
     #[arg(long = "trusted-proxy", value_delimiter = ',')]
     trusted_proxies: Vec<IpAddr>,
+    /// Header a trusted proxy names the client in, as its last address; it has to set
+    /// or remove what the client sent in it. `CF-Connecting-IP` only if every request
+    /// comes through Cloudflare [default: X-Forwarded-For].
+    #[arg(long)]
+    client_ip_header: Option<String>,
+    /// Certificate chain (PEM) for HTTPS, with `--tls-key`; without a TLS option the
+    /// server speaks plain HTTP (behind a reverse proxy that encrypts).
+    #[arg(long, env = "OPENECRAFT_TLS_CERT")]
+    tls_cert: Option<PathBuf>,
+    /// Private key (PEM) of `--tls-cert`.
+    #[arg(long, env = "OPENECRAFT_TLS_KEY")]
+    tls_key: Option<PathBuf>,
+    /// HTTPS with a self-signed certificate, made at the first start and kept in the
+    /// folder `<data>.tls` beside the database;
+    /// the server prints its fingerprint for the users to compare.
+    #[arg(long, env = "OPENECRAFT_TLS_SELF_SIGNED", num_args = 0..=1, default_missing_value = "true", value_parser = clap::builder::BoolishValueParser::new())]
+    tls_self_signed: Option<bool>,
     /// Path the server is also reached under behind a reverse proxy that sends it on,
     /// e.g. `/parts` for `https://example.com/parts`; the root keeps working.
     #[arg(long, env = "OPENECRAFT_BASE_PATH")]
@@ -127,12 +144,16 @@ struct File {
     dashboard: Option<bool>,
     search_index: Option<bool>,
     trusted_proxies: Vec<IpAddr>,
+    client_ip_header: Option<String>,
     base_path: Option<String>,
     history_keep: Option<u64>,
     history_max_age_days: Option<u64>,
     importer: Option<PathBuf>,
     master_data: Option<PathBuf>,
     max_upload_gb: Option<u64>,
+    tls_cert: Option<PathBuf>,
+    tls_key: Option<PathBuf>,
+    tls_self_signed: Option<bool>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -164,12 +185,16 @@ pub struct Settings {
     pub search_index: bool,
     /// Reverse proxies whose headers name the client.
     pub trusted_proxies: Vec<IpAddr>,
+    /// The header they name it in.
+    pub client_ip_header: HeaderName,
     /// Path the server is also reached under (`/parts`, no trailing slash).
     pub base_path: Option<String>,
     /// History kept per part.
     pub history: HistoryRetention,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
+    /// The certificate of HTTPS; `None`: plain HTTP.
+    pub tls: Option<tls::Source>,
     /// The program that imports uploaded EDZ files; `None`: beside the server.
     pub importer: Option<PathBuf>,
     /// EPLAN master data for the imports of uploaded files.
@@ -193,7 +218,17 @@ impl Settings {
     /// [`Settings::merge`] with the settings that can be wrong checked.
     fn checked(args: Args, file: File) -> Result<Settings, String> {
         let base_path = openecraft_web::base_path::parse(args.base_path.as_deref().or(file.base_path.as_deref()).unwrap_or(""))?;
-        Ok(Settings { base_path, ..Settings::merge(args, file) })
+        let client_ip_header = openecraft_auth::client_ip_header(args.client_ip_header.as_deref().or(file.client_ip_header.as_deref()))?;
+        let in_file = |p: PathBuf| match &args.config {
+            Some(config) => server_config::relative_to(config, p),
+            None => p,
+        };
+        let cert = args.tls_cert.clone().or(file.tls_cert.clone().map(in_file));
+        let key = args.tls_key.clone().or(file.tls_key.clone().map(in_file));
+        let self_signed = args.tls_self_signed.or(file.tls_self_signed).unwrap_or(false);
+        let settings = Settings::merge(args, file);
+        let tls = tls::Source::from_options(cert, key, self_signed, settings.data.with_extension("tls"))?;
+        Ok(Settings { base_path, client_ip_header, tls, ..settings })
     }
 
     fn merge(args: Args, file: File) -> Settings {
@@ -217,12 +252,14 @@ impl Settings {
             dashboard: args.dashboard.or(file.dashboard),
             search_index: args.search_index.or(file.search_index).unwrap_or(true),
             trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
+            client_ip_header: openecraft_auth::DEFAULT_CLIENT_IP_HEADER,
             base_path: None,
             history: HistoryRetention {
                 keep: args.history_keep.or(file.history_keep).map_or(HISTORY_KEEP, |n| usize::try_from(n).unwrap_or(usize::MAX).max(1)),
                 max_age_days: args.history_max_age_days.or(file.history_max_age_days),
             },
             legal: file.legal,
+            tls: None,
             importer: args.importer.or(file.importer.map(in_file)),
             master_data: args.master_data.or(file.master_data.map(in_file)),
             max_upload_gb: args.max_upload_gb.or(file.max_upload_gb).unwrap_or(crate::uploads::DEFAULT_MAX_GB).max(1),

@@ -1112,7 +1112,7 @@ fn designations_of_poles_on_one_point_are_placed_together() {
     let (top, bottom) = (p(0.0, -4.0), p(0.0, 4.0));
     prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
-        pins: [top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false }).collect(),
+        pins: [top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 999999, sym: "user:poles".into(), pos: p(100.0, 100.0), pins: ["1", "2", "3", "4"].map(String::from).to_vec(), ..Default::default() });
@@ -1253,7 +1253,7 @@ fn imported_symbols_are_scaled_with_their_wires_and_keep_their_texts() {
     s.project_mut().unwrap().symbols.push(UserSymbol {
         key: "user:big".into(),
         prims: vec![Prim::Line { a: p(0., -16.), b: p(0., 16.), dashed: false }, Prim::Text { pos: p(4., 0.), text: "BIG".into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None }],
-        pins: vec![UserPin { pos: p(0., -16.), label: "1".into(), internal: false }, UserPin { pos: p(0., 16.), label: "2".into(), internal: false }],
+        pins: vec![UserPin { pos: p(0., -16.), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0., 16.), label: "2".into(), internal: false, ..Default::default() }],
         ..Default::default()
     });
     let placed = run(&mut s, "place_symbol", json!({"page":"1","symbol":"user:big","x":80,"y":80,"tag":"-A1"})).unwrap();
@@ -2557,6 +2557,16 @@ fn placement_commands_make_only_typed_ops() {
 }
 
 #[test]
+fn place_function_rounds_to_the_grid_unless_the_position_is_exact() {
+    let prj = placements_project();
+    let plugins = setup().0;
+    let at = |exact: bool| json!({"id": 100, "page": "3", "symbol": "cb3", "x": 61, "y": 62.5, "exact": exact});
+    let placed = |args: Value| step(&plugins, &prj, "place_function", args, true, &[]).pages[2].symbols[0].pos;
+    assert_eq!(placed(at(true)), openecraft_core::geom::p(61.0, 62.5));
+    assert_eq!(placed(at(false)), openecraft_core::geom::p(61.0, 62.5).snap(openecraft_core::geom::GRID));
+}
+
+#[test]
 fn place_function_refuses_what_the_type_does_not_allow() {
     use crate::builtin::step_testing::refused;
     let (p, _) = setup();
@@ -3134,6 +3144,27 @@ fn list_symbol_replacements_names_the_symbols_all_of_them_take() {
 }
 
 #[test]
+fn list_symbol_types_counts_the_placements_of_every_symbol_of_the_project() {
+    use crate::builtin::step_testing::{attempt, read};
+    let (plugins, _) = setup();
+    let mut prj = two_coils();
+    let mut released = Page::new(prj.new_id(), "2", "", PageKind::Schematic);
+    released.locked = true;
+    released.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(60.0, 100.0), tag: "-K2".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    released.symbols.push(SymbolInst { id: prj.new_id(), sym: openecraft_core::symbols::DEVICE_BOX.into(), pos: p(120.0, 100.0), tag: "-K3".into(), ..Default::default() });
+    prj.pages.push(released);
+    // The hand-made pages as a transaction leaves them: with the rows of their devices.
+    let (_, prj, _) = attempt(&plugins, &prj, "list_symbol_types", json!({}));
+    let list = read(&plugins, &prj, "list_symbol_types", json!({})).unwrap();
+    let keys: Vec<&str> = list.as_array().unwrap().iter().filter_map(|r| r["key"].as_str()).collect();
+    assert_eq!(keys, ["coil", "pot_24"], "device boxes are not exchanged");
+    let coil = &list[0];
+    assert_eq!((coil["placements"].as_u64(), coil["editable"].as_u64(), coil["on_released_pages"].as_u64(), coil["pins"].as_u64()), (Some(3), Some(2), Some(1), Some(2)));
+    let found = read(&plugins, &prj, "list_symbol_types", json!({"query": "POT"})).unwrap();
+    assert_eq!(found.as_array().unwrap().len(), 1);
+}
+
+#[test]
 fn copy_symbol_to_project_draws_the_symbols_with_a_copy_of_their_symbol() {
     use crate::builtin::step_testing::{refused, step};
     let (p, _) = setup();
@@ -3197,4 +3228,61 @@ fn a_symbol_copied_into_the_project_keeps_what_its_functions_are() {
     assert_eq!((s.sym.starts_with("user:"), s.function_def.as_str()), (true, "fn.coil"));
     // The simulation still switches -K1 with the copy.
     assert_eq!(issues(&after), issues(&prj));
+}
+
+/// Issue #745: the compact interruption point is an interruption point like the classic one: they
+/// pair by name across pages, and replacing one by the other keeps the pair.
+#[test]
+fn the_compact_interruption_point_pairs_with_the_classic_one() {
+    let mut s = crate::builtin::testing::new_session();
+    let prj = s.project_mut().unwrap();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "", openecraft_core::model::PageKind::Schematic));
+    let def = openecraft_core::symbols::library().iter().find(|d| d.key == "intr_compact").unwrap();
+    assert_eq!((def.func, def.name), (openecraft_core::symbols::Func::Interruption, "Interruption point, compact"));
+    // Outgoing with its arrow down, incoming with its arrow up.
+    let place = |s: &mut crate::builtin::testing::Session, page: &str, symbol: &str, rotation: i32| {
+        run(s, "place_symbol", json!({ "page": page, "symbol": symbol, "label": "L1", "x": 40, "y": 40, "rotation": rotation })).unwrap()["id"].as_u64().unwrap()
+    };
+    let out = place(&mut s, "1", "intr_compact", 0);
+    let inc = place(&mut s, "2", "intr", 180);
+    let refs = |s: &mut crate::builtin::testing::Session, id: u64| run(s, "list_cross_references", json!({ "id": id })).unwrap()[0]["references"].as_array().unwrap().iter().map(|r| r["id"].as_u64()).collect::<Vec<_>>();
+    assert_eq!((refs(&mut s, out), refs(&mut s, inc)), (vec![Some(inc)], vec![Some(out)]));
+    run(&mut s, "update_symbol", json!({ "page": "2", "id": inc, "symbol": "intr_compact" })).unwrap();
+    assert_eq!(refs(&mut s, out), vec![Some(inc)]);
+}
+
+#[test]
+fn inputs_of_symbols_are_defined_and_set_by_commands() {
+    use crate::builtin::step_testing::{refused, step};
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let pin = |x: f32, label: &str| UserPin { pos: openecraft_core::geom::p(x, -8.0), label: label.into(), ..Default::default() };
+    let line = symbols::Prim::Line { a: openecraft_core::geom::p(0.0, -8.0), b: openecraft_core::geom::p(0.0, 0.0), dashed: false };
+    prj.symbols.push(UserSymbol { key: "user:socket".into(), name: "Socket".into(), letter: "X".into(), func: Func::Main { mirror: false }, prims: vec![line], pins: vec![pin(0.0, "L"), pin(4.0, "D")], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 20, sym: "user:socket".into(), tag: "-X1".into(), pos: openecraft_core::geom::p(60.0, 100.0), pins: vec!["L".into(), "D".into()], ..Default::default() });
+    prj.fix_next_id();
+    let inputs = json!({"items": [{"name": "usb", "kind": "bool", "default": false}, {"name": "outlets", "kind": "number", "default": 1, "values": [1, 2, 3, 4]}]});
+    let prj = step(&p, &prj, "define_symbol_inputs", json!({"symbol": "user:socket", "inputs": inputs, "pins": {"1": "usb"}, "graphics": {"0": "outlets >= 2"}}), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].pins, ["L"]);
+    assert_eq!((prj.symbols[0].inputs[1].default.as_deref(), prj.symbols[0].inputs[1].values.len()), (Some("1"), 4));
+
+    let prj = step(&p, &prj, "set_symbol_inputs", json!({"id": 20, "values": {"usb": true, "outlets": 3}}), true, &[page]);
+    assert_eq!((prj.pages[0].symbols[0].sym.as_str(), &prj.pages[0].symbols[0].pins[..]), ("user:socket?outlets=3&usb=true", &["L".to_string(), "D".to_string()][..]));
+    let mut s = new_session();
+    *s.project_mut().unwrap() = prj.clone();
+    let listed = run(&mut s, "define_symbol_inputs", json!({"symbol": "user:socket"})).unwrap();
+    assert_eq!((&listed["pins"][1]["when"], &listed["graphics"][0]["when"]), (&json!("usb"), &json!("outlets >= 2")));
+    assert_eq!(run(&mut s, "list_symbols", json!({"query": "user:socket"})).unwrap()[0]["inputs"][0]["name"], "usb");
+    let set = run(&mut s, "set_symbol_inputs", json!({"id": 20, "values": {"usb": null}})).unwrap();
+    assert_eq!((&set["inputs"], set["pins"].as_array().unwrap().len()), (&json!({"outlets": "3"}), 1));
+
+    assert!(refused(&p, &prj, "set_symbol_inputs", json!({"id": 20, "values": {"outlets": 5}})).contains("1, 2, 3, 4"));
+    assert!(refused(&p, &prj, "set_symbol_inputs", json!({"id": 20, "values": {"usb": [1]}})).contains("[1]"));
+    assert!(refused(&p, &prj, "define_symbol_inputs", json!({"symbol": "user:socket", "pins": {"0": "gone"}})).contains("gone"));
+    let mut released = prj;
+    released.pages[0].locked = true;
+    refused(&p, &released, "set_symbol_inputs", json!({"id": 20, "values": {"usb": false}}));
 }

@@ -29,6 +29,10 @@ Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
+Align bottom	Вирівняти вниз
+Align left	Вирівняти ліворуч
+Align right	Вирівняти праворуч
+Align top	Вирівняти вгору
 Aluminium	Алюміній
 Ambient temperature	Температура навколишнього середовища
 Angle	Кут
@@ -81,7 +85,9 @@ Catalog id	Ідентифікатор каталогу
 Category	Категорія
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категорія; \" / \" розділяє її рівні, напр. Двигуни / Зірка-трикутник
 Centimetre	Сантиметр
+Centre horizontally	Центрувати по горизонталі
 Centre point	Центр
+Centre vertically	Центрувати по вертикалі
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
@@ -800,6 +806,7 @@ State	Стан
 Status	Стан
 Step {} of the batch ({}) failed, the batch was taken back: {}	Крок {} пакета ({}) не виконано, пакет скасовано: {}
 Stop	Стоп
+Stored scripts	Збережені скрипти
 String	Ланцюжок
 Strip	Клемник
 Structure	Структура
@@ -901,6 +908,7 @@ Unknown kind of library item: {}	Невідомий вид елемента бі
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
 Unknown macro box	Невідома рамка макросу
+Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
@@ -956,6 +964,7 @@ Working plane	Робоча площина
 X position in mm (window macros)	Положення X у мм (макроси вікон)
 Y position in mm, downwards (window macros)	Положення Y у мм, донизу (макроси вікон)
 Yes	Так
+Yes / no	Так / ні
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ заборонено
 approved	погоджено
@@ -986,6 +995,7 @@ yes	так
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
 {} cannot be operated by hand	{} не можна привести в дію вручну
+{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
@@ -998,6 +1008,7 @@ yes	так
 {} lx, uniformity {}	{} lx, рівномірність {}
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
+{} on page {}	{} на сторінці {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} symbols	Символів: {}

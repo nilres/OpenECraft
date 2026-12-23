@@ -29,6 +29,10 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
+Align bottom	아래쪽 맞춤
+Align left	왼쪽 맞춤
+Align right	오른쪽 맞춤
+Align top	위쪽 맞춤
 Aluminium	알루미늄
 Ambient temperature	주위 온도
 Angle	각도
@@ -78,7 +82,9 @@ Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	범주. \" / \"로 수준을 구분합니다. 예: 모터 / 스타-델타
+Centre horizontally	가로 가운데 맞춤
 Centre point	중심
+Centre vertically	세로 가운데 맞춤
 Centred	가운데
 Certificates	인증서
 Change	변경
@@ -793,6 +799,7 @@ State	상태
 Status	상태
 Step {} of the batch ({}) failed, the batch was taken back: {}	배치의 단계 {} ({})이(가) 실패하여 배치 전체를 취소했습니다: {}
 Stop	정지
+Stored scripts	저장된 스크립트
 String	스트링
 Strip	피복 제거
 Structure	구조
@@ -894,6 +901,7 @@ Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}
 Unknown macro box	알 수 없는 매크로 박스
+Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown node: {}	알 수 없는 노드: {}
 Unknown option {}	알 수 없는 옵션 {}
 Unknown parameter: {}	알 수 없는 매개 변수: {}
@@ -949,6 +957,7 @@ Working plane	작업면
 X position in mm (window macros)	X 위치(mm, 창 매크로)
 Y position in mm, downwards (window macros)	Y 위치(mm, 아래쪽 방향, 창 매크로)
 Yes	예
+Yes / no	예 / 아니요
 Zs max (Ω)	Zs 최대 (Ω)
 access denied	액세스가 거부되었습니다
 approved	승인됨
@@ -989,6 +998,7 @@ yes	예
 {} lx, uniformity {}	{} lx, 균제도 {}
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
+{} on page {}	페이지 {1}의 {0}
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} symbols	심볼 {}개
