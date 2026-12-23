@@ -25,3 +25,69 @@ fn a_longer_typed_text_is_looked_up_among_the_lines_the_shorter_one_matched() {
         assert_eq!(found_now(&session.prj, "pu", sizes, Some(none)).found.len(), 1, "a text that does not contain the earlier one is looked up in full");
     });
 }
+
+/// The texts the pane draws, with every section of it unfolded.
+fn drawn(session: &mut Session, st: &mut LanguagesUi) -> Vec<String> {
+    let ctx = egui::Context::default();
+    let input = || egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0))), ..Default::default() };
+    let mut out = Vec::new();
+    // The first frame of a grid only measures it.
+    for _ in 0..3 {
+        let mut full = ctx.run_ui(input(), |ui| _ = languages_pane(session, st, &[], ui));
+        out = std::mem::take(&mut full.shapes).into_iter().filter_map(|s| if let egui::Shape::Text(t) = s.shape { Some(t.galley.text().to_string()) } else { None }).collect();
+        full.drop_without_applying_deltas();
+    }
+    out
+}
+
+#[test]
+fn a_text_is_put_on_the_list_and_taken_off_in_one_step_each_and_leaves_the_dictionary_grid() {
+    let mut prj = openecraft_core::model::Project::default();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.dictionary.insert("Siemens".into(), BTreeMap::new());
+    prj.languages.dictionary.insert("Motor".into(), BTreeMap::new());
+    let mut session = Session::new(prj, None);
+    let mut st = LanguagesUi { new_keep: " Siemens".into(), ..Default::default() };
+    let shown = |out: &[String], text: &str| out.iter().any(|t| t == text);
+    let out = drawn(&mut session, &mut st);
+    assert!(shown(&out, "Siemens") && shown(&out, "Motor"), "{out:?}");
+    let rev = session.history.rev;
+    languages_step(&mut session, &mut st, Step::Keep("Siemens".into())).unwrap();
+    assert_eq!(session.history.rev, rev + 1);
+    assert!(session.prj.languages.keeps("Siemens") && st.new_keep.is_empty());
+    let out = drawn(&mut session, &mut st);
+    assert!(!shown(&out, "Siemens") && shown(&out, "Motor"), "{out:?}");
+    assert!(out.iter().any(|t| t.contains("(1)")), "the list tells how many it holds: {out:?}");
+    session.undo();
+    assert!(!session.prj.languages.keeps("Siemens"));
+    session.redo();
+    let rev = session.history.rev;
+    languages_step(&mut session, &mut st, Step::Unkeep("Siemens".into())).unwrap();
+    assert_eq!(session.history.rev, rev + 1);
+    assert!(shown(&drawn(&mut session, &mut st), "Siemens"));
+}
+
+#[test]
+fn numbered_texts_are_one_line_of_the_grid_and_its_translation_covers_them() {
+    let mut prj = openecraft_core::model::Project::default();
+    prj.languages.targets = vec!["de".into()];
+    for n in 1..=40 {
+        prj.devices.entry(format!("-M{n}")).or_default().description = format!("Motor {n}");
+    }
+    prj.pages[0].description.clear();
+    let mut session = Session::new(prj, None);
+    let mut st = LanguagesUi { untranslated: Some("de".into()), ..Default::default() };
+    languages_step(&mut session, &mut st, Step::Collect).unwrap();
+    let out = drawn(&mut session, &mut st);
+    assert_eq!(out.iter().filter(|t| t.starts_with("Motor ")).collect::<Vec<_>>(), ["Motor %0"], "{out:?}");
+    let open = tr_fmt!("{} ({} open)", language_name("de"), 1);
+    assert!(out.contains(&open), "{out:?}");
+    let mut langs = session.prj.languages.clone();
+    langs.set("Motor %0", "de", "Antrieb %0");
+    open_languages(&mut session, langs).unwrap();
+    session.commit(true);
+    let out = drawn(&mut session, &mut st);
+    assert!(!out.contains(&open) && !out.iter().any(|t| t == "Motor %0"), "{out:?}");
+    session.undo();
+    assert!(drawn(&mut session, &mut st).contains(&open), "one undo step");
+}

@@ -2182,6 +2182,7 @@ impl eframe::App for App {
         self.panel_ui.double_click_other = self.shell.double_click_other;
         self.panel_ui.gpu_3d = self.shell.gpu_3d && frame.gl().is_some();
         self.lighting.view.gpu_3d = self.panel_ui.gpu_3d;
+        self.editor.gpu_pages = openecraft_canvas::scene2d::gpu::from_env() && frame.gl().is_some();
         openecraft_ui::nav::set(&ctx, self.editor.gestures.nav(self.shell.nav));
         crate::shortcuts::set(&ctx, &self.editor.shortcuts);
         crate::gestures::set(&ctx, &self.editor.gestures);

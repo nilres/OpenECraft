@@ -7,8 +7,8 @@
 //! become [`Vertex`]es; [`Scene::expand`] is the twin of the vertex shader of the graphics card
 //! (plan step 4) and turns them into the triangles the painter ([`EguiDraw`]) would draw at a
 //! view: the same widths, feathering, miters, dashes and pixel snapping. Texts and pictures
-//! are still drawn by the painter ([`Scene::paint`]) until plan step 3. Not used by the editor
-//! yet.
+//! are still drawn by the painter ([`Scene::paint`]) until plan step 3. [`gpu`] draws a scene with
+//! the graphics card; the editor uses it when `OEC_GPU_PAGES=1` ([`gpu::from_env`]).
 
 use crate::editor::{fill_mesh, fingerprint, stroke_runs, unfit_for_egui, EguiDraw, Palette, Runs, Textures};
 use egui::emath::GuiRounding;
@@ -71,7 +71,8 @@ pub mod role {
 /// Flags of a vertex: the point of a vertical (`SNAP_X`) or horizontal (`SNAP_Y`) line
 /// rounded to pixels, at the end with the lower coordinate along it (`LOW`); the outer edges
 /// at the start or end of an open line extended by a pixel (`CAP_START`, `CAP_END`); a circle
-/// filled (`FILLED`).
+/// filled (`FILLED`); a dashed line, its distance from the start in `radius` (`DASHED`), rounded
+/// to pixels only across it.
 pub mod flag {
     pub const SNAP_X: u16 = 1;
     pub const SNAP_Y: u16 = 2;
@@ -79,6 +80,7 @@ pub mod flag {
     pub const CAP_START: u16 = 8;
     pub const CAP_END: u16 = 16;
     pub const FILLED: u16 = 32;
+    pub const DASHED: u16 = 64;
 }
 
 /// A vertex of a scene, in page millimetres: 36 bytes.
@@ -90,7 +92,8 @@ pub struct Vertex {
     pub normal: [f32; 2],
     /// Width of the stroke, mm.
     pub width: f32,
-    /// Radius of a circle, mm; on a vertical or horizontal line, where its other end lies along it.
+    /// Radius of a circle, mm; on a vertical or horizontal line, where its other end lies along it;
+    /// on a dashed line, the distance from its start.
     pub radius: f32,
     /// Size of a reference drawing item, mm: left out under half a pixel; 0: always drawn.
     pub detail: f32,
@@ -136,10 +139,11 @@ pub fn ink_of(code: u32) -> Ink {
 pub enum Piece {
     /// Triangles: a range of [`Geometry::indices`].
     Mesh(std::ops::Range<u32>),
-    /// A dashed line: the eight vertices of its stroke from this one, cut into dashes by the view.
-    Dashed(u32),
-    /// A circle: the four corners of its square from this vertex.
-    Circle(u32),
+    /// A dashed line: the eight vertices of its stroke from this one, cut into dashes by the view,
+    /// and its triangles (a range of [`Geometry::indices`]).
+    Dashed(u32, std::ops::Range<u32>),
+    /// A circle: the four corners of its square from this vertex, and its two triangles.
+    Circle(u32, std::ops::Range<u32>),
     /// A text or a picture, drawn by the painter: the index of the call.
     Painter(u32),
 }
@@ -219,17 +223,24 @@ impl Scene {
                 if !mesh.is_empty() {
                     painter.add(Shape::mesh(std::mem::take(&mut mesh)));
                 }
-                let mut d = EguiDraw { painter, origin: view.origin, zoom: view.zoom, pal: view.pal, force: None, mirror: None, textures, links: Vec::new() };
-                match &c.calls[*i as usize] {
-                    Call::Text(pos, text, style, ink) => d.styled_text(*pos, text, style, *ink),
-                    Call::Image(img) => d.image(img),
-                    Call::ImageQuad(img, corners) => d.image_quad(img, corners),
-                    _ => {}
-                }
+                c.paint_call(painter, view, textures, *i);
             }
         }
         if !mesh.is_empty() {
             painter.add(Shape::mesh(mesh));
+        }
+    }
+}
+
+impl Chunk {
+    /// Draws the text or picture of call `i` with `painter` at `view`, as [`EguiDraw`] does.
+    pub fn paint_call(&self, painter: &Painter, view: &View, textures: Option<&Textures>, i: u32) {
+        let mut d = EguiDraw { painter, origin: view.origin, zoom: view.zoom, pal: view.pal, force: None, mirror: None, textures, links: Vec::new() };
+        match &self.calls[i as usize] {
+            Call::Text(pos, text, style, ink) => d.styled_text(*pos, text, style, *ink),
+            Call::Image(img) => d.image(img),
+            Call::ImageQuad(img, corners) => d.image_quad(img, corners),
+            _ => {}
         }
     }
 }
@@ -541,9 +552,7 @@ impl Tess {
     /// A line from `a` to `b`: its flags at both ends where egui rounds it to pixels.
     fn segment(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
         let (a, b) = (pos2(a.x, a.y), pos2(b.x, b.y));
-        let axis = if dashed {
-            0
-        } else if a.x == b.x {
+        let axis = if a.x == b.x {
             flag::SNAP_X
         } else if a.y == b.y {
             flag::SNAP_Y
@@ -551,22 +560,26 @@ impl Tess {
             0
         };
         let a_low = if axis == flag::SNAP_X { a.y < b.y } else { a.x < b.x };
-        let low = |is: bool| if axis != 0 && is { flag::LOW } else { 0 };
+        let low = |is: bool| if axis != 0 && is && !dashed { flag::LOW } else { 0 };
         let start = self.g.vertices.len() as u32;
         self.stroke(&open_normals(&[a, b]), width, ink, Some([axis | low(a_low), axis | low(!a_low)]), None);
         // Each end knows where the other lies along the line: rounded onto the same pixel, egui
         // draws nothing of it.
         let along = |q: Pos2| if axis == flag::SNAP_X { q.y } else { q.x };
-        if axis != 0 {
+        if axis != 0 && !dashed {
             for (k, v) in self.g.vertices[start as usize..].iter_mut().enumerate() {
                 v.radius = along(if k < 4 { b } else { a });
             }
         }
         if dashed {
-            // The view cuts the line into dashes.
-            if let Some(Piece::Mesh(_)) = self.g.pieces.last() {
-                self.g.pieces.pop();
-                self.g.pieces.push(Piece::Dashed(start));
+            // The view cuts the line into dashes; the graphics card by the distance along it.
+            if let Some(Piece::Mesh(range)) = self.g.pieces.pop() {
+                self.g.pieces.push(Piece::Dashed(start, range));
+            }
+            let len = (b - a).length();
+            for (k, v) in self.g.vertices[start as usize..].iter_mut().enumerate() {
+                v.flags |= flag::DASHED;
+                v.radius = if k < 4 { 0.0 } else { len };
             }
         }
     }
@@ -623,9 +636,7 @@ impl Tess {
         }
         self.tri(first, first + 1, first + 2);
         self.tri(first, first + 2, first + 3);
-        self.piece(from);
-        self.g.pieces.pop();
-        self.g.pieces.push(Piece::Circle(first));
+        self.g.pieces.push(Piece::Circle(first, from..from + 6));
     }
 }
 
@@ -734,8 +745,8 @@ impl View<'_> {
                 out.vertices.extend(g.vertices[lo as usize..=hi as usize].iter().map(|v| self.vertex(v)));
                 out.indices.extend(indices.iter().map(|i| base + i - lo));
             }
-            Piece::Dashed(first) => self.dashes(&g.vertices[*first as usize..*first as usize + 8], out),
-            Piece::Circle(first) => self.circle(&g.vertices[*first as usize], out),
+            Piece::Dashed(first, _) => self.dashes(&g.vertices[*first as usize..*first as usize + 8], out),
+            Piece::Circle(first, _) => self.circle(&g.vertices[*first as usize], out),
             Piece::Painter(_) => {}
         }
     }
@@ -778,6 +789,8 @@ impl View<'_> {
         Tessellator::new(self.ppp, options, [1, 1], Vec::new()).tessellate_circle(shape, out);
     }
 }
+
+pub mod gpu;
 
 #[cfg(test)]
 mod tests;
