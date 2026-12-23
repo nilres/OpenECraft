@@ -104,7 +104,7 @@ const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).
-const NOT_PATHS: [(&str, &str); 6] = [("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
+const NOT_PATHS: [(&str, &str); 7] = [("branch_merge", "take"), ("check_parts", "check"), ("vault_browse", "folder"), ("vault_upload", "folder"), ("convert_project", "format"), ("create_symbol_from_image", "data"), ("resolve_client_clash", "theirs")];
 
 /// A path as people write it: without the `\\?\` prefix of a canonical Windows path.
 fn shown(path: &Path) -> String {
@@ -274,7 +274,7 @@ impl Host for Cli<'_> {
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
-        let result = self.run(name, args);
+        let result = keep_on_branch(self.0, name).and_then(|_| self.run(name, args));
         if let Err(e) = &result {
             crate::log_file::failed(name, e);
         }
@@ -298,30 +298,102 @@ impl Host for Cli<'_> {
     }
 }
 
-pub fn serve(session: &mut Session, mut input: impl BufRead, mut output: impl Write) -> Result<(), String> {
-    session.origin = openecraft_core::engine::Origin::Mcp;
-    while let Some(line) = next_line(&mut input)? {
-        let line = match line {
-            Ok(line) => line,
-            Err(e) => {
-                writeln!(output, "{}", mcp::error(Value::Null, -32700, &format!("parse error: {e}")))
-                    .and_then(|_| output.flush())
-                    .map_err(|e| e.to_string())?;
-                continue;
-            }
-        };
-        if line.trim().is_empty() {
-            continue;
-        }
-        let reply = match serde_json::from_str::<Value>(&line) {
-            Ok(msg) => handle(session, &msg),
-            Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
-        };
-        if let Some(reply) = reply {
-            writeln!(output, "{reply}").and_then(|_| output.flush()).map_err(|e| e.to_string())?;
-        }
+/// An agent kept on a branch (roadmap 3.12) works on it from its first tool on a project folder and cannot leave,
+/// merge or discard it, nor write the files of a project past it.
+pub(crate) fn keep_on_branch(session: &mut Session, name: &str) -> Result<(), String> {
+    let Some(branch) = session.mcp_branch.clone() else { return Ok(()) };
+    if tools::branches::LEAVE.contains(&name) {
+        return Err(only_branch(&branch));
+    }
+    if session.branch.is_none() && session.folder().is_some() {
+        tools::branches::switch(session, &branch, true)?;
     }
     Ok(())
+}
+
+/// Why an agent kept on `branch` does not get a tool or a file.
+pub(crate) fn only_branch(branch: &str) -> String {
+    openecraft_api::coded(openecraft_api::ErrorKind::Refused, openecraft_i18n::tr_fmt!("This agent works on the branch {} only (OPENECRAFT_MCP_BRANCH)", branch))
+}
+
+/// The branch from `OPENECRAFT_MCP_BRANCH`, if set.
+pub fn branch_from_env() -> Option<String> {
+    std::env::var("OPENECRAFT_MCP_BRANCH").ok().map(|b| b.trim().to_string()).filter(|b| !b.is_empty())
+}
+
+/// What the loop of the server hears: a message, the end of the input, or a request of
+/// another program to the project folder this server hosts.
+enum Heard {
+    /// A line, or why it is no message (too long, not UTF-8).
+    Line(Result<String, String>),
+    /// The input cannot be read.
+    Failed(String),
+    End,
+    Wake,
+}
+
+/// The longest wait of the loop for a message while nothing is due.
+const WAIT: std::time::Duration = std::time::Duration::from_secs(1);
+
+/// Answers the messages of `input` on `output` until the input ends. The input is read on a
+/// thread of its own, so that between the messages, while the agent thinks, the server hosts
+/// the project folder it opened for the other programs on this computer: it answers their
+/// requests and folds its journal into the files when it is time (`Session::between_calls`).
+/// A request that arrives during a tool call is answered after it. At the end the folder
+/// gets what it lacks and another program may take it over.
+pub fn serve(session: &mut Session, mut input: impl BufRead + Send + 'static, mut output: impl Write) -> Result<(), String> {
+    session.origin = openecraft_core::engine::Origin::Mcp;
+    session.hosts = true;
+    session.mcp_branch = session.mcp_branch.take().or_else(branch_from_env);
+    let (tx, heard) = std::sync::mpsc::channel();
+    let waker = tx.clone();
+    session.set_wake(std::sync::Arc::new(move || _ = waker.send(Heard::Wake)));
+    std::thread::Builder::new()
+        .name("mcp-input".into())
+        .spawn(move || {
+            loop {
+                let heard = match next_line(&mut input) {
+                    Ok(Some(line)) => Heard::Line(line),
+                    Ok(None) => Heard::End,
+                    Err(e) => Heard::Failed(e),
+                };
+                let last = !matches!(heard, Heard::Line(_));
+                if tx.send(heard).is_err() || last {
+                    return;
+                }
+            }
+        })
+        .map_err(|e| e.to_string())?;
+    let result = answer_messages(session, &heard, &mut output);
+    session.close_folder();
+    result
+}
+
+fn answer_messages(session: &mut Session, heard: &std::sync::mpsc::Receiver<Heard>, output: &mut impl Write) -> Result<(), String> {
+    loop {
+        let wait = session.fold_due_in().map_or(WAIT, |due| due.min(WAIT));
+        match heard.recv_timeout(wait) {
+            Ok(Heard::Line(line)) => {
+                let reply = match line {
+                    Ok(line) if line.trim().is_empty() => None,
+                    Ok(line) => match serde_json::from_str::<Value>(&line) {
+                        Ok(msg) => handle(session, &msg),
+                        Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
+                    },
+                    Err(e) => Some(mcp::error(Value::Null, -32700, &format!("parse error: {e}"))),
+                };
+                if let Some(reply) = reply {
+                    writeln!(output, "{reply}").and_then(|_| output.flush()).map_err(|e| e.to_string())?;
+                }
+            }
+            Ok(Heard::Failed(e)) => return Err(e),
+            Ok(Heard::End) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => return Ok(()),
+            Ok(Heard::Wake) | Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
+        }
+        for note in session.between_calls() {
+            eprintln!("{note}");
+        }
+    }
 }
 
 /// Answer to one message; `None` for notifications and responses.
