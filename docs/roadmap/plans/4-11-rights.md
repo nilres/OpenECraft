@@ -78,15 +78,16 @@ An operation without the right is refused in the editor, the command line and MC
   tools name their right in one table, `openecraft_api::builtin::right`, not in the `COMMANDS` table of their area. A
   checkpoint needs no `release`; starting, releasing, renaming or removing a revision, the revision marking,
   the approval workflow and the protection do, whatever command changes them. Page locks need it only through the
-  commands `lock_page` and `lock_pages`: taking out or giving up a subproject locks and unlocks its pages without it. Making a macro is `edit_library`,
-  saving one to a file `export`.
+  commands `lock_page` and `lock_pages`: taking out or giving up a subproject locks and unlocks its pages without it.
+  Making a macro is `edit_library`, saving one to a file `export`.
 - **`export`** covers every way out of a project (`Plugins::may_export`): also previews, copies, project templates,
   share links, uploads to the vault and libraries published on the parts server.
 - **Who gives them** (decision 4). `Rights` holds two optional sets of rights (none: no limit). The project server
   knows only the project rights, so the function rights follow from them (`Rights::of_server`): `manage_access` gives
   all, a right to edit those of an editor, everything else `export`. A grant of a single function right does not exist.
 - **Command line and MCP** open a shared project with `--project-server` and `--project-token` or the MCP tool
-  `open_shared_project`; they do not send changes back to the server.
+  `open_shared_project`; they do not send changes back to the server. `--as-role` (decision 4) also limits a project
+  opened from a file.
 - **Front ends** (decision 5). The editor's `cmd_enabled` asks `cmd_refusal` for the missing right; the Plugins pane
   asks `Plugins::missing_right`. Buttons of panes that are no commands are not greyed out: their edit is refused when
   it is committed.

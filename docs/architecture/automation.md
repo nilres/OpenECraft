@@ -142,7 +142,7 @@ model. Code mode builds this on the command registry, so it adds no second API.
   one undo step, the author field naming the program. On request it runs as a **dry run** and returns the diff as a
   proposal to accept, like an import.
 - **Rights per command.** Each command inside the program is checked as if it were called alone: the invoker's
-  rights, the tool allowlist of the MCP server, and later the rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11)).
+  rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11), built) and the tool allowlist of the MCP server.
   Code mode never widens what its caller may do.
 - **From one run to company automation.** A program the user accepts can be saved as a stored script, registered as
   a command and shared through the library like any other script.
