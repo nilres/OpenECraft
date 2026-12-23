@@ -54,7 +54,8 @@ pub enum Step {
     Painter(usize, u32),
 }
 
-/// What a frame cost: bytes sent to the card and draw calls (counted without GL).
+/// What a frame cost: bytes changed for the card and draw calls (counted without GL: a buffer on
+/// the card that has to grow is sent whole, which is not in it).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct SceneStats {
     pub bytes: usize,
@@ -512,6 +513,13 @@ impl Renderer {
         // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; egui sets its
         // state again after the callback (viewport, scissor and premultiplied blending stay its own).
         unsafe {
+            // An error left by other drawing (egui looks for them in debug builds only) is not the
+            // page's; a lost context reports errors without end.
+            for _ in 0..8 {
+                if gl.get_error() == glow::NO_ERROR {
+                    break;
+                }
+            }
             gl.bind_vertex_array(Some(self.vao));
             self.send(gl, buffer);
             gl.use_program(Some(self.program));

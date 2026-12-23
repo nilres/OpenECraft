@@ -2631,9 +2631,6 @@ impl Editor {
         }
     }
 
-    /// Marks what is selected and what lies under the pointer on a plan page: a ring
-    /// around the symbol of a device, a bar along a window or wall, a door along all
-    /// that is drawn of it.
     /// Draws the page recorded in `b` with the graphics card, its texts and pictures between
     /// with the painter; the areas of its cross references.
     fn paint_scene(&mut self, painter: &Painter, rect: Rect, origin: Pos2, pal: &Palette, page: u64, b: crate::scene2d::SceneBuilder) -> Vec<(R, usize)> {
@@ -2657,6 +2654,9 @@ impl Editor {
         links
     }
 
+    /// Marks what is selected and what lies under the pointer on a plan page: a ring
+    /// around the symbol of a device, a bar along a window or wall, a door along all
+    /// that is drawn of it.
     fn paint_plan_marks(&self, painter: &Painter, rect: Rect, pal: &Palette) {
         for (marks, radius, strong) in &self.plan_marks {
             let ink = if *strong { pal.selected } else { pal.selected.gamma_multiply(0.55) };
