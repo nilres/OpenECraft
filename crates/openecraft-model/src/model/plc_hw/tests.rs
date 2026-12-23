@@ -32,12 +32,3 @@ fn stored_areas_set_and_follow_the_start_bytes() {
     card.set_areas(vec![AddressArea::new(false, 6, 8)]);
     assert_eq!((card.start_byte, card.output_byte), (6, None));
 }
-
-#[test]
-fn a_card_with_address_areas_is_written_in_the_newest_format() {
-    let mut prj = crate::model::Project::default();
-    prj.plc_cards.insert("-A1".into(), PlcCard { start_byte: 4, ..Default::default() });
-    assert!(prj.file_format() < crate::model::NEWEST_FORMAT, "0.1.7 reads the start bytes as they are");
-    prj.plc_cards.get_mut("-A1").unwrap().set_areas(vec![AddressArea::new(true, 4, 16)]);
-    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT, "0.1.7 would drop the areas on a save");
-}

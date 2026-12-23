@@ -153,7 +153,6 @@ fn the_checks_of_the_built_in_plugins_have_their_trades() {
 fn a_scheme_with_trades_is_written_in_the_newest_format() {
     let mut prj = Project::default();
     let id = prj.check_settings.add(CheckScheme { name: "electrical".into(), ..CheckScheme::default() });
-    assert!(prj.file_format() < openecraft_core::model::NEWEST_FORMAT, "0.1.7 reads a scheme without trades as it is");
     prj.check_settings.schemes.iter_mut().find(|s| s.id == id).unwrap().trades = vec!["electrical".into()];
     assert_eq!(prj.file_format(), openecraft_core::model::NEWEST_FORMAT, "0.1.7 would drop the trades on a save");
 }

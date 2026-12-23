@@ -155,7 +155,7 @@ impl Entry {
             Entry::Tool(t) if t.name == openecraft_api::output::BATCH.name => session.plugins.list().iter().any(|l| l.origin != Origin::BuiltIn),
             Entry::Tool(t) => t.name.starts_with("parts_") || t.name.starts_with("vault_") || SERVER.contains(&t.name),
             Entry::Output(_) => false,
-            Entry::Plugin(c) => !session.plugins.list().iter().any(|l| l.origin == Origin::BuiltIn && l.registry.commands.iter().any(|b| b.name == c.name)),
+            Entry::Plugin(c) => session.plugins.runs_external(c),
         }
     }
 
@@ -168,17 +168,24 @@ impl Entry {
     }
 }
 
-/// The built-in tools followed by the commands of the enabled plugins.
+/// The built-in tools followed by the commands of the enabled plugins and the stored scripts of the open project.
 pub fn entries(session: &Session) -> Vec<Entry> {
     let output = openecraft_api::output::TOOLS.iter().map(Entry::Output);
-    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().map(Entry::Plugin)).collect()
+    let scripts = session.project().ok().into_iter().flat_map(|prj| session.plugins.script_commands(prj));
+    all().map(Entry::Tool).chain(output).chain(session.plugins.commands().cloned().chain(scripts).map(Entry::Plugin)).collect()
+}
+
+/// Whether `name` is a stored script of the open project: its parameters are named by its author, so none is a file by its
+/// name, and the commands it calls are held to the limits of the MCP server one by one (`Plugins::step_guard`).
+pub fn is_script(session: &Session, name: &str) -> bool {
+    matches!(lookup(session, name), Some(Entry::Plugin(c)) if c.script.is_some())
 }
 
 pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
     find(name)
         .map(Entry::Tool)
         .or_else(|| openecraft_api::output::find(name).map(Entry::Output))
-        .or_else(|| session.plugins.command(name).cloned().map(Entry::Plugin))
+        .or_else(|| session.plugins.command(name).cloned().or_else(|| session.plugins.command_of(session.project().ok()?, name)).map(Entry::Plugin))
 }
 
 /// Checks the parameters against the tool and runs it. Changes of the project become

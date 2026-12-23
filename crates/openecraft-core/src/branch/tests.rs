@@ -204,26 +204,18 @@ fn a_device_made_anew_on_one_side_alone_merges() {
 }
 
 #[test]
-fn a_device_renamed_on_one_side_and_used_further_on_the_other_refuses_the_merge() {
+fn a_device_renamed_on_one_side_and_used_further_on_the_other_is_one_device() {
     let tag = demo_project().pages[1].symbols[tagged(&demo_project())].tag.clone();
-    let rename = |p: &mut Project| {
-        crate::ops::rename_device(p, &tag, "-K950");
-        p.sync_device_ids();
-    };
     for branch_renames in [true, false] {
         let (mut main, mut b) = branched(|_| {});
         let mut head = b.head(&main).unwrap();
         let id = main.names.get(&tag).copied();
         let (renames, uses) = if branch_renames { (&mut head, &mut main) } else { (&mut main, &mut head) };
-        rename(renames);
+        crate::ops::rename_device(renames, &tag, "-K950");
+        renames.sync_device_ids();
         let symbol = add(uses, 0, &tag);
         b.record(&head);
-        let refused = b.merge(&main, &BTreeMap::new()).unwrap_err();
-        let refused = b.merge(&main, &all(&refused, Side::Ours)).unwrap_err();
-        assert!(refused[0].place.contains(&tag) && refused[0].place.contains("-K950"), "{refused:?}");
-        // Renamed on the other side too: one device, with the symbol added.
-        rename(if branch_renames { &mut main } else { &mut head });
-        b.record(&head);
+        // The page names the device by its id: the symbol added follows the new name.
         let merged = b.merge(&main, &BTreeMap::new()).unwrap();
         assert_eq!(merged.names.get("-K950").copied(), id);
         assert_eq!(merged.pages[0].symbols.iter().find(|s| s.id == symbol).unwrap().tag, "-K950");
@@ -489,4 +481,14 @@ fn a_branch_remembers_that_it_was_merged() {
     branches.create("b", &mut main).unwrap();
     assert!(branches.mark_merged(&again, true).is_err(), "another branch of the name");
     assert!(!branches.open("b").unwrap().branch.merged);
+}
+
+/// The files of the tables by device are named by the id of the device: the conflict names its tag.
+#[test]
+fn a_conflict_in_the_data_of_a_device_names_its_tag() {
+    let tag = demo_project().devices.keys().next().unwrap().clone();
+    let (mut main, b) = branched(|p| p.devices.entry(tag.clone()).or_default().description = "Branch".into());
+    main.devices.entry(tag.clone()).or_default().description = "Project".into();
+    let conflicts = b.merge(&main, &BTreeMap::new()).unwrap_err();
+    assert!(conflicts.iter().any(|c| c.file.starts_with("data/devices/") && c.place.contains(&tag) && !c.place.contains('~')), "{conflicts:?}");
 }

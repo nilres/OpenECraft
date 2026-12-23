@@ -195,6 +195,24 @@ pub(crate) fn confine_call(root: &Path, prj: Option<&openecraft_core::model::Pro
     confined
 }
 
+/// [`confine_call`] for a call of `name` and, for `batch`, for its steps, which name their files as they would alone. The
+/// parameters of a stored script name none: the commands it calls are looked at while it runs ([`step_guard`]).
+pub(crate) fn confine_files(session: &Session, root: &Path, name: &str, args: &mut Map<String, Value>) -> Result<(), String> {
+    if tools::is_script(session, name) {
+        return Ok(());
+    }
+    confine_call(root, session.project().ok(), name, args)?;
+    if name == openecraft_api::output::BATCH.name {
+        for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
+            let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
+            if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
+                confine_files(session, root, &command, step_args)?;
+            }
+        }
+    }
+    Ok(())
+}
+
 /// The `scheme` of a call of `check` that names a check scheme of the open project `prj`, taken out of `args`.
 fn project_scheme(prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Option<(String, Value)> {
     let key = args.get("scheme").and_then(Value::as_str).map(str::trim).filter(|_| tool == "check")?;
@@ -234,26 +252,39 @@ pub(crate) fn check_step(session: &Session, name: &str, args: &Map<String, Value
     Ok(())
 }
 
+/// The limits of this server for the commands of a stored script, whose arguments are known only while it runs: the
+/// restricted offer and the folder of the files hold for each as for a call of its own.
+fn step_guard(session: &Session) -> Option<openecraft_api::StepGuard> {
+    let offer = session.mcp_tools_restricted.then(|| offer_of(session));
+    let root = session.mcp_root.clone();
+    Some(std::sync::Arc::new(move |prj, name, args| {
+        if offer.as_ref().is_some_and(|o| !o.offers(name)) {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{name} is not among the tools this MCP server offers (OPENECRAFT_MCP_TOOLS)")));
+        }
+        root.as_ref().map_or(Ok(()), |root| confine_call(root, Some(prj), name, args))
+    }))
+}
+
+/// The help of a tool for the client. That of a stored script is text of the project, not of this server.
+fn described(entry: &tools::Entry) -> String {
+    match entry {
+        tools::Entry::Plugin(c) if c.script.is_some() && c.help.trim().is_empty() => "Stored script of the open project, without a description".into(),
+        tools::Entry::Plugin(c) if c.script.is_some() => format!("Stored script of the open project; its author describes it as: {}", c.help),
+        e => e.help().into(),
+    }
+}
+
 /// The tools of the session for the protocol: relative files are in the root folder,
 /// files outside it are refused.
 struct Cli<'a>(&'a mut Session);
 
 impl Cli<'_> {
     fn run(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        self.0.plugins.step_guard = step_guard(self.0);
         let tool = tools::lookup(self.0, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {name}")))?;
         let mut args = args.clone();
         if let Some(root) = self.0.mcp_root.clone() {
-            let prj = self.0.project().ok();
-            confine_call(&root, prj, name, &mut args)?;
-            // The commands of a batch name their files as they would alone.
-            if name == openecraft_api::output::BATCH.name {
-                for step in args.get_mut("steps").and_then(Value::as_array_mut).into_iter().flatten() {
-                    let command = step.get("command").and_then(Value::as_str).unwrap_or_default().to_string();
-                    if let Some(step_args) = step.get_mut("args").and_then(Value::as_object_mut) {
-                        confine_call(&root, prj, &command, step_args)?;
-                    }
-                }
-            }
+            confine_files(self.0, &root, name, &mut args)?;
         }
         // The steps of the composite tools stay inside a restricted offer.
         if matches!(name, "batch" | "run_script") {
@@ -265,7 +296,7 @@ impl Cli<'_> {
 
 impl Host for Cli<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        let info = |e: &tools::Entry| ToolInfo { name: e.name().into(), help: e.help().into(), params: e.params().to_vec(), effect: e.effect(), open_world: e.open_world(self.0) };
+        let info = |e: &tools::Entry| ToolInfo { name: e.name().into(), help: described(e), params: e.params().to_vec(), effect: e.effect(), open_world: e.open_world(self.0) };
         tools::entries(self.0).iter().map(info).collect()
     }
 
