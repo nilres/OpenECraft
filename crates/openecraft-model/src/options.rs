@@ -9,7 +9,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, SwitchedOff};
 
 impl Default for ModelOption {
@@ -31,6 +31,22 @@ impl Item {
             Item::ConnDef(x) => x.id,
             Item::CableDef(x) => x.id,
             Item::Junction(x) => x.id,
+        }
+    }
+
+    /// Its kind, as the commands name it.
+    pub fn kind(&self) -> &'static str {
+        match self {
+            Item::Page(_) => "page",
+            Item::Symbol(_) => "symbol",
+            Item::Wire(_) => "wire",
+            Item::Text(_) => "text",
+            Item::Shape(_) => "shape",
+            Item::Dimension(_) => "dimension",
+            Item::Image(_) => "image",
+            Item::ConnDef(_) => "conn_def",
+            Item::CableDef(_) => "cable_def",
+            Item::Junction(_) => "junction",
         }
     }
 
@@ -125,6 +141,12 @@ impl Page {
         self.switched_off.clear();
     }
 
+    /// Puts the switched-off items of the page in effect, as on a copy that is worked on whole; [`settle`]
+    /// switches them off again.
+    pub fn switch_all_on(&mut self) {
+        settle_page(self, &BTreeSet::new());
+    }
+
     /// Makes the switched-off items of the page those of `other`.
     pub fn take_switched_off_items(&mut self, other: &Page) {
         self.switched_off.clone_from(&other.switched_off);
@@ -187,6 +209,74 @@ impl Project {
         self.switched_off().next().is_some()
     }
 
+    /// Switches every option on; the names of those that were off.
+    pub fn switch_all_options_on(&mut self) -> Vec<String> {
+        let mut off = Vec::new();
+        for o in self.model_options.options.iter_mut().filter(|o| !o.active) {
+            o.active = true;
+            off.push(o.name.clone());
+        }
+        settle(self);
+        off
+    }
+
+    /// Runs `f` with the content of all options in effect, each object at its place: for a change of whole
+    /// pages, which then need not look for switched-off content. The options are switched back after it.
+    pub fn with_all_options<R>(&mut self, f: impl FnOnce(&mut Project) -> R) -> R {
+        let off = self.switch_all_options_on();
+        let out = f(self);
+        self.model_options.options.iter_mut().filter(|o| off.contains(&o.name)).for_each(|o| o.active = false);
+        settle(self);
+        out
+    }
+
+    /// What inactive options switch off, in effect on copies of its pages alone in a project like this one,
+    /// to look for something in it. Lost content is not among it.
+    pub fn switched_off_apart(&self) -> Project {
+        let mut out = self.without_pages();
+        out.drop_switched_off_pages();
+        out.pages = self.pages.iter().filter(|pg| !pg.switched_off.is_empty()).map(Page::switched_off_alone).collect();
+        for (_, pg) in self.switched_off_places() {
+            let mut pg = pg.clone();
+            pg.switch_all_on();
+            out.pages.push(pg);
+        }
+        out
+    }
+
+    /// The pages and page items that belong to an option, by id: the kind and the page (none: kept without one).
+    pub fn option_content<'a>(&'a self) -> BTreeMap<u64, (&'static str, Option<&'a Page>)> {
+        let members: BTreeSet<u64> = self.model_options.options.iter().flat_map(|o| o.members.iter().copied()).collect();
+        let mut out = BTreeMap::new();
+        let mut add = |id: u64, kind: &'static str, page: Option<&'a Page>| {
+            if members.contains(&id) {
+                out.insert(id, (kind, page));
+            }
+        };
+        for pg in self.whole_pages() {
+            let page = Some(pg);
+            add(pg.id, "page", page);
+            pg.symbols.iter().for_each(|x| add(x.id, "symbol", page));
+            pg.wires.iter().for_each(|x| add(x.id, "wire", page));
+            pg.texts.iter().for_each(|x| add(x.id, "text", page));
+            // The drawing of a page on disk is read only for what an option names in it.
+            if pg.drawn_ids().iter().any(|id| members.contains(id)) {
+                let g = pg.graphics();
+                g.shapes().iter().for_each(|x| add(x.id, "shape", page));
+                g.dimensions().iter().for_each(|x| add(x.id, "dimension", page));
+                g.images().iter().for_each(|x| add(x.id, "image", page));
+                g.ref_drawings().iter().for_each(|x| add(x.id, "ref_drawing", page));
+            }
+            pg.conn_defs.iter().for_each(|x| add(x.id, "conn_def", page));
+            pg.cable_defs.iter().for_each(|x| add(x.id, "cable_def", page));
+            pg.junctions.iter().for_each(|x| add(x.id, "junction", page));
+            pg.structure_boxes.iter().for_each(|x| add(x.id, "structure_box", page));
+            pg.switched_off.iter().for_each(|s| add(s.item.id(), s.item.kind(), page));
+        }
+        self.model_options.lost.iter().for_each(|p| add(p.item.id(), p.item.kind(), None));
+        out
+    }
+
     /// Content of options that is on no page, with the id of the page it was on (0: the project
     /// holds another state of the object).
     pub fn lost_content(&self) -> impl Iterator<Item = (&Item, u64)> {
@@ -198,16 +288,6 @@ impl Project {
         self.model_options.switched_off_pages.clear();
         self.model_options.lost.clear();
     }
-}
-
-/// The inactive options that hide content of the pages `ids` or one of the pages itself (names).
-pub fn hiding(prj: &Project, ids: &BTreeSet<u64>) -> Vec<String> {
-    let mut off: HashSet<u64> = HashSet::new();
-    for pg in prj.whole_pages().filter(|pg| ids.contains(&pg.id)) {
-        off.extend(pg.switched_off.iter().map(|s| s.item.id()));
-    }
-    off.extend(prj.model_options.switched_off_pages.iter().map(|p| p.item.id()).filter(|id| ids.contains(id)));
-    prj.model_options.options.iter().filter(|o| !o.active && o.members.iter().any(|id| off.contains(id))).map(|o| o.name.clone()).collect()
 }
 
 /// Ids of a page's items (not the page itself); the drawn ones of a page on disk without
@@ -390,6 +470,50 @@ pub fn set_active(prj: &mut Project, name: &str, active: bool) -> Result<usize, 
     }
     option_mut(prj, name)?.active = active;
     Ok(settle(prj))
+}
+
+/// Puts lost content ([`Project::lost_content`]) on the page `page` (id), a lost page after it: the objects
+/// `ids`, or all without any. The number of a wire comes with it. What belongs to an inactive option stays
+/// switched off there. Returns how many objects came back.
+pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, String> {
+    let at = prj.pages.iter().position(|pg| pg.id == page).ok_or_else(|| tr_fmt!("No page with id {}", page))?;
+    let target = &prj.pages[at];
+    let wanted: BTreeSet<u64> = ids.iter().copied().collect();
+    if let Some(id) = wanted.iter().find(|id| !prj.model_options.lost.iter().any(|p| p.item.id() == **id)) {
+        return Err(tr_fmt!("No option content is kept without a page under the id {}", id));
+    }
+    let chosen = |p: &Parked| wanted.is_empty() || p.item.is_in(&wanted);
+    if prj.model_options.lost.iter().any(|p| chosen(p) && !matches!(p.item, Item::Page(_))) {
+        if target.locked {
+            return Err(tr_fmt!("Page {} is released: it cannot be changed", target.name));
+        }
+        if !target.kind.is_drawing() {
+            return Err(tr_fmt!("Page {} is no schematic, overview or graphics page: it takes no objects", target.name));
+        }
+    }
+    let (back, stay): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut prj.model_options.lost).into_iter().partition(chosen);
+    prj.model_options.lost = stay;
+    let n = back.iter().filter(|p| p.item.numbered_line().is_none()).count();
+    let mut next = at + 1;
+    for p in back {
+        match p.item {
+            Item::Page(mut pg) => {
+                let taken: HashSet<String> = prj.whole_pages().map(crate::structure::page_full_name).collect();
+                let name = pg.name.clone();
+                for k in 2.. {
+                    if !taken.contains(&crate::structure::page_full_name(&pg)) {
+                        break;
+                    }
+                    pg.name = format!("{name}.{k}");
+                }
+                prj.pages.insert(next, *pg);
+                next += 1;
+            }
+            item => prj.pages[at].switched_off.push(SwitchedOff { index: p.index, item }),
+        }
+    }
+    settle(prj);
+    Ok(n)
 }
 
 /// Sets the options with a condition by the configurator options. Returns the
@@ -698,10 +822,17 @@ fn renew(prj: &mut Project, item: &mut Item) {
     match item {
         Item::Page(pg) => {
             pg.id = prj.new_id();
-            item_ids_mut(pg, |id| *id = prj.new_id());
-            for s in &mut pg.switched_off {
-                renew(prj, &mut s.item);
-            }
+            // In effect while they get them, so that a point keeps its wire whichever of them is off.
+            let off: Vec<u64> = pg.switched_off.iter().map(|s| s.item.id()).collect();
+            pg.switch_all_on();
+            let mut off_now = BTreeSet::new();
+            item_ids_mut(pg, |id| {
+                let old = std::mem::replace(id, prj.new_id());
+                if off.contains(&old) {
+                    off_now.insert(*id);
+                }
+            });
+            settle_page(pg, &off_now);
         }
         Item::Symbol(x) => x.id = prj.new_id(),
         Item::Wire(x) => x.id = prj.new_id(),

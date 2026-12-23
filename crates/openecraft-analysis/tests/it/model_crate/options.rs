@@ -586,3 +586,147 @@ fn joined_projects_follow_the_options_they_get() {
     let merged = openecraft_core::collab::merge(&off, &on, &owned);
     assert!(page_of(&merged, id) == page_of(&on, id));
 }
+
+/// [`mixed`] as an older file whose page with the options' items is gone: five objects kept without a page.
+fn with_lost() -> Project {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let mut old = parked_form(&prj);
+    old["pages"].as_array_mut().unwrap().retain(|p| p["id"] != id);
+    Project::from_json(&old.to_string()).unwrap()
+}
+
+#[test]
+fn lost_content_comes_back_on_another_page() {
+    let mut prj = with_lost();
+    let lost: BTreeSet<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    let wire = prj.lost_content().find_map(|(item, _)| matches!(item, Item::Wire(_)).then(|| item.id())).unwrap();
+    let before = prj.clone();
+    let target = prj.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap().id;
+    assert!(restore_lost(&mut prj, 99_999, &[]).is_err() && restore_lost(&mut prj, target, &[target]).is_err());
+    let (at, cover) = (prj.pages.iter().position(|pg| pg.id == target).unwrap(), prj.pages.iter().find(|pg| !pg.kind.is_drawing()).unwrap().id);
+    assert!(restore_lost(&mut prj, cover, &[]).is_err());
+    prj.pages[at].locked = true;
+    assert!(restore_lost(&mut prj, target, &[]).is_err(), "released");
+    prj.pages[at].locked = false;
+    assert!(prj == before, "a refusal changes nothing");
+    // The wire with the point of its number; its option is off, so it is switched off there.
+    assert_eq!(restore_lost(&mut prj, target, &[wire]), Ok(1));
+    assert_eq!((prj.lost_content().count(), page_of(&prj, target).switched_off_items().len()), (3, 2));
+    assert_eq!(restore_lost(&mut prj, target, &[]), Ok(3));
+    assert_eq!(prj.lost_content().count(), 0);
+    let held: BTreeSet<u64> = page_of(&prj, target).switched_off_items().iter().map(|s| s.item.id()).collect();
+    assert_eq!(held, lost);
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
+    set_active(&mut prj, "Off", true).unwrap();
+    let page = page_of(&prj, target);
+    assert!(page.texts.iter().any(|t| t.text == "Off") && page.wires.iter().any(|w| w.id == wire));
+    assert!(page.conn_defs.iter().any(|c| c.line == wire && c.number == "W99"), "the number came with its wire");
+    assert_ids_once(&prj, "restored");
+}
+
+#[test]
+fn a_kept_page_comes_back_after_the_page_named() {
+    let (mut prj, id) = mixed();
+    let page = page_of(&prj, id).clone();
+    // Another state of the page, as a merge brings it: kept with new ids.
+    let mut other = page.clone();
+    other.description = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(other)), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept = prj.lost_content().next().unwrap().0.id();
+    assert_ne!(kept, id);
+    let first = prj.pages[0].id;
+    assert_eq!(restore_lost(&mut prj, first, &[]), Ok(1), "a page goes beside any page");
+    assert_eq!((prj.pages[1].id, prj.pages[1].name.clone()), (kept, format!("{}.2", page.name)));
+    assert_ids_once(&prj, "a kept page");
+}
+
+#[test]
+fn the_content_of_options_is_listed_with_its_kind_and_page() {
+    let (mut on, id) = mixed();
+    let listed = |prj: &Project| prj.option_content().into_iter().map(|(id, (kind, pg))| (id, kind, pg.map(|p| p.id))).collect::<Vec<_>>();
+    let all = listed(&on);
+    assert_eq!(all.iter().map(|x| x.1).collect::<BTreeSet<_>>(), BTreeSet::from(["page", "shape", "symbol", "text", "wire"]));
+    assert!(all.iter().all(|(own, kind, pg)| *pg == Some(if *kind == "page" { *own } else { id })));
+    set_active(&mut on, "Off", false).unwrap();
+    assert_eq!(listed(&on), all, "the same while it is switched off");
+    assert!(listed(&with_lost()).iter().any(|x| x.2.is_none()));
+}
+
+#[test]
+fn a_subproject_takes_switched_off_content_along_and_brings_it_back() {
+    use openecraft_core::subproject::{extract, insert};
+    let (mut whole, id) = mixed();
+    // Only the switched-off symbol names its device.
+    let symbol = whole.model_options.get("Off").unwrap().members.iter().copied().find(|m| page_of(&whole, id).symbols.iter().any(|s| s.id == *m)).unwrap();
+    for pg in &mut whole.pages {
+        pg.symbols.iter_mut().filter(|s| s.id == symbol).for_each(|s| s.tag = "-Q99".into());
+    }
+    whole.devices.insert("-Q99".into(), DeviceData { description: "Heater".into(), ..Default::default() });
+    whole.normalize();
+    let mut prj = whole.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    prj.normalize();
+    let before = prj.clone();
+    let mut sub = extract(&mut prj, "Part", "", &[id], "2026-12-22").unwrap();
+    assert_eq!(page_of(&sub, id).switched_off_items().len(), 5);
+    assert!(sub.devices.contains_key("-Q99") && !sub.model_options.get("Off").unwrap().active);
+    assert_eq!(sub.pages.len(), 1);
+    // Edited there: a new option that is off, and the content of the other one shown for the work.
+    let text = sub.new_id();
+    sub.pages[0].texts.push(TextItem { id: text, text: "Cooling".into(), ..Default::default() });
+    define(&mut sub, "New", "", "").unwrap();
+    assign(&mut sub, "New", &[text]).unwrap();
+    set_active(&mut sub, "New", false).unwrap();
+    set_active(&mut sub, "Off", true).unwrap();
+    insert(&mut prj, &sub, "2026-12-23").unwrap();
+    assert!(!prj.model_options.get("Off").unwrap().active && !prj.model_options.get("New").unwrap().active);
+    let page = page_of(&prj, id);
+    assert_eq!((page.switched_off_items().len(), page.symbols.len()), (6, page_of(&before, id).symbols.len()));
+    assert!(prj.devices.contains_key("-Q99"));
+    assert_ids_once(&prj, "inserted");
+    set_active(&mut prj, "Off", true).unwrap();
+    assert!(page_of(&prj, id).symbols == page_of(&whole, id).symbols && page_of(&prj, id).wires == page_of(&whole, id).wires);
+}
+
+#[test]
+fn a_page_switched_off_while_its_subproject_is_out_is_replaced_too() {
+    use openecraft_core::subproject::{extract, insert};
+    let (mut prj, id) = mixed();
+    define(&mut prj, "Page", "", "").unwrap();
+    assign(&mut prj, "Page", &[id]).unwrap();
+    let count = prj.whole_pages().count();
+    let sub = extract(&mut prj, "Part", "", &[id], "").unwrap();
+    set_active(&mut prj, "Page", false).unwrap();
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!((prj.whole_pages().count(), prj.pages.iter().any(|pg| pg.id == id)), (count, false));
+    assert_ids_once(&prj, "inserted");
+}
+
+#[test]
+fn a_copied_page_takes_its_switched_off_content_along() {
+    let (on, id) = mixed();
+    let mut prj = on.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    prj.normalize();
+    let at = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let before = page_of(&prj, id).clone();
+    // Within the project.
+    let mut twice = prj.clone();
+    let copied = openecraft_core::transfer::duplicate_pages(&mut twice, &[at], None).unwrap();
+    let copy = page_of(&twice, copied.pages[0]);
+    assert_eq!((copy.symbols.len(), copy.switched_off_items().len()), (before.symbols.len(), 5));
+    assert!(page_of(&twice, id) == &before);
+    assert_ids_once(&twice, "duplicated");
+    set_active(&mut twice, "Off", true).unwrap();
+    let copy = page_of(&twice, copied.pages[0]);
+    let point = copy.conn_defs.iter().filter(|c| c.hidden).all(|c| copy.wires.iter().any(|w| w.id == c.line));
+    assert!(copy.switched_off_items().is_empty() && point);
+    // Into another project, which gets the option as it is.
+    let mut to = Project::new_default();
+    let copied = openecraft_core::transfer::copy_pages_between(&prj, &[id], &mut to, 1, Default::default()).unwrap();
+    assert!(!to.model_options.get("Off").unwrap().active);
+    assert_eq!(page_of(&to, copied.pages[0]).switched_off_items().len(), 5);
+    assert_ids_once(&to, "transferred");
+}

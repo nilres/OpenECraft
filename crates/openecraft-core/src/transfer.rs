@@ -275,6 +275,8 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
+    // Copied whole: what an option switches off is in effect until the target has its options.
+    stage.pages.iter_mut().for_each(Page::switch_all_on);
     crate::placements::detach_lone(&mut stage.pages.iter_mut().flat_map(|p| &mut p.symbols).collect::<Vec<_>>(), from, crate::properties::row_texts);
     let tags = tags_of(&stage.pages);
     // A device with nothing but rows has no entry of its own.
@@ -447,16 +449,12 @@ fn copy_properties<'a>(from: &Project, to: &mut Project, keys: impl Iterator<Ite
     crate::properties::merge_library(to, crate::properties::Library { properties, ..Default::default() });
 }
 
-/// Content of project options on the pages and items `ids`: refused while an option of
-/// the source hides some of it, or when the target has the option of that name switched
-/// off (the copies would be shown while the option's other content is not).
+/// Content of project options on the pages and items `ids`: refused when the target has the option
+/// of that name switched the other way (what is shown would be hidden there, what is hidden shown).
 fn check_options(from: &Project, ids: &BTreeSet<u64>, to: &Project) -> Result<(), String> {
-    if let Some(o) = crate::options::hiding(from, ids).first() {
-        return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
-    }
     for o in from.model_options.options.iter().filter(|o| o.members.iter().any(|id| ids.contains(id))) {
-        if to.model_options.get(&o.name).is_some_and(|t| !t.active) {
-            return Err(tr_fmt!("Activate option {} in the target project first", o.name));
+        if to.model_options.get(&o.name).is_some_and(|t| t.active != o.active) {
+            return Err(if o.active { tr_fmt!("Activate option {} in the target project first", o.name) } else { tr_fmt!("Activate option {} first: it hides content of these pages", o.name) });
         }
     }
     Ok(())
@@ -474,9 +472,9 @@ fn copy_options(from: &Project, to: &mut Project, new: &BTreeMap<u64, u64>, copi
             Some(t) => t.members.extend(members),
             None => {
                 // A condition on configurator options the target lacks would fail there
-                // (every clause is looked at), one that does not hold would hide the copies.
+                // (every clause is looked at), one that says otherwise would switch the copies.
                 let names_known = o.condition.split('&').all(|c| c.trim().is_empty() || to.configuration.holds(c).is_ok());
-                let condition = if names_known && to.configuration.holds(&o.condition) == Ok(true) { o.condition.clone() } else { String::new() };
+                let condition = if names_known && to.configuration.holds(&o.condition) == Ok(o.active) { o.condition.clone() } else { String::new() };
                 if condition.is_empty() && !o.condition.trim().is_empty() {
                     copied.unconditioned.push(o.name.clone());
                 }
@@ -521,7 +519,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             return Err(tr_fmt!("Page {}: pages of the panel layout and of buildings stay in their project", pg.name));
         }
     }
-    let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| std::iter::once(from.pages[i].id).chain(crate::options::item_ids(&from.pages[i]))).collect();
+    let whole = |pg: &Page| std::iter::once(pg.id).chain(crate::options::item_ids(pg)).chain(pg.switched_off_items().iter().map(|s| s.item.id())).collect::<Vec<_>>();
+    let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| whole(&from.pages[i])).collect();
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
     let stage = staged(from, chosen, to, &mut copied);
@@ -617,6 +616,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     for c in &mut to.cables[first_cable..] {
         c.remap_connections(|id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
     }
+    crate::options::settle(to);
     to.move_values_to_rows();
     to.sync_device_ids();
     Ok(copied)

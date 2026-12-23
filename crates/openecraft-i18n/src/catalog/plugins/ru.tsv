@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Выводит список рамок листов (формат бумаги, ориентация, столбцы и строки) и рамку по умолчанию для проекта
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Выводит список штекеров с числом занятых контактов, числом контактов их изделий и изделиями
 Lists the potential definitions and the wire default of nets without a defined potential	Выводит список определений потенциалов и параметры проводов по умолчанию для цепей без определённого потенциала
-Lists the project options that show or hide model content	Выводит список опций проекта, которые показывают или скрывают содержимое модели
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Перечисляет промпты плагинов: задачи для ИИ-помощника с их параметрами
 Lists the properties of an object with their values and where they come from	Выводит список свойств объекта с их значениями и источником
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Выводит список определений свойств (встроенных и пользовательских) с классом объекта, группой, типом и единицей измерения

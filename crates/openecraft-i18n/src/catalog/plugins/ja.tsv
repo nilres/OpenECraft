@@ -654,7 +654,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	図枠 (用紙サイズ、向き、列と行) とプロジェクトの既定値を一覧表示します
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	使用ピン数、部品のピン数、部品と共にプラグを一覧表示します
 Lists the potential definitions and the wire default of nets without a defined potential	電位定義と、電位が定義されていないネットの電線の既定値を一覧表示します
-Lists the project options that show or hide model content	モデルの内容を表示または非表示にするプロジェクトオプションを一覧表示します
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	プラグインのプロンプトを一覧表示: AI アシスタント向けのタスクとそのパラメーター
 Lists the properties of an object with their values and where they come from	オブジェクトのプロパティを値とその由来とともに一覧表示します
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	プロパティ定義 (組み込みおよびユーザー定義) をオブジェクトクラス、グループ、型、単位とともに一覧表示します

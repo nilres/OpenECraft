@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Elenca le cornici di stampa (formato carta, orientamento, colonne e righe) e il predefinito del progetto
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Elenca i connettori con il numero di pin utilizzati, il numero di poli dei loro articoli e gli articoli
 Lists the potential definitions and the wire default of nets without a defined potential	Elenca le definizioni di potenziale e il valore predefinito dei conduttori per le reti senza potenziale definito
-Lists the project options that show or hide model content	Elenca le opzioni di progetto che mostrano o nascondono il contenuto del modello
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Elenca i prompt dei plugin: attività per un assistente IA con i relativi parametri
 Lists the properties of an object with their values and where they come from	Elenca le proprietà di un oggetto con i relativi valori e la loro provenienza
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Elenca le definizioni delle proprietà (predefinite e definite dall'utente) con classe di oggetto, gruppo, tipo e unità

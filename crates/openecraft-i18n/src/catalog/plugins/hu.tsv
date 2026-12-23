@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Felsorolja a rajzkereteket (papírformátum, tájolás, oszlopok és sorok) és a projekt alapértelmezését
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Felsorolja a csatlakozódugókat a foglalt érintkezőtűk számával, az alkatrészeik pólusszámával és az alkatrészekkel
 Lists the potential definitions and the wire default of nets without a defined potential	Felsorolja a potenciáldefiníciókat és a definiált potenciál nélküli hálózatok vezeték-alapértelmezését
-Lists the project options that show or hide model content	Felsorolja a modelltartalmat megjelenítő vagy elrejtő projektopciókat
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Felsorolja a bővítmények promptjait: feladatok MI-asszisztensnek a paramétereikkel
 Lists the properties of an object with their values and where they come from	Felsorolja egy objektum tulajdonságait az értékeikkel és azok eredetével
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Felsorolja a tulajdonságdefiníciókat (beépített és felhasználó által definiált) objektumosztállyal, csoporttal, típussal és mértékegységgel

@@ -1043,7 +1043,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Luettelee piirustuskehykset (paperikoko, suunta, sarakkeet ja rivit) ja projektin oletuksen
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Luettelee pistoliittimet käytettyjen nastojen määrän, niiden osien nastamäärän ja osien kanssa
 Lists the potential definitions and the wire default of nets without a defined potential	Luettelee potentiaalien määritykset ja johtojen oletuksen verkoille, joilla ei ole määritettyä potentiaalia
-Lists the project options that show or hide model content	Luettelee projektivaihtoehdot, jotka näyttävät tai piilottavat mallin sisältöä
 Lists the project's placement schemes that no symbol was taken from and that are no default of a symbol or function definition	Luettelee projektin sijoituskaaviot, joita mikään symboli ei käytä ja jotka eivät ole symbolin tai toimintomäärityksen oletuksia
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Luettelee laajennusten kehotteet: tehtäviä tekoälyavustajalle parametreineen
 Lists the properties of an object with their values and where they come from	Luettelee objektin ominaisuudet sekä niiden arvot ja alkuperän

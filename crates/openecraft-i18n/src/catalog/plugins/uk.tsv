@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Перелічує рамки аркушів (формат паперу, орієнтація, стовпці та рядки) і стандарт проєкту
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Перелічує штекери з кількістю зайнятих штирів, кількістю полюсів їхніх виробів і виробами
 Lists the potential definitions and the wire default of nets without a defined potential	Перелічує визначення потенціалів і параметри проводів за замовчуванням для мереж без визначеного потенціалу
-Lists the project options that show or hide model content	Перелічує опції проєкту, що показують або приховують вміст моделі
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Перелічує промпти плагінів: завдання для ШІ-помічника з їхніми параметрами
 Lists the properties of an object with their values and where they come from	Перелічує властивості об’єкта з їхніми значеннями та походженням
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Перелічує визначення властивостей (вбудовані й користувацькі) з класом об’єкта, групою, типом і одиницею

@@ -654,7 +654,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	列出图框（纸张格式、方向、列和行）以及项目默认值
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	列出插头及其已使用的插针数、其部件的针数以及部件
 Lists the potential definitions and the wire default of nets without a defined potential	列出电位定义以及没有定义电位的网络的导线默认值
-Lists the project options that show or hide model content	列出显示或隐藏模型内容的项目选项
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	列出插件的提示词：带参数的 AI 助手任务
 Lists the properties of an object with their values and where they come from	列出对象的属性及其值和来源
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	列出属性定义（内置和用户定义）及其对象类别、组、类型和单位

@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Listează chenarele (format de hârtie, orientare, coloane și rânduri) și valoarea implicită a proiectului
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Listează conectorii cu numărul de pini utilizați, numărul de pini ai articolelor lor și articolele
 Lists the potential definitions and the wire default of nets without a defined potential	Listează definițiile de potențial și valoarea implicită a conductoarelor pentru rețelele fără potențial definit
-Lists the project options that show or hide model content	Listează opțiunile de proiect care afișează sau ascund conținut al modelului
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Listează prompturile pluginurilor: sarcini pentru un asistent IA cu parametrii lor
 Lists the properties of an object with their values and where they come from	Listează proprietățile unui obiect cu valorile lor și proveniența acestora
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listează definițiile de proprietăți (integrate și definite de utilizator) cu clasa de obiect, grupul, tipul și unitatea

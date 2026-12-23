@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Vypíše rámečky výkresů (formát papíru, orientace, sloupce a řádky) a výchozí nastavení projektu
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Vypíše konektory s počtem obsazených kolíků, počtem pólů jejich artiklů a artikly
 Lists the potential definitions and the wire default of nets without a defined potential	Vypíše definice potenciálů a výchozí hodnoty vodičů pro sítě bez definovaného potenciálu
-Lists the project options that show or hide model content	Vypíše projektové volby, které zobrazují nebo skrývají obsah modelu
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Vypíše prompty pluginů: úlohy pro asistenta AI s jejich parametry
 Lists the properties of an object with their values and where they come from	Vypíše vlastnosti objektu s jejich hodnotami a jejich původem
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Vypíše definice vlastností (vestavěné a uživatelem definované) s třídou objektu, skupinou, typem a jednotkou

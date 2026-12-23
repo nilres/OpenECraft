@@ -664,7 +664,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Listar ritningsramarna (pappersformat, orientering, kolumner och rader) och projektstandarden
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Listar kontaktdonen med antalet använda stift, antalet stift i deras artiklar och artiklarna
 Lists the potential definitions and the wire default of nets without a defined potential	Listar potentialdefinitionerna och ledningsstandarden för nät utan definierad potential
-Lists the project options that show or hide model content	Listar de projektalternativ som visar eller döljer modellinnehåll
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Listar pluginens prompter: uppgifter för en AI-assistent med deras parametrar
 Lists the properties of an object with their values and where they come from	Listar egenskaperna för ett objekt med deras värden och ursprung
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listar egenskapsdefinitionerna (inbyggda och användardefinierade) med objektklass, grupp, typ och enhet

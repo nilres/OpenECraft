@@ -665,7 +665,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Çizim çerçevelerini (kâğıt biçimi, yön, sütunlar ve satırlar) ve proje varsayılanını listeler
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Fişleri kullanılan pin sayısı, parçalarının pin sayısı ve parçalarıyla listeler
 Lists the potential definitions and the wire default of nets without a defined potential	Potansiyel tanımlarını ve tanımlı potansiyeli olmayan ağlar için tel varsayılanını listeler
-Lists the project options that show or hide model content	Model içeriğini gösteren veya gizleyen proje seçeneklerini listeler
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	Eklentilerin istemlerini listeler: bir yapay zeka asistanı için parametreleriyle görevler
 Lists the properties of an object with their values and where they come from	Bir nesnenin özelliklerini değerleri ve kaynaklarıyla birlikte listeler
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Özellik tanımlarını (yerleşik ve kullanıcı tanımlı) nesne sınıfı, grup, tür ve birimle birlikte listeler

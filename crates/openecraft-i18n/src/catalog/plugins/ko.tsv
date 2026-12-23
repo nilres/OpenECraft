@@ -654,7 +654,6 @@ Lists the placement schemes with their properties and the number of symbols usin
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	플롯 프레임(용지 형식, 방향, 열 및 행)과 프로젝트 기본값을 나열합니다
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	사용된 핀 수, 부품의 핀 수 및 부품과 함께 플러그를 나열합니다
 Lists the potential definitions and the wire default of nets without a defined potential	전위 정의와 정의된 전위가 없는 네트의 전선 기본값을 나열합니다
-Lists the project options that show or hide model content	모델 내용을 표시하거나 숨기는 프로젝트 옵션을 나열합니다
 Lists the prompts of the plugins: tasks for an AI assistant with their parameters	플러그인의 지시문 목록: 매개변수가 있는 AI 어시스턴트용 작업
 Lists the properties of an object with their values and where they come from	개체의 속성을 값 및 출처와 함께 나열합니다
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	속성 정의(기본 제공 및 사용자 정의)를 개체 클래스, 그룹, 유형 및 단위와 함께 나열합니다
