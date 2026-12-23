@@ -53,7 +53,7 @@ const JOIN_PAUSE: Duration = Duration::from_millis(20);
 /// How often a host tries again to take the lock, and how long apart: a program that only
 /// asks whether the folder is hosted ([`is_hosted`]) keeps it from the host for a moment.
 const HOLD_TRIES: u32 = 3;
-const HOLD_PAUSE: Duration = Duration::from_millis(5);
+const HOLD_PAUSE: Duration = Duration::from_millis(1);
 /// The longest request (a transaction that sets whole fields).
 const MAX_REQUEST: u64 = 512 << 20;
 
