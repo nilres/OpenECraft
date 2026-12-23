@@ -258,7 +258,8 @@ fn field_jobs(db: &Db, (): ()) -> Result<Vec<Job>, Error> {
 }
 
 fn field_split(db: &Db, (): ()) -> Result<Split, Error> {
-    Ok(routes::split(&db.input::<(), Field>("field", &())?, &db.get(&FIELD_JOBS, ())?))
+    let (f, jobs) = (db.input::<(), Field>("field", &())?, db.get(&FIELD_JOBS, ())?);
+    Ok(routes::split(&f, &jobs))
 }
 
 fn field_part(db: &Db, key: u64) -> Result<Arc<Part>, Error> {
@@ -266,7 +267,8 @@ fn field_part(db: &Db, key: u64) -> Result<Arc<Part>, Error> {
 }
 
 fn field_routes(db: &Db, key: u64) -> Result<Laid, Error> {
-    Ok(routes::lay(&db.get(&FIELD_PART, key)?))
+    let part = db.get(&FIELD_PART, key)?;
+    Ok(routes::lay(&part))
 }
 
 fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {

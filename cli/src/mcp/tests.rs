@@ -455,6 +455,66 @@ fn attach_passes_the_messages_on_to_the_editor() {
     assert!(editor_from(Some("http://127.0.0.1:9/mcp"), Some("t")).is_ok());
 }
 
+/// The request of `attach` over real HTTP: the endpoint refuses a repeated header (#1580).
+#[test]
+fn attach_reaches_the_endpoint_of_the_editor() {
+    let endpoint = openecraft_assistant::endpoint::Endpoint::start(0, "tok".into(), std::sync::Arc::new(|| {})).unwrap();
+    let url = endpoint.url();
+    let input = [
+        request(1, "initialize", json!({ "protocolVersion": mcp::PROTOCOL_VERSION })),
+        json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
+        // Larger than the buffers of the connection.
+        request(2, "tools/call", json!({ "name": "check", "arguments": { "text": "x".repeat(200 << 10) } })),
+    ]
+    .map(|m| m.to_string())
+    .join("\n");
+    let attached = std::thread::spawn(move || {
+        let mut out = Vec::new();
+        attach(&url, "tok", input.as_bytes(), &mut out, |r| {
+            let mut names: Vec<String> = r.headers.headers.iter().map(|(k, _)| k.to_ascii_lowercase()).collect();
+            names.sort();
+            assert!(names.windows(2).all(|w| w[0] != w[1]), "{names:?}");
+            crate::parts_server::Transport::fetch(&crate::parts_server::Http, &r)
+        })
+        .unwrap();
+        String::from_utf8(out).unwrap()
+    });
+    let mut methods = Vec::new();
+    while !attached.is_finished() {
+        for incoming in endpoint.poll() {
+            methods.push(mcp::method(&incoming.message).unwrap_or_default().to_string());
+            let reply = incoming
+                .message
+                .get("id")
+                .map(|id| json!({ "jsonrpc": "2.0", "id": id, "result": { "protocolVersion": mcp::PROTOCOL_VERSION } }));
+            incoming.answer(reply);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    let lines: Vec<Value> = attached.join().unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(methods, ["initialize", "notifications/initialized", "tools/call"]);
+    assert_eq!(lines.len(), 2, "{lines:?}");
+    for (line, id) in lines.iter().zip([1, 2]) {
+        assert_eq!((&line["id"], line["result"].is_object()), (&json!(id), true), "{line}");
+    }
+}
+
+#[test]
+fn attach_gives_a_refusal_without_an_id_the_id_of_the_request() {
+    let input = [request(1, "ping", json!({})), json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }), request(2, "ping", json!({}))]
+        .map(|m| m.to_string())
+        .join("\n");
+    let mut out = Vec::new();
+    attach("http://127.0.0.1:9/mcp", "tok", input.as_bytes(), &mut out, |r| {
+        let msg: Value = serde_json::from_slice(&r.body).unwrap();
+        let id = if msg["id"] == 2 { json!(2) } else { Value::Null };
+        Ok(response(400, mcp::error(id, -32600, "refused")))
+    })
+    .unwrap();
+    let lines: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(lines, [mcp::error(json!(1), -32600, "refused"), mcp::error(json!(2), -32600, "refused")]);
+}
+
 #[test]
 fn the_git_revision_of_a_clash_is_no_path() {
     let root = crate::testing::temp_dir("mcp-revision");
