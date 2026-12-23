@@ -4072,15 +4072,19 @@ fn a_reopened_folder_shows_the_results_kept_in_it() {
         let mut first = open();
         assert!(dir.join("plant/.cache/results").is_dir() && first.cache.scanned() > 2);
         assert!(first.cache.checks_mut().recomputed() > 0 && !first.analysis.issues.is_empty());
+        // Closed first: a second session of an open folder joins its host and writes no file.
+        let (issues, netlist) = (first.analysis.issues.clone(), first.analysis.netlist.clone());
+        drop(first);
         let mut again = open();
         // Those of the built-in plugins beside the built-in list are not stored: they run.
         let unstored = plugins.checks().filter(|c| !c.stored && c.runs(&again.prj) && matches!(c.reads, openecraft_core::ext::Reads::Declared(_))).count();
         assert_eq!((again.cache.recomputed("page_scan"), again.cache.checks_mut().recomputed()), (0, unstored));
-        assert_eq!(again.analysis.issues, first.analysis.issues);
-        assert!(again.analysis.netlist == first.analysis.netlist);
+        assert_eq!(again.analysis.issues, issues);
+        assert!(again.analysis.netlist == netlist);
         let page = again.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
         again.prj.test_edit().pages[page].wires.pop();
         again.commit(true);
+        drop(again);
         let changed = open();
         assert_eq!(changed.cache.recomputed("page_scan"), 2, "the changed page, for both netlists");
         assert_eq!(changed.analysis.issues, {
