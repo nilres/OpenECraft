@@ -5148,14 +5148,7 @@ impl PanelUi {
                     let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
                     let moving_rails = e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id));
                     if !moving_rails {
-                        let single = moved.len() == 1;
-                        for id in moved {
-                            if let Some(idx) = e.items.iter().position(|i| i.id == id) {
-                                let mut it = e.items[idx].clone();
-                                if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
-                                e.items[idx] = it;
-                            }
-                        }
+                        snap_moved(e, &moved);
                     }
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
@@ -5363,6 +5356,17 @@ pub struct Cut {
     pub clip: panel::PanelClip,
     /// The devices among the items cut: back to the devices to place.
     pub devices: usize,
+}
+
+/// Puts the moved devices on the rails near them; a single one snaps to its neighbours too.
+fn snap_moved(e: &mut Enclosure, moved: &[u64]) {
+    for id in moved {
+        if let Some(idx) = e.items.iter().position(|i| i.id == *id) {
+            let mut it = e.items[idx].clone();
+            if moved.len() == 1 { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            e.items[idx] = it;
+        }
+    }
 }
 
 #[cfg(test)]
