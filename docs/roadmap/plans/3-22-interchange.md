@@ -81,9 +81,10 @@ twice: the second run matches every row by foreign key and proposes only the cha
 new value, a filter, rows that can be unticked); accept applies the ticked rows as one undo step. The pane's state
 and drawing in `openecraft-panes` (`app::<pane>`); command, ribbon place and `ToolPane` per `openecraft-shell`; texts
 in the four languages. Done as *File › Import › Import into open project*: the file is read once per value of the
-parameters, an edit of the project only matches again. Left for later: a dropped file or one opened by *File › Open*
-opening the preview, and a choice between two imports of one extension (the pane takes the first, `import_into` has
-`merger`).
+parameters, an edit of the project only matches again. Done later (#1377): a file only an import into the open project
+reads, dropped or opened by *File › Open*, opens the preview (without an open project the editor says one is needed),
+and the preview offers every import that reads the extension (`Plugins::mergers_for`) and reads the file again with
+the one chosen.
 
 **PR 4 (M). Import schemes and the first users**, in two pull requests:
 
@@ -119,7 +120,14 @@ opening the preview, and a choice between two imports of one extension (the pane
   `device_list` reads the edited list back. The AutomationML modules get the GUID of their device instead of an
   `aml::guid` name, and an import finds a renamed card by it.
 
-1.11 and 1.13 move onto this model in their own pull requests afterwards.
+1.11 moves onto this model in its own pull request afterwards.
+
+**DXF / DWG blocks (1.13, done, #1379).** `dxf_import::propose` runs the import on a copy of the project and
+compares: rows of the page, the symbols (`Kind::Symbol`) and the devices, found by tag, `Proposal::whole`. Applying
+runs the same import, so the result cannot differ from the proposal. `import_dxf` and `import_dwg` take `dry_run`
+(default false: scripts keep importing); the editor opens the import preview for a drawing whose blocks carry a tag
+and imports any other one at once. No foreign key of a system `dxf`: a handle names an entity of one drawing file,
+not a device, and a CAD program may give other handles when it writes the drawing again.
 
 **Connector GUIDs (done, #1375).** The ECAD, MCAD, PDM and PLM files of `openecraft-integration` and the neutral
 exchange file write the GUID of each device, layout place and page (field `guid`, empty in a project without an ID);

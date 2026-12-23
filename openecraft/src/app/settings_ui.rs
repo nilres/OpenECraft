@@ -174,6 +174,11 @@ impl App {
             ui.weak(tr("The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server."));
         });
         ui_kit::card(ui, |ui| {
+            egui::CollapsingHeader::new(tr("Advanced")).id_salt("servers_advanced").default_open(!self.shell.require_encryption).show(ui, |ui| {
+                openecraft_ui::encryption::switch(ui, &mut self.shell.require_encryption);
+            });
+        });
+        ui_kit::card(ui, |ui| {
             ui.weak(tr("Addresses and sign-in of the servers are set in their panes:"));
             let mut run_cmd = None;
             egui::Grid::new("server_links_grid").num_columns(2).spacing([14.0, 6.0]).show(ui, |ui| {
@@ -740,7 +745,7 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Upload, tr("Export…")).clicked() {
                     let json = self.ribbon.custom.to_json();
-                    self.export(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json);
+                    self.save_bytes(&ctx, "ribbon.json".into(), (tr("Ribbon (JSON)"), "json"), json.as_bytes());
                 }
                 if icons::text_button(ui, Icon::Download, tr("Import…")).clicked() {
                     self.io.open(&ctx, Purpose::Ribbon);

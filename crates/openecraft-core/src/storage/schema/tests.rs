@@ -1,7 +1,7 @@
 use super::*;
 
 fn learnt(files: &[(&str, &str)]) -> BTreeMap<String, Value> {
-    let texts = schemas(files.iter().map(|(name, content)| (*name, content.as_bytes()))).unwrap();
+    let texts = schemas(files.iter().map(|(name, content)| (*name, content.as_bytes())), &Project::default()).unwrap();
     texts.into_iter().map(|(kind, text)| (kind, serde_json::from_str(&text).unwrap())).collect()
 }
 
@@ -76,12 +76,12 @@ fn a_project_gives_the_files_of_both_forms() {
     let files = files_of(&Project::default()).unwrap();
     assert!(files.iter().any(|(name, _)| name == INDEX));
     assert!(files.iter().all(|(name, content)| kind_of(name).is_none() || serde_json::from_slice::<Value>(content).is_ok()), "every file with a kind is JSON");
-    schemas(files.iter().map(|(name, content)| (name.as_str(), content.as_slice()))).unwrap();
+    schemas(files.iter().map(|(name, content)| (name.as_str(), content.as_slice())), &Project::default()).unwrap();
 }
 
 #[test]
 fn a_file_that_is_no_json_is_named() {
-    let e = schemas([("pages/1.json", b"{".as_slice())]).unwrap_err();
+    let e = schemas([("pages/1.json", b"{".as_slice())], &Project::default()).unwrap_err();
     assert!(e.starts_with("pages/1.json: "), "{e}");
 }
 
@@ -111,4 +111,104 @@ fn an_enum_seen_with_data_also_is_a_string() {
     // `Face::Wall(2)` was there, `"Roof"` may be.
     assert_eq!(path["face"]["type"], json!(["object", "string"]));
     assert_eq!(path["at"]["type"], "object");
+}
+
+#[test]
+fn a_property_of_the_project_is_in_the_schema_of_its_values() {
+    use crate::model::properties::{DataType, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let def = |key: &str, ty: DataType| PropDef { key: key.into(), name: key.into(), class: ObjectClass::Device, ty, ..Default::default() };
+    crate::properties::define(&mut prj, PropDef { unit_group: "power".into(), unit: "kW".into(), ..def("user.max_load", DataType::Quantity) }).unwrap();
+    crate::properties::define(&mut prj, PropDef { choices: vec!["IP54".into(), "IP65".into()], ..def("user.rating", DataType::Choice) }).unwrap();
+    crate::properties::define(&mut prj, PropDef { indices: 3, ..def("user.slot", DataType::Integer) }).unwrap();
+    let id = |key: &str| crate::schema::Schema::of(&prj).by_name(key).unwrap().id.to_string();
+    let texts = schemas([], &prj).unwrap();
+    let rows: Value = serde_json::from_str(&texts["data.property_rows"]).unwrap();
+    let values = &rows["$defs"]["values"];
+    // Every form of the group file takes them.
+    assert_eq!(rows["anyOf"][0]["additionalProperties"]["properties"]["values"], json!({ "$ref": "#/$defs/values" }));
+    assert_eq!(rows["anyOf"][2]["items"]["properties"]["values"], json!({ "$ref": "#/$defs/values" }));
+    let load = &values["properties"][id("user.max_load")];
+    assert_eq!(load["title"], "user.max_load");
+    assert_eq!(load["anyOf"][0]["properties"]["group"], json!({ "const": "power" }));
+    assert_eq!(load["anyOf"][1], json!({ "$ref": "#/$defs/value" }), "a text that did not fit the type stays allowed");
+    assert!(load["description"].as_str().unwrap().contains("in W, shown in kW"), "{load}");
+    assert_eq!(values["properties"][id("user.rating")]["anyOf"][0]["properties"]["text"], json!({ "enum": ["IP54", "IP65"] }));
+    let slot = format!("^{}\\[[0-9]+\\]$", id("user.slot").replace('.', "\\."));
+    assert_eq!(values["patternProperties"][&slot]["anyOf"][0]["properties"]["int"], json!({ "type": "integer" }));
+    assert!(values["properties"].get(id("user.slot")).is_none(), "a property with indices has a value per index");
+    // A built-in property kept in rows is there too, one kept elsewhere (a field of the model) is not.
+    let builtin = crate::schema::Schema::of(&prj).iter().find(|d| d.builtin && crate::properties::rows_backed(d)).unwrap();
+    assert_eq!(values["properties"][builtin.id.to_string()]["title"], builtin.key.as_str());
+    let field = crate::schema::Schema::of(&prj).iter().find(|d| d.field).unwrap();
+    assert!(values["properties"].get(field.id.to_string()).is_none());
+    // Without the definitions only the built-in ones.
+    let plain: Value = serde_json::from_str(&schemas([], &Project::default()).unwrap()["data.property_rows"]).unwrap();
+    assert!(plain["$defs"]["values"]["properties"].get(id("user.max_load")).is_none());
+}
+
+#[test]
+fn the_editor_settings_give_every_kind_its_files() {
+    let settings = editor_settings(".cache/schemas");
+    let all = settings["json.schemas"].as_array().unwrap();
+    assert_eq!(all.len(), kinds().len());
+    let of = |kind: &str| all.iter().find(|s| s["url"] == format!("./.cache/schemas/{kind}.schema.json")).unwrap()["fileMatch"].clone();
+    assert_eq!(of("index"), json!(["/project.json", "/project.oecp"]));
+    assert_eq!(of("page"), json!(["/pages/*.json", "/pages/*/*.json", "!/pages/**/*.graphics.json"]));
+    assert_eq!(of("data.devices"), json!(["/data/devices.json", "/data/devices/**/*.json", "!/data/devices/order.json"]));
+    assert_eq!(of("library.part"), json!(["/library/general/part/*.json", "/library/general/part/*/*.json"]));
+}
+
+#[test]
+fn every_value_takes_any_form_a_row_holds() {
+    use crate::model::prop_rows::encode;
+    use crate::model::prop_value::PropValue;
+    // A row keeps the form it was written in: a property made a choice or a number after it had
+    // values still has them as they were, so the schema of each property allows every form.
+    let prj = Project::default();
+    let rows: Value = serde_json::from_str(&schemas([], &prj).unwrap()["data.property_rows"]).unwrap();
+    let any = json!({ "$ref": "#/$defs/value" });
+    let values = &rows["$defs"]["values"];
+    let all: Vec<&Value> = values["properties"].as_object().unwrap().values().chain(values["patternProperties"].as_object().unwrap().values()).collect();
+    assert!(all.iter().any(|d| d["anyOf"][0]["properties"]["text"].get("enum").is_some()), "a built-in choice");
+    for d in all {
+        assert_eq!(d["anyOf"].as_array().unwrap().last(), Some(&any), "{d}");
+    }
+    let forms = rows["$defs"]["value"]["anyOf"].as_array().unwrap();
+    let kind = |v: &Value| match v {
+        Value::String(_) => "string",
+        Value::Bool(_) => "boolean",
+        Value::Number(n) if n.is_i64() || n.is_u64() => "integer",
+        Value::Number(_) => "number",
+        _ => "other",
+    };
+    let takes = |form: &Value, key: &str, v: &Value| {
+        let types: Vec<&str> = match &form["properties"][key]["type"] {
+            Value::Array(list) => list.iter().filter_map(Value::as_str).collect(),
+            one => one.as_str().into_iter().collect(),
+        };
+        types.contains(&kind(v)) || (kind(v) == "integer" && types.contains(&"number"))
+    };
+    let group = crate::schema::Schema::of(&prj).iter().find_map(|d| d.unit_group()).unwrap();
+    let all_forms = [
+        PropValue::Text("x".into()),
+        PropValue::Int(5),
+        PropValue::Real(2.5),
+        PropValue::Real(f64::INFINITY),
+        PropValue::Bool(true),
+        PropValue::Date("2026-12-22".into()),
+        PropValue::DateTime("2026-12-22T10:00".into()),
+        PropValue::Quantity { si: 1.0, group },
+        PropValue::Quantity { si: f64::NAN, group },
+    ];
+    for v in all_forms {
+        let encoded = encode(&v);
+        let fields = encoded.as_object().unwrap();
+        let keys: BTreeSet<&str> = fields.keys().map(String::as_str).collect();
+        let fits = |form: &&Value| {
+            let required: BTreeSet<&str> = form["required"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+            required == keys && fields.iter().all(|(k, v)| takes(form, k, v))
+        };
+        assert!(forms.iter().any(|form| fits(&form)), "{encoded}");
+    }
 }

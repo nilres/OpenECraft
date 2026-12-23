@@ -8,7 +8,7 @@ use super::edit_copy;
 use crate::jobs::Job;
 use crate::session::Session;
 use openecraft_api::Translator;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::translation::{self, language_name, normalize_code};
 use egui::RichText;
@@ -74,7 +74,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
     let (mut export_csv, mut import_csv, mut pdf, mut machine) = (false, false, None, None);
     // shortcut: the first translator only, offer a choice when plugins bring several.
     let translator = translators.first();
-    let mut steps = Vec::new();
+    let (mut steps, mut errors) = (Vec::new(), Vec::new());
     let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
     let mut langs = session.prj.languages.clone();
     ui.scope(|ui| {
@@ -154,9 +154,9 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
         } else if langs.dictionary.is_empty() {
             ui.weak(tr("The dictionary is empty: collect the texts from the project."));
         }
-        dictionary_grid(ui, st, &mut langs);
+        errors = dictionary_grid(ui, st, &mut langs);
     });
-    let mut out = LanguagesOut { import_csv, pdf, ..Default::default() };
+    let mut out = LanguagesOut { import_csv, pdf, errors, ..Default::default() };
     if let Err(error) = open_languages(session, langs) {
         out.errors.push(error);
     }
@@ -190,8 +190,11 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
 }
 
 /// The dictionary as a grid: a column per language, the lines the filter and the untranslated choice keep; an edit of
-/// a machine translation marks it reviewed.
-fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_core::translation::Languages) {
+/// a machine translation marks it reviewed. A translation that names a placeholder its line lacks stays in its field
+/// while that has the focus and is refused with the message it gives when the field is left.
+fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_core::translation::Languages) -> Vec<String> {
+    let mut refused = Vec::new();
+    let untranslated: Option<BTreeSet<String>> = st.untranslated.as_ref().map(|l| langs.dictionary.keys().filter(|line| langs.lookup(line, l).is_none()).cloned().collect());
     let filter = st.filter.to_lowercase();
     let targets = langs.targets.clone();
     let width = ((ui.available_width() - 40.0) / (targets.len() + 1) as f32).max(120.0);
@@ -206,22 +209,28 @@ fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_c
                 if !filter.is_empty() && !line.to_lowercase().contains(&filter) && !tr_map.values().any(|t| t.to_lowercase().contains(&filter)) {
                     continue;
                 }
-                if let Some(l) = &st.untranslated {
-                    if tr_map.get(l).is_some_and(|t| !t.trim().is_empty()) {
-                        continue;
-                    }
+                if untranslated.as_ref().is_some_and(|open| !open.contains(line)) {
+                    continue;
                 }
                 ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
                 for l in &targets {
-                    let mut value = tr_map.get(l).cloned().unwrap_or_default();
+                    let id = egui::Id::unique(("dictionary_edit", line, l));
+                    let typed = ui.data(|d| d.get_temp::<String>(id));
+                    let wrong = typed.as_ref().and_then(|t| translation::placeholders::check(line, t).err());
+                    let mut value = typed.unwrap_or_else(|| tr_map.get(l).cloned().unwrap_or_default());
                     let machine = langs.machine.get(line).is_some_and(|m| m.contains(l));
-                    let mut edit = egui::TextEdit::singleline(&mut value).desired_width(width);
-                    if machine {
+                    let mut edit = egui::TextEdit::singleline(&mut value).id(id).desired_width(width);
+                    if wrong.is_some() {
+                        edit = edit.text_color(crate::style::error());
+                    } else if machine {
                         edit = edit.text_color(crate::style::warning());
                     }
                     let resp = ui.add(edit);
-                    let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
-                    if resp.changed() {
+                    let resp = if let Some(e) = &wrong { resp.on_hover_text(e) } else if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
+                    if resp.changed() && translation::placeholders::check(line, &value).is_err() {
+                        ui.data_mut(|d| d.insert_temp(id, value));
+                    } else if resp.changed() {
+                        ui.data_mut(|d| d.remove_temp::<String>(id));
                         if machine {
                             translation::unmark(&mut langs.machine, line, l);
                         }
@@ -230,12 +239,16 @@ fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_c
                         } else {
                             tr_map.insert(l.clone(), value);
                         }
+                    } else if wrong.is_some() && !resp.has_focus() {
+                        ui.data_mut(|d| d.remove_temp::<String>(id));
+                        refused.extend(wrong);
                     }
                 }
                 ui.end_row();
             }
         });
     });
+    refused
 }
 
 /// The languages `after` instead of the project's, as an edit that stays open while the user types: one undo step at
@@ -281,7 +294,7 @@ pub fn machine_fill(session: &mut Session, lang: &str, source: &str, made: &BTre
         if !prj.languages.targets.iter().any(|t| t == lang) {
             return Err(tr("The target languages changed meanwhile").to_string());
         }
-        let open: std::collections::BTreeSet<String> = translation::missing(prj, lang).into_iter().collect();
+        let open: BTreeSet<String> = translation::missing(prj, lang).into_iter().collect();
         let made: BTreeMap<String, String> = made.iter().filter(|(line, _)| open.contains(*line)).map(|(l, t)| (l.clone(), t.clone())).collect();
         n = translation::fill(prj, lang, &made).0;
         Ok(())
@@ -363,8 +376,8 @@ pub fn suggestion_popup(field: &egui::Response, prj: &crate::session::Prj, text:
     // A line typed in full whose translations the project has all already offers nothing.
     let found: Vec<translation::Suggestion> = found
         .iter()
+        .filter(|&s| s.text != typed || s.translations.keys().any(|l| prj.languages.lookup(&s.text, l).is_none()))
         .cloned()
-        .filter(|s| s.text != typed || s.translations.keys().any(|l| prj.languages.lookup(&s.text, l).is_none()))
         .collect();
     if found.is_empty() {
         return None;

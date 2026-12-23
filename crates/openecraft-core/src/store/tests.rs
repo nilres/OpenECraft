@@ -426,6 +426,7 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     let saved = store.commit_folded(&changes, Some(4), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 1);
     assert_eq!(fs.read(&dir.join(format!("pages/{id}.json"))).unwrap(), b"{\"theirs\":true}");
+    assert_eq!(journal::folded_seq(&*fs, dir).unwrap(), 3, "the lines whose change the files lack stay to be replayed");
 }
 
 /// The files of a fold that stopped right after its save journal was written: the page `id`
@@ -496,4 +497,28 @@ fn a_dated_newest_format_raises_the_files_of_the_format() {
     assert!(!raises_to(dated, dated, dated));
     assert!(!raises_to(FORMAT - 1, dated, dated), "asked about when it was opened");
     assert!(crate::archive::refuse_newer_than(eleven, dated).is_ok());
+}
+
+/// The device `-K1` of a page renamed and its tag given to a new device: the page shows the same texts, but its file
+/// names the old device by id.
+#[test]
+fn a_page_whose_tag_is_another_device_now_is_written_again() {
+    let old = with_cables().complete().into_owned();
+    let tag = old.pages[1].symbols.iter().find(|s| !s.tag.is_empty() && !s.is_cable_symbol()).unwrap().tag.clone();
+    let (new, set) = edited(&old, |p| {
+        let id = p.names.remove(&tag).unwrap();
+        p.names.insert("-K990".into(), id);
+        let (symbol, device) = (p.new_id(), p.new_id());
+        p.names.insert(tag.clone(), device);
+        let moved = crate::model::SymbolInst { id: symbol, tag: "-K990".into(), ..p.pages[1].symbols[0].clone() };
+        p.pages[0].symbols.push(moved);
+    });
+    let tags = |p: &Project| p.pages.iter().map(|pg| pg.symbols.iter().map(|s| s.tag.clone()).collect::<Vec<_>>()).collect::<Vec<_>>();
+    assert_eq!(tags(&new)[1], tags(&old)[1]);
+    let (changed, _) = storage::split_since(&new, Some(&old)).unwrap();
+    let mut files = storage::split(&old).unwrap();
+    files.extend(changed);
+    assert_eq!(tags(&storage::join(&files).unwrap().0), tags(&new));
+    let touched = Changeset::touched_in(&old, &new, &set, &storage::nothing_present).unwrap();
+    assert!(touched == Changeset::between(Some(&old), &new).unwrap());
 }

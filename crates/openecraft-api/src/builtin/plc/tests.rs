@@ -214,3 +214,39 @@ fn a_rack_with_cards_is_stored_and_an_address_conflict_of_its_cards_is_reported(
     assert!(run(&mut s, "remove_rack", json!({ "station": "PLC1", "number": "0" })).unwrap_err().contains("No rack 0 in station PLC1"));
     assert!(run(&mut s, "set_rack", json!({ "station": "NONE", "number": "0" })).is_err());
 }
+
+/// Roadmap 2.30 PR 4, done when: two cards with overlapping output areas are reported.
+#[test]
+fn stored_address_areas_set_the_start_bytes_and_overlapping_ones_are_reported() {
+    let mut s = demo();
+    let hw = run(&mut s, "configure_plc_hardware", json!({})).unwrap();
+    let areas = |hw: &Value, i: usize| hw["stations"][0]["modules"][i]["areas"].clone();
+    assert_eq!((areas(&hw, 0), areas(&hw, 1)), (json!(["I0:16"]), json!(["Q0:16"])), "derived from the start bytes and the description");
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A1", "areas": "I0:16, Q2:8" })).unwrap();
+    assert_eq!(areas(&hw, 0), json!(["I0:16", "Q2:8"]));
+    assert_eq!(s.project().unwrap().plc_cards["-A1"].output_byte, Some(2), "the areas set the start bytes");
+    assert!(hw["problems"].as_array().unwrap().is_empty(), "{}", hw["problems"]);
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "areas": "Q0:24" })).unwrap();
+    assert!(hw["problems"].as_array().unwrap().iter().any(|p| p == "Address ranges of -A1 and -A2 overlap"), "{}", hw["problems"]);
+    // A new start byte moves the stored areas with it.
+    let mut hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "start_byte": 3 })).unwrap();
+    hw.as_object_mut().unwrap().remove("addresses_changed");
+    assert_eq!(areas(&hw, 1), json!(["Q3:24"]));
+    assert!(hw["problems"].as_array().unwrap().is_empty(), "{}", hw["problems"]);
+    // Saved and reloaded; empty text goes back to the derived areas.
+    let text = serde_json::to_string(s.project().unwrap()).unwrap();
+    let mut again = with_project(serde_json::from_str(&text).unwrap());
+    assert_eq!(run(&mut again, "get_plc_hardware", json!({})).unwrap(), hw);
+    let hw = run(&mut s, "set_plc_card", json!({ "card": "-A2", "areas": "" })).unwrap();
+    assert!(s.project().unwrap().plc_cards["-A2"].areas.is_empty());
+    assert_eq!(areas(&hw, 1), json!(["Q3:16"]));
+    assert!(run(&mut s, "set_plc_card", json!({ "card": "-A2", "areas": "X1:8" })).unwrap_err().contains("Invalid address area X1:8"));
+}
+
+#[test]
+fn address_areas_are_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "configure_plc_hardware", json!({}), true, &[]);
+    step(&p, &prj, "set_plc_card", json!({ "card": "-A1", "areas": "I4:16" }), true, &[]);
+}

@@ -9,7 +9,7 @@ use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::forms::ViewDef;
+use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
@@ -199,7 +199,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "table_get",
         help: tr_const!("Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or parts) with its rows; the key of a row is used to change it"),
-        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table as CSV to this file")),
+        params: &[KIND, optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW")), optional("path", Kind::Str, tr_const!("Write the table to this file: an Excel workbook when its name ends in .xlsx, else CSV")),
             optional("units", Kind::Object, tr_const!("Units of the quantity columns of defined properties, e.g. {\"user.drive_power\": \"W\"}")),
         ],
         needs_project: true,
@@ -292,9 +292,9 @@ pub const RUN_CODE: Hosted = Hosted {
     effect: Effect::Change,
 };
 
-/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
-pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
-    plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
+/// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]), with the stored scripts of `prj`.
+pub fn batch_steps(plugins: &Plugins, prj: Option<&Project>, args: &Map<String, Value>) -> Result<crate::Batch, String> {
+    plugins.batch_of(prj, args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
 }
 
 /// The answer of [`BATCH`]: the answers of its commands.
@@ -448,6 +448,20 @@ pub fn effect_of(tool: &Tool, args: &Map<String, Value>) -> Effect {
     } else {
         tool.effect
     }
+}
+
+/// Whether a call puts the project, or a part of it, outside: an export, a picture of a page, or a file.
+fn exports(tool: &Tool, args: &Map<String, Value>) -> bool {
+    matches!(tool.name, "export" | "preview") || args.get("path").and_then(Value::as_str).is_some_and(|p| !p.trim().is_empty())
+}
+
+/// Runs `tool` for a front end under the rights of the user (roadmap 4.11): what leaves the project needs the right to
+/// export; what a tool changes is checked with the step it makes.
+pub fn run(tool: &Tool, plugins: &Plugins, prj: Option<&mut Project>, args: &Args, files: &mut dyn Files) -> Result<Value, String> {
+    if exports(tool, args.0) {
+        plugins.may_export()?;
+    }
+    (tool.run)(plugins, prj, args, files)
 }
 
 fn need(prj: Option<&mut Project>) -> Result<&mut Project, String> {
@@ -688,12 +702,23 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let an = openecraft_view::needs_analysis(&def).then(|| Analysis::build(prj));
-    let found = openecraft_view::rows_in(prj, &idx, an.as_ref(), &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    });
+    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;
     let below = |c: &openecraft_view::TreeNode| json!({ "path": path.iter().chain([&c.key]).collect::<Vec<_>>(), "title": c.title, "count": c.count });
+    // The titles and the cells of the rows read their properties without a walk through the pages.
+    let _kept = (!def.columns.is_empty() || !def.leaf.trim().is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
     let row = |&i: &usize| {
         let r = &found.rows[i];
         let target = openecraft_view::target(&idx, r);
@@ -781,7 +806,9 @@ fn table_get(_: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn F
     let all = tables::rows_in(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), kind, &units);
     let rows: Vec<tables::Row> = tables::filter_rows(prj, kind, &all, a.str("filter").unwrap_or(""))?.into_iter().cloned().collect();
     if let Some(path) = a.str("path").filter(|p| !p.trim().is_empty()) {
-        files.write(path, tables::to_csv(prj, kind, &rows).as_bytes())?;
+        let workbook = path.trim_end().to_ascii_lowercase().ends_with(".xlsx");
+        let bytes = if workbook { tables::to_xlsx(prj, kind, &rows) } else { tables::to_csv(prj, kind, &rows).into_bytes() };
+        files.write(path, &bytes)?;
         return Ok(json!({ "path": path, "rows": rows.len() }));
     }
     let columns = kind.columns();
@@ -874,6 +901,7 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 /// the export profile `profile` (the others given win): the project's, else that of its company
 /// library on `fs` (none: the project's only); `file` is the name of the file it goes to.
 pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+    plugins.may_export()?;
     let profile = match (a.str("profile"), fs) {
         (Some(p), Some(fs)) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
         (Some(p), None) => Some(interchange::profile(prj, p)?.clone()),

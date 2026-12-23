@@ -73,6 +73,10 @@ pub mod installation_plan;
 pub mod lighting_plan;
 pub mod lighting_report;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
+mod wire_labels;
+pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
+mod item_labels;
+pub use item_labels::{item_labels, ItemLabelKind, PlacedItemLabel};
 
 mod contact_cross;
 mod interruption;
@@ -82,10 +86,12 @@ mod pin_labels;
 mod potential;
 pub mod bar_drawing;
 pub mod readability;
+pub mod symbol_fields;
 mod report_graphics;
 pub mod revision_marks;
+pub mod switched_off;
 
-pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
+pub use interruption::{interruption_places, interruption_text_bounds, interruption_text_style, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};
 
 pub use crate::draw::SYMBOL_W;
@@ -291,7 +297,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         let links: Vec<(usize, Option<Ink>)> = if ink == Ink::Selected { Vec::new() } else { bent.iter().filter(|b| b.junction == ji).map(|b| (b.link, b.ink)).collect() };
         draw_junction_with(d, prj, page, j, ink, &links);
     }
-    draw_wire_labels(d, prj, (nets, open), page_i, labels);
+    draw_wire_labels(d, prj, (nets, open), page_i, labels, !opts.screen);
     d.item(None);
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
@@ -361,6 +367,21 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, &shown);
         d.link_url(b.min, b.max, &t.link);
+    }
+}
+
+/// The ink of a text of a symbol or a wire on `layer`: its own colour, else that of the layer, as it shows through the
+/// transparency of the layer (`export`: on paper, where a text without a colour is black). Another ink than that of
+/// texts (selected, grey) stays.
+fn text_ink_on(prj: &Project, layer: &str, own: Option<[u8; 3]>, ink: Ink, export: bool) -> Ink {
+    if ink != Ink::Text {
+        return ink;
+    }
+    let look = graphics::Look::of(prj, layer);
+    match own.or_else(|| graphics::color(prj, layer)) {
+        Some(c) => Ink::Color(look.blend(c)),
+        None if export && look.transparent() => Ink::Color(look.blend([0, 0, 0])),
+        None => ink,
     }
 }
 
@@ -745,6 +766,12 @@ pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R
     }).collect()
 }
 
+/// The symbol with the tag `tag` and the texts of its function, as its fields show them.
+fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
+    let f = prj.function_of(s);
+    SymbolInst { tag, label: f.label.clone(), function_text: f.function_text.clone(), ..s.clone() }
+}
+
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
 #[allow(clippy::too_many_arguments)]
 fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, structured: bool, export: bool, xrefs: bool, def: &SymbolDef, s: &SymbolInst, ink: Ink) {
@@ -762,8 +789,7 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     let picture = |source| part_picture::of(prj, s, source);
     d.begin_symbol(def, s);
     if tag != s.tag || s.is_placement() {
-        let f = prj.function_of(s);
-        draw_symbol_resolved(d, def, &SymbolInst { tag, label: f.label.clone(), function_text: f.function_text.clone(), ..s.clone() }, ink, (&property, &reference_lines, Some(&picture), Some(&prj.structures.notation)));
+        draw_symbol_resolved(d, def, &with_function_texts(prj, s, tag), ink, (&property, &reference_lines, Some(&picture), Some(&prj.structures.notation)));
     } else {
         draw_symbol_resolved(d, def, s, ink, (&property, &reference_lines, Some(&picture), Some(&prj.structures.notation)));
     }
@@ -850,7 +876,7 @@ pub fn draw_prims(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink) {
 }
 
 /// The text of a field; the tag fields parse the stored tag and show it in `notation`.
-fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
+pub fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
     let show = |t: &str| notation.map_or_else(|| t.to_owned(), |n| n.show(t));
     match kind {
         FieldKind::Label => s.label.clone(),
@@ -876,9 +902,12 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     let own = |color: &Option<[u8; 3]>, base: Ink| if matches!(ink, Ink::Line | Ink::Frame) { color.map(Ink::Color).unwrap_or(base) } else { base };
     let bounds = std::cell::OnceCell::new();
     let graphics = || *bounds.get_or_init(|| crate::symbols::bounds_of(prims, std::iter::empty()));
+    let mut seen: Vec<String> = Vec::new();
     for prim in prims {
         match prim {
             Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs, notation),
+            // Only the symbol editor draws a symbol with its conditions.
+            Prim::When { draw, .. } => draw_prims_resolved(d, std::slice::from_ref(draw), s, ink, (property, refs, pictures, notation), labels),
             Prim::Line { a, b, dashed } => d.line(tf(*a), tf(*b), SYMBOL_W, ink, *dashed),
             Prim::Poly { pts, closed, fill } => {
                 let v: Vec<P> = pts.iter().map(|q| tf(*q)).collect();
@@ -916,6 +945,15 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 d.graphic(false);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
+                // Nothing is counted for the many symbols without a setting of their own. A device
+                // box drawn to a size has none of these fields (`symbol_fields`): nothing set applies.
+                let set = if s.user_defined.texts.is_empty() || s.size.is_some() {
+                    None
+                } else {
+                    let before = seen.iter().filter(|k| **k == field_name(*kind)).count();
+                    seen.push(field_name(*kind));
+                    s.user_defined.texts.get(&symbol_fields::key(*kind, before))
+                };
                 let name = match kind {
                     FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_) => field_text(s, *kind, notation),
                     _ => String::new(),
@@ -931,7 +969,10 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 };
                 if !t.is_empty() {
                     with_field(d, &field_name(*kind), |d| {
-                        if *kind == FieldKind::FunctionText {
+                        if let Some(set) = set {
+                            let (at, style) = symbol_fields::from_symbol(s, *kind, *pos, *size, *anchor, *angle, &graphics);
+                            symbol_fields::draw(d, symbol_fields::user_defined(s, set, at, style), t, text_ink);
+                        } else if *kind == FieldKind::FunctionText {
                             draw_symbol_text(d, s, *pos, t, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
                         } else if let Some(angle) = angle {
                             let mut style = TextStyle::plain(*size, *anchor, VAnchor::Middle);
@@ -1337,27 +1378,9 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
 /// Wire numbers (once per connection, or per wire when numbered per wire, and page,
 /// on its longest wire) and cable cores (a stroke across the wire, the core and once
 /// per page the cable tag).
-fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, labels: &[CoreLabel]) {
+fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, labels: &[CoreLabel], export: bool) {
     let page = &prj.pages[page_i];
-    // The number of a connection is on its definition points, not on its wires.
-    let numbers = page.wires.iter().any(|w| w.labels.iter().any(|l| l.kind == WireLabelKind::Number)).then(|| wirenum::wire_numbers(prj, open, Some(page_i)));
-    for w in &page.wires {
-        d.item(Some(w.id));
-        let resulting = w.labels.iter().any(WireLabel::is_resulting).then(|| crate::potentials::props_of_wire(prj, nets, open, w.id));
-        for label in w.labels.iter().filter(|l| l.is_valid()) {
-            let text = match (label.kind, &resulting) {
-                (WireLabelKind::Color, Some(r)) if !r.color.is_empty() => &r.color,
-                (WireLabelKind::CrossSection, Some(r)) if !r.cross_section.is_empty() => &r.cross_section,
-                (WireLabelKind::Number, _) => numbers.as_ref().and_then(|n| n.get(&w.id)).map_or("", String::as_str),
-                _ => label.text(w),
-            };
-            if !text.is_empty() {
-                let mut style = TextStyle::plain(label.size, label.anchor, VAnchor::Middle);
-                style.angle = label.angle;
-                d.styled_text(label.position(w), text, &style, label.color.map_or(Ink::Text, Ink::Color));
-            }
-        }
-    }
+    wire_labels::draw(d, prj, (nets, open), page_i, export);
     let on_page: Vec<_> = open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page_i)).collect();
     let points = crate::conndef::Index::new(prj, on_page.iter().flat_map(|n| n.wires.iter().map(|w| w.0)));
     for net in on_page.into_iter().flat_map(|n| wirenum::units_of(prj, n)) {
@@ -1428,7 +1451,30 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
     }
 
     // Tag block with the cross references
-    if def.show_tag {
+    let tag_layer = s.tag_text.as_ref().map_or("", |t| t.text.layer.as_str());
+    let show_tag = def.show_tag && graphics::shown(prj, tag_layer, export);
+    if let (true, Some(t)) = (show_tag, &s.tag_text) {
+        let tag_ink = text_ink_on(prj, tag_layer, t.text.color, text_ink, export);
+        d.layer(Some(tag_layer).filter(|l| !l.is_empty()));
+        let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+        let lines: Vec<TagLine> = lines.into_iter().filter(|l| xrefs || !l.reference).collect();
+        let (placed, _) = styled_tag_block(prj, def, s, lines, side, t);
+        for (q, l, style) in placed {
+            let ink = match (l.reference, l.text.as_str()) {
+                (false, _) => tag_ink,
+                (true, "?") => Ink::Error,
+                (true, _) => Ink::CrossRef,
+            };
+            d.field(l.field);
+            d.styled_text(q, &l.text, &style, ink);
+            d.field(None);
+            if let (Some((page, id)), 0.0) = (l.target, style.angle) {
+                d.link_symbol(id);
+                link_text(d, q, &l.text, l.size, style.h, page);
+            }
+        }
+        d.layer(None);
+    } else if show_tag {
         let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
         let (x, mut y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
         for l in lines.iter().filter(|l| xrefs || !l.reference) {
@@ -1605,7 +1651,7 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
     def.prims
         .iter()
         .filter_map(|prim| match prim {
-            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } => {
+            Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } if s.size.is_some() || !s.user_defined.texts.contains_key("TAG") => {
                 Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s, *pos, &|| def.bounds), VAnchor::Middle))
             }
             _ => None,
@@ -1674,6 +1720,117 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
     (lines, side)
 }
 
+/// The lines of a tag block in the look set by hand (`t`) with the text style of its layer: every line with its place and
+/// style, wrapped at the box width, turned about the point its lines are aligned at on its top
+/// edge; and the corners of the block (top left, top right, bottom right, bottom left as it
+/// reads).
+fn styled_tag_block(prj: &Project, def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: TagSide, t: &TagText) -> (Vec<(P, TagLine, TextStyle)>, [P; 4]) {
+    let look = graphics::Look::of(prj, &t.text.layer).text_style(TextStyle { bold: t.text.bold, italic: t.text.italic, ..TextStyle::plain(if t.size > 0.0 { t.size } else { TAG_SIZE }, Anchor::Left, VAnchor::Middle) });
+    let scale = look.size / TAG_SIZE;
+    let factor = t.text.factor();
+    let mut out: Vec<TagLine> = Vec::new();
+    for l in lines {
+        let size = l.size * scale;
+        let pieces = if t.width > 0.0 { crate::props::layout::wrap(&l.text, size, factor, t.width, true) } else { vec![l.text.clone()] };
+        for piece in pieces {
+            out.push(TagLine { text: piece, size, reference: l.reference, target: l.target, field: l.field });
+        }
+    }
+    let sizes: Vec<f32> = out.iter().map(|l| l.size).collect();
+    let (x, top, side_anchor) = tag_block_origin(def, s, &sizes, side);
+    // At least as wide as its widest line: a word longer than the box width stays whole.
+    let widest = out.iter().map(|l| text::drawn_width(&l.text, l.size, look.bold) * factor).fold(0.0, f32::max);
+    let w = t.width.max(widest);
+    let h: f32 = sizes.iter().map(|z| z * 1.35).sum();
+    // The lines are aligned at the point the block starts from, as other texts at their anchor.
+    let anchor = t.anchor.unwrap_or(side_anchor);
+    let xa = match anchor {
+        Anchor::Left => 0.0,
+        Anchor::Center => w / 2.0,
+        Anchor::Right => w,
+    };
+    let o = p(x, top);
+    let at = |q: P| o + text::rotate(q - p(xa, 0.0), t.angle);
+    let mut y = 0.0;
+    let mut placed = Vec::new();
+    for l in out {
+        let q = at(p(xa, y + l.size * 0.675));
+        y += l.size * 1.35;
+        let style = TextStyle {
+            size: l.size,
+            h: anchor,
+            v: VAnchor::Middle,
+            angle: t.angle,
+            bold: look.bold,
+            italic: look.italic,
+            underline: t.text.underline,
+            width: factor,
+            font: t.text.font,
+        };
+        placed.push((q, l, style));
+    }
+    // Slanted letters lean out to the right by about a fifth of their height.
+    let lean = if look.italic { sizes.iter().fold(0.0, |m: f32, z| m.max(*z)) * 0.25 } else { 0.0 };
+    (placed, [at(p(0.0, 0.0)), at(p(w + lean, 0.0)), at(p(w + lean, h)), at(p(0.0, h))])
+}
+
+/// The alignment of the lines of a tag block not set by hand: left where the block was placed
+/// by hand or stands in a device box, else by the usual side of the symbol (right-aligned left
+/// of an upright symbol, centred above a turned one).
+pub fn usual_tag_anchor(s: &SymbolInst) -> Anchor {
+    if s.tag_offset.is_some() || crate::device_boxes::is_box(s) {
+        Anchor::Left
+    } else if s.rot.is_multiple_of(2) {
+        Anchor::Right
+    } else {
+        Anchor::Center
+    }
+}
+
+/// Corners of the tag block of a placed symbol (top left, top right, bottom right, bottom
+/// left as it reads), turned with it: what the text mode frames.
+pub fn tag_block_corners(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Option<[P; 4]> {
+    let r = tag_block_bounds(prj, idx, page_i, def, s)?;
+    match &s.tag_text {
+        Some(t) => {
+            let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+            Some(styled_tag_block(prj, def, s, lines, side, t).1)
+        }
+        None => {
+            // The box of the block, grown to the letters as the exports draw them.
+            let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+            let (x, mut y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
+            let mut b = r;
+            for l in &lines {
+                let style = TextStyle::plain(l.size, anchor, VAnchor::Middle);
+                readability::text_corners(p(x, y + l.size * 0.675), &l.text, &style).into_iter().for_each(|q| b.extend(q));
+                y += l.size * 1.35;
+            }
+            Some([b.min, p(b.max.x, b.min.y), b.max, p(b.min.x, b.max.y)])
+        }
+    }
+}
+
+/// The baseline of the first line of the tag block of a placed symbol
+/// ([`readability::baseline_of`]).
+pub fn tag_block_baseline(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (P, f32) {
+    let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
+    let sizes: Vec<f32> = lines.iter().map(|l| l.size).collect();
+    if let Some(t) = &s.tag_text {
+        if let Some((q, _, style)) = styled_tag_block(prj, def, s, lines, side, t).0.first() {
+            return readability::baseline_of(*q, style);
+        }
+    }
+    let (x, y, anchor) = tag_block_origin(def, s, &sizes, side);
+    let size = sizes.first().copied().unwrap_or(TAG_SIZE);
+    readability::baseline_of(p(x, y + size * 0.675), &TextStyle::plain(size, anchor, VAnchor::Middle))
+}
+
+/// The baseline of the first text of the contact image `image` of `s`.
+pub fn contact_image_baseline(prj: &Project, s: &SymbolInst, image: &ContactImage) -> Option<(P, f32)> {
+    readability::first_baseline(|d| draw_contact_image(d, prj, false, s.contact_text.as_ref(), image, Ink::Text))
+}
+
 /// Approximate area of the tag block (tag, function text and cross references) of a
 /// placed symbol, used to pick and drag it.
 pub fn tag_block_bounds(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Option<R> {
@@ -1684,6 +1841,14 @@ pub fn tag_block_bounds(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
     // Nothing to show and no hidden tag a drag could bring back.
     if lines.is_empty() && (s.tag.is_empty() || def.has_tag_field()) {
         return None;
+    }
+    if let Some(t) = &s.tag_text {
+        let (_, corners) = styled_tag_block(prj, def, s, lines, side, t);
+        let mut r = R::nothing();
+        for q in corners {
+            r.extend(q);
+        }
+        return Some(r);
     }
     let (x, y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
     Some(lines_box(x, y, anchor, &lines))
@@ -1733,8 +1898,7 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
     }
     let layer = Some(pp.text.layer.as_str()).filter(|l| !l.is_empty());
     d.layer(layer);
-    let own = if ink == Ink::Text { pp.text.color.or_else(|| layer.and_then(|l| graphics::color(prj, l))) } else { None };
-    let ink = own.map_or(ink, Ink::Color);
+    let ink = text_ink_on(prj, &pp.text.layer, pp.text.color, ink, export);
     if pp.text_box.fill {
         d.poly(&pl.corners, true, 0.0, Ink::Paper, true);
     }
@@ -1752,6 +1916,24 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
     d.layer(None);
 }
 
+/// How the connection point designations of `s` are drawn (as [`arranged_text`] does).
+pub fn pin_text_style(prj: &Project, s: &SymbolInst, h: Anchor, v: VAnchor) -> TextStyle {
+    match &s.pin_text {
+        None => TextStyle::plain(SMALL_SIZE, h, v),
+        Some(at) => graphics::Look::of(prj, &at.text.layer).text_style(TextStyle {
+            size: at.height(SMALL_SIZE),
+            h,
+            v,
+            angle: at.angle,
+            bold: at.text.bold,
+            italic: at.text.italic,
+            underline: at.text.underline,
+            width: at.text.factor(),
+            font: at.text.font,
+        }),
+    }
+}
+
 /// A text of a symbol drawn in the settings of its arrangement entry (font, width
 /// factor, style, colour, layer, angle, height); without an entry as it always was.
 #[allow(clippy::too_many_arguments)]
@@ -1762,7 +1944,6 @@ fn arranged_text(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Arra
     }
     let layer = Some(at.text.layer.as_str()).filter(|l| !l.is_empty());
     d.layer(layer);
-    let own = if ink == Ink::Text { at.text.color.or_else(|| layer.and_then(|l| graphics::color(prj, l))) } else { None };
     let style = crate::text::TextStyle {
         size: at.height(size),
         h,
@@ -1774,7 +1955,8 @@ fn arranged_text(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&Arra
         width: at.text.factor(),
         font: at.text.font,
     };
-    d.styled_text(pos, text, &style, own.map_or(ink, Ink::Color));
+    let style = graphics::Look::of(prj, &at.text.layer).text_style(style);
+    d.styled_text(pos, text, &style, text_ink_on(prj, &at.text.layer, at.text.color, ink, export));
     d.layer(None);
 }
 
@@ -1799,31 +1981,43 @@ pub struct ContactImage {
     pub origin: P,
     pub rows: Vec<ContactRow>,
     pub form: ContactImageForm,
+    /// Height of its texts, by its arrangement entry and the layer of that, and their shift.
+    pub size: f32,
+    pub shift: P,
 }
 
 impl ContactImage {
     /// Middle of the contact of row `i`.
     pub fn row_at(&self, i: usize) -> P {
-        self.origin + p(0.0, i as f32 * CONTACT_ROW)
+        self.origin + self.shift + p(0.0, i as f32 * self.pitch())
+    }
+
+    /// From row to row: further apart for larger texts.
+    fn pitch(&self) -> f32 {
+        CONTACT_ROW * (self.size / SMALL_SIZE).max(1.0)
     }
 
     /// Where the cross reference of a row begins.
     fn reference_x(&self, row: &ContactRow) -> f32 {
-        let cx = self.origin.x;
-        (cx + 4.2 + row_text_width(&row.right)).max(cx + 7.5)
+        let cx = self.origin.x + self.shift.x;
+        (cx + 4.2 + self.text_width(&row.right)).max(cx + 7.5)
+    }
+
+    fn text_width(&self, t: &str) -> f32 {
+        row_text_width(t) * self.size / SMALL_SIZE
     }
 
     /// Area of the contact image (to pick and drag it).
     pub fn bounds(&self) -> R {
         if self.form == ContactImageForm::Cross {
-            return contact_cross::Cross::of(&self.rows, SMALL_SIZE).bounds(self.origin);
+            return contact_cross::Cross::of(&self.rows, self.size).bounds(self.origin + self.shift);
         }
         let mut r = R::nothing();
         for (i, row) in self.rows.iter().enumerate() {
             let q = self.row_at(i);
             let reference = row.reference.as_ref().map_or("reserve", |(t, ..)| t.as_str());
-            r.extend(p(q.x - 3.6 - row_text_width(&row.left), q.y - CONTACT_ROW / 2.0));
-            r.extend(p(self.reference_x(row) + row_text_width(reference), q.y + CONTACT_ROW / 2.0));
+            r.extend(p(q.x - 3.6 - self.text_width(&row.left), q.y - self.pitch() / 2.0));
+            r.extend(p(self.reference_x(row) + self.text_width(reference), q.y + self.pitch() / 2.0));
         }
         r
     }
@@ -1862,7 +2056,9 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
         None if form == ContactImageForm::Cross => contact_cross::origin(prj, page_i, def, s, &rows),
         None => contact_image_origin(prj, page_i, def, s, &rows),
     };
-    Some(ContactImage { origin, rows, form })
+    let at = s.contact_text.as_ref();
+    let size = at.map_or(SMALL_SIZE, |a| graphics::Look::of(prj, &a.text.layer).text_size(a.height(SMALL_SIZE)));
+    Some(ContactImage { origin, rows, form, size, shift: at.map_or_else(P::default, |a| a.offset) })
 }
 
 /// Where the first row of the contact image of a symbol is drawn when it is not placed
@@ -1949,14 +2145,12 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
     let upright = at.map(|a| ArrangedText { angle: 0.0, ..a.clone() });
     let at = upright.as_ref();
     let layer = at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty());
-    let size = at.map_or(SMALL_SIZE, |a| a.height(SMALL_SIZE));
-    let pitch = CONTACT_ROW * (size / SMALL_SIZE).max(1.0);
-    let shift = at.map_or_else(P::default, |a| a.offset);
+    let size = image.size;
     if image.form == ContactImageForm::Cross {
-        return contact_cross::draw(d, prj, export, at, image.origin + shift, &image.rows, size, ink);
+        return contact_cross::draw(d, prj, export, at, image.origin + image.shift, &image.rows, size, ink);
     }
     for (i, row) in image.rows.iter().enumerate() {
-        let c = image.origin + shift + p(0.0, i as f32 * pitch);
+        let c = image.row_at(i);
         let (text_ink, line_ink) = match (&row.reference, ink) {
             (None, Ink::Text) => (Ink::FrameText, Ink::Frame),
             (_, Ink::Text) => (Ink::Text, Ink::Line),
@@ -1970,7 +2164,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
         d.layer(None);
         arranged_text(d, prj, export, at, p(c.x - 3.6, c.y), &row.left, size, Anchor::Right, VAnchor::Middle, text_ink);
         arranged_text(d, prj, export, at, p(c.x + 3.6, c.y), &row.right, size, Anchor::Left, VAnchor::Middle, text_ink);
-        let rx = (c.x + 4.2 + row.right.chars().count() as f32 * size * 0.6).max(c.x + 7.5);
+        let rx = image.reference_x(row);
         match &row.reference {
             Some((r, page, id)) => {
                 arranged_text(d, prj, export, at, p(rx, c.y), r, size, Anchor::Left, VAnchor::Middle, Ink::CrossRef);
@@ -3015,33 +3209,36 @@ fn draw_enclosure_tagged(
                 // Accessories: their outline with the part number.
                 d.rect(a, b, 0.0, Ink::Fill, true);
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                let size = (it.w.min(it.h) * 0.18).clamp(2.0, 7.0) * k;
-                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), it.part.trim_start_matches("GEN."), size, Anchor::Center, VAnchor::Middle, text_ink);
+                if let Some(l) = item_labels::item_label(prj, e, it, face, inside, tags, &tf, k) {
+                    item_labels::draw(d, &l, text_ink);
+                }
                 d.rect(a, b, 0.25, ink, false);
                 d.line(a, p(a.x + (b.x - a.x).min(b.y - a.y) * 0.3, a.y), 0.15, ink, false);
             }
             ItemKind::Device if inside => {
                 // Rear of a door device: its box and tag.
                 d.rect(a, b, 0.0, Ink::Fill, true);
-                let size = tags.size((it.w.min(it.h) * 0.22).clamp(3.0, 9.0) * k);
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                d.text(tf(it.x + it.w / 2.0, it.y + it.h / 2.0), &tags.text(prj, e, it), size, Anchor::Center, VAnchor::Middle, text_ink);
+                if let Some(l) = item_labels::item_label(prj, e, it, face, inside, tags, &tf, k) {
+                    item_labels::draw(d, &l, text_ink);
+                }
                 d.rect(a, b, 0.3, ink, false);
             }
             ItemKind::Device => {
                 d.rect(a, b, 0.0, Ink::Fill, true);
                 let model = panel::project_part(prj, &it.part).and_then(|x| prj.symbol_cache.front_view(&x));
                 let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
-                let c = tf(it.x + it.w / 2.0, it.y + it.h / 2.0);
                 // Terminal strips: every element of the strip in its place.
                 let cells = panel::strip_cells(prj, it);
                 let mounted = panel::mounted(prj, it);
                 let on_bars = panel::busbars::terminals_on_bars(prj, it);
                 // The tag, or its number where the tag does not fit the device.
-                let size = tags.size(tag_size(it, k, model.is_some() || on_bars.is_some()));
-                let number = tags.numbers.and_then(|n| n.get(&it.id)).copied();
-                let label = number.map_or_else(|| tags.text(prj, e, it), |n| n.number.to_string());
-                let lift = p(0.0, number.map_or(0.0, |n| number_lift(it, n.rank, &label, size, k)));
+                let label = item_labels::item_label(prj, e, it, face, inside, tags, &tf, k);
+                let tag = |d: &mut dyn Draw| {
+                    if let Some(l) = &label {
+                        item_labels::draw(d, l, text_ink);
+                    }
+                };
                 match model.as_deref() {
                     // Busbar terminals across the bars: each upright on its bar.
                     _ if on_bars.is_some() => {
@@ -3053,7 +3250,7 @@ fn draw_enclosure_tagged(
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }
                         }
-                        draw_tag_label(d, c + lift, &label, size, text_ink);
+                        tag(d);
                     }
                     Some(_) if mounted.is_some() => {
                         // Accessories on the main part: each part's front view in its
@@ -3068,19 +3265,17 @@ fn draw_enclosure_tagged(
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }
                         }
-                        let main = a.piece_item(it, &a.main);
-                        let c = tf(main.x + main.w / 2.0, main.y + main.h / 2.0);
-                        draw_tag_label(d, c + lift, &label, size, text_ink);
+                        tag(d);
                     }
                     Some(_) if !cells.is_empty() => {
                         draw_strip_2d(d, prj, it, &cells, &tf, k, ink);
-                        draw_tag_label(d, c + lift, &label, size, text_ink);
+                        tag(d);
                     }
                     Some(m) => {
                         draw_model_2d(d, m, it, &tf, k, ink);
-                        draw_tag_label(d, c + lift, &label, size, text_ink);
+                        tag(d);
                     }
-                    None => d.text(c + lift, &label, size, Anchor::Center, VAnchor::Middle, text_ink),
+                    None => tag(d),
                 }
                 d.rect(a, b, 0.3, ink, false);
             }
@@ -3100,9 +3295,8 @@ fn draw_enclosure_tagged(
         } else {
             Ink::Text
         };
-        let at = |t: f32| if it.horizontal() { tf(t, it.y + it.h / 2.0) } else { tf(it.x + it.w / 2.0, t) };
-        if let Some((t, label, size)) = profile_label_place(e, it, k) {
-            labels.push(draw_profile_label(d, it, at(t), &label, size, ink));
+        if let Some(l) = item_labels::item_label(prj, e, it, face, inside, tags, &tf, k) {
+            labels.push(item_labels::draw(d, &l, ink));
         }
     }
     // Cutouts of door devices and accessories (dashed: under the item)
@@ -3175,12 +3369,12 @@ fn profile_label_fit(it: &PanelItem, free: f32, k: f32) -> Option<(String, f32)>
 
 /// Draws the label of a rail, duct or busbar centred at `c`, along it, on a small
 /// background; gives its box.
-fn draw_profile_label(d: &mut dyn Draw, it: &PanelItem, c: P, label: &str, size: f32, ink: Ink) -> R {
+fn draw_profile_label(d: &mut dyn Draw, vertical: bool, c: P, label: &str, size: f32, ink: Ink) -> R {
     let half = (text_width(label, size) / 2.0 + size * 0.3, size * 0.65);
-    let half = if it.horizontal() { p(half.0, half.1) } else { p(half.1, half.0) };
+    let half = if !vertical { p(half.0, half.1) } else { p(half.1, half.0) };
     d.rect(c - half, c + half, 0.0, Ink::Plate, true);
     let mut style = TextStyle::plain(size, Anchor::Center, VAnchor::Middle);
-    if !it.horizontal() {
+    if vertical {
         style.angle = 90.0;
     }
     d.styled_text(c, label, &style, ink);

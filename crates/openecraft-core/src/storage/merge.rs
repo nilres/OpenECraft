@@ -236,6 +236,7 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // merged standards hold items (one side added them, the other wrote the older format).
     if m.index || name == "project.json" {
         lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
+        keep_names(&mut merged, [&ours, &theirs]);
         let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
         let content = holds_standards(&merged).then_some(crate::model::STANDARDS_FORMAT);
         if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
@@ -250,6 +251,47 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// The rows of the names of the project an index holds.
+fn names_of(index: &Node) -> &[Node] {
+    match field_named(index, "project").and_then(|project| field_named(project, "names")) {
+        Some(Node::List(rows)) => rows,
+        _ => &[],
+    }
+}
+
+/// Puts the names of devices and cables only one side still has into the merged index, marked `removed`
+/// ([`crate::model::names::ObjectName::removed`]): a page or record of that side may name them by id, and would
+/// show no tag. Whether there was one.
+fn keep_names(merged: &mut Node, sides: [&Node; 2]) -> bool {
+    let mut present: BTreeSet<u64> = names_of(merged).iter().map(|row| number(row, "id")).collect();
+    let harness = |row: &Node| matches!(field_named(row, "kind"), Some(Node::Value(Value::String(kind))) if kind == "harness");
+    let mut kept = Vec::new();
+    for row in sides.into_iter().flat_map(names_of).filter(|row| !harness(row)) {
+        if let (true, Node::Map(fields)) = (present.insert(number(row, "id")), row) {
+            let mut fields = fields.clone();
+            fields.retain(|(key, _)| key != "removed");
+            fields.push(("removed".into(), Node::Value(true.into())));
+            kept.push(Node::Map(fields));
+        }
+    }
+    if kept.is_empty() {
+        return false;
+    }
+    let Node::Map(fields) = merged else { return false };
+    let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") else { return false };
+    match project.iter_mut().find(|(key, _)| key == "names") {
+        Some((_, Node::List(rows))) => {
+            rows.extend(kept);
+            rows.sort_by_key(|row| number(row, "id"));
+        }
+        _ => {
+            project.retain(|(key, _)| key != "names");
+            project.push(("names".into(), Node::List(kept)));
+        }
+    }
+    true
 }
 
 /// The client number whose client file (`data/clients/<n>.json`) names another computer on
@@ -285,6 +327,11 @@ pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Canonical, String> {
     let through = through_of(path);
     let typed = read_typed(through, vec![(bytes, &mut node)]);
     Ok(Canonical { content: rewritten(through, typed, node), untyped: through.is_some() && !typed })
+}
+
+/// Whether a file reads as the model type of its kind; not for a kind the driver has no type for.
+pub fn reads(path: &str, bytes: &[u8]) -> bool {
+    through_of(path).is_some_and(|through| through(bytes, false).is_some())
 }
 
 /// A file in the form the writer gives it ([`canonical_file`]).
@@ -813,6 +860,20 @@ pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Fil
         };
         if let Some(content) = content {
             out.insert(name.clone(), content);
+        }
+    }
+    // An index one side alone changed was taken as it is, without the names it removed. (git calls no
+    // driver for such a file: there `verify` lists what names a removed device.)
+    for name in [super::INDEX, "project.json"] {
+        let (Some(content), Some(o), Some(t)) = (out.get(name), ours.get(name), theirs.get(name)) else { continue };
+        if o == t {
+            continue;
+        }
+        let read = |bytes: &[u8]| serde_json::from_slice::<Node>(bytes).ok();
+        if let (Some(mut merged), Some(o), Some(t)) = (read(content), read(o), read(t)) {
+            if keep_names(&mut merged, [&o, &t]) {
+                out.insert(name.into(), written(&merged));
+            }
         }
     }
     (out, conflicts)

@@ -246,6 +246,7 @@ Another variant of an existing macro with this name (e.g. B), chosen when insert
 Answer the open question first, then drop the project again	Besvar først det åbne spørgsmål, og slip derefter projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Enhver projektfil: dens indstillinger, formularer, struktur, potentialer og sider danner udgangspunkt for det nye projekt
 Appearance	Udseende
+Append to the open symbol	Føj til det åbne symbol
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gælder for alle ledninger i denne forbindelse; automatisk nummerering bevarer manuelle numre
 Applies to report pages, the PDF and the print export.	Gælder for rapportsider, PDF-filen og udskriftseksporten.
 Apply conditions	Anvend betingelser
@@ -279,6 +280,7 @@ Ask again before this change	Spørg igen før denne ændring
 Ask or tell the assistant… # names a page or device, / a prompt	Spørg assistenten eller giv den en opgave… # angiver en side eller enhed, / en prompt
 Ask the AI assistant	Spørg AI-assistenten
 Ask the AI assistant about the selection	Spørg AI-assistenten om markeringen
+Asks before the two devices are joined	Spørger, før de to enheder lægges sammen
 Aspects of the pages	Sidernes aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, betegnelser og arbejdsområder som fil til andre projekter
 Assembly {}	Samling {}
@@ -368,6 +370,7 @@ Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	
 Built-in frames cannot be changed; copy one to adapt it.	Indbyggede rammer kan ikke ændres; kopiér en for at tilpasse den.
 Built-in style	Indbygget stil
 Built-in title blocks are read only – use “Copy as new” to make your own.	Indbyggede tegningshoveder er skrivebeskyttede – brug »Kopiér som ny« for at lave dit eget.
+Bulk replace symbols	Erstat symboler samlet
 Bundle Ø	Bundt-Ø
 Bus	Bus
 Bus system	Bussystem
@@ -428,7 +431,6 @@ Changes the page order; the name stays	Ændrer siderækkefølgen; navnet bliver
 Changes the tag of all functions of this device	Ændrer mærkningen for alle funktioner i denne enhed
 Chat with an AI model of your choice that reads the project and changes it with your approval	Chat med en AI-model efter eget valg, der læser projektet og ændrer det med din godkendelse
 Chats	Chats
-Check	Kontrol
 Check ({} errors)	Kontrol ({} fejl)
 Check again	Kontrollér igen
 Check all	Markér alle
@@ -468,6 +470,7 @@ Choose image…	Vælg billede…
 Choose pages	Vælg sider
 Choose the building.	Vælg bygningen.
 Choose the symbol to draw instead	Vælg det symbol, der skal tegnes i stedet
+Choose the symbol to replace	Vælg det symbol, der skal erstattes
 Chooses the pages whose structure starts with this	Vælger de sider, hvis struktur begynder med dette
 Circle	Cirkel
 Circuits of a generic manifold	Kredse i en generisk fordeler
@@ -487,6 +490,7 @@ Click in a room to place {}	Klik i et rum for at placere {}
 Click in the panel layout: a single item of an assembly	Klik i tavlelayoutet: et enkelt element i en samling
 Click into the page to place the image	Klik på siden for at placere billedet
 Click into the page to place {}	Klik på siden for at placere {}
+Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik på en side for at tegne funktionen en gang til, f.eks. på en enstreget side eller en oversigtsside · {} rotér · {} spejl · Esc eller højreklik annullerer
 Click on a roof of building {}	Klik på et tag på bygning {}
 Click on a wall	Klik på en væg
 Click on a wire to place the connection definition point	Klik på en ledning for at placere forbindelsesdefinitionspunktet
@@ -612,11 +616,10 @@ Connectors	Stik
 Connects free connection points of the selected symbols with facing ones	Forbinder ledige tilslutningspunkter på de markerede symboler med modstående
 Connects to the project server and shows its projects, without the project of the last session	Forbinder til projektserveren og viser dens projekter, uden projektet fra sidste session
 Consecutive addresses from the start byte, in schematic order	Fortløbende adresser fra startbyten i diagramrækkefølge
-Contact image	Kontaktspejl
 Contact image of coils and overload relays	Kontaktspejl for spoler og termorelæer
 Contact image placed by hand	Kontaktspejl placeret manuelt
 Contacts with connection points	Kontakter med tilslutningspunkter
-Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Indhold i en inaktiv option er skjult: det tegnes, evalueres, rapporteres og eksporteres ikke.
+Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Indhold i en inaktiv option evalueres, rapporteres og eksporteres ikke. På sin side er det tegnet svagt eller skjult (Vis › Slukkede optioner).
 Context	Kontekst
 Control point {} added to {}: routing again…	Støttepunkt {} tilføjet til {}: føres igen…
 Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: føres igen…
@@ -671,6 +674,7 @@ Create and open	Opret og åbn
 Create bus cables	Opret buskabler
 Create draft	Opret kladde
 Create revision	Opret revision
+Created	Oprettet
 Created on the server	Oprettet på serveren
 Created {}	Oprettet {}
 Created {} as a copy of {} and opened it	{} oprettet som kopi af {} og åbnet
@@ -685,6 +689,7 @@ Crossed wires	Krydsede ledninger
 Ctrl + click on the text opens it as well	Ctrl + klik på teksten åbner den også
 Ctrl+A	Ctrl+A
 Current at maximum power	Strøm ved maksimal effekt
+Current page only	Kun aktuel side
 Current passes through	Strøm går igennem
 Current-carrying capacity: {} × IEC 60204-1, table 6	Strømbelastningsevne: {} × IEC 60204-1, tabel 6
 Current: {} A	Strøm: {} A
@@ -766,6 +771,7 @@ Delete the property and all its values	Slet egenskaben og alle dens værdier
 Delete this workspace	Slet dette arbejdsområde
 Delete variant	Slet variant
 Delete zone	Slet zone
+Deleted	Slettet
 Deleted completely: {} items of the layout, {} functions on the pages	Slettet helt: {} elementer i layoutet, {} funktioner på siderne
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Slettet helt: {} elementer i layoutet, {} funktioner på siderne; {} funktioner bliver på sider, der ikke kan redigeres
 Deletes the report blocks at and below this level with the pages they generated	Sletter rapportblokkene på og under dette niveau med de sider, de har genereret
@@ -796,6 +802,7 @@ Device numbering…	Nummerering af enheder…
 Device properties	Enhedsegenskaber
 Device selection	Valg af enhed
 Device tags, separated by commas	Enhedsmærkninger, adskilt af kommaer
+Device {} exists: {} joins it with its functions, parts and places.	Enheden {} findes: {} lægges sammen med den med funktioner, varer og pladser.
 Device, terminal, wire and cable markers for marking software	Enheds-, klem-, lednings- og kabelmærkater til mærkningssoftware
 Devices ({})	Enheder ({})
 Devices are not copied: a device is placed once.	Enheder kopieres ikke: En enhed placeres én gang.
@@ -912,10 +919,13 @@ Drawing area {} x {} mm, column width {} mm	Tegneområde {} x {} mm, kolonnebred
 Drawing as new page	Tegning som ny side
 Drawn as a connection dot; the routing stays	Tegnes som et forbindelsespunkt; føringen bevares
 Drawn form	Tegnet formular
+Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Tegner valgte placeringer af et symbol i hele projektet med et andet symbol i ét fortryd-trin uden at markere dem på siderne
+Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Tegner det valgte symbols funktion en gang til, f.eks. på en enstreget side eller en oversigtsside: det nye symbol viser funktionens data
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Tegner de markerede symboler, tekster, billeder og figurer over de andre af samme slags
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Tegner de markerede symboler, tekster, billeder og figurer under de andre af samme slags
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Tegner klemrækken med dens klemmer og broer, kablerne med deres ledere eller kobberskinnerne til værkstedet i stedet for en tabel; formularens kolonner bruges ikke
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Tegner symbolet større eller mindre; dets tekster beholder deres størrelse, og tilsluttede ledninger følger med
+Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed	Tegner svagt det, som slukkede optioner beholder på siderne, ellers er det skjult; det udskrives aldrig
 Drilling list (CSV)	Boreliste (CSV)
 Drilling list of this face (CSV)	Boreliste for denne flade (CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	Boremønster for den viste flade som DXF, DWG eller CSV
@@ -1011,7 +1021,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Udveksl
 Explain the selected items and how they are connected.	Forklar de markerede elementer, og hvordan de er forbundet.
 Explain this message of the project check and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen, og hvordan den rettes: {}
 Explain this message of the project check on page {} and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen på side {}, og hvordan den rettes: {}
-Export	Eksport
 Export AutomationML…	Eksportér AutomationML…
 Export CSV	Eksportér CSV
 Export CSV…	Eksportér CSV…
@@ -1158,7 +1167,6 @@ Further project settings	Øvrige projektindstillinger
 Gap	Mellemrum
 Gap between devices	Afstand mellem enheder
 Gather windows	Saml vinduerne
-Generate	Generer
 Generate all	Generer alle
 Generate pages	Generer sider
 Generate pages from page macros by options and rules	Generer sider fra sidemakroer efter indstillinger og regler
@@ -1293,6 +1301,7 @@ Import GSDML / ESI…	Importér GSDML / ESI…
 Import KiCad board as device…	Importér KiCad-printkort som enhed…
 Import PDF comments…	Importér PDF-kommentarer…
 Import a file of another system to see what it changes in the project.	Importér en fil fra et andet system for at se, hvad den ændrer i projektet.
+Import as new symbol	Importér som nyt symbol
 Import changes	Importændringer
 Import check scheme…	Importér kontrolskema…
 Import failed: {}	Importen mislykkedes: {}
@@ -1312,6 +1321,7 @@ Import workspaces…	Importér arbejdsområder…
 Imported	Importeret
 Imported {}	{} importeret
 Imported {} entries of the property library	{} poster i egenskabsbiblioteket er importeret
+Imported {} entries of the property library; kept the project's newer revisions of {}	{} poster i egenskabsbiblioteket er importeret; projektets nyere revisioner er beholdt: {}
 Imported {} into the parts database	{} importeret til artikeldatabasen
 Imported {} macros	{} makroer importeret
 Imported {} page templates	{} sideskabeloner importeret
@@ -1431,7 +1441,6 @@ KiCad board imported as device {} on page {}: {} connection points	KiCad-printko
 KiCad import failed: {}	KiCad-importen mislykkedes: {}
 KiCad netlist	KiCad-netliste
 LM Studio (on this computer)	LM Studio (på denne computer)
-Label	Etiket
 Label (grey)	Etiket (grå)
 Label field	Etiketfelt
 Labeling scheme	Mærkningsskema
@@ -1592,9 +1601,8 @@ Measured	Målt
 Measures against common cause failure (at least 65 points)	Foranstaltninger mod fejl af fælles årsag (mindst 65 point)
 Median illuminance outside	Median af belysningsstyrken udenfor
 Merge a symbol library file	Flet en symbolbiblioteksfil
+Merge devices	Sammenlæg enheder
 Merged with the parts already known: {}	Flettet med allerede kendte artikler: {}
-Message	Meddelelse
-Messages	Meddelelser
 Messages ({})	Meddelelser ({})
 Messages of this session	Meddelelser fra denne session
 Middle	Midt
@@ -1739,6 +1747,7 @@ New stair	Ny trappe
 New sub-page	Ny underside
 New subsection	Nyt underafsnit
 New swing frame	Ny svingramme
+New symbol	Nyt symbol
 New tag for {}	Ny mærkning for {}
 New terminal strip	Ny klemrække
 New terminal strip…	Ny klemrække…
@@ -1793,6 +1802,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Endnu ingen makroer. Vælg elementer i et diagram, og gem dem som en makro.
 No modules: plug in PLC cards of the schematic.	Ingen moduler: Isæt PLC-kort fra diagrammet.
 No numbers for	Ingen numre for
+No other symbol fits these placements	Intet andet symbol passer til disse placeringer
 No panel items: place the devices in the panel layout.	Ingen layoutelementer: placer enhederne i tavlelayoutet.
 No part matches.	Ingen dele passer.
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ingen artikler er markeret til gulvmontage endnu. Markér en i artikelstyringen: artikeleditor › Monteringsdata › Gulvmontage.
@@ -1801,6 +1811,7 @@ No parts of the product group Cables in the parts database.	Ingen artikler fra p
 No parts of the product group Marking in the parts database.	Ingen artikler fra produktgruppen Marking i artikeldatabasen.
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	Ingen artikler: Tildel husene i egenskaberne for et ben (artikler med funktionen Stikben angiver antallet af ben).
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Ingen benplacering i artiklens tekniske data: benene vises på en række (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
+No placement to replace is checked	Ingen placering, der skal erstattes, er markeret
 No plugin adds a pane.	Intet plugin tilføjer et panel.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ingen stik: Placer først stikben (symbolgruppen Stik) i et diagram.
 No problems found	Ingen problemer fundet
@@ -1820,6 +1831,7 @@ No stations: add one or use the automatic configuration.	Ingen stationer: Tilfø
 No string yet: the modules are not connected.	Ingen streng endnu: modulerne er ikke forbundet.
 No subprojects were taken out of this project.	Der er ikke udtaget delprojekter fra dette projekt.
 No symbol found	Intet symbol fundet
+No symbol that can be replaced is placed in the project.	Der er ikke placeret noget symbol i projektet, som kan erstattes.
 No terminal strips: place terminals in a schematic first.	Ingen klemrækker: Placer først klemmer i et diagram.
 No user symbols yet. Create one or copy a built-in symbol.	Endnu ingen brugersymboler. Opret et, eller kopiér et indbygget symbol.
 No voltage: no source reaches this wire	Ingen spænding: ingen kilde når denne ledning
@@ -1841,6 +1853,8 @@ Not declared	Ikke angivet
 Not every setting of the settings files of this computer could be read	Ikke alle indstillinger i denne computers indstillingsfiler kunne læses
 Not found: {}	Ikke fundet: {}
 Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
+Not imported, as the project has newer revisions of them: {}	Ikke importeret, da projektet har nyere revisioner af dem: {}
+Not imported: {} objects	Ikke importeret: {} objekter
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
@@ -1868,7 +1882,6 @@ Number within the section if the target is in the same section	Nummer i afsnitte
 Numbering	Nummerering
 Numbers removed from {} wires	Numre fjernet fra {} ledninger
 Numeric	Tal
-Object	Objekt
 Observer	Observatør
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af den ydre diameter; rør bøjes med bøjninger på halvanden diameter
@@ -1990,7 +2003,6 @@ Outer walls	Ydervægge
 Outgoing point	Udgående punkt
 Outlets	Stikkontakter
 Outlets, switches, heating	Udtag, afbrydere, varme
-Outline	Omrids
 Outlines	Omrids
 Output bytes	Udgangsbytes
 Output failed: {}	Udskrivningen mislykkedes: {}
@@ -2040,6 +2052,7 @@ Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet pr
 Page tree	Sidetræ
 Page {} (deleted)	Side {} (slettet)
 Page {} ({})	Side {} ({})
+Page {} belongs to option {}, which is switched off.	Side {} hører til option {}, som er slukket.
 Page {} cannot be told apart by its name, rename it first	Side {} kan ikke kendes på navnet, omdøb den først
 Page {} is locked by {}: nothing can be copied onto it.	Side {} er låst af {}: intet kan kopieres over på den.
 Page {} is now page {}	Side {} er nu side {}
@@ -2116,6 +2129,7 @@ Place an enclosure, device or machine location at this node	Placer en kapsling, 
 Place connection definition point	Placer forbindelsesdefinitionspunkt
 Place connection points	Placer tilslutningspunkter
 Place functions of this device	Placer funktioner for denne enhed
+Place in another representation	Placer i en anden repræsentation
 Place in schematic	Placer i diagrammet
 Place in the building	Placering i bygningen
 Place in the plant	Placering i anlægget
@@ -2138,6 +2152,7 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Pladsholdere: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Placeringsskemaer
+Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
 Placing symbols	Placering af symboler
 Placing {}	Placerer {}
@@ -2305,7 +2320,6 @@ Region	Område
 Rejected and closed ones too	Også afviste og lukkede
 Relative column width	Relativ kolonnebredde
 Relative to the project folder where the file lies in it or beside it	Relativ til projektmappen, når filen ligger i den eller ved siden af den
-Release	Frigiv
 Release all	Frigiv alle
 Release page	Versionens side
 Release route	Frigiv føring
@@ -2375,6 +2389,7 @@ Replace part…	Erstat artikel…
 Replace text	Erstat tekst
 Replace with	Erstat med
 Replace {}	Erstat {}
+Replace {} symbols	Erstat {} symboler
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Erstattet af versionen på projektserveren: {}. Din version gemmes i ruden Projektserver.
 Replaced when the configurator generates again; switch off to keep the page	Erstattes, når konfiguratoren genererer igen; slå fra for at beholde siden
 Replaced while you held no lock	Erstattet, mens du ikke havde nogen lås
@@ -2384,6 +2399,7 @@ Replaces the company library with the project's own title blocks, report schemes
 Replaces the content of the macro boxes whose macro changed in the library	Erstatter indholdet af de makrobokse, hvis makro er ændret i biblioteket
 Replaces the current version with yours as a change you can undo; the next save stores it	Erstatter den aktuelle version med din som en ændring, der kan fortrydes; næste gem gemmer den
 Replaces the pages of this block	Erstatter siderne i denne blok
+Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Erstatter symbolet for mange placeringer i hele projektet i ét fortryd-trin: vælg et placeret symbol, markér dets placeringer, og vælg det symbol, de skal tegnes med.
 Reply	Svar
 Reply…	Svar…
 Report a bug	Rapportér en fejl
@@ -2860,15 +2876,19 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sving tavledøren åben eller lukket (dørapparater og deres ledninger følger med); vinklen findes i højrekliksmenuen
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sving svingrammerne ud af det åbne skab eller ind igen: det, der er monteret på en ramme, drejer med den, dens ledninger hen til hængslet
 Switch off the check \"{}\"	Slå kontrollen \"{}\" fra
+Switch the option on	Tænd optionen
 Switched off for this installation ({})	Slået fra for denne installation ({})
 Switched off on this computer ({})	Slået fra på denne computer ({})
+Switched-off option	Slukket option
+Switched-off options	Slukkede optioner
 Switches	Afbrydere
 Switches the options with a condition by the configurator options	Skifter optionerne med en betingelse efter konfiguratorens optioner
 Switches to this workspace with its panes at their default places	Skifter til dette arbejdsområde med panelerne på deres standardpladser
 Switches, push buttons and room thermostats	Afbrydere, trykknapper og rumtermostater
 Symbol editor	Symboleditor
-Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)
 Symbol table import failed: {}	Importen af symboltabellen mislykkedes: {}
+Symbol to replace	Symbol, der erstattes
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboler og ledninger på denne side tegnes, men evalueres ikke (ingen enheder, forbindelser eller rapporter).
 Symbols placed next get this device tag (contacts are numbered on)	Symboler, der placeres som de næste, får denne enhedsmærkning (kontakter nummereres videre)
 Symbols using it go back to their built-in definition	Symboler, der bruger den, får igen deres indbyggede definition
@@ -2965,6 +2985,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Rummenes dagslys over grundens vejrår: den andel af brugstimerne, hvor det alene når den krævede belysningsstyrke, de for mørke og for lyse timer, soltimerne og hver time af året for det valgte rum
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagene fra venstre mod højre, hver dags timer nedefra og op, i farverne for middelbelysningsstyrken over arbejdsplanet; linjerne markerer brugstimerne
 The definition was changed meanwhile: Save replaces that version	Definitionen er ændret i mellemtiden: Gem erstatter den version
+The description and the values of the existing device stay; only missing ones are filled in.	Beskrivelsen og værdierne for den eksisterende enhed bevares; kun manglende udfyldes.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Enheden eller samledåsen i gruppen, som den næste enheds kabel kommer fra: gruppen forgrener sig der
 The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
@@ -3034,13 +3055,17 @@ The name {} is used twice: rename one of them	Navnet {} bruges to gange: omdøb 
 The names of its pages follow	Navnene på dets sider følger med
 The names of the pages follow	Sidernes navne følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
+The new symbol cuts {} wires	Det nye symbol afbryder {} ledninger
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Det næste klik eller indtastede punkt bliver basispunkt for denne side: statuslinjen viser koordinaterne i forhold til det, og indtastede x y regnes fra det; !x y angiver et punkt på siden
+The object belongs to option {}, which is switched off.	Objektet hører til option {}, som er slukket.
 The object has changed in the meantime	Objektet er ændret i mellemtiden
 The open project already has your version	Det åbne projekt har allerede din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
 The open project keeps its own number of undo steps: {}	Det åbne projekt har sit eget antal fortryd-trin: {}
+The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Det åbne symbol indeholder objekter: importér tegningen som et nyt symbol, eller føj den til det åbne symbol?
+The page belongs to a switched-off option – read only	Siden hører til en slukket option – skrivebeskyttet
 The page has changed	Siden er ændret
 The page keeps this grid size; the other pages use yours	Siden beholder denne gitterstørrelse; de andre sider bruger din
 The page name gets the section number	Sidenavnet får afsnitsnummeret
@@ -3117,6 +3142,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
+The selected symbol as DXF drawing	Det valgte symbol som DXF-tegning
 The service answered with an error ({}): {}	Tjenesten svarede med en fejl ({}): {}
 The service answered with an error: {}	Tjenesten svarede med en fejl: {}
 The service cannot be reached: {}	Tjenesten kan ikke nås: {}
@@ -3608,6 +3634,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} at {}, {}	{} kl. {}, {}
 {} attached to {}	{} sammenbygget med {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hører til en projektmappe. Vælg den mappe: browseren beder om at læse dens filer, gemmer en kopi af projektet i sit eget filsystem og åbner den der. Mappen på din computer forbliver, som den er.
+{} belongs to option {}, which is switched off.	{} hører til option {}, som er slukket.
 {} bundles, {} branch points	{} bundter, {} forgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} bundter, {} forgreningspunkter, {} kabelbindere
 {} bus cables created	{} buskabler oprettet
@@ -3741,6 +3768,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires assigned to cores of {}	{} af {} ledninger tildelt ledere i {}
 {} of {} wires numbered	{} af {} ledninger nummereret
 {} on generated pages were left as they are	{} på genererede sider blev ikke ændret
+{} on released or generated pages or on pages locked by other users stay as they are	{} på frigivne eller genererede sider eller på sider, som andre brugere har låst, forbliver uændret
 {} on released pages were left as they are	{} på frigivne sider blev ikke ændret
 {} on {}	{} på {}
 {} options switched	{} optioner skiftet

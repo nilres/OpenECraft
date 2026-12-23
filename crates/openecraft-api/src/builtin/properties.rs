@@ -303,6 +303,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
         run: |c, a| on_symbol_page(c, a, remove_placed_property),
     },
+    CtxSpec {
+        name: "reset_placed_property",
+        help: tr_const!("Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
+        run: |c, a| on_symbol_page(c, a, reset_placed_property),
+    },
 ];
 
 const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
@@ -698,6 +704,7 @@ fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
         "letter": d.letter,
         "symbol": d.symbol,
         "pins": d.pins,
+        "number": if d.builtin { functions::number(&d.key) } else { Some(d.number.as_str()).filter(|n| !n.is_empty()) },
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
@@ -725,6 +732,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
     let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
+    // A copy under another key does not take the item number of its base: two would have it.
+    if base.key != key {
+        d.number.clear();
+    }
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }
@@ -804,6 +815,9 @@ fn symbol_id(a: &Args) -> Result<u64, String> {
 
 fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = symbol_id(a)?;
+    if let Some(problem) = functions::assign_problem(prj, id, a.req("function")) {
+        return Err(problem);
+    }
     functions::assign(prj, id, a.req("function"))?;
     let (_, sym) = properties::find_symbol(prj, id).unwrap();
     let f = functions::of_symbol(prj, sym).map(|d| d.key.clone());
@@ -949,6 +963,7 @@ fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sid = prj.library_id(props::KIND, &name);
     if let Some(sym) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|x| x.id == id) {
         sym.scheme = sid;
+        props::forget_changes(sym);
     }
     Ok(scheme_json(prj, props::scheme(prj, &name).unwrap(), 1))
 }
@@ -987,6 +1002,8 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     placement::apply(&mut pp, a)?;
+    // Changed at a symbol of a scheme: placing the scheme again keeps it.
+    pp.local = !sym.scheme.is_empty();
     if let Some(d) = &pp.position.dock {
         if d.to == pp.key || !sym.props.iter().any(|q| q.key == d.to) {
             return Err(tr_fmt!("Property {} is not placed at symbol {}", d.to, id));
@@ -1026,6 +1043,20 @@ fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let before = sym.props.len();
     sym.props.retain(|pp| pp.key != key);
     Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
+}
+
+fn reset_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
+    let id = symbol_id(a)?;
+    let key = a.req("key").trim();
+    let (pi, si) = editable_symbol(prj, id)?;
+    let sym = &prj.pages[pi].symbols[si];
+    let scheme = props::scheme(prj, &sym.scheme).cloned().ok_or_else(|| tr_fmt!("Symbol {} uses no placement scheme", id))?;
+    if !props::reset_property(&symbols, &mut prj.pages[pi].symbols[si], &scheme, key) {
+        remove_placed_property(prj, a)?;
+    }
+    let sym = &prj.pages[pi].symbols[si];
+    Ok(json!({ "id": id, "key": key, "scheme": scheme.name, "placed": sym.props.len(), "user_defined": sym.props.iter().any(|pp| pp.local) }))
 }
 
 /// The page and the index of the symbol `id`, refused where it is missing or its page cannot change.

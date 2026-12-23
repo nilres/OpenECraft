@@ -2,11 +2,15 @@
 //! and the harnesses in 3D, SolidCraft among them) as registry entries ([`Exporter`]). [`builtin`] is the whole list of
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
-use openecraft_core::exporters::{marked, output, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
-use openecraft_core::ext::{Export, Exporter, Registry};
-use openecraft_core::params::{optional, Args, Kind, Param};
+use crate::page_image::{self, DEFAULT_WIDTH, WIDTHS};
+use openecraft_core::exporters::{marked, output, page_index, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
+use openecraft_core::charset::{Changed, Charset};
+use openecraft_core::frame::Paper;
+use openecraft_core::ext::{Export, Exported, Exporter, Registry};
+use openecraft_core::params::{optional, optional_values, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
-use openecraft_i18n::tr_const;
+use openecraft_harness_formats::wire_machines;
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
@@ -16,8 +20,25 @@ const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
+const WIDTH: Param = optional("width", Kind::Int, tr_const!("Width of the picture in pixels, 100 to 10000 (default: 2000)")).range(*WIDTHS.start(), *WIDTHS.end());
+const PAPER: Param = optional_values("paper", tr_const!("Paper format every page is scaled to (default: the format of its plot frame)"), &["A0", "A1", "A2", "A3", "A4", "Letter", "Legal", "Tabloid"]);
+const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the page in mm, with paper (default: 10)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
+
+/// What writes a wire machine list with the names and markings in the characters given.
+type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Option<&str>, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
+
+/// A wire machine list with the names and markings in the characters of the argument `charset`
+/// (an export profile), else as the project has them; and those that changed.
+fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
+    move |prj, an, a| {
+        with_harnesses(prj)?;
+        let charset = a.value(openecraft_core::interchange::CHARSET).map(|_| openecraft_core::interchange::charset_of(a, accepts()));
+        let (text, changed) = f(prj, an, a.str("harness"), charset.as_ref())?;
+        Ok(Exported { content: Export::Text(text), changed })
+    }
+}
 
 /// What draws a sheet of the lighting report.
 type Sheet<'a> = Box<dyn Fn(&mut dyn Draw) + 'a>;
@@ -36,6 +57,19 @@ fn file_name<'a>(a: &'a Args, default: &'a str) -> &'a str {
     a.str("file").filter(|f| !f.trim().is_empty()).unwrap_or(default)
 }
 
+/// The paper of the options `paper` and `margin`.
+fn on_paper(a: &Args) -> Result<Option<crate::pdf::OnPaper>, String> {
+    let Some(name) = a.str("paper").filter(|n| !n.trim().is_empty()) else {
+        return if a.num("margin").is_some() { Err(tr("The margin needs a paper format").into()) } else { Ok(None) };
+    };
+    let paper = Paper::ALL.into_iter().find(|p| p.size().is_some() && p.name().eq_ignore_ascii_case(name.trim())).ok_or_else(|| tr_fmt!("Unknown paper format {}", name))?;
+    crate::pdf::OnPaper::new(paper, a.num("margin").unwrap_or(10.0)).map(Some)
+}
+
+fn width(a: &Args) -> i64 {
+    a.int("width").unwrap_or(DEFAULT_WIDTH)
+}
+
 /// The entries of this crate with the entry of the core list each follows.
 const PLACES: &[(&str, &str)] = &[
     ("aml", "plc_plcnext"),
@@ -46,9 +80,12 @@ const PLACES: &[(&str, &str)] = &[
     ("wire_komax", "harness_processing"),
     ("wire_schleuniger", "wire_komax"),
     ("wire_rittal", "wire_schleuniger"),
+    ("png", "svg"),
+    ("png_zip", "png"),
     ("pdf", "html"),
     ("dxf", "pdf"),
     ("dwg", "dxf"),
+    ("vsdx", "dwg"),
     ("lighting_report_pdf", "lighting_report"),
     ("lighting_ifc", "lighting_stf"),
     ("harness_gltf", "wire_rittal"),
@@ -83,20 +120,22 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         openecraft_harness_formats::harness_export::processing_list(prj, an, a.str("harness"))
     }))
-    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::komax(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::schleuniger(prj, an, a.str("harness"))
-    }))
-    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
-        with_harnesses(prj)?;
-        openecraft_harness_formats::wire_machines::rittal(prj, an, a.str("harness"))
-    }))
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
+    .accepts(wire_machines::komax_charset())
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
+    .accepts(wire_machines::schleuniger_charset())
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
+    .accepts(wire_machines::rittal_charset())
+    .exporter_with("png", tr_const!("PNG picture (one page)"), "png", true, vec![PAGE, WIDTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let page = page_index(prj, a)?.ok_or_else(|| tr("This format needs a page").to_string())?;
+        marked(prj, an, a, |prj, an| page_image::png(prj, an, page, width(a), output(a)?).map(Export::Binary))
+    })
+    .exporter_with("png_zip", tr_const!("Pages as PNG pictures (ZIP)"), "zip", true, vec![PAGES, WIDTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| page_image::png_zip(prj, an, &pages, width(a), output(a)?).map(Export::Binary))
+    })
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
         let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
@@ -119,6 +158,12 @@ fn entries() -> Vec<Exporter> {
             }
             if a.flag("sheets") { crate::dwg::sheets_dwg(prj, an, &pages, blocks) } else { crate::dwg::pages_dwg_with(prj, an, &pages, blocks) }.map(Export::Binary)
         })
+    })
+    .exporter_with("vsdx", tr_const!("Visio drawing (.vsdx)"), "vsdx", true, vec![PAGES, EXPLODE, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let mode = output(a)?;
+        let grouped = !a.flag("explode");
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| Ok(Export::Binary(crate::visio::export_pages_with(prj, an, &pages, mode, grouped))))
     })
     .exporter_with("lighting_report_pdf", tr_const!("Lighting report: a page per room with the map of its illuminance (PDF)"), "pdf", false, vec![ROOM], text(|prj, _, a| {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;

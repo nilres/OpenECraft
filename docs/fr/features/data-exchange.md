@@ -11,7 +11,8 @@ navigateur dans la sienne)
 avec des signets par page, des références croisées et des lignes de rapport cliquables
 (les liens vers des pages non incluses sont supprimés) ; les textes au-delà du Latin-1
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
-un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles,
+un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles, sur demande mis à l'échelle d'un format de papier avec une marge (options
+d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
@@ -19,7 +20,8 @@ présentation de l'espace papier par page, nommée d'après la page, avec son fo
 papier, dans un DXF ou un DWG d'AutoCAD 2004 ; chaque symbole est une référence de bloc
 avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
 attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
-place), SVG par page, HTML imprimable, liste de fils pour la
+place), SVG par page, pages en images **PNG** (`png` une page, `png_zip` un fichier par page à son nom ; de 100 à 10000
+pixels de large, en couleur, en gris ou en noir et blanc), les pages en dessin **Visio** (`vsdx`, une page du dessin par page, chaque symbole un groupe au nom de son appareil, les symboles répétés placés depuis un modèle commun ; `explode` : formes isolées ; *Fichier › Import* lit les dessins `.vsdx` et `.vdx` avec leurs modèles (gabarits) comme pages de schéma, `visio`), HTML imprimable, liste de fils pour la
 production (CSV avec numéros de fil, extrémités, couleur, section, longueur routée,
 longueur de dénudage et terminaison des deux extrémités (embout selon DIN 46228-4,
 embout double, cosse à oeil, à fourche, à broche, languette mâle ou clip femelle)
@@ -59,6 +61,17 @@ projet dont ils viennent. Les fichiers DWG d'AutoCAD R12 … 2018 sont
 lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/acadrust),
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
+
+Un dessin dont les blocs portent un repère d'appareil comme attribut (`TAG`, `NAME`,
+`DEVICE`, `DESIGNATION` ou `BMK`) s'ouvre d'abord dans l'aperçu d'import. L'aperçu liste la
+page, les symboles et les appareils que l'import ajouterait, les appareils que le projet a
+déjà (trouvés par leur repère ; ils conservent leurs données et ne reçoivent que les articles
+et les propriétés qui leur manquent) et les entités qu'il laisse de côté. Rien ne change
+avant *Tout importer*, qui importe le dessin en une seule étape d'annulation et montre la
+nouvelle page. Les paramètres au-dessus de la liste transforment les blocs en symboles
+(cochés au départ), réduisent un grand dessin et font correspondre les attributs, p. ex.
+`BMK=tag,PN=part`. Ligne de commande / MCP : `import_dxf` et `import_dwg` avec `symbols`, et
+`dry_run` pour la proposition.
 
 **Dessins de référence** (*Insertion › Dessin de référence…* ; la section *Dessins de
 référence* des *Propriétés de la page* et, pour un niveau, de l'onglet *Plan sur papier*

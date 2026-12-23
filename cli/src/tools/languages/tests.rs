@@ -48,3 +48,16 @@ fn a_dictionary_is_imported_into_a_shared_file_and_shown() {
     assert_eq!(dict["Pump"]["de-de"], "Kreiselpumpe");
     assert!(run(&mut s, "import_system_dictionary", json!({ "file": file })).is_err());
 }
+
+#[test]
+fn an_import_that_names_a_placeholder_its_line_lacks_changes_nothing() {
+    let file = temp_dir("system-placeholders").join("dictionary.csv");
+    let file = file.to_str().unwrap();
+    let mut s = demo();
+    let bad = "en;de\nPump;Pumpe\nMotor %0;Motor %1\n";
+    refused(&mut s, "import_dictionary", json!({ "csv": bad }));
+    run(&mut s, "import_system_dictionary", json!({ "csv": "en;de\nMotor %0;Antrieb %0\n", "file": file })).unwrap();
+    assert!(run(&mut s, "import_system_dictionary", json!({ "csv": bad, "file": file })).unwrap_err().contains("%1"));
+    let dict = openecraft_client::places::read_dictionary(std::path::Path::new(file)).unwrap();
+    assert_eq!((dict.len(), dict["Motor %0"]["de"].as_str()), (1, "Antrieb %0"));
+}

@@ -5,10 +5,11 @@
 //! wrote beside them (`docs/roadmap/plans/2-3-operations.md`).
 
 use crate::changes::{ChangeSet, Objects};
-use crate::engine::{ClientId, Engine, Log, Op, Origin, Txn};
+use crate::engine::{ClientId, Engine, Log, Op, Origin, Past, Txn};
 use crate::model::Project;
 
-pub const MAX_STEPS: usize = 200;
+pub use crate::engine::MAX_STEPS;
+
 /// Revisions whose change sets are kept (`History::changes_since`).
 const MAX_CHANGES: usize = 512;
 
@@ -48,6 +49,8 @@ pub struct History {
     /// The engine holds one step beyond the limit, the oldest, which undo does not reach:
     /// kept after a new step so that [`History::join_last`] still finds the step before it.
     spare: bool,
+    /// Steps kept beyond that while a stored script runs, maybe as a step of a batch ([`History::nest`]).
+    nested: usize,
 }
 
 impl History {
@@ -68,6 +71,7 @@ impl History {
             limit: MAX_STEPS,
             limit_of: None,
             spare: false,
+            nested: 0,
         }
     }
 
@@ -109,10 +113,17 @@ impl History {
         self.cap_to(steps, 1);
     }
 
+    /// A batch in a batch starts or ends: the steps of the inner one must not push the step the outer one has made out of
+    /// a short history, or the two could not be joined or taken back.
+    pub fn nest(&mut self, on: bool) {
+        self.nested = usize::from(on);
+        self.cap();
+    }
+
     fn cap_to(&mut self, steps: usize, spare: usize) {
         self.limit = steps.max(1);
-        self.engine.set_limit(self.limit + 1);
-        self.engine.trim(self.client, self.limit + spare);
+        self.engine.set_limit(self.limit + 1 + self.nested);
+        self.engine.trim(self.client, self.limit + spare + self.nested);
         let kept = self.engine.undo_steps(self.client);
         self.spare = kept > self.limit;
         // The ids go with the steps, the spare one included: a join takes one of each.
@@ -179,6 +190,18 @@ impl History {
         // A new project: everything changed, and the log was cleared.
         self.seen = self.engine.log().entries().last().map_or(0, |e| e.seq);
         self.push_changes(ChangeSet::all(), Objects::unknown());
+    }
+
+    /// Takes the undo steps of earlier sessions (roadmap 3.15, [`Engine::resume`]) into a history
+    /// just started over ([`History::replace`]) with the project of a folder. Gives how many can
+    /// be undone.
+    pub fn resume(&mut self, past: impl IntoIterator<Item = Past>) -> usize {
+        self.engine.resume(self.client, past);
+        let ids: Vec<u64> = (0..self.engine.undo_steps(self.client)).map(|_| self.new_state()).collect();
+        self.undo = ids;
+        self.redo.clear();
+        self.follow_limit();
+        self.undo_steps()
     }
 
     /// Keeps what the newest log entry changed under the new revision.
@@ -384,13 +407,23 @@ impl History {
         }
         let before = self.protected_before();
         if !self.step_back(prj) {
-            return None;
+            return self.can_undo().then(|| self.drop_unfit());
         }
         let reason = before.and_then(|b| crate::model::protection::refused(&b, prj, crate::model::protection::SET_PROTECTION));
         if reason.is_some() {
             self.step_forward(prj);
         }
         reason
+    }
+
+    /// The last step no longer fits the project (one of an earlier session the files lost, a
+    /// project changed behind the engine's back): it and the steps under it are dropped. The notice.
+    fn drop_unfit(&mut self) -> String {
+        use openecraft_base::error_kind::{coded, ErrorKind};
+        self.engine.trim(self.client, 0);
+        self.undo.clear();
+        self.spare = false;
+        coded(ErrorKind::Locked, openecraft_i18n::tr("Not undone: the project no longer holds what this step left").to_string())
     }
 
     /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):

@@ -278,3 +278,36 @@ EOF
 ").unwrap();
     one_step(&mut s, "import_dxf", json!({ "path": file.to_str().unwrap() }), "import_dxf");
 }
+
+/// A drawing with a block whose reference has the device tag -M77.
+const TAGGED_DXF: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n8\n0\n2\nMOTOR\n10\n0\n20\n0\n0\nCIRCLE\n8\n0\n10\n0\n20\n0\n40\n5\n0\nENDBLK\n0\nENDSEC\n\
+0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n66\n1\n2\nMOTOR\n10\n50\n20\n50\n0\nATTRIB\n8\n0\n10\n60\n20\n50\n40\n2.5\n1\n-M77\n2\nTAG\n0\nSEQEND\n8\n0\n0\nENDSEC\n0\nEOF\n";
+
+#[test]
+fn a_dry_run_shows_what_a_drawing_would_add() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let dir = temp_dir("dxf-dry-run");
+    let (dxf, dwg) = (dir.join("plant.dxf"), dir.join("plant.dwg"));
+    std::fs::write(&dxf, TAGGED_DXF).unwrap();
+    std::fs::write(&dwg, dwg::from_dxf(TAGGED_DXF).unwrap()).unwrap();
+    for (tool, path) in [("import_dxf", &dxf), ("import_dwg", &dwg)] {
+        let args = |dry: bool| json!({ "path": path.to_str().unwrap(), "symbols": true, "after": "1", "dry_run": dry });
+        let (before, steps) = (s.project().unwrap().clone(), s.steps());
+        let p = run(&mut s, tool, args(true)).unwrap();
+        assert!(*s.project().unwrap() == before && s.steps() == steps, "{tool}: a dry run changes nothing");
+        assert_eq!((&p["system"], &p["whole"]), (&json!("dxf"), &json!(true)));
+        let rows: Vec<_> = p["rows"].as_array().unwrap().iter().map(|r| (r["kind"].as_str().unwrap(), r["action"].as_str().unwrap())).collect();
+        assert_eq!(rows, [("document", "add"), ("symbol", "add"), ("device", "add")], "{p}");
+        let r = one_step(&mut s, tool, args(false), tool);
+        assert_eq!(p["rows"][0]["key"], r["name"]);
+        // Again: only the page is new.
+        let p = run(&mut s, tool, args(true)).unwrap();
+        let rows: Vec<_> = p["rows"].as_array().unwrap().iter().map(|r| r["action"].as_str().unwrap()).collect();
+        assert_eq!(rows, ["add", "unchanged", "unchanged"], "{p}");
+        run(&mut s, "undo", json!({})).unwrap();
+    }
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "after": "Nope", "dry_run": true }));
+    std::fs::write(&dxf, "not a drawing").unwrap();
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "dry_run": true }));
+}

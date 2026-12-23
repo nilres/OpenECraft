@@ -4,10 +4,10 @@
 //! Cloudflare Access (`cloudflare`) and the access
 //! settings file (directories, roles, grants) with the administration of its directories
 //! (`admin`) and the configuration files of the servers
-//! (`server_config`), the throttling of failed sign-ins (`Throttle`) and the error
-//! answers as JSON (`json_errors`). The rules of roles and grants are in
-//! `openecraft_parts::access`, shared with the clients. Native only (the servers); the
-//! clients just send tokens.
+//! (`server_config`), the built-in HTTPS (`tls`), the throttling of failed sign-ins (`Throttle`) and the error
+//! answers as JSON (`json_errors`), untrusted text made safe for the log
+//! (`log_text`) and the signals that stop a server (`stop_requested`). The rules of
+//! roles and grants are in `openecraft_parts::access`, shared with the clients. Native only (the servers); the clients just send tokens.
 
 mod account;
 pub mod admin;
@@ -16,12 +16,17 @@ mod config;
 mod directory;
 mod errors;
 mod headers;
+mod log_text;
 pub mod server_config;
+mod shutdown;
 pub mod throttle;
+pub mod tls;
 
 pub use account::*;
 pub use config::{write_private, AccessConfig, AccessFile};
 pub use directory::{common_name, sign_in, Directory, DirectoryKind, SignInError};
 pub use errors::{announced_size, error_text, json_errors};
-pub use headers::{security_headers, ClientIp, TrustedProxies, DEFAULT_CSP};
+pub use headers::{client_ip_header, security_headers, ClientIp, TrustedProxies, DEFAULT_CLIENT_IP_HEADER, DEFAULT_CSP};
+pub use log_text::log_text;
+pub use shutdown::stop_requested;
 pub use throttle::Throttle;

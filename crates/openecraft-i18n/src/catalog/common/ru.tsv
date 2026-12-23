@@ -29,6 +29,10 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+Align bottom	Выровнять по нижнему краю
+Align left	Выровнять по левому краю
+Align right	Выровнять по правому краю
+Align top	Выровнять по верхнему краю
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
 Angle	Угол
@@ -81,13 +85,16 @@ Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
 Centimetre	Сантиметр
+Centre horizontally	Центрировать по горизонтали
 Centre point	Центр
+Centre vertically	Центрировать по вертикали
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
 Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
 Channel	Канал
 Characteristic	Характеристика
+Check	Проверка
 Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
 Checking the project	Идёт проверка проекта
@@ -129,6 +136,7 @@ Connection points	Точки подключения
 Connection points: {}	Точки подключения: {}
 Connections	Соединения
 Connector	Разъём
+Contact image	Зеркало контактов
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакты дребезжат при замыкании
@@ -225,6 +233,7 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
 Export failed: {}	Ошибка экспорта: {}
@@ -269,6 +278,7 @@ Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
 General	Общие
+Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
@@ -318,6 +328,7 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
@@ -329,6 +340,7 @@ Jumper	Перемычка
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
+Label	Надпись
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -395,6 +407,8 @@ Material	Материал
 Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
+Message	Сообщение
+Messages	Сообщения
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
 Metre	Метр
 Millimetre	Миллиметр
@@ -514,6 +528,7 @@ Number of down conductors (0: as many as the class needs for the walls)	Числ
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерует обозначения устройств по структуре и буквенному коду в порядке схемы (лист, столбец, сверху вниз)
 OK	OK
+Object	Объект
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
@@ -528,6 +543,7 @@ Orientation	Ориентация
 Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
+Outline	Контур
 Output	Выход
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
@@ -674,6 +690,7 @@ Reject	Отклонить
 Relative humidity	Относительная влажность
 Relay	Реле
 Relay, time relay, counter	Реле, реле времени, счётчик
+Release	Выпустить
 Released	Выпущено
 Released pages cannot be moved	Выпущенные листы нельзя перемещать
 Remark	Примечание
@@ -789,6 +806,7 @@ State	Состояние
 Status	Состояние
 Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
 Stop	Стоп
+Stored scripts	Сохранённые скрипты
 String	Цепочка
 Strip	Клеммник
 Structure	Структура
@@ -826,6 +844,7 @@ Test instrument	Измерительный прибор
 Test instruments (IEC 61557)	Измерительные приборы (IEC 61557)
 Tested by	Проверил
 Text	Текст
+Text height in mm	Высота текста в мм
 Text to find	Искомый текст
 Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
@@ -885,9 +904,11 @@ Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
+Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
 Unknown macro box	Неизвестная рамка макроса
+Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
@@ -943,6 +964,7 @@ Working plane	Рабочая плоскость
 X position in mm (window macros)	Положение по X в мм (макросы окон)
 Y position in mm, downwards (window macros)	Положение по Y в мм, вниз (макросы окон)
 Yes	Да
+Yes / no	Да / нет
 Zs max (Ω)	Zs макс. (Ом)
 access denied	доступ запрещён
 approved	утверждено
@@ -973,6 +995,7 @@ yes	да
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
+{} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
@@ -985,6 +1008,7 @@ yes	да
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
+{} on page {}	{} на листе {}
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} symbols	Символов: {}

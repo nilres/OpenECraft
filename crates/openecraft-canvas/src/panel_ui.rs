@@ -36,6 +36,7 @@ pub(crate) mod faces3d;
 mod gpu3d;
 mod instancing;
 mod grips_ui;
+mod text_mode;
 mod menu_write;
 mod nav3d;
 mod new_enclosure;
@@ -159,6 +160,20 @@ fn profile_end_hit(item: &PanelItem, q: P, tolerance: f32) -> Option<ProfileEnd>
         Some(ProfileEnd::Start)
     } else {
         Some(ProfileEnd::End)
+    }
+}
+
+/// Devices that are moved on their own snap onto rails.
+fn snap_moved(e: &mut Enclosure, moved: &[u64]) {
+    if e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id)) {
+        return;
+    }
+    for id in moved {
+        if let Some(idx) = e.items.iter().position(|i| i.id == *id) {
+            let mut it = e.items[idx].clone();
+            if moved.len() == 1 { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
+            e.items[idx] = it;
+        }
     }
 }
 
@@ -807,6 +822,10 @@ pub struct PanelUi {
     selected_object: Option<u64>,
     /// The layout view is the document worked in: it takes the keys.
     pub keys_active: bool,
+    /// Text mode of the front view (Edit › Text mode): the labels of the selected items.
+    text: Option<text_mode::TextMode>,
+    /// Text mode of the floor plan of the room with this index.
+    plan_text: Option<(usize, crate::text_host::TextMode)>,
     /// Corners of the walls being drawn in the floor plan (x, z).
     wall_points: Vec<P>,
     plan_drag: Option<plan::PlanDrag>,
@@ -1037,6 +1056,8 @@ impl Default for PanelUi {
             plane_grips_3d: Vec::new(),
             selected_object: None,
             keys_active: true,
+            text: None,
+            plan_text: None,
             wall_points: Vec::new(),
             plan_drag: None,
             grip_drag: None,
@@ -1451,6 +1472,10 @@ impl PanelUi {
             ui.close();
         }
         ui.separator();
+        if self.view == View::Front && !self.site && ui.add_enabled(any, egui::Button::new(tr("Text mode")).shortcut_text("Shift+T")).on_hover_text(tr("Shows the labels of the selection to place, turn and format them")).clicked() {
+            self.set_text_mode(prj, !self.text_mode());
+            ui.close();
+        }
         self.schematic_entry(ui);
         if ui.add_enabled(any, egui::Button::new(tr("Properties"))).clicked() {
             self.open_properties = true;
@@ -2318,6 +2343,10 @@ impl PanelUi {
                 a.apply(&mut it, (face_w, face_h));
             } else if !it.anchor.is_free() && (it.x, it.y, it.w, it.h) != (before_item.x, before_item.y, before_item.w, before_item.h) {
                 it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+            }
+            let place = |i: &PanelItem| (i.face, i.x, i.y, i.z, i.w, i.h);
+            if place(&it) != place(&before_item) {
+                panel::pairs::drop_broken(e, &mut it);
             }
             let group = it.group;
             if self.selection.is_empty() {
@@ -4497,7 +4526,9 @@ impl PanelUi {
         if gesture.touch {
             if let Some(drag) = self.drag.take() {
                 let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &moved);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &moved);
+                panel::pairs::release_moved(e, &moved);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -4508,8 +4539,10 @@ impl PanelUi {
         let plate = ptr.map(|s| unmirror(self.s2w(rect, s)) - fm);
         let snapped = plate.map(|q| p(panel::snap(q.x), panel::snap(q.y)));
 
-        // Keyboard
-        if self.keys_active && !ui.ctx().egui_wants_keyboard_input() {
+        self.update_text_fields(prj, ei);
+        let text_on = self.text_mode();
+        // Keyboard (in text mode its own)
+        if self.keys_active && !ui.ctx().egui_wants_keyboard_input() && !text_on {
             let sc = crate::shortcuts::get(ui.ctx());
             let (esc, del, r, f) = ui.input(|i| (i.key_pressed(Key::Escape), sc.cmd_pressed(i, Cmd::Delete), sc.cmd_pressed(i, Cmd::Rotate), sc.cmd_pressed(i, Cmd::FitPage)));
             for ev in ui.input(|i| i.events.clone()) {
@@ -4564,6 +4597,10 @@ impl PanelUi {
         }
         match self.tool.clone() {
             _ if navigating => {}
+            Tool::Select if text_on => {
+                let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
+                self.text_input(ui, &resp, prj, ei, rect, kb);
+            }
             Tool::Select if self.grips_2d(ui, &resp, prj, ei, rect) => {}
             Tool::Select if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
             Tool::Select => self.select_and_move(ui, &resp, prj, ei, rect, an),
@@ -4978,6 +5015,9 @@ impl PanelUi {
         let zoom = self.zoom;
         let screen = move |q: P| origin + vec2(mirror.map(|m| m - (q.x + fm.x)).unwrap_or(q.x + fm.x), q.y + fm.y) * zoom;
         self.accessory_drop_2d(ui, &resp, prj, ei, plate, &screen);
+        if self.text_mode() {
+            self.draw_text_mode(ui, &painter, &pal, prj, ei, rect);
+        }
     }
 
     /// The control points of the selected wire, cable or tube on the face shown: a right
@@ -5118,19 +5158,7 @@ impl PanelUi {
                             it.y = y0 + dy;
                         }
                     }
-                    // Devices that are moved on their own snap onto rails.
-                    let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                    let moving_rails = e.items.iter().any(|i| i.kind == ItemKind::Rail && moved.contains(&i.id));
-                    if !moving_rails {
-                        let single = moved.len() == 1;
-                        for id in moved {
-                            if let Some(idx) = e.items.iter().position(|i| i.id == id) {
-                                let mut it = e.items[idx].clone();
-                                if single { panel::snap_device(e, &mut it); } else { panel::snap_to_rail(e, &mut it); }
-                                e.items[idx] = it;
-                            }
-                        }
-                    }
+                    snap_moved(e, &drag.originals.iter().map(|o| o.0).collect::<Vec<u64>>());
                     self.status = format!("ΔX {dx:.0}  ΔY {dy:.0} mm");
                 }
             }
@@ -5154,7 +5182,9 @@ impl PanelUi {
                     .as_ref()
                     .map(|r| vec![r.id])
                     .unwrap_or_else(|| drag.originals.iter().map(|o| o.0).collect());
-                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &changed);
+                let e = &mut prj.write().layout.enclosures[ei];
+                panel::capture_anchors(e, &changed);
+                panel::pairs::release_moved(e, &changed);
             }
         }
 

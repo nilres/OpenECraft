@@ -63,7 +63,7 @@ fn an_item_file_edited_elsewhere_changes_the_project_as_one_undo_step() {
     assert_eq!(name(&s).as_deref(), Some("X"));
     assert!(String::from_utf8_lossy(&fs.read(&path).unwrap()).contains("\"X\""));
     assert_eq!(s.poll_library(), None);
-    assert_eq!(s.take_store_foreign(), 0);
+    assert!(s.foreign.is_none());
 }
 
 #[test]
@@ -119,4 +119,21 @@ fn a_removed_item_file_removes_the_item_until_undone() {
     assert_eq!(name(&s).as_deref(), Some("X"));
     assert_eq!(s.poll_library(), None);
     symbol_file(&fs, &manifest);
+}
+
+#[test]
+fn the_check_on_request_reads_every_file_as_a_step_of_its_origin() {
+    let fs: Fs = MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    assert_eq!(s.check_library(Origin::Mcp), Some(LibraryFiles::default()), "nothing changed");
+    edit_name(&fs, &symbol_file(&fs, &manifest), "Edited");
+    let seen = s.check_library(Origin::Mcp).unwrap();
+    assert_eq!(seen.applied, vec!["symbol:user:x".to_string()]);
+    assert_eq!(name(&s).as_deref(), Some("Edited"));
+    let last = s.history.log().entries().last().map(|e| (e.txn.command.clone(), e.txn.origin));
+    assert_eq!(last, Some((LIBRARY_FILES.to_string(), Origin::Mcp)));
+    assert_eq!(s.check_library(Origin::Mcp), Some(LibraryFiles::default()), "applied once");
+    assert_eq!(s.poll_library(), None, "nor seen by the next look");
+    let mut loose = Session::new(Project::default(), None);
+    assert_eq!(loose.check_library(Origin::Mcp), None, "no folder");
 }

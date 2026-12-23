@@ -33,6 +33,10 @@ Add link	Lisää linkki
 Add to favorites	Lisää suosikkeihin
 Address	Osoite
 Administrator	Järjestelmänvalvoja
+Align bottom	Tasaa alas
+Align left	Tasaa vasemmalle
+Align right	Tasaa oikealle
+Align top	Tasaa ylös
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
 Angle	Kulma
@@ -46,6 +50,7 @@ As with every website, the server that delivers this page receives the IP addres
 Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
 At rest	Lepotilassa
+Attribute block	Ominaisuuslohko
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attribuuttitunnisteet tai tekstit paikkamerkkeineen: TAG={placeholder};… (attribuutit ilman paikkamerkkiä jätetään pois)
 Author	Tekijä
 Automatic	Automaattinen
@@ -72,6 +77,7 @@ Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi 
 Bundles	Niput
 Busbar	Kokoojakisko
 Busbar holder	Kokoojakiskon pidike
+Cabinet	Keskuskaappi
 Cable	Kaapeli
 Cable clamp rail	Kaapelinkiinnityskisko
 Cable core	Kaapelin johdin
@@ -91,7 +97,9 @@ Catalog id	Luettelon ID
 Category	Luokka
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
 Centimetre	Senttimetri
+Centre horizontally	Keskitä vaakasuunnassa
 Centre point	Keskipiste
+Centre vertically	Keskitä pystysuunnassa
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
@@ -99,6 +107,7 @@ Changing the data or the results afterwards takes the signature away.	Tietojen t
 Channel	Kanava
 Characteristic	Ominaiskäyrä
 Charging points	Latauspisteet
+Check	Tarkistus
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
 Checking the project	Projektia tarkistetaan
@@ -135,11 +144,13 @@ Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
+Connection point index {} is out of range	Liitäntäpisteen indeksi {} on sallitun alueen ulkopuolella
 Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
 Connection points: {}	Liitäntäpisteet: {}
 Connections	Yhteydet
 Connector	Liitin
+Contact image	Kosketinkuvio
 Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
@@ -192,6 +203,7 @@ Device (PV generator) the modules belong to; its parts then count them in the bi
 Device box	Laitelaatikko
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
+Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
@@ -244,6 +256,7 @@ Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
 Exclude from bill of materials	Jätä pois osaluettelosta
+Export	Vienti
 Export as CSV…	Vie CSV-muodossa…
 Export as JSON…	Vie JSON-muodossa…
 Export failed: {}	Vienti epäonnistui: {}
@@ -292,6 +305,7 @@ Functional safety	Toiminnallinen turvallisuus
 Functions	Toiminnot
 Fuse	Sulake
 General	Yleiset
+Generate	Luo
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generaattorin liitäntäkotelo (laite), johon ketjut tulevat, sieltä DC-pääkaapeli kullekin vaihtosuuntaajalle; tyhjä: ei mitään
 Gives up a subproject: its pages are unlocked again	Hylkää aliprojektin: sen sivujen lukitus poistetaan
 Gland plate	Läpivientilevy
@@ -348,6 +362,8 @@ Internal (bottom)	Sisäinen (alhaalla)
 Internal separation	Sisäinen erottelu
 Interruption point	Katkospiste
 Intersection	Leikkauspiste
+Invalid item number: {}	Virheellinen nimikenumero: {}
+Invalid mounting parent	Virheellinen ylempi asennuskohde
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
@@ -357,9 +373,11 @@ Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
 Jumper	Silta
+Junction	Liitospiste
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
+Label	Merkintä
 Language	Kieli
 Languages	Kielet
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Suurin sallittu häikäisyluku (UGR), 10–40; 0: käyttötarkoituksen arvo
@@ -433,6 +451,8 @@ Material owner device tag	Materiaalin omistavan laitteen tunnus
 Measured at the origin	Mitattu liittymiskohdassa
 Median {} %	Mediaani {} %
 Medium	Väliaine
+Message	Viesti
+Messages	Viestit
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
 Method	Menetelmä
 Metre	Metri
@@ -477,6 +497,8 @@ Next	Seuraava
 Next inspection	Seuraava tarkastus
 Next page	Seuraava sivu
 No	Ei
+No PLC is linked to the simulation	Simulaatioon ei ole liitetty logiikkaa (PLC)
+No PLC named {}	Logiikkaa (PLC) nimeltä {} ei löydy
 No Vault item matches a part of the project	Mikään Vault-nimike ei vastaa projektin osaa
 No building named {}	Rakennusta nimeltä {} ei löydy
 No cable {}	Ei kaapelia {}
@@ -486,6 +508,7 @@ No connection point {}	Ei liitäntäpistettä {}
 No connection {}	Ei yhteyttä {}
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No device {}	Ei laitetta {}
+No editable symbol of this type was found	Tämän tyyppistä muokattavaa symbolia ei löytynyt
 No enclosure {}	Ei koteloa {}
 No escape route {}	Ei poistumisreittiä {}
 No export profile named {}	Vientiprofiilia nimeltä {} ei löydy
@@ -502,6 +525,7 @@ No level {} in {}	Kerrosta {} ei löydy kohteesta {}
 No line type {}	Viivatyyppiä {} ei löydy
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
+No numbering scheme of the revision index {}	Revisioindeksin numerointikaavaa {} ei löydy
 No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}
 No page with id {}	Sivua tunnuksella {} ei ole
@@ -522,6 +546,7 @@ No room named {}	Ei tilaa nimeltä {}
 No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
+No segment definition {}	Segmenttimääritystä {} ei löydy
 No segment {}	Segmenttiä {} ei ole
 No socket outlet, switch or light {}	Pistorasiaa, kytkintä tai valaisinta {} ei löydy
 No station {}	Ei asemaa {}
@@ -550,6 +575,7 @@ Not a macro file: {}	Ei makrotiedosto: {}
 Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
+Not a valid design specification: {}	Virheellinen suunnittelumäärittely: {}
 Not a valid rule set file: {}	Ei kelvollinen sääntökokoelmatiedosto: {}
 Not applicable	Ei sovellu
 Not in the file	Ei tiedostossa
@@ -564,9 +590,11 @@ Notes	Huomautukset
 Number	Numero
 Number of cables	Kaapelien määrä
 Number of down conductors (0: as many as the class needs for the walls)	Alastulojohtimien määrä (0: niin monta kuin luokka seinille vaatii)
+Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä (sivu, sarake, ylhäältä alas)
 OK	OK
+Object	Objekti
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
@@ -581,6 +609,7 @@ Orientation	Suunta
 Other	Muu
 Other aspect	Muu aspekti
 Outer diameter	Ulkohalkaisija
+Outline	Ääriviiva
 Output	Lähtö
 Output file; without it the content is returned	Tulostiedosto; ilman sitä sisältö palautetaan
 Output voltage (V)	Lähtöjännite (V)
@@ -679,6 +708,7 @@ Problem	Ongelma
 Problems	Ongelmat
 Process engineering	Prosessitekniikka
 Product	Tuote
+Product designation levels	Tuotetunnuksen tasot
 Product group	Tuoteryhmä
 Product subgroup	Tuotealaryhmä
 Product top group	Tuotepääryhmä
@@ -733,6 +763,7 @@ Reject	Hylkää
 Relative humidity	Suhteellinen kosteus
 Relay	Rele
 Relay, time relay, counter	Rele, aikarele, laskuri
+Release	Vapauta
 Released	Vapautettu
 Released pages cannot be moved	Vapautettuja sivuja ei voi siirtää
 Remark	Huomautus
@@ -853,6 +884,7 @@ State	Tila
 Status	Tila
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
+Stored scripts	Tallennetut skriptit
 String	Merkkijono
 Strip	Riviliitin
 Structure	Rakenne
@@ -892,6 +924,7 @@ Test instrument	Mittalaite
 Test instruments (IEC 61557)	Mittalaitteet (IEC 61557)
 Tested by	Testaaja
 Text	Teksti
+Text height in mm	Tekstin korkeus (mm)
 Text to find	Etsittävä teksti
 Texts	Tekstit
 The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board	PE-riviliittimet kytkeytyvät asennuskiskoon: yhdistettyinä toisiinsa ja keskuksen muihin vastaaviin riviliitinrimoihin
@@ -926,6 +959,7 @@ The template has no parameter {}	Mallissa ei ole parametria {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 Thermal	Lämpö
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
+This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
 Time	Aika
 Title block	Nimiö
@@ -957,13 +991,16 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
 Unknown macro box	Tuntematon makrolaatikko
+Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown page: {}	Tuntematon sivu: {}
 Unknown parameter: {}	Tuntematon parametri: {}
+Unknown parameter: {} (known: {})	Tuntematon parametri: {} (tunnetut: {})
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}
@@ -974,6 +1011,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Update	Päivitä
 Upload	Lataa palvelimelle
@@ -1021,6 +1059,7 @@ X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
 Y (mm)	Y (mm)
 Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
 Yes	Kyllä
+Yes / no	Kyllä / ei
 Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
@@ -1055,6 +1094,7 @@ yes	kyllä
 {} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} cannot be changed for a function definition	Kohdetta {} ei voi muuttaa toimintomäärityksessä
 {} cannot be operated by hand	Laitetta {} ei voi käyttää käsin
+{} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} kumoa-toimintoa varten säilytettyä piirustusta ei voitu lukea kansiosta, johon projekti oli aiemmin tallennettu: säilytä kyseinen kansio
@@ -1071,6 +1111,7 @@ yes	kyllä
 {} lx, uniformity {}	{} lx, tasaisuus {}
 {} mm	{} mm
 {} must not be negative	{} ei saa olla negatiivinen
+{} on page {}	{} sivulla {}
 {} parts	{} osaa
 {} projects	{} projektia
 {} symbols	Symboleja: {}

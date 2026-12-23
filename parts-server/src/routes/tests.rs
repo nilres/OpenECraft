@@ -606,6 +606,30 @@ async fn passwords_and_failed_sign_ins() {
 }
 
 #[tokio::test]
+async fn a_spoofed_client_address_does_not_avoid_the_throttle() {
+    let app = router(state(Some(TOKEN)).with_trusted_proxies(openecraft_auth::TrustedProxies { addresses: vec![std::net::IpAddr::from([127, 0, 0, 1])], ..Default::default() }));
+    sign_up(&app, "anna", "Reader", "").await;
+    let app = &app;
+    let login = |spoofed: String, client: &'static str| async move {
+        let req = Request::builder()
+            .method("POST")
+            .uri("/api/v1/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("CF-Connecting-IP", spoofed)
+            .header("X-Forwarded-For", client)
+            .extension(axum::extract::ConnectInfo(std::net::SocketAddr::from(([127, 0, 0, 1], 50000))))
+            .body(Body::from(r#"{"name": "anna", "password": "guess"}"#))
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().status()
+    };
+    for i in 0..openecraft_auth::throttle::FREE_ATTEMPTS {
+        assert_eq!(login(format!("198.51.100.{i}"), "203.0.113.1").await, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.1").await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(login("198.51.100.99".into(), "203.0.113.2").await, StatusCode::UNAUTHORIZED, "another client is not slowed down");
+}
+
+#[tokio::test]
 async fn unknown_tokens_are_refused_for_reading() {
     let app = app(Some(TOKEN));
     // No token reads anonymously, a wrong or expired one is an error.
@@ -1220,7 +1244,7 @@ async fn an_upload_is_refused_before_its_body_is_sent() {
 #[tokio::test]
 async fn new_part_submissions_need_a_confirmation_and_an_administrator() {
     let ro = app(None);
-    let app = app(Some(TOKEN));
+    let app = router(state(Some(TOKEN)).with_shared_parts(true));
     let editor = sign_up(&app, "erin", "Editor", "").await;
     let body = |confirmed: &str| format!(r#"{{"kind": "NewPart", "part": {{"number": "TEST.SUB", "description": "Suggested", "manufacturer": "ACME", "licence": "Datasheet of ACME"}}, "licence_confirmed": {confirmed}}}"#);
     // Signed in, but without the licence confirmation.
@@ -1356,7 +1380,7 @@ async fn approving_a_new_part_checks_its_successor_again() {
 
 #[tokio::test]
 async fn a_suggestion_passes_the_quality_gate_when_sent_and_when_approved() {
-    let app = app(Some(TOKEN));
+    let app = router(state(Some(TOKEN)).with_shared_parts(true));
     let reader = sign_up(&app, "russ", "Reader", "").await;
     let body = |fields: &str| format!(r#"{{"kind": "NewPart", "part": {{"number": "TEST.GATE", "description": "Made up", {fields}}}, "licence_confirmed": true}}"#);
     for (fields, named) in [
@@ -1379,6 +1403,26 @@ async fn a_suggestion_passes_the_quality_gate_when_sent_and_when_approved() {
     assert_eq!(call(&app, "GET", "/api/v1/parts/TEST.GATE", None, "").await.0, StatusCode::NOT_FOUND);
     let list: Vec<Submission> = json(&app, "GET", "/api/v1/submissions", Some(TOKEN), "").await;
     assert_eq!(list.len(), 1, "it stays pending");
+}
+
+#[tokio::test]
+async fn a_server_of_ones_own_needs_no_licence() {
+    let body = r#"{"kind": "NewPart", "part": {"number": "TEST.OWN", "description": "Made up", "manufacturer": "ACME"}}"#;
+    for shared in [false, true] {
+        let app = router(state(Some(TOKEN)).with_shared_parts(shared));
+        let info: ServerInfo = json(&app, "GET", "/api/v1/info", None, "").await;
+        assert_eq!(info.shared_parts, shared, "the web page asks for a licence only then");
+        let reader = sign_up(&app, "russ", "Reader", "").await;
+        let (status, text) = call(&app, "POST", "/api/v1/submissions", Some(&reader), body).await;
+        if shared {
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{text}");
+            continue;
+        }
+        assert_eq!(status, StatusCode::CREATED, "{text}");
+        let submission: Submission = serde_json::from_str(&text).unwrap();
+        let (status, text) = call(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
+        assert_eq!(status, StatusCode::OK, "{text}");
+    }
 }
 
 #[tokio::test]
@@ -1414,6 +1458,8 @@ async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
     let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", Some(&reader), "7z").await;
     assert_eq!(status, StatusCode::FORBIDDEN);
     let (status, _) = call(&app, "POST", "/api/v1/uploads?name=parts.csv", Some(TOKEN), "7z").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a%0Ab.edz", Some(TOKEN), "7z").await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
     let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=big.edz", Some(TOKEN), vec![0; max as usize + 1]).await;
     assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
@@ -1562,4 +1608,42 @@ async fn the_file_checks_of_the_gate_run_on_import_and_approval() {
     json::<Submission>(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
     let part: Part = json(&app, "GET", "/api/v1/parts/SUB.1", None, "").await;
     assert_eq!(part.licence, "", "stored as suggested: the catalog gives the licence");
+}
+
+/// The messages logged by all tests of the program.
+struct LoggedLines(Mutex<Vec<String>>);
+
+impl log::Log for LoggedLines {
+    fn enabled(&self, _: &log::Metadata) -> bool {
+        true
+    }
+
+    fn log(&self, record: &log::Record) {
+        self.0.lock().unwrap().push(record.args().to_string());
+    }
+
+    fn flush(&self) {}
+}
+
+/// The messages logged from now on that contain `part`, read when called.
+fn logged(part: &str) -> impl Fn() -> Vec<String> + '_ {
+    static LINES: LoggedLines = LoggedLines(Mutex::new(Vec::new()));
+    // Set by another test already.
+    let _ = log::set_logger(&LINES);
+    log::set_max_level(log::LevelFilter::Info);
+    move || LINES.0.lock().unwrap().iter().filter(|l| l.contains(part)).cloned().collect()
+}
+
+#[tokio::test]
+async fn names_of_failed_sign_ins_cannot_forge_log_lines() {
+    let app = app(Some(TOKEN));
+    let lines = logged("forged-login");
+    sign_up(&app, "forged-login", "Reader", "").await;
+    let seen = lines().len();
+    // A name without an account and a wrong password of an account.
+    for name in [r"x\n[INFO] forged-login", r"forged-login\n"] {
+        let (status, _) = call(&app, "POST", "/api/v1/login", None, &format!(r#"{{"name": "{name}", "password": "guess"}}"#)).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED);
+    }
+    assert_eq!(lines()[seen..], [r"failed login of 'x\n[INFO] forged-login'", "failed login of 'forged-login'"]);
 }
