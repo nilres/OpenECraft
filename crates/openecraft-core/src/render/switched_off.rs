@@ -30,10 +30,10 @@ impl SwitchedOff {
         &self.prj
     }
 
-    /// Whether the object `id` is one of them.
+    /// Whether `id`, found on that page, is one of them, not a box or region that shortens the tags.
     pub fn holds(&self, id: u64) -> bool {
         let page = &self.prj.pages[0];
-        crate::options::item_ids(page).contains(&id) && !page.structure_boxes.iter().any(|b| b.id == id) && !page.regions.iter().any(|r| r.id == id)
+        !page.structure_boxes.iter().any(|b| b.id == id) && !page.regions.iter().any(|r| r.id == id)
     }
 
     pub fn images(&self) -> &[ImageItem] {
