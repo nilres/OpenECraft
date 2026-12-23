@@ -349,9 +349,9 @@ pub const TYPED: &[&str] = &[
     "add_pv_string", "set_pv_string", "pv_strings", "add_site_link", "set_site_link", "set_plot", "set_reference_point", "add_earth_electrode",
     "set_earth_electrode", "set_lightning_protection", "add_air_rod", "set_air_rod",
     "place_panel_device", "place_cabinet_device", "set_auto_glands", "add_cable_glands", "add_enclosure", "set_enclosure", "bay_enclosure", "move_enclosure",
-    "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "set_panel_item", "arrange_panel_items",
+    "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "set_panel_item", "mount_panel_item", "add_constraint", "edit_constraint", "delete_constraint", "arrange_panel_items",
     "copy_panel_items", "group_panel_items", "save_panel_macro", "update_panel_macro", "insert_panel_macro", "enclosure_weight",
-    "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "list_mounting_planes",
+    "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "list_mounting_planes", "list_mounting_points", "list_constraints",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "add_routing_reservation", "remove_routing_object",
     "freeze_routes", "add_control_point", "move_control_point", "remove_control_point", "set_cable_shield", "add_cable", "set_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "remove_shield",
     // process, rooms, harnesses, sheets, plc

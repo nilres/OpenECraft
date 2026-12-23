@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	ケーブル定義には始点と終点が必要です
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	一般的なブラインド: screen、roller_blind、blackout、venetian_25 または louvres_80
 A connection needs two different connection points	接続には異なる 2 つの接続ポイントが必要です
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	制約は、盤内の 2 つの要素の位置関係を示します。要素は移動でき、自動では追従しません。対処: 要素を元に戻すか、制約の値を変更するか、制約を削除します。
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
@@ -198,6 +199,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
 Connects two ports of stations with a network cable; connections already on these ports are replaced	ステーションの 2 つのポートをネットワークケーブルで接続します。これらのポートの既存の接続は置き換えられます
+Constraints of the panel layout	盤レイアウトの制約
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	ライブラリ項目を General 以外の規格へコピーします。プロジェクトが今解決しているもの、または別の規格のものを使います
 Copies function texts between the single-line diagram and the schematic where one side is empty	単線結線図と回路図の間で、一方が空の機能テキストをコピーします
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	アイテムをデバイスのデータ（部品、ケーブル、端子台、PLC カード）とともに一定の間隔で複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます
@@ -469,6 +471,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	ページのグリッドサイズ（mm）。エディターのグリッドサイズのいずれか（表示 › グリッドサイズ）で、エディターはこのページでこれにスナップします（回路図ページ、概要ページ、図形ページのみ）。0：独自のものなし、ユーザーのグリッドサイズを適用
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	機器の基準点: start (左端または上端)、center (既定) または end (右端または下端)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	エンクロージャーのプログラムをジョブとして製造に引き渡します: すべての面と銅バーのマニフェストとプログラム
 Has a divider between power and signal cables	動力ケーブルと信号ケーブルの間にセパレーターあり
 Height above the floor in metres	床面からの高さ (m)
@@ -650,6 +653,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	プロジェクトテキストのうち翻訳のない行を、ターゲット言語ごとに使用箇所とともに一覧表示します
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	盤のレールの取付点と機器の基準点の面上の位置、および各機器の取り付けに使われた点の組を一覧表示します
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the page types: the built-in ones and those of the project, with their flags	ページタイプを一覧表示します：組み込みとプロジェクトのもの、そのフラグ付き
@@ -745,7 +749,9 @@ Motions of the simulation	シミュレーションのモーション
 Mounting height above the floor in mm (default: that of the part)	床からの取付高さ mm（既定：部品の値）
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	レールの取付点: line (任意の位置、既定)、start (左端または上端)、center または end (右端または下端)
 Mounting size must contain a positive width and height	取付サイズには正の幅と高さが必要です
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	点の組で機器をレールに取り付けます: 機器の基準点がレールの取付点に重なります (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	ラベリングスキームの列を別の列の前に移動します。エクスポートされるマーキングはこの順序になります
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	電線、ケーブル、チューブのルートの経由点を移動します: ルートがそこを通せない場合、配線はエラーを報告します
 Moves a core of a cable before another core; wires keep their cores	ケーブルの心線を別の心線の前に移動します。ワイヤーは心線を保持します
@@ -1011,6 +1017,7 @@ Pin designation	ピンの名称
 Pin designation to put it before; without it: at the end	その前に置くピンの名称。省略時: 末尾
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	ライブラリ項目をプロジェクトのリビジョンに固定します：ライブラリの同期はそれを固定済みとして表示し、ソースの方が新しくても、固定が解除されるまで置き換えも削除もしません
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	ライブラリ項目をその種類のリストの規格に固定し、前に何があってもキーがそこから解決されるようにします
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	線上の基準点の位置 (レールの始点から mm)。既定では機器に最も近い位置
 Placed by hand: X offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの X オフセット (mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの Y オフセット (mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホルダーの値 KEY=値; KEY2=値 ({OPTION} を使用可能)
@@ -1106,6 +1113,7 @@ Quantity per end (default 1)	端ごとの数量 (既定 1)
 R/X ratio of the supply impedance	電源インピーダンスの R/X 比
 Rack number	ラック番号
 Rail id (action rail)	レール ID (アクション rail)
+Rail id; the nearest rail on the face of the device by default	レールの ID。既定では機器の面で最も近いレール
 Rapid traverse, mm/min	早送り (mm/min)
 Rated current of the supply in A (0: not limited)	電源供給の定格電流 (A、0: 制限なし)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	電源を供給する変圧器の定格容量 (kVA) (0: なし、短絡電流を指定)

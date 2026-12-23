@@ -1406,7 +1406,9 @@ One schematic page, the potentials of IEC 60204-1	Én diagramside, potentialerne
 One-way flow control valve	Envejs-strømningsventil
 Only a luminaire on the ceiling hangs below it	Kun en armatur på loftet hænger under det
 Only a luminaire on the ceiling is moved on the floor plan	Kun en armatur på loftet flyttes i plantegningen
+Only a place on the line of the rail takes an offset	Kun en plads på skinnens linje har en afstand
 Only another enclosure can be bayed there	Kun en anden kapsling kan sammenbygges der
+Only devices are mounted on a rail	Kun apparater monteres på en skinne
 Only revisions that are not released can be submitted	Kun revisioner, der ikke er frigivet, kan sendes
 Only symbols of the symbol library can be scaled	Kun symboler i symbolbiblioteket kan skaleres
 Only {}	Kun {}
@@ -2033,6 +2035,7 @@ Smoke alarm	Røgalarm
 Smoke detector	Røgdetektor
 Socket outlet	Stikkontakt
 Socket outlet three-phase	Stikkontakt trefaset
+Socket outlet, 1 to 4 outlets	Stikkontakt, 1 til 4 udtag
 Socket outlets and power	Stikkontakter og kraft
 Socket side (female)	Bøsningsside (hun)
 Soft starter	Softstarter
@@ -2274,6 +2277,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {
 The macro box has no items left	Makroboksen har ikke flere elementer
 The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over 0 og højst 1
 The median illuminance outside is 0 or above	Medianen af belysningsstyrken udenfor er 0 eller derover
+The middle of the device would not be on the rail	Midten af apparatet ville ikke ligge på skinnen
 The middle of the furniture has to lie in the floor plan of {}	Møblets midte skal ligge i plantegningen for {}
 The middle of the task area has to lie in the floor plan of {}	Synsopgaveområdets midte skal ligge i plantegningen for {}
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
@@ -2347,6 +2351,7 @@ The workbook has no sheet	Projektmappen har intet ark
 The working plane has to lie between the floor and the ceiling at {} mm	Arbejdsplanet skal ligge mellem gulvet og loftet i {} mm højde
 The year of weather does not hold the 8760 hours of a year	Vejråret indeholder ikke et års 8760 timer
 There is no element at place {}	Der er intet element på plads {}
+There is no mounting rail on the face of the device	Der er ingen monteringsskinne på apparatets flade
 Thermal overload relay	Termisk overbelastningsrelæ
 Thermal overload relay 1-pole	Termisk overbelastningsrelæ 1-polet
 Thermal overload relay 2-pole	Termisk overbelastningsrelæ 2-polet
@@ -2467,10 +2472,12 @@ Unknown cable {}	Ukendt kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
+Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown job {}	Ukendt ordre {}
 Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
+Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
@@ -2584,7 +2591,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
-Yes / no	Ja / nej
 Zener diode	Zenerdiode
 above	oven
 accepted	accepteret
@@ -2975,6 +2981,8 @@ yellow	gul
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skinnesystemet med {} skinner forbinder {} ledere ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skinnen {} til jordelektrode {} findes ikke
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bogstavkoden {} i {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: betingelsen {} ({}) nævner et element eller et punkt, der ikke findes
+{}: the constraint {} ({}) of {} is off by {}	{}: betingelsen {} ({}) for {} afviger med {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: udskæringen til {} går hen over fugen mellem dørfløjene og skæres i hånden
 {}: the device has its main function at symbol {}; place that function instead	{}: apparatets hovedfunktion er ved symbol {}; placer den funktion i stedet
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: enheden har ingen hovedfunktion at placere i tavlelayoutet; brug place_panel_device

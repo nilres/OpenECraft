@@ -1,17 +1,18 @@
 //! Inputs of symbols and the conditions of their elements (roadmap 2.48, ADR 0017).
 //!
-//! A user symbol declares the parameters it reads ([`SymbolInput`]). Its connection points
+//! A symbol declares the parameters it reads ([`SymbolInput`]). Its connection points
 //! ([`UserPin::when`]) and graphics ([`Prim::When`]) can carry a condition over them in the
 //! format language: `usb`, `outlets >= 2`. A placed symbol carries its values in its key, as it
 //! does its scale: `user:socket?outlets=3&usb=true@0.5` ([`with_values`], [`values_of`]).
 //! [`resolve`] gives the plain symbol a combination of values draws, which is what everything
 //! but the symbol editor sees ([`super::Symbols::get`]); a key without values draws with the
-//! defaults.
+//! defaults. The shipped symbols take values as the user symbols of a project do
+//! (`inst_socket_outlet?outlets=3`).
 //!
 //! A condition that cannot be decided (an input without a value, an unknown name, an error)
 //! shows its element, so that a mistake never takes a connection point with its wire away.
 
-use super::{scale_of, scaled_key, UserSymbol, PREFIX};
+use super::{scale_of, scaled_key, UserSymbol};
 use crate::symbols::{BlockRow, FieldKind, Prim};
 use openecraft_base::format_lang::{self, find_unit, Options, Resolve, ResolveError, Step, Value};
 use openecraft_i18n::{tr, tr_fmt};
@@ -35,7 +36,7 @@ pub fn library_key(key: &str) -> &str {
 fn split(key: &str) -> Option<(&str, &str)> {
     let (base, text) = key.split_once(VALUES_MARK)?;
     let pair = |p: &str| p.split_once('=').is_some_and(|(name, _)| valid_name(name));
-    (base.starts_with(PREFIX) && text.split('&').all(pair)).then_some((base, text))
+    (text.split('&').all(pair)).then_some((base, text))
 }
 
 /// The values a placed key carries.
@@ -44,10 +45,10 @@ pub fn values_of(key: &str) -> Values {
     text.split('&').filter_map(|p| p.split_once('=')).map(|(name, value)| (name.to_string(), unescape(value))).collect()
 }
 
-/// `key` with the values `values` in place of its own, at its scale. A built-in symbol takes none.
+/// `key` with the values `values` in place of its own, at its scale.
 pub fn with_values(key: &str, values: &Values) -> String {
     let base = library_key(key);
-    if !base.starts_with(PREFIX) || values.is_empty() {
+    if values.is_empty() {
         return rescaled(base.to_string(), key);
     }
     let text: Vec<String> = values.iter().map(|(name, value)| format!("{name}={}", escape(value))).collect();
@@ -63,7 +64,7 @@ pub fn placed_as(library: &str, key: &str) -> String {
 /// it is when it has values of its own.
 pub fn taken_over(prj: &crate::model::Project, key: &str, from: &str) -> String {
     let (own, had) = (values_of(key), values_of(from));
-    let Some(u) = prj.symbols.iter().find(|u| u.key == library_key(key)).filter(|_| own.is_empty() && !had.is_empty()) else { return key.to_string() };
+    let Some(u) = super::library_symbol(prj, key).filter(|_| own.is_empty() && !had.is_empty()) else { return key.to_string() };
     let values = u.inputs.iter().filter_map(|i| Some((i.name.clone(), i.check(had.get(&i.name)?).ok()?))).collect();
     with_values(key, &values)
 }
@@ -232,30 +233,36 @@ pub fn is_conditional(u: &UserSymbol) -> bool {
     u.pins.iter().any(|pin| !pin.when.is_empty()) || u.prims.iter().any(|prim| matches!(prim, Prim::When { .. }))
 }
 
+/// Which connection points and which graphics of `u` are there with `values`.
+pub fn shown(u: &UserSymbol, values: &Values) -> (Vec<bool>, Vec<bool>) {
+    // Elements often share a condition: each is decided once.
+    let mut decided: BTreeMap<&str, bool> = BTreeMap::new();
+    let mut holds = |when| *decided.entry(when).or_insert_with(|| holds(&u.inputs, when, values).unwrap_or(true));
+    let pins = u.pins.iter().map(|pin| pin.when.is_empty() || holds(&pin.when)).collect();
+    let prims = u.prims.iter().map(|mut prim| {
+        let mut there = true;
+        while let Prim::When { when, draw } = prim {
+            there &= holds(when);
+            prim = draw;
+        }
+        there
+    });
+    let prims = prims.collect();
+    (pins, prims)
+}
+
 /// The symbol `u` draws with `values`: the elements whose condition holds, without conditions,
 /// and the connection points it has, as their places in `u`.
 pub fn resolve<'a>(u: &'a UserSymbol, values: &Values) -> (Cow<'a, UserSymbol>, Vec<usize>) {
     if !is_conditional(u) {
         return (Cow::Borrowed(u), (0..u.pins.len()).collect());
     }
-    // Elements often share a condition: each is decided once.
-    let mut decided: BTreeMap<&str, bool> = BTreeMap::new();
-    let mut shows = |when: &'a str| when.is_empty() || *decided.entry(when).or_insert_with(|| holds(&u.inputs, when, values).unwrap_or(true));
-    let pins: Vec<usize> = (0..u.pins.len()).filter(|&i| shows(&u.pins[i].when)).collect();
+    let (pins, prims) = shown(u, values);
+    let pins: Vec<usize> = (0..u.pins.len()).filter(|&i| pins[i]).collect();
     let mut places = vec![None; u.pins.len()];
     pins.iter().enumerate().for_each(|(new, &old)| places[old] = Some(new));
     let at = |old: usize| places.get(old).copied().flatten();
-    let mut prims = Vec::new();
-    for mut prim in &u.prims {
-        let mut shown = true;
-        while let Prim::When { when, draw } = prim {
-            shown &= shows(when);
-            prim = draw;
-        }
-        if shown {
-            prims.extend(moved_fields(prim, &at));
-        }
-    }
+    let prims = u.prims.iter().zip(prims).filter(|(_, there)| *there).filter_map(|(prim, _)| moved_fields(prim.plain(), &at)).collect();
     let keyed = |i: &usize| at(*i);
     let out = UserSymbol {
         key: u.key.clone(),

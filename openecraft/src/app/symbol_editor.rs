@@ -41,6 +41,9 @@ impl App {
                     let usage = counts.get(&prj.symbols[si].key).copied().unwrap_or(0);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
+                        if let Some(a) = input_properties(ui, se, u) {
+                            action = Some(a);
+                        }
                         ui.separator();
                         if let Some(a) = element_properties(ui, prj, se, u) {
                             action = Some(a);
@@ -252,6 +255,11 @@ impl App {
             }
             Some(Action::FromImage) => self.io.open(ctx, Purpose::SymbolImage),
             Some(Action::EditFormat(key)) => self.open_format(&key),
+            Some(Action::Inputs(change)) => {
+                if let Some(key) = self.symed.sel.clone() {
+                    self.symbol_step(ctx, Step::Inputs { key, change });
+                }
+            }
             None => {}
         }
     }

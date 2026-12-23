@@ -1406,7 +1406,9 @@ One schematic page, the potentials of IEC 60204-1	En schemasida, potentialerna e
 One-way flow control valve	Strypbackventil
 Only a luminaire on the ceiling hangs below it	Bara en armatur i taket hänger under det
 Only a luminaire on the ceiling is moved on the floor plan	Bara en armatur i taket flyttas i planritningen
+Only a place on the line of the rail takes an offset	Endast en plats på skenans linje har ett avstånd
 Only another enclosure can be bayed there	Där kan bara en annan kapsling byggas ihop
+Only devices are mounted on a rail	Endast apparater monteras på en skena
 Only revisions that are not released can be submitted	Endast revisioner som inte är frisläppta kan skickas
 Only symbols of the symbol library can be scaled	Endast symboler i symbolbiblioteket kan skalas
 Only {}	Endast {}
@@ -2033,6 +2035,7 @@ Smoke alarm	Brandvarnare
 Smoke detector	Rökdetektor
 Socket outlet	Vägguttag
 Socket outlet three-phase	Vägguttag trefas
+Socket outlet, 1 to 4 outlets	Uttag, 1 till 4 uttag
 Socket outlets and power	Uttag och kraft
 Socket side (female)	Hylssida (hona)
 Soft starter	Mjukstartare
@@ -2274,6 +2277,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till 
 The macro box has no items left	Makrorutan har inga objekt kvar
 The maintenance factor is above 0 and at most 1	Underhållsfaktorn är över 0 och högst 1
 The median illuminance outside is 0 or above	Medianen av belysningsstyrkan utomhus är 0 eller högre
+The middle of the device would not be on the rail	Apparatens mitt skulle inte ligga på skenan
 The middle of the furniture has to lie in the floor plan of {}	Möbelns mitt måste ligga i planritningen för {}
 The middle of the task area has to lie in the floor plan of {}	Synuppgiftsområdets mitt måste ligga i planritningen för {}
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
@@ -2347,6 +2351,7 @@ The workbook has no sheet	Arbetsboken har inget kalkylblad
 The working plane has to lie between the floor and the ceiling at {} mm	Arbetsplanet måste ligga mellan golvet och taket på {} mm
 The year of weather does not hold the 8760 hours of a year	Väderåret innehåller inte årets 8760 timmar
 There is no element at place {}	Det finns inget element på plats {}
+There is no mounting rail on the face of the device	Det finns ingen monteringsskena på apparatens yta
 Thermal overload relay	Termiskt överlastrelä
 Thermal overload relay 1-pole	Termiskt överlastrelä 1-poligt
 Thermal overload relay 2-pole	Termiskt överlastrelä 2-poligt
@@ -2468,10 +2473,12 @@ Unknown cable {}	Okänd kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
+Unknown handle: {}	Okänd greppunkt: {}
 Unknown job {}	Okänd order {}
 Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
+Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
 Unknown representation type: {}	Okänd representationstyp: {}
@@ -2585,7 +2592,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Fel antal värden för {}
 XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår
-Yes / no	Ja / nej
 Zener diode	Zenerdiod
 above	ovan
 accepted	accepterad
@@ -2976,6 +2982,8 @@ yellow	gul
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: villkoret {} ({}) anger ett objekt eller en punkt som inte finns
+{}: the constraint {} ({}) of {} is off by {}	{}: villkoret {} ({}) för {} avviker med {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
 {}: the device has its main function at symbol {}; place that function instead	{}: apparatens huvudfunktion finns vid symbol {}; placera den funktionen i stället
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: apparaten har ingen huvudfunktion att placera i skåplayouten; använd place_panel_device

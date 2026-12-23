@@ -1405,7 +1405,9 @@ One schematic page, the potentials of IEC 60204-1	Tek şema sayfası, IEC 60204-
 One-way flow control valve	Tek yönlü akış kontrol valfi
 Only a luminaire on the ceiling hangs below it	Yalnızca tavandaki bir armatür tavanın altına asılabilir
 Only a luminaire on the ceiling is moved on the floor plan	Yalnızca tavandaki bir armatür kat planında taşınır
+Only a place on the line of the rail takes an offset	Yalnızca rayın çizgisindeki bir yer mesafe alır
 Only another enclosure can be bayed there	Oraya yalnızca başka bir pano eklenebilir
+Only devices are mounted on a rail	Raya yalnızca cihazlar monte edilir
 Only revisions that are not released can be submitted	Yalnızca yayımlanmamış revizyonlar gönderilebilir
 Only symbols of the symbol library can be scaled	Yalnızca sembol kitaplığındaki semboller ölçeklenebilir
 Only {}	Yalnızca {}
@@ -2031,6 +2033,7 @@ Smoke alarm	Duman dedektörü
 Smoke detector	Duman dedektörü
 Socket outlet	Priz
 Socket outlet three-phase	Üç fazlı priz
+Socket outlet, 1 to 4 outlets	Priz, 1 ila 4 çıkışlı
 Socket outlets and power	Prizler ve güç
 Socket side (female)	Soket tarafı (dişi)
 Soft starter	Yumuşak yolverici
@@ -2271,6 +2274,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} m
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The maintenance factor is above 0 and at most 1	Bakım faktörü 0'ın üzerinde ve en çok 1'dir
 The median illuminance outside is 0 or above	Dış aydınlık şiddetinin medyanı 0 veya üzerindedir
+The middle of the device would not be on the rail	Cihazın ortası rayın üzerinde olmazdı
 The middle of the furniture has to lie in the floor plan of {}	Mobilyanın ortası {} kat planı içinde olmalıdır
 The middle of the task area has to lie in the floor plan of {}	Görev alanının ortası {} kat planı içinde olmalıdır
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
@@ -2344,6 +2348,7 @@ The workbook has no sheet	Çalışma kitabında sayfa yok
 The working plane has to lie between the floor and the ceiling at {} mm	Çalışma düzlemi tabanla tavan arasında {} mm yükseklikte bulunmalıdır
 The year of weather does not hold the 8760 hours of a year	Hava durumu yılı bir yılın 8760 saatini içermiyor
 There is no element at place {}	{} konumunda öğe yok
+There is no mounting rail on the face of the device	Cihazın yüzeyinde montaj rayı yok
 Thermal overload relay	Termik aşırı yük rölesi
 Thermal overload relay 1-pole	Termik aşırı yük rölesi 1 kutuplu
 Thermal overload relay 2-pole	Termik aşırı yük rölesi 2 kutuplu
@@ -2465,10 +2470,12 @@ Unknown cable {}	Bilinmeyen kablo {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Bilinmeyen kopyalama kapsamı {}: full, without_reports, header veya interactive verin
 Unknown function {}	Bilinmeyen fonksiyon {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
+Unknown handle: {}	Bilinmeyen tutma noktası: {}
 Unknown job {}	Bilinmeyen iş emri {}
 Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
+Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown representation type: {}	Bilinmeyen gösterim türü: {}
@@ -2582,7 +2589,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
-Yes / no	Evet / hayır
 Zener diode	Zener diyot
 above	üstte
 accepted	kabul edildi
@@ -2973,6 +2979,8 @@ yellow	sarı
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
 {}: the busbar {} of earth electrode {} does not exist	{0}: topraklama elektrodu {2} için {1} barası yok
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
+{}: the constraint {} ({}) names an item or a point that does not exist	{}: {} kısıtı ({}) var olmayan bir öğeyi veya noktayı gösteriyor
+{}: the constraint {} ({}) of {} is off by {}	{}: {} kısıtı ({}), {} için {} sapıyor
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device has its main function at symbol {}; place that function instead	{}: cihazın ana fonksiyonu {} sembolünde; bunun yerine o fonksiyonu yerleştirin
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: cihazın pano yerleşimine yerleştirilecek ana fonksiyonu yok; place_panel_device kullanın

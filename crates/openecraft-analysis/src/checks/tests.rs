@@ -1302,3 +1302,13 @@ fn every_built_in_check_has_its_trade_and_fluid_power_is_no_electrical_check() {
     assert_eq!(trade("symbol_inputs"), "", "symbols of every trade can have inputs");
     assert!(checks.iter().all(|c| c.trade == trade_of(&c.name)));
 }
+
+#[test]
+fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
+    let mut prj = Project::default();
+    for (id, sym) in [(1, "inst_socket_outlet"), (2, "inst_socket_outlet?outlets=2"), (3, "inst_socket_outlet?outlets=3@2")] {
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: sym.into(), ..Default::default() });
+    }
+    let symbols: Vec<String> = used_library_keys(&prj).into_iter().filter(|(kind, _)| *kind == "symbol").map(|(_, key)| key).collect();
+    assert_eq!(symbols, ["inst_socket_outlet"]);
+}
