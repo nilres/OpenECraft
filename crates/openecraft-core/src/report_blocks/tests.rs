@@ -209,3 +209,24 @@ fn a_node_shows_only_the_blocks_of_its_own_level_and_below() {
 fn flatten_nodes(node: &BlockNode) -> Vec<&BlockNode> {
     std::iter::once(node).chain(node.children.iter().flat_map(flatten_nodes)).collect()
 }
+
+#[test]
+fn an_output_of_a_project_without_a_name_keeps_the_frozen_pages_of_the_target() {
+    let mut src = demo_project();
+    src.info.name.clear();
+    let page = |id, part| {
+        let mut page = Page::new(id, "R", "", PageKind::Report(ReportKind::DeviceList.into()));
+        page.report = Some(part);
+        page
+    };
+    let id = src.new_id();
+    src.pages.push(page(id, ReportPart { frozen: Some(PageTable::default()), ..Default::default() }));
+    let mut target = demo_project();
+    target.report_blocks.push(ReportBlock { name: "List".into(), frozen: true, ..Default::default() });
+    let id = target.new_id();
+    target.pages.push(page(id, ReportPart { block: "List".into(), held: true, frozen: Some(PageTable::default()), ..Default::default() }));
+    let before = target.pages.clone();
+    assert_eq!(output_to_project(&src, &Analysis::default(), &[src.pages.len() - 1], &mut target), Ok(1));
+    assert!(before.iter().all(|p| target.pages.contains(p)));
+    assert_eq!(target.pages.len(), before.len() + 1);
+}

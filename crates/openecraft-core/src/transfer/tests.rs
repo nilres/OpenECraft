@@ -999,3 +999,25 @@ fn copied_cables_get_new_row_ids_and_carry_the_connections_of_the_copies() {
     assert_eq!(copy.shields[0].cores, vec![copy.core_row("BN").unwrap().id]);
     assert!(prj.cable("-W1").unwrap().core_of(key).is_some(), "the original keeps its connection");
 }
+
+#[test]
+fn the_rows_of_a_frozen_report_page_lead_nowhere_in_another_project() {
+    use crate::model::report_blocks::{PageTable, ReportPart};
+    let mut src = demo_project();
+    let (first, id) = (src.pages[0].id, src.new_id());
+    let mut page = Page::new(id, "R", "", PageKind::Report(ReportKind::DeviceList.into()));
+    let table = PageTable { rows: vec![vec!["-K1".into()]], links: vec![Some([first, 0])], ..Default::default() };
+    page.report = Some(ReportPart { block: "List".into(), held: true, frozen: Some(table), ..Default::default() });
+    src.pages.push(page);
+    let copy = |prj: &Project, id: u64| prj.pages.iter().find(|p| p.id == id).unwrap().report.clone().unwrap();
+    // The other project has a page of the same id.
+    let mut to = demo_project();
+    assert!(to.pages.iter().any(|p| p.id == first));
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    let part = copy(&to, r.pages[0]);
+    assert!(!part.held && part.block.is_empty() && part.frozen.is_some_and(|f| f.links.is_empty() && f.rows.len() == 1));
+    // In the same project the rows lead where they did.
+    let at = src.pages.len() - 1;
+    let r = duplicate_pages(&mut src, &[at], None).unwrap();
+    assert_eq!(copy(&src, r.pages[0]).frozen.unwrap().links, [Some([first, 0])]);
+}

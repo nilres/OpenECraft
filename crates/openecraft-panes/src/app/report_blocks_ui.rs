@@ -34,6 +34,7 @@ pub enum Action {
     GenerateLevel(LevelBlocks),
     DeleteLevel(LevelBlocks),
     Freeze(usize, bool),
+    Follow(usize, bool),
     Output,
 }
 
@@ -70,6 +71,8 @@ pub struct ReportBlocksOut {
     pub generate_level: Option<LevelBlocks>,
     /// Freeze this block (true) or let it follow its report again.
     pub freeze: Option<(usize, bool)>,
+    /// Let this block follow the project (true) or not any more.
+    pub follow: Option<(usize, bool)>,
     /// Ask for the project file to output the report pages to.
     pub output_target: bool,
 }
@@ -175,7 +178,10 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.checkbox(&mut b.per_group, tr("New pages for every group (strip, plug, cable, device …)"));
                             ui.end_row();
                             ui.label("");
-                            ui.checkbox(&mut b.auto, tr("Follows the project: pages added and removed with the rows"));
+                            let mut auto = b.auto;
+                            if ui.add_enabled(!b.frozen, egui::Checkbox::new(&mut auto, tr("Follows the project: pages added and removed with the rows"))).changed() {
+                                action = Some(Action::Follow(i, auto));
+                            }
                             ui.end_row();
                             ui.label(tr("Groups"));
                             ui.add_enabled(b.per_group, egui::TextEdit::singleline(&mut b.groups).hint_text(tr("all, or e.g. -X*, -W1")).desired_width(240.0));
@@ -248,6 +254,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             Some(Action::GenerateAll) => out.generate_all = true,
             Some(Action::Delete(i)) => steps.push(Step::Delete(i, blocks[i].name.clone())),
             Some(Action::Freeze(i, frozen)) => out.freeze = Some((i, frozen)),
+            Some(Action::Follow(i, auto)) => out.follow = Some((i, auto)),
             Some(Action::GenerateLevel(level)) => out.generate_level = Some(level),
             Some(Action::DeleteLevel(level)) => steps.push(Step::DeleteLevel(level)),
             Some(Action::Output) => {
@@ -308,6 +315,18 @@ pub fn freeze_block(session: &mut Session, analysis: &openecraft_core::analysis:
         return Err(tr_fmt!("No report block {}", name));
     }
     edit_copy(session, "set_report_block", |prj| report_blocks::set_frozen(prj, analysis, i, frozen))
+}
+
+/// Lets the block of the row `i` named `name` follow the project or not any more, as one undo step. Its pages are
+/// generated with it, so that a block that stops following knows the report they are of.
+pub fn follow_block(session: &mut Session, analysis: &openecraft_core::analysis::Analysis, i: usize, name: &str, auto: bool) -> Result<(), String> {
+    if session.prj.report_blocks.get(i).is_none_or(|b| b.name != name) {
+        return Err(tr_fmt!("No report block {}", name));
+    }
+    edit_copy(session, "set_report_block_pages", |prj| {
+        prj.report_blocks[i].auto = auto;
+        report_blocks::generate(prj, analysis, i).map(drop)
+    })
 }
 
 /// The blocks and fixed pages of `node`, then its levels below, each with its actions: the

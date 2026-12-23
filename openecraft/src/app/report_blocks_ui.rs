@@ -15,6 +15,11 @@ impl App {
         self.on_report_block(i, |session, analysis, i, name| freeze_block(session, analysis, i, name, frozen)).map(drop)
     }
 
+    /// Lets block `i` follow the project or not any more.
+    pub(super) fn follow_report_block(&mut self, i: usize, auto: bool) -> Result<(), String> {
+        self.on_report_block(i, |session, analysis, i, name| follow_block(session, analysis, i, name, auto)).map(drop)
+    }
+
     /// Runs `f` on block `i` with the analysis of the project as it is now; gives the name of the block too.
     fn on_report_block<R>(&mut self, i: usize, f: impl FnOnce(&mut crate::session::Session, &openecraft_core::analysis::Analysis, usize, &str) -> Result<R, String>) -> Result<(String, R), String> {
         let Some(name) = self.session.prj.report_blocks.get(i).map(|b| b.name.clone()) else { return Err(tr_fmt!("No report block {}", i + 1)) };

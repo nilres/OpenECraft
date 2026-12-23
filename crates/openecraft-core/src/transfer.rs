@@ -583,6 +583,10 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         if let Some(r) = &mut page.report {
             r.block.clear();
             r.held = false;
+            // The page ids its rows lead to are those of the source.
+            if let Some(table) = r.frozen.as_mut().filter(|_| folders.is_some()) {
+                table.links.clear();
+            }
         }
         copied.pages.push(page.id);
         copied.objects.extend(crate::options::item_ids(&page));

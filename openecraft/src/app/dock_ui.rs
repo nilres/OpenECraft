@@ -517,6 +517,9 @@ impl App {
                 if let Some(Err(e)) = out.freeze.map(|(i, frozen)| self.freeze_report_block(i, frozen)) {
                     self.notify_error(&ctx, e);
                 }
+                if let Some(Err(e)) = out.follow.map(|(i, auto)| self.follow_report_block(i, auto)) {
+                    self.notify_error(&ctx, e);
+                }
                 if out.generate_all {
                     self.generate_report_blocks(&ctx);
                 }

@@ -646,16 +646,20 @@ fn report_pages_now(prj: &Project) -> Vec<(usize, Page)> {
     prj.pages.iter().enumerate().filter(|(_, p)| p.report.is_some()).map(|(i, p)| (i, p.clone())).collect()
 }
 
+/// The analysis of `prj` with the reports of `an`, with its 3D routing: `an` may hold an interim one
+/// ([`Analysis::routes_pending`]), whose rows are not to be kept.
+/// shortcut: built from nothing, also for a report without routes; hand over the queries of the session when it is felt.
+fn complete(prj: &Project, an: &Analysis) -> Analysis {
+    let mut now = Analysis::build(prj);
+    now.set_reports(an.reports().to_vec());
+    now
+}
+
 /// Keeps the hash of the report the pages of `blocks` were just generated from. Pages added or removed can change the
 /// reports themselves (a table of contents), so the hash is then of the project with them.
-/// shortcut: that analysis is built from nothing, with its 3D routing; hand over the queries of the session when it is felt.
 fn keep_results(prj: &mut Project, an: &Analysis, blocks: &[usize], before: &[(usize, Page)]) {
     let hashed: Vec<usize> = blocks.iter().copied().filter(|&i| !prj.report_blocks[i].auto).collect();
-    let rebuilt = (!hashed.is_empty() && report_pages_now(prj) != before).then(|| {
-        let mut an_now = Analysis::build(prj);
-        an_now.set_reports(an.reports().to_vec());
-        an_now
-    });
+    let rebuilt = (!hashed.is_empty() && report_pages_now(prj) != before).then(|| complete(prj, an));
     let an = rebuilt.as_ref().unwrap_or(an);
     for &i in blocks {
         let b = &prj.report_blocks[i];
@@ -669,6 +673,8 @@ fn keep_results(prj: &mut Project, an: &Analysis, blocks: &[usize], before: &[(u
 /// Generates the pages of a report block ([`generate_pages`]) and keeps the hash of its report, which tells later
 /// whether it is out of date. A frozen block is refused.
 pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize, String> {
+    let routed = an.routes_pending.then(|| complete(prj, an));
+    let an = routed.as_ref().unwrap_or(an);
     let before = report_pages_now(prj);
     let n = generate_pages(prj, an, block)?;
     keep_results(prj, an, &[block], &before);
@@ -682,6 +688,13 @@ pub fn set_frozen(prj: &mut Project, an: &Analysis, block: usize, frozen: bool) 
     if b.frozen == frozen {
         return Ok(());
     }
+    let mut routed = (frozen && an.routes_pending).then(|| complete(prj, an));
+    // A block that follows the project may have the pages of an interim routing.
+    if frozen && !fits(prj, routed.as_ref().unwrap_or(an), &b) {
+        generate_pages(prj, routed.as_ref().unwrap_or(an), block)?;
+        routed = Some(complete(prj, an));
+    }
+    let an = routed.as_ref().unwrap_or(an);
     let own: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].report.as_ref().is_some_and(|r| r.is_of(&b.name))).collect();
     if let Some(&i) = own.iter().find(|&&i| prj.pages[i].locked) {
         return Err(tr_fmt!("Page {} is locked", prj.pages[i].name));
@@ -1008,10 +1021,14 @@ pub fn report_pages(prj: &Project, block: Option<&str>) -> Vec<usize> {
 
 /// Outputs report pages of `src` into `target` as fixed pages (they keep their
 /// content when the target is changed). Pages output from the same project before
-/// are replaced. Returns the number of pages.
+/// are replaced; those of a project without a name are not known again and stay.
+/// Returns the number of pages.
 pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: &mut Project) -> Result<usize, String> {
+    let routed = an.routes_pending.then(|| complete(src, an));
+    let an = routed.as_ref().unwrap_or(an);
     let source = src.info.name.clone();
-    let from_here = |p: &Page| p.report.as_ref().and_then(|r| r.frozen.as_ref()).is_some_and(|f| f.source == source);
+    // Without a source are also the pages of the target's own frozen blocks and copies of them.
+    let from_here = |p: &Page| !source.is_empty() && p.report.as_ref().and_then(|r| r.frozen.as_ref()).is_some_and(|f| f.source == source);
     let (at, mut names) = take_pages(target, from_here)?;
     target.fix_next_id();
     let mut n = 0;
@@ -1121,6 +1138,8 @@ pub fn generate_at(prj: &mut Project, an: &Analysis, level: &BlockLevel) -> Resu
 
 /// Generates the pages of the report blocks named `names` again (as [`generate_at`]).
 pub fn generate_blocks(prj: &mut Project, an: &Analysis, names: &[String]) -> Result<Generated, String> {
+    let routed = an.routes_pending.then(|| complete(prj, an));
+    let an = routed.as_ref().unwrap_or(an);
     tables_first(prj, an, |b| names.contains(&b.name));
     let mut out = Generated::default();
     let before = report_pages_now(prj);

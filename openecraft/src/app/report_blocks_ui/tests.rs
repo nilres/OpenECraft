@@ -453,3 +453,23 @@ fn freezing_a_block_is_one_step() {
     report_blocks_step(&mut session, Step::DeleteLevel(LevelBlocks { designation: String::new(), names: vec!["Devices".into()] })).unwrap();
     assert!(report_blocks::report_pages(&session.prj, Some("Devices")).is_empty());
 }
+
+#[test]
+fn a_block_that_stops_following_the_project_is_told_out_of_date() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = with_two_blocks();
+    generate_all(&mut session).unwrap();
+    let analysis = openecraft_analysis::checked_analysis(&session.prj);
+    one_step(&mut session, "set_report_block_pages", |s| follow_block(s, &analysis, 0, "Devices", true)).unwrap();
+    let rename = |session: &mut Session, from: &str, to: &str| {
+        session.edit(Origin::Editor, "rename", |prj| prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == from).for_each(|s| s.tag = to.into()));
+    };
+    // The rows change, not their number: a block that follows is up to date, also when it stops.
+    rename(&mut session, "-K1", "-K91");
+    assert!(!outdated(&mut session, &plugins)[0]);
+    let analysis = openecraft_analysis::checked_analysis(&session.prj);
+    one_step(&mut session, "set_report_block_pages", |s| follow_block(s, &analysis, 0, "Devices", false)).unwrap();
+    assert!(!outdated(&mut session, &plugins)[0]);
+    rename(&mut session, "-K91", "-K92");
+    assert!(outdated(&mut session, &plugins)[0]);
+}
