@@ -1348,6 +1348,7 @@ Main contacts 4-pole	Pääkoskettimet 4-napaiset
 Main distribution board	Pääkeskus
 Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
+Main functions	Päätoiminnot
 Main supply	Pääsyöttö
 Main supply and metering	Pääsyöttö ja mittaus
 Main supply and meters	Pääsyöttö ja mittarit
@@ -3580,6 +3581,7 @@ yellow	keltainen
 {}: linked to several fluid devices ({})	{}: linkitetty useisiin fluidilaitteisiin ({})
 {}: load {} A above the usable {} A	{}: kuorma {} A yli käytettävissä olevan {} A
 {}: load {} A above the usable {} A of the power supply	{}: kuorma {} A yli virtalähteen käytettävissä olevan {} A
+{}: main function not placed	{}: päätoimintoa ei ole sijoitettu
 {}: main function placed {} times	{}: päätoiminto sijoitettu {} kertaa
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: sulkemiskyky {} kA on pienempi kuin sysäysoikosulkuvirta {} kA
 {}: member of several device groups ({})	{}: useiden laiteryhmien jäsen ({})

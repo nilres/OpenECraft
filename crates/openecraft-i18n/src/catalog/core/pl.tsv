@@ -1138,6 +1138,7 @@ Main contacts 4-pole	Styki główne 4-biegunowe
 Main distribution board	Rozdzielnica główna
 Main function	Funkcja główna
 Main function with contact image	Funkcja główna z obrazem styków
+Main functions	Funkcje główne
 Main switch	Wyłącznik główny
 Main switch 1-pole	Wyłącznik główny 1-biegunowy
 Main switch 2-pole	Wyłącznik główny 2-biegunowy
@@ -2918,6 +2919,7 @@ yellow	żółty
 {}: linked to several fluid devices ({})	{}: powiązane z kilkoma urządzeniami płynowymi ({})
 {}: load {} A above the usable {} A	{}: obciążenie {} A powyżej dostępnych {} A
 {}: load {} A above the usable {} A of the power supply	{}: obciążenie {} A powyżej dostępnych {} A zasilacza
+{}: main function not placed	{}: funkcja główna nie jest umieszczona
 {}: main function placed {} times	{}: funkcja główna umieszczona {} razy
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: zdolność załączania {} kA poniżej prądu udarowego zwarciowego {} kA
 {}: member of several device groups ({})	{}: członek kilku grup urządzeń ({})

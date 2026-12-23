@@ -1066,6 +1066,7 @@ Main contacts 4-pole	主触点 4 极
 Main distribution board	总配电箱
 Main function	主功能
 Main function with contact image	带触点映像的主功能
+Main functions	主功能
 Main switch	主开关
 Main switch 1-pole	主开关，1 极
 Main switch 2-pole	主开关，2 极
@@ -2767,6 +2768,7 @@ yellow	黄色
 {}: linked to several fluid devices ({})	{}：关联到多个流体设备（{}）
 {}: load {} A above the usable {} A	{}：负载 {} A 超过可用的 {} A
 {}: load {} A above the usable {} A of the power supply	{}：负载 {} A 超过电源装置可用的 {} A
+{}: main function not placed	{}：主功能未放置
 {}: main function placed {} times	{}：主功能放置了 {} 次
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}：接通能力 {} kA 低于峰值短路电流 {} kA
 {}: member of several device groups ({})	{}：属于多个设备组（{}）

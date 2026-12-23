@@ -1128,6 +1128,7 @@ Main contacts 4-pole	Hoofdcontacten 4-polig
 Main distribution board	Hoofdverdeelinrichting
 Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
+Main functions	Hoofdfuncties
 Main switch	Hoofdschakelaar
 Main switch 1-pole	Hoofdschakelaar 1-polig
 Main switch 2-pole	Hoofdschakelaar 2-polig
@@ -2895,6 +2896,7 @@ yellow	geel
 {}: linked to several fluid devices ({})	{}: gekoppeld aan meerdere vloeistoftechnische apparaten ({})
 {}: load {} A above the usable {} A	{}: belasting {} A boven de bruikbare {} A
 {}: load {} A above the usable {} A of the power supply	{}: belasting {} A boven de bruikbare {} A van de voeding
+{}: main function not placed	{}: hoofdfunctie niet geplaatst
 {}: main function placed {} times	{}: hoofdfunctie {} keer geplaatst
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inschakelvermogen {} kA onder de piekkortsluitstroom {} kA
 {}: member of several device groups ({})	{}: lid van meerdere apparaatgroepen ({})

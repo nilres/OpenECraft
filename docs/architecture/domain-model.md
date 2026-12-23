@@ -94,7 +94,7 @@ Until functions have connection points of their own, `replace_symbol` compares t
 
 - *Rejected:* at most one placement per (function, type) unless the type is `repeatable`.
 - *Rejected:* a placement's container kind equals the type's `surface`.
-- *Checked:* every device has exactly one main function and it has a placement of a type with `main_allowed` ([E-04-036](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/04-devices.md)).
+- *Checked:* every device has exactly one main function and it has a placement of a type with `main_allowed` ([E-04-036](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/04-devices.md)). The check `main_functions` lists a device whose main function is placed nowhere, `devices` one with contacts alone or with several main functions on schematic pages.
 - *Checked:* a function with no placement and no template slot (an orphan).
 
 ## Connection points

@@ -1083,6 +1083,7 @@ Main contacts 4-pole	主接点 4 極
 Main distribution board	主分電盤
 Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
+Main functions	主機能
 Main switch	主開閉器
 Main switch 1-pole	主開閉器 1 極
 Main switch 2-pole	主開閉器 2 極
@@ -2796,6 +2797,7 @@ yellow	黄
 {}: linked to several fluid devices ({})	{}: 複数の流体デバイスにリンクされています ({})
 {}: load {} A above the usable {} A	{}: 負荷 {} A が使用可能な {} A を超えています
 {}: load {} A above the usable {} A of the power supply	{}: 負荷 {} A が電源装置の使用可能な {} A を超えています
+{}: main function not placed	{}: 主機能が配置されていません
 {}: main function placed {} times	{}: 主機能が {} 回配置されています
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 投入容量 {} kA が短絡ピーク電流 {} kA を下回っています
 {}: member of several device groups ({})	{}: 複数のデバイスグループのメンバーです ({})

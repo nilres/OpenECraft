@@ -1069,6 +1069,7 @@ Main contacts 4-pole	주접점 4극
 Main distribution board	주 분전반
 Main function	주 기능
 Main function with contact image	접점 이미지가 있는 주 기능
+Main functions	주 기능
 Main switch	주 스위치
 Main switch 1-pole	주 스위치 1극
 Main switch 2-pole	주 스위치 2극
@@ -2777,6 +2778,7 @@ yellow	노랑
 {}: linked to several fluid devices ({})	{}: 여러 유체 장치에 연결됨({})
 {}: load {} A above the usable {} A	{0}: 부하 {1} A가 사용 가능한 {2} A를 초과함
 {}: load {} A above the usable {} A of the power supply	{0}: 부하 {1} A가 전원 공급 장치의 사용 가능한 {2} A를 초과함
+{}: main function not placed	{}: 주 기능이 배치되지 않음
 {}: main function placed {} times	{}: 주 기능이 {}번 배치됨
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 투입 용량 {} kA가 최대 단락 전류 {} kA보다 낮습니다
 {}: member of several device groups ({})	{}: 여러 장치 그룹의 구성원({})
