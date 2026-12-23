@@ -2,7 +2,7 @@
 //! (ours also from the folder), the analysis lists what both sides touched, and each finding gets a text and the
 //! name of its object. Nothing is written.
 
-use super::{commit_of, files_at, half_merged, in_work_tree, merge_base, merging, project_paths, reads_content};
+use super::{commit_of, files_at, half_merged, in_work_tree, merge_bases, merging, project_paths, reads_content};
 use crate::session::{same_file, Session};
 use crate::tools::files::{names, OnDisk};
 use crate::tools::{optional, Args, Kind, Tool};
@@ -10,9 +10,9 @@ use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::merge_check::{self, Clash};
 use openecraft_core::storage::merge::analysis::{analyse, Finding, Kind as Found};
 use openecraft_core::storage::merge::{merge_files, Change, Side};
-use openecraft_core::storage::{parse_id_key, Files};
+use openecraft_core::storage::{file_check, parse_id_key, Files};
 use openecraft_core::store::journal_history::{self, Segment};
-use openecraft_core::store::layout;
+use openecraft_core::store::{fold, layout, split_stopped_save};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -50,17 +50,22 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
         if s.unsaved() && s.path.as_deref().is_some_and(|open| same_file(open, &on.opener)) {
             return Err(tr("Save the open project first").into());
         }
+        // Some files are of the state before that save, some of the one after it.
+        if split_stopped_save(&on.opener).is_some() || fsys::Native.exists(&dir.join(fold::JOURNAL)) {
+            return Err(tr("A save of the project was stopped, so the folder holds parts of two states: open the project once, which finishes the save, or name the revision of our side with ours").into());
+        }
         // The files of the folder would hold what the merge already brought in.
         if merging(dir)? || half_merged(dir)? {
             return Err(tr("A merge, rebase, cherry-pick or revert is under way, so the folder holds parts of both sides: finish or abort it first, or name the revision of our side with ours").into());
         }
     }
     let head = ours_at.as_deref().unwrap_or("HEAD");
-    let base_at = merge_base(dir, head, &theirs_at)?.ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
+    let bases = merge_bases(dir, head, &theirs_at)?;
+    let base_at = bases.first().ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
     let missing = || tr_fmt!("{} is missing at this revision", entry);
     let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR]);
     // A project both sides added since: everything in it is new.
-    let mut base = at(&base_at)?.unwrap_or_default();
+    let mut base = at(base_at)?.unwrap_or_default();
     let mut theirs = at(&theirs_at)?.ok_or_else(missing)?;
     let mut ours = match &ours_at {
         Some(rev) => at(rev)?.ok_or_else(missing)?,
@@ -70,18 +75,20 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let marks = [merge_check::automatic_tags(&before, &take_history(&mut ours)?), merge_check::automatic_tags(&before, &take_history(&mut theirs)?)];
 
     let found = analyse(&base, &ours, &theirs);
+    let refused: Vec<&str> = found.iter().filter(|f| matches!(f.kind, Found::Change(Change::Refused(_)))).map(|f| f.file.as_str()).collect();
     // A side in a newer format or with a broken file is not read as a project: what it has gets no names then.
-    let refused = found.iter().any(|f| matches!(f.kind, Found::Change(Change::Refused(_))));
-    let read = |side: &Files| match layout::read_files(&entry, side) {
-        Ok(prj) => Ok(Some(prj)),
-        Err(_) if refused => Ok(None),
-        Err(e) => Err(e),
-    };
-    let projects = [read(&ours)?, read(&theirs)?];
+    let mut unread = Vec::new();
+    let mut read = |side: Side, files: &Files| layout::read_files(&entry, files).map_err(|e| unread.extend(unreadable(side, files, &entry, &e, &refused))).ok();
+    let projects = [read(Side::Ours, &ours), read(Side::Theirs, &theirs)];
     let maps = projects.each_ref().map(|prj| prj.as_ref().map(names).unwrap_or_default());
     let mut findings: Vec<Value> = found.iter().map(|f| finding(f, &maps, |tag| marks.each_ref().map(|side| side.contains(tag)))).collect();
+    findings.extend(unread);
+    if bases.len() > 1 {
+        let text = tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), base_at);
+        findings.push(json!({ "kind": "merge_bases", "bases": bases, "conflict": false, "text": text }));
+    }
     let mut compared = false;
-    if let ([Some(ours_project), Some(theirs_project)], false) = (&projects, refused) {
+    if let ([Some(ours_project), Some(theirs_project)], true) = (&projects, refused.is_empty()) {
         if let Ok(merged) = layout::read_files(&entry, &merge_files(&base, &ours, &theirs).0) {
             compared = true;
             findings.extend(merge_check::wires(&merged, ours_project, theirs_project).iter().map(|c| number("wire_number", &c.clash, Some(c.automatic), &maps)));
@@ -90,6 +97,24 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let conflicts = findings.iter().filter(|f| f["conflict"] == json!(true)).count();
     Ok(json!({ "base": base_at, "ours": ours_at, "theirs": theirs_at, "conflicts": conflicts, "numbers_compared": compared, "findings": findings }))
+}
+
+/// The findings for the side `side` that cannot be read as a project (`error`): each file of it that does not parse, but
+/// not those the analysis `refused`; the manifest or index `entry` when nothing else names the cause. The merge driver
+/// does not see a file only one side changed, so they are no conflicts.
+fn unreadable(side: Side, files: &Files, entry: &str, error: &str, refused: &[&str]) -> Vec<Value> {
+    let mut broken: Vec<(String, String)> = file_check::check(files, || None).into_iter().filter(|f| f.problem == file_check::Problem::Parse).map(|f| (f.file, f.message)).collect();
+    if broken.is_empty() && refused.is_empty() {
+        broken.push((entry.to_string(), error.to_string()));
+    }
+    let finding = |(file, message): (String, String)| {
+        let (name, text) = match side {
+            Side::Ours => ("ours", tr_fmt!("{} cannot be read on our side, so no numbers are compared: {}", file, message)),
+            Side::Theirs => ("theirs", tr_fmt!("{} cannot be read on the other side, so no numbers are compared: {}", file, message)),
+        };
+        json!({ "kind": "refused", "file": file, "place": "/", "side": name, "conflict": false, "text": text })
+    };
+    broken.into_iter().filter(|(file, _)| !refused.contains(&file.as_str())).map(finding).collect()
 }
 
 /// The files of the project of the manifest or index `entry` in the folder `dir`, those [`files_at`] gives of a

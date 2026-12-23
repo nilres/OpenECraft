@@ -441,7 +441,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Merge-Treiber nicht sieht. Jeder Fund hat seine Datei, seine Stelle, den Namen des Objekts und einen Text; `conflict`
   sagt, dass der Merge-Treiber dort scheitert. Ein Kennzeichen gilt als automatisch vergeben, wenn der Verlauf des
   Projektordners (`history/`) es seit der Merge-Basis so angibt, sonst als eingegeben. Der Befehl liest nur: Der Ordner,
-  der Index von git und die Zweige bleiben, wie sie sind. Während im Ordner ein Merge im Gange ist, braucht er `--ours`.
+  der Index von git und die Zweige bleiben, wie sie sind. Während im Ordner ein Merge im Gange ist
+  oder nach einem abgebrochenen Speichern des Projekts braucht er `--ours`. Eine Datei, die auf einer Seite nicht gelesen
+  werden kann, steht als `refused` in der Liste, und dann werden keine Nummern verglichen (`numbers_compared`).
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

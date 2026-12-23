@@ -27,16 +27,18 @@ reported and not changed, and the check before the merge lists every conflict th
   lines of `history/`, not a value in the project files. The counters in the index do not tell it: a typed value below
   a counter looks the same. The analysis of the files therefore reports a clash of tags without that split, and the
   command adds it. A mark counts for the last holder of the tag: a tag that came to an object without one (typed, by an
-  undo, by the rename of a level) is typed. `place_symbol` and `place_part` marked a given tag when it was the
-  next free one; they no longer do.
+  undo, by the rename of a level) is typed. The commands and the editor marked a given tag when it was the next free
+  one; `ops::new_symbol` no longer does with `PlaceCtx::tag_given`.
 - **Wire numbers carry their own mark.** A definition point says whether its number was set by hand, so wire numbers
   need no history. Page numbers have no mark at all yet; the command gives none for them.
 - **A number is a clash when each side has it on an object of its own.** Wire numbers are compared per connection of
   the merged project, page numbers with the structure of the page. A number that both sides have on one object was on
   several objects before the merge, or is no clash; wire numbers that the settings share on purpose (by potential, or
-  by a format without a counter) are none either.
+  by a format without a counter) are none either. A number typed by hand is shared only when the format gives the
+  same one.
 - **The command never opens the project through the store**, because an open can finish a stopped save or replay the
-  journal. It reads the files and git's objects only, and refuses the folder as our side while a merge is under way.
+  journal. It reads the files and git's objects only, and refuses the folder as our side while a merge is under way or
+  when a save was stopped.
 
 ## Steps
 
@@ -67,8 +69,11 @@ belongs to [3.29](../phase-3-project-file.md#3-29).
 
 ## Known limits
 
+- After merges in both directions two branches have several merge bases. git merges with a base made of all of them, the
+  command compares with one and says so (a finding `merge_bases`), so the merge can then differ from the list.
 - Wire numbers of connections planned and not drawn yet are not compared. No numbers are compared when a side is
-  in a newer format or has a file that cannot be read (`numbers_compared` is false then).
+  in a newer format or has a file that cannot be read (`numbers_compared` is false then; the file is
+  listed as `refused` with its side).
 - Documents, models and the snapshots of revisions are not compared: git merges them without the driver.
 - Page numbers have no mark of an automatic value, which PR 3 needs to give them again.
 - An object is compared within one file: a symbol that one side moved and whose property values the other side changed

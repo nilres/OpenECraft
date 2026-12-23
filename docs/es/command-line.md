@@ -433,7 +433,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Cada resultado tiene su archivo, su lugar, el nombre del objeto y un texto; `conflict` dice que el controlador de
   fusión falla ahí. Una designación cuenta como dada automáticamente cuando el historial de la carpeta de proyecto
   (`history/`) lo dice desde la base de fusión, si no como escrita. El comando solo lee: la carpeta, el índice de git y
-  las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, necesita `--ours`.
+  las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, o tras un guardado interrumpido del
+  proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
+  comparan números (`numbers_compared`).
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

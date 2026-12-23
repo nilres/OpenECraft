@@ -194,14 +194,107 @@ fn a_clean_merge_has_no_finding_and_the_check_changes_nothing() {
 }
 
 #[test]
+fn a_file_broken_on_one_side_is_named_and_the_other_findings_stay() {
+    let Some(repo) = Repo::new("merge-check-broken") else { return };
+    repo.branch("a", 1, |s| place(s, 1, 300.0, None));
+    let mut page = 0;
+    repo.branch("b", 2, |s| {
+        place(s, 1, 340.0, None);
+        page = s.project().unwrap().pages[0].id;
+    });
+    let pages = repo.dir.join("P").join("pages");
+    let file = std::fs::read_dir(&pages).unwrap().flatten().map(|e| e.path()).find(|p| {
+        let content: Value = serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap();
+        content["id"] == json!(page) || p.file_stem().and_then(|s| parse_id_key(s.to_str()?)) == Some(page)
+    });
+    let file = file.unwrap();
+    std::fs::write(&file, "<<<<<<< a\n{}\n=======\n{ }\n>>>>>>> b\n").unwrap();
+    repo.commit("broken");
+    let name = format!("pages/{}", file.file_name().unwrap().to_string_lossy());
+    for (ours, theirs, side) in [("a", "b", "theirs"), ("b", "a", "ours")] {
+        let out = repo.check(json!({ "ours": ours, "theirs": theirs })).unwrap();
+        let refused = of_kind(&out, "refused");
+        assert_eq!((refused.len(), &refused[0]["file"], &refused[0]["side"], &refused[0]["conflict"]), (1, &json!(name), &json!(side), &json!(false)), "{out}");
+        assert_eq!((of_kind(&out, "tag").len(), &out["numbers_compared"]), (1, &json!(false)), "{out}");
+    }
+}
+
+#[test]
+fn a_folder_with_a_stopped_save_is_no_side() {
+    let Some(repo) = Repo::new("merge-check-stopped") else { return };
+    let split = repo.dir.join("S").join("S.oecp");
+    std::fs::create_dir_all(split.parent().unwrap()).unwrap();
+    repo.work(|s| {
+        run(s, "save_project", json!({ "path": split.display().to_string() })).unwrap();
+    });
+    repo.commit("split");
+    for (journal, project) in [("P/.save/fold.json", "P"), ("S/.oecp-save", "S")] {
+        let check = |args: Value| {
+            let mut args = args;
+            args["path"] = repo.dir.join(project).display().to_string().into();
+            run(&mut session(), "merge_check", args)
+        };
+        assert_eq!(check(json!({ "theirs": "start" })).unwrap()["findings"], json!([]), "{project}");
+        let journal = repo.dir.join(journal);
+        std::fs::create_dir_all(journal.parent().unwrap()).unwrap();
+        std::fs::write(&journal, "{}").unwrap();
+        assert!(check(json!({ "theirs": "start" })).unwrap_err().contains("stopped"), "{project}");
+        assert_eq!(check(json!({ "theirs": "start", "ours": "HEAD" })).unwrap()["findings"], json!([]), "{project}");
+        assert!(journal.exists(), "only read");
+    }
+}
+
+#[test]
+fn several_merge_bases_are_said() {
+    let Some(repo) = Repo::new("merge-check-bases") else { return };
+    repo.branch("a", 1, |s| place(s, 0, 300.0, Some("-K77")));
+    repo.branch("b", 2, |s| place(s, 1, 300.0, Some("-K78")));
+    let first = ["a", "b"].map(|name| repo.git(&["rev-parse", name]));
+    assert!(of_kind(&repo.check(json!({ "theirs": "a" })).unwrap(), "merge_bases").is_empty());
+    for (branch, other) in [("a", &first[1]), ("b", &first[0])] {
+        repo.git(&["checkout", "-q", branch]);
+        repo.git(&["merge", "-q", "--no-ff", "-s", "ours", "-m", "both ways", other]);
+    }
+    let out = repo.check(json!({ "theirs": "a" })).unwrap();
+    let found = of_kind(&out, "merge_bases");
+    assert_eq!(found.len(), 1, "{out}");
+    let bases: Vec<&str> = found[0]["bases"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+    assert!(bases.len() == 2 && first.iter().all(|commit| bases.contains(&commit.as_str())) && out["base"] == bases[0], "{out}");
+}
+
+#[test]
+fn a_typed_tag_that_is_the_next_free_one_has_no_mark_whatever_places_it() {
+    let dir = temp_dir("merge-check-marks").join("P");
+    let manifest = dir.join("P.oecproj");
+    ProjectFolderStore::create(&manifest, &Project::new_default()).unwrap();
+    let mut s = session();
+    s.open_as(&manifest.display().to_string(), crate::session::Upgrade::Agreed).unwrap();
+    let page = s.project().unwrap().pages[0].name.clone();
+    place(&mut s, 0, 40.0, None);
+    place(&mut s, 0, 100.0, Some("-K2"));
+    let part = |x: f32| json!({ "page": page, "part": "GEN.LMP-GN-24", "x": x, "y": 160 });
+    let automatic = run(&mut s, "place_part", part(40.0)).unwrap()["tag"].as_str().unwrap().to_string();
+    let typed = automatic.replace('1', "2");
+    assert_ne!(typed, automatic);
+    let mut args = part(100.0);
+    args["tag"] = typed.into();
+    run(&mut s, "place_part", args).unwrap();
+    run(&mut s, "add_device_box", json!({ "page": page, "x": 200, "y": 100, "width": 48, "height": 24, "tag": "-A1" })).unwrap();
+    run(&mut s, "add_device_connections", json!({ "page": page, "x": 320, "y": 100, "designations": "1", "tag": "-A2" })).unwrap();
+    s.write_back().unwrap();
+    let marks = merge_check::automatic_tags(&[], &journal_history::read(&fsys::Native, &dir));
+    assert!(marks.len() == 2 && marks.contains(&automatic) && marks.iter().any(|tag| tag.ends_with("-K1")), "{marks:?}");
+}
+
+#[test]
 fn a_folder_outside_git_and_a_folder_without_project_are_refused() {
-    let dir = temp_dir("merge-check-no-git");
+    let dir = temp_dir("merge-check-alone");
     let e = run(&mut session(), "merge_check", json!({ "path": dir.display().to_string(), "theirs": "main" })).unwrap_err();
     assert!(e.contains("project folder"), "{e}");
     ProjectFolder::create(&dir.join("P"), &Project::new_default()).unwrap();
     let e = run(&mut session(), "merge_check", json!({ "path": dir.join("P").display().to_string(), "theirs": "main" })).unwrap_err();
-    // What it says where git is missing names git as well.
-    assert!(e.contains("git"), "{e}");
+    // The second: a computer without git.
+    assert!(e.contains("git init") || e.contains("Cannot run git"), "{e}");
     let mut agent = session();
     agent.origin = openecraft_core::engine::Origin::Mcp;
     assert!(run(&mut agent, "merge_check", json!({ "theirs": "main" })).is_err(), "an agent has no current folder");

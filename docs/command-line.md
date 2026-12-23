@@ -397,7 +397,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   brings onto different objects, which the merge driver does not see. Each finding has its file, its place, the name of the object and
   a text; `conflict` says that the merge driver fails there. A tag counts as given automatically when the history of the
   project folder (`history/`) says so since the merge base, otherwise as typed. The command only reads: the folder, the
-  index of git and the branches stay as they are. While a merge is under way in the folder it needs `--ours`.
+  index of git and the branches stay as they are. While a merge is under way in the folder, or after a save of the
+  project that was stopped, it needs `--ours`. A file that cannot be read on one side is listed as `refused`, and no
+  numbers are compared then (`numbers_compared`).
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

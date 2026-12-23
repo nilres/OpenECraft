@@ -440,7 +440,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Chaque résultat a son fichier, son emplacement, le nom de l'objet et un texte ; `conflict` dit que le pilote de fusion
   y échoue. Un repère compte comme donné automatiquement quand l'historique du dossier de projet (`history/`) le dit
   depuis la base de fusion, sinon comme saisi. La commande ne fait que lire : le dossier, l'index de git et les branches
-  restent tels quels. Pendant une fusion en cours dans le dossier, elle a besoin de `--ours`.
+  restent tels quels. Pendant une fusion en cours dans le dossier, ou après un enregistrement interrompu du projet, elle a
+  besoin de `--ours`. Un fichier illisible d'un côté est listé comme `refused`, et aucun numéro n'est alors comparé
+  (`numbers_compared`).
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

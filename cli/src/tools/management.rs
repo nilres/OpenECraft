@@ -691,16 +691,21 @@ fn git_settings(program: &str, word: &str) -> [(&'static str, String); 3] {
     ]
 }
 
-/// Runs git for the repository `dir` lies in, also when the environment names another one (a call from a git hook):
-/// whether it succeeded, and its output.
-fn repository_git(dir: &Path, args: &[&str]) -> Result<(bool, String), String> {
+/// git for the repository `dir` lies in, also when the environment names another one or its index (a call from a git
+/// hook).
+fn git_command(dir: &Path, args: &[&str]) -> std::process::Command {
     let mut git = std::process::Command::new("git");
-    for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG"] {
+    for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_CONFIG"] {
         git.env_remove(name);
     }
-    let out = git.arg("-C").arg(dir).args(args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
-    let text = if out.status.success() { out.stdout } else { out.stderr };
-    Ok((out.status.success(), String::from_utf8_lossy(&text).trim().to_string()))
+    git.arg("-C").arg(dir).args(args);
+    git
+}
+
+/// Runs git in `dir`: whether it succeeded, and its output or what it said.
+fn repository_git(dir: &Path, args: &[&str]) -> Result<(bool, String), String> {
+    let (code, out, err) = git_status(dir, args)?;
+    Ok((code == 0, String::from_utf8_lossy(if code == 0 { &out } else { &err }).trim().to_string()))
 }
 
 /// An error when `dir` is in no git work tree.
@@ -798,7 +803,7 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
     let project_at = |rev: &str| files_at(dir, rev, &name, &[])?.map(|files| layout::read_files(&name, &files)).transpose();
     let theirs = project_at(&rev)?.ok_or_else(|| tr_fmt!("{} is missing at this revision", name))?;
     // No common ancestor: nothing was shared.
-    let base = merge_base(dir, "HEAD", &rev)?.map(|base| project_at(&base)).transpose()?.flatten();
+    let base = merge_bases(dir, "HEAD", &rev)?.first().map(|base| project_at(base)).transpose()?.flatten();
     let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.checked_json()?).map_err(|e| e.to_string());
     let args = json!({
         "theirs": json(&theirs)?,
@@ -843,11 +848,11 @@ fn commit_of(dir: &Path, rev: &str) -> Result<String, String> {
     Err(tr_fmt!("Not a git revision: {}", rev))
 }
 
-/// The merge base of two commits; none when they share no ancestor.
-fn merge_base(dir: &Path, ours: &str, theirs: &str) -> Result<Option<String>, String> {
-    match git_status(dir, &["merge-base", ours, theirs])? {
-        (0, out, _) => Ok(Some(String::from_utf8_lossy(&out).trim().to_string())),
-        (1, out, err) if out.is_empty() && err.is_empty() => Ok(None),
+/// The merge bases of two commits, several after merges in both directions; none when they share no ancestor.
+fn merge_bases(dir: &Path, ours: &str, theirs: &str) -> Result<Vec<String>, String> {
+    match git_status(dir, &["merge-base", "--all", ours, theirs])? {
+        (0, out, _) => Ok(String::from_utf8_lossy(&out).lines().map(str::to_string).collect()),
+        (1, out, err) if out.is_empty() && err.is_empty() => Ok(Vec::new()),
         (_, _, err) => Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
     }
 }
@@ -879,15 +884,15 @@ fn entry_in(names: &[String], name: &str) -> String {
 
 /// Runs git in `dir`: its exit code, output and error output.
 fn git_status(dir: &Path, args: &[&str]) -> Result<(i32, Vec<u8>, Vec<u8>), String> {
-    let out = std::process::Command::new("git").arg("-C").arg(dir).args(args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    let out = git_command(dir, args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
     Ok((out.status.code().unwrap_or(-1), out.stdout, out.stderr))
 }
 
 /// Runs git in `dir` with `input` on its standard input; its output, or what it said.
 pub(crate) fn git(dir: &Path, args: &[&str], input: Option<Vec<u8>>) -> Result<Vec<u8>, String> {
     use std::io::Write;
-    use std::process::{Command, Stdio};
-    let mut child = Command::new("git").arg("-C").arg(dir).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
+    use std::process::Stdio;
+    let mut child = git_command(dir, args).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
     let stdin = child.stdin.take();
     let feeder = std::thread::spawn(move || {
         if let (Some(mut stdin), Some(input)) = (stdin, input) {
