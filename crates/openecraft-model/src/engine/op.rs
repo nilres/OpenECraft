@@ -158,6 +158,14 @@ macro_rules! project_fields {
             })*
             out
         }
+
+        /// The field `name` of both, also when it did not change.
+        fn field_of(name: &str, a: &Project, b: &Project) -> Option<Change> {
+            match name {
+                $(stringify!($f) => Some(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) }),)*
+                _ => None,
+            }
+        }
     };
 }
 
@@ -264,6 +272,23 @@ pub(super) fn beside_ops(changes: Vec<Change>) -> impl Iterator<Item = TypedOp> 
         (FieldValue::numbering(a), FieldValue::numbering(b)) => super::tables::numbering_ops(a, b),
         _ => vec![TypedOp::SetField { before: c.before, after: c.after }],
     })
+}
+
+/// The ops beside `ops` that turn `before` into `after` where one device was made two: a tag has another id while the
+/// id it had is at another tag. What goes on showing the tag has no changed text, so it would keep the old id and
+/// follow that to the other tag ([`renamed`]): these ops set its text once more, which binds it to the new id.
+pub(super) fn rebinds(before: &Project, after: &Project, ops: &[TypedOp]) -> Vec<TypedOp> {
+    let split: HashSet<&str> = before.names.iter().filter(|(tag, id)| after.names.get(tag.as_str()).is_some_and(|now| now != *id) && after.names.tag_of(**id).is_some()).map(|(tag, _)| tag.as_str()).collect();
+    if split.is_empty() {
+        return Vec::new();
+    }
+    let was: std::collections::HashMap<u64, &SymbolInst> = before.pages.iter().flat_map(|pg| &pg.symbols).map(|s| (s.id, s)).collect();
+    let stays = |s: &SymbolInst| split.contains(s.tag.as_str()) && was.get(&s.id).is_some_and(|w| w.tag == s.tag && w.device.id() != s.device.id());
+    let tag = |s: &SymbolInst| super::object::Value::Text(s.tag.clone());
+    let symbols = after.pages.iter().flat_map(|pg| pg.symbols.iter().filter(|s| stays(s)).map(|s| TypedOp::SetProp { object: s.id, page: pg.id, prop: PropRef::SymbolTag, before: tag(s), after: tag(s) }));
+    let set: HashSet<&str> = ops.iter().filter_map(|op| if let TypedOp::SetField { after, .. } = op { Some(after.name()) } else { None }).collect();
+    let fields = before.rebound_fields(after).into_iter().filter(|name| !set.contains(name)).filter_map(|name| field_of(name, before, after));
+    symbols.chain(fields.map(|c| TypedOp::SetField { before: c.before, after: c.after })).collect()
 }
 
 impl Patch {

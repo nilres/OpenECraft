@@ -582,6 +582,17 @@ impl Project {
         );
     }
 
+    /// The fields beside the pages whose references hold other ids in `after`.
+    pub(crate) fn rebound_fields(&self, after: &Project) -> Vec<&'static str> {
+        let ids = |prj: &Project, field: &str| {
+            let ids = std::cell::RefCell::new(Vec::new());
+            let mut prj = Project { pages: Vec::new(), ..prj.clone() };
+            prj.each_ref_mut(Some(field), |_, _, s| ids.borrow_mut().extend([s.device.0, s.cable_ref.0]), |_, _, r| ids.borrow_mut().push(r.0), |_, _, r| ids.borrow_mut().push(r.0));
+            ids.into_inner()
+        };
+        REF_FIELDS.into_iter().filter(|field| *field != "pages" && ids(self, field) != ids(after, field)).collect()
+    }
+
     /// After a set of ops, patches or fields came back (undo, redo, a change set): the row of a
     /// device or cable decides the text of the holders bound to it, then every holder is bound by
     /// its text.

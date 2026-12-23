@@ -223,3 +223,29 @@ fn a_route_network_with_a_measure_that_is_not_a_number_is_no_change() {
     assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["field"]);
     assert!(!FieldValue::field(c.field.clone()).is_in(&a));
 }
+
+#[test]
+fn a_device_made_two_leaves_what_keeps_the_tag_with_the_new_id() {
+    let mut before = Project::new_default();
+    for id in [1, 2] {
+        before.pages[0].symbols.push(SymbolInst { id, tag: "-K5".into(), ..Default::default() });
+    }
+    before.layout.enclosures.push(panel::Enclosure { items: vec![panel::PanelItem { id: 3, tag: "-K5".into(), ..Default::default() }], ..Default::default() });
+    before.names.insert("-K5".into(), 10);
+    before.bind_devices();
+    // The device 10 is -K6 now, and -K5 the device 11.
+    let mut after = before.clone();
+    after.names.remove("-K5");
+    after.names.insert("-K6".into(), 10);
+    after.names.insert("-K5".into(), 11);
+    after.pages[0].symbols[1].tag = "-K6".into();
+    after.bind_devices();
+    let ops: Vec<Op> = crate::engine::diff(&before, &after).into_iter().map(Op::Typed).collect();
+    let mut made = before.clone();
+    made.apply_step(&ops).unwrap();
+    assert_eq!((&made.names, &made.pages, &made.layout), (&after.names, &after.pages, &after.layout));
+    assert_eq!(made.bound_ids(), after.bound_ids());
+    made.apply_step(&ops.iter().rev().map(Op::inverse).collect::<Vec<_>>()).unwrap();
+    assert_eq!((&made.names, &made.pages, &made.layout), (&before.names, &before.pages, &before.layout));
+    assert_eq!(made.bound_ids(), before.bound_ids());
+}
