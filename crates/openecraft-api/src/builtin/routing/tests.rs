@@ -815,7 +815,7 @@ fn a_general_rule_leads_the_wires_it_names() {
     let mut prj = demo().project().unwrap().clone();
     prj.layout.duct_fill_limit = 1000.0;
     let start = Analysis::build(&prj);
-    let through = |an: &Analysis, duct: u64| an.wiring.iter().filter(|w| w.cable.is_empty() && w.stretches().iter().any(|(_, r)| r.runs.iter().any(|x| x.duct == duct))).map(|w| (routing3d::wire_key(w), w.potential.clone())).collect::<Vec<_>>();
+    let through = |an: &Analysis, duct: u64| an.wiring.iter().filter(|w| w.cable.is_empty() && w.stretches().any(|(_, r)| r.runs.iter().any(|x| x.duct == duct))).map(|w| (routing3d::wire_key(w), w.potential.clone())).collect::<Vec<_>>();
     // A duct the wires of a potential can keep out of, while others run in it.
     let ducts: Vec<u64> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.face == openecraft_core::panel::Face::Plate).map(|i| i.id).collect();
     let ruled = |applies_to: RuleTarget, take: Take, object: u64| {
