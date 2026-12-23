@@ -1,6 +1,7 @@
 use super::*;
 use crate::geom::p;
-use crate::model::{Cable, Project, SymbolInst};
+use crate::model::structure::Aspect;
+use crate::model::{Cable, CableDef, Project, SymbolInst};
 use crate::objectid::{self, Client};
 use crate::sample::demo_project;
 use crate::storage::merge::{merge_files, Side};
@@ -90,6 +91,72 @@ fn a_tag_given_by_a_rename_clashes_with_a_new_device() {
     }
     let findings = analyse(&files(&base), &files(&ours), &files(&theirs));
     assert_eq!(tag_findings(&findings), [("-K77", vec![ours.names["-K77"]], vec![id])], "{findings:?}");
+}
+
+#[test]
+fn a_tag_one_branch_deleted_and_used_again_clashes_with_a_new_contact_of_the_other() {
+    let (mut base, _, _) = branches();
+    let old = contactor(&mut base, 1, "-K77");
+    let line = |id: u64| CableDef { id, cable: "-W77".into(), ..Default::default() };
+    base.cables.push(Cable { id: 7700, tag: "-W77".into(), ..Default::default() });
+    base.pages[1].cable_defs.push(line(7701));
+    let (mut ours, theirs) = (base.clone(), base.clone());
+    let mut theirs = Project { client: 2, ..theirs };
+    ours.client = 1;
+    ours.pages[1].symbols.retain(|s| s.id != old);
+    ours.pages[1].cable_defs.retain(|c| c.id != 7701);
+    ours.cables.retain(|c| c.id != 7700);
+    ours.sync_device_ids();
+    contactor(&mut ours, 1, "-K77");
+    let cable = ours.new_id();
+    ours.cables.push(Cable { id: cable, tag: "-W77".into(), ..Default::default() });
+    let (was, new) = (base.names["-K77"], ours.names["-K77"]);
+    assert_ne!(was, new);
+    // Theirs only kept the device and the cable, or moved the contact: nothing of theirs joins the new ones.
+    assert!(tag_findings(&analyse(&files(&base), &files(&ours), &files(&theirs))).is_empty());
+    let mut moved = theirs.clone();
+    moved.pages[1].symbols.iter_mut().find(|s| s.id == old).unwrap().pos.x += 10.0;
+    assert!(tag_findings(&analyse(&files(&base), &files(&ours), &files(&moved))).is_empty());
+    // A further contact and a further line on another page.
+    contactor(&mut theirs, 2, "-K77");
+    let id = theirs.new_id();
+    theirs.pages[2].cable_defs.push(line(id));
+    let findings = analyse(&files(&base), &files(&ours), &files(&theirs));
+    assert!(conflicts(&findings).is_empty(), "{findings:?}");
+    assert_eq!(tag_findings(&findings), [("-K77", vec![new], vec![was]), ("-W77", vec![cable], vec![7700])]);
+    let findings = analyse(&files(&base), &files(&theirs), &files(&ours));
+    assert_eq!(tag_findings(&findings), [("-K77", vec![was], vec![new]), ("-W77", vec![7700], vec![cable])]);
+}
+
+#[test]
+fn a_tag_whose_name_row_loses_its_id_to_another_device_is_a_clash() {
+    // Two branches without working copies: the first new device of each has the same id.
+    let (base, _, _) = branches();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    contactor(&mut ours, 1, "-K90");
+    contactor(&mut ours, 1, "-K77");
+    contactor(&mut theirs, 2, "-K77");
+    let (mine, other) = (ours.names["-K77"], theirs.names["-K77"]);
+    assert_eq!(ours.names["-K90"], other);
+    assert_eq!(tag_findings(&analyse(&files(&base), &files(&ours), &files(&theirs))), [("-K77", vec![mine], vec![other])]);
+    assert_eq!(tag_findings(&analyse(&files(&base), &files(&theirs), &files(&ours))), [("-K77", vec![other], vec![mine])]);
+}
+
+#[test]
+fn a_tag_given_by_a_renamed_level_names_the_device_of_each_side() {
+    let (mut base, _, _) = branches();
+    // Holds the row of the level.
+    contactor(&mut base, 1, "+XA-K1");
+    let (mut renamed, mut added) = (base.clone(), base.clone());
+    (renamed.client, added.client) = (1, 2);
+    crate::ops::rename_level(&mut renamed, Aspect::Location, "XA", "XB").unwrap();
+    contactor(&mut renamed, 1, "+XB-K9");
+    contactor(&mut added, 2, "+XA-K9");
+    let (new, old) = (renamed.names["+XB-K9"], added.names["+XA-K9"]);
+    let findings = analyse(&files(&base), &files(&renamed), &files(&added));
+    assert_eq!(tag_findings(&findings), [("+XB-K9", vec![new], vec![old])], "{findings:?}");
+    let findings = analyse(&files(&base), &files(&added), &files(&renamed));
+    assert_eq!(tag_findings(&findings), [("+XB-K9", vec![old], vec![new])], "{findings:?}");
 }
 
 #[test]

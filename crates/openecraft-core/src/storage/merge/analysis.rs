@@ -32,8 +32,8 @@ pub struct Finding {
 pub enum Kind {
     /// Both sides edited one property or object, or one edited what the other deleted.
     Change(Change),
-    /// Only the merge gives different objects one tag: those of ours and those theirs brings. The
-    /// same id on both sides: two devices that both sides made with it.
+    /// The merge brings different objects of the two sides under one tag, also when it keeps only
+    /// one of their names. The same id on both sides: two devices that both sides made with it.
     Tag { kind: Named, tag: String, ours: Vec<u64>, theirs: Vec<u64> },
     /// Two working copies took one client number, by the ids of their computers ([`client_clash`]).
     Client { number: u16, ours: String, theirs: String },
@@ -102,48 +102,71 @@ fn tags_of(index: &str, files: &Files) -> Tags {
     names.into_iter().map(|name| ((name.kind, name.id), name.tag(&texts))).collect()
 }
 
-fn tags(index: &str, base: &Files, ours: &Files, theirs: &Files, merged: &Files, findings: &mut Vec<Finding>) {
-    let [base, o, t, merged] = [base, ours, theirs, merged].map(|side| tags_of(index, side));
-    let mut by_tag: BTreeMap<(Named, &str), Vec<u64>> = BTreeMap::new();
-    for ((kind, id), tag) in &merged {
-        by_tag.entry((*kind, tag)).or_default().push(*id);
+fn by_tag(tags: &Tags) -> BTreeMap<(Named, &str), Vec<u64>> {
+    let mut out: BTreeMap<(Named, &str), Vec<u64>> = BTreeMap::new();
+    for ((kind, id), tag) in tags {
+        out.entry((*kind, tag)).or_default().push(*id);
     }
-    let has = |side: &Tags, kind: Named, id: u64, tag: &str| side.get(&(kind, id)).is_some_and(|other| other == tag);
-    // Given on both sides under one id, or to several objects that no side alone has under it.
-    by_tag.retain(|(kind, tag), ids| match ids[..] {
-        [id] => !base.contains_key(&(*kind, id)) && has(&o, *kind, id, tag) && has(&t, *kind, id, tag),
-        _ => ![&o, &t].iter().any(|side| ids.iter().all(|id| has(side, *kind, *id, tag))),
-    });
-    if by_tag.is_empty() {
+    out
+}
+
+fn tags(index: &str, base: &Files, ours: &Files, theirs: &Files, merged: &Files, findings: &mut Vec<Finding>) {
+    let [b, o, t, m] = [base, ours, theirs, merged].map(|side| tags_of(index, side));
+    let [b_ids, o_ids, t_ids, m_ids] = [&b, &o, &t, &m].map(by_tag);
+    let ids_of = |key| [&b_ids, &o_ids, &t_ids, &m_ids].map(|side| side.get(&key).map(Vec::as_slice).unwrap_or_default());
+    // The tags that are not on the same objects everywhere.
+    let keys: BTreeSet<(Named, &str)> = o_ids.keys().chain(m_ids.keys()).copied().filter(|key| ids_of(*key).windows(2).any(|sides| sides[0] != sides[1])).collect();
+    if keys.is_empty() {
         return;
     }
-    let wanted: BTreeSet<&str> = by_tag.keys().map(|(_, tag)| *tag).collect();
-    let (on_ours, on_theirs) = (placed(ours, &wanted), placed(theirs, &wanted));
-    for ((kind, tag), ids) in by_tag {
-        let symbols = [&on_ours, &on_theirs].map(|side| side.get(tag).map(Vec::as_slice).unwrap_or_default());
+    let wanted: BTreeSet<&str> = keys.iter().map(|(_, tag)| *tag).collect();
+    let on = [base, ours, theirs].map(|side| placed(side, &wanted));
+    let has = |side: &Tags, kind: Named, id: u64, tag: &str| side.get(&(kind, id)).is_some_and(|other| other == tag);
+    for (kind, tag) in keys {
+        let [in_base, in_ours, in_theirs, ids] = ids_of((kind, tag));
+        let [on_base, on_ours, on_theirs] = on.each_ref().map(|side| side.get(tag).map(Vec::as_slice).unwrap_or_default());
         // A symbol that is the same on both sides: one device, taken over before or given an id by both.
-        if symbols[0].iter().any(|symbol| symbols[1].contains(symbol)) {
+        if on_ours.iter().any(|symbol| on_theirs.contains(symbol)) {
             continue;
         }
-        let (from_theirs, from_ours): (Vec<u64>, Vec<u64>) = match ids[..] {
-            // Not placed on both sides: nothing tells two devices from one.
-            [_] if symbols.iter().any(|side| side.is_empty()) => continue,
-            [id] => (vec![id], vec![id]),
-            _ => ids.into_iter().partition(|id| has(&t, kind, *id, tag) && !has(&o, kind, *id, tag)),
+        let (from_ours, from_theirs): (Vec<u64>, Vec<u64>) = match ids[..] {
+            // Several objects that no side alone has under the tag. A level that ours renamed gives
+            // it to an object that theirs added under the old one.
+            [_, _, ..] if ![&o, &t].iter().any(|side| ids.iter().all(|id| has(side, kind, *id, tag))) => {
+                ids.iter().partition(|id| has(&o, kind, **id, tag) || (!has(&t, kind, **id, tag) && o.contains_key(&(kind, **id))))
+            }
+            // Made by both under one id. Not placed on both sides, nothing tells two devices from one.
+            [id] if in_ours == [id] && in_theirs == [id] && !b.contains_key(&(kind, id)) && !on_ours.is_empty() && !on_theirs.is_empty() => (vec![id], vec![id]),
+            // Different objects on the sides, and the merge drops one of them: what the other side
+            // placed of it joins the object that stays. A side that only kept the tag brings nothing.
+            _ => {
+                let gave = |ids: &[u64], symbols: &[Placed]| ids.iter().any(|id| !in_base.contains(id)) || symbols.iter().any(|s| !on_base.iter().any(|was| was.0 == s.0 && was.1["id"] == s.1["id"]));
+                let only = |side: &[u64], other: &[u64]| side.iter().copied().filter(|id| !other.contains(id)).collect::<Vec<u64>>();
+                let sides = (only(in_ours, in_theirs), only(in_theirs, in_ours));
+                if sides.0.is_empty() || sides.1.is_empty() || !gave(in_ours, on_ours) || !gave(in_theirs, on_theirs) {
+                    continue;
+                }
+                sides
+            }
         };
         let place = format!("project.names[{}]", from_theirs.first().or(from_ours.first()).copied().unwrap_or_default());
         findings.push(Finding { file: index.into(), place, kind: Kind::Tag { kind, tag: tag.into(), ours: from_ours, theirs: from_theirs } });
     }
 }
 
-/// The symbols with one of the tags `wanted`, by tag: their page file and what it holds of them.
-fn placed(files: &Files, wanted: &BTreeSet<&str>) -> BTreeMap<String, Vec<(String, Value)>> {
-    let mut out: BTreeMap<String, Vec<(String, Value)>> = BTreeMap::new();
+/// A symbol or cable line: its page file and what that holds of it.
+type Placed = (String, Value);
+
+/// The symbols and cable lines with one of the tags `wanted`, by tag.
+fn placed(files: &Files, wanted: &BTreeSet<&str>) -> BTreeMap<String, Vec<Placed>> {
+    let mut out: BTreeMap<String, Vec<Placed>> = BTreeMap::new();
     for (name, bytes) in files.iter().filter(|(name, _)| name.starts_with("pages/")) {
         let page: Value = serde_json::from_slice(bytes).unwrap_or_default();
-        for symbol in page["symbols"].as_array().into_iter().flatten() {
-            if let Some(tag) = symbol["tag"].as_str().filter(|tag| wanted.contains(tag)) {
-                out.entry(tag.into()).or_default().push((name.clone(), symbol.clone()));
+        for (list, field) in [("symbols", "tag"), ("cable_defs", "cable")] {
+            for item in page[list].as_array().into_iter().flatten() {
+                if let Some(tag) = item[field].as_str().filter(|tag| wanted.contains(tag)) {
+                    out.entry(tag.into()).or_default().push((name.clone(), item.clone()));
+                }
             }
         }
     }

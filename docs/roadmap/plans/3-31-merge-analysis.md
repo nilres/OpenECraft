@@ -18,7 +18,9 @@ reported and not changed, and the check before the merge lists every conflict th
   conflicts of `merge_files` are the same records, filtered, so the list cannot miss one.
 - **A clash of tags is what only the merge makes.** The tags of the merged files are compared with those of each side:
   several objects under one tag that no side alone has under it. This also finds a tag that a rename of a device or of
-  a structure level gives.
+  a structure level gives. The two sides are compared directly as well, because the merge can drop the name of one of
+  the objects: a side that deleted `-K5` and used the tag again, while the other side placed a further contact of the
+  old `-K5`. A side that only kept the tag brings nothing, so it is no clash.
 - **Edits of different properties of one object are listed too**, as a finding that is no conflict: the merge takes
   both, and a person decides whether they fit together.
 - **Automatic or typed comes from the history.** The mark of an automatic value is the operation `Allocate` in the
@@ -38,13 +40,14 @@ open project folder or a revision, the other revision) as `resolve_client_clash`
 and as texts in four languages, with the name of the object at each place. The lines of `history/` that each side
 added since the base tell automatic tags from typed ones. A tag without a mark counts as typed, so it is reported and
 never changed: this includes tags given by a paste, until
-[#1480](https://github.com/nilres/OpenECraft/pull/1480) marks them, and projects without a history.
+[#1480](https://github.com/nilres/OpenECraft/pull/1480) marks them, and projects without a history. This pull request
+also adds the comparison of wire numbers and page numbers given on both sides.
 
-**PR 3 (M). Automatic tags given again.** For each clash whose incoming device has an automatic tag, the device gets
-the next value of the merged counters. All of them are one operation the user reviews first and can undo; a typed
-clash is left as it is. Reading the merged files joins two devices of one tag to the lower id
-(`Project::resolve_names`), so the new tags are written before the merged project is read, or this join is held back
-for the clashes found. Test: `-K5` on both branches becomes `-K5` and `-K6`.
+**PR 3 (M). Automatic values given again.** For each clash whose incoming device has an automatic tag, the device gets
+the next value of the merged counters; automatic wire numbers and page numbers of the incoming side likewise. All of
+them are one operation the user reviews first and can undo; a typed clash is left as it is. Reading the merged files
+joins two devices of one tag to the lower id (`Project::resolve_names`), so the new tags are written before the merged
+project is read, or this join is held back for the clashes found. Test: `-K5` on both branches becomes `-K5` and `-K6`.
 
 **PR 4 (S). The check after the merge.** git runs the merge driver for one file at a time and not for files that only
 one side changed, so the driver alone cannot compare whole projects. `setup_git` registers a hook that runs the check
@@ -53,6 +56,8 @@ belongs to [3.29](../phase-3-project-file.md#3-29).
 
 ## Known limits
 
+- Wire numbers and page numbers given on both sides are not compared yet: PR 2 reports them, PR 3 gives the automatic
+  ones again.
 - An object is compared within one file: a symbol that one side moved and whose property values the other side changed
   is not listed.
 - Projects written before the index held the names of devices have no clash of tags listed.
