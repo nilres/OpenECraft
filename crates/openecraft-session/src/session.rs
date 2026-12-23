@@ -61,6 +61,12 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+/// The next number of a list of replay conflicts ([`Session::replay_list`]).
+fn next_list() -> u64 {
+    static LISTS: AtomicU64 = AtomicU64::new(1);
+    LISTS.fetch_add(1, Ordering::Relaxed)
+}
+
 /// The reports beyond the built-in ones (a plugin's, a definition of the project) the window asks for by itself once
 /// an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
 fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
@@ -334,6 +340,8 @@ pub struct Session {
     /// The changes of the replay the project kept its own values for, with the ops that take
     /// the journal's ([`Session::take_replayed`]).
     replay_conflicts: Vec<Conflict>,
+    /// The number of the list in `replay_conflicts` ([`Session::replay_list`]).
+    replay_list: u64,
     /// What the replay did, to show once ([`Session::take_notes`]).
     replay_notes: Vec<String>,
     /// When the first transaction the files lack and the last transaction were committed
@@ -367,8 +375,10 @@ pub struct Session {
     lease: Option<openecraft_core::store::lease::Held>,
     /// The last folded sequence number of the folder of `lease`, for its heartbeat.
     lease_folded: u64,
-    /// Files of the folder another program changed that a write would have replaced.
-    store_foreign: usize,
+    /// Files of the folder another program changed that a fold kept: they are read again.
+    foreign: Option<Foreign>,
+    /// Conflicts with such files wait for the user ([`Session::keep_undecided`]).
+    undecided: bool,
     /// When the open cache of the folder was last handed over (milliseconds of
     /// `uuid::now_ms`): after a commit at most once a minute.
     cache_written: Option<u64>,
@@ -500,6 +510,13 @@ const FOLD_RETRY_MAX_MS: u64 = 30_000;
 
 fn ms(time: std::time::Duration) -> u64 {
     u64::try_from(time.as_millis()).unwrap_or(u64::MAX)
+}
+
+/// Files another program changed that the folds since kept ([`Session::settle_foreign`]).
+struct Foreign {
+    /// The project of the last fold that kept none: what changed since is made again on the files.
+    base: Project,
+    files: usize,
 }
 
 impl Drop for Session {
@@ -687,6 +704,7 @@ impl Session {
             confirmed: BTreeSet::new(),
             discarded: false,
             replay_conflicts: Vec::new(),
+            replay_list: next_list(),
             replay_notes: Vec::new(),
             unfolded_since: None,
             last_edit: 0,
@@ -705,7 +723,8 @@ impl Session {
             save_error: None,
             lease: None,
             lease_folded: 0,
-            store_foreign: 0,
+            foreign: None,
+            undecided: false,
             cache_written: None,
             cache_due: None,
             cache_writer: None,
@@ -816,6 +835,8 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.mark_saved();
         self.replay_conflicts.clear();
+        self.undecided = false;
+        self.replay_list = next_list();
         if let Some((base, replayed)) = replayed.filter(|_| self.stored.is_some()) {
             // The files lack the replayed changes: the next fold writes them and drops the segments.
             if let Some(base) = base {
@@ -1094,6 +1115,7 @@ impl Session {
         self.stored_checked = false;
         self.fold_retry = None;
         self.unfolded_since = None;
+        self.foreign = None;
         self.replayed.clear();
         self.folded_line = 0;
         self.confirmed.clear();
@@ -1274,11 +1296,6 @@ impl Session {
         self.lease.as_ref().is_some_and(|lease| matches!(lease.check(), Err(openecraft_core::store::lease::LeaseError::Lost { .. })))
     }
 
-    /// Files another program changed that the last writes did not replace, once.
-    pub fn take_store_foreign(&mut self) -> usize {
-        std::mem::take(&mut self.store_foreign)
-    }
-
     /// The last write to the folder is written, but its file system has not confirmed it on
     /// the disk yet (the worker of the browser's private file system): the project shows as not
     /// yet saved.
@@ -1330,7 +1347,8 @@ impl Session {
             return;
         }
         self.feed_journal();
-        if self.unfolded() && self.fold_due((self.clock)()) {
+        // Files another program changed are read first, where the project may change ([`Session::serve_clients`]).
+        if self.foreign.is_none() && self.unfolded() && self.fold_due((self.clock)()) {
             self.fold();
         }
     }
@@ -1430,7 +1448,8 @@ impl Session {
         }
         let now = (self.clock)();
         if self.fold_due(now) {
-            return Some(std::time::Duration::ZERO);
+            // Files another program changed are read once no edit is open: no frame after frame until then.
+            return Some(std::time::Duration::from_millis(if self.foreign.is_some() { 100 } else { 0 }));
         }
         let at = match (self.fold_retry, self.unfolded_since) {
             (Some((at, _)), _) => at,
@@ -1453,6 +1472,7 @@ impl Session {
             return false;
         }
         self.fold();
+        self.settle_foreign();
         self.unfolded_since.is_none()
     }
 
@@ -1471,6 +1491,7 @@ impl Session {
     /// or drops it once discarded.
     fn leave_folder(&mut self) {
         self.fold_committed();
+        self.keep_undecided();
         if self.discarded {
             self.drop_discarded();
         }
@@ -1504,6 +1525,7 @@ impl Session {
         (self.raise.held, self.raise.told) = (false, false);
         self.discarded = false;
         self.fold_rest();
+        self.settle_foreign();
     }
 
     /// [`Session::fold_now`] without the user's Save: a fold that waits for the answer about the
@@ -1540,17 +1562,28 @@ impl Session {
         &self.replay_conflicts
     }
 
+    /// A number that changes whenever [`Session::replay_conflicts`] is set or emptied; no two
+    /// sessions of the program share one (the projects in windows of their own).
+    pub fn replay_list(&self) -> u64 {
+        self.replay_list
+    }
+
     /// Takes the journal's values of the replay conflicts `picked` (indices of
-    /// [`Session::replay_conflicts`]) as one undo step; the other conflicts keep the files'
-    /// values. The list is empty afterwards. An error, changing nothing, when one of them no
-    /// longer fits the project (it was edited since).
-    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), EngineError> {
-        let ops: Vec<Op> = picked.iter().filter_map(|&i| self.replay_conflicts.get(i)?.ours.clone()).map(Op::Typed).collect();
-        self.replay_conflicts.clear();
-        if ops.is_empty() {
-            return Ok(());
+    /// [`Session::replay_conflicts`]) as one undo step ([`crate::conflicts::take_ops`]); the
+    /// other conflicts keep the files' values. The list is empty afterwards. An error, changing
+    /// nothing and keeping the list, for an index that is not there or a conflict that no
+    /// longer fits the project (it was edited since), and while a branch is shown: the conflicts
+    /// are the project's and wait with it.
+    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), String> {
+        self.not_shown()?;
+        let ops = crate::conflicts::take_ops(&self.prj, &self.replay_conflicts, picked)?;
+        if !ops.is_empty() {
+            self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())?;
         }
-        self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops)
+        self.replay_conflicts.clear();
+        self.undecided = false;
+        self.replay_list = next_list();
+        Ok(())
     }
 
     /// Writes the files of the transactions since the last fold, with the last folded
@@ -1571,6 +1604,8 @@ impl Session {
             let floor = manifest.parent().and_then(|dir| journal::live_floor(&*disk, dir, Some((j.client(), j.session()))));
             floor.map_or(j.seq(), |first| j.seq().min(first - 1))
         });
+        // Files kept as another program's lack changes: their lines stay until those are made again.
+        let seq = seq.filter(|_| self.foreign.is_none());
         // The record of the counter before the files that hold the new ids: without it they are not written.
         let mut folder = self.keep_counter().and_then(|()| self.folder(&manifest));
         if let (Some(lease), Ok(store)) = (&self.lease, &mut folder) {
@@ -1601,27 +1636,33 @@ impl Session {
         match folder.map_err(fold::Stopped::from).and_then(write) {
             Ok((store, saved)) => {
                 self.store_writes += 1;
-                self.stored = Some(committed.clone());
+                let base = self.stored.replace(committed.clone());
                 self.folded_rev = Some(self.history.rev);
                 self.stored_checked = true;
                 if let Some((_, registered)) = &mut self.working {
                     *registered = false;
                 }
                 self.fold_retry = None;
+                if saved.foreign > 0 || self.foreign.is_some() {
+                    let kept = self.foreign.take().unwrap_or_else(|| Foreign { base: base.unwrap_or_default(), files: 0 });
+                    self.foreign = Some(Foreign { files: kept.files.max(saved.foreign), ..kept });
+                    // Unsaved at any state until the files have the changes.
+                    (self.saved, self.unconfirmed) = (None, None);
+                    self.unfolded_since.get_or_insert(0);
+                    return;
+                }
                 self.unfolded_since = None;
                 // With files kept as another program's the folded number stayed.
                 if let (Some(seq), 0) = (seq, saved.foreign) {
                     self.lease_folded = seq;
                 }
                 self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
-                self.store_foreign += saved.foreign;
                 // On a file system that confirms later (the browser's) the folder is saved once it did.
                 let fs = self.file_system();
                 self.unconfirmed = Some((self.history.state(), fs.barrier()));
                 self.poll_disk();
                 self.write_open_cache(&store);
-                // Files kept as another program's lack changes: their lines stay until a fold that keeps none.
-                if let (Some(journal), Some(seq), Some(dir), 0) = (&self.journal, seq, manifest.parent(), saved.foreign) {
+                if let (Some(journal), Some(seq), Some(dir)) = (&self.journal, seq, manifest.parent()) {
                     journal::drop_folded(&*fs, dir, journal.client(), journal.session(), seq);
                     replay::drop_replayed(&*fs, dir, &std::mem::take(&mut self.replayed), seq);
                 }
@@ -1635,15 +1676,20 @@ impl Session {
                     self.stored_checked = true;
                     self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 }
-                let (at, failed) = self.fold_retry.unwrap_or((0, 0));
-                // Shown once per transaction, not at every try.
-                if at == 0 {
-                    self.save_error = Some(error);
-                }
-                let wait = FOLD_RETRY_MS.saturating_mul(1 << failed.min(5)).min(FOLD_RETRY_MAX_MS);
-                self.fold_retry = Some(((self.clock)().saturating_add(wait).max(1), failed + 1));
+                self.retry_fold(error);
             }
         }
+    }
+
+    /// A fold failed with `error`: the next try waits longer every time.
+    fn retry_fold(&mut self, error: String) {
+        let (at, failed) = self.fold_retry.unwrap_or((0, 0));
+        // Shown once per transaction, not at every try.
+        if at == 0 {
+            self.save_error = Some(error);
+        }
+        let wait = FOLD_RETRY_MS.saturating_mul(1 << failed.min(5)).min(FOLD_RETRY_MAX_MS);
+        self.fold_retry = Some(((self.clock)().saturating_add(wait).max(1), failed + 1));
     }
 
     /// The project became a working copy of the folder it was saved to or opened from

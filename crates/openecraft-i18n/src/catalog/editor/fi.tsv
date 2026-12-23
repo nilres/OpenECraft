@@ -341,7 +341,6 @@ An open electrical CAE editor in the spirit of EPLAN Electric P8.	Avoin sähkös
 Analysing the project	Analysoidaan projektia
 Anew at every corner	Uudelleen jokaisessa kulmassa
 Another gesture for the same function	Toinen ele samalle toiminnolle
-Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them	Toinen ohjelma muutti projektin tiedostoja sillä välin ({}): ne säilytettiin eikä omia muutoksiasi niihin kirjoiteta; avaa projekti uudelleen nähdäksesi ne
 Another program changed the drawings of {} pages since the project was opened: they are shown as their files are now	Toinen ohjelma on muuttanut {} sivun piirustuksia projektin avaamisen jälkeen: ne näytetään nykyisten tiedostojen mukaisina
 Another symbol of the library has this name	Kirjaston toisella symbolilla on tämä nimi
 Another symbol of the library {} is named {}	Kirjaston {} toinen symboli on nimeltään {}
@@ -930,6 +929,7 @@ Create checkpoint	Luo tarkistuspiste
 Create draft	Luo luonnos
 Create project	Luo projekti
 Create revision	Luo revisio
+Created	Luotu
 Created on the server	Luotu palvelimelle
 Created {}	Luotu {}
 Created {} as a copy of {} and opened it	{} luotiin projektin {} kopiona ja avattiin
@@ -1049,6 +1049,7 @@ Delete the {} checked parts?	Poistetaanko {} valittua osaa?
 Delete this workspace	Poista tämä työtila
 Delete variant	Poista muunnelma
 Delete zone	Poista vyöhyke
+Deleted	Poistettu
 Deleted completely: {} items of the layout, {} functions on the pages	Poistettu kokonaan: asettelun {} kohdetta, sivujen {} toimintoa
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Poistettu kokonaan: asettelun {} kohdetta, sivujen {} toimintoa; {} toimintoa jää sivuille, joita ei voi muokata
 Deletes every checked part	Poistaa kaikki valitut osat
@@ -2582,6 +2583,7 @@ Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
+Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by Windows Credential Manager. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa Windowsin Credential Manager. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
