@@ -1405,7 +1405,7 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Gespeicherte Skripte
 
-Ein Projekt speichert Skripte: Folgen von Befehlen, die als eine Änderung mit einem Rückgängig-Schritt laufen. `define_script` (`definition`) speichert eines, nachdem es geprüft wurde, `list_scripts` listet sie auf und `delete_script` (`name`) entfernt eines. Jedes Skript ist ein eigener Befehl, `script_<name>`, mit den Parametern, die es angibt: Die Kommandozeile, der MCP-Server und `batch` bieten es wie jeden anderen Befehl an, und `batch` mit `dry_run` zeigt, was es ändern würde. Der Editor behält die Skripte eines Projekts, bietet sie aber noch nicht an.
+Ein Projekt speichert Skripte: Folgen von Befehlen, die als eine Änderung mit einem Rückgängig-Schritt laufen. `define_script` (`definition`) speichert eines, nachdem es geprüft wurde, `list_scripts` listet sie auf und `delete_script` (`name`) entfernt eines. Jedes Skript ist ein eigener Befehl, `script_<name>`, mit den Parametern, die es angibt: Die Kommandozeile, der MCP-Server und `batch` bieten es wie jeden anderen Befehl an, und `batch` mit `dry_run` zeigt, was es ändern würde. Der Editor führt sie bei den Befehlen der Plugins auf (Register Plugins, Befehlssuche), unter Gespeicherte Skripte; sein Assistent und KI-Agenten rufen sie als Werkzeuge auf, und wer ein Skript erlaubt, erlaubt die Befehle, die es aufruft, nicht seinen Namen. Ein Skript, das sich seit der Auswahl geändert hat, läuft nicht: Ein `batch` kann ein Skript nicht neu definieren und aufrufen.
 
 ```json
 {

@@ -167,14 +167,15 @@ fn a_run_without_end_is_stopped() {
 }
 
 #[test]
-fn a_batch_runs_the_script_as_an_earlier_step_left_it() {
+fn a_script_changed_since_it_was_chosen_does_not_run() {
     let (p, mut prj, mut h) = setup(json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "old" } }] }));
     let new = json!({ "name": "note", "steps": [{ "command": "set_page", "args": { "page": "11", "description": "new" } }] });
     let steps = [json!({ "command": "define_script", "args": { "definition": new } }), json!({ "command": "script_note" })];
     let batch = p.batch_of(Some(&prj), &steps).unwrap();
-    p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap();
-    assert_eq!(prj.pages[1].description, "new");
     let before = prj.clone();
+    let e = p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap_err();
+    assert!(e.contains("The script note was changed meanwhile"), "{e}");
+    assert!(prj == before, "neither the old nor the new one runs");
     let steps = [json!({ "command": "delete_script", "args": { "name": "note" } }), json!({ "command": "script_note" })];
     let batch = p.batch_of(Some(&prj), &steps).unwrap();
     let e = p.run_batch(&batch, &mut h, &mut prj, Origin::Cli, true, false).unwrap_err();

@@ -1413,7 +1413,7 @@ versiones anteriores; `API_VERSION` no cambia.
 
 ### Scripts guardados
 
-Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo cambio con un solo paso de deshacer. `define_script` (`definition`) guarda uno después de comprobarlo, `list_scripts` los lista y `delete_script` (`name`) elimina uno. Cada script es un comando propio, `script_<name>`, con los parámetros que declara: la línea de comandos, el servidor MCP y `batch` lo ofrecen como cualquier otro comando, y `batch` con `dry_run` muestra lo que cambiaría. El editor conserva los scripts de un proyecto, pero todavía no los ofrece.
+Un proyecto guarda scripts: secuencias de comandos que se ejecutan como un solo cambio con un solo paso de deshacer. `define_script` (`definition`) guarda uno después de comprobarlo, `list_scripts` los lista y `delete_script` (`name`) elimina uno. Cada script es un comando propio, `script_<name>`, con los parámetros que declara: la línea de comandos, el servidor MCP y `batch` lo ofrecen como cualquier otro comando, y `batch` con `dry_run` muestra lo que cambiaría. El editor los lista con los comandos de los plugins (pestaña Plugins, búsqueda de comandos), en Scripts guardados; su asistente y los agentes de IA los llaman como herramientas, y permitir un script permite los comandos que llama, no su nombre. Un script que cambió desde que se eligió no se ejecuta: un `batch` no puede volver a definir un script y llamarlo.
 
 ```json
 {

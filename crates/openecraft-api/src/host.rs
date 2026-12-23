@@ -434,6 +434,19 @@ impl Plugins {
         self.command(name).cloned().or_else(|| name.starts_with(COMMAND_PREFIX).then(|| self.script_commands(prj).find(|c| c.name == name)).flatten())
     }
 
+    /// The commands of the stored script `name` (`script_<name>`) of `prj` that change the project, each once: what a user
+    /// allows who allows the script. `None` when there is no such script.
+    pub fn script_changes(&self, prj: &Project, name: &str) -> Option<Vec<String>> {
+        let script = self.command_of(prj, name)?.script?;
+        let mut out: Vec<String> = Vec::new();
+        for step in &script.steps {
+            if self.command(&step.command).is_none_or(|c| c.effect != crate::Effect::Read) && !out.contains(&step.command) {
+                out.push(step.command.clone());
+            }
+        }
+        Some(out)
+    }
+
     /// Whether `command` runs the program of an external plugin, itself or in a step of its script.
     pub fn runs_external(&self, command: &Command) -> bool {
         let external = |name: &str| self.loaded.iter().any(|l| l.origin != Origin::BuiltIn && l.registry.commands.iter().any(|c| c.name == name));
@@ -766,10 +779,12 @@ impl Plugins {
         self.allowed(command)?;
         // The commands of a stored script are steps of one transaction, each run as if it were called alone.
         if command.script.is_some() {
-            // As the project has it now: an earlier step of a batch may have replaced or deleted it.
-            let now = self.command_of(prj, &command.name);
-            let (params, script) = now.and_then(|c| Some((c.params, c.script?))).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
-            params::check(&params, &args)?;
+            // An earlier step of a batch, or another change since it was chosen, may have replaced or deleted it: what runs
+            // is what was looked at, and allowed, or nothing.
+            let script = self.command_of(prj, &command.name).and_then(|c| c.script).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Unknown command: {}", command.name)))?;
+            if command.script.as_ref() != Some(&script) {
+                return Err(tr_fmt!("The script {} was changed meanwhile: call it again", script.name));
+            }
             history.nest(true);
             let mut batch = DynamicBatch::begin(history, prj, origin, sync_ids, false);
             let ran = match crate::scripts::run(self, &script, &mut batch, &args) {

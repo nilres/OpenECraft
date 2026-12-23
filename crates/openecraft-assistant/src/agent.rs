@@ -313,7 +313,7 @@ impl Agent {
         }
         let (tool, args) = host::target(name, args)?;
         let effect = host.effect(&tool, &args).ok_or_else(|| format!("unknown tool: {tool}"))?;
-        let needs = host::approval_names(&tool, &args, |n, a| host.effect(n, a));
+        let needs = host::approval_names(&tool, &args, |n, a| host.effect(n, a), |n| host.script_changes(n));
         Ok(Call { id: id.into(), tool, args, effect, needs })
     }
 

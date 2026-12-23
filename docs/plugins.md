@@ -1310,7 +1310,7 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 
 ### Stored scripts
 
-A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor keeps the scripts of a project but does not offer them yet.
+A project keeps scripts: sequences of commands that run as one change with one undo step. `define_script` (`definition`) stores one after checking it, `list_scripts` lists them and `delete_script` (`name`) removes one. Each script is a command of its own, `script_<name>`, with the parameters it declares: the command line, the MCP server and `batch` offer it like any other command, and `batch` with `dry_run` shows what it would change. The editor lists them with the commands of the plugins (Plugins tab, command search), under Stored scripts; its assistant and AI agents call them as tools, and allowing a script allows the commands it calls, not its name. A script that changed since it was chosen does not run: a `batch` cannot define a script anew and call it.
 
 ```json
 {

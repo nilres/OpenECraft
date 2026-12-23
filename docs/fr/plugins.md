@@ -1408,7 +1408,7 @@ change pas.
 
 ### Scripts enregistrés
 
-Un projet conserve des scripts : des suites de commandes qui s'exécutent comme une seule modification avec une seule étape d'annulation. `define_script` (`definition`) en enregistre un après l'avoir vérifié, `list_scripts` les liste et `delete_script` (`name`) en supprime un. Chaque script est une commande à part entière, `script_<name>`, avec les paramètres qu'il déclare : la ligne de commande, le serveur MCP et `batch` la proposent comme toute autre commande, et `batch` avec `dry_run` montre ce qu'elle modifierait. L'éditeur conserve les scripts d'un projet mais ne les propose pas encore.
+Un projet conserve des scripts : des suites de commandes qui s'exécutent comme une seule modification avec une seule étape d'annulation. `define_script` (`definition`) en enregistre un après l'avoir vérifié, `list_scripts` les liste et `delete_script` (`name`) en supprime un. Chaque script est une commande à part entière, `script_<name>`, avec les paramètres qu'il déclare : la ligne de commande, le serveur MCP et `batch` la proposent comme toute autre commande, et `batch` avec `dry_run` montre ce qu'elle modifierait. L'éditeur les liste avec les commandes des plugins (onglet Plugins, recherche de commandes), sous Scripts enregistrés ; son assistant et les agents IA les appellent comme outils, et autoriser un script autorise les commandes qu'il appelle, pas son nom. Un script modifié depuis qu'il a été choisi ne s'exécute pas : un `batch` ne peut pas redéfinir un script et l'appeler.
 
 ```json
 {
