@@ -245,6 +245,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: stack_route,
     },
     CtxSpec {
+        name: "strip_cable",
+        help: tr_const!("Strips the sheath of a cable at one end: the cable ends at the point given, from there its cores run on one by one to their connection points, through the slots of a cable duct where the cable is too thick for them. Each core is a route of its own that lay_route and follow_route take. Without a point the cores part at the device again. Answers with the cores and the length stripped (that of the longest core with its reserve, in whole steps)"),
+        params: &[
+            param("key", Kind::Str, tr_const!("The cable tag")),
+            param("end", Kind::Int, tr_const!("The end of the cable: 1 or 2, as show_route gives from and to")),
+            optional("point", Kind::Object, tr_const!("Where the sheath ends: a point as in lay_route")),
+            optional("exact", Kind::Bool, tr_const!("Take the point as it is, not on the control point grid")),
+        ],
+        run: strip_cable,
+    },
+    CtxSpec {
         name: "remove_control_point",
         help: tr_const!("Removes a control point of the route of a wire, cable or tube, or all of them: the automatic routing lays it again and it follows no other route"),
         params: &[
@@ -696,6 +707,7 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "bends": it.bends,
         "diameter_mm": rounded(it.diameter),
         "bend_radius_mm": rounded(it.bend_radius),
+        "laid_radius_mm": rounded(it.radii.iter().copied().filter(|r| *r > 0.0).fold(it.bend_radius, f32::min)),
         "control_points": control_list(prj, key),
         "follows": it.follows,
         "layer": routing3d::manual::layer(&prj.layout, key),
@@ -703,6 +715,9 @@ fn route_json(prj: &Project, an: &Analysis, key: &str) -> Value {
         "missed_points": numbers(&it.missed),
         "automatic_stretches": numbers(&it.automatic),
         "in_front": in_front(prj, it),
+        "stripped_mm": it.stripped,
+        "cores": an.routing.items.iter().filter_map(|i| i.core.as_ref().filter(|c| c.cable == key).map(|c| json!({ "key": i.key, "core": c.core, "end": c.end + 1, "status": i.status_text(), "length_mm": i.length.round() }))).collect::<Vec<_>>(),
+        "core_of": it.core.as_ref().map(|c| c.cable.clone()),
         "problem": it.control_error,
         "way": way_json(prj, it),
         "on_door": it.wire.and_then(|wi| an.wiring.get(wi)).map(|w| door_way(prj, w)).unwrap_or_default(),
@@ -975,6 +990,20 @@ fn stack_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             p => return Err(tr_fmt!("Unknown place in the cable duct: {}", p)),
         };
         Ok(json!({ "layer": routing3d::manual::stack(prj, &an.routing, key, &place)? }))
+    })
+}
+
+fn strip_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let end = match a.int("end") {
+        Some(n @ (1 | 2)) => n as usize - 1,
+        n => return Err(tr_fmt!("A cable has the ends 1 and 2, not {}", n.unwrap_or(0))),
+    };
+    relay(ctx, a, |prj, an, key| {
+        let it = an.routing.item(key).ok_or_else(|| no_route(key))?;
+        let home = it.ends[end].enclosure.and_then(|k| prj.layout.enclosures.get(k)).map_or_else(|| home_of(prj, it), |e| e.name.clone());
+        let point = a.value("point").filter(|v| !v.is_null()).map(|v| point_of(prj, v, &home, &[], a.flag("exact"))).transpose()?;
+        routing3d::manual::strip(prj, &an.routing, key, end, point)?;
+        Ok(json!({ "end": end + 1 }))
     })
 }
 

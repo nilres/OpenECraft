@@ -239,6 +239,14 @@ pub struct RouteControl {
     /// of lower ones. 0: that of all routes nothing is set for.
     #[serde(skip_serializing_if = "super::is_zero")]
     pub layer: i32,
+    /// Cables: where the sheath ends at the first and at the second end. From there on the
+    /// cores run one by one, each a route of its own; without it they part at the device.
+    #[serde(skip_serializing_if = "unstripped")]
+    pub strip: [Option<ControlPoint>; 2],
+}
+
+fn unstripped(strip: &[Option<ControlPoint>; 2]) -> bool {
+    *strip == [None; 2]
 }
 
 /// A control point of a route (see [`RouteControl`]).
@@ -578,6 +586,16 @@ impl Laying {
 }
 
 impl RouteControl {
+    /// It leads the route: through control points of its own or beside another one.
+    pub fn leads(&self) -> bool {
+        !self.points.is_empty() || self.follow.is_some()
+    }
+
+    /// Nothing is set for the route.
+    pub fn is_idle(&self) -> bool {
+        !self.leads() && self.layer == 0 && unstripped(&self.strip)
+    }
+
     /// It follows another route from or to a point of its own, not all its way.
     pub fn joined(&self) -> bool {
         self.follow.is_some() && self.points.iter().any(|p| p.joint.is_some())
@@ -600,6 +618,7 @@ impl RouteControl {
             p.joint = p.joint.map(Joint::turned);
         }
         self.slant_end = slants[slants.len() - 1];
+        self.strip.swap(0, 1);
     }
 }
 

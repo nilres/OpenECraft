@@ -1688,7 +1688,20 @@ Eine Leitung wird mit ihren Enden in beliebiger Reihenfolge oder mit ihrer Numme
 
 Auch eine Leitung oder ein Kabel, für das die automatische Verlegung keinen Weg findet,
 lässt sich von Hand verlegen. Wo der Platz für den Biegeradius fehlt, wird mit einem
-kleineren verlegt, und eine Meldung nennt ihn.
+kleineren verlegt, und eine Meldung nennt ihn (`laid_radius_mm` in den Antworten der
+Befehle).
+
+**Ein Kabel abmanteln.** Ein Kabel, das für die Schlitze eines Kabelkanals zu dick ist, kann
+vor dem Gerät enden: *Ab hier abmanteln* im Kontextmenü eines Kabels lässt seinen Mantel dort
+enden, wo mit rechts geklickt wurde, an dem Ende des Kabels, das dieser Stelle näher ist. Ab
+dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze;
+jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
+Eintrag an einer anderen Stelle versetzt das Mantelende, *Mantel bis zum Gerät* nimmt es
+zurück. Die Abmantellänge ist die der längsten Ader mit der Reserve eines Drahts, aufgerundet
+auf den Ablängschritt der Drähte (1 cm, wenn nichts anderes eingestellt ist); sie gehört zur
+Ablänglänge des Kabels. Eine Meldung nennt die Kabel, die dicker sind als ein Schlitz, durch
+den sie laufen, und geschirmte Kabel ohne Schirmschiene nahe dem Mantelende. Befehl:
+`strip_cable` mit `key`, `end` (1 oder 2) und `point`; ohne Punkt nimmt er das Abmanteln zurück.
 
 **Lagen in den Kabelkanälen.** Die Verlegung füllt einen Kabelkanal von seinem Boden aus,
 Reihe auf Reihe; wo ein Weg durch eine Wand des Kanals geht, steigt er dort über den geschlossenen Rand.

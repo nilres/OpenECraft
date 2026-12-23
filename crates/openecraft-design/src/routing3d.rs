@@ -142,6 +142,23 @@ pub struct RoutedItem {
     /// The route it runs beside ([`RouteControl::follow`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub follows: Option<String>,
+    /// A core of a cable, from where its sheath ends to its connection point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub core: Option<CoreOf>,
+    /// Cables: how much of the sheath is stripped at both ends (0: the cores part at the
+    /// device), mm; part of the length.
+    #[serde(default)]
+    pub stripped: [f32; 2],
+}
+
+/// Which core of which cable a route is ([`RouteControl::strip`]).
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct CoreOf {
+    pub cable: String,
+    /// The core as the cable names it.
+    pub core: String,
+    /// The end of the cable (0 or 1).
+    pub end: usize,
 }
 
 /// A stretch of a route in one line-up or room.
@@ -752,6 +769,8 @@ pub struct Job {
     target: Option<(usize, u64)>,
     /// How it is laid in rooms.
     laying: Laying,
+    /// A core of a cable from where its sheath ends.
+    core: Option<CoreOf>,
 }
 
 impl Job {
@@ -1035,6 +1054,75 @@ fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: 
     }
 }
 
+/// The cores of the cable `c` between the devices `tags` that run on their own from where its
+/// sheath ends ([`RouteControl::strip`]); the cable then ends there (`ends`).
+fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: [&str; 2], ends: &mut [End; 2]) -> Vec<Job> {
+    let mut jobs = Vec::new();
+    let Some(set) = manual::control(&prj.layout, &c.tag) else { return jobs };
+    let rules = &prj.layout.routing;
+    for (i, end) in ends.iter_mut().enumerate() {
+        let Some(mark) = set.strip[i].filter(|_| end.tag == tags[i] && end.point.is_some()) else { continue };
+        let Some(k) = prj.layout.enclosures.iter().position(|e| e.id == mark.enclosure) else { continue };
+        let Some(q) = manual::place(&prj.layout.enclosures[k], &mark, cable_diameter(c) / 2.0, rules.clearance.max(0.0)) else { continue };
+        let from = End { tag: c.tag.clone(), enclosure: Some(k), point: Some(add(q, pos[k])), item: end.item, ..Default::default() };
+        let before = jobs.len();
+        for x in cores {
+            let here = |p: &PinRef| prj.pages[p.page].symbols[p.sym].tag == tags[i];
+            let (pin, far) = if here(&x.a) { (x.a, x.b) } else { (x.b, x.a) };
+            let to = device_end(prj, pos, tags[i], &[pin]);
+            if !here(&pin) || to.point.is_none() {
+                continue;
+            }
+            let name = [&x.core, &x.color].into_iter().find(|t| !t.is_empty()).cloned().unwrap_or_default();
+            let section = if x.cross_section.is_empty() { &c.cross_section } else { &x.cross_section };
+            jobs.push(Job {
+                kind: RouteKind::Wire,
+                key: format!("{}|{}", crate::netlist::pin_designation(prj, far), crate::netlist::pin_designation(prj, pin)),
+                label: format!("{} {}", c.tag, name).trim_end().to_string(),
+                class: class_of_cable(prj, c, cores),
+                ends: [from.clone(), to],
+                diameter: crate::harness::outer_diameter(section),
+                shielded: false,
+                wire: None,
+                fixed: None,
+                extra: prj.layout.wire_reserve,
+                bend: 0.0,
+                straight: [0.0; 2],
+                set_length: 0.0,
+                target: Some((pin.page, prj.pages[pin.page].symbols[pin.sym].id)),
+                laying: Laying::Surface,
+                core: Some(CoreOf { cable: c.tag.clone(), core: name, end: i }),
+            });
+        }
+        if jobs.len() > before {
+            *end = End { tag: end.tag.clone(), ..from };
+        }
+    }
+    jobs
+}
+
+/// What is stripped of the cables: as far as the longest core of each end runs, its reserve
+/// with it, rounded up like the wires. It belongs to the length of the cable.
+fn stripped_lengths(items: &mut [RoutedItem], rules: &RoutingRules) {
+    let round = |v: f32, kind: RouteKind| {
+        let step = rules.cut(kind).max(1.0);
+        (v / step).ceil() * step
+    };
+    let mut longest: HashMap<(String, usize), f32> = HashMap::new();
+    for (it, c) in items.iter().filter(|i| i.routed()).filter_map(|i| i.core.as_ref().map(|c| (i, c))) {
+        let at = longest.entry((c.cable.clone(), c.end)).or_default();
+        *at = at.max(it.length);
+    }
+    for it in items.iter_mut().filter(|i| i.kind == RouteKind::Cable && i.routed()) {
+        let now = [0, 1].map(|i| longest.get(&(it.key.clone(), i)).map_or(0.0, |v| round(*v, RouteKind::Wire)));
+        if now != it.stripped {
+            it.length += now[0] + now[1] - it.stripped[0] - it.stripped[1];
+            it.cut = round(it.length, RouteKind::Cable);
+            it.stripped = now;
+        }
+    }
+}
+
 /// The cables to be routed, the thickest first.
 fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glands, jobs: &mut Vec<Job>) {
     let mut cables: Vec<&Cable> = prj.cables.iter().collect();
@@ -1042,8 +1130,10 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
     for c in cables {
         let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
         let Some((a, b)) = cable_end_tags(prj, c, &cores) else { continue };
-        let Some(ends) = ends_between(prj, pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], glands, cable_diameter(c)) else { continue };
+        let Some(mut ends) = ends_between(prj, pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], glands, cable_diameter(c)) else { continue };
         let shielded = is_shielded(c);
+        let stripped = core_jobs(prj, pos, c, &cores, [&a, &b], &mut ends);
+        let whole = (0..2).filter(|i| !stripped.iter().any(|j| j.core.as_ref().is_some_and(|x| x.end == *i))).count();
         jobs.push(Job {
             kind: RouteKind::Cable,
             key: c.tag.clone(),
@@ -1054,13 +1144,16 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
             shielded,
             wire: None,
             fixed: None,
-            extra: 2.0 * prj.layout.routing.cable_reserve,
+            // Where it is stripped its cores are as long as they are laid.
+            extra: whole as f32 * prj.layout.routing.cable_reserve,
             bend: 0.0,
             straight: [0.0; 2],
             set_length: 0.0,
             target: cores.first().map(|c| (c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)),
             laying: Laying::Surface,
+            core: None,
         });
+        jobs.extend(stripped);
     }
 }
 
@@ -1113,6 +1206,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             set_length: h.length * 1000.0,
             target: Some(target(&h.a)),
             laying: Laying::Surface,
+            core: None,
         });
     }
     // Wires: cable cores run in their cable, links of one device are not laid.
@@ -1191,6 +1285,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             set_length: 0.0,
             target: conn.map(|c| target(&c.a)),
             laying: Laying::Surface,
+            core: None,
         });
     }
     // The cables and tubes before the wires within a class, the thickest first within a
@@ -1289,12 +1384,14 @@ fn route_straight_out_reach(prj: &Project, wiring: &mut [RoutedWire], mut jobs: 
 pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &Cache) -> Option<Routing> {
     let last = cache.last.as_deref().filter(|l| l.lang == openecraft_i18n::lang() && l.wiring.len() == wiring.len())?;
     // (A layer in the ducts changes no way.)
-    let set = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key && (!c.points.is_empty() || c.follow.is_some())).map(|c| RouteControl { layer: 0, ..c.clone() });
+    let set = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key && (c.leads() || c.strip != [None; 2])).map(|c| RouteControl { layer: 0, ..c.clone() });
     let (now, then) = (&prj.layout.controls, &last.prj.layout.controls);
     let mut changed: Vec<String> = now.iter().chain(then).map(|c| c.key.to_string()).filter(|k| set(now, k) != set(then, k)).collect();
     changed.sort();
     changed.dedup();
-    if changed.is_empty() {
+    // Where a sheath is stripped the routes are others.
+    let strip = |controls: &[RouteControl], key: &str| controls.iter().find(|c| c.key == key).map_or([None; 2], |c| c.strip);
+    if changed.is_empty() || changed.iter().any(|k| strip(now, k) != strip(then, k)) {
         return None;
     }
     let mut layout = prj.layout.clone();
@@ -1327,6 +1424,7 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     routing.items.extend(part.items);
     routing.problems.retain(|p| !targets.iter().any(|(target, label)| p.target == *target && p.message.contains(label.as_str())));
     routing.problems.extend(part.problems);
+    stripped_lengths(&mut routing.items, &prj.layout.routing);
     routing.rerouted = changed;
     Some(routing)
 }
@@ -1623,6 +1721,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             automatic: Vec::new(),
             missed: Vec::new(),
             follows: by_hand.get(job.key.as_str()).and_then(|h| h.leader.clone()),
+            core: job.core.clone(),
+            stripped: [0.0; 2],
         };
         // Wires through the cable ducts are routed already (also those on the door).
         let known = job.fixed.is_some();
@@ -1691,6 +1791,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         // The least radius it is bent with where it has no room for its own; the ends it
         // cannot leave straight on far enough and how far it can.
         let mut tighter_bends: Option<f32> = None;
+        // The slot of a cable duct it is too thick for.
+        let mut slot: Option<f32> = None;
         let mut blocked: Vec<(usize, f32)> = Vec::new();
         // The legs on which it runs beside the route it follows.
         let doors = job.wire.and_then(|wi| wiring.get(wi)).map_or([false; 2], |w| [w.door.0.is_some(), w.door.1.is_some()]);
@@ -1739,7 +1841,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 let mut mine: Vec<manual::Stop> = stops.iter().filter(|s| s.0 == leg.lineup).map(|s| s.1).collect();
                 // Where it goes over to the other route and leaves it: on that one.
                 if let Some(l) = &leader {
-                    mine.iter_mut().filter(|s| s.joint.is_some()).for_each(|s| s.at = manual::nearest_on(&l.points, s.at));
+                    mine.iter_mut().filter(|s| s.joint.is_some()).for_each(|s| *s = manual::Stop { at: manual::nearest_on(&l.points, s.at), ..*s });
                 }
                 let mut own = mine.clone();
                 let beside = leader.as_ref().filter(|_| inside).and_then(|l| manual::Beside::of(l, h, &mut own, beside_on[i]));
@@ -1830,6 +1932,9 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             if hand.is_some() {
                 laid.entry(leg.lineup).or_default().push(manual::Laid { points: points.clone(), half: job.diameter / 2.0 });
             }
+            if job.kind == RouteKind::Cable {
+                slot = space.narrowest_slot(&points).filter(|w| *w < job.diameter).or(slot);
+            }
             let radii = grid::corner_radii(&points, tighter_bends.unwrap_or(radius));
             ways.push((leg.lineup, points, free, radii));
         }
@@ -1839,10 +1944,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         if let Some(h) = hand.or_else(|| hands.get(&job.key).filter(|_| !item.missed.is_empty())) {
             item.missed.sort_unstable();
             item.missed.dedup();
-            let mut told: Vec<String> = item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)).collect();
+            let mut told: Vec<String> = tighter_bends.map(|r| manual::tighter_message(job.kind, &job.label, r, radius)).into_iter().collect();
+            told.extend(item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)));
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
             told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
-            told.extend(tighter_bends.map(|r| manual::tighter_message(job.kind, &job.label, r, radius)));
             told.extend(blocked.iter().map(|&(i, have)| manual::blocked_message(job.kind, &job.label, &job.ends[i].tag, have, job.straight[i] + radius)));
             if let Some(l) = h.leader.as_ref().filter(|_| inside && !followed) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
@@ -1883,6 +1988,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             items.push(item);
             continue;
         }
+        if let Some(w) = slot {
+            let message = tr_fmt!("Cable {} is {} mm thick, the slots of the cable duct it runs through are {} mm wide: strip its sheath in the duct, or break fingers out.", job.label, format!("{:.1}", job.diameter), format!("{w:.1}"));
+            problems.push(Problem { level: Level::Info, message, target: job.target });
+        }
         let mut length = 0.0;
         for (_, points, free, _) in &ways {
             let (bends, shortest) = grid::bends(points);
@@ -1915,7 +2024,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         // Stretches between bends need room for the arcs of both (the bend radius each);
         // the ways out of the nozzles count, the lane changes are left out.
         let close_bends = ways.iter().any(|(_, points, ..)| grid::close_bends(points, 2.0 * radius) > 0);
-        if close_bends && job.kind != RouteKind::Wire {
+        if close_bends && job.kind != RouteKind::Wire && tighter_bends.is_none() {
             problems.push(Problem { level: Level::Warning, message: tr_fmt!("{} {}: bends closer than the bend radius ({} mm)", job.kind.title(), job.label, format!("{radius:.0}")), target: job.target });
         }
         // A hose with its length set in the schematic must reach along its route.
@@ -1961,6 +2070,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         }
         items = slots.into_iter().flatten().collect();
     }
+    stripped_lengths(&mut items, rules);
     let (mut bundles, branches) = bundles::find(&items, rules.grid.max(5.0));
     // Cable ties hold the bundles of wires and cables that run freely: clear of where
     // their routes bend, join and leave.
@@ -2116,12 +2226,12 @@ pub fn duct_runs(e: &panel::Enclosure, pts: &[V3]) -> Vec<panel::DuctRun> {
     runs
 }
 
-/// The cables and tubes of a routing that run through cable ducts, for their fill
-/// levels (the wires are counted with their routes).
+/// The cables, cores of stripped cables and tubes of a routing that run through cable
+/// ducts, for their fill levels (the wires are counted with their routes).
 pub fn duct_contents(prj: &Project, routing: &Routing) -> Vec<panel::DuctContent> {
     let pos = panel::positions(&prj.layout);
     let mut out = Vec::new();
-    for it in routing.items.iter().filter(|i| i.kind != RouteKind::Wire && i.routed()) {
+    for it in routing.items.iter().filter(|i| (i.kind != RouteKind::Wire || i.core.is_some()) && i.routed()) {
         for (leg, pts) in it.stretches() {
             let Some(start) = leg.or(it.enclosures.first().copied()) else { continue };
             for k in panel::lineup_of(&prj.layout, start) {
@@ -2143,12 +2253,14 @@ pub fn freeze(prj: &mut Project, routing: &Routing, keys: &[String]) -> usize {
     for it in routing.items.iter().filter(|i| i.routed() && (keys.is_empty() || keys.contains(&i.key))) {
         let Some(&k) = it.enclosures.first() else { continue };
         let encs = &prj.layout.enclosures;
+        // What is stripped follows from the cores each time.
+        let length = it.length - it.stripped[0] - it.stripped[1];
         let relative = |k: usize, pts: &[V3]| pts.iter().map(|q| sub(*q, pos[k])).collect::<Vec<V3>>();
         let f = if it.legs.is_empty() {
-            FrozenRoute { key: it.key.as_str().into(), kind: it.kind, enclosure: encs[k].id, points: relative(k, &it.points), length: it.length, legs: Vec::new() }
+            FrozenRoute { key: it.key.as_str().into(), kind: it.kind, enclosure: encs[k].id, points: relative(k, &it.points), length, legs: Vec::new() }
         } else {
             let legs = it.legs.iter().map(|l| FrozenLeg { enclosure: encs[l.enclosure].id, points: relative(l.enclosure, &l.points) }).collect();
-            FrozenRoute { key: it.key.as_str().into(), kind: it.kind, enclosure: encs[k].id, points: Vec::new(), length: it.length, legs }
+            FrozenRoute { key: it.key.as_str().into(), kind: it.kind, enclosure: encs[k].id, points: Vec::new(), length, legs }
         };
         prj.layout.frozen.retain(|x| x.key != it.key);
         prj.layout.frozen.push(f);

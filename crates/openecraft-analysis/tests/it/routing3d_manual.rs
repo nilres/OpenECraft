@@ -373,3 +373,19 @@ fn a_point_close_beside_a_connection_leads_no_wire_across_the_cabinet() {
     }
     assert!(long.is_empty(), "{long:?}");
 }
+
+#[test]
+fn a_wire_that_follows_makes_no_way_back_to_the_start_of_the_other_one() {
+    let (lead, key) = ("-T1:M|-K1:A2", "-F1:2|-T1:L");
+    let mut prj = demo_project();
+    // From -K1 down, to the right below -F1 and up again to -T1: it starts nearer to -F1:2
+    // than it passes it.
+    lay(&mut prj, lead, &[(235.0, 540.0), (100.0, 540.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, lead).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    let start = it.ends[0].point.unwrap();
+    let back = it.points.iter().map(|q| q[0]).fold(f32::INFINITY, f32::min);
+    assert!(it.follows.is_some() && back > start[0] - 45.0, "from {start:?}: {:?}", it.points);
+}

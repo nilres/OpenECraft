@@ -998,9 +998,9 @@ impl Laying<'_> {
         if nearest_along(&line, from) > nearest_along(&line, to) {
             line.reverse();
         }
-        // Over to it where it runs nearest, or where it runs nearest in a cable duct.
-        let places = |set: Option<V3>, q: V3| -> Vec<(V3, f32)> { std::iter::once((q, 0.0)).chain(self.in_duct(&line, q).filter(|_| set.is_none()).map(|d| (d, FARTHER_COST))).collect() };
-        let (starts, goals) = (places(leader.from, from), places(leader.to, to));
+        // Over to it where it runs nearest, or farther on where that is no way back.
+        let places = |set: Option<V3>, q: V3, ahead: bool| -> Vec<(V3, f32)> { std::iter::once((q, 0.0)).chain(self.goes_over(&line, q, ahead).filter(|_| set.is_none()).map(|d| (d, FARTHER_COST))).collect() };
+        let (starts, goals) = (places(leader.from, from, true), places(leader.to, to, false));
         let first = norm(sub(line[1], line[0]));
         // Aside along the surface the route runs along, and away from it.
         let away = if first[2].abs() < 0.7 { [0.0, 0.0, 1.0] } else { [1.0, 0.0, 0.0] };
@@ -1039,18 +1039,18 @@ impl Laying<'_> {
         best.map(|(cost, points)| Stretch { points, cost, automatic: false })
     }
 
-    /// The place in a cable duct on `line` nearest to `q`, where `line` runs nearest to it
-    /// outside of one and farther away than it runs from there to that place: going over to it
-    /// there would be longer than what it runs beside it.
-    fn in_duct(&self, line: &[V3], q: V3) -> Option<V3> {
-        let near = nearest_on(line, q);
-        if self.space.in_channel(near, self.req) {
-            return None;
-        }
+    /// Where a route from `q` goes over to `line` best: no way back along it to where it runs
+    /// nearest to `q`. `ahead`: it runs along it from there to the end of `line`, otherwise it
+    /// comes along it from the start of `line`.
+    fn goes_over(&self, line: &[V3], q: V3, ahead: bool) -> Option<V3> {
         let total = grid::length(line);
         let n = (total / PIECE).ceil().max(1.0) as usize;
-        let at = |k: usize| between(line, total * k as f32 / n as f32, total).first().copied();
-        (0..n).filter_map(at).filter(|p| self.space.in_channel(*p, self.req)).min_by(|x, y| dist(*x, q).total_cmp(&dist(*y, q))).filter(|p| dist(near, q) > (nearest_along(line, *p) - nearest_along(line, near)).abs())
+        let cost = |k: usize| {
+            let s = total * k as f32 / n as f32;
+            let at = between(line, s, total).first().copied()?;
+            Some((APART_COST * dist(at, q) + if ahead { total - s } else { s }, at))
+        };
+        (0..n).filter_map(cost).min_by(|a, b| a.0.total_cmp(&b.0)).map(|c| c.1)
     }
 
     /// The lane `aside` of `line` where it is free, for a route that leaves its ends
@@ -1386,7 +1386,7 @@ pub fn stack(prj: &mut Project, routing: &Routing, key: &str, place: &Place) -> 
         record(prj, key).layer = to;
     } else if let Some(i) = prj.layout.controls.iter().position(|c| c.key == key) {
         prj.layout.controls[i].layer = 0;
-        if prj.layout.controls[i].points.is_empty() && prj.layout.controls[i].follow.is_none() {
+        if prj.layout.controls[i].is_idle() {
             prj.layout.controls.remove(i);
         }
     }
@@ -1497,6 +1497,53 @@ pub fn join(prj: &mut Project, routing: &Routing, key: &str, joint: Joint, point
     }
     prj.layout.frozen.retain(|f| f.key != key);
     Ok(())
+}
+
+/// The sheath of the cable `key` ends at `point` at its end `end` (0 or 1) from now on: its
+/// cores run on one by one. `None`: they part at the device again.
+pub fn strip(prj: &mut Project, routing: &Routing, key: &str, end: usize, point: Option<ControlPoint>) -> Result<(), String> {
+    let it = known(routing, key)?;
+    if it.kind != RouteKind::Cable {
+        return Err(tr_fmt!("{} is no cable: only cables have a sheath", key));
+    }
+    let set = control(&prj.layout, key).is_some_and(|c| c.strip[end].is_some());
+    if point.is_some() && !set && it.ends[end].cores.is_empty() {
+        return Err(tr_fmt!("The cores of {} do not part at a device at this end", key));
+    }
+    if point.is_none() && !set {
+        return Ok(());
+    }
+    if let Some(at) = point.as_ref().and_then(|p| shown_at(prj, p, it.diameter / 2.0)) {
+        // Room for the cores to leave their connection points straight and to bend.
+        let section = prj.cables.iter().find(|c| c.tag == key).map_or("", |c| c.cross_section.as_str());
+        let rules = &prj.layout.routing;
+        let need = rules.grid + rules.bend_radius(RouteKind::Wire, crate::harness::outer_diameter(section));
+        let pos = panel::positions(&prj.layout);
+        let tag = &it.ends[end].tag;
+        let device = panel::locate(prj, tag).map(|(k, i)| add(panel::face_point(&prj.layout.enclosures[k], i.face, [i.x + i.w / 2.0, i.y + i.h / 2.0, i.z]), pos[k]));
+        let cores: Vec<V3> = routing.items.iter().filter(|i| i.core.as_ref().is_some_and(|c| c.cable == key && c.end == end)).filter_map(|i| i.ends[1].point).chain(it.ends[end].cores.iter().copied()).collect();
+        let near = cores.iter().chain(device.iter().filter(|_| cores.is_empty())).map(|q| dist(*q, at)).fold(f32::INFINITY, f32::min);
+        if near < need {
+            return Err(tr_fmt!("The sheath of {} ends {} mm before {}: its cores need {} mm to bend to their connection points", key, format!("{near:.0}"), tag, format!("{need:.0}")));
+        }
+    }
+    record(prj, key).strip[end] = point.map(|p| ControlPoint { slant: false, joint: None, ..p });
+    // Its cores begin elsewhere now, or are no routes of their own any more.
+    let gone = |k: &str| routing.item(k).and_then(|i| i.core.as_ref()).is_some_and(|c| c.cable == key && c.end == end);
+    prj.layout.controls.retain(|c| (c.key != key || !c.is_idle()) && (point.is_some() || !gone(&c.key)));
+    prj.layout.frozen.retain(|f| f.key != key && !gone(&f.key));
+    Ok(())
+}
+
+/// Whether the cores of the cable `it` part at a device at its end `end` (0 or 1).
+pub fn parts_at(it: &RoutedItem, end: usize) -> bool {
+    !it.ends[end].cores.is_empty()
+}
+
+/// The end (0 or 1) of the route `it` nearest to `at` along it.
+pub fn end_near(it: &RoutedItem, at: V3) -> usize {
+    let along = nearest_along(&it.points, at);
+    usize::from(along > grid::length(&it.points) / 2.0)
 }
 
 /// The place on the route `leader` nearest to `at` (layout coordinates), for [`join`].
@@ -1610,7 +1657,7 @@ pub fn set_slant(prj: &mut Project, routing: &Routing, key: &str, n: usize, slan
         len if n == len && len > 0 => c.slant_end = slant,
         _ => {
             if c.points.is_empty() {
-                prj.layout.controls.retain(|c| c.key != key || c.follow.is_some() || c.layer != 0);
+                prj.layout.controls.retain(|c| c.key != key || !c.is_idle());
             }
             return Err(tr_fmt!("Route {} has no control point {}", key, n + 1));
         }

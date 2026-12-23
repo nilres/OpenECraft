@@ -185,6 +185,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "bottom" }));
     c.step("stack_route", json!({ "key": "-Q1:2|-K1:1", "place": "automatic" }));
     c.step("follow_route", json!({ "key": "-Q1:4|-K1:3", "leader": "-Q1:2|-K1:1" }));
+    c.step("strip_cable", json!({ "key": "-W1", "end": 1, "point": { "x": 115, "y": 712.5, "z": 37.5 } }));
     c.step("remove_control_point", json!({ "key": "-Q1:4|-K1:3" }));
     c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
     c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
@@ -492,4 +493,57 @@ fn a_wire_led_through_two_slots_of_one_wall_runs_in_the_duct_between_them() {
         (x(0) - x(1)).abs() > 100.0 && [0, 1].iter().all(|&k| y(k) > o[1] + 2.0 && y(k) < o[1] + duct.h - 2.0)
     });
     assert!(inside, "{} {route}", o[1]);
+}
+
+#[test]
+fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
+    let mut s = demo();
+    let shown = run(&mut s, "show_route", json!({ "key": "-W1", "surfaces": false })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    let it = an.routing.item("-W1").unwrap();
+    let end = it.ends.iter().position(|e| e.cores.len() > 1).unwrap();
+    // On the way it takes.
+    let way = shown["way"].as_array().unwrap();
+    let point = |k: usize| json!({ "enclosure": way[k]["enclosure"], "x": way[k]["in_enclosure"][0], "y": way[k]["in_enclosure"][1], "z": way[k]["in_enclosure"][2] });
+    let e = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1, "point": point(1), "exact": true })).unwrap_err();
+    assert!(e.contains("need"), "too near the device: {e}");
+    // Farther from it.
+    let point = point(3);
+    let out = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1, "point": point, "exact": true })).unwrap();
+    let route = &out["route"];
+    let cores = route["cores"].as_array().unwrap();
+    assert_eq!(cores.len(), it.ends[end].cores.len(), "{route}");
+    assert!(cores.iter().all(|c| c["end"] == json!(end + 1) && c["length_mm"].as_f64().unwrap() > 100.0), "{cores:?}");
+    // In whole centimetres, as long as the longest core.
+    let stripped = route["stripped_mm"][end].as_f64().unwrap();
+    let longest = cores.iter().map(|c| c["length_mm"].as_f64().unwrap()).fold(0.0, f64::max);
+    assert!(stripped % 10.0 == 0.0 && stripped >= longest - 0.5 && stripped < longest + 10.5, "{stripped} {longest}");
+    // A core is laid by hand like a wire.
+    let key = cores[0]["key"].clone();
+    let core = run(&mut s, "show_route", json!({ "key": key, "surfaces": false })).unwrap();
+    assert_eq!((&core["core_of"], &core["kind"]), (&json!("-W1"), &json!("wire")));
+    let followed = run(&mut s, "follow_route", json!({ "key": cores[1]["key"], "leader": key })).unwrap();
+    assert_eq!(followed["route"]["follows"], key);
+    // Where the cores run through a duct they fill it.
+    let an = Analysis::build(s.project().unwrap());
+    let mut in_duct = an.routing.clone();
+    let way = in_duct.item("-K1:2|-X1:1").unwrap().points.clone();
+    for i in in_duct.items.iter_mut().filter(|i| i.core.is_some()) {
+        (i.points, i.legs) = (way.clone(), Vec::new());
+    }
+    let filled = |r: &openecraft_core::routing3d::Routing| openecraft_core::routing3d::duct_contents(s.project().unwrap(), r).len();
+    assert_eq!(filled(&in_duct), filled(&an.routing) + cores.len());
+    // Frozen, what is stripped is counted once.
+    let mut frozen = s.project().unwrap().clone();
+    openecraft_core::routing3d::freeze(&mut frozen, &an.routing, &[]);
+    let still = Analysis::build(&frozen);
+    let lengths = |an: &Analysis| an.routing.item("-W1").map(|i| (i.length.round(), i.stripped)).unwrap();
+    assert_eq!(lengths(&still), lengths(&an));
+    // Taken back it is as before.
+    let back = run(&mut s, "strip_cable", json!({ "key": "-W1", "end": end + 1 })).unwrap();
+    assert_eq!((&back["route"]["way"], &back["route"]["length_mm"], &back["route"]["cores"]), (&shown["way"], &shown["length_mm"], &json!([])));
+    assert!(s.project().unwrap().layout.controls.is_empty());
+    for args in [json!({ "key": "-W1", "end": 3 }), json!({ "key": "-K1:2|-X1:1", "end": 1, "point": point })] {
+        assert!(run(&mut s, "strip_cable", args).is_err());
+    }
 }

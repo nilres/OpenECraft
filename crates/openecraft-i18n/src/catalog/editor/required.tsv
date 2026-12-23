@@ -3472,6 +3472,7 @@ Share link copied ({} characters). Many chats and forums cut addresses this long
 Share of the capacity kept free for later additions	Anteil der Kapazität, der für spätere Erweiterungen frei bleibt	Part de la capacité gardée libre pour des ajouts ultérieurs	Parte de la capacidad reservada para ampliaciones posteriores
 Share of the working plane that has it	Anteil der Nutzebene, der ihn hat	Part du plan utile qui l'atteint	Parte del plano de trabajo que lo tiene
 Shared project {} – revision {}, user {}	Gemeinsames Projekt {} – Revision {}, Benutzer {}	Projet partagé {} – révision {}, utilisateur {}	Proyecto compartido {} – revisión {}, usuario {}
+Sheath up to the device	Mantel bis zum Gerät	Gaine jusqu'à l'appareil	Cubierta hasta el aparato
 Sheet	Blatt	Feuille	Hoja
 Shield	Schirm	Blindage	Pantalla
 Shield pigtail	Schirm-Pigtail	Queue de cochon du blindage	Coleta de pantalla
@@ -3710,6 +3711,7 @@ Strings	Strings	Chaînes	Strings
 Strings of this kind in parallel	Strings dieser Art parallel	Chaînes de ce type en parallèle	Strings de este tipo en paralelo
 Strip along the walls that is no part of the working plane	Streifen entlang der Wände, der nicht zur Nutzebene gehört	Bande le long des murs qui ne fait pas partie du plan utile	Franja a lo largo de las paredes que no forma parte del plano de trabajo
 Strip on the rail	Leiste auf der Tragschiene	Bornier sur le rail	Regleta en el carril
+Strip the sheath from here	Ab hier abmanteln	Dégainer à partir d'ici	Quitar la cubierta desde aquí
 Strip {} mm	Abisolieren {} mm	Dénuder {} mm	Pelar {} mm
 Strips / plugs	Klemmleisten / Stecker	Borniers / connecteurs	Regletas / conectores
 Structure (IEC 81346)	Struktur (IEC 81346)	Structure (CEI 81346)	Estructura (IEC 81346)
@@ -3867,6 +3869,7 @@ The browser's file system cannot be used	Das Dateisystem des Browsers kann nicht
 The building with its levels, shafts and stairs	Das Gebäude mit seinen Ebenen, Schächten und Treppen	Le bâtiment avec ses niveaux, gaines et escaliers	El edificio con sus niveles, patinillos y escaleras
 The bundle with protections, fixings and connectors in 3D	Das Bündel mit Schutz, Befestigungen und Steckverbindern in 3D	Le faisceau avec protections, fixations et connecteurs en 3D	El mazo con protecciones, fijaciones y conectores en 3D
 The cable changed while this dialog was open. Reopen it to rename the cable.	Das Kabel wurde bei geöffnetem Dialog geändert. Öffnen Sie den Dialog erneut.	Le câble a changé pendant que cette boîte de dialogue était ouverte. Rouvrez-la pour le renommer.	El cable cambió mientras este diálogo estaba abierto. Vuelva a abrirlo para renombrarlo.
+The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too	Das Kabel endet hier; ab hier laufen seine Adern einzeln zu ihren Anschlüssen, auch durch die Schlitze der Kabelkanäle	Le câble se termine ici ; à partir d'ici, ses conducteurs vont un par un à leurs bornes, aussi par les fentes des goulottes	El cable termina aquí; desde aquí sus conductores van uno a uno a sus conexiones, también por las ranuras de las canaletas
 The change request is gone	Der Änderungsantrag ist nicht mehr da	La demande de modification n'existe plus	La solicitud de cambio ya no existe
 The changes are written in English.	Die Änderungen sind auf Englisch geschrieben.	Les modifications sont rédigées en anglais.	Los cambios están escritos en inglés.
 The changes could not be saved: {}	Die Änderungen konnten nicht gespeichert werden: {}	Les modifications n'ont pas pu être enregistrées : {}	No se pudieron guardar los cambios: {}
@@ -3885,6 +3888,7 @@ The control points of all wires, cables and tubes snap to these lines, the same 
 The conversion cannot be applied, the column is not imported: {}	Die Umrechnung lässt sich nicht anwenden, die Spalte wird nicht importiert: {}	La conversion ne peut pas être appliquée, la colonne n'est pas importée : {}	No se puede aplicar la conversión, la columna no se importa: {}
 The coordinates start from the page origin again	Die Koordinaten beginnen wieder am Ursprung der Seite	Les coordonnées repartent de l'origine de la page	Las coordenadas vuelven a partir del origen de la página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Die Kopie entsteht aus dem auf dem Projektserver gespeicherten Stand. Änderungen, die andere Benutzer noch nicht gespeichert haben, gehören nicht dazu. Sitzungen, Sperren und Zugriffsrechte werden nicht kopiert; das Original bleibt, wie es ist.	La copie est créée à partir de l'état enregistré sur le serveur de projets. Les modifications que d'autres utilisateurs n'ont pas encore enregistrées n'en font pas partie. Les sessions, les verrous et les droits d'accès ne sont pas copiés ; l'original reste tel quel.	La copia se crea a partir del estado guardado en el servidor de proyectos. Los cambios que otros usuarios aún no han guardado no forman parte de ella. Las sesiones, los bloqueos y los derechos de acceso no se copian; el original queda como está.
+The cores part at the device again	Die Adern teilen sich wieder am Gerät auf	Les conducteurs se séparent de nouveau à l'appareil	Los conductores se separan de nuevo en el aparato
 The cover sheet has its own layout now	Das Deckblatt hat jetzt ein eigenes Layout	La page de garde a maintenant sa propre mise en page	La portada tiene ahora su propio diseño
 The crossed wires get free cores of the cable in order	Die gekreuzten Verbindungen erhalten der Reihe nach freie Adern des Kabels	Les fils croisés reçoivent dans l'ordre les conducteurs libres du câble	Los cables cruzados reciben en orden los conductores libres de la manguera
 The current page belongs to option {}.	Die aktuelle Seite gehört zur Option {}.	La page actuelle appartient à l'option {}.	La página actual pertenece a la opción {}.

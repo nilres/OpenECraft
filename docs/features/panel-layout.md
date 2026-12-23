@@ -1493,7 +1493,19 @@ routes laid by hand and those that follow another one; `ways` adds the way of ea
 wire is named by its ends in either order or by its number.
 
 A wire or cable the automatic routing finds no way for can be laid by hand too. Where it
-has no room for its bend radius, it is laid with a smaller one and a message tells which.
+has no room for its bend radius, it is laid with a smaller one and a message tells which
+(`laid_radius_mm` in the answers of the commands).
+
+**Stripping a cable.** A cable too thick for the slots of a cable duct can end before the
+device: *Strip the sheath from here* in the context menu of a cable ends its sheath where it
+was right-clicked, at the end of the cable nearer to that place. From there its cores run one by
+one to their connection points, in their colours, through the slots too; each can be laid by hand
+and follow another route like a wire. The same entry at another place moves the end of the sheath, *Sheath up to the
+device* takes it back. The length stripped is that of the longest core with the reserve of a wire,
+rounded up to the cut length step of the wires (1 cm unless set otherwise); it belongs to the cut
+length of the cable. A message names the cables that are thicker than a slot they run through, and
+shielded cables without a clamp rail near the end of their sheath. Command:
+`strip_cable` with `key`, `end` (1 or 2) and `point`; without a point it takes the stripping back.
 
 **Layers in the cable ducts.** The routing fills a cable duct from its floor up, row on
 row; where a route goes through a wall of the duct, it rises over the closed rim there. *Layer in

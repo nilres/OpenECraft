@@ -235,6 +235,35 @@ impl PanelUi {
         }
     }
 
+    /// The menu entries of a cable, or a core of it, for where its sheath ends.
+    fn strip_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis, menu: &routing_ui::RouteMenu) {
+        let Some(it) = an.routing.item(&menu.key) else { return };
+        let (cable, end) = match &it.core {
+            Some(c) => (c.cable.clone(), c.end),
+            None if it.kind == RouteKind::Cable => (it.key.clone(), manual::end_near(it, menu.at)),
+            None => return,
+        };
+        let set = manual::control(&prj.layout, &cable).is_some_and(|c| c.strip[end].is_some());
+        let parts = set || an.routing.item(&cable).is_some_and(|c| manual::parts_at(c, end));
+        let mut done = None;
+        if ui.add_enabled(parts, egui::Button::new(tr("Strip the sheath from here"))).on_hover_text(tr("The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too")).clicked() {
+            done = Some(manual::joint_at(prj, &an.routing, &menu.key, menu.at).and_then(|p| manual::strip(prj.write(), &an.routing, &cable, end, Some(p))));
+        }
+        if set && ui.button(tr("Sheath up to the device")).on_hover_text(tr("The cores part at the device again")).clicked() {
+            done = Some(manual::strip(prj.write(), &an.routing, &cable, end, None));
+        }
+        if let Some(done) = done {
+            match done {
+                Ok(()) => {
+                    self.select_key(an, &cable);
+                    self.watch(an, &cable);
+                }
+                Err(e) => self.status = e,
+            }
+            ui.close();
+        }
+    }
+
     /// The route selected that can follow another one or be followed: also a wire to the door
     /// that runs on into no other enclosure.
     pub(super) fn follow_key(&self, an: &Analysis) -> Option<String> {
@@ -717,6 +746,7 @@ impl PanelUi {
             ui.close();
         }
         self.follow_menu(ui, prj, an, menu, follows.as_deref());
+        self.strip_menu(ui, prj, an, menu);
         self.stack_menu(ui, prj, an, &menu.key);
         let any = !points.is_empty() || follows.is_some();
         if ui.add_enabled(any, egui::Button::new(tr("Route automatically"))).on_hover_text(tr("Remove its control points and what it follows: the automatic routing lays it again")).clicked() {

@@ -84,6 +84,20 @@ fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::Rout
     super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section)
 }
 
+/// The wire a core of a stripped cable is ([`routing3d::RoutedItem::core`]).
+fn wire_of_core<'a>(an: &'a Analysis, it: &openecraft_core::routing3d::RoutedItem) -> Option<&'a panel::RoutedWire> {
+    let c = it.core.as_ref()?;
+    let (far, pin) = it.key.split_once('|')?;
+    an.wiring.iter().find(|w| w.cable == c.cable && ((w.from == far && w.to == pin) || (w.from == pin && w.to == far)))
+}
+
+/// How a core of a stripped cable is drawn: its colours, width, diameter and what it is.
+fn core_look(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem) -> (Color32, Option<Color32>, f32, f32, super::scene3d::Looks, RouteRef) {
+    let name = wire_of_core(an, it).map_or("", |w| w.color.as_str());
+    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), name, false, false, false);
+    (color, stripe, width, it.diameter, super::scene3d::wire_looks(super::WireColors::of(prj), name, false), RouteRef::Item(it.key.clone()))
+}
+
 /// How the core of the cable `cable` looks at the connection point `at`.
 pub(super) fn core_end(prj: &Project, an: &Analysis, cable: &str, at: &str) -> super::scene3d::EndLook {
     super::terminations::core_ends(prj, an, cable)
@@ -659,7 +673,7 @@ impl PanelUi {
     /// The routes drawn by [`Self::draw_routes_2d`] on the face shown: cables and tubes,
     /// wires on the faces of a room (on the plate they are drawn with the wiring).
     pub(super) fn drawn_2d(&self, it: &routing3d::RoutedItem) -> bool {
-        it.kind != RouteKind::Wire || (self.face != Face::Plate && it.wire.is_some() && it.routed())
+        it.kind != RouteKind::Wire || it.core.is_some() || (self.face != Face::Plate && it.wire.is_some() && it.routed())
     }
 
     /// The key of the route whose control points are edited: the selected cable or tube,
@@ -971,6 +985,8 @@ impl PanelUi {
                     let looks = super::scene3d::wire_looks(super::WireColors::of(prj), &wire.color, done);
                     (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), looks, RouteRef::Wire(wi))
                 }
+                // A core of a stripped cable: in its colour, as thick as it is.
+                (RouteKind::Wire, _) if it.core.is_some() && (self.show_wires || selected_route == Some(it.key.as_str())) => core_look(prj, an, it),
                 (RouteKind::Wire, _) => continue,
                 _ => {
                     if !self.show_wires && selected_route != Some(it.key.as_str()) {
@@ -1007,11 +1023,12 @@ impl PanelUi {
                 let cell = prj.layout.routing.grid.max(if in_room { openecraft_core::routing3d::room::ROOM_GRID } else { 5.0 });
                 let leave = ways_out(it, [points.first().filter(|_| s == 0), points.last().filter(|_| s == last)], cell, &|q| to_view(leg, q));
                 // A wire's ends at the ends of the route (not into an enclosure not shown).
-                let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k) } else { Default::default() });
+                let core = it.core.as_ref().filter(|_| s == last).map(|c| core_end(prj, an, &c.cable, it.key.split_once('|').map_or("", |k| k.1)));
+                let ends = [(0, s == 0), (1, s == last)].map(|(k, at_end)| if let Some(look) = core.clone().filter(|_| k == 1) { look } else if at_end && it.wire.is_some() && it.ends[k].item.is_some() && it.ends[k].cores.is_empty() { route_end(prj, an, it, k) } else { Default::default() });
                 let mut points: Vec<[f32; 3]> = points.iter().map(|q| to_view(leg, *q)).collect();
                 let mut bends = bends.to_vec();
                 bends.resize(points.len(), 0.0);
-                let into = [0, 1].map(|k| if it.wire.is_some() && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
+                let into = [0, 1].map(|k| if (it.wire.is_some() || it.core.is_some()) && leave[k] != [0.0; 3] { ends[k].inserted() } else { 0.0 });
                 // The cores part a little before the devices at the ends of the first and the
                 // last stretch, each into its connection point.
                 let (mut cores, mut core_pins): (Vec<Vec<[f32; 3]>>, Vec<String>) = Default::default();
@@ -1093,12 +1110,12 @@ impl PanelUi {
         let here: Vec<usize> = (0..r.items.len()).filter(|&i| r.items[i].enclosures.contains(&ei) || r.items[i].ends.iter().any(|e| e.enclosure == Some(ei))).collect();
         let open = self.selected_route.is_some() || self.selected_object.is_some();
         egui::CollapsingHeader::new(tr("3D routing")).id_salt("routing3d").default_open(open).show(ui, |ui| {
-            let count = |k: RouteKind| here.iter().filter(|&&i| r.items[i].kind == k && r.items[i].routed()).count();
+            let count = |k: RouteKind| here.iter().filter(|&&i| r.items[i].kind == k && r.items[i].core.is_none() && r.items[i].routed()).count();
             ui.label(tr_fmt!("{} wires, {} cables and {} tubes routed", count(RouteKind::Wire), count(RouteKind::Cable), count(RouteKind::Tube)));
             let bundles = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).count();
             let ties: usize = r.bundles.iter().filter(|b| b.items.iter().any(|i| here.contains(i))).map(|b| b.ties.len()).sum();
             ui.label(tr_fmt!("{} bundles, {} branch points, {} cable ties", bundles, r.branches.len(), ties));
-            for &i in here.iter().filter(|&&i| !r.items[i].routed() && r.items[i].kind != RouteKind::Wire) {
+            for &i in here.iter().filter(|&&i| !r.items[i].routed() && (r.items[i].kind != RouteKind::Wire || r.items[i].core.is_some())) {
                 ui.colored_label(Color32::from_rgb(220, 120, 0), format!("{} {}: {}", r.items[i].kind.title(), r.items[i].label, r.items[i].status_text()));
             }
             ui.separator();

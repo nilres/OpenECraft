@@ -26,7 +26,7 @@ fn item(key: &str, class: Class, diameter: f32, points: Vec<V3>) -> RoutedItem {
         control_error: None,
         automatic: Vec::new(),
         missed: Vec::new(),
-        follows: None,
+        follows: None, core: None, stripped: [0.0; 2],
     }
 }
 

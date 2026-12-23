@@ -2409,6 +2409,31 @@ impl Space {
         })
     }
 
+    /// The width of the narrowest slot of a duct wall the route along `points` runs through
+    /// (not where another duct opens into the duct there, nor over its ends).
+    pub(super) fn narrowest_slot(&self, points: &[V3]) -> Option<f32> {
+        let mut least: Option<f32> = None;
+        for (i, d) in self.ducts.iter().enumerate() {
+            let side = 3 - d.axis - d.depth;
+            let (finger, step) = panel::duct_fingers(d.hi[d.axis] - d.lo[d.axis]);
+            let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
+            for s in points.windows(2) {
+                for wall in [d.lo[side], d.hi[side]] {
+                    let (a, b) = (s[0][side] - wall, s[1][side] - wall);
+                    if a * b >= 0.0 {
+                        continue;
+                    }
+                    let q = add(s[0], scale(sub(s[1], s[0]), a / (a - b)));
+                    let along = q[d.axis] > d.lo[d.axis] + 0.5 && q[d.axis] < d.hi[d.axis] - 0.5;
+                    if step > 0.0 && along && d.height(q) > d.base && d.height(q) < d.top && !in_other(q) {
+                        least = Some(least.map_or(step - finger, |l| l.min(step - finger)));
+                    }
+                }
+            }
+        }
+        least
+    }
+
     /// Cells of the straight ways out of the ends of other routes ([`Space::keep_ways_out`])
     /// a route along `points` runs through.
     pub(super) fn in_ways_out(&self, points: &[V3], req: &Request) -> usize {
