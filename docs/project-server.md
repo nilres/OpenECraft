@@ -66,21 +66,59 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   (revision, id counter, who created and last changed the project) in the data
   directory. A save writes only the files that changed. Project files of earlier versions (`<name>.oec`) are converted at the
   first start and kept as `<name>.oec.bak`.
+- **Projects of an older file format:** the server reads such a project as it is and writes
+  it in the current format at the first save that changes it. From then on older versions of
+  OpenECraft, on the server and on every computer, cannot open the project. Right before
+  that save the server keeps the project as it was, once, in `.backups/<name>/format<N>/` in the
+  data directory (`<N>` is the old format; `format<N>.1` when that name holds another
+  state) and names the place in its log. When the copy cannot be made (disk full, no
+  rights), the save is refused and the project stays as it was. The copies are no projects
+  of the server: no list, page or request shows them, only who can read the data directory
+  reaches them. Deleting a project deletes its copies too. An administrator may delete a
+  copy once nobody needs it.
+- **Restoring such a copy:** stop the server, move `<name>` and `<name>.state.json` out of the
+  data directory, copy the folder `<name>` and the file `<name>.state.json` (if there is one)
+  from `.backups/<name>/format<N>/` into the data directory and start the server version you used
+  before. All changes since the copy are missing then. The current version opens the
+  restored project too and upgrades it again at the next change.
 - With `--token` (or `OPENECRAFT_PROJECT_TOKEN`) every request needs
   `Authorization: Bearer <token>`; without it, user accounts and directories everyone
   who reaches the server can change its projects, but only clients on the server's own
   machine may create users and change the access settings (so nobody else takes the
   server over by creating the first administrator).
-- The server speaks plain HTTP, so tokens and passwords cross the network unencrypted.
-  Keep it on `127.0.0.1` behind a TLS reverse proxy when it is reachable from other
-  machines, e.g. with [Caddy](https://caddyserver.com/), which fetches the certificate:
+- **HTTPS**: `--tls-cert <cert.pem> --tls-key <key.pem>` (`OPENECRAFT_PROJECT_TLS_CERT`,
+  `OPENECRAFT_PROJECT_TLS_KEY`, `tls_cert` / `tls_key` in the configuration file) serves HTTPS with
+  a certificate and its private key (PEM, e.g. from Let's Encrypt); it reads them at the start, so restart it after renewing them.
+  `--tls-self-signed` (`tls_self_signed = true`) makes a self-signed certificate at the
+  first start and keeps it in the folder `.tls` of the data directory; the server logs its fingerprint at
+  every start (`certificate AB12-CD34-EF56-7890 (SHA-256 …)`) for the users to compare.
+  Without a TLS option the server speaks plain HTTP, so tokens and passwords cross the
+  network unencrypted: keep it on `127.0.0.1` behind a TLS reverse proxy when it is
+  reachable from other machines, e.g. with [Caddy](https://caddyserver.com/), which
+  fetches the certificate:
   `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`. The editor
   then uses `https://projects.example.com`.
+- **Require encryption**: the editor, the parts manager and the command line send plain
+  `http://` only to this computer (`localhost`, `127.0.0.1`, `::1`) and refuse it to
+  other servers with a message. It is switched off for tests and closed lab networks in
+  *Settings › Servers › Advanced* (parts manager: *Advanced* beside *Connect*; command
+  line: `OPENECRAFT_REQUIRE_ENCRYPTION=false`). The desktop programs
+  check the certificate against the public certificate authorities: they trust neither a
+  self-signed certificate nor one of a company's own authority yet. A browser trusts what
+  its computer trusts, and a self-signed certificate after its warning. The web editor
+  follows the setting too, also when it is opened over `http://` itself.
 - Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
   with `https://example.com/projects`, start the server with `--base-path /projects`
   (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers
   under the path and still at the root; the editor then uses
   `https://example.com/projects`.
+- Behind a reverse proxy every request comes from the proxy's address: name it with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file), so that
+  failed sign-ins are counted per client. The client is the last address of
+  `X-Forwarded-For`, which nginx (with
+  `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`), Caddy and a Cloudflare
+  Tunnel add; `--client-ip-header` (`client_ip_header`) names another header, which the
+  proxy has to set itself ([Cloudflare](access-control.md#cloudflare-access-parts-server)).
 - **User accounts** (`users.json` in the data directory, Argon2 password hashes):
   viewers open projects read-only, reviewers also save comments, markup and approvals,
   editors lock, change, save and create projects, project managers also delete

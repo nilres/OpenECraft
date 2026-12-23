@@ -114,6 +114,20 @@ start. 3 is independent and closes the roadmap's done-when; it may go second. 5 
   variant's and the function definition's reference; undo of a rename; a name reference of an older file resolves and
   is turned into the ID by a rename; SVG of the renamed project's pages equal before and after.
 
+**What PR 2 changes**
+
+- `PlacedProp::local`: a text changed at a symbol that uses a scheme (`place_property`, a text moved or formatted in
+  the editor's text mode). A project that holds one is written in format 2026.12.21 (`SymbolInst::holds_newest`): 0.1.7
+  would drop the mark on a save. Saving the symbol as a scheme and removing its scheme take the marks away.
+- `props::place_again` keeps the marked texts in place of the scheme's entries of their key; `reapply` (and so
+  `edit_many`) uses it. `apply_to` still replaces every text: choosing a scheme for symbols starts them afresh.
+- `props::reset_property` and the command `reset_placed_property`: the scheme's text of a key again, or the text
+  removed where the scheme does not place the key.
+- `get_page` gives a symbol of a scheme its `scheme` and `user_defined`, each placed text its `user_defined` (there is
+  no `get_symbol` command; the page's symbols are where an agent reads a symbol).
+- Not marked: the connection point designations and contact image (`arrange_symbol_text`), which placing the scheme
+  again still overwrites, and texts changed in the symbol's property dialog (PR 4).
+
 ## Status
 
 - PR 1: built (#1207).

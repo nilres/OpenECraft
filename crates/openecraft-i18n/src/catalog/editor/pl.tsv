@@ -246,6 +246,7 @@ Another variant of an existing macro with this name (e.g. B), chosen when insert
 Answer the open question first, then drop the project again	Najpierw odpowiedz na otwarte pytanie, a następnie ponownie upuść projekt
 Any project file: its settings, forms, structure, potentials and pages start the new project	Dowolny plik projektu: jego ustawienia, formularze, struktura, potencjały i strony stanowią początek nowego projektu
 Appearance	Wygląd
+Append to the open symbol	Dołącz do otwartego symbolu
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Dotyczy wszystkich przewodów tego połączenia; automatyczna numeracja zachowuje numery ręczne
 Applies to report pages, the PDF and the print export.	Dotyczy stron raportów, pliku PDF i eksportu do druku.
 Apply conditions	Zastosuj warunki
@@ -279,6 +280,7 @@ Ask again before this change	Pytaj ponownie przed tą zmianą
 Ask or tell the assistant… # names a page or device, / a prompt	Zapytaj asystenta lub zleć mu zadanie… # wskazuje stronę lub urządzenie, / prompt
 Ask the AI assistant	Zapytaj asystenta AI
 Ask the AI assistant about the selection	Zapytaj asystenta AI o zaznaczenie
+Asks before the two devices are joined	Pyta przed połączeniem obu urządzeń
 Aspects of the pages	Aspekty stron
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identyfikatory i obszary robocze jako plik dla innych projektów
 Assembly {}	Zespół {}
@@ -617,7 +619,7 @@ Consecutive addresses from the start byte, in schematic order	Kolejne adresy od 
 Contact image of coils and overload relays	Obraz styków cewek i przekaźników termicznych
 Contact image placed by hand	Obraz styków umieszczony ręcznie
 Contacts with connection points	Styki z punktami połączeń
-Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Zawartość nieaktywnej opcji jest ukryta: nie jest rysowana, oceniana, raportowana ani eksportowana.
+Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Zawartość nieaktywnej opcji nie jest oceniana, raportowana ani eksportowana. Na swojej stronie jest rysowana blado lub ukryta (Widok › Wyłączone opcje).
 Context	Kontekst
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
 Control point {} of {} moved: routing again…	Przesunięto punkt pośredni {} elementu {}: ponowne prowadzenie…
@@ -672,6 +674,7 @@ Create and open	Utwórz i otwórz
 Create bus cables	Utwórz kable magistrali
 Create draft	Utwórz wersję roboczą
 Create revision	Utwórz rewizję
+Created	Utworzono
 Created on the server	Utworzono na serwerze
 Created {}	Utworzono {}
 Created {} as a copy of {} and opened it	Utworzono {} jako kopię {} i otwarto
@@ -768,6 +771,7 @@ Delete the property and all its values	Usuń właściwość wraz ze wszystkimi w
 Delete this workspace	Usuń ten obszar roboczy
 Delete variant	Usuń wariant
 Delete zone	Usuń strefę
+Deleted	Usunięto
 Deleted completely: {} items of the layout, {} functions on the pages	Usunięto całkowicie: {} elementów układu, {} funkcji na stronach
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Usunięto całkowicie: {} elementów układu, {} funkcji na stronach; {} funkcji pozostaje na stronach, których nie można edytować
 Deletes the report blocks at and below this level with the pages they generated	Usuwa bloki raportów na tym poziomie i poniżej wraz ze stronami, które wygenerowały
@@ -798,6 +802,7 @@ Device numbering…	Numeracja urządzeń…
 Device properties	Właściwości urządzenia
 Device selection	Wybór urządzenia
 Device tags, separated by commas	Oznaczenia urządzeń oddzielone przecinkami
+Device {} exists: {} joins it with its functions, parts and places.	Urządzenie {} istnieje: {} zostanie z nim połączone wraz z funkcjami, artykułami i miejscami.
 Device, terminal, wire and cable markers for marking software	Oznaczniki urządzeń, zacisków, przewodów i kabli dla oprogramowania do opisywania
 Devices ({})	Urządzenia ({})
 Devices are not copied: a device is placed once.	Urządzenia nie są kopiowane: urządzenie jest umieszczane jeden raz.
@@ -920,6 +925,7 @@ Draws the selected symbols, texts, pictures and shapes over the others of their 
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Rysuje zaznaczone symbole, teksty, obrazy i kształty pod innymi tego samego rodzaju
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Rysuje listwę z zaciskami i mostkami, kable z ich żyłami lub szyny miedziane dla warsztatu zamiast tabeli; kolumny formularza nie są używane
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Rysuje symbol większy lub mniejszy; jego teksty zachowują rozmiar, a podłączone przewody podążają za nim
+Draws what switched-off options keep on the pages faint, else it is hidden; it is never printed	Rysuje blado to, co wyłączone opcje zachowują na stronach, w przeciwnym razie jest to ukryte; nigdy nie jest drukowane
 Drilling list (CSV)	Lista otworów (CSV)
 Drilling list of this face (CSV)	Lista otworów tej ściany (CSV)
 Drilling pattern of the face shown as DXF, DWG or CSV	Wzór wierceń pokazanej ściany jako DXF, DWG lub CSV
@@ -941,7 +947,6 @@ Each example builds on the one before and shows more of the features.	Każdy prz
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
-Earlier versions of OpenECraft cannot open the upgraded project.	Wcześniejsze wersje OpenECraft nie mogą otworzyć przekonwertowanego projektu.
 Earth electrodes	Uziomy
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Uziomy budynku (fundamentowy i otokowy, uziomy pionowe klikane na planie sytuacyjnym) i jego ochrona odgromowa z iglicami klikanymi na dachach
 Earth fault	Zwarcie doziemne
@@ -1296,6 +1301,7 @@ Import GSDML / ESI…	Importuj GSDML / ESI…
 Import KiCad board as device…	Importuj płytkę KiCad jako urządzenie…
 Import PDF comments…	Importuj komentarze PDF…
 Import a file of another system to see what it changes in the project.	Zaimportuj plik innego systemu, aby zobaczyć, co zmienia w projekcie.
+Import as new symbol	Importuj jako nowy symbol
 Import changes	Zmiany z importu
 Import check scheme…	Importuj schemat kontroli…
 Import failed: {}	Import nie powiódł się: {}
@@ -1315,6 +1321,7 @@ Import workspaces…	Importuj obszary robocze…
 Imported	Zaimportowane
 Imported {}	Zaimportowano {}
 Imported {} entries of the property library	Zaimportowano {} wpisów biblioteki właściwości
+Imported {} entries of the property library; kept the project's newer revisions of {}	Zaimportowano {} wpisów biblioteki właściwości; zachowano nowsze rewizje projektu: {}
 Imported {} into the parts database	Zaimportowano do bazy artykułów: {}
 Imported {} macros	Zaimportowano makra: {}
 Imported {} page templates	Zaimportowano szablony stron: {}
@@ -1594,6 +1601,7 @@ Measured	Zmierzony
 Measures against common cause failure (at least 65 points)	Środki przeciwko uszkodzeniom spowodowanym wspólną przyczyną (co najmniej 65 punktów)
 Median illuminance outside	Mediana natężenia oświetlenia na zewnątrz
 Merge a symbol library file	Scal plik biblioteki symboli
+Merge devices	Połącz urządzenia
 Merged with the parts already known: {}	Scalono z już znanymi artykułami: {}
 Messages ({})	Komunikaty ({})
 Messages of this session	Komunikaty tej sesji
@@ -1845,6 +1853,8 @@ Not declared	Nie podano
 Not every setting of the settings files of this computer could be read	Nie wszystkie ustawienia z plików ustawień tego komputera udało się odczytać
 Not found: {}	Nie znaleziono: {}
 Not imported, as a standard of the project has them: {}	Nie zaimportowano, ponieważ ma je norma projektu: {}
+Not imported, as the project has newer revisions of them: {}	Nie zaimportowano, ponieważ projekt ma ich nowsze rewizje: {}
+Not imported: {} objects	Nie zaimportowano: {} obiektów
 Not in the project parts – synchronize in parts management	Brak wśród artykułów projektu – zsynchronizuj w zarządzaniu artykułami
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
@@ -2042,6 +2052,7 @@ Page templates (JSON) from another project	Szablony stron (JSON) z innego projek
 Page tree	Drzewo stron
 Page {} (deleted)	Strona {} (usunięta)
 Page {} ({})	Strona {} ({})
+Page {} belongs to option {}, which is switched off.	Strona {} należy do opcji {}, która jest wyłączona.
 Page {} cannot be told apart by its name, rename it first	Strony {} nie można odróżnić po nazwie, najpierw zmień jej nazwę
 Page {} is locked by {}: nothing can be copied onto it.	Strona {} jest zablokowana przez {}: nie można na nią nic skopiować.
 Page {} is now page {}	Strona {} jest teraz stroną {}
@@ -2865,14 +2876,17 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otwórz lub zamknij drzwi szafy (urządzenia na drzwiach i ich przewody poruszają się razem z nimi); kąt jest w menu prawego kliknięcia
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Wychyl ramy uchylne z otwartej szafy lub z powrotem: to, co jest zamontowane na ramie, obraca się z nią, jej przewody do zawiasu
 Switch off the check \"{}\"	Wyłącz kontrolę \"{}\"
+Switch the option on	Włącz opcję
 Switched off for this installation ({})	Wyłączone dla tej instalacji ({})
 Switched off on this computer ({})	Wyłączone na tym komputerze ({})
+Switched-off option	Wyłączona opcja
+Switched-off options	Wyłączone opcje
 Switches	Łączniki
 Switches the options with a condition by the configurator options	Przełącza opcje z warunkiem zgodnie z opcjami konfiguratora
 Switches to this workspace with its panes at their default places	Przełącza na ten obszar roboczy z panelami w ich domyślnych miejscach
 Switches, push buttons and room thermostats	Łączniki, przyciski i termostaty pokojowe
 Symbol editor	Edytor symboli
-Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteka symboli (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)	Biblioteka symboli (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF)
 Symbol table import failed: {}	Import tablicy symboli nie powiódł się: {}
 Symbol to replace	Symbol do zastąpienia
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbole i przewody na tej stronie są rysowane, ale nie są analizowane (brak urządzeń, połączeń i raportów).
@@ -2971,6 +2985,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Światło dzienne pomieszczeń w ciągu roku pogodowego działki: udział godzin użytkowania, w których samo osiąga wymagane natężenie oświetlenia, godziny zbyt ciemne i zbyt jasne, godziny słońca oraz każda godzina roku wybranego pomieszczenia
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dni od lewej do prawej, godziny każdego od dołu do góry, w kolorach natężenia oświetlenia średnio na płaszczyźnie roboczej; linie oznaczają godziny użytkowania
 The definition was changed meanwhile: Save replaces that version	Definicja zmieniła się w międzyczasie: Zapisz zastępuje tamtą wersję
+The description and the values of the existing device stay; only missing ones are filled in.	Opis i wartości istniejącego urządzenia pozostają; uzupełniane są tylko brakujące.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Urządzenie lub puszka rozgałęźna obwodu, z której wychodzi kabel następnego urządzenia: tam obwód się rozgałęzia
 The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu
@@ -3042,12 +3057,15 @@ The names of the pages follow	Nazwy stron zmieniają się wraz z tym
 The new features of every version of OpenECraft, one page per version	Nowe funkcje każdej wersji OpenECraft, jedna strona na wersję
 The new symbol cuts {} wires	Przewody przecięte przez nowy symbol: {}
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Następne kliknięcie lub wpisany punkt staje się punktem bazowym tej strony: pasek stanu pokazuje współrzędne względem niego, a wpisane x y zaczynają się od niego; !x y wpisuje punkt strony
+The object belongs to option {}, which is switched off.	Obiekt należy do opcji {}, która jest wyłączona.
 The object has changed in the meantime	Obiekt został w międzyczasie zmieniony
 The open project already has your version	Otwarty projekt ma już Twoją wersję
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Otwarty projekt ma zmiany, które nie są jeszcze zapisane na serwerze projektów. Pojawi się pytanie, czy najpierw je zapisać; częścią kopii są tylko zapisane zmiany.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otwarty projekt jest lokalną kopią odzyskiwania tego projektu. Jego zmian nie ma na serwerze projektów i nie są częścią kopii.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otwarty projekt jest lokalną kopią odzyskiwania. Jego zmiany nie są zapisane na serwerze projektów; zanim otworzy się wspólny projekt, zdecydujesz, czy zapisać je lokalnie, czy odrzucić.
 The open project keeps its own number of undo steps: {}	Otwarty projekt ma własną liczbę kroków cofania: {}
+The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Otwarty symbol zawiera obiekty: zaimportować rysunek jako nowy symbol czy dołączyć go do otwartego symbolu?
+The page belongs to a switched-off option – read only	Strona należy do wyłączonej opcji – tylko do odczytu
 The page has changed	Strona uległa zmianie
 The page keeps this grid size; the other pages use yours	Strona zachowuje ten rozmiar siatki; pozostałe strony używają Twojego
 The page name gets the section number	Nazwa strony otrzymuje numer sekcji
@@ -3124,6 +3142,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca
+The selected symbol as DXF drawing	Wybrany symbol jako rysunek DXF
 The service answered with an error ({}): {}	Usługa odpowiedziała błędem ({}): {}
 The service answered with an error: {}	Usługa odpowiedziała błędem: {}
 The service cannot be reached: {}	Usługa jest nieosiągalna: {}
@@ -3619,6 +3638,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} at {}, {}	{} o {}, {}
 {} attached to {}	Dołączono {} do {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} należy do folderu projektu. Wybierz ten folder: przeglądarka poprosi o odczyt jego plików, zachowa kopię projektu we własnym systemie plików i tam ją otworzy. Folder na komputerze pozostanie bez zmian.
+{} belongs to option {}, which is switched off.	{} należy do opcji {}, która jest wyłączona.
 {} bundles, {} branch points	Wiązki: {}, punkty rozgałęzień: {}
 {} bundles, {} branch points, {} cable ties	Wiązki: {}, punkty rozgałęzień: {}, opaski kablowe: {}
 {} bus cables created	Utworzone kable magistrali: {}

@@ -272,12 +272,10 @@ fn deleting_a_coupled_plug_is_reported_once_and_uncoupling_clears_both_rows() {
 }
 
 #[test]
-fn a_coupled_plug_is_saved_in_format_11_and_read_back() {
+fn a_coupled_plug_is_saved_and_read_back() {
     let mut prj = Project::default();
     two_plugs(&mut prj);
-    assert!(prj.file_format() < openecraft_core::model::DATED_FORMAT);
     couple(&mut prj, "-X2", "-X3").unwrap();
-    assert_eq!(prj.file_format(), openecraft_core::model::DATED_FORMAT);
     let back = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(counterpart(&back, "-X2").as_deref(), Some("-X3"));
     assert_eq!(coupled(&back), coupled(&prj));

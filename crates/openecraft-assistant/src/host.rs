@@ -360,7 +360,9 @@ const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server d
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
     ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
-    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("setup_git", PROJECT_FILES),
+    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("setup_git", PROJECT_FILES),
+    ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
+    ("branch_*", PROJECT_FILES),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
@@ -546,7 +548,8 @@ impl<'a> ProjectHost<'a> {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
             }
             "batch" => {
-                let batch = output::batch_steps(self.plugins, args)?;
+                // The approvals of the editor name commands, not what a stored script calls: none here yet.
+                let batch = output::batch_steps(self.plugins, None, args)?;
                 if a.flag("dry_run") {
                     return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
                 }

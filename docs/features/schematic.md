@@ -425,7 +425,9 @@ scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
 bold / italic, transparency and plot style name; new items land on the default layer of their kind;
 DXF / DWG export per layer. *Move up* and *Move down* change the order of the list (command
 `move_layer`; renaming and deleting are `rename_layer` and `remove_layer`); the order is for
-display only and does not change what draws on top.
+display only and does not change what draws on top. The texts of symbols and wires (device tag,
+placed properties, connection point designations, contact image, wire labels) can be put on a layer in the
+text mode and take its colour, text style, transparency and visibility.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 
@@ -634,7 +636,7 @@ into the page) to place it with tag, address and designations. Command:
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,
-`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), its position and
+`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), its position and
 whether its connection points are evaluated (`analysed`); a device placed nowhere has an
 empty list.
 
@@ -658,6 +660,14 @@ for untranslated texts. *Project data › Export as PDF in language* (command li
 with `language`) puts out the documentation per language – project texts from the
 dictionary, reports and title blocks in that language (English, German, French,
 Spanish; other languages get English report headings).
+
+One entry covers all texts that differ only in their numbers: in the source line and its
+translation, `%0` to `%99` each stand for one run of digits. `Motor %0` translates
+"Motor 1" and "Motor 40", and "1.3kw" is `%0.%1kw`, a decimal number being two, so that the
+German text can be `%0,%1 kW`. The translation may name them in another order or more than
+once. The entry of the text itself wins, then the one with the fewest placeholders. A
+translation that names a placeholder its line does not have is refused. Such entries come
+into the dictionary by CSV or the command `set_translation`.
 
 ## Project templates
 

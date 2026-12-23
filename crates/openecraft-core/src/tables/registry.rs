@@ -141,6 +141,15 @@ fn locked(prj: &Project, obj: &Object) -> crate::model::released::Refusal {
     }
 }
 
+/// Whether `value` is what the property column `index` shows for a row in one of its units: a
+/// table exported in another unit than the column's, its values rounded for display.
+pub(super) fn shows_property(prj: &Project, kind: TableKind, key: &str, index: usize, value: &str) -> bool {
+    let Some(col) = property_columns(prj, kind, &ViewUnits::new()).into_iter().nth(index) else { return false };
+    let (Some(d), Some(obj)) = (properties::def(prj, &col.key), object_of(prj, kind, key)) else { return false };
+    let stored = properties::get(prj, &obj, &col.key);
+    col.units.iter().any(|unit| d.format_in(&stored, unit) == value)
+}
+
 /// Changes a cell of the property column `index` (counted after the columns of the
 /// table). A quantity typed as a bare number is read in the unit of its column in `units`.
 pub(super) fn set_property_cell(prj: &mut Project, kind: TableKind, key: &str, index: usize, value: &str, units: &ViewUnits) -> Result<bool, String> {
