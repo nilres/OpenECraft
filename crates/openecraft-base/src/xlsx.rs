@@ -4,8 +4,8 @@
 
 use crate::format_lang::{date_text, days_from_civil};
 use crate::xml::{self, esc, Element};
-use crate::zip::{read_zip, ZipWriter};
-use openecraft_i18n::tr;
+use crate::zip::{read_zip, ZipWriter, MAX_UNPACKED};
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::HashMap;
 use std::fmt::Write;
 
@@ -295,6 +295,18 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Sheet>, String> {
 
 /// [`read`], with the cells that have no value told apart.
 pub fn read_cells(bytes: &[u8]) -> Result<Vec<Sheet<Cell>>, String> {
+    read_cells_limited(bytes, MAX_UNPACKED)
+}
+
+/// `limit`: most bytes the rows, the cells with the gaps between them and their texts may take. A
+/// small file could fill far more than it unpacks to (one cell in the last column of every row, one
+/// long shared string in every cell).
+fn read_cells_limited(bytes: &[u8], limit: usize) -> Result<Vec<Sheet<Cell>>, String> {
+    let mut left = limit;
+    let mut take = |size: usize| -> Result<(), String> {
+        left = left.checked_sub(size).ok_or_else(|| tr_fmt!("The archive unpacks to more than {} MB", limit >> 20))?;
+        Ok(())
+    };
     let files: HashMap<String, Vec<u8>> = read_zip(bytes)?.into_iter().collect();
     let text = |name: &str| files.get(name).map(|b| String::from_utf8_lossy(b).into_owned());
     let not_xlsx = || tr("Not an Excel workbook (.xlsx)").to_string();
@@ -321,6 +333,7 @@ pub fn read_cells(bytes: &[u8]) -> Result<Vec<Sheet<Cell>>, String> {
         for row in sheet.descendants("row") {
             // Row numbers out of range count as missing (the row after the last one).
             let r = row.attr("r").and_then(|r| r.parse::<usize>().ok()).filter(|r| (1..=MAX_ROWS).contains(r)).unwrap_or(rows.len() + 1);
+            take(r.saturating_sub(rows.len()) * std::mem::size_of::<Vec<Cell>>())?;
             while rows.len() < r {
                 rows.push(Vec::new());
             }
@@ -342,6 +355,7 @@ pub fn read_cells(bytes: &[u8]) -> Result<Vec<Sheet<Cell>>, String> {
                         formatted(v, format, from_1904)
                     }
                 };
+                take((col + 1).saturating_sub(cells.len()) * std::mem::size_of::<Cell>() + text.len())?;
                 while cells.len() <= col {
                     cells.push(Cell::Text(String::new()));
                 }

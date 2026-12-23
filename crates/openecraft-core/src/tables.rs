@@ -10,6 +10,7 @@ use crate::netlist::{pin_designation, Net, Netlist};
 use crate::parts::PartRef;
 use crate::symbols::Func;
 use crate::xlsx::{self, Cell};
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum TableKind {
@@ -825,7 +826,7 @@ pub fn to_xlsx(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<u8> {
 pub fn apply_file(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, bytes: &[u8]) -> Result<(usize, Vec<String>), String> {
     if bytes.starts_with(b"PK") {
         let rows = table_sheet(prj, kind, xlsx::read_cells(bytes)?)?;
-        return apply_rows(prj, nl, open, kind, &rows);
+        return apply_rows(prj, nl, open, kind, &rows, true);
     }
     let text = std::str::from_utf8(bytes).map_err(|_| tr("Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8").to_string())?;
     apply_csv(prj, nl, open, kind, text)
@@ -850,13 +851,7 @@ fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -
             best = Some((known, rows));
         }
     }
-    let (_, mut rows) = best.ok_or_else(|| tr("The first column must be Key").to_string())?;
-    // A workbook leaves out the empty cells at the end of a row: they are cleared, not missing.
-    let width = rows[0].len();
-    for r in rows.iter_mut().filter(|r| r.len() < width) {
-        r.resize(width, Cell::Text(String::new()));
-    }
-    Ok(rows)
+    best.map(|(_, rows)| rows).ok_or_else(|| tr("The first column must be Key").to_string())
 }
 
 /// Applies a CSV written by [`to_csv`] (and changed in a spreadsheet): every editable
@@ -865,10 +860,11 @@ fn table_sheet(prj: &Project, kind: TableKind, sheets: Vec<xlsx::Sheet<Cell>>) -
 pub fn apply_csv(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, text: &str) -> Result<(usize, Vec<String>), String> {
     let records = crate::parts::parse_csv(text.trim_start_matches('\u{feff}'));
     let records: Vec<Vec<Cell>> = records.into_iter().map(|r| r.into_iter().map(Cell::Text).collect()).collect();
-    apply_rows(prj, nl, open, kind, &records)
+    apply_rows(prj, nl, open, kind, &records, false)
 }
 
-fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>]) -> Result<(usize, Vec<String>), String> {
+/// `cleared`: the cells a row ends before are empty (a workbook leaves them out), not missing.
+fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, records: &[Vec<Cell>], cleared: bool) -> Result<(usize, Vec<String>), String> {
     let Some((header, data)) = records.split_first() else { return Err(tr("The file is empty").to_string()) };
     if !is_key(header.first()) {
         return Err(tr("The first column must be Key").to_string());
@@ -878,19 +874,22 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
     };
     let columns: Vec<Option<usize>> = header.iter().skip(1).map(|h| column_index(prj, kind, &shown(h))).collect();
     let current = rows_in(prj, nl, open, kind, &ViewUnits::new());
+    // Of two rows with one key the first is the one found.
+    let by_key: HashMap<&str, &Row> = current.iter().rev().map(|x| (x.key.trim(), x)).collect();
+    let empty = Cell::Text(String::new());
     let built_in = kind.columns().len();
     let (mut changed, mut problems) = (0, Vec::new());
     // Device renames last, so that the other cells still find the device by its key.
     let mut renames = Vec::new();
     for r in data {
         let Some(key) = r.first().map(shown).filter(|k| !k.is_empty()) else { continue };
-        let Some(row) = current.iter().find(|x| x.key.trim() == key) else {
+        let Some(row) = by_key.get(key.as_str()).copied() else {
             problems.push(tr_fmt!("Row {} not found", key));
             continue;
         };
         let key = &row.key;
         for (i, c) in columns.iter().enumerate() {
-            let (Some(c), Some(entered)) = (c, r.get(i + 1)) else { continue };
+            let (Some(c), Some(entered)) = (c, r.get(i + 1).or(cleared.then_some(&empty))) else { continue };
             let value = &shown(entered);
             // As exported: a text with a space at its end or a `\n` of its own is no change.
             if (*c < built_in && !kind.columns()[*c].editable) || row.cells.get(*c).is_none_or(|cell| exported(cell).trim() == exported(value).trim()) {

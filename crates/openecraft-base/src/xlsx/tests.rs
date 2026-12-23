@@ -120,6 +120,24 @@ fn numbers_with_a_format_read_as_the_cell_shows_them() {
 }
 
 #[test]
+fn a_small_workbook_that_fills_too_much_memory_is_refused() {
+    let workbook = |shared: &str, rows: &str| {
+        let mut z = ZipWriter::new("2026-01-01");
+        z.add("xl/workbook.xml", b"<workbook><sheets><sheet name=\"Tab\" sheetId=\"1\"/></sheets></workbook>");
+        z.add("xl/sharedStrings.xml", format!("<sst><si><t>{shared}</t></si></sst>").as_bytes());
+        z.add("xl/worksheets/sheet1.xml", format!("<worksheet><sheetData>{rows}</sheetData></worksheet>").as_bytes());
+        z.finish()
+    };
+    // The last column in every row, and one long text in every cell.
+    let wide = workbook("", &"<row><c r=\"XFD1\"/></row>".repeat(3));
+    let long = workbook(&"x".repeat(300_000), &"<row><c t=\"s\"><v>0</v></c></row>".repeat(4));
+    for file in [wide, long] {
+        assert!(read_cells_limited(&file, 1 << 20).unwrap_err().contains("more than 1 MB"));
+        assert!(read_cells_limited(&file, 1 << 22).is_ok());
+    }
+}
+
+#[test]
 fn a_cell_without_a_value_is_told_apart() {
     let cells = "<c><f>A1*2</f><v></v></c><c t=\"e\"><f>-K2</f><v>#NAME?</v></c><c t=\"str\"><f>\"\"</f><v></v></c><c><f>1+1</f><v>2</v></c><c s=\"1\"/>";
     let row = styled(cells, "0", "").remove(0);
