@@ -230,6 +230,7 @@ impl PanelUi {
             (Tool::LayUnder, _) => tr("Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop"),
             (Tool::FollowRoute, _) if self.hand.follower.is_none() => tr("Click the wire, cable or tube that is to follow another one · Esc: stop"),
             (Tool::FollowRoute, _) => tr("Click the wire, cable or tube it runs beside · Esc: stop"),
+            (_, false) if self.wire_index(an).is_some_and(|w| an.wiring[w].door != (None, None)) => tr("Wires to the door are laid by hand with the command lay_route only · Esc: stop"),
             (_, false) => tr("Click the wire, cable or tube to lay by hand · Esc: stop"),
             _ => tr("Click surfaces: set the next control point, from either end · on a ray: along this axis · arrow keys: move it · Backspace: back · Enter: finish"),
         }
