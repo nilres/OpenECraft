@@ -496,3 +496,38 @@ fn copied_places_go_along_with_the_orientation_of_the_symbol() {
         assert_eq!(prj.pages[0].symbols[1].tag_text, prj.pages[0].symbols[0].tag_text, "read as before");
     }
 }
+
+#[test]
+fn a_text_moved_or_formatted_at_a_symbol_of_a_scheme_is_marked_user_defined() {
+    let mut prj = sample();
+    let idx = Index::build(&prj);
+    let local = |prj: &Project| prj.pages[0].symbols[0].props[0].local;
+    place(&mut prj, &idx, 0, 7, FieldKey::Prop(0), Origin::default(), p(2.0, 0.0));
+    assert!(!local(&prj), "no scheme: nothing to keep apart from");
+    prj.pages[0].symbols[0].scheme = "standard".into();
+    place(&mut prj, &idx, 0, 7, FieldKey::Prop(0), Origin::default(), p(2.0, 0.0));
+    assert!(!local(&prj), "it stays where it was");
+    place(&mut prj, &idx, 0, 7, FieldKey::Prop(0), Origin::default(), p(4.0, 0.0));
+    assert!(local(&prj));
+    prj.pages[0].symbols[0].props[0].local = false;
+    let bigger = Format { size: Some(4.0), ..Format::default() };
+    assert!(set_format(&mut prj, 0, 7, FieldKey::Prop(0), &bigger) && local(&prj));
+    prj.pages[0].symbols[0].props[0].local = false;
+    assert!(!set_format(&mut prj, 0, 7, FieldKey::Prop(0), &bigger) && !local(&prj), "nothing to change");
+}
+
+#[test]
+fn a_text_that_takes_the_settings_of_another_symbol_is_marked_by_its_own_scheme() {
+    // The scheme of the source, whether its text is marked, the scheme of the target, the mark it gets.
+    for (from, marked, to, want) in [("a", false, "a", false), ("a", true, "a", true), ("a", false, "b", true), ("", false, "b", true), ("a", true, "", false)] {
+        let mut prj = terminals();
+        let table = prj.symbol_table();
+        for (s, scheme) in prj.pages[0].symbols.iter_mut().zip([from, to]) {
+            crate::props::add(&table, s, "device.description");
+            s.scheme = scheme.into();
+        }
+        prj.pages[0].symbols[0].props[0].local = marked;
+        assert_eq!(copy_settings(&mut prj, 0, 7, &BTreeSet::from([8])), 0);
+        assert_eq!(prj.pages[0].symbols[1].props[0].local, want, "{from} {marked} {to}");
+    }
+}

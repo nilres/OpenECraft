@@ -413,6 +413,7 @@ fn an_item_of_a_standard_that_only_the_newest_format_holds_needs_it() {
         ("symbol with a condition", template(json!({ "symbol_defs": [{ "key": "user:s", "prims": [when] }] }))),
         ("symbol with an item number", template(json!({ "symbol_defs": [{ "key": "user:s", "number": "1.10" }] }))),
         ("symbol placed with values", template(json!({ "symbols": [{ "id": 1, "sym": "inst_socket_outlet?outlets=3" }] }))),
+        ("text changed at its symbol", template(json!({ "symbols": [{ "id": 1, "sym": "coil", "props": [{ "key": "device.description", "local": true }] }] }))),
         ("part variant", template(json!({ "parts": [{ "number": "B", "variant_of": "A" }] }))),
         ("address areas", template(json!({ "plc_cards": { "-K1": { "areas": [{ "start": 4, "size": 2 }] } } }))),
         ("racks", template(json!({ "plc_stations": [{ "name": "S", "racks": [{ "number": "0" }] }] }))),
