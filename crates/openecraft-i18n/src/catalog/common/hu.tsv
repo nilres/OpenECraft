@@ -111,6 +111,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Closed: nothing is routed along it	Lezárva: semmi sem halad rajta
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
 Coding: {}	Kódolás: {}
@@ -297,6 +298,7 @@ Harnesses	Kábelkötegek
 Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság
+Height above the mounting plate	Magasság a szerelőlap fölött
 Highest short-circuit current	Legnagyobb zárlati áram
 History	Előzmények
 Hose no.	Tömlőszám
@@ -359,6 +361,7 @@ Legal and privacy	Jogi információk és adatvédelem
 Legal notice	Impresszum
 Legal notice of the operator, disclaimer and privacy notice	Az üzemeltető impresszuma, felelősségkizárás és adatvédelmi tájékoztató
 Length	Hossz
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	A kábelcsatornák közötti vezetékeknél és tömlőknél számított hossz mm-ben (0: a rajz szerint)
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
@@ -533,6 +536,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objektum
 Off	Ki
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
@@ -811,6 +815,7 @@ State	Állapot
 Status	Állapot
 Step {} of the batch ({}) failed, the batch was taken back: {}	A köteg {}. lépése ({}) sikertelen, a köteg vissza lett vonva: {}
 Stop	Leállítás
+Stored scripts	Tárolt szkriptek
 String	String
 Strip	Sorkapocs
 Structure	Struktúra
@@ -912,6 +917,7 @@ Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
 Unknown macro box	Ismeretlen makródoboz
+Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
@@ -967,6 +973,7 @@ Working plane	Munkasík
 X position in mm (window macros)	X pozíció mm-ben (ablakmakrók)
 Y position in mm, downwards (window macros)	Y pozíció mm-ben, lefelé (ablakmakrók)
 Yes	Igen
+Yes / no	Igen / nem
 Zs max (Ω)	Zs max. (Ω)
 access denied	hozzáférés megtagadva
 approved	jóváhagyva
@@ -997,6 +1004,7 @@ yes	igen
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
 {} cannot be operated by hand	A(z) {} nem működtethető kézzel
+{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
@@ -1009,6 +1017,7 @@ yes	igen
 {} lx, uniformity {}	{} lx, egyenletesség {}
 {} mm	{} mm
 {} must not be negative	A(z) {} nem lehet negatív
+{} on page {}	{}, a(z) {}. oldalon
 {} parts	{} alkatrész
 {} projects	{} projekt
 {} symbols	Szimbólumok: {}

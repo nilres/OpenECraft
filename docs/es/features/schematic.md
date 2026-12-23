@@ -476,7 +476,9 @@ verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación P
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
 predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* cambian el orden de la lista (comando
 `move_layer`; renombrar y eliminar son `rename_layer` y `remove_layer`); el orden solo sirve para
-mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
+mostrarlas y no cambia lo que se dibuja encima. Los textos de símbolos y
+conexiones (designación de dispositivo, propiedades colocadas, designaciones de los puntos de conexión, imagen de contactos, etiquetas de las conexiones) se pueden
+poner en una capa en el modo de texto y toman su color, estilo de texto, transparencia y visibilidad. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
 **Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta
@@ -577,6 +579,15 @@ izquierda, derecha, arriba o abajo para cada una en *Colocación de propiedades*
 con el símbolo y nunca mueve el punto de conexión. Comando:
 `place_pin_label`. La designación de un símbolo con un único punto de conexión (como un
 punto de conexión del dispositivo) se arrastra libremente y conserva su alineación.
+
+*Archivo › Ajustes › Más ajustes del proyecto › Designaciones de conexión* mueve las
+designaciones colocadas automáticamente de todo el proyecto: el *Lado* las prueba primero a
+la izquierda de los trazos (encima de los horizontales) o a la derecha (debajo de los
+horizontales), y los dos desplazamientos las mueven en mm hacia la derecha y hacia abajo
+(negativo: hacia la izquierda y hacia arriba). Una página toma valores propios entre sus
+propiedades (`page.pin_label_side`, `page.pin_label_offset_x`, `page.pin_label_offset_y`).
+Una designación colocada a mano, o cuyo símbolo tiene un desplazamiento propio para ellas,
+se queda donde está.
 
 Un símbolo propio puede indicar el lado en que se prueba primero cada designación:
 seleccione un punto de conexión en el editor de símbolos y elija *Lado de la designación*.
@@ -705,7 +716,7 @@ identificador, dirección y designaciones. Comando:
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
-(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), su
 posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
 colocado en ninguna parte tiene una lista vacía.
 
@@ -731,6 +742,14 @@ como PDF en idioma* (línea de comandos: `export` con `language`) emite la docum
 por idioma – los textos del proyecto a partir del diccionario, los informes y los
 cajetines en ese idioma (inglés, alemán, francés, español; los demás idiomas reciben
 los encabezados de informe en inglés).
+
+Una entrada cubre todos los textos que solo difieren en sus números: en la línea de origen
+y su traducción, `%0` a `%99` representan cada uno una serie de dígitos. `Motor %0` traduce
+«Motor 1» y «Motor 40», y «1.3kw» es `%0.%1kw`, pues un número decimal son dos; así el texto
+alemán puede ser `%0,%1 kW`. La traducción puede nombrarlos en otro orden o varias veces. La
+entrada del propio texto gana, después la que tiene menos marcadores. Una traducción que
+nombra un marcador que su línea no tiene se rechaza. Estas entradas llegan al diccionario por
+CSV o con el comando `set_translation`.
 
 ## Plantillas de proyecto
 

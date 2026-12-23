@@ -238,6 +238,15 @@ fn the_schematic_crosshair_setting_is_stored_with_the_shell() {
 }
 
 #[test]
+fn the_choice_for_switched_off_options_is_stored_with_the_shell() {
+    let shell = ShellState { hide_switched_off: true, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert!(stored.hide_switched_off);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert!(!old.hide_switched_off, "drawn faint unless the user hides it");
+}
+
+#[test]
 fn the_dark_theme_keeps_white_sheets_unless_switched_off() {
     assert!(ShellState::default().white_sheets);
     let old: ShellState = serde_json::from_str("{}").unwrap();
@@ -254,6 +263,15 @@ fn catalog_logos_are_shown_unless_switched_off() {
     assert!(!stored.catalog_logos);
     let old: ShellState = serde_json::from_str("{}").unwrap();
     assert!(old.catalog_logos, "stores written before show the logos");
+}
+
+#[test]
+fn encryption_is_required_unless_switched_off() {
+    let shell = ShellState { require_encryption: false, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert!(!stored.require_encryption);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert!(old.require_encryption, "stores written before require it");
 }
 
 #[test]
@@ -857,10 +875,8 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     app.parts_db = db;
     app.replace_project(prj, Some(index.display().to_string()));
     app.session.commit(true);
-    // The linked part is a part reference, which needs the newest file format (roadmap 2.22): the
-    // fold waits for the user's consent to it.
-    assert!(app.session.raised_from().is_some());
-    app.session.agree_raise();
+    // The folder is already in the newest file format (roadmap 2.2b PR 5c): no consent to wait for.
+    assert!(app.session.raised_from().is_none());
     // The operation journal's transactions reach the files with a fold.
     app.session.fold_now();
     let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;

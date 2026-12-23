@@ -110,6 +110,7 @@ Clearance top	Avstånd uppåt
 Clearances	Avstånd
 Client	Beställare
 Close	Stäng
+Closed: nothing is routed along it	Spärrad: inget dras längs den
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kräver inloggning: använd Logga in med Cloudflare Access
 Code	Kod
 Coding: {}	Kodning: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelstammar
 Heating	Värme
 Height	Höjd
 Height above floor	Höjd över golv
+Height above the mounting plate	Höjd över monteringsplåten
 Highest short-circuit current	Högsta kortslutningsström
 History	Historik
 Hose no.	Slangnr
@@ -357,6 +359,7 @@ Legal and privacy	Juridisk information och integritet
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatörens juridiska information, ansvarsfriskrivning och integritetsmeddelande
 Length	Längd
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Längd i mm som räknas för ledningar och slangar mellan kabelkanaler (0: som ritad)
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
@@ -531,6 +534,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Av
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
@@ -808,6 +812,7 @@ State	Tillstånd
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Steg {} i batchen ({}) misslyckades, batchen togs tillbaka: {}
 Stop	Stopp
+Stored scripts	Lagrade skript
 String	Sträng
 Strip	Plint
 Structure	Struktur
@@ -909,6 +914,7 @@ Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
 Unknown macro box	Okänd makroruta
+Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown node: {}	Okänd nod: {}
 Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}
@@ -964,6 +970,7 @@ Working plane	Arbetsplan
 X position in mm (window macros)	X-position i mm (fönstermakron)
 Y position in mm, downwards (window macros)	Y-position i mm, nedåt (fönstermakron)
 Yes	Ja
+Yes / no	Ja / nej
 Zs max (Ω)	Zs max (Ω)
 access denied	åtkomst nekad
 approved	godkänd
@@ -994,6 +1001,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} cannot be operated by hand	{} kan inte manövreras manuellt
+{} changes of the operation journal were not in the files yet: they were replayed	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan
@@ -1006,6 +1014,7 @@ yes	ja
 {} lx, uniformity {}	{} lx, jämnhet {}
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
+{} on page {}	{} på sida {}
 {} parts	{} artiklar
 {} projects	{} projekt
 {} symbols	{} symboler

@@ -107,6 +107,7 @@ Clearance top	위쪽 이격 거리
 Clearances	이격 거리
 Client	의뢰인
 Close	닫기
+Closed: nothing is routed along it	닫힘: 이 경로로는 아무것도 배선되지 않음
 Code	코드
 Coding: {}	코딩: {}
 Coil voltage	코일 전압
@@ -290,6 +291,7 @@ Harnesses	하네스
 Heating	히터
 Height	높이
 Height above floor	바닥으로부터의 높이
+Height above the mounting plate	장착 플레이트 위 높이
 Highest short-circuit current	최대 단락 전류
 History	기록
 Hose no.	호스 번호
@@ -351,6 +353,7 @@ Legal and privacy	법적 고지 및 개인정보 보호
 Legal notice	법적 고지
 Legal notice of the operator, disclaimer and privacy notice	운영자의 법적 고지, 면책 조항 및 개인정보 처리방침
 Length	길이
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	배선 덕트 사이의 전선과 호스에 적용되는 길이(mm, 0: 그린 대로)
 Letter-code class	문자 코드 클래스
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
@@ -525,6 +528,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	개체
 Off	끄기
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다.
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
@@ -801,6 +805,7 @@ State	상태
 Status	상태
 Step {} of the batch ({}) failed, the batch was taken back: {}	배치의 단계 {} ({})이(가) 실패하여 배치 전체를 취소했습니다: {}
 Stop	정지
+Stored scripts	저장된 스크립트
 String	스트링
 Strip	피복 제거
 Structure	구조
@@ -902,6 +907,7 @@ Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}
 Unknown macro box	알 수 없는 매크로 박스
+Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown node: {}	알 수 없는 노드: {}
 Unknown option {}	알 수 없는 옵션 {}
 Unknown parameter: {}	알 수 없는 매개 변수: {}
@@ -957,6 +963,7 @@ Working plane	작업면
 X position in mm (window macros)	X 위치(mm, 창 매크로)
 Y position in mm, downwards (window macros)	Y 위치(mm, 아래쪽 방향, 창 매크로)
 Yes	예
+Yes / no	예 / 아니요
 Zs max (Ω)	Zs 최대 (Ω)
 access denied	액세스가 거부되었습니다
 approved	승인됨
@@ -997,6 +1004,7 @@ yes	예
 {} lx, uniformity {}	{} lx, 균제도 {}
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
+{} on page {}	페이지 {1}의 {0}
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} symbols	심볼 {}개

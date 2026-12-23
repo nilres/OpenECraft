@@ -3897,3 +3897,36 @@ fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
         assert!(line.color != color("").0, "{core}");
     }
 }
+
+/// #1536: black lines only on the white sheet, never on the dark canvas around it.
+#[test]
+fn the_views_of_the_layout_draw_nothing_dark_on_the_canvas_of_the_dark_theme() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(panel::Enclosure::default());
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    let q = panel::site_poses(&prj)[room].apply([1500.0, 0.0, 1500.0]);
+    openecraft_core::installation::place(&mut prj, room, "GEN.LAMP-CEILING-LED", [q[0], q[2]]).unwrap();
+    let cabinet = prj.layout.enclosures.iter().position(|e| !e.is_room()).unwrap();
+    let an = Analysis::default();
+    let mut draw = |what: &str, view: &mut dyn FnMut(&mut egui::Ui, &mut Project)| {
+        let ctx = egui::Context::default();
+        ctx.set_theme(egui::Theme::Dark);
+        let mut shapes = Vec::new();
+        for _ in 0..2 {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| view(ui, &mut prj));
+            out.textures_delta.clear();
+            shapes = out.shapes.into_iter().map(|s| s.shape).collect::<Vec<_>>();
+        }
+        assert!(shapes.len() > 1, "{what}");
+        assert_eq!(crate::raster::dark_inks(&shapes), Vec::<String>::new(), "{what}");
+    };
+    for face in [Face::Plate, Face::Door, Face::Left] {
+        let mut front = PanelUi { view: View::Front, face, show_heat: true, ..Default::default() };
+        draw(&format!("panel layout {face:?}"), &mut |ui, prj| front.front_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), cabinet, &an, &PartsDb::default()));
+    }
+    let mut plan = PanelUi { view: View::Plan, ..Default::default() };
+    draw("floor plan", &mut |ui, prj| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), room));
+    draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &site_plan::SitePlan::default(), &[], None));
+}

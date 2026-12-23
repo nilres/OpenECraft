@@ -11,6 +11,7 @@ use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
 use crate::model::{Page, Project, SymbolInst};
 use crate::model::options::Item;
+use crate::model::page_types::DeviceScope;
 use crate::model::panel::{ItemKind, PanelItem};
 use crate::representation;
 use crate::symbols::{Category, Func, SymbolDef};
@@ -25,14 +26,6 @@ impl SymbolInst {
     /// Whether the symbol is a further placement of a function drawn elsewhere.
     pub fn is_placement(&self) -> bool {
         self.function != 0
-    }
-
-    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, an auxiliary function, or a terminal or plug pin with a key of
-    /// its place (roadmap 2.21, which those builds would sort by designation), or a function that
-    /// keeps its function template (roadmap 2.22).
-    pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary || !self.sort_key.is_empty() || self.block != 0 || self.template != 0
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview
@@ -121,7 +114,7 @@ impl Project {
         if let Some(found) = self.known_place(id) {
             return Some(found);
         }
-        // A parked function is on no page: asked again for each drawing of its placements.
+        // A switched-off function is on no page: asked again for each drawing of its placements.
         if parked(self).any(|s| s.id == id) {
             return None;
         }
@@ -148,31 +141,33 @@ impl Project {
     }
 }
 
-/// The symbols parked in inactive options, alone or with their page.
+/// The symbols of inactive options, alone or with their page.
 fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
-    prj.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
-        Item::Symbol(s) => std::slice::from_ref(&**s),
-        Item::Page(pg) => &pg.symbols[..],
-        _ => &[],
-    })
+    prj.switched_off().flat_map(|item| item.symbols())
 }
 
-/// The symbols on the pages, then the parked ones.
+/// The symbols on the pages, then the switched-off ones.
 pub fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
     prj.pages.iter().flat_map(|p| &p.symbols).chain(parked(prj))
 }
 
 /// [`every`] to change them.
 fn every_mut(prj: &mut Project) -> impl Iterator<Item = &mut SymbolInst> {
-    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).flat_map(|p| match &mut p.item {
-        Item::Symbol(s) => std::slice::from_mut(&mut **s),
-        Item::Page(pg) => &mut pg.symbols[..],
-        _ => &mut [],
+    fn on_page(pg: &mut Page) -> impl Iterator<Item = &mut SymbolInst> {
+        pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut()))
+    }
+    let held = &mut prj.model_options;
+    let off = held.switched_off_pages.iter_mut().chain(&mut held.lost).flat_map(|p| {
+        let (page, item) = match &mut p.item {
+            Item::Page(pg) => (Some(on_page(pg)), None),
+            item => (None, Some(item.symbols_mut())),
+        };
+        page.into_iter().flatten().chain(item.into_iter().flatten())
     });
-    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).chain(parked)
+    prj.pages.iter_mut().flat_map(on_page).chain(off)
 }
 
-/// The symbols with the hidden ids `ids`, on the pages or parked, in one pass.
+/// The symbols with the hidden ids `ids`, on the pages or switched off, in one pass.
 fn by_id<'a>(prj: &'a Project, ids: &HashSet<u64>) -> HashMap<u64, &'a SymbolInst> {
     let mut out = HashMap::new();
     if !ids.is_empty() {
@@ -183,7 +178,7 @@ fn by_id<'a>(prj: &'a Project, ids: &HashSet<u64>) -> HashMap<u64, &'a SymbolIns
     out
 }
 
-/// The functions the further placements of `prj` name, on the pages or parked.
+/// The functions the further placements of `prj` name, on the pages or switched off.
 fn functions(prj: &Project) -> HashMap<u64, &SymbolInst> {
     by_id(prj, &every(prj).map(|s| s.function).filter(|f| *f != 0).collect())
 }
@@ -262,9 +257,10 @@ pub fn draws_main(prj: &Project, s: &SymbolInst) -> bool {
 
 /// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
 /// a main function on analysed pages, without one the auxiliary ones among them, then the functions drawn in
-/// single-line and the like.
+/// single-line and the like, those also on a page that is not analysed ([`Project::device_scope`]).
 pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
-    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let on = |counts: fn(&Project, &Page) -> bool| prj.pages.iter().enumerate().filter(move |(_, p)| counts(prj, p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let mine = || on(|prj, p| prj.analysed(p));
     let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
     let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
     if !mains.is_empty() {
@@ -274,7 +270,7 @@ pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
     if !auxiliary.is_empty() {
         return auxiliary;
     }
-    mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
+    on(|prj, p| prj.device_scope(p) != DeviceScope::Nothing).filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
 }
 
 /// The function a panel item shows: an item of a whole device is the panel placement of its main function. None for a
@@ -285,7 +281,7 @@ pub fn item_function(prj: &Project, item: &PanelItem) -> Option<u64> {
 }
 
 /// The placement that takes the function `function` of the device `tag` over when its symbol goes: one of a type
-/// that may be the main function before the others, then page order, then the parked ones.
+/// that may be the main function before the others, then page order, then the switched-off ones.
 pub fn heir(prj: &Project, function: u64, tag: &str) -> Option<u64> {
     let main = |s: &SymbolInst| prj.placed_symbol(s.id).is_some_and(|(page, s)| may_be_main(prj, page, s));
     every(prj).filter(|s| s.function == function && s.tag == tag).min_by_key(|s| !main(s)).map(|s| s.id)
@@ -423,7 +419,7 @@ fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
     if tags.is_empty() {
         return BTreeSet::new();
     }
-    // A main function parked in an inactive option comes back.
+    // A main function switched off by an inactive option comes back.
     let is_main = |prj: &Project, s: &SymbolInst| !s.auxiliary && draws_main(prj, s);
     for s in every(prj).filter(|s| is_main(prj, s)) {
         tags.remove(s.tag.as_str());
@@ -444,8 +440,8 @@ fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
 
 /// What the further placements have to follow between `before` and `prj`: the new device tag of
 /// their function, and a function that was deleted, which lives on in one of its placements
-/// ([`heir`]). Functions and placements parked in an inactive option take part: a parked function
-/// is not gone, and a parked placement takes over where none is on a page. A device left with auxiliary
+/// ([`heir`]). Functions and placements switched off by an inactive option take part: a switched-off function
+/// is not gone, and a switched-off placement takes over where none is on a page. A device left with auxiliary
 /// functions alone gets the first of them as its main function.
 pub fn changes(prj: &Project, before: &Project) -> Follow {
     let mut out = Follow { mains: promoted(prj, before), ..Follow::default() };

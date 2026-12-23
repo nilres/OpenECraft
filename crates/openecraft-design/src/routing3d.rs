@@ -37,6 +37,7 @@ pub use bundles::{Branch, Bundle};
 pub use controls::{add_control, control_points, move_control, remove_control};
 pub use shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
 pub use crate::model::routing3d::ShieldEnds;
+pub use crate::panel::network::class_of_net;
 pub use crate::model::routing3d::{Class, ControlPoint, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, Surface, RoutingPath, RoutingRules, ZoneKind};
 pub use crate::model::routing3d::german_zones;
 
@@ -407,7 +408,7 @@ pub fn on_plane(layout: &Layout, w: &RoutedWire) -> bool {
 /// sides ([`grid::Space::mark_loose`]).
 pub fn runs_freely(e: &panel::Enclosure) -> bool {
     let duct = |i: &PanelItem| i.kind == ItemKind::Duct && e.routes_in_ducts_of(i.face);
-    let path = |p: &RoutingPath| p.kind.accepts(RouteKind::Wire) || p.kind.accepts(RouteKind::Cable);
+    let path = |p: &RoutingPath| !p.closed && (p.kind.accepts(RouteKind::Wire) || p.kind.accepts(RouteKind::Cable));
     !e.items.iter().any(duct) && !e.paths.iter().any(path) && !panel::is_rack(e)
 }
 
@@ -418,20 +419,6 @@ pub fn runs_freely(e: &panel::Enclosure) -> bool {
 pub fn ties_in(layout: &Layout, e: &panel::Enclosure, kind: RouteKind, diameter: f32) -> bool {
     let cell = layout.routing.grid.max(if e.is_room() { room::ROOM_GRID } else { 5.0 });
     kind != RouteKind::Tube && runs_freely(e) && diameter <= grid::tied_thickness(cell)
-}
-
-/// Class of a connection from its potential (kind and voltage).
-pub fn class_of_net(prj: &Project, net: &str) -> Class {
-    use crate::potentials::PotentialKind;
-    let Some(p) = prj.potential(net) else { return Class::Control };
-    let volts: f32 = p.voltage.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect::<String>().parse().unwrap_or(0.0);
-    let ac = p.voltage.to_ascii_uppercase().contains("AC");
-    match p.kind {
-        PotentialKind::L | PotentialKind::N | PotentialKind::Pe => Class::Power,
-        PotentialKind::Signal => Class::Signal,
-        _ if (ac && volts > 50.0) || volts > 120.0 => Class::Power,
-        _ => Class::Control,
-    }
 }
 
 /// Class of a cable: signal for shielded and bus cables, otherwise the class of its
@@ -935,7 +922,7 @@ fn wire_points(layout: &Layout, pos: &[V3], w: &RoutedWire) -> Vec<V3> {
     for (ei, route, entry, exit) in w.stretch_passages() {
         let z = if route.via_ducts { DUCT_PROFILE.1 / 2.0 } else { 5.0 };
         v.extend(entry);
-        v.extend(route.points.iter().map(|q| add(layout.enclosures[ei].plate_point(*q, z), pos[ei])));
+        v.extend(route.in_space(z).iter().map(|q| add(layout.enclosures[ei].plate_point(crate::geom::p(q[0], q[1]), q[2]), pos[ei])));
         v.extend(exit);
     }
     grid::simplify(v)
@@ -2183,7 +2170,7 @@ fn apply_to_wire(prj: &Project, pos: &[V3], w: &mut RoutedWire, points: &[V3], e
             }
         }
         let runs = duct_runs(e, &pts.iter().map(|q| sub(*q, pos[k])).collect::<Vec<_>>());
-        panel::Route { points: plate, plate_length: grid::length(pts), via_ducts: !runs.is_empty(), runs }
+        panel::Route { points: plate, plate_length: grid::length(pts), via_ducts: !runs.is_empty(), runs, space: Vec::new(), looped: false }
     };
     let mut it = stretches.into_iter();
     let Some((k0, p0, _)) = it.next() else { return };

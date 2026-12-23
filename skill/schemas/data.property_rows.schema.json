@@ -100,18 +100,7 @@
     },
     "values": {
       "additionalProperties": {
-        "properties": {
-          "group": {
-            "type": "string"
-          },
-          "quantity": {
-            "type": "number"
-          },
-          "text": {
-            "type": "string"
-          }
-        },
-        "type": "object"
+        "$ref": "#/$defs/value"
       },
       "patternProperties": {
         "^0\\.346\\[[0-9]+\\]$": {
@@ -8238,6 +8227,80 @@
           ],
           "description": "Degree of protection",
           "title": "project.ip"
+        },
+        "0.524": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "enum": [
+                    "Left",
+                    "Right"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Side of the connection point designations",
+          "title": "page.pin_label_side"
+        },
+        "0.525": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "const": "length"
+                },
+                "quantity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Rightward shift of the connection point designations: length in m, shown in mm",
+          "title": "page.pin_label_offset_x"
+        },
+        "0.526": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "const": "length"
+                },
+                "quantity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Downward shift of the connection point designations: length in m, shown in mm",
+          "title": "page.pin_label_offset_y"
         },
         "0.53": {
           "anyOf": [

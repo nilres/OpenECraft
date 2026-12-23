@@ -163,6 +163,8 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
     for (e, &c) in v.layout.enclosures.iter_mut().zip(of_enclosure) {
         if c != k {
             e.items.clear();
+            e.paths.clear();
+            e.reservations.clear();
         }
     }
     // The control points of its routes, and of those they follow (one that is gone leaves

@@ -377,7 +377,9 @@ cables anteriores; el dispositivo seleccionado muestra sus puntos de conexión.
 ## Climatización
 
 IEC/TR 60890, en las propiedades de la envolvente: potencia disipada de los dispositivos
-colocados a partir de los datos técnicos de sus artículos (`Power loss: 7.5 W`) más una
+colocados a partir de los datos de montaje o técnicos de sus artículos (`Power loss: 7.5 W`), o la
+*Potencia disipada* indicada en las propiedades del dispositivo (p. ej. una fuente a media
+carga), cada borne de una regleta una vez, en la envolvente donde está colocado, más una
 pérdida adicional, superficie efectiva según el tipo de instalación (individual, en
 fila, exenta, mural, con el techo cubierto), material (coeficiente de transmisión
 térmica), temperatura ambiente y temperatura interior admisible
@@ -1426,6 +1428,16 @@ están hasta que dejan de ser válidos.
 Una ruta de tendido o una reserva seleccionadas en su lista muestran tiradores en la
 vista frontal de la placa de montaje: las esquinas de una ruta, las esquinas y los puntos
 medios de los bordes de una reserva.
+
+Una ruta de tendido une las canaletas de la placa de montaje en las que se encuentra o a las
+que se acerca a menos de 5 mm (también en altura), y las demás rutas que encuentra.
+Canaletas y rutas forman entonces una sola red: los hilos y las mangueras que discurren por
+canaletas toman una ruta de una canaleta a la siguiente, donde su tipo y sus clases los
+admiten, y las longitudes de los hilos y el llenado de las canaletas siguen cada cambio.
+Siguen saliendo de sus dispositivos hacia una canaleta, no hacia una ruta. Una ruta se puede
+*bloquear*: no se tiende nada por ella, tampoco los cables en 3D. Una *longitud fijada*
+cuenta para los hilos y las mangueras en lugar de la dibujada; los cables tendidos en 3D
+conservan la longitud dibujada. El comando `edit_routing_path` cambia una ruta.
 
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un

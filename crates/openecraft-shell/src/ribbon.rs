@@ -159,7 +159,7 @@ pub static TABS: &[Tab] = &[
             g("second_page", tr_const!("Second page"), &[S(C::SecondPageRight), S(C::SecondPageBelow), S(C::SecondPageInWindow), S(C::FreezePage)]),
             g("show", tr_const!("Show"), &[S(C::Grid), S(C::GridSize), S(C::ConnectionPoints), S(C::RevisionMarks), S(C::MacroBoxes), S(C::WireColours), S(C::HighlightDevice)]),
             g("panes", tr_const!("Panes"), &[L(C::Panes), S(C::NextPane), S(C::PreviousPane), S(C::NextOpenPane), S(C::PreviousOpenPane), S(C::NextTab), S(C::PreviousTab), S(C::HidePane), S(C::DockPane), S(C::ResetLayout)]),
-            g("windows", tr_const!("Windows"), &[S(C::View3dInWindow), S(C::PageInWindow), S(C::PageToMainWindow), S(C::MainWorkingWindow), S(C::OpenInNewWindow), S(C::NewInNewWindow), S(C::PageBeside3d), S(C::CrossSelect), S(C::GatherWindows), S(C::FullScreen)]),
+            g("windows", tr_const!("Windows"), &[S(C::PaneInWindow), S(C::View3dInWindow), S(C::PageInWindow), S(C::PageToMainWindow), S(C::MainWorkingWindow), S(C::OpenInNewWindow), S(C::NewInNewWindow), S(C::PageBeside3d), S(C::CrossSelect), S(C::GatherWindows), S(C::FullScreen)]),
             g(
                 "workspaces",
                 tr_const!("Workspaces"),
@@ -174,7 +174,7 @@ pub static TABS: &[Tab] = &[
                     S(C::SaveWorkspace),
                 ],
             ),
-            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon), S(C::TextContrast)]),
+            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon), S(C::TextContrast), S(C::SwitchedOffOptions)]),
             // Last, so that the key tips of the groups before stay as they were.
             g("history", tr_const!("History"), &[S(C::ViewBack), S(C::ViewForward)]),
         ],
@@ -225,7 +225,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner)]),
-            g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests)]),
+            g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests), S(C::Branches)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
             g("options", tr_const!("Options"), &[L(C::Configurator)]),
@@ -474,7 +474,7 @@ impl Page {
             Page::Import => &[C::ImportProject, C::ImportInto, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates, C::ImportWorkspaces],
             Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault, C::ExportWorkspaces],
             Page::Print => &[C::PrintAll, C::PrintPage],
-            Page::Info => &[C::ProjectProperties, C::ProjectMaintenance, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId],
+            Page::Info => &[C::ProjectProperties, C::ProjectMaintenance, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId, C::ReplayConflicts],
             Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::ManageWorkspaces, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate, C::DownloadUpdate, C::SkipUpdate, C::PostponeUpdate],
         }
     }

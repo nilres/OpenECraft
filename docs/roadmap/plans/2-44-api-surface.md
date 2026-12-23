@@ -65,6 +65,21 @@ Out of scope: the before-removal check and operation kinds of plugins (2.47), co
 
 PR 1 is merged (#1176), PR 2 too (#1225). PR 3 puts `interval` on an `events` entry (1 to 3,600 s): a timer thread per plugin sends the gathered events as one `events` request; a failed request keeps them for the next with the same `since`; more than `MAX_STEPS` waiting become one event of `everything`; a dropped plugin sends what it gathered. PR 2 checks the names of `kinds` and `objects` of an external plugin; it has no cap on the object lists: a batch lists all of its ids.
 
+PR 5 is split. 5a has the library kind, its check, the commands on the command line, in MCP and in `batch`; 5b offers them
+in the editor and its assistant, whose remembered approvals name the commands of a script. Code mode and the website do
+not call them yet. The command is `script_<name>`, not `script.<key>`: command names are snake_case, code mode calls
+them as `oec.<command>()`, and AI services refuse a dot in a tool name. `for_each` runs over a list a command or a
+parameter gives, not over an object set of its own.
+
+PR 4: a handler added with `Registry::on_change_edit` (an external one with `"edits": true`) answers steps of `batch`. The
+front end runs them after the handlers, on the project as it is then: not rebased, and dropped when the edit answered was
+undone. Only an event with a step made here is answered, so that in a shared project the plugin of the user who edits
+answers and not that of everyone. The cause is in the log of the session; the history of a project folder does not keep it.
+
+PR 6 is split. 6a has a script's `on`, its arguments from the event and its runs through PR 4. A script comes with the
+project, so it runs by itself only where the user allows it (open question 2): on the command line and in MCP by
+`OPENECRAFT_SCRIPT_TRIGGERS`. 6b lets the editor ask the first time, and keeps the answer on the computer for the script as it is defined then.
+
 ## Order
 
 1, then 2 and 5 in parallel, then 3 and 4, then 6. PR 1 is small and changes no stored data. PR 5 adds a library kind and a storage layout number; it needs no events. PR 6 needs 4 and 5.

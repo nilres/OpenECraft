@@ -110,6 +110,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Closed: nothing is routed along it	Uzavřena: nic se po ní nevede
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
@@ -295,6 +296,7 @@ Harnesses	Kabelové svazky
 Heating	Topení
 Height	Výška
 Height above floor	Výška nad podlahou
+Height above the mounting plate	Výška nad montážní deskou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
@@ -357,6 +359,7 @@ Legal and privacy	Právní informace a ochrana osobních údajů
 Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Délka v mm počítaná pro vodiče a hadice mezi kabelovými kanály (0: jak je nakresleno)
 Letter-code class	Třída písmenného kódu
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Písmena A až Z, další přípustné kódy za | (QA|FC); prázdné: písmena symbolů
 Level	Hladina
@@ -531,6 +534,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	Objekt
 Off	Vypnuto
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
@@ -808,6 +812,7 @@ State	Stav
 Status	Stav
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} dávky ({}) selhal, dávka byla vrácena zpět: {}
 Stop	Stop
+Stored scripts	Uložené skripty
 String	String
 Strip	Svorkovnice
 Structure	Struktura
@@ -909,6 +914,7 @@ Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
 Unknown macro box	Neznámý rámeček makra
+Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
 Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
@@ -964,6 +970,7 @@ Working plane	Pracovní rovina
 X position in mm (window macros)	Poloha X v mm (makra oken)
 Y position in mm, downwards (window macros)	Poloha Y v mm, směrem dolů (makra oken)
 Yes	Ano
+Yes / no	Ano / ne
 Zs max (Ω)	Zs max (Ω)
 access denied	přístup odepřen
 approved	schváleno
@@ -994,6 +1001,7 @@ yes	ano
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně
+{} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
@@ -1006,6 +1014,7 @@ yes	ano
 {} lx, uniformity {}	{} lx, rovnoměrnost {}
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
+{} on page {}	{} na stránce {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} symbols	Symboly: {}

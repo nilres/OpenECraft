@@ -66,6 +66,17 @@ que fonction principale, contact, borne, point API), ou se copient à partir d'u
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
 
+Un symbole peut avoir des **entrées** : des paramètres comme le nombre de prises ou l'USB,
+chacun avec un type (oui / non, nombre, texte), une valeur par défaut et les valeurs
+possibles. Dans l'éditeur de symboles, les points de connexion et les graphiques reçoivent
+une condition sur celles-ci (`usb`, `outlets >= 2`) : ils sont présents tant qu'elle est
+vraie, et un aperçu montre chaque combinaison. Les propriétés d'un symbole placé montrent ses
+entrées sous forme de champs (commande `set_symbol_inputs`). Une modification conserve le
+repère et les fils ; celle qui supprimerait un point de connexion avec un fil est refusée et
+nomme le fil. Le symbole d'installation *Prise, 1 à 4 postes* dessine ainsi de une à quatre
+prises, avec et sans USB et IP44. Le contrôle *Entrées des symboles* liste les entrées sans
+valeur.
+
 La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
 (commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`
 en tête, chaque borne est dessinée carrée ; avec `nfpa`, les bobines, contacts,
@@ -114,6 +125,14 @@ vers le bas, sur la grille de 4 mm, chacun avec un nom et un point qui lui sont 
 sa réponse indique ce qui manque encore au symbole. Les formes remplies d'un dessin ne
 restent remplies que si elles sont noires ou presque ; les plus claires deviennent des
 contours. Un fichier d'image peut peser jusqu'à 4 Mio.
+**DXF :** *Exporter… › Le symbole sélectionné en dessin DXF* écrit le symbole entier :
+lignes, contours, cercles et textes comme tels, tout le reste (remplissages, couleurs,
+conditions, champs, images) en blocs qui le contiennent, les points de connexion en blocs
+`OEC_PIN` avec des champs et les pontages en lignes du calque `OEC_BRIDGE`. *Importer…*
+relit un tel dessin, même modifié dans un programme de CAO, et le dessin de tout autre
+programme comme graphique d'un nouveau symbole ; si le symbole ouvert contient des objets,
+l'éditeur demande s'il faut y ajouter le dessin. Un dessin peut avoir jusqu'à 5 Mo et
+50 000 objets.
 Un élément sélectionné montre des **poignées** comme les formes d'une page : les coins et
 milieux des bords des rectangles, les coins des images (le rapport d'aspect est
 conservé), les extrémités et sommets des lignes et polylignes, quatre points d'un cercle

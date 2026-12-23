@@ -1,7 +1,8 @@
 //! Placement of the connection point designations of a placed symbol: on the side
 //! chosen by hand, or the first side of the connection point that is clear of the
 //! symbol's graphics, wires, other symbols and the other texts of the symbol (the
-//! side the symbol prefers for the connection point first).
+//! side the project or the page asks for, or else the symbol prefers for the connection
+//! point, first), shifted as the project or the page asks for (`settings::pin_label_placing`).
 
 use super::{props_bounds, tag_block_bounds, text_width, SMALL_SIZE};
 use crate::geom::{p, P, R};
@@ -137,7 +138,7 @@ impl Obstacles {
                     corners.iter().for_each(|c| r.extend(w(*c)));
                     o.boxes.push(r);
                 }
-                Prim::Field { .. } | Prim::PropertyBlock(_) => {}
+                Prim::Field { .. } | Prim::PropertyBlock(_) | Prim::When { .. } => {}
             }
         }
         let bounds = s.bounds(def);
@@ -213,12 +214,15 @@ pub fn pin_label_places(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
     }
     let center = s.bounds(def).center();
     let mut obstacles: Option<Obstacles> = None;
+    // Asked only for a designation placed automatically.
+    let mut placing: Option<crate::settings::PinLabelPlacing> = None;
+    // The places the designations before took, without their shift.
+    let mut taken: Vec<R> = Vec::new();
     // Pins on one point (the poles of a single-line symbol) share one designation.
     for (i, text) in pin_label_stacks(def, s) {
         let text = &text;
         let (q, vertical, inward) = lead(def, s, i, center);
         let hand = s.pin_placement(i);
-        let preferred = def.pin_label_sides.get(&i).map(|side| side.on_page(s.rot, s.mirror));
         // Page shift of a place `depth` inside instead of the usual one.
         let deeper = |side: LabelSide, depth: f32| {
             let beside = if vertical { side.dir().y == 0.0 } else { side.dir().x == 0.0 };
@@ -230,15 +234,29 @@ pub fn pin_label_places(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
             let pos = pos + shift;
             (pos, anchor, v, text_box(pos, text, SMALL_SIZE, anchor, v))
         };
-        let (side, shift) = match hand.side {
-            Some(side) => (side.on_page(s.rot, s.mirror), hand.offset.transform(s.rot, s.mirror)),
+        let (side, shift, moved) = match hand.side {
+            Some(side) => (side.on_page(s.rot, s.mirror), hand.offset.transform(s.rot, s.mirror), P::default()),
             None => {
                 let o = obstacles.get_or_insert_with(|| Obstacles::around(prj, idx, page_i, def, s));
+                let placing = *placing.get_or_insert_with(|| crate::settings::pin_label_placing(prj, page_i));
+                let preferred = match placing.right {
+                    Some(right) => Some(match (vertical, right) {
+                        (true, false) => LabelSide::Left,
+                        (true, true) => LabelSide::Right,
+                        (false, false) => LabelSide::Above,
+                        (false, true) => LabelSide::Below,
+                    }),
+                    None => def.pin_label_sides.get(&i).map(|side| side.on_page(s.rot, s.mirror)),
+                };
+                // The side is chosen where the designation usually stands, so that all of them
+                // shift alike; one placed or arranged with a shift of its own keeps it.
+                let own = !hand.is_auto() || (i == 0 && s.pin_label.is_some()) || s.pin_text.as_ref().is_some_and(|t| t.offset != P::default());
+                let offset = if own { P::default() } else { p(placing.offset[0], placing.offset[1]) };
                 let mut best: Option<(usize, LabelSide, P)> = None;
                 for (side, depth) in candidates(vertical, inward, preferred) {
                     let shift = deeper(side, depth) + hand.offset.transform(s.rot, s.mirror);
                     let r = place(side, shift).3;
-                    let n = o.hits(&r) + out.iter().filter(|l| l.bounds.overlaps(&r)).count();
+                    let n = o.hits(&r) + taken.iter().filter(|b| b.overlaps(&r)).count();
                     if best.is_none_or(|(m, ..)| n < m) {
                         best = Some((n, side, shift));
                     }
@@ -246,7 +264,8 @@ pub fn pin_label_places(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
                         break;
                     }
                 }
-                best.map_or((LabelSide::Left, P::default()), |b| (b.1, b.2))
+                let (side, shift) = best.map_or((LabelSide::Left, P::default()), |b| (b.1, b.2));
+                (side, shift + offset, offset)
             }
         };
         let (pos, anchor, v, bounds) = match (i, s.pin_label) {
@@ -259,9 +278,10 @@ pub fn pin_label_places(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
         };
         // The arrangement entry shifts the designations and sets their height.
         let (pos, bounds) = match &s.pin_text {
-            Some(at) => (pos + at.offset, text_box(pos + at.offset, text, at.height(SMALL_SIZE), anchor, v)),
+            Some(at) => (pos + at.offset, text_box(pos + at.offset, text, crate::graphics::Look::of(prj, &at.text.layer).text_size(at.height(SMALL_SIZE)), anchor, v)),
             None => (pos, bounds),
         };
+        taken.push(R { min: bounds.min - moved, max: bounds.max - moved });
         out.push(PinLabelPlace { pin: i, pos, anchor, v, text: text.clone(), side: side.in_symbol(s.rot, s.mirror), shift: shift.untransform(s.rot, s.mirror), bounds });
     }
     out

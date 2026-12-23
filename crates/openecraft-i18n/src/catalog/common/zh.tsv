@@ -107,6 +107,7 @@ Clearance top	顶部间距
 Clearances	间距
 Client	客户
 Close	关闭
+Closed: nothing is routed along it	已关闭：不沿此路径布线
 Code	代码
 Coding: {}	编码：{}
 Coil voltage	线圈电压
@@ -290,6 +291,7 @@ Harnesses	线束
 Heating	加热
 Height	高度
 Height above floor	离地高度
+Height above the mounting plate	安装板以上高度
 Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
@@ -351,6 +353,7 @@ Legal and privacy	法定信息与隐私
 Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
+Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	线槽之间的导线和软管所计的长度，单位 mm（0：按绘制）
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
@@ -525,6 +528,7 @@ Numbers the device tags per structure and identifying letter in schematic order 
 OK	OK
 Object	对象
 Off	关
+Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
@@ -801,6 +805,7 @@ State	状态
 Status	状态
 Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
+Stored scripts	已保存的脚本
 String	组串
 Strip	剥线
 Structure	结构
@@ -902,6 +907,7 @@ Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
 Unknown macro box	未知宏边框
+Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}
 Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
@@ -957,6 +963,7 @@ Working plane	工作面
 X position in mm (window macros)	X 位置 (mm)（窗口宏）
 Y position in mm, downwards (window macros)	Y 位置 (mm)，向下（窗口宏）
 Yes	是
+Yes / no	是 / 否
 Zs max (Ω)	Zs 最大值 (Ω)
 access denied	拒绝访问
 approved	已批准
@@ -997,6 +1004,7 @@ yes	是
 {} lx, uniformity {}	{} lx，均匀度 {}
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
+{} on page {}	页 {1} 上的 {0}
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} symbols	{} 个符号

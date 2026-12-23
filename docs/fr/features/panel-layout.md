@@ -380,7 +380,9 @@ précédents remplissent déjà ; l'appareil sélectionné montre ses points de 
 ## Climatisation
 
 IEC/TR 60890, dans les propriétés de l'armoire : puissance dissipée des appareils
-placés d'après les données techniques de leurs articles (`Power loss: 7.5 W`) plus une
+placés d'après les données de montage ou techniques de leurs articles (`Power loss: 7.5 W`), ou la
+*Puissance dissipée* saisie dans les propriétés de l'appareil (p. ex. une alimentation à
+mi-charge), chaque borne d'un bornier une fois, dans l'armoire où elle est placée, plus une
 dissipation supplémentaire, surface effective selon le type d'installation (seule,
 dans une rangée, isolée, murale, toit couvert), matériau (coefficient de transmission
 thermique), températures ambiante et intérieure admissible
@@ -1455,6 +1457,17 @@ la production et restent tels quels jusqu'à ce qu'ils deviennent invalides.
 Un chemin de routage ou une réservation sélectionné dans sa liste montre des poignées dans la
 vue de face de la plaque de montage : les coins d'un chemin, les coins et milieux des bords
 d'une réservation.
+
+Un chemin de routage relie les goulottes de la plaque de montage dans lesquelles il se
+trouve ou dont il s'approche à moins de 5 mm (en hauteur aussi), et les autres chemins qu'il
+rencontre. Goulottes et chemins forment alors un seul réseau : les fils et les tuyaux qui
+passent dans les goulottes empruntent un chemin d'une goulotte à l'autre, là où son type et
+ses classes les admettent, et les longueurs de fils et le remplissage des goulottes suivent
+chaque modification. Ils quittent toujours leurs appareils vers une goulotte, pas vers un
+chemin. Un chemin peut être *bloqué* : rien n'y est routé, pas même les câbles en 3D. Une
+*longueur imposée* compte pour les fils et les tuyaux au lieu de la longueur dessinée ; les
+câbles routés en 3D gardent la longueur dessinée. La commande `edit_routing_path` modifie un
+chemin.
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme

@@ -201,6 +201,358 @@ fn one_file_needs_no_journal_and_nothing_writes_nothing() {
     assert_eq!(read(&*fs, &dir, "pages/2.json").as_deref(), Some("new 2"));
 }
 
+// Staged steps of a host under the lease of a share (ADR 0008, "Fencing without locks").
+
+use crate::store::lease::{self, Claim, SessionFile, Times};
+
+/// The folder hosted under a lease: the host of session 1 and its fence.
+fn leased() -> (Arc<MemoryFs>, PathBuf) {
+    let (fs, dir) = folder();
+    let Claim::Host(lease) = lease::claim(fs.clone(), &dir, SessionFile { computer: "pc-1".into(), ..SessionFile::default() }, 0, Times::default()).unwrap() else { panic!("hosts") };
+    assert_eq!(lease.file().n, 1);
+    (fs, dir)
+}
+
+/// A takeover by session 2 whose repair did not happen (it failed, or the program stopped
+/// before it): its session file and fence are made, the fence of session 1 moved aside.
+fn move_aside(fs: &Arc<MemoryFs>, dir: &Path) -> u64 {
+    fs.create_new(&dir.join(".session/2.json"), b"{}").unwrap();
+    fs.create_dir_all(&dir.join(".save/stale")).unwrap();
+    fs.rename(&lease::fence(dir, 1), &dir.join(".save/stale/1")).unwrap();
+    fs.create_dir_all(&lease::fence(dir, 2)).unwrap();
+    2
+}
+
+/// Another program takes the folder over once the lease of session 1 ran out.
+fn take_over(fs: &Arc<MemoryFs>, dir: &Path) -> u64 {
+    let Claim::Host(lease) = lease::claim(fs.clone(), dir, SessionFile { computer: "pc-2".into(), ..SessionFile::default() }, 10 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+    lease.file().n
+}
+
+fn entries(fs: &MemoryFs, dir: &Path) -> Vec<String> {
+    let mut names: Vec<String> = fs.list(dir).map(|e| e.into_iter().map(|e| e.name).collect()).unwrap_or_default();
+    names.sort();
+    names
+}
+
+/// A memory file system that runs `takeover` before the rename number `at` (from 0): the
+/// host stalls there, and another program takes the folder over meanwhile.
+struct Stalled {
+    fs: Arc<MemoryFs>,
+    at: usize,
+    renames: Mutex<usize>,
+    takeover: Mutex<Option<Box<dyn FnOnce() + Send>>>,
+}
+
+impl std::fmt::Debug for Stalled {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Stalled").field("at", &self.at).finish_non_exhaustive()
+    }
+}
+
+impl FileSystem for Stalled {
+    fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+        let n = {
+            let mut renames = self.renames.lock().unwrap();
+            *renames += 1;
+            *renames - 1
+        };
+        if n == self.at {
+            if let Some(takeover) = self.takeover.lock().unwrap().take() {
+                takeover();
+            }
+        }
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+}
+
+#[test]
+fn a_staged_step_is_written_in_the_fence_and_renamed_into_place() {
+    let (fs, dir) = leased();
+    let (writes, removes) = step();
+    // Stopped before its first placing rename: the files wait in the fence, the journal names it.
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(1);
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).is_err());
+    let fence = lease::fence(&dir, 1);
+    assert_eq!(entries(&fs, &fence), ["w0", "w1", "w2"], "staged in .save/1/, not beside their places");
+    assert!(leftovers(&fs).is_empty());
+    let journal: serde_json::Value = serde_json::from_slice(&fs.read(&dir.join(STAGED)).unwrap()).unwrap();
+    assert_eq!(journal["stage"], 1);
+    assert_eq!(journal["blake3"].as_array().map(Vec::len), Some(3));
+    assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("old 1"));
+    // The whole step.
+    let (fs, dir) = leased();
+    apply_staged(&*fs, &dir, 1, &writes, &removes, &quick()).unwrap();
+    for (rel, content) in &writes {
+        assert_eq!(read(&*fs, &dir, rel).as_deref().map(str::as_bytes), Some(content.as_slice()), "{rel}");
+    }
+    assert_eq!(read(&*fs, &dir, "pages/3.json"), None);
+    assert!(entries(&fs, &lease::fence(&dir, 1)).is_empty(), "the fence stays, empty");
+    assert!(!fs.exists(&dir.join(STAGED)) && leftovers(&fs).is_empty());
+    // One file: one rename from the fence, no journal.
+    apply_staged(&*fs, &dir, 1, &[("pages/2.json".into(), b"new 2".to_vec())], &[], &quick()).unwrap();
+    assert_eq!(read(&*fs, &dir, "pages/2.json").as_deref(), Some("new 2"));
+    assert!(entries(&fs, &lease::fence(&dir, 1)).is_empty() && !fs.exists(&dir.join(STAGED)));
+}
+
+#[test]
+fn a_host_stalled_in_a_save_whose_fence_was_moved_aside_changes_no_file_afterwards() {
+    let (fs, dir) = leased();
+    let (writes, removes) = step();
+    // The journal and the first file are in place when the host stalls; the lease runs out
+    // and another program takes over, moving the fence aside.
+    let (taker, at) = (fs.clone(), dir.clone());
+    let stalled = Stalled { fs: fs.clone(), at: 2, renames: Mutex::new(0), takeover: Mutex::new(Some(Box::new(move || assert_eq!(move_aside(&taker, &at), 2)))) };
+    let error = apply_staged(&stalled, &dir, 1, &writes, &removes, &quick()).unwrap_err().error;
+    assert_eq!(error, lease::LeaseError::Lost { by: 2 }.to_string(), "it reports that it lost the lease");
+    assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("new 1"), "placed before the takeover");
+    assert_eq!(read(&*fs, &dir, "data/devices.json"), None, "its renames find no source");
+    assert_eq!(read(&*fs, &dir, "project.json"), None);
+    assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("old 3"), "nor does it remove a file");
+    assert!(fs.exists(&dir.join(STAGED)), "the journal stays for the new host");
+    // It wakes again and saves: nothing is written, and no fence is made again.
+    let later = [("pages/2.json".to_string(), b"late 2".to_vec()), ("project.json".to_string(), b"late index".to_vec())];
+    assert_eq!(apply_staged(&*fs, &dir, 1, &later, &["pages/1.json".into()], &quick()).unwrap_err().error, lease::LeaseError::Lost { by: 2 }.to_string());
+    assert_eq!(read(&*fs, &dir, "pages/2.json").as_deref(), Some("old 2"));
+    assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("new 1"));
+    assert!(!fs.exists(&lease::fence(&dir, 1)));
+    // A program that only reads (a guest, a tool, the old host loading a page) leaves the
+    // step to the host, also with its fence moved aside.
+    assert!(recover(&*fs, &dir, &quick()).unwrap().is_none());
+    assert!(fs.exists(&dir.join(STAGED)));
+    assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("old 3"));
+    assert_eq!(entries(&fs, &dir.join(".save/stale/1")), ["w1", "w2"]);
+    // The new host finishes it from the fence moved aside, by the save journal and the hashes of the files.
+    assert_eq!(recover_as(&*fs, &dir, Some(2), &quick()).unwrap().map(|done| done.damaged), Some(Vec::new()));
+    for (rel, content) in &writes {
+        assert_eq!(read(&*fs, &dir, rel).as_deref().map(str::as_bytes), Some(content.as_slice()), "{rel}");
+    }
+    assert_eq!(read(&*fs, &dir, "pages/3.json"), None);
+    assert!(!fs.exists(&dir.join(STAGED)));
+    // The new host saves through its own fence.
+    apply_staged(&*fs, &dir, 2, &later, &[], &quick()).unwrap();
+    assert_eq!(read(&*fs, &dir, "pages/2.json").as_deref(), Some("late 2"));
+}
+
+#[test]
+fn a_crash_between_two_renames_of_a_staged_step_is_repaired() {
+    for by_new_host in [false, true] {
+        let (fs, dir) = leased();
+        let (writes, removes) = step();
+        // The journal and one file are in place when the program dies.
+        let faulty = Faulty::new(&fs);
+        *faulty.fail_after.lock().unwrap() = Some(2);
+        assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).is_err());
+        assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("new 1"));
+        assert_eq!(read(&*fs, &dir, "data/devices.json"), None);
+        // Its fence is still there: a program without the lease leaves the step to its host.
+        assert!(recover(&*fs, &dir, &quick()).unwrap().is_none());
+        assert!(fs.exists(&dir.join(STAGED)));
+        // The host itself at its next save, or the program that took over after the lease.
+        let own = if by_new_host { take_over(&fs, &dir) } else { 1 };
+        // (the takeover finishes it before it reads the files)
+        if !by_new_host {
+            assert_eq!(recover_as(&*fs, &dir, Some(own), &quick()).unwrap().map(|done| done.damaged), Some(Vec::new()));
+        }
+        for (rel, content) in &writes {
+            assert_eq!(read(&*fs, &dir, rel).as_deref().map(str::as_bytes), Some(content.as_slice()), "{rel} {by_new_host}");
+        }
+        assert_eq!(read(&*fs, &dir, "pages/3.json"), None);
+        assert!(!fs.exists(&dir.join(STAGED)) && leftovers(&fs).is_empty());
+        assert!(entries(&fs, &lease::fence(&dir, own)).is_empty());
+        assert_eq!(recover_as(&*fs, &dir, Some(own), &quick()).unwrap(), None, "finished once");
+    }
+}
+
+#[test]
+fn a_staged_file_that_lost_its_bytes_is_not_put_in_place() {
+    for by_takeover in [false, true] {
+        let (fs, dir) = leased();
+        let (writes, removes) = step();
+        let faulty = Faulty::new(&fs);
+        *faulty.fail_after.lock().unwrap() = Some(1);
+        assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).is_err());
+        // A staged file that does not hold what the journal's hash says (cut short on the share).
+        fs.write(&lease::fence(&dir, 1).join("w0"), b"ne").unwrap();
+        if by_takeover {
+            // Counted once by the first save of the new host.
+            let Claim::Host(taken) = lease::claim(fs.clone(), &dir, SessionFile::default(), 10 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+            let held = lease::Held::new(taken);
+            assert_eq!((held.take_damaged(), held.take_damaged()), (1, 0));
+        } else {
+            let own = move_aside(&fs, &dir);
+            assert_eq!(recover_as(&*fs, &dir, Some(own), &quick()).unwrap().map(|done| done.damaged), Some(vec!["pages/1.json".to_string()]), "named as not put in place");
+        }
+        assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("old 1"), "the file stays as it was");
+        assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("new index"));
+    }
+}
+
+/// A memory file system that runs `takeover` before the first rename or removal of `path`:
+/// the program stalls there, and another program takes the folder over meanwhile.
+struct Touching {
+    fs: Arc<MemoryFs>,
+    path: PathBuf,
+    takeover: Mutex<Option<Box<dyn FnOnce() + Send>>>,
+}
+
+impl std::fmt::Debug for Touching {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Touching").field("path", &self.path).finish_non_exhaustive()
+    }
+}
+
+impl Touching {
+    fn touch(&self, path: &Path) {
+        if path == self.path {
+            if let Some(takeover) = self.takeover.lock().unwrap().take() {
+                takeover();
+            }
+        }
+    }
+}
+
+impl FileSystem for Touching {
+    fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
+        self.touch(from);
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> io::Result<()> {
+        self.touch(path);
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+}
+
+#[test]
+fn a_host_that_lost_the_lease_in_the_middle_of_a_repair_removes_nothing() {
+    let (fs, dir) = leased();
+    let (writes, removes) = step();
+    // Host 1 dies after its journal took its place.
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(1);
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).is_err());
+    // Host 2 takes over and finishes the step; it stalls before it removes pages/3.json, and
+    // host 3 takes over, finishes the step, writes pages/3.json again and begins a step of its own.
+    let (taker, at) = (fs.clone(), dir.clone());
+    let live = br#"{"write":["pages/3.json","project.json"],"remove":[],"stage":3}"#;
+    let touching = Arc::new(Touching {
+        fs: fs.clone(),
+        path: dir.join("pages/3.json"),
+        takeover: Mutex::new(Some(Box::new(move || {
+            let me = SessionFile { computer: "pc-3".into(), ..SessionFile::default() };
+            let Claim::Host(_) = lease::claim(taker.clone(), &at, me, 20 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+            let _ = recover_as(&*taker, &at, Some(3), &quick());
+            taker.write(&at.join("pages/3.json"), b"host 3").unwrap();
+            taker.write(&at.join(STAGED), live).unwrap();
+        }))),
+    });
+    let me = SessionFile { computer: "pc-2".into(), ..SessionFile::default() };
+    let Claim::Host(_) = lease::claim(touching.clone(), &dir, me, 10 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+    let _ = recover_as(&*touching, &dir, Some(2), &quick());
+    assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("host 3"), "the file of host 3 stays");
+    assert_eq!(fs.read(&dir.join(STAGED)).unwrap(), live, "and so does its journal");
+}
+
+/// A staged step with the folded number, stopped after its journal and its first file.
+fn stopped_staged() -> (Arc<MemoryFs>, PathBuf) {
+    let (fs, dir) = leased();
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(2);
+    let (mut writes, removes) = step();
+    writes.push(("journal/seq.json".into(), b"7".to_vec()));
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).unwrap_err().journaled);
+    (fs, dir)
+}
+
+#[test]
+fn a_file_changed_after_the_crash_is_not_overwritten_by_the_staged_step() {
+    for by_new_host in [false, true] {
+        let (fs, dir) = stopped_staged();
+        fs.write(&dir.join("project.json"), b"their index").unwrap();
+        fs.write(&dir.join("pages/3.json"), b"their 3").unwrap();
+        let own = if by_new_host { move_aside(&fs, &dir) } else { 1 };
+        let done = recover_as(&*fs, &dir, Some(own), &quick()).unwrap().unwrap();
+        assert_eq!(done.damaged, ["project.json", "pages/3.json"]);
+        assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("their index"));
+        assert_eq!(read(&*fs, &dir, "pages/3.json").as_deref(), Some("their 3"));
+        assert_eq!(read(&*fs, &dir, "data/devices.json").as_deref(), Some("new devices"), "the others are finished");
+        assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "the lines do not count as folded");
+        assert!(!fs.exists(&dir.join(STAGED)) && entries(&fs, &lease::fence(&dir, own)).is_empty());
+    }
+    // Without changes of others the number follows its files.
+    let (fs, dir) = stopped_staged();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(Vec::new()));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json").as_deref(), Some("7"));
+}
+
+#[test]
+fn a_staged_file_that_lost_its_bytes_keeps_the_folded_number_back() {
+    let (fs, dir) = stopped_staged();
+    fs.write(&lease::fence(&dir, 1).join("w1"), b"new dev").unwrap();
+    assert_eq!(recover_as(&*fs, &dir, Some(1), &quick()).unwrap().map(|done| done.damaged), Some(vec!["data/devices.json".to_string()]));
+    assert_eq!(read(&*fs, &dir, "data/devices.json"), None);
+    assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("new index"));
+    assert_eq!(read(&*fs, &dir, "journal/seq.json"), None, "its line is replayed");
+}
+
 /// A step stopped after its journal and its first file.
 fn stopped() -> (Arc<MemoryFs>, PathBuf) {
     let (fs, dir) = folder();
@@ -238,6 +590,24 @@ fn a_half_written_file_beside_its_place_is_never_put_there() {
     assert_eq!(recover(&*fs, &dir, &quick()).unwrap(), Some(vec!["data/devices.json".to_string()]));
     assert_eq!(read(&*fs, &dir, "data/devices.json"), None);
     assert_eq!(read(&*fs, &dir, "project.json").as_deref(), Some("new index"));
+}
+
+#[test]
+fn a_staged_step_keeps_its_journal_from_programs_before_staged_saves() {
+    let (fs, dir) = leased();
+    let (writes, removes) = step();
+    let faulty = Faulty::new(&fs);
+    *faulty.fail_after.lock().unwrap() = Some(1);
+    assert!(apply_staged(&faulty, &dir, 1, &writes, &removes, &quick()).is_err());
+    // A program before staged saves finishes `.save/fold.json` as a step beside its places.
+    assert!(!fs.exists(&dir.join(JOURNAL)), "no journal it would finish");
+    assert!(fs.exists(&dir.join(STAGED)));
+    let own = take_over(&fs, &dir);
+    assert!(!fs.exists(&dir.join(STAGED)), "the new host finished it");
+    for (rel, content) in &writes {
+        assert_eq!(read(&*fs, &dir, rel).as_deref().map(str::as_bytes), Some(content.as_slice()), "{rel}");
+    }
+    assert!(entries(&fs, &lease::fence(&dir, own)).is_empty());
 }
 
 #[test]
@@ -289,4 +659,94 @@ fn a_page_changed_again_after_a_stopped_step_is_no_file_of_another_program() {
     assert_eq!(store.commit_folded(&changes, Some(2), &quick(), None).unwrap().foreign, 0);
     let read = ProjectFolderStore::open_in(&plain, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.pages[1].name, "Second");
+}
+
+/// A project folder of split layout 8 (folder layout 25) on a memory file system, with its project.
+fn folder_of_layout_8(format: crate::model::FileFormat) -> (Arc<MemoryFs>, PathBuf, crate::model::Project) {
+    let mem = MemoryFs::shared();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let plain: Fs = mem.clone();
+    let prj = crate::storage::with_keyed_maps(crate::sample::demo_project());
+    ProjectFolderStore::create_in(&plain, &manifest, &prj).unwrap();
+    crate::store::layout::as_layout_8(&*mem, &manifest, &prj);
+    let index = PathBuf::from("/plant/project.json");
+    let mut node: serde_json::Value = serde_json::from_slice(&mem.read(&index).unwrap()).unwrap();
+    node["project"]["format"] = format.number().into();
+    mem.write(&index, crate::storage::canonical(&node).unwrap().as_slice()).unwrap();
+    (mem, manifest, prj)
+}
+
+/// The formats a folder of layout 8 was written in: by the builds before the store form by ID and by
+/// those of its first steps.
+const LAYOUT_8_FORMATS: [crate::model::FileFormat; 2] = [crate::model::PROP_IDS_FORMAT, crate::model::FORMAT];
+
+/// The files of the tables by device in `mem` named by the tag of a device of `prj` (layouts before 9).
+fn tag_named(mem: &MemoryFs, prj: &crate::model::Project) -> Vec<String> {
+    let stems: Vec<String> = prj.complete().names.iter().map(|(tag, _)| format!("/{}.json", crate::storage::file_stem(tag))).collect();
+    let files = mem.files().into_iter().map(|p| p.to_string_lossy().replace('\\', "/"));
+    files.filter(|p| crate::storage::BY_DEVICE.iter().any(|f| p.contains(&format!("/data/{f}/"))) && stems.iter().any(|s| p.ends_with(s.as_str()))).collect()
+}
+
+/// The tables by device, the layings and the fluid links of a project as the exchange form writes them.
+fn keyed(prj: &crate::model::Project) -> serde_json::Value {
+    serde_json::json!([prj.devices, prj.strips, prj.plugs, prj.plc_cards, prj.layout.laying, prj.fluid.links])
+}
+
+#[test]
+fn an_upgrade_killed_before_its_journal_leaves_the_folder_of_the_older_layout() {
+    for format in LAYOUT_8_FORMATS {
+        let (mem, manifest, prj) = folder_of_layout_8(format);
+        assert!(!tag_named(&mem, &prj).is_empty());
+        // The files of the project: not the journal, the lock, the cache or the backup of the session.
+        // The manifest names the new layout before any file is written (`ProjectFolder::stamp`).
+        let own = |p: &PathBuf| ["project.json", "/data/", "/pages/"].iter().any(|part| p.to_string_lossy().replace('\\', "/").contains(part));
+        let before = mem.files().into_iter().filter(own).map(|p| (p.clone(), mem.read(&p).unwrap())).collect::<Vec<_>>();
+        let faulty = Arc::new(Faulty::new(&mem));
+        let fs: Fs = faulty.clone();
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        let base = store.load().unwrap().project;
+        assert!(store.pages_stale(&base).unwrap());
+        *faulty.writes_fail_from.lock().unwrap() = Some(3);
+        let set = store.changes(Some(&base), &base, true).unwrap();
+        assert!(!store.commit_folded(&set, None, &quick(), None).unwrap_err().journaled);
+        // Every file is as it was: reopened, the project of the older layout, still to be upgraded.
+        let plain: Fs = mem.clone();
+        let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+        let read = store.load().unwrap().project;
+        assert_eq!(keyed(&read), keyed(&prj));
+        assert!(store.pages_stale(&read).unwrap());
+        let changed: Vec<_> = before.iter().filter(|(p, content)| mem.read(p).ok().as_ref() != Some(content)).map(|(p, _)| p).collect();
+        assert!(changed.is_empty() && mem.files().into_iter().filter(own).count() == before.len(), "{format}: {changed:?}");
+    }
+}
+
+#[test]
+fn an_upgrade_killed_at_any_step_reopens_with_the_same_project() {
+    for format in LAYOUT_8_FORMATS {
+        let (mut journaled, mut before) = (0, 0);
+        for killed_after in 1.. {
+            let (mem, manifest, prj) = folder_of_layout_8(format);
+            let faulty = Arc::new(Faulty::new(&mem));
+            let fs: Fs = faulty.clone();
+            let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+            let base = store.load().unwrap().project;
+            *faulty.fail_after.lock().unwrap() = Some(killed_after);
+            let set = store.changes(Some(&base), &base, true).unwrap();
+            let Err(stopped) = store.commit_folded(&set, None, &quick(), None) else { break };
+            // Reopened: the same project; after the journal the next open finishes the step, before it the folder is still to be upgraded.
+            let plain: Fs = mem.clone();
+            let store = ProjectFolderStore::open_in(&plain, &manifest).unwrap();
+            let read = store.load().unwrap().project;
+            assert_eq!(keyed(&read), keyed(&prj), "{killed_after}");
+            assert_eq!(store.pages_stale(&read).unwrap(), !stopped.journaled, "{killed_after}");
+            assert!(!mem.exists(&manifest.parent().unwrap().join(JOURNAL)), "{killed_after}");
+            if stopped.journaled {
+                journaled += 1;
+                assert_eq!(tag_named(&mem, &prj), Vec::<String>::new(), "{format} {killed_after}");
+            } else {
+                before += 1;
+            }
+        }
+        assert!(journaled > 0 && before > 0, "{format}: {journaled} {before}");
+    }
 }

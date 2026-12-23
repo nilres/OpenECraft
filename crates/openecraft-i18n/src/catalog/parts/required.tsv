@@ -123,7 +123,6 @@ Couplings	Kupplungen	Accouplements	Acoplamientos
 Cover plates	Abdeckplatten	Plaques de couverture	Placas de protección
 Create / update the part on the server (Ctrl+S)	Artikel auf dem Server anlegen / aktualisieren (Strg+S)	Créer / mettre à jour l'article sur le serveur (Ctrl+S)	Crear / actualizar el artículo en el servidor (Ctrl+S)
 Create an account on this server	Ein Konto auf diesem Server anlegen	Créer un compte sur ce serveur	Crear una cuenta en este servidor
-Created	Erstellt	Créé	Creado
 Crimp contact	Crimpkontakt	Contact à sertir	Contacto de crimpado
 Cross-connector	Querverbinder	Section de connecteur	Conexiones transversales
 Crusher	Zerkleinerer	Broyeur	Trituradora
@@ -143,7 +142,6 @@ Delete part {}?	Artikel {} löschen?	Supprimer l'article {} ?	¿Eliminar el art�
 Delete parts	Artikel löschen	Supprimer des articles	Eliminar artículos
 Delete user {}? Their open projects are closed.	Benutzer {} löschen? Seine offenen Projekte werden geschlossen.	Supprimer l'utilisateur {} ? Ses projets ouverts sont fermés.	¿Eliminar el usuario {}? Sus proyectos abiertos se cierran.
 Delete user {}? Their sessions and favorites are removed.	Benutzer {} löschen? Seine Sitzungen und Favoriten werden entfernt.	Supprimer l'utilisateur {} ? Ses sessions et favoris seront supprimés.	¿Eliminar el usuario {}? Se eliminarán sus sesiones y favoritos.
-Deleted	Gelöscht	Supprimé	Eliminado
 Device description (GSD, ESI)	Gerätebeschreibung (GSD, ESI)	Description d'appareil (GSD, ESI)	Descripción del dispositivo (GSD, ESI)
 Digital sensor, general	Digitaler Sensor, allgemein	Capteur numérique, général	Sensor digital, general
 Directional control valves	Wegeventile	Distributeurs	Válvulas de distribución
@@ -722,6 +720,7 @@ you	Sie	vous	usted
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados
 {} is larger than {} GB	{} ist größer als {} GB	{} dépasse {} Go	{} supera los {} GB
+{} is not encrypted: use its https:// address. Plain http:// goes only to this computer while Require encryption is on; it is switched off under Advanced, for the command line with OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} ist nicht verschlüsselt: Verwenden Sie die https://-Adresse. Einfaches http:// geht nur an diesen Computer, solange Verschlüsselung erzwingen eingeschaltet ist; ausgeschaltet wird es unter Erweitert, für die Kommandozeile mit OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} n'est pas chiffré : utilisez son adresse https://. Le http:// simple ne va qu'à cet ordinateur tant que Exiger le chiffrement est activé ; il se désactive sous Avancé, pour la ligne de commande avec OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} no está cifrado: use su dirección https://. El http:// sin cifrar solo va a este equipo mientras Exigir cifrado esté activado; se desactiva en Avanzado, para la línea de comandos con OPENECRAFT_REQUIRE_ENCRYPTION=false.
 {} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
 {} of {} parts files	{} von {} Artikeldateien	{} fichiers d'articles sur {}	{} de {} archivos de artículos
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}

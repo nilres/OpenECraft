@@ -82,7 +82,11 @@ pub const INDEX: &str = "project.oecp";
 /// property rows of the index of layout 6 and before are read as before.
 /// 8: the foreign keys of each system in a file of their own, `data/foreign_keys/<x>/<system>~<hash>.json`
 /// ([`Rule::Map`]); those in the index of layout 7 and before are read as before.
-pub const LAYOUT: u32 = 8;
+/// 9: the maps keyed by device or route name it by the ids of the devices and cables (roadmap 2.2b
+/// PR 5d): the rows of the tables by device under `~17` (their files named by it, [`BY_DEVICE`]),
+/// the layings of the routes under `~17:A1|~23:B2` or `~9`, the fluid links under `~17`; the keys by
+/// text of layout 8 and before are read as before.
+pub const LAYOUT: u32 = 9;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
 /// The layout that put records in group files by id.
@@ -120,6 +124,7 @@ const PARTS_FOLDER: &str = "data/parts/";
 const PART_KEY: &str = "number";
 /// The id counter of the project (`Project::next_id`): in the files of client 0 only.
 const NEXT_ID: &str = "next_id";
+pub(crate) const NEXT_ID_FILE: &str = "data/next_id.json";
 const ORDER: &str = "order";
 /// Folder of the embedded files of the split format, named by their hash.
 pub const EMBEDDED: &str = "files/";
@@ -150,6 +155,10 @@ enum Rule {
     /// ([`part_file::stem`]), the order of the list a file of its own naming them by the stem.
     Part,
 }
+
+/// The fields of the tables by device ([`crate::model::ByDevice`]): their keys are the ids of the
+/// devices (`~17`, layout 9).
+pub(crate) const BY_DEVICE: [&str; 4] = ["devices", "strips", "plugs", "plc_cards"];
 
 /// The rules are part of the layout: a version that does not know a rule reads the
 /// project without that field and removes its files with the next save. Whoever
@@ -310,10 +319,61 @@ impl Kept {
 /// Whether the files of a store are not those this version writes for `base`: their layout is older
 /// (one line, defaults written out), their format is older (the identifiers are texts), or the rows
 /// in `structures` (the file of the store, if any) are not the rows of `base` (loading joined a row
-/// away, gave ids). The first commit against such a base writes every file again
+/// away, gave ids), or a row of a device name is not ([`joined_names`]). The first commit against such a base writes every file again
 /// ([`split_since_as`] with `upgrade`). A store whose files cannot be read counts as stale.
 pub fn pages_stale(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
-    older(index) || other_rows(structures, base)
+    older(index) || parks_options(index) || other_rows(structures, base) || joined_names(index, base)
+}
+
+/// Whether the index holds a row of a device name that `base`, read from it, joined into another one of
+/// the same name ([`Project::resolve_names`]), or a row a merge kept for the files that name it: files may
+/// name a device or cable by an id the next index has no row of.
+fn joined_names(index: Option<&[u8]>, base: &Project) -> bool {
+    use crate::model::names::{Kind, ObjectName, Texts};
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        names: Vec<ObjectName>,
+    }
+    let Some(head) = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok()) else { return false };
+    let mut other = head.project.names.iter().filter(|n| n.removed || (n.kind == Kind::Device && base.names.tag_of(n.id).is_none())).peekable();
+    if other.peek().is_none() {
+        return false;
+    }
+    let texts = Texts::of(&base.structures);
+    other.any(|n| n.removed || base.names.contains_key(&n.tag(&texts)))
+}
+
+/// Whether the index holds content parked in the model options, as versions before roadmap 2.23
+/// wrote it: reading put it on its pages, whose files are to be written with the index then.
+fn parks_options(index: Option<&[u8]>) -> bool {
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        model_options: HeadOptions,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadOptions {
+        options: Vec<HeadOption>,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadOption {
+        parked: Vec<serde::de::IgnoredAny>,
+    }
+    let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok());
+    head.is_some_and(|h| h.project.model_options.options.iter().any(|o| !o.parked.is_empty()))
 }
 
 /// Whether the rows in `structures` (the file of a store, if any) are not the rows of `base`.
@@ -328,7 +388,7 @@ fn other_rows(structures: Option<&[u8]>, base: &Project) -> bool {
 /// rows that loading joined or gave ids): its files name each other by what it changed, so one
 /// of them left as it was does not fit the others written again.
 pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &Project) -> bool {
-    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !other_rows(structures, base)
+    head(index).is_some_and(|(layout, format)| layout < LAYOUT && format >= crate::model::FORMAT) && !parks_options(index) && !other_rows(structures, base) && !joined_names(index, base)
 }
 
 /// Whether the file `name`, as this version writes it of files of an older layout (`index`),
@@ -339,7 +399,8 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 /// before 6: the builds of such an index look for a part by the stem of an older name. Not the
 /// index and the files of the property values of a layout before 7: the builds of such an index
 /// read the rows from it alone. Not the index of a layout before 8: the builds of such an index
-/// read the foreign keys from it alone.
+/// read the foreign keys from it alone. The files of layout 8 hold the keys by text of the maps by
+/// device or route, which this version reads beside those by id: each is another form of its file.
 pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
     let layout = head(index).map_or(0, |(layout, _)| layout);
     let pages = layout >= GRAPHICS_LAYOUT || !name.starts_with("pages/");
@@ -381,6 +442,26 @@ pub fn index_format(index: &[u8]) -> Option<FileFormat> {
     head(Some(index)).map(|(_, format)| format)
 }
 
+/// The name of the project an index holds (none: it cannot be read).
+pub(crate) fn index_name(index: &[u8]) -> Option<String> {
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct Head {
+        project: HeadProject,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadProject {
+        info: HeadInfo,
+    }
+    #[derive(Default, Deserialize)]
+    #[serde(default)]
+    struct HeadInfo {
+        name: String,
+    }
+    serde_json::from_slice::<Head>(index).ok().map(|head| head.project.info.name)
+}
+
 /// The layout and the format an index names (none: it cannot be read). A `format` that
 /// names no format counts as newer than every one.
 fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
@@ -398,6 +479,15 @@ fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
     let format = head.project.format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)));
     Some((head.layout, format))
+}
+
+/// The page file and the graphics file of the page that `path`, one of the two, belongs to; none for another file.
+pub fn page_files(path: &str) -> Vec<String> {
+    let page = graphics::page_file(path).or_else(|| {
+        let stem = path.strip_prefix(PAGES)?.strip_prefix('/')?.strip_suffix(".json")?;
+        (!stem.contains('/')).then(|| path.to_string())
+    });
+    page.map(|page| { let drawn = format!("{}{}", page.trim_end_matches(".json"), graphics::EXT); vec![page, drawn] }).unwrap_or_default()
 }
 
 /// The files of the project.
@@ -494,6 +584,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
         };
         old.insert(path.clone(), content);
     }
+    text_keys(&mut old, prj);
     old
 }
 
@@ -548,6 +639,80 @@ pub(crate) fn with_odd_parts(mut prj: Project) -> Project {
     prj
 }
 
+/// `prj` (the demo) with a laying of a route between two named devices, one of a tube to a free end and a fluid link.
+#[cfg(test)]
+pub(crate) fn with_keyed_maps(mut prj: Project) -> Project {
+    prj.normalize();
+    let mut tags = prj.devices.iter().map(|(t, _)| t.clone()).filter(|t| prj.names.get(t).is_some());
+    let (a, b) = (tags.next().unwrap(), tags.next().unwrap());
+    prj.layout.laying.insert(format!("{a}:1|{b}:2").into(), Default::default());
+    prj.layout.laying.insert(format!("hose:{a}:P|free:1").into(), Default::default());
+    prj.fluid.links.insert(a.as_str().into(), vec![b.as_str().into()]);
+    prj.bind_devices();
+    prj
+}
+
+/// The files of the project as layout 8 wrote them: the maps keyed by device or route by their texts,
+/// the rows of the tables by device in files named by their tags ([`BY_DEVICE`]).
+#[cfg(test)]
+pub(crate) fn layout_8_files(prj: &Project) -> Files {
+    let mut files = split(prj).unwrap();
+    to_layout_8(&mut files, prj);
+    files
+}
+
+/// Makes `files`, written by this version for `prj`, those of layout 8 ([`layout_8_files`]); the
+/// files of the project folder too (`store::layout::as_layout_8`).
+#[cfg(test)]
+pub(crate) fn to_layout_8(files: &mut Files, prj: &Project) {
+    text_keys(files, prj);
+    let mut index: canonical::Node = serde_json::from_slice(&files[INDEX]).unwrap();
+    if let canonical::Node::Map(fields) = &mut index {
+        fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(8.into()));
+    }
+    files.insert(INDEX.into(), canonical::written(&index));
+}
+
+/// Keys the maps by device or route in `files`, written by this version for `prj`, by their texts as
+/// the layouts before 9 did: the rows of the tables by device in files named by their tags, the
+/// layings, frozen routes, control points and fluid links by their texts. Each file keeps its form
+/// (one line as layouts 1 and 2 wrote it, or canonical).
+#[cfg(test)]
+pub(crate) fn text_keys(files: &mut Files, prj: &Project) {
+    let names = prj.complete().names.clone();
+    let text = |key: String| crate::model::device_ref::key_id(&key).and_then(|(id, _)| names.tag_of(id)).map_or(key.clone(), str::to_string);
+    let written = |old: &[u8], value: &serde_json::Value| if old.iter().filter(|b| **b == b'\n').count() <= 1 { format!("{value}\n").into_bytes() } else { canonical(value).unwrap() };
+    for field in BY_DEVICE {
+        let folder = format!("data/{field}");
+        let paths: Vec<String> = records(files, &folder).cloned().collect();
+        for path in paths {
+            let old = files.remove(&path).unwrap();
+            let rows: BTreeMap<String, serde_json::Value> = serde_json::from_slice(&old).unwrap();
+            for (key, row) in rows {
+                let tag = text(key);
+                assert!(!tag.starts_with(crate::model::device_ref::ID_MARK), "{tag} names no device of the project");
+                files.insert(record_path(&folder, &file_stem(&tag), true), written(&old, &serde_json::json!({ tag: row })));
+            }
+        }
+    }
+    let exchange = serde_json::to_value(prj).unwrap();
+    if let Some(old) = files.get("data/layout.json").cloned() {
+        let mut node: serde_json::Value = serde_json::from_slice(&old).unwrap();
+        for key in ["laying", "frozen", "controls"] {
+            if node.get(key).is_some() {
+                node[key] = exchange["layout"][key].clone();
+            }
+        }
+        files.insert("data/layout.json".into(), written(&old, &node));
+    }
+    let old = files[INDEX].clone();
+    let mut index: serde_json::Value = serde_json::from_slice(&old).unwrap();
+    if index["project"]["fluid"].get("links").is_some() {
+        index["project"]["fluid"]["links"] = exchange["fluid"]["links"].clone();
+        files.insert(INDEX.into(), written(&old, &index));
+    }
+}
+
 /// The files of the project as layout 5 wrote them: the part files by their older names.
 #[cfg(test)]
 pub(crate) fn layout_5_files(prj: &Project) -> Files {
@@ -558,6 +723,7 @@ pub(crate) fn layout_5_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(5.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, prj);
     files
 }
 
@@ -571,6 +737,7 @@ pub(crate) fn layout_4_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(4.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, prj);
     files
 }
 
@@ -596,6 +763,7 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
         fields.iter_mut().filter(|(key, _)| key == "layout").for_each(|(_, layout)| *layout = canonical::Node::Value(3.into()));
     }
     files.insert(INDEX.into(), canonical::written(&index));
+    text_keys(&mut files, &prj);
     files
 }
 
@@ -618,6 +786,12 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
         kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
     }
+    // The holders name their devices and cables by id, the tables by device are keyed by it: what shows a tag
+    // whose id is another now is written again (the tables compare by tag, not by id).
+    let moved = last.map(|last| prj.refs_moved_from(last)).unwrap_or_default();
+    if !moved.is_empty() {
+        kept.fields.retain(|field| !crate::model::Project::REF_FIELDS.contains(field) && !BY_DEVICE.contains(field));
+    }
     let embedded = Rc::new(RefCell::new(Files::new()));
     let sink = embedded.clone();
     let mut files = Files::new();
@@ -626,7 +800,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     let unique = |pages: &[Page]| pages.iter().map(|pg| pg.id).collect::<BTreeSet<_>>().len() == pages.len();
     let own_pages = unique(&prj.pages);
     let before: BTreeMap<u64, &Page> = last.filter(|last| unique(&last.pages)).map(|last| last.pages.iter().map(|pg| (pg.id, pg)).collect()).unwrap_or_default();
-    let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
+    let unchanged = |pg: &Page, was: &Page| pg == was && !moved.on(pg) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
             if own_pages && (only.is_none() || scope.is_some()) {
@@ -638,7 +812,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
+                        if was.is_some_and(|was| graphics::engineering_eq(pg, was) && !moved.on(pg) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
                             files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
@@ -1199,7 +1373,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         let own = prj.complete();
         structure_refs::carry(&own.structures, &from.structures, pages.iter_mut().filter(|pg| ours.contains(&pg.id)));
         if !index {
-            structure_refs::carry_parked(&own.structures, &from.structures, &mut out.model_options);
+            structure_refs::carry_switched_off(&own.structures, &from.structures, &mut out.model_options);
         }
         // The report blocks and pre-planning segments of our side follow the rename too.
         if !theirs("report_blocks") {
@@ -1217,6 +1391,8 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         out.next_id = out.next_id.max(from.next_id);
     }
     out.fix_next_id();
+    // The pages and the options can come from different sides.
+    crate::options::settle(&mut out);
     // Its number stays registered when the files taken over lost the client file: the
     // next save writes it again.
     if let Some(own) = prj.clients.get(prj.client).filter(|_| prj.client != 0 && out.clients.get(prj.client).is_none()) {
@@ -1616,8 +1792,9 @@ pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, r
 
 /// The files of the grouped kinds a store may hold for the records of `projects` that `files`
 /// does not write while it writes their kind (it is not `kept`): the group file and the file of
-/// its own of each id, and the record file of a layout before 5; and the part files of a layout
-/// before 6. A commit removes those the store has: a copy a merge left in another file, a file
+/// its own of each id, and the record file of a layout before 5; the part files of a layout
+/// before 6; and the files of the rows of the tables by device named by their tags, of a layout
+/// before 9 ([`BY_DEVICE`]). A commit removes those the store has: a copy a merge left in another file, a file
 /// of an older layout a merge brought in.
 pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
@@ -1626,6 +1803,15 @@ pub fn grouped_leftovers(projects: &[&Project], files: &Files, kept: &Kept) -> B
         out.extend(old.filter(|path| !files.contains_key(path)));
     }
     for prj in projects {
+        // The rows of the tables by device in files named by their tags (layout 8 and before).
+        let tables: [(&str, Vec<&String>); 4] = [("devices", prj.devices.keys().collect()), ("strips", prj.strips.keys().collect()), ("plugs", prj.plugs.keys().collect()), ("plc_cards", prj.plc_cards.keys().collect())];
+        for (field, tags) in tables {
+            let folder = format!("data/{field}");
+            if kept.covers(&format!("{folder}/{ORDER}.json")) {
+                continue;
+            }
+            out.extend(tags.into_iter().map(|tag| record_path(&folder, &file_stem(tag), true)).filter(|path| !files.contains_key(path) && !kept.covers(path)));
+        }
         let ids = prj.cables.iter().map(|c| ("cables", c.id)).chain(prj.harnesses.iter().map(|h| ("harnesses", h.id)));
         for (kind, id) in ids {
             let folder = format!("data/{kind}");
