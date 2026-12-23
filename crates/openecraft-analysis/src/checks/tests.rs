@@ -1437,3 +1437,16 @@ fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
     let symbols: Vec<String> = used_library_keys(&prj).into_iter().filter(|(kind, _)| *kind == "symbol").map(|(_, key)| key).collect();
     assert_eq!(symbols, ["inst_socket_outlet"]);
 }
+
+#[test]
+fn a_record_that_names_a_deleted_object_is_reported() {
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    prj.record_kinds.insert("probe.point".into(), serde_json::from_value(serde_json::json!({ "title": "Measuring point", "fields": { "page": { "type": "object" }, "count": { "type": "number" } } })).unwrap());
+    prj.records.insert(77, serde_json::from_value(serde_json::json!({ "kind": "probe.point", "fields": { "page": page, "count": 987_654 } })).unwrap());
+    assert!(records_without_object(&prj).is_empty());
+    prj.pages.remove(0);
+    let issues = check_record_references(&records_without_object(&prj));
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].message().contains("Measuring point"), "{}", issues[0].message());
+}

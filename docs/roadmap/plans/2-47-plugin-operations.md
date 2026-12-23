@@ -46,7 +46,8 @@ tests.
 | Record | ID of its own from the project's counter, kind, values by field; a field may refer to an object by ID |
 
 Merge rules of a field: `conflict` (default: changed differently on both sides is reported), `ours`, `max`, `min`,
-`union` (a set). A record keeps the rules of its fields other than `conflict` as they were when it was written: git merges
+`union` (a set). `ours` keeps the value of the side merged into: the only rule whose result depends on the direction of
+the merge. A record keeps the rules of its fields other than `conflict` as they were when it was written: git merges
 one file at a time, without the file of the definitions. Files: `data/record_kinds.json` and a file per record in
 `data/records/` (`Rule::Map`).
 
@@ -63,7 +64,9 @@ the undo menu and an event name the operation. In-process plugins register the s
 **Before removal.** A plugin registers a check with the kinds of object it wants to see. It runs where the protection
 is checked, once per step, with the IDs and kinds the step deletes and the project before it. A message refuses the
 step. An external program gets `before_removal` and 2 seconds; one that fails or is late does not refuse, and a
-notice names it. Undo, redo, replay and merges do not ask.
+notice names it. Undo, redo, replay and merges do not ask. This differs from
+[automation.md](../../architecture/automation.md#operation-events), which gives the check the step budget of a format: a
+program that has to start cannot keep it, so the 2 seconds hold for external plugins only.
 
 **Other hooks.** PR 1 lists every entry of `Registry` against the external protocol; what an external plugin cannot do
 yet is added in PR 5 or named in the plan with its reason.
@@ -93,6 +96,8 @@ PR 2 and PR 4 need PR 1 and nothing of each other. PR 3 needs PR 2, PR 5 all of 
   one is still unreleased.
 - **Speed.** Before-removal checks of external programs run in the way of the user. Only steps that delete a kind the
   plugin asked for start one, once.
+- **A field that refers to a deleted object.** The deletion does not know the records of plugins: the field keeps the ID,
+  so that an undo of the deletion makes it whole again, and the check `record_references` reports it.
 - **Merge without the definition.** Two branches that both add a record kind with different definitions: the higher
   version wins, the same version with other content is a conflict.
 

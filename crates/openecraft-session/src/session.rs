@@ -1034,7 +1034,7 @@ impl Session {
     fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>) {
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
-        self.drawings = folder.as_deref().and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(folder.as_deref());
         // The folder holds the project as it is now, without the last steps of the guests
         // of the host before: the next fold writes them.
         let mut base = folder.as_ref().map(|_| self.prj.clone());
@@ -1055,6 +1055,23 @@ impl Session {
         if self.stored.is_some() && self.history.rev != rev {
             self.unfolded_since = Some(0);
         }
+    }
+
+    /// The drawings of the folder of `manifest` on the session's file system. On one of its own
+    /// (the browser's) the pages shown load between frames, never in the frame that draws them
+    /// ([`Session::drawings_wanted`], plan 3.27 PR 12).
+    fn folder_drawings(&self, manifest: Option<&std::path::Path>) -> Option<Arc<layout::FolderGraphics>> {
+        let drawings = manifest.and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        if let Some(drawings) = &drawings {
+            drawings.defer_loads(self.fs.is_some());
+        }
+        drawings
+    }
+
+    /// Drawings of pages shown wait for their load ([`Session::refresh`] loads them): the
+    /// front end draws again.
+    pub fn drawings_wanted(&self) -> bool {
+        openecraft_core::model::page_graphics::loads_requested()
     }
 
     /// The folder is not written (another tab of the browser edits it): the project is shown
@@ -1226,7 +1243,10 @@ impl Session {
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
         self.leave_host();
-        self.drawings = self.file_name.as_deref().and_then(|f| self.folder(std::path::Path::new(f)).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(self.file_name.as_deref().map(std::path::Path::new));
+        if let Some(drawings) = &self.drawings {
+            drawings.share_ids(&self.prj);
+        }
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
@@ -2218,6 +2238,8 @@ impl Session {
     /// history and the copy of the folder (`stored`, which shares the pages' cells). A page shown
     /// anew whose drawing could not be read is tried again in all three.
     fn keep_shown_drawings(&mut self) {
+        // The drawings the last frame asked for (the browser): drawn in this one.
+        openecraft_core::model::page_graphics::load_requested();
         let Some(id) = self.prj.pages.get(self.page).map(|pg| pg.id) else { return };
         let Some(drawings) = self.drawings.clone() else { return };
         if self.shown_pages.last() != Some(id) && self.prj.retry_graphics(id) {
