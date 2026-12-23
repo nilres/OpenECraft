@@ -2691,12 +2691,20 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_report_blocks") {
+        match self.track_following(ops, "follow_report_blocks") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             // No step holds the pages: they are taken back, the project stays as committed.
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
         }
+    }
+
+    /// A step that follows from the one before and joins it: the event handlers answer that one only.
+    fn track_following(&mut self, ops: Vec<Op>, command: &str) -> Result<bool, openecraft_core::engine::EngineError> {
+        self.history.told_only = true;
+        let done = self.history.try_track_ops(&self.prj, ops, command);
+        self.history.told_only = false;
+        done
     }
 
     /// Accepted messages stored by the key their finding had before its check named its objects
@@ -2733,7 +2741,7 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        match self.history.try_track_ops(&self.prj, ops, "follow_former_keys") {
+        match self.track_following(ops, "follow_former_keys") {
             Ok(true) => self.history.join_last(),
             Ok(false) => {}
             Err(_) => self.history.drop_uncommitted(&mut self.prj.project),

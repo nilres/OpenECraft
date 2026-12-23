@@ -414,7 +414,7 @@ eingeschlossen. Sie laufen nach der Änderung als ein Rückgängig-Schritt mit d
 Projekt, wie es dann ist; ihre `steps` nennen die Ursache `cause`: das `plugin` und die `seq` des
 beantworteten Schritts. Ohne `edits` hat eine Antwort keine Wirkung. Die Befehle laufen nicht, wenn das
 Ereignis nur rückgängig gemachte oder wiederholte Schritte oder die Änderungen eines anderen Benutzers
-enthält (die dessen eigenes Plugin beantwortet), und nicht, wenn inzwischen etwas rückgängig gemacht wurde. Der Editor
+oder Programms enthält (die dessen eigenes Plugin beantwortet), und nicht, wenn inzwischen etwas rückgängig gemacht wurde. Der Editor
 wartet damit, bis ein Ziehen endet. Für sie gelten die Rechte des Benutzers und die Grenzen eines gespeicherten
 Skripts; schlägt einer fehl, wird die ganze Antwort zurückgenommen und der Fehler angezeigt. Von Schritten, die es so
 gemacht hat, erfährt das Plugin nur, wenn der Eintrag `"own": true` angibt; nach acht Antworten

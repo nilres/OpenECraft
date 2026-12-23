@@ -411,7 +411,7 @@ Una entrada de `events` con `"edits": true` permite al plugin responder a un `ev
 guardados. Se ejecutan después del cambio como un solo paso de deshacer con el origen `plugin`, sobre el proyecto tal
 como está entonces; sus `steps` nombran la causa, `cause`: el `plugin` y el `seq` del paso al que respondió.
 Sin `edits`, una respuesta no tiene efecto. Los comandos no se ejecutan cuando el evento solo tiene pasos
-deshechos o rehechos o los cambios de otro usuario (a los que responde su propio plugin), ni cuando algo se
+deshechos o rehechos o los cambios de otro usuario o programa (a los que responde su propio plugin), ni cuando algo se
 deshizo entretanto. El editor espera a que termine un arrastre. Se rigen por los derechos del usuario y los
 límites de un script guardado; si uno falla, se retira toda la respuesta y se muestra el error. El plugin no se entera de los
 pasos que hizo así, salvo que la entrada indique `"own": true`; tras ocho respuestas encadenadas, los

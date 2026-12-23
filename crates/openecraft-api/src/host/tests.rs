@@ -2151,3 +2151,29 @@ fn an_answer_is_held_to_the_limits_of_the_front_end_and_of_a_script() {
     h.undo(&mut prj);
     assert_eq!(p.answered(&heard.answers[3], &h, &prj).unwrap().map(|b| b.len()), None);
 }
+
+/// A step of an event, made here or not, with the plugin and the depth of its cause.
+fn event_step(seq: u64, made_here: bool, cause: Option<(&str, u32)>) -> crate::EventStep {
+    let cause = cause.map(|(plugin, depth)| openecraft_core::engine::Cause { plugin: plugin.into(), seq: 0, depth });
+    crate::EventStep { seq, kind: Default::default(), origin: Default::default(), command: "move".into(), cause, made_here }
+}
+
+#[test]
+fn a_handler_answers_the_steps_made_here_that_are_not_its_own() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Answering("works", json!([{ "command": "list_pages" }])), Origin::BuiltIn).unwrap();
+    let prj = demo_project();
+    let depths = |steps: Vec<crate::EventStep>| {
+        let event = crate::ProjectEvent { everything: true, steps, ..Default::default() };
+        let heard = tell(&p.event_handlers(), &prj, &event);
+        (heard.answers.iter().map(|a| a.cause.depth).collect::<Vec<_>>(), heard.errors.len())
+    };
+    assert_eq!(depths(vec![event_step(1, true, None)]), (vec![1], 0));
+    // Its own step with one another program made: that program answers the other.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", 1))), event_step(2, false, None)]), (vec![], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", 3)))]), (vec![4], 0));
+    // A direct edit starts anew, however long the answers beside it have gone on.
+    assert_eq!(depths(vec![event_step(1, true, Some(("works", MAX_CHAIN))), event_step(2, true, None)]), (vec![1], 0));
+    assert_eq!(depths(vec![event_step(1, false, Some(("other", MAX_CHAIN))), event_step(2, true, Some(("other", 1)))]), (vec![2], 0));
+    assert_eq!(depths(vec![event_step(1, true, Some(("other", MAX_CHAIN)))]), (vec![], 1));
+}

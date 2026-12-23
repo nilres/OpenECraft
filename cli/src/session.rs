@@ -1554,7 +1554,13 @@ impl Session {
                     self.warnings.push(e);
                 }
             }
+            // An answer the host refuses is no failure of the tool that was answered.
+            let before = self.refused.take();
             self.write_folder();
+            match before {
+                Some(e) => self.refused = Some(e),
+                None => self.warnings.extend(self.refused.take()),
+            }
         }
     }
 

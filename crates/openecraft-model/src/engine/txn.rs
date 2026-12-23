@@ -45,12 +45,16 @@ pub struct Txn {
     /// Set for an edit of an event handler.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cause: Option<Cause>,
+    /// Not for the event handlers here to answer: taken over from another program, whose own handlers answer it, or
+    /// following from the step before. Only of the running program.
+    #[serde(skip)]
+    pub told_only: bool,
     pub ops: Vec<Op>,
 }
 
 impl Txn {
     pub fn new(client: ClientId, origin: Origin, command: &str, time_ms: u64, ops: Vec<Op>) -> Txn {
-        Txn { client, origin, command: command.to_string(), time_ms, cause: None, ops }
+        Txn { client, origin, command: command.to_string(), time_ms, cause: None, told_only: false, ops }
     }
 
     /// Takes this transaction back: the inverse ops in reverse order.

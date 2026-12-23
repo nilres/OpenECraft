@@ -415,7 +415,7 @@ enregistrés compris. Elles s'exécutent après la modification en une seule ét
 sur le projet tel qu'il est alors ; leurs `steps` nomment la cause, `cause` : le `plugin` et le `seq` de l'étape à
 laquelle il a répondu. Sans `edits`, une réponse n'a aucun effet. Les commandes ne s'exécutent pas quand
 l'événement ne contient que des étapes annulées ou rétablies ou les modifications d'un autre utilisateur
-(auxquelles répond son propre plugin), ni quand quelque chose a été annulé entre-temps. L'éditeur attend la
+ou programme (auxquelles répond son propre plugin), ni quand quelque chose a été annulé entre-temps. L'éditeur attend la
 fin d'un glissement. Elles sont soumises aux droits de l'utilisateur et aux limites d'un script enregistré ; si l'une
 échoue, toute la réponse est annulée et l'erreur affichée. Le plugin n'est pas informé des étapes qu'il a faites ainsi, sauf si
 l'entrée indique `"own": true` ; après huit réponses successives les unes aux autres, les plugins sont

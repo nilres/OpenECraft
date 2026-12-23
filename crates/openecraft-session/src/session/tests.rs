@@ -5382,6 +5382,27 @@ fn an_edit_of_an_event_handler_waits_for_the_user_and_is_dropped_after_an_undo()
     assert_eq!(s.history.undo_steps(), steps);
 }
 
+/// An undo of a later edit leaves steps to redo, which an answer would drop.
+#[test]
+fn an_edit_of_an_event_handler_keeps_the_steps_to_redo() {
+    let (plugins, _) = describer(false);
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "First");
+    s.refresh(&plugins, false);
+    rename(&mut s, "Second");
+    s.undo();
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(s.prj.info.name, "First");
+    s.redo();
+    assert_eq!(s.prj.info.name, "Second");
+}
+
 /// Every user of a shared project may have the plugin: only the one who edits lets it answer.
 #[test]
 fn an_edit_of_another_user_is_told_but_not_answered() {

@@ -413,7 +413,7 @@ An `events` entry with `"edits": true` lets the plugin answer an `event` with ch
 the change as one undo step with the origin `plugin`, on the project as it is by then; their `steps`
 name the `cause`: the `plugin` and the `seq` of the step it answered. Without `edits` an answer has no
 effect. The commands do not run when the event has only undone or redone steps or the changes of another
-user (whose own plugin answers them), and not when something was undone in the meantime. The editor
+user or program (whose own plugin answers them), and not when something was undone in the meantime. The editor
 waits with them until a drag ends. They are held to the rights of the user and the limits of a stored script; one that
 fails takes back the whole answer and is shown. The plugin is not told of steps it made this way unless
 the entry says `"own": true`; after eight answers to one another the plugins are stopped with a
