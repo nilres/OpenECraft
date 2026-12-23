@@ -535,7 +535,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un éditeur qui le suit reprend le dossier ; quand il est tué, l'éditeur ou le programme
   suivant rejoue son journal, de sorte que rien n'est perdu. Une exécution unique de la
   ligne de commande n'est jamais hôte : elle écrit les fichiers avant de se terminer.
-  Un `open_project` ou un `save_project` ailleurs qui échoue le laisse hôte du dossier. Les outils qui lisent ou écrivent les fichiers du dossier dont il est l'hôte (`show_file`,
+  Un `open_project` ou un `save_project` ailleurs qui échoue le laisse hôte du dossier. Un `save_project` sur un dossier de projet qu'un autre programme a ouvert est refusé. Les outils qui lisent ou écrivent les fichiers du dossier dont il est l'hôte (`show_file`,
   `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
   `reorganize_project`, `file_schemas`, `project_history`, `library_history`) les écrivent d'abord. Les fichiers qu'un autre programme a modifiés
   entre-temps (une modification à la main, un checkout de git) sont conservés : le serveur

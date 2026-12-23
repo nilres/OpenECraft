@@ -448,6 +448,79 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
 }
 
 #[test]
+fn a_change_of_whole_fields_is_made_again_with_its_values() {
+    let before = openecraft_core::sample::demo_project();
+    let page = before.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    // Two symbols with one id cannot be told apart: the pages are set whole.
+    let mut after = before.clone();
+    let twin = after.pages[page].symbols[0].clone();
+    after.pages[page].symbols.push(twin);
+    let ops = engine::diff(&before, &after);
+    assert!(ops.iter().any(TypedOp::is_whole_objects));
+    let mut theirs = before.clone();
+    theirs.info.name = "Theirs".into();
+    let mut report = replay_line::Report::default();
+    replay_line::replay(&mut theirs, &line_of(ops.clone()), &mut report);
+    assert_eq!((report.lost, report.conflicts.len()), (0, 0));
+    assert_eq!((theirs.info.name.as_str(), theirs.pages[page].symbols.len()), ("Theirs", after.pages[page].symbols.len()));
+    // The other program changed the pages too: left out, and counted for the warning.
+    let mut theirs = before.clone();
+    theirs.pages[page].name = "Theirs".into();
+    let mut report = replay_line::Report::default();
+    replay_line::replay(&mut theirs, &line_of(ops), &mut report);
+    assert_eq!((report.lost, report.conflicts.len()), (0, 1));
+}
+
+#[test]
+fn files_of_another_program_leave_the_consent_to_the_newest_format() {
+    let dir = temp_dir("hosting-foreign-raise");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    s.raise = Some(crate::session::Upgrade::Agreed);
+    let index = dir.join("plant").join("project.json");
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"", "\"description\": \"Theirs ", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    rename_in_run(&mut s, "Ours").unwrap();
+    s.fold_now().unwrap();
+    assert!(s.project().unwrap().info.description.starts_with("Theirs "), "read again");
+    assert!(s.raise == Some(crate::session::Upgrade::Agreed));
+}
+
+#[test]
+fn a_save_onto_a_folder_another_program_has_open_is_refused() {
+    let file = demo_folder(&temp_dir("hosting-save-onto"));
+    let theirs = demo_folder(&temp_dir("hosting-save-onto-other"));
+    let mut s = mcp_on(&file);
+    let mut other = mcp_on(&theirs);
+    rename_in_run(&mut s, "Ours").unwrap();
+    let name = stored(&theirs).info.name;
+    let refused = s.save(Some(theirs.to_str().unwrap())).unwrap_err();
+    assert!(refused.contains("is open in another program"), "{refused}");
+    assert_eq!(stored(&theirs).info.name, name, "nothing written beside its host");
+    assert!(s.is_host() && s.hosts_path(&file), "the server keeps its folder");
+    // Its own folder is saved as before, and the other one once it is let go.
+    s.save(Some(file.to_str().unwrap())).unwrap();
+    assert_eq!(stored(&file).info.name, "Ours");
+    other.close_folder();
+    s.save(Some(theirs.to_str().unwrap())).unwrap();
+    assert_eq!(stored(&theirs).info.name, "Ours");
+}
+
+#[test]
+fn an_author_set_while_hosting_names_the_next_lines_of_the_journal() {
+    let dir = temp_dir("hosting-author");
+    let file = demo_folder(&dir);
+    let mut s = mcp_on(&file);
+    s.set_author(Some("Ann".into()));
+    rename_in_run(&mut s, "By Ann").unwrap();
+    s.set_author(Some("Bob".into()));
+    rename_in_run(&mut s, "By Bob").unwrap();
+    s.fold_now().unwrap();
+    let authors: Vec<String> = all_lines(&dir.join("plant")).into_iter().map(|l| l.author).collect();
+    assert_eq!(authors, ["Ann", "Bob"]);
+}
+
+#[test]
 fn a_tool_on_the_files_of_the_hosted_folder_finds_the_steps_of_the_journal() {
     let dir = temp_dir("hosting-files");
     let file = demo_folder(&dir);

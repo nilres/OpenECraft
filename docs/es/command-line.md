@@ -527,7 +527,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivos, y un editor que lo sigue toma la carpeta; cuando se le mata, el editor o el
   programa siguiente reproduce su diario, de modo que no se pierde nada. Una ejecución
   única de la línea de comandos nunca es host: escribe los archivos antes de terminar.
-  Un `open_project` o un `save_project` en otro lugar que falla lo deja como host de la carpeta. Las herramientas que leen o escriben los archivos de la carpeta de la que es host
+  Un `open_project` o un `save_project` en otro lugar que falla lo deja como host de la carpeta. Un `save_project` sobre una carpeta de proyecto que otro programa tiene abierta se rechaza. Las herramientas que leen o escriben los archivos de la carpeta de la que es host
   (`show_file`, `check_files`, `find_device`, `fmt`, `copy_project`, `convert_project`,
   `reorganize_project`, `file_schemas`, `project_history`, `library_history`) los escriben primero. Los archivos que otro programa ha cambiado
   entretanto (una edición a mano, un checkout de git) se conservan: el servidor vuelve a

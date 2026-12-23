@@ -538,7 +538,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   schreibt er die Dateien, und ein Editor, der ihm folgt, übernimmt den Ordner; wird er
   abgebrochen, spielt der Editor oder das nächste Programm sein Journal ab, sodass nichts
   verloren geht. Ein einmaliger Lauf der Kommandozeile ist nie Host: Er schreibt die
-  Dateien, bevor er endet. Ein `open_project` oder ein `save_project` an einen anderen Ort, das fehlschlägt, lässt ihn Host des Ordners bleiben. Die Werkzeuge, die die Dateien des Ordners lesen oder
+  Dateien, bevor er endet. Ein `open_project` oder ein `save_project` an einen anderen Ort, das fehlschlägt, lässt ihn Host des Ordners bleiben. Ein `save_project` auf einen Projektordner, den ein anderes Programm geöffnet hat, wird abgelehnt. Die Werkzeuge, die die Dateien des Ordners lesen oder
   schreiben, dessen Host er ist (`show_file`, `check_files`, `find_device`, `fmt`,
   `copy_project`, `convert_project`, `reorganize_project`, `file_schemas`, `project_history`,
   `library_history`), schreiben sie zuerst. Dateien,
