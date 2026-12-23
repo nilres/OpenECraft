@@ -54,7 +54,7 @@ impl App {
             Some(Action::OpenArchive) => self.io.open(ctx, Purpose::Project),
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
-                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact };
+                let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact, no_history: st.no_history };
                 self.start_archive(ctx, opts);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
@@ -557,6 +557,7 @@ impl App {
             });
             ui.checkbox(&mut st.pdf, tr("Add a PDF of all pages"));
             ui.checkbox(&mut st.compact, tr("Leave out checkpoints, release projects and wiring marks"));
+            ui.checkbox(&mut st.no_history, tr("Leave out the history of the project folder (who changed what and when)"));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("Archive project…")).clicked() {
                     action = Some(Action::Archive);
@@ -631,7 +632,7 @@ impl App {
         let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
         let folder = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok());
         // The files beside the project are read now: the window's saves go on while the job runs.
-        let folder = match folder.map(|f| f.beside_project().map(|beside| (f, beside))).transpose() {
+        let folder = match folder.map(|f| f.beside_project(&opts).map(|beside| (f, beside))).transpose() {
             Ok(folder) => folder,
             Err(e) => return self.notify(ctx, e),
         };

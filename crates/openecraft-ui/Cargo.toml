@@ -36,6 +36,11 @@ windows-sys = { version = "0.61", features = [
     "Win32_Storage_Xps", "Win32_UI_Controls_Dialogs", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging",
 ] }
 
+# The printed pages of the example projects compared with their SVG (`io::print::gdi`).
+[target.'cfg(target_os = "windows")'.dev-dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-analysis = { path = "../openecraft-analysis" }
+
 # The print panel of macOS for the PDF of the pages (`io::print`); the versions eframe and rfd have.
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"

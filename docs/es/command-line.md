@@ -339,7 +339,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   cambios coincidentes más recientes (200, `0` para todos), `matched` cuántos
   coincidieron. `broken` nombra los segmentos que faltan, se cambiaron después de que
   otro los siguiera o no se pueden leer, y `check` avisa de ellos. El punto de acceso MCP
-  del editor también lo ofrece.
+  del editor también lo ofrece. Un archivo comprimido (`archive_project`) contiene
+  `history/`; `--no_history` lo omite, por ejemplo para un cliente.
 - **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
   artículos que nada nombra, identificadores de estructura y códigos de página que
   nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
@@ -679,6 +680,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpetas de plugins. Las rutas relativas están en `OPENECRAFT_MCP_ROOT`, también cuando
   el cliente inicia el servidor en una carpeta propia (Claude Desktop); las instrucciones
   del servidor indican la carpeta al agente.
+- `OPENECRAFT_SCRIPT_TRIGGERS` nombra los scripts guardados de un proyecto que pueden
+  ejecutarse solos tras los cambios de su `on`, separados por comas, `*` para todos; sin ella
+  ninguno lo hace ([Scripts guardados](plugins.md#scripts-guardados)).
 - `OPENECRAFT_MCP_TOOLS` elige las herramientas que ofrece el servidor MCP. Por defecto
   ofrece las herramientas básicas para esquemas (`core`, unas 50: proyectos, páginas,
   símbolos, hilos, cables, artículos, comprobación, informes, exportaciones; unos 30 kB) y
@@ -761,7 +765,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Marcas de revisión por exportación**: `export --format pdf --options "since=A"`
   marca los cambios desde la revisión A solo en este archivo, `style=Red` los dibuja con
   ese estilo de revisión del proyecto; un valor vacío (`since=`, `style=`) toma la última
-  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, PNG, HTML, DXF y DWG
+  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, PNG, JPG, BMP,
+  GIF, TIFF, HTML, DXF y DWG
   admiten ambos; sin ellos, una exportación sigue la elección del proyecto
   (`set_revision_marking`), que queda como está
   ([revisiones](features/revisions-and-review.md)).

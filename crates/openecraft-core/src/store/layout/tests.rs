@@ -287,7 +287,7 @@ fn a_folder_round_trips_through_an_archive() {
         std::fs::create_dir_all(dir.join(name).parent().unwrap()).unwrap();
         std::fs::write(dir.join(name), "x").unwrap();
     }
-    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-12-01".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: false };
+    let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-12-01".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), ..Default::default() };
     let bytes = folder.archive_with(&prj, &opts, Vec::new()).unwrap();
     let info = archive::manifest(&bytes).unwrap();
     assert_eq!((info.version, info.name.as_str(), info.pages), (archive::ARCHIVE_VERSION, prj.info.name.as_str(), prj.pages.len()));
@@ -338,6 +338,30 @@ fn unpacking_needs_an_empty_folder_and_safe_names() {
         assert!(!target.exists() && !base.join("evil.txt").exists());
     }
     assert!(ProjectFolder::unpack(&zip_of(&[("a.txt", b"x")]), &base.join("none")).is_err());
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// An archive for others can leave out who changed what and when; the project in it is the same.
+#[test]
+fn an_archive_without_history_holds_none_and_opens() {
+    let base = temp_dir("oecz-no-history");
+    let prj = with_document();
+    let dir = base.join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let segments = ["history/a/2026-12-01-s.jsonl", "history/b/2026-12-02-s.jsonl"];
+    for name in segments {
+        std::fs::create_dir_all(dir.join(name).parent().unwrap()).unwrap();
+        std::fs::write(dir.join(name), "{}\n").unwrap();
+    }
+    std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
+    let files = |opts: &ArchiveOptions| archive::manifest(&folder.archive_with(&prj, opts, Vec::new()).unwrap()).unwrap().files;
+    assert!(segments.iter().all(|s| files(&ArchiveOptions::default()).iter().any(|f| f == s)), "all of it by default");
+    let opts = ArchiveOptions { no_history: true, ..Default::default() };
+    assert!(folder.beside_project(&opts).unwrap().0.iter().all(|(rel, _)| !rel.starts_with("history/")), "not even read");
+    assert!(!files(&opts).iter().any(|f| f.starts_with("history/")) && files(&opts).iter().any(|f| f == "models/part.stl"));
+    let copy = base.join("copy");
+    let (unpacked, _) = ProjectFolder::unpack(&folder.archive_with(&prj, &opts, Vec::new()).unwrap(), &copy).unwrap();
+    assert!(unpacked.load().unwrap().project == prj && !copy.join("history").join("a").exists());
     let _ = std::fs::remove_dir_all(&base);
 }
 
@@ -3352,7 +3376,7 @@ fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() 
     let dir = base.join("plant");
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
-    let beside = folder.beside_project().unwrap();
+    let beside = folder.beside_project(&ArchiveOptions::default()).unwrap();
     std::fs::remove_file(dir.join("models/part.stl")).unwrap();
     std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
     let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();

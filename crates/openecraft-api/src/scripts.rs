@@ -27,6 +27,16 @@ const REFUSED: [&str; 3] = [crate::builtin::languages::MACHINE_TRANSLATE, "defin
 /// The command that can run a PLC outside the simulation (its parameter `plc`).
 const SIMULATE: &str = "simulate";
 
+/// Whether `command` is kept from a caller nobody watches: a stored script and an event handler.
+pub(crate) fn refused(plugins: &Plugins, command: &str, args: &Map<String, Value>) -> bool {
+    REFUSED.contains(&command) || outside_plc(plugins, command, args).is_some()
+}
+
+/// The PLC outside the simulation that `command` would run.
+fn outside_plc<'a>(plugins: &Plugins, command: &str, args: &'a Map<String, Value>) -> Option<&'a str> {
+    args.get("plc").and_then(Value::as_str).filter(|n| command == SIMULATE && plugins.plc_backend(n).is_some_and(|b| b.is_link()))
+}
+
 /// The expression an argument is (`{"=": "…"}`).
 fn expression(v: &Value) -> Option<&str> {
     v.as_object().filter(|o| o.len() == 1)?.get(EXPRESSION)?.as_str()
@@ -91,7 +101,42 @@ pub fn validate(script: &Script, find: &dyn Fn(&str) -> Option<Vec<Param>>) -> R
             known.push(&step.result);
         }
     }
-    Ok(())
+    check_trigger(script)
+}
+
+/// What the parameter `p` of a script that runs after a change gets from the event: by its name the ids of the `pages`,
+/// the `enclosures`, the objects `created`, `changed`, `moved` or `deleted` or all `objects` of them, the names of the
+/// `areas`, or whether `everything` may have changed. `None` for a parameter the event does not fill.
+fn from_event(p: &Param, event: &crate::ProjectEvent) -> Option<Value> {
+    let of = |change: &str| event.objects.get(change).into_iter().flat_map(|kinds| kinds.values().flatten().copied()).collect::<Vec<u64>>();
+    match (&*p.name, p.kind) {
+        ("pages", params::Kind::Ids | params::Kind::List) => Some(event.pages.clone().into()),
+        ("enclosures", params::Kind::Ids | params::Kind::List) => Some(event.enclosures.clone().into()),
+        ("objects", params::Kind::Ids | params::Kind::List) => Some(CHANGES.iter().flat_map(|c| of(c)).collect::<Vec<u64>>().into()),
+        (change, params::Kind::Ids | params::Kind::List) if CHANGES.contains(&change) => Some(of(change).into()),
+        ("areas", params::Kind::List) => Some(event.areas.clone().into()),
+        ("everything", params::Kind::Bool) => Some(event.everything.into()),
+        _ => None,
+    }
+}
+
+const CHANGES: [&str; 4] = ["created", "changed", "moved", "deleted"];
+
+/// The arguments of `script` when it runs after `event`.
+pub(crate) fn event_args(script: &Script, event: &crate::ProjectEvent) -> Map<String, Value> {
+    script.params.iter().filter_map(|p| Some((p.name.to_string(), from_event(p, event)?))).collect()
+}
+
+fn check_trigger(script: &Script) -> Result<(), String> {
+    let Some(on) = &script.on else { return Ok(()) };
+    let unknown = on.kinds.iter().find(|k| !CHANGES.contains(&k.as_str())).or_else(|| on.objects.iter().find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())));
+    if let Some(name) = unknown {
+        return Err(tr_fmt!("The script {} runs after an unknown kind of change or object: {}", script.name, name));
+    }
+    match script.params.iter().find(|p| p.required && p.default.is_none() && from_event(p, &Default::default()).is_none()) {
+        Some(p) => Err(tr_fmt!("The script {} runs after changes: its parameter {} needs a default", script.name, p.name)),
+        None => Ok(()),
+    }
 }
 
 /// What stands for an object in a list of the format language, followed by its position.
@@ -329,7 +374,7 @@ fn run_step(plugins: &Plugins, step: &Step, batch: &mut DynamicBatch, scope: &mu
     }
     // Who runs a script does not see which PLC it names: it never reaches a machine outside the simulation, also where the
     // caller could (the command line allows every PLC, since there the user names it).
-    if let Some(plc) = args.get("plc").and_then(Value::as_str).filter(|n| step.command == SIMULATE && plugins.plc_backend(n).is_some_and(|b| b.is_link())) {
+    if let Some(plc) = outside_plc(plugins, &step.command, &args) {
         return Err(coded(ErrorKind::Refused, tr_fmt!("A script does not run the PLC {}: it is outside the simulation", plc)));
     }
     batch.step_command(plugins, command, &args).map(Some)
