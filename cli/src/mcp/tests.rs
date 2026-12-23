@@ -109,7 +109,7 @@ fn serves_one_message_per_line() {
     ]
     .join("\n");
     let mut out = Vec::new();
-    serve(&mut s, input.as_bytes(), &mut out).unwrap();
+    serve(&mut s, std::io::Cursor::new(input.into_bytes()), &mut out).unwrap();
     let replies: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     assert_eq!(replies.len(), 4);
     assert_eq!(replies[1]["error"]["code"], -32700);
@@ -234,7 +234,7 @@ fn listed_project_files_and_macro_libraries_stay_in_the_root_folder() {
 #[test]
 fn every_file_parameter_is_confined() {
     // Parameters whose help speaks of files but that hold content, ids or names.
-    const NO_FILES: [&str; 9] = ["csv", "text", "content", "file", "id", "version", "kind", "name", "part"];
+    const NO_FILES: [&str; 10] = ["csv", "text", "content", "file", "id", "version", "kind", "name", "part", "take"];
     let s = session();
     for tool in tools::entries(&s) {
         for p in tool.params().iter().filter(|p| p.kind == openecraft_api::Kind::Str) {
@@ -398,6 +398,8 @@ fn tools_have_a_title_and_annotations() {
     assert_eq!(hints("list_pages"), ("List pages".to_string(), true, false, false));
     assert_eq!(hints("check"), ("Check".to_string(), true, false, false));
     assert_eq!(hints("delete_items"), ("Delete items".to_string(), false, true, false));
+    assert_eq!(hints("replay_conflicts"), ("Replay conflicts".to_string(), true, false, false));
+    assert_eq!(hints("take_replayed"), ("Take replayed".to_string(), false, true, false));
     // A report can be written to a file.
     assert_eq!(hints("report"), ("Report".to_string(), false, true, false));
     // The parts server is beyond the project and its files.
@@ -542,7 +544,7 @@ fn bad_lines_do_not_kill_the_stdio_server() {
     input.extend_from_slice(request(9, "ping", json!({})).to_string().as_bytes());
     input.push(b'\n');
     let mut out = Vec::new();
-    serve(&mut s, &input[..], &mut out).unwrap();
+    serve(&mut s, std::io::Cursor::new(input), &mut out).unwrap();
     let replies: Vec<Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     assert_eq!(replies.len(), 3, "{replies:?}");
     assert_eq!(replies[0]["error"]["code"], -32700);

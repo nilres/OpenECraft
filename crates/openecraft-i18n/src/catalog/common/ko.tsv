@@ -955,6 +955,7 @@ Working plane	작업면
 X position in mm (window macros)	X 위치(mm, 창 매크로)
 Y position in mm, downwards (window macros)	Y 위치(mm, 아래쪽 방향, 창 매크로)
 Yes	예
+Yes / no	예 / 아니요
 Zs max (Ω)	Zs 최대 (Ω)
 access denied	액세스가 거부되었습니다
 approved	승인됨
@@ -995,6 +996,7 @@ yes	예
 {} lx, uniformity {}	{} lx, 균제도 {}
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
+{} on page {}	페이지 {1}의 {0}
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} symbols	심볼 {}개
