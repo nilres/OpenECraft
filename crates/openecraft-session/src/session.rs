@@ -3255,6 +3255,22 @@ impl Session {
         self.clamp_page();
     }
 
+    /// Takes back what of the last step no other client changed since ([`History::undo_rest`], roadmap 3.15): the choice after
+    /// an undo refused for their changes.
+    pub fn undo_rest(&mut self) {
+        if !self.can_undo_rest() {
+            return;
+        }
+        self.prj.changed();
+        self.refused.extend(self.history.undo_rest(&mut self.prj.project));
+        self.clamp_page();
+    }
+
+    /// Whether [`Self::undo_rest`] has something to take back: no edit is open and others changed a part of the last step.
+    pub fn can_undo_rest(&self) -> bool {
+        !self.has_open_ops() && self.history.can_undo_rest()
+    }
+
     /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):
     /// a step made on trial that turned out not to be wanted (the symbols of a part put into the project to place it,
     /// then nothing placed). Gives whether there was one.

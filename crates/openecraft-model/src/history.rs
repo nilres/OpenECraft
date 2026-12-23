@@ -409,7 +409,8 @@ impl History {
     pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
         let conflicts = if self.can_undo() { self.engine.undo_conflicts(self.client) } else { Vec::new() };
         if !conflicts.is_empty() {
-            return Some(crate::engine::writes::notice(&conflicts, self.engine.project()));
+            let notice = crate::engine::writes::notice(&conflicts, self.engine.project());
+            return Some(if self.can_undo_rest() { format!("{notice}\n{}", openecraft_i18n::tr("Undo the rest takes back what of the step nobody else changed.")) } else { notice });
         }
         let before = self.protected_before();
         if !self.step_back(prj) {
@@ -430,6 +431,11 @@ impl History {
         self.undo.clear();
         self.spare = false;
         coded(ErrorKind::Locked, openecraft_i18n::tr("Not undone: the project no longer holds what this step left").to_string())
+    }
+
+    /// Whether [`History::undo`] is refused for changes of others and [`History::undo_rest`] has something to take back.
+    pub fn can_undo_rest(&self) -> bool {
+        self.can_undo() && self.engine.can_undo_rest(self.client)
     }
 
     /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):

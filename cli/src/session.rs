@@ -1605,9 +1605,18 @@ impl Session {
 
     /// Undoes the last change; false if there is none.
     pub fn undo(&mut self) -> Result<bool, String> {
+        self.undo_by(openecraft_core::history::History::undo)
+    }
+
+    /// [`Session::undo`] of what of the last step no other program or user changed since.
+    pub fn undo_rest(&mut self) -> Result<bool, String> {
+        self.undo_by(openecraft_core::history::History::undo_rest)
+    }
+
+    fn undo_by(&mut self, undo: fn(&mut History, &mut Project) -> Option<String>) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
-        let refused = h.undo(prj);
+        let refused = undo(h, prj);
         self.write_folder();
         refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
     }
