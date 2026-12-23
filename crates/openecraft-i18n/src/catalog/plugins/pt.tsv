@@ -1075,6 +1075,7 @@ Plugin {}: unknown event {}	Plug-in {}: evento desconhecido {}
 Plugin {}: unknown kind of change or object {}	Plug-in {}: tipo de alteração ou de objeto desconhecido {}
 Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Ponto do elemento: origin (seu canto superior esquerdo na superfície de montagem, padrão), start, center ou end do clipe de trilho de um dispositivo ou de um trilho, ou um ponto do verso ou um furo com o nome usado em mount_panel_item
 Points in between: [[x, y], …]	Pontos intermediários: [[x, y], …]
 Points in mm: [[x, y], …]	Pontos em mm: [[x, y], …]
 Port as station:port	Porta como estação:porta

@@ -631,26 +631,29 @@ fn block_table_budgets() -> bool {
 }
 
 /// An enclosure of [`LAYOUT_ITEMS`] items, a tenth of them rails with nine devices each, over which a device is dragged by
-/// handles of its rail clip and of its back: the time of one search, the mean of a hundred.
+/// handles of its rail clip and of its back, with the drill holes of 500 parts: the time of one search, the mean of a hundred.
 fn layout_budgets() -> bool {
     use openecraft_core::panel::{pairs, Enclosure, ItemKind, PanelItem};
+    use openecraft_core::parts::Part;
     const SEARCHES: usize = 100;
     let rails = LAYOUT_ITEMS / 10;
     let item = |id: usize, kind, x: f32, y: f32, w: f32, h: f32, z: f32| PanelItem { id: id as u64, kind, x, y, w, h, z, d: 7.5, ..Default::default() };
+    let part = |n: usize| format!("P{}", n % 500);
+    let parts: Vec<Part> = (0..500).map(|n| Part { number: part(n), width: 40.0, height: 90.0, tech_data: "Mounting holes: M4: 5,5; 35,85".into(), ..Default::default() }).collect();
     let mut e = Enclosure { id: 1, width: 5_000.0, height: 8_000.0, ..Default::default() };
     for r in 0..rails {
         let (x, y) = ((r % 4) as f32 * 1_000.0, (r / 4) as f32 * 150.0 + 60.0);
         e.items.push(item(10 * r + 1, ItemKind::Rail, x, y, 900.0, 35.0, 0.0));
-        e.items.extend((1..10).map(|k| item(10 * r + 1 + k, ItemKind::Device, x + k as f32 * 80.0, y - 27.5, 40.0, 90.0, 7.5)));
+        e.items.extend((1..10).map(|k| PanelItem { part: part(10 * r + k), ..item(10 * r + 1 + k, ItemKind::Device, x + k as f32 * 80.0, y - 27.5, 40.0, 90.0, 7.5) }));
     }
     assert_eq!(e.items.len(), LAYOUT_ITEMS);
     let dragged = e.items[LAYOUT_ITEMS / 2 + 5].clone();
-    let handles = [pairs::START, "top_left", pairs::CENTER, "middle", pairs::END, "bottom"];
+    let handles = [pairs::START, "top_left", pairs::CENTER, "middle", pairs::END, "hole1"];
     let mut found = 0;
     let ms = median_ms(5, || {
         for i in 0..SEARCHES {
             let at = [(i * 37 % 3_900) as f32, (i * 71 % 7_000) as f32];
-            found += pairs::candidate_receivers(&e, &[], &dragged, handles[i % handles.len()], at, 100.0).len();
+            found += pairs::candidate_receivers(&e, &parts, &dragged, handles[i % handles.len()], at, 100.0).len();
         }
     });
     assert!(found > 0);

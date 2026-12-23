@@ -1061,6 +1061,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	プラグイ
 Plugin {}: unknown event {}	プラグイン {}：不明なイベント {}
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	部品の点: origin (取付面上の左上の角、既定)、機器のレール取付部またはレールの start、center、end、または mount_panel_item と同じ名前の背面の点か取付穴
 Points in between: [[x, y], …]	中間点: [[x, y], …]
 Points in mm: [[x, y], …]	点 (mm): [[x, y], …]
 Port as station:port	ポート (ステーション:ポート)

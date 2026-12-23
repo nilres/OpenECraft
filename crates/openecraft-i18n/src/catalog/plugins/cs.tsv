@@ -1075,6 +1075,7 @@ Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Bod prvku: origin (jeho levý horní roh na montážní ploše, výchozí), start, center nebo end lištového úchytu přístroje nebo lišty, nebo bod jeho zadní strany či otvor s názvem jako v mount_panel_item
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
 Points in mm: [[x, y], …]	Body v mm: [[x, y], …]
 Port as station:port	Port jako stanice:port

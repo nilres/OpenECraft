@@ -1061,6 +1061,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	插件 {}：
 Plugin {}: unknown event {}	插件 {}：未知的通知 {}
 Plugin {}: {}	插件 {}：{}
 Plugs and their pins	插头及其插针
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	元件的点：origin（其在安装面上的左上角，默认）、设备导轨卡扣或导轨的 start、center 或 end，或其背面的点或孔，名称与 mount_panel_item 中相同
 Points in between: [[x, y], …]	中间点：[[x, y], …]
 Points in mm: [[x, y], …]	点 (mm)：[[x, y], …]
 Port as station:port	端口，格式为 station:port

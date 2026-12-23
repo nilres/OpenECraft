@@ -471,7 +471,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기가 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 사용자의 그리드 크기 적용
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
-Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	항목의 기준점: 기기의 레일 장착부의 start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end; 뒷면의 top_left, top, top_right, left, middle, right, bottom_left, bottom 또는 bottom_right; 부품의 구멍은 hole1, hole2 …
+Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	항목의 기준점: 기기의 레일 장착부의 start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end; 후면의 top_left, top, top_right, left, middle, right, bottom_left, bottom 또는 bottom_right; 부품의 구멍은 hole1, hole2 …
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	외함의 프로그램을 작업으로 생산에 인계합니다: 모든 면과 동바의 매니페스트 및 프로그램
 Has a divider between power and signal cables	전력 케이블과 신호 케이블 사이에 구분판이 있음
 Height above the floor in metres	바닥으로부터의 높이(m)
@@ -512,7 +512,7 @@ Id of a symbol on the page: the regions at its insertion point are listed	페이
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	단자 기호 하나의 ID(get_strip 참조): 단은 그 기호에만 설정되므로 같은 이름의 여러 단 단자가 서로 다를 수 있습니다. 점퍼는 단자의 키(이름@단)에 속합니다
 Id of the cable, for cables that share the tag (old files)	같은 식별자를 쓰는 케이블을 위한 케이블 ID (이전 파일)
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
-Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 뒷면의 기준점은 이미 놓인 항목
+Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 후면의 기준점은 이미 놓인 항목
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id
@@ -1061,6 +1061,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인
 Plugin {}: unknown event {}	플러그인 {}: 알 수 없는 알림 {}
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	항목의 점: origin (장착면에서의 왼쪽 위 모서리, 기본값), 기기의 레일 장착부 또는 레일의 start, center 또는 end, 또는 mount_panel_item과 같은 이름의 후면의 점이나 구멍
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
 Points in mm: [[x, y], …]	점(mm): [[x, y], …]
 Port as station:port	station:port 형식의 포트

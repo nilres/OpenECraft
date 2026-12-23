@@ -1078,6 +1078,7 @@ Plugin {}: unknown event {}	Eklenti {}: bilinmeyen olay {}
 Plugin {}: unknown kind of change or object {}	Eklenti {}: bilinmeyen değişiklik veya nesne türü {}
 Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Öğenin noktası: origin (montaj yüzeyindeki sol üst köşesi, varsayılan), bir cihazın ray klipsinin veya bir rayın start, center ya da end noktası, veya mount_panel_item içindeki adıyla arka yüzünün bir noktası ya da bir deliği
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
 Points in mm: [[x, y], …]	mm cinsinden noktalar: [[x, y], …]
 Port as station:port	istasyon:port biçiminde port

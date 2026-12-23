@@ -1744,6 +1744,7 @@ Plugin {}: unknown event {}	Laajennus {}: tuntematon tapahtuma {}
 Plugin {}: unknown kind of change or object {}	Laajennus {}: tuntematon muutoksen tai objektin laji {}
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Osan piste: origin (sen vasen yläkulma asennuspinnalla, oletus), start, center tai end laitteen kiskokiinnikkeessä tai kiskolla, tai sen takapuolen piste tai porausreikä nimettynä kuten komennossa mount_panel_item
 Points in between: [[x, y], …]	Välipisteet: [[x, y], …]
 Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more	Pisteet millimetreinä, [[x, y], …], ruudukkoon tartutettuna: viiva, suorakulmio ja ellipsi kaksi pääte- tai kulmapistettä; ympyrä, kaari ja sektori keskipiste ja kehäpiste (kaaren alkupiste); murtoviiva vähintään kaksi, monikulmio vähintään kolme
 Points in mm: [[x, y], …]	Pisteet millimetreinä: [[x, y], …]

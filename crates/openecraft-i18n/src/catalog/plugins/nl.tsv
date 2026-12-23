@@ -1075,6 +1075,7 @@ Plugin {}: unknown event {}	Plug-in {}: onbekende gebeurtenis {}
 Plugin {}: unknown kind of change or object {}	Plug-in {}: onbekend soort wijziging of object {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Punt van het element: origin (de linkerbovenhoek op het montagevlak, standaard), start, center of end van de railclip van een apparaat of van een rail, of een punt van de achterkant of een boorgat met de naam zoals in mount_panel_item
 Points in between: [[x, y], …]	Tussenliggende punten: [[x, y], …]
 Points in mm: [[x, y], …]	Punten in mm: [[x, y], …]
 Port as station:port	Poort als station:poort

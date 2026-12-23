@@ -142,7 +142,7 @@ fn check(e: &Enclosure, item: &PanelItem, parts: Option<&[Part]>) -> Option<bool
     let support = e.item(item.mounted_on);
     let fits = held.fits(on)
         && match support {
-            Some(s) => s.face == item.face && (on != PointKind::Rail || item.seated_on(s)),
+            Some(s) => s.face == item.face && types::item_type(s.kind).receivers.contains(&on) && (on != PointKind::Rail || item.seated_on(s)),
             None => item.mounted_on == 0 && on == PointKind::Surface,
         };
     if !fits {
@@ -159,6 +159,11 @@ fn check(e: &Enclosure, item: &PanelItem, parts: Option<&[Part]>) -> Option<bool
     // How far an item stands off its face (standoffs) or is let into it is its own.
     let axes = if support.is_some() { 3 } else { 2 };
     Some((0..axes).all(|k| (h.at[k] - r.at[k]).abs() < TOLERANCE))
+}
+
+/// The item was put on a point of its face: a rail that happens to be there does not carry it.
+pub(super) fn on_face_point(item: &PanelItem) -> bool {
+    item.mounted_on == 0 && kind_of(&item.pair.receiver).is_some_and(|on| on != PointKind::Rail)
 }
 
 /// The item is on a point of a face or of another item, not of a rail: it is not to snap to

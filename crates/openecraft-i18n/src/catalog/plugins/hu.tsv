@@ -1075,6 +1075,7 @@ Plugin {}: unknown event {}	{} bővítmény: ismeretlen esemény: {}
 Plugin {}: unknown kind of change or object {}	{} bővítmény: ismeretlen változás- vagy objektumfajta: {}
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Az elem pontja: origin (a bal felső sarka a szerelési felületen, alapértelmezett), start, center vagy end egy készülék sínrögzítőjén vagy egy sínen, illetve a hátoldalának egy pontja vagy egy furat, a mount_panel_item szerinti névvel
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
 Points in mm: [[x, y], …]	Pontok mm-ben: [[x, y], …]
 Port as station:port	Port állomás:port alakban

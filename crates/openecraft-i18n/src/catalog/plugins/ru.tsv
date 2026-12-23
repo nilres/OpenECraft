@@ -1075,6 +1075,7 @@ Plugin {}: unknown event {}	Плагин {}: неизвестное событи
 Plugin {}: unknown kind of change or object {}	Плагин {}: неизвестный вид изменения или объекта {}
 Plugin {}: {}	Плагин {}: {}
 Plugs and their pins	Штекеры и их контакты
+Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Точка элемента: origin (его левый верхний угол на монтажной поверхности, по умолчанию), start, center или end реечного крепления устройства или рейки, либо точка его задней стороны или отверстие с именем, как в mount_panel_item
 Points in between: [[x, y], …]	Промежуточные точки: [[x, y], …]
 Points in mm: [[x, y], …]	Точки в мм: [[x, y], …]
 Port as station:port	Порт в виде станция:порт

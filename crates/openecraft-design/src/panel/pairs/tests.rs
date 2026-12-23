@@ -466,3 +466,39 @@ fn the_points_of_surfaces_in_reach_are_ones_the_item_can_be_mounted_on() {
     assert!(kinds.contains(&(2, 0)) && kinds.contains(&(2, 1)) && kinds.contains(&(4, 3)) && kinds.contains(&(5, 1)));
     assert!(!kinds.contains(&(2, 3)) && kinds.iter().all(|(id, support)| id != support));
 }
+
+#[test]
+fn a_device_on_a_point_of_a_face_stays_when_the_rail_under_its_clip_moves() {
+    let parts = [Part { width: 40.0, height: 90.0, ..drilled("P") }];
+    for handle in ["middle", "hole1"] {
+        let mut e = surfaces();
+        // Its clip on the axis of the rail and at the height of its top: as a device of an older file is seated.
+        e.items[2].part = "P".into();
+        e.items[2].rail_mount.clip_on = 7.5;
+        mount(&mut e, &parts, 3, Some(0), handle, "middle", None).unwrap();
+        let at = e.items[2].rail_anchor_for(false);
+        e.items[1] = rail(2, at.x - 100.0, at.y - 17.5, 200.0, 35.0);
+        assert!(e.items[2].seated_on(&e.items[1]));
+        let (device, before) = (e.items[2].clone(), e.items.clone());
+        e.items[1].x += 30.0;
+        carry_mounts(&mut e, &before, &[2]);
+        assert_eq!((e.items[2].x, e.items[2].y), (device.x, device.y), "{handle}");
+        assert_eq!(holds(&e, &e.items[2], &parts), Some(true));
+    }
+}
+
+#[test]
+fn a_pair_by_a_hole_ends_when_the_device_snaps_onto_a_rail_or_loses_its_support() {
+    let parts = [drilled("P")];
+    let mut e = surfaces();
+    e.items[2].part = "P".into();
+    mount(&mut e, &parts, 3, Some(1), "hole1", "middle", None).unwrap();
+    let mut item = e.item(3).unwrap().clone();
+    (item.x, item.y) = (500.0, 670.0);
+    crate::panel::snap_to_rail(&e, &mut item);
+    assert_eq!((item.mounted_on, item.pair.is_empty()), (2, true));
+    // The plate goes: what was on it is loose, not on the point of the face with that name.
+    mount(&mut e, &[], 2, Some(1), "left", "top_left", None).unwrap();
+    crate::panel::remove_items(&mut e, &[1]);
+    assert!(e.items.iter().all(|i| i.pair.is_empty() && i.mounted_on == 0));
+}

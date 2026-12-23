@@ -8,7 +8,7 @@ fn parents(items:&[PanelItem])->BTreeMap<u64,u64> {
 
 fn parent(items:&[PanelItem],item:&PanelItem)->Option<u64> {
     if item.mounted_on!=0 {return Some(item.mounted_on);}
-    if item.mounting_explicit {return None;}
+    if item.mounting_explicit || super::pairs::on_face_point(item) {return None;}
     let rails:Vec<_>=items.iter().filter(|rail|item.seated_on(rail)).collect();
     (rails.len()==1).then(||rails[0].id)
 }
