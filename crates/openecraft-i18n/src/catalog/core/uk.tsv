@@ -1295,6 +1295,7 @@ Names snapshot {}, which the files do not have	Посилається на зн�
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Needs the right {}	Потрібне право {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не є ні книгою Excel (.xlsx), ні файлом CSV в UTF-8
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -2881,6 +2882,7 @@ yellow	жовтий
 {}: category 4 needs a high DCavg and MTTFd	{}: категорія 4 потребує високих DCavg і MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: категорія {} потребує DCavg щонайменше 60 %
 {}: category {} needs measures against common cause failure	{}: категорія {} потребує заходів проти відмов зі спільної причини
+{}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})

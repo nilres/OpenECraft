@@ -11,7 +11,8 @@ pub struct Languages {
     pub source: String,
     /// Further languages of the documentation.
     pub targets: Vec<String>,
-    /// Source line → language code → translation.
+    /// Source line → language code → translation; `%0` to `%99` in a line stand for its numbers
+    /// (`crate::translation::placeholders`).
     pub dictionary: BTreeMap<String, BTreeMap<String, String>>,
     /// Source line → languages whose translation a machine made and no person has set since (roadmap 4.13).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]

@@ -278,12 +278,19 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   of layout 24 only raises its layout, and the mark of the index stays `"library": 2`. Older builds refuse a folder of
   layout 25 by its layout and an archive of it by the archive version 18; a project with scripts is written in the
   newest file format.
+- Keys by ID (split layout 9, folder layout 26, roadmap 2.2b PR 5d): no new kind. The rows of the tables by device
+  (`data/devices/`, `strips/`, `plugs/`, `plc_cards/`) are keyed by the ID of their device (`~17`) and their files named
+  by it, the layings of the routes and the fluid links by the IDs of their devices or cable (`~17:A1|~23:B2`, `~9`), so
+  that a rename changes the name row alone. The first save or commit of an older folder writes them and removes the files
+  named by tags. Older builds refuse a folder of layout 26 by its layout and an archive of it by its file format
+  (2026.12.22), so the archive version stays 18.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
-  fields and files (`library/general/`). A project whose standards hold items is written in file format 9
+  fields and files (`library/general/`). A project whose standards held items was written in file format 9
   (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 2026.12.20, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
-  items in their place; every other project is written in format 8 as before. Writing the items of the other
+  items in their place; every other project was written in format 8 (since format 2026.12.22 every project is written
+  in the newest format). Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
@@ -588,6 +595,14 @@ counted as foreign) and a split project's save names it changed by both, as for 
 about part numbers of a project that differ only in case (3.10). `check_files`
 (`storage::file_check`) names a part in a file its number does not name (`wrong_file`). Not built yet: the parts
 database of the editor in the same files.
+
+**Tables by device (built, plan 2.2b PR 5d).** Since split layout 9 and folder layout 26 the rows of the tables by
+device (`devices`, `strips`, `plugs`, `plc_cards`: `storage::BY_DEVICE`, `Rule::Map`) are keyed by the ID of their
+device, `~17`, and their files are named by that key (`storage::file_stem`: `data/devices/<x>/_17~<hash>.json`); the layings of the routes
+(`layout.laying`) are keyed by `~17:A1|~23:B2` or, for a cable, `~9`, the fluid links by `~17`. Renaming a device
+changes its row of `names` and no record file. Layout 8 and before keyed them by tag; such a folder is read as it is,
+and its first save or commit backs it up (`backup.oecz`) and writes every file in the new layout; a save stopped
+halfway is finished when the folder is opened again. Older builds refuse the result by its index layout.
 
 **Search index of the parts (built, 3.10).** `store::parts_index`: `.cache/parts-index.json` holds, for every
 library file of a part, its stamp (`storage::stamps`), the number written in it and the
