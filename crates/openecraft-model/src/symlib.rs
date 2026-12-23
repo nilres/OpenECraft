@@ -796,10 +796,9 @@ pub fn prim_distance(prim: &Prim, q: P) -> f32 {
             text_distance(*pos,text,*size,*anchor,*pos + p(c*d.x-s*d.y,s*d.x+c*d.y))
         }
         Prim::Field { pos, size, anchor, kind, angle } => {
-            let sample = if matches!(kind, FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_)) { "-K1" } else { "1" };
             let (s, c) = angle.unwrap_or_default().to_radians().sin_cos();
             let d = q - *pos;
-            text_distance(*pos, sample, *size, *anchor, *pos + p(c * d.x - s * d.y, s * d.x + c * d.y))
+            text_distance(*pos, field_sample(kind), *size, *anchor, *pos + p(c * d.x - s * d.y, s * d.x + c * d.y))
         }
         Prim::PropertyBlock(block) => {
             let (sin, cos) = block.angle.to_radians().sin_cos();
@@ -810,6 +809,45 @@ pub fn prim_distance(prim: &Prim, q: P) -> f32 {
             }).fold(f32::INFINITY, f32::min)
         }
         Prim::When { draw, .. } => prim_distance(draw, q),
+    }
+}
+
+/// The text a field shows in a symbol, where no device gives its value.
+fn field_sample(kind: &FieldKind) -> &'static str {
+    if matches!(kind, FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_)) { "-K1" } else { "1" }
+}
+
+/// The box around a text of `size` at `pos`, turned by `angle` (its height is the size, its width the letters).
+fn text_extent(pos: P, text: &str, size: f32, anchor: Anchor, angle: f32) -> R {
+    let w = text.chars().count().max(1) as f32 * size * crate::text::LETTER;
+    let x0 = match anchor {
+        Anchor::Left => 0.0,
+        Anchor::Center => -w / 2.0,
+        Anchor::Right => -w,
+    };
+    let mut b = R::nothing();
+    for corner in R::from_points(p(x0, -size * 0.6), p(x0 + w, size * 0.6)).corners() {
+        b.extend(pos + corner.turned(angle));
+    }
+    b
+}
+
+/// The extent of a graphic, and of a text, field or property block as the box of its texts.
+fn prim_extent(prim: &Prim) -> R {
+    match prim {
+        Prim::Text { pos, text, size, anchor, angle, .. } => text_extent(*pos, text, *size, *anchor, angle.unwrap_or_default()),
+        Prim::Field { pos, size, anchor, kind, angle } => text_extent(*pos, field_sample(kind), *size, *anchor, angle.unwrap_or_default()),
+        Prim::PropertyBlock(block) => block.rows.iter().enumerate().fold(R::nothing(), |mut b, (i, row)| {
+            let sample = match row {
+                symbols::BlockRow::Property(name) => name.as_str(),
+                symbols::BlockRow::Text(text) => text.as_str(),
+                symbols::BlockRow::Field(kind) => field_sample(kind),
+            };
+            b.union(text_extent(block.row_pos(i, block.rows.len()), sample, block.size, block.anchor, block.angle));
+            b
+        }),
+        Prim::When { draw, .. } => prim_extent(draw),
+        _ => symbols::prim_bounds(prim),
     }
 }
 
@@ -853,11 +891,11 @@ pub fn hit(u: &UserSymbol, q: P, tol: f32) -> Option<Hit> {
 }
 
 /// The pins and graphics in the window `w`: those inside it, or with `crossing` those it touches
-/// (a window dragged from right to left). Texts and property blocks have no extent and are not taken.
+/// (a window dragged from right to left). A text, field or property block counts by its box.
 pub fn within(u: &UserSymbol, w: R, crossing: bool) -> Vec<Hit> {
     let pins = u.pins.iter().enumerate().filter(|(_, pin)| w.contains(pin.pos)).map(|(i, _)| Hit::Pin(i));
     let prims = u.prims.iter().enumerate().filter_map(|(i, prim)| {
-        let b = symbols::prim_bounds(prim);
+        let b = prim_extent(prim);
         if !b.is_valid() {
             return None;
         }
@@ -867,11 +905,16 @@ pub fn within(u: &UserSymbol, w: R, crossing: bool) -> Vec<Hit> {
     pins.chain(prims).collect()
 }
 
-/// The extent of a pin or graphic of `u`; `None` for a texts or property block.
+/// Every pin and graphic of `u`, texts included: what Select all takes.
+pub fn all(u: &UserSymbol) -> Vec<Hit> {
+    (0..u.pins.len()).map(Hit::Pin).chain((0..u.prims.len()).map(Hit::Prim)).collect()
+}
+
+/// The extent of a pin or graphic of `u`; `None` when it has none.
 pub fn hit_bounds(u: &UserSymbol, h: Hit) -> Option<R> {
     let b = match h {
         Hit::Pin(i) => u.pins.get(i).map(|pin| R::from_points(pin.pos, pin.pos))?,
-        Hit::Prim(i) => u.prims.get(i).map(symbols::prim_bounds)?,
+        Hit::Prim(i) => u.prims.get(i).map(prim_extent)?,
     };
     b.is_valid().then_some(b)
 }

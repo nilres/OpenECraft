@@ -292,6 +292,25 @@ impl<'a> Shelf<'a> {
         }
     }
 
+    /// Whether an item holds what only [`super::NEWEST_FORMAT`] has: a page template
+    /// ([`super::ops::Clip::holds_newest`]), a mounting pair in a macro or a condition in the
+    /// drawing of a plot frame.
+    pub fn holds_newest(&self) -> bool {
+        self.page_template.iter().any(|t| t.content.holds_newest())
+            || self.macros.iter().flat_map(|m| &m.items).any(|i| !i.pair.is_empty())
+            || self.plot_frame.iter().flat_map(|f| &f.artwork).any(|x| matches!(x, crate::symbols::Prim::When { .. }))
+    }
+
+    /// Whether a page template holds what needs [`super::DATED_FORMAT`] ([`super::ops::Clip::newest_format`]).
+    pub fn newest_format(&self) -> bool {
+        self.page_template.iter().any(|t| t.content.newest_format())
+    }
+
+    /// Whether a page template holds regions, which need [`super::REGIONS_FORMAT`].
+    pub fn holds_regions(&self) -> bool {
+        self.page_template.iter().any(|t| !t.content.regions.is_empty())
+    }
+
     /// Whether the standard has any item of `kind`.
     pub fn holds(&self, kind: &str) -> bool {
         match kind {
@@ -326,6 +345,12 @@ impl Project {
     /// The items of General: the project's own fields.
     pub fn general_shelf(&self) -> Shelf<'_> {
         Shelf { plot_frame: &self.forms.frames, macros: &self.layout.macros, page_template: &self.page_templates, plot_style_table: self.plot_table.as_ref() }
+    }
+
+    /// The items of every standard the project's files hold: General's and those of all libraries,
+    /// also of one no list names.
+    pub fn shelves(&self) -> impl Iterator<Item = Shelf<'_>> {
+        std::iter::once(self.general_shelf()).chain(self.standards.libraries.values().map(Library::shelf))
     }
 
     /// Drops the pin of `key` of `kind` to General once General no longer has the item: deleting
