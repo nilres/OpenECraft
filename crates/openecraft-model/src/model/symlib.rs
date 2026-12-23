@@ -81,6 +81,12 @@ impl SymbolList {
 }
 
 impl UserSymbol {
+    /// Whether it holds what 0.1.7 cannot read (the condition of a graphic) or drops on a save:
+    /// its inputs, the conditions of its points and its item number.
+    pub fn holds_newest(&self) -> bool {
+        !self.inputs.is_empty() || !self.number.is_empty() || crate::symlib::inputs::is_conditional(self)
+    }
+
     /// Becomes `new`, its definition read again, and keeps its place in the library it stays in
     /// and the item number the project gave it when `new` brings none (roadmap 3.7).
     pub fn replace_with(&mut self, mut new: UserSymbol) {

@@ -35,6 +35,12 @@ impl SymbolInst {
         self.is_placement() || self.auxiliary || !self.sort_key.is_empty() || self.block != 0 || self.template != 0
     }
 
+    /// Whether it is placed with values of its symbol's inputs (`key?input=value`): 0.1.7 knows
+    /// no such key.
+    pub fn has_input_values(&self) -> bool {
+        self.sym.contains('?') && self.library_key() != self.sym
+    }
+
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).
