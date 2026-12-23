@@ -90,7 +90,8 @@ A cable with cores and a shield is stored, assigned to connections and reloaded,
 Split by reader area (claimed on #1187):
 
 - **3a** (branch `feat/lines-3`): `line::carried` is the funnel; `netlist::connections` takes the cable and core of a
-  connection from the row that carries its key, the wires' where none does (and where parallel cores share a key);
+  connection from the row that carries its key, the wires' where none does (and where the row's core is drawn on
+  other connections only, or parallel cores share a key);
   every reader of `Connection` (the cable reports of `reports.rs`, `reports/diagrams.rs`) reads the
   rows through it. The writes of `.core` are a ratchet (`openecraft/src/conventions/core_text.txt`). Equality test:
   on every sample the connections read from the rows equal those read from the wires.

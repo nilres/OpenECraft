@@ -578,7 +578,7 @@ fn the_connections_read_from_the_core_rows_equal_those_read_from_the_wires() {
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
         let wires = openecraft_core::netlist::connections_of(&prj, &nl, &open, |_| true);
         assert_eq!(openecraft_core::netlist::connections(&prj, &nl, &open), wires, "{key}");
-        carried += openecraft_core::model::line::carried(&prj.cables).len();
+        carried += openecraft_core::model::line::carried(&prj.cables, |_, _, _| true).len();
     }
     assert!(carried > 0);
 }

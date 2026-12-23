@@ -12,6 +12,7 @@ crates/openecraft-core/src/sample/star_delta.rs 1
 crates/openecraft-core/src/store.rs 1
 crates/openecraft-core/src/tables.rs 4
 crates/openecraft-core/src/testkit.rs 2
+crates/openecraft-core/src/text_fields.rs 1
 crates/openecraft-design/src/cabledef.rs 1
 crates/openecraft-design/src/conndef.rs 2
 crates/openecraft-design/src/macros.rs 2

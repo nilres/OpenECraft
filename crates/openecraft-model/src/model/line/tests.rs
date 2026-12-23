@@ -75,7 +75,8 @@ fn the_carried_connections_are_those_of_the_rows_of_listed_cores() {
     c.core_row_mut("BK", || 9).unwrap().connection = Some(k1);
     c.core_rows.push(Core { id: 10, name: "BU".into(), connection: Some(k2), spare: false });
     let cables = [c];
-    let carried = carried(&cables);
-    assert_eq!(carried.get(&k1), Some(&("-W1", "BK")));
-    assert_eq!(carried.get(&k2), None);
+    let rows = carried(&cables, |_, _, _| true);
+    assert_eq!(rows.get(&k1), Some(&("-W1", "BK")));
+    assert_eq!(rows.get(&k2), None);
+    assert!(carried(&cables, |_, core, key| (core, key) != ("BK", k1)).is_empty(), "a row out of date is left out");
 }
