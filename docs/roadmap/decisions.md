@@ -100,6 +100,7 @@ Decided by the maintainer after the adversarial review of the roadmap, the plans
 ## Review of contributions (2026-12-16)
 
 Decided by the maintainer after reviewing a week of contributions against the roadmap and the target architecture.
+D-C3 was added later as a proposal and is not decided yet.
 
 | ID | Decision |
 | --- | --- |
