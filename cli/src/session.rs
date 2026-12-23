@@ -756,6 +756,15 @@ impl Session {
         Ok(())
     }
 
+    /// An agent kept on a branch writes projects only to new files: the one at `path` is another project, or the one the
+    /// branch belongs to.
+    pub fn may_replace(&self, path: &Path) -> Result<(), String> {
+        match self.mcp_branch.as_ref().filter(|_| path.exists()) {
+            Some(branch) => Err(crate::mcp::only_branch(branch)),
+            None => Ok(()),
+        }
+    }
+
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         if self.dry_run {
@@ -764,10 +773,8 @@ impl Session {
         if let Some(on) = &self.branch {
             return Err(tr_fmt!("The branch {} is saved by itself; switch back to the project to save it", on.branch.branch.name));
         }
-        if let Some(branch) = &self.mcp_branch {
-            if path.map(Path::new).or(self.path.as_deref()).is_some_and(Path::exists) {
-                return Err(crate::mcp::only_branch(branch));
-            }
+        if let Some(path) = path.map(Path::new).or(self.path.as_deref()) {
+            self.may_replace(path)?;
         }
         let saved = self.save_as(path);
         // Not saved elsewhere: the folder this run let go for it is hosted again (or joined).

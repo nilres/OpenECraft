@@ -46,18 +46,20 @@ fn merging_a_branch_is_one_undo_step_and_a_conflict_needs_a_side() {
     s.create_branch("b").unwrap();
     s.enter_branch("b").unwrap();
     describe(&mut s, "Branch");
-    assert!(s.merge_branch("b", &BTreeMap::new()).is_err(), "merging needs the project");
+    assert!(s.merge_branch("b", &BTreeMap::new(), false).is_err(), "merging needs the project");
     s.leave_branch().unwrap();
     let before = s.prj.project.clone();
-    s.merge_branch("b", &BTreeMap::new()).unwrap();
+    s.merge_branch("b", &BTreeMap::new(), false).unwrap();
     assert_eq!(s.prj.pages[0].description, "Branch");
     s.undo();
     assert!(s.prj.project == before, "one undo step");
     describe(&mut s, "Main");
-    let conflicts = s.merge_branch("b", &BTreeMap::new()).unwrap_err();
+    let again = s.merge_branch("b", &BTreeMap::new(), false).unwrap_err();
+    assert!(again[0].file.is_empty() && again[0].place.contains("merged before"), "{again:?}");
+    let conflicts = s.merge_branch("b", &BTreeMap::new(), true).unwrap_err();
     assert_eq!(conflicts.len(), 1, "{conflicts:?}");
     assert_eq!(s.prj.pages[0].description, "Main");
-    s.merge_branch("b", &BTreeMap::from([(conflicts[0].file.clone(), Side::Theirs)])).unwrap();
+    s.merge_branch("b", &BTreeMap::from([(conflicts[0].file.clone(), Side::Theirs)]), true).unwrap();
     assert_eq!(s.prj.pages[0].description, "Branch");
 }
 
@@ -259,7 +261,7 @@ fn undecided_conflicts_of_the_journal_wait_with_the_project_a_branch_left() {
 
 #[test]
 fn a_value_of_the_journal_taken_is_not_undone_or_redone_on_a_branch() {
-    let mut s = folder_with_conflicts("undo");
+    let mut s = folder_with_conflicts("undo-taken");
     let files = s.prj.pages[0].name.clone();
     s.create_branch("b").unwrap();
     s.take_replayed(&[0]).unwrap();
