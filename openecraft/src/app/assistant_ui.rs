@@ -87,13 +87,17 @@ impl Workspace for Tools<'_> {
         self.0.check_library(openecraft_core::engine::Origin::Mcp).ok_or_else(|| "The project is not in a project folder on this computer, or an edit is open: its library files cannot be read back now".to_string())
     }
 
-    fn undo(&mut self) -> Result<Value, String> {
+    fn undo(&mut self, rest: bool) -> Result<Value, String> {
         self.settle()?;
         let next = self.0.history.next_undo().map(|t| (t.origin, t.command.clone()));
         let can = agents_step(next, "take back")?;
         let refused = self.0.refused.len();
         if can {
-            self.0.undo();
+            if rest && self.0.can_undo_rest() {
+                self.0.undo_rest();
+            } else {
+                self.0.undo();
+            }
         }
         self.moved("undone", can, refused)
     }
