@@ -69,6 +69,7 @@ impl App {
         }
         match cmd {
             Cmd::Undo => self.session.can_undo(),
+            Cmd::UndoRest => self.session.can_undo_rest(),
             Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
@@ -639,6 +640,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::UndoRest => {
+                self.editor.cancel();
+                self.session.undo_rest();
+                self.session.refresh_analysis(&self.plugins);
+            }
             Cmd::Delete if self.active_doc == Pane::LightingView => {
                 if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
                     self.notify_error(ctx, e);
