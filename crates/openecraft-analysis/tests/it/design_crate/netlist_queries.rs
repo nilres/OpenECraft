@@ -529,7 +529,7 @@ fn device_op(prj: &Project, tag: &str, f: impl FnOnce(&mut openecraft_core::mode
     let before = prj.devices.get(tag).cloned().unwrap();
     let mut after = before.clone();
     f(&mut after);
-    openecraft_core::engine::TypedOp::Device { tag: tag.into(), before: Some(Box::new(before)), after: Some(Box::new(after)) }
+    openecraft_core::engine::TypedOp::Device { tag: tag.into(), id: None, before: Some(Box::new(before)), after: Some(Box::new(after)) }
 }
 
 /// A device of the demo with parts and a symbol on a page.
