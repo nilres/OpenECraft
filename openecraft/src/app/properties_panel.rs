@@ -698,7 +698,7 @@ impl App {
             self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
         }
         // Which symbol it is: the key tells a copy in the project (`user:…`) from the built-in one of the same name.
-        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::scale_of(&s.sym).0));
+        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::library_key(&s.sym)));
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
@@ -920,6 +920,14 @@ impl App {
                         let r = ui.add(egui::DragValue::new(&mut factor).range(lo..=hi).clamp_existing_to_range(false).speed(0.01).max_decimals(3).prefix("× "));
                         if r.on_hover_text(tr("Draws the symbol larger or smaller; its texts keep their size and connected wires follow")).changed() {
                             scale = Some(factor);
+                        }
+                        ui.end_row();
+                    }
+                    for (input, value) in openecraft_core::symbol_inputs::inputs_of(&self.session.prj, &s.sym) {
+                        ui.label(&input.name);
+                        let id = egui::Id::unique(("symbol_input_value", s.id, &input.name));
+                        if let Some(value) = openecraft_panes::app::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()) {
+                            out.steps.push(Step::SymbolInput { symbol: s.id, name: input.name.clone(), value });
                         }
                         ui.end_row();
                     }

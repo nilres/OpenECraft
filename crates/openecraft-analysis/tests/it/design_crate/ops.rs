@@ -1287,7 +1287,7 @@ fn a_replaced_symbol_keeps_its_data_and_its_wires_follow_the_new_connection_poin
     use openecraft_core::symlib::{UserPin, UserSymbol};
     let mut prj = Project::default();
     prj.symbols.push(UserSymbol { key: "user:di".into(), func: Func::Plc, plc_point: Some(openecraft_core::symbols::PlcPoint::DigitalInput),
-        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], ..Default::default() });
+        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false, ..Default::default() }], ..Default::default() });
     let mut s = SymbolInst { id: 1, sym: "plc_in".into(), pos: p(60., 180.), tag: "-A1".into(), label: "I0.0".into(),
         function_text: "Start button".into(), pins: vec!["DI0".into()], ..Default::default() };
     s.values.insert("plc.symbolic".into(), "Start".into());
@@ -1365,7 +1365,7 @@ fn a_replaced_library_symbol_keeps_its_scale() {
     let mut prj = Project::default();
     for key in ["user:di", "user:di2"] {
         prj.symbols.push(UserSymbol { key: key.into(), func: Func::Plc, plc_point: Some(openecraft_core::symbols::PlcPoint::DigitalInput),
-            pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], ..Default::default() });
+            pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false, ..Default::default() }], ..Default::default() });
     }
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:di@0.5".into(), pos: p(60., 180.), tag: "-A1".into(), ..Default::default() });
     let pin = prj.symbol_table().get("user:di@0.5").unwrap().pin_world(0, p(60., 180.), 0, false);
@@ -1686,7 +1686,7 @@ fn a_symbol_copied_into_the_project_draws_the_symbols_at_their_scale() {
     use openecraft_core::symlib::{UserPin, UserSymbol};
     let mut prj = Project::default();
     prj.symbols.push(UserSymbol { key: "user:di".into(), name: "DI".into(), func: Func::Plc, plc_point: Some(openecraft_core::symbols::PlcPoint::DigitalInput),
-        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], sort_key: "a".into(), ..Default::default() });
+        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false, ..Default::default() }], sort_key: "a".into(), ..Default::default() });
     for (id, sym) in [(1, "coil"), (2, "coil"), (3, "user:di@0.5"), (4, "no")] {
         prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(60. * id as f32, 180.), tag: "-K1".into(), ..Default::default() });
     }

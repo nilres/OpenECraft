@@ -350,6 +350,7 @@ Compressed air	Tryckluft
 Compressed air supply	Tryckluftsförsörjning
 Compressor	Kompressor
 Condition '{}' needs OPTION=value	Villkoret '{}' kräver OPTION=värde
+Condition {}: {}	Villkor {}: {}
 Conductor class	Ledarklass
 Conductors selected for current-carrying capacity and voltage drop	Ledare valda efter strömvärde och spänningsfall
 Conduit	Installationsrör
@@ -2029,6 +2030,7 @@ Smoke alarm	Brandvarnare
 Smoke detector	Rökdetektor
 Socket outlet	Vägguttag
 Socket outlet three-phase	Vägguttag trefas
+Socket outlet, 1 to 4 outlets	Uttag, 1 till 4 uttag
 Socket outlets and power	Uttag och kraft
 Socket side (female)	Hylssida (hona)
 Soft starter	Mjukstartare
@@ -2250,6 +2252,8 @@ The function shown by {} is not in the project	Funktionen som visas av {} finns 
 The glare from the windows at the seat with the most: DGP {}, {}	Bländningen från fönstren vid den plats som har mest: DGP {}, {}
 The illuminance outside is above 0	Belysningsstyrkan utomhus är över 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
+The input {} has no value	Ingången {} har inget värde
+The input {} is there twice	Ingången {} finns två gånger
 The inputs of a view need names of their own	Inmatningarna i en vy behöver egna namn
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
 The key {} is no ID of the form client.counter	Nyckeln {} är inget ID av formen client.counter
@@ -2329,6 +2333,7 @@ The separator of join stays its first argument	Avgränsaren för join förblir d
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
+The symbol has no inputs	Symbolen har inga ingångar
 The symbol has no name.	Symbolen har inget namn.
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
@@ -2578,7 +2583,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	Fel antal värden för {}
 XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår
-Yes / no	Ja / nej
 Zener diode	Zenerdiod
 above	ovan
 accepted	accepterad
@@ -2758,7 +2762,9 @@ yellow	gul
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
+{} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no luminaire for the ceiling	{} är ingen takarmatur
+{} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -2815,6 +2821,7 @@ yellow	gul
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
 {} takes a colour written #rrggbb, not {}	{} tar en färg skriven #rrggbb, inte {}
+{} takes a number	{} tar ett tal
 {} takes a number from {} to {}	{} tar ett tal från {} till {}
 {} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden

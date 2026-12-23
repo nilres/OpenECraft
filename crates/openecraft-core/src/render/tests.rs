@@ -359,7 +359,7 @@ fn imported_pin_fields_follow_instance_designations_and_explicit_angles() {
     let mut prj = Project::default();
     prj.symbols.push(crate::symlib::UserSymbol {
         key: "user:pin_field".into(), show_tag: false,
-        pins: vec![crate::symlib::UserPin { pos: p(0., 0.), label: "13".into(), internal: false }],
+        pins: vec![crate::symlib::UserPin { pos: p(0., 0.), label: "13".into(), internal: false, ..Default::default() }],
         prims: vec![Prim::Field { kind: FieldKind::Pin(0), pos: p(0., 2.), size: 2., anchor: Anchor::Left, angle: Some(90.) }],
         ..Default::default()
     });
@@ -2318,7 +2318,7 @@ fn a_symbol_with_a_tag_field_writes_its_tag_once() {
     let mut prj = Project::default();
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:tagged".into(), show_tag: true,
         prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false }, Prim::Field { kind: FieldKind::Tag, pos: p(3., 0.), size: 2., anchor: Anchor::Left, angle: None }],
-        pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false }], ..Default::default() });
+        pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:tagged".into(), pos: p(100.0, 100.0), tag: "-B1".into(), function_text: "Level".into(), ..Default::default() });
     let an = Analysis::build(&prj);
     let mut d = Rec::default();
@@ -2335,7 +2335,7 @@ fn the_tag_fields_of_a_symbol_follow_the_notation() {
     let field = |kind, y| Prim::Field { kind, pos: p(3., y), size: 2., anchor: Anchor::Left, angle: None };
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:fields".into(), show_tag: true,
         prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
-        pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false }], ..Default::default() });
+        pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:fields".into(), pos: p(100.0, 100.0), tag: "=A1-U1-K1".into(), ..Default::default() });
     prj.structures.notation.set(crate::structure::Aspect::Function, Some("!"), None);
     prj.structures.notation.set(crate::structure::Aspect::Product, Some("~"), None);

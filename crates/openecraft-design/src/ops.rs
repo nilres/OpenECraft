@@ -551,7 +551,8 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// Draws placed symbol `id` of page `page` with symbol `key` instead of its own: its
 /// tag, designation (terminal number, PLC address …), function text, connection point
 /// designations, properties and so its parts stay. The wire ends and junctions at its
-/// connection points move to those of the new symbol, in their order; connection points
+/// connection points move to those of the new symbol, in their order; values of its inputs
+/// that the new symbol takes too are kept (`crate::symlib::inputs`); connection points
 /// the new symbol has in addition get its designations, those it lacks leave their
 /// wires open. A library symbol given without a scale factor is drawn at the scale of
 /// the old one. A function definition the new symbol does not fit is cleared (an unknown
@@ -559,17 +560,22 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// exchanged with symbols of their own kind (their designation names nets); device
 /// boxes are drawn to their size and are not exchanged. The connection points keep their
 /// stable numbers and logic attributes with their designations (`openecraft_model::points`); returns
-/// the numbers and designations of the points the new symbol lacks.
+/// the numbers and designations of the points the new symbol lacks. For the same symbol with other
+/// values the points are matched as [`crate::symbol_inputs::set_symbol_inputs`] does, and one with a
+/// wire is not taken away.
 pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let symbols = prj.symbol_table();
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    let key = match crate::symlib::scale_of(key) {
-        (base, _) if base != key => key.to_string(),
-        _ => crate::symlib::scaled_key(key, crate::symlib::scale_of(&s.sym).1),
-    };
+    let scaled = crate::symlib::scale_of(key).0 != key;
+    let key = crate::symlib::inputs::taken_over(prj, key, &s.sym);
+    let key = if scaled { key } else { crate::symlib::scaled_key(&key, crate::symlib::scale_of(&s.sym).1) };
     if s.sym == key {
         return Ok(Vec::new());
+    }
+    let library = crate::symlib::library_key(&key) == s.library_key() && crate::symlib::library_symbol(prj, &key).is_some();
+    if library && crate::symlib::inputs::values_of(&key) != crate::symlib::inputs::values_of(&s.sym) {
+        return crate::symbol_inputs::redraw_as(prj, page, id, &key);
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
@@ -637,8 +643,8 @@ pub fn replacements_for(prj: &Project, placed: &[(usize, u64)]) -> Vec<Replaceme
         .filter_map(|(page, s)| symbols.get(&s.sym).map(|d| (page, s, d)))
         .collect();
     let Some((_, first, _)) = placed.first() else { return Vec::new() };
-    let base = crate::symlib::scale_of(&first.sym).0;
-    let same = placed.iter().all(|(_, s, _)| crate::symlib::scale_of(&s.sym).0 == base);
+    let base = crate::symlib::library_key(&first.sym);
+    let same = placed.iter().all(|(_, s, _)| crate::symlib::library_key(&s.sym) == base);
     let keys = crate::symbols::library().iter().map(|d| d.key.to_string()).chain(prj.symbols.iter().map(|u| u.key.clone()));
     keys.filter(|key| !(same && key == base))
         .filter_map(|key| symbols.get(&key).map(|new| (key, new)))
@@ -656,7 +662,7 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
     let mut keys: Vec<&str> = Vec::new();
     for id in ids {
         let s = pg.symbols.iter().find(|s| s.id == *id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-        let base = crate::symlib::scale_of(&s.sym).0;
+        let base = crate::symlib::library_key(&s.sym);
         if !keys.contains(&base) {
             keys.push(base);
         }
@@ -688,7 +694,7 @@ pub struct CopiedForAll {
 /// wherever the symbol is drawn. Placements on pages that may not change and on the pages `held` (ids: locked by
 /// other users) stay drawn with the symbol and are counted.
 pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str, held: &BTreeSet<u64>) -> Result<CopiedForAll, String> {
-    let key = crate::symlib::scale_of(key).0;
+    let key = crate::symlib::library_key(key);
     let found = of_symbol_type(prj, key, held);
     let done = CopiedForAll { drawn: found.placed.len(), locked: found.released + found.generated, held: found.held, ..Default::default() };
     let key = copy_and_draw(prj, key, &found.placed, Some(name).filter(|n| !n.trim().is_empty()))?;
@@ -714,10 +720,10 @@ pub struct OfSymbolType {
 /// change, and those left on released pages, generated pages and the pages `held` (ids: locked by other users)
 /// ([`copy_symbol_for_all`], [`replace_symbol_for_all`]).
 pub fn of_symbol_type(prj: &Project, key: &str, held: &BTreeSet<u64>) -> OfSymbolType {
-    let key = crate::symlib::scale_of(key).0;
+    let key = crate::symlib::library_key(key);
     let mut out = OfSymbolType::default();
     for (i, pg) in prj.pages.iter().enumerate() {
-        let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(|s| s.id).collect();
+        let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::library_key(&s.sym) == key).map(|s| s.id).collect();
         out.add(i, pg, ids, held);
     }
     out
@@ -756,7 +762,7 @@ pub fn symbol_types(prj: &Project, held: &BTreeSet<u64>) -> BTreeMap<String, OfS
     for (i, pg) in prj.pages.iter().enumerate() {
         let mut ids: BTreeMap<&str, Vec<u64>> = BTreeMap::new();
         for s in &pg.symbols {
-            let key = crate::symlib::scale_of(&s.sym).0;
+            let key = crate::symlib::library_key(&s.sym);
             let exchanged = *known.entry(key).or_insert_with(|| key != crate::symbols::DEVICE_BOX && prj.symbol(key).is_some());
             if exchanged && !crate::device_boxes::is_box(s) {
                 ids.entry(key).or_default().push(s.id);
@@ -841,7 +847,9 @@ fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Op
     let new = copy.key.clone();
     prj.symbols.push(copy);
     for (page, id) in placed {
-        replace_symbol(prj, *page, *id, &new)?;
+        // The values go along as they are, also one its input does not take: the copy draws what the symbol did.
+        let sym = prj.pages.get(*page).and_then(|pg| pg.symbols.iter().find(|s| s.id == *id)).map(|s| s.sym.clone()).unwrap_or_default();
+        replace_symbol(prj, *page, *id, &crate::symlib::inputs::placed_as(&new, &sym))?;
     }
     for (id, d) in own {
         crate::functions::assign(prj, id, &d)?;
@@ -872,7 +880,7 @@ pub(crate) fn drop_misfits(prj: &mut Project, page: usize, id: u64) {
 
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second;
 /// the definition points on those wires keep their share of the drawn length.
-fn follow_points(page: &mut Page, moves: &[(P, P)]) {
+pub(crate) fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
     let lines: HashMap<u64, usize> = page.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
     let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
@@ -1549,9 +1557,8 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     for s in &clip.symbols {
         let clip_tag = s.tag.clone();
         let mut s = s.clone();
-        let (base, factor) = crate::symlib::scale_of(&s.sym);
-        if let Some(key) = library_keys.get(base) {
-            s.sym = crate::symlib::scaled_key(key, factor);
+        if let Some(key) = library_keys.get(s.library_key()) {
+            s.sym = crate::symlib::inputs::placed_as(key, &s.sym);
         }
         let old = s.id;
         s.id = prj.new_id();
