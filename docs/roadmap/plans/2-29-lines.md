@@ -114,6 +114,10 @@ Split by reader area (claimed on #1187):
   (`panel_ui/scene3d.rs`, `harness/topology.rs`), sizing and installation (`sizing.rs`, `installation.rs`), `get_page`
   of the API (`builtin/pages.rs`) and the revision compare (`revision.rs`); the tag walks (`identity.rs`,
   `tag_fields.rs`, `cable_rename.rs`) rename the wire fields with the cable.
+  First part (branch `feat/lines-3b2`): cross selection (`cross_select.rs`), `get_page` and the wire sizing
+  (`sizing.rs`) read `netlist::wire_core` (the core of a wire from `netlist::wire_cores`, else its own fields).
+  Left with `potentials.rs`: `sizing::overloads` takes the cross-section of such a wire from its connection, not from
+  the cable of the row, so the check can still report a wire that `size_wires` rightly leaves alone.
 - **3c**: shield rows replace `shielded` / `shield_ends` (migration).
 
 ### PR 4 to 6

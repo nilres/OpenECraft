@@ -1259,6 +1259,64 @@ fn property_values_are_written_per_object_in_group_files() {
     assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
 }
 
+#[test]
+fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let prj = prj.complete().into_owned();
+        let whole = split(&prj).unwrap();
+        let (gone, other) = (u64::MAX >> 1, u64::MAX >> 2);
+        let ids = prj.devices.keys().map(|tag| prj.names[tag.as_str()]).chain([gone]).collect();
+        let scope = Scope { devices: Some(ids), ..Default::default() };
+        for last in [None, Some(&prj)] {
+            let (files, kept) = split_scope(&prj, last, &scope, &nothing_present).unwrap();
+            let of = |files: &Files| files.iter().filter(|(name, _)| name.starts_with("data/devices")).map(|(name, content)| (name.clone(), content.clone())).collect::<Files>();
+            assert!(of(&files) == of(&whole), "{}", prj.info.name);
+            assert_eq!(files.keys().filter(|name| name.starts_with("data/") || name.starts_with("pages/")).count(), of(&whole).len(), "nothing beside the rows");
+            assert!(!kept.covers(&device_path(gone)) && kept.covers(&device_path(other)) && kept.covers("data/layout.json"));
+        }
+    }
+}
+
+#[test]
+fn a_device_row_split_alone_brings_the_other_rows_of_its_group_file() {
+    let prj = crate::sample::bench_project(20, crate::sample::BENCH_SEED).complete().into_owned();
+    let whole = split(&prj).unwrap();
+    let group = whole.keys().find(|name| name.starts_with("data/devices/") && parse::<Group<Raw>>(&whole, name).unwrap().0.len() > 1).expect("a group of several rows").clone();
+    let id = prj.devices.keys().map(|tag| prj.names[tag.as_str()]).find(|id| device_path(*id) == group).unwrap();
+    let scope = Scope { devices: Some(BTreeSet::from([id])), ..Default::default() };
+    for last in [None, Some(&prj)] {
+        let (files, kept) = split_scope(&prj, last, &scope, &nothing_present).unwrap();
+        let written: Vec<&String> = files.keys().filter(|name| name.starts_with("data/")).collect();
+        assert_eq!(written, [&group]);
+        assert!(files[&group] == whole[&group], "every row of the group");
+        assert!(whole.keys().filter(|name| name.starts_with("data/devices/")).all(|name| kept.covers(name) == (*name != group)));
+    }
+}
+
+#[test]
+fn what_a_store_held_of_a_scope_is_the_whole_split_without_the_index() {
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let prj = prj.complete().into_owned();
+        let whole = split(&prj).unwrap();
+        let scope = Scope { pages: prj.pages.iter().map(|pg| pg.id).collect(), fields: RULES.iter().map(|(field, _)| *field).collect(), devices: None };
+        let (files, _) = split_scope(&prj, None, &scope, &nothing_present).unwrap();
+        assert!(!files.contains_key(INDEX));
+        assert!(files.iter().all(|(name, content)| whole.get(name) == Some(content)), "{}: the same bytes", prj.info.name);
+        // Embedded files only the index names are never removed (`Kept::embedded`).
+        assert!(whole.keys().all(|name| name == INDEX || name.starts_with(EMBEDDED) || files.contains_key(name)), "{}: every file", prj.info.name);
+    }
+}
+
+#[test]
+fn the_group_files_of_a_kind_go_with_its_order_only() {
+    let held = ["data/cables/0.0-15.json", "data/cables/order.json", "data/harnesses/0.0-15.json"].map(String::from);
+    let order = BTreeSet::from([held[1].clone()]);
+    assert_eq!(groups_of_emptied_kinds(&held, &order, &Files::new()), BTreeSet::from([held[0].clone()]));
+    // The order written again, or none removed.
+    assert!(groups_of_emptied_kinds(&held, &order, &Files::from([(held[1].clone(), Vec::new())])).is_empty());
+    assert!(groups_of_emptied_kinds(&held, &BTreeSet::from([held[0].clone()]), &Files::new()).is_empty());
+}
+
 /// The store form names the device of a holder by its id (roadmap 2.2b PR 5c): a tag that took
 /// another id (the device deleted and made again) leaves no page or field of holders as the save
 /// before wrote it, whose id is gone; a save without that keeps them.

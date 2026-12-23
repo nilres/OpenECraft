@@ -522,10 +522,11 @@ fn staging_dir() -> PathBuf {
     std::env::temp_dir().join("openecraft-update")
 }
 
-/// Sends a request and waits for the answer (on the thread of the update).
+/// Sends a request and waits for the answer (on the thread of the update). What it
+/// downloads is run: certificates the user trusted do not count.
 fn fetch(request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
     let (tx, rx) = std::sync::mpsc::channel();
-    openecraft_client::fetch(request.clone(), move |r| {
+    openecraft_client::fetch_public(request.clone(), move |r| {
         let _ = tx.send(r);
     });
     rx.recv().unwrap_or_else(|_| Err(tr("no answer").to_string()))
