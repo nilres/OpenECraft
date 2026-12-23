@@ -1,4 +1,4 @@
-# ADR 0019: Text sizes are ISO 3098 capital heights
+# ADR 0020: Text sizes are ISO 3098 capital heights
 
 | | |
 | --- | --- |

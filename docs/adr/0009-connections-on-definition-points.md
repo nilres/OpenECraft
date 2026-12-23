@@ -67,7 +67,9 @@ connection class.
   class value. The class is a field of the point, not a step of its own: project < potential < signal < net < the
   point's class < the point's own value. The cable definition line is not placed in this order yet: today the core
   colour and the cable's cross-section win over the class (`potentials::net_values`). The class follows AutoCAD
-  Electrical's wire types for the central update; EPLAN's order is project, layer, potential, signal, net, definition point ([E-06-031](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/06-connections.md)).
+  Electrical's wire types for the central update. EPLAN's order is, in short, project, layer, potential, signal, net,
+  definition point ([E-06-031](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/06-connections.md) has all of it); the sources missing here are
+  [F06.4](../roadmap/phase-4-parity/06-connections.md#f06-4).
 - **Today** ([#917](https://github.com/nilres/OpenECraft/pull/917)). A `ConnectionClass` has a name, colour,
   cross-section, wire type and description, and no ID; `Wire.class` and `ConnDef.class` hold its name. `conndef::apply`
   still copies the colour, cross-section and class of a placed point onto the wires, where `potentials::net_values` reads
@@ -82,9 +84,10 @@ connection class.
   other piece starts empty; after a join the values nearer the source end win and the check reports a difference;
   deleting a wire deletes its values, where a placed point would be left and reported.
 - **Migration.** Classes get IDs, and `Wire.class` goes away. Projects since file format 2026.12.20 (release 0.1.7, format
-  11 in its development builds) hold hidden points for the numbers of drawn wires
-  ([#1014](https://github.com/nilres/OpenECraft/pull/1014)): on load each is copied into its wire and removed; the sheet
-  does not change.
+  11 in its development builds) hold hidden points for the numbers of their lines
+  ([#1014](https://github.com/nilres/OpenECraft/pull/1014)): on load each one on a drawn wire is copied into its wire and
+  removed; the sheet does not change. **Open:** what becomes of those on autoconnect lines, which are not told apart
+  today.
 - **Why.** A separate point that must follow its wire (the hidden points of 2.20 PR 4, `ConnDef::hidden`,
   `fixes_number`) is extra code and can be left behind; an embedded point cannot.
 - **Cost.** Two storage shapes (placed and embedded) behind one read and one write function; every reader goes through

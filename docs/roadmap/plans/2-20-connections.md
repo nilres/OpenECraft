@@ -115,10 +115,10 @@ reconnected to another pin.
     the point data as an embedded `ConnDef` read by `connection::effective` and written by `conndef::set_values` (new;
     PR 4 built `connection::set_number`, for the number only); it never also gets a placed point. Several segments of one
     connection: the segment nearer the source wins, `conflicting_definition_points` reports differences. On load the
-    hidden points of file format 2026.12.20 (PR 4, #1014) are copied into their wire and removed. The connection class
-    and its overrides ride on the same point, by class ID. Open before the class slice: colour, cross-section and class
-    read from the point instead of copied onto the wires by `conndef::apply` (#1059 settled the one read function, in
-    #1231), open question 1, and numbering per class as a rule of F25.3 (#1062).
+    hidden points of file format 2026.12.20 (PR 4, #1014) on drawn wires are copied into their wire and removed; those
+    on autoconnect lines are open. The connection class and its overrides ride on the same point, by class ID.
+    Open before the class slice: colour, cross-section and class read from the point instead of copied onto the wires by
+    `conndef::apply` (#1059 settled the one read function, in #1231), open question 1, and numbering per class as a rule of F25.3 (#1062).
 
 ## Pull requests
 
