@@ -33,7 +33,6 @@ CSV or Excel file	CSV- vagy Excel-fájl
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- vagy JSON-fájl, KiCad hálózati lista (.net) vagy FreeCAD-dokumentum (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- vagy EDZ-fájl
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- vagy ZIP-fájl
-Cannot run git: {}	A git nem futtatható: {}
 Catalog data; without id it is derived from the name	Katalógusadatok; azonosító nélkül a névből képződik
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Egyszerre sok projektfájlban módosítja a projekttulajdonságokat (name, description, company, creator, date, revision mezők vagy projekttulajdonságok)
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
@@ -358,7 +357,6 @@ Writes workspaces of a workspace file to another workspace file	Egy munkaterüle
 csv (default) or eplan_xml	csv (alapértelmezett) vagy eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad vagy freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad vagy exchange
-git {} failed: {}	A git {} sikertelen: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Az mcp --attach a szerkesztő címét és tokenjét igényli (MI-asszisztens beállításai): --attach <url> --token <token> vagy OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN
 on page {}	a(z) {}. oldalon
 on_error is stop or continue, not {}	Az on_error értéke stop vagy continue, nem {}

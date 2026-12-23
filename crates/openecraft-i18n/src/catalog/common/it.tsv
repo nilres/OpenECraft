@@ -78,6 +78,7 @@ Calculate	Calcola
 Calculating …	Calcolo in corso …
 Cancel	Annulla
 Cannot read {}: {}	Impossibile leggere {}: {}
+Cannot run git: {}	Impossibile eseguire git: {}
 Cannot start {}: {}	Impossibile avviare {}: {}
 Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
@@ -977,6 +978,7 @@ access denied	accesso negato
 approved	approvato
 bonded	collegato
 file or folder not found	file o cartella non trovati
+git {} failed: {}	git {} non riuscito: {}
 landscape	orizzontale
 left	verso sinistra
 missing	mancante

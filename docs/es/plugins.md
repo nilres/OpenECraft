@@ -297,6 +297,49 @@ Las carpetas que contienen carpetas de plugins se indican en la variable de ento
 `openecraft-cli --plugins <folder>`. Los plugins externos necesitan procesos y no están
 disponibles en el navegador.
 
+### Instalar, actualizar y desinstalar
+
+`openecraft-cli plugin install` pone un plugin externo en la carpeta de los plugins instalados, que el editor y la línea
+de comandos cargan en cada inicio:
+
+```bash
+openecraft-cli plugin install https://github.com/owner/repo/my_plugin
+openecraft-cli plugin list --check true
+openecraft-cli plugin update my_plugin
+openecraft-cli plugin uninstall my_plugin
+```
+
+- **Origen.** Un repositorio Git (`https://`, `ssh://`, `git@host:…` o una ruta en este equipo), una carpeta o un archivo
+  ZIP (`https://….zip` o un fichero). Una carpeta del repositorio sigue a su nombre en GitHub, o a `.git/`; si no,
+  indíquela con `--folder`. Para un repositorio, git debe estar instalado.
+- **Versión.** De un repositorio se instala la etiqueta de la versión más alta (`v1.2.3` o `1.2.3`, sin versiones
+  preliminares como `v2.0-beta`), y sin tales etiquetas la rama predeterminada; `--version <tag>` elige una etiqueta.
+  `plugin update` toma la siguiente más alta, sin id para todos los plugins; `--check true` solo pregunta. Una carpeta o
+  un archivo es más reciente cuando la `version` de su `plugin.json` es distinta.
+- **Seguridad.** La instalación no inicia nada del plugin: sus archivos se copian, sin hooks ni submódulos, y se lee su
+  `plugin.json`. A partir del próximo inicio se ejecuta con los derechos del usuario: instale solo plugins de confianza.
+  Se rechazan un id que no está en snake_case, una ruta que sale del origen, un enlace simbólico y una dirección con
+  contraseña. Un agente de IA (MCP) puede enumerar los plugins instalados, no cambiarlos.
+- **Archivos.** Una actualización sustituye toda la carpeta del plugin: no debe guardar allí datos propios. La carpeta es
+  `plugins` en la carpeta de datos de este equipo (Windows: `%LOCALAPPDATA%\OpenECraft\data`), o la de la variable de
+  entorno `OPENECRAFT_INSTALLED_PLUGINS`.
+
+Las herramientas también se llaman `plugin_install`, `plugin_list`, `plugin_update` y `plugin_uninstall`.
+
+### Versiones de la API
+
+`api` en `plugin.json` es la versión de la API más baja con la que funciona el plugin, `api_max` (opcional) la más alta
+que admite: `"api": 1, "api_max": 2`. Un host fuera de ese intervalo rechaza el plugin al instalarlo, actualizarlo o
+cargarlo, con un mensaje que nombra el intervalo; la versión instalada antes de una actualización se conserva. Sin
+`api_max`, toda versión posterior lo carga.
+
+| Versión de la API | Cambios |
+| --- | --- |
+| 2 | El orden, los niveles y los bloques de los bornes y pines están en sus símbolos en lugar de `strips[].order`, `strips[].levels` y `plugs[].order`; las filas de `plugs` tienen `mate`. Un proyecto con el que responde un plugin escrito para la API 1 se convierte. |
+| 1 | La primera versión |
+
+Las adiciones que no cambian nada para un plugin existente no suben la versión; se describen con los datos a los que afectan.
+
 ### Protocolo
 
 Para cada petición OpenECraft inicia el programa (`run`, en la carpeta del plugin), escribe

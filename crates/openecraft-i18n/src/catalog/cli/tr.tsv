@@ -33,7 +33,6 @@ CSV or Excel file	CSV veya Excel dosyası
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV veya JSON dosyası, KiCad net listesi (.net) veya FreeCAD belgesi (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML veya EDZ dosyası
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ veya ZIP dosyası
-Cannot run git: {}	git çalıştırılamıyor: {}
 Catalog data; without id it is derived from the name	Katalog verileri; kimlik verilmezse addan türetilir
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Birçok proje dosyasındaki proje özelliklerini tek seferde değiştirir (name, description, company, creator, date, revision alanları veya proje özellikleri)
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
@@ -357,7 +356,6 @@ Writes workspaces of a workspace file to another workspace file	Bir çalışma a
 csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad veya exchange
-git {} failed: {}	git {} başarısız oldu: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach, düzenleyicinin adresine ve belirtecine ihtiyaç duyar (yapay zeka asistanı ayarları): --attach <url> --token <token> veya OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN
 on page {}	{} sayfasında
 on_error is stop or continue, not {}	on_error stop veya continue olur, {} değil

@@ -78,6 +78,7 @@ Calculate	Beräkna
 Calculating …	Beräknar …
 Cancel	Avbryt
 Cannot read {}: {}	Det går inte att läsa {}: {}
+Cannot run git: {}	Kan inte köra git: {}
 Cannot start {}: {}	Det går inte att starta {}: {}
 Cannot write {}: {}	Det går inte att skriva {}: {}
 Catalog	Katalog
@@ -977,6 +978,7 @@ access denied	åtkomst nekad
 approved	godkänd
 bonded	ansluten
 file or folder not found	filen eller mappen hittades inte
+git {} failed: {}	git {} misslyckades: {}
 landscape	liggande
 left	vänster
 missing	saknas

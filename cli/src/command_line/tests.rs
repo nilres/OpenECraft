@@ -370,3 +370,19 @@ fn a_stored_script_is_a_command_of_its_project() {
         assert_eq!(openecraft_api::kind_of(&cli(words).unwrap_err()), openecraft_api::ErrorKind::NotFound);
     }
 }
+
+#[test]
+fn the_words_after_plugin_name_the_tool_and_its_plugin() {
+    let words = |argv: &[&str]| {
+        let mut inv = args::parse(&argv.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap();
+        plugin_words(&mut inv);
+        inv
+    };
+    let inv = words(&["plugin", "install", "https://example.com/p.git/notes", "--folder", "x"]);
+    assert_eq!((inv.command.as_deref(), inv.words.len()), (Some("plugin_install"), 0));
+    assert_eq!(inv.params, [("source".to_string(), Some("https://example.com/p.git/notes".to_string())), ("folder".to_string(), Some("x".to_string()))]);
+    assert_eq!(words(&["plugin", "uninstall", "notes"]).params, [("id".to_string(), Some("notes".to_string()))]);
+    assert_eq!(words(&["plugin", "list"]).command.as_deref(), Some("plugin_list"));
+    assert_eq!(words(&["plugin", "pane"]).command.as_deref(), Some("plugin"), "only the tools that manage plugins");
+    assert!(cli(&["plugin", "install", "--help"]).unwrap().contains("--source"));
+}

@@ -45,19 +45,42 @@ fn time_for(request: &Value, longest: Duration) -> Duration {
 pub type Transport = Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
 
 #[derive(Deserialize)]
-struct Manifest {
+pub(crate) struct Manifest {
     #[serde(flatten)]
-    info: Info,
-    #[serde(default = "api_version")]
+    pub(crate) info: Info,
+    /// The lowest API version the plugin runs with.
+    #[serde(default = "first_api")]
     api: u32,
+    /// The highest one; without it every later version.
+    #[serde(default)]
+    api_max: Option<u32>,
     run: Vec<String>,
     /// `false`: its entries need no drawings unless one says otherwise (`"graphics"` of an entry).
     #[serde(default = "yes")]
     graphics: bool,
 }
 
-fn api_version() -> u32 {
-    API_VERSION
+fn first_api() -> u32 {
+    1
+}
+
+/// The manifest of the plugin in folder `dir`, refused when it does not run with this API version.
+pub(crate) fn manifest(dir: &Path) -> Result<Manifest, String> {
+    let path = dir.join(MANIFEST);
+    let text = std::fs::read_to_string(&path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+    let m: Manifest = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    match m.api_max {
+        Some(max) if max < API_VERSION || m.api > API_VERSION => {
+            let kind = if m.api > API_VERSION { crate::ErrorKind::NeedsUpgrade } else { crate::ErrorKind::Refused };
+            return Err(crate::coded(kind, tr_fmt!("Plugin {} supports API {} to {}, this OpenECraft has API {}", m.info.id, m.api, max, API_VERSION)));
+        }
+        None if m.api > API_VERSION => return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api))),
+        _ => {}
+    }
+    if m.run.is_empty() {
+        return Err(tr_fmt!("{}: the program to run is missing", path.display()));
+    }
+    Ok(m)
 }
 
 /// Answer to `describe`: what the plugin offers.
@@ -486,15 +509,7 @@ impl External {
 
     /// The plugin in folder `dir`.
     pub fn open(dir: &Path) -> Result<External, String> {
-        let path = dir.join(MANIFEST);
-        let text = std::fs::read_to_string(&path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-        let m: Manifest = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-        if m.api > API_VERSION {
-            return Err(crate::coded(crate::ErrorKind::NeedsUpgrade, tr_fmt!("Plugin {} needs a newer OpenECraft (API {})", m.info.id, m.api)));
-        }
-        if m.run.is_empty() {
-            return Err(tr_fmt!("{}: the program to run is missing", path.display()));
-        }
+        let m = manifest(dir)?;
         Ok(External { graphics: m.graphics, dir: dir.to_path_buf(), ..External::new(m.info, process(dir.to_path_buf(), m.run, TIMEOUT)) })
     }
 }

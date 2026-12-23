@@ -78,6 +78,7 @@ Calculate	Beregn
 Calculating …	Beregner …
 Cancel	Annuller
 Cannot read {}: {}	{} kan ikke læses: {}
+Cannot run git: {}	Kan ikke køre git: {}
 Cannot start {}: {}	Kan ikke starte {}: {}
 Cannot write {}: {}	{} kan ikke skrives: {}
 Catalog	Katalog
@@ -976,6 +977,7 @@ access denied	adgang nægtet
 approved	godkendt
 bonded	tilsluttet
 file or folder not found	filen eller mappen blev ikke fundet
+git {} failed: {}	git {} mislykkedes: {}
 landscape	liggende
 left	venstre
 missing	mangler
