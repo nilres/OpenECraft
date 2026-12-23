@@ -183,7 +183,11 @@ fn the_connector_takes_positions_over_from_freecad() {
     assert!(p.changes.is_empty() && p.unmatched.is_empty(), "{:?}", p.changes);
     assert_eq!(p.records, devices(&prj).len());
     // One device moved 40 mm along x.
-    let moved = integration::decode(c, &document(&prj, |t| if t == tag { (a[0].map(|v| v * 40.0), STILL.1) } else { STILL })).unwrap();
+    let file = document(&prj, |t| if t == tag { (a[0].map(|v| v * 40.0), STILL.1) } else { STILL });
+    // The import into the open project reads the document as it is, not as text.
+    let proposal = integration::propose(&prj, &an, c, &file, &BTreeMap::new()).unwrap();
+    assert_eq!((proposal.rows.len(), proposal.rows[0].key.as_str(), proposal.rows[0].changes.len()), (1, tag.as_str(), 1), "{proposal:?}");
+    let moved = integration::decode(c, &file).unwrap();
     let p = integration::import(&prj, &an, c, &moved, &BTreeMap::new()).unwrap();
     assert_eq!(p.changes.len(), 1, "{:?}", p.changes);
     assert_eq!((p.changes[0].key.as_str(), p.changes[0].field, p.changes[0].conflict), (tag.as_str(), integration::Field::X, false));

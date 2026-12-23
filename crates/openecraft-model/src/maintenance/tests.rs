@@ -119,3 +119,11 @@ fn compress_keeps_the_entries_with_placeholders_that_fit_a_text() {
     }
     assert_eq!(plan(&prj, &Opts::default()).remove.translations, ["Pump %0"]);
 }
+
+#[test]
+fn compress_leaves_the_texts_that_are_not_translated() {
+    let mut prj = Project::default();
+    prj.languages.add_keep("Siemens");
+    compress(&mut prj, &Opts::default());
+    assert!(prj.languages.keeps("Siemens"));
+}
