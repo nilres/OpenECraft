@@ -51,7 +51,7 @@ pub(super) struct Hand {
     /// The route last laid by hand or followed, offered to follow.
     leader: Option<String>,
     /// The route that is to follow the one clicked next ([`Tool::FollowRoute`]).
-    follower: Option<String>,
+    pub follower: Option<String>,
     ask: Option<Ask>,
 }
 
