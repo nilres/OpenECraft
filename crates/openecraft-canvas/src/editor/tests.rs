@@ -3189,6 +3189,54 @@ fn delete_key_takes_everything_on_a_page_and_the_frame_after_draws_it() {
     }
 }
 
+/// One frame of the editor on `page`: the paint callbacks among its shapes.
+fn gpu_frame(ed: &mut Editor, prj: &mut Project, page: usize) -> usize {
+    let (idx, an) = (Index::build(prj), Analysis::build(prj));
+    let ctx = egui::Context::default();
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
+    let mut output = ctx.run_ui(input, |ui| {
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an);
+    });
+    output.textures_delta.clear();
+    output.shapes.iter().filter(|s| matches!(s.shape, EShape::Callback(_))).count()
+}
+
+#[test]
+fn pages_are_drawn_by_the_graphics_card_only_when_asked_and_while_it_works() {
+    let mut prj = demo_project();
+    let mut ed = Editor { zoom: 2.0, offset: Vec2::ZERO, fit_pending: false, ..Default::default() };
+    assert_eq!(gpu_frame(&mut ed, &mut prj, 0), 0, "the painter without OEC_GPU_PAGES");
+    assert!(ed.scene_stats.is_none());
+    ed.gpu_pages = true;
+    assert!(gpu_frame(&mut ed, &mut prj, 0) > 0);
+    let first = ed.scene_stats.expect("stats of the scene");
+    assert!(first.bytes > 0 && first.draw_calls > 0, "{first:?}");
+    // A pan sends no geometry.
+    ed.offset = vec2(37.5, -12.25);
+    gpu_frame(&mut ed, &mut prj, 0);
+    let pan = ed.scene_stats.expect("stats of the scene");
+    assert_eq!((pan.bytes, pan.draw_calls), (0, first.draw_calls));
+    // After a GL error the page is the painter's again.
+    ed.page_gpu.fail();
+    assert_eq!(gpu_frame(&mut ed, &mut prj, 0), 0);
+    assert!(ed.scene_stats.is_none());
+}
+
+#[test]
+fn cross_references_lead_to_the_same_pages_after_a_pan_with_the_scene() {
+    let mut prj = demo_project();
+    let links = |gpu: bool, prj: &mut Project, page: usize| {
+        let mut ed = Editor { zoom: 2.0, offset: vec2(-15.0, 8.0), fit_pending: false, gpu_pages: gpu, ..Default::default() };
+        gpu_frame(&mut ed, prj, page);
+        ed.offset += vec2(40.0, 25.0);
+        gpu_frame(&mut ed, prj, page);
+        ed.page_links.clone()
+    };
+    let page = (0..prj.pages.len()).find(|&i| !links(false, &mut prj, i).is_empty()).expect("a page with cross references");
+    let painter = links(false, &mut prj, page);
+    assert_eq!(links(true, &mut prj, page), painter);
+}
+
 // ------------------------------------------------------------ text fields and text mode
 
 /// A coil -K1 (id 7) at (100, 100) with a placed device description without a value, and a
