@@ -3509,6 +3509,46 @@ fn an_own_step_of_an_earlier_session_is_undone_after_reopening() {
     assert!(!s.can_undo(), "opening the folder is no step");
 }
 
+/// A pull brings the history of another working copy, which renamed the same page: undo stops there after the reopen.
+#[test]
+fn an_own_step_is_not_undone_over_what_a_merge_brought() {
+    use openecraft_core::fsys::{FileSystem, MemoryFs, Native};
+    use openecraft_core::store::journal_history;
+    let (_dir, manifest) = project_folder("merged");
+    let folder = manifest.parent().unwrap();
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let second = s.prj.pages[1].name.clone();
+    rename_page(&mut s, 0, "Mine");
+    rename_page(&mut s, 1, "Also mine");
+    advance(&clock, 60_000);
+    s.fold_when_due();
+    drop(s);
+    // The line of the other working copy, written by git and not by a program of this folder.
+    let own = journal_history::read(&Native, folder);
+    let mut line = own[0].lines[0].clone();
+    (line.client, line.session, line.seq) = ("4040".into(), "c3d4".into(), 1);
+    let other = MemoryFs::default();
+    journal_history::keep(&other, folder, &[line]).unwrap();
+    let segment = journal_history::read(&other, folder).remove(0);
+    let path = folder.join(journal_history::DIR).join(segment.id());
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(&path, other.read(&path).unwrap()).unwrap();
+    // The second page is undone, the first is not; opened once more it is the same.
+    for _ in 0..2 {
+        let mut s = open_folder_timed(&manifest);
+        if s.prj.pages[1].name != second {
+            s.undo();
+            assert!(s.refused.is_empty(), "{:?}", s.refused);
+            assert_eq!(s.prj.pages[1].name, second);
+        }
+        s.undo();
+        assert!(!s.refused.is_empty());
+        assert_eq!(s.prj.pages[0].name, "Mine");
+        s.commit(true);
+    }
+}
+
 /// The steps a clean-up removed cannot be taken back: undo says so once instead of doing nothing.
 #[test]
 fn an_undo_that_reaches_a_cleaned_history_says_why_it_ends() {
@@ -3939,6 +3979,48 @@ fn save_as_takes_over_the_drawings_only_the_history_holds() {
     s.attach_store();
     std::fs::remove_dir_all(dir.join("a")).unwrap();
     assert!(s.history.committed().pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "the history keeps every drawing");
+}
+
+/// A project whose pages a folder holds without having been read from it (Save as from another
+/// folder or from a project file, restored with unsaved changes): the IDs of a drawing another
+/// program changed there are never given again once its page is shown.
+#[test]
+fn a_new_id_after_save_as_is_none_of_a_drawing_changed_in_the_new_folder() {
+    let (dir, manifest, saved_as) = drawn_folder("drawn-ids");
+    let json = saved_as.prj.to_json();
+    let last = saved_as.prj.pages.len() - 1;
+    let save_into = |mut s: Session, folder: &str| {
+        ProjectFolder::create(&dir.join(folder), &s.prj).unwrap();
+        let copy = manifest_in(&dir.join(folder));
+        s.file_name = Some(copy.display().to_string());
+        let next_id = s.prj.next_id;
+        s.attach_store();
+        assert_eq!(s.prj.next_id, next_id, "the project does not change");
+        (s, copy)
+    };
+    let from_folder = save_into(saved_as, "b");
+    let from_file = save_into(Session::new(Project::from_json(&json).unwrap(), None), "c");
+    let base = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let mut restored = Session::new(Project::from_json(&json).unwrap(), Some(manifest.display().to_string()));
+    restored.mark_unsaved();
+    restored.attach_store_to(base);
+    // The drawings not shown go on disk as the first page leaves the list.
+    show(&mut restored, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    for (what, (mut s, manifest)) in [("from a folder", from_folder), ("from a project file", from_file), ("restored", (restored, manifest))] {
+        assert!(s.prj.pages[last].graphics_on_disk().is_some_and(|cell| !cell.is_loaded()), "{what}");
+        let counter = openecraft_core::objectid::counter_of(Project::clone(&s.prj).new_id()) + 1_000;
+        let id = openecraft_core::objectid::make(s.prj.client, counter);
+        let mut theirs = Page::default();
+        theirs.graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+        let file = manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(s.prj.pages[last].id));
+        std::fs::write(file, openecraft_core::storage::graphics_file(theirs.graphics()).unwrap()).unwrap();
+        show(&mut s, [last]);
+        assert_eq!(s.prj.pages[last].graphics().shapes()[0].id, id, "{what}: the page takes the file");
+        for prj in [&*s.prj, s.history.committed()] {
+            let new = prj.clone().new_id();
+            assert!(openecraft_core::objectid::counter_of(new) > counter, "{what}: {new} after {id}");
+        }
+    }
 }
 
 /// Review of PR 9: a project detached from its folder (an upgrade declined) loads no drawing:
@@ -4696,6 +4778,39 @@ fn the_drawings_an_export_loaded_go_again() {
     s.keep_shown_drawings();
     assert!(s.prj.pages[1].graphics_if_loaded().is_some(), "not again within a minute");
     let _ = std::fs::remove_dir_all(dir);
+}
+
+/// Plan 3.27 PR 12: in a folder of the browser's file system the page shown is drawn without its
+/// drawing while it loads; the session loads it before the next frame, which draws it, and no
+/// other drawing.
+#[test]
+fn a_page_shown_in_a_folder_of_the_browser_loads_its_drawing_between_frames() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    use openecraft_core::model::Shape;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let manifest = std::path::PathBuf::from("/projects/drawn/plant.oecproj");
+    let mut prj = demo_project();
+    for i in 0..prj.pages.len() {
+        let id = prj.new_id();
+        prj.pages[i].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    }
+    ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    let loaded_pages = |s: &Session| s.prj.pages.iter().filter(|pg| pg.graphics_on_disk().is_some_and(|cell| cell.is_loaded())).count();
+    assert_eq!(loaded_pages(&s), 0);
+    let page = s.page;
+    assert!(s.prj.pages[page].graphics_ready().is_none(), "the frame never waits for the drawing");
+    assert!(s.drawings_wanted(), "the front end draws again");
+    let reads = mirror.reads();
+    s.refresh(&plugins, false);
+    assert!(!s.drawings_wanted());
+    assert_eq!(mirror.reads() - reads, 1, "one graphics file read");
+    assert_eq!(s.prj.pages[page].graphics_ready().map(|g| g.shapes().len()), Some(1), "drawn in the next frame");
+    assert_eq!(loaded_pages(&s), 1);
 }
 
 /// Every project is written in [`openecraft_core::model::FORMAT`] (roadmap 2.2b PR 5c): an edit of a

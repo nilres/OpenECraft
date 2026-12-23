@@ -156,7 +156,12 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
                 say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is a core of the cable {}, which the rule does not lead", n, label, w.cable), "wire".into());
                 continue;
             }
-            Some(w) if w.ruled.led && layout.controls.iter().any(|c| c.key.as_str().split_once('|') == Some((w.from.as_str(), w.to.as_str()))) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
+            // Not laid in the ducts at all: every step is skipped for that.
+            Some(w) if !w.ruled.led && !r.steps.is_empty() && (w.on_door() && w.legs.is_empty() || runs_between_points(layout, (w.enclosure, w.last_enclosure()), w.items)) => {
+                say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is not laid through the cable ducts of the mounting plate, the rule does not lead it", n, label), "wire".into());
+                continue;
+            }
+            Some(w) if w.ruled.led && crate::routing3d::manual::leads_inside(layout, w) => say(crate::issue!(Severity::Warning, None, "Routing rule {}: it leads the wire {}, whose control points are not used", n, label), "control points".into()),
             Some(_) => {}
         }
         for (index, s) in r.steps.iter().enumerate() {

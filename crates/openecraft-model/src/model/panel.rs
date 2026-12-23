@@ -150,6 +150,17 @@ pub struct WireTermination {
     #[serde(default, skip_serializing_if = "str::is_empty")]
     pub to: super::device_ref::DeviceText,
     pub kind: Termination,
+    /// Length of the metal sleeve of its ferrule as sold, mm (0: the one that fits the opening
+    /// of the connection point).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub sleeve: f32,
+    /// The ferrule is shortened: what is left of the metal sleeve, mm (0: all of it).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub cut: f32,
+}
+
+fn not_set(v: &f32) -> bool {
+    *v == 0.0
 }
 
 /// The source and the target of a connection, set by exchanging its ends: connection

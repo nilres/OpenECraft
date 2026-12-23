@@ -524,7 +524,7 @@ impl<'a> Network<'a> {
         if !path.iter().any(|s| matches!(s.1, Way::Path(..))) {
             space.clear();
         }
-        Route { points, plate_length, via_ducts: true, runs, space }
+        Route { points, plate_length, via_ducts: true, runs, space, looped: false }
     }
 }
 

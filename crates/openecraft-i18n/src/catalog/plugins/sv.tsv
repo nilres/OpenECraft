@@ -33,7 +33,6 @@ Adds a board designed in KiCad as a device: a device box on a new schematic page
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Lägger till en kabelförskruvning i rätt storlek för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Lägger till en kabelgenomföring till grannen till höger: runda urtag mitt emot varandra i båda sidoväggarna; ledningar mellan kapslingarna går genom den
 Adds a configurator rule: insert a page macro when the condition holds	Lägger till en konfiguratorregel: infoga ett sidmakro när villkoret är uppfyllt
-Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lägger till en stödpunkt i dragningen av en ledning, kabel eller ett rör där den går närmast den angivna punkten: dragningen går genom sina stödpunkter, behåller sin böjradie och hålls fri från allt
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Lägger till ett monteringsplan i ett skåp: en plåt på distanser, en skiljevägg, en avskärmning eller en svängram som bär apparater, skenor och kabelkanaler på båda sidor (ytor plane1a, plane1b, ...); skiljeväggar och avskärmningar delar det i fack
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lägger till en nod i kabelvägsnätet (förgrening, genomföring, där en kapsling eller apparat nås)
 Adds a page	Lägger till en sida
@@ -205,7 +204,6 @@ Connection point designations, comma separated, e.g. 13,14	Anslutningspunktsbete
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Anslutningspunkt, t.ex. -K1:13, eller en enhet, t.ex. -K1 (alla dess anslutningspunkter)
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
-Connects two ports of stations with a network cable; connections already on these ports are replaced	Ansluter två portar på stationer med en nätverkskabel; befintliga anslutningar på de här portarna ersätts
 Constraints of the panel layout	Villkor för skåplayouten
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierar ett biblioteksobjekt till en annan standard än General, som projektet löser det nu eller från en annan standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierar funktionstexter mellan enlinjeschemat och kretsschemat där den ena sidan är tom
@@ -406,7 +404,6 @@ First byte of the outputs if it differs; -1 removes it	Första byte för utgång
 First counter value (default 1)	Första räknarvärde (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
 First page number (default 1)	Första sidnummer (standard 1)
-First port as station:port, e.g. PLC1:X1 P2	Första port som station:port, t.ex. PLC1:X1 P2
 First row with the column names	Första raden med kolumnnamnen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterar plastkåporna på alla fält i fältrastret i en kapsling, eller i varje kapsling, eller tar av dem alla
 Fix the errors	Åtgärda felen
@@ -1081,7 +1078,6 @@ Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift
 Points in between: [[x, y], …]	Mellanliggande punkter: [[x, y], …]
 Points in mm: [[x, y], …]	Punkter i mm: [[x, y], …]
-Port as station:port	Port som station:port
 Port must be given as station:port: {}	Port måste anges som station:port: {}
 Port {} is not connected	Port {} är inte ansluten
 Position down in metres	Position nedåt i meter
@@ -1160,7 +1156,6 @@ Remove the scheme from the project	Ta bort schemat från projektet
 Remove the type: its pages take the built-in type of their kind	Ta bort typen: dess sidor får den inbyggda typen för sitt slag
 Remove unused definitions (default: false)	Ta bort oanvända definitioner (standard: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Tar bort en förbindelseklass; dess ledningar och förbindelsedefinitionspunkter förlorar klassen och får åter sina värden från potentialen eller projektets standard
-Removes a control point of the route of a wire, cable or tube, or all of them	Tar bort en stödpunkt i dragningen av en ledning, kabel eller ett rör, eller alla
 Removes a copper bar	Tar bort en kopparskena
 Removes a layer; its items move to the default layer	Tar bort ett lager; dess objekt flyttas till standardlagret
 Removes a library item from a standard other than General	Tar bort ett biblioteksobjekt från en annan standard än General
@@ -1240,7 +1235,6 @@ Saves the planned devices of a segment as a template	Sparar de planerade apparat
 Saves the properties placed at a symbol as a placement scheme	Sparar de egenskaper som placerats på en symbol som ett placeringsschema
 Saw cut	Sågsnitt
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter av ritningen per millimeter av sidan (1 under en våning)
-Second port as station:port	Andra port som station:port
 Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
 Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgränsade
@@ -1688,7 +1682,6 @@ X of the point in mm from the left of the enclosure	Punktens X i mm från kapsli
 X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
-Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från kapslingens bakvägg
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)

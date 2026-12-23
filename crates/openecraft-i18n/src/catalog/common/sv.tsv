@@ -487,6 +487,7 @@ No report block {}	Inget rapportblock {}
 No revision {}	Ingen revision {}
 No room named {}	Inget rum med namnet {}
 No routed wire {} – {}	Ingen dragen ledning {} – {}
+No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No rule {}	Ingen regel {}
 No scenario named {}	Inget scenario med namnet {}
 No segment {}	Inget segment {}
@@ -540,6 +541,7 @@ Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e
 Open the dialogs again that were open at exit in the reopened project	Öppna dialogrutorna som var öppna vid avslut igen i det återöppnade projektet
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft levereras utan garanti. Dess beräkningar och kontroller stöder projekteringen; en kvalificerad person måste kontrollera resultaten mot gällande standarder och föreskrifter.
+Opening	Öppning
 Operating pressure	Drifttryck
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer

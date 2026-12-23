@@ -8,14 +8,6 @@
 # nothing asserts it). Declare the first entries next.
 report project_statistics 157.9
 check harnesses 45.8
-report installation_circuits 13.3
-report inspection_summary 11.9
-report inspection 10.8
-report panel_wiring 9.8
-report load_calculation 5.3
-report power_supply_budget 4.8
-report plug_diagram 2.7
-report inspection_sources 1.4
 check title_blocks 0.4
 check grid_operator 0.1
 report hose_list 0.0
