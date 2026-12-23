@@ -599,8 +599,8 @@ fn repair_project_of_the_open_project_reads_it_again() {
 
     run(&mut s, "repair_project", json!({ "path": dir.to_str().unwrap(), "apply": true })).unwrap();
     let name = outside["name"].as_str().unwrap();
-    run(&mut s, "set_page", json!({ "page": name, "function": "AGAIN" })).unwrap();
+    run(&mut s, "set_page", json!({ "page": name, "name": "77" })).unwrap();
     run(&mut s, "save_project", json!({})).unwrap();
-    let text = std::fs::read_to_string(&other).unwrap();
-    assert!(text.contains("Changed outside") && text.contains("AGAIN"), "{text}");
+    let kept: Value = serde_json::from_slice(&std::fs::read(&other).unwrap()).unwrap();
+    assert_eq!((&kept["description"], &kept["name"]), (&json!("Changed outside"), &json!("77")), "{kept}");
 }
