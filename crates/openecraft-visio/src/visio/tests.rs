@@ -41,6 +41,122 @@ fn exports_valid_multipage_vsdx_and_roundtrips_back() {
 }
 
 #[test]
+fn exports_repeated_symbols_as_masters_and_roundtrips_identically() {
+    let prj = sample::demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let sel: Vec<usize> = (0..prj.pages.len()).collect();
+    let grouped_vsdx = export_pages_with(&prj, &an, &sel, OutputMode::Colour, true);
+    let flat_vsdx = export_pages_with(&prj, &an, &sel, OutputMode::Colour, false);
+
+    let entries = zip::read_zip(&grouped_vsdx).expect("valid ZIP");
+    let names: Vec<&str> = entries.iter().map(|(n, _)| n.as_str()).collect();
+    assert!(names.contains(&"visio/masters/masters.xml"), "expected masters.xml in {names:?}");
+    assert!(names.contains(&"visio/masters/_rels/masters.xml.rels"), "expected masters.xml.rels in {names:?}");
+    assert!(names.contains(&"visio/masters/master1.xml"), "expected master1.xml in {names:?}");
+
+    // Every exported XML part (including masters) must parse cleanly.
+    for (name, data) in &entries {
+        let txt = std::str::from_utf8(data).expect("utf-8 xml");
+        xml::parse(txt).unwrap_or_else(|e| panic!("invalid XML in {name}: {e}"));
+    }
+
+    // At least one page must reference a master via Master="1".
+    let any_master_ref = entries
+        .iter()
+        .filter(|(n, _)| n.starts_with("visio/pages/page") && n.ends_with(".xml"))
+        .any(|(_, data)| String::from_utf8_lossy(data).contains("Master=\"1\""));
+    assert!(any_master_ref, "expected page shapes referencing Master=\"1\"");
+    assert_eq!(grouped_vsdx, export_pages_with(&prj, &an, &sel, OutputMode::Colour, true), "the same project gives the same file");
+
+    // Every placed shape of a master is named and the drawing is the one of the flat export.
+    let imp_grouped = import(&grouped_vsdx).expect("import grouped");
+    let imp_flat = import(&flat_vsdx).expect("import flat");
+    assert!(imp_grouped.left_out.is_empty(), "unexpected left_out: {:?}", imp_grouped.left_out);
+    assert_eq!(imp_grouped.project.pages.len(), imp_flat.project.pages.len());
+    for (i, (pg, pf)) in imp_grouped.project.pages.iter().zip(&imp_flat.project.pages).enumerate() {
+        assert_eq!(
+            pg.graphics().shapes().len(),
+            pf.graphics().shapes().len(),
+            "page {i} shape count differs between master and flat export"
+        );
+        assert_eq!(
+            pg.texts.len(),
+            pf.texts.len(),
+            "page {i} text count differs between master and flat export"
+        );
+        for (g, f) in pg.graphics().shapes().iter().zip(pf.graphics().shapes()) {
+            assert_eq!((g.kind, g.color, g.dashed, g.fill, g.pts.len()), (f.kind, f.color, f.dashed, f.fill, f.pts.len()), "page {i}");
+            assert!(near(g.width, f.width), "page {i}: {} {}", g.width, f.width);
+            let points = |s: &openecraft_core::model::Shape| [vec![s.a, s.b], s.pts.clone()].concat();
+            assert!(points(g).iter().zip(&points(f)).all(|(a, b)| near(a.x, b.x) && near(a.y, b.y)), "page {i}: {g:?} {f:?}");
+        }
+        for (g, f) in pg.texts.iter().zip(&pf.texts) {
+            assert_eq!((&g.text, g.align, g.valign), (&f.text, f.align, f.valign), "page {i}");
+            assert!(near(g.pos.x, f.pos.x) && near(g.pos.y, f.pos.y) && near(g.size, f.size) && near(g.angle, f.angle), "page {i}: {g:?} {f:?}");
+        }
+    }
+}
+
+#[test]
+fn exports_cubic_curves_as_native_rel_cub_bez_to() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{PageKind, Project, Shape, ShapeKind};
+    use openecraft_core::ops;
+
+    let mut prj = Project::default();
+    prj.pages.clear();
+    let at = ops::add_page(&mut prj, PageKind::Schematic, 0);
+    let id = prj.new_id();
+    prj.pages[at].graphics_mut().shapes_mut().push(Shape {
+        id,
+        kind: ShapeKind::Polyline,
+        pts: vec![p(40.0, 80.0), p(80.0, 50.0), p(120.0, 50.0)],
+        spline: true,
+        width: 0.35,
+        ..Default::default()
+    });
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let vsdx = export_document(&prj, &an);
+    let entries = zip::read_zip(&vsdx).expect("valid ZIP");
+    let page1 = String::from_utf8(entries.iter().find(|(n, _)| n == "visio/pages/page1.xml").unwrap().1.clone()).unwrap();
+    assert!(page1.contains("T=\"RelMoveTo\""), "expected RelMoveTo in exported curve");
+    assert!(page1.contains("T=\"RelCubBezTo\""), "expected native RelCubBezTo in exported curve");
+    let root = xml::parse(&page1).expect("valid page1.xml");
+
+    // Read back, the curve is as large as its box: its control points lie 2.8 mm above it.
+    let shape = root.descendants("Shape").into_iter().find(|s| s.descendants("Row").iter().any(|r| r.attr("T") == Some("RelCubBezTo"))).expect("the curve");
+    let cell = |name: &str| shape.children("Cell").find(|c| c.attr("N") == Some(name)).and_then(|c| c.attr("V")).and_then(|v| v.parse::<f32>().ok()).expect("a number");
+    let imported = import_with(&vsdx, Options { fit: false }).expect("import");
+    let curve = imported.project.pages[0].graphics().shapes().iter().find(|s| s.pts.len() == 25).expect("two pieces of 12 lines");
+    let (w, h) = extent(curve);
+    assert!((w - cell("Width") * 25.4).abs() < 0.2 && (h - cell("Height") * 25.4).abs() < 0.2, "{w} x {h}");
+}
+
+#[test]
+fn turned_and_mirrored_symbols_have_masters_of_their_own() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{PageKind, Project, SymbolInst};
+    use openecraft_core::ops;
+
+    let mut prj = Project::default();
+    prj.pages.clear();
+    let at = ops::add_page(&mut prj, PageKind::Schematic, 0);
+    // Two of each, and one that is drawn only once.
+    for (i, (rot, mirror)) in [(0, false), (0, false), (1, false), (1, false), (0, true), (0, true), (2, false)].into_iter().enumerate() {
+        let id = prj.new_id();
+        let pos = p(60.0 + 30.0 * i as f32, 100.0);
+        prj.pages[at].symbols.push(SymbolInst { id, sym: "no".into(), pos, rot, mirror, tag: format!("-K{i}"), ..Default::default() });
+    }
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let entries = zip::read_zip(&export_document(&prj, &an)).expect("valid ZIP");
+    let masters = entries.iter().filter(|(n, _)| n.starts_with("visio/masters/master") && n != "visio/masters/masters.xml").count();
+    assert_eq!(masters, 3);
+    let page1 = String::from_utf8(entries.iter().find(|(n, _)| n == "visio/pages/page1.xml").unwrap().1.clone()).unwrap();
+    assert_eq!(page1.matches(" Master=\"").count(), 6);
+    assert!(page1.contains(" MasterShape=\"2\"/>"));
+}
+
+#[test]
 fn imports_vdx_xml_with_group_connector_ellipse_and_text() {
     let vdx = r#"<?xml version="1.0" encoding="utf-8"?>
 <VisioDocument xmlns="http://schemas.microsoft.com/visio/2003/core">
