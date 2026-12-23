@@ -60,6 +60,11 @@ impl Languages {
         placeholders::check_new(&before.dictionary, &self.dictionary)
     }
 
+    /// Whether an entry has placeholders ([`placeholders::has`]), which only [`crate::model::NEWEST_FORMAT`] knows.
+    pub fn holds_newest(&self) -> bool {
+        self.dictionary.keys().any(|line| placeholders::has(line))
+    }
+
     /// A text in `lang`: every line with a translation is replaced, the others stay.
     pub fn translate(&self, text: &str, lang: &str) -> String {
         if lang == self.source || !text.chars().any(char::is_alphabetic) {

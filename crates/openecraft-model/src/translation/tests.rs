@@ -216,3 +216,29 @@ fn the_system_dictionary_gives_its_entry_with_placeholders_once() {
     assert_eq!(prj.languages.dictionary.keys().collect::<Vec<_>>(), ["%0.%1kw", "Motor %0"]);
     assert!(missing(&prj, "de").is_empty());
 }
+
+#[test]
+fn an_entry_with_a_placeholder_needs_the_newest_format_also_in_a_revision_or_baseline() {
+    use crate::model::compare::{Baseline, Stored};
+    use crate::model::revision::Revision;
+    use crate::model::NEWEST_FORMAT;
+    let with = |line: &str| {
+        let mut prj = texts("Motor 1");
+        set(&mut prj, line, "de", "Antrieb");
+        prj
+    };
+    for line in ["Motor 1", "Load 50 %", "Load %05", "Load %100"] {
+        assert!(with(line).file_format() < NEWEST_FORMAT, "{line}");
+    }
+    // Also an entry of an older version that has "%0" as plain text.
+    for line in ["Motor %0", "Load 100%0"] {
+        assert_eq!(with(line).file_format(), NEWEST_FORMAT, "{line}");
+    }
+    let kept = || Stored(std::sync::Arc::new(with("Motor %0")));
+    let mut revision = with("Motor 1");
+    revision.revisions.push(Revision { name: "A".into(), project: kept(), ..Default::default() });
+    assert_eq!(revision.file_format(), NEWEST_FORMAT);
+    let mut baseline = with("Motor 1");
+    baseline.baselines.push(Baseline { name: "B1".into(), project: kept(), ..Default::default() });
+    assert_eq!(baseline.file_format(), NEWEST_FORMAT);
+}
