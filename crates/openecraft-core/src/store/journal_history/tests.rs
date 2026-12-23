@@ -496,3 +496,38 @@ fn a_clean_up_keeps_the_segments_the_journal_still_holds_lines_of() {
     assert_eq!(keep(&fs, dir(), &lines[..1]).unwrap(), 0);
     assert!(check(&fs, dir()).is_empty());
 }
+
+/// The own steps before a merge do not know the changes it brought, those after it do, whatever their numbers and times.
+#[test]
+fn what_a_merge_brought_comes_after_the_own_steps_before_it() {
+    let fs = MemoryFs::default();
+    let day = 86_400_000;
+    keep(&fs, dir(), &[line(5, 12, "a1b2", day)]).unwrap();
+    journal::write_seq(&fs, dir(), 5).unwrap();
+    // Opened: what is there is known. Then this program writes the lines of a guest.
+    arrivals::note(&fs, dir(), 12);
+    keep(&fs, dir(), &[line(6, 13, "a1b2", day), line(7, 12, "a1b2", day)]).unwrap();
+    journal::write_seq(&fs, dir(), 7).unwrap();
+    arrivals::note(&fs, dir(), 12);
+    let clients = || past(&fs, dir(), 12, ClientId(12)).iter().map(|p| if let Past::Do(t, _) = p { t.client.0 } else { 0 }).collect::<Vec<_>>();
+    assert_eq!(clients(), [12, 13, 12], "nothing came with a merge");
+    // A pull brings the segment of another working copy, of an earlier day and with a lower number.
+    let other = MemoryFs::default();
+    keep(&other, dir(), &[line(1, 14, "c3d4", 0)]).unwrap();
+    let rel = segment_path("14", "2026-12-03", "c3d4");
+    fs.create_dir_all(dir().join(&rel).parent().unwrap()).unwrap();
+    fs.write(&dir().join(&rel), &other.read(&dir().join(&rel)).unwrap()).unwrap();
+    arrivals::note(&fs, dir(), 12);
+    assert_eq!(clients(), [12, 13, 12, 14]);
+    // A step after the merge saw it, also after opening again.
+    keep(&fs, dir(), &[line(8, 12, "a1b2", 2 * day)]).unwrap();
+    journal::write_seq(&fs, dir(), 8).unwrap();
+    arrivals::note(&fs, dir(), 12);
+    assert_eq!(clients(), [12, 13, 12, 14, 12]);
+    // The property both sides changed is not undone across the merge.
+    let mut prj = crate::model::Project::default();
+    prj.pages.push(crate::model::Page::new(7, "P8", "", crate::model::PageKind::Schematic));
+    let mut engine = crate::engine::Engine::new(prj);
+    engine.resume(ClientId(12), past(&fs, dir(), 12, ClientId(12)).into_iter().take(4));
+    assert_eq!(engine.undo_conflicts(ClientId(12)).iter().map(|c| c.by).collect::<Vec<_>>(), [ClientId(14)]);
+}

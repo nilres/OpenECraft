@@ -24,6 +24,8 @@
 //! shortcut: a new segment reads the headers of all segments of its client; a record of the
 //! heads in `journal/` when that is seen to cost (plan 3.26 PR 6)
 
+pub mod arrivals;
+
 use super::journal;
 use crate::engine::journal::{Line, LineOp};
 use crate::engine::resume::ELSEWHERE;
@@ -135,6 +137,7 @@ pub fn keep(fs: &dyn FileSystem, project_dir: &Path, lines: &[Line]) -> io::Resu
         lines.sort_by_key(|l| l.seq);
         lines.dedup_by_key(|l| l.seq);
         added += append(fs, project_dir, &rel, &lines)?;
+        arrivals::written_here(fs, project_dir, &rel);
     }
     Ok(added)
 }
@@ -435,6 +438,11 @@ pub fn cleaned(fs: &dyn FileSystem, project_dir: &Path, client: u16) -> Option<S
 /// (two clients, two branches) in the order of their numbers. One writer gives all clients of
 /// a session their numbers, so their lines come in the order the writer took them.
 pub fn ordered(segments: &[Segment]) -> Vec<&Line> {
+    order(segments).into_iter().map(|(i, n)| &segments[i].lines[n]).collect()
+}
+
+/// [`ordered`] as the places of the lines: the segment and the line in it.
+fn order(segments: &[Segment]) -> Vec<(usize, usize)> {
     let index: HashMap<(&str, &str), usize> = segments.iter().enumerate().map(|(i, s)| ((s.client.as_str(), s.name.as_str()), i)).collect();
     // Per segment: the segments it follows and how many of their lines it saw.
     let needs: Vec<Vec<(usize, usize)>> = segments
@@ -453,7 +461,7 @@ pub fn ordered(segments: &[Segment]) -> Vec<&Line> {
         let ready = (0..segments.len()).filter(open).filter(|&i| needs[i].iter().all(|&(j, seen)| next[j] >= seen.min(segments[j].lines.len()))).min_by_key(key);
         // A cycle (never written so): the lowest number goes on.
         let Some(i) = ready.or_else(|| (0..segments.len()).filter(open).min_by_key(key)) else { break };
-        out.push(&segments[i].lines[next[i]]);
+        out.push((i, next[i]));
         next[i] += 1;
     }
     out
@@ -535,11 +543,16 @@ const RECENT_LINES: usize = 2 * crate::engine::MAX_STEPS;
 /// read ([`recent`]): undo reaches no further back. The lines of a session that runs now (another
 /// window of this computer) are another client's: its steps are its own to undo. `own` is the
 /// client number of the session, `me` its id in the engine.
+/// Lines of other clients that came with a git merge or pull ([`arrivals`]) are placed after the own steps made
+/// before it: a property both sides changed is not undone across the merge.
 /// shortcut: reads the lines of the newest days; the index of the open cache (3.27) when long days are seen
 pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> Vec<Past> {
     let own = own.to_string();
     let (segments, cut) = recent(fs, project_dir, &own, RECENT_LINES);
-    let kept = ordered(&segments);
+    let places = order(&segments);
+    let kept: Vec<&Line> = places.iter().map(|&(i, n)| &segments[i].lines[n]).collect();
+    let arrived = arrivals::read(fs, project_dir);
+    let came: Vec<Option<u64>> = places.iter().map(|&(i, n)| arrived.before(&segments[i].id(), segments[i].ends[n])).collect();
     let seen: HashSet<(&str, &str, u64)> = kept.iter().map(|l| (l.client.as_str(), l.session.as_str(), l.seq)).collect();
     // A journal line older than the lines read may be one of them left out (a segment the fold kept but did not remove).
     let floor = if cut { kept.iter().map(|l| l.seq).min().unwrap_or(0) } else { 0 };
@@ -554,8 +567,23 @@ pub fn past(fs: &dyn FileSystem, project_dir: &Path, own: u16, me: ClientId) -> 
     waiting.sort_by_key(|l| l.seq);
     let running = running(fs, project_dir);
     let live = |l: &Line| running.iter().any(|(client, session)| *client == l.client && *session == l.session);
-    let steps = kept.into_iter().chain(waiting).filter(|l| l.command != super::replay::UNDECIDED);
+    let steps = across_merges(kept.into_iter().zip(came).chain(waiting.into_iter().map(|l| (l, None))).collect(), &own);
+    let steps = steps.into_iter().filter(|l| l.command != super::replay::UNDECIDED);
     steps.map(|l| past_of(l, &own, live(l), me)).collect()
+}
+
+/// `lines` in their order, each with the number of the last line of this folder before a git merge brought it (none:
+/// made in this folder, or there from the beginning), those a merge brought moved behind the lines of `own` made before it.
+fn across_merges<'a>(lines: Vec<(&'a Line, Option<u64>)>, own: &str) -> Vec<&'a Line> {
+    let (came, here): (Vec<_>, Vec<_>) = lines.into_iter().enumerate().partition(|(_, (_, came))| came.is_some());
+    // The place of each: after the last own line numbered up to the merge, not before where it was.
+    let mut out: Vec<(usize, usize, &Line)> = here.iter().map(|&(at, (l, _))| (at, 0, l)).collect();
+    for (at, (line, seq)) in came {
+        let last = here.iter().rev().find(|(_, (l, _))| l.client == own && Some(l.seq) <= seq).map_or(at, |(own_at, _)| *own_at);
+        out.push((last.max(at), 1 + at, line));
+    }
+    out.sort_by_key(|&(at, then, _)| (at, then));
+    out.into_iter().map(|(_, _, l)| l).collect()
 }
 
 /// The lines numbered above `after` in the newest days of the history of `client`: what the

@@ -891,6 +891,7 @@ impl Session {
     /// the journal there (roadmap 3.15, D-R4): undo goes on across a reopen or a takeover.
     fn resume_history(&mut self) {
         let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
+        openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), dir, self.prj.client);
         let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
         self.history.resume(past);
         self.history.set_cleaned(openecraft_core::store::journal_history::cleaned(&*self.file_system(), dir, self.prj.client));
