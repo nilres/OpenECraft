@@ -1733,8 +1733,8 @@ Befehle).
 **Ein Kabel abmanteln.** Ein Kabel, das für die Schlitze eines Kabelkanals zu dick ist, kann
 vor dem Gerät enden: *Ab hier abmanteln* im Kontextmenü eines Kabels lässt seinen Mantel dort
 enden, wo mit rechts geklickt wurde, an dem Ende des Kabels, das dieser Stelle näher ist. Ab
-dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze;
-jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
+dort laufen seine Adern einzeln in ihren Farben zu ihren Anschlüssen, auch durch die Schlitze.
+Sie verlassen den Mantel in der Richtung, in der das Kabel ankommt, und biegen erst dahinter ab. Jede lässt sich wie ein Draht von Hand verlegen und kann einem anderen Weg folgen. Derselbe
 Eintrag an einer anderen Stelle versetzt das Mantelende, *Mantel bis zum Gerät* nimmt es
 zurück. Die Abmantellänge ist die der längsten Ader mit der Reserve eines Drahts, aufgerundet
 auf den Ablängschritt der Drähte (1 cm, wenn nichts anderes eingestellt ist); sie gehört zur

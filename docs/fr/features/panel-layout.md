@@ -1776,8 +1776,8 @@ rayon plus petit, qu'un message indique (`laid_radius_mm` dans les réponses des
 **Dégainer un câble.** Un câble trop épais pour les fentes d'une goulotte peut finir avant
 l'appareil : *Dégainer à partir d'ici* dans le menu contextuel d'un câble arrête sa gaine là où
 l'on a fait le clic droit, à l'extrémité du câble la plus proche de cet endroit. À partir de
-là, ses conducteurs vont un par un à leurs bornes, dans leurs couleurs, aussi par les fentes ;
-chacun peut être posé à la main et suivre un autre parcours comme un fil. La même entrée à un
+là, ses conducteurs vont un par un à leurs bornes, dans leurs couleurs, aussi par les fentes.
+Ils quittent la gaine dans le sens où arrive le câble et ne se courbent qu'après. Chacun peut être posé à la main et suivre un autre parcours comme un fil. La même entrée à un
 autre endroit déplace la fin de la gaine, *Gaine jusqu'à l'appareil* l'annule. La longueur
 dégainée est celle du plus long conducteur avec la réserve d'un fil, arrondie au pas de coupe
 des fils supérieur (1 cm sauf autre réglage) ; elle fait partie de la longueur de coupe du

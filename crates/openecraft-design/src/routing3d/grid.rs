@@ -2438,6 +2438,11 @@ impl Space {
         least
     }
 
+    /// The point is the middle of a cell.
+    pub(super) fn is_centre(&self, q: V3) -> bool {
+        self.cell_of(q).is_some_and(|i| dist(self.centre(i), q) < 0.01)
+    }
+
     /// Cells of the straight ways out of the ends of other routes ([`Space::keep_ways_out`])
     /// a route along `points` runs through.
     pub(super) fn in_ways_out(&self, points: &[V3], req: &Request) -> usize {

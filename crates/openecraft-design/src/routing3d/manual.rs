@@ -652,6 +652,20 @@ fn angle(u: V3, v: V3) -> f32 {
     dot(norm(u), norm(v)).clamp(-1.0, 1.0).acos()
 }
 
+/// How far (mm) a route bent with `radius` or tighter ([`TIGHTER`]) runs straight out of an end
+/// at least.
+pub fn least_out(radius: f32) -> f32 {
+    (radius * TIGHTER[TIGHTER.len() - 1]).max(5.0) + 0.1
+}
+
+/// The place `q` lies too near the end `i` of a route bent with `radius` to come to from its
+/// way out.
+pub fn beside_end(req: &Request, i: usize, radius: f32, q: V3) -> bool {
+    let (d, out) = (sub(q, req.at[i]), req.leave[i]);
+    let along = dot(d, out);
+    out != [0.0; 3] && length(d) < req.straight[i] + radius && !(along > 0.0 && length(sub(d, scale(out, along))) < 1.0)
+}
+
 impl Laying<'_> {
     /// How far (mm) the route can run straight out of its end `i` where that is not far enough
     /// to bend with its radius after it; `None` where it is.
@@ -974,6 +988,37 @@ impl Laying<'_> {
         tighter.or_else(|| full.map(|l| (l, self.radius)))
     }
 
+    /// The way of a core from the end of its sheath at `a` to its connection point `b`, and the
+    /// bend radius it is laid with. So short a one is bent tighter before the automatic
+    /// routing leads it a long way round.
+    pub fn core(&self, a: V3, b: V3) -> Option<(Led, f32)> {
+        let slanted = super::grid::Space::axis_of(self.req.leave[0]).is_none();
+        let mut least: Option<(Stretch, f32)> = None;
+        for share in std::iter::once(1.0).chain(TIGHTER) {
+            let radius = self.radius * share;
+            let req = Request { turn: (self.space.cell * 0.5).max(radius), ..*self.req };
+            let laying = Laying { req: &req, radius, ..*self };
+            let mut ways = laying.stretches(a, b, false, [true; 2]);
+            if slanted {
+                ways.extend(laying.stretches(a, b, true, [true; 2]));
+            }
+            let Some(way) = ways.into_iter().min_by(|x, y| x.cost.total_cmp(&y.cost)) else { continue };
+            // Tighter only where that is much shorter.
+            let length = grid::length(&way.points);
+            if least.as_ref().is_none_or(|l| grid::length(&l.0.points) > DETOUR * length) {
+                least = Some((way, radius));
+            }
+            if length <= DETOUR * (square(a, b) + 4.0 * self.radius) {
+                break;
+            }
+        }
+        let Some((way, radius)) = least else { return self.best_through(a, b, &[], false, None) };
+        // (The automatic routing leaves an end along the axes only.)
+        let short = if slanted { None } else { self.shorter(a, b, [true; 2], std::slice::from_ref(&way)) };
+        let (way, radius) = short.map_or((way, radius), |s| (s, self.radius));
+        Some((Led { way: self.space.way_along(way.points, self.req), automatic: Vec::new(), missed: Vec::new(), tight: Vec::new(), beside: false }, radius))
+    }
+
     /// The leg from `a` to `b` through its control points, one stretch of it `beside` another
     /// route; the automatic routing lays a stretch that finds no way. `None` where that finds
     /// none either, or where it has no control points and finds no place beside the other route.
@@ -981,12 +1026,8 @@ impl Laying<'_> {
         // Points that lie in something are left out, and those too near an end of the route
         // to come to from its way out.
         let free = |s: &&Stop| self.space.line_clear(&[s.at, add(s.at, [0.02, 0.02, 0.02])], [false; 2], self.req);
-        let clear_of = |i: usize, end: V3, s: &Stop| {
-            let (d, out) = (sub(s.at, end), self.req.leave[i]);
-            let along = dot(d, out);
-            out == [0.0; 3] || dist(s.at, end) >= self.req.straight[i] + self.radius || (along > 0.0 && length(sub(d, scale(out, along))) < 1.0)
-        };
-        let mut kept: Vec<Stop> = stops.iter().filter(free).filter(|s| clear_of(0, a, s) && clear_of(1, b, s)).copied().collect();
+        let clear_of = |i: usize, s: &Stop| !beside_end(self.req, i, self.radius, s.at);
+        let mut kept: Vec<Stop> = stops.iter().filter(free).filter(|s| clear_of(0, s) && clear_of(1, s)).copied().collect();
         let mut ways: Vec<Vec<Stretch>> = Vec::with_capacity(kept.len() + 1);
         let mut found_beside = false;
         while ways.len() <= kept.len() {

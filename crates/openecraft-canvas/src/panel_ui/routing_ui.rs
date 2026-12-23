@@ -107,7 +107,7 @@ fn out_of_sheath(an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, cel
     let own = it.stretches();
     let [at, next, ..] = *own.first()?.1 else { return None };
     let inside = *sheath.iter().find(|q| dist(**q, at) > 1.0)?;
-    let out = norm(sub(at, inside));
+    let out = cable.ends[core.end].leave.map_or_else(|| norm(sub(at, inside)), |d| scale(d, -1.0));
     let beside: Vec<&str> = an.routing.items.iter().filter(|i| i.core.as_ref().is_some_and(|c| c.cable == core.cable && c.end == core.end)).map(|i| i.key.as_str()).collect();
     let n = beside.iter().position(|k| *k == it.key)?;
     let ring = if beside.len() > 1 { (cable.diameter - it.diameter).max(0.0) / 2.0 } else { 0.0 };

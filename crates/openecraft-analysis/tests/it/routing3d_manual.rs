@@ -453,3 +453,26 @@ fn a_project_without_the_new_settings_keeps_its_routes_and_lengths() {
     assert!(looped.iter().zip(&before).zip(&on_door).all(|((a, b), door)| *door || a == b), "{looped:?}");
     assert!(looped != before);
 }
+
+/// The cores of a stripped cable run on the way it comes: they are laid again with it.
+#[test]
+fn the_cores_of_a_cable_go_along_when_its_way_changes() {
+    let mut prj = demo_project();
+    let first = Analysis::build(&prj);
+    let it = first.routing.item("-W1").unwrap();
+    let end = it.ends.iter().position(|e| e.cores.len() > 1).unwrap();
+    let strip = manual::way(&prj, it)[3].0.clone();
+    manual::strip(&mut prj, &first.routing, "-W1", end, Some(strip)).unwrap();
+    let mut db = QueryDb::default();
+    let before = db.analyse(&prj);
+    let cores: Vec<String> = before.routing.items.iter().filter(|i| i.core.is_some()).map(|i| i.key.clone()).collect();
+    assert!(!cores.is_empty());
+    let at = before.routing.item("-W1").unwrap().points[1];
+    manual::insert_near(&mut prj, &before.routing, "-W1", at).unwrap();
+    let quick = db.analyse_kept(&prj, &before.routing);
+    assert!(cores.iter().all(|k| quick.routing.rerouted.contains(k)), "{cores:?}: {:?}", quick.routing.rerouted);
+    let (kept, fresh) = (db.analyse(&prj), Analysis::build(&prj));
+    for k in &cores {
+        assert_eq!(kept.routing.item(k).map(|i| &i.points), fresh.routing.item(k).map(|i| &i.points), "{k}");
+    }
+}
