@@ -722,3 +722,98 @@ fn a_contact_drawn_again_in_multi_line_becomes_its_pair_cross_reference() {
     placements::link(&mut prj, second, 0).unwrap();
     assert_eq!(refs(&prj, coil), [wired, second, other]);
 }
+
+/// The devices the check `main_functions` lists.
+fn not_placed(prj: &Project) -> Vec<(String, Option<(usize, u64)>)> {
+    checked_analysis(prj).issues.iter().filter(|i| i.check == "main_functions").map(|i| (i.message(), i.target)).collect()
+}
+
+/// -K1 with its coil, a contact, a single-line and an overview placement and its item in the panel layout.
+fn device_in_every_representation() -> Project {
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 400).unwrap();
+    prj.pages[1].symbols = vec![SymbolInst { function: 400, ..symbol(410, "sl_contactor", "-K1") }];
+    prj.pages.push(Page::new(3, "3", "Overview", PageKind::Overview));
+    prj.pages[2].symbols.push(SymbolInst { function: 400, ..symbol(411, "coil", "-K1") });
+    let enclosure = openecraft_core::panel::new_enclosure(&mut prj, "", "+CAB1");
+    prj.layout.enclosures.push(enclosure);
+    openecraft_core::placement_ops::place_in_panel(&mut prj, 400, 0, openecraft_core::panel::Face::Plate, p(50.0, 50.0)).unwrap();
+    prj
+}
+
+/// The done-when of 2.16: one main function over all representations.
+#[test]
+fn a_device_has_one_main_function_over_all_representations() {
+    use openecraft_core::cross_select::placements::{placements, Container};
+    let mut prj = device_in_every_representation();
+    // The functions the placements of -K1 show that are its main one, each once.
+    let mains = |prj: &Project| {
+        let mains = openecraft_core::placements::main_candidates(prj, "-K1");
+        let shown = |c: Container, id: u64| match c {
+            Container::Page(_) => prj.function_id(id).ok(),
+            Container::Enclosure(e) => prj.layout.enclosures[e].item(id).and_then(|it| openecraft_core::placements::item_function(prj, it)),
+        };
+        placements(prj, "-K1").iter().filter_map(|p| shown(p.container, p.id)).filter(|f| mains.contains(f)).collect::<BTreeSet<_>>()
+    };
+    assert_eq!(mains(&prj), BTreeSet::from([400]));
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    assert_eq!(mains(&prj), BTreeSet::from([401]), "the panel item goes with the role");
+    assert_eq!(not_placed(&prj), Vec::new());
+}
+
+#[test]
+fn a_device_whose_main_function_is_not_placed_is_listed() {
+    let part = |number: &str| openecraft_core::parts::PartRef { number: number.into(), count: 1, ..Default::default() };
+    let mut prj = device_in_every_representation();
+    prj.devices.entry("-Q2".into()).or_default().parts.push(part("GEN.MPS-2.5-4A"));
+    openecraft_core::panel::place_device_on(&mut prj, 0, "-Q2", p(150.0, 50.0), openecraft_core::panel::Face::Plate).unwrap();
+    prj.sync_device_ids();
+    let listed = |target| vec![("-Q2: main function not placed".to_string(), target)];
+    assert_eq!(not_placed(&prj), listed(None), "in the panel layout alone");
+    let mut list = prj.clone();
+    list.layout.enclosures.clear();
+    assert_eq!(not_placed(&list), listed(None), "in the device list alone");
+    // An overview shows a main function and does not hold it.
+    let mut overview = prj.clone();
+    overview.pages[2].symbols.push(symbol(500, "cb3", "-Q2"));
+    assert_eq!(not_placed(&overview), listed(Some((2, 500))));
+    overview.devices.remove("-Q2");
+    overview.layout.enclosures.clear();
+    assert_eq!(not_placed(&overview), listed(Some((2, 500))), "drawn there alone, without a part");
+    // Each representation that can hold it takes it off the list.
+    for (page, sym) in [(0, "cb3"), (1, "sl_cb")] {
+        let mut placed = prj.clone();
+        placed.pages[page].symbols.push(symbol(500, sym, "-Q2"));
+        assert_eq!(not_placed(&placed), Vec::new(), "{sym}");
+    }
+    // Contacts alone are an error of the check `devices` already.
+    let mut contact = prj.clone();
+    contact.pages[0].symbols.push(symbol(500, "no", "-Q2"));
+    assert_eq!(not_placed(&contact), Vec::new());
+    assert!(checked_analysis(&contact).issues.iter().any(|i| i.message() == "-Q2: auxiliary function(s) without main function"));
+}
+
+#[test]
+fn a_device_without_a_main_function_by_nature_is_not_listed() {
+    let part = |number: &str| openecraft_core::parts::PartRef { number: number.into(), count: 1, ..Default::default() };
+    let breaker = || DeviceData { parts: vec![part("GEN.MPS-2.5-4A")], ..Default::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    // Parts without a main function: terminals, an earthing bar, an auxiliary contact block, one the project does not know.
+    for (tag, number) in [("-X1", "GEN.TB-2.5"), ("-X2", "GEN.MET-BAR-10"), ("-K9", "GEN.AUX-1NO1NC"), ("-A9", "UNKNOWN")] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![part(number)], ..Default::default() });
+    }
+    prj.devices.insert("-A8".into(), DeviceData::default());
+    assert_eq!(not_placed(&prj), Vec::new());
+    // A strip, a plug, a PLC card, a cable and material keep their kind whatever their part brings.
+    prj.strips.entry("-X3".into()).or_default();
+    prj.plugs.entry("-X4".into()).or_default();
+    prj.plc_cards.entry("-A1".into()).or_default();
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), ..Default::default() });
+    for tag in ["-X3", "-X4", "-A1", "-W1", "-M1"] {
+        prj.devices.insert(tag.into(), breaker());
+    }
+    prj.devices.get_mut("-M1").unwrap().parts[0].total = true;
+    assert_eq!(not_placed(&prj), Vec::new());
+    prj.devices.insert("-Q1".into(), breaker());
+    assert_eq!(not_placed(&prj).len(), 1);
+}

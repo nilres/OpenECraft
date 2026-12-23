@@ -73,6 +73,24 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   geändert hat) im Datenverzeichnis. Eine Speicherung schreibt nur die Dateien, die sich
   geändert haben. Projektdateien früherer Versionen (`<name>.oec`) werden beim ersten
   Start umgewandelt und als `<name>.oec.bak` aufbewahrt.
+- **Projekte eines älteren Dateiformats:** Der Server liest ein solches Projekt, wie es ist,
+  und schreibt es bei der ersten Speicherung, die es ändert, im aktuellen Format. Danach
+  können ältere Versionen von OpenECraft das Projekt nicht mehr öffnen, weder auf dem Server
+  noch auf einem der Computer. Unmittelbar vor dieser Speicherung bewahrt der Server das
+  Projekt einmal so auf, wie es war: in `.backups/<name>/format<N>/` im Datenverzeichnis
+  (`<N>` ist das alte Format; `format<N>.1`, wenn unter dem Namen schon ein anderer Stand
+  liegt); den Ort nennt er in seinem Protokoll. Lässt sich die Kopie nicht anlegen
+  (Datenträger voll, keine Rechte), wird die Speicherung abgelehnt und das Projekt bleibt,
+  wie es war. Die Kopien sind keine Projekte des Servers: Keine Liste, Seite oder Anfrage
+  zeigt sie, nur wer das Datenverzeichnis lesen kann, erreicht sie. Wird ein Projekt
+  gelöscht, werden auch seine Kopien gelöscht. Ein Administrator darf eine Kopie löschen,
+  sobald niemand sie mehr braucht.
+- **Eine solche Kopie wiederherstellen:** Halten Sie den Server an, verschieben Sie `<name>` und
+  `<name>.state.json` aus dem Datenverzeichnis, kopieren Sie den Ordner `<name>` und die
+  Datei `<name>.state.json` (falls vorhanden) aus `.backups/<name>/format<N>/` in das
+  Datenverzeichnis und starten Sie die Serverversion, die Sie vorher verwendet haben. Alle
+  Änderungen seit der Kopie fehlen dann. Auch die aktuelle Version öffnet das
+  wiederhergestellte Projekt und konvertiert es bei der nächsten Änderung erneut.
 - Mit `--token` (oder `OPENECRAFT_PROJECT_TOKEN`) braucht jede Anfrage
   `Authorization: Bearer <token>`; ohne Token, Benutzerkonten und Verzeichnisdienste
   kann jeder, der den Server erreicht, dessen Projekte ändern, aber nur Clients auf der

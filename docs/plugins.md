@@ -411,9 +411,10 @@ requests.
 An `events` entry with `"edits": true` lets the plugin answer an `event` with changes: `{"commands":
 [{"command": "set_page", "args": {…}}]}`, the steps of `batch`, stored scripts included. They run after
 the change as one undo step with the origin `plugin`, on the project as it is by then; their `steps`
-name the `cause`: the `plugin` and the `seq` of the step it answered. Without `edits` an answer has no
+name the `cause`: the `plugin` and the `seq` of the step it answered (of a
+step of a stored script the `plugin` is its command `script_<name>`, with the `seq` 0 when it was called). Without `edits` an answer has no
 effect. The commands do not run when the event has only undone or redone steps or the changes of another
-user (whose own plugin answers them), and not when something was undone in the meantime. The editor
+user or program (whose own plugin answers them), and not when something was undone in the meantime. The editor
 waits with them until a drag ends. They are held to the rights of the user and the limits of a stored script; one that
 fails takes back the whole answer and is shown. The plugin is not told of steps it made this way unless
 the entry says `"own": true`; after eight answers to one another the plugins are stopped with a
@@ -1281,6 +1282,8 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 
 The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.21). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.22, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
+
 ### Library item hashes
 
 `list_library_items` (plugin `library`, read only) lists the library items of the project
@@ -1354,7 +1357,7 @@ A project keeps scripts: sequences of commands that run as one change with one u
 - `for_each` names a list of a parameter or an earlier answer, `if` leaves out a run whose expression is not true. A run of a script calls at most 10,000 commands, goes through at most 100,000 elements of its lists and keeps at most 32 MB of answers.
 - A step that fails takes the whole script back. Every command is checked as if it were called alone: the rights of the user, and the folder and the tools an MCP server is limited to.
 - A script calls commands of plugins only: no other script, no tool of the session such as `save_project`, not `machine_translate`, and no `simulate` with a PLC outside the simulation.
-- With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
+- With `on` a script runs by itself after a change of the project: `"on": {"kinds": ["created"], "objects": ["symbol"]}`, the `areas`, `kinds` and `objects` of an `events` entry, `{}` for every change. Its parameters get what changed by their names: `created`, `changed`, `moved`, `deleted`, `objects` (all four), `pages` and `enclosures` the ids, `areas` the names, `everything` whether anything may have changed; any other needs a default. With an `on` that is not empty `pages`, `enclosures` and `areas` hold only what its `areas` name (`pages`, `layout`, …). It runs like the edit of an event handler: as an undo step of its own, not after an undo or the change of another user, not after its own change, and at most eight scripts and plugins after one another.
 - A script comes with the project, maybe from someone else. It runs by itself only where the user allows it: the command line and the MCP server take the names from the environment variable `OPENECRAFT_SCRIPT_TRIGGERS` (separated by commas, `*` for all). The editor asks the first time a script is to run, and remembers on this computer the script as it is: one that was changed is asked for again. Where it is not allowed, a message on the command line says once that it did not run. Called by its name it runs as before.
 
 ### Page types

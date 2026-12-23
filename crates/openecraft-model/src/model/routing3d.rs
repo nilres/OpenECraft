@@ -151,6 +151,10 @@ pub struct InstallationZone {
     pub on: bool,
 }
 
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
+}
+
 /// A routing path drawn in an enclosure: a channel through free space (cable tray,
 /// cable clamp rail, tube guide) that routes prefer.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -173,6 +177,13 @@ pub struct RoutingPath {
     /// `crate::panel::add_pipe_run`); `None` for paths through an enclosure.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub face: Option<super::panel::Face>,
+    /// Nothing is routed along it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub closed: bool,
+    /// Length for the wires and hoses it leads from cable duct to cable duct, mm; 0: as
+    /// drawn.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub length: f32,
 }
 
 /// What a routing path is for.
