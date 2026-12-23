@@ -882,7 +882,14 @@ fn set_copies_apart(prj: &mut Project) {
         if held_as(prj, item.id()).is_some_and(|held| held == item) {
             continue;
         }
+        let before = whole_ids(&item);
         renew(prj, &mut item);
+        // It belongs to the options of the object it is a copy of.
+        let after = whole_ids(&item);
+        for o in &mut prj.model_options.options {
+            let copied: Vec<u64> = before.iter().zip(&after).filter(|(old, _)| o.members.contains(old)).map(|(_, new)| *new).collect();
+            o.members.extend(copied);
+        }
         prj.model_options.lost.push(Parked { page: 0, index: 0, item, order: Vec::new() });
     }
 }
@@ -909,6 +916,17 @@ fn held_as(prj: &Project, id: u64) -> Option<Item> {
             .or_else(|| of(&pg.junctions, |x| x.id == id))
             .or_else(|| pg.switched_off.iter().find(|s| s.item.id() == id).map(|s| s.item.clone()))
     })
+}
+
+/// The id of `item` and those of all that is on it, in the order of the lists of a page with all of it in effect.
+fn whole_ids(item: &Item) -> Vec<u64> {
+    let mut ids = vec![item.id()];
+    if let Item::Page(pg) = item {
+        let mut pg = pg.clone();
+        pg.switch_all_on();
+        ids.extend(item_ids(&pg));
+    }
+    ids
 }
 
 /// Gives `item` and what is on it new ids.

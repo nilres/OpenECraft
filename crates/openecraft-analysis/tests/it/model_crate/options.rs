@@ -698,6 +698,28 @@ fn a_kept_page_comes_back_after_the_page_named() {
 }
 
 #[test]
+fn another_state_of_switched_off_content_comes_back_switched_off() {
+    let (mut prj, id) = mixed();
+    set_active(&mut prj, "Off", false).unwrap();
+    let symbols = page_of(&prj, id).switched_off_items().iter().filter_map(|s| match &s.item {
+        Item::Symbol(s) => Some(s.clone()),
+        _ => None,
+    });
+    let mut symbol = symbols.last().unwrap();
+    symbol.function_text = "Another state".into();
+    prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Symbol(symbol), order: Vec::new() }]);
+    settle(&mut prj);
+    let kept: Vec<u64> = prj.lost_content().map(|(item, _)| item.id()).collect();
+    assert_eq!(kept.len(), 1);
+    assert!(prj.option_content().get(&kept[0]).is_some_and(|(kind, page)| *kind == "symbol" && page.is_none()), "listed with its option");
+    let symbols = page_of(&prj, id).symbols.len();
+    assert_eq!(restore_lost(&mut prj, id, &[]), Ok(1));
+    let page = page_of(&prj, id);
+    assert_eq!((page.symbols.len(), page.switched_off_items().len()), (symbols, 6));
+    assert_ids_once(&prj, "another state");
+}
+
+#[test]
 fn the_content_of_options_is_listed_with_its_kind_and_page() {
     let (mut on, id) = mixed();
     let listed = |prj: &Project| prj.option_content().into_iter().map(|(id, (kind, pg))| (id, kind, pg.map(|p| p.id))).collect::<Vec<_>>();
