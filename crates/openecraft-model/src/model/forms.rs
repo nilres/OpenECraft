@@ -781,6 +781,27 @@ pub struct ViewDef {
     pub inputs: Vec<ViewInput>,
 }
 
+impl ViewDef {
+    /// Its formats: the filter, the levels by a format, the title of a row, the sorts, the
+    /// columns, the formats of the inputs.
+    pub fn formats(&self) -> impl Iterator<Item = &String> {
+        let levels = self.levels.iter().filter_map(|l| match &l.by {
+            LevelKey::Format(f) => Some(f),
+            _ => None,
+        });
+        std::iter::once(&self.filter).chain(levels).chain([&self.leaf]).chain(self.sorts.iter().map(|s| &s.format)).chain(self.columns.iter().map(|c| &c.format)).chain(self.inputs.iter().flat_map(|i| &i.of))
+    }
+
+    /// [`ViewDef::formats`] to change, in the same order.
+    pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
+        let levels = self.levels.iter_mut().filter_map(|l| match &mut l.by {
+            LevelKey::Format(f) => Some(f),
+            _ => None,
+        });
+        std::iter::once(&mut self.filter).chain(levels).chain([&mut self.leaf]).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(self.columns.iter_mut().map(|c| &mut c.format)).chain(self.inputs.iter_mut().flat_map(|i| &mut i.of))
+    }
+}
+
 /// A level of the tree of a [`ViewDef`].
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

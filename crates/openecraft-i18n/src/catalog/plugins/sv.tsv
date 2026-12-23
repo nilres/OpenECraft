@@ -5,6 +5,7 @@
 A cable definition needs a start and an end point	En kabeldefinition kräver en start- och en slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Ett vanligt solskydd: screen, roller_blind, blackout, venetian_25 eller louvres_80
 A connection needs two different connection points	En förbindelse behöver två olika anslutningspunkter
+A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ett villkor säger hur två objekt i ett skåp ligger i förhållande till varandra. Objekt kan flyttas bort: inget följer med av sig självt. Åtgärd: flytta tillbaka objekten, ändra villkorets värde eller ta bort det.
 A copper bar needs at least one segment	En kopparskena behöver minst ett avsnitt
 A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
@@ -201,6 +202,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Ansluter två portar på stationer med en nätverkskabel; befintliga anslutningar på de här portarna ersätts
+Constraints of the panel layout	Villkor för skåplayouten
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierar ett biblioteksobjekt till en annan standard än General, som projektet löser det nu eller från en annan standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierar funktionstexter mellan enlinjeschemat och kretsschemat där den ena sidan är tom
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopierar objekt flera gånger med ett fast avstånd med data för deras apparater (artiklar, kablar, plintrader, PLC-kort); apparater får nya beteckningar, plintar nya nummer
@@ -472,6 +474,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sidans rutnätsstorlek i mm, en av redigerarens rutnätsstorlekar (Visa › Rutnätsstorlek), som redigeraren fäster mot på sidan (endast kretsschema-, översikts- och grafiksidor); 0: ingen egen, användarens rutnätsstorlek gäller
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperar objekt till en byggrupp som markeras och flyttas tillsammans; utan namn lämnar objekten sina byggrupper
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
+Handle of the device: start (left or top edge), center (default) or end (right or bottom edge)	Apparatens greppunkt: start (vänster eller övre kant), center (standard) eller end (höger eller nedre kant)
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Lämnar över programmen för en kapsling till produktionen som en order: manifest och program för alla dess ytor och kopparskenor
 Has a divider between power and signal cables	Har en skiljevägg mellan kraft- och signalkablar
 Height above the floor in metres	Höjd över golvet i meter
@@ -658,6 +661,7 @@ Lists the letter-code classes with the letters of their symbols and their code i
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Listar projektets biblioteksobjekt med typ, nyckel, ID och innehållshash; hashen ändras vid varje ändring av objektet, även vid namnbyte där objektet innehåller sitt namn
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Listar raderna i projekttexterna utan översättning, för varje målspråk, med platserna där de används
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
+Lists the mounting points of the rails of an enclosure and the handles of its devices, with their places on the face, and the pair each device is mounted by	Listar monteringspunkterna på skenorna i ett skåp och greppunkterna på dess apparater med deras plats på ytan, och paret som varje apparat är monterad med
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Listar numreringsschemana för biblioteksobjekten: typ, segment och trädets nivåer
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the page types: the built-in ones and those of the project, with their flags	Listar sidtyperna: de inbyggda och projektets, med deras flaggor
@@ -695,7 +699,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Listar de fönstermakron som placerats på sidorna (makrorutor) med makro, variant, platshållarvärden och antal objekt
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listar vad kretsen flyttar i simuleringen: projektets rörelser och de som skapats för fluidschemats cylindrar, med apparaterna som flyttar dem och deras lägesbrytare
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listar vad belysningsberäkningen vet om rummen: användning, krävd belysningsstyrka (lx), jämnhet, arbetsplan, reflektanser och armaturerna med sin plats i rummets planritning (x, z i mm), höjd över golvet, ljusflöde (lm), effekt (W) och varifrån deras ljusfördelning kommer (file, flux: bara ljusflödet är känt, none)
-Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d …)	Visar var en enhet förekommer: dess symboler på sidor och dess objekt i skåpslayouten, vart och ett med sin representationstyp (multi_line, single_line, overview, panel_2d …)
+Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Visar var en enhet förekommer: dess symboler på sidor och dess objekt i skåpslayouten, vart och ett med sin representationstyp (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listar var en tillbehörsartikel passar i en kapsling: de lediga fälten i ett mätar- eller fördelningsskåp (artikeldata Fields och Rows), de fria öppningarna i dess sidoväggar för en ram som förbinder kapslingar (artikeldata Opening och Side openings), sidorna på kapslingen den är tillbehör till, enheterna vars artikel den passar
 Load losses of the transformer in W (0: typical)	Transformatorns belastningsförluster i W (0: typiskt värde)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Nätets laster, last för varje skyddsdon, behov med sammanlagringsfaktor, fasbalans och lastbudgetar för nätaggregat
@@ -753,7 +757,9 @@ Motions of the simulation	Simuleringens rörelser
 Mounting height above the floor in mm (default: that of the part)	Monteringshöjd över golvet i mm (standard: artikelns)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dess namn eller dess nummer i skåpet (1 är det första)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringsplåtens storlek som bredd och höjd; ett tomt objekt återställer den centrerade plåten
+Mounting point of the rail: line (anywhere along it, default), start (left or top end), center or end (right or bottom end)	Skenans monteringspunkt: line (var som helst, standard), start (vänster eller övre ände), center eller end (höger eller nedre ände)
 Mounting size must contain a positive width and height	Monteringsstorleken måste innehålla en positiv bredd och höjd
+Mounts a device on a rail by a pair of points: its handle comes to lie on the mounting point of the rail (list_mounting_points)	Monterar en apparat på en skena med ett punktpar: dess greppunkt hamnar på skenans monteringspunkt (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Flyttar en kolumn i ett märkningsschema före en annan kolumn; den exporterade märkningen följer denna ordning
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flyttar en stödpunkt i dragningen av en ledning, kabel eller ett rör; dragningen rapporterar ett fel där den inte kan dras genom den
 Moves a core of a cable before another core; wires keep their cores	Flyttar en ledare i en kabel före en annan ledare; ledningarna behåller sina ledare
@@ -1020,6 +1026,7 @@ Pin designation	Stiftets beteckning
 Pin designation to put it before; without it: at the end	Beteckning på stiftet det ska placeras före; utan: sist
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fäster ett biblioteksobjekt vid projektets revision: en bibliotekssynkronisering listar det som fäst och varken ersätter eller tar bort det, även när källan är nyare, tills det lossas
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fäster ett biblioteksobjekt vid en standard i dess typs lista, så att dess nyckel löses därifrån vad som än står före
+Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	Greppunktens plats på linjen i mm från skenans början; som standard platsen närmast apparaten
 Placed by hand: X offset of its first contact from the insertion point in mm	Placerad manuellt: X-förskjutning för den första kontakten från insättningspunkten i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placerad manuellt: Y-förskjutning för den första kontakten från insättningspunkten i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Platshållarvärden KEY=värde; KEY2=värde (får använda {OPTION})
@@ -1115,6 +1122,7 @@ Quantity per end (default 1)	Antal per ände (standard 1)
 R/X ratio of the supply impedance	R/X-förhållande för nätimpedansen
 Rack number	Racknummer
 Rail id (action rail)	Sken-ID (åtgärd rail)
+Rail id; the nearest rail on the face of the device by default	Skenans id; som standard närmaste skena på apparatens yta
 Rapid traverse, mm/min	Snabbtransport, mm/min
 Rated current of the supply in A (0: not limited)	Matningens märkström i A (0: obegränsad)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Märkeffekt för transformatorn som matar nätet i kVA (0: ingen, kortslutningsströmmarna är angivna)
