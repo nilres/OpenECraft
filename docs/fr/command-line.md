@@ -83,7 +83,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`not_written`), et une modification non écrite d'un dossier de projet le dit aussi
   (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
   (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
-  projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
+  projet ou un projet fractionné) puis écrit le format actuel ; les versions antérieures
+  d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet
+  converti. `--project` le lit mais
   refuse de l'écrire sans `--upgrade` (`run_script` aussi) : passez cette option ou
   convertissez-le avec `convert_project`, qui conserve l'original de
   la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
