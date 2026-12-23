@@ -66,6 +66,9 @@ struct Frames {
     calls: Vec<f64>,
     /// Font textures uploaded whole after the first frame: atlas rebuilds.
     atlas: usize,
+    /// Of the bytes, those of the retained scene; the texts it laid out, all frames together.
+    scene: Vec<f64>,
+    texts: usize,
 }
 
 fn percentile(v: &[f64], p: f64) -> f64 {
@@ -141,16 +144,15 @@ impl Harness {
         }
         let session = at.elapsed().as_secs_f64() * 1000.0;
         let (mut bytes, mut calls, mut atlas) = (0, 0, 0);
+        let scene = self.ed.scene_stats.unwrap_or_default();
         for p in &prims {
             if let Primitive::Mesh(m) = &p.primitive {
                 bytes += m.vertices.len() * std::mem::size_of::<Vertex>() + m.indices.len() * 4;
                 calls += 1;
             }
         }
-        if let Some(s) = self.ed.scene_stats {
-            bytes += s.bytes;
-            calls += s.draw_calls;
-        }
+        bytes += scene.bytes;
+        calls += scene.draw_calls;
         for (id, deltas) in &out.textures_delta.set {
             for d in deltas {
                 bytes += d.image.width() * d.image.height() * 4;
@@ -164,6 +166,8 @@ impl Harness {
             f.session.push(session);
             f.bytes.push(bytes as f64 / 1024.0);
             f.calls.push(calls as f64);
+            f.scene.push(scene.bytes as f64 / 1024.0);
+            f.texts += scene.texts.texts;
             f.atlas += atlas;
         }
     }
@@ -259,9 +263,9 @@ fn report(what: &str, size: usize, b: &Budget, (value, stat): (f64, &str), extra
 }
 
 /// The extra text of a scenario's line: median canvas time, upload and draw calls per frame, and
-/// the atlas rebuilds.
+/// the atlas rebuilds, and the scene's part of the upload and the texts it laid out.
 fn times(f: &Frames) -> String {
-    format!("   (median {:.1} ms, upload {:.0} KB, {:.0} draw calls, {} atlas rebuilds)", median(&f.canvas), median(&f.bytes), median(&f.calls), f.atlas)
+    format!("   (median {:.1} ms, upload {:.0} KB, {:.0} draw calls, {} atlas rebuilds; scene: upload {:.0} KB, {} texts laid out)", median(&f.canvas), median(&f.bytes), median(&f.calls), f.atlas, median(&f.scene), f.texts)
 }
 
 fn main() {

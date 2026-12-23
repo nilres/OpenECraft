@@ -478,40 +478,11 @@ impl Draw for EguiDraw<'_> {
     }
 
     fn styled_text(&mut self, pos: P, text: &str, st: &TextStyle, ink: Ink) {
-        use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
-        let mono = st.font == openecraft_core::model::PropFont::Mono;
-        // egui's fonts: capitals as high as the size, as in the exports.
-        let px = em(st.size, if mono { HACK_CAP } else { UBUNTU_LIGHT_CAP }) * self.zoom;
-        if px < 3.0 || text.is_empty() {
-            return;
-        }
-        let color = self.color(ink);
-        let family = if mono { FontId::monospace(px) } else { FontId::proportional(px) };
-        let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
-        let size = vec2(galley.size().x * st.width, galley.size().y);
-        // Top left corner of the text relative to its anchor, before the rotation.
-        let off = vec2(
-            match st.h {
-                Anchor::Left => 0.0,
-                Anchor::Center => -size.x / 2.0,
-                Anchor::Right => -size.x,
-            },
-            text_top(&galley, st.size * self.zoom, st.v),
-        );
-        // egui turns clockwise; the text's angle is counter-clockwise.
-        let angle = -st.angle.to_radians();
-        let rot = Rot2::from_angle(angle);
-        let anchor = self.w2s(pos);
-        let underline = if st.underline { Stroke::new((px * 0.06).max(1.0), color) } else { Stroke::NONE };
-        // Bold: a second copy a little to the right.
-        let copies: &[f32] = if st.bold { &[0.0, px * 0.05] } else { &[0.0] };
-        for dx in copies {
-            let shape = TextShape::new(anchor + rot * (off + vec2(*dx, 0.0)), galley.clone(), color).with_angle(angle).with_underline(underline);
-            if st.italic || st.width != 1.0 {
-                self.painter.add(EShape::mesh(skewed(self.painter, &shape, if st.italic { 0.2 } else { 0.0 }, st.width)));
-            } else {
-                self.painter.add(EShape::Text(shape));
-            }
+        for shape in text_shapes(self.painter, self.w2s(pos), self.zoom, text, st, self.color(ink)) {
+            self.painter.add(match lean(st) {
+                Some((k, wide)) => EShape::mesh(skewed(self.painter, &shape, k, wide, self.painter.fonts(|f| f.font_image_resolution()))),
+                None => EShape::Text(shape),
+            });
         }
     }
 
@@ -550,15 +521,62 @@ impl Draw for EguiDraw<'_> {
     }
 }
 
+/// Texts smaller than this on the screen (the em of their font, points) are not drawn.
+pub(crate) const SMALLEST_TEXT: f32 = 3.0;
+
+/// The em of a text in egui's fonts, mm: capitals as high as the size, as in the exports.
+pub(crate) fn text_em(st: &TextStyle) -> f32 {
+    use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
+    em(st.size, if st.font == PropFont::Mono { HACK_CAP } else { UBUNTU_LIGHT_CAP })
+}
+
+/// How the glyphs of a text lean and how wide they are ([`skewed`]); none: as egui draws them.
+pub(crate) fn lean(st: &TextStyle) -> Option<(f32, f32)> {
+    (st.italic || st.width != 1.0).then_some((if st.italic { 0.2 } else { 0.0 }, st.width))
+}
+
+/// A text laid out at `zoom` points per millimetre around its `anchor` on the screen, still to be
+/// drawn as [`lean`] says; two shapes when bold, none when too small.
+pub(crate) fn text_shapes(painter: &Painter, anchor: Pos2, zoom: f32, text: &str, st: &TextStyle, color: Color32) -> Vec<TextShape> {
+    let px = text_em(st) * zoom;
+    if px < SMALLEST_TEXT || text.is_empty() {
+        return Vec::new();
+    }
+    let family = if st.font == PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+    let galley = painter.layout_no_wrap(text.to_string(), family, color);
+    let size = vec2(galley.size().x * st.width, galley.size().y);
+    // Top left corner of the text relative to its anchor, before the rotation.
+    let off = vec2(
+        match st.h {
+            Anchor::Left => 0.0,
+            Anchor::Center => -size.x / 2.0,
+            Anchor::Right => -size.x,
+        },
+        text_top(&galley, st.size * zoom, st.v),
+    );
+    // egui turns clockwise; the text's angle is counter-clockwise.
+    let angle = -st.angle.to_radians();
+    let rot = Rot2::from_angle(angle);
+    let underline = if st.underline { Stroke::new((px * 0.06).max(1.0), color) } else { Stroke::NONE };
+    // Bold: a second copy a little to the right.
+    let copies: &[f32] = if st.bold { &[0.0, px * 0.05] } else { &[0.0] };
+    copies.iter().map(|dx| TextShape::new(anchor + rot * (off + vec2(*dx, 0.0)), galley.clone(), color).with_angle(angle).with_underline(underline)).collect()
+}
+
+/// Tessellates a text shape for a font atlas of the size `tex`.
+pub(crate) fn text_mesh(painter: &Painter, shape: &TextShape, tex: [usize; 2]) -> Mesh {
+    let options = painter.ctx().tessellation_options(|o| *o);
+    let mut mesh = Mesh::default();
+    Tessellator::new(painter.pixels_per_point(), options, tex, Vec::new()).tessellate_text(shape, &mut mesh);
+    mesh
+}
+
 /// Tessellates a text shape with its glyphs leaning by `k` (italic): a shear along
 /// the baseline, and stretched along it by `wide` (the width factor of the letters),
 /// applied before the shape's rotation.
-fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32) -> Mesh {
-    let tex = painter.fonts(|f| f.font_image_resolution());
-    let options = painter.ctx().tessellation_options(|o| *o);
+pub(crate) fn skewed(painter: &Painter, shape: &TextShape, k: f32, wide: f32, tex: [usize; 2]) -> Mesh {
     let local = TextShape::new(Pos2::ZERO, shape.galley.clone(), shape.fallback_color).with_underline(shape.underline);
-    let mut mesh = Mesh::default();
-    Tessellator::new(painter.pixels_per_point(), options, tex, Vec::new()).tessellate_text(&local, &mut mesh);
+    let mut mesh = text_mesh(painter, &local, tex);
     let h = shape.galley.size().y;
     let rot = Rot2::from_angle(shape.angle);
     for v in &mut mesh.vertices {
@@ -827,6 +845,8 @@ pub struct Editor {
     page_gpu: crate::scene2d::gpu::PageGpu,
     /// The scene of the page drawn last by the graphics card, and its page.
     scene: Option<(u64, crate::scene2d::Scene)>,
+    /// How far the texts of the scene are laid out.
+    scene_texts: crate::scene2d::texts::Texts,
     /// What the last frame drawn by the graphics card cost.
     pub scene_stats: Option<crate::scene2d::gpu::SceneStats>,
     /// Wire routing preview: from, to and the path.
@@ -1012,6 +1032,7 @@ impl Default for Editor {
             frame: PlotFrame::default(),
             textures: HashMap::new(),
             gpu_pages: false,
+            scene_texts: Default::default(),
             page_gpu: Default::default(),
             scene: None,
             scene_stats: None,
@@ -2631,16 +2652,18 @@ impl Editor {
         }
     }
 
-    /// Draws the page recorded in `b` with the graphics card, its texts and pictures between
-    /// with the painter; the areas of its cross references.
+    /// Draws the page recorded in `b` with the graphics card, its pictures between with the
+    /// painter; the areas of its cross references.
     fn paint_scene(&mut self, painter: &Painter, rect: Rect, origin: Pos2, pal: &Palette, page: u64, b: crate::scene2d::SceneBuilder) -> Vec<(R, usize)> {
-        use crate::scene2d::gpu::{palette_uniform, Step, Uniforms};
+        use crate::scene2d::gpu::{palette_uniform, SceneStats, Step, Uniforms};
         let prev = self.scene.take().filter(|(id, _)| *id == page);
-        let scene = b.finish(prev.as_ref().map(|(_, s)| s));
+        let mut scene = b.finish(prev.as_ref().map(|(_, s)| s));
+        let view = crate::scene2d::View::of(painter, origin, self.zoom, pal);
+        let texts = scene.lay_out(&mut self.scene_texts, painter, &view);
         let (steps, stats) = self.page_gpu.prepare(&scene);
+        let stats = SceneStats { texts, ..stats };
         let (palette, dark) = palette_uniform(pal);
         let u = Uniforms { origin, zoom: self.zoom, palette, dark };
-        let view = crate::scene2d::View { origin, zoom: self.zoom, ppp: painter.pixels_per_point(), pal };
         for step in steps {
             match step {
                 Step::Draw(ranges) => {
