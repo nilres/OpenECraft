@@ -377,6 +377,7 @@ Ask again before this change	Kysy uudelleen ennen tätä muutosta
 Ask or tell the assistant… # names a page or device, / a prompt	Kysy avustajalta tai anna sille tehtävä… # nimeää sivun tai laitteen, / kehotteen
 Ask the AI assistant	Kysy tekoälyavustajalta
 Ask the AI assistant about the selection	Kysy tekoälyavustajalta valinnasta
+Asks before the two devices are joined	Kysyy ennen kahden laitteen yhdistämistä
 Aspects of the pages	Sivujen aspektit
 Aspects, identifiers and work areas as a file for other projects	Aspektit, tunnukset ja työalueet tiedostona muita projekteja varten
 Assembly {}	Kokoonpano {}
@@ -1059,6 +1060,7 @@ Device selection	Laitevalinta
 Device tags	Laitetunnukset
 Device tags, separated by commas	Laitetunnukset pilkuin erotettuina
 Device tags…	Laitetunnukset…
+Device {} exists: {} joins it with its functions, parts and places.	Laite {} on olemassa: {} yhdistetään siihen toimintoineen, osineen ja paikkoineen.
 Device, terminal, wire and cable markers for marking software	Laite-, riviliitin-, johto- ja kaapelimerkit merkintäohjelmistoille
 Device: the box is the device. Extension: more connection points of a device placed elsewhere. Pin view: shows connection points the device already has; wires drawn here connect to them	Laite: laatikko on laite. Laajennus: muualla sijaitsevan laitteen lisäliitäntäpisteet. Liitinnäkymä: näyttää laitteen nykyiset liitäntäpisteet; tähän piirretyt johtimet kytkeytyvät niihin
 Devices ({})	Laitteet ({})
@@ -2040,6 +2042,7 @@ Media	Media
 Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
+Merge devices	Yhdistä laitteet
 Merged with the parts already known: {}	Yhdistetty jo tunnettuihin osiin: {}
 Messages ({})	Viestit ({})
 Messages of this session	Tämän istunnon viestit
@@ -3750,6 +3753,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Tilojen päivänvalo tontin säävuoden aikana: käyttötuntien osuus, jolloin se yksin saavuttaa vaaditun valaistusvoimakkuuden, liian tummat ja liian kirkkaat tunnit, aurinkotunnit ja valitun tilan jokainen vuoden tunti
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Päivät vasemmalta oikealle, kunkin päivän tunnit alhaalta ylös, työtason keskimääräisen valaistusvoimakkuuden väreissä; viivat merkitsevät käyttötunnit
 The definition was changed meanwhile: Save replaces that version	Määritelmä on muuttunut sillä välin: Tallenna korvaa sen version
+The description and the values of the existing device stay; only missing ones are filled in.	Olemassa olevan laitteen kuvaus ja arvot säilyvät; vain puuttuvat täydennetään.
 The descriptions of the location identifiers of the rooms (structure management or the properties of the room)	Tilojen sijaintitunnusten kuvaukset (rakennehallinnasta tai tilan ominaisuuksista)
 The device box whose device this point is a connection of; placed on a box, the point takes its device	Laitelaatikko, jonka laitteen liitäntä tämä piste on; laatikkoon sijoitettuna piste ottaa sen laitteen
 The device has no connection points to show	Laitteella ei ole näytettäviä liitäntäpisteitä

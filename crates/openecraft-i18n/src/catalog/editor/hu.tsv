@@ -280,6 +280,7 @@ Ask again before this change	Újbóli kérdés e módosítás előtt
 Ask or tell the assistant… # names a page or device, / a prompt	Kérdezze vagy bízza meg az asszisztenst… # oldalt vagy készüléket nevez meg, / egy promptot
 Ask the AI assistant	MI-asszisztens kérdezése
 Ask the AI assistant about the selection	MI-asszisztens kérdezése a kijelölésről
+Asks before the two devices are joined	A két készülék összevonása előtt rákérdez
 Aspects of the pages	Az oldalak aspektusai
 Aspects, identifiers and work areas as a file for other projects	Aspektusok, azonosítók és munkaterületek fájlként más projektek számára
 Assembly {}	{} szerelvény
@@ -799,6 +800,7 @@ Device numbering…	Készülékszámozás…
 Device properties	Készüléktulajdonságok
 Device selection	Készülékválasztás
 Device tags, separated by commas	Készülékazonosítók vesszővel elválasztva
+Device {} exists: {} joins it with its functions, parts and places.	A(z) {} készülék létezik: {} a funkcióival, cikkeivel és helyeivel együtt összevonódik vele.
 Device, terminal, wire and cable markers for marking software	Készülék-, sorkapocs-, vezeték- és kábeljelölők feliratozó szoftverekhez
 Devices ({})	Készülékek ({})
 Devices are not copied: a device is placed once.	A készülékek nem másolódnak: egy készülék csak egyszer helyezhető el.
@@ -1596,6 +1598,7 @@ Measured	Mért
 Measures against common cause failure (at least 65 points)	Közös okú meghibásodás elleni intézkedések (legalább 65 pont)
 Median illuminance outside	A kinti megvilágítás mediánja
 Merge a symbol library file	Szimbólumkönyvtár-fájl egyesítése
+Merge devices	Készülékek összevonása
 Merged with the parts already known: {}	Egyesítve a már ismert cikkekkel: {}
 Messages ({})	Üzenetek ({})
 Messages of this session	A munkamenet üzenetei
@@ -2976,6 +2979,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	A helyiségek nappali fénye a telek időjárási évében: a használati órák hányada, amelyben egyedül eléri az előírt megvilágítást, a túl sötét és túl világos órák, a napsütéses órák és a kiválasztott helyiség év minden órája
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	A napok balról jobbra, mindegyik órái alulról felfelé, a munkasík átlagos megvilágításának színeiben; a vonalak a használati órákat jelölik
 The definition was changed meanwhile: Save replaces that version	A definíció időközben megváltozott: a Mentés azt a változatot lecseréli
+The description and the values of the existing device stay; only missing ones are filled in.	A meglévő készülék leírása és értékei megmaradnak; csak a hiányzók egészülnek ki.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Az áramkör készüléke vagy kötődoboza, ahonnan a következő készülék kábele jön: ott ágazik el az áramkör
 The devices do not fit onto the rail	A készülékek nem férnek el a sínen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei

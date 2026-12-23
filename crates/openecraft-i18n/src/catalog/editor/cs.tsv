@@ -279,6 +279,7 @@ Ask again before this change	Před touto změnou se znovu zeptat
 Ask or tell the assistant… # names a page or device, / a prompt	Zeptejte se asistenta nebo mu zadejte úkol… # označuje stránku nebo přístroj, / prompt
 Ask the AI assistant	Zeptat se asistenta AI
 Ask the AI assistant about the selection	Zeptat se asistenta AI na výběr
+Asks before the two devices are joined	Před sloučením obou přístrojů se zeptá
 Aspects of the pages	Aspekty stránek
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identifikátory a pracovní oblasti jako soubor pro jiné projekty
 Assembly {}	Sestava {}
@@ -798,6 +799,7 @@ Device numbering…	Číslování přístrojů…
 Device properties	Vlastnosti přístroje
 Device selection	Výběr přístroje
 Device tags, separated by commas	Označení přístrojů oddělená čárkami
+Device {} exists: {} joins it with its functions, parts and places.	Přístroj {} existuje: {} se s ním sloučí včetně funkcí, dílů a umístění.
 Device, terminal, wire and cable markers for marking software	Štítky přístrojů, svorek, vodičů a kabelů pro software pro značení
 Devices ({})	Přístroje ({})
 Devices are not copied: a device is placed once.	Přístroje se nekopírují: přístroj se umisťuje jen jednou.
@@ -1593,6 +1595,7 @@ Measured	Naměřeno
 Measures against common cause failure (at least 65 points)	Opatření proti poruchám se společnou příčinou (alespoň 65 bodů)
 Median illuminance outside	Medián venkovní osvětlenosti
 Merge a symbol library file	Sloučit soubor knihovny symbolů
+Merge devices	Sloučit přístroje
 Merged with the parts already known: {}	Sloučeno s již známými díly: {}
 Messages ({})	Zprávy ({})
 Messages of this session	Zprávy této relace
@@ -2970,6 +2973,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Denní světlo místností za meteorologický rok pozemku: podíl hodin využití, v nichž samo dosáhne požadované osvětlenosti, příliš tmavé a příliš světlé hodiny, hodiny slunce a každá hodina roku vybrané místnosti
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dny zleva doprava, hodiny každého zdola nahoru, v barvách průměrné osvětlenosti přes pracovní rovinu; čáry vyznačují hodiny využití
 The definition was changed meanwhile: Save replaces that version	Definice se mezitím změnila: Uložit nahradí tuto verzi
+The description and the values of the existing device stay; only missing ones are filled in.	Popis a hodnoty existujícího přístroje zůstanou; doplní se jen chybějící.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Přístroj nebo odbočná krabice obvodu, ze které vede kabel dalšího přístroje: tam se obvod větví
 The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Přístroje simulace s jejich stavem, napětím a proudem a scénáře projektu

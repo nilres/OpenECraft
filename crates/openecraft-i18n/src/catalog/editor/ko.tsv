@@ -273,6 +273,7 @@ Ask again before this change	이 변경 전에 다시 묻기
 Ask or tell the assistant… # names a page or device, / a prompt	어시스턴트에게 질문하거나 작업을 요청하세요… #은 페이지나 장치, /는 지시문를 지정
 Ask the AI assistant	AI 어시스턴트에게 질문
 Ask the AI assistant about the selection	선택 항목에 대해 AI 어시스턴트에게 질문
+Asks before the two devices are joined	두 장치를 결합하기 전에 묻습니다
 Aspects of the pages	페이지의 측면
 Aspects, identifiers and work areas as a file for other projects	다른 프로젝트용 파일로 저장한 측면, 식별자 및 작업 영역
 Assembly {}	어셈블리 {}
@@ -776,6 +777,7 @@ Device numbering…	장치 번호 지정…
 Device properties	장치 속성
 Device selection	장치 선택
 Device tags, separated by commas	쉼표로 구분된 장치 태그
+Device {} exists: {} joins it with its functions, parts and places.	장치 {}이(가) 있습니다: {}이(가) 기능, 부품 및 위치와 함께 결합됩니다.
 Device, terminal, wire and cable markers for marking software	마킹 소프트웨어용 장치, 단자, 전선 및 케이블 마커
 Devices ({})	장치 ({})
 Devices are not copied: a device is placed once.	장치는 복사되지 않습니다. 장치는 한 번만 배치됩니다.
@@ -1549,6 +1551,7 @@ Measured	측정값
 Measures against common cause failure (at least 65 points)	공통 원인 고장에 대한 대책(최소 65점)
 Median illuminance outside	바깥 조도의 중앙값
 Merge a symbol library file	심볼 라이브러리 파일 병합
+Merge devices	장치 결합
 Merged with the parts already known: {}	이미 알려진 부품과 병합됨: {}
 Messages ({})	메시지 ({})
 Messages of this session	이 세션의 메시지
@@ -2880,6 +2883,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	부지의 연간 기상에 대한 방의 주광: 주광만으로 필요 조도에 도달하는 사용 시간의 비율, 너무 어둡거나 너무 밝은 시간, 일조 시간, 그리고 선택한 방의 연간 모든 시간
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	왼쪽에서 오른쪽으로 날, 아래에서 위로 각 날의 시간을, 작업면 평균 조도의 색으로 표시합니다. 선은 사용 시간을 나타냅니다
 The definition was changed meanwhile: Save replaces that version	그동안 정의가 변경되었습니다. 저장하면 그 버전이 바뀝니다
+The description and the values of the existing device stay; only missing ones are filled in.	기존 장치의 설명과 값은 유지되고 없는 것만 채워집니다.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	다음 장치의 케이블이 시작되는 회로의 장치 또는 정션 박스: 회로가 그곳에서 분기됩니다
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
