@@ -35,8 +35,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// version 13 would read without their projects and checkpoints; 15 those of the import schemes and
 /// export profiles (folder layout 20), which version 14 would read without them; 16 the numbering schemes of the
 /// revision index (folder layout 22), which version 15 would read without them; 17 the segment definitions
-/// (folder layout 24), which version 16 would read without them.
-pub const ARCHIVE_VERSION: u32 = 17;
+/// (folder layout 24), which version 16 would read without them; 18 the stored scripts
+/// (folder layout 25), which version 17 would read without them.
+pub const ARCHIVE_VERSION: u32 = 18;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

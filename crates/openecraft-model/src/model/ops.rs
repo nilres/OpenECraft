@@ -77,11 +77,11 @@ pub struct Clip {
 
 impl Clip {
     /// Whether it holds what only [`super::NEWEST_FORMAT`] has: a symbol with inputs, conditions or an
-    /// item number or one placed with values, a part variant, a card with address areas or a
+    /// item number, one placed with values or with a text changed at it, a part variant, a card with address areas or a
     /// station with racks (`Project::holds_newest`).
     pub fn holds_newest(&self) -> bool {
         self.symbol_defs.iter().any(super::symlib::UserSymbol::holds_newest)
-            || self.symbols.iter().any(SymbolInst::has_input_values)
+            || self.symbols.iter().any(SymbolInst::holds_newest)
             || self.parts.iter().any(|p| !p.variant_of.is_empty())
             || self.plc_cards.values().any(|c| !c.areas.is_empty())
             || self.plc_stations.iter().any(|s| !s.racks.is_empty())

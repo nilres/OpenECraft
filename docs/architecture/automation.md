@@ -110,7 +110,7 @@ A **script** is a library item (`scripts/`): a sequence of registered commands r
 - **Content.** Typed parameters (the kinds of `openecraft_api::params`); steps, each a command name and its
   parameters as literals or format expressions over the script's parameters and earlier results; `if` on a format
   expression; `for_each` over an object set (always bounded by the project).
-- **Registered as a command.** Saving a valid script adds `script.<key>` to the registry, so the ribbon, the command
+- **Registered as a command.** Saving a valid script adds the command `script_<name>`, so the ribbon, the command
   line and MCP get it with its parameters and help, with no front-end code. Validation at save checks that every
   command exists, parameters fit and expressions compile.
 - **Runs as one batch:** one recompute, one undo step, a dry-run diff on request, the rights of the invoker (a script
@@ -142,7 +142,7 @@ model. Code mode builds this on the command registry, so it adds no second API.
   one undo step, the author field naming the program. On request it runs as a **dry run** and returns the diff as a
   proposal to accept, like an import.
 - **Rights per command.** Each command inside the program is checked as if it were called alone: the invoker's
-  rights, the tool allowlist of the MCP server, and later the rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11)).
+  rights per operation ([4.11](../roadmap/phase-4-parity/README.md#4-11), built) and the tool allowlist of the MCP server.
   Code mode never widens what its caller may do.
 - **From one run to company automation.** A program the user accepts can be saved as a stored script, registered as
   a command and shared through the library like any other script.
