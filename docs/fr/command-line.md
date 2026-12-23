@@ -333,7 +333,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   correspondaient. `broken` nomme les segments manquants, modifiés après qu'un autre les
   a suivis ou illisibles, et `check` les signale. Le point d'accès MCP de l'éditeur le
   propose aussi. Une archive (`archive_project`) contient `history/` ; `--no_history`
-  l'omet, par exemple pour un client.
+  l'omet, par exemple pour un client. `clean_history --before 2026-12-03` liste les
+  opérations des jours précédant celui-ci, et `--dry_run false` les supprime : elles ne
+  peuvent plus être interrogées ni annulées, `check` accepte toujours l'historique, et
+  `project_history` nomme le jour dans `cleaned_before`. Les révisions des éléments de
+  bibliothèque restent. Un historique que `check` signale n'est pas nettoyé.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que

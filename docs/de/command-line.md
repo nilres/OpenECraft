@@ -333,7 +333,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
   `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
   Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
-  Beispiel für einen Kunden.
+  Beispiel für einen Kunden. `clean_history --before 2026-12-03` listet die Operationen
+  der Tage vor diesem, und `--dry_run false` entfernt sie: Sie können nicht mehr abgefragt
+  oder rückgängig gemacht werden, `check` akzeptiert den Verlauf weiterhin, und
+  `project_history` nennt den Tag in `cleaned_before`. Die Revisionen der Bibliothekselemente
+  bleiben. Ein Verlauf, vor dem `check` warnt, wird nicht bereinigt.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
