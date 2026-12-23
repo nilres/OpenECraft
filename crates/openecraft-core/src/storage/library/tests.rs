@@ -995,7 +995,6 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("revision_index_scheme");
     without.library_ids.remove("segment_definition");
     without.library_ids.remove("script");
-    without.scripts.clear();
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1117,7 +1116,6 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("revision_index_scheme");
     without.library_ids.remove("segment_definition");
     without.library_ids.remove("script");
-    without.scripts.clear();
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
