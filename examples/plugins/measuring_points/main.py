@@ -1,4 +1,4 @@
-"""Example external plugin of OpENECraft (protocol: docs/plugins.md): data of its own in the project.
+"""Example external plugin of OpenECraft (protocol: docs/plugins.md): data of its own in the project.
 
 A measuring point is a record on a page. The operation add_measuring_point makes one with the next number, and a page
 that has measuring points cannot be deleted.
