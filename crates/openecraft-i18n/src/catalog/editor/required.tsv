@@ -443,6 +443,7 @@ Back to main window	Zurück ins Hauptfenster	Retour dans la fenêtre principale	
 Back to the automatic place and settings	Zurück an den automatischen Platz und zu den automatischen Einstellungen	Retour à la place et aux réglages automatiques	Volver a la posición y los ajustes automáticos
 Back to the default	Zurück zum Vorgabewert	Revenir à la valeur par défaut	Volver al valor predeterminado
 Back to the even columns and rows	Zurück zu gleichmäßigen Spalten und Zeilen	Revenir aux colonnes et lignes régulières	Volver a columnas y filas uniformes
+Back to the project	Zurück zum Projekt	Retour au projet	Volver al proyecto
 Back to the project (Esc)	Zurück zum Projekt (Esc)	Retour au projet (Échap)	Volver al proyecto (Esc)
 Back to the workspace (Esc)	Zurück zum Arbeitsbereich (Esc)	Retour à l'espace de travail (Échap)	Volver al espacio de trabajo (Esc)
 Back to what the part of the window says, or to the usual values	Zurück auf das, was der Artikel des Fensters angibt, oder auf die üblichen Werte	Revenir à ce qu'indique l'article de la fenêtre, ou aux valeurs habituelles	Volver a lo que indica el artículo de la ventana, o a los valores habituales
@@ -491,6 +492,7 @@ Boundary	Grenze	Limite	Límite
 Bounds	Grenzen	Bornes	Límites
 Box width; the text wraps at it (0: as wide as the text)	Breite des Textkastens; der Text bricht an ihr um (0: so breit wie der Text)	Largeur du cadre ; le texte revient à la ligne à cette largeur (0 : aussi large que le texte)	Ancho del cuadro; el texto se ajusta a él (0: tan ancho como el texto)
 Boxes	Dosen	Boîtes	Cajas
+Branches of the project folder: changes kept apart, reviewed and merged	Zweige des Projektordners: Änderungen getrennt gehalten, geprüft und zusammengeführt	Branches du dossier de projet : modifications gardées à part, revues et fusionnées	Ramas de la carpeta de proyecto: cambios mantenidos aparte, revisados y fusionados
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Schaltvermögen gegen den Kurzschlussstrom an jedem Schutzorgan des Netzes, Abschaltung beim kleinsten Fehlerstrom am Ende seines Stromkreises, Kurzschlussfestigkeit der Leitungen und Selektivität zum vorgeschalteten Schutzorgan.	Pouvoir de coupure face au courant de court-circuit à chaque appareil de protection du réseau, coupure au courant de défaut minimal en bout de circuit, tenue au court-circuit des câbles et sélectivité avec l'appareil amont.	Poder de corte frente a la corriente de cortocircuito en cada dispositivo de protección de la red, desconexión con la corriente de defecto mínima al final de su circuito, resistencia al cortocircuito de los cables y selectividad con el dispositivo aguas arriba.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brücke: vier Verbindungslinien; die Verbindung kommt an einer Seite an und geht zu den drei anderen, zuerst zur gegenüberliegenden	Pont : quatre fils ; la liaison arrive d'un côté et va vers les trois autres, le côté opposé d'abord	Puente: cuatro cables; la conexión entra por un lado y va a los otros tres, primero al lado opuesto
 Bring to front	In den Vordergrund	Mettre au premier plan	Traer al frente
@@ -1135,6 +1137,7 @@ Direction the modules face, counter-clockwise seen from above (0: towards the fr
 Dirt on the glass	Verschmutzung des Glases	Salissure du vitrage	Suciedad del vidrio
 Disabled	Deaktiviert	Désactivé	Desactivado
 Discard draft	Entwurf verwerfen	Abandonner le brouillon	Descartar borrador
+Discard the branch {} with its changes? This cannot be undone.	Den Zweig {} mit seinen Änderungen verwerfen? Das lässt sich nicht rückgängig machen.	Abandonner la branche {} avec ses modifications ? Cette action est irréversible.	¿Descartar la rama {} con sus cambios? Esto no se puede deshacer.
 Discard the changes made since text mode began	Änderungen seit Beginn des Textmodus verwerfen	Abandonner les modifications faites depuis le début du mode texte	Descartar los cambios hechos desde que empezó el modo de texto
 Disconnection of distribution circuits	Abschaltung von Verteilerstromkreisen	Coupure des circuits de distribution	Desconexión de circuitos de distribución
 Disconnection of final circuits	Abschaltung von Endstromkreisen	Coupure des circuits terminaux	Desconexión de circuitos finales
@@ -1302,6 +1305,7 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit scheme…	Schema bearbeiten…	Modifier le schéma…	Editar esquema…
 Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Edit template	Vorlage bearbeiten	Modifier le modèle	Editar plantilla
+Edit the branch; the project waits unchanged	Den Zweig bearbeiten; das Projekt wartet unverändert	Modifier la branche ; le projet attend sans changement	Editar la rama; el proyecto espera sin cambios
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Aderliste des Kabels bearbeiten oder anderes Kabel wählen, dann die gekreuzten Drähte zuordnen. Vorhandene Zuordnungen müssen ausdrücklich in den Drahteigenschaften geändert werden.	Modifiez la liste des conducteurs du câble ou sélectionnez un autre câble, puis affectez les fils croisés. Les affectations existantes doivent être modifiées explicitement dans les propriétés des fils.	Edite la lista de conductores del cable o seleccione otro cable y después asigne los hilos cruzados. Las asignaciones existentes deben modificarse expresamente en las propiedades de los hilos.
 Editable copy of this plot frame	Bearbeitbare Kopie dieses Plotrahmens	Copie modifiable de ce cadre	Copia editable de este marco
 Editable copy of this title block	Bearbeitbare Kopie dieses Schriftfelds	Copie modifiable de ce cartouche	Copia editable de este cajetín
@@ -1877,6 +1881,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Unterseiten (3.a, 3.1) bei der vo
 Keep the degree of protection	Schutzart erhalten	Conserver l'indice de protection	Mantener el grado de protección
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Schlüssel in der Anmeldeinformationsverwaltung des Systems behalten; sonst gilt er, bis der Editor schließt	Conserver la clé dans le gestionnaire d'identifiants du système ; sinon elle est valable jusqu'à la fermeture de l'éditeur	Conservar la clave en el almacén de credenciales del sistema; si no, dura hasta que se cierre el editor
 Keep the luminaires on the ceiling	Leuchten an der Decke behalten	Conserver les luminaires au plafond	Conservar las luminarias del techo
+Keep the project's	Die des Projekts behalten	Garder ceux du projet	Conservar los del proyecto
 Keep the sheets white in the dark theme	Blätter im dunklen Design weiß lassen	Garder les feuilles blanches dans le thème sombre	Mantener las hojas blancas en el tema oscuro
 Keep the values	Die Werte behalten	Garder les valeurs	Mantener los valores
 Keep this route when recalculating, as long as it is still possible	Diese Verlegung beim Neuberechnen beibehalten, solange sie möglich ist	Conserver ce tracé lors du recalcul tant qu'il reste possible	Mantener este recorrido al recalcular mientras siga siendo posible
@@ -1967,6 +1972,7 @@ Lets 10 ms of the simulation pass while it is paused	Lässt 10 ms der Simulation
 Letter codes	Kennbuchstaben	Codes lettres	Códigos de letras
 Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los símbolos
 Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
+Letters, digits, - and _	Buchstaben, Ziffern, - und _	Lettres, chiffres, - et _	Letras, dígitos, - y _
 Letters, digits, space, - _ . (up to 64 characters)	Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen)	Lettres, chiffres, espace, - _ . (64 caractères au plus)	Letras, dígitos, espacio, - _ . (hasta 64 caracteres)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage einer Etagenklemme: obere Etagen sitzen auf dem Block der Klemme davor, oder auf dem Block ihrer Bezeichnung, wenn eine Klemme davon ihre Etage am Symbol hat	Étage d'une borne à étages : les étages supérieurs sont sur le bloc de la borne précédente, ou sur le bloc de leur repère si une de ses bornes a son étage sur le symbole	Piso de un borne de varios pisos: los pisos superiores están en el bloque del borne anterior, o en el bloque de su designación si uno de sus bornes tiene su piso en el símbolo
 Level of detail	Detaillierungsgrad	Niveau de détail	Nivel de detalle
@@ -2100,6 +2106,7 @@ Measures against common cause failure (at least 65 points)	Maßnahmen gegen Ausf
 Media	Multimedia	Multimédia	Multimedia
 Media field	Multimediafeld	Champ multimédia	Campo multimedia
 Median illuminance outside	Median der Beleuchtungsstärke im Freien	Médiane de l'éclairement extérieur	Mediana de la iluminancia exterior
+Merge	Zusammenführen	Fusionner	Fusionar
 Merge a symbol library file	Eine Symbolbibliotheksdatei zusammenführen	Fusionner un fichier de bibliothèque de symboles	Combinar un archivo de biblioteca de símbolos
 Merge devices	Betriebsmittel zusammenführen	Fusionner les appareils	Unir equipos
 Merged with the parts already known: {}	Mit bereits bekannten Artikeln zusammengeführt: {}	Fusionnés avec les articles déjà connus : {}	Combinados con los artículos ya conocidos: {}
@@ -2203,6 +2210,7 @@ NC data of this face (DXF)	NC-Daten dieser Fläche (DXF)	Données CN de cette fa
 Nailboard (SVG)…	Nagelbrett (SVG)…	Plan de clouage (SVG)…	Plano de clavos (SVG)…
 Name and cross reference	Name und Querverweis	Nom et renvoi	Nombre y referencia cruzada
 Name of the folder	Name des Ordners	Nom du dossier	Nombre de la carpeta
+Name of the new branch	Name des neuen Zweigs	Nom de la nouvelle branche	Nombre de la nueva rama
 Name of the plot style of the layer	Name des Plotstils der Ebene	Nom du style de tracé du calque	Nombre del estilo de trazado de la capa
 Name on the server	Name auf dem Server	Nom sur le serveur	Nombre en el servidor
 Name the inspector in the report data first.	Zuerst den Prüfer in den Berichtsdaten angeben.	Indiquez d'abord le contrôleur dans les données du rapport.	Indique primero el inspector en los datos del informe.
@@ -2220,6 +2228,7 @@ New	Neu	Nouveau	Nuevo
 New and recent projects, the demo and example projects, the tutorial and what is new	Neue und zuletzt verwendete Projekte, das Demo- und die Beispielprojekte, das Tutorial und die Neuerungen	Projets nouveaux et récents, le projet de démonstration et les exemples, le tutoriel et les nouveautés	Proyectos nuevos y recientes, el proyecto de demostración y los de ejemplo, el tutorial y las novedades
 New barrier	Neue Abdeckung	Nouvelle barrière	Nueva barrera
 New block	Neuer Block	Nouveau bloc	Nuevo bloque
+New branch	Neuer Zweig	Nouvelle branche	Nueva rama
 New building	Neues Gebäude	Nouveau bâtiment	Nuevo edificio
 New cable	Neues Kabel	Nouveau câble	Nuevo cable
 New change request	Neuer Änderungsantrag	Nouvelle demande de modification	Nueva solicitud de cambio
@@ -2311,6 +2320,7 @@ No accessories: glands, connectors, shield clamps … go into the bill of materi
 No arrow	Kein Pfeil	Pas de flèche	Sin flecha
 No blind	Ohne Sonnenschutz	Sans store	Sin persiana
 No blinds	Kein Sonnenschutz	Aucun store	Sin persianas
+No branches yet	Noch keine Zweige	Pas encore de branches	Aún no hay ramas
 No building yet: create one with New building, then put rooms on its levels.	Noch kein Gebäude: mit Neues Gebäude anlegen, dann Räume auf seine Ebenen stellen.	Aucun bâtiment : créez-en un avec Nouveau bâtiment, puis placez des pièces sur ses niveaux.	Aún no hay edificios: cree uno con Nuevo edificio y coloque salas en sus niveles.
 No bus systems.	Keine Bussysteme.	Aucun système de bus.	No hay sistemas de bus.
 No busbar	Keine Schiene	Aucune barrette	Sin barra
@@ -2890,6 +2900,7 @@ Program	Programm	Programme	Programa
 Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
+Project branches	Projektzweige	Branches du projet	Ramas del proyecto
 Project compressed	Projekt komprimiert	Projet compressé	Proyecto comprimido
 Project copies: {}	Kopien im Projekt: {}	Copies dans le projet : {}	Copias en el proyecto: {}
 Project database	Projektdatenbank	Base de données de projets	Base de datos de proyectos
@@ -3179,6 +3190,7 @@ Return path	Rückleiter	Conducteur de retour	Conductor de retorno
 Reverse	Linkslauf	Marche arrière	Marcha inversa
 Review	Kommentare	Révision	Comentarios
 Review ({})	Kommentare ({})	Révision ({})	Comentarios ({})
+Review changes	Änderungen prüfen	Revoir les modifications	Revisar los cambios
 Revision markers	Revisionsmarken	Repères de révision	Marcas de revisión
 Revision marks	Revisionsmarken	Repères de révision	Marcas de revisión
 Revision overview	Revisionsübersicht	Vue d'ensemble des révisions	Resumen de revisiones
@@ -3655,6 +3667,7 @@ Start at	Beginnen bei	Commencer à	Empezar en
 Start byte	Startbyte	Octet de départ	Byte inicial
 Start of a move: Keep connections the other way round	Beginn einer Verschiebung: Verbindungen halten umgekehrt	Début d'un déplacement : Conserver les connexions inversé	Inicio de un movimiento: Mantener conexiones al revés
 Start of the arc	Bogenanfang	Début de l'arc	Inicio del arco
+Start of the branch {}	Beginn des Zweigs {}	Début de la branche {}	Inicio de la rama {}
 Start point	Startpunkt	Point de départ	Punto inicial
 Start revision {}	Revision {} starten	Démarrer la révision {}	Iniciar la revisión {}
 Start the program	Programm starten	Lancer le programme	Iniciar el programa
@@ -3777,6 +3790,8 @@ Take over {} changes	{} Änderungen übernehmen	Reprendre {} modifications	Aplic
 Take page out of its option	Seite aus ihrer Option nehmen	Retirer la page de son option	Sacar la página de su opción
 Take selection out of its option	Auswahl aus ihrer Option nehmen	Retirer la sélection de son option	Sacar la selección de su opción
 Take the acceptance back	Akzeptanz zurücknehmen	Annuler l'acceptation	Deshacer la aceptación
+Take the branch's	Die des Zweigs übernehmen	Prendre ceux de la branche	Tomar los de la rama
+Take the branch's changes into the project as one undo step	Die Änderungen des Zweigs als ein Rückgängig-Schritt ins Projekt übernehmen	Reprendre les modifications de la branche dans le projet en une seule étape d'annulation	Llevar los cambios de la rama al proyecto como un solo paso de deshacer
 Take the room out of the building; it stays where it stands	Raum aus dem Gebäude nehmen; er bleibt, wo er steht	Retirer la pièce du bâtiment ; elle reste où elle est	Sacar la sala del edificio; queda donde está
 Taken into the drawing: drawn faded	In die Zeichnung übernommen: blass dargestellt	Reprise dans le dessin : affichée en pâle	Adoptada en el dibujo: se muestra atenuada
 Takes over the layers of a settings scheme, e.g. exported from another project	Übernimmt die Ebenen eines Einstellungsschemas, z. B. aus einem anderen Projekt exportiert	Reprend les calques d'un schéma de paramètres, p. ex. exporté d'un autre projet	Adopta las capas de un esquema de ajustes, p. ej. exportado de otro proyecto
@@ -3837,6 +3852,12 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Der Assistent nutzt den KI-Dienst, den Sie verbinden, mit Ihrem eigenen Schlüssel. Schlüssel liegen in der Anmeldeinformationsverwaltung des Systems (Windows) oder nur für diese Sitzung vor; nie in den Einstellungen oder im Projekt.	L'assistant utilise le service IA que vous connectez, avec votre propre clé. Les clés sont conservées dans le gestionnaire d'identifiants du système (Windows) ou pour cette session seulement ; jamais dans les paramètres ou le projet.	El asistente usa el servicio de IA que usted conecta, con su propia clave. Las claves se guardan en el almacén de credenciales del sistema (Windows) o solo durante esta sesión; nunca en los ajustes ni en el proyecto.
 The assistant wants to change the project: {}	Der Assistent möchte das Projekt ändern: {}	L'assistant veut modifier le projet : {}	El asistente quiere cambiar el proyecto: {}
 The band of 500 mm around the task area, as far as it lies in the room	Der Streifen von 500 mm um den Bereich der Sehaufgabe, soweit er im Raum liegt	La bande de 500 mm autour de la zone de travail, pour autant qu'elle se trouve dans la salle	La franja de 500 mm alrededor del área de tarea, en la medida en que queda en la sala
+The branch {} and the project changed the same values	Der Zweig {} und das Projekt haben dieselben Werte geändert	La branche {} et le projet ont modifié les mêmes valeurs	La rama {} y el proyecto cambiaron los mismos valores
+The branch {} is shown: its changes stay apart from the project	Der Zweig {} wird angezeigt: Seine Änderungen bleiben vom Projekt getrennt	La branche {} est affichée : ses modifications restent à part du projet	Se muestra la rama {}: sus cambios quedan aparte del proyecto
+The branch {} is shown; go back to the project first	Der Zweig {} wird angezeigt; kehren Sie zuerst zum Projekt zurück	La branche {} est affichée ; revenez d'abord au projet	Se muestra la rama {}; vuelva primero al proyecto
+The branch {} is written as you edit; go back to the project to save it	Der Zweig {} wird beim Bearbeiten geschrieben; kehren Sie zum Projekt zurück, um es zu speichern	La branche {} est écrite pendant que vous la modifiez ; revenez au projet pour l'enregistrer	La rama {} se escribe mientras la edita; vuelva al proyecto para guardarlo
+The branch {} was discarded	Der Zweig {} wurde verworfen	La branche {} a été abandonnée	Se descartó la rama {}
+The branch {} was merged into the project	Der Zweig {} wurde ins Projekt zusammengeführt	La branche {} a été fusionnée dans le projet	La rama {} se fusionó en el proyecto
 The browser keeps no settings file: the environment keeps the program default.	Der Browser hat keine Einstellungsdatei: Die Umgebung behält die Programmvorgabe.	Le navigateur ne conserve aucun fichier de paramètres : l'environnement garde la valeur par défaut du programme.	El navegador no guarda ningún archivo de configuración: el entorno conserva el valor predeterminado del programa.
 The browser keeps no settings file: the import keeps the program default.	Der Browser hat keine Einstellungsdatei: Der Import behält die Programmvorgabe.	Le navigateur ne conserve aucun fichier de paramètres : l'import garde la valeur par défaut du programme.	El navegador no guarda ningún archivo de configuración: la importación conserva el valor predeterminado del programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Der Browser hat keine Einstellungsdatei: der Name und die zuletzt verwendeten Projekte behalten die Programmvorgabe; die Anzahl der Rückgängig-Schritte kommt aus dem Projekt oder der Programmvorgabe.	Le navigateur ne conserve aucun fichier de paramètres : le nom et les projets récents gardent la valeur par défaut du programme ; le nombre d'étapes d'annulation vient du projet ou de la valeur par défaut du programme.	El navegador no guarda ningún archivo de ajustes: el nombre y los proyectos recientes mantienen el valor predeterminado del programa; el número de pasos de deshacer viene del proyecto o del valor predeterminado del programa.
