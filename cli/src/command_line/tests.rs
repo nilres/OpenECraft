@@ -346,3 +346,27 @@ fn as_role_limits_the_commands_to_the_rights_of_the_role() {
     let refused = crate::testing::run(&mut s, "add_page", json!({ "name": "9" })).unwrap_err();
     assert_eq!(openecraft_api::kind_of(&refused), openecraft_api::ErrorKind::Refused, "{refused}");
 }
+
+#[test]
+fn a_stored_script_is_a_command_of_its_project() {
+    let dir = temp_dir("cli-stored-script");
+    let file = dir.join("a.oec").display().to_string();
+    cli(&["new_project", "--path", &file]).unwrap();
+    let def = r#"{"name": "maker", "help": "Describes the first page", "params": [{"name": "version", "kind": "str", "help": ""}],
+        "steps": [{"command": "list_pages", "result": "all"},
+            {"command": "set_page", "args": {"page": {"=": "all[1].name"}, "description": {"=": "version"}}}]}"#;
+    let described = || serde_json::from_str::<serde_json::Value>(&cli(&["list_pages", "--project", &file]).unwrap()).unwrap()[0]["description"].clone();
+    cli(&["define_script", "--upgrade", "--project", &file, "--definition", def]).unwrap();
+    assert!(cli(&["help", "script_maker", "--project", &file]).unwrap().contains("Describes the first page"));
+    // `--version` is the parameter of the script here.
+    cli(&["script_maker", "--project", &file, "--version", "ACME"]).unwrap();
+    assert_eq!(described(), "ACME");
+    // `run_script` finds it in the file it works on; no project is open here.
+    cli(&["run_script", "--files", &file, "--steps", r#"[{"command": "script_maker", "args": {"version": "Other"}}]"#]).unwrap();
+    assert_eq!(described(), "Other");
+    let e = cli(&["run_script", "--files", &file, "--steps", r#"[{"command": "script_none"}]"#]).unwrap_err();
+    assert_eq!(failed_run(&e).1["results"][0]["code"], "not_found");
+    for words in [&["script_maker"][..], &["script_none", "--project", &file]] {
+        assert_eq!(openecraft_api::kind_of(&cli(words).unwrap_err()), openecraft_api::ErrorKind::NotFound);
+    }
+}

@@ -1246,6 +1246,7 @@ Names section {}, which the files do not have	ファイルにないセクショ�
 Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
 Names {}, which the files do not have	ファイルにない {} を参照しています
 Needs the right {}	権限 {} が必要です
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel ブック (.xlsx) でも UTF-8 の CSV ファイルでもありません
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)
@@ -2389,7 +2390,6 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
 Unknown mounting point: {}	不明な取付点: {}
-Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
 Unknown representation type: {}	不明な表現タイプ: {}
 Unknown revision	不明なリビジョン
@@ -2776,6 +2776,7 @@ yellow	黄
 {}: category 4 needs a high DCavg and MTTFd	{}: カテゴリ 4 には高い DCavg と MTTFd が必要です
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
+{}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})

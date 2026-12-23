@@ -1296,6 +1296,7 @@ Names snapshot {}, which the files do not have	Nævner snapshottet {}, som filer
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Needs the right {}	Kræver rettigheden {}
+Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Hverken en Excel-projektmappe (.xlsx) eller en CSV-fil i UTF-8
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
@@ -2482,7 +2483,6 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
-Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
 Unknown revision	Ukendt revision
@@ -2883,6 +2883,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: Kategori 4 kræver høj DCavg og MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: Kategori {} kræver en DCavg på mindst 60 %
 {}: category {} needs measures against common cause failure	{}: Kategori {} kræver foranstaltninger mod fejl af fælles årsag
+{}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})

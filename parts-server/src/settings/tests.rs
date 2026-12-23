@@ -132,6 +132,15 @@ fn the_file_holds_the_legal_notice_of_the_operator() {
 }
 
 #[test]
+fn the_client_ip_header_comes_from_the_options_or_the_file() {
+    let header = |cli: &[&str], text: &str| Settings::checked(args(cli), file(text)).map(|s| s.client_ip_header);
+    assert_eq!(header(&[], "").unwrap(), "x-forwarded-for");
+    assert_eq!(header(&[], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "cf-connecting-ip");
+    assert_eq!(header(&["--client-ip-header", "X-Real-IP"], "client_ip_header = \"CF-Connecting-IP\"\n").unwrap(), "x-real-ip");
+    assert!(header(&["--client-ip-header", "no header"], "").is_err());
+}
+
+#[test]
 fn trusted_proxies_come_from_the_options_or_the_file() {
     let local = || vec![IpAddr::from([127, 0, 0, 1])];
     assert!(Settings::merge(args(&[]), File::default()).trusted_proxies.is_empty());
