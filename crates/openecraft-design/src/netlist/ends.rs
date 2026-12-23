@@ -111,8 +111,15 @@ pub fn align_routes(prj: &mut Project) {
     let now: std::collections::HashSet<&str> = keys.iter().map(|[k, _]| k.as_str()).collect();
     let held = |l: &crate::model::Layout, k: &str| l.frozen.iter().any(|f| f.key == k) || l.controls.iter().any(|c| c.key == k) || l.laying.contains_key(k);
     for [key, turned] in &keys {
-        if !now.contains(turned.as_str()) && held(&prj.layout, turned) && !held(&prj.layout, key) {
+        if now.contains(turned.as_str()) {
+            continue;
+        }
+        if held(&prj.layout, turned) && !held(&prj.layout, key) {
             turn_route(&mut prj.layout, turned, key);
+        }
+        // Also of a route that has no data of its own but is followed by others.
+        for c in prj.layout.controls.iter_mut().filter(|c| c.follow.as_ref().is_some_and(|f| *f == *turned)) {
+            c.follow = Some(key.as_str().into());
         }
     }
 }

@@ -176,7 +176,12 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("freeze_routes", json!({ "keys": "-W1" }));
     c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "x": 200, "y": 200, "z": 50 }));
     c.step("move_control_point", json!({ "key": "-W1", "index": 1, "enclosure": "+CAB1", "x": 250, "y": 220, "z": 50 }));
+    c.step("add_control_point", json!({ "key": "-W1", "enclosure": "+CAB1", "face": "plate", "x": 300, "y": 690 }));
+    c.step("move_control_point", json!({ "key": "-W1", "index": 2, "enclosure": "+CAB1", "face": "plate", "x": 280, "y": 690 }));
+    c.step("set_route_slant", json!({ "key": "-W1", "index": 2 }));
     c.step("remove_control_point", json!({ "key": "-W1" }));
+    c.step("follow_route", json!({ "key": "-Q1:4|-K1:3", "leader": "-Q1:2|-K1:1" }));
+    c.step("remove_control_point", json!({ "key": "-Q1:4|-K1:3" }));
     c.step("set_cable_shield", json!({ "cable": "-W1", "shielded": true, "ends": "first", "diameter": 11.5 }));
     c.step("add_cable", json!({ "tag": "-W5", "length": 15, "description": "Pump P1" }));
     c.step("set_cable", json!({ "cable": "-W5", "length": 7.5 }));
@@ -284,4 +289,34 @@ fn the_core_rows_follow_the_wires_in_the_step_of_the_edit() {
     let row = |p: &Project, core: &str| p.cable("-W1").unwrap().core_row(core).and_then(|r| r.connection);
     assert_eq!(row(&after, &carried[0]), None);
     assert_eq!(row(&after, &carried[1]), row(&prj, &carried[1]));
+}
+
+#[test]
+fn control_points_on_surfaces_and_following_routes_by_command() {
+    let mut s = demo();
+    let (l, f) = ("-Q1:2|-K1:1", "-Q1:4|-K1:3");
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == 250.0).unwrap().id;
+    // In the middle of the slot nearest to the place given, on the face where given.
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": duct, "x": 120, "y": 30 })).unwrap();
+    assert_eq!((out["control_points"][0]["duct"].clone(), out["control_points"][0]["side"].clone()), (json!(duct), json!(1)));
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "plate", "x": 130, "y": 310, "slant": true })).unwrap();
+    assert_eq!(out["index"], json!(2));
+    assert_eq!((out["control_points"][1]["face"].clone(), out["control_points"][1]["slant"].clone()), (json!("plate"), json!(true)));
+    let out = run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "plate", "x": 130, "y": 230, "before": 1 })).unwrap();
+    assert_eq!(out["index"], json!(1));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "face": "wall 7", "x": 1, "y": 1 })).unwrap_err().contains("Unknown face"));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": 99999, "x": 1, "y": 1 })).unwrap_err().contains("No cable duct"));
+    assert!(run(&mut s, "add_control_point", json!({ "key": l, "enclosure": "+CAB1", "duct": duct, "face": "plate", "x": 1, "y": 1 })).unwrap_err().contains("not both"));
+    assert!(run(&mut s, "set_route_slant", json!({ "key": l, "index": 9 })).is_err());
+    // The other one runs beside it; two cannot follow each other.
+    run(&mut s, "follow_route", json!({ "key": f, "leader": l })).unwrap();
+    assert!(run(&mut s, "follow_route", json!({ "key": l, "leader": f })).unwrap_err().contains("cannot follow each other"));
+    let listed = run(&mut s, "list_routing", json!({})).unwrap();
+    let item = listed["items"].as_array().unwrap().iter().find(|i| i["key"] == json!(f)).unwrap().clone();
+    assert_eq!(item["follows"], json!(l));
+    // It stops following and keeps its way.
+    let out = run(&mut s, "follow_route", json!({ "key": f })).unwrap();
+    assert!(!out["control_points"].as_array().unwrap().is_empty() && out["follows"].is_null());
+    run(&mut s, "remove_control_point", json!({ "key": f })).unwrap();
+    assert!(s.project().unwrap().layout.controls.iter().all(|c| c.key != f));
 }
