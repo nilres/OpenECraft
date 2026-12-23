@@ -67,10 +67,13 @@ impl App {
         front.into_iter().chain(parked).collect()
     }
 
-    /// The name of a project for its window and its tab, with a star for unsaved changes.
+    /// The name of a project for its window and its tab, with the branch of it that is shown and a star for unsaved changes.
     pub(super) fn project_label(&self, project: u32) -> String {
         match self.session_of(project) {
-            Some(s) => format!("{}{}", s.prj.info.name, if s.dirty() { " *" } else { "" }),
+            Some(s) => {
+                let name = s.branch_name().map_or_else(|| s.prj.info.name.clone(), |b| tr_fmt!("{} (branch {})", s.prj.info.name, b));
+                format!("{}{}", name, if s.dirty() { " *" } else { "" })
+            }
             None => String::new(),
         }
     }

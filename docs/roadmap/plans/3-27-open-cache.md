@@ -360,7 +360,7 @@ As built (PR 6): PR 11 had built most of it (the drawn copy opened from its cach
 allocator, the memory of that open); PR 6 adds the open of the files whose cache write is handed to a writer of the
 process (`Writer::held`, dropped: what the editor waits for, its writer running the write beside the window) and the
 memory of the open project from the files and from the cache, for the folder and for the drawn copy. Measured on
-Windows (release, 24 threads, NTFS, 2026-12-14; Linux not run), at 1,000 / 5,000 pages: open of the files 8.1 s /
+Windows (release, 24 threads, NTFS, 2026-12-14; Linux at 1,000 pages in storage.md), at 1,000 / 5,000 pages: open of the files 8.1 s /
 127 s, from the cache 188 ms / 966 ms (the index of normalising taken), with one page shown 186 ms / 1,046 ms, a save
 with its cache 11.9 s / 266 s; the open project 39 MB / 202 MB either way (storage.md, "Open from the files and from
 the cache"). The open from the cache meets the target of 1 s at 1,000 pages and about at 5,000. The limits of the

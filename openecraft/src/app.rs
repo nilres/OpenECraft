@@ -1210,6 +1210,8 @@ impl App {
         use crate::startup::Origin;
         if let Some(sh) = &self.remote.shared {
             Origin::Server { url: &self.remote.url, name: &sh.name, link: self.remote.link }
+        } else if let Some(name) = self.session.branch_name() {
+            Origin::Branch(name)
         } else if let Some(f) = &self.session.file_name {
             Origin::File(f)
         } else if let Some(p) = &self.recovery {
