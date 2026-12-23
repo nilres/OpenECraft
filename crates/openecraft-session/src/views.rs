@@ -154,7 +154,7 @@ fn tags_on(page: &openecraft_core::model::Page) -> BTreeSet<String> {
 /// pages, the library, the parts, the side tables), or a page while the columns of the pages count
 /// on, since the place of a device then depends on the pages before its own.
 fn page_tags(prj: &Project, idx: &Index, stale: Option<BTreeSet<String>>, changed: &ChangeSet, on_pages: &mut HashMap<u64, BTreeSet<String>>) -> Option<BTreeSet<String>> {
-    if changed.iter().any(|i| !matches!(i, Input::Page(_) | Input::Device(_) | Input::Area("devices" | "names"))) {
+    if changed.iter().any(|i| !matches!(i, Input::Page(_) | Input::Device(_) | Input::Record("devices", _) | Input::Area("devices" | "names"))) {
         return None;
     }
     let mut tags = local_tags(idx, stale, changed)?;

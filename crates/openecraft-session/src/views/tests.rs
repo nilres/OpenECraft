@@ -222,6 +222,12 @@ fn a_view_whose_formats_read_only_the_device_evaluates_only_the_devices_of_the_p
     assert!((1..=on_page.len()).contains(&one), "{one} rows for {} devices on the page", on_page.len());
     s.view(&plugins, "devices_by_project", &params).unwrap();
     assert_eq!(s.views_evaluated() - before - one, all, "the other one evaluates all its rows");
+    // An edit of a row of the device table: the row of that device.
+    let tag = on_page.iter().find(|t| s.prj.devices.contains_key(t.as_str())).unwrap().clone();
+    s.edit(Origin::default(), "description", |p| p.devices.get_mut(tag.as_str()).unwrap().description = "Changed".into());
+    let before = s.views_evaluated();
+    s.view(&plugins, "devices_by_text", &params).unwrap();
+    assert_eq!(s.views_evaluated() - before, 1);
     // A change of the parts may change any device: all rows.
     s.edit(Origin::default(), "parts", |p| p.parts.push(Default::default()));
     let before = s.views_evaluated();
