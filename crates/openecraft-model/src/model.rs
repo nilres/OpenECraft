@@ -150,7 +150,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
 /// which those builds would drop on a save), a check scheme with trades ([`checks::CheckScheme::trades`],
 /// dropped on a save too), an item number of a symbol or function definition of its own
-/// (dropped on a save as well, roadmap 3.7), segment definitions or the hashes of a `refines` link
+/// (dropped on a save as well, roadmap 3.7), a symbol with inputs or conditions
+/// ([`symlib::SymbolInput`], roadmap 2.48), segment definitions or the hashes of a `refines` link
 /// ([`preplanning::Preplanning::holds_newest`]), a panel item mounted by a pair of points
 /// ([`panel::PanelItem::pair`]) or constraints between them ([`panel::Enclosure::constraints`], both dropped on a save too) or a PLC station is written in it; every other stays in
 /// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
@@ -1864,7 +1865,7 @@ impl SymbolInst {
     /// The key of the symbol this one places, without its scale factor
     /// ([`crate::symlib::scaled_key`]).
     pub fn library_key(&self) -> &str {
-        crate::symlib::scale_of(&self.sym).0
+        crate::symlib::library_key(&self.sym)
     }
 
     /// Area of the symbol graphics in its own coordinates: the outline of a device box,
@@ -4234,7 +4235,7 @@ impl Project {
 
     /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
     /// row or a property of its own), a grid operator profile with checks, a PLC station with its ID, a
-    /// PLC card with address areas, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades or an item number of a symbol or function definition,
+    /// PLC card with address areas, a panel item mounted by a pair of points, a constraint between panel items, a check scheme with trades, a symbol with inputs or conditions or an item number of a symbol or function definition,
     /// also in the project kept by a revision or a baseline.
     fn holds_newest(&self) -> bool {
         let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
@@ -4245,13 +4246,30 @@ impl Project {
         // 0.1.7 drops the address areas of a card on a save (roadmap 2.30 PR 4).
         let areas = self.plc_cards.values().any(|c| !c.areas.is_empty());
         // 0.1.7 drops the item numbers of symbols and function definitions on a save (roadmap 3.7).
+        // 0.1.7 cannot read the condition of a graphic and drops the inputs of a symbol (roadmap 2.48).
+        // A page template has the symbols it places as copies of its own.
+        let inputs = self.symbols.iter().chain(self.page_templates.iter().flat_map(|t| t.content.symbol_defs.iter())).any(|u| !u.inputs.is_empty() || crate::symlib::inputs::is_conditional(u))
+            || self.places_values();
         let numbers = self.symbols.iter().any(|u| !u.number.is_empty()) || self.property_db.functions.iter().any(|d| !d.number.is_empty());
         // 0.1.7 drops segment definitions and the transfer, macro and hashes of a `refines` link (roadmap 2.28 PR 3).
         let planning = self.preplanning.holds_newest();
         // 0.1.7 drops the mounting pair of a panel item and the constraints of an enclosure on a save (roadmap 2.26).
         let macros = self.standards.libraries.values().flat_map(|l| &l.macros).chain(&self.layout.macros).flat_map(|m| &m.items);
         let pairs = self.layout.enclosures.iter().flat_map(|e| &e.items).chain(macros).any(|i| !i.pair.is_empty()) || self.layout.enclosures.iter().any(|e| !e.constraints.is_empty());
-        profile_checks || stations || trades || areas || numbers || planning || pairs || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+        profile_checks || stations || trades || areas || inputs || numbers || planning || pairs || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
+    }
+
+    /// Whether a symbol is placed with values of its inputs, also a parked one or one of a page
+    /// template or of a page kept by a revision: 0.1.7 knows no such key.
+    fn places_values(&self) -> bool {
+        let valued = |s: &SymbolInst| s.sym.contains('?') && s.library_key() != s.sym;
+        let on = |pages: &[Page]| pages.iter().flat_map(|pg| &pg.symbols).any(valued);
+        let parked = self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| match &p.item {
+            options::Item::Page(pg) => pg.symbols.iter().any(valued),
+            options::Item::Symbol(s) => valued(s),
+            _ => false,
+        });
+        parked || on(&self.pages) || self.page_templates.iter().any(|t| t.content.symbols.iter().any(valued)) || self.revisions.iter().any(|r| on(&r.pages.0))
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

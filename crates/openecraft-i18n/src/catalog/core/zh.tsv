@@ -745,6 +745,8 @@ Full page name (=A1+CAB1&EFS/3)	完整页名 (=A1+CAB1&EFS/3)
 Fullest stretch (mm)	最满段 (mm)
 Function and location	功能和位置
 Function category	功能类别
+Function definition {} does not fit the symbol {}: it is for another kind of function	功能定义 {} 不适合符号 {}：它用于另一种功能
+Function definition {} has {} connection points, the symbol {} only {}	功能定义 {} 有 {} 个连接点，符号 {} 只有 {} 个
 Function of the page	页的功能
 Function text shown	显示的功能文本
 Function, installation site and location	功能、安装地点和位置
@@ -1789,6 +1791,8 @@ Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Rule check {}	规则检查 {}
+Rule checks	规则检查
 Rule set verification	规则集验证
 Rule {}: no macro {}	规则 {}：没有宏 {}
 Rule {}: {}	规则 {}：{}
@@ -1811,6 +1815,7 @@ Safety integrity level (SIL)	安全完整性等级 (SIL)
 Safety relay	安全继电器
 Safety relays need their performance level (ISO 13849-1, 6.3)	安全继电器需要其性能等级 (ISO 13849-1, 6.3)
 Safety relevant	安全相关
+Safety row {}	安全行 {}
 Safety-related parts of control systems: reliability data of the safety devices	控制系统的安全相关部件：安全设备的可靠性数据
 Sales area	销售区
 Salinity meter	盐度计
@@ -2465,7 +2470,6 @@ Write each pair of connection points the current passes through as 1:2, the pair
 Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
-Yes / no	是 / 否
 Zener diode	齐纳二极管
 above	上方
 accepted	已接受
