@@ -129,23 +129,25 @@ fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item =
     }
 }
 
-/// The layers the items of a clip are on, placed property texts too.
+/// The layers the items of a clip are on, texts of symbols and wires too.
 fn clip_layers(clip: &Clip) -> impl Iterator<Item = &String> {
     clip.texts.iter().map(|t| &t.layer)
         .chain(clip.shapes.iter().map(|s| &s.layer))
         .chain(clip.dimensions.iter().map(|d| &d.layer))
         .chain(clip.images.iter().map(|i| &i.layer))
-        .chain(clip.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(clip.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(clip.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
-/// The layers the items of a page are on, placed property texts too.
+/// The layers the items of a page are on, texts of symbols and wires too.
 fn page_layers(pg: &Page) -> impl Iterator<Item = &String> {
     let g = pg.graphics();
     pg.texts.iter().map(|t| &t.layer)
         .chain(g.shapes().iter().map(|s| &s.layer))
         .chain(g.dimensions().iter().map(|d| &d.layer))
         .chain(g.images().iter().map(|i| &i.layer))
-        .chain(pg.symbols.iter().flat_map(|s| s.props.iter().map(|p| &p.text.layer)))
+        .chain(pg.symbols.iter().flat_map(crate::graphics::symbol_text_layers))
+        .chain(pg.wires.iter().flat_map(crate::graphics::wire_text_layers))
 }
 
 /// Copies the title block `name` of `from` when `to` has none of that name.

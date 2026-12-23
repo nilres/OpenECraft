@@ -2793,6 +2793,47 @@ fn symbol_texts_follow_the_text_style_of_their_layer() {
     assert!((large.height() / area(&prj).height() - 2.0).abs() < 0.01);
 }
 
+/// The tag block takes the colour, the text style and the visibility of its layer (roadmap 1.23); its references keep
+/// their ink. A new name of the layer, and its removal, reach the texts of symbols.
+#[test]
+fn the_tag_block_follows_its_layer() {
+    use crate::graphics::Layer;
+    use crate::text_fields::{format_of, set_format, FieldKey, Format};
+    let mut kit = crate::testkit::Kit::new();
+    let id = kit.sym("coil", 100.0, 100.0, "-K1", "");
+    let mut prj = kit.prj;
+    prj.layers.push(Layer { text_size: 5.0, text_bold: true, color: Some([200, 0, 0]), ..Layer::new("Tags") });
+    let tag = |prj: &Project, screen: bool| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts { screen, ..Opts::default() });
+        let style = d.styled.iter().find(|(_, t, _)| t == "-K1").map(|(_, _, st)| (st.size, st.bold));
+        (style, d.text_inks.iter().find(|(t, _)| t == "-K1").map(|x| x.1))
+    };
+    let height = |prj: &Project| {
+        let (an, s) = (Analysis::build(prj), prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap());
+        tag_block_bounds(prj, &an.index, 0, &prj.symbol(&s.sym).unwrap(), s).unwrap().height()
+    };
+    let before = height(&prj);
+    assert!(set_format(&mut prj, 0, id, FieldKey::Tag, &Format { layer: Some("Tags".into()), ..Format::default() }));
+    assert_eq!(format_of(&prj, 0, id, FieldKey::Tag).layer.as_deref(), Some("Tags"));
+    assert_eq!(tag(&prj, false), (Some((5.0, true)), Some(Ink::Color([200, 0, 0]))));
+    assert!((height(&prj) / before - 5.0 / TAG_SIZE).abs() < 0.01, "the area picked is that drawn");
+    prj.layers[0].print = false;
+    assert_eq!(tag(&prj, false), (None, None), "not on paper");
+    assert!(tag(&prj, true).1.is_some(), "on screen");
+    // A symbol a switched-off option holds follows too.
+    let held = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().clone();
+    let parked = crate::model::options::Parked { item: crate::model::options::Item::Symbol(Box::new(held)), page: 0, index: 0, order: Vec::new() };
+    prj.model_options.hold(vec![parked]);
+    crate::graphics::rename_layer(&mut prj, "Tags", "Marks");
+    let Some(crate::model::options::Item::Symbol(held)) = prj.switched_off().next() else { panic!() };
+    assert_eq!(held.tag_text.as_ref().unwrap().text.layer, "Marks");
+    assert_eq!(format_of(&prj, 0, id, FieldKey::Tag).layer.as_deref(), Some("Marks"));
+    crate::graphics::remove_layer(&mut prj, "Marks");
+    assert_eq!(format_of(&prj, 0, id, FieldKey::Tag).layer.as_deref(), Some(""));
+}
+
 /// The area a contact image is picked at is that of its texts at the height of their layer.
 #[test]
 fn the_area_of_a_contact_image_follows_the_height_of_its_layer() {

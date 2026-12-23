@@ -1448,13 +1448,17 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
     }
 
     // Tag block with the cross references
-    if let (true, Some(t)) = (def.show_tag, &s.tag_text) {
+    let tag_layer = s.tag_text.as_ref().map_or("", |t| t.text.layer.as_str());
+    let show_tag = def.show_tag && graphics::shown(prj, tag_layer, export);
+    if let (true, Some(t)) = (show_tag, &s.tag_text) {
+        let tag_ink = text_ink_on(prj, tag_layer, t.text.color, text_ink, export);
+        d.layer(Some(tag_layer).filter(|l| !l.is_empty()));
         let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
         let lines: Vec<TagLine> = lines.into_iter().filter(|l| xrefs || !l.reference).collect();
-        let (placed, _) = styled_tag_block(def, s, lines, side, t);
+        let (placed, _) = styled_tag_block(prj, def, s, lines, side, t);
         for (q, l, style) in placed {
             let ink = match (l.reference, l.text.as_str()) {
-                (false, _) => text_ink,
+                (false, _) => tag_ink,
                 (true, "?") => Ink::Error,
                 (true, _) => Ink::CrossRef,
             };
@@ -1466,7 +1470,8 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
                 link_text(d, q, &l.text, l.size, style.h, page);
             }
         }
-    } else if def.show_tag {
+        d.layer(None);
+    } else if show_tag {
         let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
         let (x, mut y, anchor) = tag_block_origin(def, s, &lines.iter().map(|l| l.size).collect::<Vec<_>>(), side);
         for l in lines.iter().filter(|l| xrefs || !l.reference) {
@@ -1712,12 +1717,13 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
     (lines, side)
 }
 
-/// The lines of a tag block in the look set by hand (`t`): every line with its place and
+/// The lines of a tag block in the look set by hand (`t`) with the text style of its layer: every line with its place and
 /// style, wrapped at the box width, turned about the point its lines are aligned at on its top
 /// edge; and the corners of the block (top left, top right, bottom right, bottom left as it
 /// reads).
-fn styled_tag_block(def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: TagSide, t: &TagText) -> (Vec<(P, TagLine, TextStyle)>, [P; 4]) {
-    let scale = if t.size > 0.0 { t.size / TAG_SIZE } else { 1.0 };
+fn styled_tag_block(prj: &Project, def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: TagSide, t: &TagText) -> (Vec<(P, TagLine, TextStyle)>, [P; 4]) {
+    let look = graphics::Look::of(prj, &t.text.layer).text_style(TextStyle { bold: t.text.bold, italic: t.text.italic, ..TextStyle::plain(if t.size > 0.0 { t.size } else { TAG_SIZE }, Anchor::Left, VAnchor::Middle) });
+    let scale = look.size / TAG_SIZE;
     let factor = t.text.factor();
     let mut out: Vec<TagLine> = Vec::new();
     for l in lines {
@@ -1730,7 +1736,7 @@ fn styled_tag_block(def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: 
     let sizes: Vec<f32> = out.iter().map(|l| l.size).collect();
     let (x, top, side_anchor) = tag_block_origin(def, s, &sizes, side);
     // At least as wide as its widest line: a word longer than the box width stays whole.
-    let widest = out.iter().map(|l| text::drawn_width(&l.text, l.size, t.text.bold) * factor).fold(0.0, f32::max);
+    let widest = out.iter().map(|l| text::drawn_width(&l.text, l.size, look.bold) * factor).fold(0.0, f32::max);
     let w = t.width.max(widest);
     let h: f32 = sizes.iter().map(|z| z * 1.35).sum();
     // The lines are aligned at the point the block starts from, as other texts at their anchor.
@@ -1752,8 +1758,8 @@ fn styled_tag_block(def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: 
             h: anchor,
             v: VAnchor::Middle,
             angle: t.angle,
-            bold: t.text.bold,
-            italic: t.text.italic,
+            bold: look.bold,
+            italic: look.italic,
             underline: t.text.underline,
             width: factor,
             font: t.text.font,
@@ -1761,7 +1767,7 @@ fn styled_tag_block(def: &SymbolDef, s: &SymbolInst, lines: Vec<TagLine>, side: 
         placed.push((q, l, style));
     }
     // Slanted letters lean out to the right by about a fifth of their height.
-    let lean = if t.text.italic { sizes.iter().fold(0.0, |m: f32, z| m.max(*z)) * 0.25 } else { 0.0 };
+    let lean = if look.italic { sizes.iter().fold(0.0, |m: f32, z| m.max(*z)) * 0.25 } else { 0.0 };
     (placed, [at(p(0.0, 0.0)), at(p(w + lean, 0.0)), at(p(w + lean, h)), at(p(0.0, h))])
 }
 
@@ -1785,7 +1791,7 @@ pub fn tag_block_corners(prj: &Project, idx: &Index, page_i: usize, def: &Symbol
     match &s.tag_text {
         Some(t) => {
             let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
-            Some(styled_tag_block(def, s, lines, side, t).1)
+            Some(styled_tag_block(prj, def, s, lines, side, t).1)
         }
         None => {
             // The box of the block, grown to the letters as the exports draw them.
@@ -1808,7 +1814,7 @@ pub fn tag_block_baseline(prj: &Project, idx: &Index, page_i: usize, def: &Symbo
     let (lines, side) = tag_block_layout(prj, idx, page_i, def, s);
     let sizes: Vec<f32> = lines.iter().map(|l| l.size).collect();
     if let Some(t) = &s.tag_text {
-        if let Some((q, _, style)) = styled_tag_block(def, s, lines, side, t).0.first() {
+        if let Some((q, _, style)) = styled_tag_block(prj, def, s, lines, side, t).0.first() {
             return readability::baseline_of(*q, style);
         }
     }
@@ -1834,7 +1840,7 @@ pub fn tag_block_bounds(prj: &Project, idx: &Index, page_i: usize, def: &SymbolD
         return None;
     }
     if let Some(t) = &s.tag_text {
-        let (_, corners) = styled_tag_block(def, s, lines, side, t);
+        let (_, corners) = styled_tag_block(prj, def, s, lines, side, t);
         let mut r = R::nothing();
         for q in corners {
             r.extend(q);

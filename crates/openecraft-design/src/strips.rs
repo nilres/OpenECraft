@@ -1269,7 +1269,7 @@ fn jumper_joints(prj: &Project) -> Vec<(String, JumperKind, Vec<String>)> {
 /// What connects terminals with each other without a wire: the jumpers of the strips (but not
 /// wire jumpers, which are wires) and the mounting rail of the PE terminals. The wiring sets no
 /// wire between two terminals joined like this.
-#[derive(Default)]
+#[derive(Default, PartialEq)]
 pub struct Joints {
     /// The joints each terminal (strip, key) is on, as indexes into `joints`.
     on: std::collections::HashMap<(String, String), Vec<usize>>,

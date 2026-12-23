@@ -405,31 +405,74 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
     v
 }
 
-fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
-    for pg in prj.whole_pages_mut() {
-        pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
-        // The drawn lists are read first: only a page whose layers change takes its drawing
-        // for the edit (a page on disk is not copied and written again for nothing).
-        // The layers are known without loading (`Page::drawn_layers`).
-        let mut changes = |layer: &String| {
-            let mut new = layer.clone();
-            f(&mut new);
-            new != *layer
-        };
-        if !pg.drawn_layers().iter().flatten().any(|(layer, _)| changes(layer)) {
-            continue;
-        }
-        pg.graphics_mut().shapes_mut().iter_mut().for_each(|s| f(&mut s.layer));
-        pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
-        pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
+/// The layers of the texts of a symbol that have one: its tag block, placed properties, connection point designations and
+/// contact image.
+pub fn symbol_text_layers(s: &SymbolInst) -> impl Iterator<Item = &String> {
+    let arranged = s.pin_text.iter().chain(&s.contact_text).map(|t| &t.text.layer);
+    s.tag_text.iter().map(|t| &t.text.layer).chain(s.props.iter().map(|p| &p.text.layer)).chain(arranged)
+}
+
+/// The layers of the labels of a wire.
+pub fn wire_text_layers(w: &Wire) -> impl Iterator<Item = &String> {
+    w.labels.iter().map(|l| &l.text.layer)
+}
+
+fn symbol_layer_fields(s: &mut SymbolInst, f: &mut dyn FnMut(&mut String)) {
+    s.tag_text.iter_mut().for_each(|t| f(&mut t.text.layer));
+    s.props.iter_mut().for_each(|p| f(&mut p.text.layer));
+    s.pin_text.iter_mut().chain(&mut s.contact_text).for_each(|t| f(&mut t.text.layer));
+}
+
+fn wire_layer_fields(w: &mut Wire, f: &mut dyn FnMut(&mut String)) {
+    w.labels.iter_mut().for_each(|l| f(&mut l.text.layer));
+}
+
+fn page_layer_fields(pg: &mut Page, f: &mut dyn FnMut(&mut String)) {
+    pg.texts.iter_mut().for_each(|t| f(&mut t.layer));
+    pg.symbols.iter_mut().for_each(|s| symbol_layer_fields(s, f));
+    pg.wires.iter_mut().for_each(|w| wire_layer_fields(w, f));
+    // The drawn lists are read first: only a page whose layers change takes its drawing
+    // for the edit (a page on disk is not copied and written again for nothing).
+    // The layers are known without loading (`Page::drawn_layers`).
+    let mut changes = |layer: &String| {
+        let mut new = layer.clone();
+        f(&mut new);
+        new != *layer
+    };
+    if !pg.drawn_layers().iter().flatten().any(|(layer, _)| changes(layer)) {
+        return;
     }
+    pg.graphics_mut().shapes_mut().iter_mut().for_each(|s| f(&mut s.layer));
+    pg.graphics_mut().dimensions_mut().iter_mut().for_each(|d| f(&mut d.layer));
+    pg.graphics_mut().images_mut().iter_mut().for_each(|i| f(&mut i.layer));
+}
+
+/// Every layer an item or a text of the project names: of the pages, of what switched-off options hold, of the page
+/// templates and of the property arrangements.
+fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
+    prj.pages.iter_mut().for_each(|pg| page_layer_fields(pg, &mut f));
     prj.each_switched_off_mut(&mut |item| match item {
+        Item::Page(pg) => page_layer_fields(pg, &mut f),
+        Item::Symbol(s) => symbol_layer_fields(s, &mut f),
+        Item::Wire(w) => wire_layer_fields(w, &mut f),
         Item::Text(t) => f(&mut t.layer),
         Item::Shape(s) => f(&mut s.layer),
         Item::Dimension(d) => f(&mut d.layer),
         Item::Image(i) => f(&mut i.layer),
-        _ => {}
+        Item::ConnDef(_) | Item::CableDef(_) | Item::Junction(_) => {}
     });
+    for clip in prj.page_templates.iter_mut().map(|t| &mut t.content) {
+        clip.texts.iter_mut().for_each(|t| f(&mut t.layer));
+        clip.shapes.iter_mut().for_each(|s| f(&mut s.layer));
+        clip.dimensions.iter_mut().for_each(|d| f(&mut d.layer));
+        clip.images.iter_mut().for_each(|i| f(&mut i.layer));
+        clip.symbols.iter_mut().for_each(|s| symbol_layer_fields(s, &mut f));
+        clip.wires.iter_mut().for_each(|w| wire_layer_fields(w, &mut f));
+    }
+    for s in &mut prj.property_db.schemes {
+        s.entries.iter_mut().for_each(|p| f(&mut p.text.layer));
+        s.pin_labels.iter_mut().chain(&mut s.contact_image).for_each(|t| f(&mut t.text.layer));
+    }
 }
 
 /// Why the layer `old` cannot be renamed to `new` (None: it can, or nothing changes);
