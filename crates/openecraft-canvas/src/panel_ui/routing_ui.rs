@@ -84,16 +84,11 @@ fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::Rout
     super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section)
 }
 
-/// The wire a core of a stripped cable is ([`routing3d::RoutedItem::core`]).
-fn wire_of_core<'a>(an: &'a Analysis, it: &openecraft_core::routing3d::RoutedItem) -> Option<&'a panel::RoutedWire> {
-    let c = it.core.as_ref()?;
-    let (far, pin) = it.key.split_once('|')?;
-    an.wiring.iter().find(|w| w.cable == c.cable && ((w.from == far && w.to == pin) || (w.from == pin && w.to == far)))
-}
-
 /// How a core of a stripped cable is drawn: its colours, width, diameter and what it is.
-fn core_look(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem) -> (Color32, Option<Color32>, f32, f32, super::scene3d::Looks, RouteRef) {
-    let name = wire_of_core(an, it).map_or("", |w| w.color.as_str());
+fn core_look(prj: &Project, it: &openecraft_core::routing3d::RoutedItem) -> (Color32, Option<Color32>, f32, f32, super::scene3d::Looks, RouteRef) {
+    // As it is called in the cable (BN), or where that is a number as the connection is set.
+    let palette = super::WireColors::of(prj);
+    let name = it.core.as_ref().map_or("", |c| if palette.parts(&c.core).is_empty() { c.color.as_str() } else { c.core.as_str() });
     let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), name, false, false, false);
     (color, stripe, width, it.diameter, super::scene3d::wire_looks(super::WireColors::of(prj), name, false), RouteRef::Item(it.key.clone()))
 }
@@ -986,7 +981,7 @@ impl PanelUi {
                     (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), looks, RouteRef::Wire(wi))
                 }
                 // A core of a stripped cable: in its colour, as thick as it is.
-                (RouteKind::Wire, _) if it.core.is_some() && (self.show_wires || selected_route == Some(it.key.as_str())) => core_look(prj, an, it),
+                (RouteKind::Wire, _) if it.core.is_some() && (self.show_wires || selected_route == Some(it.key.as_str())) => core_look(prj, it),
                 (RouteKind::Wire, _) => continue,
                 _ => {
                     if !self.show_wires && selected_route != Some(it.key.as_str()) {

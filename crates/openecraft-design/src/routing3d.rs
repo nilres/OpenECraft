@@ -157,6 +157,9 @@ pub struct CoreOf {
     pub cable: String,
     /// The core as the cable names it.
     pub core: String,
+    /// The colour its connection is set to.
+    #[serde(default)]
+    pub color: String,
     /// The end of the cable (0 or 1).
     pub end: usize,
 }
@@ -1091,7 +1094,7 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
                 set_length: 0.0,
                 target: Some((pin.page, prj.pages[pin.page].symbols[pin.sym].id)),
                 laying: Laying::Surface,
-                core: Some(CoreOf { cable: c.tag.clone(), core: name, end: i }),
+                core: Some(CoreOf { cable: c.tag.clone(), core: name, color: x.color.clone(), end: i }),
             });
         }
         if jobs.len() > before {

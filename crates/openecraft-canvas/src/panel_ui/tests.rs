@@ -3877,3 +3877,23 @@ fn a_wire_put_at_the_bottom_lies_under_the_others_in_its_duct() {
     assert_eq!(after[0].0, key, "{before:?} {after:?}");
     assert!(after.iter().skip(1).all(|o| o.1 >= after[0].1 + after[0].2 + o.2 - 0.3), "{after:?}");
 }
+
+#[test]
+fn the_cores_of_a_stripped_cable_are_drawn_in_their_colours() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let e = prj.layout.enclosures[0].id;
+    let mark = openecraft_core::model::routing3d::ControlPoint { enclosure: e, at: [115.0, 712.5, 37.5], on: None, slant: false, joint: None };
+    openecraft_core::routing3d::manual::strip(&mut prj, &an.routing, "-W1", 0, Some(mark)).unwrap();
+    let an = Analysis::build(&prj);
+    let ui = PanelUi { show_wires: true, ..Default::default() };
+    let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, None);
+    // As the cable names them, though its connections are all set to BK.
+    let color = |name: &str| super::wire_look(super::WireColors::of(&prj), name, false, false, false);
+    for core in ["BN", "BK", "GY", "GNYE"] {
+        let i = an.routing.items.iter().find(|i| i.core.as_ref().is_some_and(|c| c.core == core)).unwrap();
+        let line = lines.iter().find(|l| matches!(&l.target, routing_ui::RouteRef::Item(k) if *k == i.key)).unwrap();
+        assert_eq!((line.color, line.stripe), (color(core).0, color(core).1), "{core}");
+        assert!(line.color != color("").0, "{core}");
+    }
+}
