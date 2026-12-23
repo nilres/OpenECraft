@@ -1732,6 +1732,7 @@ Not of the form the reader takes: {}	Nicht in der Form, die der Leser annimmt: {
 Not reached	Nicht erreicht	Non atteint	No alcanzado
 Not redone: {} changed {} since the undo	Nicht wiederhergestellt: {} hat seit dem Rückgängigmachen {} geändert	Non rétabli : {} a modifié {} depuis l’annulation	No rehecho: {} cambió {} desde que se deshizo
 Not undone: the project no longer holds what this step left	Nicht rückgängig gemacht: das Projekt enthält nicht mehr, was dieser Schritt hinterlassen hat	Non annulé : le projet ne contient plus ce que cette étape a laissé	No deshecho: el proyecto ya no contiene lo que dejó este paso
+Not undone: the steps before {} were removed from the history of the project folder	Nicht rückgängig gemacht: Die Schritte vor dem {} wurden aus dem Verlauf des Projektordners entfernt	Non annulé : les étapes antérieures au {} ont été supprimées de l'historique du dossier de projet	No deshecho: los pasos anteriores al {} se eliminaron del historial de la carpeta de proyecto
 Not undone: {} changed {} since this step	Nicht rückgängig gemacht: {} hat seit diesem Schritt {} geändert	Non annulé : {} a modifié {} depuis cette étape	No deshecho: {} cambió {} desde este paso
 Nothing required	Nichts gefordert	Rien de requis	Nada requerido
 Nothing to show in this model view	Diese Modellansicht zeigt nichts	Rien à afficher dans cette vue du modèle	Esta vista del modelo no muestra nada

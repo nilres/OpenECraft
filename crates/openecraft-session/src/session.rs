@@ -893,6 +893,7 @@ impl Session {
         let Some(dir) = self.stored.as_ref().and(self.stored_at.as_deref()).and_then(std::path::Path::parent) else { return };
         let past = openecraft_core::store::journal_history::past(&*self.file_system(), dir, self.prj.client, self.history.client);
         self.history.resume(past);
+        self.history.set_cleaned(openecraft_core::store::journal_history::cleaned(&*self.file_system(), dir, self.prj.client));
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker
@@ -1892,7 +1893,7 @@ impl Session {
 
     /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
     pub fn can_undo(&self) -> bool {
-        self.history.can_undo() || self.has_open_ops()
+        self.history.undo_answers() || self.has_open_ops()
     }
 
     /// Commits an edit still open, then applies the ops `build` makes from the committed project as one undo step named
