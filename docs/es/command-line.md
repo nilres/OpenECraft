@@ -453,8 +453,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivo de mapa o de grupo (`duplicate_id`), referencias a secciones,
   envolventes, elementos de montaje, niveles del edificio, filas de los identificadores de estructura,
   páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
-  cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
-  archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno, con los problemas como
+  cliente sin su archivo en `data/clients/` (`client_without_file`), registros en otro
+  archivo que el que nombra su clave o su ID (`wrong_file`) y valores que el esquema de su
+  tipo de archivo no permite, con su lugar en el archivo como puntero JSON (`schema`, los
+  esquemas de `file_schemas` con las definiciones de propiedades propias del proyecto; lo que
+  aprendieron de los proyectos de ejemplo solo cuenta en un proyecto que no se abre, pues el
+  lector acepta más formas). Falla si hay alguno, con los problemas como
   JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
   toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
   JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la
@@ -467,8 +471,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   importaciones guardan en la forma de su origen (`data/import_sources/`, `source_data`),
   ni donde un tipo de objeto tiene textos como ID (comprobaciones, reglas). Un problema no
   tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
-  1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
-  archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
+  1, y el mismo problema dos veces en una línea se nombra una vez. Un hook de pre-commit vendrá más adelante.
   `file_schemas` escribe un JSON Schema (borrador 2020-12) para cada tipo de archivo en una
   carpeta (`--path`), `<kind>.schema.json`: el marco del archivo (la única clave de un
   archivo de mapa, las claves de ID de un archivo de grupo, el sobre de un elemento de

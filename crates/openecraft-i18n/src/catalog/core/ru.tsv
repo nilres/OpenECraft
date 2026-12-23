@@ -1647,6 +1647,7 @@ Power factor	Коэффициент мощности
 Power factor cos phi	Коэффициент мощности cos phi
 Power factor meter	Измеритель коэффициента мощности
 Power loss (W)	Потери мощности (W)
+Power loss of the parts	Потери мощности деталей
 Power module	Модуль питания
 Power per area (W/m²)	Мощность на площадь (W/m²)
 Power supplies, transformers	Блоки питания, трансформаторы
@@ -2694,7 +2695,9 @@ yellow	жёлтый
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
 {} busbar systems have no short-circuit withstand data	{} систем сборных шин не имеют данных о стойкости к короткому замыканию
 {} cannot be changed	{} нельзя изменить
@@ -2736,6 +2739,7 @@ yellow	жёлтый
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
+{} is a cable or a harness and cannot be merged with a device	{} — кабель или жгут, его нельзя объединить с устройством
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a further placement of a function with another device tag	{} — дополнительное размещение функции с другим обозначением устройства
 {} is a further placement of a placement, not of a function	{} — дополнительное размещение размещения, а не функции

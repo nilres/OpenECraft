@@ -1649,6 +1649,7 @@ Power factor	Fator de potência
 Power factor cos phi	Fator de potência cos phi
 Power factor meter	Medidor de fator de potência
 Power loss (W)	Perda de potência (W)
+Power loss of the parts	Perda de potência das peças
 Power module	Módulo de alimentação
 Power per area (W/m²)	Potência por área (W/m²)
 Power supplies, transformers	Fontes de alimentação, transformadores
@@ -2696,7 +2697,9 @@ yellow	amarelo
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
 {} ({}) is not connected to the equipotential bonding	{} ({}) não está conectado à equipotencialização
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} são ambos uma régua de bornes, um conector ou um cartão de CLP e não podem ser unidos
 {} and {} are not selective	{} e {} não são seletivos
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} têm ambos resultados no relatório de inspeção e ensaio; apague primeiro os de um deles
 {} and {} join more than one connection	{} e {} unem mais de uma conexão
 {} busbar systems have no short-circuit withstand data	{} sistemas de barramento não têm dados de suportabilidade a curto-circuito
 {} cannot be changed	{} não pode ser alterado
@@ -2738,6 +2741,7 @@ yellow	amarelo
 {} is a built-in property	{} é uma propriedade integrada
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
+{} is a cable or a harness and cannot be merged with a device	{} é um cabo ou chicote e não pode ser unido a um dispositivo
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a further placement of a function with another device tag	{} é um posicionamento adicional de uma função com outro identificador de dispositivo
 {} is a further placement of a placement, not of a function	{} é um posicionamento adicional de um posicionamento, não de uma função

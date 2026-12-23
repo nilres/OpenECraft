@@ -791,7 +791,7 @@ Use `add_enclosure` / `set_enclosure` with `assembly:true`, `place_mounting_plat
 
 `list_mounting_points` lists the mounting points of the rails (`line`, `start`, `center`, `end`) and the handles of the devices (`start`, `center`, `end`, at the clip) with their places on the face. `mount_panel_item` puts a `handle` on a `receiver` of a `rail` (the nearest one by default), or on its `line` at an `offset` in mm. The item keeps the pair (`handle`, `receiver`) while its rail moves and loses it when it is moved off the point itself; `holds` tells whether the two points still lie on each other.
 
-The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `get_panel_points` exposes generated or exact physical points through the shared API.
+The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `place_panel_device` refuses a whole device or a terminal that is already placed; footprints with `single_part` or without a tag may repeat. `get_panel_points` exposes generated or exact physical points through the shared API.
 
 The `explicit_panel_geometry` feature retains `PanelItem.single_part`: the footprint represents only its own catalog part even with no terminal designation. Missing catalog dimensions can generate non-exact connection points using the instance footprint, without rewriting the catalog. Multiple physical views resolve by selected article only when unique. `Enclosure.no_implicit_plate` suppresses the default plate, while `mounting_origin: [x,y,z]` gives an explicit mounting-face datum in enclosure coordinates. Open assemblies default to the zero datum and full canvas extent; their routing spaces have no cabinet walls. The add/set enclosure commands expose `implicit_plate`, `mounting_origin` (object with x/y/z; empty resets) `mounting_size` (object with width/height for a plate that is not centred; empty resets) and `door_hinge` (`left` or `right`, the edge the door is hinged at seen from the front), and device placement/edit commands expose `single_part`. Explicit plates contribute their own part to the material list.
 
@@ -1054,7 +1054,11 @@ device whose only function moves to a free tag is renamed and keeps its id. Join
 device that exists is one undo step, and the checks report what does not fit (two main
 functions, auxiliary functions without main function). `rename_device` and
 `rename_symbol_device` rename the device: every function, part, panel item and cable
-end follows it.
+end follows it. `rename_device` with `merge` joins the device that already has the new tag:
+it keeps its id, main part, description and values, the other device fills what is missing. Two
+main functions are left to the checks. Two terminal strips, plugs, PLC cards or heads of PLC
+stations are not merged, nor two devices that both have results in the inspection and test
+report. Without `merge` a tag that exists is refused.
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages

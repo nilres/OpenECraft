@@ -1587,6 +1587,7 @@ Power factor	力率
 Power factor cos phi	力率 cos phi
 Power factor meter	力率計
 Power loss (W)	損失電力 (W)
+Power loss of the parts	部品の損失電力
 Power module	電源モジュール
 Power per area (W/m²)	面積あたりの電力 (W/m²)
 Power supplies, transformers	電源装置、変圧器
@@ -2609,7 +2610,9 @@ yellow	黄
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
+{} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
+{} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
 {} and {} join more than one connection	{} と {} は複数の接続を結んでいます
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません
@@ -2643,6 +2646,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a cable or a harness and cannot be merged with a device	{} はケーブルまたはハーネスのため、デバイスと結合できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
 {} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です
