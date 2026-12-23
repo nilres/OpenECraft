@@ -579,6 +579,7 @@ Door leaf {}	Anta {}
 Door leaf {} (front view)	Anta {} (vista frontale)
 Double socket outlet with PE	Presa doppia con contatto di terra
 Downstream	A valle
+Downward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
 Drill	Punta
@@ -1843,6 +1844,7 @@ Revision the changes are marked since in this export, by its name; empty: the la
 Right door leaf	Anta destra della porta
 Right door leaf (front view)	Anta destra della porta (vista frontale)
 Right side panel	Parete laterale destra
+Rightward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso destra
 Ring earth electrode	Dispersore ad anello
 Ring terminal	Capocorda ad occhiello
 Rivet nut	Inserto filettato
@@ -1991,6 +1993,7 @@ Short circuit between potentials {}	Cortocircuito tra i potenziali {}
 Short circuit between {} and {}	Cortocircuito tra {} e {}
 Short circuit between {} and {} through {}	Cortocircuito tra {} e {} tramite {}
 Shut-off valve	Valvola di intercettazione
+Side of the connection point designations	Lato delle designazioni dei punti di connessione
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Segnale
 Signal and operating devices	Dispositivi di segnalazione e comando

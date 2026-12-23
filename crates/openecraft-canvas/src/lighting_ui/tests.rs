@@ -565,3 +565,18 @@ fn a_point_is_some_way_from_a_piece_of_a_route() {
     let (a, b) = (pos2(10.0, 10.0), pos2(30.0, 10.0));
     assert_eq!((to_piece(a, b, pos2(20.0, 13.0)), to_piece(a, b, pos2(6.0, 13.0)), to_piece(a, b, pos2(34.0, 10.0)), to_piece(a, a, pos2(13.0, 14.0))), (3.0, 5.0, 4.0, 5.0));
 }
+
+/// #1536: black lines only on the white sheet, never on the dark canvas around it.
+#[test]
+fn nothing_is_drawn_dark_on_the_canvas_of_the_dark_theme() {
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
+    for (prj, all, space) in [(Project::default(), false, false), (project().0, false, false), (with_route().0, true, false), (project().0, false, true)] {
+        let ctx = egui::Context::default();
+        ctx.set_theme(egui::Theme::Dark);
+        let mut ui = LightingUi { all, space, ..Default::default() };
+        frame(&mut ui, &ctx, &prj, vec![]);
+        let shapes = drawn(&mut ui, &ctx, &prj, vec![]).1;
+        assert!(shapes.len() > 1);
+        assert_eq!(crate::raster::dark_inks(&shapes), Vec::<String>::new());
+    }
+}
