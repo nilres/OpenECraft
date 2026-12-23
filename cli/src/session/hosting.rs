@@ -476,12 +476,12 @@ impl Session {
             return local::Answer::Refused(reason);
         }
         // The handlers of the program that made it answer it.
-        (h.told_only, h.cause) = (true, txn.cause.clone());
+        (h.told_only, h.cause, h.operation) = (true, txn.cause.clone(), txn.operation.clone());
         let done = with_origin(h, txn.origin, |h| {
             h.set_known(true);
             h.track_ops(&next, txn.ops.clone(), command)
         });
-        (h.told_only, h.cause) = (false, None);
+        (h.told_only, h.cause, h.operation) = (false, None, None);
         if !done {
             return local::Answer::Refused(tr("The change could not be made an undo step and was not made").to_string());
         }

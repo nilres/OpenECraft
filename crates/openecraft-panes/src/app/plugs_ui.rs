@@ -100,7 +100,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
     }
     let plug = st.plug.clone();
     let rows = plugs::rows(&session.prj, &plug, &session.analysis.netlist, &session.analysis.open);
-    let po = pinout::pinout(&session.prj, &plug, &session.analysis.netlist, &session.analysis.open);
+    let po = pinout::pinout(&session.prj, &plug, &session.analysis.netlist, &session.analysis.open, &session.analysis.connections);
     let capacity = plugs::capacity(&session.prj, &plug);
     let used = rows.iter().filter(|r| !r.pins.is_empty()).count();
     let highlight = st.hover.as_ref().and_then(|l| po.pins.iter().position(|p| &p.label == l));

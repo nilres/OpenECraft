@@ -1968,7 +1968,6 @@ OpenECraft {} is up to date	OpenECraft {} is up-to-date
 Opened {}	{} geopend
 Opened {} from Vault (version {})	{} geopend vanuit Vault (versie {})
 Opened {} from the project server	{} geopend vanaf de projectserver
-Opening	Opening
 Opening angle of the door in the 3D view	Openingshoek van de deur in de 3D-weergave
 Opening in the mounting plate / door: click two corners (round: in the properties)	Opening in montageplaat / deur: klik op twee hoeken (rond: in de eigenschappen)
 Opening {}…	{} openen…
@@ -1983,6 +1982,7 @@ Open…	Openen…
 Operate	Bedienen
 Operations / year	Schakelcycli / jaar
 Option	Optie
+Option {}	Optie {}
 Optional	Optioneel
 Options	Opties
 Orbit direction	Draairichting
@@ -2489,7 +2489,6 @@ Routing around symbols	Routeren om symbolen heen
 Routing path	Routeringspad
 Routing path {} mm – double-click or Enter to finish	Routeringspad {} mm – dubbelklik of druk op Enter om te voltooien
 Routing paths	Routeringspaden
-Routing rules	Routeringsregels
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
 Row distance	Rijafstand

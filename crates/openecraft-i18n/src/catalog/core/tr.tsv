@@ -1330,7 +1330,6 @@ No report block at or below {}	{} seviyesinde veya altında rapor bloğu yok
 No revision style with the ID {}	{} kimlikli revizyon stili yok
 No revision style {}	Revizyon stili yok: {}
 No room has luminaires or asks for light	Hiçbir odada armatür yok veya ışık istenmiyor
-No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
 No subproject {}	{} alt projesi yok
 No such page or level	Böyle bir sayfa veya seviye yok
@@ -2785,7 +2784,6 @@ yellow	sarı
 {} is not a column of the scheme	{} düzenin bir sütunu değil
 {} is not a connection point, e.g. -K1:13	{} bir bağlantı noktası değil, ör. -K1:13
 {} is not a name	{} bir ad değil
-{} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
 {} is not a time	{} bir süre değil
 {} is not a variable for whole numbers	{} bir tam sayı değişkeni değil

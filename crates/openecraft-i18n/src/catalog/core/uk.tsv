@@ -1330,7 +1330,6 @@ No report block at or below {}	Немає блоку звітів на рівн�
 No revision style with the ID {}	Немає стилю ревізії з ID {}
 No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
-No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
 No such page or level	Немає такої сторінки або такого поверху
@@ -2786,7 +2785,6 @@ yellow	жовтий
 {} is not a column of the scheme	{} не є стовпцем схеми
 {} is not a connection point, e.g. -K1:13	{} не є точкою підключення, наприклад -K1:13
 {} is not a name	{} не є іменем
-{} is not a number	{} не є числом
 {} is not a property of {}	{} не є властивістю {}
 {} is not a time	{} не є значенням часу
 {} is not a variable for whole numbers	{} не є цілочисельною змінною

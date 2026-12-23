@@ -316,6 +316,9 @@ pub struct Session {
     /// How many writes to the folder had succeeded when the drawings in memory were last
     /// compared with its files ([`Session::bind_drawings`]): only a write makes another match.
     bound_writes: Option<u64>,
+    /// The folder whose merges are to be noted before the first line this session writes to its journal
+    /// (`journal_history::arrivals`): a folder only shown is not written.
+    arrivals_due: Option<std::path::PathBuf>,
     /// The files of the folder were compared with `stored` since it was attached: they are of this
     /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
     /// write writes every file); until then the first write checks.
@@ -457,6 +460,8 @@ pub struct Session {
     /// The checks of the plugins with a kind of message set to prevent errors (F15.2), taken at the last refresh: a commit
     /// that makes a new message of such a kind is refused ([`openecraft_api::prevent::prevented`]).
     prevent_checks: Vec<Check>,
+    /// The checks of the plugins asked before objects are deleted (roadmap 2.47), taken with them.
+    removal_checks: Vec<openecraft_api::RemovalCheck>,
     /// The history revision and language whose checks are to be sent to the worker
     /// ([`Session::check_request`]).
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
@@ -725,6 +730,7 @@ impl Session {
             store_writes: 0,
             bound_writes: None,
             raise: Raise::default(),
+            arrivals_due: None,
             stored_checked: false,
             save_error: None,
             lease: None,
@@ -758,6 +764,7 @@ impl Session {
             checks_offered: false,
             checks_refused: false,
             prevent_checks: Vec::new(),
+            removal_checks: Vec::new(),
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
@@ -1034,7 +1041,7 @@ impl Session {
     fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>) {
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
-        self.drawings = folder.as_deref().and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(folder.as_deref());
         // The folder holds the project as it is now, without the last steps of the guests
         // of the host before: the next fold writes them.
         let mut base = folder.as_ref().map(|_| self.prj.clone());
@@ -1055,6 +1062,23 @@ impl Session {
         if self.stored.is_some() && self.history.rev != rev {
             self.unfolded_since = Some(0);
         }
+    }
+
+    /// The drawings of the folder of `manifest` on the session's file system. On one of its own
+    /// (the browser's) the pages shown load between frames, never in the frame that draws them
+    /// ([`Session::drawings_wanted`], plan 3.27 PR 12).
+    fn folder_drawings(&self, manifest: Option<&std::path::Path>) -> Option<Arc<layout::FolderGraphics>> {
+        let drawings = manifest.and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
+        if let Some(drawings) = &drawings {
+            drawings.defer_loads(self.fs.is_some());
+        }
+        drawings
+    }
+
+    /// Drawings of pages shown wait for their load ([`Session::refresh`] loads them): the
+    /// front end draws again.
+    pub fn drawings_wanted(&self) -> bool {
+        openecraft_core::model::page_graphics::loads_requested()
     }
 
     /// The folder is not written (another tab of the browser edits it): the project is shown
@@ -1113,6 +1137,7 @@ impl Session {
             self.guest = Some(*joined);
             self.journal = None;
         }
+        self.arrivals_due = manifest.as_deref().and_then(|m| m.parent()).filter(|_| self.journal.is_some()).map(Into::into);
         if self.stored_at != manifest {
             // The lease is of the folder before: this one is hosted under one of its own, or none.
             self.lease = None;
@@ -1226,7 +1251,10 @@ impl Session {
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
         self.leave_host();
-        self.drawings = self.file_name.as_deref().and_then(|f| self.folder(std::path::Path::new(f)).ok()).map(|f| f.graphics());
+        self.drawings = self.folder_drawings(self.file_name.as_deref().map(std::path::Path::new));
+        if let Some(drawings) = &self.drawings {
+            drawings.share_ids(&self.prj);
+        }
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
@@ -1397,6 +1425,9 @@ impl Session {
             self.unfolded_since = Some(0);
         }
         let (mut recorded, mut refused) = (Vec::new(), false);
+        if let Some(dir) = self.arrivals_due.take().filter(|_| self.journal.is_some()) {
+            openecraft_core::store::journal_history::arrivals::note(&*self.file_system(), &dir);
+        }
         if let Some(journal) = &mut self.journal {
             for (_, txn) in fresh {
                 match journal.record(&txn) {
@@ -2112,6 +2143,11 @@ impl Session {
             self.drop_open();
             return Err(reason);
         }
+        let asked = openecraft_api::removal::ask(&self.removal_checks, self.history.committed(), &self.prj);
+        if let Some(reason) = asked.refused {
+            self.drop_open();
+            return Err(reason);
+        }
         let ops = std::mem::take(&mut self.prj.open);
         self.history.set_known(named.is_some());
         let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
@@ -2121,6 +2157,8 @@ impl Session {
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
         self.ids_synced_rev = Some(self.history.rev);
+        // A check that failed refuses nothing and is named (`Session::take_notes`).
+        self.refused.extend(asked.failed);
         // Devices kept out of their structure box are shown for a step that stands only.
         self.structure_kept.extend(kept);
         self.committed_writes = self.prj.writes();
@@ -2218,6 +2256,8 @@ impl Session {
     /// history and the copy of the folder (`stored`, which shares the pages' cells). A page shown
     /// anew whose drawing could not be read is tried again in all three.
     fn keep_shown_drawings(&mut self) {
+        // The drawings the last frame asked for (the browser): drawn in this one.
+        openecraft_core::model::page_graphics::load_requested();
         let Some(id) = self.prj.pages.get(self.page).map(|pg| pg.id) else { return };
         let Some(drawings) = self.drawings.clone() else { return };
         if self.shown_pages.last() != Some(id) && self.prj.retry_graphics(id) {
@@ -2335,6 +2375,7 @@ impl Session {
     /// front end that holds the index while it draws (and puts it back afterwards)
     /// has the next `refresh` build it.
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
+        self.removal_checks = plugins.removal_checks().cloned().collect();
         self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();

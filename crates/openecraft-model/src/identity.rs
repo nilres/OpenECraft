@@ -38,7 +38,7 @@ impl Project {
             ids.extend(b.levels.iter().map(|l| l.id).chain(b.shafts.iter().map(|s| s.id)));
             ids.extend(b.levels.iter().flat_map(|l| l.escape_routes.iter().map(|r| r.id)));
         }
-        ids.extend(self.layout.site_links.iter().map(|l| l.id));
+        ids.extend(self.layout.site_links.iter().map(|l| l.id).chain(self.layout.route_rules.iter().map(|r| r.id)));
         ids.extend(self.cables.iter().map(|c| c.id));
         ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
@@ -50,9 +50,11 @@ impl Project {
         ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
         ids.extend(self.preplanning.ids());
+        ids.extend(self.records.keys());
         // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
         ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
-        // Their racks (PR 3).
+        // The bus ports of other devices (PR 5) and the racks (PR 3).
+        ids.extend(self.plc.ports.iter().map(|p| p.id).filter(|id| *id != 0));
         ids.extend(self.plc.stations.iter().flat_map(|s| &s.racks).map(|r| r.id).filter(|id| *id != 0));
         ids
     }
@@ -360,7 +362,8 @@ impl Project {
             l.connection_sources.iter_mut().flat_map(|c| [&mut c.source, &mut c.target]).for_each(&mut point);
             let mut route = |t: &mut crate::model::device_ref::RouteText| route_ref(t, &mut held, &mut |text, r| cable(&cables, text, r));
             l.frozen.iter_mut().for_each(|f| route(&mut f.key));
-            l.controls.iter_mut().for_each(|c| route(&mut c.key));
+            l.controls.iter_mut().flat_map(|c| std::iter::once(&mut c.key).chain(&mut c.follow)).for_each(&mut route);
+            l.route_rules.iter_mut().for_each(|r| route(r.wire_mut()));
             rebuild(&mut l.laying, |k| route(k), |_, _| {});
         }
         if walks("fluid") {
@@ -439,7 +442,7 @@ impl Project {
         list("review", &mut self.review.requests.iter_mut().flat_map(|r| &mut r.devices));
         list("inspection", &mut self.inspection.results.iter_mut().map(|r| &mut r.circuit).chain(self.inspection.sources.iter_mut().map(|crate::model::inspection::SourceResult { device, .. }| device)));
         list("fluid", &mut self.fluid.groups.iter_mut().flat_map(|crate::model::electrofluid::DeviceGroup { tag, members, .. }| std::iter::once(tag).chain(members)).chain(self.fluid.links.values_mut().flatten()));
-        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag));
+        list("plc", &mut self.plc.stations.iter_mut().map(|crate::model::plc_hw::Station { tag, .. }| tag).chain(self.plc.ports.iter_mut().map(|crate::model::plc_hw::BusPort { device, .. }| device)));
         let sim = &mut self.simulation;
         list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
@@ -816,7 +819,7 @@ impl Project {
             && self.review.requests.iter().flat_map(|r| &r.devices).all(held)
             && self.inspection.results.iter().map(|r| &r.circuit).chain(self.inspection.sources.iter().map(|s| &s.device)).all(held)
             && self.fluid.groups.iter().flat_map(|g| std::iter::once(&g.tag).chain(&g.members)).chain(self.fluid.links.values().flatten()).all(held)
-            && self.plc.stations.iter().map(|s| &s.tag).all(held)
+            && self.plc.stations.iter().map(|s| &s.tag).chain(self.plc.ports.iter().map(|p| &p.device)).all(held)
             && self.layout.manufacturing.bars.iter().filter_map(|b| b.place.as_ref()).flat_map(|pl| [&pl.start_joint, &pl.end_joint]).all(held)
             && self.layout.plot.solar.iter().chain(self.layout.buildings.iter().flat_map(|b| b.roofs.iter().flat_map(|r| &r.solar))).all(|a| [&a.device, &a.earthing, &a.combiner].into_iter().chain(a.strings.iter().map(|s| &s.inverter)).all(held))
             && self.layout.buildings.iter().flat_map(|b| &b.electrodes).all(|e| held(&e.busbar))
@@ -824,10 +827,10 @@ impl Project {
             && self.simulation.scenarios.iter().flat_map(|s| &s.steps).filter_map(crate::model::simulation::Step::device).all(held)
     }
 
-    /// The keys of the frozen routes, the control points and the layings with their references.
+    /// The keys of the frozen routes, the control points, the routing rules and the layings with their references.
     fn route_keys(&self) -> impl Iterator<Item = (&str, crate::model::device_ref::RouteRef)> {
         let l = &self.layout;
-        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().map(|c| &c.key)).chain(l.laying.keys());
+        let keys = l.frozen.iter().map(|f| &f.key).chain(l.controls.iter().flat_map(|c| std::iter::once(&c.key).chain(&c.follow))).chain(l.route_rules.iter().map(|r| r.wire())).chain(l.laying.keys());
         keys.map(|k| (k.as_str(), k.reference()))
     }
 
