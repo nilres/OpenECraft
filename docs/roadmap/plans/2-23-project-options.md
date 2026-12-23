@@ -111,7 +111,7 @@ The first save after it writes every file, because the pages now hold what the i
 
 ### PR 3: Search, lists and lost content (S)
 
-- `search` finds switched-off content on request (`--switched_off`) and names the option. `list_model_options` gives the
+- `find` finds switched-off content on request (`switched_off`) and names the option. `list_model_options` gives the
   members with page and kind.
 - `restore_lost_content` puts lost content on a page the user names. Subprojects take switched-off content along.
 - Done when: a search finds a text on a switched-off option only when asked, and lost content comes back on another page.
