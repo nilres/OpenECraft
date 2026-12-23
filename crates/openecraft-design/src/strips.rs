@@ -1432,3 +1432,69 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
     }
     out
 }
+
+/// Whether an item stands for device `tag` as a whole, not for one terminal or one of its parts.
+fn is_whole(i: &crate::model::panel::PanelItem) -> bool {
+    i.terminal.is_empty() && !i.single_part
+}
+
+/// The parts of terminal strip `tag` that are in enclosure `e`, as [`device_parts`] counts them, and the share of its
+/// terminals there. Each terminal counts once: where it is placed by itself, otherwise where the strip is placed as a whole.
+pub fn parts_in(prj: &Project, e: &crate::model::panel::Enclosure, tag: &str) -> (Vec<(String, f32)>, f32) {
+    let items: Vec<(bool, &crate::model::panel::PanelItem)> = prj
+        .layout
+        .enclosures
+        .iter()
+        .flat_map(|o| o.items.iter().map(move |i| (o.id == e.id, i)))
+        .filter(|(_, i)| i.kind == crate::model::panel::ItemKind::Device && i.tag == tag)
+        .collect();
+    // The blocks: part, designations (also the one naming the block alone) and whether it is placed by itself here.
+    let layout = strip_layout(prj, tag);
+    let mut blocks: Vec<(&str, Vec<&str>, Option<bool>)> = layout
+        .iter()
+        .filter_map(|b| match &b.kind {
+            ElementKind::Terminal(l) | ElementKind::Spare(l) => Some((b.part.as_str(), std::iter::once(l.as_str()).chain(b.designations()).collect(), None)),
+            _ => None,
+        })
+        .collect();
+    for (here, i) in items.iter().filter(|(_, i)| !i.terminal.is_empty()) {
+        // Several terminals may have one designation; a second level of a placed block is no further block.
+        let named = |b: &(&str, Vec<&str>, Option<bool>)| b.1.contains(&i.terminal.as_str());
+        match blocks.iter().position(|b| named(b) && b.2.is_none()) {
+            Some(b) => blocks[b].2 = Some(*here),
+            None if blocks.iter().any(named) => {}
+            None => blocks.push((&i.part, vec![&i.terminal], Some(*here))),
+        }
+    }
+    let whole = items.iter().any(|(_, i)| is_whole(i));
+    // Without a whole placement the rest of the strip is with its first item.
+    let rest_here = if whole { items.iter().any(|(here, i)| *here && is_whole(i)) } else { items.first().is_some_and(|(here, _)| *here) };
+    let share = |part: Option<&str>| {
+        let of = || blocks.iter().filter(|b| part.is_none_or(|p| p == b.0));
+        let here = of().filter(|b| b.2.unwrap_or(whole && rest_here)).count();
+        (of().count() > 0).then(|| here as f32 / of().count() as f32)
+    };
+    let rest = if rest_here { 1.0 } else { 0.0 };
+    let parts = device_part_rows(prj, tag, true, &|_| false)
+        .into_iter()
+        .map(|(row, part, qty)| {
+            let share = share(Some(&part)).filter(|_| row != 0).unwrap_or(rest);
+            (part, qty * share)
+        })
+        .filter(|(_, qty)| *qty > 0.0)
+        .collect();
+    (parts, share(None).unwrap_or(rest))
+}
+
+/// The enclosure that has device `tag` already, when a further placement would have it twice: the device as a whole, or
+/// its terminal `terminal` more often than the strip has one of that designation.
+pub fn placed_in<'a>(prj: &'a Project, tag: &str, terminal: &str) -> Option<&'a str> {
+    let mut placed = prj.layout.enclosures.iter().flat_map(|e| e.items.iter().map(move |i| (e.name.as_str(), i)));
+    let of = |i: &crate::model::panel::PanelItem| i.kind == crate::model::panel::ItemKind::Device && i.tag == tag;
+    if terminal.is_empty() {
+        return placed.find(|(_, i)| of(i) && is_whole(i)).map(|(e, _)| e);
+    }
+    let there: Vec<&str> = placed.filter(|(_, i)| of(i) && i.terminal == terminal).map(|(e, _)| e).collect();
+    let blocks = || strip_layout(prj, tag).iter().filter(|b| b.designations().contains(&terminal)).count();
+    there.first().copied().filter(|_| there.len() >= blocks())
+}

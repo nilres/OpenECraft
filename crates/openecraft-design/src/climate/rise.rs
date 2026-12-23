@@ -188,20 +188,13 @@ fn number(v: &str) -> Option<f32> {
 /// Effective power loss of the devices placed in an enclosure: (at rated current,
 /// with the circuits at 80 %, largest rated current, devices without data).
 fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<String>) {
-    let _kept = super::keep_symbols(prj);
     let (mut rated, mut loaded, mut current, mut without) = (0.0, 0.0, None::<f32>, Vec::new());
-    let mut seen = std::collections::BTreeSet::new();
-    for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-        if !seen.insert(it.tag.as_str()) {
-            continue;
-        }
-        let refs = prj.devices.get(&it.tag).map_or(&[][..], |d| d.parts.as_slice());
-        let parts: Vec<_> = refs.iter().filter_map(|r| Some((part_by_number(prj, &r.number)?, r.quantity() as f32))).collect();
+    for super::PlacedLoss { tag, loss, parts } in super::placed_losses(prj, e) {
         // Every device counts with its rated current, also one without power loss data.
         for i in parts.iter().filter_map(|(p, _)| rated_current(p)) {
             current = Some(current.map_or(i, |c| c.max(i)));
         }
-        match super::device_loss(prj, &it.tag) {
+        match loss {
             // Set for the device: the loss at its real load, not reduced any further.
             Some((l, Origin::Stored)) => {
                 rated += l;
@@ -219,7 +212,7 @@ fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<St
                 rated += l;
                 loaded += if parts.iter().any(|(p, _)| rated_current(p).is_some()) { l * LOAD * LOAD } else { l };
             }
-            None if !refs.is_empty() => without.push(it.tag.clone()),
+            None if prj.devices.get(tag).is_some_and(|d| !d.parts.is_empty()) => without.push(tag.to_string()),
             None => {}
         }
     }

@@ -2684,6 +2684,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is a room already	{} on jo tila
 {} is a room and cannot be bayed	{} on huone eikä sitä voi rivittää
 {} is a room: use mount_on_wall	{} on tila: käytä mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} on jo sijoitettu koteloon {}: muuta sijaintia komennolla set_panel_item
 {} is already placed on PLC card {}	{} on jo sijoitettu PLC-kortille {}
 {} is ambiguous: use #id:pin	{} on moniselitteinen: käytä muotoa #id:pin
 {} is an enclosure already	{} on jo kotelo

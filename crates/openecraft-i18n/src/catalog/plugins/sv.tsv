@@ -1742,6 +1742,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is a built-in title block; give the title block a new name	{} är en inbyggd namnruta; ge namnrutan ett nytt namn
 {} is a room already	{} är redan ett rum
 {} is a room: use mount_on_wall	{} är ett rum: använd mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} är redan placerad i kapslingen {}: ändra läget med set_panel_item
 {} is ambiguous: use #id:pin	{} är tvetydig: använd #id:pin
 {} is an enclosure already	{} är redan en kapsling
 {} is no EPLAN variant of part {} and no symbol of the project	{} är varken en EPLAN-variant av artikeln {} eller en symbol i projektet

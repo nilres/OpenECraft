@@ -1742,6 +1742,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is a built-in title block; give the title block a new name	{} é um selo integrado; dê um novo nome ao selo
 {} is a room already	{} já é uma sala
 {} is a room: use mount_on_wall	{} é uma sala: use mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} já está posicionado no painel {}: altere a posição com set_panel_item
 {} is ambiguous: use #id:pin	{} é ambíguo: use #id:pin
 {} is an enclosure already	{} já é um gabinete
 {} is no EPLAN variant of part {} and no symbol of the project	{} não é uma variante EPLAN da peça {} nem um símbolo do projeto

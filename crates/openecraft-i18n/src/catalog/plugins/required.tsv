@@ -2835,6 +2835,7 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {} is a room already	{} ist bereits ein Raum	{} est déjà une salle	{} ya es una sala
 {} is a room and cannot be bayed	{} ist ein Raum und kann nicht angereiht werden	{} est une salle et ne peut pas être juxtaposée	{} es una sala y no puede acoplarse en fila
 {} is a room: use mount_on_wall	{} ist ein Raum: mount_on_wall verwenden	{} est une pièce : utilisez mount_on_wall	{} es una sala: use mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} ist bereits im Gehäuse {} platziert: Position mit set_panel_item ändern	{} est déjà placé dans l'armoire {} : modifiez sa position avec set_panel_item	{} ya está colocado en el armario {}: cambie su posición con set_panel_item
 {} is already placed on PLC card {}	{} ist bereits auf der SPS-Karte {} platziert	{} est déjà placé sur la carte API {}	{} ya está colocado en la tarjeta PLC {}
 {} is ambiguous: use #id:pin	{} ist mehrdeutig: #id:pin verwenden	{} est ambigu : utilisez #id:pin	{} es ambiguo: use #id:pin
 {} is an enclosure already	{} ist bereits ein Gehäuse	{} est déjà une armoire	{} ya es un armario

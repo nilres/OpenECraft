@@ -1742,6 +1742,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is a built-in title block; give the title block a new name	{} — вбудований основний напис; дайте напису нову назву
 {} is a room already	{} уже є приміщенням
 {} is a room: use mount_on_wall	{} — приміщення: використовуйте mount_on_wall
+{} is already placed in enclosure {}: change its position with set_panel_item	{} вже розміщено в шафі {}: змініть положення за допомогою set_panel_item
 {} is ambiguous: use #id:pin	{} неоднозначне: використайте #id:pin
 {} is an enclosure already	{} уже є корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не є ні варіантом EPLAN виробу {}, ні символом проєкту

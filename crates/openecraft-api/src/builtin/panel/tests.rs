@@ -533,3 +533,39 @@ fn saving_or_updating_a_panel_macro_updates_its_placements() {
     assert_eq!(members(&mut s), [1, 1]);
     assert!(run(&mut s, "update_panel_macro", json!({ "macro": "Nothing" })).unwrap_err().contains("Nothing"));
 }
+
+/// Every terminal gives off its loss once, however and wherever the strip is placed, and a device is placed once (#1477).
+#[test]
+fn terminals_lose_their_power_once_and_a_device_is_placed_once() {
+    let mut s = demo();
+    let part = s.project().unwrap().layout.find_device("-X1").unwrap().1.part.clone();
+    let loss = |s: &mut Session, e: &str| {
+        let mut of = |command: &str, key: &str| run(s, command, json!({})).unwrap().as_array().unwrap().iter().find(|v| v["enclosure"] == e).unwrap()[key].as_f64().unwrap();
+        (of("enclosure_climate", "power_loss_w"), of("temperature_rise", "power_loss_rated_w"))
+    };
+    let without = loss(&mut s, "+CAB1").0;
+    for p in s.project_mut().unwrap().parts.iter_mut().filter(|p| p.number == part) {
+        p.tech_data.push_str("\nPower loss: 1 W");
+    }
+    let three = (without + 3.0, without + 3.0);
+    assert_eq!(loss(&mut s, "+CAB1"), three, "the strip placed as a whole");
+    let terminal = |s: &mut Session, e: &str, t: &str| run(s, "place_panel_device", json!({ "enclosure": e, "tag": "-X1", "terminal": t, "part": part, "width": 5.2, "height": 48.6, "face": "plate", "x": 210, "y": 500 }));
+    terminal(&mut s, "+CAB1", "1").unwrap();
+    assert_eq!(loss(&mut s, "+CAB1"), three, "a terminal of it placed by itself too");
+    // A terminal in another enclosure is lost there.
+    run(&mut s, "add_enclosure", json!({ "name": "+CAB9" })).unwrap();
+    terminal(&mut s, "+CAB9", "2").unwrap();
+    assert_eq!(loss(&mut s, "+CAB1"), (without + 2.0, without + 2.0));
+    assert_eq!(loss(&mut s, "+CAB9"), (1.0, 1.0));
+    // Refused: the terminal again, in any enclosure, and a whole device again.
+    let err = terminal(&mut s, "+CAB1", "2").unwrap_err();
+    assert!(err.contains("-X1:2") && err.contains("+CAB9"), "{err}");
+    for tag in ["-T1", "-X1"] {
+        let err = run(&mut s, "place_panel_device", json!({ "enclosure": "+CAB9", "tag": tag, "width": 40, "height": 125 })).unwrap_err();
+        assert!(err.contains(tag) && err.contains("+CAB1"), "{err}");
+    }
+    // Without the whole strip only the terminals placed count.
+    let whole = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.tag == "-X1" && i.terminal.is_empty()).unwrap().id;
+    s.project_mut().unwrap().layout.enclosures[0].items.retain(|i| i.id != whole);
+    assert_eq!(loss(&mut s, "+CAB1"), (without + 1.0, without + 1.0));
+}

@@ -13,7 +13,7 @@
 use crate::panel::EnclosureExt;
 use super::checks::data_number;
 use super::{part_by_number, Enclosure, Face, ItemKind, PanelItem};
-use crate::climate::{self, device_loss, Cooling};
+use crate::climate::{self, Cooling};
 use crate::geom::{p, P, R};
 use crate::model::Project;
 use crate::parts::Part;
@@ -138,9 +138,14 @@ pub fn plume_rise(it: &PanelItem, loss: f32) -> f32 {
     (AIR_SHARE * loss / (SURFACE_H * surface)).min(PLUME_MAX)
 }
 
+/// Power loss of the devices in an enclosure (W) by tag, of those with data.
+fn losses<'a>(prj: &'a Project, e: &'a Enclosure) -> std::collections::BTreeMap<&'a str, f32> {
+    climate::placed_losses(prj, e).into_iter().filter_map(|d| Some((d.tag, d.loss?.0))).collect()
+}
+
 /// Heat map of the mounting plate of an enclosure.
 pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
-    let _kept = climate::keep_symbols(prj);
+    let losses = losses(prj, e);
     let c = &e.climate;
     let result = climate::calculate(prj, e);
     let mean = if result.cooling == Cooling::None { result.inside } else { c.inside_max.max(c.ambient_max) };
@@ -160,7 +165,7 @@ pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
         .iter()
         .filter(|i| i.kind == ItemKind::Device && i.face == Face::Plate)
         .filter_map(|i| {
-            let loss = device_loss(prj, &i.tag)?.0 * area(i) / areas[i.tag.as_str()];
+            let loss = losses.get(i.tag.as_str())? * area(i) / areas[i.tag.as_str()];
             if loss <= 0.0 {
                 return None;
             }
@@ -236,7 +241,7 @@ pub struct DeviceTemperature {
 
 /// Temperatures at the devices on the mounting plate.
 pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<DeviceTemperature> {
-    let _kept = climate::keep_symbols(prj);
+    let losses = losses(prj, e);
     let default = Some(prj.layout.checks.device_temperature).filter(|v| *v > 0.0);
     e.items
         .iter()
@@ -245,7 +250,7 @@ pub fn device_temperatures(prj: &Project, e: &Enclosure, map: &HeatMap) -> Vec<D
             let y = i.y + i.h / 2.0;
             let temperature = [0.2, 0.5, 0.8].into_iter().map(|f| map.air(p(i.x + i.w * f, y), i.id)).fold(f32::NEG_INFINITY, f32::max);
             let limit = part_by_number(prj, &i.part).and_then(|p| temperature_limit(&p)).or(default);
-            DeviceTemperature { id: i.id, tag: i.tag.clone(), temperature, limit, loss: device_loss(prj, &i.tag).map(|(l, _)| l) }
+            DeviceTemperature { id: i.id, tag: i.tag.clone(), temperature, limit, loss: losses.get(i.tag.as_str()).copied() }
         })
         .collect()
 }
