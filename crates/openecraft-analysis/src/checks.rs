@@ -105,7 +105,7 @@ pub fn builtin() -> Vec<Check> {
         reading("knx", tr_const!("KNX bus: individual addresses, lines and bus current"), &[Area::Pages, Area::Rest, Area::Parts], |prj, _| openecraft_core::knx::problems(prj)).explained(tr_const!("Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.")),
         entry("grid_operator", tr_const!("Grid operator rules"), |prj, _| openecraft_core::grid::problems(prj)),
         entry("routing_3d", tr_const!("3D routing"), |_, an| check_routing(&an.routing)),
-        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring], |prj, rd| panel::route_rules::problems(prj, rd.wiring())).explained(tr_const!("A routing rule leads a wire through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit the wire or lies on no way of it; the other steps still hold. Fix: change or remove the rule, or open the way.")),
+        reading("route_rules", tr_const!("Routing rules"), &[Area::Rest, Area::Wiring], |prj, rd| openecraft_core::routing3d::manual::rule_problems(prj, rd.wiring())).explained(tr_const!("A routing rule leads a wire through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit the wire or lies on no way of it; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -126,7 +126,7 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
-        Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
+        Check::declared("translations", tr_const!("Project languages"), openecraft_core::translation::missing_counts, |counts| check_translations(counts)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)).explained(tr_const!("A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.")),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
@@ -451,16 +451,8 @@ fn check_foreign_keys(keys: &[(String, String, u64)]) -> Vec<Issue> {
     keys.iter().map(|(system, foreign, _)| openecraft_core::issue!(Severity::Info, None, "The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it", foreign, system)).collect()
 }
 
-/// The number of project text lines without a translation, for each target language: all the
-/// `translations` check reads, so that an edit that changes none of them leaves its issues. The source
-/// language misses nothing, also when it is still among the targets (`translation::missing`).
-fn untranslated(prj: &Project) -> Vec<(String, usize)> {
-    let lines = openecraft_core::translation::source_lines(prj);
-    let targets = prj.languages.targets.iter().filter(|l| **l != prj.languages.source);
-    targets.map(|l| (l.clone(), lines.iter().filter(|line| prj.languages.lookup(line, l).is_none()).count())).collect()
-}
-
-/// Project texts without a translation into a target language.
+/// Project texts without a translation into a target language: the counts of `translation::missing_counts` are all the
+/// check reads, so that an edit that changes none of them leaves its issues.
 fn check_translations(counts: &[(String, usize)]) -> Vec<Issue> {
     counts
         .iter()
