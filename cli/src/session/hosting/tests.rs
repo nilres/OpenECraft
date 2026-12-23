@@ -1,6 +1,7 @@
 use super::*;
 use crate::testing::{session, temp_dir};
 use openecraft_core::engine::object::{PropRef, Value};
+use openecraft_core::engine::journal::Line;
 use openecraft_core::engine::{ClientId, Origin, TypedOp, PROJECT};
 use openecraft_core::model::Project;
 use openecraft_core::store::ProjectFolder;
@@ -431,6 +432,21 @@ fn a_file_another_program_changed_is_kept_and_the_project_read_again_with_it() {
     s.fold_now().unwrap();
     assert_eq!((stored(&file).info.name.as_str(), s.project().unwrap().info.name.as_str()), ("Their name", "Their name"));
     assert!(s.take_warnings().iter().any(|w| w.contains("1 changes made here were left out")));
+    assert_eq!(s.replay_conflicts().len(), 1, "`take_replayed` can take it");
+    // A read of changed files without a conflict leaves it to be decided.
+    let theirs = std::fs::read_to_string(&index).unwrap().replacen("\"description\": \"Theirs ", "\"description\": \"Theirs too ", 1);
+    std::fs::write(&index, &theirs).unwrap();
+    s.edit_typed("company", |prj| {
+        let mut next = prj.clone();
+        next.info.company = "Ours".into();
+        Ok((next, ()))
+    })
+    .unwrap();
+    s.commit();
+    s.fold_now().unwrap();
+    assert!(s.take_warnings().iter().all(|w| !w.contains("left out")));
+    assert!(stored(&file).info.description.starts_with("Theirs too "));
+    assert!(openecraft_session::conflicts::take_ops(s.project().unwrap(), s.replay_conflicts(), &[0]).is_ok_and(|ops| ops.len() == 1));
     // The next step reaches the files.
     rename_in_run(&mut s, "Ours again").unwrap();
     s.fold_now().unwrap();
@@ -459,15 +475,13 @@ fn a_change_of_whole_fields_is_made_again_with_its_values() {
     assert!(ops.iter().any(TypedOp::is_whole_objects));
     let mut theirs = before.clone();
     theirs.info.name = "Theirs".into();
-    let mut report = replay_line::Report::default();
-    replay_line::replay(&mut theirs, &line_of(ops.clone()), &mut report);
+    let (theirs, report) = replay::redo(&theirs, &before, &after, 1);
     assert_eq!((report.lost, report.conflicts.len()), (0, 0));
     assert_eq!((theirs.info.name.as_str(), theirs.pages[page].symbols.len()), ("Theirs", after.pages[page].symbols.len()));
     // The other program changed the pages too: left out, and counted for the warning.
     let mut theirs = before.clone();
     theirs.pages[page].name = "Theirs".into();
-    let mut report = replay_line::Report::default();
-    replay_line::replay(&mut theirs, &line_of(ops), &mut report);
+    let report = replay::redo(&theirs, &before, &after, 1).1;
     assert_eq!((report.lost, report.conflicts.len()), (0, 1));
 }
 
@@ -560,6 +574,50 @@ fn a_host_back_from_a_branch_reads_what_another_program_wrote_meanwhile() {
     s.fold_now().unwrap();
     let both = stored(&file);
     assert_eq!((both.info.name.as_str(), both.pages[0].name.as_str()), ("Theirs", "Ours"));
+}
+
+/// The journal of the folder of `manifest` gets, from a program that ended before its fold, a rename of page 0 from a
+/// name the files do not have: opening the folder leaves a conflict.
+fn conflicting_rename(manifest: &Path) {
+    let rename = TypedOp::SetProp { object: stored(manifest).pages[0].id, page: PROJECT, prop: PropRef::PageName, before: Value::Text("Before".into()), after: Value::Text("Ours".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, vec![Op::Typed(rename)]);
+    let dir = manifest.parent().unwrap().join(journal::DIR);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("1-2026-12-03-dead.jsonl"), Line::at(5, 1, "dead", &txn, 0).to_json()).unwrap();
+}
+
+#[test]
+fn a_host_back_from_a_branch_has_the_conflicts_that_waited() {
+    let dir = temp_dir("hosting-branch-conflicts");
+    let file = demo_folder(&dir);
+    conflicting_rename(&file);
+    let mut s = mcp_on(&file);
+    assert!(s.is_host() && s.replay_conflicts().len() == 1);
+    s.take_warnings();
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    assert!(s.replay_conflicts().is_empty());
+    s.leave_branch().unwrap();
+    assert!(s.is_host());
+    assert!(!s.take_warnings().iter().any(|w| w.contains("while the tools worked on a branch")), "nobody changed the project meanwhile");
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours");
+}
+
+#[test]
+fn a_host_that_reads_the_folder_again_after_a_branch_keeps_the_conflicts_that_waited() {
+    let dir = temp_dir("hosting-branch-conflicts-changed");
+    let file = demo_folder(&dir);
+    conflicting_rename(&file);
+    let mut s = mcp_on(&file);
+    crate::tools::branches::switch(&mut s, "agent", true).unwrap();
+    let mut other = mcp_on(&file);
+    rename_in_run(&mut other, "Theirs").unwrap();
+    drop(other);
+    s.leave_branch().unwrap();
+    assert_eq!(s.project().unwrap().info.name, "Theirs");
+    assert_eq!(s.replay_conflicts().len(), 1);
+    s.take_replayed(&[0]).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Ours");
 }
 
 #[test]

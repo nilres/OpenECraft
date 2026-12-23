@@ -380,6 +380,16 @@ impl App {
                     self.notify_error(&ctx, e);
                 }
             }
+            T::ReplayConflicts => {
+                let out = super::replay_ui::replay_pane(&mut self.session, &mut self.replay_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(n) = out.notice {
+                    self.notify_ok(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
+            }
             T::Branches => {
                 let out = super::branches_ui::branches_pane(&mut self.session, &mut self.branches_ui, ui);
                 let ctx = ui.ctx().clone();
